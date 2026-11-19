@@ -484,13 +484,13 @@ removed: the first batch's records are evidence.
 
 ## 8. The delivery is closed out
 
-- [ ] 8.1 Clean up as the protocol's section 13 gives it: confirm with
+- [x] 8.1 Clean up as the protocol's section 13 gives it: confirm with
   `paseo ls` that every test agent is archived, reset and check T, and
   add to TE,
   "Known faults", one row for each environment fault this change met.
   Proof: no test agent is listed; T passes `check`; anything that could
   not be archived is in `evidence.md`.
-- [ ] 8.1a Add one entry to `design-gaps.md`, in its form (Plan Review
+- [x] 8.1a Add one entry to `design-gaps.md`, in its form (Plan Review
   round 13): F's review steps (`review-objective`, `review-solution`)
   say the pass runs "before approval", and F has the entry committed by
   the route, after the approval; `idea.intent` may write nothing before
@@ -502,7 +502,7 @@ removed: the first batch's records are evidence.
   Suggested destination: C4, with `review.dispose`, or the legend if the
   owner restores it. Add the case to the acceptance prompt (task 8.4)
   as a finding. Proof: the entry.
-- [ ] 8.2 Finish `evidence.md` and `design-gaps.md`: Automated Evidence
+- [x] 8.2 Finish `evidence.md` and `design-gaps.md`: Automated Evidence
   1, 9, 17 and 18 at the tip; every gap in C2's form with its suggested
   destination, among them that `withdraw` with nothing drafted leaves no
   trace, so that a later start admits the idea as new (`evidence.md`,
@@ -513,7 +513,7 @@ removed: the first batch's records are evidence.
   planning-action-commands --strict` is valid; `git diff --stat` against
   the base shows changes only under K and C; the two Pi files have the
   sha256 of task 1.1.
-- [ ] 8.3 Write `C/follow-up-idea-managed-rule-context.md`: the idea of
+- [x] 8.3 Write `C/follow-up-idea-managed-rule-context.md`: the idea of
   the confirmed meaning's message 7 (an extension that adds and removes
   rules in the context, so that each rule is in the context once), what
   it would replace, its costs as message 7 names them, and the numbers
@@ -522,7 +522,7 @@ removed: the first batch's records are evidence.
   recommends nothing and creates no improvement packet. Proof: the file
   holds the numbers from `live-check/scores.md`, `scores-2.md` and both
   batches' `cards.md`, and names its sources.
-- [ ] 8.5 Write `C/follow-up-idea-smaller-cards.md`: the idea of a card
+- [x] 8.5 Write `C/follow-up-idea-smaller-cards.md`: the idea of a card
   small enough for one tool result. It holds the owner's idea of
   2026-11-19, word for word ("Another idea is to give the steps one at a
   time"); the finding of task 1.2; and the numbers the runs give: for
@@ -539,7 +539,7 @@ removed: the first batch's records are evidence.
   creates no improvement packet. Proof: the file holds the numbers from
   `cards.md`, `scores.md`, `scores-2.md` and that section, and names its
   sources.
-- [ ] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
+- [x] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
   `evidence.md`, with the items the proposal lists, among them all three
   lists of what the planner decided (`confirmed-meaning.md`). Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and

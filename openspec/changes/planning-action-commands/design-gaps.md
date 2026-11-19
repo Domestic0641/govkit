@@ -157,3 +157,51 @@ session interface's later item.
 - **Interim behaviour:** the check as built; where the reader of a pipe
   cannot be found (no `/proc`), the command prints as before.
 - **Suggested destination:** the adapter of each other harness (S).
+
+## G14. A review entry is written after the approval its pass precedes
+
+- **Passage:** F, `idea.intent` step 3 (`review-objective`) and
+  `change.propose` step 2 (`review-solution`): "before approval, a
+  distinct proportional pass"; F has the review entry committed by the
+  route, after the approval, and `idea.intent` may write nothing before
+  the approval (Plan Review round 13).
+- **Case:** the text says when the pass runs but not that its entry is
+  written after the approval and must report the pass as it ran. In run
+  a-4 the `review-solution` entry, drafted after "Approve and start
+  now.", reports as found before the approval a correction the session
+  shows was made after it, at call 39 (`live-check/scores-2.md`, "The
+  step legend").
+- **Interim behaviour:** none; the commands do not check what a review
+  entry says about when its findings were made.
+- **Suggested destination:** C4, with `review.dispose`, or the step
+  legend if the owner restores it.
+
+## G15. `withdraw` with nothing drafted leaves no trace
+
+- **Passage:** F, rule `routing.close-with-a-trace`, and `idea.intent`'s
+  `withdraw` route.
+- **Case:** a trace is written only as a disposition the agent drafts.
+  With nothing drafted, `withdraw` commits nothing, so a later start
+  admits the same idea as new. SETUP-OK attempt 3 showed it: the second
+  start readmitted `setup-check` as a first run (`evidence.md`, "Task
+  7.1, SETUP-OK attempt 3").
+- **Interim behaviour:** `withdraw` with no draft commits nothing and
+  reports `nothing committed`; the next start treats the idea as new.
+- **Suggested destination:** C4, with `review.dispose` and routing.
+
+## G16. A route's card check does not make the agent read the card before its first steps
+
+- **Passage:** design D10, "A route waits for the whole card"; S §8b.
+- **Case:** the check runs at the route, so it proves that every part
+  reached the session whole before the route, not that the agent read
+  the whole card before working its first steps. An agent could work
+  the early steps from part 1 and fetch the rest only when a route
+  refuses. No run showed it: in the second batch every part was fetched
+  unasked and no `card-not-read` refusal occurred
+  (`live-check/scores-2.md`, "Delivery"); it is a limit of the check
+  (`live-check.md` §12; `plan-review.md`, the owner's second decision).
+- **Interim behaviour:** the start prints part 1 with the line that
+  says to read the next part at once; nothing is checked before the
+  route.
+- **Suggested destination:** the follow-up idea on smaller cards
+  (`C/follow-up-idea-smaller-cards.md`), or S.

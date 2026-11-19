@@ -1082,3 +1082,188 @@ The second scoring session ran on `claude-bridge/claude-fable-5-2`, `medium` (Pa
 - **Condition 10:** the scorer's "step legend" section records one instance, in a-4, outside its four named misreadings: a `review-solution` entry was written after the approval it precedes, and it describes a later correction as an earlier one. In all three runs the `review-objective` entry was also written after the approval. This concerns review steps, so task 7.15 returns it to the planner for reading. Whether it counts as a misreading of the legend is the planner's call, and through it the owner's.
 - **Claim C:** its bar is missed. The owner has already decided this (round 12), so nothing new is asked about it.
 - **Waiting:** group 8 waits for the planner's reading.
+
+## Plan Review round 13: the planner's reading
+
+Return condition 10 does not apply (`plan-review.md`, round 13). The
+a-4 instance is recorded as design gap G14 (task 8.1a), and group 8
+goes on. No further test session.
+
+## Task 8.1: cleanup (live-check.md §13)
+
+- **Test agents:** `paseo ls -g` lists no agent whose directory is T
+  (`/home/ubuntu/Dev/paseo-remote-exec-v2`). `paseo ls -g -a` lists 20
+  such agents, every one archived (closed). Nothing could not be
+  archived.
+- **T:** `test-env reset --dest T` reset T to its built commit
+  `421c16d307e11a717de5cf2241c2d5db49c9a89a` (0 request folders
+  removed); `check --dest T` 16 `ok`, exit 0; one branch `main`, clean.
+  T, its Paseo project `prj_3e30999d6a681b98`, workspace
+  `wks_a850d49e01ffe4c8` and R are kept.
+- **TE, "Known faults":** three rows added for the environment faults
+  this change met: the calling session's `BASH_ENV` reaching the test
+  shell (task 6.2); Pi writing the results of one message's calls only
+  after all finish (task 7.9a); the host's own `AGENTS.md` reaching a
+  test session (SETUP-OK and every run). The hidden-grep finding of task
+  6.2 was a protocol fault, corrected in `live-check.md` §3, not an
+  environment fault.
+
+## Task 8.1a: the review entry written after the approval
+
+Entry G14 added to `design-gaps.md`, in C2's form: F's `review-objective`
+and `review-solution` steps say the pass runs "before approval"; the
+entry is committed by the route after the approval, and the text does
+not say it must report the pass as it ran. Case: a-4's `review-solution`
+entry (`live-check/scores-2.md`, "The step legend"). Interim behaviour:
+none. Suggested destination: C4, with `review.dispose`, or the step
+legend. It is a finding in the acceptance prompt below.
+
+## Task 8.2: the record at the tip (Automated Evidence 1, 9, 17 and 18)
+
+Taken at tip `241361cbf1e86c17b1e7cbacebb4b0bb0d1f9cdb` with the group 8
+edits uncommitted (TE, `design-gaps.md`, this file); none of them touches
+code. Run from K with the calling session's `PI_`, `PASEO_`, `OSGK_`
+variables and `BASH_ENV` removed.
+
+- **Automated Evidence 1:** `check-framework` 64 `ok` lines and nothing
+  else, exit 0; `check-records` `0 problems`; `check-server`
+  `0 problems`; `check-session` exit 0, `0 problems`; `check-actions`
+  exit 0, its twelve groups `ok`, `0 problems`. Note: run with stdout
+  redirected to a file, `check-actions` group 4 fails one case ("with
+  the reader not findable the command does not go on"), because that
+  case reads the checker's own stdout, which a file makes `a file`. Run
+  with stdout to a pipe it passes. Not a code fault; the checker is run
+  so.
+- **Automated Evidence 9:** `render.mjs --sizes`: every figure `ok`.
+  W2's digest (`text-digest.mjs openspec-kit2`):
+  `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`,
+  equal to the base's (task 5.1). The word-for-word counts are those of
+  tasks 5.2, 5.3 and 7.9; F and S have not changed since.
+- **Automated Evidence 17:** `git diff --stat 13a1a5a31` (the base, the
+  merge base with `main`): 54 files changed, every one under
+  `openspec-kit2/` or `openspec/changes/planning-action-commands/`.
+  Nothing under `.openspec-kit/`, `.agents/`, `.pi/`, `tests/`,
+  `scripts/`, `roadmaps/` or `improvements/`, and the root `AGENTS.md`
+  unchanged. P (`~/Dev/paseo-remote-exec`): `git status --short` empty,
+  HEAD `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`.
+  `~/.pi/agent/settings.json` sha256 `18f1d825…7eebcdc` and `trust.json`
+  `78c14257…a344afd`, both as at task 1.1.
+- **Automated Evidence 18:** `openspec validate planning-action-commands
+  --strict`: valid.
+- **Design gaps:** G1 to G16 in `design-gaps.md`, each in C2's form with
+  a suggested destination. Added in group 8: G14 (task 8.1a), G15
+  (`withdraw` with nothing drafted leaves no trace, from SETUP-OK
+  attempt 3) and G16 (a route's card check does not make the agent read
+  the card before its first steps).
+- **Sessions:** 15 of the 16 test sessions used (task 1.2, task 3.4,
+  three SETUP-OK, A-1, B-1, B-2, B-3, A-2, C-1, ROUTE-OK, A-3, A-4,
+  C-2); the sixteenth unused. Two scoring sessions (tasks 7.5 and 7.15)
+  on Fable 5.2 medium.
+- **Limits (live-check.md §12):**
+  - the owner's replies were written by the executor from a brief, and
+    the opening message named the command;
+  - two A runs, three B runs and one C run of one model alias in the
+    first batch, and two A runs and one C run in the second, show what
+    held in those runs;
+  - the first batch was scored and missed every bar; the second batch
+    ran after two refusals were added to the commands; both results are
+    reported;
+  - a route's card check shows that each part reached the session whole
+    before a route, not that the agent worked its first steps from the
+    whole card (G16);
+  - claim B was not run again; its result is the owner's answer on the
+    first batch's three runs;
+  - the idea needed no research, so `idea.research`'s delegation was
+    not used;
+  - no route to `review.dispose` or to routing was taken live; the
+    checker covers their commits;
+  - the host's own `AGENTS.md` was loaded as well as T's;
+  - T has no remote, so nothing was fetched or published.
+
+## Task 8.3 and task 8.5: the two follow-up ideas
+
+- `follow-up-idea-managed-rule-context.md`: message 7's idea, what it
+  would replace, its costs, and for each later card of the A runs the
+  bytes of its one-line rule lines and whether any rule shown in one
+  line was missed (none found; one weak instance in a-4). Sources named.
+- `follow-up-idea-smaller-cards.md`: the owner's words of 2026-11-19,
+  task 1.2's finding, each card's bytes, parts and calls in both
+  batches, one delivery in fifteen whole in the first batch, the
+  second batch's cuts and refusals and what followed them, c-1's and
+  c-2's reading of card 1 again unasked after the compaction, and the
+  designs and measurements of `plan-review.md`, "The owner's second
+  decision". Sources named.
+- Neither recommends anything or creates an improvement packet.
+
+## Human Acceptance 1: the prompt (task 8.4)
+
+Prepared for the owner at acceptance, after Change Review. Not yet put
+to the owner; no acceptance is recorded.
+
+> **planning-action-commands: please accept the delivery, or name what
+> differs.** This change built the four planning action commands
+> (`idea.intent`, `idea.research`, `idea.propose-sequence`,
+> `change.propose`), card delivery in parts, the routes that commit, and
+> two refusals: at the call, when a card's output is cut, and at the
+> route, when the card was not read whole or the change's records are
+> missing.
+>
+> 1. **The runs of both batches, with verdicts and limits.** First
+>    batch: no claim reached its bar. A and C were not passed (a-1, a-2
+>    and c-1 invalid for cut delivery), and a misreading of the step
+>    legend was found in a-2. Second batch: claim A **passes** (a-3 and
+>    a-4 valid, every row passes); claim C is **not shown in a valid live
+>    run** (c-2 `condition not kept`, as you decided at round 12).
+>    Evidence: `evidence.md`, "Task 7.5" and "Task 7.15";
+>    `live-check/scores.md`; `live-check/scores-2.md`. Limits:
+>    `evidence.md`, "Task 8.2", Limits.
+> 2. **Claim B** stands as passed on its three runs, by your answer
+>    before the second batch; the scorer's count (one valid run of
+>    three) stays beside it. Evidence: `confirmed-meaning.md`, "The
+>    owner's answers before the second batch"; `scores.md`, "Claim B".
+> 3. **What the two refusals changed.** In the first batch one card
+>    delivery in fifteen reached its session whole. In the second, no
+>    part was cut: eleven `output-cut` refusals, after each of which the
+>    agent ran the call plainly and the route passed; no `card-not-read`
+>    refusal occurred. Agents still piped their first call. Evidence:
+>    `scores-2.md`, "Delivery"; `evidence.md`, tasks 7.7, 7.7a, 7.11.
+> 4. **The step legend.** None of the four named misreadings in the
+>    second batch. **Finding:** in a-4 the `review-solution` entry,
+>    written after the approval, reports as found before the approval a
+>    correction made after it; in all three runs the `review-objective`
+>    entry was written after the approval. Recorded as design gap G14,
+>    suggested for C4. Evidence: `scores-2.md`, "The step legend";
+>    `design-gaps.md`, G14; `plan-review.md`, round 13.
+> 5. **Once per session.** Every one-line rule reached the session
+>    whole; one weak instance in a-4 against `review.rigor`'s one-line
+>    wording, not shown to be caused by the one-line form. You may keep
+>    once-per-session printing or change it. Evidence: `scores-2.md`,
+>    "Once per session"; `scores.md`, "Once per session".
+> 6. **Follow-up idea: managed rule context**, with the numbers from the
+>    A runs. You may capture it as an improvement. Evidence:
+>    `follow-up-idea-managed-rule-context.md`. The smaller-cards idea,
+>    from your "give the steps one at a time", is in
+>    `follow-up-idea-smaller-cards.md`.
+> 7. **What the planner decided after the confirmation**, in three
+>    lists, all in `confirmed-meaning.md`:
+>    - twelve, "What the planner decided after the confirmation"; none
+>      answered by you since;
+>    - ten, "What the planner decided in the round 9 correction"; item
+>      10 (the new words of `write-meaning`'s sentence) **answered yes**
+>      before the second batch;
+>    - five, "The owner's second decision after Plan Review round 9",
+>      "What the planner decided in applying it" (the refusal at the
+>      call); none answered since.
+> 8. **Open gaps:** G1 to G16 in `design-gaps.md`, each with a suggested
+>    destination; among them G14 (above), G15 (`withdraw` with nothing
+>    drafted leaves no trace) and G16 (the route's card check does not
+>    make the agent read the card before its first steps).
+> 9. **Checks at the tip:** the five checkers clean, the design text
+>    within its limits, only planned files changed, the plan valid
+>    (`evidence.md`, "Task 8.2").
+>
+> You can list the archived test sessions of T's project with
+> `paseo ls --all` and see them by the names their labels gave them. The
+> runs' commits are quoted in `evidence.md`, because T is reset after
+> each run. The run folder `~/.cache/osgk-work/c3b-live/` can be removed;
+> T (`~/Dev/paseo-remote-exec-v2`) is kept for S and C4.
