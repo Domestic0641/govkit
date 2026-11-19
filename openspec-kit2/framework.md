@@ -5021,8 +5021,8 @@ With `--wait`, it waits for the result in the same call. It sends once. It chang
 
 - `delivered`: the session received the packet.
 - `queued`: the session is in a turn. The packet is delivered when that turn ends, with no message from the owner.
-- `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role.
-- `left-in-records`, with the reason: the packet cannot be delivered into an open session, more than one session claims the target, or the harness cannot hold a packet for the end of a turn. Nothing was sent, and the result waits in the records.
+- `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role. The caller names the action that the fresh session enters, with `--action`.
+- `left-in-records`, with the reason: the packet cannot be delivered into an open session, more than one session claims the target, no planner session is open and the call names no action for a fresh one, or the harness cannot hold a packet for the end of a turn. Nothing was sent, and the result waits in the records.
 - `self`: the caller is itself the session the return would go to. Nothing was sent.
 
 **`wait`.** `osgk session wait` waits for a session's turn to end. It takes one or more references. Each call waits at most ten minutes. For each session it returns one of:
@@ -5104,12 +5104,12 @@ operation: <the named operation>
 **The session's name.** Each write also sets the session's name in the harness's own list of sessions:
 
 ```
-<target> · <action> · <profile>
+<profile> · <action> · <target>
 DIRECT · <scope>
 OPERATE · <operation>
 ```
 
-`<target>` is the target as the label has it, with its kind: `idea <slug>` or `change <name>`. So a name starts with what the session is for, and two sessions in one checkout are told apart by their names alone, as `idea export-formats · idea.research · planner` and `change add-export · review.planning · planner` are. The name is written again at every label write: it is set when an idea's first action starts, it changes with each action, and it follows the session when its idea becomes a change.
+`<target>` is the target as the label has it, with its kind: `idea <slug>` or `change <name>`. The name starts with the profile and the action, because a harness's list cuts a long name short, and the sessions of one target differ only in these two. The target comes last, so that a name still says by itself what the session is for, as `planner · idea.research · idea export-formats` and `planner · review.planning · change add-export` do. The name is written again at every label write: it is set when an idea's first action starts, it changes with each action, and it follows the session when its idea becomes a change.
 
 A session with no label keeps the name the harness gave it, or the title it was started with. The name is built only from the label, the profile and the title. It carries no approval words and no note. The name is where the owner sees what a session is working on.
 

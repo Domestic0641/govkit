@@ -211,7 +211,7 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   // A start: the order of effects, the workspace made, the stored state and the name.
   const before = stub.calls().length;
   r = start([...ok, '--unit', 'u1', '--reason', 'fresh context', '--ceiling', '30']);
-  expect(p, r.status === 0 && r.out.startsWith('started\nreference: agent-1\nname: change add-x · change.execute · executor'), `start: ${r.status} ${r.out.split('\n').slice(0, 3).join(' | ')} ${r.err}`);
+  expect(p, r.status === 0 && r.out.startsWith('started\nreference: agent-1\nname: executor · change.execute · change add-x'), `start: ${r.status} ${r.out.split('\n').slice(0, 3).join(' | ')} ${r.err}`);
   const order = stub.calls().slice(before).map(c => c.slice(0, 2).join(' ')).filter(c => !/^(provider|inspect|ls|logs)/.test(c) || c === 'inspect agent-1');
   const want = ['project ls', 'project create', 'project ls', 'workspace ls', 'workspace create', 'run --background', 'agent update', 'agent detach', 'inspect agent-1', 'send agent-1'];
   expect(p, JSON.stringify(order) === JSON.stringify(want), `the order of effects: ${order.join(', ')}`);
@@ -220,7 +220,7 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   expect(p, d.agents['agent-1'].labels['osgk-target'] === 'change-add-x' && d.agents['agent-1'].prompt === A.HOLD && /\[[0-9a-f]{8}\]$/.test(stub.calls().find(c => c[0] === 'run')[stub.calls().find(c => c[0] === 'run').indexOf('--title') + 1]), 'the launch: labels, holding prompt, title marker');
   expect(p, d.agents['agent-1'].sent?.[0]?.startsWith('[osgk session start] from caller-1') && d.agents['agent-1'].parent === null, 'the packet is not delivered, or the session is not detached');
   const st = A.pendingRequests('agent-1', {TMPDIR: tmp}).at(-1);
-  expect(p, st?.name === 'change add-x · change.execute · executor' && st.state.profile === 'executor' && st.state.startedBy === 'caller-1' && st.state.label.action === 'change.execute'
+  expect(p, st?.name === 'executor · change.execute · change add-x' && st.state.profile === 'executor' && st.state.startedBy === 'caller-1' && st.state.label.action === 'change.execute'
     && st.state.pair.model === 'claude-bridge/claude-sonnet-5-5' && st.state.pair.source === 'role worker, tier default' && st.state.unit === 'u1' && st.state.reason === 'fresh context' && st.state.ceiling === 30, `the stored state: ${JSON.stringify(st)}`);
   // The overlap check: an open session with the same target, action and profile, and no unit; --unit lets a second one start.
   fixtureSession(sess, {cwd: wt, reference: 'agent-1', state: {label: {mode: 'GOVERNED', target: 'change add-x', action: 'change.execute'}, profile: 'executor', unit: 'u1'}});
@@ -289,7 +289,7 @@ function world(name) {
   // agent(id, {cwd, status, state, reply, error}): a session in the stub and, with a state, its record.
   const agent = (id, {cwd = repo.primary, status = 'idle', state = null, reply = null, error = false, profile} = {}) => {
     const d = stub.data(), st = state ?? {};
-    d.agents[id] = {id, name: st.label ? `${st.label.target} · ${st.label.action} · ${st.profile}` : id, cwd, status, provider: 'pi', model: 'm', thinking: 'low',
+    d.agents[id] = {id, name: st.label ? `${st.profile} · ${st.label.action} · ${st.label.target}` : id, cwd, status, provider: 'pi', model: 'm', thinking: 'low',
       labels: st.label ? {'osgk-target': st.label.target.replace(/ /g, '-'), 'osgk-profile': st.profile} : {}};
     stub.set({agents: d.agents});
     if (state) {
@@ -520,9 +520,9 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   expect(p, out['k-1']?.result === 'failed' && /ceiling/.test(out['k-1'].reason) && w.stub.calls().some(x => x[0] === 'stop' && x[1] === 'k-1'), `ceiling: ${JSON.stringify(out)}`);
   hook = () => {};
   // close: each condition and each result.
-  set('k-1', {status: 'idle', name: 'change add-x · change.execute · executor'});
+  set('k-1', {status: 'idle', name: 'executor · change.execute · change add-x'});
   r = w.op('me-1', ['close', 'k-1'], w.repo.primary);
-  expect(p, r.status === 0 && r.out.startsWith('closed') && /the caller started it/.test(r.out) && w.stub.data().agents['k-1'].name === 'closed · change add-x · change.execute · executor' && w.stub.data().agents['k-1'].archived, `close, condition 1: ${first(r)}`);
+  expect(p, r.status === 0 && r.out.startsWith('closed') && /the caller started it/.test(r.out) && w.stub.data().agents['k-1'].name === 'closed · executor · change.execute · change add-x' && w.stub.data().agents['k-1'].archived, `close, condition 1: ${first(r)}`);
   expect(p, w.op('me-1', ['close', 'k-1'], w.repo.primary).out.startsWith('already-closed'), 'already-closed');
   expect(p, w.op('me-1', ['close', 'k-zzz'], w.repo.primary).out.startsWith('left'), 'left for a missing session');
   // condition 2: a finished executor of the caller's target, named by the target's commits.

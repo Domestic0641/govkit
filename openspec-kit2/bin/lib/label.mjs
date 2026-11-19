@@ -22,10 +22,10 @@ export function parseLabel(text) {
 }
 export const labelText = label => !label ? 'no label' : ['mode', ...KEYS[label.mode]].map(k => `${k}: ${label[k]}`).join('\n');
 
-// <target> · <action> · <profile>, DIRECT · <scope> or OPERATE · <operation>, cut to 120 characters.
+// <profile> · <action> · <target>, DIRECT · <scope> or OPERATE · <operation>, cut to 120 characters.
 export function sessionName(label, profile) {
   if (!label) return null;
-  const parts = label.mode === 'GOVERNED' ? [label.target, label.action, profile].filter(Boolean)
+  const parts = label.mode === 'GOVERNED' ? [profile, label.action, label.target].filter(Boolean)
     : [label.mode, label.mode === 'DIRECT' ? label.scope : label.operation];
   const name = parts.join(' · ').replace(/\s+/g, ' ');
   return name.length > NAME_LIMIT ? name.slice(0, NAME_LIMIT) : name;

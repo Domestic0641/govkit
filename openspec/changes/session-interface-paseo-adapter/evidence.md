@@ -1111,3 +1111,76 @@ No live session was started; `scores.md` and F are unchanged. The
 revised durable texts (HA cells, L7, the session-store header, the
 README row, P9 and these entries) were rewritten in this context for
 plain wording before validation; no meaning beyond C1 to C5 was added.
+
+## 12.1 Correction C6 (Change Review round 2)
+
+- HA, L3's Status: the rename of a workspace that the owner opened now
+  says "not built", with design gap P10 (new; suggested destination Sb).
+- HA, L7's Status: "Proven by Sa" now covers closing the session and
+  archiving the workspace (9.2); the check for open agents in Paseo's
+  agent files says "checked without a live session" (11.3).
+
+## 12.2 F's `return`, the drafts' section 10
+
+- F's `started-fresh` and `left-in-records` lines replaced with the two
+  lines of the drafts' section 10. Word-for-word check (Automated
+  Evidence 11): both quoted lines are present in F verbatim.
+- `render.mjs --sizes`: every row `ok`.
+- Design gap P8 updated: F now names `--action`; who supplies it stays
+  open for Sb.
+
+## 12.3 The name's order, design D14
+
+- `sessionName` (`K/bin/lib/label.mjs`) builds `<profile> · <action> ·
+  <target>`, and `<action> · <target>` with no profile. DIRECT and
+  OPERATE names are unchanged.
+- `check-session`: the name cases use the new order, with a new case for
+  a name with no profile. `check-interface`: the stub's names and the
+  `start` and `close` cases use the new order.
+- F's `session-label`, "The session's name": the block's first line and
+  the paragraph after it are the drafts' section 11, word for word
+  (checked).
+- HA and `K/README.md` hold no example of a session's name, so neither
+  changed. The `<target> · worktree` workspace title in L5 is a
+  workspace's title, not a session's name, and stays.
+- `check-session`: 0 problems. `check-interface`: 10 groups ok, 0
+  problems.
+
+## 12.4 T2's two kept sessions renamed
+
+No message was sent to either session; each stayed `idle`.
+
+- `paseo agent update 8684037d-7afe-4cce-9aad-8f14baaa504d --name
+  "executor · change.execute · change compress-command-output"`
+- `paseo agent update fb8c58d6-a2dc-4733-8948-5f368fe7431e --name
+  "planner · change.write · change compress-command-output"`
+
+`paseo ls` (from `~/Dev/remote-exec-sessions`; it lists every agent of
+the host, so only T2's rows are recorded):
+
+```
+8684037  executor · change.execute · change compress-command-output  pi/claude-bridge/claude-sonnet-5-5  low  idle  ~/Dev/remote-exec-sessions-compress-command-output
+fb8c58d  planner · change.write · change compress-command-output     pi/claude-bridge/claude-sonnet-5-5  low  idle  ~/Dev/remote-exec-sessions
+```
+
+## 12.5 The owner's wish on `return`
+
+Recorded as design gap P11 in `design-gaps.md`: bring back a closed
+planner session's context in place of a fresh one; interim
+`started-fresh`; suggested destination Sb.
+
+## 12.6 The checkers and strict validation at the tip (round 2 corrections)
+
+Run from `openspec-kit2/` with tasks 12.1 to 12.5 in place, before the
+`execute:` commit:
+
+- `check-framework`: exit 0, 64 `ok` lines; `references:` line
+  `cutover-adapter.md 41, harness-adapters.md 11`.
+- `check-records`: 15 ok, 0 problems.
+- `check-server`: 0 problems.
+- `check-session`: 10 ok, 0 problems.
+- `check-interface`: 10 groups ok, 0 problems.
+- `openspec validate session-interface-paseo-adapter --strict`: valid.
+
+No live session was started and no message was sent to a session;
+`scores.md` is unchanged.

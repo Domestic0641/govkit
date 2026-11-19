@@ -115,7 +115,7 @@ async function labelCommandProblems(env) {
   r = run(['clear']);
   expect(p, r.status === 0 && first(r.out) === 'replaced:\nmode: GOVERNED\ntarget: idea export-formats\naction: idea.research', `clear prints: ${first(r.out)}`);
   const cleared = A.pendingRequests('ses-1', env).at(-1);
-  expect(p, cleared.state.label === null && !cleared.name && cleared.state.name === 'idea export-formats · idea.research', 'clear changes the name or stores a label');
+  expect(p, cleared.state.label === null && !cleared.name && cleared.state.name === 'idea.research · idea export-formats', 'clear changes the name or stores a label');
   const pendingBefore = JSON.stringify(A.pendingRequests('ses-1', env)), fileBefore = readFileSync(file, 'utf8');
   for (const v of ['set', 'clear']) {
     r = run([v, '--help']);
@@ -133,14 +133,14 @@ async function labelCommandProblems(env) {
   const stub = stubPaseo(join(TMP, 'g1-label-paseo'));
   r = run(['set', 'mode: GOVERNED', 'target: change add-export', 'action: review.planning'], {PASEO_AGENT_ID: 'ses-1', OSGK_PASEO_CLI: stub.bin});
   const ag = stub.agents()['ses-1'];
-  expect(p, r.status === 0 && ag?.name === 'change add-export · review.planning' && ag.labels['osgk-action'] === 'review.planning', 'the Paseo copy of the name and labels is not written');
+  expect(p, r.status === 0 && ag?.name === 'review.planning · change add-export' && ag.labels['osgk-action'] === 'review.planning', 'the Paseo copy of the name and labels is not written');
   const bad = stubPaseo(join(TMP, 'g1-label-paseo-bad'), {__fail: 'agent'});
   r = run(['set', 'mode: OPERATE', 'operation: release'], {PASEO_AGENT_ID: 'ses-1', OSGK_PASEO_CLI: bad.bin});
   expect(p, r.status === 0 && /not written/.test(r.out), 'a failed Paseo copy fails the write or is not reported');
   r = run(['frob']);
   expect(p, r.status === 2, 'an unknown verb does not exit 2');
   const {sessionName} = await import(pathToFileURL(join(K, 'bin/lib/label.mjs')).href);
-  expect(p, sessionName({mode: 'GOVERNED', target: 'idea a', action: 'idea.intent'}, 'planner') === 'idea a · idea.intent · planner' && sessionName({mode: 'OPERATE', operation: 'o'}) === 'OPERATE · o', 'the name is not built as F says');
+  expect(p, sessionName({mode: 'GOVERNED', target: 'idea a', action: 'idea.intent'}, 'planner') === 'planner · idea.intent · idea a' && sessionName({mode: 'GOVERNED', target: 'change b', action: 'change.execute'}) === 'change.execute · change b' && sessionName({mode: 'OPERATE', operation: 'o'}) === 'OPERATE · o', 'the name is not built as F says');
   return p;
 }
 
@@ -212,7 +212,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   fixtureSession(join(sessDir, '--work-proj--'), {cwd: place, reference: 'plan-d', id: 's-d', states: gov('change two')});
   fixtureSession(join(sessDir, '--elsewhere--'), {cwd: '/elsewhere', reference: 'plan-a', id: 's-x', states: gov('idea wrong')});
   const agents = {
-    'plan-a': {id: 'plan-a', name: 'idea one · idea.intent · planner', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea-one'}},
+    'plan-a': {id: 'plan-a', name: 'planner · idea.intent · idea one', status: 'idle', cwd: place, reply: 'last words', labels: {'osgk-target': 'idea-one'}},
     'work-b': {id: 'work-b', name: 'w', status: 'running', cwd: place},
     'plan-c': {id: 'plan-c', name: 'c', status: 'idle', cwd: place, labels: {'osgk-target': 'change-two'}},
     'plan-d': {id: 'plan-d', name: 'd', status: 'running', cwd: place, labels: {'osgk-target': 'change-two'}},
@@ -231,7 +231,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   const run = args => { const r = node('bin/session.mjs', [...args, '--json', '--repo', repo], {env}); try { return {...r, json: JSON.parse(r.out)}; } catch { return r; } };
   let r = run(['read', 'plan-a']);
   const a = r.json;
-  expect(p, a?.state === 'idle' && a.label?.target === 'idea one' && a.profile === 'planner' && a.name === 'idea one · idea.intent · planner' && a.place === place && a.startedBy === 'boss' && a.pair === 'pi/m low' && a.lastReply === 'last words' && a.record.includes('s-a'),
+  expect(p, a?.state === 'idle' && a.label?.target === 'idea one' && a.profile === 'planner' && a.name === 'planner · idea.intent · idea one' && a.place === place && a.startedBy === 'boss' && a.pair === 'pi/m low' && a.lastReply === 'last words' && a.record.includes('s-a'),
     `read gives the wrong session: ${r.out || r.err}`);
   r = run(['read', 'work-b']);
   expect(p, r.json?.state === 'running' && r.json.lastReply === null, 'a running session gives a last reply');

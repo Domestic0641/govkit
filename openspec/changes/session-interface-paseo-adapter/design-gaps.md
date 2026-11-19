@@ -115,6 +115,11 @@ tasks 1.2 to 1.4.
 - **Interim behaviour:** `return` takes `--action`. With no planner open
   and no `--action`, it gives `left-in-records` with the reason and
   starts nothing (IF-4).
+- **Update (Change Review round 2, task 12.2):** the owner approved
+  the clause on 2026-11-19, and F's `return` now names `--action`:
+  the caller names the action a fresh planner enters, and a call with
+  none gives `left-in-records`. What stays open is who supplies the
+  action.
 - **Suggested destination:** Sb, whose routes supply the action a
   fresh planner enters.
 
@@ -127,3 +132,27 @@ tasks 1.2 to 1.4.
   the fields it ran `read` for.
 - **Interim behaviour:** none.
 - **Suggested destination:** Sb.
+
+## P10. Renaming a workspace that the owner opened
+
+- **Passage:** HA, the layout, L3; F, `session-label`.
+- **Case:** HA's L3 says that a workspace the owner opened by hand
+  takes the target's title when the session's label is first written,
+  and follows the label when an idea becomes a change, with `paseo
+  workspace rename`. No code of Sa calls `paseo workspace rename`, so
+  the rename is not built and nothing checked it (Change Review round 2,
+  correction C6).
+- **Interim behaviour:** the workspace keeps the title the owner gave
+  it; the label and the session's name are written as usual.
+- **Suggested destination:** Sb.
+
+## P11. `return` when the target's planner session is closed
+
+- **Passage:** F, `session`, `return`; design gap P8.
+- **Case:** the owner's wish of 2026-11-19. When no planner session of
+  the target is open but a closed one exists, `return` should bring that
+  session's context back, by reopening or forking it, in place of
+  starting a fresh one.
+- **Interim behaviour:** `return` starts a fresh planner session
+  (`started-fresh`), as F says.
+- **Suggested destination:** Sb, which builds `--from-follow-up`.
