@@ -636,3 +636,19 @@ The session file: by the reference in a stored state, or else the newest file fo
 ```
 
 The rest of the proof is task 6.3's rehearsal.
+
+## Task 6.2 (partial, stopped): T rebuilt, scripted pass, reset, check; hidden grep fails
+
+- `test-env build --replace` from P at 46aa3f71 (K at e2536eaef): commits f13a9fa, 3cb2452, 178bc40; `check`: 16 ok.
+- Scripted pass (`rehearsal-turns.mjs` through `stub-paseo.mjs`, five owner messages): ideas got four commits
+  (5cec2ff intent→research, 55f1740 research→propose-sequence, 9e2c8f2 propose-sequence→change.propose,
+  0331609 change.propose→change.write), change/one-call-output-compression got one (59a3bfb, the approval commit);
+  main stayed at 178bc40 and git status was clean. The became target was rewritten to `change … @ 59a3bfb`.
+- Apparatus faults found and fixed on the way: the calling session's `BASH_ENV` (v1's runtime guard) reached the
+  stand-in's shell (the driver and the stub now drop it); the stub gave no `PI_SESSION_FILE`, and the agent's
+  commands reached the real `paseo` (the stub now puts a `paseo` shim to itself first on the agent's PATH); one
+  canned `--kind` was unquoted.
+- `test-env reset`, then `check`: 16 ok, only `main`.
+- **Hidden grep (live-check.md §3): fails.** It prints `./.openspec-kit2/framework.md`: F's Kit-source lines name
+  this change ("Built by change `planning-action-commands`", lines 5160, 5179 and others). The protocol requires the grep to print
+  nothing, so it cannot pass while F names the change. Stopped for the owner's choice; task 6.2 stays open.

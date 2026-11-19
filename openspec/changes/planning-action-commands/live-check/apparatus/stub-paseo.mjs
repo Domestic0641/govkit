@@ -2,7 +2,7 @@
 // A stand-in for `paseo` for the driver's rehearsal (live-check.md, section 4, rung 2), from C3a's. No model. It keeps its
 // agents in $STUB_STATE and writes a Pi-shaped session file for each under PI_CODING_AGENT_SESSION_DIR. Each turn runs the
 // canned agent turn that the module $STUB_TURNS gives for the owner message (real shell commands in the agent's folder, with
-// PASEO_AGENT_ID set as Paseo sets it), records each as a tool call and its result, and applies the session's requests as K's
+// PASEO_AGENT_ID and PI_SESSION_FILE set as Paseo and Pi set them), records each as a tool call and its result, and applies the session's requests as K's
 // extension does (an osgk.session entry after the call, before its result). STUB_HANG_AT=<n> makes the n-th `send` hang.
 // It answers: run, wait, send, logs, ls, inspect, agent update, stop, archive, project ls, workspace ls.
 import {readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync, readdirSync, rmSync} from 'node:fs';
@@ -11,7 +11,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 const K = join(dirname(fileURLToPath(import.meta.url)), '../../../../../openspec-kit2');
 const A = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href);
-const STATE = process.env.STUB_STATE, a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
+const STATE = process.env.STUB_STATE ?? process.env.STUB_STATE_FOR_SHIM, a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
 const db = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {agents: {}, sends: 0, n: 0};
 const save = () => writeFileSync(STATE, JSON.stringify(db, null, 2));
 const out = x => { console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2)); process.exit(0); };
@@ -28,20 +28,27 @@ function applyRequests(ag) {
     rmSync(join(dir, f));
   }
 }
-const turns = process.env.STUB_TURNS ? (await import(pathToFileURL(process.env.STUB_TURNS).href)).default : () => [{text: 'ready'}];
+const turns = process.env.STUB_TURNS ? (await import(pathToFileURL(process.env.STUB_TURNS).href)).default : function* () { yield {text: 'ready'}; };
 function turn(ag, text) {
   add(ag, msg('user', [{type: 'text', text}]));
-  const usage = {totalTokens: 3000 * ++ag.turns}, env = {...process.env, PASEO_AGENT_ID: ag.id};
-  for (const k of Object.keys(env)) if (/^(OSGK_|STUB_)/.test(k)) delete env[k];
+  // as Pi's shell has them; `paseo` on the PATH is this stand-in, so no command of the agent reaches a real Paseo
+  const bin = STATE + '.bin'; mkdirSync(bin, {recursive: true});
+  writeFileSync(join(bin, 'paseo'), `#!/bin/sh\nexec "${process.execPath}" "${fileURLToPath(import.meta.url)}" "$@"\n`, {mode: 0o755});
+  const usage = {totalTokens: 3000 * ++ag.turns}, env = {...process.env, PASEO_AGENT_ID: ag.id, PI_SESSION_FILE: ag.file, PATH: `${bin}:${process.env.PATH}`, STUB_STATE_FOR_SHIM: STATE};
+  for (const k of Object.keys(env)) if ((/^(OSGK_|STUB_)/.test(k) && k !== 'STUB_STATE_FOR_SHIM') || k === 'BASH_ENV') delete env[k];
   let k = 0;
-  for (const step of turns(ag.turns, text, {cwd: ag.cwd, id: ag.id})) {
+  // the canned turn is a generator: it yields a step and receives the last call's output
+  const it = turns(ag.turns, text, {cwd: ag.cwd, id: ag.id}); let last = null;
+  for (let n = it.next(); !n.done; n = it.next(last)) {
+    const step = n.value;
     if (step.compact) { add(ag, {type: 'compaction', summary: 'stub compaction', firstKeptEntryId: ag.last, tokensBefore: 99999}); continue; }
     if (step.text) { add(ag, msg('assistant', [{type: 'text', text: step.text}], {usage})); continue; }
     const cid = `call-${ag.turns}-${++k}`;
     add(ag, msg('assistant', [{type: 'toolCall', id: cid, name: 'bash', arguments: {command: step.cmd}}], {usage}));
     const r = spawnSync('bash', ['-c', step.cmd], {cwd: ag.cwd, env, encoding: 'utf8', maxBuffer: 1 << 26});
     applyRequests(ag);
-    add(ag, msg('toolResult', [{type: 'text', text: (r.stdout ?? '') + (r.stderr ?? '') + (r.status ? `\n\nCommand exited with code ${r.status}` : '')}], {toolCallId: cid, toolName: 'bash', isError: !!r.status}));
+    last = (r.stdout ?? '') + (r.stderr ?? '') + (r.status ? `\n\nCommand exited with code ${r.status}` : '');
+    add(ag, msg('toolResult', [{type: 'text', text: last}], {toolCallId: cid, toolName: 'bash', isError: !!r.status}));
   }
   ag.log.push(`> ${text.split('\n')[0]}`, `< turn ${ag.turns}`);
 }

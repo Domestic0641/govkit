@@ -14,7 +14,7 @@
 // Settings, from the environment (the change's values are the defaults): C3B_T (T), C3B_WORKSPACE, C3B_R (the run folder),
 // C3B_TURN_MIN (20), C3B_RUN_MIN (90 for A, 40 for B, C and SETUP-OK), OSGK_PASEO_CLI (paseo; the rehearsal points it at
 // stub-paseo.mjs). Every command the driver runs gets the calling session's environment without its PI_, PASEO_ and OSGK_
-// variables, except OSGK_PASEO_CLI, PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR, which say where the harness is.
+// variables or BASH_ENV, except OSGK_PASEO_CLI, PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR, which say where the harness is.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, appendFileSync, readdirSync, statSync} from 'node:fs';
 import {join, dirname, resolve, relative} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -29,7 +29,8 @@ const imp = p => import(pathToFileURL(join(K, p)).href);
 const A = await imp('bin/lib/session-adapter.mjs'), TE = await imp('bin/test-env.mjs'), RC = await imp('bin/lib/records.mjs');
 const D = await imp('bin/lib/delivery.mjs');
 const KEEP = ['OSGK_PASEO_CLI', 'PI_CODING_AGENT_SESSION_DIR', 'PI_CODING_AGENT_DIR'];
-export const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k) || KEEP.includes(k)));
+// BASH_ENV too: the calling session's shell guard (v1's runtime) must not reach a command or the stand-in's shell (task 6.2).
+export const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => (!/^(PI_|PASEO_|OSGK_)/.test(k) || KEEP.includes(k)) && k !== 'BASH_ENV'));
 const T = resolve(process.env.C3B_T ?? join(homedir(), 'Dev/paseo-remote-exec-v2'));
 const WORKSPACE = process.env.C3B_WORKSPACE ?? 'wks_a850d49e01ffe4c8';
 const R = resolve(process.env.C3B_R ?? join(homedir(), '.cache/osgk-work/c3b-live'));
