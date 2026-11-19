@@ -19,8 +19,10 @@ read-only.
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
 | `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
 | `templates/` | The record templates the framework names, with examples. |
-| `bin/framework-server.mjs` | The read-only front end (see below). |
-| `bin/check-server.mjs` | A smoke test for the front end. |
+| `bin/framework-server.mjs` | The read-only front end (see below). It is not part of the release payload. |
+| `bin/server/worker-edges.mjs` | The pure functions that give the front end's flowchart its worker arrows. Kept out of `bin/lib/` so the install does not ship it. |
+| `vendor/` | The two browser libraries the front end serves, `marked` and `mermaid`, with their licences and `vendor/README.md` (versions, integrity, refresh). |
+| `bin/check-server.mjs` | A smoke test for the front end: GET only, no outside request, worker arrows, and the server and `vendor/` kept out of the release payload and the install manifest. |
 | `bin/render.mjs` | Prints one action as the card an agent works from, in full or with the rules a session was already given in one line; the static rule text; the card sizes beside their limits; or an action's parse as JSON (see below). |
 | `bin/rule.mjs` | Prints a named rule or preamble topic in full (helper `rule`). |
 | `bin/osgk.mjs` | The one entry point: `osgk <command>` runs a built command of `framework.md` (see "The session and the test environment"). |
@@ -57,13 +59,22 @@ read-only.
 ## Read it in the browser
 
 The front end shows the flowchart, each action's card, the tables and the
-catalogues. It never writes: every non-`GET` request to `/api` returns `405`.
+catalogues. It never writes: it answers `GET` (and `HEAD`) only, and every other
+method on any path returns `405`. `framework.md` changes only through governed
+changes. It is not part of the release payload, and the install manifest leaves
+it, `bin/server/` and `vendor/` out.
 
 ```
 node openspec-kit2/bin/framework-server.mjs --host 127.0.0.1 --port 8765
 ```
 
 - `/` shows `framework.md`.
+- The flowchart draws an arrow from each step that invokes a worker
+  (`research.execute`, `execute.worker`) and from `review.planning` and
+  `review.delivery` to `review.worker` (the reviewer dispatch).
+- `marked` and `mermaid` are served from `vendor/` (`/vendor/...`), so the page
+  makes no outside request; a Content-Security-Policy tells the browser to block
+  one. `vendor/README.md` names the versions and the refresh steps.
 - The Templates tab shows the entry templates and their examples. The
   conversion drafts are adopted; their last text is in
   `roadmaps/action-framework-conversion/workspace/history/adopted-drafts/`.
