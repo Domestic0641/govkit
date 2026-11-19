@@ -68,7 +68,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
-  const make = line => card.replace('<!-- slot: run block -->', runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}));
+  const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${label ? labelText(label).replace(/\n/g, ' · ') : 'no label'}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts};
@@ -143,7 +143,12 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
   const b = doc.actions.find(x => x.id === r.to), ideas = ideasRead(repo);
   const ctx = resolveContext(b.fields.Context, {'idea-ledger': ideas ? readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`) : null});
   if (ctx !== 'same') { out.push(`needs-session (stop): ${r.to} runs in a ${ctx} session, and starting a session is not built (S). The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }
-  const s2 = start({action: r.to, slug, cwd, env, me, find});
+  // A refused start keeps the commit's lines: they are printed first, then the refusal, with its non-zero exit.
+  let s2; try { s2 = start({action: r.to, slug, cwd, env, me, find}); } catch (e) {
+    if (!(e instanceof Refusal)) throw e;
+    out.push(`${e.message} The route is committed; start ${r.to} once the refusal is cleared: ./osgk ${r.to} ${slug}`);
+    return {output: out.join('\n'), exit: e.exit, commit: made};
+  }
   out.push(s2.output);
   return {output: out.join('\n'), exit: 0, commit: made, next: s2};
 }

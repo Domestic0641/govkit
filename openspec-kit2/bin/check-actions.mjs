@@ -25,7 +25,6 @@ const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
 const imp = f => import(pathToFileURL(join(K, f)).href);
 const A = await imp('bin/lib/session-adapter.mjs');
 const D = await imp('bin/lib/delivery.mjs');
-const OCK = await imp('bin/lib/output-check.mjs');
 
 const AD = await imp('bin/lib/admission.mjs');
 const {findSessions} = await imp('bin/session.mjs');
@@ -284,6 +283,13 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   expect(p, /^no-session \(stop\)/.test(r.error ?? ''), `outside a session: ${r.error}`);
 const m = AC.main(['idea.intent', '--part', '1'], {TMPDIR: env.TMPDIR, PI_SESSION_ID: 's-new'});
   expect(p, m.out.startsWith('part 1 of '), '--part 1 does not print part 1 of the session\'s card');
+  // `$` sequences in the project's context and in a follow-up's summary are printed as they are (RF2)
+  const D = "keep $$ and $& and $` and $' as written";
+  writeFileSync(join(repo, 'openspec/config.yaml'), `context: |\n  ${D}\n`);
+  commitOn(repo, 'ideas', {'follow-ups/2026-11-11-dollars.md': `entry: 2026-11-11-dollars\nkind: follow-up\nrecord: follow-ups\nfor: idea one\nstatus: open\nsummary: ${D}\nidea: one\naction: idea.intent\nauthority: none yet\ndate: 2026-11-11\n\nnote\n`}, 'dollars');
+  r = run('idea.intent', 'one', ses('s-dollars'));
+  const dt = r.delivery?.text ?? '';
+  expect(p, dt.split(D).length - 1 >= 2 && dt.includes(`· ${D}`), `\$ sequences are not printed as written: ${r.error ?? (dt.match(/^.*keep .*$/gm) ?? []).slice(0, 2).join(' | ')}`);
   return p;
 });
 
@@ -424,10 +430,10 @@ function outputCases() {
     expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
     expect(p, state() === before, `${what} ${tail}: something changed`);
   }
-  // the reader not findable: the command goes on as before
-  const OK = OCK.outputTarget({fd: 1, proc: join(TMP, 'no-proc')});
+  // the reader not findable: the command goes on as before (in a subprocess whose output is a pipe this checker makes, so the
+  // result does not depend on where the checker's own output goes)
   const pr = spawnSync('bash', ['-c', `${q(process.execPath)} -e ${q(`import(${JSON.stringify(pathToFileURL(join(K, 'bin/lib/output-check.mjs')).href)}).then(m=>console.error(JSON.stringify(m.outputTarget({proc: ${JSON.stringify(join(TMP, 'no-proc'))}}))))`)} | cat`], {encoding: 'utf8'});
-  expect(p, OK.ok && /"ok":true/.test(pr.stderr) && /reader not found/.test(pr.stderr), `with the reader not findable the command does not go on: ${pr.stderr}`);
+  expect(p, /"ok":true/.test(pr.stderr) && /reader not found/.test(pr.stderr), `with the reader not findable the command does not go on: ${pr.stderr}`);
   return p;
 }
 
@@ -581,6 +587,13 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   msg = r.commit ? msgOf(s, r.commit) : '';
   expect(p, !r.error && r.exit === 0 && msg.includes('Osgk-To: idea.research\n') && r.next?.label?.action === 'idea.research' && /part 1 of \d+/.test(r.output), `next: ${r.error ?? r.output.slice(0, 300)}`);
   expect(p, A.currentState(s.me, s.env).state?.label?.action === 'idea.research', 'next: the label was not rewritten to idea.research');
+  // the same-call start refused after the commit: the commit's lines, then the refusal, a non-zero exit; a second run commits nothing
+  s = setup('next-refused'); intent(s);
+  r = route(s, 'pursue now', {find: () => ({planner: 'sess-other', sessions: []})});
+  const nrTip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  expect(p, !r.error && r.exit === 1 && r.commit === nrTip && new RegExp(`^committed ${r.commit} on ideas: [^\\n]*\\n[\\s\\S]*\\nplanner-session-open \\(owner-action\\)[^\\n]*The route is committed`).test(r.output) && r.output.indexOf('committed ') < r.output.indexOf('planner-session-open'), `a refused next start: ${r.error ?? r.output}`);
+  r = route(s, 'pursue now', {find: () => ({planner: 'sess-other', sessions: []})});
+  expect(p, G(s.repo, ['rev-parse', 'ideas']).trim() === nrTip && (r.error || r.commit === null), `a second run of the route commits: ${r.error ?? r.output}`);
   // re-route to an action not built
   s = setup('reroute'); intent(s);
   r = route(s, 'route elsewhere');

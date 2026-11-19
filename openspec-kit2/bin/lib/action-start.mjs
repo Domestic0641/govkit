@@ -117,8 +117,9 @@ export function factSlots(repo, {action, slug, env = process.env, defaultRef}) {
 }
 // Fills the card's slots. A slot the start has no value for keeps its comment line.
 export function fillSlots(card, {openItemsText, facts}) {
-  let t = card.replace('<!-- slot: open items -->', openItemsText);
-  for (const [id, v] of Object.entries(facts)) t = t.replace(`<!-- slot: fact ${id} -->`, v);
+  // A function replacer: `$` sequences in project or record text are printed as they are.
+  let t = card.replace('<!-- slot: open items -->', () => openItemsText);
+  for (const [id, v] of Object.entries(facts)) t = t.replace(`<!-- slot: fact ${id} -->`, () => v);
   return t;
 }
 export const baseOf = (repo, defaultRef) => ideasRead(repo)?.tip ?? git(repo, ['rev-parse', defaultRef]).trim();

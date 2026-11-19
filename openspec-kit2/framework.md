@@ -4343,7 +4343,7 @@ draft
 
 **What it reads and returns.** The intent with its done items, measures and open questions; the research plan and reports; the proposal and design at their approval commit, and whether either has changed since; the specs, the tasks with their ticks and the drafted documents; and the ledger entries. After an execution stop it also reads the state the transition commit recorded: the delivered work, the ticks and the evidence entries. Each record comes with its path and the commit it was read at. It never checks a branch out.
 
-**The approval commit.** A change's approval commit is the commit that the route `meaning written` of `change.propose` made on the change's branch. It is found by its trailers, `Osgk-From: change.propose` and `Osgk-Route: meaning written`; the latest such commit counts. With no such commit the approval commit is unknown, and whether the proposal or the design has changed since is undetermined.
+**The approval commit.** A change's approval commit is the commit that the route `meaning written` of `change.propose` made on the change's branch. It is found by its trailers, `Osgk-From: change.propose`, `Osgk-Route: meaning written` and `Osgk-Target: change/<name>` for this change; the latest such commit counts. With no such commit the approval commit is unknown, and whether the proposal or the design has changed since is undetermined.
 
 **Effects:**
 Read-only; none.

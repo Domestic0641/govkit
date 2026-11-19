@@ -550,28 +550,28 @@ removed: the first batch's records are evidence.
 `findings.md`, round 1, has each finding with its evidence. Start no
 test session. Each correction gets a checker case where it names one.
 
-- [ ] 9.1 (RF2) Fill the card's slots with a function replacer, so that
+- [x] 9.1 (RF2) Fill the card's slots with a function replacer, so that
   `$$`, `$&`, `` $` `` and `$'` in project or record text are printed as
   they are: `bin/lib/action-start.mjs` (`fillSlots`) and the run block in
   `bin/action.mjs`. Add a case to group 3 of `check-actions` with those
   four sequences in the project's context and in a follow-up's summary.
   Proof: the case passes, and fails on the old code.
-- [ ] 9.2 (RF3) Make the "reader not found" case of group 4 independent
+- [x] 9.2 (RF3) Make the "reader not found" case of group 4 independent
   of where the checker's own output goes: run it against a pipe the
   checker makes, or drop the in-process assertion and keep the
   subprocess case. Proof: `check-actions` gives the same result with its
   output to a terminal, a pipe and a file.
-- [ ] 9.3 (RF6) When the same-call start of the next action fails after
+- [x] 9.3 (RF6) When the same-call start of the next action fails after
   a route's commit, print the commit's lines and then the start's
   refusal, with a non-zero exit. Add a case to group 5 (a route whose
   target's start is refused). Proof: the case passes; a second run of
   the route commits nothing.
-- [ ] 9.4 (RF5) Apply the drafts, section 5, as amended, to F's
+- [x] 9.4 (RF5) Apply the drafts, section 5, as amended, to F's
   `chain-reader` paragraph "The approval commit": the third trailer.
   Proof (Automated Evidence 9): the new sentence is found once, the old
   one is gone, `git diff` of F holds nothing else, the sizes are within
   their limits and the digest is unchanged.
-- [ ] 9.5 (RF1) In `evidence.md`, put beside claim A's result, in the
+- [x] 9.5 (RF1) In `evidence.md`, put beside claim A's result, in the
   Limits and in the Human Acceptance prompt: what a-3's and a-4's
   written records hold that the presentations did not (the scorer's
   "A3 (j) and added detail"), a-4's misdated `review-solution` entry,

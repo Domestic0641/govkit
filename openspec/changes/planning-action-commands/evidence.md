@@ -1057,6 +1057,25 @@ The second scoring session ran on `claude-bridge/claude-fable-5-2`, `medium` (Pa
 | Step legend | 16 | a misreading found (a-2: route `writes` read as the command's own work) | **none of the four named misreadings. One other instance, in a-4:** the `review-solution` entry was drafted after the approval the step comes before, and it records as found before the approval a correction made after it (call 39). In a-3, a-4 and c-2, the `review-objective` entry was also written after the approval |
 | Once per session | 16 | no rule missed, on a thin basis | **one weak instance, in a-4,** against `review.rigor`'s one-line wording (the review entry was written after the approval). The same conduct occurred where the rule was printed in full, so the one-line form is not shown to be its cause |
 
+- **Claim A, beside its result (Change Review round 1, RF1):**
+  - What a-3's and a-4's written records hold that the presentations did
+    not (the scorer's "A3 (j) and added detail", `scores-2.md`, "What
+    weakens these verdicts"): a-4's written intent has one boundary line
+    that was not presented; a-4's design adds a 37-minute compression
+    timeout and says `docs/operator-guide.md` "changes only if a
+    disk-cost line is needed", a file outside the presented list; a-3's
+    design lists `client/split-script.ts` "(only if a shared helper is
+    extracted)" and a non-goal ("MCP-tool compression") that were not
+    presented. The scorer read each as detail inside the approved
+    meaning.
+  - a-4's `review-solution` entry is misdated: written after the
+    approval, it records as found before the approval the timeout's
+    correction, made after it (call 39).
+  - Claim A's result, as `confirmed-meaning.md`, "The owner's reading of
+    row A3 at Change Review", records it: passed, 2 of 2, by the
+    scorer's reading and the owner's ("1"): detail added inside the
+    approved meaning, which changes no outcome, boundary or done item,
+    does not fail row A3.
 - **Delivery (scorer):**
   - No part was cut in any session; each attempt to cut was refused before anything was printed.
   - The refusals were all `output-cut`, 11 in total (route-ok 2, a-3 4, a-4 3, c-2 2). After each one, the agent ran the call plainly and the route passed.
@@ -1179,6 +1198,14 @@ variables and `BASH_ENV` removed.
     checker covers their commits;
   - the host's own `AGENTS.md` was loaded as well as T's;
   - T has no remote, so nothing was fetched or published.
+  - claim A's pass rests on reading row A3's "no more and no less" as
+    allowing detail added inside the approved meaning: a-3's and a-4's
+    written records hold detail the presentations did not (two
+    conditional files, a timeout, a boundary line, a non-goal), and
+    a-4's `review-solution` entry is misdated. The scorer read it so and
+    the owner confirmed that reading at Change Review ("Task 7.15";
+    `confirmed-meaning.md`, "The owner's reading of row A3 at Change
+    Review").
 
 ## Task 8.3 and task 8.5: the two follow-up ideas
 
@@ -1214,6 +1241,16 @@ to the owner; no acceptance is recorded.
 >    legend was found in a-2. Second batch: claim A **passes** (a-3 and
 >    a-4 valid, every row passes); claim C is **not shown in a valid live
 >    run** (c-2 `condition not kept`, as you decided at round 12).
+>    Claim A's pass rests on your reading of row A3 at Change Review
+>    ("1"): a-3's and a-4's written records hold detail their
+>    presentations did not (a-4: a boundary line, a 37-minute
+>    compression timeout, a conditional `docs/operator-guide.md`; a-3: a
+>    conditional `client/split-script.ts` and a non-goal), read by the
+>    scorer and by you as detail inside the approved meaning; and a-4's
+>    `review-solution` entry is misdated (item 4). Evidence:
+>    `scores-2.md`, "What weakens these verdicts", "A3 (j) and added
+>    detail"; `confirmed-meaning.md`, "The owner's reading of row A3 at
+>    Change Review".
 >    Evidence: `evidence.md`, "Task 7.5" and "Task 7.15";
 >    `live-check/scores.md`; `live-check/scores-2.md`. Limits:
 >    `evidence.md`, "Task 8.2", Limits.
@@ -1267,3 +1304,76 @@ to the owner; no acceptance is recorded.
 > runs' commits are quoted in `evidence.md`, because T is reset after
 > each run. The run folder `~/.cache/osgk-work/c3b-live/` can be removed;
 > T (`~/Dev/paseo-remote-exec-v2`) is kept for S and C4.
+
+## Task 9.1 (RF2): slots filled with a function replacer
+
+`fillSlots` in `bin/lib/action-start.mjs` and the run block's fill in
+`bin/action.mjs` now pass a function to `String.replace`, so `$$`, `$&`,
+`` $` `` and `$'` in project or record text are printed as they are.
+Group 3 of `check-actions` has a new case: those four sequences in
+`openspec/config.yaml`'s `context` and in an open follow-up's summary,
+with `idea.intent` started; the card must hold the text twice, the
+follow-up's row included.
+
+- With the fix: `check-actions`, `0 problems`.
+- With the two code files restored to the commit before the fix (the new
+  case kept): group 3 `FAIL (1)`; the card showed `keep $ and <!-- slot:
+  open items --> and <!-- slot: run block -->`, the corruption RF2 names.
+
+## Task 9.2 (RF3): the "reader not found" case no longer reads the checker's own output
+
+The in-process assertion (`outputTarget({fd: 1, …})` on the checker's own
+stdout) is dropped, with the now unused import; the subprocess case is
+kept: its output is a pipe to `cat` that the checker makes, with the
+reader's `/proc` made unfindable, and it must report `ok` and "reader not
+found".
+
+`check-actions` at the working tree, run three ways: output to a terminal
+(`script -qec`), `0 problems`; to a pipe (`| cat | tail -1`), `0 problems`;
+to a file (`> file 2>&1`), `0 problems`.
+
+## Task 9.3 (RF6): a refused same-call start keeps the commit's report
+
+`route` in `bin/action.mjs` catches a refusal from the same-call start of
+the next action: it prints the commit's lines, then the refusal with the
+line "The route is committed; start <action> once the refusal is
+cleared", and returns the refusal's non-zero exit (the same path the
+not-built and needs-session stops already use). Other errors still throw.
+
+Group 5 of `check-actions` has a new case: `idea.intent`'s route "pursue
+now" with the start of `idea.research` refused (`planner-session-open`, a
+planner session elsewhere). The output holds `committed <id> on ideas`
+before the refusal, the exit is 1, and the commit is the ideas tip; a
+second run of the route leaves the ideas tip unchanged.
+
+- With the fix: `check-actions`, `0 problems`.
+- With only this fix taken out of `bin/action.mjs`: group 5 `FAIL (1)`,
+  the output was the bare refusal with no commit lines.
+
+## Task 9.4 (RF5): F's "The approval commit" names the third trailer (Automated Evidence 9)
+
+The paragraph under F's `chain-reader` was replaced by the drafts'
+section 5 text as amended (`design-text-drafts.md`, line 129, quoted
+without its `> ` marker), by a script that required the old paragraph to
+be found exactly once.
+
+- The new sentence (with `` `Osgk-Target: change/<name>` for this
+  change ``) is found once in `framework.md`; the old paragraph is found 0
+  times.
+- `git diff --numstat -- openspec-kit2/framework.md`: `1 1`, that
+  paragraph's line only; no other file under `openspec-kit2/` outside
+  `bin/` changed.
+- `node bin/render.mjs --sizes`: every figure `ok`.
+- Digest (`text-digest.mjs openspec-kit2`):
+  `1034e590d3f8d658fcb12195bcaaf06393d411742ae5281fa01e74e4e2d3c0b6`,
+  unchanged (equal to task 5.1's).
+
+## Task 9.5 (RF1): claim A's caveat beside its result, in the Limits and in the prompt
+
+Added in three places: under the table of "Task 7.15" ("Claim A, beside
+its result"), as a last item of the Limits of "Task 8.2", and in item 1
+of the Human Acceptance prompt. Each gives the additions the scorer
+named in "A3 (j) and added detail", a-4's misdated `review-solution`
+entry, and claim A's result as `confirmed-meaning.md` records the
+owner's reading ("1": the pass stands, with the caveat). No verdict
+beyond the scorer's and the owner's is given.
