@@ -36,6 +36,7 @@ function printRecord(record, json) {
   if (record.command.length) process.stdout.write(`command: ${JSON.stringify(record.command)}\n`);
   if (record.exitCode !== null) process.stdout.write(`exit: ${record.exitCode}\n`);
   if (record.durationMs !== null) process.stdout.write(`duration: ${record.durationMs}ms\n`);
+  if (record.lockWaitSeconds > 0) process.stdout.write(`lock wait: ${record.lockWaitSeconds} s\n`);
   if (record.reason) process.stdout.write(`reason: ${record.reason}\n`);
   if (record.reuse && !record.reuse.applied) process.stdout.write(`reuse: not applied (${record.reuse.reason})\n`);
   if (record.outputTail) process.stdout.write(`output tail:\n${record.outputTail}\n`);

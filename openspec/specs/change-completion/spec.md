@@ -527,7 +527,7 @@ archive mutation.
 ### Requirement: Completion performs only authorized operations and reports recoverable failure
 Completion SHALL NOT implement or silently fix delivery work. It MAY perform
 only the authorized specification updates, archive, link, validation,
-checkpoint, integration, and cleanup work. A waiver changes a check's recorded
+checkpoint, integration, cleanup and large-test disposal work. A waiver changes a check's recorded
 result, not whether an operation succeeded. A failed check that was not
 waived, or a failed completion operation, SHALL leave or report the exact
 recoverable state.
@@ -539,6 +539,14 @@ recoverable state.
 #### Scenario: Finding or work remains
 - **WHEN** incomplete work or an unresolved blocking Feedback Item or Review Finding exists
 - **THEN** completion explains Review's finding, recommends execution or review correction, and asks whether the owner wants completion despite the named review blockers; independently incomplete delivery tasks retain their own guard
+
+#### Scenario: Unplanned large test disposed of
+- **WHEN** the change added a large test that its plan did not name
+- **THEN** before the practice archive, completion deletes it with its size and limits entries in one disposal commit on **A** and records its path with **A** as the commit that held it
+
+#### Scenario: Planned or existing large test kept
+- **WHEN** the proposal names the test's exact path in an `Allowed large test: <path>` line, or the test existed before the change
+- **THEN** completion does not delete it
 
 ### Requirement: Completion appends actual operation results to evidence.md
 After each successful or failed completion operation, completion SHALL append
@@ -1299,7 +1307,7 @@ Complete SHALL run the declaration found in `T` (using `--declaration-from T`) a
 - **THEN** Complete records `pre-integration check: none declared` and proceeds
 
 ### Requirement: A failing check stops integration
-A `fail` or `invalid-declaration` result SHALL stop integration before any effect and be recorded in `evidence.md`. Before the real archive it follows the pre-archive failure requirement, and after it the judged-stop and resume route. Only an exact owner waiver naming the change, the failing result, the checked tree id and the risk MAY continue integration; Complete SHALL record `pre-integration check: waived` and SHALL NOT describe the check as passed.
+A `fail`, `timed-out` or `invalid-declaration` result SHALL stop integration before any effect and be recorded in `evidence.md`. Before the real archive it follows the pre-archive failure requirement, and after it the judged-stop and resume route. Only an exact owner waiver naming the change, the failing result, the checked tree id and the risk MAY continue integration; Complete SHALL record `pre-integration check: waived` and SHALL NOT describe the check as passed.
 
 #### Scenario: Check fails
 - **WHEN** the check fails on the prospective integrated tree after the real archive
@@ -1312,6 +1320,10 @@ A `fail` or `invalid-declaration` result SHALL stop integration before any effec
 #### Scenario: A waiver does not cover a different failure
 - **WHEN** the owner waived a failing result and a later run fails on a different tree, or with a different declaration or reason
 - **THEN** Complete treats the later failure as a new stop that needs its own exact waiver
+
+#### Scenario: Check times out
+- **WHEN** the check reports `timed-out` after the real archive
+- **THEN** Complete handles it exactly as a `fail`
 
 ### Requirement: Completion's merge re-checks use no Kit-specific test commands
 After a mechanical merge of the default branch, Change Complete SHALL verify strict specification validation, `git diff --check`, the shared final-tree policy and, where declared, the declared check, instead of commands specific to this repository. A project-specific command SHALL run only through the declaration.
@@ -1360,7 +1372,7 @@ After the practice archive passes and before the real archive, Change Complete S
 - **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
 
 ### Requirement: A failing pre-archive check leaves the change active and routes to Execute
-When the pre-archive check reports `fail` or `invalid-declaration`, Change Complete SHALL make no archive, link, specification, roadmap or integration effect, SHALL restore any prepared roadmap file, SHALL record the full result in the active `evidence.md`, and SHALL route the defect to Change Execute or the owner as the scenarios state.
+When the pre-archive check reports `fail`, `timed-out` or `invalid-declaration`, Change Complete SHALL make no archive, link, specification, roadmap or integration effect, SHALL restore any prepared roadmap file, SHALL record the full result in the active `evidence.md`, and SHALL route the defect to Change Execute or the owner as the scenarios state.
 
 #### Scenario: Command fails before the archive
 - **WHEN** the declared command exits non-zero on the merged tree
@@ -1385,6 +1397,10 @@ When the pre-archive check reports `fail` or `invalid-declaration`, Change Compl
 #### Scenario: Roadmap file restored
 - **WHEN** a roadmap status edit was prepared before the failure
 - **THEN** Complete restores its preparation-entry bytes and verifies the restoration before it stops
+
+#### Scenario: Command times out before the archive
+- **WHEN** the declared command reports `timed-out` on the merged tree
+- **THEN** Complete handles it exactly as a failing command and routes the correction to Change Execute
 
 ### Requirement: The integration-step rerun is a separate result
 The result of the check at the pre-integration step SHALL be its own result. A pre-archive `pass` MAY be reused there only as a `reused` result decided by the helper; a pre-archive waiver SHALL NOT carry over. Change Complete SHALL integrate only a tree whose pre-integration-step result passed, was reused, or was exactly waived.
