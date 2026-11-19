@@ -251,6 +251,15 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   one commit on `change/<name>` and one on `ideas`.
 - A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
 
+- **A comparison mode** (change `card-delivery-design`, W3; removed with the
+  choice of one design). The file `osgk-delivery-mode` in the repository's git
+  common directory holds one word that selects how a card is delivered:
+  `parts` (as above; also with no file) or `by-name`. Under `by-name` the card
+  prints no rule text: "Rules this card cites" gives one line for each rule
+  and the agent prints a rule with `osgk rule <id>…` before the step that cites
+  it. Any other word is refused, naming the file. In every mode the standing
+  line in `AGENTS.md` and the refusal of a cut `osgk rule` call hold.
+
 Routes to an action that is not built yet (`change.write`,
 `governance.routing`, `review.dispose`) are committed, and the command then
 stops with `not-built (stop)`.

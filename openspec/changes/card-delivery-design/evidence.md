@@ -42,3 +42,23 @@ Base: `f9c466b70`; reviewed plan tip `ffe13ecd7`. OpenSpec 1.14.1; kit preflight
 ### 1.5 The checkers are clean (AE 1), group 1
 
 From `openspec-kit2/`: `check-framework.mjs` prints only `ok` lines (plus the recorded-count continuation of the `adapters` line, as before this change); `check-records.mjs` and `check-server.mjs` print `0 problems`; `check-session.mjs` exits 0; `check-actions.mjs` prints `0 problems` (13 groups); `render.mjs --sizes` shows every item `ok`.
+
+## Group 2
+
+### 2.1 Mode `by-name` in `render.mjs`
+
+- `renderCard` takes `options.mode`. Under `by-name` it prints "# Rules this card cites" in place of "# Rules in full": D4's sentence (`BY_NAME_SENTENCE`), then one line (`- **title** (`id`): Summary`) for each `pasted` rule (a rule that is not `linked` and not held). `linked` and held rules keep their own sections. Any other mode is as built.
+- Rendered sizes (no slots): `idea.intent` 34,695 (as built 92,816), `idea.research` 37,357 (86,609), `idea.propose-sequence` 23,591 (79,785), `change.propose` 37,007 (107,978). With fixed slots and the run block each start is one part (35,881; 38,469; 24,746; 38,421 bytes). Observation: the design text expected 19 to 31 KB; `idea.research` and `change.propose` are within about 1.5 KB of the 38,800-byte room of one part, so a real start with large fact slots may need two parts. The `delivery:` line and the route's card check handle that as built.
+
+### 2.2 Tests for `by-name` (AE 2)
+
+- New group 14 in `bin/check-actions.mjs`, for the four actions: no `## Rule` heading and no Statement of a cited rule on the card; no "Rules in full" heading; D4's sentence printed once under "# Rules this card cites"; a line for each rule that the as-built card prints in full; the start is one part of at most 40,000 bytes; a route with nothing read is refused naming part 1 only, and passes after part 1 is a tool result; `osgk rule <id> <id>` prints both in full and `given` counts both as held, so a card rendered with them held lists them in the held section and not as cited.
+- `node bin/check-actions.mjs 14`: `0 problems`. A mutation (drop the cited lines) makes it fail with 62 problems, so the test has power.
+
+### 2.3 `K/README.md`
+
+- "Actions" gets one bullet, marked as a comparison mode of change `card-delivery-design`: the setting file, `parts` and `by-name`, and the two things that hold in every mode. `--step` and `harness` are added when built (tasks 5.1, 6.4).
+
+### Checkers, group 2 (AE 1)
+
+Same results as group 1, with 14 groups in `check-actions.mjs`; `same-outputs.mjs check --mode parts`: `same: 21 files`.

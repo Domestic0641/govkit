@@ -49,16 +49,16 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 
 ## 2. Arm 2: rules by name
 
-- [ ] 2.1 In `K/bin/lib/render.mjs`, under mode `by-name`, render the
+- [x] 2.1 In `K/bin/lib/render.mjs`, under mode `by-name`, render the
   "# Rules this card cites" section of design D4 in place of "# Rules in
   full": the fixed sentence of D4, then one line for each `pasted` rule
   in today's one-line form. `linked` rules are unchanged.
-- [ ] 2.2 Tests (AE 2): for the four actions under `by-name`, no rule
+- [x] 2.2 Tests (AE 2): for the four actions under `by-name`, no rule
   Statement is printed; every cited `pasted` rule has its line; the card
   is one part of at most 40,000 bytes; a route sees one part; `./osgk rule
   <id> <id>` prints both rules in full and `given` then counts both as
   held.
-- [ ] 2.3 Add `by-name` to `K/README.md`'s description of actions where it
+- [x] 2.3 Add `by-name` to `K/README.md`'s description of actions where it
   describes parts, marked as a comparison mode. The checkers are clean;
   commit.
 

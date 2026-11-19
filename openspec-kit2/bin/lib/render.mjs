@@ -37,7 +37,11 @@ export const staticItems = doc => [...doc.topics.filter(t => !HIDDEN_TOPICS.incl
 // catalogue order. Each is a rule heading, a blank line and the Statement; nothing else.
 export const renderStatic = doc => staticItems(doc).map(x => `## Rule \`${x.id}\` · ${x.title}\n\n${x.fields.Statement}\n\n`).join('');
 
-// options: given (ids of rules the session was given in full and still holds), full (ignore given), asBuilt (show every command as built).
+// W3 design D4: the sentence that stands in for the rule text under mode `by-name`.
+export const BY_NAME_SENTENCE = 'The full text of these rules is not on this card. Before a step that cites a rule, print it with `./osgk rule <id>` (several ids may be given at once), unless this session already has its full text.';
+
+// options: given (ids of rules the session was given in full and still holds), full (ignore given), asBuilt (show every command as built),
+// mode (W3 design D1: `by-name` prints no rule Statement, only a line for each rule the card cites; any other value is as built).
 export function renderCard(doc, actionId, templatesDir, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
@@ -85,12 +89,14 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) { shown.add(id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
 
   const staticIds = new Set(staticItems(doc).map(x => x.id)), ids = [...new Set([...rulesOf(a), ...namedRules(doc, shownText.join('\n'))])].filter(id => !staticIds.has(id));
-  const delivered = deliveredBy(doc), linkedLines = [], givenLines = [];
-  out.push('# Rules in full', '');
+  const delivered = deliveredBy(doc), linkedLines = [], givenLines = [], byName = options.mode === 'by-name', citedLines = [];
+  out.push(byName ? '# Rules this card cites' : '# Rules in full', '');
   for (const id of ids) { const r = doc.rules.find(x => x.id === id); if (!r) continue;
     if (appliesOf(r) === 'linked') linkedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary} Delivered by command \`${(delivered.get(id) ?? ['?'])[0]}\`.`);
     else if (given.has(id)) givenLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
+    else if (byName) citedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
     else out.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }
+  if (byName) out.push(BY_NAME_SENTENCE, '', ...citedLines, '');
   if (linkedLines.length) out.push('## Rules delivered by a command', '', ...linkedLines, '');
   if (givenLines.length) out.push('## Rules given in full earlier in this session', '', 'This session was given these rules in full earlier. If you no longer have a rule\'s full text, for example after the conversation was compacted, print it with `osgk rule <id>` before the step that cites it.', '', ...givenLines, '');
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';

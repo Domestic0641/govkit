@@ -946,6 +946,40 @@ await group(13, 'W3: the mode setting, the standing line, the osgk rule refusal;
   return p;
 });
 
+// Group 14 (W3, arm 2): mode `by-name` (design D4) for the four actions.
+await group(14, 'W3: mode by-name: no rule text on a card, a line for each cited rule, one part, osgk rule prints rules that `given` then counts as held', async () => {
+  const p = [], doc = (await imp('bin/lib/framework.mjs')).load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
+  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g14-tmp')};
+  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
+    const as = R.renderCard(doc, action, tpl, {}), by = R.renderCard(doc, action, tpl, {mode: 'by-name'});
+    const pasted = [...as.matchAll(/^## Rule `([^`]+)` · /gm)].map(m => m[1]);   // the rules as built prints in full
+    expect(p, pasted.length > 0, `${action}: as built prints no rule in full`);
+    expect(p, !/^## Rule `/m.test(by) && !by.includes('# Rules in full') && by.includes('# Rules this card cites\n\n' + R.BY_NAME_SENTENCE + '\n'), `${action}: by-name prints a rule heading, "Rules in full", or lacks the heading and D4's sentence`);
+    expect(p, by.split(R.BY_NAME_SENTENCE).length === 2, `${action}: D4's sentence is not printed exactly once`);
+    for (const id of pasted) {
+      const r = doc.rules.find(x => x.id === id);
+      expect(p, by.includes(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}\n`), `${action}: no line for ${id}`);
+      expect(p, !by.includes(r.fields.Statement), `${action}: the Statement of ${id} is printed`);
+    }
+    // a start's text: one part within 40,000 bytes, and a route sees that one part
+    const ref = `g14-${action}`, file = fixtureSession(join(TMP, `g14-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []}), me = {reference: ref, file};
+    const d = D.deliver({reference: ref, action, make: line => by.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
+    expect(p, d.parts === 1 && d.bytes <= 40000 && d.output.startsWith('part 1 of 1, '), `${action}: not one part within 40,000 bytes: ${d.parts} parts, ${d.bytes} bytes`);
+    let cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
+    expect(p, !cc.ok && cc.message.includes('1 of its 1 parts') && cc.message.includes(`./osgk ${action} --part 1`) && !cc.message.includes('--part 2'), `${action}: a route with nothing read: ${cc.message?.slice(0, 120)}`);
+    toolResult(file, D.partOf(ref, 1, action, env));
+    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env}); expect(p, cc.ok, `${action}: a route after part 1 is whole: ${cc.message}`);
+    // `./osgk rule <id> <id>` prints both in full, and `given` counts both as held; a card then lists them in one line, not as cited
+    const [a, b] = pasted, out = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'rule', a, b], {encoding: 'utf8', env: cleanEnv()});
+    expect(p, out.status === 0 && GV.printedIn(out.stdout).join() === [a, b].join(), `${action}: osgk rule ${a} ${b}: ${out.status} ${out.stderr.slice(0, 80)}`);
+    toolResult(file, out.stdout);
+    const g = GV.givenFromFile(file); expect(p, g.rules[a] === 'held' && g.rules[b] === 'held', `${action}: given does not count both rules as held: ${JSON.stringify(g.rules)}`);
+    const again = R.renderCard(doc, action, tpl, {mode: 'by-name', given: [a, b]});
+    for (const id of [a, b]) { const r = doc.rules.find(x => x.id === id); expect(p, again.includes('## Rules given in full earlier in this session') && !again.slice(0, again.indexOf('## Rules given in full earlier')).includes(`(\`${id}\`)`) , `${action}: the held rule ${id} is still listed as cited`); }
+  }
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
