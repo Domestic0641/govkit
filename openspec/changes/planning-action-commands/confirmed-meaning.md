@@ -137,6 +137,27 @@ pushed. The published-base check is recorded as waived, not passed
 (message 1, decision 4; the launch approval). Plan Review shows the
 waiver to the owner again.
 
+## The owner's answers at Plan Review
+
+Plan Review round 2 returned three decisions to the owner on 2026-11-19,
+at plan commit `48dc7887f`. The owner answered, word for word:
+
+> Approve all 3
+
+So, as presented in that return:
+
+1. **Direct Paseo control: approved.** `paseo run`, `send`, `wait`,
+   `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, only on
+   agents the executor starts for this change in the test checkout's
+   workspace `wks_a850d49e01ffe4c8`, by hand (tasks 1.2 and 3.4) or
+   through its driver, for at most 12 test sessions and one scoring
+   session.
+2. **Models: approved.** As in "Models" above, all through
+   `claude-bridge`.
+3. **The unpublished base: waived.** The published-base check is
+   recorded as waived, not passed. The base is local `main` at
+   `13a1a5a31`; no fetch was made.
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received
