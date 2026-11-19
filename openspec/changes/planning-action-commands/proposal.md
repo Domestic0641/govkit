@@ -79,6 +79,9 @@ This is the first end-to-end use of the renderer (C1), the lighter cards
   made while writing this plan and were not shown to the owner first.
   They are listed in `confirmed-meaning.md`, "What the planner decided
   after the confirmation", and each is inside the confirmed outcome.
+  The corrections after round 9 added two more lists there: "What the
+  planner decided in the round 9 correction" (ten) and "What the planner
+  decided in applying it" (five, on the refusal at the call).
   Plan Review round 1 corrected the plan on eleven findings
   (`plan-review.md`); none changes the outcome, the bars or the effect
   envelope.
@@ -590,7 +593,9 @@ executor chose.
   the runs showed about the step legend; the once-per-session result,
   with the option to keep it or change it; the follow-up idea on managed
   rule context, with the option to capture it as an improvement; the
-  twelve decisions the planner made after the confirmation; and the open
+  decisions the planner made after the confirmation, in their three
+  lists (twelve, ten and five), with any the owner has since answered
+  marked; and the open
   gaps. The owner may list the archived test sessions of T's
   project (`paseo ls --all`) and see them by the names their labels gave
   them. The runs' commits are quoted in `evidence.md`, because T is

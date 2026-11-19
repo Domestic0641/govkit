@@ -20,12 +20,21 @@ checkers clean. Never write to P, to `~/.pi/agent/` or to Paseo's
 configuration, never push, and never use a Windows host.
 
 **Before any test session** (tasks 1.2, 3.4, 7.1 to 7.3, 7.5, and 7.11
-to 7.14): read
+to 7.15): read
 `C/confirmed-meaning.md`, "The owner's answers at Plan Review". Start a
 session only when that section records the owner's approval of the
 direct Paseo control, and stay inside what it records. If the section is
 missing or says no, do every task that needs no session, then stop and
-return to the planner.
+return to the planner. **For the second batch** (tasks 7.11 to 7.15) the
+budget is the one of "The owner's decision at Plan Review round 9": at
+most 16 test sessions in all, of which 11 are used. The second scoring
+session (task 7.15) needs the yes that task 7.6 reads.
+
+**Before any task of 7b:** read `C/confirmed-meaning.md`, "The owner's
+go-ahead for the corrected plan". The owner asked to discuss the
+corrected plan before it passes to the executor. Start no task of 7b
+until that section records the owner's go-ahead. If it is missing, stop
+and return to the planner.
 
 ## 1. A card reaches the session whole
 
@@ -316,8 +325,8 @@ return to the planner.
 
 The owner's decision at Plan Review round 9 (`plan-review.md`, round 9;
 `confirmed-meaning.md`). Eleven of the 16 test sessions are used. Tasks
-7.7 to 7.10 (with 7.7a) need no session and no answer from the owner, except the
-one edit of task 7.9 that the task marks. Nothing under R is changed or
+7.7 to 7.10 (with 7.7a) need no session. Task 7.6 comes first, because
+task 7.9 needs one of its answers. Nothing under R is changed or
 removed: the first batch's records are evidence.
 
 - [ ] 7.6 Read `C/confirmed-meaning.md`, "The owner's answers before the
@@ -326,7 +335,11 @@ removed: the first batch's records are evidence.
   and yes or no to a further scoring session. Record the three answers
   in `evidence.md`, and under Automated Evidence 14 write claim B's
   result as the owner gave it, with the scorer's two readings beside it.
-  If the section is missing, do tasks 7.7 to 7.10 (with 7.7a), then stop and return
+  The owner's answer is the result for claim B. A no records claim B as
+  not passed and does not by itself stop the second batch or return the
+  work.
+  If the section is missing, do tasks 7.7, 7.7a, 7.8 and 7.10, leave
+  task 7.9 open, then stop and return
   to the planner (return condition 12). If the scoring session is
   declined, the same. Start no session of the second batch (tasks 7.11
   to 7.14) before this task is done. Proof: the three answers quoted
@@ -340,6 +353,9 @@ removed: the first batch's records are evidence.
   output and standard error, with a non-zero exit and nothing started;
   print as today when the reader cannot be found. Add the cases D13
   lists under group 4 ("where the output goes"). Add to `design-gaps.md`
+  that a route now needs a readable session record under every harness
+  (`no-session-record`), so each adapter must be able to read its
+  harness's record before v2 runs there; and
   that what a plain call's output is under another harness is not known.
   Proof (Automated Evidence 2): the cases pass; every other group still
   passes with no change to how the checker captures a command; the
@@ -377,14 +393,28 @@ removed: the first batch's records are evidence.
     new numbers of section 9 to TE, part 4.
   - **Only when task 7.6 found the owner's yes to the wording:** apply
     the drafts, section 11, to F, word for word. Before the edit, count
-    the "from" sentence under `change.propose` (once). With a no, or with
-    no answer yet, leave F as it is and say so in `evidence.md`.
+    the "from" sentence under `change.propose` (once). With a no, leave
+    F as it is and say so in `evidence.md`. With no answer recorded,
+    this task stays open: it is not checked off, and task 7.11 does not
+    start, until the answer is recorded and applied.
   - Proof (Automated Evidence 9): each new text is found once and each
     "from" text is gone; `git diff` of F and S holds nothing else;
     `node bin/render.mjs --sizes` shows every figure at or under its
     limit (over it is return condition 9); the digest of every rule's
     Statement, Summary and `Applies` equals task 5.1's; the checkers are
     clean.
+- [ ] 7.9a Check without a model when a tool result reaches the session
+  file. In the first batch's session files in R (read only), find each
+  place where one assistant message made two or more tool calls, or
+  where two calls followed in one turn, and where the second was an
+  `./osgk` call whose output depended on the first call's result being
+  in the record (a card whose one-line rules were printed by an earlier
+  call of the same turn; c-1's second route is one). Say for each
+  whether the second call saw the first. Read in Pi's documentation or
+  source when a tool result is written to the session file. Proof: the
+  cases and the passage, in `evidence.md`. If a result is written only
+  after the next call may start, stop and return to the planner before
+  ROUTE-OK (return condition 11).
 - [ ] 7.10 Change the driver as the protocol's section 7 gives it for
   the second batch: `verify` and `cards.md` read the sources of its
   table; the driver copies every card file as it appears; the approval
@@ -480,6 +510,7 @@ removed: the first batch's records are evidence.
   `cards.md`, `scores.md`, `scores-2.md` and that section, and names its
   sources.
 - [ ] 8.4 Prepare the prompt of Human Acceptance 1 at the end of
-  `evidence.md`, with the items the proposal lists. Do not ask the owner
+  `evidence.md`, with the items the proposal lists, among them all three
+  lists of what the planner decided (`confirmed-meaning.md`). Do not ask the owner
   and do not record an acceptance. Proof: the prompt names each item and
   where its evidence is.

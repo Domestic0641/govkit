@@ -650,6 +650,10 @@ session's record before it takes a route:
 - **No card file.** When the session has no card file for the action
   (the request folder was removed), the same refusal says so and gives
   the command that starts the action again, which makes the card.
+- **A readable record is now needed.** Until this check, a harness
+  whose record the kit could not read still worked: every rule was
+  printed in full. A route now needs the record. `design-gaps.md`
+  records this for each adapter (task 7.7).
 - **No readable record.** `given` then reports every rule as not held,
   which is the safe side. The route takes the same side: no part counts
   as read, and it is refused `no-session-record (stop)`, with the place

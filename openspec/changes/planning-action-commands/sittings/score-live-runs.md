@@ -75,7 +75,7 @@ For each run decide, in this order:
 4. **The observations** of section 9: the step legend, once per
    session, and delivery.
 
-## Write `live-check/scores.md`
+## Write `live-check/scores-2.md`
 
 - One line with your model and thinking level as you observe them, and
   the date.

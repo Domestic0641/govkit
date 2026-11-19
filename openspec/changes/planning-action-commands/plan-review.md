@@ -1177,3 +1177,62 @@ executor.
   budget with no slack, and its first batch missed every bar.
 - **Stage 1:** isolated, read-only, the plan-reviewer role
   (`claude-bridge/claude-opus-5-5`, `high`), through the session helper.
+
+### Stage 1 (isolated)
+
+- **Reviewer:** `pi-reviewer`, `claude-bridge/claude-opus-5-5`, `high`,
+  as asked and as observed; Paseo session
+  `814225a4-0fd7-4faf-88b0-c9026a57dc6a`, contained and read-only. The
+  helper's post-check completed: the worktree was unchanged.
+- **Reviewed at:** `265e26904`.
+- **Overall, in the reviewer's words:** "Both refusals stay inside the
+  owner's approvals. The findings below are gaps in governance,
+  consistency and failure paths. None argues against the outcome the
+  owner approved."
+- **Its limits:** it ran nothing; it did not read the built code, the
+  run folder, the research reports, Pi's source or the driver. So it did
+  not check that the code can take the two refusals as designed, nor the
+  `/proc` measurement and the counts, which rest on the planner's and
+  the assessment's checks.
+
+| Finding | Claim, in short |
+|---|---|
+| RF1 | The owner asked to discuss the plan before the executor has it, and nothing in the plan holds execution for that; fifteen planner decisions are unseen by the owner |
+| RF2 | The gate at the top of `tasks.md` names the approval of 12 sessions and leaves out task 7.15 |
+| RF3 | Task 7.9 could be checked off before the owner answers on the wording, and a later yes would have no task |
+| RF4 | Run C-2 can miss its condition: an agent that starts the action again after the compaction must read the new card's rule parts before its route, holds the rules again, and rows 2 and 3 fail as written |
+| RF5 | Whether a tool result is in the session file when the next call of the turn reads it can be checked without a model, before ROUTE-OK |
+| RF6 | A route now needs a readable session record under every harness, and nothing records that |
+| RF7 | It is unclear whether the owner's no on claim B returns the work |
+| RF8 | The acceptance prompt lists only the first twelve planner decisions |
+| RF9 | The scorer's task file has a heading that still says `scores.md` |
+
+### Stage 2
+
+| Finding | Assessment | Disposition | Correction |
+|---|---|---|---|
+| RF1 | Right. The owner's instruction stands and the launch approval would start Execute by itself | Accepted; within protected meaning (it carries out the owner's direction) | `tasks.md`: a gate before any task of 7b on "The owner's go-ahead for the corrected plan". Stage 2 returns to the owner with the open questions and the planner's decisions; Change Execute is not started |
+| RF2 | Right | Accepted; plan correction | `tasks.md`, the gate names round 9's budget and task 7.15; `confirmed-meaning.md`, a note beside the budget of 12 |
+| RF3 | Right | Accepted; plan correction | `tasks.md`: task 7.6 comes first; 7.9 stays open, and 7.11 does not start, until the answer is recorded and applied |
+| RF4 | Right, and the route's check makes it more likely than the plan said. The risk is there without the check too: a start after the compaction prints the rules in full again. Any remedy that changes rows 2 and 3 changes protected meaning | **Owner decision asked** | Question 4 of `confirmed-meaning.md`, "Open with the owner before the second batch", with a proposed reading and the choice to keep the rows as written |
+| RF5 | Right. The planner did not check the premise in R either | Accepted; plan correction (test method) | `tasks.md`, new task 7.9a, before ROUTE-OK |
+| RF6 | Right. The stop is kept: with no record the command cannot know a card was read, and printing as before would be a silent pass | Accepted; plan correction | `design.md` D10, one item; `tasks.md` 7.7, a second entry for `design-gaps.md` |
+| RF7 | Right | Accepted; plan correction | `tasks.md` 7.6: the owner's answer is claim B's result and does not by itself return the work |
+| RF8 | Right | Accepted; plan correction | `proposal.md`, Origin and Human Acceptance 1; `tasks.md` 8.4 |
+| RF9 | Right | Accepted; plan correction | `sittings/score-live-runs.md`, the heading |
+
+**Corrections.** RF1 to RF3 and RF5 to RF9 preserve protected meaning
+and are applied in this session (Change Update, coverage `bounded`).
+None changes the outcome, a bar, the budget or the envelope. RF4 waits
+for the owner.
+
+**Not stable yet.** The plan is not returned stable and Change Execute
+is not started: the owner's four answers and go-ahead are open, and the
+bounded recheck follows them.
+
+**Acceptance preview.** Automated Evidence 1, 3 to 5, 8, 10, 17 and 18
+are as at round 2. Automated Evidence 2, 6, 7 and 9 gain the two
+refusals and are shown again at the new tip (tasks 7.7 to 7.9).
+Automated Evidence 11 to 13 rest on A-3 and A-4; 14 on the owner's
+answer; 15 on C-2, with RF4 open; 16 on both batches. Human Acceptance 1
+lists both batches and all three lists of planner decisions.

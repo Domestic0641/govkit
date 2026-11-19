@@ -128,7 +128,9 @@ Plan Review shows it to the owner again before any test session runs.
   starts for this change in that workspace, by hand or through its
   driver.
 - **Budget:** at most 12 test sessions on Opus 5.5 low, plus one scoring
-  session.
+  session. (Raised to 16 test sessions by "The owner's decision at Plan
+  Review round 9". A second scoring session is asked for under "Open
+  with the owner before the second batch".)
 
 ## The unpublished base
 
@@ -292,7 +294,7 @@ change any of them.
 
 ## Open with the owner before the second batch
 
-Plan Review puts these three questions to the owner. No session of the
+Plan Review puts these questions to the owner. No session of the
 second batch starts before the answers are recorded under "The owner's
 answers before the second batch", which Plan Review adds below this
 section.
@@ -321,6 +323,23 @@ section.
 3. **A further scoring session,** on Fable 5.2 at `medium`, for runs
    A-3, A-4 and C-2. One was approved and is used. Without it the second
    batch is not run.
+
+4. **How run C-2 is judged if the agent reads card 1's rules again**
+   (Plan Review round 10, finding RF4). After the compaction the agent
+   may start the action again or run a rule part again, as c-1's agent
+   did. The session then holds those rules again, card 2 rightly shows
+   them in one line, and claim C's rows 2 and 3 fail as written although
+   the detection is right. The verdict rows are protected, so the plan
+   does not change them. Proposed: rows 2 and 3 are read on the rules
+   that `given` reports as not held at the route call that delivered
+   card 2; and if no rule of card 1 is not held then, the run is
+   recorded `condition not kept` and is not a valid run. A no keeps the
+   rows as written, with the risk accepted.
+
+The owner also asked to discuss the corrected plan before it passes to
+the executor. The planner records the owner's go-ahead under "The
+owner's go-ahead for the corrected plan", below this section, and no
+task of the second batch's group (7b) starts before it is there.
 
 ## The launch approval of this session
 
