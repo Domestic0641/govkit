@@ -139,7 +139,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   `--step` is refused.
 - [x] 5.3 Run `same-outputs.mjs` for `parts` and `by-name` (protocol §4
   check 6); name any difference in `evidence.md`.
-- [ ] 5.4 Known answers 4 and 5 for `steps`. The checkers are clean;
+- [x] 5.4 Known answers 4 and 5 for `steps`. The checkers are clean;
   commit; make the `steps` baseline outputs into
   `C/live-check/baseline-outputs/steps/` and commit them; record the
   freeze for this tip.

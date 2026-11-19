@@ -214,3 +214,27 @@ Run folders: `~/.cache/osgk-work/w3-live/<run>/` (not committed), each with `cou
 ### 5.3 `same-outputs.mjs` for `parts` and `by-name` (protocol §4 check 6)
 
 - Against the baselines made at tasks 1.5 and 3.6, with the kit as it stands after tasks 5.1 and 5.2: `same-outputs.mjs check --mode parts`: `same: 21 files`; `--mode by-name`: `same: 12 files`. No difference. The refactor of `render.mjs` (`templateSection`, `factLines`) and of `delivery.mjs` (`seenLines`) changed no output of either mode.
+
+### 5.4 Known answers 4 and 5 for `steps`, baseline and freeze
+
+- **Checkers (AE 1)** at the commit before the apparatus work: `check-framework`, `check-records`, `check-server`, `check-session` clean; `check-actions` 15 groups, 0 problems; `render.mjs --sizes` all ok (static rule text 47,749 of 53,000). One kit change: `unitList` in `delivery.mjs` is exported (no output changed).
+- **Apparatus adapted for `steps`** (reading only): `same-outputs.mjs` makes and checks the `steps` outputs (the outline, each step or step part, the `step-not-read` refusal of step 2, the route refusal); `rehearsal-turns.mjs` runs `--step 3` before step 2 (refused `step-not-read`) and then the steps in order, and its `named` reads `--step` commands; `read-session.mjs` reads the outline as a card's one part, the steps as cells of the card (`partCells`), and the `--step` calls as the card's calls; `counts.mjs` takes a steps card as whole when its outline is whole and each step it printed is whole (a step not fetched is `absent`, allowed: design D5); `verify.mjs` compares the outline of a steps card file with the outline the session printed (SETUP row). The SETUP rows for `steps` were adapted now, so that the freeze below holds for the setup session of 5.5.
+- **Same outputs:** `parts` same, 21 files; `by-name` same, 12 files; `steps` baseline made, 38 files, in `live-check/baseline-outputs/steps/`; `check` on the unchanged tree: same, 38; on a copy with one character of `idea.intent/step-1.txt` changed: 1 of 38 differ.
+- **Known answer 4, rehearsal** (`R/rehearsal/`, T rebuilt from P at 46aa3f71 with this tip's kit: commits f13a9fa, 3cb2452, 0da02bf, tree a07d8ba; stub `paseo`; runs `s-1`, `p-1`, `n-1`, names as the driver requires): `verify` passes every row in all three. `s-1` (`before/delivery-mode.txt` `steps`): `counts.mjs` first call not plain; two cuts, both refused `output-cut` (the start, a rule call; each then run plainly); `step-not-read` 1 (`--step 3` before step 2, then steps 1 to 7 in order, all whole); the outline of every card whole; `card-not-read` 0, because in `steps` a route needs only the outline and the steps fetched (an early route passes): the "route with an output not fetched" is refused under `steps` only for a fetched step cut, which group 15 of `check-actions` covers. `p-1` and `n-1`: as in 3.4 (`card-not-read` 2 and 1; every part whole). A copy of `s-1` with the `research complete` commit removed (`s-1-minus1`): `verify` fails A2 (both rows), A3 and A5, exit 1.
+- **Known answers 1 to 3 again** with the adapted `counts.mjs`, `read-session.mjs` and `verify.mjs`: `a-3` and `a-4` as before (first call not plain; `output-cut` 4 and 3; every part whole; `verify` passes); `a-3-nopart` reports a part absent (`idea.intent:3c/NOT whole`); `a-3-cut` one more attempted cut (17 against 16); `setup-by-name` `verify` passes.
+- **Known answer 5:** after `test-env reset`, with `parts`, `by-name`, `steps` and `harness` each written to `T/.git/osgk-delivery-mode`, `test-env check` passes all 17 lines each time and `git status --short` prints nothing (scratch T).
+- **Freeze for arms 1 and 2 plus `steps`** (commit `bf0586479`): the kit's tree id `git rev-parse HEAD:openspec-kit2` is `c3277066b525f23f191b8213a7ad2299fd49851c` (the `steps` kit; arms 1 and 2 ran on `71b30b2f…` and their outputs are unchanged, by the same-outputs check above). Sha256:
+
+```
+brief A d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf
+counts.mjs e75f7ecc15ab7553e706b31cd73b0bc6f708b32be547186ffd37355786f4c01f
+driver.mjs 3e03bb3a6463cf719c6e16f2003b8a291d3b3188e6ff4bcb4ea0d15349f26d2d
+read-session.mjs 506a529766a60c8e91ef7742d056631c3194b93a97ea0b57cb8b1d8a14f30a2d
+rehearsal-turns.mjs 0951a32241ce3a473e6c185c712a6d4dc55f2f3800bf13d8548d204ac60236d6
+same-outputs.mjs 2bf91c046219510356d42441919f06c8f961f59c09af8b5807464db1210ac251
+show.mjs 74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a
+stub-paseo.mjs 7edb022a81c373d92c92e44f5eee4c2ca330c71095935686a44bc5a6fad71fd5
+verify.mjs 41936c1ab461536048065533132ace3b279d1e791506a08942100ba04e499f5a
+live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
+```
+- The apparatus changed after the runs `p-1`, `p-2`, `n-1`, `n-2` (reading `steps` only); `verify` and `counts` on those runs give the same rows as before (known answers above). `live-check.md` has a different hash from §3.6 because it was updated by the earlier Change Updates (plan-review.md), not in this task.
