@@ -288,14 +288,14 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 - [ ] 10.1 Record the end state for Automated Evidence 12: the diff
   against the base, P's and T's status and HEAD, and the four sha256.
   Proof: they are as the evidence expects.
-- [ ] 10.2 If C3b has reached the default branch, merge it into this
+- [x] 10.2 If C3b has reached the default branch, merge it into this
   branch: keep both changes' commands in `K/bin/osgk.mjs`, both sets of
   paths in `K/install-manifest.txt` and `K/bin/install.mjs`, both
   changes' additions to `K/bin/test-env.mjs`, `K/bin/check-session.mjs`,
   F, HA, TE and `K/README.md`, and add `check-actions` to "the checkers
   are clean". Proof: the five checkers and `check-actions` are clean
   after the merge. If C3b has not, record that it merges second.
-- [ ] 10.3 Run every Automated Evidence check once more at the tip and
+- [x] 10.3 Run every Automated Evidence check once more at the tip and
   record the results, with
   `openspec validate session-interface-paseo-adapter --strict`. Proof:
   each is as expected, or the difference is recorded and returned to the

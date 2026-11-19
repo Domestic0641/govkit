@@ -866,3 +866,60 @@ not measured: the baseline failed for its own setup, not the adapter.
   brought up to date above.
 - `paseo ls`: of this change's test agents, only S-2's last run's are
   listed (as after task 9.5).
+
+## 10.1 End state (Automated Evidence 12)
+
+- `git diff --name-only` of the tip against the base: 55 paths, all
+  under K (`openspec-kit2/`) or C. Nothing under `.openspec-kit/`,
+  `.agents/`, `.pi/`, `tests/`, `scripts/`, `roadmaps/` or
+  `improvements/`, and no change to the root `AGENTS.md`.
+- P: clean, HEAD `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. As expected.
+- The four sha256 are unchanged from task 1.1: settings.json
+  `18f1d825…eebcdc`, trust.json `78c14257…a344afd`, model-roles.yaml
+  `490fd2cd…b7a7a0`, Paseo config.json `3ecefd04…c6996e8`.
+- **T differs from task 1.1's record.** T is clean at
+  `c7a11753096ac2099f9a8da46d89ebbb5b432b73` ("Install the Governance Kit
+  (action framework)"). Task 1.1 recorded HEAD `6c479f9b…`, and that
+  object does not exist in T. T's `.git` was created at
+  2026-11-19 13:20 UTC. Its reflog then shows repeated
+  `reset: moving to c7a11753` between 13:30 and 14:21. This change's
+  driver and `test-env.mjs reset` name T2 and B only. The rebuild most
+  likely came from C3b's own work on its test checkout, but this was not
+  confirmed. So the "T is as this change found it" part of Automated
+  Evidence 12 is **not shown**. Task 10.1 stays open, and the point is
+  returned to the planner.
+
+## 10.2 C3b
+
+`planning-action-commands` has not reached the default branch (`main`
+at `ace1d384f`; no commit there names it). This change merges second;
+no merge was made.
+
+## 10.3 Every Automated Evidence check at the tip
+
+- **1.** framework: 64 `ok`, plus the references line
+  `cutover-adapter.md 41, harness-adapters.md 11` (10 at task 1.1; HA
+  gained a reference in task 9.3), exit 0. records, server and session:
+  `0 problems`, exit 0. interface: the ten groups `ok`, `0 problems`,
+  exit 0 (group 4 includes task 9.6's case).
+- **2 to 5.** Groups 1 to 10 of `check-interface`, as above.
+  `model-roles --profile worker`: `claude-bridge/claude-sonnet-5-5
+  medium`, from host, in the live inventory, exit 0. With
+  `--model claude-bridge/no-such-model --thinking low`: `in the live
+  inventory: no (model-unavailable)`, no substitution, exit 1.
+- **6 to 10, 13.** These are live checks and were not run again. Their
+  records stand: tasks 1.2 to 1.4, 9.2 and 9.4, `scores.md`, and task
+  9.7.
+- **11.** `render.mjs --sizes`: every row `ok` (in full 959308 of
+  1052000). W2's digest at the tip is `6f332afc…68b`, the same as at
+  group 6. F has not changed since group 6 (`aba2474ad`), so the
+  per-text `grep -c -F` results of group 6 still stand. Since then HA
+  has changed only in task 9.3's Status cells and TE only in section 6.
+- **12.** See 10.1. T differs.
+- **13.** **Not shown for V-2.** V-1, V-3, V-4 and V-5 meet the bar
+  (task 9.7, `scores.md`). For V-2, B has no measurement in either run:
+  in the second run the worker asked for a working mode and made no
+  return. Under the protocol there is no third run. Returned to the
+  planner.
+- **14.** `openspec validate session-interface-paseo-adapter --strict`:
+  valid.
