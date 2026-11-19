@@ -154,7 +154,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 - [x] 6.2 Name the Claude Code mechanism from Claude Code's current public
   documentation, with the page, the quoted limit and the date read
   (design D7). Record it (AE 7).
-- [ ] 6.3 If 6.1 or 6.2 fails: record that arm 4 is dropped, with the
+- [x] 6.3 If 6.1 or 6.2 fails: record that arm 4 is dropped, with the
   reason, mark 6.4 to 6.8 as not done for that reason, and go to group 7.
 - [ ] 6.4 Build mode `harness` as design D6 gives it: the card sentence;
   the request file `rules-<n>.json`; in `K/pi/session-store.js` the
