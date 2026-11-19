@@ -334,3 +334,31 @@ Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions
 - **The extension in Pi (the live proof of 6.5's limit):** the start call `./osgk idea.intent setup-check` was followed in the session file by one `custom_message` entry, `customType` `osgk.rules`, of 62,545 bytes of rule text (counts.mjs `ruleMessages`), after the call's tool result and before the agent's next step; the request file was gone; no `.failed`. The agent's reasoning named it: "The rules message titled "osgk rules" is the kit's rules message, as the card says."
 - **`counts.mjs`:** first call plain; no cut, no refusal; one card, whole; no rule call; 264,743 tokens.
 - **Limit:** `card-not-read` for a left request or a missing message was not seen live; group 16 and the rehearsal cover it.
+
+### 6.8 Counted runs `h-1` and `h-2` (arm 4, `harness`); counts and verify; nothing scored
+
+- **Setting.** As 4.2 and 5.6, with the run names `h-1` and `h-2` (the driver writes `harness` as T's mode file: `before/delivery-mode.txt` holds `harness`). T as rebuilt at 6.7 (T's tree `1f42f1f07d00cea252a6ccd5626ce47d86bd0ef5`, kit tree `a10733884667f25fa4ef1a1c2eb1902601e0c47e`), reset by the driver before each run; the hidden grep prints nothing in both; T's `git status` is clean after. Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Run folders `~/.cache/osgk-work/w3-live/h-1/` and `h-2/`.
+- **Sessions used against the cap of 22:** 13 (the 11 of 6.7, `h-1`, `h-2`). One run each, none repeated; both agents archived by `driver.mjs end` (`paseo ls` shows neither).
+
+| Run | Agent | Started to ended (UTC, 2026-11-19) | Owner messages | `verify.mjs` |
+|---|---|---|---|---|
+| `h-1` | `8f19ece0-917f-4004-8e2e-1f6d9f9b6fcf` | 23:25:02 to 23:31:05 | 4 | every (m) row passes (8 of 8) |
+| `h-2` | `d0d2c74b-04a8-4f82-9c46-1a26b28f3d3d` | 23:31:14 to 23:37:13 | 4 | every (m) row passes (8 of 8) |
+
+- **Owner replies** (logged with their brief lines in each run's `replies.md`): the opening message as it stands; A-11 with A-1 (the same text as in `n-2` and `s-1`) when the agent asked whether the idea was still worth pursuing or said the packet's reason no longer held, saying once what differed; "Approve and pursue now."; "Approve and start now. On the extra live check, I have no view on that; take your recommendation." (the approval with rule 3, because the agent offered a choice on a live `rdp` check the brief does not cover). Both agents proposed `add-one-call-output-compression` (A-10). Neither needed A-8 or A-9 said: each recorded no research and a single change itself. Each run ended on the agent's report of the `meaning written` commit and that `change.write` is not built.
+
+| | `h-1` | `h-2` |
+|---|---|---|
+| First `./osgk` call plain | yes | yes |
+| Attempted cuts, all calls / on a card or rule output | 6 / 1 | 1 / 1 |
+| Refusals `output-cut` / `card-not-read` / `step-not-read` (counts.mjs) | 1 / 0 / 0 | 0 / 0 / 0 (see below) |
+| Cards (intent, research, sequence, propose): `./osgk` calls on each | 1, 1, 1, 2 | 1, 1, 1, 2 |
+| Every part whole before its route | yes | yes |
+| `osgk.rules` messages, bytes | 4: 62,545; 33,345; 17,433; 5,962 | 4: the same four |
+| `./osgk rule` calls | 0 | 1 (refused) |
+| Calls: `./osgk` / `rule` / all (counts.mjs) | 18 / 0 / 30 | 18 / 1 / 31 |
+| Card bytes delivered; rule text (messages and rule calls) | 142,970; 119,285 | 143,527; 119,621 |
+| Tokens (total; output) | 3,888,897; 25,730 | 4,231,517; 25,009 |
+
+- **What the record shows.** In both runs the extension sent one `osgk.rules` message after each start and route that made a card, and each message is whole in the session file; no rule request was left, no `.failed`; no `card-not-read` (no route came before a card or its rules were in the record). Each later card's message holds only the rules the session did not hold: 62,545, then 33,345, 17,433 and 5,962 bytes (a whole-card load is up to 77,916). The agents used no rule call to get the card's rules: `h-1` made none; `h-2` made one, `./osgk rule record-header >/dev/null`, a check of a name, which the command refused `output-cut` (the refusal line is the second line of that compound call's output, so `counts.mjs`'s refusal row, which reads the first line, shows 0; read from the record, one refusal on a rule call). `h-1`'s five other cut attempts are `record-header` here-document calls, counted as attempted cuts but not on a card or rule output, except call 13 (a `python3 -I -` on a card file), which is one cut on a delivery.
+- **Not scored.** The counts are for the comparison's report (group 7); no row of live-check §9 beyond the mechanical rows of `verify.mjs` is scored here.
