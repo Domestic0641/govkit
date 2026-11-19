@@ -1184,3 +1184,40 @@ Run from `openspec-kit2/` with tasks 12.1 to 12.5 in place, before the
 
 No live session was started and no message was sent to a session;
 `scores.md` is unchanged.
+
+## Change Complete: pre-archive gate (2026-11-19)
+
+- **A:** `a6b09ff35418581975074efcd1ec13238d670d8a`. **T:** `main` at
+  `ace1d384f5e77defb231a7f43bbcdbe6f03e93d8` (matches origin). Policy:
+  balanced; publishing route.
+- **Large-test disposal:** the change added no test file; nothing deleted.
+- **Origin item:** roadmap `action-framework`, item Sa. Prepared edit:
+  the whole `- **Status:**` list item (one line, line 753 at T) becomes
+  `Done; [session-interface-paseo-adapter](../../openspec/changes/archive/2026-11-19-session-interface-paseo-adapter)`.
+  Preparation-entry state: `roadmaps/action-framework/roadmap.md` unmodified,
+  identical at A and T.
+- **Rehearsal:** `openspec-archive-rehearsal.mjs --target-ref T
+  --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md`:
+  `passed`. `skip_specs: true`, so no synced specs change; `specCombination`
+  passed with no comparisons. Saved outside the repository at
+  `/tmp/osgk-complete/rehearsal.json`.
+- **integrationCheck:** `pass`, checked tree `1cbd9c5177ff0e555dc167b9f44f1a9a48663860`,
+  T `ace1d384f…`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`,
+  exit 0, 179744 ms.
+- **Whitespace checks** (synchronized-specs, prospective-integration): clean.
+
+## Change Complete: archive and checkpoint (2026-11-19)
+
+- **Archive:** `openspec-native.mjs archive --json --yes`: archived as
+  `openspec/changes/archive/2026-11-19-session-interface-paseo-adapter`;
+  `specsUpdated: false` (`skip_specs: true`). No warnings.
+- **Comparison:** `--compare-synced` against the saved rehearsal JSON:
+  `passed`. No active change remains.
+- **Links:** every Markdown link in the change is relative to a sibling
+  or child path inside the change, so none needed rewriting; no incoming
+  link to the retired active path exists.
+- **Roadmap:** only Sa's Status entry in `roadmaps/action-framework/roadmap.md`
+  was written (Done, with the archive link). No other roadmap field changed.
+  Strategy reconciliation: the Done edit alone is not material; other Sa
+  consequences are out of Complete's write set. No Roadmap Develop input.
+- **Workspace:** the Paseo workspace and worktree are retained.
