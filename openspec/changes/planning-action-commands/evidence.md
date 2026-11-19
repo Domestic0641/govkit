@@ -660,3 +660,9 @@ The rest of the proof is task 6.3's rehearsal.
 - **Recommendation:** option 1, a one-line protocol correction.
 - **Owner:** directed "Escalate to planner".
 - **Next:** tasks 6.3 onward depend on 6.2 and are not started.
+
+### Task 6.2 completed after Plan Review round 5 (2af442441)
+
+- Hidden grep as corrected (live-check.md §3), run in T (`/home/ubuntu/Dev/paseo-remote-exec-v2`, main at 178bc40,
+  clean, one branch): `grep -rlE --exclude-dir=.git "c3b-live|owner-brief|Claim A|Claim B|live-check\.md|live-check/" .`
+  printed nothing (exit 1). Task 6.2 is closed.

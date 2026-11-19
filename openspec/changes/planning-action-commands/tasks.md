@@ -241,7 +241,7 @@ return to the planner.
   no planner session for the run's target, and after a run it copies the
   records and archives the agent at once. Proof: its own usage text, and
   task 6.3.
-- [ ] 6.2 Rebuild T by following TE as edited: `build --replace` with
+- [x] 6.2 Rebuild T by following TE as edited: `build --replace` with
   this tip's kit, then `check`, then, after one scripted pass of the
   four commands in T with a stand-in session, `reset` and `check` again.
   Run the hidden-path grep of the protocol's section 3. Proof (Automated
