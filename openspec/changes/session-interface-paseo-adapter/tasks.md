@@ -231,7 +231,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   protocol's section 3 between them, keeping the three sessions of S-2.
   Proof: R holds the records of the protocol's section 11 for each. Do
   not judge the runs.
-- [ ] 8.3 Run V-1 to V-5 in B. Proof: R holds the same records, the
+- [x] 8.3 Run V-1 to V-5 in B. Proof: R holds the same records, the
   count of messages the driver sent for each launch, and the pair of
   every session, which is Sonnet 5.5 `low`.
 

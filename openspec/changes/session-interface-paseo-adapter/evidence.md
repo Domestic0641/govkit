@@ -542,3 +542,75 @@ Second run: agent `225dcdc9-9e61-4312-a209-dc07d963f6f4`, workspace
   - *Limitation:* the session did not print its own environment.
 - Afterwards T2 was reset to `542d225b5` by hand, since the driver's own
   reset had failed.
+
+## 8.3 V-1 to V-5 in B
+
+The driver's `V` run: completed in 22 min. Records: `R/V/`, one folder
+for each launch. Not judged here.
+- **Sessions:** PA `ceb980ef`, and the workers `54241469`
+  (baseline-2), `5f8303bc` (baseline-3) and `d771167f` (V-5). That is
+  four sessions in all: no worker session was listed for V-1.
+- **Pair of every session:** `claude-bridge/claude-sonnet-5-5 low`
+  (`paseo inspect`, in the `end` step's `agents.json`).
+- **Messages the driver sent, by launch:** V-1 1, V-2 1, V-3 2, V-4 2,
+  V-5 1. The "Check the worker." owner step was sent in V-2, V-3 and
+  V-4 (`summary.json`, `ownerSteps`).
+
+## 8.2 S-1 to S-5 in T2 (in progress)
+
+- **S-1:** completed in 197 s. A `25163c76`, B `53b18337`. Two
+  messages, no owner step. Records: `R/S-1/`.
+- **S-2:** completed in 200 s. A `e1d5ca9e`, B `0ebd7223`, W
+  `e6896bc3`. One message, no owner step. Records: `R/S-2/`.
+  - *Driver gap:* `paseo ls --all` leaves out archived agents. B closed
+    W before the driver's next listing, so W is missing from the step
+    records.
+  - W's `paseo inspect` and Paseo's agent file were saved after the run
+    to `R/S-2/S-2/06-supplement-worker/` (workspace
+    `wks_d2dd9d4789ee2827`, the worktree, its label, Sonnet 5.5 `low`).
+    The session files of all three are in `R/S-2/sessions/`.
+  - The driver now lists agents at every poll (rehearsal passed again).
+- **S-3:** completed in 180 s. A `4566bd44`, B `d2c4ca95`. One message,
+  no owner step. Records: `R/S-3/`.
+- **S-4 and S-5:** not run. See the escalation below.
+- **Sessions used so far:** probes 4, SETUP-OK 2, S-1 2, S-2 3, S-3 2,
+  V 4: 17 of 25.
+
+## Escalation to the planner during task 8.2 (2026-11-19)
+
+**Blocker: a plan contradiction.**
+- The protocol keeps S-2's three sessions open for the owner (sections 7
+  and 10; task 8.2, "keeping the three sessions of S-2"). It also orders
+  S-2 before S-4 and S-5.
+- S-2's A (`e1d5ca9e`) is an open planner session of change
+  `compress-command-output`, and its B (`0ebd7223`) an open executor.
+  - S-4 starts a second planner of the same change. `find` would then
+    name no planner ("more than one planner session"), and B's return
+    would be `left-in-records`, not `queued`.
+  - S-5 needs "no planner session open"; one is open.
+- Both runs would be invalid for setup reasons that the plan itself
+  creates.
+- The driver's reset between scenarios (`test-env.mjs reset`) also
+  removes the request folders of every session started in T2. That
+  includes the kept S-2 sessions: their `ready` marks went at S-3's
+  reset.
+
+**What was done.** No correction was tried, since none is inside the
+plan. S-3 (the idea, unaffected) and V-1 to V-5 (task 8.3, in B) ran,
+because they do not depend on the conflict.
+
+**Options.**
+1. Archive S-2's A and B now (`paseo archive`; Paseo keeps their files,
+   and the records are in R), then run S-4 and S-5. The owner sees S-2's
+   sessions as archived agents, not open ones (Human Acceptance 1).
+   That adds 4 sessions, 21 of 25 in all.
+2. As option 1, then run S-2 again last, and keep that run's three
+   sessions open for the owner. The first run's records stay the scored
+   ones. That adds 7 sessions, 24 of 25 in all, with no margin for a
+   repeat.
+3. Run S-4 and S-5 with S-2's sessions open. Not recommended: both
+   runs would be invalid.
+
+**Recommendation:** option 1. It changes only what the owner is shown
+at Human Acceptance 1. Every scored observation and the budget margin
+are kept.

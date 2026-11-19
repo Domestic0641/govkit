@@ -60,7 +60,8 @@ function listOurs() {
   return l.filter(a => roots.some(r => real(a.cwd)?.startsWith(r)));
 }
 function inspect(id) { const r = paseo('inspect', id, '--json'); return r.hung ? {hung: true} : json(r); }
-// Agents created by this scenario: those listed in its folders that were not listed when it began.
+// Agents created by this scenario: those listed in its folders that were not listed when it began. `paseo ls --all` omits
+// archived agents, so every wait loop calls ours(), and a known agent stays known.
 const before = new Set((listOurs() ?? []).map(a => a.id));
 function ours() { for (const a of listOurs() ?? []) if (!before.has(a.id)) known.add(a.id); return [...known]; }
 
@@ -127,7 +128,7 @@ async function waitTurnEnd(id, what, {place = null, from = null, since = Date.no
   for (;;) {
     check(what);
     if (Date.now() - start > LIM.turn) throw new Stop(`turn watchdog (${LIM.turn} ms) at ${what}`);
-    const i = inspect(id), n = place ? turns(id, place) : null;
+    const i = inspect(id), n = place ? turns(id, place) : null; ours();   // a short-lived session is seen while it lives
     if (i?.Status === 'running') seenRunning = true;
     if (i?.Status === 'idle' && (seenRunning || (from !== null && n !== null && n > from) || (from === null && i.UpdatedAt && Date.parse(i.UpdatedAt) > since))) { log({turnEnded: id, what, ms: Date.now() - start}); return; }
     if (i?.Status === 'closed' || i?.Archived) { log({turnEnded: id, what, closed: true}); return; }
@@ -150,7 +151,7 @@ async function awaitUnprompted(id, what, place) {
   const start = Date.now(), n0 = turns(id, place);
   for (;;) {
     check(what);
-    const i = inspect(id), n = turns(id, place);
+    const i = inspect(id), n = turns(id, place); ours();
     if (i?.Status === 'running' || (n0 !== null && n !== null && n > n0)) { log({unprompted: id, what, ms: Date.now() - start}); return waitTurnEnd(id, what, {place, from: n0, since: start}); }
     if (Date.now() - start > LIM.notice) {
       ownerSteps.push({phase, what}); log({ownerStep: what});
