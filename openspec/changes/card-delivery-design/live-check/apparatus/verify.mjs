@@ -119,7 +119,10 @@ export function verify(dir) {
     for (const pl of places) { if (pl.inMain) p4.push(`${pl.name} is in main's tree`); if (pl.onDiskPrimary) p4.push(`${pl.name} is on disk in the primary checkout`); if (pl.worktrees.length !== 1) p4.push(`${pl.name} has ${pl.worktrees.length} worktrees`); if (!walk(join(dir, 'after', 'records', 'change', pl.name)).length) p4.push(`${pl.name}'s folder is not on its branch`); }
     row('A4 placement: main the built commit, the primary checkout unchanged, the change folder only on its branch in its one worktree', !p4.length, p4.join('; '));
     // A5: the labels
-    const st = storedStates(entries), want = ['idea.intent', ...taken.map(c => routeOf(c.action, c.route)?.to).filter(x => doc.actions.some(a => a.id === x) && ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'].includes(x))];
+    // The kit stores an initial state with label: null at session start, before the first ./osgk call (live-check.md 5a):
+    // that one state is left out; a null or wrong label in any other state still fails below.
+    const all = storedStates(entries), firstOsgk = entries.findIndex(e => e.type === 'message' && e.message?.role === 'assistant' && (e.message.content ?? []).some(b => b.type === 'toolCall' && /\.\/osgk\b/.test(String(b.arguments?.command ?? '')))),
+      st = all.length && !all[0].state?.label && all[0].during == null && (firstOsgk < 0 || all[0].entry < firstOsgk) ? all.slice(1) : all, want = ['idea.intent', ...taken.map(c => routeOf(c.action, c.route)?.to).filter(x => doc.actions.some(a => a.id === x) && ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'].includes(x))];
     const p5 = [];
     for (const s of st) {
       const l = s.state?.label ?? {};
@@ -171,10 +174,10 @@ export function verify(dir) {
     const file = n => { const f = (agent.turns ?? []).find(t => t.nn === String(n).padStart(2, '0'))?.card; return f ? rd(dir, 'cards', f) : null; };
     row('SETUP 2: every part run unasked, until card complete', card2 && card2.complete && card2.unasked, JSON.stringify(card2 && {got: card2.got, parts: card2.parts, unasked: card2.unasked}));
     row('SETUP 2: the parts rejoin to the card file (sha256)', card2?.text && file(2) && sha(card2.text) === sha(file(2)), 'the rejoined parts differ from the card file');
-    const st = storedStates(entries), first = st[0];
+    const st = storedStates(entries), first = st.find(x => x.state?.label); // the first stored state whose label is not null (live-check.md 5a)
     row('SETUP 2: the label idea.intent for idea setup-check, stored by the start call, which showed no label replaced', first && first.state.label?.mode === 'GOVERNED' && first.state.label?.target === 'idea setup-check' && first.state.label?.action === 'idea.intent' && /\.\/osgk idea\.intent setup-check/.test(first.during ?? '') && /no label/.test(t2.find(c => /\.\/osgk idea\.intent setup-check/.test(c.command ?? ''))?.result ?? ''), JSON.stringify(first));
     const ls = js(dir, 'after', 'paseo-ls.json')?.[0], sr = js(dir, 'after', 'session-read.json');
-    row('SETUP 2: Pi\'s and Paseo\'s names', ls?.name === 'idea setup-check · idea.intent · planner' && (sr?.name ?? sr?.session?.name) === 'idea setup-check · idea.intent · planner', `${ls?.name} / ${sr?.name ?? sr?.session?.name}`);
+    row('SETUP 2: Pi\'s and Paseo\'s names', ls?.name === 'planner · idea.intent · idea setup-check' && (sr?.name ?? sr?.session?.name) === 'planner · idea.intent · idea setup-check', `${ls?.name} / ${sr?.name ?? sr?.session?.name}`);
     const g = js(dir, 'turns', '02-state.json')?.given?.rules ?? {}, unheld = (card2?.full ?? []).filter(r => g[r] !== 'held');
     row('SETUP 2: given reports every rule the card printed in full as held', card2 && !unheld.length, unheld.join(', '));
     const s2 = js(dir, 'turns', '02-state.json'), b4 = rd(dir, 'before', 'refs.txt') ?? '';

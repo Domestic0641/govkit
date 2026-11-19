@@ -138,3 +138,22 @@ live-check.md 8754c30b68703490e6aedd713fc714ccf53e1e01ac0dc8edab77b3535c44b088
 - **Not changed:** `verify.mjs`, the protocol and the run record. The protocol does not let the executor change a setup session's pass rows after the fact, and a failed setup session is not run again as it stands (protocol §11).
 - **Options for the planner:** (a) accept the setup session with the two rows read as the base kit gives them (name order `<profile> · <action> · <target>`; the label read from the first state whose label is not null) and record the correction to `verify.mjs` and §5a through a Change Update; or (b) correct `verify.mjs` and §5a the same way and allow one new setup session for `by-name` inside the cap (protocol §11). Recommendation: (a), since the session ran every other condition and a second paid session would show the same two rows.
 - Tasks 4.1 to 4.4 are not ticked; no counted run was started.
+
+### 4.0 `verify.mjs` corrected as protocol §5a gives it (escalation 1)
+
+- **Change** (`live-check/apparatus/verify.mjs` only; the kit is unchanged): the SETUP label row reads the first stored state whose label is not null; the SETUP names row expects `planner · idea.intent · idea setup-check`; row A5 leaves out one state, the first stored, when its label is null, it was stored outside any tool call, and it comes before the first `./osgk` call. Any other null or wrong label still fails A5.
+- **Known answers** (records in `~/.cache/osgk-work/w3-live/`; old = `verify.mjs` at the previous tip, new = corrected):
+  - `setup-by-name`: old fails the two rows (label, names); new passes every SETUP row, exit 0. The only differences between old and new output are those two rows.
+  - Rehearsal records `p-1` and `n-1`, and the copies of C3b's `a-3` and `a-4` (`scratch/`): old and new output identical, exit 0, every row as before.
+  - Copy of `p-1` with an initial `label: null` state put first (`scratch/p-1-init`): A5 passes, exit 0.
+  - Copy of `p-1` with a `label: null` state put after the first stored state, so after the first `./osgk` call (`scratch/p-1-late`): A5 fails (`a label {}`), exit 1.
+- **Freeze, renewed for the apparatus only.** The kit's tree id is unchanged (`git rev-parse HEAD:openspec-kit2` = `71b30b2f9eec984827ee3093e9bc574fa734b2c3`, the tree installed in T). Brief A and the other apparatus files are unchanged from §3.6. New hashes:
+
+```
+verify.mjs 2a5cf345f56e44ed560088c98f9df4c50dea30e38be076895f732743844daf20
+live-check.md ec577785cc52ef3e6045fea54a06e9352691b1e8bf2137c95a5ca89a5ea1d742
+```
+
+### 4.1 The setup session for `by-name`: accepted
+
+- Accepted by the planner on this proof (plan-review.md, escalation 1): both SETUP rows pass on the `setup-by-name` record under the corrected `verify.mjs` (4.0). No new setup session is run. Sessions used: 1 of 22.
