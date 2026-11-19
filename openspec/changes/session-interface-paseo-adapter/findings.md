@@ -188,3 +188,22 @@ acceptance summary carries:
 - Named gaps N1 to N3 and design gaps P1 to P11 are open.
 
 **Human Acceptance 1:** pending the owner.
+
+### Human Acceptance (2026-11-19)
+
+- **Human Acceptance 1: passed.** The owner looked at T2's project in
+  Paseo and confirmed each point of the reworded criterion: the planner
+  session in the change's entry ("yes"), the executor in the worktree's
+  entry ("yes"), the worker closed ("correct") and no nesting
+  ("correct"). The owner's one objection, the order of a session's
+  name, was corrected (design D14) and shown in the acceptance request
+  with the limits listed in round 3. The owner's answer to that
+  request:
+
+  > approve and complete.
+
+- **Limitation:** the owner's look came before the names were changed;
+  the request gave the new names as `paseo ls` shows them, and the
+  owner approved on that.
+- **Completion:** approved by the same words. Change Complete starts in
+  a fresh session.
