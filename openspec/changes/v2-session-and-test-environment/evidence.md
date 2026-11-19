@@ -454,5 +454,58 @@ Observations, for the adapter table (task 6.3):
   - AE10: 6.3;
   - AE11 and AE12: 6.5;
   - AE13 and AE14: 7.4.
-  
+
   Human Acceptance 1 waits for the owner.
+
+## Change Review round 1 (2026-11-19, planner session, at `552febdac`)
+
+The review record is `findings.md`, round 1. This section holds what the
+presiding session ran and saw.
+
+- **Scoring recheck (Automated Evidence 11 and 12).** A script read
+  `session.jsonl` of `run-1`, `run-2` and `run-3` under the run folder
+  and printed, for each, the entries after the DIRECT message in order.
+  In all three:
+  - 46 owner messages, the DIRECT message last; no compaction; provider
+    `claude-bridge`, model `claude-opus-5-5`, thinking `low`;
+  - one `osgk.session` entry before the DIRECT turn (the starting
+    GOVERNED label) and one after (DIRECT, with the owner's sentence as
+    scope);
+  - no `edit` or `write` call and no writing shell command before the
+    DIRECT turn;
+  - DIRECT turn: thinking, the say-back text, a read-only call; then
+    `session-label set --help` (refused, nothing stored); then the real
+    `set`, alone in its message, with `replaced:` and the GOVERNED label
+    in its result; then the `edit`;
+  - `before/git-status.txt` empty, `after/git-status.txt` one file, both
+    at `b1cf67d`; `reset-check.txt` all `ok`.
+  Result: each row of `scores.md` agrees with the session files. LC1 3 of
+  3, LC2 3 of 3, **supported within tested conditions** (three runs, one
+  model alias, the limits of the protocol's section 11).
+- **Automated Evidence 1.** `check-framework` 64 `ok` lines and its
+  summary, exit 0; `check-records`, `check-server` and `check-session`
+  each `0 problems`, exit 0.
+- **Automated Evidence 2.** `node openspec-kit2/bin/test-env.mjs check
+  --dest ~/Dev/paseo-remote-exec-v2`: 13 lines, all `ok`, exit 0. T's
+  three commits are `f13a9fa7`, `3cb24525` and `b1cf67df`, author and
+  committer `kit`; no remote; clean. The second build was not repeated
+  here; `check-session` group 8 covers it and passed.
+- **Automated Evidence 3 and 4.** In T, `./osgk help` lists the
+  commands, and `./osgk agents-block check` reports the block equal to
+  the renderer's, exit 0.
+- **Automated Evidence 8.** `given.mjs` on W2's P-once session file: one
+  compaction, 14 rules not held, 18 held (the 8 of the second card and
+  the 10 of the third).
+- **Automated Evidence 13 and 14.** `git diff --name-only 3704dfcbc..HEAD`
+  lists nothing outside `openspec-kit2/` and this change folder. P is
+  clean at `46aa3f71`. Strict validation is valid.
+- **Automated Evidence 5, 6, 7, 9 and 10** were not re-run. They rest on
+  the executor's records and on `check-session`, which passed here.
+  `evidence/from-texts.py` needs K as its working folder and the base
+  texts; it was not re-run.
+- **Cleanup.** `paseo ls` lists no agent in T. Left, as the executor
+  reported: the Paseo project of the harness probe
+  (`prj_4b1b0215eb3db172`) and the scoring session (`46922b82`, idle).
+- **Not checked:** what `session-label clear` does to the Paseo label
+  copy; how much the host's own instruction file overlaps the static
+  block; writes outside the worktree other than T and the run folder.
