@@ -305,8 +305,11 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
 });
 
 // Group 8: the helpers (D5, D6) on a scratch repository. OpenSpec's CLI is a stub (OSGK_OPENSPEC_CLI).
-const P = await imp('bin/lib/project.mjs');
-await group(8, 'the helpers: active-changes and project-context on a scratch repository', async () => {
+const P = await imp('bin/lib/project.mjs'), CP = await imp('bin/lib/change-place.mjs');
+const cleanEnvG8 = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+const revParse = (repo, ref) => { try { return G(repo, ['rev-parse', '--verify', '--quiet', ref]).trim(); } catch { return null; } };
+const ledgerOf = (name, idea) => `# Change ledger\n\n---\n\nrecord: change-ledger\nentry: 1\nkind: origin\nchange: ${name}\nidea: ${idea}\ndate: 2026-11-19\n`;
+await group(8, 'the helpers: active-changes, project-context, active-change-paths, openspec-show, target-creation-check and worktree on a scratch repository', async () => {
   const p = [], repo = scratchRepo(join(TMP, 'g8-repo'));
   G(repo, ['branch', 'change/merged']); commitOn(repo, 'change/merged', {'merged.txt': 'merged\n'}, 'merged');
   G(repo, ['merge', '-q', '--no-edit', 'change/merged']);
@@ -336,6 +339,79 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   writeFileSync(join(repo, 'AGENTS.md'), '# A\n\n## Repository publication policy\n\nPolicy: balanced\n');
   r = P.projectContext(repo, {env});
   expect(p, r.context.context === 'context: |\n  Tech: Node.' && r.context.rules === 'rules:\n  tasks:\n    - small' && r.context.policy === 'Policy: balanced', `project-context does not return the context, the rules and the policy line: ${JSON.stringify(r.context)}`);
+  // active-change-paths: shared paths named by change (the branch's diff and its design's "may change" section)
+  commitOn(repo, 'change/open', {'openspec/changes/open/design.md': '# D\n\n## Files and state it may change\n\n- `src/app.js`\n- `docs/`\n\n## Other\n\n`not/this.md`\n'}, 'design');
+  const ap = CP.activeChangePaths(repo, ['src/app.js', 'docs/guide.md', 'openspec/changes/open/proposal.md', 'not/this.md', 'elsewhere.txt']);
+  expect(p, ap.changes[0]?.designed.join() === 'src/app.js,docs/' && ap.changes[0].changed.includes('openspec/changes/open/proposal.md'), `active-change-paths does not read the diff and the design: ${JSON.stringify(ap.changes[0])}`);
+  expect(p, ap.shared.map(x => `${x.path}:${x.changes.join('+')}`).join() === 'src/app.js:open,docs/guide.md:open,openspec/changes/open/proposal.md:open', `shared paths: ${JSON.stringify(ap.shared)}`);
+  // openspec-show: each option and the CLI version
+  const show = join(stubDir, 'openspec-show');
+  writeFileSync(show, `#!/usr/bin/env node
+const a=process.argv.slice(2);if(a[0]==='--version'){console.log('1.2.3');process.exit(0)}
+if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}console.log(JSON.stringify({args:a,cwd:process.cwd()}));process.exit(0)}process.exit(3);
+`); chmodSync(show, 0o755);
+  const senv = {...process.env, OSGK_OPENSPEC_CLI: show};
+  let sh = CP.openspecShow(repo, 'alpha', {type: 'spec', env: senv});
+  expect(p, sh.ok && sh.version === '1.2.3' && sh.result.args.join(' ') === 'show alpha --json --type spec', `openspec-show --type spec: ${JSON.stringify(sh)}`);
+  sh = CP.openspecShow(repo, 'gamma', {type: 'change', deltasOnly: true, env: senv});
+  expect(p, sh.ok && sh.result.args.join(' ') === 'show gamma --json --type change --deltas-only', `openspec-show --deltas-only: ${JSON.stringify(sh)}`);
+  sh = CP.openspecShow(repo, 'open', {env: senv});
+  expect(p, !sh.ok && /lives on its branch change\/open .*no worktree/.test(sh.where), `a change on its branch with no worktree: ${JSON.stringify(sh)}`);
+  expect(p, !CP.openspecShow(repo, 'bad', {env: senv}).ok, 'a failing openspec show is not reported');
+  // target-creation-check: clear, collision (folder, archive, archive branch, foreign branch), changed, incomplete, reuse
+  let t = CP.targetCreationCheck(repo, 'fresh');
+  expect(p, t.result === 'clear' && t.coverage.includes(CP.NO_PULL_REQUESTS), `a new name: ${JSON.stringify(t)}`);
+  commitOn(repo, 'main', {'openspec/changes/onmain/proposal.md': 'x\n', 'openspec/changes/archive/2026-01-02-old/proposal.md': 'x\n'}, 'folders');
+  G(repo, ['branch', 'archive/change/gone2']);
+  for (const [n, re] of [['onmain', /openspec\/changes\/onmain\/ on the default/], ['old', /archive\/2026-01-02-old/], ['gone2', /archive\/change\/gone2/], ['open', /refs\/heads\/change\/open/]]) {
+    t = CP.targetCreationCheck(repo, n, {idea: 'someone'});
+    expect(p, t.result === 'collision' && t.found.some(f => re.test(f)), `${n} is not a collision: ${JSON.stringify(t)}`);
+  }
+  t = CP.targetCreationCheck(repo, 'fresh', {between: () => G(repo, ['branch', 'moved-meanwhile'])});
+  expect(p, t.result === 'changed', `a ref moved while it read: ${t.result}`);
+  const bare = scratchRepo(join(TMP, 'g8-detached')); G(bare, ['checkout', '-q', '--detach']);
+  t = CP.targetCreationCheck(bare, 'fresh');
+  expect(p, t.result === 'incomplete' && t.unread.some(u => /default branch/.test(u)), `a source it could not read: ${JSON.stringify(t)}`);
+  G(repo, ['branch', 'change/empty']);
+  t = CP.targetCreationCheck(repo, 'empty');
+  expect(p, t.result === 'clear' && /no commit beyond the default/.test(t.reuse.join()), `an empty branch is not reuse: ${JSON.stringify(t)}`);
+  G(repo, ['branch', 'change/mine', 'main']); commitOn(repo, 'change/mine', {'openspec/changes/mine/ledger.md': ledgerOf('mine', 'my-idea')}, 'origin');
+  t = CP.targetCreationCheck(repo, 'mine', {idea: 'my-idea'});
+  expect(p, t.result === 'clear' && /origin entry names idea my-idea/.test(t.reuse.join()), `the change's own branch is not reuse: ${JSON.stringify(t)}`);
+  expect(p, CP.targetCreationCheck(repo, 'mine', {idea: 'other-idea'}).result === 'collision', 'another idea\'s branch is not a collision');
+  // worktree create: the branch at the observed tip under .osgk-worktrees/, the exclude line, a clean status; reuse; refusals
+  const observed = G(repo, ['rev-parse', 'main~1']).trim();
+  const status0 = G(repo, ['status', '--porcelain']);
+  let w = CP.worktreeCreate(repo, 'fresh', {base: observed});
+  const place = join(repo, '.osgk-worktrees', 'fresh');
+  expect(p, w.ok && w.created && w.path === place && G(repo, ['rev-parse', 'change/fresh']).trim() === observed && w.tip === observed, `worktree create: ${JSON.stringify(w)}`);
+  expect(p, readFileSync(join(repo, '.git/info/exclude'), 'utf8').split('\n').filter(l => l === '/.osgk-worktrees/').length === 1 && G(repo, ['status', '--porcelain']) === status0, 'the exclude line is missing or git status changed');
+  expect(p, /next, inside the worktree: cd .* && openspec new change fresh/.test(CP.renderCreate(w)), 'create does not end with the call that makes the change folder');
+  w = CP.worktreeCreate(repo, 'fresh', {base: observed});
+  expect(p, w.ok && !w.created && w.path === place && !w.excluded && CP.worktreeList(repo).filter(x => x.branch === 'change/fresh').length === 1, `a second call does not reuse: ${JSON.stringify(w)}`);
+  w = CP.worktreeCreate(repo, 'mine', {idea: 'my-idea'});
+  expect(p, w.ok && w.created && w.reusedBranch && w.branch === 'change/mine', `the change's own branch is not checked out: ${JSON.stringify(w)}`);
+  w = CP.worktreeCreate(repo, 'open', {idea: 'someone'});
+  expect(p, !w.ok && w.check.result === 'collision' && !existsSync(join(repo, '.osgk-worktrees', 'open')), 'a collision makes a worktree');
+  G(repo, ['worktree', 'add', '-q', '--detach', join(repo, '.osgk-worktrees', 'foreign'), 'main']);
+  const wf = CP.worktreeCreate(repo, 'foreign');
+  w = CP.targetCreationCheck(repo, 'foreign');
+  expect(p, !wf.ok && w.result === 'collision' && !revParse(repo, 'refs/heads/change/foreign'), `a foreign checkout at the place is not refused: ${JSON.stringify(w)}`);
+  // verify and its refusals
+  const v = CP.worktreeVerify(repo, 'fresh');
+  expect(p, v.path === place && v.branch === 'change/fresh' && v.tip === observed, `worktree verify: ${JSON.stringify(v)}`);
+  const refusal = n => { try { CP.worktreeVerify(repo, n); return null; } catch (e) { return e.message; } };
+  expect(p, /no registered worktree holds change\/empty/.test(refusal('empty') ?? ''), 'verify with no worktree is not refused');
+  expect(p, /detached HEAD/.test(refusal('foreign') ?? ''), 'verify of a detached worktree is not refused');
+  G(repo, ['checkout', '-q', 'change/empty']);
+  expect(p, /primary checkout has change\/empty/.test(refusal('empty') ?? ''), 'verify of the primary checkout is not refused');
+  G(repo, ['checkout', '-q', 'main']);
+  expect(p, /not a change name/.test(refusal('../x') ?? ''), 'a bad name is not refused');
+  // the entry point
+  const ep = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'worktree', 'path', 'fresh', '--repo', repo], {encoding: 'utf8', env: cleanEnvG8()});
+  expect(p, ep.status === 0 && ep.stdout.trim() === place, `osgk worktree path: ${ep.status} ${ep.stdout}${ep.stderr}`);
+  const tc = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'target-creation-check', 'change', 'open', '--repo', repo], {encoding: 'utf8', env: cleanEnvG8()});
+  expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   return p;
 });
 

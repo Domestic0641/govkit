@@ -52,3 +52,41 @@ session interface's later item.
 - **Interim behaviour:** `change.propose`'s route makes the commit;
   `change.write` is not built.
 - **Suggested destination:** C4.
+
+## G5. Open pull requests are not read
+
+- **Passage:** F, helper `target-creation-check` ("every open unmerged
+  pull request head (drafts and necessary forks included)").
+- **Case:** reading pull requests needs a forge and its API, and T has no
+  remote to prove such a read on.
+- **Interim behaviour:** `K/bin/lib/change-place.mjs`,
+  `targetCreationCheck`, reads the default branch, every local and
+  remote-tracking `change/<name>` and `archive/change/<name>`, and every
+  registered worktree. Its coverage line says `open pull requests are not
+  read`.
+- **Suggested destination:** `checkpoint-publish`, with the policy's
+  remote reads.
+
+## G6. Where a change's worktree is put with no harness workspace
+
+- **Passage:** F, helper `worktree` ("creates or reuses the change's
+  branch and worktree"); S, a workspace for each target.
+- **Case:** F does not say where the worktree goes when no harness
+  workspace is made for the target.
+- **Interim behaviour:** `<primary checkout>/.osgk-worktrees/<name>`,
+  with `/.osgk-worktrees/` added to `.git/info/exclude` when it is
+  missing, so the primary checkout's `git status` stays clean. No Paseo
+  workspace is made.
+- **Suggested destination:** S, with a workspace for each target.
+
+## G7. The bootstrap preflight is not run before `openspec new change`
+
+- **Passage:** F, `change.propose`, `write-meaning` (the change folder is
+  `change.propose`'s scaffold); the bootstrap preflight
+  (`openspec-preflight`).
+- **Case:** `openspec-preflight` is not built, so nothing checks the
+  OpenSpec runtime before the folder is made.
+- **Interim behaviour:** `worktree create` ends by printing the call
+  `openspec new change <name>`, to be run inside the new worktree; no
+  preflight runs.
+- **Suggested destination:** C4.

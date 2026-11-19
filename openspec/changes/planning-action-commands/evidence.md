@@ -366,3 +366,47 @@ parts with the two lines taken off rejoin to the card byte for byte. No
 other checker reads the two lines (grep of `K/bin`). Result: group 4
 `ok`, `check-actions` `0 problems`; `check-framework` only `ok` lines,
 `check-records` and `check-server` `0 problems`, `check-session` exit 0.
+
+## Task 4.1: the four helpers (Automated Evidence 7, the helpers' part)
+
+New: `K/bin/lib/change-place.mjs` and the scripts
+`K/bin/active-change-paths.mjs`, `K/bin/openspec-show.mjs`,
+`K/bin/target-creation-check.mjs` and `K/bin/worktree.mjs`, each
+printing the rest of its Definition at use (`withContract`), with
+`--json` printing only the result. All four are in `osgk.mjs` and in
+`K/install-manifest.txt` (group 8 of `check-session` runs each from the
+installed copy). `design-gaps.md` gains G5 (open pull requests not
+read), G6 (where the worktree goes with no harness workspace) and G7
+(no bootstrap preflight before `openspec new change`). `worktree create`
+ends with `next, inside the worktree: cd <path> && openspec new change
+<name>`.
+
+Group 8 of `check-actions` now also proves, on a scratch repository:
+
+- `active-change-paths`: the branch's diff against the merge base and
+  the paths under the design's "may change" heading; given paths shared,
+  named by change; a path elsewhere not shared.
+- `openspec-show`: `--type spec`, `--type change --deltas-only`, the CLI
+  version (`1.2.3` from the stub), a failing show reported, and a change
+  living on its branch with no worktree told where it is.
+- `target-creation-check`: `clear` for a new name with the
+  pull-request coverage line; `collision` for a folder on the default,
+  an archive folder, an `archive/change/` branch and another change's
+  branch; `changed` when a ref moves during the read; `incomplete` when
+  the default branch cannot be read (detached primary, no remote);
+  reuse for an empty `change/<name>` and for a branch whose ledger
+  origin entry names the calling idea, `collision` for another idea.
+- `worktree create`: branch `change/fresh` and its worktree at
+  `.osgk-worktrees/fresh` at the observed commit (`main~1`, not the
+  tip), one exclude line, `git status` unchanged; a second call reuses
+  with no second line or worktree; the change's own existing branch
+  checked out; a collision and a foreign detached checkout at the place
+  refused with no branch made.
+- `worktree verify`: path, branch and tip; refusals for no worktree, a
+  detached worktree, the primary checkout holding the branch, and a bad
+  name. `osgk worktree path` and `osgk target-creation-check` through
+  the entry point (exit 1 and the contract on a collision).
+
+Result: all `check-actions` groups `ok`, `0 problems`; `check-framework`
+only `ok` lines, `check-records` and `check-server` `0 problems`,
+`check-session` exit 0.

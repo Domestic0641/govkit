@@ -21,6 +21,10 @@ export const COMMANDS = {
   'chain-reader': ['chain-reader.mjs', [], 'read a target\'s chain of records'],
   'idea-state': ['idea-state.mjs', [], 'the state of an idea'],
   'active-changes': ['active-changes.mjs', [], 'list the active changes with their files at the tip'],
+  'active-change-paths': ['active-change-paths.mjs', [], 'the paths each active change changes or may change, and those shared'],
+  'openspec-show': ['openspec-show.mjs', [], 'openspec show <name> --json, with the CLI version'],
+  'target-creation-check': ['target-creation-check.mjs', [], 'check that no target has a new change\'s name'],
+  'worktree': ['worktree.mjs', [], 'create, verify or print a change\'s worktree'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };

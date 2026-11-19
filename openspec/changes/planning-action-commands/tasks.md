@@ -158,7 +158,7 @@ return to the planner.
 
 ## 4. `change.propose` creates the change on its own branch
 
-- [ ] 4.1 Write `K/bin/active-change-paths.mjs`,
+- [x] 4.1 Write `K/bin/active-change-paths.mjs`,
   `K/bin/openspec-show.mjs`, `K/bin/target-creation-check.mjs` and
   `K/bin/worktree.mjs` as design D6 gives them, each printing the rest
   of its Definition at use, and add them to `osgk.mjs`. Add to

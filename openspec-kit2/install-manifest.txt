@@ -16,3 +16,7 @@ bin/agents-block.mjs
 bin/action.mjs
 bin/active-changes.mjs
 bin/project-context.mjs
+bin/active-change-paths.mjs
+bin/openspec-show.mjs
+bin/target-creation-check.mjs
+bin/worktree.mjs
