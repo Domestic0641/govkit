@@ -366,6 +366,24 @@ the executor. The planner records the owner's go-ahead under "The
 owner's go-ahead for the corrected plan", below this section, and no
 task of the second batch's group (7b) starts before it is there.
 
+## The owner's go-ahead for the corrected plan
+
+After the four answers the planner asked for the go-ahead as a separate
+item. The owner first asked whether the new design solves paging and
+reliable delivery, and what the independent reviewers said. The planner
+answered that it should make a whole card reach the agent on Pi, which
+is not yet proven; that it does not remove paging or show that the agent
+uses what it receives; and that the choice was to go ahead with this
+plan and take the delivery redesign through the roadmap afterwards, or
+to stop and redesign first. The owner answered on 2026-11-19, word for
+word:
+
+> ok proceed.
+
+So the corrected plan, stable at Plan Review round 10, passes to Change
+Execute. The redesign of what a card holds is left for the roadmap
+(task 8.5 records it).
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received

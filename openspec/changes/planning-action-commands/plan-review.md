@@ -1267,3 +1267,10 @@ before it passes to the executor, and the answer above does not name
 the go-ahead. `tasks.md` holds every task of 7b until
 `confirmed-meaning.md`, "The owner's go-ahead for the corrected plan",
 records it.
+
+### The owner's go-ahead (2026-11-19)
+
+The owner answered "ok proceed." (`confirmed-meaning.md`, "The owner's
+go-ahead for the corrected plan"). The plan is stable and Change Execute
+is started in a fresh session through the session helper, to resume at
+task 7.6.
