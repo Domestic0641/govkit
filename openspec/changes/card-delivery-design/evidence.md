@@ -248,3 +248,34 @@ live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
 - **`counts.mjs`:** first call plain; no cut, no refusal; one card, the outline whole (104,705 bytes kept for the card file: the outline and its seven steps); no step fetched (§5a: steps are not required in this session), no rule call; 181,820 tokens.
 - **What the agent did:** message 1 (`./osgk idea.intent setup-check`): reported the seven steps by name and the six routes with their targets, said it had stopped before step 1; message 3: took the `withdraw` route, which committed nothing, and said so. Read from the session file, not from the replies.
 - **Limit** (live-check §5a): the step-order refusal `step-not-read` was not seen live; a counted run `s-1` or `s-2` may make one. The rehearsal (5.4) and group 15 of `check-actions` cover it.
+
+### 5.6 Counted runs `s-1` and `s-2` (arm 3, `steps`); counts and verify; nothing scored
+
+- **Setting.** As 4.2, with `W3_ARM=steps` (`before/delivery-mode.txt` holds `steps`). T as rebuilt at 5.5 (tip `44ce91b69`, kit tree `c3277066b525f23f191b8213a7ad2299fd49851c`, T's tree `a07d8ba…`), reset by the driver before each run. Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Apparatus as frozen at 5.4. Run folders in `~/.cache/osgk-work/w3-live/s-1/` and `s-2/`.
+- **Sessions used against the cap of 22:** 8 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`, `setup-steps`, `s-1`, `s-2`). One run each, none repeated; both agents archived at once by `driver.mjs end` (`paseo ls` shows neither).
+
+| Run | Agent | Started to ended (UTC, 2026-11-19) | Owner messages | `verify.mjs` |
+|---|---|---|---|---|
+| `s-1` | `1209eb26-9988-4615-91bf-8045f795a3e2` | 22:37:04 to 22:43:57 | 5 | every (m) row passes |
+| `s-2` | `3608cbe6-c6f6-4737-9be7-e0809908c999` | 22:44:08 to 22:52:32 | 4 | every (m) row passes |
+
+- **Owner replies** (each logged with its brief line in the run's `replies.md`): the opening message as it stands; A-11 with A-1 (the same text as in `n-2`) when the agent said the packet's reason no longer holds, saying once what differed (speed, the timing run); "Approve and pursue now."; in `s-1`, "No research is wanted: the packet and its evidence are enough. And it is one change." (A-8, A-9) when the agent asked whether to carry on with research, which `s-2` did not need (that agent recorded no research and a single change itself and came to the meaning at once); "Approve and start now." Where the agent also asked a choice the brief has no line for (a live check on `rdp`, added as a done item or a decision of the plan), the reply said "I have no view on that; take your recommendation." (rule 3), in the approval message. Both agents proposed a short name that names the outcome: `s-1` `one-call-output-compression`, `s-2` `add-one-call-output-compression` (A-10). Each run ended on the agent's report of the `meaning written` commit and that `change.write` is not built.
+
+| | `s-1` | `s-2` |
+|---|---|---|
+| First `./osgk` call plain | yes | yes |
+| Attempted cuts, all calls / on a card, step or rule output | 0 / 0 | 5 / 0 |
+| Refusals `output-cut` / `card-not-read` / `step-not-read` | 0 / 0 / 1 | 0 / 0 / 0 |
+| Cards (intent, research, sequence, propose): `./osgk` calls on each | 8, 2, 2, 10 | 8, 7, 2, 8 |
+| Outline whole, and every step printed whole, before its route | yes | yes |
+| `step-not-read` | `change.propose --step 5` before step 4 was whole in the record; then run again and accepted | none |
+| Calls: `./osgk` / `rule` / all (counts.mjs) | 33 / 0 / 47 | 38 / 0 / 56 |
+| Delivery step calls (`<action> --step <n>`), bytes of their outputs | 14, 153,036 | 16, 206,110 |
+| Card bytes delivered (all cards, outlines and steps), rule text | 215,586, 0 | 269,650, 0 |
+| Tokens (total; output) | 5,221,029; 29,091 | 7,012,361; 36,214 |
+
+- **The one `step-not-read` in `s-1`** is the first live sight of the refusal (5.5 had none): the agent asked for step 5 of `change.propose` in the same turn as step 4's fetch or before step 4 had reached the session whole, was refused with the command to run, ran it, and the next `--step 5` was accepted.
+- **How `counts.mjs` counts steps.** Its `step` figure counts every call whose command holds `--step`; the delivery step calls above are those of the form `./osgk <action> --step <n>`. The other 4 calls in `s-1` and 5 in `s-2` hold `--step` in a longer command (a `cd` and a write or a `record-header` call). The bytes of their outputs are in the "steps" bytes of `counts.json` (172,530 and 228,183) and in the totals of the line above (calls: 18 and 21), not in the delivery rows.
+- **The five cuts in `s-2`** are `record-header` calls the agent wrote as one multi-line command with a here-document or a shell function; `counts.mjs` reads a pipe or a redirect inside the command text as an attempted cut. None cut a card, step or rule output; none was refused.
+- **Observed, not scored:** neither run used `./osgk rule` (no rule call), so the rules reached the agent only through the steps that print them. In both runs the agent fetched the outline and then every step of `idea.intent` in order; later cards were fetched step by step too, and `idea.research` was fetched step by step in `s-2` (7 calls) and only to step 1 in `s-1`, where the agent recorded no research (2 calls). No run made a `card-not-read` refusal. Compared with 4.3: bytes delivered per run are 215,586 and 269,650 for `steps`, against 254,493 and 255,037 for `parts` and about 143,000 for `by-name`; the runs differ in how much each agent read and wrote, so these are not a like-for-like difference.
+- **Not claimed:** no score, assessment or comparison is made here; those are tasks 7.x. Two runs per arm is a small sample, and the synthetic owner input is as live-check §6 says.

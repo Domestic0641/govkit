@@ -145,7 +145,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
   freeze for this tip.
 - [x] 5.5 The setup session for `steps` (protocol §5a). A failure returns
   to the planner (protocol §11).
-- [ ] 5.6 Counted runs `s-1`, `s-2`, then counts and records as 4.3.
+- [x] 5.6 Counted runs `s-1`, `s-2`, then counts and records as 4.3.
 
 ## 6. Arm 4: rules loaded by the harness
 
