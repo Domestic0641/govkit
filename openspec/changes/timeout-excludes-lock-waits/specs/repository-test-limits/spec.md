@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Test runs on one host do not overlap
-The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each heavy run (`./osgk-test --integration` and the pre-integration check), through a holder process that test processes do not inherit. The fast tier (`./osgk-test` without arguments) SHALL NOT take or wait for the lock. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. When `OSGK_LOCK_WAIT_FILE` is set, the runner SHALL report its waits there, including one in progress, with atomic writes. Where `flock` is unavailable the runner SHALL warn and run without the lock.
+The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for the whole of each heavy run (`./osgk-test --integration` and the pre-integration check), through a holder process that test processes do not inherit. The fast tier (`./osgk-test` without arguments) SHALL NOT take or wait for the lock. A busy lock SHALL be reported and waited for, and the wait SHALL NOT count toward lane time. The runner SHALL report waits in `OSGK_LOCK_WAIT_FILE` when it is set. Where `flock` is unavailable the runner SHALL warn and run without the lock.
 
 #### Scenario: Lock busy
 - **WHEN** another run holds the lock
@@ -29,4 +29,4 @@ The shared test runner SHALL hold one host-wide lock, `/tmp/host-test.lock`, for
 
 #### Scenario: Wait reported to the integration check
 - **WHEN** the integration check sets `OSGK_LOCK_WAIT_FILE` and the run waits 30 s for the lock
-- **THEN** the file shows the wait in progress while it lasts and the completed total grows by about 30 afterwards
+- **THEN** each atomic write shows the wait in progress while it lasts, and the completed total grows by about 30 afterwards

@@ -3,7 +3,7 @@
 ### Requirement: Completion performs only authorized operations and reports recoverable failure
 Completion SHALL NOT implement or silently fix delivery work. It MAY perform
 only the authorized specification updates, archive, link, validation,
-checkpoint, integration, cleanup and large-test disposal work. Large-test disposal SHALL delete only large test files the change added that its plan did not name as the route's one allowed large test, inside completion checkpoint **C**. A waiver changes a check's recorded
+checkpoint, integration, cleanup and large-test disposal work. A waiver changes a check's recorded
 result, not whether an operation succeeded. A failed check that was not
 waived, or a failed completion operation, SHALL leave or report the exact
 recoverable state.
@@ -19,6 +19,10 @@ recoverable state.
 #### Scenario: Unplanned large test disposed of
 - **WHEN** the change added a large test that its plan did not name
 - **THEN** completion deletes it in **C** and records its path with **A** as the commit that held it
+
+#### Scenario: Planned or existing large test kept
+- **WHEN** a large test was named in the plan as the route's one allowed large test, or existed before the change
+- **THEN** completion does not delete it
 
 ### Requirement: A failing check stops integration
 A `fail`, `timed-out` or `invalid-declaration` result SHALL stop integration before any effect and be recorded in `evidence.md`. Before the real archive it follows the pre-archive failure requirement, and after it the judged-stop and resume route. Only an exact owner waiver naming the change, the failing result, the checked tree id and the risk MAY continue integration; Complete SHALL record `pre-integration check: waived` and SHALL NOT describe the check as passed.
