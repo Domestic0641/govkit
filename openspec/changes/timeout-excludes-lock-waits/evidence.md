@@ -175,3 +175,25 @@ keep their meaning. No target is unresolved.
 - Human Acceptance 1 (upgrade notes are actionable) is pending.
 - Independent review is pending; the full declared pre-integration check runs at
   Change Complete.
+
+## Change Complete: practice archive stopped (pre-archive)
+
+- **Accepted A:** `b53e5542`. **Target T:** `13a1a5a3` (`main`, unchanged since the
+  merge base).
+- **Large-test disposal:** no test file was added by the change, so nothing was
+  deleted or recorded.
+- **Origin item:** Item 4b Status prepared as Done, rehearsed with
+  `--roadmap-file`, then restored to the preparation-entry bytes (clean tree).
+- **Result:** `openspec-archive-rehearsal.mjs --target-ref 13a1a5a3
+  --run-integration-check --json` returned `integration-check-failed`.
+  - Run from T's declaration (`.osgk/integration-check.yaml`, `timeout: 900`):
+    `invalid-declaration`, reason `timeout-above-ceiling: 600 s maximum`.
+    Checked tree `901a470547dbfafed2ddc539396d57a6151a79ef`.
+  - Run from the change branch's declaration (digest `a614c071…`): `pass`,
+    exit 0, 145962 ms, same tree.
+- **Cause:** this change introduces the 600 s ceiling and also lowers the
+  declaration's timeout. T still holds the old 900 s value, so the new helper
+  rejects T's declaration. The merge would replace it with the change's value.
+- **State:** nothing archived, linked, synchronized or integrated; the change
+  stays active. Complete cannot continue without an exact owner waiver of the
+  pre-integration check failure.
