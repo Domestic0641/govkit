@@ -21,7 +21,7 @@ From:
 
 To:
 
-> **Not built yet.** `--from-follow-up`, an option of `start` and `branch`, is not built: the call is refused, and an action that needs it stops and reports it. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
+> **Not built yet.** Two things are not built: `--from-follow-up`, an option of `start` and `branch`, and a session with the profile `reviewer`. Each call is refused, and an action that needs one stops and reports it; until the reviewer's session is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, as `reviewer-dispatch` says. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
 
 ## 2. F, `session`: `return`
 
@@ -67,7 +67,7 @@ In the Kit source, from:
 
 To:
 
-> `read`, and `find` with a target, were built by change `v2-session-and-test-environment` (roadmap `action-framework`, item C3a) as `openspec-kit2/bin/session.mjs`; the other operations and the overview by change `session-interface-paseo-adapter` (item Sa). That change also added `queued` to `return`, and the notice of "When a started session's turn ends" (owner, 2026-11-19, on the failure survey of today's helper: the change's `failure-catalogue.md`, rows F1 and F2; its `confirmed-meaning.md`). `--from-follow-up` is roadmap item Sb's.
+> `read`, and `find` with a target, were built by change `v2-session-and-test-environment` (roadmap `action-framework`, item C3a) as `openspec-kit2/bin/session.mjs`; the other operations and the overview by change `session-interface-paseo-adapter` (item Sa). That change also added `queued` to `return`, and the notice of "When a started session's turn ends" (owner, 2026-11-19, on the failure survey of today's helper: the change's `failure-catalogue.md`, rows F1 and F2; its `confirmed-meaning.md`). `--from-follow-up` is roadmap item Sb's, and the reviewer's session is item C4's.
 
 ## 5. F, `sessions.waiting`
 
@@ -158,7 +158,7 @@ In the Pi table:
 
 In the Claude Code table:
 
-> | `return`, the notice | Deliver a packet when the receiving session's turn ends, and know from inside a session that its turn ended | Gap: `claude --help` shows no event at the end of a turn. The adapter would need one from Claude Code's documentation of hooks | Not built; gap. Without it, `return` to a session in a turn gives `left-in-records`, and no notice is sent |
+> | `return`, the notice | Deliver a packet when the receiving session's turn ends, and know from inside a session that its turn ended | Not checked: `claude --help` shows no event at the end of a turn, and Claude Code's documentation of hooks was not read for this table. The adapter would need such an event | Not built; not checked. Without such an event, `return` to a session in a turn gives `left-in-records`, and no notice is sent |
 
 In the Paseo table:
 
@@ -168,6 +168,17 @@ In the Paseo table:
 check changes". The executor adds, by the rule above, that the planner
 is now found from the target's commits and its stored label.
 
+**L5, only if the fallback of design D6 is taken.** In L5's cell under
+"What Paseo provides", from:
+
+> In the fallback below, the worktree has a workspace, made as today: `paseo workspace create --isolation worktree`, with `--mode branch-off` or `checkout-branch`, titled with the branch. Its id, title, path, branch and checkpoint are verified before a session is placed in it
+
+To:
+
+> In the fallback below, the worktree has a workspace. `worktree` has already made the worktree with Git, so the adapter makes a local workspace on its folder: `paseo workspace create --isolation local --path <worktree> --project <id> --title "<target> · worktree"`. Its id, title and path are verified before a session is placed in it
+
+If L4 holds, L5 is not changed.
+
 ## 8. TE
 
 - **Section 2** gains, after the paragraph that names the project in
@@ -175,6 +186,12 @@ is now found from the target's commits and its stored label.
 
   > Two more checkouts were built from the same commit by change `session-interface-paseo-adapter`. `~/Dev/remote-exec-sessions` is a test environment for the session interface, with a fixture of one idea and one change. `~/Dev/remote-exec-baseline` is a plain clone with v1 left in place, used once to run today's helper beside the new interface; it is not a test environment and `check` does not apply to it.
 
+- **Section 3** gains one sentence after "It also writes its marker":
+
+  > A fixture may then give the checkout a bare remote of its own on the same host, so that a command that needs a default branch can prove one; `check` accepts only the remote the fixture recorded.
+
+  The sentence of section 3 that says the build "writes a new repository
+  with no remote" stays, because it is true of the build.
 - **Section 4** gains, after the example of the owner's approval, one
   sentence that gives this change's approval in the same form: the
   commands, the scope and the budget of `design.md`, "Effect envelope".

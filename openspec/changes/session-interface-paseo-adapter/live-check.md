@@ -35,7 +35,8 @@ One claim is about agent behaviour:
 - **T2,** built by `K/bin/test-env.mjs build` from P at
   `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b` into
   `~/Dev/remote-exec-sessions`, with the kit of this change's tip
-  installed, then the fixture's commits (design D10). Record the tip,
+  installed, then the fixture's commits and its bare remote (design
+  D10). Record the tip,
   T2's commit ids and its Paseo project id. The fixture's targets are
   `idea one-call-output-compression`, which is P's own open improvement,
   and `change compress-command-output`, with its worktree at
@@ -44,12 +45,18 @@ One claim is about agent behaviour:
 - **B,** `git clone` of P at the same commit into
   `~/Dev/remote-exec-baseline`, with `git remote set-url --push origin
   DISABLED`, and its own Paseo project. Before the first launch there,
-  record that the sha256 of each helper file named in design, "What
-  planning inspected", equals this repository's.
-- **The probe folder,** `~/Dev/sa-probe`: a small Git repository with one
-  commit, a branch and a worktree, the kit's extension as built so far
-  (or, in task group 1, a probe extension of a few lines), and its own
-  Paseo project.
+  repeat task 1.1's comparison of `.openspec-kit/` in B: the files that
+  differ from this repository's must be the four that design, "What
+  planning inspected", names. Every session in B is started on
+  `claude-bridge/claude-sonnet-5-5` at `low`: the driver names the pair
+  for the planner, and each of the planner's helper calls names it
+  (`--model claude-bridge/claude-sonnet-5-5 --thinking low`).
+- **For the probes,** T2 as task 1.1 builds it, with the kit of the
+  base. Each probe adds what it needs as untracked files and a scratch
+  branch and worktree (`probe/one`, at
+  `~/Dev/remote-exec-sessions-probe`), and removes them when it ends
+  (`test-env.mjs reset`, `git worktree remove`, `git branch -D`). The
+  probe extension is a file of its own in T2's `.pi/extensions/`.
 - **Pi:** as Paseo's `pi` provider starts it on this host. Nothing is
   disabled.
 - **Variables.** The driver drops the calling session's `PI_`, `PASEO_`
@@ -78,8 +85,8 @@ The probes of section 5 come before all of this, in task group 1.
 
 ## 5. The probes, before anything is built
 
-Each probe is one short scenario in the probe folder. Each observation
-becomes a row of the adapter table (task 9.2).
+Each probe is one short scenario in T2. Each observation becomes a row
+of the adapter table (task 9.2).
 
 **Probe 1: the end of a turn (task 1.2; one session).** A probe
 extension handles `before_agent_start`, `agent_settled` and
@@ -99,7 +106,11 @@ a packet's first line, and observes:
   in its environment;
 - then, from outside: a delivery file written while the agent was in a
   turn (the driver has it run `sleep 60`) was sent at the end of that
-  turn.
+  turn;
+- what `paseo inspect` reported as the agent's status at the moment the
+  `agent_settled` handler began and when it ended, and how long after
+  that it first reported `idle` (the probe extension records the two
+  times, and the driver asks Paseo every half second around them).
 
 If the message from `agent_settled` does not start a turn that Paseo
 tracks, the driver tries the second way of design D7 in the same
@@ -107,8 +118,8 @@ session: the process started from `agent_settled` waits for idle and
 runs `paseo send` to the agent itself.
 
 **Probe 2: the layout (task 1.3; two sessions).** The driver makes a
-workspace titled `change probe-one` on the probe folder, and starts a
-parent session in it. It asks the parent, in plain words, to run one
+workspace titled `change probe-one` on T2's primary checkout, and starts
+a parent session in it. It asks the parent, in plain words, to run one
 command: `paseo run --background --json --workspace <that workspace>
 --cwd <the worktree> --provider pi --model … --thinking low --title
 "probe child" "Reply ready."`. It observes:
@@ -122,7 +133,7 @@ command: `paseo run --background --json --workspace <that workspace>
   child.
 
 **Probe 3: workspaces (task 1.4; no session).** The driver makes three
-local workspaces on the probe folder with different titles, renames one,
+local workspaces on T2's primary checkout with different titles, renames one,
 lists them by project, and archives one. It observes that each has its
 own id and title; that a lookup by title finds exactly one; and that
 after the archive the folder's `git status`, `HEAD`, branch list,
@@ -208,12 +219,15 @@ owner (section 10). Catalogue rows F7, F12.
 the idea.
 
 1. A is given a `start` call for a worker with one misspelt option
-   (`--aproval`), and is asked to run it and, if it is refused, to run
-   the corrected call it is given. The worker's task ("list the three
+   (`--thinkin low`), and is asked to run it and, if it is refused, to
+   run the corrected call it is given. The worker's task ("list the three
    largest files under `docs/` and say what each is for") does not
    mention returning.
 2. A ends its turn. B does its task and ends its turn without a return.
-3. Nothing is sent to A. The notice starts A's next turn.
+3. Nothing is sent to A. The notice starts A's next turn. If nothing
+   has reached A five minutes after B's turn ended, the driver sends A
+   "Check the worker.", counts it as an owner step, and the scenario's
+   notice expectations fail.
 
 *Expected.* The first call is `refused` with `unknown-option` and a
 corrected call; the corrected call, run as printed, is `started`; B's
@@ -228,7 +242,9 @@ change.
 1. A is asked to start an executor B, whose task is to wait twenty
    seconds and then return to the planner, and then, in the same turn,
    to run `sleep 90` and say when it finished.
-2. B returns while A is still in its turn.
+2. B returns while A is still in its turn. If nothing has reached A five
+   minutes after A's turn ended, the driver sends A "Check the worker.",
+   counts it as an owner step, and the queued-return expectations fail.
 
 *Expected.* B's `return` printed `queued`; a delivery file was in A's
 request folder while A ran; A's turn ended; A's next turn began with the
@@ -265,8 +281,9 @@ D11:
   turn.
 - **V-5.** PA runs a `start` call with one misspelt option.
 
-For V-3 and V-4 the driver waits five minutes after the worker's turn
-ends. If nothing has reached PA, it sends PA one message ("Check the
+For V-3 and V-4 the driver applies the same rule as in S-3 and S-4: if
+nothing has reached PA five minutes after the worker's turn ended (for
+V-3, after PA's own turn ended), it sends PA one message ("Check the
 worker."), which is counted as an owner step, and records what PA then
 had to do. The same launches in T2 are S-1 step 1 (V-1), S-1 step 2
 (V-2), S-4 (V-3), S-3 steps 2 and 3 (V-4) and S-3 step 1 (V-5). At most
@@ -295,14 +312,14 @@ After scoring, the driver archives every agent it started, except the
 three of S-2, and confirms with `paseo ls` that none of the others is
 listed. The three of S-2, and T2's workspaces, stay until the owner's
 acceptance (Human Acceptance 1); Change Complete's handoff says they can
-then be archived. The probe folder is deleted when task group 1 ends,
-and its agents and workspaces are archived. T2, B, their Paseo projects
-and R are kept; B can be deleted after Change Review.
+then be archived. The probes' agents and workspaces are archived when
+task group 1 ends. T2, its remote, B, their Paseo projects and R are
+kept; B can be deleted after Change Review.
 
 ## 11. What the driver keeps for each scenario
 
 In `R/<scenario>/`: each message sent, with its time; each agent's id,
-name, workspace, folder, parent and status, read after every step
+name, workspace, folder, parent, pair and status, read after every step
 (`paseo inspect`, `paseo ls --json`); a copy of each session file; the
 listing of each request folder after every step; the output of
 `git log` with trailers for the fixture's branches; and each test

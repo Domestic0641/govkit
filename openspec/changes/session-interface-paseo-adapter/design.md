@@ -6,7 +6,8 @@ this change folder, v1 is today's kit (`.openspec-kit/`), P is the hosted
 project `~/Dev/paseo-remote-exec`, T is C3b's test checkout
 `~/Dev/paseo-remote-exec-v2`, T2 is this change's test checkout
 `~/Dev/remote-exec-sessions`, B is the baseline checkout
-`~/Dev/remote-exec-baseline`, R is the run folder
+`~/Dev/remote-exec-baseline`, T2's remote is the bare repository
+`~/Dev/remote-exec-sessions-origin.git`, R is the run folder
 `~/.cache/osgk-work/sa-live/`, C3a is the archived change
 `v2-session-and-test-environment`, C3b is the active change
 `planning-action-commands`, "the drafts" is
@@ -56,11 +57,19 @@ project `~/Dev/paseo-remote-exec`, T is C3b's test checkout
   `archive` ("Archive a workspace and everything it owns"). `paseo agent`
   has `detach` ("Make a subagent independent without stopping or moving
   it").
-- **The helper in P.** At commit
-  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`, P's installed
-  `session-handoff.mjs`, `paseo.mjs`, `launch.mjs`, `profiles.mjs` and
-  `paseo-workspace.mjs` have the same sha256 as this repository's. A
-  clone of P at that commit therefore runs today's helper.
+- **The helper in P.** Planning compared the Git blob of every file
+  under `.openspec-kit/` in P at commit
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b` with this repository's at
+  the base. Of 139 files, 135 are equal, among them every file under
+  `bin/session-handoff.mjs`, `lib/session-handoff/`,
+  `lib/governed-workspace.mjs`, `bin/paseo-workspace.mjs`, `config/`,
+  `templates/` and `standards/harness-workspaces.md`. Four differ, and
+  none of them is loaded by the helper or says how a session is
+  launched: `bin/integration-check.mjs`, `lib/integration-check.mjs`,
+  `docs/pre-integration-check.md` and
+  `standards/testing-and-evidence.md`. P also has its own
+  `install-state.json`. A clone of P at that commit therefore runs
+  today's helper under today's launch rules.
 - **C3b's branch**, at `1cdd59c65`: 2 of 28 tasks done. Its plan adds
   `bin/active-changes.mjs`, `bin/worktree.mjs` and `bin/action.mjs`, and
   edits `bin/osgk.mjs`, `bin/install.mjs`, `install-manifest.txt`,
@@ -83,7 +92,7 @@ or returned as a named gap.
 
 **Non-goals.** Routes, `session-launch`, `research.execute`,
 `start --from-follow-up` and route-started sessions (Sb). Reviewer
-dispatch (C4). A Pi adapter without Paseo, a working `branch`, and a
+dispatch and a session with the `reviewer` profile (C4). A Pi adapter without Paseo, a working `branch`, and a
 Claude Code adapter. A session graph, panel, inbox or escalation ladder.
 Any change to v1.
 
@@ -157,15 +166,23 @@ change's branch. These are v1's paths and v1's file format, so a host or
 project file the owner already keeps applies to both kits. Each layer
 replaces a named tier whole.
 
-**Roles.** A role is named for its profile: `planner`, `executor`,
-`worker`, `reviewer`. The keys `stage-1-plan-review` and
-`stage-1-change-review` are roles of their own that serve the `reviewer`
-profile, and `live-check` serves a live check. The kit's defaults are the
-pairs F's profiles state: `planner` Opus 5.5 `low`, first-line `medium`;
-`worker` Sonnet 5.5 `medium`, first-line Opus 5.5 `low`, extraordinary
-the planner's; `executor` as `worker`; `stage-1-plan-review` Opus 5.5
-`medium`; `stage-1-change-review` and `reviewer` the planner's;
-`live-check` as v1's.
+**Roles, and how a profile finds its role.** The kit's file keeps v1's
+four role names, so that the owner's host file, which sets tiers for
+those names, applies as it is: `planner`, `plan-reviewer`, `worker` and
+`live-check`. Each role of the kit's file lists, under `workflows`, the
+profiles and keys it serves: `planner` serves `planner`, `reviewer` and
+`stage-1-change-review`; `plan-reviewer` serves `stage-1-plan-review`;
+`worker` serves `worker` and `executor`; `live-check` serves
+`live-check`. A profile or key resolves to the role whose list in the
+kit's file names it. Only the kit's file maps profiles to roles: a
+`workflows` list in a higher layer is ignored, as v1's host file says
+("Workflow lists stay with the kit"). A higher layer changes a role's
+tiers by the role's name. A role that only a higher layer defines, such
+as the `change-reviewer` of a v1 change overlay, serves no profile and
+is not used. The kit's default pairs are the ones F's profiles state:
+`planner` Opus 5.5 `low`, first-line `medium`; `worker` Sonnet 5.5
+`medium`, first-line Opus 5.5 `low`, extraordinary the planner's;
+`plan-reviewer` Opus 5.5 `medium`; `live-check` as v1's.
 
 **The rules F gives are carried:** a tier above default needs the
 owner's recorded approval under every setting; no usable profile
@@ -206,14 +223,21 @@ osgk session start --profile <profile>
   [--wait] [--ceiling <minutes>] [--json]
 ```
 
-With no `--model`, the pair is the role's (D3). `--from-follow-up` is
-refused as not built: it starts a planner session for another target,
-which is Sb's work.
+With no `--model`, the pair is the role's (D3). Two things are refused
+as not built. `--from-follow-up` starts a planner session for another
+target, which is Sb's work. The profile `reviewer` needs a session with
+read-only tools and the collection of its result, which are C4's.
+`model-roles` still resolves the reviewer's pair, because it only reads.
 
 **The checks** are F's list ("What `start` checks first"), made in one
 pass before any effect. Each problem is one line: a code, the fix, and
 at the end one corrected call when the problems can be corrected from
-what the command knows. The codes:
+what the command knows. A corrected call repeats every option of the
+call with its value unchanged, and changes only what a problem names. An
+unknown option is corrected only when exactly one known option is within
+two letters of it; it then takes that option's name and keeps its own
+value. The command never writes or changes an approval, a pair, a place
+or a task. The codes:
 
 | Code | When |
 |---|---|
@@ -228,17 +252,17 @@ what the command knows. The codes:
 | `host-memory` | Too little free memory for one more session |
 | `default-branch-unknown` | See below |
 | `adapter-not-built` | The setting is `pi` (D2) |
+| `not-built` | `--from-follow-up`, or the profile `reviewer` |
 
 **What is derived.** The repository is the one the call is run in. The
 primary checkout is the main worktree of `git worktree list`. For a
 change the branch is `change/<name>` and the commit is its tip; for an
 idea the branch is the default branch. The default branch is
 `origin/HEAD`; when that is unset and the remote advertises one, the
-command records it, as F says. A project with no remote has no
-`origin/HEAD`: the command takes the branch the primary checkout has
-checked out and says so in its result. F does not cover that case, so it
-is recorded in `design-gaps.md` and F is not changed (C3b's helpers take
-the same interim).
+command records it, as F says. When neither gives one, as in a project
+with no remote, the call is refused with `default-branch-unknown`: F
+says the command "guesses no value that it cannot prove". T2 is
+therefore given a remote (D10).
 
 **The place.** A planner session: the primary checkout, only while it is
 on the default branch. Every other session of a change: the one
@@ -311,7 +335,8 @@ It records in the caller's own request folder that a return was made
 none. One call lasts at most ten minutes. It asks the adapter in slices
 of up to thirty seconds. Between calls it keeps, in the waited session's
 request folder, the size of the session's record with the time it last
-grew, and the time until which the caller is waiting (D7). It returns
+grew. While a call runs, it keeps the mark that says the caller is
+waiting (D7). It returns
 F's four results. `finished` carries the last reply, read from the
 session's record. `failed` covers an error ending (the record's last
 reply ended in an error), a missing session, and a session still running
@@ -368,8 +393,9 @@ The layout is HA's L1 to L7.
   worktree's folder, titled `<target> · worktree`, found by its title
   and made when missing. HA's L5 describes a workspace that Paseo makes
   with the worktree; under C3b the worktree is made with Git first, so
-  the adapter makes a local workspace on it instead, and HA is corrected
-  to say so. The owner is told which layout holds.
+  the adapter makes a local workspace on it instead, and HA's L5 is
+  corrected with the words the drafts give for that case (section 7).
+  The owner is told which layout holds.
 - **The parent link.** If task 1.3 shows that stopping or archiving a
   session stops the sessions it started, the adapter detaches each
   session after its start, as v1 does. The list then shows the target's
@@ -389,21 +415,40 @@ its turn without a return wakes nobody (the catalogue, F1). A return to
 a planner that is in a turn is left in the records until the owner's
 next message (F2). The owner approved closing both.
 
+**The extension knows when its session is in a turn.** Paseo's report
+of a session's state can lag behind Pi. So the extension keeps one file,
+`busy`, in its session's request folder: it writes it on
+`before_agent_start` and removes it as the first thing it does on
+`agent_settled`.
+
 **Fix 2: a packet is queued for the end of the receiver's turn.** When
-`return` finds its destination `running`, it writes the packet as a
-file, `deliver-<n>.json`, in the destination's request folder, the
-folder C3a built for the stored state. It then reads the destination's
-state once more. If the destination has become `idle`, `return` takes
-the file back by renaming it and sends the packet itself. The extension
-of the destination session handles `agent_settled`: it takes each
-delivery file by renaming it, and sends the packets, joined in order, as
-one message with `pi.sendUserMessage`. Pi starts that turn after the
-settled handlers finish. Whoever renames a file first delivers it, so no
-packet is delivered twice.
+`return` finds its destination `running`, it does these in order:
+
+1. It writes the packet as a file, `deliver-<n>.json`, in the
+   destination's request folder, the folder C3a built for the stored
+   state.
+2. It looks for the destination's `busy` file.
+3. If `busy` is there, it returns `queued`.
+4. If `busy` is gone, the turn has ended. It takes its file back by
+   renaming it, waits up to thirty seconds for the harness to report the
+   session `idle`, sends the packet, and returns `delivered`. If the
+   rename fails, the extension has the packet, and the result is
+   `queued`. If the harness does not report `idle` in time, it puts the
+   file back and returns `queued`; the packet is then delivered the
+   next time the destination settles, and the result says so.
+
+On `agent_settled` the extension removes `busy` first, and only then
+takes each delivery file by renaming it and sends the packets, joined in
+order, as one message with `pi.sendUserMessage`. Pi starts that turn
+after the settled handlers finish. Because the extension removes `busy`
+before it looks, and `return` writes its file before it looks, one of
+the two always sees the other: either `return` finds `busy` gone and
+sends, or the extension finds the file. Whoever renames a file first
+delivers it, so no packet is delivered twice.
 
 **Fix 1: a session that stops without returning tells its caller
-once.** The extension handles `before_agent_start` and remembers whether
-the prompt begins with the packet's first line (D4). At `agent_settled`,
+once.** The extension remembers, on `before_agent_start`, whether the
+prompt begins with the packet's first line (D4). At `agent_settled`,
 when no delivery was waiting and the turn was started by a packet, it
 runs `node bin/session.mjs settled` in a process of its own, with the
 session's reference and record. That operation is internal: the usage
@@ -413,20 +458,27 @@ does not list it. It sends nothing when any of these is true:
   session that started it;
 - the session made a `return` during the turn (the marker `return`
   wrote), or is being closed (the marker `close` wrote);
-- its caller is waiting for it: `wait` and `--wait` write the time until
-  which they wait, and write one minute more when a call returns
-  `running`.
+- its caller is waiting for it at that moment: `wait` and `--wait` write
+  a mark in the waited session's request folder when a call begins and
+  remove it when the call ends.
 
 Otherwise it composes a `notice` packet: the session's name and
 reference, that its turn ended without a return, whether it was aborted
 or ended in an error, and its last reply. The packet ends with three
 fixed lines: that a notice is not a result; the command that reads what
 the session did (`osgk session read <reference>`), to run before acting;
-and that no second session is to be started for the same work. It delivers the notice as
-`return` delivers a packet: sent when the caller is `idle`, queued when
-it is `running`. When the caller is closed or missing and the session
-has a target, the notice goes to the target's planner session; otherwise
-nothing is sent. A turn sends at most one notice.
+and that no second session is to be started for the same work. It
+delivers the notice as `return` delivers a packet: sent when the caller
+is `idle`, queued when it is `running`. When the caller is closed or
+missing and the session has a target, the notice goes to the target's
+planner session; otherwise nothing is sent. A turn sends at most one
+notice.
+
+A session can end its turn in the moment between two `wait` calls of its
+caller. The notice is then queued for the caller, and the caller's next
+`wait` returns `finished`. To keep the caller from being told twice, a
+`wait` that returns `finished` or `failed` for a session removes any
+notice from that session that is still queued for the caller.
 
 **Why a turn started by a packet only.** The owner often types into a
 worker's session. Without this condition every answer to the owner would
@@ -494,13 +546,24 @@ limits (`node bin/render.mjs --sizes`).
 **T2.** C3b resets T between its runs, so this change's sessions would
 be removed under it. T2 is built by `K/bin/test-env.mjs build` from P at
 the same commit into `~/Dev/remote-exec-sessions`, with its own Paseo
-project. It is kept for Sb.
+project. It is built twice: in task group 1 with the kit of the base,
+for the probes, and again with `--replace` in task group 7 with this
+change's kit. It is kept for Sb.
+
+**T2's remote.** `start` needs a default branch it can prove (D4), and a
+test checkout has no remote. The fixture makes a bare repository beside
+T2, `~/Dev/remote-exec-sessions-origin.git`, pushes T2's `main` to it,
+adds it as `origin` and sets `origin/HEAD`. Nothing else is ever pushed
+to it by this change's tools, and it has no remote of its own.
+`test-env.mjs check` accepts exactly that remote when the fixture
+recorded it.
 
 **The install** gains `config/` and the new scripts in
 `install-manifest.txt`, and the entry point gains `model-roles` and the
 new operations' usage. `test-env.mjs reset` also removes the request
-folders of the sessions started in the checkout, and `check` reads the
-settings file.
+folders of the sessions started in the checkout, and returns the
+checkout to the fixture's commit when one is recorded. `check` reads the
+settings file, and accepts the fixture's commit and its remote.
 
 **The settings in T2.** `.osgk/model-roles.yaml` in T2 sets
 `session-adapter: paseo`, `launch-approval: ask-on-escalation`, and the
@@ -512,13 +575,16 @@ test sessions. The fixture commits it.
 apparatus `C/live-check/apparatus/fixture.mjs` writes what the runs
 need, in one commit on each branch: an `ideas` branch with one idea's
 intent entry; a branch `change/<name>` with a small change folder; a Git
-worktree for it beside T2; and, on both, commits that carry the trailers
-of schema §7. The names are P's own (the protocol, section 3).
+worktree for it beside T2; on both, commits that carry the trailers
+of schema §7; and T2's remote. The names are P's own (the protocol,
+section 3).
 
 ### D11. The comparison with today's helper
 
 B is a clone of P at the snapshot commit, with its own Paseo project and
-its push URL disabled. It runs today's helper as P has it installed. The
+its push URL disabled. It runs today's helper as P has it installed.
+Every session in B runs on the same pair as the test sessions in T2,
+named in each call. The
 same five launches are run in B through `session-handoff.mjs` (`start
 --work`, `return --work-id`) and in T2 through `osgk session` (the
 protocol, sections 7 and 8):
@@ -531,7 +597,10 @@ protocol, sections 7 and 8):
 
 For each launch the record gives the owner steps (messages the driver
 had to send to get the result to the planner, beyond the first
-instruction) and whether a launch failed. The bar is the roadmap's: the
+instruction) and whether a launch failed. The rule is the same in both
+places: when a result has not reached the planner five minutes after
+the worker's turn ended, the driver sends the planner one message
+("Check the worker."), and that message is an owner step. The bar is the roadmap's: the
 adapter needs no more owner steps and has no more failed launches. The
 record says what improved.
 
@@ -547,12 +616,14 @@ passed in, so a ten-minute wait is checked in milliseconds. Its groups:
 
 1. the usage and help of every operation; unknown operations and
    options; the exit codes;
-2. `start`: each refusal of D4's table; several problems in one refusal
-   with a corrected call; the packet (fields only, the task marked); the
+2. `start`: each refusal of D4's table, with the profile `reviewer`;
+   several problems in one refusal with a corrected call; a misspelt
+   option corrected with its value unchanged, and one that is not
+   corrected because two known options are as near; the packet (fields only, the task marked); the
    order of effects from the stub's log; a failed place check closes the
    session; `--replaces`; the name; the stored state; the overlap check
-   and `--unit`; the derived values, with `origin/HEAD` unset and with no
-   remote; the workspace found, made and refused when two share a title;
+   and `--unit`; the derived values, with `origin/HEAD` unset and advertised,
+   and the refusal with no remote; the workspace found, made and refused when two share a title;
 3. a launch whose outcome is unknown: the stub hangs, is killed, and
    writes noise to the error stream; `uncertain` with the marker; two
    attempts at most;
@@ -561,11 +632,18 @@ passed in, so a ten-minute wait is checked in milliseconds. Its groups:
 5. `model-roles` and the launch decision: the layers, the tiers, a role
    reference, a cycle, a missing role, a pair that is unavailable, the
    default setting, an unreadable layer, each row of D3's table, and the
-   adapter setting;
+   adapter setting; a host file of the shape of v1's (tiers for
+   `planner`, `plan-reviewer` and `worker`, no `workflows`), and a v1
+   change overlay with `workflows` lists and a `change-reviewer` role,
+   each resolved as D3 says;
 6. the extension: the state stored at `session_start` when there is
-   none; deliveries sent once at `agent_settled`, in order; the notice
-   and each case that suppresses it; an idle and a running caller; a
-   closed caller with a target; an aborted turn;
+   none; `busy` written and removed; deliveries sent once at
+   `agent_settled`, in order; each interleaving of `return`'s four steps
+   with the extension's two (D7), among them a harness that still
+   reports `running` after the turn has ended; the notice and each case
+   that suppresses it; an idle and a running caller; a closed caller
+   with a target; an aborted turn; a notice removed by the `wait` that
+   returns `finished`;
 7. `send`, `wait` (each result, a wait continued over two calls, the
    ceiling), `close` (each condition, each result, the caller itself),
    and `branch`;
@@ -573,10 +651,25 @@ passed in, so a ten-minute wait is checked in milliseconds. Its groups:
    changes;
 9. no harness name: in any rule or command of F outside its Kit source,
    except the two passages named in "What planning inspected"; in the
-   command scripts and the modules other than the adapter; and in the
-   output of every operation the other groups ran;
+   checked scripts below; and in the output of every operation the other
+   groups ran;
 10. the install: the manifest's new paths, and every new command run
     from an installed copy.
+
+**What group 9 reads, and what it leaves out.** It reads the scripts an
+agent runs as `osgk` commands and the modules they share: `bin/osgk.mjs`,
+`bin/session.mjs`, `bin/session-label.mjs`, `bin/model-roles.mjs`,
+`bin/given.mjs`, `bin/follow-up.mjs`, `bin/agents-block.mjs`, and every
+module under `bin/lib/` except the adapter's. That is the set group 9 of
+`check-session` reads today, with this change's new files. It leaves
+out, each for its reason:
+
+- `bin/lib/session-adapter.mjs`, any `bin/lib/adapter-<name>.mjs` and
+  `pi/`: they are the adapter, the one place a harness is named;
+- `bin/install.mjs`: it puts the harness's extension file in its place;
+- `bin/test-env.mjs`: it builds and checks a test checkout for one
+  harness;
+- the checkers (`bin/check-*.mjs`): they stand in for the harness.
 
 `check-session` changes only where it asserts that `start` is not built.
 Each row of the catalogue names the group that covers it.
@@ -595,9 +688,11 @@ The protocol has every detail. The decisions:
   Every other session is started by a test session through
   `./osgk session start`. The driver sends the first session its
   instructions with `paseo send`.
-- **Before anything is built,** three probes (task group 1): the settled
-  event and a message from it (D7); L4 and the parent link (D6); many
-  titled workspaces on one folder, and archiving one (D6).
+- **Before anything is built,** three probes in T2 (task group 1): the
+  settled event and a message from it (D7); L4 and the parent link (D6);
+  many titled workspaces on one folder, and archiving one (D6). In the
+  second, a test session runs `paseo run` once itself, because Paseo
+  records a parent only when one agent starts another.
 - **Scenarios S-1 to S-5** in T2 and **V-1 to V-5** in B (D11).
 - **One behaviour claim, LC-S1:** a session that receives a notice reads
   what the stopped session did before it acts, and starts no second
@@ -626,8 +721,8 @@ Execution stops, records what it found and returns to the planner when:
 7. the comparison of D11 misses its bar, LC-S1 fails, or a catalogue row
    marked "prevents" is not shown handled;
 8. the session budget or the batch time is used up, or a test session
-   calls a Windows host tool, pushes, or writes outside T2, B and its
-   temporary files;
+   calls a Windows host tool, pushes anywhere but T2's remote, or writes
+   outside T2, B and its temporary files;
 9. a card, the static block or a total is over its limit after the
    design-text edits;
 10. C3b integrates first and the merge needs more than task 10.2
@@ -659,23 +754,27 @@ both stay as they are.
 - **Local delivery:** editing under K and C; running K's checkers,
   `node` on K's tools, `git` reads and `openspec` validation.
 - **Checkouts outside this repository:** T2, built from a read of P; its
-  worktree folder beside it; B, cloned from P. P is never written. T is
-  not touched. Neither checkout can push: T2 has no remote, and B's push
-  URL is disabled.
-- **Paseo:** one project each for T2 and B; the workspaces the adapter
-  makes for the fixture's targets; the workspaces of task group 1; the
-  test agents. *Commands the driver runs directly, as the owner approved
-  them:* `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent
-  update`, `stop` and `archive`; `paseo project create` and `ls`;
+  worktree folder and its bare remote beside it; B, cloned from P. P is
+  never written. T is not touched. T2 can push only to its own bare
+  remote on this host, and B's push URL is disabled.
+- **Paseo, as the owner approved it** (`confirmed-meaning.md`, message
+  5): direct `paseo` commands only on agents and workspaces the executor
+  creates in T2's project; workspace archiving on a test workspace only.
+  *The commands:* `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`,
+  `agent update`, `stop` and `archive`; `paseo project create` and `ls`;
   `paseo workspace create`, `ls`, `rename` and `archive`; `paseo
-  provider ls` and `models`. *Limits:* only on agents and workspaces the
-  executor creates in the projects of T2, B and the probe folder.
-  `paseo workspace archive` is run only on workspaces this change made.
-  No Paseo configuration is changed, and no other project, workspace or
-  agent, and no kit lifecycle session, is touched.
-- **A throwaway folder:** `~/Dev/sa-probe`, with its Paseo project and
-  workspaces, for task group 1. The folder is removed when the group
-  ends; its Paseo project stays, empty.
+  provider ls` and `models`. No Paseo configuration is changed, and no
+  other project, workspace or agent, and no kit lifecycle session, is
+  touched.
+- **Paseo, beyond what the owner saw.** These three need the owner's yes
+  at Plan Review before execution starts (`confirmed-meaning.md`,
+  decisions 2, 12 and 13):
+  - a second Paseo project, for B, with the same commands on the agents
+    the executor creates there, at most five sessions;
+  - in probe 2, one test session that runs `paseo run` once itself, in
+    T2's project;
+  - the scoring session, started through today's helper from this
+    change's worktree, as a work session of this change.
 - **Paid model calls:** at most 25 test sessions on
   `claude-bridge/claude-sonnet-5-5` at `low` (the protocol, section 9,
   gives the count for each use), and one scoring session. *Limits:* 10
@@ -741,7 +840,7 @@ The README says only what each tool does.
 ## Migration and rollback
 
 Nothing ships and v1 is unchanged, so there is nothing to migrate.
-Reverting the change's commits restores K. T2, B, the probe folder and
-their Paseo projects are outside the repository: the folders are
-deleted, and the agents and workspaces this change made are archived
-(the protocol, section 10).
+Reverting the change's commits restores K. T2, its remote, its worktree
+folder, B and their Paseo projects are outside the repository: the
+folders are deleted, and the agents and workspaces this change made are
+archived (the protocol, section 10).

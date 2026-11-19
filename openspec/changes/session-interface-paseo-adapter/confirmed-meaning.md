@@ -27,22 +27,34 @@ covers writing the plan, its review, and execution of the reviewed plan
 inside the stated effects. It starts nothing before Plan Review returns
 the plan stable.
 
+The stated live-run effects are those of message 5: at most 25 short
+test sessions on Sonnet 5.5 low and one scoring session; direct `paseo`
+commands only on agents and workspaces the executor creates in the test
+checkout's project; workspace archiving on a test workspace only.
+Decisions 2, 12 and 13 below go beyond them. They are not covered until
+the owner says yes to them at Plan Review.
+
 ## What the planner decided after the confirmation
 
-These decisions were made while writing the plan. The owner has not seen
-them. Each is inside the confirmed outcome, and Plan Review shows them to
-the owner.
+These decisions were made while writing the plan and at Plan Review
+round 1. The owner has not seen them. Decisions 2, 12 and 13 add effects
+and need the owner's yes. Each of the others is inside the confirmed
+outcome. Plan Review shows all of them to the owner.
 
 1. **A test checkout of its own.** Change `planning-action-commands`
    (C3b) is running its live sessions in the existing test checkout and
    resets it between runs. This change builds a second one,
    `~/Dev/remote-exec-sessions`, from the same snapshot, with its own
-   Paseo project (design D10).
+   Paseo project (design D10). It is "the test checkout" of the approved
+   effects. The probes that come before the build also run in it.
 2. **A baseline checkout for today's helper.** The comparison "on the
    same launches" needs today's helper in a project that is not this
    repository. The plan clones the hosted project at the snapshot commit,
    where the installed helper is byte-identical to today's, into
-   `~/Dev/remote-exec-baseline`, with its own Paseo project (design D11).
+   `~/Dev/remote-exec-baseline`, with its own Paseo project (design
+   D11). **This needs the owner's yes:** it is a second Paseo project,
+   with direct `paseo` commands on at most five sessions there, which
+   the approved effects do not name.
 3. **How the two gap fixes are carried.** A packet that cannot be
    delivered now is left as a file in the receiving session's request
    folder, which change `v2-session-and-test-environment` built, and the
@@ -72,15 +84,28 @@ the owner.
    `active-changes` is C3b's and is not on this branch. The overview
    reads the ideas and changes underway through the library that change
    `build-ledger-layer` built, which that helper also uses (design D5).
-10. **The default branch of a project with no remote.** The test
-    checkouts have no remote. `start` takes the branch that the primary
-    checkout has checked out, and says so, as C3b's helpers do. It is
-    recorded as a design gap, and the design text is not changed for it
-    (design D4).
+10. **The default branch of a test checkout.** `start` needs a default
+    branch it can prove, and a test checkout has no remote. The fixture
+    gives the test checkout a bare remote of its own on this host. A
+    project with no remote at all is refused by `start`, as the design
+    text says (design D4, D10).
 11. **Models nobody named.** Change Review and Change Complete keep the
     pairs this host's configured roles give them (`model-roles.yaml`).
     The scoring session is proposed on Opus 5.5 at `low`
     (`live-check.md`, "Models"). Plan Review asks the owner about both.
+12. **One test session runs `paseo run` itself.** Paseo records which
+    session started another only when an agent starts it. To prove that
+    part of the layout before building on it, the parent session of
+    probe 2 runs `paseo run` once, in the test checkout's project.
+    **This needs the owner's yes:** the approved effects name commands
+    the executor runs.
+13. **How the scoring session is started.** Through today's helper, from
+    this change's worktree, as a work session of this change. **This
+    needs the owner's yes** only in that the owner has not seen the
+    route; the session itself is approved.
+14. **A session with the profile `reviewer` is left to C4.** It needs
+    read-only tools and the collection of its result, which are reviewer
+    dispatch (Plan Review round 1, Review Finding 1; design D4).
 
 ## Named gaps for the owner
 

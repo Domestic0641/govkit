@@ -61,12 +61,16 @@ this change.
   for plan review and opus low for execution" (the owner typed
   "Appprhe"). The messages are kept word for word in
   [`confirmed-meaning.md`](confirmed-meaning.md). The confirmation covers
-  the planning writes, the effect envelope in the design, and Change
-  Execute once Plan Review returns the plan stable.
-- **What the planner decided afterwards.** Eleven decisions were made
-  while writing this plan and were not shown to the owner first. They
-  are listed in `confirmed-meaning.md`, "What the planner decided after
-  the confirmation". Each is inside the confirmed outcome.
+  the planning writes, the live-run effects the owner was shown (message
+  5), and Change Execute once Plan Review returns the plan stable.
+- **What the planner decided afterwards.** Fourteen decisions were made
+  while writing this plan and at Plan Review, and were not shown to the
+  owner first. They are listed in `confirmed-meaning.md`, "What the
+  planner decided after the confirmation". Eleven are inside the
+  confirmed outcome. Three add effects the owner did not see (a second Paseo
+  project for the baseline, one `paseo run` by a test session, and how
+  the scoring session is started), and need the owner's yes at Plan
+  Review before execution starts (design, "Effect envelope").
 - **Named gaps.** The roadmap says a failure mode the design leaves open
   goes to the owner before the plan is frozen. Three are left open
   (`confirmed-meaning.md`, "Named gaps for the owner"), and Plan Review
@@ -131,7 +135,8 @@ this change.
     interface (design D1), and add only what the roadmap item names.
   - *Removed or routed:* `session-launch`, `research.execute`, the
     routes that start sessions and `start --from-follow-up` (Sb);
-    reviewer dispatch and review collection (C4); `execution-stop`; a Pi
+    reviewer dispatch, review collection and a session with the
+    `reviewer` profile (C4); `execution-stop`; a Pi
     adapter without Paseo; a working `branch`; a Claude Code adapter; a
     session graph, panel, inbox or escalation ladder; a background
     service that watches sessions; any enforcement of "only through the
@@ -143,6 +148,17 @@ this change.
     a second test checkout, because C3b resets the first between its
     runs; a baseline checkout, because the roadmap's proof compares the
     adapter with today's helper on the same launches.
+  - *Is it too large for one change?* The roadmap says to split the item
+    if it is. The planner judged that it is large and still one change.
+    It has 10 task groups and 37 tasks; C3a had 24 tasks and C3b has 28.
+    The parts that could be split off are the two gap fixes and the
+    comparison with today's helper. The gap fixes shape `return`, the
+    extension and the checker, so building the interface first without
+    them would mean changing all three again in the next change. The
+    comparison is the roadmap's proof of this item, so the interface
+    could not be accepted without it. The item was already split once
+    today, into Sa and Sb. Return condition 8 sends the work back if the
+    budget shows the judgement was wrong.
 
 ## What Changes
 
@@ -208,7 +224,8 @@ sets `skip_specs: true` (design, "Specification impact").
 
 - No route command and no action command is built or changed. A session
   in the test checkout is given its commands by the driver's messages.
-- `start --from-follow-up` is refused as not built (Sb).
+- `start --from-follow-up` is refused as not built (Sb), and so is a
+  session with the profile `reviewer` (C4).
 - No rule's Statement changes except `sessions.waiting`, as drafted. No
   budget number changes.
 - The Paseo adapter with Pi under it. No Pi adapter without Paseo, no
@@ -230,8 +247,12 @@ sets `skip_specs: true` (design, "Specification impact").
     now", which the `queued` result narrows; the live check of
     `sessions.waiting` and of "only through the interface" as rule text
     on a card; the facts whose source is a session.
-  - C4: review collection and the reviewer's read-only tools on a
-    provider of its own.
+  - C4: a session with the profile `reviewer`, with read-only tools on
+    a provider of its own, and review collection.
+  - A project with no remote has no default branch that `start` can
+    prove, so `start` refuses there. C3b's helpers take the primary
+    checkout's branch as an interim. One of the two has to change before
+    cutover.
   - The item that builds `kit-update`: the installed place of the kit's
     role file, which F's `model-roles` still gives by its v1 path; the
     passage of `kit-update` that names a harness.
@@ -252,10 +273,10 @@ sets `skip_specs: true` (design, "Specification impact").
   `bin/check-session.mjs` (only where it asserts that `start` is not
   built, and its stub where group 3 shares it), F, HA, TE and
   `README.md`.
-- **Outside this repository:** T2 with its worktree folder, B, the probe
-  folder `~/Dev/sa-probe`, their Paseo projects, workspaces and test
-  agents, the run folder `~/.cache/osgk-work/sa-live/`, and request
-  folders under the system's temporary folder.
+- **Outside this repository:** T2 with its worktree folder and its bare
+  remote, B, their Paseo projects, workspaces and test agents, the run
+  folder `~/.cache/osgk-work/sa-live/`, and request folders under the
+  system's temporary folder.
 - **Records in this change folder:** `confirmed-meaning.md`,
   `failure-catalogue.md`, `survey/`, `design-text-drafts.md`,
   `live-check.md`, `sittings/score-live-runs.md`, `model-roles.yaml`;
@@ -297,8 +318,8 @@ and the live protocol are proof machinery):
   has run. The survey's counts are prior evidence of today's helper, but
   not on the same launches. A comparison from the counts alone would not
   meet the roadmap's proof.
-- *What the proof owns.* T2 with its fixture and Paseo project, kept for
-  Sb; B, used once; a probe folder, removed; a driver and a fixture
+- *What the proof owns.* T2 with its fixture, its bare remote and its
+  Paseo project, kept for Sb; B, used once; a driver and a fixture
   script in this folder; a run folder under `~/.cache`; at most 25 short
   sessions and one scoring session.
 - *What it invalidates.* Nothing. HA's lines stay marked as they are
@@ -436,7 +457,8 @@ the driver with no model, one SETUP-OK session, and the scenarios
   by the drafts' rule; every card, the static text and both totals are
   at or under their limits; the digest of every rule's Statement,
   Summary and `Applies` is the same at the base and at the tip, except
-  the Statement of `sessions.waiting`.
+  the Statement of `sessions.waiting`. If the fallback of design D6 was
+  taken, HA's diff also holds the L5 text of the drafts, section 7.
 
 #### Automated Evidence 12: Only the planned files changed
 
@@ -457,8 +479,10 @@ the driver with no model, one SETUP-OK session, and the scenarios
 - **Check:** the comparison table of `live-check/scores.md` (the
   protocol, sections 8 and 12).
 - **Expected result:** for each of the five launches, the owner steps
-  and the failed launches in T2 are no higher than in B. `evidence.md`
-  says, for each launch, what improved or that nothing differed.
+  and the failed launches in T2 are no higher than in B, counted by the
+  same rule in both (design D11). Every session of both ran on the same
+  pair. `evidence.md` says, for each launch, what improved or that
+  nothing differed.
 
 #### Automated Evidence 14: The plan validates
 
@@ -472,8 +496,8 @@ the driver with no model, one SETUP-OK session, and the scenarios
 - **Check:** at acceptance, after Change Review, the owner reads a short
   summary: the catalogue with its proof column; the comparison with
   today's helper; which layout holds (L4 or the fallback) and which way
-  the gap fixes are carried; the eleven decisions the planner made after
-  the confirmation; the three named gaps; and the open design gaps. The
+  the gap fixes are carried; the decisions the planner made after the
+  confirmation; the three named gaps; and the open design gaps. The
   owner opens T2's project in Paseo and sees the fixture's change listed
   once, with its planner session and, under it, the executor and its
   worker, each named for its target, action and profile. The summary

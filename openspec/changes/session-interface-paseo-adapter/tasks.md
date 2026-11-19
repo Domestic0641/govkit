@@ -28,23 +28,27 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   `~/.pi/agent/settings.json`, `~/.pi/agent/trust.json`,
   `~/.config/osgk/model-roles.yaml` and `~/.paseo/config.json`; in P and
   in T, `git status --short` and `git rev-parse HEAD`; `pi --version`
-  and `paseo --version`; and the sha256 of the five helper files of
-  design, "What planning inspected", in P at
-  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b` and in this repository.
-  Proof: the checkers are clean; the five pairs of sha256 are equal. If
-  a pair differs, stop: B would not run today's helper (return to the
-  planner with the difference).
-- [ ] 1.2 Run probe 1 of the protocol (section 5): make the probe folder
-  `~/Dev/sa-probe` with its Paseo project and one workspace, write the
-  probe extension, start one session on Sonnet 5.5 `low`, and record
-  each observation the protocol lists. Proof: each observation is
-  recorded as seen or not seen, with the file or command output that
-  shows it. Then decide, by design D7: the first way when a message
-  sent from `agent_settled` starts a turn that `paseo inspect` shows as
-  running and `paseo wait` outlasts; otherwise the second way when it
-  delivers; otherwise return condition 2. Record which way is built.
-  Return condition 1 applies if `agent_settled` or `before_agent_start`
-  is not received, or no process can be started from there.
+  and `paseo --version`. Compare the Git blob of every file under
+  `.openspec-kit/` in P at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`
+  with this repository's at the base (`git ls-tree -r`), and list the
+  paths that differ. Then build T2 by TE's section 3 with the kit as it
+  is at the base, and make its Paseo project. Proof: the checkers are
+  clean; the differing paths are the four that design, "What planning
+  inspected", names, with P's `install-state.json`; `node
+  K/bin/test-env.mjs check --dest T2` passes. If another path differs,
+  stop: B would not run today's helper (return to the planner with the
+  list).
+- [ ] 1.2 Run probe 1 of the protocol (section 5) in T2: write the probe
+  extension, start one session on Sonnet 5.5 `low`, and record each
+  observation the protocol lists. Proof: each observation is recorded as
+  seen or not seen, with the file or command output that shows it. Then
+  decide, by design D7: the first way when a message sent from
+  `agent_settled` starts a turn that `paseo inspect` shows as running
+  and `paseo wait` outlasts; otherwise the second way when it delivers;
+  otherwise return condition 2. Record which way is built, and the lag
+  between the end of a turn and Paseo's `idle`. Return condition 1
+  applies if `agent_settled` or `before_agent_start` is not received, or
+  no process can be started from there.
 - [ ] 1.3 Run probe 2 of the protocol (two sessions). Proof: each
   observation is recorded. Then decide, by design D6: L4 when the child
   is listed in the named workspace with the worktree as its folder;
@@ -56,10 +60,12 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 - [ ] 1.4 Run probe 3 of the protocol (no session). Proof: each
   observation is recorded, with the sha256 list before and after the
   archive. Decide, by design D6, whether `close` archives a target's
-  workspace. Then archive the probe's agents and workspaces, delete
-  `~/Dev/sa-probe`, and start `C/design-gaps.md` in the form of C3a's
-  (passage, case, interim behaviour, suggested destination), with one
-  entry for each observation that differs from HA.
+  workspace. Then archive the probes' agents and workspaces, remove the
+  probes' branch, worktree and files from T2 as the protocol's section 3
+  says, and start `C/design-gaps.md` in the form of C3a's (passage,
+  case, interim behaviour, suggested destination), with one entry for
+  each observation that differs from HA. Proof: `test-env.mjs check
+  --dest T2` passes again.
 
 ## 2. The settings, `model-roles` and the launch decision
 
@@ -67,9 +73,9 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   design D3, and `K/config/session-admission.yaml` with v1's three
   thresholds. Write `K/bin/lib/model-roles.mjs` from
   `.openspec-kit/lib/session-handoff/profiles.mjs`: the four layers, the
-  tiers, a role reference, the `launch-approval` setting and the
-  `session-adapter` setting (design D2), each with the layer it came
-  from. It names no harness; the inventory is asked through the adapter.
+  tiers, a role reference, the rule by which a profile finds its role
+  (design D3), the `launch-approval` setting and the `session-adapter`
+  setting (design D2), each with the layer it came from. It names no harness; the inventory is asked through the adapter.
   Proof: task 2.4's group.
 - [ ] 2.2 Write `K/bin/model-roles.mjs` with the call and the output of
   design D3, and add `model-roles` to `K/bin/osgk.mjs`. Add to
@@ -92,10 +98,12 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   packet. Carry `startProblems` and the three packet composers of
   `.openspec-kit/lib/session-handoff/paseo.mjs` as design D1's table
   says; write `K/bin/lib/admission.mjs` from v1's `admission.mjs`.
-  Every problem is collected before any effect. Proof: group 2 of
-  `check-interface` has one case for each code, one call with three
-  problems, the derived values with `origin/HEAD` unset and with no
-  remote, and the packet's fields.
+  Every problem is collected before any effect, and the corrected call
+  follows design D4's rule. Proof: group 2 of `check-interface` has one
+  case for each code, one call with three problems, a misspelt option
+  corrected with its value unchanged and one left uncorrected, the
+  derived values with `origin/HEAD` unset and advertised, the refusal
+  with no remote, and the packet's fields.
 - [ ] 3.2 Add to the adapter the project and workspace lookup of design
   D6 in the layout task 1.3 selected, the launch on the holding prompt
   with the title marker, the verification, the delivery, and the two
@@ -107,9 +115,8 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 - [ ] 3.3 Write `start` in `K/bin/session.mjs` with the call, the order
   of effects, the results and the exit codes of design D4, with
   `--replaces`, `--unit`, `--reason`, `--ceiling` and `--wait` (which
-  calls task 4.3's wait). Refuse `--from-follow-up` as not built. Add
-  an entry to `C/design-gaps.md` for the default branch of a project
-  with no remote. Proof: groups 1 to 3 pass; the stub's log shows the
+  calls task 4.3's wait). Refuse `--from-follow-up` and the profile
+  `reviewer` as not built. Proof: groups 1 to 3 pass; the stub's log shows the
   order of effects, and nothing after a failed place check except the
   close; the new session's stored state holds every field of design D4,
   step 3.
@@ -119,8 +126,9 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 - [ ] 4.1 Write `return` as design D5's table gives it, with the
   planner found through `findSessions`, the same-repository check, the
   fresh planner session through `start`, and the marker that a return
-  was made. For a `running` destination write the delivery file and the
-  second read of design D7; if task 1.2 selected neither way, return
+  was made. For a `running` destination follow the four steps of design
+  D7, with the thirty-second wait set from the lag task 1.2 measured if
+  that was longer; if task 1.2 selected neither way, return
   `left-in-records` instead and say so in `design-gaps.md`. Proof: group
   4 of `check-interface` has one case for each row, across two
   worktrees, to the starter, and to another repository.
@@ -128,8 +136,9 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   `delivered`, each reason of `not-delivered`, and `refused` for a
   session the caller did not start.
 - [ ] 4.3 Write `wait` as design D5 gives it, with time passed in for
-  the checker and the waiting time written for design D7. Proof: group
-  7 covers the four results, two references in one call, a wait
+  the checker, the waiting mark of design D7 written when a call begins
+  and removed when it ends, and a queued notice removed on `finished` or
+  `failed`. Proof: group 7 covers the four results, two references in one call, a wait
   continued over two calls that reports `stalled` from the first call's
   record size, an error ending, and a ceiling that stops the session.
 - [ ] 4.4 Write `close` as design D5 gives it, from v1's `closeSource`,
@@ -146,9 +155,10 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 ## 5. The extension, the install and the static check
 
 - [ ] 5.1 Extend `K/pi/session-store.js` as design D7 and D8 give it,
-  in the way task 1.2 selected: the first state on `session_start`; the
-  packet's first line remembered on `before_agent_start`; on
-  `agent_settled`, the deliveries, then the `settled` process. Write the
+  in the way task 1.2 selected: the first state on `session_start`; on
+  `before_agent_start`, the `busy` file and the packet's first line
+  remembered; on `agent_settled`, `busy` removed first, then the
+  deliveries, then the `settled` process. Write the
   internal operation `settled` in `K/bin/session.mjs` with the
   conditions and the notice of design D7. If task 1.2 selected neither
   way, build only the first state. Proof: group 6 of `check-interface`
@@ -162,10 +172,12 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 - [ ] 5.3 Extend `K/bin/test-env.mjs`: `reset` also removes the request
   folders of sessions started in the checkout and returns a recorded
   fixture commit instead of the built commit when one is recorded;
-  `check` accepts that commit and reads the settings file. Proof: group
-  10 covers a reset to a fixture commit, and `check` passing there and
-  failing one commit later.
-- [ ] 5.4 Write group 9 of `check-interface` as design D12 gives it.
+  `check` accepts that commit and the fixture's recorded remote, and
+  reads the settings file. Proof: group 10 covers a reset to a fixture
+  commit, `check` passing there and failing one commit later, and
+  `check` failing for a remote the fixture did not record.
+- [ ] 5.4 Write group 9 of `check-interface` as design D12 gives it,
+  with the checked and the left-out files it lists.
   Proof: it passes; with a harness name added to a scratch copy of one
   rule of F it fails and names the rule.
 
@@ -179,8 +191,8 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   condition 9 otherwise); W2's digest script shows only the Statement of
   `sessions.waiting` changed.
 - [ ] 6.2 Apply the drafts' section 7 to HA: the three fixed sentences
-  and the new line of each table, with the Status left for task 9.3.
-  Proof: `grep -c -F` for each text; `check-framework` is clean (it
+  and the new line of each table, with the Status left for task 9.3;
+  and the L5 text only if task 1.3 selected the fallback. Proof: `grep -c -F` for each text; `check-framework` is clean (it
   reads HA's references).
 - [ ] 6.3 Apply the drafts' sections 8 and 9 to TE and `K/README.md`.
   Proof: the links resolve; the README's new paragraph is at most ten
@@ -188,14 +200,17 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 7. The checkouts, the fixture and the driver
 
-- [ ] 7.1 Build T2 by TE's section 3, with its Paseo project. Write
-  `C/live-check/apparatus/fixture.mjs` as design D10 gives it and run it
-  on T2. Record the tip, T2's commit ids and the project id. Proof:
+- [ ] 7.1 Build T2 again with `--replace` and this change's kit, keeping
+  its Paseo project. Write `C/live-check/apparatus/fixture.mjs` as
+  design D10 gives it, with the bare remote, and run it on T2. Record
+  the tip, T2's commit ids and the project id. Proof:
   `node K/bin/test-env.mjs check --dest T2` passes; the protocol's
   hidden-path search prints nothing; `./osgk session find` run in T2
   from a shell lists the two targets with no planner session.
 - [ ] 7.2 Make B as the protocol's section 3 gives it, with its Paseo
-  project. Proof: the five sha256 pairs of task 1.1 are equal in B;
+  project. Do this only if the owner said yes to decision 2 of
+  `confirmed-meaning.md`; otherwise return to the planner. Proof: task
+  1.1's comparison, run in B, lists the same four paths;
   `git -C B push --dry-run` fails at the disabled URL.
 - [ ] 7.3 Write `C/live-check/apparatus/driver.mjs` and the messages
   under `C/live-check/apparatus/messages/` from the protocol's sections
@@ -216,8 +231,9 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   protocol's section 3 between them, keeping the three sessions of S-2.
   Proof: R holds the records of the protocol's section 11 for each. Do
   not judge the runs.
-- [ ] 8.3 Run V-1 to V-5 in B. Proof: R holds the same records, and the
-  count of messages the driver sent for each launch.
+- [ ] 8.3 Run V-1 to V-5 in B. Proof: R holds the same records, the
+  count of messages the driver sent for each launch, and the pair of
+  every session, which is Sonnet 5.5 `low`.
 
 ## 9. The results
 

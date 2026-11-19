@@ -25,9 +25,22 @@ in [`survey/`](survey/) did the reading:
 - `sessions.py` counts the helper-started sessions that ended with nothing
   delivered onward.
 
-The scripts write their outputs into the folder they are run in. The
+Run them in that order, in an empty folder outside the repository:
+`python3 -I extract.py`, then `tally.py`, then `sessions.py`. The
+scripts write their outputs into the folder they are run in. The
 outputs hold private session text, so they stay outside the repository
-and are not committed. The survey also read the "Why" of the fifteen
+and are not committed. What `tally.py` and `sessions.py` printed on
+2026-11-19 holds only counts and is kept in
+[`survey/results.txt`](survey/results.txt).
+
+The owner was shown a first pass of these counts before the plan was
+written: 204 of 787 executor sessions, and 36 of "about 145" returns
+(`confirmed-meaning.md`, message 5). The numbers below come from running
+the three scripts as they are kept here. `sessions.py` counts a session
+as an executor's when its packet names `osgk-change-execute`, which
+finds 40 more than the first pass and one stranded session fewer. The
+`return` calls are 157, of which 146 could be classified. Both passes
+give a quarter for each. The survey also read the "Why" of the fifteen
 archived changes that built or fixed the helper, from
 `2026-10-15-offer-paseo-session-handoffs` to
 `2026-11-16-fix-work-return-to-change-executor`, and the three open
@@ -42,6 +55,13 @@ in the records.
 - "Nothing delivered onward" includes sessions the owner worked in
   directly, which needed no delivery. The survey did not separate them,
   so the true count of stranded sessions is lower.
+- The figure for work sessions (179 of 268) overstates more than the
+  figure for executors. Work sessions are started by projects' own
+  controllers and by the kit's launch tests; some of them report through
+  files that the controller reads, and those had no return call to
+  count. Until 2026-11-09 the helper had no return route for a work
+  session at all. The figure is kept because it shows the same pattern,
+  and no conclusion rests on its size.
 - A tool call that appears in more than one record is counted once.
 - This host only. Sessions on the owner's other hosts were not read.
 
@@ -53,8 +73,8 @@ Each row's last column names its proof. `IF-n` is group n of
 
 | # | Failure mode | How often | What the owner did by hand | The design | Proof |
 |---|---|---|---|---|---|
-| F1 | A worker ends its turn and tells nobody | 203 of 827 executor sessions (25%) ended with nothing delivered onward: 98 said "Complete", 44 asked for an approval in their own session, 22 were blocked, 17 ended in an error, 12 were aborted, 10 other. Of 268 work sessions, 179 | Noticed that nothing came back, opened the planner and prompted it: "Check the executor . It stopped" (2026-11-17), "Check the worker" (2026-11-18), "Continue it stopped twice" (2026-10-29) | **Prevents**, with gap fix 1: a started session whose turn ends without a return tells its caller once, with its last reply. A worker's question also goes back through the planner (`sessions.owner-questions`) | IF-6; S-3; V-3 for today's behaviour |
-| F2 | A return finds the planner in a turn | 21 of 146 classified `return` calls (`planner-busy`) | Waited, then prompted the planner or pasted the packet into it: "to not just be stuck waiting will be very helpful" (2026-11-16) | **Prevents**, with gap fix 2: the packet is delivered when the planner's turn ends | IF-6; S-4; V-2 |
+| F1 | A worker ends its turn and tells nobody | 203 of 827 executor sessions (25%) ended with nothing delivered onward: 98 said "Complete", 44 asked for an approval in their own session, 22 were blocked, 17 ended in an error, 12 were aborted, 10 other. Of 268 work sessions, 179 | Noticed that nothing came back, opened the planner and prompted it: "Check the executor . It stopped" (2026-11-17), "Check the worker" (2026-11-18), "Continue it stopped twice" (2026-10-29) | **Prevents**, with gap fix 1: a started session whose turn ends without a return tells its caller once, with its last reply. A worker's question also goes back through the planner (`sessions.owner-questions`) | IF-6; S-3; V-4 for today's behaviour |
+| F2 | A return finds the planner in a turn | 21 of 146 classified `return` calls (`planner-busy`) | Waited, then prompted the planner or pasted the packet into it: "to not just be stuck waiting will be very helpful" (2026-11-16) | **Prevents**, with gap fix 2: the packet is delivered when the planner's turn ends | IF-6; S-4; V-3 for today's behaviour |
 | F3 | A return does not find the planner | 15 of 146: `planner-not-found` 11, `planner-ambiguous` 2, `planner-wrong-worktree` 2 | Pasted the packet into the planner session | **Prevents** the first and third: the planner is found from the target's commits and its stored label, wherever it works, and a fresh planner session is started when none is open. **Reports** the second (`left-in-records`, naming every session that claims the target) | IF-4; S-1 (across worktrees); S-5 (`started-fresh`) |
 | F4 | A return picks the sender itself | Counted inside `planner-busy` above; packet `kit-work-return-across-worktrees` | Read a misleading "planner busy, wait and retry" | **Prevents**: `self`, and nothing is sent | IF-4 |
 | F5 | A start is refused for something in the call | 183 of 2,153 classified `start` calls: `handoff-authority-or-identity-missing` 47, `review-identity-missing` 24, `initiate-target-branch-mismatch` 16, `approval-missing` 7, `unknown-option` 6, and 30 other reasons | Nothing, usually: the agent corrected the call. Each refusal cost a turn, and some agents gave up and returned the packet | **Prevents** the identity and branch reasons: `start` derives the repository, branch, commit and default branch from Git. **Reports** the rest, with every problem at once and a corrected call | IF-2; S-3 (one refused call, then its corrected call) |
