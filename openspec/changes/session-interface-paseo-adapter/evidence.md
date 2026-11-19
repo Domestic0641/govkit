@@ -738,7 +738,7 @@ live observations are from `C/live-check/scores.md`, table 3.
 |---|---|---|
 | F1 | Prevents | IF-6 (the notice and its suppressions). S-3: one notice with B's last reply started A's turn; no second notice; LC-S1 pass (S3-3 to S3-5) |
 | F2 | Prevents | IF-6. S-4: `queued`, and the packet started A's next turn 3 s after its turn ended (S4-1, S4-4, S4-5). S4-2 (the file seen during the turn) is invalid (setup): no listing was taken then |
-| F3 | Prevents the first and third; reports the second | IF-4 (each row of the table). S-1: delivered across worktrees (S1-4). **Not shown live for a fresh planner as planned:** S-5's `return --target` with no `--action` gave `left-in-records` (S5-1 fail); `started-fresh` came only on a second call naming `--action` |
+| F3 | Prevents the first and third; reports the second | IF-4 (each row of the table). S-1: delivered across worktrees (S1-4). **Not shown live for a fresh planner as planned:** S-5's `return --target` with no `--action` gave `left-in-records` (S5-1 fail); `started-fresh` was shown on the call that named the action (`--action`, S5-2 and S5-3 pass on that session); the case with no `--action` is now IF-4's static case (task 9.6) |
 | F4 | Prevents | IF-4: `self` (check-interface line 338). Not met live |
 | F5 | Prevents identity and branch reasons; reports the rest | IF-2. S-3: `refused` / `unknown-option`, and the printed corrected call was `started` (S3-1, S3-2) |
 | F6 | Reports | IF-3: a hung, killed or noisy launch gives `uncertain` with the marker, two attempts at most. Not met live |
@@ -827,3 +827,15 @@ Tasks 9.1 to 9.5 are done. Group 10 waits, because a correction to
 **Recommendation:** option 1. The code already behaves this way, and
 the drafts' change is one option. AE13's two rows go to the owner as
 not measured: the baseline failed for its own setup, not the adapter.
+
+## 9.6 Closing the escalation after task 9.5
+
+- IF-4 has a new case: `return --target` with no planner open and no
+  `--action` gives `left-in-records` with the reason ("no --action names
+  the action a fresh one would enter") and starts no session.
+  `node openspec-kit2/bin/check-interface.mjs`: all groups ok, 0
+  problems.
+- `design-gaps.md` P8 records the gap; suggested destination Sb.
+- The F3 proof row (9.4 above) says `started-fresh` was shown on the
+  call that named the action. S5-1 stays **fail**; `scores.md` is
+  unchanged.

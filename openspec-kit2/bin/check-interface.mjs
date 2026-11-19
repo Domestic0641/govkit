@@ -364,6 +364,10 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   w.stub.set({fail: null});
   // no planner open: started-fresh by start's checks; refused by the launch decision: left-in-records with the packet.
   w.stub.set({agents: {...w.stub.data().agents, 'plan-1': {...w.stub.data().agents['plan-1'], archived: true}}});
+  // no planner open and no --action: left-in-records with the reason, and nothing started (escalation after task 9.5).
+  const before = Object.keys(w.stub.data().agents).length;
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--approval', 'yes, a new planner']);
+  expect(p, r.out.startsWith('left-in-records') && /no --action names the action/.test(r.out) && Object.keys(w.stub.data().agents).length === before, `no planner, no --action: ${first(r)}`);
   r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery']);
   expect(p, r.out.startsWith('left-in-records') && /launch-not-approved/.test(r.out) && /packet:/.test(r.out), `fresh start not approved: ${first(r)}`);
   r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery', '--approval', 'yes, a new planner']);

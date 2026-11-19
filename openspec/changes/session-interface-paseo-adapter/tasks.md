@@ -262,7 +262,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   Proof: `paseo ls` lists, of this change's agents, only the three of
   S-2's last run.
 
-- [ ] 9.6 Close the escalation after task 9.5 (`plan-review.md`, its
+- [x] 9.6 Close the escalation after task 9.5 (`plan-review.md`, its
   section). Add to group 4 of `check-interface` the case of a `return`
   with no planner open and no `--action`: `left-in-records`, with the
   reason, and nothing started. Add an entry to `design-gaps.md`: F's

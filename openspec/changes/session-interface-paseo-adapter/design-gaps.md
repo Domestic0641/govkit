@@ -103,3 +103,17 @@ tasks 1.2 to 1.4.
   stored or Paseo state says it is closed, so the interface never sends
   to it.
 - **Suggested destination:** HA, the Paseo table, `send`.
+
+## P8. Which action a fresh planner session enters on `return`
+
+- **Passage:** F, `session`, `return`; design D5.
+- **Case:** when no planner session of the target is open, `return`
+  starts a fresh one, and a started session's label needs its action.
+  F's `return` does not say which action that is. In S-5, a `return`
+  with no `--action` gave `left-in-records` (S5-1); the same call naming
+  `--action` gave `started-fresh`.
+- **Interim behaviour:** `return` takes `--action`. With no planner open
+  and no `--action`, it gives `left-in-records` with the reason and
+  starts nothing (IF-4).
+- **Suggested destination:** Sb, whose routes supply the action a
+  fresh planner enters.
