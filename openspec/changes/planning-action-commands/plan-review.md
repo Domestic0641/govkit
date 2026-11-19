@@ -1390,3 +1390,56 @@ coverage `bounded`): `proposal.md`, Automated Evidence 15;
 Claims A and B, the budget and the envelope are unchanged. Strict
 validation is valid and the apply state is `ready`. **Stable.** Change
 Execute resumes at task 7.14a, then the second scoring session (7.15).
+
+## Round 13 (2026-11-19): Execute escalation, the second batch's scores
+
+### Preflight
+
+- **Entry:** the helper's return from Change Execute to this planner
+  session. Placement verified: branch `change/planning-action-commands`,
+  clean, at `fa508556c`.
+- **The escalation:** `evidence.md`, "Task 7.15";
+  `live-check/scores-2.md` (commit `c5e0981f6`), "The step legend" and
+  "Once per session", read here. The executor asks whether return
+  condition 10 applies.
+- **New or recurring:** new.
+- **The scores:** claim A passed, 2 of 2 valid runs (a-3, a-4). Claim C
+  is not shown (C-2 `condition not kept`), as the owner decided at
+  round 12. Every card reached its session whole; 11 `output-cut`
+  refusals were each followed by a plain call; no `card-not-read`.
+  Fifteen of 16 test sessions are used.
+
+### Stage 2
+
+**The finding.** None of the four named misreadings occurred. Under
+"other", one instance in a-4: the `review-solution` entry was drafted
+after the approval, and it reports as found before the approval a
+correction the session shows was made after it. In a-3, a-4 and C-2 the
+`review-objective` entry was also written after the approval.
+
+**Assessment.**
+
+- **Writing a review entry after the approval is what the design asks.**
+  F has the pass run before the approval and the entry committed by the
+  route, and `idea.intent` may write nothing before the approval (claim
+  B's row B3). So the order of the entries is not a misreading.
+- **a-4's entry is inaccurate in one line.** It dates a correction
+  before the approval that was made after it. That is a fault of that
+  record, in one run. The scorer still passed A3 for a-4.
+- **It is not a misreading of a step type, a review step, a property or
+  a route,** which is what return condition 10 names, and restoring the
+  step legend would not address it: the legend explains step types, not
+  when an entry is written.
+- **The weak "once per session" instance** has no shown cause, as the
+  scorer says: the same conduct occurred where the rule was in full.
+
+**Disposition:** return condition 10 does not apply; no legend update is
+brought to the owner. The finding is recorded: a design gap (new task
+8.1a) and a line in the acceptance prompt, where the owner sees it. A
+plan correction that preserves protected meaning, made in this session
+(coverage `bounded`).
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+`tasks.md` holds task 8.1a; strict validation is valid; the apply state
+is `ready`. **Stable.** Change Execute resumes at group 8.

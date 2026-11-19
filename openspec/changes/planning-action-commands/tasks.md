@@ -490,6 +490,18 @@ removed: the first batch's records are evidence.
   "Known faults", one row for each environment fault this change met.
   Proof: no test agent is listed; T passes `check`; anything that could
   not be archived is in `evidence.md`.
+- [ ] 8.1a Add one entry to `design-gaps.md`, in its form (Plan Review
+  round 13): F's review steps (`review-objective`, `review-solution`)
+  say the pass runs "before approval", and F has the entry committed by
+  the route, after the approval; `idea.intent` may write nothing before
+  the approval. The text does not say that the entry is written after
+  the approval and must report the pass as it ran. Case: a-4's
+  `review-solution` entry reports as found before the approval a
+  correction made after it (`live-check/scores-2.md`, "The step
+  legend"). Interim behaviour: none; the commands do not check it.
+  Suggested destination: C4, with `review.dispose`, or the legend if the
+  owner restores it. Add the case to the acceptance prompt (task 8.4)
+  as a finding. Proof: the entry.
 - [ ] 8.2 Finish `evidence.md` and `design-gaps.md`: Automated Evidence
   1, 9, 17 and 18 at the tip; every gap in C2's form with its suggested
   destination, among them that `withdraw` with nothing drafted leaves no
