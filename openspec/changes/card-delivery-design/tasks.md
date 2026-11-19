@@ -166,7 +166,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 - [x] 6.5 Tests (AE 5) with a stand-in `pi` object, including the route
   refused while a request is left, and passing after the fallback. The
   extension's own behaviour in Pi is shown by the setup session in 6.7.
-- [ ] 6.6 Run `same-outputs.mjs` for `parts` and `by-name`, and check that
+- [x] 6.6 Run `same-outputs.mjs` for `parts` and `by-name`, and check that
   the `steps` outputs are unchanged since 5.4 (make its baseline at 5.4
   in the same way). Known answers 4 and 5 for `harness`. The checkers are
   clean; commit; record the freeze for this tip.
