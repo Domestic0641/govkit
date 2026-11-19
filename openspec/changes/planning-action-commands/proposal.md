@@ -535,9 +535,10 @@ with it.
   with the option to keep it or change it; the follow-up idea on managed
   rule context, with the option to capture it as an improvement; the
   twelve decisions the planner made after the confirmation; and the open
-  gaps. The owner may open T's project in Paseo and see the test
-  sessions listed by the names their labels gave them, and read one
-  run's commits with `git log ideas`. The prompt notes that the run
+  gaps. The owner may list the archived test sessions of T's
+  project (`paseo ls --all`) and see them by the names their labels gave
+  them. The runs' commits are quoted in `evidence.md`, because T is
+  reset after each run. The prompt notes that the run
   folder `~/.cache/osgk-work/c3b-live/` can be removed and that T is
   kept for S and C4.
 - **Expected result:** the owner accepts, or names what differs.

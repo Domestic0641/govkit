@@ -166,3 +166,92 @@ session.
 
 **Result of round 1: not yet stable.** Eleven corrections go to Change
 Update and return here.
+
+## Round 2 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, the return of Change Update in this session.
+- **Checkpoint:** `c75cd507fff7fb610447fdc02cfed4c70357d6d4`, tree
+  `89566705a`, clean; one commit after the reviewed plan `03316b6e0`,
+  which is preserved. Seven files changed, all in the change folder:
+  `design.md`, `proposal.md`, `tasks.md`, `live-check.md`,
+  `design-text-drafts.md`, `confirmed-meaning.md` and this record.
+- **Readiness:** strict validation is valid; `openspec instructions
+  apply` reports 27 tasks, state `ready`; `skip_specs: true` still
+  holds, since no correction touches v1 or an accepted requirement.
+- **Practice archive:** `passed`, no paths, no whitespace findings
+  (source `c75cd507f`, target `13a1a5a31`).
+- **Coverage:** `bounded`. Every changed passage answers one finding of
+  round 1, and the outcome, bars and envelope are unchanged. Round 2 of
+  this count.
+- **Stage 1 mode:** in this session.
+
+### Stage 1 (in this session)
+
+The diff `03316b6e0..c75cd507f` was read in full against the eleven
+findings.
+
+| Finding | Result |
+|---|---|
+| RF1 | Resolved. The protocol's sections 5, 6 and 13, design D12, the envelope and tasks 1.2, 3.4, 6.1, 7.2 and 8.1 archive each agent when its records are copied, and section 6 checks `find` before each run. |
+| RF2 | Resolved. Design D7 ("The change's first entry"), D8 step 4, D9 and D13 group 7; task 4.2. |
+| RF3 | Resolved. Design D3's table, D4 and D9; task 4.2. |
+| RF4 | Resolved. Drafts section 6 adds the S §1 paragraph; design D8 and D14; the Documentation Plan has its row; task 2.2 records the `change.write` Definition for C4. |
+| RF5 | Resolved. Design D8 step 7 and D13 group 5; SETUP-OK expects no commit; task 3.2 leaves `commitFiles` as it is. |
+| RF6 | Resolved. The protocol's rows A1 and B3. |
+| RF7 | Resolved. The drafts' preamble and section 1, Automated Evidence 9, tasks 5.1 and 5.2. |
+| RF8 | Resolved. `.osgk-worktrees/` in design D6, D9, D11 and D13, the envelope, the drafts, the tasks and decision 5 of the confirmed meaning. No `.osgk/` path is left as a target. |
+| RF9 | Resolved. Design D10 and D13 group 4; Automated Evidence 2; task 1.2. |
+| RF10 | Resolved in the plan's wording (the envelope, the protocol's section 11, the confirmed meaning). The owner still decides the control. |
+| RF11 | Resolved. Design D6 ("The change folder") and D9; tasks 4.1 and 4.2 record both gaps. |
+
+**One defect exposed by a correction.** RF1's archiving makes Human
+Acceptance 1's words untrue: it offered the owner the test sessions in
+Paseo's list and one run's commits in T, but the agents are archived and
+T is reset. The check now names `paseo ls --all` and the commits quoted
+in `evidence.md`. This is the one follow-up batch the count allows; it
+changes no claim and no expected result.
+
+No other new defect was found.
+
+### Stage 2
+
+Nothing else needs a disposition.
+
+**Acceptance preview.** Each label was read against its check:
+
+| Label | Preview |
+|---|---|
+| Automated Evidence 1, 3 to 9, 17, 18 | Checkable by command at the tip; each names its command or checker group and its expected result. |
+| Automated Evidence 2, 10 | Rest on the session of task 1.2 and SETUP-OK; a failure returns to the planner (return conditions 1 and 2). |
+| Automated Evidence 11 to 15 | Each has a bar and fixed verdict rows; mechanical rows come from the driver's `verify` and are rechecked by the scorer, judgment rows by the scorer and Change Review. A missed bar is a result. |
+| Automated Evidence 16 | An observation with no bar, as the owner confirmed; a misreading of the cards returns to the owner. |
+| Human Acceptance 1 | The owner's, after Change Review. Not inferred here. |
+
+**What the corrected plan means for the confirmed outcome.** The seven
+points of the launch approval are planned as confirmed. The corrections
+make the batch runnable (RF1), make `change.propose`'s last transition
+writable (RF2, RF3, RF11), keep the plan in line with F where it had
+drifted (RF5), and state in the schema what planner decision 1 does
+(RF4).
+
+**Limits that stay.** Direct delivery, and whether Paseo can force a
+compaction, rest on documentation until task 1.2. The base was read from
+local `main`; `origin/main` shows the same commit in this checkout, with
+no fetch.
+
+**Result: the plan is stable at this record's commit.** Execution does
+not start yet: the launch approval has this review show the owner three
+decisions before any test session runs, and the first paid session is
+task 1.2.
+
+**Owner decisions asked for in this review's return:**
+
+1. Direct Paseo control of the test sessions: `paseo run`, `send`,
+   `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and
+   `archive`, only on agents the executor starts for this change in the
+   test checkout's workspace `wks_a850d49e01ffe4c8`, for at most 12 test
+   sessions on Opus 5.5 low and one scoring session.
+2. The models of `confirmed-meaning.md`, "Models".
+3. The published-base check recorded as waived, not passed.
