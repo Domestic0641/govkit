@@ -584,3 +584,55 @@ Result: `check-framework` only `ok` lines; `check-records`,
 
 Result: `check-framework` only `ok` lines (it reads HA);
 `check-session` and `check-actions` `0 problems`.
+
+## Task 6.1: the driver
+
+`C/live-check/apparatus/`, from C3a's: `driver.mjs` (verbs `start`,
+`say`, `snap`, `end`, `verify`, `setup-ok`), `verify.mjs` (the (m)
+rows of section 9 and of SETUP-OK, from the run folder alone),
+`read-session.mjs` (tool calls, cards and their parts, stored states,
+from a session file), `show.mjs` (C3a's, for `calls.txt`) and
+`stub-paseo.mjs` (C3a's stand-in, now running canned agent turns as
+real shell commands with `PASEO_AGENT_ID` set, applying the requests
+between a call and its result as Pi does, and answering `archive`).
+
+The executor writes each owner message after reading the reply, so the
+run is driven turn by turn: `start` resets and checks T, runs the hidden
+grep of section 3, refuses when `session find "idea <slug>"` reports a
+planner session, takes `before` and starts the agent with the holding
+prompt; `say` sends `turns/<nn>-owner.txt`, logs it in `replies.md`
+with its brief line, waits under the turn and run watchdogs, writes the
+reply, the turn's state (drafts, refs, `given`, OSGK variables of the
+processes working in T) and a copy of a new card file; `end` takes
+`after` (with `commits.json`, the entries each commit adds, the
+records at the tips and the change's placement), stops and archives the
+agent at once, copies the session file and makes `cards.md`,
+`calls.txt` and `verify.json`. Every command gets the calling
+session's environment without its `PI_`, `PASEO_` and `OSGK_`
+variables (except the three that locate the harness). Turn records in
+`turns/` use the protocol's names (`<nn>-owner.txt`,
+`<nn>-agent.txt`).
+
+Its usage text (`node driver.mjs`):
+
+```
+usage:
+Usage:
+  node driver.mjs start <run>                          reset and check T, the hidden grep, no planner session, `before`,
+                                                       then start the agent with the holding prompt (runs a-1 … c-1)
+  node driver.mjs say <run> <nn> --brief "<line>"      send R/<run>/turns/<nn>-owner.txt, log it in replies.md with its brief
+                                                       line, wait, write turns/<nn>-agent.txt and -state.json, copy a new card
+  node driver.mjs snap <run> <name>                    a snapshot of T and the session now (section 7)
+  node driver.mjs end <run>                            `after`, stop and archive the agent, the session file, cards.md,
+                                                       calls.txt and verify.json
+  node driver.mjs verify <run folder>                  verify.json from the records alone (verify.mjs); exit 1 on a failed row
+  node driver.mjs setup-ok <attempt>                   SETUP-OK (section 5): start, its four messages, end
+Settings, from the environment (the change's values are the defaults): C3B_T (T), C3B_WORKSPACE, C3B_R (the run folder),
+C3B_TURN_MIN (20), C3B_RUN_MIN (90 for A, 40 for B, C and SETUP-OK), OSGK_PASEO_CLI (paseo; the rehearsal points it at
+stub-paseo.mjs). Every command the driver runs gets the calling session's environment without its PI_, PASEO_ and OSGK_
+variables, except OSGK_PASEO_CLI, PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR, which say where the harness is.
+The run's kind from its name: its idea, its limits (section 6, step 5) and its watchdog.
+The session file: by the reference in a stored state, or else the newest file for T started after the agent.
+```
+
+The rest of the proof is task 6.3's rehearsal.

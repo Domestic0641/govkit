@@ -229,7 +229,7 @@ return to the planner.
 
 ## 6. The test environment and the driver are ready
 
-- [ ] 6.1 Write the driver under `C/live-check/apparatus/`, from C3a's
+- [x] 6.1 Write the driver under `C/live-check/apparatus/`, from C3a's
   (`C3a/live-check/apparatus/`): start a session, send an owner message
   from a file and log it with its brief line, wait with the watchdogs,
   take the snapshots of the protocol's section 7 (with the copy of the

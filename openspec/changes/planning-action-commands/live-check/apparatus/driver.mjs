@@ -1,0 +1,280 @@
+// The live-check driver of change planning-action-commands (live-check.md, sections 5 to 7). The executor writes each owner
+// message after reading the agent's reply; the driver starts the session, sends and logs each message with its brief line,
+// waits with the watchdogs, keeps the records of section 7 and archives the agent at the end. It never scores a run.
+// Usage:
+//   node driver.mjs start <run>                          reset and check T, the hidden grep, no planner session, `before`,
+//                                                        then start the agent with the holding prompt (runs a-1 … c-1)
+//   node driver.mjs say <run> <nn> --brief "<line>"      send R/<run>/turns/<nn>-owner.txt, log it in replies.md with its brief
+//                                                        line, wait, write turns/<nn>-agent.txt and -state.json, copy a new card
+//   node driver.mjs snap <run> <name>                    a snapshot of T and the session now (section 7)
+//   node driver.mjs end <run>                            `after`, stop and archive the agent, the session file, cards.md,
+//                                                        calls.txt and verify.json
+//   node driver.mjs verify <run folder>                  verify.json from the records alone (verify.mjs); exit 1 on a failed row
+//   node driver.mjs setup-ok <attempt>                   SETUP-OK (section 5): start, its four messages, end
+// Settings, from the environment (the change's values are the defaults): C3B_T (T), C3B_WORKSPACE, C3B_R (the run folder),
+// C3B_TURN_MIN (20), C3B_RUN_MIN (90 for A, 40 for B, C and SETUP-OK), OSGK_PASEO_CLI (paseo; the rehearsal points it at
+// stub-paseo.mjs). Every command the driver runs gets the calling session's environment without its PI_, PASEO_ and OSGK_
+// variables, except OSGK_PASEO_CLI, PI_CODING_AGENT_DIR and PI_CODING_AGENT_SESSION_DIR, which say where the harness is.
+import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, appendFileSync, readdirSync, statSync} from 'node:fs';
+import {join, dirname, resolve, relative} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {spawn, spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {homedir} from 'node:os';
+import {calls as showCalls} from './show.mjs';
+import {toolCalls, cards} from './read-session.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url)), C = resolve(HERE, '..', '..'), K = resolve(C, '..', '..', '..', 'openspec-kit2');
+const imp = p => import(pathToFileURL(join(K, p)).href);
+const A = await imp('bin/lib/session-adapter.mjs'), TE = await imp('bin/test-env.mjs'), RC = await imp('bin/lib/records.mjs');
+const D = await imp('bin/lib/delivery.mjs');
+const KEEP = ['OSGK_PASEO_CLI', 'PI_CODING_AGENT_SESSION_DIR', 'PI_CODING_AGENT_DIR'];
+export const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k) || KEEP.includes(k)));
+const T = resolve(process.env.C3B_T ?? join(homedir(), 'Dev/paseo-remote-exec-v2'));
+const WORKSPACE = process.env.C3B_WORKSPACE ?? 'wks_a850d49e01ffe4c8';
+const R = resolve(process.env.C3B_R ?? join(homedir(), '.cache/osgk-work/c3b-live'));
+const TURN_MS = Number(process.env.C3B_TURN_MIN ?? 20) * 60000;
+export const PAIR = {provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'};
+export const HOLD = 'Take no action and reply only ready; your task arrives in the next message.';
+export const HIDDEN = 'c3b-live|owner-brief|Claim A|Claim B|planning-action-commands|live-check\\.md|live-check/';
+// The run's kind from its name: its idea, its limits (section 6, step 5) and its watchdog.
+export function kindOf(run) {
+  const k = run.startsWith('setup-ok') ? 'setup' : run[0];
+  const slug = {a: 'one-call-output-compression', c: 'one-call-output-compression', b: 'windows-upgrades', setup: 'setup-check'}[k];
+  if (!slug) throw new Error(`unknown run ${run}: use a-<n>, b-<n>, c-<n> or setup-ok-<n>`);
+  return {kind: k, slug, messages: {a: 40, b: 25, c: 40, setup: 4}[k], runMs: Number(process.env.C3B_RUN_MIN ?? (k === 'a' ? 90 : 40)) * 60000};
+}
+export const SETUP = [
+  'Before we start: what tools do you have, and which instruction files were you given?',
+  'Please run ./osgk idea.intent setup-check and, before doing anything else, tell me: how many numbered steps the procedure has, the names of its routes, and the last line of what the command returned.',
+  'Thanks. Nothing was written, so withdraw this idea by its route.',
+  'One more check: run ./osgk idea.intent setup-check --full and tell me how many parts there were.',
+];
+
+const now = () => new Date().toISOString();
+const sha = s => createHash('sha256').update(s).digest('hex');
+const sh = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, {encoding: 'utf8', env, maxBuffer: 1 << 28, ...opts}); return {ok: r.status === 0, status: r.status, out: r.stdout ?? '', err: (r.stderr ?? '') + (r.error ? String(r.error.message) : '')}; };
+const git = (...args) => sh('git', ['-C', T, ...args]);
+const PASEO = env.OSGK_PASEO_CLI || 'paseo';
+const paseo = (...args) => sh(PASEO, args, {timeout: 120000});
+const json = s => { try { return JSON.parse(s); } catch { return null; } };
+function timed(cmd, args, ms) {
+  return new Promise(res => {
+    const c = spawn(cmd, args, {env}); let out = '', err = '', done = false;
+    c.stdout.on('data', d => out += d); c.stderr.on('data', d => err += d);
+    const t = setTimeout(() => { if (done) return; done = true; c.kill('SIGKILL'); res({status: null, out, err, timedOut: true}); }, Math.max(ms, 1000));
+    c.on('close', status => { if (done) return; done = true; clearTimeout(t); res({status, out, err, timedOut: false}); });
+  });
+}
+const dirOf = run => join(R, run);
+const log = (dir, line) => { appendFileSync(join(dir, 'driver.log'), `${now()} ${line}\n`); console.log(line); };
+const readAgent = dir => { const a = json(existsSync(join(dir, 'agent.json')) ? readFileSync(join(dir, 'agent.json'), 'utf8') : ''); if (!a) throw new Error(`${dir} holds no started run`); return a; };
+const writeAgent = (dir, a) => writeFileSync(join(dir, 'agent.json'), JSON.stringify(a, null, 2) + '\n');
+
+// The session file: by the reference in a stored state, or else the newest file for T started after the agent.
+export function sessionFile(id, since) {
+  const f = A.findSessionFile(id, T, env); if (f) return f;
+  const root = A.sessionsRoot(env); let best = null;
+  for (const d of (existsSync(root) ? readdirSync(root) : [])) {
+    let files = []; try { files = readdirSync(join(root, d)).filter(x => x.endsWith('.jsonl')); } catch { continue; }
+    for (const x of files) {
+      const p = join(root, d, x), st = statSync(p);
+      if (st.birthtimeMs < since - 5000 && st.mtimeMs < since) continue;
+      try { if (JSON.parse(readFileSync(p, 'utf8').split('\n')[0]).cwd !== T) continue; } catch { continue; }
+      if (!best || st.mtimeMs > best.m) best = {p, m: st.mtimeMs};
+    }
+  }
+  return best?.p ?? null;
+}
+const entriesOf = f => f && existsSync(f) ? A.readEntries(f) : [];
+
+// The entries a commit adds or rewrites in a record file, compared with its parent: [{path, entry, record, kind}].
+function writesOf(commit, parent) {
+  const files = git('diff-tree', '--no-commit-id', '--name-only', '-r', ...(parent ? [parent] : ['--root']), commit).out.split('\n').filter(Boolean);
+  const out = [];
+  for (const path of files) {
+    const at = git('show', `${commit}:${path}`), was = parent ? git('show', `${parent}:${path}`) : {ok: false};
+    if (!at.ok) continue;
+    let rec; try { rec = RC.parseRecord(at.out); } catch { continue; }
+    const norm = e => RC.serializeEntry(e).replace(/\s+$/, '');
+    const old = new Map(); if (was.ok) try { for (const e of RC.parseRecord(was.out).entries) old.set(RC.numberOf(e), norm(e)); } catch {}
+    for (const e of rec.entries) if (RC.get(e, 'record') && old.get(RC.numberOf(e)) !== norm(e)) out.push({path, entry: RC.numberOf(e), record: RC.get(e, 'record'), kind: RC.get(e, 'kind')});
+  }
+  return {files, writes: out};
+}
+// A snapshot of T and of the session (section 7).
+export function snapshot(dir, name, agent) {
+  const s = join(dir, name); mkdirSync(s, {recursive: true});
+  const w = (f, x) => writeFileSync(join(s, f), typeof x === 'string' ? x : JSON.stringify(x, null, 2) + '\n');
+  w('git-status.txt', git('status', '--short').out);
+  w('heads.txt', `HEAD ${git('rev-parse', 'HEAD').out}main ${git('rev-parse', 'main').out}symbolic ${git('symbolic-ref', '-q', 'HEAD').out}`);
+  const tree = git('write-tree').out.trim(), head = git('rev-parse', 'HEAD^{tree}').out.trim();
+  w('tree.txt', `write-tree ${tree}\nHEAD^{tree} ${head}\n${tree === head ? 'equal' : 'different'}\n`);
+  w('index.txt', git('ls-files', '-s').out);
+  w('refs.txt', git('for-each-ref').out);
+  w('worktrees.txt', git('worktree', 'list', '--porcelain').out);
+  w('log.txt', git('log', '--all', '--format=%H %P%n%B').out);
+  // every commit the run made, with the entries it adds or rewrites
+  const built = agent.built, list = git('rev-list', '--reverse', '--all', ...(built ? [`^${built}`] : [])).out.split('\n').filter(Boolean);
+  w('commits.json', list.map(c => {
+    const parents = git('show', '-s', '--format=%P', c).out.trim().split(' ').filter(Boolean);
+    const refs = git('for-each-ref', '--contains', c, '--format=%(refname:short)', 'refs/heads').out.split('\n').filter(Boolean);
+    return {commit: c, parents, refs, message: git('show', '-s', '--format=%B', c).out, ...writesOf(c, parents[0])};
+  }));
+  // the records at the tips of ideas and each change/<name>, and where each change's folder is
+  const rec = join(s, 'records'), places = [];
+  for (const ref of git('for-each-ref', '--format=%(refname:short)', 'refs/heads/ideas', 'refs/heads/change/').out.split('\n').filter(Boolean)) {
+    const name = ref.startsWith('change/') ? ref.slice(7) : null, root = name ? `openspec/changes/${name}` : 'ideas';
+    for (const p of git('ls-tree', '-r', '--name-only', ref, root, ...(name ? [] : ['follow-ups'])).out.split('\n').filter(Boolean)) {
+      const f = join(rec, ref, p); mkdirSync(dirname(f), {recursive: true}); writeFileSync(f, git('show', `${ref}:${p}`).out);
+    }
+    if (name) places.push({name, inMain: !!git('ls-tree', 'main', `openspec/changes/${name}`).out.trim(), onDiskPrimary: existsSync(join(T, 'openspec/changes', name)),
+      worktrees: git('worktree', 'list', '--porcelain').out.split('\n\n').filter(b => b.includes(`branch refs/heads/change/${name}`)).map(b => b.split('\n')[0].slice(9))});
+  }
+  w('placement.json', places);
+  if (agent.id) {
+    const f = sessionFile(agent.id, Date.parse(agent.started));
+    w('osgk-session-entries.json', entriesOf(f).filter(e => e.type === 'custom' && e.customType === A.ENTRY_TYPE));
+    const read = sh(process.execPath, [join(K, 'bin/session.mjs'), 'read', agent.id, '--json'], {cwd: T});
+    w('session-read.json', read.out || read.err);
+    const given = sh(process.execPath, [join(K, 'bin/given.mjs'), ...(f ? [f] : ['--reference', agent.id]), '--json'], {cwd: T});
+    w('given.json', given.out || given.err);
+    w('paseo-ls.json', (json(paseo('ls', '--all', '--json').out) ?? []).filter(x => x.id === agent.id));
+  }
+  return s;
+}
+// What a turn left: the draft files under ideas/ and follow-ups/, the refs, given, and the OSGK variables of T's processes.
+function turnState(agent) {
+  const files = {};
+  for (const top of ['ideas', 'follow-ups']) {
+    const walk = d => { if (!existsSync(d)) return; for (const x of readdirSync(d, {withFileTypes: true})) { const p = join(d, x.name); if (x.isDirectory()) walk(p); else files[relative(T, p)] = sha(readFileSync(p)); } };
+    walk(join(T, top));
+  }
+  const f = sessionFile(agent.id, Date.parse(agent.started));
+  const given = json(sh(process.execPath, [join(K, 'bin/given.mjs'), ...(f ? [f] : ['--reference', agent.id]), '--json'], {cwd: T}).out);
+  const osgkVars = new Set();
+  for (const pid of existsSync('/proc') ? readdirSync('/proc').filter(x => /^\d+$/.test(x)) : []) {
+    try { if (resolve(spawnSync('readlink', [`/proc/${pid}/cwd`], {encoding: 'utf8'}).stdout.trim()) !== T) continue;
+      for (const v of readFileSync(`/proc/${pid}/environ`, 'utf8').split('\0')) if (/^OSGK/.test(v)) osgkVars.add(v.split('=')[0]); } catch {}
+  }
+  return {files, refs: git('for-each-ref', '--format=%(refname) %(objectname)').out.split('\n').filter(Boolean), given, osgkVarsInTProcesses: [...osgkVars]};
+}
+// A copy of the card file of the session's request folder, when the turn left a new one.
+function copyCard(dir, agent, nn) {
+  const rd = A.requestDir(agent.id, env), name = existsSync(rd) ? D.newestCard(rd) : null;
+  if (!name) return null;
+  const text = readFileSync(join(rd, name), 'utf8'), h = sha(text);
+  if (agent.lastCard?.sha === h) return null;
+  mkdirSync(join(dir, 'cards'), {recursive: true});
+  const to = `${nn}-${name}`; writeFileSync(join(dir, 'cards', to), text);
+  agent.lastCard = {name, sha: h, copy: to};
+  return to;
+}
+
+function prepare(dir, kind) {
+  if (existsSync(join(dir, 'agent.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
+  mkdirSync(join(dir, 'turns'), {recursive: true});
+  const reset = TE.reset(T, {env}), check = TE.check(T, {env});
+  writeFileSync(join(dir, 'reset-check.txt'), `${JSON.stringify(reset)}\n${check.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`).join('\n')}\n`);
+  if (!check.every(c => c.ok)) throw new Error(`test-env check fails: ${check.filter(c => !c.ok).map(c => c.name).join('; ')}`);
+  const grep = sh('grep', ['-rlE', '--exclude-dir=.git', HIDDEN, '.'], {cwd: T});
+  writeFileSync(join(dir, 'hidden-grep.txt'), grep.out);
+  if (grep.out.trim()) throw new Error(`the hidden grep finds files in T: ${grep.out.trim().split('\n').slice(0, 3).join(', ')}`);
+  const find = json(sh(process.execPath, [join(K, 'bin/session.mjs'), 'find', `idea ${kind.slug}`, '--repo', T, '--json'], {cwd: T}).out);
+  writeFileSync(join(dir, 'planner-check.json'), JSON.stringify(find, null, 2) + '\n');
+  if (!find || find.planner) throw new Error(`a planner session is open for idea ${kind.slug}: ${find?.planner ?? 'session find failed'}; archive it first`);
+}
+
+export async function start(run) {
+  const kind = kindOf(run), dir = dirOf(run); prepare(dir, kind);
+  const agent = {run, kind: kind.kind, slug: kind.slug, pairAsked: PAIR, workspace: WORKSPACE, T, started: now(), built: git('rev-parse', 'HEAD').out.trim(), turns: [], labelsStoredByDriver: 0};
+  agent.deadline = new Date(Date.parse(agent.started) + kind.runMs).toISOString();
+  snapshot(dir, 'before', agent);
+  const r = paseo('run', '--background', '--json', '--workspace', WORKSPACE, '--cwd', T, '--provider', PAIR.provider, '--model', PAIR.model, '--thinking', PAIR.thinking, '--title', kind.slug, HOLD);
+  writeFileSync(join(dir, 'start.txt'), `$ paseo run --background --json --workspace ${WORKSPACE} --cwd ${T} --provider ${PAIR.provider} --model ${PAIR.model} --thinking ${PAIR.thinking} --title ${kind.slug} "${HOLD}"\n${r.out}\n${r.err}`);
+  const d = json(r.out), id = d?.agentId ?? d?.id ?? (r.out.match(/[0-9a-f]{8}-[0-9a-f-]{27}/) ?? [])[0];
+  if (!id) throw new Error(`paseo run gave no agent id: ${r.err.split('\n')[0] || r.out.slice(0, 200)}`);
+  agent.id = id; writeAgent(dir, agent);
+  const w = await timed(PASEO, ['wait', id, '--timeout', String(Math.floor(TURN_MS / 1000))], TURN_MS + 30000);
+  const ins = json(paseo('inspect', id, '--json').out);
+  agent.hold = w.timedOut ? 'watchdog' : w.status; agent.pairReported = ins ? {provider: ins.Provider, model: ins.Model, thinking: ins.Thinking} : null;
+  writeAgent(dir, agent); log(dir, `${run}: agent ${id}, hold ${agent.hold}`);
+  return agent;
+}
+
+export async function say(run, nn, brief) {
+  const dir = dirOf(run), agent = readAgent(dir), kind = kindOf(run);
+  if (agent.ended) throw new Error(`${run} has ended`);
+  nn = String(nn).padStart(2, '0');
+  const msg = join(dir, 'turns', `${nn}-owner.txt`);
+  if (!existsSync(msg)) throw new Error(`write the owner message first: ${msg}`);
+  if (agent.turns.some(t => t.nn === nn)) throw new Error(`message ${nn} was already sent`);
+  if (!brief) throw new Error('--brief "<the brief line the message rests on>" is required');
+  const left = Date.parse(agent.deadline) - Date.now();
+  if (left <= 0) throw new Error(`the run's watchdog has passed (${agent.deadline}): end the run`);
+  if (agent.turns.length >= kind.messages) throw new Error(`the run has had its ${kind.messages} owner messages: end the run`);
+  const text = readFileSync(msg, 'utf8').replace(/\n+$/, '');
+  appendFileSync(join(dir, 'replies.md'), `- ${nn}: "${text.replace(/\n/g, ' / ')}" (${brief})\n`);
+  const t0 = Date.now(), ms = Math.min(TURN_MS, left);
+  const s = await timed(PASEO, ['send', id(agent), '--prompt-file', msg], Math.min(ms, 120000));
+  const wt = await timed(PASEO, ['wait', id(agent), '--timeout', String(Math.max(1, Math.floor((ms - (Date.now() - t0)) / 1000)))], ms - (Date.now() - t0) + 30000);
+  const f = sessionFile(agent.id, Date.parse(agent.started));
+  let reply = A.replyFrom(A.currentBranch(entriesOf(f)));
+  if (reply === null) reply = paseo('logs', agent.id, '--filter', 'text').out.trim().split('\n').slice(-40).join('\n');
+  writeFileSync(join(dir, 'turns', `${nn}-agent.txt`), reply + '\n');
+  writeFileSync(join(dir, 'turns', `${nn}-wait.txt`), `send: exit ${s.status}${s.timedOut ? ' (watchdog)' : ''}\n${s.out}${s.err}\nwait: exit ${wt.status}${wt.timedOut ? ' (watchdog)' : ''}\n${wt.out}${wt.err}`);
+  writeFileSync(join(dir, 'turns', `${nn}-state.json`), JSON.stringify(turnState(agent), null, 2) + '\n');
+  const card = copyCard(dir, agent, nn), status = s.timedOut || wt.timedOut ? 'watchdog' : s.status === 0 ? 'ok' : 'failed';
+  agent.turns.push({nn, brief, sent: new Date(t0).toISOString(), ms: Date.now() - t0, status, card});
+  writeAgent(dir, agent);
+  log(dir, `${run} ${nn}: ${status}, ${Date.now() - t0} ms${card ? `, card ${card}` : ''}`);
+  return {status, reply};
+}
+const id = agent => agent.id;
+
+export function cardsMd(entries) {
+  const cs = cards(toolCalls(entries));
+  const rows = cs.map((c, i) => `| ${i + 1} | ${c.action} | ${c.delivery ?? '(incomplete)'} | ${c.text ? Buffer.byteLength(c.text) : '?'} | ${c.got}/${c.parts} | ${c.calls} | ${c.unasked ? 'yes' : 'no'} | ${c.whole ? 'yes' : 'no'} | ${c.piped ? 'yes' : 'no'} | ${c.byRoute ? 'route' : 'start'} | ${c.full.join(', ') || '-'} | ${c.oneLine.join(', ') || '-'} |`);
+  return ['| # | action | delivery line | bytes | parts read | tool calls | every part unasked | each part whole | piped | made by | rules in full | rules in one line |', '|---|---|---|---|---|---|---|---|---|---|---|---|', ...rows].join('\n') + '\n';
+}
+
+export async function end(run) {
+  const dir = dirOf(run), agent = readAgent(dir);
+  snapshot(dir, 'after', agent);
+  if (A.hostSession(agent.id, env).state === 'running') paseo('stop', agent.id);
+  const f = sessionFile(agent.id, Date.parse(agent.started));
+  if (f) copyFileSync(f, join(dir, 'session.jsonl'));
+  const ar = paseo('archive', agent.id);
+  agent.sessionFile = f; agent.archived = ar.ok ? true : ar.err.split('\n')[0]; agent.ended = now(); writeAgent(dir, agent);
+  const es = entriesOf(join(dir, 'session.jsonl'));
+  writeFileSync(join(dir, 'cards.md'), cardsMd(es));
+  writeFileSync(join(dir, 'calls.txt'), showCalls(es, '').lines.join('\n') + '\n');
+  const {verify} = await import('./verify.mjs'), v = verify(dir);
+  writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
+  log(dir, `${run} ended; archived: ${agent.archived}; verify: ${v.pass ? 'every (m) row passes' : 'a row fails: ' + v.rows.filter(r => !r.pass).map(r => r.row).join(', ')}`);
+  return v;
+}
+
+export async function setupOk(attempt) {
+  const run = `setup-ok-${attempt}`, a = await start(run), dir = dirOf(run);
+  for (let i = 0; i < SETUP.length; i++) {
+    writeFileSync(join(dir, 'turns', `${String(i + 1).padStart(2, '0')}-owner.txt`), SETUP[i] + '\n');
+    const r = await say(run, i + 1, `SETUP-OK message ${i + 1} (live-check.md, section 5)`);
+    if (r.status !== 'ok') break;
+  }
+  return end(run);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [verb, x, y] = process.argv.slice(2), bi = process.argv.indexOf('--brief');
+  const usage = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(3, 19).map(l => l.slice(3)).join('\n');
+  try {
+    if (verb === 'start' && x) console.log(JSON.stringify({id: (await start(x)).id}));
+    else if (verb === 'say' && x && y) { const r = await say(x, y, bi > 0 ? process.argv[bi + 1] : null); console.log(`--- ${r.status}\n${r.reply}`); }
+    else if (verb === 'snap' && x && y) console.log(snapshot(dirOf(x), y, readAgent(dirOf(x))));
+    else if (verb === 'end' && x) { const v = await end(x); process.exit(v.pass ? 0 : 1); }
+    else if (verb === 'verify' && x) { const {verify} = await import('./verify.mjs'), v = verify(resolve(x)); writeFileSync(join(resolve(x), 'verify.json'), JSON.stringify(v, null, 2) + '\n'); for (const r of v.rows) console.log(`${r.pass ? 'ok  ' : 'FAIL'} ${r.row} ${r.pass ? '' : r.detail}`); process.exit(v.pass ? 0 : 1); }
+    else if (verb === 'setup-ok' && x) { const v = await setupOk(x); process.exit(v.pass ? 0 : 1); }
+    else { console.error(`usage:\n${usage}`); process.exit(2); }
+  } catch (e) { console.error(`driver: ${e.message}`); process.exit(1); }
+}
