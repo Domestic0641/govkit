@@ -578,6 +578,6 @@ test session. Each correction gets a checker case where it names one.
   and claim A's result as `confirmed-meaning.md`, "The owner's reading
   of row A3 at Change Review", records it. Copy no verdict the scorer or
   the owner did not give.
-- [ ] 9.6 (RF4) Record Automated Evidence 1, 17 and 18 at the tip that
+- [x] 9.6 (RF4) Record Automated Evidence 1, 17 and 18 at the tip that
   holds tasks 9.1 to 9.5, with the tip's id and the file count of the
   diff against the base. Proof: the outputs.

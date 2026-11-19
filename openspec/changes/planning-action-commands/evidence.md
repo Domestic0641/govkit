@@ -1377,3 +1377,31 @@ named in "A3 (j) and added detail", a-4's misdated `review-solution`
 entry, and claim A's result as `confirmed-meaning.md` records the
 owner's reading ("1": the pass stands, with the caveat). No verdict
 beyond the scorer's and the owner's is given.
+
+## Task 9.6 (RF4): Automated Evidence 1, 17 and 18 at the tip that holds tasks 9.1 to 9.5
+
+Taken at tip `65ae16fabdc1dd5a74200217f7087d30016e989f` (the commit of
+tasks 9.1 to 9.5), clean worktree. Run from K with the calling session's
+`PI_`, `PASEO_`, `OSGK_` variables and `BASH_ENV` removed, each
+checker's output to a file. This supersedes the figures of "Task 8.2",
+which were taken at `241361cbf` with group 8's edits uncommitted.
+
+- **Automated Evidence 1:** `check-framework` exit 0, 64 `ok` lines and
+  one indented continuation line (`references: cutover-adapter.md 41,
+  harness-adapters.md 11`), no failure; `check-records` exit 0,
+  `0 problems`; `check-server` exit 0, `0 problems`; `check-session`
+  exit 0, `0 problems`; `check-actions` exit 0, its twelve groups `ok`,
+  `0 problems` (with output to a file, as task 9.2 now allows).
+- **Automated Evidence 17:** `git diff --stat 13a1a5a31` (the base, the
+  merge base with `main`): 57 files changed, every one under
+  `openspec-kit2/` or `openspec/changes/planning-action-commands/`; the
+  root `AGENTS.md` unchanged. The count against "Task 8.2"'s 54: the six
+  files group 8 committed after it (two of which were already counted)
+  bring the delivered tip to 56, as RF4 says, and task 9.4 adds
+  `openspec-kit2/framework.md`. P (`~/Dev/paseo-remote-exec`):
+  `git status --short` empty, HEAD
+  `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. `~/.pi/agent/settings.json`
+  sha256 `18f1d825…7eebcdc` and `trust.json` `78c14257…a344afd`, both as
+  at task 1.1.
+- **Automated Evidence 18:** `openspec validate planning-action-commands
+  --strict`: valid.
