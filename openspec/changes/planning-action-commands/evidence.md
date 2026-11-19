@@ -1431,3 +1431,27 @@ which were taken at `241361cbf` with group 8's edits uncommitted.
 - **For the roadmap, not done here:** a line in the standing
   instructions that `./osgk` commands are run plainly, tested with and
   without the refusal at the call (the owner's question of 2026-11-19).
+
+## Completion: judged stop on the practice archive (merge-conflict with main)
+
+- **Stop kind:** practice archive `merge-conflict`, before any real archive. The change stays active.
+- **Qualified inputs:** accepted checkpoint **A** = `7eb6448b78b56656c94461feabd1446632e8dda2` (branch `change/planning-action-commands`); target **T** = `main` at `8fc94f73608a94262920cc34628ab353ad41f0a6`. The origin item recorded no roadmap Status edit, so no `--roadmap-file` was used.
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change planning-action-commands --target-ref main --run-integration-check --json`. The result was saved outside the repository at `/tmp/pac-complete/rehearsal.json`. It reports `status: merge-conflict` and `mechanical: false`.
+- **Conflicting paths, all class `judgment`** (none is `whitespace` or `generated`):
+  - `openspec-kit2/README.md` (content)
+  - `openspec-kit2/bin/check-session.mjs` (content)
+  - `openspec-kit2/bin/lib/admission.mjs` (add/add: both sides add the file)
+  - `openspec-kit2/bin/session.mjs` (content)
+  - `openspec-kit2/bin/test-env.mjs` (content)
+  - `openspec-kit2/docs/harness-adapters.md` (content)
+  - `openspec-kit2/docs/test-environment.md` (content)
+  - `openspec-kit2/install-manifest.txt` (content)
+- **Cause:** `main` now holds the archived change `session-interface-paseo-adapter`, which edits the same `openspec-kit2/` files.
+- **Mechanical merge:** not permitted, because no conflict is `whitespace` or `generated`. No merge was made and **A** is unchanged.
+- **Protected-meaning judgment:** `openspec-kit2/` is non-normative and outside the release payload (root `AGENTS.md`), so no accepted specification text is in conflict. But each path holds real content from both sides, and `admission.mjs` is two different files added independently. Choosing one side drops the other change's work, and a combined result needs a judgment that Completion does not make.
+- **Owner choices, for the eight paths above:**
+  1. Keep the default branch's version.
+  2. Keep the change's version.
+  3. Route to Change Execute, then Update and Review as required.
+- **Recommendation:** choice 3. Choices 1 and 2 each discard one change's work in all eight paths, and each still needs the owner's exact grant.
+- **Not applied:** no resolution, archive, sync, link or integration. Nothing was applied without the owner's exact grant.
