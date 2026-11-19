@@ -90,3 +90,48 @@ in these tasks.
 **Result of round 1:** not ready for acceptance. Five corrections go to
 Change Execute under the plan's confirmed execution authority. RF3 and
 RF6 wait for the owner in Plan Review Stage 2.
+
+## Round 2 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, the executor's delivery of corrections C1 to C5
+  (tasks 11.1 to 11.6) at `84ff1214e`, on the round 1 record
+  `9cb44f55a`. Same branch, worktree and base.
+- **Round count:** round 2 of the first count.
+- **Coverage and rigor:** `bounded`: the changed surfaces and their
+  proof. Stage 1 in this session. The delivery touched nine paths, all
+  under `openspec-kit2/` or the change folder; `framework.md`,
+  `scores.md` and the run records did not change, and no live session
+  was started.
+
+### Stage 1 and Stage 2
+
+Checked here at `84ff1214e`: the five checkers (`0 problems` each),
+strict validation (valid), and each correction read in its file.
+
+| Correction | Result |
+|---|---|
+| C1 (RF1) | Corrected. Both rows of the adapter document describe the separate process, the wait for `idle` and `paseo send`, as "Corrected by Sa" with design gap P3. The extension's header comment agrees |
+| C2 (RF2) | Corrected, with two cells left (below). The memory and stalled rows say "checked without a live session". L1 names the two entries. The parent link says its observation was not recorded. The cells no longer run together, and the out-of-date sentences are gone |
+| C3 (RF5) | Corrected. A workspace is archived only when Paseo's agent files show no open agent in it, and is kept with the reason when they cannot be read. The new case of `check-interface` passes. The fields the code reads (`workspaceId`, `archivedAt`) are present in this host's agent files |
+| C4 (RF4) | Corrected. The limit is recorded, and design gap P9 is added |
+| C5 (RF7) | Corrected. `read` prints no adapter in text or JSON, group 9 has no exemption, and the README row is in its place |
+
+**One new batch, exposed by C2 and C3 (correction C6).**
+
+- L3's Status says the rename of a workspace that the owner opened was
+  "checked without a live session". No code calls `paseo workspace
+  rename`, so nothing checked it. The cell should say "not built", and
+  `design-gaps.md` should carry the case.
+- L7's Status still ends "Proven by Sa … 9.2". The check for open
+  agents from Paseo's agent files is new in task 11.3 and has only the
+  static case. The cell should say that part was checked without a live
+  session.
+
+Both are documentation only. They go to Change Execute with the
+corrections that follow the owner's answers on RF3 and RF6, so that one
+executor session makes them all.
+
+**Result of round 2:** C1 to C5 are verified. Not ready for acceptance:
+C6 is open, and RF3 and RF6 wait for the owner in Plan Review Stage 2.
