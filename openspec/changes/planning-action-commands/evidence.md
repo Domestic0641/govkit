@@ -32,7 +32,7 @@ Taken 2026-11-19 at the start of execution.
 
 Result: the checkers are clean; P is clean at its commit.
 
-## Task 1.2: card delivery (in progress; stopped at return condition 2)
+## Task 1.2: card delivery (done in parts only, after Plan Review round 3)
 
 ### What was built
 
@@ -105,3 +105,23 @@ Remaining tasks wait on this decision: 1.2 and everything after it that
 delivers a card (2.3, 3.2, 3.4, 4.3, 6 and 7). Tasks 2.1, 2.2 and 4.1 do
 not depend on the delivery mode, but the plan builds nothing on delivery
 before the proof passes, so they wait too.
+
+### Finished in parts only (after Plan Review round 3)
+
+The owner dropped direct delivery ("Drop direct"; design D10). No further
+session was started; sessions used: 1 of 12.
+
+- `openspec-kit2/pi/session-store.js` and `openspec-kit2/bin/check-session.mjs`
+  restored from `13a1a5a31`; `git diff 13a1a5a31 -- openspec-kit2/pi
+  openspec-kit2/bin/check-session.mjs` is empty.
+- `bin/lib/delivery.mjs`: the direct result and the choice of way are
+  removed; the card file stays in the request folder; each part begins
+  `part <n> of <m>: this card is not complete until a part ends "card
+  complete"` and ends with the next-part command or `card complete`; the
+  run block line is `delivery: <m> parts`.
+- `check-actions` group 4 rewritten as design D13 gives it: `ok   4.`,
+  `0 problems`. `check-session`: `0 problems`. `check-records`,
+  `check-server`: `0 problems`; `check-framework`: only `ok` lines.
+- The rows above for the session's parts and for `/compact` go into the
+  adapter table at task 7.4. That the agent fetches parts unasked is
+  SETUP-OK's proof (task 7.1).

@@ -38,7 +38,7 @@ return to the planner.
   (`~/.cache/osgk-work/w2-live/run-1/sessions/`, session
   `18994250-d521-4e82-94ca-1fb6f3e6282b`). Proof: the checkers are clean;
   P is clean at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`.
-- [ ] 1.2 Finish card delivery as design D10 gives it after Plan Review
+- [x] 1.2 Finish card delivery as design D10 gives it after Plan Review
   round 3: parts only. The session of this task has run (`evidence.md`,
   "Task 1.2"); start no other session for it.
   - Restore `K/pi/session-store.js` and `K/bin/check-session.mjs` to the

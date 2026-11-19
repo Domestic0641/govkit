@@ -1,14 +1,12 @@
-// How a card reaches the session (design D10; S §8b). Direct: when the session's request folder has a `ready` file written by
-// an extension that delivers cards (version 2 or later of the session store), the command writes the card there as
-// `card-<n>.md` and prints two lines; the extension puts the file's text in place of the shell result. Parts: otherwise, or
-// with --parts, the command prints part 1, and `--part <n>` prints part n of the same card file. A part is at most 40,000 bytes
-// and 1,500 lines, cut at a line end, before a heading where one is near, and never inside a rule. Names no harness.
+// How a card reaches the session (design D10; S §8b): in parts, as plain output of the command. At a start the command writes
+// the card as `card-<n>.md` in the session's request folder, replacing the earlier one, and prints part 1; `--part <n>` prints
+// part n of the same card file. A part is at most 40,000 bytes and 1,500 lines, cut at a line end, before a heading where one
+// is near, and never inside a rule. Names no harness.
 import {readFileSync, readdirSync, writeFileSync, renameSync, unlinkSync, mkdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {requestDir} from './session-adapter.mjs';
 
 export const CARD_NAME = /^card-(\d+)\.md$/;
-export const CARD_LINE = /^osgk-card: (card-\d+\.md)$/;
 export const MAX_BYTES = 40000, MAX_LINES = 1500;
 const bytes = s => Buffer.byteLength(s, 'utf8');
 
@@ -18,12 +16,6 @@ export function cardFiles(dir) {
   return names.sort((a, b) => Number(a.match(CARD_NAME)[1]) - Number(b.match(CARD_NAME)[1]));
 }
 export const newestCard = dir => cardFiles(dir).at(-1) ?? null;
-
-// Does the session's extension deliver cards? Its `ready` file names its version.
-export function readyVersion(reference, env = process.env) {
-  try { const m = readFileSync(join(requestDir(reference, env), 'ready'), 'utf8').trim().match(/^osgk-session-store\/(\d+)$/); return m ? Number(m[1]) : null; } catch { return null; }
-}
-export const deliversCards = (reference, env = process.env) => (readyVersion(reference, env) ?? 0) >= 2;
 
 // Writes the card as the session's newest card file, replacing the earlier ones. Returns its name.
 export function writeCard(reference, text, env = process.env) {
@@ -35,7 +27,6 @@ export function writeCard(reference, text, env = process.env) {
   for (const f of old) { try { unlinkSync(join(dir, f)); } catch {} }
   return name;
 }
-export const directLines = (name, action) => `osgk-card: ${name}\ncard not delivered: if you can read this line, run: ./osgk ${action} --part 1\n`;
 
 // The units a part never splits: a rule (its heading to the next heading of level 1 or 2) or one line. Each ends with its "\n".
 function units(text) {
@@ -76,21 +67,15 @@ export function renderPart(bodies, n, action) {
   const m = bodies.length, body = bodies[n - 1];
   if (body === undefined) throw new Error(`no part ${n}: the card has ${m} part${m === 1 ? '' : 's'}`);
   const foot = n < m ? `next part: ./osgk ${action} --part ${n + 1}` : 'card complete';
-  return `part ${n} of ${m}\n${body}${body.endsWith('\n') ? '' : '\n'}${foot}\n`;
+  return `part ${n} of ${m}: this card is not complete until a part ends "card complete"\n${body}${body.endsWith('\n') ? '' : '\n'}${foot}\n`;
 }
 
-// Delivers a card. `make(line)` renders the card with the run block's delivery line. Returns {mode, name, output, bytes, parts, text}.
-export function deliver({reference, action, make, parts = false, env = process.env}) {
-  if (!parts && deliversCards(reference, env)) {
-    let text = make('delivery: direct, whole card, 0 bytes');
-    for (let i = 0; i < 3; i++) { const t = make(`delivery: direct, whole card, ${bytes(text)} bytes`); if (t === text) break; text = t; }
-    const name = writeCard(reference, text, env);
-    return {mode: 'direct', name, output: directLines(name, action), bytes: bytes(text), parts: 1, text};
-  }
-  let m = 1, text = make('delivery: parts, 1 parts'), bodies = splitBodies(text);
-  for (let i = 0; i < 4 && bodies.length !== m; i++) { m = bodies.length; text = make(`delivery: parts, ${m} parts`); bodies = splitBodies(text); }
+// Delivers a card. `make(line)` renders the card with the run block's delivery line. Returns {name, output, bytes, parts, text}.
+export function deliver({reference, action, make, env = process.env}) {
+  let m = 1, text = make('delivery: 1 parts'), bodies = splitBodies(text);
+  for (let i = 0; i < 4 && bodies.length !== m; i++) { m = bodies.length; text = make(`delivery: ${m} parts`); bodies = splitBodies(text); }
   const name = writeCard(reference, text, env);
-  return {mode: 'parts', name, output: renderPart(bodies, 1, action), bytes: bytes(text), parts: bodies.length, text};
+  return {name, output: renderPart(bodies, 1, action), bytes: bytes(text), parts: bodies.length, text};
 }
 // Part n of the session's newest card file.
 export function partOf(reference, n, action, env = process.env) {
