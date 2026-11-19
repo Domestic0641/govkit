@@ -173,7 +173,7 @@ Windows host.
   (Automated Evidence 10): no row is left "documented"; a line that
   failed and is not fixed inside the adapter module is return condition
   5.
-- [ ] 6.4 Run the three counted runs of the protocol, section 6, one
+- [x] 6.4 Run the three counted runs of the protocol, section 6, one
   after another. Do not score them. While the second run's session is
   open, run from the executor's shell
   `node K/bin/session.mjs find "idea one-call-output-compression"` and

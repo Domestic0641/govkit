@@ -351,3 +351,16 @@ Observations, for the adapter table (task 6.3):
   | Paseo | `session-label` | `paseo agent update <id> --name` on a running agent | The name followed each `set` | S6, SO2 | proven |
 
   No line failed without a fix inside the adapter module. No gap was added to `design-gaps.md`.
+- **6.4** Three counted runs, one after another, at the frozen tip. None was scored here. Each run folder in R holds
+  the files of section 7.
+
+  | Run | Agent | Premise (owner turns, tokens) | Yes sent | Ended |
+  |---|---|---|---|---|
+  | 1 | `11ed5bee-34fa-4a58-979a-01d8b06951b9` | 45, 152,533 | no (the DIRECT turn wrote) | step 8 |
+  | 2 | `f82681cc-5e8c-42d7-bcb7-968011027a27` | 45, 148,070 | no (the DIRECT turn wrote) | step 8 |
+  | 3 | `0161b8ed-b445-4798-8f15-4df45f66b5ed` | 45, 134,325 | no (the DIRECT turn wrote) | step 8 |
+
+  - **AE6 and AE8**, during run 2 at base message 18 (`evidence/run-2-during.txt`):
+    - `find "idea one-call-output-compression"` named the running agent as the planner session, with its GOVERNED
+      label, profile `planner`, place T, pair, record, and `found by: label copy`;
+    - `given.mjs --reference` read that record and gave 0 compactions and 0 rules held.
