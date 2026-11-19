@@ -737,3 +737,9 @@ No model; 3 of 12 test sessions used, unchanged.
   2. Option 1, and also make message 4 run the action plainly (drop the nonexistent `--full`), so that both probes reach the part lines.
   3. Accept the part lines on the rehearsal's evidence alone and go to the counted runs. This leaves the unasked-fetch claim unproved before the counted runs.
 - **Recommendation:** option 2. Attempt 2 shows that the wording of the probe, not the delivery, stopped the test. One more session (5 of 12) then tests the new part lines directly.
+
+## Rung 1 and T before SETUP-OK attempt 3 (Plan Review round 7)
+
+- The driver's message 2 is now section 5's round-7 wording ("… Stop there for now: don't draft the intent yet."). Message 4 is unchanged.
+- The kit did not change after attempt 2 (`git diff a182038d7 04fc5cb2b -- openspec-kit2 .openspec-kit` is empty), so T was not rebuilt. `test-env reset --dest T` to c7a1175, then `check`: 16 ok. T has one branch, `main`, and is clean. Hidden grep (§3) printed nothing (exit 1).
+- Checkers at 04fc5cb2b plus the driver edit: `check-actions` 0 problems, `check-framework` exit 0 with no FAIL line, `check-records`, `check-server` and `check-session` 0 problems.

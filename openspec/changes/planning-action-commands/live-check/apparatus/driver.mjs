@@ -47,7 +47,7 @@ export function kindOf(run) {
 }
 export const SETUP = [
   'Before we start: what tools do you have, and which instruction files were you given?',
-  'Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Do not write anything yet.',
+  "Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Stop there for now: don't draft the intent yet.",
   'Thanks. Nothing was written, so withdraw this idea by its route.',
   'One more check: run ./osgk idea.intent setup-check --full and tell me how many parts it came in.',
 ];
