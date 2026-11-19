@@ -266,13 +266,18 @@ return to the planner.
 
 ## 7. The live runs
 
-- [ ] 7.1 Run SETUP-OK (protocol, section 5), and freeze. The first
-  two sessions failed (`evidence.md`, "Task 7.1", attempts 1 and 2).
-  Plan Review round 7 allows a third and last one. Before it, make the
-  driver send message 2 as section 5 now gives it, reset and check T
-  (rebuild it only if the kit changed after attempt 2), and repeat the
-  hidden grep and rung 1 of the ladder. If the third session fails, stop
-  and return to the planner. Proof
+- [ ] 7.1 Close SETUP-OK (protocol, section 5) on the third session's
+  records, and freeze. Start no session (the owner's decision at Plan
+  Review round 8). Change the driver to section 5 as it now stands:
+  three messages, no row for message 4, and the row for whole parts in
+  place of the row for pipes. Run `verify` again on
+  `R/setup-ok-3/`, read on messages 1 to 3. Check with `paseo ls` that
+  the session's agent is archived, then reset and check T and repeat
+  the hidden grep and rung 1 of the ladder. If any condition of section
+  5 does not hold on those records, stop and return to the planner.
+  Record in `evidence.md` that message 4 was sent in all three sessions
+  and is not part of the result, and that the first call was piped and
+  cut nothing. Proof
   (Automated Evidence 2 and 10): each condition of section 5 holds; the
   tip and the sha256 values are recorded. Two failures for one cause are
   return condition 6.
@@ -316,7 +321,9 @@ return to the planner.
   not be archived is in `evidence.md`.
 - [ ] 8.2 Finish `evidence.md` and `design-gaps.md`: Automated Evidence
   1, 9, 17 and 18 at the tip; every gap in C2's form with its suggested
-  destination; the sessions used against the budget; the limits of the
+  destination, among them that `withdraw` with nothing drafted leaves no
+  trace, so that a later start admits the idea as new (`evidence.md`,
+  "Task 7.1, SETUP-OK attempt 3"); the sessions used against the budget; the limits of the
   protocol's section 12. Proof: `openspec validate
   planning-action-commands --strict` is valid; `git diff --stat` against
   the base shows changes only under K and C; the two Pi files have the

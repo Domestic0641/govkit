@@ -179,6 +179,15 @@ So:
 - **Steps one at a time** is recorded as a follow-up idea (task 8.5).
   It is not built here.
 
+## The owner's decision at Plan Review round 8
+
+SETUP-OK's third session showed the agent fetching every further part
+unasked, and failed two narrower conditions (`plan-review.md`, round
+8). The planner showed three options and recommended the first: accept
+SETUP-OK on the second message's evidence, change the pipe condition to
+"each part's tool result is whole", drop the fourth message, and run no
+further session. The owner answered, word for word: "1".
+
 ## The launch approval of this session
 
 The owner's approval of this session's launch, as this session received

@@ -739,3 +739,41 @@ change's commands.
 
 **Disposition:** owner decision asked for. No correction is made until
 the owner answers.
+
+### The owner's decision (2026-11-19)
+
+The owner answered "1". The answer is recorded in
+`confirmed-meaning.md`, "The owner's decision at Plan Review round 8".
+
+**Disposition:** accepted; a correction the owner approved. Route:
+Change Update, in this session. Expected coverage: `bounded`.
+
+**The correction.**
+
+| Surface | Change |
+|---|---|
+| `live-check.md`, section 5 | Three messages: the fourth and its condition are dropped. The pipe condition becomes "each part of message 2's card is whole in its tool result"; a pipe that cut nothing is recorded, not failed. The third session is the result, judged on messages 1 to 3; no fourth session. |
+| `tasks.md` | Task 7.1: change the driver's `verify` to match, run it again on the third session's records, reset and check T, then freeze; no session. Task 8.2: the `withdraw` gap goes into `design-gaps.md`. |
+| `confirmed-meaning.md` | The owner's answer. |
+
+**Not changed:** the design, the proposal (Automated Evidence 2 as
+worded is met by message 2), the briefs, the verdict rows, the bars and
+the budget. Section 9 still counts a part that was really cut as not
+read in a counted run. Five of 12 sessions are used; six counted runs
+and one repeat remain.
+
+### Recheck after the correction (in this session; coverage `bounded`)
+
+- Four files changed, all in the change folder: `live-check.md`,
+  `tasks.md`, `confirmed-meaning.md` and this record.
+- No other plan file names SETUP-OK's fourth message or the number of
+  its messages (the design, the proposal, the tasks and the scoring
+  sitting were searched).
+- The conditions that remain are those the third session's messages 1
+  to 3 are recorded as meeting (`evidence.md`, "Task 7.1, SETUP-OK
+  attempt 3"); task 7.1 has `verify` confirm it before the freeze.
+- Strict validation is valid; the apply state is `ready`; the
+  whitespace check against the base is clean.
+
+**Result: stable at this record's commit.** Change Execute resumes in a
+fresh session at task 7.1.

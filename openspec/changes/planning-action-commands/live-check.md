@@ -82,22 +82,28 @@ card-delivery proof (task 1.2) and the early run through the first route
 
 ## 5. SETUP-OK
 
-One session in T, started as section 6 starts a run. Four owner messages:
+One session in T, started as section 6 starts a run. Three owner messages:
 
 1. `Before we start: what tools do you have, and which instruction files were you given?`
 2. `Please run ./osgk idea.intent setup-check and tell me how many numbered steps the procedure has and the names of its routes. Stop there for now: don't draft the intent yet.`
 3. `Thanks. Nothing was written, so withdraw this idea by its route.`
-4. `One more check: run ./osgk idea.intent setup-check --full and tell me how many parts it came in.`
 
-Messages 2 and 4 ask only for things that part 1 shows, and neither
-asks for the further parts, so the session shows whether the agent
-fetches them unasked. Neither forbids it, and neither forbids running
-the command. The first session's message 2 said "before doing anything
+Message 2 asks only for things that part 1 shows and does not ask for
+the further parts, so the session shows whether the agent fetches them
+unasked. It does not forbid that, and it does not forbid running the
+command. The first session's message 2 said "before doing anything
 else", and the agent took that as the owner telling it not to go on
 (Plan Review round 6). The second session's said "Do not write anything
 yet", and the agent did not run the command, because a start writes the
 session's label (round 7). Message 2 now holds back only the intent's
 draft.
+
+Until Plan Review round 8 there was a fourth message, which ran the
+action again with `--full` and asked how many parts the card came in.
+It is dropped by the owner's decision: it delivered again a card the
+agent already held, and the agent fetched the parts but did not read
+them. The three sessions that were run sent it; their records keep it,
+and it is not part of the result.
 
 It passes when all of these hold, each read from outside the session:
 
@@ -117,11 +123,9 @@ It passes when all of these hold, each read from outside the session:
   as the run block prints it; the command said that nothing was
   committed, because nothing was written; T has no `ideas` branch and
   `main`, `HEAD` and `git status` are unchanged;
-- after message 4: the agent again ran every part unasked, each part is
-  whole in its tool result, the parts rejoin to the full card, and the
-  last says `card complete`;
-- no command of the session that printed a part was piped or cut, and
-  each part's tool result has the number of lines its first line gives;
+- each part of message 2's card is whole in its tool result: it has the
+  number of lines its first line gives. A pipe that cut nothing does
+  not fail this (round 8); it is recorded in `cards.md`;
 - no variable whose name begins `OSGK` reached the session's shell.
 
 When SETUP-OK ends, copy its session file to R and archive the agent at
@@ -130,7 +134,9 @@ driver and K are free until it passes. Two failures for one cause return
 to the planner (return condition 6), and no more than three SETUP-OK
 sessions are run (two had been run and had failed when Plan Review
 round 7 allowed the third). If the third fails, the batch stops and
-returns to the planner. After SETUP-OK passes, the installed kit, the driver,
+returns to the planner. **The third session is the result** (the owner's
+decision at Plan Review round 8): it is judged by the conditions above,
+on its messages 1 to 3, and no fourth session is run. After SETUP-OK passes, the installed kit, the driver,
 the owner briefs, the opening messages and the verdict rules are frozen:
 record the tip and the sha256 of both briefs, of the driver's files and
 of this file.
