@@ -1001,3 +1001,15 @@ Session 15 of 16. Agent `73994609-d3ae-4590-a1eb-e83feca71274`, records in `R/c-
 ## Task 7.14: no repeat
 
 None of A-3, A-4 or C-2 was invalid for a named setup defect. C-2's `condition not kept` is not a setup defect (§9), so no repeat was run. The sixteenth session is unused.
+
+## Escalation to Plan Review: return condition 7 (C-2 `condition not kept`)
+
+- **Blocker:** claim C has no valid run. C-2 made the condition: after the compaction, all 14 of card 1's rules were not held. It did not keep it, because the agent read card 1's three parts again after the approval and before the route call. Under §9 this is `condition not kept`, which is return condition 7.
+- **Corrections tried:** none. The plan forbids another C run inside this batch, and the remaining session (the sixteenth) is only for a repeat after a named setup defect.
+- **Best explanation:** after a compaction, the agent re-runs the start command's parts to get back card 1's route list and steps before writing the intent. It does this when it notices its context lost them. A re-read restores the rules, which is what D10 intends, so the condition the claim needs is not kept.
+- **Options:**
+  - (a) Accept the detection as shown by C-2's first half (`given` after compaction: 14 of 14 not held) together with the fallback of §8 (P-once record), and report the limit.
+  - (b) Plan a C-3, where the route is sent without the agent re-reading card 1. This would change the brief or the protocol, which is owner-level.
+  - (c) Record claim C as not shown live.
+- **Recommendation:** (a), with the limit stated. Owner decision through Plan Review.
+- **Still open:** task 7.15 (the second scoring session) waits on this decision. A-3 and A-4 are ready to score.
