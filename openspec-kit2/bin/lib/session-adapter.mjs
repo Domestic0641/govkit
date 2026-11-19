@@ -106,10 +106,12 @@ export function findSessionFile(reference, place, env = process.env) {
 
 // Paseo. Each call returns {ok, out, err}.
 export function paseo(args, env = process.env) {
-  const r = spawnSync(env.OSGK_PASEO_CLI || 'paseo', args, {encoding: 'utf8', env, timeout: 60000});
-  return {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim()};
+  const timeout = Number(env.OSGK_PASEO_TIMEOUT_MS) || 60000;
+  const r = spawnSync(env.OSGK_PASEO_CLI || 'paseo', args, {encoding: 'utf8', env, timeout, killSignal: 'SIGKILL'});
+  const unknown = r.error?.code === 'ETIMEDOUT' || r.signal !== null && r.signal !== undefined;
+  return {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim(), unknown};
 }
-const labelPairs = state => {
+export const labelPairs = state => {
   const l = state?.label ?? {};
   return [['osgk-mode', l.mode], ['osgk-target', l.target], ['osgk-action', l.action], ['osgk-profile', state?.profile]]
     .map(([k, v]) => `${k}=${labelValue(v)}`);
@@ -185,4 +187,85 @@ export function inventoryHas({model, thinking}, env = process.env) {
     return {ok: false, reason: 'thinking-unsupported', detail: `options: ${(found.thinkingOptionIds ?? []).join(', ') || 'none'}`};
   }
   return {ok: true};
+}
+
+// ---- start under Paseo (design D4, D6; carried from v1's launch.mjs and paseo.mjs) ----
+import {realpathSync, mkdtempSync, rmSync} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+const real = p => { try { return realpathSync(p); } catch { return p; } };
+export const HOLD = 'OSGK session launch. Take no action and reply only ready; your task arrives in the next message.';
+export const newMarker = () => randomBytes(4).toString('hex');
+
+// The project of a checkout, found by its path and made once when missing. {ok, id, name} or {ok: false, detail}.
+export function projectFor(primary, env = process.env, {make = true} = {}) {
+  const find = () => (json(paseo(['project', 'ls', '--json'], env)) ?? []).find(p => real(p.path) === real(primary));
+  let p = find();
+  if (!p && make) { const r = paseo(['project', 'create', primary, '--json'], env); if (!r.ok) return {ok: false, detail: r.err.split('\n')[0] || 'project create failed'}; p = find(); }
+  return p ? {ok: true, id: p.projectId, name: p.name} : {ok: false, detail: `no project for ${primary}`};
+}
+// A target's workspace, found by its title among the project's workspaces on that folder; made when there is none.
+// {ok, id, made} or {ok: false, code, detail}.
+export function workspaceFor({project, folder, title}, env = process.env, {make = true} = {}) {
+  const list = json(paseo(['workspace', 'ls', '--json'], env));
+  if (!Array.isArray(list)) return {ok: false, code: 'workspace-unreadable', detail: 'the workspace list cannot be read'};
+  const m = list.filter(w => w.project === project.name && real(w.cwd) === real(folder) && w.name === title);
+  if (m.length > 1) return {ok: false, code: 'workspace-ambiguous', detail: `${m.length} workspaces are titled "${title}": ${m.map(w => w.workspaceId).join(', ')}`};
+  if (m.length === 1) return {ok: true, id: m[0].workspaceId, made: false};
+  if (!make) return {ok: false, code: 'workspace-missing', detail: `no workspace is titled "${title}"`};
+  const r = paseo(['workspace', 'create', '--isolation', 'local', '--path', folder, '--project', project.id, '--title', title, '--json'], env), w = r.ok ? json(r) : null;
+  return w?.workspaceId ? {ok: true, id: w.workspaceId, made: true} : {ok: false, code: 'workspace-create-failed', detail: r.err.split('\n')[0] || 'workspace create failed'};
+}
+// Sessions whose title carries the marker, in the folder. null when the list cannot be read.
+function byMarker(marker, folder, env) {
+  const list = json(paseo(['ls', '--all', '--json'], env));
+  if (!Array.isArray(list)) return null;
+  return list.filter(x => typeof x.name === 'string' && x.name.includes(`[${marker}]`) && (!x.cwd || real(x.cwd.replace(/^~(?=\/)/, homedir())) === real(folder)));
+}
+// Launches on the holding prompt, at most twice. {status: 'launched', reference, adopted?} | {status: 'failed', detail} |
+// {status: 'uncertain', marker, reference?, detail}.
+export function launch({workspace, place, title, pair, labels = [], marker = newMarker()}, env = process.env) {
+  const args = ['run', '--background', '--json', ...(workspace ? ['--workspace', workspace] : []), '--cwd', place,
+    '--title', `${title} [${marker}]`, '--provider', PROVIDER, '--model', pair.model, '--thinking', pair.thinking,
+    ...labels.flatMap(l => ['--label', l]), HOLD];
+  let last = '';
+  for (let n = 1; n <= 2; n++) {
+    const r = paseo(args, env), started = r.ok ? json(r) : null;
+    if (started?.agentId) return {status: 'launched', reference: started.agentId, attempts: n, marker};
+    last = r.unknown ? 'the launcher did not answer in time and was stopped' : (r.err.split('\n')[0] || 'no agent id in the reply');
+    const found = byMarker(marker, place, env);
+    if (found === null) return {status: 'uncertain', marker, detail: `${last}; the session list cannot be read`, attempts: n};
+    if (found.length === 1) return {status: 'launched', reference: found[0].id, adopted: true, attempts: n, marker};
+    if (found.length > 1) return {status: 'uncertain', marker, detail: `${found.length} sessions carry the marker: ${found.map(x => x.id).join(', ')}`, attempts: n};
+  }
+  return {status: 'uncertain', marker, detail: `two attempts failed (${last}) and no session carries the marker`, attempts: 2};
+}
+// The check after the launch: the session exists in the intended place, with the provider and the pair. {ok, detail}.
+export function verify(reference, {place, pair}, env = process.env) {
+  const r = paseo(['inspect', reference, '--json'], env), d = r.ok ? json(r) : null;
+  if (!d) return {ok: false, detail: 'the session cannot be inspected'};
+  const bad = [];
+  if (real(d.Cwd ?? '') !== real(place)) bad.push(`folder ${d.Cwd} is not ${place}`);
+  if (d.Provider !== PROVIDER) bad.push(`provider ${d.Provider}`);
+  if (d.Model !== pair.model || d.Thinking !== pair.thinking) bad.push(`pair ${d.Model} ${d.Thinking} is not ${pair.model} ${pair.thinking}`);
+  if (d.Archived) bad.push('archived');
+  return {ok: !bad.length, detail: bad.join('; ')};
+}
+// Makes the session independent of the one that started it (P2: archiving a parent archives its children).
+export function detach(reference, env = process.env) {
+  const r = paseo(['agent', 'detach', reference], env);
+  return r.ok ? null : `the session was not detached: ${r.err.split('\n')[0] || 'paseo failed'}`;
+}
+// Delivers one packet through a private temporary file that never outlives the call.
+export function deliver(reference, packet, env = process.env) {
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-packet-'));
+  try {
+    const file = join(dir, 'packet.txt'); writeFileSync(file, packet, {mode: 0o600});
+    const r = paseo(['send', reference, '--prompt-file', file, '--no-wait'], env);
+    return r.ok ? {ok: true} : {ok: false, unknown: r.unknown, detail: r.err.split('\n')[0] || 'send failed'};
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+// Stops a session and archives it; its files are kept. {ok, detail}.
+export function stopAndArchive(reference, env = process.env) {
+  const s = paseo(['stop', reference], env), a = paseo(['archive', reference], env);
+  return a.ok ? {ok: true} : {ok: false, detail: (a.err || s.err).split('\n')[0] || 'archive failed'};
 }

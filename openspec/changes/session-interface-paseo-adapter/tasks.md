@@ -93,7 +93,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
 
 ## 3. `start`
 
-- [ ] 3.1 Write, in `K/bin/lib/session-ops.mjs`, the checks of design
+- [x] 3.1 Write, in `K/bin/lib/session-ops.mjs`, the checks of design
   D4's table, what is derived, the place, the overlap check and the
   packet. Carry `startProblems` and the three packet composers of
   `.openspec-kit/lib/session-handoff/paseo.mjs` as design D1's table
@@ -104,7 +104,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   corrected with its value unchanged and one left uncorrected, the
   derived values with `origin/HEAD` unset and advertised, the refusal
   with no remote, and the packet's fields.
-- [ ] 3.2 Add to the adapter the project and workspace lookup of design
+- [x] 3.2 Add to the adapter the project and workspace lookup of design
   D6 in the layout task 1.3 selected, the launch on the holding prompt
   with the title marker, the verification, the delivery, and the two
   attempts, carried from v1's `launch.mjs` and `paseo.mjs`. Keep or
@@ -112,7 +112,7 @@ Run `paseo` directly only as design, "Effect envelope", allows.
   workspace found, made and refused when two share a title; group 3
   covers a hung, killed and noisy launch, `uncertain`, and two attempts
   at most.
-- [ ] 3.3 Write `start` in `K/bin/session.mjs` with the call, the order
+- [x] 3.3 Write `start` in `K/bin/session.mjs` with the call, the order
   of effects, the results and the exit codes of design D4, with
   `--replaces`, `--unit`, `--reason`, `--ceiling` and `--wait` (which
   calls task 4.3's wait). Refuse `--from-follow-up` and the profile

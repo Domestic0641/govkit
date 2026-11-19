@@ -171,3 +171,84 @@ medium`, from the host layer, in the live inventory, exit 0.
 inventory: no (model-unavailable)` with no substitution, exit 1.
 The other checkers are clean: framework ok plus the references line;
 records, server and session each `0 problems`.
+
+## 3.1 to 3.3 `start`
+
+- **3.1** `K/bin/lib/session-ops.mjs` holds:
+  - the call's parser, `parseStart`: a misspelt option is corrected
+    only when exactly one known option is within two letters;
+  - `correctedCall`: every option keeps its value. Only what a problem
+    names is changed or added, with a placeholder where the command
+    cannot know the value;
+  - each code's recovery class;
+  - `deriveRepo`: the primary checkout, the worktrees and the default
+    branch. When `origin/HEAD` is unset and a remote exists, it runs
+    `git remote set-head origin --auto`;
+  - `placeFor` (D4's place) and `composePacket`.
+
+  `K/bin/lib/admission.mjs` is ported from v1's module, with the same
+  thresholds and environment overrides. v1's `startProblems` and its
+  three packet composers became one check pass (`startChecks` in
+  `K/bin/session.mjs`) and one composer, because v2 has one call
+  shape. A route's packet ends with `enter the action: ./osgk rule
+  <action>`.
+- **3.2** The adapter gains:
+  - `projectFor`: found by the primary checkout's path, and made once;
+  - `workspaceFor`: found by title, project name and folder (P6), and
+    made when missing. Two with one title are refused;
+  - `launch`: the holding prompt, a title marker and labels, at most
+    two attempts. One session carrying the marker is adopted; otherwise
+    the result is `uncertain`;
+  - `verify`, `detach` (kept, per task 1.3), `deliver` and
+    `stopAndArchive`.
+
+  The layout is task 1.3's fallback: a change's sessions other than the
+  planner go into the `<target> · worktree` workspace. `paseo()` reads
+  `OSGK_PASEO_TIMEOUT_MS` and kills a hung launcher with SIGKILL, which
+  marks the outcome unknown.
+- **3.3** `osgk session start` runs every check before any effect, then
+  follows D4's order:
+  - A refusal prints `refused`, one `<code> (<recovery>): <fix>` line
+    for each problem, the corrected call and the packet.
+  - `--from-follow-up` and the profile `reviewer` are refused as
+    `not-built`.
+  - `--replaces` closes the replaced session only when it is idle.
+    Task 4.4 replaces this with `close`'s full conditions.
+  - **`--wait` is refused as `not-built` until task 4.3**, which
+    builds `wait` and wires it in.
+  - A failed check after the launch is reported as `place-mismatch`.
+
+  `readSession` now also returns a stored `unit`, for the overlap
+  check. `check-session`'s not-built list no longer names `start`.
+
+**Proof.** `check-interface` groups 1, 2 and 3 pass.
+
+Group 2 covers:
+- a case for each code, including the not-built ones;
+- one call with three problems, and its corrected call;
+- `--tie` left uncorrected;
+- `origin/HEAD` recorded, and a repository with no remote refused;
+- the packet's fields;
+- the stub's log in D4's order: `project ls/create`, `workspace
+  ls/create`, `run`, `agent update`, `agent detach`, `inspect`,
+  `send`;
+- every field of the stored state;
+- the overlap check and `--unit`, and `--replaces`;
+- a failed place check: `stop`, `archive`, then nothing more;
+- a workspace found, one made, and one refused;
+- a titled session.
+
+Group 3 covers each launch outcome:
+- hung: two runs, then `uncertain` with the marker;
+- killed after the session was made: adopted;
+- noisy: adopted;
+- two sessions with the marker: `uncertain`;
+- an error, then success: two runs;
+- two errors: two runs at most.
+
+**Checkers:**
+- framework: every line is ok except the references line (1 non-ok
+  line);
+- records, server, session and interface: each `0 problems`.
+
+`check-records` alone takes about 94 s.

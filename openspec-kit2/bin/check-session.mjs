@@ -256,7 +256,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
-  for (const op of ['start', 'branch', 'send', 'return', 'wait', 'close']) {
+  for (const op of ['branch', 'send', 'return', 'wait', 'close']) {
     r = node('bin/session.mjs', [op], {env});
     expect(p, r.status === 1 && r.err.startsWith(`not-built (stop): osgk session ${op} is not built yet.`), `${op} is not refused as not built`);
   }
@@ -324,7 +324,7 @@ await group(5, 'the entry point: every command of the table answers, and the thr
   expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk admission is not built yet.', `an F command not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
   expect(p, r.status === 2 && r.err.startsWith('unknown-command (retry-safe)') && r.err.includes('usage: osgk'), `an unknown name: ${r.status} ${r.err.split('\n')[0]}`);
-  if (!NOT_YET.has('session')) { r = osgk(['session', 'start']); expect(p, r.status === 1 && /^not-built \(stop\)/.test(r.err), `osgk session start is not refused as not built: ${r.err.split('\n')[0]}`); }
+  if (!NOT_YET.has('session')) { r = osgk(['session', 'branch']); expect(p, r.status === 1 && /^not-built \(stop\)/.test(r.err), `osgk session branch is not refused as not built: ${r.err.split('\n')[0]}`); }
   r = node('bin/rule.mjs', []);
   expect(p, r.out.startsWith('usage: node bin/rule.mjs'), 'run directly, rule no longer names itself');
   return p;
