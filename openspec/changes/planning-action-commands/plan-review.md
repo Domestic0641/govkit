@@ -1142,3 +1142,38 @@ whole delivery changes what agents do.
 `confirmed-meaning.md`, "Open with the owner before the second batch".
 The owner also asked to discuss the plan before it passes to the
 executor.
+
+## Round 10 (2026-11-19): the corrected plan after round 9
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this planner session (a
+  fresh planner, as the owner approved at round 9). Entry provenance:
+  `automatic`.
+- **Placement:** branch `change/planning-action-commands`, clean, at
+  `d069d92497ee487b35f85a75ffca25284452c0c7`. Base `main@13a1a5a31`.
+- **The plan:** complete and Apply-ready. `openspec status` reports
+  `isComplete: true`; strict validation is valid; the apply state is
+  `ready`. Tasks 1.1 to 7.5 are done; 7.6 to 7.15 (with 7.7a) and 8.1
+  to 8.5 are open.
+- **The packet:** the two Change Update commits on `07f55b7fb`:
+  `3e4c241f4` (round 9's correction packet) and `d069d9249` (the owner's
+  second decision: the refusal at the call). What changed, what is
+  preserved and what is not certain are in round 9, "The correction as
+  applied" and "The owner's second decision".
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change
+  planning-action-commands --target-ref main --json` returned `passed`:
+  no paths, no whitespace finding, spec combination `passed`
+  (source `d069d9249`, target `ace1d384f`).
+- **The count:** this is round 1 of a new count. The owner's decisions
+  at round 9 and after it are owner direction given after control
+  returned. Rounds 3 to 9 were Change Execute escalations.
+- **Coverage:** `effectively new`, by the owner's yes at round 9 ("The
+  owner's decision": "Expected coverage: `effectively new`"). The
+  correction replaces how a card's delivery is guarded and adds a second
+  batch of runs.
+- **Rigor:** Deep. The plan changes agent-behaviour surfaces (two
+  refusals an agent reads, one step sentence), spends paid sessions on a
+  budget with no slack, and its first batch missed every bar.
+- **Stage 1:** isolated, read-only, the plan-reviewer role
+  (`claude-bridge/claude-opus-5-5`, `high`), through the session helper.
