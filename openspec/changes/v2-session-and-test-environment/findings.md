@@ -78,3 +78,59 @@ go through Plan Review Stage 2 in this session (`plan-review.md`, round
 3) and one executor round. No live session is repeated: the counted runs
 stand, with the limit that they ran on the kit before the correction of
 CR1 (the difference is the help path of one command).
+
+## Round 2 (2026-11-19)
+
+### Preflight
+
+- **Entry:** automatic, the executor's delivery of tasks 8.1 to 8.4,
+  returned to the planner session.
+- **Delivery checkpoint:** `8cd3e6719805d053f6ebf710c1e4be443cb785ed`,
+  clean. One commit after the plan correction `8d676c41c`: seven files,
+  all under `openspec-kit2/` or this change folder. 28 of 28 tasks done;
+  strict validation valid.
+- **Coverage:** `bounded` (a delivery returned after a review
+  correction). Stage 1 ran in this session. Round 2 of this count.
+
+### Stage 1 (in this session)
+
+The diff `8d676c41c..8cd3e6719` was read in full, and these were run at
+the tip:
+
+- `check-framework` (no failing line), `check-records`, `check-server`
+  and `check-session` (0 problems each), all exit 0;
+- `test-env.mjs check --dest ~/Dev/paseo-remote-exec-v2`: every line
+  `ok`. T is at `f13a9fa`, `3cb2452`, `1f59d5e`, clean;
+- the scope: nothing outside `openspec-kit2/` and this change folder
+  since the base; `paseo-remote-exec` clean at `46aa3f7`.
+
+| Finding | Result |
+|---|---|
+| CR1 | Resolved. A help request after `show`, `set` or `clear` prints the usage and contract and exits before the session is read. The checker's new cases compare the stored state and the request folder before and after. The executor also found that `clear --help` had cleared the label; the same correction closes it. |
+| CR2 | Resolved. Part 4 of `docs/test-environment.md` says each change needs the owner's approval for direct Paseo control, gives this change's as the example, and says the approval does not carry over. The worked example is named by change name. |
+| CR3 | Resolved. No cell holds both "not proven" and a C3a marker. The four named cells have the narrowed form, and the executor narrowed three more against the adapter table. |
+
+No new defect was found.
+
+### Stage 2
+
+Nothing needs a disposition or a correction.
+
+**What the results mean for the confirmed outcome.** The five confirmed
+points are delivered: the static rules as a generated, checked block;
+the test checkout built by a repeatable script, with `check`, `reset`
+and one procedure document, as the owner asked at Plan Review; the label
+stored in the Pi session by a storage-only extension loaded only in the
+test project; one `osgk` entry point with session read and find and the
+record of rules held; and LC1 and LC2 at 3 of 3 on Opus 5.5 low, scored
+by a separate Fable 5.2 session and rechecked row by row here.
+
+**Limits that stay.** The counted runs ran on the kit before CR1's
+correction; the installed files differ in `bin/session-label.mjs` (the
+help path) and `bin/follow-up.mjs` (one import line) only. The limits of
+`live-check.md`, section 11, and the scorer's list of what weakens the
+verdicts apply. Open design gaps G1 and G2 (`design-gaps.md`) go to
+roadmap item S.
+
+**Result: the delivery is stable and ready for Human Acceptance 1** at
+`8cd3e6719`.
