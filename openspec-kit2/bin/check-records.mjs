@@ -15,7 +15,7 @@ import {sequenceStatus} from './lib/state.mjs';
 import {render} from './sequence-status.mjs';
 import {loadIdea, loadChange, loadChanges, changeNames, itemStatus, changeState, ideaState, ledgerFacts, latestSequence, itemMatches} from './lib/state.mjs';
 import {ideaStateOf} from './idea-state.mjs';
-import {chainRead} from './lib/chain.mjs';
+import {chainRead, APPROVAL_TRAILERS} from './lib/chain.mjs';
 import {ledgerQuery, resolveTarget, renderResult} from './lib/ledger.mjs';
 import {load as loadFramework} from './lib/framework.mjs';
 import {contractText, contractHeading, contractBlock} from './lib/contract.mjs';
@@ -521,7 +521,7 @@ section(10, 'follow-ups: add in a worktree, commit with commitFiles, list from m
   eq('--orphaned: closed idea, no such idea, archived change, withdrawn change', L(repo, {orphaned: true}), ids([{id: id.two}, {id: id.three}, {id: id.eight}, {id: id.nine}]));
   // verbs change only the header lines D9 names
   const headerOf = t => t.split('\n## ')[0].split('\n'), bodyOf = t => t.slice(t.indexOf('\n## '));
-  const lines = (path) => readFileSync(path, 'utf8');
+  const lines = (path) => readFileSync(path, 'utf8').replace(/^<!-- osgk-draft: [^\n]*\n/, '');   // C3b D8a: the draft line of a copied file is checked in check-actions group 6
   const changed = (before, after) => { const a = headerOf(before), b = headerOf(after); if (a.length !== b.length) return ['length']; return a.flatMap((l, i) => l === b[i] ? [] : [l.split(':')[0]]); };
   const before1 = git(repo, ['show', `refs/heads/ideas:follow-ups/${id.one}.md`]);
   const r1 = pointFollowUp({repo, id: id.one, destination: 'idea live', owner: 'point it at live', date: '2026-11-19', opts: O}), p1 = lines(r1.path);
@@ -740,7 +740,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
   const repo = scratchRepo('s12'); commitFile(repo, 'README.md', 'x\n');
   // ---- the contract text is F's own words, read at run time
   for (const id of COMMANDS_12) eq(`contractText(${id}) is F's Definition after the first paragraph`, contractText(id), fContract(id));
-  eq('record-header has no contract paragraph at W1', contractText('record-header'), '');
+  eq('record-header\'s contract is its "In a session" paragraph (C3b)', contractText('record-header').startsWith('**In a session.**'), true);
   eq('sequence-status has no contract paragraph at W1', contractText('sequence-status'), '');
   if (!contractText('follow-up').startsWith('**`add`.**')) problems.push('follow-up: the contract does not start at the paragraph after the card');
   // the same result before and after the "Not built yet" paragraph is removed (a copy of F with the paragraph added or removed)
@@ -788,7 +788,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
     const j = run12('follow-up.mjs', ['done', 'no-such-id', '--by', 'idea x', '--ref', 'entry 1', '--repo', repo, '--default', 'main', '--json']);
     if (j.code !== 1 || j.err.trimEnd().includes('\n') || j.err.includes('Contract (')) problems.push('follow-up refusal --json: not one line');
     const w = run12('record.mjs', ['write']);
-    if (w.code !== 1 || w.err.includes('Contract (') || w.err.trimEnd().includes('\n')) problems.push(`record.mjs write refusal: ${JSON.stringify(w.err)}`);
+    if (w.code !== 1 || w.err.split('\n')[0].startsWith('Contract (') || w.err.split('\n').slice(1).join('\n').trimEnd() !== contractBlock('record-header')) problems.push(`record.mjs write refusal: ${JSON.stringify(w.err)}`);
     const o = run12('record.mjs', ['read', join(K, 'templates/examples/idea-run.md')]);   // not an F command: nothing more
     if (o.code !== 0 || o.out.includes('Contract (')) problems.push('record.mjs read prints a contract line or fails');
     const s = run12('sequence-status.mjs', ['--repo', join(tmp, 'no-such-repo')]);
@@ -802,7 +802,7 @@ section(12, 'contract printing and F edits: each command prints its Definition a
       if (!c) { problems.push(`F has no command ${id}`); continue; }
       if (/\*\*Not built yet\.\*\*/.test(c.fields.Definition)) problems.push(`${id}: the "Not built yet" paragraph is still in the Definition`);
       const want = `Built by change \`build-ledger-layer\` (roadmap \`action-framework\`, item C2) as \`openspec-kit2/bin/${SCRIPT_12[id]}\`, which removed the "Not built yet" paragraph (owner, 2026-11-18, Plan Review round 6, Q6-1).`;
-      if (!kit.trimEnd().endsWith(want)) problems.push(`${id}: the Kit source does not end with the sentence for ${SCRIPT_12[id]}`);
+      if (!kit.includes(want)) problems.push(`${id}: the Kit source does not hold the sentence for ${SCRIPT_12[id]}`);
       if (kit.split('Built by change `build-ledger-layer`').length !== 2) problems.push(`${id}: the Kit source has the build sentence ${kit.split('Built by change `build-ledger-layer`').length - 1} times`);
     }
     // the mark stays on a command this change does not build
@@ -1021,18 +1021,18 @@ section(14, 'chain reader: idea records, change records, the approval commit, pr
   git(repo, ['add', '--', F1]); const C1 = put(`${F1}/ledger.md`, led, 'c1: files');
   led = clAdd(led, 'blocker', 'c1', {action: 'change.execute', props: {task: '1.1', step: 's', of: 'none', safety: 'no', stop: 'none'}}); led = clAdd(led, 'review', 'c1', {action: 'review.planning', props: {of: 'change › tasks v1'}});
   led = clAdd(led, 'evidence', 'c1', {action: 'change.propose'});   // the entry of the approval
-  const C2 = put(`${F1}/ledger.md`, led, 'c1: change.propose entry');
+  const C2 = put(`${F1}/ledger.md`, led, `c1: change.propose entry\n\n${APPROVAL_TRAILERS('c1').join('\n')}\n`);
   const C3 = put(`${F1}/design.md`, 'design v2\n', 'c1: design v2');
   w(repo, 'src/code.txt', 'code\n'); git(repo, ['add', 'src/code.txt']); w(repo, `${F1}/tasks.md`, '# Tasks\n\n- [x] 1.1 First\n- [x] 1.2 Second\n  - [x] 1.2.1 Nested\n  - [x] 1.2.2 Other\n'); git(repo, ['add', '--', F1]);
   git(repo, ['commit', '-q', '-m', 'c1: delivery']); const C4 = g(repo, 'rev-parse', 'HEAD');
   git(repo, ['switch', '-q', 'main']);
-  // c4: no change.propose entry anywhere
+  // c4: a change.propose entry, but no commit with the trailers
   git(repo, ['switch', '-q', '-c', 'change/c4']); w(repo, 'openspec/changes/c4/proposal.md', 'p4\n'); w(repo, 'openspec/changes/c4/design.md', 'd4\n'); git(repo, ['add', '--', 'openspec/changes/c4']);
-  const C4a = put('openspec/changes/c4/ledger.md', clAdd(null, 'origin', 'c4', {props: {idea: 'none', item: 'none'}}), 'c4'); git(repo, ['switch', '-q', 'main']);
+  const C4a = put('openspec/changes/c4/ledger.md', clAdd(clAdd(null, 'origin', 'c4', {props: {idea: 'none', item: 'none'}}), 'evidence', 'c4', {action: 'change.propose'}), 'c4: a change.propose entry, no trailers'); git(repo, ['switch', '-q', 'main']);
   // c2: merged into main as a change folder, then its design changed, then archived by a move
   const F2 = 'openspec/changes/c2', AF2 = 'openspec/changes/archive/2026-01-05-c2';
   w(repo, `${F2}/proposal.md`, 'proposal c2\n'); w(repo, `${F2}/design.md`, 'design c2 v1\n'); git(repo, ['add', '--', F2]);
-  const M1 = put(`${F2}/ledger.md`, clAdd(clAdd(null, 'origin', 'c2', {props: {idea: 'none', item: 'none'}}), 'evidence', 'c2', {action: 'change.propose'}), 'c2 merged');
+  const M1 = put(`${F2}/ledger.md`, clAdd(clAdd(null, 'origin', 'c2', {props: {idea: 'none', item: 'none'}}), 'evidence', 'c2', {action: 'change.propose'}), `c2 merged\n\n${APPROVAL_TRAILERS('c2').join('\n')}\n`);
   const M2 = put(`${F2}/design.md`, 'design c2 v2\n', 'c2 design v2');
   mkdirSync(join(repo, 'openspec/changes/archive'), {recursive: true}); git(repo, ['mv', F2, AF2]); git(repo, ['commit', '-q', '-m', 'archive c2']); const M3 = g(repo, 'rev-parse', 'HEAD');
   git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['fetch', '-q', 'origin']);
@@ -1045,7 +1045,7 @@ section(14, 'chain reader: idea records, change records, the approval commit, pr
   eq('change records: every file under specs, every draft, each with path and commit', [r.change.specs.map(s => [s.path, s.commit]), r.change.drafts.map(s => [s.path, s.commit])], [[[`${F1}/specs/foo/spec.md`, C4]], [[`${F1}/drafts/note.md`, C4]]]);
   eq('tasks: every id with its tick, nested ones too', r.change.tasks.tasks.map(t => [t.id, t.done]), [['1.1', true], ['1.2', true], ['1.2.1', true], ['1.2.2', true]]);
   eq('the change ledger entries', [r.change.ledger.path, r.change.ledger.commit, r.change.ledger.entries.map(e => e.kind)], [`${F1}/ledger.md`, C4, ['origin', 'blocker', 'review', 'evidence']]);
-  eq('the approval commit is the one that added the change.propose entry', r.change.approval, C2);
+  eq('the approval commit is the one with the trailers of meaning written', r.change.approval, C2);
   eq('proposal at the approval commit, unchanged since', [r.change.proposal.approval, r.change.proposal.changedSince, r.change.proposal.record.text, r.change.proposal.record.commit], [C2, false, 'proposal v1\n', C2]);
   eq('design at the approval commit, changed since', [r.change.design.changedSince, r.change.design.record.text, r.change.design.record.commit, r.change.design.current.commit], [true, 'design v1\n', C2, C4]);
   eq('delivered work: files outside the change folder since the merge base', r.change.delivered, ['src/code.txt']);
@@ -1055,11 +1055,11 @@ section(14, 'chain reader: idea records, change records, the approval commit, pr
   const r3 = rd('change c1', {at: C3});
   eq('--at C3: the design has changed since the approval', [r3.change.approval, r3.change.design.changedSince, r3.change.proposal.changedSince], [C2, true, false]);
   const r1 = rd('change c1', {at: C1});
-  eq('--at C1: no change.propose entry yet, so the approval is unknown (G17)', [r1.change.approval, r1.change.proposal.approval, r1.change.proposal.gap, r1.change.proposal.changedSince, r1.change.design.changedSince, r1.change.design.record.text], [null, 'unknown', 'G17', 'undetermined', 'undetermined', 'design v1\n']);
+  eq('--at C1: no commit with the trailers yet, so the approval is unknown (G17)', [r1.change.approval, r1.change.proposal.approval, r1.change.proposal.gap, r1.change.proposal.changedSince, r1.change.design.changedSince, r1.change.design.record.text], [null, 'unknown', 'G17', 'undetermined', 'undetermined', 'design v1\n']);
   // a later second change.propose entry: the latest commit that adds one is the approval commit
-  git(repo, ['switch', '-q', 'change/c1']); const C5 = put(`${F1}/ledger.md`, clAdd(clAdd(null, 'origin', 'c1', {props: {idea: 'bar', item: '1'}}) && g(repo, 'show', `${C4}:${F1}/ledger.md`).replace(/\n*$/, '\n'), 'evidence', 'c1', {action: 'change.propose', date: '2026-01-09'}), 'c1: a second change.propose entry'); git(repo, ['switch', '-q', 'main']);
+  git(repo, ['switch', '-q', 'change/c1']); const C5 = put(`${F1}/ledger.md`, clAdd(clAdd(null, 'origin', 'c1', {props: {idea: 'bar', item: '1'}}) && g(repo, 'show', `${C4}:${F1}/ledger.md`).replace(/\n*$/, '\n'), 'evidence', 'c1', {action: 'change.propose', date: '2026-01-09'}), `c1: a second change.propose entry\n\n${APPROVAL_TRAILERS('c1').join('\n')}\n`); git(repo, ['switch', '-q', 'main']);
   const r5 = rd('change c1');
-  eq('the latest commit that adds a change.propose entry is the approval commit', [r5.change.approval, r5.change.design.changedSince, r5.change.design.record.text], [C5, false, 'design v2\n']);
+  eq('the latest commit with the trailers is the approval commit', [r5.change.approval, r5.change.design.changedSince, r5.change.design.record.text], [C5, false, 'design v2\n']);
   // ---- no change.propose entry at all
   const r4 = rd('change c4');
   eq('unknown approval: the files are read at the commit read, changedSince is undetermined, G17 is named', [r4.change.approval, r4.change.proposal.gap, r4.change.proposal.changedSince, r4.change.proposal.record.commit, r4.change.design.record.text, r4.commit], [null, 'G17', 'undetermined', C4a, 'd4\n', C4a]);

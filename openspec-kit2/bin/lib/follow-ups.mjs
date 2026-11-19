@@ -103,23 +103,26 @@ function draftFor(repo, id, opts) {   // the draft's path and text; a committed 
   const ideas = ideasRead(repo, opts), text = ideas ? readAt(repo, ideas.ref, `follow-ups/${id}.md`) : null;
   if (text === null) throw new Error(`no follow-up "${id}" in the drafts or on the ideas branch`);
   mkdirSync(draftDir(top), {recursive: true});
-  return {path, text, copied: true};
+  return {path, text, copied: true, of: ideas.tip};
 }
-function change({repo, id, opts = {}, apply}) {
+// C3b D8a: a draft made from a committed file gets one first line naming the ideas commit it was copied at and the session.
+export const draftLine = (of, by) => `<!-- osgk-draft: of ${of} by ${by} -->`;
+export const DRAFT_LINE = /^<!-- osgk-draft: of ([0-9a-f]{7,40}) by (\S+) -->\n/;
+function change({repo, id, opts = {}, apply, session = 'none'}) {
   const d = draftFor(repo, id, opts), rec = parseRecord(d.text), e = rec.entries[0];
   if (!e) throw new Error(`${id}: not a follow-up file`);
   apply(e);
   const out = serializeRecord(rec), errs = validateRecord(parseRecord(out), catalogue());
   if (errs.length) throw new Error(errs[0]);
-  writeFileSync(d.path, out);
+  writeFileSync(d.path, d.copied ? `${draftLine(d.of, session)}\n${out}` : out);
   return {id, path: d.path, copied: d.copied, status: get(e, 'status'), for: get(e, 'for'), note: get(e, 'note')};
 }
 const addClause = (e, clause) => { const n = get(e, 'note'); setHeader(e, 'note', n ? n + NOTE_SEP + clause : clause); };
 const words = (v, what) => { if (!v?.trim() || /[\r\n]/.test(v)) throw new Error(`${what} needs the owner's words on one line`); return v.trim(); };
 
-export function pointFollowUp({repo, id, destination, owner, date = today(), opts = {}}) {
+export function pointFollowUp({repo, id, destination, owner, date = today(), opts = {}, session}) {
   checkTarget(destination); words(owner, 'point');
-  return change({repo, id, opts, apply(e) {
+  return change({repo, id, opts, session, apply(e) {
     const old = get(e, 'for'), status = get(e, 'status');
     if (status === 'done' || status === 'dropped') throw new Error(`${id} is ${status}; only an unconfirmed or open follow-up is pointed`);
     if (status === 'unconfirmed') setHeader(e, 'authority', owner.trim());
@@ -127,16 +130,16 @@ export function pointFollowUp({repo, id, destination, owner, date = today(), opt
     if (old !== destination) addClause(e, `pointed from ${old} to ${destination} on ${date}: "${owner.trim()}"`);
   }});
 }
-export function doneFollowUp({repo, id, by, ref, opts = {}}) {
+export function doneFollowUp({repo, id, by, ref, opts = {}, session}) {
   checkTarget(by); if (!ref?.trim() || /[\r\n]/.test(ref)) throw new Error('done needs --ref, one line');
-  return change({repo, id, opts, apply(e) {
+  return change({repo, id, opts, session, apply(e) {
     if (get(e, 'status') === 'done' || get(e, 'status') === 'dropped') throw new Error(`${id} is already ${get(e, 'status')}`);
     setHeader(e, 'status', 'done'); addClause(e, `done: ${by}, ${ref.trim()}`);
   }});
 }
-export function dropFollowUp({repo, id, owner, opts = {}}) {
+export function dropFollowUp({repo, id, owner, opts = {}, session}) {
   words(owner, 'drop');
-  return change({repo, id, opts, apply(e) {
+  return change({repo, id, opts, session, apply(e) {
     if (get(e, 'status') === 'done' || get(e, 'status') === 'dropped') throw new Error(`${id} is already ${get(e, 'status')}`);
     setHeader(e, 'status', 'dropped'); addClause(e, `dropped: "${owner.trim()}"`);
   }});

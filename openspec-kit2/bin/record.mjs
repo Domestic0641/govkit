@@ -7,6 +7,36 @@ import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {buildView, renderView} from './lib/view.mjs';
 import {catalogue, parseRecord, validateRecord, writeEntry, numberOf, body} from './lib/records.mjs';
+import {caller, currentState} from './lib/session-adapter.mjs';
+import {git} from './lib/git-store.mjs';
+import {ideasRead} from './lib/state.mjs';
+
+// C3b design D7: in a session with a GOVERNED label the header's target, action, session, base and date come from the label, the
+// reference, Git and the clock, and an option the label supplies is refused. Under a change.propose label, --change <name> is
+// accepted for an entry of the change ledger inside that change's worktree. `route` is `pending` when not given. Outside a
+// session, or under a label that is not GOVERNED, the options work as before (route pending when not given).
+const SUPPLIED = ['idea', 'change', 'action', 'session', 'base', 'date'];
+export function headerFromLabel(flags, {me = caller(), cwd = process.cwd()} = {}) {
+  flags.route ??= 'pending';
+  if (!me.reference) return flags;
+  const label = currentState(me).state?.label;
+  if (label?.mode !== 'GOVERNED') return flags;
+  const [kind, name] = label.target.split(' ');
+  const originChange = label.action === 'change.propose' && flags.record === 'change-ledger' && flags.change !== undefined;
+  const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange));
+  if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
+  if (originChange) {
+    const branch = git(cwd, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
+    if (branch !== `change/${flags.change}`) throw new Error(`wrong-checkout (stop): --change ${flags.change} writes the change ledger's entry inside that change's worktree (branch change/${flags.change}); this checkout is on ${branch ?? 'no branch'}`);
+    if (kind === 'idea') flags.idea = name;   // the origin entry names the idea as a property
+  } else flags[kind] = name;
+  flags.action = label.action;
+  flags.session = me.reference;
+  const ideas = ideasRead(cwd);
+  flags.base = ideas?.tip ?? git(cwd, ['rev-parse', 'HEAD']).trim();
+  flags.date = new Date().toISOString().slice(0, 10);
+  return flags;
+}
 
 const BOOLEAN = new Set(['json']);
 export function parseArgs(argv, known) {
@@ -63,6 +93,7 @@ const commands = {
   },
   write(argv) {
     const {flags} = parseArgs(argv);
+    headerFromLabel(flags);
     const need = k => { if (!flags[k]) throw new Error(`--${k} is missing`); return flags[k]; };
     const file = need('file'), record = need('record'), kind = need('kind');
     // --idea / --change name the target; for an entry that declares `idea` as a property (the change origin), only its own target key is the target

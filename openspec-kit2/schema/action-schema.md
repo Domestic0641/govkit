@@ -33,6 +33,14 @@ command (mechanical)                             agent (semantic)
 Everything mechanical lives in commands. Everything that takes judgment lives in
 the rendered procedure.
 
+**One call for a transition.** The agent takes a route by running the
+command of the action it is in, with the route's name. That one call does
+steps 1 to 3: it commits the route, and when the target action is built and
+continues in the same session, it runs that action's helpers and renders it.
+So a route is committed also when its target is not built yet or runs in
+another session. Change `planning-action-commands` (roadmap item C3b) built
+it this way.
+
 ### The one commit invariant
 
 > Steps only change the working tree. Nothing is committed until a route is
@@ -436,8 +444,11 @@ commit contains.
   published tip. After a few tries it stops and reports, with nothing lost:
   the drafts stay where they were written. The runtime sets the number of
   tries.
-- `change.propose`'s route makes one commit on `change/<name>` and one on
-  `ideas`. A draft is written in the checkout of the target it belongs to.
+- `change.propose`'s route makes one commit on `change/<name>` and then one
+  on `ideas`. Its command writes the id of the first into the `target` of
+  the idea's `became` disposition before it makes the second, and a route
+  run again after the first commit makes only the second. A draft is written
+  in the checkout of the target it belongs to.
   The change folder and the change ledger's origin entry are written in the
   change's worktree. The idea's drafts (its review entries, its `became`
   disposition and the follow-ups it settles) are written in the primary
@@ -607,6 +618,26 @@ the session never received. With no session reference or no readable
 record, the command prints everything in full: it errs on the heavy side,
 never the light side. A session started `fresh` has no such message, so
 its first card is complete.
+
+**How a card reaches the session whole.** A harness may cut or refuse a
+command's output, and a card is larger than one tool result may be. So an
+action command prints the card in numbered parts, each under the harness's
+limit. Each part says in its first line that the card is not complete, and
+ends with the exact command for the next part; the last says that the card
+is complete. The card's run block gives the number of parts. Change
+`planning-action-commands` (roadmap item C3b) first built delivery of the
+whole card through the adapter, which put the card in place of the command's
+result. The harness's record then held the card, but the model's bridge
+refused a result of that size, so the model did not receive it and the
+record of rules held was wrong. The owner dropped that way on 2026-11-19. An
+action command whose output is going to another program or to a file prints
+nothing of the card: it refuses, and says how to run it plainly. A route is
+taken only when every part of the action's card is whole in the session's
+record: the command reads the record as it does for the rules held, refuses
+the route when a part is missing or cut, and names the part and the command
+that prints it. A compaction does not undo a read. The owner decided this on
+2026-11-19, after a first batch of runs in which agents fetched every part
+and cut most of them with a pipe of their own.
 
 **Printing a rule again.** Helper `rule` prints the Statement of each rule
 or topic named, and writes nothing. The action command also takes an

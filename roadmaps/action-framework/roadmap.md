@@ -708,7 +708,7 @@ section 3).
 
 ### C3b. Planning action commands and route commits
 
-- **Status:** Proposed.
+- **Status:** Done; [planning-action-commands](../../openspec/changes/archive/2026-11-19-planning-action-commands).
 - **Outcome:** There is one command skeleton, and one command per planning
   action built on it. Each command:
   - checks the session label and runs admission, which looks for the

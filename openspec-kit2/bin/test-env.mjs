@@ -12,7 +12,7 @@ import {join, dirname, resolve, relative, basename, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {homedir} from 'node:os';
-import {install, manifest, DIR, WRAPPER, EXTENSION} from './install.mjs';
+import {install, manifest, DIR, WRAPPER, EXTENSION, IGNORED} from './install.mjs';
 import {check as blockCheck} from './agents-block.mjs';
 import {paseo, sessionsRoot, readEntries, requestDir, ENTRY_TYPE} from './lib/session-adapter.mjs';
 import {loadRoles} from './lib/model-roles.mjs';
@@ -83,7 +83,7 @@ export function build({source, at, dest, replace = false, kit = K}) {
   install(dest, kit);
   commits.push(commitAll('Install the Governance Kit (action framework)'));
   const tree = git(dest, ['rev-parse', 'HEAD^{tree}']).trim();
-  const marker = {source, at: commit, commits, tree, v1};
+  const marker = {source, at: commit, commits, tree, v1, branch: 'main'};
   writeFileSync(markerPath(dest), JSON.stringify(marker, null, 2) + '\n');
   const own = buildChecks(dest, marker).filter(c => !c.ok);
   if (own.length) throw fail(`test-env (stop): the build fails its own checks:\n${own.map(c => `FAIL ${c.name}: ${c.detail}`).join('\n')}`);
@@ -156,6 +156,14 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   const list = args => { const r = paseo([...args, '--json'], env); try { return r.ok ? JSON.parse(r.out) : null; } catch { return null; } };
   const projects = list(['project', 'ls']), workspaces = list(['workspace', 'ls']);
   const project = projects?.find(p => p.path === dest), workspace = workspaces?.find(w => w.cwd === dest);
+  // C3b D11: what a run may leave behind
+  const keep = marker.branch ?? 'main';
+  const branches = git(dest, ['for-each-ref', '--format=%(refname:short)', 'refs/heads']).split('\n').filter(b => b && b !== keep);
+  add('no branch besides the built one', !branches.length, branches.join(', '));
+  const extra = git(dest, ['worktree', 'list', '--porcelain']).split('\n').filter(l => l.startsWith('worktree ')).slice(1).map(l => l.slice(9));
+  add('no worktree besides the checkout', !extra.length, extra.join(', '));
+  const gi = read('.gitignore') ?? '', lacks = IGNORED.filter(l => !gi.split('\n').some(x => x.trim() === l));
+  add('.gitignore holds /ideas/ and /follow-ups/', !lacks.length, lacks.join(', '));
   add('a Paseo project exists for it', !!project, project ? project.projectId : projects ? 'none has this path' : 'paseo project ls failed');
   add('a Paseo workspace exists for it', !!workspace, workspace ? workspace.workspaceId : workspaces ? 'none has this folder' : 'paseo workspace ls failed');
   return out;
@@ -182,6 +190,13 @@ export function reset(dest, {env = process.env} = {}) {
   dest = resolve(dest);
   const marker = readMarker(dest);
   if (!marker?.commits) throw fail(`test-env (owner-action): ${dest} has no test-environment marker; it is not reset`);
+  // C3b D11: first the worktrees, the branches and .osgk-worktrees/ a run made
+  const keep = marker.branch ?? 'main';
+  for (const w of git(dest, ['worktree', 'list', '--porcelain']).split('\n').filter(l => l.startsWith('worktree ')).slice(1).map(l => l.slice(9))) git(dest, ['worktree', 'remove', '--force', w]);
+  git(dest, ['worktree', 'prune']);
+  if (spawnSync('git', ['-C', dest, 'symbolic-ref', '--short', '-q', 'HEAD'], {encoding: 'utf8'}).stdout.trim() !== keep) git(dest, ['checkout', '-q', '-f', keep]);
+  for (const b of git(dest, ['for-each-ref', '--format=%(refname:short)', 'refs/heads']).split('\n').filter(b => b && b !== keep)) git(dest, ['branch', '-D', '-q', b]);
+  rmSync(join(dest, '.osgk-worktrees'), {recursive: true, force: true});
   const at = marker.fixture?.commit ?? marker.commits.at(-1);
   git(dest, ['reset', '-q', '--hard', at]);
   git(dest, ['clean', '-q', '-fdx']);

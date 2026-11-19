@@ -34,25 +34,14 @@ export function readTasks(text) {
   return String(text).split('\n').flatMap(l => { const m = l.match(/^\s*- \[( |x|X)\] (\d+(?:\.\d+)*)\.?\s+(.*)$/); return m ? [{id: m[2], done: m[1] !== ' ', text: m[3].trim()}] : []; });
 }
 
-// ---- the approval commit. G17: no record names it. The interim rule: the latest commit, in the history of the commit read, that adds a
-// change-ledger entry whose action is `change.propose`, found by comparing the ledger's entries at each commit that changed it with those at
-// its parent. An archived change's ledger moved with the archive commit, so the history of both paths is searched.
-function ledgerPathsAt(repo, commit, name) {
-  const paths = [`openspec/changes/${name}/ledger.md`], d = childrenAt(repo, commit, 'openspec/changes/archive').find(x => /^\d{4}-\d\d-\d\d-/.test(x) && x.slice(11) === name);
-  return d ? [...paths, `openspec/changes/archive/${d}/ledger.md`] : paths;
-}
-const proposeKeys = (repo, commit, name) => {
-  if (!commit) return new Set();
-  const out = new Set();
-  for (const path of ledgerPathsAt(repo, commit, name)) for (const e of entriesAt(repo, commit, path) ?? []) if (e.header.action === 'change.propose') out.add(`${e.number}`);
-  return out;
-};
-export function approvalCommit(repo, name, commit, archivePath) {
-  const paths = [`openspec/changes/${name}/ledger.md`, ...(archivePath ? [`${archivePath}/ledger.md`] : [])];
-  const log = (git(repo, ['log', '--format=%H', commit, '--', ...paths], {soft: true}) ?? '').split('\n').filter(Boolean);
-  for (const c of log) {
-    const parent = revParse(repo, `${c}^`), before = proposeKeys(repo, parent, name);
-    if ([...proposeKeys(repo, c, name)].some(k => !before.has(k))) return c;   // G17
+// ---- the approval commit (C3b design D9, settling G17): the latest commit, in the history of the commit read, whose trailers are
+// `Osgk-From: change.propose` and `Osgk-Route: meaning written` for this change (`Osgk-Target: change/<name>`). None: unknown (G17).
+export const APPROVAL_TRAILERS = name => [`Osgk-From: change.propose`, `Osgk-Route: meaning written`, `Osgk-Target: change/${name}`];
+export function approvalCommit(repo, name, commit) {
+  const out = git(repo, ['log', '--format=%H%x00%(trailers:only,unfold)%x1e', commit], {soft: true}) ?? '';
+  for (const rec of out.split('\x1e')) {
+    const [c, t = ''] = rec.replace(/^\n/, '').split('\0'), lines = t.split('\n').map(l => l.trim());
+    if (c && APPROVAL_TRAILERS(name).every(x => lines.includes(x))) return c;
   }
   return null;
 }
@@ -69,7 +58,7 @@ export function chainRead(repo, targetText, {at, ...opts} = {}) {
   const tasksFile = fileAt(repo, c, `${f}/tasks.md`), tasks = tasksFile ? {...tasksFile, tasks: readTasks(tasksFile.text)} : null;
   const ledger = ledgers.find(l => l.ledger === 'change-ledger');
   // proposal and design at the approval commit
-  const ap = approvalCommit(repo, target.name, c, archived ? f : null);
+  const ap = approvalCommit(repo, target.name, c);
   const read = (file, commit) => { const dir = commit === c ? f : folderAt(repo, commit, target.name); return dir ? fileAt(repo, commit, `${dir}/${file}`) : null; };
   const doc = file => {
     const now = read(file, c);
@@ -109,7 +98,7 @@ export function renderChain(r) {
     out.push(`  tasks: ${c.tasks ? `${c.tasks.tasks.filter(t => t.done).length} of ${c.tasks.tasks.length} ticked · ${at(c.tasks)}` : 'none'}`);
     for (const d of c.drafts) out.push(`  draft ${at(d)}`);
     out.push(`  change ledger: ${c.ledger ? `${c.ledger.entries.length} entries · ${c.ledger.path} @ ${short(c.ledger.commit)}` : 'none'}`);
-    out.push(`  approval commit: ${c.approval ? short(c.approval) : `unknown (G17: no record names it)`}`);   // G17
+    out.push(`  approval commit: ${c.approval ? short(c.approval) : `unknown (G17: no commit has the trailers of change.propose's route meaning written)`}`);   // G17
     for (const d of [c.proposal, c.design]) out.push(`  ${d.file}: ${at(d.record)} · changed since approval: ${d.changedSince}`);
     out.push(`  delivered work: ${c.delivered ? `${c.delivered.length} files (${c.deliveredNote})` : c.deliveredNote}`);
     for (const p of c.delivered ?? []) out.push(`    ${p}`);

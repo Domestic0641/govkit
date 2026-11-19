@@ -48,7 +48,8 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
      this leaves empty;
    - v2 installed by `bin/install.mjs`: `.openspec-kit2/`, the `osgk`
      wrapper, `.pi/extensions/osgk-session.js` and the static rule block
-     in `AGENTS.md`.
+     in `AGENTS.md`, and `.gitignore` gaining the lines `/ideas/` and
+     `/follow-ups/`.
 
    It also writes its marker, `.git/osgk-test-env.json`. A fixture may then give the checkout a bare remote of its own on the same host, so that a command that needs a default branch can prove one; `check` accepts only the remote the fixture recorded. `--replace`
    builds again over a folder that this command built. The same source,
@@ -73,7 +74,7 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
    node bin/test-env.mjs check --dest <T>
    ```
 
-   It prints one line for each of its 13 checks and exits 1 if any fails.
+   It prints one line for each of its 17 checks and exits 1 if any fails.
    It checks:
    - the marker, and that the checkout is at its built commit with a
      clean work tree and no remote;
@@ -83,7 +84,10 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
    - that no file names the kit's design or this repository;
    - that the installed kit equals the kit it is run from;
    - that Pi trusts the folder, read from its saved decisions;
-   - that a Paseo project and workspace exist for it.
+   - that a Paseo project and workspace exist for it;
+   - that the checkout has no branch besides its built one and no extra
+     worktree;
+   - that `.gitignore` holds the lines `/ideas/` and `/follow-ups/`.
 
 ## 4. Before every batch of live runs
 
@@ -118,6 +122,17 @@ only on agents the driver started itself in the test checkout's
 workspace and the harness probe's, for at most 10 test sessions on Opus
 5.5 low. The approval for `session-interface-paseo-adapter` (its `design.md`, "Effect envelope") allowed `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, `paseo project create` and `ls`, `paseo workspace create`, `ls`, `rename` and `archive`, and `paseo provider ls` and `models`, only on agents and workspaces the executor made in its test checkouts' projects, for at most 25 test sessions on Sonnet 5.5 low and one scoring session. The approval of one change does not carry over to the next.
 
+The approval for `planning-action-commands` (its confirmed meaning, "The
+owner's answers at Plan Review") allowed the same nine agent commands, only
+on agents the executor started for that change, by hand or through its
+driver, in the test checkout's workspace, for at most 16 test sessions on
+Opus 5.5 low (12 at first, and 4 more after the first batch of runs missed
+its bars) and two scoring sessions on Fable 5.2 medium. Each test agent is
+archived as soon as its records are copied, because a session that is not
+archived still counts as its target's planner session. That change's
+`live-check.md` and its driver are a second worked example: runs with owner
+replies written from a frozen owner brief.
+
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
 archived, find its folder under `openspec/changes/archive/` by the
@@ -132,7 +147,9 @@ node bin/test-env.mjs reset --dest <T>
 node bin/test-env.mjs check --dest <T>
 ```
 
-`reset` returns `<T>` to its fixture's commit when a fixture is recorded
+`reset` removes every worktree a run made and every branch besides the built
+one (among them `ideas` and each `change/<name>`), removes `.osgk-worktrees/`,
+returns `<T>` to its fixture's commit when a fixture is recorded
 (`test-env.mjs record-fixture`), and otherwise to its built commit
 (`git reset --hard`, then `git clean -fdx`), and removes the request
 folders of its sessions. After the runs, archive
@@ -159,6 +176,9 @@ and the run records. A later build with `--replace` can remake `<T>`.
 | A reset removes the request folders of sessions kept open | S-3's reset removed the `ready` marks of S-2's kept sessions | `session-interface-paseo-adapter` (8.2) | The sessions kept for the owner come from the last run, with no reset after it |
 | The driver missed a queued delivery | In S-4 the return reached A 3 s after its turn ended; the driver did not see it and sent "Check the worker." five minutes later | `session-interface-paseo-adapter` (S-4) | Nothing yet; the scorer reads the session files, not the driver's count |
 | A baseline planner waited for a working mode | In B, PA answered the first message by asking the owner for a working mode, and started no worker (V-1, V-2) | `session-interface-paseo-adapter` (V) | Nothing yet; the baseline's first message does not give one |
+| The calling session's shell guard reached the test shell | The host's `BASH_ENV` (v1's runtime guard) was inherited by the stand-in's shell and by captured commands, and ran before them | `planning-action-commands` (task 6.2) | The change's driver and stand-in drop `BASH_ENV`, and `check-actions` runs its output cases with `BASH_ENV`, `ENV` and `BASH_FUNC_*` removed. The builder, `check` and `reset` do not drop it |
+| Pi writes the results of one message's calls only after all of them finish | A command run in the same assistant message as another could not read that call's result in the session file (Pi's default `toolExecution` is `parallel`) | `planning-action-commands` (task 7.9a) | A route refuses `card-not-read (retry-safe)` and says to run the route again by itself; `check-actions` tests the refusal |
+| The host's own `AGENTS.md` reaches a test session | A test session started by Paseo's `pi` provider loaded `~/.pi/agent/AGENTS.md` as well as T's `AGENTS.md` | `planning-action-commands` (SETUP-OK and every counted run) | Nothing catches it; it is stated as a limit of each live check |
 
 A later change adds a row for each environment fault it meets, and a
 check where one is possible.

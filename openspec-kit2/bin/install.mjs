@@ -21,6 +21,7 @@ exec node "$here/${DIR}/bin/osgk.mjs" "$@"
 export const EXTENSION = `export {default} from '../../${DIR}/pi/session-store.js';\n`;
 
 const refuse = m => Object.assign(new Error(`install (owner-action): ${m}`), {code: 1});
+export const IGNORED = ['/ideas/', '/follow-ups/'];
 export function install(project, kit = K) {
   const root = resolve(project);
   if (existsSync(join(root, '.openspec-kit'))) throw refuse(`${root} has .openspec-kit/: the v1 kit is installed; remove it first`);
@@ -38,6 +39,10 @@ export function install(project, kit = K) {
   mkdirSync(join(root, '.pi', 'extensions'), {recursive: true});
   writeFileSync(join(root, '.pi', 'extensions', 'osgk-session.js'), EXTENSION); written.push('.pi/extensions/osgk-session.js');
   writeBlock(join(root, 'AGENTS.md'), dest); written.push('AGENTS.md');
+  // C3b D11 (F's kit-update): the drafts of records and follow-ups are never tracked on the project's branches.
+  const gi = join(root, '.gitignore'), had = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
+  const missing = IGNORED.filter(l => !had.split('\n').some(x => x.trim() === l));
+  if (missing.length) { writeFileSync(gi, had + (had && !had.endsWith('\n') ? '\n' : '') + missing.join('\n') + '\n'); written.push('.gitignore'); }
   return {project: root, written};
 }
 

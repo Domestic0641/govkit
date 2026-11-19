@@ -57,21 +57,22 @@ export const commands = {
   point(argv) {
     const f = parse(argv, ['owner', 'repo', 'default', 'remote', 'json'], 2);
     if (!f.owner) throw bad('point needs --owner');
-    return show(f, pointFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], destination: f._[1], owner: f.owner, opts: opts(f)}), 'pointed');
+    return show(f, pointFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], destination: f._[1], owner: f.owner, opts: opts(f), session: caller().reference ?? 'none'}), 'pointed');
   },
   done(argv) {
     const f = parse(argv, ['by', 'ref', 'repo', 'default', 'remote', 'json'], 1);
     if (!f.by || !f.ref) throw bad('done needs --by and --ref');
-    return show(f, doneFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], by: f.by, ref: f.ref, opts: opts(f)}), 'done');
+    return show(f, doneFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], by: f.by, ref: f.ref, opts: opts(f), session: caller().reference ?? 'none'}), 'done');
   },
   drop(argv) {
     const f = parse(argv, ['owner', 'repo', 'default', 'remote', 'json'], 1);
     if (!f.owner) throw bad('drop needs --owner');
-    return show(f, dropFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], owner: f.owner, opts: opts(f)}), 'dropped');
+    return show(f, dropFollowUp({repo: f.repo ?? process.cwd(), id: f._[0], owner: f.owner, opts: opts(f), session: caller().reference ?? 'none'}), 'dropped');
   },
   add(argv) {
     const f = parse(argv, ['for', 'slug', 'summary', 'note-file', 'owner', 'idea', 'change', 'action', 'route', 'session', 'source', 'purpose', 'base', 'date', 'repo', 'default', 'remote', 'json']);
     fromLabel(f);
+    f.route ??= 'pending';   // C3b D7: the route's command writes the route's name
     for (const k of ['for', 'slug', 'summary', 'note-file', 'action', 'route', 'session', 'source', 'purpose', 'base']) if (!f[k]) throw bad(`add needs --${k}`);
     const r = addFollowUp({repo: f.repo ?? process.cwd(), for: f.for, slug: f.slug, summary: f.summary, noteText: readFileSync(f['note-file'], 'utf8'), owner: f.owner,
       header: {idea: f.idea, change: f.change, action: f.action, route: f.route, session: f.session, source: f.source, purpose: f.purpose, base: f.base, date: f.date}, opts: opts(f)});

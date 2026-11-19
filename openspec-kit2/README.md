@@ -43,6 +43,14 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
+| `bin/action.mjs` | Runs the four planning actions (`osgk <action>`): admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/active-changes.mjs` | Lists the active changes with their files at each branch's tip (helper `active-changes`). |
+| `bin/active-change-paths.mjs` | Lists the paths each active change changes or may change, and those that given paths share with them (helper `active-change-paths`). |
+| `bin/openspec-show.mjs` | Runs `openspec show <name> --json` and adds the CLI's version (helper `openspec-show`). |
+| `bin/project-context.mjs` | Prints the project's inventory: OpenSpec's lists, the active changes, the default branch and the publication policy (helper `project-context`). |
+| `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
+| `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
+| `bin/check-actions.mjs` | Checks the action commands and the six helpers without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards and the card budget. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
@@ -151,16 +159,30 @@ wrapper at the project's root, and `osgk help` prints:
 ```
 usage: osgk <command> <arguments>
 
-  session-label    show, set or clear the session's label
-  session          start, send, return, wait, close, branch, read and find sessions; find with no target gives the overview
-  rule             print rules or preamble topics in full
-  follow-up        add, list, point, finish or drop follow-up items
-  record-header    write a record entry with its header
-  sequence-status  the state of the sequence of changes
-  ledger-query     answer a query from a target's ledger
-  chain-reader     read a target's chain of records
-  idea-state       the state of an idea
-  agents-block     write or check the static rule block of AGENTS.md (install)
+Actions (run inside an agent session: osgk <action> <idea slug>, then --part <n> and --route "<name>"):
+  idea.intent            write or revise an idea's intent
+  idea.research          research an idea
+  idea.propose-sequence  propose one change or a sequence of changes
+  change.propose         propose a change's meaning and create its branch and worktree
+
+Commands:
+  session-label          show, set or clear the session's label
+  session                start, send, return, wait, close, branch, read and find sessions; find with no target gives the overview
+  model-roles            the model pair for a profile, with the launch and adapter settings
+  rule                   print rules or preamble topics in full
+  follow-up              add, list, point, finish or drop follow-up items
+  record-header          write a record entry with its header
+  sequence-status        the state of the sequence of changes
+  ledger-query           answer a query from a target's ledger
+  chain-reader           read a target's chain of records
+  idea-state             the state of an idea
+  active-changes         list the active changes with their files at the tip
+  active-change-paths    the paths each active change changes or may change, and those shared
+  openspec-show          openspec show <name> --json, with the CLI version
+  target-creation-check  check that no target has a new change's name
+  worktree               create, verify or print a change's worktree
+  project-context        the project inventory and context
+  agents-block           write or check the static rule block of AGENTS.md (install)
 ```
 
 The label of the calling session:
@@ -202,7 +224,36 @@ reset.
 
 ```
 node bin/check-session.mjs                                      # every check; exit 1 on any problem
+node bin/check-actions.mjs                                      # the action commands and helpers; exit 1 on any problem
 ```
+
+
+## Actions
+
+`osgk` runs four planning actions of [`framework.md`](framework.md):
+`idea.intent`, `idea.research`, `idea.propose-sequence` and `change.propose`.
+Each is run inside an agent session with a label, in three forms:
+
+```
+osgk <action> [<idea slug>]                     start the action, or enter it again
+osgk <action> --part <n>                        print part n of the card
+osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]
+```
+
+- **A start** checks the label and admits the action, runs the action's
+  helpers, writes the card file and prints its first part. A card is printed
+  in numbered parts; each says how many lines it has and ends with the
+  command for the next part, or `card complete`
+  ([schema §8b](schema/action-schema.md)).
+- **A route** commits the action's drafts with the route's trailers
+  ([schema §7](schema/action-schema.md)), sets the label to the next action,
+  and starts it when it is built. `change.propose`'s `meaning written` makes
+  one commit on `change/<name>` and one on `ideas`.
+- A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
+
+Routes to an action that is not built yet (`change.write`,
+`governance.routing`, `review.dispose`) are committed, and the command then
+stops with `not-built (stop)`.
 
 ## Where the rest went
 

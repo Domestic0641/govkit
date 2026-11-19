@@ -21,13 +21,26 @@ export const COMMANDS = {
   'ledger-query': ['ledger-query.mjs', [], 'answer a query from a target\'s ledger'],
   'chain-reader': ['chain-reader.mjs', [], 'read a target\'s chain of records'],
   'idea-state': ['idea-state.mjs', [], 'the state of an idea'],
+  'active-changes': ['active-changes.mjs', [], 'list the active changes with their files at the tip'],
+  'active-change-paths': ['active-change-paths.mjs', [], 'the paths each active change changes or may change, and those shared'],
+  'openspec-show': ['openspec-show.mjs', [], 'openspec show <name> --json, with the CLI version'],
+  'target-creation-check': ['target-creation-check.mjs', [], 'check that no target has a new change\'s name'],
+  'worktree': ['worktree.mjs', [], 'create, verify or print a change\'s worktree'],
+  'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };
-export const usage = () => ['usage: osgk <command> <arguments>', '', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(16)} ${what}`)].join('\n');
+export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
+const ACTION_WHAT = {'idea.intent': 'write or revise an idea\'s intent', 'idea.research': 'research an idea', 'idea.propose-sequence': 'propose one change or a sequence of changes', 'change.propose': 'propose a change\'s meaning and create its branch and worktree'};
+export const usage = () => ['usage: osgk <command> <arguments>', '', 'Actions (run inside an agent session: osgk <action> <idea slug>, then --part <n> and --route "<name>"):',
+  ...ACTION_IDS.map(a => `  ${a.padEnd(22)} ${ACTION_WHAT[a]}`), '', 'Commands:', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(22)} ${what}`)].join('\n');
+// Commands F catalogues that are run by the action commands and never by an agent.
+const INTERNAL = {admission: 'admission is not an agent command: the action commands run it themselves at each start and route (osgk <action> <idea slug>).'};
 
 function main() {
   const [cmd, ...args] = process.argv.slice(2);
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage()); process.exit(0); }
+  if (ACTION_IDS.includes(cmd)) { const r = spawnSync(process.execPath, [join(KIT, 'bin', 'action.mjs'), cmd, ...args], {stdio: 'inherit', env: {...process.env, OSGK_COMMAND: cmd}}); process.exit(r.status ?? 1); }
+  if (INTERNAL[cmd]) { console.error(`not-agent-facing (stop): ${INTERNAL[cmd]}`); process.exit(1); }
   const known = COMMANDS[cmd];
   if (!known) {
     let doc; try { doc = load(KIT); } catch { doc = {commands: [], actions: []}; }

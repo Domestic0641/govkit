@@ -1,0 +1,153 @@
+// A route of an action: one call, one commit (C3b design D8, D8a). Node built-ins only; names no harness.
+import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
+import {join} from 'node:path';
+import {git, listDrafts, commitFiles, readAt, ConflictError} from './git-store.mjs';
+import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf} from './records.mjs';
+import {ideasRead} from './state.mjs';
+import {DRAFT_LINE} from './follow-ups.mjs';
+
+const refuse = (code, cls, text) => Object.assign(new Error(`${code} (${cls}): ${text}`), {refusal: true});
+
+// Step 2: the Osgk-Decided lines and the deciding answer. given: {step: answer} from --decided.
+export function decide(route, given = {}) {
+  const by = new Map();
+  for (const d of route.decided ?? []) if (d.answer) by.set(d.label, [...(by.get(d.label) ?? []), d.answer]);
+  for (const step of Object.keys(given)) if (!by.has(step)) throw refuse('bad-decided', 'retry-safe', `route "${route.name}" has no deciding step "${step}"; its steps: ${[...by.keys()].join(', ') || 'none'}. Nothing was committed.`);
+  const lines = [];
+  for (const [step, answers] of by) {
+    if (answers.length === 1) { if (given[step] !== undefined && given[step] !== answers[0]) throw refuse('bad-decided', 'retry-safe', `--decided ${step}=${given[step]} is not this route's answer "${answers[0]}". Nothing was committed.`); lines.push({step, answer: answers[0]}); continue; }
+    if (given[step] === undefined) throw refuse('needs-decided', 'retry-safe', `route "${route.name}" needs --decided ${step}=<${answers.join(' | ')}>. Nothing was committed.`);
+    if (!answers.includes(given[step])) throw refuse('bad-decided', 'retry-safe', `--decided ${step}=${given[step]} is not one of: ${answers.join(', ')}. Nothing was committed.`);
+    lines.push({step, answer: given[step]});
+  }
+  return lines;
+}
+
+const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
+// The entries of `text` that are added or rewritten compared with `before` (null: every entry).
+function newEntries(text, before) {
+  const norm = e => serializeEntry(e).replace(/\s+$/, '');   // the last entry of a file has no separator after it
+  const old = new Map((before ? parseRecord(before).entries : []).map(e => [numberOf(e), norm(e)]));
+  return parseRecord(text).entries.filter(e => old.get(numberOf(e)) !== norm(e));
+}
+
+// Steps 3-5: the drafts this route commits, checked and filled in memory. Returns {files: [{path, abs, before, after, added}], others}.
+export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
+  const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
+  const {drafts} = listDrafts({repo, remote});
+  const mine = [], others = [];
+  for (const d of drafts) {
+    if (realpathSync(d.checkout) !== realpathSync(repo)) { others.push(d); continue; }
+    const abs = join(repo, d.path), text = readFileSync(abs, 'utf8');
+    if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text}); continue; }
+    const m = text.match(DRAFT_LINE);
+    if (d.committed === 'changed' ? m?.[2] === me : get(parseRecord(text).entries[0] ?? {header: []}, 'session') === me) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
+    else others.push(d);
+  }
+  const [kind, name] = label.target.split(' '), files = [];
+  for (const d of mine) {
+    const body = d.draftOf ? d.text.replace(DRAFT_LINE, '') : d.text;
+    let rec; try { rec = parseRecord(body); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${d.path}: ${e.message}. Nothing was committed.`); }
+    // task 3.4's live run: an entry whose body holds another entry's header (a missing `---` line) parses as one entry and validates
+    const merged = rec.entries.find(e => /^(entry|version): \S+$/m.test(e.rest.join('\n')));
+    if (merged) throw refuse('draft-invalid', 'retry-safe', `${d.path}: entry ${numberOf(merged)} holds a second entry header; the separator line (---) between two entries is missing. Nothing was committed.`);
+    const errs = validateRecord(rec, cat);
+    if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${d.path}: ${errs[0]}. Nothing was committed.`);
+    const before = ref ? readAt(repo, ref, d.path) : null;
+    if (d.draftOf && ideas?.tip) {   // D8a: the follow-up check
+      const moved = git(repo, ['log', '--format=%h', `${d.draftOf}..${ideas.tip}`, '--', `:(literal)${d.path}`]).split('\n').filter(Boolean);
+      if (moved.length) throw refuse('follow-up-moved', 'retry-safe', `${d.path} was changed on ideas by ${moved.join(', ')} after this draft was copied at ${d.draftOf.slice(0, 9)}; read it again and apply the change again. Nothing was committed.`);
+    }
+    const added = newEntries(body, before);
+    if (d.kind === 'idea') for (const e of added) {
+      if (get(e, 'action') !== label.action || get(e, kind) !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.path} entry ${numberOf(e)} names action ${get(e, 'action')} and ${kind} ${get(e, kind) ?? 'none'}, not this label's ${label.action} and ${label.target}. Nothing was committed.`);
+    }
+    // the fill: route: pending becomes the route's name in each entry new in this commit
+    const addedKeys = new Set(added.map(pieceKey));
+    for (const e of rec.entries) if (addedKeys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
+    const after = serializeRecord(rec);
+    files.push({path: d.path, abs: d.abs, original: d.text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+  }
+  return {files, others, tip: ideas?.tip ?? null};
+}
+
+// Step 7: the message of schema §7.
+export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`}) {
+  const head = `${action} → ${route.to}: ${decided.at(-1)?.answer ?? route.name}`;
+  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
+  return `${head}\n\n${t.join('\n')}\n`;
+}
+
+// Steps 5 and 7: write the filled drafts and make the one commit; any failure puts the drafts back as they were.
+export function commit({repo, files, msg, remote = 'origin', beforeUpdate}) {
+  for (const f of files) writeFileSync(f.abs, f.after);
+  try { return commitFiles({repo, branch: 'ideas', paths: files.map(f => f.path), message: msg, remote, beforeUpdate}); }
+  catch (e) { for (const f of files) writeFileSync(f.abs, f.original); throw e instanceof ConflictError ? refuse('clash', 'retry-safe', `${e.message}`) : e; }
+}
+
+// ---- change.propose's route `meaning written` (design D9): commit 1 on change/<name> in its worktree, then commit 2 on ideas.
+// The change folder's uncommitted files in the worktree, checked and filled in memory. Refuses when the worktree holds another
+// change's files. Returns {files: [{path, abs, original, after, added}], dirty}.
+export function prepareChange({wt, name, label, routeName}) {
+  const st = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3));
+  const folder = `openspec/changes/${name}/`, cat = catalogue();
+  const foreign = st.filter(p => p.startsWith('openspec/changes/') && !p.startsWith(folder));
+  if (foreign.length) throw refuse('worktree-holds-other', 'stop', `the worktree ${wt} holds files of another change: ${foreign.join(', ')}. Only ${folder} is committed there. Nothing was committed.`);
+  const files = [];
+  for (const path of st.filter(p => p.startsWith(folder))) {
+    const abs = join(wt, path); let text; try { text = readFileSync(abs, 'utf8'); } catch { files.push({path, abs, deleted: true, added: []}); continue; }
+    if (path !== `${folder}ledger.md`) { files.push({path, abs, original: text, after: text, added: []}); continue; }
+    let rec; try { rec = parseRecord(text); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${path}: ${e.message}. Nothing was committed.`); }
+    const errs = validateRecord(rec, cat);
+    if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${path}: ${errs[0]}. Nothing was committed.`);
+    const before = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true});
+    const added = newEntries(text, before), keys = new Set(added.map(pieceKey));
+    for (const e of added) if (get(e, 'action') !== label.action || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
+    for (const e of rec.entries) if (keys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
+    const after = serializeRecord(rec);
+    files.push({path, abs, original: text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+  }
+  return {files};
+}
+// Commit 1: stages only the change folder in the worktree and commits it there. Any failure puts the files back.
+export function commitChange({wt, name, files, msg}) {
+  for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.after);
+  try {
+    git(wt, ['add', '-A', '--', `openspec/changes/${name}/`]);
+    git(wt, ['commit', '-q', '-m', msg, '--', `openspec/changes/${name}/`]);
+    return git(wt, ['rev-parse', 'HEAD']).trim();
+  } catch (e) {
+    for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.original);
+    git(wt, ['reset', '-q', '--', `openspec/changes/${name}/`], {soft: true});
+    throw refuse('commit-failed', 'stop', `the commit on change/${name} failed: ${e.message.split('\n')[0]}. Nothing was committed.`);
+  }
+}
+// Writes the approval commit's id into the `became` disposition's target line drafted as `target: change <name>`.
+export function fillBecame(files, name, commit) {
+  let n = 0;
+  for (const f of files) {
+    const re = new RegExp(`^target: change ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm');
+    if (/\/ledger\.md$/.test(f.path) && re.test(f.after)) { f.after = f.after.replace(re, `target: change ${name} @ ${commit}`); n++; }
+  }
+  return n;
+}
+// change.propose's route `meaning written` refuses an unfinished change (design D9): before any write, the change ledger's
+// origin entry naming the idea (read from the approval commit once it exists, else from the worktree) and the idea's `became`
+// disposition drafted as `target: change <name>` (or, after commit 2, committed on ideas with the approval commit filled in).
+// Returns null, or the refusal's message.
+const entriesOf = text => { try { return parseRecord(text ?? '').entries; } catch { return []; } };
+export function changeRecordsMissing({repo, wt, name, slug, files, approval, ideasRef}) {
+  const ledger = `openspec/changes/${name}/ledger.md`;
+  const originText = approval ? git(wt, ['cat-file', 'blob', `${approval}:${ledger}`], {soft: true}) : (() => { try { return readFileSync(join(wt, ledger), 'utf8'); } catch { return null; } })();
+  const hasOrigin = entriesOf(originText).some(e => get(e, 'kind') === 'origin' && get(e, 'idea') === slug);
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const drafted = new RegExp(`^target: change ${esc}$`, 'm'), filled = new RegExp(`^target: change ${esc} @ ${approval ?? '\\S+'}$`, 'm');
+  const became = (text, re) => entriesOf(text).some(e => get(e, 'kind') === 'disposition' && get(e, 'outcome') === 'became' && re.test(serializeEntry(e)));
+  const hasBecame = files.some(f => /\/ledger\.md$/.test(f.path) && became(f.after ?? f.text, drafted))
+    || (approval && ideasRef && became(readAt(repo, ideasRef, `ideas/${slug}/ledger.md`), filled));
+  const missing = [];
+  if (!hasOrigin) missing.push(`- the change ledger's origin entry, naming idea ${slug}: in ${ledger} in the change's worktree ${wt}. Write it there with ./osgk record-header --file ${ledger} --record change-ledger --kind origin --change ${name} --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>" --item <item or none>`);
+  if (!hasBecame) missing.push(`- the idea's became disposition, with outcome: became and the line "target: change ${name}": in ideas/${slug}/ledger.md in the primary checkout ${repo}. Write it there with ./osgk record-header --file ideas/${slug}/ledger.md --record idea-ledger --kind disposition --outcome became --target "change ${name}" --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>"`);
+  if (!missing.length) return null;
+  return [`change-records-missing (retry-safe): the route "meaning written" needs the records that write-meaning writes, and ${missing.length === 2 ? 'both are' : 'one is'} missing. Nothing was committed on either branch.`, ...missing, 'Then run the route again.'].join('\n');
+}
