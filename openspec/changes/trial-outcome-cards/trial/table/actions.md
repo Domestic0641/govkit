@@ -103,7 +103,7 @@ Element trace: `planning.mapping.md`, section `change.propose`. Steps: seven bec
 | approve-meaning 5 | removed · held | The Ask of the stop asks for "the owner's disposition" of an overlap, and item (c) of the list requires every overlap stated with how it is managed. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 6 | rule (routing.close-with-a-trace) · shortened | "Overlap with an item of another idea's sequence": the sentence gains "At `change.propose`" and is otherwise whole. The card says to print the rule first. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 7 | rule (routing.close-with-a-trace) · kept | The same paragraph. | |
-| approve-meaning 8 | removed · repeats | `routing.close-with-a-trace`, "At the approval stop", holds the same sentence from `idea.intent` (12 and 13). Printed by the closing route. | planning R1206, R1207 |
+| approve-meaning 8 | rule (routing.close-with-a-trace) · shortened | "At the approval stop": "Either needs the trace table, shown at the stop with every cell filled, and every open follow-up for the idea settled." It is the sentence `idea.intent` held too (12 and 13). The closing route prints the rule and commits nothing until the close is complete (trial patch); the card says so in one sentence. | planning R1206, R1207 |
 | approve-meaning 9 | rule (routing.close-with-a-trace) · kept | "At the approval stop". | |
 | approve-meaning 10–11 | removed · repeats | The always-on topic `follow-ups`, "Asking". | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
 | approve-meaning 12 | card · shortened | "Every open follow-up for the idea is settled here: …". The ordinal is dropped. | owner 2026-11-16 (design D11, for-owner Q12) |

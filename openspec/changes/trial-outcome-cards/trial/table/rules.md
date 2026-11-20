@@ -35,7 +35,7 @@ Not cited by a trial step. Unchanged in `framework.md`.
 | 3.1–3.2 | code | `osgk session find` names the planner session, and the start command uses the same lookup. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
 | 4.1–4.3 | code | The start command writes the label that makes a session the planner session. A route cannot start a session until item Sb builds it. M3: Sb. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
 | 5.1–5.4 | removed · repeats | The always-on rule `sessions.planner`, "Never two": take the work over only on the owner's explicit yes that names that session. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 6.1–6.2 | removed · repeats | `delegate-research`, kept: the worker never talks to the owner. `sessions.owner-questions` is printed before a launch. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
+| 6.1–6.2 | later | The actions that start a worker, a reviewer or an executor. Neither `idea.intent` nor `change.propose` starts one. `idea.research`, which does, keeps the boundary in `delegate-research` and prints `sessions.owner-questions` before a launch. |  |
 | 7.1–7.3 | removed · repeats | The always-on topic `context-rules`, "Read from the repository". | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
 
 ## sessions.route-kinds

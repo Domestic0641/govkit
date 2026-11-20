@@ -40,12 +40,12 @@ Short names: **K** is `openspec-kit2/`; **F** is `K/framework.md`; **the base** 
 | `card · kept` | 77 |
 | `card · shortened` | 27 |
 | `rule · kept` | 227 |
-| `rule · shortened` | 4 |
+| `rule · shortened` | 5 |
 | `rule · on demand` | 170 |
 | `template` | 3 |
 | `code` | 11 |
-| `later` | 131 |
-| `removed · repeats` | 36 |
+| `later` | 133 |
+| `removed · repeats` | 33 |
 | `removed · held` | 2 |
 | `removed · unprompted` | 0 |
 
@@ -55,9 +55,11 @@ Short names: **K** is `openspec-kit2/`; **F** is `K/framework.md`; **the base** 
 
 - **`kept` means word for word.** `check.mjs` looks for each kept sentence in the place its row names and fails when it is not there.
 - **The trial text of a rule only removes whole sentences.** `check.mjs` fails when a sentence of a changed rule is not in the original. Two rules are excepted because they gain text, and the table says what they gain: `planning.protected-meaning` ("The pattern", "The self-check") and `routing.close-with-a-trace` (the closing text moved from the two stops and from `routing.follow-up-outcomes`).
-- **`shortened` is the only placement in which words change,** and there are 31 such sentences. Each has a reason that names what was cut and what holds it, and a Trace. Plan Review reads all 31 against the originals.
+- **`shortened` is the only placement in which words change,** and there are 32 such sentences. Each has a reason that names what was cut and what holds it, and a Trace. Plan Review reads all 32 against the originals.
 - **`later` is not a removal.** A paragraph of a rule that no built action uses stays in F. The trial text of the rule leaves it out so that the trial card does not carry it, and the row names the action it is for. M3 decides how F expresses this, because today a card pastes a rule whole.
-- **A removal that rests on other text names that text,** and the text reaches the same session: it is on the same card or in the always-on text. This is checked by reading, at Plan Review, for the 38 removed sentences. No tool checks it.
+- **A removal that rests on other text names that text,** and the text reaches the same session: it is on the same card or in the always-on text. This answers M1's finding RF1 of Plan Review round 1.
+  - `check.mjs` fails when a `repeats` row names nothing that reaches every trial card the sentence was on: an always-on rule or topic, a rule that a step of that trial action cites, a step of that action, or quoted words that are on that card.
+  - The tool shows that the carrier arrives. It does not show that the carrier says the same thing. Plan Review reads the 35 removed sentences for that.
 
 ### D3. The trace
 
@@ -189,7 +191,7 @@ No accepted specification under `openspec/specs/` names K, F, its commands, the 
 
 | Surface | Change | How it is checked |
 |---|---|---|
-| The four trial cards (steps, pasted rules, templates) | Rewritten by the placement model; read only by the test session in T | The table and `check.mjs` (Automated Evidence 1); Plan Review reads the 31 shortened and 38 removed sentences; the run (Automated Evidence 8) and its reading |
+| The four trial cards (steps, pasted rules, templates) | Rewritten by the placement model; read only by the test session in T | The table and `check.mjs` (Automated Evidence 1); Plan Review reads the 32 shortened and 35 removed sentences; the run (Automated Evidence 8) and its reading |
 | The on-demand rules and the closing routes | Printed when a condition arises, not pasted | Automated Evidence 6 for the routes, without a model. The run is unlikely to reach them, and this is stated as a limit |
 | The trial's refusals (`self-check-empty`, `close-incomplete`) | New messages that an agent must act on | Automated Evidence 6; any occurrence in the run is recorded with what the agent did next |
 | The guard's refusal for a reader that has exited | New case of an adopted refusal; the message is the existing `output-cut` line | Automated Evidence 4. No live check: the message and the repair are those W3 proved |

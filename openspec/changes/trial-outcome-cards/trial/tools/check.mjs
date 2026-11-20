@@ -6,6 +6,8 @@
 // 4. A rule marked `on demand` is unchanged or extended only, and a trial step names it with the command that prints it.
 // 5. A removal, a shortening and a move into code or a template has a Trace; every ledger row a Trace cites exists.
 // 6. Every rule a trial step cites exists, and no trial step cites a rule the table sends elsewhere whole.
+// 7. A removal marked `repeats` names, in backticks, a rule or an always-on topic that reaches every trial card the removed
+//    sentence was on: the rule is always-on, or a step of that trial action cites it; or the reason names a step of that action, or quotes words that are on that card.
 // Reads only. Exit 1 on any problem.
 import {readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -61,6 +63,15 @@ const item = (kind, id, us, rows) => { const seen = new Map();
     for (const part of r.trace.split(/;(?![^(]*\))/).map(x => x.trim()).filter(Boolean)) { const lm = part.match(/^([a-z-]+) (R\d.*)$/);
       if (lm && LEDGERS.includes(lm[1])) { for (const row of lm[2].split(/,\s*/)) { if (!/^R\d+[a-z]?$/.test(row)) bad(`${where}: "${row}" is not a ledger row`); else if (!led(lm[1]).has(row)) bad(`${where}: ledger ${lm[1]} has no row ${row}`); } }
       else if (!/^(owner|item|change|frame decision|the rules' own rows)\b/.test(part)) bad(`${where}: Trace "${part.slice(0, 40)}" names neither ledger rows nor a decision`); }
+    if (m[5] === 'repeats') { // 7
+      const cards = kind === 'action' ? [id] : ACTIONS.filter(a => rulesOf(s.d.actions.find(x => x.id === a)).includes(id));
+      const named = [...r.why.matchAll(/`([a-z-]+(?:\.[a-z-]+)?)`/g)].map(x => x[1]);
+      const always = x => (trial.topics ?? []).some(t => t.id === x) || trial.rules.some(q => q.id === x && /always/.test(q.fields.Applies ?? ''));
+      const stepOf = (a, x) => trial.actions.find(q => q.id === a).steps.some(st => st.label === x);
+      for (const a of cards) { const cited = rulesOf(trial.actions.find(x => x.id === a));
+        const quoted = [...r.why.matchAll(/"([^"]+)"/g)].map(x => x[1]), card = cardText(a);
+        const ok = named.some(x => always(x) || cited.includes(x) || stepOf(a, x)) || quoted.some(q => card.includes(norm(q)));
+        if (!ok) bad(`${where}: removed as a repeat, but nothing it names reaches the trial card ${a} (named: ${named.join(', ') || 'none'})`); } }
     summary.push(`${id} | ${r.units} | ${r.place}`); }
   for (const u of us) if (!seen.has(u.id)) bad(`${id}: sentence ${u.id} has no row`); };
 const A = rowsOf('actions.md'), R = rowsOf('rules.md');
