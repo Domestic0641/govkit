@@ -6,6 +6,9 @@
 # - live-check: the one confirming run of design D7, Sonnet 5.5 medium. The owner
 #   chose it on 2026-11-20 ("I prefer to use sonnet medium for the live test"),
 #   in place of Opus 5.5 low, the pair of W3's final proof.
+# - Change Review: the owner asked on 2026-11-20 for Fable medium ("And for
+#   change review use fable medium"). The planner role below already covers
+#   osgk-change-review and the isolated stage-1-change-review, so no tier is added.
 # Every other role keeps the kit's default. Every Claude model uses the
 # claude-bridge provider.
 version: 1
