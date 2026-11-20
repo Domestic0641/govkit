@@ -33,3 +33,19 @@ this session.
 Minimum sufficiency: the correction removes an end-to-end runner test and a
 seam and changes no outcome. No protected meaning changes. Expected coverage of
 the return: `bounded`.
+
+## Round 2 (2026-11-20)
+
+- **Entry:** automatic, the Change Update return at `ebd11877b`.
+- **Coverage / rigor:** `bounded` / Verification. Stage 1 ran in this session.
+- **Preflight:** clean worktree; strict validation passed; practice archive
+  `passed`.
+- **Stage 1:** each round 1 correction is present and matches its
+  disposition. No `sizes` seam or nested runner call remains. D4 keeps logs
+  outside the per-run folder, so the outer guard sees no `osgk-test-logs`.
+  D3 keeps the file's no-recursive-cleanup rule. Native-fixture duties are
+  kept. The count is fixed. No new defect.
+- **Stage 2:** no item needs disposition. Protected meaning is unchanged.
+- **Acceptance preview:** E1–E5 as in the design; no Human Acceptance label.
+- **Result:** stable. The owner's confirmation of the protected meaning covers
+  Change Execute.
