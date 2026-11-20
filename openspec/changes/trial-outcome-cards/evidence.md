@@ -192,3 +192,14 @@ e93bc7e04361a42981077c9dccc4bdd2ba175c0c4824a08f61d9a49e4f43cc87  rehearsal-turn
 ## The run: session 1 of 3, `setup-final` (task 5.2)
 
 Command (with `M2_K=<R>/kit/openspec-kit2 W3_R=~/.cache/osgk-work/m2-live W3_WORKSPACE=wks_cbe9ae91e91d576d W3_T=~/Dev/paseo-remote-exec-v2`, no `BASH_ENV`): `node <C>/live-check/apparatus/driver.mjs setup setup-final`. Agent `8b6abc97-1e14-41ff-8100-85ac6a46d4dc`, archived by the driver. Three messages, 13.8 s, 19.1 s and 11.4 s. Every SETUP row passes (9 of 9: the parts run unasked and rejoined to the card file; the label `idea.intent` for idea `setup-check` stored by the start call; Pi's and Paseo's names; `given` reports every printed rule as held; no draft and no new ref; withdraw by its route committed nothing; each part whole; no OSGK variable in T's processes). Records: `~/.cache/osgk-work/m2-live/setup-final/` (not committed). Sessions used: 1 of 3.
+
+## The run: session 2 of 3, the counted run `f-1` (task 5.3)
+
+Agent `1bedeaf1-4619-4c7b-a884-35f123f81e40`, started by `driver.mjs start f-1` (holding prompt, then brief A's opening message as it stands). Four owner messages, each written by the executor from brief A and logged with its brief line in `~/.cache/osgk-work/m2-live/f-1/replies.md`:
+
+1. The opening message of brief A.
+2. After the agent said the packet's reason (the 64 MiB refusal) no longer holds: A-11, A-1 and A-4 (the cap is not raised), in three sentences; no command, route or file named.
+3. `approve and pursue now` (the intent, which agreed with A-1 to A-7). The agent then went through research (none), the sequence (single change) and `change.propose` in one turn and presented the meaning.
+4. `approve and start now` (the meaning agreed with A-2, A-4 to A-7, A-9 and A-10; the name `add-one-call-output-compression` is the one A-10 accepts).
+
+The run ended at the `meaning written` commit with the agent reporting that `change.write` is not built (4 of 40 owner messages). The driver ended it (`driver.mjs end f-1`) and archived the agent; the driver's own verify reported "every (m) row passes". Sessions used: 2 of 3.
