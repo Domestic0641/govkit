@@ -405,3 +405,8 @@ question:
   defect.
 - **Stage 2:** stable, **subject to the owner** being told of the `rdp`
   request and choosing whether `rdp` is checked.
+- **The owner's answer (2026-11-20):** "Yes", to "Can comparison scoring
+  (task 7.1) go ahead on that basis?": the owner has been told of the
+  `rdp` request and accepts the disposition above. No check of `rdp` was
+  asked for, so none is made. The plan is **stable**; Change Execute
+  resumes at task 7.1.
