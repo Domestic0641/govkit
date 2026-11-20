@@ -155,10 +155,16 @@ The owner answered "Appprve all three" to these:
 3. One test run on four rewritten planning cards is acceptable before
    anything is adopted.
 
-The roadmap items that carry these are written only when the owner confirms
-their exact text.
+The owner approved the roadmap update that carries them later the same
+day. Items M2 and M3 of [the roadmap](roadmap.md) hold them.
 
 ## Questions the owner raised and has not settled
+
+The roadmap records an untested starting position for each, which the
+owner approved as a starting position on 2026-11-20: the first and the
+third under the item that builds execution, the second under the item
+that builds the disposal of findings. Each is tested there or returned to
+the owner.
 
 - **One session for simple work.** Execution is generally in a different
   context from planning. For a simple task, can everything be done in one
