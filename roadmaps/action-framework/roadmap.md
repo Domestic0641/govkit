@@ -172,6 +172,20 @@ adopts that design.
   item, W3, before Sb, which compares the delivery designs in live runs
   and builds the chosen one. The sequence is now sixteen changes. The
   reasons are in the [review record](review.md).
+- **Owner, 2026-11-20, after W3's completion.** W3's runs showed that
+  the kit's gates held in every run, that it took several times a bare
+  agent's tokens to reach an approved plan, and that summaries of the
+  rules cost about 40% less than the full text with no difference that
+  two runs could see. The owner asked for strategic counsel and gave
+  direction: "I do think it's better maybe to start with less content
+  and then add back in where needed"; "within the scope of the action
+  letting the agent work more freely"; "we may want to simplify the
+  procedures too. But I want to keep the original of everything for
+  reference"; and, of live tests, "so labour intensive … is there a
+  simpler way". The owner approved a pause before Sb, a new principle,
+  and two new items, M1 and M2, which slim the rules and the procedures.
+  The sequence is now eighteen changes. The reasons are in the
+  [review record](review.md).
 
 ## Principles
 
@@ -231,6 +245,13 @@ adopts that design.
 - **The agent does the thinking.** The runtime renders, records, checks and
   commits. It adds no engine that makes judgments the action leaves to the
   agent.
+- **The action sets the boundary; the agent works freely inside it.** An
+  action fixes what may be written and where, the owner stops, the records
+  it leaves and its routes. Commands and required records hold that
+  boundary. Rule and step text states the boundary and the judgment that
+  only text can hold. It does not prescribe how the agent thinks or works
+  inside the boundary. Text that prescribes a method stays only where a
+  run shows a failure it would have prevented (owner, 2026-11-20).
 
 ## The cutover line
 
@@ -289,9 +310,9 @@ are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R. On 2026-11-19 S was split into Sa and Sb;
 where an earlier entry or a design text names S, it means both.
 
-The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, Sb, C4, E, C5,
+The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, Sb, C4, E, C5,
 C6, R2, C9, C7. W3 was added on 2026-11-19, after C3b's runs. C3 was split into C3a and C3b on 2026-11-18, and S into
-Sa and Sb on 2026-11-19. Sa can run alongside C3b; W3 follows C3b, and Sb follows Sa and W3. C2 can
+Sa and Sb on 2026-11-19. M1 and M2 were added on 2026-11-20, after W3's runs. Sa can run alongside C3b; W3 follows C3b, M1 follows W3, M2 follows M1, and Sb follows Sa, W3 and M2. C2 can
 start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
 although the owner asked for the catalogue as the runtime's first step,
 because P edits the same text and decides where the Git facts are read.
@@ -311,7 +332,7 @@ Where each part of conversion handoff item 44 goes:
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
 
 Every item that builds a command (C2, C3a, C3b, Sa, Sb and later) has the command
-print (how a card and its rules reach the session is W3's to settle), when it is used, the part of its Definition that a card does not
+print (W3 settled how a card and its rules reach the session: in parts, with the standing line and the refusal of a cut call), when it is used, the part of its Definition that a card does not
 show, the how-to text W1 moved into it, and each rule it delivers. The
 same item removes the command's "**Not built yet.**" paragraph (W1,
 design D5 and D6; [W2's input](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
@@ -927,6 +948,139 @@ section 3).
   session, and whether the steps were followed. Printing lost rules
   again after a compaction is either shown in a valid run or dropped
   with the reason.
+- **Result (2026-11-20):**
+  - **The design chosen** (owner, 2026-11-20): cards are delivered in
+    parts as built, with the standing line in `AGENTS.md` and the refusal
+    of a cut call, which helper `rule` now makes too. Rules by name, the
+    outline with one step at a time, and rules sent by the harness were
+    compared in live runs and removed.
+  - **The comparison as run:** four designs, each with the standing line
+    and with the refusal on. The owner waived "tested with the refusal
+    and without it" on 2026-11-19, so no run was made without the
+    refusal.
+  - **The refusal stays.** The Outcome said "without relying on the
+    refusal". With the standing line the first call was plain in 8 of 8
+    comparison runs, against neither of C3b's two. The refusal is kept as
+    the backstop.
+  - **The final proof:** runs `f-1` and `f-2` met the delivery bar. Every
+    card reached its session whole on first delivery, and no delivery
+    call was cut or refused.
+  - **Printing lost rules again after a compaction** is kept as built and
+    has no live proof. Run `fc-1` did not show it: as in C3b's run, the
+    agent read its card again unasked. It was neither shown nor dropped,
+    and the owner accepted that limit.
+  - **Gap G16** is settled as an accepted limit of the route check. No
+    check is added before the first steps.
+  - **Claude Code's part size** is not settled. Parts are at most 40,000
+    bytes, set for Pi. The kit's `docs/harness-adapters.md` records the
+    gap for a Claude Code adapter, which no item builds.
+  - **What the runs showed beyond delivery:** nothing was written before
+    an approval in any of the eight kit runs, and both runs without a kit
+    wrote first. Blind quality scores lay between 18 and 24 in every arm.
+    Rule summaries alone cost about 40% less than the full text, and
+    neither agent fetched a full rule. These are two runs for each arm on
+    one easy task. M1 and M2 act on them.
+  - The records are in the change's
+    [design](../../openspec/changes/archive/2026-11-20-card-delivery-design/design.md)
+    (D13), [evidence](../../openspec/changes/archive/2026-11-20-card-delivery-design/evidence.md)
+    (8.5) and [findings](../../openspec/changes/archive/2026-11-20-card-delivery-design/findings.md)
+    (Human Acceptance).
+
+### M1. Slim the rules and the always-on text
+
+- **Status:** Proposed.
+- **Outcome:** The rule text that reaches a session holds the boundary
+  and the judgment that only text can hold, and no more.
+  - **The table.** Every rule in `framework.md` (46 pasted and 11
+    always-on, with the preamble topics of the static text) is sorted,
+    sentence by sentence, into three kinds: boundary; method; and
+    description of what a command does. Each row has the decision (keep,
+    shorten to what, or cut) and its reason.
+  - **The reduced text.** Boundary text is kept, short. Method text is
+    cut to the rule's summary, or removed. A description of what a
+    command does moves to that command's output at the moment of use, or
+    is removed where the command already says it.
+  - **The originals.** The full text of every rule as it stands before
+    this item is kept whole in the kit, in a reference copy that is never
+    sent to a session. Each reduced rule points to its original.
+  - **Adoption.** The reduced text is adopted into `framework.md` by this
+    item, as P and W1 adopted theirs, and the card and static-text
+    budgets are set again from the new sizes.
+- **Why here:** Only four of the thirteen actions are built. Sb, C4, C5
+  and C6 each add cards that carry the same rule text, so the text is
+  slimmed before they are built on it.
+- **Dependencies:** W3; W1 and W2 for the delivery design, the budget
+  and the checker.
+- **Starting evidence:** this roadmap's reading of the 58 rule
+  statements on 2026-11-20 (about 240 KB), in the
+  [review record](review.md). It is a reading, not a test, and it did
+  not check each command's behaviour.
+- **Boundaries:**
+  - Rules and the static text only. The procedures are M2's.
+  - No rule is removed without its original kept and its row in the
+    table.
+  - Nothing an agent is told changes what a command enforces. Where a
+    cut would leave a boundary held by text alone, the text stays.
+  - No dedicated evaluation set and no scored comparison is built (owner,
+    2026-11-20). W3 left open whether planning agents may work from rule
+    summaries alone; this item's proof and the later items' proofs answer
+    it in use.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
+- **Primary real-use proof:**
+  - The checkers pass and every card is within its new budget.
+  - For each description of a command that is cut, the row names the
+    command behaviour that carries it, shown by a check or by the code.
+  - One confirming run in the test environment, with W3's driver and
+    verify script and no scoring session: a real idea runs from
+    `idea.intent` to `change.propose` on the reduced text, and the gates,
+    the records and the routes hold as in W3's final proof.
+  - The before and after sizes are recorded.
+
+### M2. Slim the procedures
+
+- **Status:** Proposed.
+- **Outcome:** The steps of the thirteen actions say what must be true
+  or recorded when a step is done, and leave the order of thinking to
+  the agent.
+  - The same three kinds as M1 are applied to each action's steps, with
+    a table of the same form.
+  - The original of every action definition is kept whole in the
+    reference copy, and each reduced action points to it.
+  - The reduced procedures are adopted into `framework.md` by this item.
+    The four built planning commands are brought to them.
+- **Why here:** Steps are read by the parser and the checker, and four
+  commands are built on them, so they are slimmed after the rules and
+  before Sb builds more.
+- **Dependencies:** M1.
+- **Boundaries:**
+  - Owner stops, required records, routes and what an action may write
+    are boundary and are not reduced.
+  - The schema changes only where a reduced step needs it.
+  - If Change Initiate finds the item too large for one change, it splits
+    through a roadmap update into consecutive items.
+- **Primary real-use proof:** As M1: the checkers and budgets pass, the
+  four built commands pass their checks, and one confirming run from
+  `idea.intent` to `change.propose` holds the gates, the records and the
+  routes.
+
+**After M2.** Sb, C4, C5 and C6 run their own live proofs on the reduced
+text, so each tests it in use. When a run shows a failure that a removed
+rule or step would have prevented, that text is put back from the
+reference copy, and the restore is recorded here with its reason.
+
+| Date | Rule or step restored | The failure that showed the need |
+|---|---|---|
+| | none yet | |
+
+**Open question, not an item.** Whether code should hold more of the
+boundary (a Pi SDK orchestrator for the planning stages, or a write
+check in the kit's Pi extension for a session with no label) is decided
+after Sb's proof shows what the reduced kit costs. It would reopen the
+principle "no governance in harness extensions" and the cutover line's
+"focus without a hook", and a design that runs on Pi only conflicts
+with the owner's direction of 2026-11-19 that delivery be portable to
+Claude Code.
 
 ### Sb. Routes that start sessions
 
@@ -950,7 +1104,11 @@ section 3).
 - **Why here:** It needs the interface (Sa) and the route commands
   (C3b). C4's automatic handoffs and its isolated review are built on
   it.
-- **Dependencies:** Sa, C3b, W3; conversion A4b.
+- **Dependencies:** Sa, C3b, W3, M2; conversion A4b.
+- **Before any live run:** a test session cannot reach the owner's client
+  configuration, the Windows staging folders or a Windows host. One of
+  W3's runs without a kit did; the guard is built and shown to refuse
+  before Sb's first live run.
 - **Open gaps from C3b:** G1 (the default branch of a project with no
   remote) and G6 (where a change's worktree is put with no harness
   workspace). Each is settled here or returned to the design as a named
@@ -1227,7 +1385,7 @@ section 3).
     sessions that today's helper left open are listed once for the
     owner's release.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, W3, Sa, Sb, E, R2 and C9; the whole
+- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, Sa, Sb, E, R2 and C9; the whole
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no

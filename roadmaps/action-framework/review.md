@@ -5,6 +5,112 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Measure and slim after W3 (2026-11-20)
+
+- **Source:** the owner, after the completion of item W3 (change
+  `card-delivery-design`). Change Complete handed W3's reconciliation to
+  this session; the owner then asked this session for strategic counsel
+  and widened the update.
+- **Owner confirmation:** the owner said "Revise current roadmap" in the
+  completer session and "Ok please udoate the roadmap" here. The update
+  was previewed twice. After the first preview the owner answered "Also
+  we may want to simplify the procedures too. But I want to keep the
+  original of everything for reference . I'm also a bit skeptics of live
+  tests because so labour intensive … is there a simpler way". The
+  second preview carried the principle's exact text, items M1 and M2,
+  the guard as a condition on Sb, the code-held boundary as an open
+  question, W3's Result entry, the local route and the branch releases,
+  and said that "approve" covers them all. The owner answered "Ok
+  approve".
+- **Earlier owner direction used** (the planner session of
+  `card-delivery-design`, 2026-11-20): reduce the rules, since routing,
+  records, facts and helpers now carry much of the judgment; "start with
+  less content and then add back in where needed"; the four-part
+  sufficiency test as an example; whether the always-on text is too
+  long; curiosity about an SDK. Here: "within the scope of the action
+  letting the agent work more freely".
+- **What was found:**
+  - W3's records: approvals held in 8 of 8 kit runs and in neither run
+    without a kit; the kit took several times a bare agent's tokens to
+    an approved plan; quality scores did not separate the arms; rule
+    summaries alone cost about 40% less, and neither agent fetched a
+    full rule. Two runs for each arm, one easy task.
+  - A reading of the 58 rule statements in `framework.md`, about 240 KB:
+    11 always-on (about 31 KB; the static text is 47,749 bytes with the
+    preamble topics) and 46 pasted (about 205 KB). By this session's
+    judgment, about 75 KB describes what a command does (the ten session
+    rules are 59 KB), about 45 KB applies only in a rare situation,
+    about 40 KB states a method a capable model follows unprompted or
+    that the citing step repeats, and about 45 KB is safeguard that only
+    text can hold.
+  - `planning.minimum-sufficiency` is about 7 KB. The review steps that
+    cite it state the comparison themselves.
+  - The principle "Weight is measured and bounded" already says that
+    where a command does the work the rule keeps only the judgment. The
+    adopted text does not yet follow it.
+- **Limits of that reading:** it is a judgment, not a test. The action
+  definitions and the command code were not read; "a command does this"
+  rests on each rule's own "What carries it" line and on the commands'
+  refusal codes. About 8 KB at the end of the rules section was not
+  read. The token figures are the W3 planner's reading of the run
+  records and were not recomputed here.
+- **Simpler options shown and not chosen:**
+  - Write only W3's Result entry. The roadmap would then build Sb to C6
+    on text the runs call into question.
+  - The first preview: an evaluation set with a guard, a rule test
+    scored against the full text, and an SDK spike, then an owner
+    decision. The owner found live tests too laborious; the scored
+    comparison and the evaluation set were dropped for checks by
+    reading and code, one confirming run, and the later items' own
+    proofs.
+- **Accepted risk:** nothing proves the reduced text on a hard task
+  before it is adopted. A failure would show in a later item's proof.
+  The originals are kept so that any text can be put back.
+- **Base:** local `main@9fb3fd661`, which is 74 commits ahead of
+  `origin/main@a622dc550`.
+- **Waived, not passed:** the published default base and the
+  publication of this update. The owner chose the local route. The
+  update is merged into local `main` and not pushed.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry records the owner's direction.
+  2. A new principle: the action sets the boundary, and the agent works
+     freely inside it.
+  3. W3 gains a Result entry: the design chosen, the waived arm, the
+     refusal kept, the final proof, reprinting without live proof, G16,
+     and Claude Code's part size. The sentence on what every command
+     prints says that W3 settled delivery.
+  4. New items M1 (rules and always-on text) and M2 (procedures) stand
+     between W3 and Sb, with a restore table and an open question on
+     code-held boundaries after them. The order line says so.
+  5. Sb depends on M2 and gains a condition: a guard on test sessions
+     before its first live run. C7 depends on M1 and M2.
+- **Different from the preview:** the preview did not name C7's
+  dependency on M1 and M2, or the paragraph in W3's Result on what the
+  runs showed beyond delivery. Neither changes an approved meaning.
+- **Not changed:** the objective, the cutover line, the other
+  principles, W3's approved text, and every other item's outcome,
+  boundary and proof.
+- **Not written:** the follow-ups offered at W3's completion
+  (`record-header`, `no-sequencing`, a lighter lifecycle path, v1 beside
+  v2, model choice, an evaluation set before any self-improving loop).
+  Claude Code's part size is recorded in W3's Result as open.
+- **Improvement packets:** scanned the ten active packets. None is used
+  or changed. `features/optimize-harness-context-compaction` and
+  `features/live-check-design-lessons` are related and stay separate, as
+  on 2026-11-19.
+- **Branch releases approved:** `change/card-delivery-design`,
+  `change/framework-server-read-only`, `change/planning-action-commands`
+  and `roadmap/action-framework`. `change/report-only-ci` is kept.
+- **Review:** automatic entry from Authoring at `0db34c78f`, in this
+  session; coverage bounded, rigor Focused. Checked: the order line
+  lists eighteen items and matches the item headings; M1, M2, Sb and C7
+  agree on dependencies; W3's Result agrees with the archived change's
+  design D13, evidence 8.5 and Human Acceptance entry; every new link
+  resolves; the principle's text is the text the owner approved; no
+  other item changed. No finding. Result: stable. The limits of the
+  rule reading above stand, and M1's table is where each judgment is
+  checked.
+
 ## Card delivery after C3b (2026-11-19)
 
 - **Source:** the owner, after the acceptance and completion of item C3b
