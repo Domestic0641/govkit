@@ -158,3 +158,9 @@ Full declared pre-integration check not run (Change Complete runs it). Covering 
 - `--compare-synced` against the saved rehearsal: `passed`. The active change folder is gone.
 - Links: all internal links are sibling-relative and unchanged; there are no incoming links to the old active path.
 - Roadmap: standalone change, no Status edit. Workspace and worktree are retained by default.
+
+## Completion: pre-integration check before integration
+
+- Integrated tree **I** = `48abf25546bf01164d94d08a125c8efdfbd35038` (conflict-free merge of **T** `46e1b8689` and the completion tip). Step 5's checked tree **X** = `116c6bbcd0cbc9a2d537a65f51311af006adba2c`.
+- `./osgk integration-check run --practice <saved rehearsal>`: `pre-integration check: reused from 116c6bbcd0cbc9a2d537a65f51311af006adba2c`, reason `only-evidence-differs`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. This is a reuse, not a fresh pass.
+- Route: publishing (balanced policy). The `./osgk integrate` result follows in the final report; it is not written here.
