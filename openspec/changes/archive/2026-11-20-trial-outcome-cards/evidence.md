@@ -444,3 +444,34 @@ The pairs differ: W3's `f-1` and `f-2` and this run used `claude-bridge/claude-o
 - `node .openspec-kit/bin/openspec-native.mjs validate trial-outcome-cards --strict`: `Change 'trial-outcome-cards' is valid`.
 - `git status`: at `1a312553d` clean; after this section was written, only `evidence.md` was modified, and the commit that carries it leaves the tree clean.
 - The delivered tip is the commit that carries this section; it changes `evidence.md` only after `1a312553d`.
+
+## Human Acceptance (completion, 2026-11-20)
+
+`findings.md`, Round 2, records Human Acceptance 1 and 2 as `passed` and the owner's answer "Approve . And start m3 with fable high", which also approves completion. The answer grants no push.
+
+## Change Complete (pre-archive record)
+
+- **A / T:** A = `6352b052aaf1fdbde4334a830c572cb08b665707`; T = local `main` = `402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1`, which is also the change's base and an ancestor of A. Remote `main` is `a622dc550`, behind local `main`; the published base is waived, as for M1. Owner authority: "Approve" (2026-11-20). It names no push, so the route is local-only.
+- **Review record:** `findings.md`, Round 2, stable, with no open finding. It covers the delivery; the commits after it change records only.
+- **Large-test disposal:** the change adds no test file; nothing deleted and no commit.
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, item M2, read at T (blob `d4f991fd4243913ce16979925809b8f07cc99527`). Edit unit: the two-line `- **Status:** Proposed. ...` item. Replacement: `- **Status:** Done; [trial-outcome-cards](../../openspec/changes/archive/2026-11-20-trial-outcome-cards/).` Preparation-entry state: the same blob as at T, clean.
+- **Specs:** `skip_specs: true`, no deltas; no accepted-spec sync.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref 402a420b8… --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, no paths, no whitespace findings, spec combination `passed` with no comparisons. Saved at `/tmp/m2-saved/rehearsal.json`.
+- **integrationCheck:** `pass`, tree `856ea03323d2600bb995886458623d7587127198`, T commit `402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1`, declaration from T digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0, 119,161 ms.
+- **Links:** every relative link in the change stays inside its folder, so none is rewritten. No file outside the change links to its active path.
+- **Route:** local-only. The Paseo workspace `wks_76bbb977e00e0aac` and its worktree are retained.
+
+## Change Complete (archive record)
+
+- **Archive:** `openspec-native.mjs archive trial-outcome-cards --json --yes` succeeded once: archived as `2026-11-20-trial-outcome-cards`, `specsUpdated: false` (`skip_specs: true`), no warnings. The active folder is gone.
+- **Comparison with the practice archive** (`--compare-synced /tmp/m2-saved/rehearsal.json`): `passed`, no paths.
+- **Links:** none rewritten; every relative link stays inside the archived folder.
+- **Roadmap effect:** only M2's Status line (Done; link to this archive). No other roadmap write and no objective archive.
+- **Paseo:** workspace `wks_76bbb977e00e0aac` and its worktree are retained.
+- **Strategy reconciliation (step 8):** M2's own Done edit is not material. The owner's direction for M3 ("we should continue pushing the design tot he minimum"), the cost bar missed (3,058,429 tokens against about 2.5 million) and the planner's six candidates are recorded in `findings.md`, Round 2. M3 already exists in the roadmap and its planner session is started by the owner's request ("start m3 with fable high"), so completion writes no strategy and starts no Roadmap Develop run.
+
+## Change Complete (pre-integration check and integration)
+
+- **Used packets:** none; the change's history touches no `improvements/` path. Spec paths touched by this change: none.
+- **T has not moved:** T = `402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1` is an ancestor of C, so the integrated tree is C's tree and no merge of T was needed.
+- **Route:** local-only merge M into local `main` (the owner's answer names no push). No remote action.
