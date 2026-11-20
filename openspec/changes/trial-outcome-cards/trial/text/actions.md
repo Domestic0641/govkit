@@ -20,14 +20,14 @@ planner
    - **What you decide.** Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures.
    - **An idea left at its intent.** For an idea the owner leaves at its intent for now, settle the objective, the evidence and its limits, the likely value, the boundaries and the open points; alternatives and a recommendation wait for change.propose.
    - **A sound objective.** Before the stop, check the objective against this list. Correct what falls short when the correction stays inside what the owner has said, and raise the rest at the stop.
-   - (a) It states the actual problem or opportunity, the owner-visible outcome and the audience it serves.
-   - (b) It states the boundaries and non-goals, and the constraints and assumptions it rests on.
-   - (c) Every done item and every measure of success is one observable claim that says who observes it, and every done item is marked must-have or nice-to-have.
-   - (d) It is the smallest complete objective (`planning.minimum-sufficiency`).
-   - (e) It is unique among the existing ideas and targets, and every overlap is stated with how it is managed.
-   - (f) The evidence at hand, the assumptions, and any alternatives and costs already developed are stated, with the limits of the evidence and what it does not show.
-   - (g) The open questions are what research should settle, each marked now or deferred.
-   - (h) The owner can read it without knowing the kit.
+     - (a) It states the actual problem or opportunity, the owner-visible outcome and the audience it serves.
+     - (b) It states the boundaries and non-goals, and the constraints and assumptions it rests on.
+     - (c) Every done item and every measure of success is one observable claim that says who observes it, and every done item is marked must-have or nice-to-have.
+     - (d) It is the smallest complete objective (`planning.minimum-sufficiency`).
+     - (e) It is unique among the existing ideas and targets, and every overlap is stated with how it is managed.
+     - (f) The evidence at hand, the assumptions, and any alternatives and costs already developed are stated, with the limits of the evidence and what it does not show.
+     - (g) The open questions are what research should settle, each marked now or deferred.
+     - (h) The owner can read it without knowing the kit.
    - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `routing.follow-up-outcomes`; facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`, `follow-ups.new-ideas`; helpers `openspec-show`
    - Produces: `idea` › intent
 2. judge `approve-and-pursue-now` · Approve and pursue now?
@@ -104,7 +104,10 @@ planner
 **Procedure:**
 1. judge `research-needed` · Is research needed, and how much?
    - **Read first.** Read the intent's open questions and any report supplied with the idea first.
-   - **Three honest answers:** none, because the evidence at hand resolves the decision; some now, with questions, budgets and stop conditions; none now, with the open questions recorded in the plan entry as deferred and the condition that would reopen them (deferred questions return through the dispose actions' "more research" routes or the owner's feedback).
+   - **Three honest answers:**
+     - none, because the evidence at hand resolves the decision;
+     - some now, with questions, budgets and stop conditions;
+     - none now, with the open questions recorded in the plan entry as deferred and the condition that would reopen them (deferred questions return through the dispose actions' "more research" routes or the owner's feedback).
    - **A defect.** For a defect against an accepted spec, confirming the spec and the failure is usually the whole research.
    - **Spikes and experiments.** A spike or investigation the conversation suggested is a research question with its budget and stop condition; a proposed experiment first passes the experiment gate. Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`.
    - Options: some now / none, the evidence resolves it / none now, questions deferred
@@ -117,7 +120,7 @@ planner
    - Stop: only if the cost or time of the planned research is significant (an experiment, paid runs, external access, or many fresh sessions)
    - Ask: approve the research plan: its questions, budgets and stop conditions, and any experiment the gate admitted
    - Produces: `research` › plan
-3. observe `conduct-here` · Answer the questions kept in this context yourself, within each one's budget and stop condition, and draft a report entry per question.
+3. observe `conduct-here` · Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question. For a simple plan that is every question, and no worker is started.
    - Ref: rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
    - Produces: `research` › report
 4. delegate `delegate-research` · Hand each delegated question, or independent group of questions, to a fresh research.execute session and wait.
@@ -189,11 +192,11 @@ planner
    - **Compare.** Compare with the simplest credible sequence and record why this one is recommended.
    - **Keep each item short:** enough to understand what it will do, never its proposal, requirements, design or tasks. The sequence entry is the only canonical sequence; a brief or diagram elsewhere is a snapshot.
    - **A sound sequence.** Before the stop, check the sequence against this list. Correct what falls short when the correction stays inside the approved objective, and raise the rest at the stop.
-   - (a) Every item has a result, a scope, a real-use scenario and its dependencies, and at least one key research finding.
-   - (b) The order follows real dependencies.
-   - (c) The simplest credible sequence was considered.
-   - (d) Every proposed idea that aligns with the sequence is brought forward, with how its overlap is managed (`routing.follow-up-outcomes`, "Proposed ideas").
-   - (e) The entry is readable to the owner, and material that another record owns is linked, not copied.
+     - (a) Every item has a result, a scope, a real-use scenario and its dependencies, and at least one key research finding.
+     - (b) The order follows real dependencies.
+     - (c) The simplest credible sequence was considered.
+     - (d) Every proposed idea that aligns with the sequence is brought forward, with how its overlap is managed (`routing.follow-up-outcomes`, "Proposed ideas").
+     - (e) The entry is readable to the owner, and material that another record owns is linked, not copied.
    - Ref: rules `planning.explore-stance`, `roadmap.sequencing`, `planning.minimum-sufficiency`, `planning.change-boundaries`, `planning.outcome-fidelity`, `planning.protected-meaning`, `evidence.reuse-truthfully`, `routing.follow-up-outcomes`; facts `project.context`
    - Produces: `idea` › sequence
 3. judge `approve-sequence` · Approve the sequence?
@@ -266,14 +269,14 @@ planner
    - **Overlap of the solution.** Compare the files and state the solution may change with every active change's (`./osgk active-change-paths`), and with the ideas whose summaries name the same capabilities. Compare the proposed ideas (`./osgk follow-up list --new-idea`) with what the owner wants this change to do, and bring forward only those that align with it, connect to it or overlap it (`routing.follow-up-outcomes`, "Proposed ideas").
    - **The name.** Fix the target name: the change's name, as the change folder will carry it, naming the outcome. It is approved with the meaning.
    - **A sound solution.** Before the stop, check the solution against this list. Correct what falls short when the correction stays inside the approved objective, and raise the rest at the stop.
-   - (a) It is justified by the objective and the research, with no material research gap.
-   - (b) A simpler solution was considered, with the credible baseline and the material differences, and no work is absorbed from a later sequence item (`planning.minimum-sufficiency`).
-   - (c) It is unique: related ideas and changes are identified, absorption or routing elsewhere is explored or ruled out, and every overlap is stated with how it is managed.
-   - (d) Every must-have done item and every measure of success in the intent is reached and observable, and each nice-to-have is either reached or left out for a stated reason.
-   - (e) Supporting work and proof are tied to the objective.
-   - (f) It is one change, not several.
-   - (g) The effect envelope is complete, with each sensitive effect named.
-   - (h) The owner can read the proposal and the design without knowing the kit.
+     - (a) It is justified by the objective and the research, with no material research gap.
+     - (b) A simpler solution was considered, with the credible baseline and the material differences, and no work is absorbed from a later sequence item (`planning.minimum-sufficiency`).
+     - (c) It is unique: related ideas and changes are identified, absorption or routing elsewhere is explored or ruled out, and every overlap is stated with how it is managed.
+     - (d) Every must-have done item and every measure of success in the intent is reached and observable, and each nice-to-have is either reached or left out for a stated reason.
+     - (e) Supporting work and proof are tied to the objective.
+     - (f) It is one change, not several.
+     - (g) The effect envelope is complete, with each sensitive effect named.
+     - (h) The owner can read the proposal and the design without knowing the kit.
    - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.outcome-fidelity`, `research.credible-choices`, `planning.protected-meaning`, `evidence.reuse-truthfully`, `planning.change-boundaries`, `routing.follow-up-outcomes`; facts `project.spec-text`, `project.context`; helpers `openspec-show`, `follow-up`, `active-changes`, `active-change-paths`
    - Produces: `change` › proposal; `change` › design
 2. judge `single-change-or-sequence` · Single change or sequence item?
@@ -282,14 +285,14 @@ planner
    - Options: single change / sequence item / several after all
    - Ref: facts `sequence.item-status`; helpers `sequence-status`
 3. judge `approve-meaning` · Approve the meaning?
-   - **What to present.** Present the solution as the proposal and design will record it, in prose and shaped around what the owner must decide. The stop follows the pattern of `planning.protected-meaning`. Include
-   - **concrete before-and-after meaning** for each intended change;
-   - **the problem, the explored direction** and the important design decisions with the alternatives rejected;
-   - **the governing sequence item** or the standalone objective;
-   - **the specification impact** (every accepted behaviour contract preserved, or the capabilities whose deltas will be written);
-   - **how each must-have done item** in the intent will be reached, and which nice-to-haves are left out;
-   - **the credible baseline** and what was removed or routed;
-   - **and the effect envelope**, which is protected meaning: every effect delivery may need beyond editing, building, testing and recording inside the approved paths, per host or environment, with production, destructive, private-data and permission-changing effects named one by one for the owner's explicit approval.
+   - **What to present.** Present the solution as the proposal and design will record it, in prose and shaped around what the owner must decide. The stop follows the pattern of `planning.protected-meaning`. Include each of these:
+     - concrete before-and-after meaning for each intended change;
+     - the problem, the explored direction and the important design decisions with the alternatives rejected;
+     - the governing sequence item or the standalone objective;
+     - the specification impact (every accepted behaviour contract preserved, or the capabilities whose deltas will be written);
+     - how each must-have done item in the intent will be reached, and which nice-to-haves are left out;
+     - the credible baseline and what was removed or routed;
+     - and the effect envelope, which is protected meaning: every effect delivery may need beyond editing, building, testing and recording inside the approved paths, per host or environment, with production, destructive, private-data and permission-changing effects named one by one for the owner's explicit approval.
    - **What approval does.** State what approval does: the change's branch and worktree are created, the change folder is created there and the proposal and design written, review follows, and execution starts by itself once the plan passes review, inside the effect envelope, when every review finding was fixed inside the approved meaning; the owner may say "plan only" with the approval, which holds the reviewed plan until the owner starts it; a finding that needs a change of meaning comes back to the owner; approval authorizes no implementation before the plan has passed review and no effect outside the envelope.
    - **Follow-ups at this stop.** Every open follow-up for the idea is settled here: taken into the change's proposal and design, pointed at another target, or dropped in the owner's words. None is passed on to the change. Only an idea with a sequence, which stays open until the sequence is realized, keeps a follow-up that belongs to a later item or to the sequence itself, and the stop names the item or the sequence.
    - **Proposed ideas.** List also the proposed ideas brought forward: those the change would take and, for each other one that overlaps the solution, how the overlap is managed.

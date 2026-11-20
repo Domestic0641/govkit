@@ -58,7 +58,7 @@ Element trace: `planning.mapping.md`, section `idea.research`. Steps: six become
 | plan-questions 1–2 | card · kept | | |
 | conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
-| conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. | planning R1176 |
+| conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. "As research.execute would" stays, because it says whose work this is. One sentence is added: for a simple plan this is every question, and no worker is started (owner, 2026-11-20). | planning R1176 |
 | delegate-research 1–3 | card · kept | One sentence is added: print the session interface and six session rules before the first launch. | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
 

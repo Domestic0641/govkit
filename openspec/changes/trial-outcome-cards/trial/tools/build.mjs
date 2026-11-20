@@ -8,6 +8,7 @@
 // rules.md (one `## <id>` section for each rule whose Statement changes: an optional `**Summary:** …` paragraph, then the
 // Statement) and templates/ (files that replace or add to the kit's templates/, same relative paths).
 // The patch is ../patch/*.patch, applied in name order with `git apply` at the clone's root (paths start with openspec-kit2/).
+// The clone ends with one commit that holds the trial text and the patches, on a detached HEAD.
 // Writes only under <dest>.
 import {cpSync, existsSync, readFileSync, readdirSync, writeFileSync, statSync} from 'node:fs';
 import {dirname, join, resolve, relative} from 'node:path';
@@ -67,5 +68,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (existsSync(tdir)) walk(tdir);
   const patches = flags.includes('--no-patch') || !existsSync(PATCH) ? [] : readdirSync(PATCH).filter(f => f.endsWith('.patch')).sort();
   for (const p of patches) execFileSync('git', ['apply', '--whitespace=nowarn', join(PATCH, p)], {cwd: dest, stdio: 'inherit'});
+  // one commit in the clone, so that `git diff` there shows only what is edited afterwards (how a further patch is written)
+  git(dest, 'add', '-A'); execFileSync('git', ['-c', 'user.name=trial', '-c', 'user.email=trial@localhost', 'commit', '-q', '-m', `trial kit: ${head.slice(0, 9)} with the trial text and ${patches.length} patch file(s)`], {cwd: dest});
   console.log(`trial kit at ${tk} (clone of ${head.slice(0, 9)}): ${ACTIONS.length} actions, ${sectionsOf(readFileSync(join(TEXT, 'rules.md'), 'utf8')).size} rules, ${copied.sort().length} template files (${copied.join(', ') || 'none'}), ${patches.length} patch files`);
 }

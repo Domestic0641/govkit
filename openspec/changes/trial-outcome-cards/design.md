@@ -87,8 +87,8 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 - **The count of self-review steps.** The preview said seven. At the base the four actions have five steps in which an action reviews its own work (`review-objective`, `review-intent`, `review-sequence`, `review-solution`, `review-meaning`) and one that checks returned work (`review-research`). All five become record sections; nothing else is affected by the difference.
 - **The layout of a step (owner, 2026-11-20, `plan-review.md`, round 3).** A step is a short opening line and then a flat list. Each item starts with a bold lead that names its subject ("Read before you ask.", "Rare paths."), and the items of a criteria list start with their letter. The owner found this easier to read than a paragraph.
   - The layout changes no sentence: every word of the earlier trial text is still there, in order, and about 200 words of leads are added across the four cards.
-  - Every item starts with `**` or `(`. The kit's parser reads a line `- Word: …` as a field of the step and drops one it does not know, and it drops a line indented deeper. `check.mjs` fails when a line of a trial step does not reach the parsed step.
-  - Nested lists are M3's, because they need the parser.
+  - Every item of the first level starts with `**` or `(`. The kit's parser reads a line `- Word: …` as a field of the step and drops one it does not know. `check.mjs` fails when a line of a trial step does not reach the parsed step.
+  - **A second level is allowed** (owner, 2026-11-20, `plan-review.md`, round 5: the levels were not visible in a flat list). The items of a criteria list, the list of what the meaning stop presents and the three answers of `research-needed` sit one level under their lead. The kit's parser drops a line indented deeper than a step's text, so patch 00 (D5, item 5) makes it keep one.
 - **Two judge steps in a row are kept** (the owner asked why, the same day). The first develops the artifact with the owner and may repeat. The second is the deciding step: it carries the owner stop, the Options and the Ask, and the routes and commit trailers name it. "Revise" returns from the second to the first. Joining them would change the names that routes, trailers and the checking script use, which is the schema's shape and M3's to change.
 - **The deciding steps keep their names** (`approve-and-pursue-now`, `approve-sequence`, `approve-meaning`, the writing steps), so routes, commit trailers and the checking script work unchanged.
 - **The shared pattern** is two new paragraphs of `planning.protected-meaning`.
@@ -107,22 +107,22 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 - **The closing paths print at the stop, not at the exit.** The preview said the rare exits print their own instructions when taken. Plan Review round 1 showed that this is too late: the rule requires the trace table to be shown at the stop, before the owner chooses (`plan-review.md`, RF2). So the two approval stops say to print `routing.close-with-a-trace` when the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, and before a split is proposed. This is one extra call on a rare path and none on the ordinary path, which is what the confirmed design protects.
 - **The Notes of the four actions are not rewritten.** They are not shown on a card. Where they name a removed step they describe the action before the trial, and M3 rewrites them.
 - **Self-review entries.** The three actions that lose their self-review steps no longer write an `idea-ledger › review` entry. `idea.research` still writes one for `review-research`.
-- **Templates:** `idea/intent.md` (must-have or nice-to-have on each done item; Self-check), `idea/sequence.md` and `idea-ledger/sequencing-decision.md` (Self-check), and `research/report.md` (one rule mention removed, because the template states the rule).
+- **Templates:** `idea/intent.md` (must-have or nice-to-have on each done item; Self-check), `idea/sequence.md` and `idea-ledger/sequencing-decision.md` (Self-check), `research/report.md` (one rule mention removed, because the template states the rule) and `research/plan.md` (the mention of `evidence.experiments` removed). The renderer pastes any rule that a template on the card names, so with the mention that rule was pasted on the card of `idea.research` although the plan placed it on demand. The owner asked why it could not be a command reference (2026-11-20); it now is: the step says to print the gate, and the template describes the gate record without naming the rule.
 - **Sizes, as one session receives the cards in order** (`trial/tools/sizes.mjs`):
 
 | Card | Base, bytes | Trial, bytes | Parts, base | Parts, trial |
 |---|---|---|---|---|
-| `idea.intent` | 72,510 | 42,970 | 2 | 2 |
-| `idea.research` | 57,744 | 30,451 | 2 | 1 |
-| `idea.propose-sequence` | 35,170 | 25,834 | 1 | 1 |
-| `change.propose` | 41,287 | 28,198 | 2 | 1 |
-| Total | 206,711 | 127,453 | 7 | 5 |
+| `idea.intent` | 72,510 | 42,986 | 2 | 2 |
+| `idea.research` | 57,744 | 27,179 | 2 | 1 |
+| `idea.propose-sequence` | 35,170 | 25,844 | 1 | 1 |
+| `change.propose` | 41,287 | 28,215 | 2 | 1 |
+| Total | 206,711 | 124,224 | 7 | 5 |
 
 - **The aim of one part for each card is missed for `idea.intent`** by about 4,200 bytes (a part holds about 38,800). Nothing more is cut to reach it: the remaining text is boundary and judgment, and cutting for the size alone would break the model. The patch of D5 may change these figures slightly; execution records the final ones.
 
 ### D5. The trial's command changes: a patch on the trial kit
 
-Four changes are written at execution as `trial/patch/*.patch`, with paths under `openspec-kit2/`. `build.mjs` applies them to the trial kit with `git apply`. K does not receive them.
+Five changes make up `trial/patch/*.patch`. The fifth is written with the plan, as `00-nested-lists.patch`, because the trial text needs it to build; the other four are written at execution, as `01-trial-commands.patch`. All have, with paths under `openspec-kit2/`. `build.mjs` applies them to the trial kit with `git apply`. K does not receive them.
 
 1. **The route refuses an empty Self-check section.**
    - Where: `bin/lib/route.mjs`, in `prepare` for the idea's records and in `prepareChange` (or `changeRecordsMissing`) for the change's design.
@@ -142,9 +142,10 @@ Four changes are written at execution as `trial/patch/*.patch`, with paths under
    - The two checks of `check-framework` that read the list ("every static item has its line in the always-on list" and "the always-on list opens with its lead-in and names each id once") are changed to expect that one sentence and no item line.
    - The steps of the trial text that name an always-on rule (`routing.primary-idea-first`, the topic `follow-ups`) still do so by id.
    - **What the run must look for.** The reading after the run records, for each always-on rule or topic, any behaviour that goes against it, because that is how a missed reminder would show.
-   - Expected sizes after this change: about 112 KB across the four cards, and `idea.intent` at about 39 KB, still just over one part. Execution records the real figures.
+   - Expected sizes after this change: about 108 KB across the four cards, and `idea.intent` at about 39 KB, still just over one part. Execution records the real figures.
+5. **The parser keeps a nested list item** (`00-nested-lists.patch`, written with the plan). One expression in `bin/lib/framework.mjs` changes, so that a line of a step's text indented deeper than three spaces is kept as text. Before it, such a line was dropped without a message. The serializer already writes the line back with its indentation. K's six checkers pass on the trial kit with this patch, except the one known line of `check-framework`. `check.mjs` reads a nested item as an item of its step, since it parses with K's own parser at the base.
 
-- **How the patch is made:** build the trial kit with `--no-patch`, edit the clone, and write `git diff` there into `trial/patch/01-trial-commands.patch`. Then build again without the flag and run the checks of Automated Evidence 5 and 6.
+- **How the patch is made:** build the trial kit, which applies patch 00 and ends with one commit in the clone. Edit the clone, and write its `git diff HEAD` into `trial/patch/01-trial-commands.patch`. Then build again and run the checks of Automated Evidence 5 and 6.
 - **Rejected: a switch in K.** It would put untested behaviour into adopted commands. A patch keeps the adopted code byte for byte.
 - **Rejected: a new call at every stop.** A stop has no command of its own, and each call re-reads the whole conversation. The closing rule is printed at the stop only when a closing path arises.
 
@@ -196,6 +197,8 @@ One run, to show whether the trial cards carry a real idea from `idea.intent` to
 - The open question of D2: how F expresses that a card carries only some paragraphs of a rule.
 - **The schema already has a delivery kind `linked`** (schema §8b): a rule delivered by a command, in that command's output, at the moment the rule applies, with one line on the card. No rule uses it today. It is the same idea as the trial's on-demand rules and as the owner's direction on helpers, so M3 can build on it.
 - The always-on list on the card (D5, item 4), with what the run showed about dropping it.
+- **Research as one action (owner, 2026-11-20, `plan-review.md`, round 5).** Today the planner's own research is a step of `idea.research` (`conduct-here`) that repeats the method of `research.execute`, and `research.execute` is fixed as a worker action in a fresh session. The owner's direction: the research work is one action, and whether it runs in the same context or a fresh one is a routing choice. `conduct-here` goes when `research.execute` is built that way. It needs a schema change (an action's Context is one fixed value), a way to continue an action in the same session and come back, and an exception to "the worker never talks to the owner" for the same-context case. Nothing is built for it here.
+- The parser's nested list item (D5, item 5).
 - **The owner's direction on both categories (2026-11-20, `plan-review.md`, round 1).** The owner chose to keep them and gave M3 a direction: extend the idea of a helper, so that a command may deliver special instructions or rules as well as take an action or make an observation. For now, a command for a `later` paragraph may simply deliver or point to the unconverted instructions it stands for. This change builds no such command: the trial prints rules with the built `./osgk rule <id>`, and the four built actions do not use the `later` paragraphs, which stay in F.
 - The independent reading that the roadmap requires before adoption is M3's. This change does not claim it.
 

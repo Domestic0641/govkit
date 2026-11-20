@@ -25,7 +25,8 @@ const problems = [], bad = m => problems.push(m), norm = t => String(t).replace(
 const s = await scope(kit);
 // the trial framework, parsed with the kit's own parser
 const {parse, rulesOf} = await import(join(process.cwd(), kit, 'bin/lib/framework.mjs').replace(/^(?!\/)/, '/'));
-const trial = parse(trialFramework(readFileSync(join(kit, 'framework.md'), 'utf8'), readFileSync(join(T, 'text/actions.md'), 'utf8'), readFileSync(join(T, 'text/rules.md'), 'utf8')));
+// A nested list item (five spaces) is read here as an item of the step: the kit's parser at the base drops it, and patch 00 of the trial makes it keep it.
+const trial = parse(trialFramework(readFileSync(join(kit, 'framework.md'), 'utf8'), readFileSync(join(T, 'text/actions.md'), 'utf8').replace(/^ {5}- /gm, '   - '), readFileSync(join(T, 'text/rules.md'), 'utf8')));
 const cardText = id => { const a = trial.actions.find(x => x.id === id); return norm([a.fields.Purpose, ...a.steps.map(x => x.text)].join('\n').replace(/\*\*/g, '').replace(/^- /gm, '')); };   // bullets and bold leads are layout, not words
 const ruleText = id => norm(trial.rules.find(r => r.id === id)?.fields.Statement ?? '');
 const baseRule = id => s.d.rules.find(r => r.id === id);
@@ -93,7 +94,7 @@ for (const [id] of sectionsOf(readFileSync(join(T, 'text/rules.md'), 'utf8'))) {
 // 8. the parser keeps every line of a trial step (it drops a line it reads as an unknown field, or one indented deeper)
 { const src = readFileSync(join(T, 'text/actions.md'), 'utf8'); for (const a of trial.actions.filter(x => ACTIONS.includes(x.id))) { const sec = sectionsOf(src).get(a.id).body, proc = sec.slice(sec.indexOf('**Procedure:**'), sec.indexOf('**Records:**'));
     const have = norm(a.steps.map(x => [x.text, x.options, x.stop, x.ask, x.mutates, x.blocked].join(' ')).join(' '));
-    for (const l of proc.split('\n').filter(l => /^ {3}/.test(l) && !/^ {3}- (Options|Ref|Stop|Ask|Produces|Mutates|Blocked if|Invokes|Passes|Expects|Then|Of|Against):/.test(l))) if (!have.includes(norm(l))) bad(`${a.id}: the parser drops this line of a step: "${l.trim().slice(0, 60)}…"`); } }
+    for (const l of proc.split('\n').filter(l => /^ {3}/.test(l) && !/^ {3}- (Options|Ref|Stop|Ask|Produces|Mutates|Blocked if|Invokes|Passes|Expects|Then|Of|Against):/.test(l))) if (!have.includes(norm(l.replace(/^ {5}- /, '   - ')))) bad(`${a.id}: the parser drops this line of a step: "${l.trim().slice(0, 60)}…"`); } }
 const units = s.actions.reduce((n, a) => n + actionUnits(a).length, 0) + s.rules.reduce((n, r) => n + ruleUnits(r.fields.Statement).length, 0);
 if (process.argv.includes('--summary')) for (const l of summary) console.log(l);
 // --owner: what a session of the trial no longer receives on its cards, for the owner to read (Human Acceptance 1)

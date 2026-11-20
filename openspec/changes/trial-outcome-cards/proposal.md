@@ -75,6 +75,9 @@ Plan Review round 1 (`plan-review.md`) led to these. The owner approved the firs
 3. **The closing rule prints at the stop, not at the exit,** on the rare path only. The `withdraw` route keeps a refusal as a backstop, and `route elsewhere` is never refused.
 4. **The trial card does not repeat the always-on list** (owner, 2026-11-20: "A."; `plan-review.md`, round 4). One sentence replaces the 4 KB list on each trial card, because the session's instruction file already holds the full text. This is a fifth command change, in the trial patch only (design D5, item 4).
 
+5. **Steps are laid out as lists with two levels** (owner, 2026-11-20; `plan-review.md`, rounds 3 and 5). No sentence changes. The second level needs one expression of the parser to change, in the trial patch only (design D5, item 5). The preview said the parser does not change.
+6. **`evidence.experiments` is printed on demand in fact.** A template named it, so the renderer pasted it; the trial template no longer names it (design D4).
+
 ### What "approve" covered
 
 1. The name `trial-outcome-cards`, the meaning above and the effect envelope ([`design.md`](design.md), "Effect envelope").
@@ -98,7 +101,7 @@ Plan Review round 1 (`plan-review.md`) led to these. The owner approved the firs
   - `trial/placement-model.md`, `trial/README.md`;
   - `trial/table/actions.md` and `trial/table/rules.md` (688 sentences in 162 rows);
   - `trial/originals/actions.md`;
-  - `trial/text/actions.md`, `trial/text/rules.md` (12 rules) and `trial/text/templates/` (4 templates);
+  - `trial/text/actions.md`, `trial/text/rules.md` (12 rules) and `trial/text/templates/` (5 templates), and `trial/patch/00-nested-lists.patch`;
   - `trial/tools/` (`split.mjs`, `check.mjs`, `trace.mjs`, `build.mjs`, `sizes.mjs`).
 - **New, in this change's folder (written at execution):**
   - `trial/patch/*.patch`: the self-check refusal, the `withdraw` refusal that prints the closing rule, the always-on list replaced by one sentence, and the checks of `check-framework` that these touch (design D5);

@@ -14,8 +14,8 @@ Short names: **K** is `openspec-kit2/`; **the base** is `main@402a420b8`.
 | [`originals/actions.md`](originals/actions.md) | The four actions as they stand at the base, whole |
 | [`text/actions.md`](text/actions.md) | The four actions as the trial writes them, in the form of `framework.md` |
 | [`text/rules.md`](text/rules.md) | The Statement of each of the 12 rules that the trial changes |
-| [`text/templates/`](text/templates/) | The four record templates that the trial changes |
-| `patch/` | The trial's command changes, as patch files. Written at execution (`../design.md`, D5) |
+| [`text/templates/`](text/templates/) | The five record templates that the trial changes |
+| `patch/` | The trial's command changes, as patch files (`../design.md`, D5). `00-nested-lists.patch` is written with the plan; the rest at execution |
 | [`tools/`](tools/) | The tools below |
 
 ## The tools

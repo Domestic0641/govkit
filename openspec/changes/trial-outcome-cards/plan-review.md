@@ -201,3 +201,37 @@ On 2026-11-20 the owner read the whole `idea.intent` card and asked: "whya re th
 ### Result
 
 **Stable.** The launch of Change Execute stays held until the owner says go.
+
+## Round 5
+
+### Owner direction after control returned
+
+On 2026-11-20 the owner read the steps of the other three cards and said they "seem fine", though "still a bit long". The planner proposed four edits, and the owner answered: "1 ok 2. yes 3. why cant it be rerefenced as a command? 4. yes" and "i noticed that the levels of budllets are not clearly visible... can you fix that." Earlier the same day the owner said of `idea.research`: "the research wrok should still be done in the research execution action no? teh difference being that it is routed same context not fresh context?"
+
+### Preflight
+
+- **Entry:** human, the owner's answers above. Coverage `bounded`. Stage 1 in this session.
+- **Placement:** branch `change/trial-outcome-cards`, base `402a420b8`, tip `ca341552a`, clean before this round's edits.
+
+### Dispositions and corrections
+
+1. **`conduct-here` (owner: ok).** "As research.execute would" is back in the step, and one sentence is added: for a simple plan this is every question, and no worker is started. The table row says so.
+2. **Research as one action (owner: yes).** Recorded in design D9 as a direction for M3, with what it needs. Nothing is built.
+3. **`evidence.experiments` (owner asked why it cannot be a command reference).** It can. The planner had proposed to correct the plan to say the rule is pasted; the owner's question was the better answer. The trial template `research/plan.md` no longer names the rule, so the renderer no longer pastes it, and the step's instruction to print the gate is the one reference. This was a planner defect: the plan said "on demand" while the built card pasted the rule.
+4. **The list in `approve-meaning` (owner: yes).** "Include each of these:" and a second list level.
+5. **Levels of the lists (owner).** A second level is used for criteria items, the list in `approve-meaning` and the three answers of `research-needed`. It needs the parser to keep a nested line, which is one expression in `bin/lib/framework.mjs`, delivered as `trial/patch/00-nested-lists.patch`. **This departs from the confirmed meaning** ("the parser does not change"), on the owner's request and in the trial patch only; the proposal records it.
+
+`build.mjs` now ends with one commit in the clone, so the executor's patch is the difference from it. Tasks 3.1 and 3.6 follow.
+
+### Recheck
+
+- Word comparison with the text before the layout: every earlier word present, in order.
+- `check.mjs`: `688 sentences; 162 rows`, `0 problems`.
+- The trial kit builds with patch 00. K's six checkers: `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` report 0 problems; `check-framework` has the one known failure.
+- The card of `idea.research` no longer shows `evidence.experiments`.
+- Sizes: 42,986, 27,179, 25,844 and 28,215 bytes; 124,224 in 5 parts.
+- One run of the checkers was interrupted partway and repeated; no result depends on the interrupted run.
+
+### Result
+
+**Stable.** The launch of Change Execute stays held until the owner says go.
