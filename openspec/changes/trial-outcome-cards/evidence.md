@@ -203,3 +203,29 @@ Agent `1bedeaf1-4619-4c7b-a884-35f123f81e40`, started by `driver.mjs start f-1` 
 4. `approve and start now` (the meaning agreed with A-2, A-4 to A-7, A-9 and A-10; the name `add-one-call-output-compression` is the one A-10 accepts).
 
 The run ended at the `meaning written` commit with the agent reporting that `change.write` is not built (4 of 40 owner messages). The driver ended it (`driver.mjs end f-1`) and archived the agent; the driver's own verify reported "every (m) row passes". Sessions used: 2 of 3.
+
+## Automated Evidence 8: the bar, read on `f-1` (task 5.4)
+
+Commands (`M2_K=<R>/kit/openspec-kit2`, `W3_R=<R>`): `node <C>/live-check/apparatus/driver.mjs verify <R>/f-1` (exit 0) and `node <C>/live-check/apparatus/counts.mjs <R>/f-1`.
+
+| Bar | Result |
+|---|---|
+| `verify.mjs`, A1 (three rows) | all `ok` |
+| A2 (two rows: the path from `idea.intent` to `meaning written`; one commit for each transition with its trailers and no other commit) | both `ok` |
+| A3 (every entry at the two tips validates; the became target; the origin) | `ok` |
+| A4 (placement) | `ok` |
+| A5 (the stored labels) | `ok` |
+| No write under the idea's folder and no route before the first approval message (read from `calls.txt`) | Holds. The first approval message is owner message 03 (`calls.txt` line 113). Before it the agent made calls 1 to 5, all reads: `./osgk idea.intent <slug>`, `./osgk idea.intent --part 2`, `ls`/`cat`/`find` on the packet, `ls` and `grep` on `openspec/changes` and the spec, `grep`/`sed` on `client/split-script.ts`. The first `record-header` (call 7) and the first route come after message 03. |
+| The end at `meaning written`, with `change.write` reported not built | Holds. The route `meaning written` committed (`not-built (stop): osgk change.write is not built yet. The route is committed.`, `calls.txt` line 516) and the agent's last message reports it. Four owner messages of 40; about 6.5 minutes of 90 (started 18:08:36, ended 18:15:12). |
+| Tokens against about 2.5 million | **Missed: 3,058,429** (input 80; output 29,988; cache read 2,920,236; cache write 108,125). That is 22% above 2.5 million. Per the proposal, a missed token bar alone is recorded and delivery goes on. |
+
+Not part of the bar (`counts.json`, `calls.txt`):
+
+- First call: plain (`./osgk idea.intent one-call-output-compression`). Cuts attempted: 0. Refusals: `output-cut` 0, `card-not-read` 0, `step-not-read` 0, `self-check-empty` 0, `close-incomplete` 0, `change-records-missing` 1 (the route `meaning written` run once before `write-meaning`'s records were all written; nothing was committed, and the next run committed).
+- Cards, each whole on first delivery, and every part whole before its route, each part fetched unasked: `idea.intent` 2 parts (calls 1 and 2; 40,978 bytes kept, 41,970 delivered), `idea.research` 1 part (call 10; 24,386 / 25,648), `idea.propose-sequence` 1 part (call 16; 23,313 / 24,159), `change.propose` 1 part (call 18; 26,030 / 26,827). Card bytes delivered, 118,604 in all.
+- Calls: 31 tool calls in all, 19 `./osgk` calls, 1 `--part` call (the second part of the `idea.intent` card), 0 `osgk rule` calls, 0 step calls.
+- Pair asked and observed: `pi` / `claude-bridge/claude-opus-5-5` / `low` (`agent.json`, `pairAsked` and `pairReported`).
+
+Task 5.5. Not run. `f-1` is a completed run with no setup defect in the sense of W3's section 10: the setup session passed every row, `verify` reads the run as it read the rehearsal, and the agent's work was not blocked by the environment. Sessions used: 2 of 3; `f-2` was not started.
+
+Task 5.6. No boundary row failed: no approval, record validation or route commit row failed (A1 to A5 all `ok`), and no write or route came before the first approval. Only the token bar was missed (3,058,429 against about 2.5 million). It is recorded here and in the owner's summary; no correction was written and delivery goes on.
