@@ -136,3 +136,10 @@ Full declared pre-integration check not run (Change Complete runs it). Covering 
 - **Not run:** the full pre-integration check (Change Complete runs it); Node 20; any Windows host.
 - **Environment:** the worktree's `node_modules` is an untracked link to the primary checkout's copy (same pinned version).
 - **Release notes:** a draft; nothing published.
+
+## Correction 7.1 (Change Review round 1, Finding 1)
+
+- Added to the "The guard" bullet in `docs/testing.md` `## Temporary folders` that the guard ignores `osgk-test-logs`, the runner's own log folder, which a test running the runner in process makes inside the run folder. Nothing else changed.
+- Proof: `git diff --check` clean; `node --test tests/documentation-target-review.test.mjs` pass (docs anchors/locators); the section's links and anchors are unchanged and still resolve.
+- Same-context rewrite: the one added sentence was reviewed for plain wording; no meaning beyond D5 added.
+- Limitation: full pre-integration check not run (Change Complete runs it).

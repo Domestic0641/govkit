@@ -38,4 +38,4 @@ Read the [design](design.md) first. Each task names its decision.
 
 ## 7. Corrections after Change Review round 1
 
-- [ ] 7.1 In `docs/testing.md` `## Temporary folders`, add to "The guard" bullet that it ignores `osgk-test-logs`, the runner's own log folder, which a test running the runner in process makes inside the run folder (D5, `plan-review.md` round 3). Change nothing else. Proof: link and anchor check, and `git diff --check`.
+- [x] 7.1 In `docs/testing.md` `## Temporary folders`, add to "The guard" bullet that it ignores `osgk-test-logs`, the runner's own log folder, which a test running the runner in process makes inside the run folder (D5, `plan-review.md` round 3). Change nothing else. Proof: link and anchor check, and `git diff --check`.

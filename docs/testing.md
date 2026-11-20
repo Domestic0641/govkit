@@ -316,7 +316,8 @@ holds this repository's apparatus.
   `osgk-test-run-*` folder, gives it to every test process as `TMPDIR`, `TMP` and `TEMP`, and removes it at the end,
   even if a test process was killed. The timing folder and the run logs (`osgk-test-logs`) stay outside it.
 - **The guard.** After the tests, the runner lists that folder. If any `osgk-*` entry is left, the run fails and prints
-  `test-rules: temporary entries left by tests: <names>`. The guard proves only `osgk-*` entries: other prefixes are
+  `test-rules: temporary entries left by tests: <names>`. The guard ignores `osgk-test-logs`, the runner's own log folder, which a test that runs the runner in process
+  makes inside the run folder. The guard proves only `osgk-*` entries: other prefixes are
   removed with the run folder but not checked. `leftoverTempEntries` in `scripts/test-rules.mjs` holds the decision
   and `tests/test-rules.test.mjs` tests it.
 
