@@ -118,3 +118,13 @@ Task 1.5. `node K/trace/lib/known-answers.mjs` builds a small kit in a scratch f
 | Static rule text | 38,133 | 42,000 |
 | Reference small change, designed | 547,353 | 603,000 |
 | Reference small change, in full | 756,099 | 832,000 |
+
+## Task group 3: the documents a maintainer needs
+
+### Task 3.1: `K/docs/placement-model.md`
+
+Delivered from `adoption/placement-model.md`. `diff` of the two shows one difference: the draft note (two lines) is gone. Its one link, `../trace/README.md`, resolves from `K/docs/`; the two paths it names in backticks exist.
+
+### Task 3.3: `K/README.md`
+
+The table "What is here" has rows for `docs/placement-model.md`, `trace/` and `bin/trace.mjs`, the row for `reference/` names the three kinds of copy, and the rows for `docs/` and `bin/check-framework.mjs` are brought up to date. The group's commit follows. Task 3.2 (the page `K/trace/README.md`) is written in the same commit and is ticked after task 4.3, because its worked example walks rows that example A adds there.

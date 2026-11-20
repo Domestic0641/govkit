@@ -35,9 +35,9 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 3. The documents a maintainer needs are in K
 
-- [ ] 3.1 Deliver [`adoption/placement-model.md`](adoption/placement-model.md) as `K/docs/placement-model.md`: whole, without the draft note, with links that resolve from its new place. Check: no other difference from the draft (`diff`); every link resolves.
+- [x] 3.1 Deliver [`adoption/placement-model.md`](adoption/placement-model.md) as `K/docs/placement-model.md`: whole, without the draft note, with links that resolve from its new place. Check: no other difference from the draft (`diff`); every link resolves.
 - [ ] 3.2 Write `K/trace/README.md` from design D10 and `adoption/README.md`, "What a table holds": the six links of the walk, with one sentence walked from the text now to the original kit's paragraph as a worked example; how to read a row; the reference copies with their sha256; how to restore a sentence; and what every later item must do when it changes a sentence of F. Apply `.openspec-kit/standards/documentation.md`. Check: each command it gives runs as written; a reader who follows the worked example reaches the ledger row it names.
-- [ ] 3.3 Update `K/README.md`: the rows for `reference/`, `trace/`, `bin/trace.mjs` and `docs/placement-model.md`. Commit this group.
+- [x] 3.3 Update `K/README.md`: the rows for `reference/`, `trace/`, `bin/trace.mjs` and `docs/placement-model.md`. Commit this group.
 
 ## 4. G1: the four built planning actions and the 29 rules they cite
 

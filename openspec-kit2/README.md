@@ -17,9 +17,12 @@ read-only.
 | `framework.md` | The action framework: the actions, then the rules, information, facts, commands and profiles they cite. Start here. |
 | `runtime.md` | The data formats the kit's action runtime moves between actions, such as the handoff packet. |
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
-| `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
+| `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters, the placement model and the framework's history. |
+| `docs/placement-model.md` | The test that decides where each sentence a session reads lives: in a command, a template, a rule, a card, or nowhere. Every item that changes such a sentence applies it. |
 | `templates/` | The record templates the framework names, with examples. |
-| `reference/` | The rules and preamble topics as they stood before item M1 reduced them. A reference copy: no command reads it for an agent; `check-framework` checks that it is complete; and the install does not copy it. |
+| `reference/` | The originals: `framework.md` whole as it stood before item M3 (`framework-before-m3.md`), the record templates that M3 changed (`templates-before-m3/`), and the rules and preamble topics before item M1 reduced them (`rules-before-m1.md`). Reference copies: no command reads them for an agent; `check-framework` checks that they are complete; and the install does not copy them. |
+| `trace/` | The trace from every sentence a session reads back to the original kit: one page on how to walk it ([`trace/README.md`](trace/README.md)), the placement tables (`trace/table/`), item M1's table (`trace/m1/`) and the tool's modules (`trace/lib/`). The install does not copy it. |
+| `bin/trace.mjs` | The maintainer's tool for the trace: numbers the sentences of an element, prints an original or a ledger row, and checks the tables (see `trace/README.md`). It is no command of `framework.md`, and the install does not copy it. |
 | `bin/framework-server.mjs` | The read-only front end (see below). It is not part of the release payload. |
 | `bin/server/worker-edges.mjs` | The pure functions that give the front end's flowchart its worker arrows. Kept out of `bin/lib/` so the install does not ship it. |
 | `vendor/` | The two browser libraries the front end serves, `marked` and `mermaid`, with their licences and `vendor/README.md` (versions, integrity, refresh). |
@@ -54,7 +57,7 @@ read-only.
 | `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
 | `bin/check-actions.mjs` | Checks the action commands and the six helpers without a model or a Paseo daemon. |
-| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copy of the rules. |
+| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
