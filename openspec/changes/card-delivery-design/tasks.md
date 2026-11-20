@@ -211,7 +211,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
 
 ## 7. Scoring, assessment and the owner's choice
 
-- [ ] 7.0 Blind quality scoring (design D12, protocol §§9a and 10a), only
+- [x] 7.0 Blind quality scoring (design D12, protocol §§9a and 10a), only
   after group 6a is done (or a failure there is settled with the
   planner): write `live-check/apparatus/blind-copy.mjs` and test it on
   the rehearsal records (every listed term masked; a planted leak found);
