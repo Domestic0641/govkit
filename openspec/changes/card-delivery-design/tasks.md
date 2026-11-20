@@ -250,8 +250,7 @@ The owner chose parts, with the standing line and the refusal, on
   - remove the `by-name`, `steps` and `harness` code from
     `bin/lib/delivery.mjs`, `bin/lib/render.mjs` (`BY_NAME_SENTENCE`,
     `HARNESS_SENTENCE`, `renderSteps`, `rulesMessage` and what only they
-    use), `bin/action.mjs` (with its usage line: no `--step`) and
-    `bin/lib/action-start.mjs`;
+    use) and `bin/action.mjs` (with its usage line: no `--step`);
   - return `pi/session-store.js`, `bin/lib/given.mjs` and
     `bin/check-session.mjs` to their content at the change's base
     (`git merge-base HEAD main`), and check that nothing else used them;

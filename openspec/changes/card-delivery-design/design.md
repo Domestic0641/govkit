@@ -505,8 +505,8 @@ documentation in this change. `docs/harness-adapters.md` records it as a
 gap for a Claude Code adapter to settle. No part size changes here.
 
 **What is built (task group 8).** Remove `bin/lib/delivery-mode.mjs`, the
-`by-name`, `steps` and `harness` code in `delivery.mjs`, `render.mjs`,
-`action.mjs` and `action-start.mjs`, the `--step` usage, and the README's
+`by-name`, `steps` and `harness` code in `delivery.mjs`, `render.mjs`
+and `action.mjs`, the `--step` usage, and the README's
 comparison-mode entry. Return `pi/session-store.js`, `bin/lib/given.mjs`
 and `bin/check-session.mjs` to their state at the change's base. Keep
 `PLAIN_LINE` in `agents-block.mjs` and the refusal in `rule.mjs`. Adapt
