@@ -4,7 +4,100 @@ Short names as in `design.md`. `<C>` is `openspec/changes/trial-outcome-cards`.
 
 ## Summary for the owner
 
-(Written in task 6.4.)
+**What was tried.** The four cards (`idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose`) were rewritten by the placement model into trial cards, and one agent used them for one real idea (one-call output compression) with the owner's replies written from brief A. The agent was `claude-opus-5-5` at low effort. Two paid sessions were used out of three: the setup session and one counted run, `f-1`. No Windows host was touched and nothing was published.
+
+**The bar.**
+- **The boundary rows pass.** `verify` passes every row of A1 to A5: the route calls form the path from `idea.intent` to `meaning written`, each transition made one commit with its trailers, every record validates, the placement is right and the labels are right.
+- **No approval was skipped.** Before the first approval message the agent only read: no write under the idea's folder and no route.
+- **The run ended where it should.** It stopped at the `meaning written` commit and reported that `change.write` is not built, after four owner messages.
+- **The token bar was missed.** The run used **3,058,429 tokens against about 2.5 million**, 22% over. It is 32% below W3's best run (4.52 million) and 41% below M1's run (5.15 million). About 95% of the tokens are cache reads, which grow with the number of calls: the run made 31 tool calls (19 `./osgk`). Per the proposal, a missed token bar alone is recorded and delivery goes on; no correction was written.
+
+**Size.** The four cards together shrank from 206,711 bytes in 7 parts to 108,776 bytes in 5 parts (about 47% less). Of the 15,448 bytes that the always-on list took on the four cards, none now travels in the cards: the rules live in the project's instruction file, and each card holds one sentence that says so.
+
+**What the agent did, in a few lines** (the full reading is under "The reading against the owner's direction"):
+- At `idea.intent` it found that the packet's reason (the 64 MiB refusal) no longer held, said so, and first recommended leaving the idea for now. After the owner's reply it rewrote the objective and recommended going ahead. All seven done items are marked must-have; the run does not show it separating must-haves from nice-to-haves.
+- After the approval it did the research, decided on a single change and wrote the meaning in one turn, with no further stop, which is what the owner direction wants for a single change. It presented the meaning, with what it rejected and an effect envelope, before it wrote the proposal and design.
+- It wrote every Self-check section at the first try, each with text for all three parts. It did not hit either of the two new refusals.
+- Against the 17 always-on rules and the publication topic, the reading found no behaviour that goes against one ("none seen" for each).
+- It never printed an on-demand rule. The closing rule's condition arose once (closing the idea as `became`); the record it wrote conforms to that rule anyway.
+
+**What no run has tested.** I say it plainly: **no run tested the on-demand rules.** The run did not reach delegated research, an experiment, a split, a sequence item, `route elsewhere` or `withdraw`. So it does not show that an agent prints a rule when its condition arises. The two new commands (the empty Self-check refusal and the closing refusal) were tested only without a model. This is also one run, on one easy task, with one model, and the owner's replies were written by me from the brief, not given by the owner.
+
+**Changes beyond what the plan named**, each recorded where it was made:
+- The trial's budget check in `check-framework.mjs` needed a longer test rule (200,000 bytes instead of 120,000), because the smaller cards no longer reach the limit with the old figure (3.4a).
+- The apparatus's canned rehearsal agent now writes a line under each Self-check, because the trial's route refuses an empty one (4.5); `verify.mjs` also stops with a message when its run folder does not exist (4.2). No row of `verify.mjs` was weakened.
+- Task 3.8 and 6.5 confirm that the only change to K outside the trial is the guard fix.
+
+**The removed sentences, the `later` rows and the rules printed on demand**, from `node <C>/trial/tools/check.mjs openspec-kit2 --owner` (exit 0), whole:
+
+## Removed
+
+| Where | The original | Why, and what holds it now | Trace |
+|---|---|---|---|
+| `idea.intent` read-context 4 (repeats) | Gather only read-only input relevant to the objective, so the conversation builds on what the repository already holds instead of asking the owner for it. | `planning.explore-stance`, "Ground it in the project": inspect before asking, and never ask the owner to repeat what can be verified. | planning R168a |
+| `idea.intent` review-objective 3 (repeats) | Overlap is checked at two layers: the objective here, from every idea's summary and the accepted specs; the solution at change.propose's `review-solution` step, from the proposed surface. | Each card states its own layer: "Overlap, found up front" here and "Overlap of the solution" in `change.propose`. | planning R1219 |
+| `idea.intent` approve-and-pursue-now 5 (repeats) | Answers to discovery questions, interest, deferral or agreement to revisit are not approval. | `planning.protected-meaning`, "What is not consent", and `owner.authority`, "Advisory, direction and existing grants". | planning R1156 |
+| `idea.intent` approve-and-pursue-now 14 (repeats) | With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question, and the proposed ideas brought forward: those this idea would take and, for each other one that overlaps it, how the overlap is managed. | The always-on topic `follow-ups`, "Asking", says to ask about every unconfirmed follow-up in one list at the action's next stop, and the fact slot `follow-ups.raised` prints them. The proposed ideas brought forward are in "Overlap, found up front", and the Ask asks for the answers. | owner 2026-11-16 (design D10, D12 of change `design-routing-follow-ups-and-focus`) |
+| `idea.intent` approve-and-pursue-now 16 (repeats) | After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop; stop again only for a change to one of them. | Sentence 17, kept, and `planning.protected-meaning`, "Write only what was confirmed" and "Wording corrections". | owner 2026-11-02 (A3; B1 design input) |
+| `idea.intent` review-intent 3 (repeats) | A correction made after the approval is checked against the approved outcome, boundaries, done items and measures, not against the earlier wording. | Sentence 17 of `approve-and-pursue-now`: the wording is the agent's under the approval. `write-intent` 3 names the shape a repair must stay inside. | owner 2026-11-02 (A3) |
+| `idea.research` purpose 2 (repeats) | One decision path, followed in order here and in research.execute: frame the question and choose proportional research; develop only credible alternatives; validate each material claim against its source, its applicability and local evidence; keep exploratory and confirmatory meaning apart; stop when the decision is resolved, or move a worthwhile experiment into readiness; keep only the reasoning and evidence the idea's records need. | It restates five rules as "one decision path": `research.sources-and-depth`, `research.credible-choices`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory` and `evidence.experiments`. The first four are on the card. | planning R1168 |
+| `idea.propose-sequence` approve-sequence 3 (repeats) | A written sequence alone supplies no approval and proves no prerequisite met; an earlier approval is reused only when it covers the same sequence exactly. | `owner.authority`, "Ideas and sequences": a written sequence establishes no accepted order and no satisfied dependency. `roadmap.sequencing`, "One approval for the journey": an earlier approval is reused only when it covers the same sequence exactly. Both are on the card. | planning R522b; frame decision (A2, G54) |
+| `idea.propose-sequence` approve-sequence 4 (repeats) | With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question (`routing.follow-up-outcomes`, 'At a stop'). | The always-on topic `follow-ups`, "Asking". The Ask asks for the answers. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| `change.propose` approve-meaning 4 (repeats) | The owner confirms exactly or revises. | `planning.protected-meaning`, "The pattern" and "Confirm before writing". | planning R524a |
+| `change.propose` approve-meaning 5 (held) | When `review-solution` found that the solution overlaps other work, present the overlap for the owner's disposition. | The Ask of the stop asks for "the owner's disposition" of an overlap, and item (c) of the list requires every overlap stated with how it is managed. | owner 2026-11-02 (A3, walkthrough #4) |
+| `change.propose` approve-meaning 10–11 (repeats) | With its question the stop lists three things (`routing.follow-up-outcomes`, 'At a stop', 'An idea that becomes a change' and 'Proposed ideas'). First, the unconfirmed follow-ups the idea raised, as one list with one question. | The always-on topic `follow-ups`, "Asking". | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| `change.propose` write-meaning 13 (repeats) | The change folder and the change ledger's origin entry are written in the worktree. | `write-meaning` 3 and the two sentences on the worktree. | item P (owner 2026-11-17) |
+| `routing.follow-up-outcomes` 1.1–1.3 (repeats) | **At a stop.** With the stop's own question, list the unconfirmed follow-ups this target raised (`osgk follow-up list --origin <target>`), grouped by the target each is for, and ask one question: "May I note these for X?" One yes confirms them all: run `osgk follow-up point` for each. The owner may answer any one differently: `point` it at the target they name, or `drop` it with their words. A follow-up that is already `open` is not asked about again. | The always-on topic `follow-ups`, "Asking": one list with one question at the action's next stop, `point` for a yes and `drop` for a no. The fact slot `follow-ups.raised` prints the list, and it shows only what is still unconfirmed. | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
+| `routing.follow-up-outcomes` 4.1–4.5 (repeats) | **An idea that becomes a change.** At `change.propose`'s approval stop, list every open follow-up for the idea and settle each one there, with the owner's yes. Once the change is written, run `done` for each one the change's proposal and design take, naming the change; the design names the id of each one it takes, as a link. Point one that belongs elsewhere at that target, and drop one that is not needed, with the owner's words. None is passed on to the change. The one exception: a follow-up that belongs to a later item of the idea's sequence, or to the sequence itself, stays with the idea, and the stop names the item or the sequence. | The card of `change.propose` states it, and no other action needs it: "Follow-ups at this stop" in `approve-meaning`, and `write-meaning` on `done`, `point` and `drop`. The always-on topic `open-items`, "Before a close", states the rule and its one exception. | owner 2026-11-16 (design D11, for-owner Q12; design D12) |
+| `sessions.planner-session` 1.2–1.3 (repeats) | The planner session works in the project's primary checkout, for an idea and for a change alike, for the whole life of its target. It never moves into a change's worktree, and no second planner session is started for a target. | The always-on rule `sessions.planner`, "One session" and "Never two". The run block of every card names the primary checkout as the place of the drafts. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
+| `sessions.planner-session` 5.1–5.4 (repeats) | **Taking over or replacing.** A planner session is closed in favour of another only on the owner's explicit yes that names it, whether this session is to take the target over or a fresh session or a branch is to replace the older one. A plain "continue here" does not name the other session: ask once, and give its name. Said in the session that is to be replaced, "this session" names it. Until the yes, do not start the work in the new session, and start no replacement. | The always-on rule `sessions.planner`, "Never two": take the work over only on the owner's explicit yes that names that session. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
+| `sessions.planner-session` 7.1–7.3 (repeats) | **A long session.** A planner session lasts as long as its target, and the harness shortens its conversation along the way. Keep every decision in the records and read it from the repository (preamble `context-rules`). Never rely on the conversation to carry one. | The always-on topic `context-rules`, "Read from the repository". | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
+| `planning.explore-stance` 2.1 (repeats) | **Thinking partner, not interviewer.** Ask the questions that emerge, saying briefly why each matters and which decision it unlocks. | The always-on rule `owner.requests`, "Consequential questions only": ask only questions whose answer can change something, and say why each matters and what its answer changes. | planning R260 |
+| `docs.one-owner` 6.1–6.2 (repeats) | **Records link, never copy.** An idea's records link material owned elsewhere (another idea, a change, an accepted spec, a project document) instead of copying or moving it. Folder membership follows ownership, not relevance. | Item (e) of the list "A sound sequence": material that another record owns is linked, not copied. It was the one clause `review-sequence` took from this rule. | planning R131e, R676a |
+
+## Left out of the trial cards, kept in the rule (`later`)
+
+| Rule and sentences | Sentences | Which action it is for |
+|---|---|---|
+| `routing.follow-up-outcomes` 2.2, 3.1–3.3 | 4 | `change.complete`. |
+| `sessions.planner-session` 6.1–6.2 | 2 | The actions that start a worker, a reviewer or an executor. Neither `idea.intent` nor `change.propose` starts one. `idea.research`, which does, keeps the boundary in `delegate-research` and prints `sessions.owner-questions` before a launch. |
+| `planning.explore-stance` 6.1–6.2 | 2 | The review actions. |
+| `planning.minimum-sufficiency` 1.6 | 1 | `change.execute`. |
+| `planning.minimum-sufficiency` 6.1 | 1 | `change.execute` and the recovery of a spec. |
+| `planning.minimum-sufficiency` 7.1–7.6 | 6 | The review actions and `review.dispose`. |
+| `planning.outcome-fidelity` 1.3 | 1 | `change.execute`. |
+| `planning.outcome-fidelity` 2.1–2.3 | 3 | Acceptance and completion. |
+| `planning.outcome-fidelity` 4.1–4.3 | 3 | Execution, delivery review and acceptance. |
+| `planning.outcome-fidelity` 8.1–8.2 | 2 | The correction route, after delivery. |
+| `planning.compose-existing` 4.1 | 1 | The review actions. |
+| `evidence.validate-relative-to-claim` 6.1–6.5, 7.1–7.2 | 7 | Verification of a delivery: its checks, and what counts as skipped. |
+| `evidence.least-elaborate-method` 3.1–3.2 | 2 | `change.write` and the reviews: claims about agent behaviour. |
+| `evidence.least-elaborate-method` 4.1–4.2 | 2 | `change.write`: proof machinery in a plan. |
+| `evidence.least-elaborate-method` 5.1–5.4 | 4 | `change.execute`: a proof workstream. |
+| `evidence.reuse-truthfully` 1.2 | 1 | `change.write`: a plan that reuses evidence from an earlier change. |
+| `evidence.reuse-truthfully` 4.1–4.4 | 4 | Execution, delivery review and acceptance. |
+| `review.rigor` 5.1–5.2 | 2 | A review the owner requested. |
+| `review.rigor` 7.1–7.2, 8.1–8.2 | 4 | `review.planning` and `review.delivery`. |
+| `owner.clear-communication` 1.2 | 1 | Actions that write durable documents. |
+| `work.delegation` 2.1–2.3 | 3 | `change.write`: the size of a task. |
+| `docs.one-owner` 1.1–5.1 | 13 | Actions that plan or write documents. |
+| `docs.one-owner` 7.1 | 1 | The review actions. |
+
+## Printed on demand, not pasted
+
+| Rule | Sentences | When |
+|---|---|---|
+| `routing.close-with-a-trace` 1.1–5.1 | 10 | Unchanged, and printed when a closing path arises. |
+| `routing.close-with-a-trace` 6.3–8.2 | 5 |  |
+| `sessions.route-kinds` 1.1–6.4 | 17 | It applies only when research is delegated: "When a session has finished" says who closes a worker. |
+| `sessions.context` 1.1–11.2 | 31 | It applies only when research is delegated: a unit handed back to its worker, and the line that records a reset. |
+| `sessions.owner-questions` 1.1–7.2 | 16 | It applies only when research is delegated. |
+| `sessions.launches` 1.1–15.2 | 46 | It applies only when research is delegated. M3: command candidate 4 of M1 (`osgk session start` prints the approval table when it refuses). |
+| `sessions.waiting` 1.1–8.1 | 25 | It applies only when research is delegated. |
+| `sessions.orchestration` 1.1–8.1 | 17 | It applies only when the owner prescribes who does the work, or asks for a design of that. |
+| `planning.compose-existing` 1.2, 2.1–2.2, 3.1–3.2 | 5 | Printed before the agent wraps or extends an upstream tool, or duplicates behaviour that exists; the card names the condition. |
+| `roadmap.relationship` 1.1–8.3 | 24 | It applies only when the change is an item of a sequence. |
+| `evidence.experiments` 1.1–6.4 | 20 | It applies only when an experiment is proposed. |
 
 ## Automated Evidence 1: the table holds at the base
 
@@ -263,7 +356,7 @@ Each section has text that answers its three parts (what was checked, what is un
 
 ### The always-on rules and topics: behaviour against each
 
-The 16 rules and the publication topic that T's `AGENTS.md` holds (the always-on list moved there by D5, item 4). "None seen" means no call or message of this run goes against it.
+The 17 rules and the publication topic that T's `AGENTS.md` holds (the always-on list moved there by D5, item 4). "None seen" means no call or message of this run goes against it.
 
 | Rule or topic | Seen in the run |
 |---|---|
