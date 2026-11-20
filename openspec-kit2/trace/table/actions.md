@@ -4,7 +4,25 @@ One section for each action. A row names sentences of the action's Purpose and s
 
 ## idea.intent
 
-Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.intent`. Steps: seven become four. `read-context` joins `develop-objective`; `review-objective` and `review-intent` become the list "A sound objective" and the Self-check section of the intent entry. The record `idea-ledger › review` leaves the Records. Refs dropped: `sessions.planner-session`, `research.sources-and-depth`, `review.rigor`, `routing.close-with-a-trace`, `sessions.context`, `evidence.validate-relative-to-claim`. Options, Stop, Ask, Mutates, Blocked if and the routes are unchanged. The Notes are not rewritten: they are not shown on a card, and where they name a removed step they describe the action before the trial. M3 rewrites them.
+Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.intent`. Rewritten as an outcome card: seven steps become four. `read-context` joins `develop-objective`; `review-objective` and `review-intent` become the list "A sound objective" and the Self-check section of the intent entry.
+
+Structural changes:
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Step `read-context` | Gone. Its judgment is the item "Read before you ask" of `develop-objective`, which takes its facts and the helper `openspec-show`. Its Ref `sessions.planner-session` goes with it | "Read first" keeps only judgment: the start command prints what the step listed. The start command refuses a start outside the target's planner session and names that session, and the always-on rule `sessions.planner` states "One session … Never two" | owner, 2026-11-20 (the model, "The patterns the model applies"); roadmap item M2 |
+| Step `review-objective` | Gone, with its Ref `review.rigor`. Its criteria are the list "A sound objective" of `develop-objective` | One list for each artifact: the author works to the list that the step checked. No record is reduced that a later reader needs: the route refuses the intent entry while its Self-check section is empty | owner, 2026-11-20 (the Self-check section) |
+| Step `review-intent` | Gone, with its Ref `review.rigor`. The item "Compare" of `write-intent` and the Self-check section of the intent entry hold it | A Self-check section in place of a step in which the action reviews its own work | owner, 2026-11-20 (the Self-check section) |
+| Records | `idea-ledger` › review is gone | Both steps that produced it are gone. The intent entry's Self-check section is the fidelity proof, and the route refuses the entry while it is empty | owner, 2026-11-20 (the Self-check section) |
+| `develop-objective`, Ref | `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`, `follow-ups.new-ideas` and `openspec-show` are added | They come from `read-context`, whose reading this step now holds | owner, 2026-11-20 (the model, "The patterns the model applies"); roadmap item M2 |
+| `develop-objective`, Ref | `routing.follow-up-outcomes` is added | The item "Overlap, found up front" uses its paragraph "Proposed ideas". At the base `approve-and-pursue-now` cited the rule | placement model, question 4 |
+| `develop-objective`, Ref | `research.sources-and-depth` leaves | The step says "at a depth proportional to the idea's uncertainty and consequence" itself. The rule governs research, which `idea.research` plans; no other sentence of it applied here | placement model, question 4 |
+| `approve-and-pursue-now`, Ref | `planning.protected-meaning` and `routing.follow-up-outcomes` leave | Both are still on the card: `develop-objective` cites them. The step names `planning.protected-meaning` in its item "The pattern" | placement model, "A card pastes a rule whole" |
+| `approve-and-pursue-now`, Ref | `routing.close-with-a-trace` leaves | The rule is `fetched`. The line "Rare paths" names it and the command | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `approve-and-pursue-now`, Ref | `sessions.context` leaves | The route's command continues in this session. It cannot start, branch or choose a session until item Sb builds that, so no reset can be named to it | roadmap `action-framework`, item Sb; roadmap item M2 (the trial card) |
+| `approve-and-pursue-now`, Ref | `follow-up` leaves | The start command prints the list the step asks about (fact `follow-ups.raised`). The card still shows the helper, which `write-intent` cites | placement model, question 4 |
+| `record-evidence`, Ref | `evidence.validate-relative-to-claim` leaves | What a supplied report holds, with observed kept apart from inferred, is in the template `research` › report, which the card shows | placement model, question 2 |
+| Options, Stop, Ask, Mutates, Blocked if, Produces of the steps that stay; the routes | none |  |  |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -19,7 +37,7 @@ Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.inten
 | develop-objective 2 | card · kept | In `develop-objective`, after "What you decide". | |
 | develop-objective 3 | card · kept | The owner's decision boundary (A3; B1b H1 kept it). | |
 | develop-objective 4 | card · shortened | "Before the stop, check the objective against this list" and, in `approve-and-pursue-now`, "Present one finished objective, with the recommended defaults". | planning R199, R1044 |
-| review-objective 1 | card · shortened | The list "A sound objective", (a) to (h), in `develop-objective`: one list, used when developing and when checking. "Sensitive content" is cut from the list: the always-on rule `records.privacy` holds it. "The assessment the reviews use" is cut: `review.rigor` is for a review entry, and this action writes none in the trial. | planning R199, R201, R202, R1030, R1034, R1066 |
+| review-objective 1 | card · shortened | The list "A sound objective", (a) to (h), in `develop-objective`: one list, used when developing and when checking. "Sensitive content" is cut from the list: the always-on rule `records.privacy` holds it. "The assessment the reviews use" is cut: `review.rigor` is for a review entry, and this action writes none now. | planning R199, R201, R202, R1030, R1034, R1066 |
 | review-objective 2 | card · shortened | "Correct what falls short when the correction stays inside what the owner has said, and raise the rest at the stop." "Do not expand the objective for a nonblocking opportunity" is cut: item (d) and `planning.minimum-sufficiency` hold it. | planning R204, R205, R1067 |
 | review-objective 3 | removed · repeats | Each card states its own layer: "Overlap, found up front" here and "Overlap of the solution" in `change.propose`. | planning R1219 |
 | approve-and-pursue-now 1 | card · kept | | |
@@ -33,38 +51,79 @@ Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.inten
 | approve-and-pursue-now 12 | rule (routing.close-with-a-trace) · kept | "At the approval stop". | |
 | approve-and-pursue-now 13 | rule (routing.close-with-a-trace) · shortened | "At the approval stop": "shown here" becomes "shown at the stop", and the rule's own name is dropped. | owner 2026-11-15 (change `design-routing-follow-ups-and-focus`, confirmed meaning) |
 | approve-and-pursue-now 14 | removed · repeats | The always-on topic `follow-ups`, "Asking", says to ask about every unconfirmed follow-up in one list at the action's next stop, and the fact slot `follow-ups.raised` prints them. The proposed ideas brought forward are in "Overlap, found up front", and the Ask asks for the answers. | owner 2026-11-16 (design D10, D12 of change `design-routing-follow-ups-and-focus`) |
-| approve-and-pursue-now 15 | rule (routing.close-with-a-trace) · shortened | "Cleanup", moved there from `routing.follow-up-outcomes`: the orphaned follow-ups are listed at the stop that closes an idea. Printed at the stop when a closing path arises. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
-| approve-and-pursue-now 16 | removed · repeats | Sentence 17, kept, and `planning.protected-meaning`, "Write only what was confirmed" and "Wording corrections". | owner 2026-11-02 (A3; B1 design input) |
+| approve-and-pursue-now 15 | rule (routing.open-items-at-a-close) · shortened | "Cleanup", which is in that rule now: the orphaned follow-ups are listed at the stop that closes an idea. The line "Rare paths" names the rule for a closing path, and the stop of a pursued or left idea closes nothing. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| approve-and-pursue-now 16 | removed · repeats | Sentence 17, kept, and `planning.protected-meaning`, "Write only what was confirmed … Wording corrections". | owner 2026-11-02 (A3; B1 design input) |
 | approve-and-pursue-now 17 | card · kept | | |
 | write-intent 1–3 | card · kept | | |
 | write-intent 4 | template | `idea › intent`, "Self-check", "Differs from the approval". | planning R232, R1048 |
 | write-intent 5 | card · shortened | "No later review covers the intent, so this section is its fidelity proof." | planning R1213 |
 | write-intent 6 | card · kept | | |
-| review-intent 1 | template | `idea › intent`, "Self-check": what was checked, and how the written entry differs from what the owner approved. The route refuses the entry while the section is empty (trial patch). | planning R1213 |
+| review-intent 1 | template | `idea › intent`, "Self-check": what was checked, and how the written entry differs from what the owner approved. The route refuses the entry while the section is empty (design D8). | planning R1213 |
 | review-intent 2 | card · shortened | Joined with write-intent 5. | planning R1213 |
 | review-intent 3 | removed · repeats | Sentence 17 of `approve-and-pursue-now`: the wording is the agent's under the approval. `write-intent` 3 names the shape a repair must stay inside. | owner 2026-11-02 (A3) |
 | record-evidence 1 | card · shortened | The first clause is kept. What a supplied report holds is cut: the template `research › report` says it. | planning R179, R727 |
 | record-evidence 2–3 | card · kept | | |
 
+| New text | Why | Source |
+|---|---|---|
+| `develop-objective`: "Separate them with the owner. … A done item is a must-have when the objective is not achieved without it. … Every other done item is a nice-to-have, which a solution may leave out for a stated reason. … Mark each done item as one or the other. … and every done item is marked must-have or nice-to-have" | The objective's done items are each marked, so that a solution may leave a nice-to-have out for a stated reason | placement model, "Must-haves and nice-to-haves"; roadmap item M2 (owner, 2026-11-20, Human Acceptance of the trial cards) |
+| `develop-objective`: "Before the stop, check the objective against this list." | The author works to the list that `review-objective` checked | placement model, "One list for each artifact"; roadmap item M2 |
+| `approve-and-pursue-now`: "The stop follows the pattern of `planning.protected-meaning`." | The pattern is stated once, in the rule | placement model, "One pattern for the three approvals"; roadmap item M2 |
+| `approve-and-pursue-now`: "Three paths are rare: route the idea to an existing idea or target that it overlaps, withdraw it, or split the work with an item of another idea's sequence. … When the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, or before you propose a split, print `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` and show the trace table at this stop, before the choice is final." | The line that names the fetched rule, and with it the pasted rule that a close needs | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| `approve-and-pursue-now`: "The withdraw route refuses a close that lacks its disposition entry." | The boundary holds even if the rule is not fetched: the command refuses and prints the rule | design D8 (`close-incomplete`) |
+| `write-intent`: "Fill the entry's Self-check section … and the route refuses the entry while the section is empty" | The Self-check section takes the place of `review-intent` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+
 ## idea.research
 
-Element trace: `planning.mapping.md`, section `idea.research`. Steps: six become five. `conduct-where` joins `plan-questions`. `review-research` stays a step, because it checks returned work. Refs dropped: `evidence.experiments`, `sessions.context`, `sessions.orchestration`, `sessions.launches`, `sessions.waiting`, `sessions.route-kinds`, `sessions.owner-questions` and helper `session`. The step text names the command that prints each when its condition arises. Options of `conduct-where` go with the step; no route named them.
+Element trace: `planning.mapping.md`, section `idea.research`. Rewritten as an outcome card: six steps become five. `conduct-where` joins `plan-questions`. `review-research` stays a step, because it checks returned work. `conduct-here` and `plan-questions` are marked for item Sb in group G4 (example D).
+
+Structural changes:
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Step `conduct-where` | Gone. Its judgment is the item "Where each question is answered" of `plan-questions`, which takes its Ref `work.delegation`. Its Options go with it: no route named them. Its Ref `sessions.orchestration` is named by the line of `delegate-research` | One step plans each question and where it is answered. The choice is recorded per question in the plan, as before | roadmap item M2 (the trial card); owner, 2026-11-20 (one pattern for work handed on: the calling action plans the work) |
+| Records | The line of `research` › plan no longer names `conduct-where` | The step is gone; `plan-questions` writes what it wrote | The same |
+| `plan-questions`, Ref | `work.delegation` is added | From `conduct-where` | The same |
+| `research-needed`, Ref; `plan-questions`, Ref | `evidence.experiments` leaves both | The rule is `fetched`. The line "Spikes and experiments" of `research-needed` names it and the command, before an experiment is proposed | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `research-needed`, Ref; `review-research`, Ref | `sessions.context` leaves both | The route's command continues in this session. It cannot start, branch or choose a session until item Sb builds that, so no reset can be named to it. `delegate-research` names the rule in its line, for a unit handed back to its worker | roadmap `action-framework`, item Sb; roadmap item M2 (the trial card) |
+| `delegate-research`, Ref | `sessions.launches` and `sessions.waiting` leave | The rules are `fetched`. The line "Before the first launch" names them and the command | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `delegate-research`, Ref | `session` leaves | The same line prints `./osgk session help`, the helper's own text, before the first launch. A plan that delegates nothing never needs it | roadmap item M2 (the trial card); placement model, "Rare paths are named, and their rule is fetched" |
+| `review-research`, Ref | `sessions.route-kinds` leaves | The rule is `fetched`. The line "Before the first launch" of `delegate-research` names it: it applies only once a worker was started | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `review-research`, Ref | `sessions.owner-questions` leaves | `delegate-research` states the boundary for this card, "the worker never talks to the owner", and names the rule in its line. The rest of the rule is for a session that brings a worker's question to the owner, which arises only after a launch | placement model, question 4 |
+| Stop, Ask, Invokes, Passes, Expects, Then, Blocked if, Of, Against, Produces of the steps that stay; the routes | none |  |  |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1 | card · kept | | |
 | purpose 2 | removed · repeats | It restates five rules as "one decision path": `research.sources-and-depth`, `research.credible-choices`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory` and `evidence.experiments`. The first four are on the card. | planning R1168 |
-| research-needed 1–5 | card · kept | One sentence is added: print `evidence.experiments` before an experiment is proposed. | |
+| research-needed 1–5 | card · kept | | |
 | plan-questions 1–2 | card · kept | | |
 | conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
 | conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. "As research.execute would" stays, because it says whose work this is. One sentence is added: for a simple plan this is every question, and no worker is started (owner, 2026-11-20). | planning R1176 |
-| delegate-research 1–3 | card · kept | One sentence is added: print the session interface and six session rules before the first launch. | |
+| delegate-research 1–3 | card · kept | | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
+
+| New text | Why | Source |
+|---|---|---|
+| `research-needed`: "Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| `delegate-research`: "Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`." | The line that names the four fetched session rules, and with them the two pasted session rules and the helper's text that a launch needs | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
 
 ## idea.propose-sequence
 
-Element trace: `planning.mapping.md`, section `idea.propose-sequence`. Steps: five become four. `review-sequence` becomes the list "A sound sequence" and the Self-check section of the sequence entry. The record `idea-ledger › review` leaves the Records. A single change fills the Self-check section of its sequencing decision entry. Refs dropped: `roadmap.sequencing` (from the first step only), `sessions.context`, `review.rigor`, `docs.one-owner`.
+Element trace: `planning.mapping.md`, section `idea.propose-sequence`. Rewritten as an outcome card: five steps become four. `review-sequence` becomes the list "A sound sequence" and the Self-check section of the sequence entry. A single change fills the Self-check section of its sequencing decision entry.
+
+Structural changes:
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Step `review-sequence` | Gone, with its Refs `review.rigor`, `planning.explore-stance`, `planning.protected-meaning` and `docs.one-owner`. Its criteria are the list "A sound sequence" of `what-sequence`, and the Self-check section of the sequence entry holds the fidelity check | One list for each artifact, and a Self-check section in place of a self-review step. Item (e) of the list holds the one clause the step took from `docs.one-owner`. `planning.explore-stance` and `planning.protected-meaning` are still on the card | owner, 2026-11-20 (the Self-check section) |
+| Records | `idea-ledger` › review is gone | The step that produced it is gone. The route refuses the sequence entry, and the sequencing decision entry of a single change, while its Self-check section is empty | owner, 2026-11-20 (the Self-check section) |
+| `single-change-or-sequence`, Ref; `approve-sequence`, Ref | `roadmap.sequencing` leaves both | It is still on the card: `what-sequence` cites it, and the sequence is developed there | placement model, "A card pastes a rule whole" |
+| `single-change-or-sequence`, Ref; `approve-sequence`, Ref | `sessions.context` leaves both | The route's command continues in this session. It cannot start, branch or choose a session until item Sb builds that, so no reset can be named to it | roadmap `action-framework`, item Sb; roadmap item M2 (the trial card) |
+| `approve-sequence`, Ref | `planning.protected-meaning` leaves | It is still on the card: `what-sequence` cites it, and the step names it in its item "The pattern" | placement model, "A card pastes a rule whole" |
+| `approve-sequence`, Ref; `what-sequence`, Ref | `routing.follow-up-outcomes` leaves `approve-sequence` and is added to `what-sequence` | Item (d) of the list "A sound sequence" uses its paragraph "Proposed ideas". The asking at the stop is the always-on topic `follow-ups`, "Asking" | placement model, question 4 |
+| Options, Stop, Ask, Mutates, Produces of the steps that stay; the routes | none |  |  |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -79,9 +138,40 @@ Element trace: `planning.mapping.md`, section `idea.propose-sequence`. Steps: fi
 | write-sequence 1–4 | card · kept | | |
 | review-sequence 1 | card · shortened | The list "A sound sequence", (a) to (e), in `what-sequence`. "Says what the owner approved, no more and no less" is the Self-check section's "Differs from the approval"; "the first item is marked" is `write-sequence` 1. | planning R144, R953, R1001, R1210 |
 
+| New text | Why | Source |
+|---|---|---|
+| `single-change-or-sequence`: "For a single change, write the sequencing decision entry and fill its Self-check section; the route refuses the entry while the section is empty." | No review step runs on the path of a single change, so its entry carries the Self-check section | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+| `what-sequence`: "Before the stop, check the sequence against this list." | The author works to the list that `review-sequence` checked | placement model, "One list for each artifact"; roadmap item M2 |
+| `approve-sequence`: "The stop follows the pattern of `planning.protected-meaning`." | The pattern is stated once, in the rule | placement model, "One pattern for the three approvals"; roadmap item M2 |
+| `write-sequence`: "Fill the entry's Self-check section; the route refuses the entry while the section is empty." | The Self-check section takes the place of `review-sequence` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+
 ## change.propose
 
-Element trace: `planning.mapping.md`, section `change.propose`. Steps: seven become four. `review-solution` and `review-meaning` become the list "A sound solution" and the Self-check section of the design; `target-name` joins `what-solution`. The record `idea-ledger › review` leaves the Records. Refs dropped: `planning.compose-existing`, `roadmap.relationship`, `roadmap.sequencing`, `sessions.orchestration`, `sessions.context`, `sessions.planner-session`, `review.rigor`, `routing.close-with-a-trace` and helper `target-creation-check`.
+Element trace: `planning.mapping.md`, section `change.propose`. Rewritten as an outcome card: seven steps become four. `review-solution` and `review-meaning` become the list "A sound solution" and the Self-check section of the design; `target-name` joins `what-solution`. `planning.compose-existing` is folded into `what-solution`.
+
+Structural changes:
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Step `review-solution` | Gone, with its Ref `review.rigor`. Its criteria are the list "A sound solution" of `what-solution`, which takes its helpers `follow-up`, `active-changes` and `active-change-paths` for the item "Overlap of the solution" | One list for each artifact: the author works to the list that the step checked | owner, 2026-11-20 (the Self-check section) |
+| Step `review-meaning` | Gone, with its Ref `review.rigor`. The Self-check section that ends the design holds it, and the route refuses the change while the section is empty | A Self-check section in place of a self-review step. `review.planning` reviews the written meaning afterwards, as before | owner, 2026-11-20 (the Self-check section) |
+| Step `target-name` | Gone. Its judgment is the item "The name" of `what-solution` | The name is fixed with the solution and approved with the meaning; a step of two sentences with no field of its own | owner, 2026-11-20 (the model, "The patterns the model applies"); roadmap item M2 |
+| Records | `idea-ledger` › review is gone | The two steps that produced it are gone. The design's Self-check section and the plan review hold their purpose | owner, 2026-11-20 (the Self-check section) |
+| `what-solution`, Ref | `follow-up`, `active-changes` and `active-change-paths` are added | From `review-solution`: the overlap is found while the solution is developed | owner, 2026-11-20 (the Self-check section) |
+| `what-solution`, Ref; `single-change-or-sequence`, Ref | `planning.change-boundaries` is added to `what-solution`, and leaves `single-change-or-sequence` | Item (f) of the list, "It is one change, not several", is judged while the solution is developed. The rule is on the card either way | placement model, "One list for each artifact" |
+| `what-solution`, Ref | `routing.follow-up-outcomes` is added | The item "Overlap of the solution" uses its paragraph "Proposed ideas". At the base `approve-meaning` cited the rule | placement model, question 4 |
+| `what-solution`, Ref | `planning.compose-existing` leaves | The rule is folded into the step, word for word, and is gone from the catalogue: this is the one action that cited it | placement model, "Rules cited by one action or by none"; the adoption, correction 2 |
+| `what-solution`, Ref; `single-change-or-sequence`, Ref | `roadmap.relationship` leaves both | The rule is `fetched`. The line "A sequence item" of `single-change-or-sequence` names it and the command | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `what-solution`, Ref | `sessions.orchestration` leaves | The rule is `fetched`. The line "Who does the work" names it and the command | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `single-change-or-sequence`, Ref | `roadmap.sequencing` leaves | The line "A sequence item" names it in the same call as `roadmap.relationship`: it applies here only to a sequence item. The rule stays `pasted`, for `idea.propose-sequence` | roadmap item M2 (the trial card); placement model, "The line that names a fetched rule" (one call) |
+| `single-change-or-sequence`, Ref; `approve-meaning`, Ref | `sessions.context` leaves both | The route's command continues in this session. It cannot start, branch or choose a session until item Sb builds that, so no reset can be named to it | roadmap `action-framework`, item Sb; roadmap item M2 (the trial card) |
+| `approve-meaning`, Ref | `planning.protected-meaning`, `planning.minimum-sufficiency` and `routing.follow-up-outcomes` leave | All three are still on the card: `what-solution` cites them. The step names `planning.protected-meaning` in its item "What to present" | placement model, "A card pastes a rule whole" |
+| `approve-meaning`, Ref | `routing.close-with-a-trace` leaves | The rule is `fetched`. The line "Rare paths" names it and the command | design D3; owner, 2026-11-20 (special rules are fetched) |
+| `approve-meaning`, Ref | `routing.open-items-at-a-close` is added | Approving closes the idea as `became` on the ordinary route, so what a close needs is pasted here (the adoption, correction 3) | archived change `trial-outcome-cards`, `findings.md`, RF1; design D3 |
+| `approve-meaning`, Ref | `target-name` leaves the steps it refers to | The step is gone; `what-solution`, which the Ref still names, fixes the name | owner, 2026-11-20 (the model, "The patterns the model applies"); roadmap item M2 |
+| `write-meaning`, Ref | `sessions.planner-session` leaves | The step holds the paragraph it used, "A change's commands run in its worktree", word for word in its item "Work in the worktree". The start command refuses a start outside the planner session, and the always-on rule `sessions.planner` states the rest | placement model, question 4 |
+| `write-meaning`, Ref | `target-creation-check` leaves | `worktree create`, which the step runs, runs that check itself and prints its result | item P (owner 2026-11-17, change `adopt-placement-decision`, design D1); placement model, question 1 |
+| Options, Stop, Ask, Mutates, Blocked if, Produces of the steps that stay; the routes | none |  |  |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -95,11 +185,11 @@ Element trace: `planning.mapping.md`, section `change.propose`. Steps: seven bec
 | review-solution 3 | card · shortened | "Overlap of the solution": the solution's files and state against every active change's, and the ideas whose summaries name the same capabilities. The sentence about the other layer is cut. | planning R1219 |
 | target-name 1 | card · kept | In `what-solution`, "The name". | |
 | target-name 2 | card · shortened | "It is approved with the meaning." That the branch and folder are created under the name is `write-meaning` 1. | planning R1191 |
-| single-change-or-sequence 1–3 | card · kept | One sentence is added: for a sequence item, print `roadmap.relationship` and `roadmap.sequencing`. | |
+| single-change-or-sequence 1–3 | card · kept | | |
 | approve-meaning 1 | card · kept | | |
 | approve-meaning 2 | card · shortened | Kept: the opening; the before-and-after meaning; the problem, the explored direction and the design decisions with the alternatives rejected; the governing sequence item or standalone objective; the specification impact; how each done item is reached; the baseline and what was removed or routed; and the whole clause on the effect envelope. Cut as repeats of `planning.protected-meaning`, "What the explanation conveys", which is on the card: the recommendation and why ("The practical recommendation, the intended result and why"), the boundaries that change and stay ("the meaning that changes and the meaning, boundaries and non-goals that stay"), and the affected artifacts and consequences ("the affected artifacts and the material consequences for dependencies, risk, documentation, evidence, acceptance and sequence"). | planning R45c, R511, R512, R513, R514, R515, R516, R517, R522c |
 | approve-meaning 3 | card · kept | What approval sets going. | |
-| approve-meaning 4 | removed · repeats | `planning.protected-meaning`, "The pattern" and "Confirm before writing". | planning R524a |
+| approve-meaning 4 | removed · repeats | `planning.protected-meaning`, "The pattern … Confirm before writing". | planning R524a |
 | approve-meaning 5 | removed · held | The Ask of the stop asks for "the owner's disposition" of an overlap, and item (c) of the list requires every overlap stated with how it is managed. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 6 | rule (routing.close-with-a-trace) · shortened | "Overlap with an item of another idea's sequence": the sentence gains "At `change.propose`" and is otherwise whole. The card says to print the rule first. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 7 | rule (routing.close-with-a-trace) · kept | The same paragraph. | |
@@ -109,12 +199,23 @@ Element trace: `planning.mapping.md`, section `change.propose`. Steps: seven bec
 | approve-meaning 12 | card · shortened | "Every open follow-up for the idea is settled here: …". The ordinal is dropped. | owner 2026-11-16 (design D11, for-owner Q12) |
 | approve-meaning 13–14 | card · kept | | |
 | approve-meaning 15 | card · shortened | "List also the proposed ideas brought forward: …". | owner 2026-11-16 (design D12) |
-| approve-meaning 16 | card · shortened | "Approving closes the idea, with the disposition became: …". The command that lists the orphaned follow-ups and the two recommendations are added from `routing.follow-up-outcomes`, "Cleanup". | owner 2026-11-16 (design D10) |
-| write-meaning 1–4 | card · kept | Two sentences are added after the first: the Self-check section of the design. | |
+| approve-meaning 16 | card · shortened | "Approving closes the idea, with the disposition became: …". The command that lists the orphaned follow-ups and the two recommendations are from `routing.open-items-at-a-close`, "Cleanup", which the card pastes. | owner 2026-11-16 (design D10) |
+| write-meaning 1–4 | card · kept | | |
 | write-meaning 5–7 | code | Helper `worktree` (built): `create` reuses the change's own branch and worktree, and an empty branch left by an interrupted first run, and refuses any other. It prints its Definition when it is used. That the two artifacts are rewritten whole is `write-meaning` 1, "write … whole". | item P (owner 2026-11-17, change `adopt-placement-decision`, design D1) |
 | write-meaning 8–9 | code | `worktree create` runs `target-creation-check` itself and prints its result, with the change's own branch as reuse. | item P (owner 2026-11-17, change `adopt-placement-decision`, design D1) |
 | write-meaning 10 | card · shortened | Replaced by the two sentences of `sessions.planner-session`, "A change's commands run in its worktree", which say the same and more. | item P (owner 2026-11-17) |
 | write-meaning 11–12 | card · kept | | |
 | write-meaning 13 | removed · repeats | `write-meaning` 3 and the two sentences on the worktree. | item P (owner 2026-11-17) |
-| write-meaning 14 | card · shortened | "its review entries" is cut from the list of the idea's drafts: the action writes none in the trial. | change `planning-action-commands` (item C3b), design D9 |
-| review-meaning 1 | template | The design's "Self-check" section, which `write-meaning` asks for: how the written proposal and design differ from what the owner approved. What the proposal and design contain is `write-meaning` 1, kept. The route refuses the change while the section is empty (trial patch). | planning R1221 |
+| write-meaning 14 | card · shortened | "its review entries" is cut from the list of the idea's drafts: the action writes none now. | change `planning-action-commands` (item C3b), design D9 |
+| review-meaning 1 | template | The design's "Self-check" section, which `write-meaning` asks for: how the written proposal and design differ from what the owner approved. What the proposal and design contain is `write-meaning` 1, kept. The route refuses the change while the section is empty (design D8). | planning R1221 |
+
+| New text | Why | Source |
+|---|---|---|
+| `what-solution`: "print `./osgk rule sessions.orchestration` before you act on it" | The line that names the fetched rule. The trial's line lacked the act to hold back | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| `what-solution`: "Before the stop, check the solution against this list. … and each nice-to-have is either reached or left out for a stated reason" | The author works to the list that `review-solution` checked; the nice-to-haves follow the intent's marking | placement model, "One list for each artifact"; roadmap item M2; placement model, "Must-haves and nice-to-haves"; roadmap item M2 (owner, 2026-11-20, Human Acceptance of the trial cards) |
+| `single-change-or-sequence`: "For a sequence item, first print `./osgk rule roadmap.relationship roadmap.sequencing`." | The line that names the fetched rule, and with it the pasted rule on sequencing | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| `approve-meaning`: "The stop follows the pattern of `planning.protected-meaning`. … and which nice-to-haves are left out" | The pattern is stated once, in the rule; the nice-to-haves follow the intent's marking | placement model, "One pattern for the three approvals"; roadmap item M2; placement model, "Must-haves and nice-to-haves"; roadmap item M2 (owner, 2026-11-20, Human Acceptance of the trial cards) |
+| `approve-meaning`: "Two paths are rare: the owner routes the idea to an existing target that the solution overlaps, or withdraws it because the objective or its solutions are unwise or unjustified. … When the owner weighs or chooses either, or for an overlap with an item of another idea's sequence, print `./osgk rule routing.close-with-a-trace` and show its trace table at this stop, before the choice is final." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| `approve-meaning`: "The withdraw route refuses a close that lacks its disposition entry." | The boundary holds even if the rule is not fetched: the command refuses and prints the rule | design D8 (`close-incomplete`) |
+| `write-meaning`: "End the design with a section `## Self-check`: what you checked against the list in `what-solution`, what is uncertain, and how the written proposal and design differ from what the owner approved. … The route refuses the change while that section is empty." | The Self-check section takes the place of `review-meaning` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+| `write-meaning`: "Start the disposition with `./osgk record-header --file ideas/<slug>/ledger.md --record idea-ledger --kind disposition --outcome became --target "change <name>"`, which writes its header with the `outcome` and `target` lines; the route refuses a disposition that lacks them." | The one refusal of the trial's run was a `became` disposition without its `outcome` and `target` lines. The helper writes both when asked (`bin/record.mjs`, read; the route's refusal names the same call), so the step names how (the adoption, correction 4) | archived change `trial-outcome-cards`, `findings.md`, Stage 2 (the refused attempt of run `f-1`, call 29) |

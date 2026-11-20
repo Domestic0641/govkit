@@ -1,4 +1,4 @@
-<!-- draft (agent), from the earlier Contents text. 2026-10-26 (templates sitting): Properties: none declared; write mode tick (a question is ticked when its report answers it). Written by idea.research (research-needed, plan-questions, conduct-where). Header written by the helper as front matter (owner, 2026-10-27): the lines from entry or version to summary; the entry's declared properties follow in the same block, so the whole block is one queryable record. Replace each instruction line with the content. -->
+<!-- draft (agent), from the earlier Contents text. 2026-10-26 (templates sitting): Properties: none declared; write mode tick (a question is ticked when its report answers it). Written by idea.research (research-needed, plan-questions). Header written by the helper as front matter (owner, 2026-10-27): the lines from entry or version to summary; the entry's declared properties follow in the same block, so the whole block is one queryable record. Replace each instruction line with the content. -->
 
 entry: <number, chronological in this artifact>
 kind: plan

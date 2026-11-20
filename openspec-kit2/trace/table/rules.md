@@ -4,120 +4,144 @@ One section for each rule that is not always-on at the base, and one for each ru
 
 ## routing.close-with-a-trace
 
-Not pasted on a trial card. The two approval stops say to print it (`./osgk rule routing.close-with-a-trace`) when the owner weighs or chooses route elsewhere or withdraw for an idea with committed records, and before a split is proposed. The route `withdraw` prints it when it refuses a close without its disposition entry (trial patch). It gains the sentences on these paths that the two stops held, and the closing paragraphs of `routing.follow-up-outcomes`.
+Applies: `pasted` at the base, `fetched` now. The rule is the trace table of the three rare closes: route elsewhere (absorbed or superseded) and withdraw. The line "Rare paths" names it in `approve-and-pursue-now` of `idea.intent` and in `approve-meaning` of `change.propose`, the two cards that carried it at the base. The route `withdraw` prints it when it refuses a close without its disposition entry. It gains the sentences on these paths that the two stops held; their rows are in `actions.md`.
+
+The five tests: (1) the owner weighs or chooses route elsewhere or withdraw, or the agent is about to propose a split; (2) the ordinary path of both actions ends in an approval, and the trial's run met none of the three; (3) the line holds the choice back until the trace table is shown; (4) the card names the three paths itself; (5) the stop, the options and the disposition entry stay on the card and in the routes.
+
+Its paragraph "Other open items" is not fetched: `change.propose` closes the idea as `became` on its ordinary route and needs it there (correction 3 of the adoption; archived change `trial-outcome-cards`, `findings.md`, RF1). It is in the pasted rule `routing.open-items-at-a-close`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · on demand | Unchanged, and printed when a closing path arises. |  |
-| 6.1–6.2 | rule · shortened | Each of the two list items pointed to a paragraph of `routing.follow-up-outcomes`. The paragraph is now in this rule, so the pointer reads ("Closing an idea", below) and ("The closing rule", below). | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
-| 6.3–8.2 | rule · on demand |  |  |
+| 1.1–4.2 | rule · kept |  |  |
+| 5.1 | rule (routing.open-items-at-a-close) · kept | Moved with its list, under the same lead. Every close needs it, and the ordinary close is on the card of `change.propose`, which pastes that rule. |  |
+| 6.1–6.2 | rule (routing.open-items-at-a-close) · shortened | Each of the two list items pointed to a paragraph of `routing.follow-up-outcomes`. That paragraph is now in the same rule as the list, so the pointer reads ("Closing an idea", below) and ("The closing rule", below). | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
+| 6.3–7.2 | rule (routing.open-items-at-a-close) · kept |  |  |
+| 8.1–8.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "At `change.propose` the owner may also withdraw the idea because the objective or its solutions are unwise or unjustified." | The rule is read at the stop of either action, so it says which withdrawal belongs to `change.propose` alone. The Ask of `approve-meaning` names it at the base | change `adopt-outcome-cards`, `adoption/README.md` ("The four trial actions are adopted as the trial left them"); roadmap item M2 |
 
 ## routing.follow-up-outcomes
 
-The trial text keeps "Proposed ideas", which three of the cards use. The closing paragraphs move to `routing.close-with-a-trace`, and one paragraph is added, "Closing and cleanup", which says where they are: the always-on topics `open-items` and `follow-ups` point to this rule for them.
+The rule keeps "Proposed ideas", the judgment that five cards share. Its closing paragraphs are now the pasted rule `routing.open-items-at-a-close`. One paragraph is added, "Closing and cleanup", which says where they are: the always-on topics `open-items` and `follow-ups` point to this rule for them.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–1.3 | removed · repeats | The always-on topic `follow-ups`, "Asking": one list with one question at the action's next stop, `point` for a yes and `drop` for a no. The fact slot `follow-ups.raised` prints the list, and it shows only what is still unconfirmed. | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
-| 2.1 | rule (routing.close-with-a-trace) · kept | "The closing rule", printed at the stop when a closing path arises. The always-on topic `follow-ups`, "Before a close", states it too. |  |
-| 2.2, 3.1–3.3 | later | `change.complete`. |  |
+| 2.1–2.2, 3.1–3.3 | rule (routing.open-items-at-a-close) · kept | Moved whole, under their own leads. `change.complete` archives on its ordinary path and pastes that rule. The other four cards archive no change. |  |
 | 4.1–4.5 | removed · repeats | The card of `change.propose` states it, and no other action needs it: "Follow-ups at this stop" in `approve-meaning`, and `write-meaning` on `done`, `point` and `drop`. The always-on topic `open-items`, "Before a close", states the rule and its one exception. | owner 2026-11-16 (design D11, for-owner Q12; design D12) |
-| 5.1–5.2, 6.1–6.2, 7.1–7.4, 10.1–10.3 | rule (routing.close-with-a-trace) · kept | Moved whole, under their own leads. On the ordinary path of `change.propose` the card says to list the orphaned follow-ups, each with a recommendation. |  |
-| 8.1–9.3 | rule · kept | "Proposed ideas": the judgment three cards share. |  |
+| 5.1–5.2, 6.1–6.2, 7.1–7.4, 10.1–10.3 | rule (routing.open-items-at-a-close) · kept | Moved whole, under their own leads. `change.propose` and `change.complete` close an idea or a change on their ordinary path and paste that rule. `idea.intent` closes an idea only on a rare path, and its line "Rare paths" names the rule with `routing.close-with-a-trace` in one call. `idea.propose-sequence` and `review.planning` close nothing. |  |
+| 8.1–9.3 | rule · kept | "Proposed ideas". |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "The closing rule, closing an idea, the orphaned follow-ups and the cleanup moments are in `routing.open-items-at-a-close`, which the cards of `change.propose` and `change.complete` carry; elsewhere, print it with `./osgk rule routing.open-items-at-a-close`. … What an idea settles when it becomes a change is on the card of `change.propose`." | The always-on topics `open-items` and `follow-ups` point to this rule for the paragraphs that moved, so it says where they are | change `adopt-outcome-cards`, design D3; roadmap item M2 (the trial text, which pointed to `routing.close-with-a-trace`) |
 
 ## sessions.planner-session
 
-Not cited by a trial step. Unchanged in `framework.md`.
+Unchanged, and `pasted` as at the base: steps of five later actions cite it. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | code | The start command (`bin/action.mjs`, the planner-session lookup) refuses a start in a session that is not the target's planner session, and names that session. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 1.2–1.3 | removed · repeats | The always-on rule `sessions.planner`, "One session" and "Never two". The run block of every card names the primary checkout as the place of the drafts. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 2.1–2.2 | card (change.propose) · kept | In `write-meaning`: only this action of the four creates a worktree. |  |
-| 3.1–3.2 | code | `osgk session find` names the planner session, and the start command uses the same lookup. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 4.1–4.3 | code | The start command writes the label that makes a session the planner session. A route cannot start a session until item Sb builds it. M3: Sb. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 5.1–5.4 | removed · repeats | The always-on rule `sessions.planner`, "Never two": take the work over only on the owner's explicit yes that names that session. | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
-| 6.1–6.2 | later | The actions that start a worker, a reviewer or an executor. Neither `idea.intent` nor `change.propose` starts one. `idea.research`, which does, keeps the boundary in `delegate-research` and prints `sessions.owner-questions` before a launch. |  |
-| 7.1–7.3 | removed · repeats | The always-on topic `context-rules`, "Read from the repository". | owner 2026-11-15 and 2026-11-16 (change `design-planner-session-and-launches`, design D5) |
+| 1.1–3.2 | rule · kept |  |  |
+| 4.1–4.3 | rule · kept | Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |  |
+| 5.1–7.3 | rule · kept |  |  |
 
 ## sessions.route-kinds
 
-Unchanged. Not pasted: `delegate-research` says to print it before the first launch. No route of the four built actions hands work to another session until item Sb builds that; a delegate step does.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. It says what a route's command does when work passes to another session, and who closes a session that has finished. Named, with `sessions.launches` and `sessions.waiting` in one call, by `delegate-research` of `idea.research` ("Before the first launch"), `delegate-tasks` of `change.execute` ("Before the first launch"), `execute-now-or-hold` of `review.planning` and `correction-reach` of `review.dispose` ("Before a launch"): the four cards that carried it at the base.
+
+The five tests: (1) the agent is about to start another session, which is a choice it makes; (2) a session that keeps the work in its own context never does, and the trial's run did not; (3) the line holds the launch back until the rules are printed; (4) the line's own words name the situation; (5) no stop, record or exit is in the rule. A later group splits the rule if the ordinary path of one of its actions needs a part of it pasted (task 8.2 and the tasks like it).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.4 | rule · on demand | It applies only when research is delegated: "When a session has finished" says who closes a worker. |  |
+| 1.1–6.4 | rule · kept |  |  |
 
 ## sessions.context
 
-Unchanged. Not pasted: `delegate-research` says to print it before the first launch. The four built actions run in the planner session, and their route commands cannot start, branch or choose a session until item Sb builds that; a delegate step can hand a unit back.
+Unchanged, and `pasted` as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9 in group G4. No step of the four built actions cites it now: their route commands continue in the same session and cannot start, branch or choose one until item Sb builds that (the "Structural changes" of each action). `delegate-research` of `idea.research` names it in the call of its line "Before the first launch", for a unit handed back to its worker and for the line that records a reset.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–11.2 | rule · on demand | It applies only when research is delegated: a unit handed back to its worker, and the line that records a reset. |  |
+| 1.1–11.2 | rule · kept |  |  |
 
 ## sessions.owner-questions
 
-Unchanged. Not pasted: `delegate-research` says to print it before the first launch.
+Unchanged, and `pasted` as at the base: steps of five later actions cite it. Example D adds a paragraph in group G4. `review-research` of `idea.research` no longer cites it: `delegate-research` states the boundary ("the worker never talks to the owner") and names the rule in the call of its line "Before the first launch".
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–7.2 | rule · on demand | It applies only when research is delegated. |  |
+| 1.1–7.2 | rule · kept |  |  |
 
 ## sessions.launches
 
-Unchanged. Not pasted: `delegate-research` says to print it before the first launch.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by `delegate-research` of `idea.research` ("Before the first launch"), `delegate-tasks` of `change.execute` ("Before the first launch"), `execute-now-or-hold` of `review.planning` and `correction-reach` of `review.dispose` ("Before a launch"): the four cards that carried it at the base.
+
+The five tests: (1) the agent is about to start another session, which is a choice it makes; (2) a session that keeps the work in its own context never does, and the trial's run did not; (3) the line holds the launch back until the rules are printed; (4) the line's own words name the situation; (5) no stop, record or exit is in the rule. A later group splits the rule if the ordinary path of one of its actions needs a part of it pasted (task 8.2 and the tasks like it).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–15.2 | rule · on demand | It applies only when research is delegated. M3: command candidate 4 of M1 (`osgk session start` prints the approval table when it refuses). |  |
+| 1.1–2.6 | rule · kept |  |  |
+| 3.1–5.2 | rule · kept | Mark: `session` (Sb): `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers (command candidate 4 of item M1). |  |
+| 6.1–15.2 | rule · kept |  |  |
 
 ## sessions.waiting
 
-Unchanged. Not pasted: `delegate-research` says to print it before the first launch.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by `delegate-research` of `idea.research` ("Before the first launch"), `delegate-tasks` of `change.execute` ("Before the first launch"), `execute-now-or-hold` of `review.planning` and `correction-reach` of `review.dispose` ("Before a launch"): the four cards that carried it at the base. The always-on rule `sessions.planner`, "At each owner message", tells a planner session what to do while another session works on its target, so nothing needed to recognise that moment is fetched.
+
+The five tests: (1) the agent is about to start another session, which is a choice it makes; (2) a session that keeps the work in its own context never does, and the trial's run did not; (3) the line holds the launch back until the rules are printed; (4) the line's own words name the situation; (5) no stop, record or exit is in the rule. A later group splits the rule if the ordinary path of one of its actions needs a part of it pasted (task 8.2 and the tasks like it).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.1 | rule · on demand | It applies only when research is delegated. |  |
+| 1.1–8.1 | rule · kept |  |  |
 
 ## sessions.orchestration
 
-Unchanged. Not pasted: `delegate-research` and `what-solution` each name the condition and the command that prints it.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "Who does the work" of `what-solution` (`change.propose`) and of `next-tasks` (`change.execute`), and by the line "Before the first launch" of `delegate-research` (`idea.research`): the three cards that carried it at the base.
+
+The five tests: (1) the owner prescribes who does the work and with which model, or asks for a design of that, in a message; (2) where the owner says nothing the default pattern applies, and no run has met the situation; (3) the line says to print the rule before acting on the owner's words; (4) the line names the situation; (5) the rule changes who does the work and never which records, approvals or reviews there are.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.1 | rule · on demand | It applies only when the owner prescribes who does the work, or asks for a design of that. |  |
+| 1.1–8.1 | rule · kept |  |  |
 
 ## planning.explore-stance
 
+The paragraph "In a review" is split off as the pasted rule `planning.explore-in-review`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–1.3 | rule · kept | Boundary or judgment that the trial cards use. |  |
+| 1.1–1.3 | rule · kept |  |  |
 | 2.1 | removed · repeats | The always-on rule `owner.requests`, "Consequential questions only": ask only questions whose answer can change something, and say why each matters and what its answer changes. | planning R260 |
 | 2.2–5.2 | rule · kept |  |  |
-| 6.1–6.2 | later | The review actions. |  |
+| 6.1–6.2 | rule (planning.explore-in-review) · kept | Only a review applies the stance read-only. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## planning.minimum-sufficiency
 
+The sentence on implementation and the paragraphs "Restoration needs no request" and "In review" are split off as the pasted rule `planning.sufficiency-after-approval`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–1.5 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 1.6 | later | `change.execute`. |  |
+| 1.1–1.5 | rule · kept |  |  |
+| 1.6 | rule (planning.sufficiency-after-approval) · kept | Under the lead "The smallest implementation". It applies once a plan is approved, which no action of the four built ones reaches. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 2.1–5.3 | rule · kept |  |  |
-| 6.1 | later | `change.execute` and the recovery of a spec. |  |
-| 7.1–7.6 | later | The review actions and `review.dispose`. |  |
+| 6.1 | rule (planning.sufficiency-after-approval) · kept | It applies to an implementation that violates accepted requirements. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 7.1–7.6 | rule (planning.sufficiency-after-approval) · kept | It is for a gate review and for `review.dispose`. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## planning.outcome-fidelity
 
+The sentence on execution and three paragraphs are split off as the pasted rule `planning.fidelity-in-delivery`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–1.2 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 1.3 | later | `change.execute`. |  |
-| 2.1–2.3 | later | Acceptance and completion. |  |
+| 1.1–1.2 | rule · kept |  |  |
+| 1.3 | rule (planning.fidelity-in-delivery) · kept | Under the lead "Unfinished until done". It applies during execution. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 2.1–2.3 | rule (planning.fidelity-in-delivery) · kept | It applies before acceptance or completion. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 3.1–3.2 | rule · kept |  |  |
-| 4.1–4.3 | later | Execution, delivery review and acceptance. |  |
+| 4.1–4.3 | rule (planning.fidelity-in-delivery) · kept | It applies when real use shows an unexpected problem: in execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 5.1–7.3 | rule · kept |  |  |
-| 8.1–8.2 | later | The correction route, after delivery. |  |
+| 8.1–8.2 | rule (planning.fidelity-in-delivery) · kept | It applies to owner evidence that arrives after a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## planning.protected-meaning
 
@@ -126,6 +150,12 @@ Every sentence is kept. Two paragraphs are added, "The pattern" and "The self-ch
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–8.2 | rule · kept | The core boundary of the three approval stops. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "An objective, a sequence and the meaning of a change are each settled in the same way. … Develop it with the owner, and check it against the list on the action's card. … Stop, and explain it as this rule says." | One pattern for the three approvals, stated once, so that each approval step says only what is particular to it (the model, "The patterns the model applies") | roadmap item M2 ("One pattern for the three approvals"); change `adopt-outcome-cards`, `adoption/README.md` ("The four trial actions are adopted as the trial left them") |
+| "Write exactly what was approved. … Then compare what was written with what was approved." | The same | The same |
+| "The record of each of the three has a Self-check section. … Fill it after the write: what you checked, what is uncertain, and how the result differs from what was approved. … The route refuses the record while the section is empty." | A Self-check section takes the place of the self-review steps | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
 
 ## planning.change-boundaries
 
@@ -137,29 +167,29 @@ Unchanged.
 
 ## planning.compose-existing
 
-Unchanged. Not pasted: `change.propose` is the one action of the four that cites it. Its first sentence is on that card, with the condition and the command that prints the rest.
+Folded into the card of `change.propose`, the one action whose step cited it, and gone from the Rules catalogue (the model, "Rules cited by one action or by none"). It is not fetched: the reading of the trial's run found that its condition "is a matter of reading", because composing what exists is the ordinary way to a solution, so tests 1 and 2 fail (correction 2 of the adoption).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | card (change.propose) · kept | "Compose before building", in `what-solution`. |  |
-| 1.2, 2.1–2.2, 3.1–3.2 | rule · on demand | Printed before the agent wraps or extends an upstream tool, or duplicates behaviour that exists; the card names the condition. |  |
-| 4.1 | later | The review actions. |  |
+| 1.1–4.1 | card (change.propose) · kept | In `what-solution`, the item "Compose before building" and the three items under it. Sentence 4.1 stays with the others: no review action cited the rule at the base, and on this card it tells the author what the delivery review holds the result to. |  |
 
 ## roadmap.relationship
 
-Unchanged. Not pasted: `single-change-or-sequence` of `change.propose` says to print it for a sequence item.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "A sequence item" of `single-change-or-sequence` (`change.propose`), `owner-acceptance` (`change.complete`), `envelope-and-sequence` (`review.planning`), `review-delivery` (`review.delivery`) and `correction-reach` (`review.dispose`): the five cards that carried it at the base.
+
+The five tests: (1) the change is an item of a sequence, which its origin entry and the fact `sequence.item-status` show when the action starts; (2) a standalone change never meets the rule, and the runs of the test task did not; (3) each line says to print the rule before the step's judgment; (4) each card says "a sequence item" itself, and `change.propose` keeps on its card that the meaning stays inside the item's result and scope; (5) no stop, record or exit is in the rule: the completion entry, the origin entry and the realized question stay on the cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.3 | rule · on demand | It applies only when the change is an item of a sequence. |  |
+| 1.1–8.3 | rule · kept |  |  |
 
 ## roadmap.sequencing
 
-Unchanged. Pasted on the card of `idea.propose-sequence`; `change.propose` says to print it for a sequence item.
+Unchanged, and `pasted`: `what-sequence` of `idea.propose-sequence` cites it. `change.propose` no longer cites it and names it, with `roadmap.relationship`, in the call of its line for a sequence item.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.1 | rule · kept | The judgment of the sequence. |  |
+| 1.1–4.1 | rule · kept |  |  |
 
 ## research.sources-and-depth
 
@@ -179,14 +209,16 @@ Unchanged.
 
 ## evidence.validate-relative-to-claim
 
+The paragraphs "Not applicable versus not verified" and "A skipped check never passes" are split off as the pasted rule `evidence.skipped-checks`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 6.1–6.5, 7.1–7.2 | later | Verification of a delivery: its checks, and what counts as skipped. |  |
+| 1.1–5.1 | rule · kept |  |  |
+| 6.1–7.2 | rule (evidence.skipped-checks) · kept | They are for the verification of a plan, a delivery or a finding: its checks, and what counts as skipped. The research cards verify no such check. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.exploratory-vs-confirmatory
 
-Unchanged. The trial template of `research › report` no longer names it, because the template states it; so the card of `idea.intent` no longer carries it.
+Unchanged. The template of `research` › report no longer names it, because the template states it; so the card of `idea.intent` no longer carries it.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -194,70 +226,136 @@ Unchanged. The trial template of `research › report` no longer names it, becau
 
 ## evidence.least-elaborate-method
 
+Three paragraphs are split off as the pasted rule `evidence.proof-work`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–2.2 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 3.1–3.2 | later | `change.write` and the reviews: claims about agent behaviour. |  |
-| 4.1–4.2 | later | `change.write`: proof machinery in a plan. |  |
-| 5.1–5.4 | later | `change.execute`: a proof workstream. |  |
+| 1.1–2.2 | rule · kept |  |  |
+| 3.1–5.4 | rule (evidence.proof-work) · kept | They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.reuse-truthfully
 
+One sentence and the paragraph "Broader evidence and acceptance evidence" are split off as the pasted rule `evidence.reuse-in-a-change`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 1.2 | later | `change.write`: a plan that reuses evidence from an earlier change. |  |
+| 1.1 | rule · kept |  |  |
+| 1.2 | rule (evidence.reuse-in-a-change) · kept | Under the lead "Evidence from an earlier change". It is for a plan that reuses an earlier change's evidence. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 2.1–3.3 | rule · kept |  |  |
-| 4.1–4.4 | later | Execution, delivery review and acceptance. |  |
+| 4.1–4.4 | rule (evidence.reuse-in-a-change) · kept | It is for execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.experiments
 
-Unchanged. Not pasted: `research-needed` says to print it before an experiment is proposed.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "Spikes and experiments" of `research-needed` (`idea.research`) and by the line "An experiment" of `investigate` (`research.execute`), `write-plan` (`change.write`), `do-here` (`change.execute`), `do-task` (`execute.worker`), `research-settled` (`review.planning`) and `outcome-evidenced` (`review.delivery`): the seven cards that carried it at the base.
+
+The five tests: (1) the agent is about to propose, plan, run or judge an experiment; (2) `evidence.least-elaborate-method`, "When an experiment is chosen", which the planning cards paste, puts an experiment last, and no run of the test task held one; (3) each line holds that act back until the gate is printed; (4) the same pasted paragraph says when an experiment may be chosen at all; (5) the stop for costly research stays in `plan-questions`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.4 | rule · on demand | It applies only when an experiment is proposed. |  |
+| 1.1–6.4 | rule · kept |  |  |
 
 ## review.rigor
 
-Cited by `review-research` alone in the trial.
+Three paragraphs are split off as the pasted rule `review.gate-scope`. Of the four built actions only `review-research` of `idea.research` cites the rule now.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.3 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 5.1–5.2 | later | A review the owner requested. |  |
+| 1.1–4.3 | rule · kept |  |  |
+| 5.1–5.2 | rule (review.gate-scope) · kept | It is for a review that the owner requested. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 6.1–6.5 | rule · kept |  |  |
-| 7.1–7.2, 8.1–8.2 | later | `review.planning` and `review.delivery`. |  |
+| 7.1–8.2 | rule (review.gate-scope) · kept | They are for a review that has a baseline and a producer: a gate review, its reviewer, and the steps that verify returned work or dispose findings. The check of a research round has neither. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## owner.authority
 
-Unchanged.
+The paragraph "Exact overrides" is split off as the fetched rule `owner.overrides`; the rule keeps the line that names the situation and the sentence on what is not an override. Every other sentence is kept: it is the authority boundary of every approval.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–14.3 | rule · kept | The authority boundary of every approval. Kept whole. |  |
+| 1.1–6.3 | rule · kept |  |  |
+| 7.1–7.6 | rule (owner.overrides) · kept | Moved whole. A waiver is a rare event that the agent sees in the owner's message; the line "Exact overrides" in this rule names it and the command. |  |
+| 7.7 | rule · kept | It says what is not an override, so it is needed to recognise the situation and stays. |  |
+| 8.1–14.3 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "When the owner tells you to skip or waive a required check, record or step, print `./osgk rule owner.overrides` before you act on it." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
 
 ## owner.clear-communication
 
+Unchanged. The trial text left out sentence 1.2; it is put back as it stood at the base.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 1.2 | later | Actions that write durable documents. |  |
-| 2.1–5.2 | rule · kept |  |  |
+| 1.1–5.2 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
 
 ## work.delegation
 
+The paragraph "One task, one worker" is split off as the pasted rule `work.task-size`.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–1.2 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 2.1–2.3 | later | `change.write`: the size of a task. |  |
+| 1.1–1.2 | rule · kept |  |  |
+| 2.1–2.3 | rule (work.task-size) · kept | It is the size of a task in a plan, which `change.write` writes and `review.planning` checks. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## docs.one-owner
 
-Not cited by a trial step. Unchanged in `framework.md`.
+Unchanged, and `pasted`: steps of four later actions cite it. No step of the four built actions cites it now: `review-sequence` of `idea.propose-sequence` is gone, and item (e) of the list "A sound sequence" holds the one clause that step took from it (the "Structural changes" of that action).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | later | Actions that plan or write documents. |  |
-| 6.1–6.2 | removed · repeats | Item (e) of the list "A sound sequence": material that another record owns is linked, not copied. It was the one clause `review-sequence` took from this rule. | planning R131e, R676a |
-| 7.1 | later | The review actions. |  |
+| 1.1–7.1 | rule · kept |  |  |
+
+## owner.overrides
+
+New rule, `fetched`. It holds sentences 7.1–7.6 of `owner.authority`. Named by `owner.authority`, "Exact overrides", which every card that pastes that rule carries.
+
+## routing.open-items-at-a-close
+
+New rule, `pasted`. It holds sentences 5.1–7.2 of `routing.close-with-a-trace` and sentences 2.1–3.3, 5.1–7.4 and 10.1–10.3 of `routing.follow-up-outcomes`. Cited by steps of `change.propose`, `change.complete`. The card of `idea.intent` names it in its line "Rare paths".
+
+## planning.explore-in-review
+
+New rule, `pasted`. It holds sentences 6.1–6.2 of `planning.explore-stance`. Cited by steps of `review.planning`, `review.delivery`, `review.worker`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## planning.sufficiency-after-approval
+
+New rule, `pasted`. It holds sentences 1.6, 6.1 and 7.1–7.6 of `planning.minimum-sufficiency`. The lead "The smallest implementation" is new, as layout. Cited by steps of `change.write`, `review.planning`, `review.delivery`, `review.dispose`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## planning.fidelity-in-delivery
+
+New rule, `pasted`. It holds sentences 1.3, 2.1–2.3, 4.1–4.3 and 8.1–8.2 of `planning.outcome-fidelity`. The lead "Unfinished until done" is new, as layout. Cited by steps of `change.write`, `change.complete`, `review.planning`, `review.delivery`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## evidence.skipped-checks
+
+New rule, `pasted`. It holds sentences 6.1–7.2 of `evidence.validate-relative-to-claim`. Cited by steps of `change.execute`, `execute.worker`, `review.planning`, `review.delivery`, `review.worker`, `review.dispose`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## evidence.proof-work
+
+New rule, `pasted`. It holds sentences 3.1–5.4 of `evidence.least-elaborate-method`. Cited by steps of `change.write`, `review.planning`, `review.delivery`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## evidence.reuse-in-a-change
+
+New rule, `pasted`. It holds sentences 1.2 and 4.1–4.4 of `evidence.reuse-truthfully`. The lead "Evidence from an earlier change" is new, as layout. Cited by steps of `change.write`, `change.execute`, `review.planning`, `review.delivery`, `review.dispose`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## review.gate-scope
+
+New rule, `pasted`. It holds sentences 5.1–5.2 and 7.1–8.2 of `review.rigor`. Cited by steps of `change.write`, `change.execute`, `change.complete`, `review.planning`, `review.delivery`, `review.worker`, `review.dispose`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## work.task-size
+
+New rule, `pasted`. It holds sentences 2.1–2.3 of `work.delegation`. Cited by steps of `change.write`, `change.execute`, `review.planning`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
+
+## Other text changed
+
+Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.
+
+| Place | Change | Group |
+|---|---|---|
+| Command `active-change-paths`, Definition | "calls it at `review-solution`" becomes "calls it at `what-solution`": the step is gone and `what-solution` runs the comparison | G1 |
+| Fact `follow-ups.new-ideas`, Definition | "`read-context`" becomes "`develop-objective`", which reads the fact now. Group G3 rewrites the Definition | G1 |
+| Fact `idea.summary`, Definition | "`read-context`", "`review-objective`" and "`review-solution`" give way to `develop-objective` and `what-solution`. Group G3 rewrites the Definition | G1 |
+| `docs/infrastructure-requirements.md`, "Overlap is checked at two layers" | The two steps named are `develop-objective` and `what-solution` | G1 |
+| `templates/research/plan.md`, leading comment | `conduct-where` leaves the list of steps that write the plan | G1 |
+| `schema/action-schema.md`, §10, closing note | One sentence says that the worked example keeps the earlier six-step shape and that three of its steps are no longer steps of `idea.intent` | G1 |
+| Step `owner-acceptance` of `change.complete` | Two pointers follow the paragraphs that moved: "At a stop" is the preamble topic `follow-ups`, "Asking"; "Follow-ups for a closing change" is in `routing.open-items-at-a-close` | G1 |
+| Step `ready-to-archive` of `change.complete`; record `idea-ledger` (Information) | The pointers to "At the close" and "Other open items" name `routing.open-items-at-a-close` | G1 |

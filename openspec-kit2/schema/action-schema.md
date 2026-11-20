@@ -798,7 +798,10 @@ linked by their `Applies`); Facts (`idea.summary`); Commands (the `idea.intent`
 action command). The `blocked` and `findings` routes are the preamble's and are
 not repeated. (The example was rewritten to the current names and shape on
 2026-10-27, remediation R1+R5; `framework.md`'s idea.intent is the full action,
-with its supplied-evidence step.)
+with its supplied-evidence step. The example keeps the six-step shape that
+shows every step type. Since roadmap item M3 `framework.md`'s idea.intent has four
+steps: `read-context`, `review-objective` and `review-intent` are no longer steps
+of it, and `reference/framework-before-m3.md` holds the action as it stood.)
 
 ## 11. Open points for the owner
 

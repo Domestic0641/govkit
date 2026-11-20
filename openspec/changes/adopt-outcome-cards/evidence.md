@@ -154,3 +154,105 @@ The table "What is here" has rows for `docs/placement-model.md`, `trace/` and `b
 - One case of task 2.4 was changed to read the adopted text: it used a template on the `idea.intent` card that named `review.isolation`, and that card no longer has the review record. It now uses the `idea.research` card, as the trial's own changed case does. No case that checks a refusal was removed.
 - `check-actions`: `0 problems`. Its group 14 shows, with no model, on the scratch repository: a route is refused with `self-check-empty` while the Self-check section is empty and commits once it is filled; `withdraw` prints the closing rule and commits nothing while an idea with committed records has no disposition entry, and commits once it is drafted; `route elsewhere` is never refused.
 - `check-framework`: no `FAIL`. "render: the always-on section is the heading and the one sentence, before the procedure" and "the always-on section lists no item" are `ok`.
+
+### Task 4.3: example A applied
+
+`owner.overrides` is in F after `owner.authority`, with the Summary, Statement and Kit source of the example; the paragraph "Exact overrides" of `owner.authority` is the line and sentence 7.7. The rows and the "New text" line are in `K/trace/table/rules.md`. One row number differs from what the executor first wrote, not from the example: the rule's sixth paragraph has three sentences, so the kept run before the split is `1.1–6.3`. The check reports no problem for either section, and `check-framework` reports no failure (invariants 9 and 18 hold for the first fetched rule in F).
+
+### Task 3.2: `K/trace/README.md` (checked here, after example A)
+
+The page has one topic to a section: what is here; the walk and a worked example; how to read a table; the check; the reference copies with their sha256; restoring a sentence; and what a later item must do. Its worked example was followed as written:
+
+| Step of the example | Command or place | Result |
+|---|---|---|
+| The text now | `node openspec-kit2/bin/rule.mjs owner.overrides` | Prints the rule; "Before and after acting" holds the sentence |
+| Its row | `trace/table/rules.md`, sections `owner.overrides` and `owner.authority` | The head names sentences 7.1–7.6; the row `7.1–7.6` is `rule (owner.overrides) · kept` |
+| Its original | `trace.mjs split owner.authority` | 7.4 is "Record `waived`, never `passed`, and do not request the same confirmation again." |
+| What M1 did | `trace/m1/table/08-owner-docs.md`; `trace.mjs original --m1 owner.authority` | Row `7.1–8.2`, `boundary`, `shorten`; the text before M1 prints |
+| The mapping | Kit source of `owner.authority` | `conversion/frame/distillation.md` G13 (R11, …) |
+| The ledger row | `trace.mjs rows frame R11` | `.openspec-kit/templates/agents-block.md#OpenSpec Governance Kit ¶8`, with the original words |
+
+The other commands the page gives also run as written: `trace.mjs split --now`, `trace.mjs check`, `trace.mjs owner` (written in this task, from design D10 and D14), `trace/lib/known-answers.mjs`, `git log -S… -- openspec-kit2/framework.md` and `check-framework`. The page says that `check-framework` runs the table check; that holds from task 11.5 on. `trace.mjs reading` is added to the page's list with task 13.1.
+
+Same-context rewrite: the page was written in plain words for a maintainer, read again whole against design D10 and `adoption/README.md`, "What a table holds", and one sentence was corrected (the tool's list named a command not yet built).
+
+### Task 4.4: the trial's two open categories closed (correction 1)
+
+No row is `rule · on demand` or `later` any more. Before a kind was changed, every step that cites the rule at the base was read, in the four built actions and in the nine others.
+
+**The ten on-demand rules.**
+
+| Rule | Result | Why |
+|---|---|---|
+| `routing.close-with-a-trace` | `fetched`, without its paragraph "Other open items" | The trace table of the three rare closes. Both cards that carried it name it in "Rare paths" |
+| `sessions.launches`, `sessions.waiting`, `sessions.route-kinds` | `fetched`, whole | Starting another session is a choice the agent sees itself make. One call names the three, in the step that launches, on each of the four cards that carried them |
+| `sessions.orchestration` | `fetched`, whole | The owner prescribes who does the work, or asks for a design of it, in a message |
+| `roadmap.relationship` | `fetched`, whole | It applies only to a change that is an item of a sequence, which the records show at the start. Five cards carried it and each has the line |
+| `evidence.experiments` | `fetched`, whole | It applies only when an experiment is proposed, planned, run or judged. Seven cards carried it and each has the line |
+| `sessions.context`, `sessions.owner-questions` | stay `pasted` | The routes of the later actions hand work on as their ordinary path, and example D changes both rules in G4. `delegate-research` names them in its call |
+| `planning.compose-existing` | folded into `what-solution` of `change.propose`; gone from the catalogue | Correction 2. All seven sentences are on the card, word for word |
+
+Each section head in `K/trace/table/rules.md` gives the five tests for its rule.
+
+**The `later` rows.** After task 4.1 the text in F was the trial's, and the trial had cut the `later` paragraphs out of twelve rules, because it wrote only four cards. So the nine later cards had lost 66 sentences. They are back, each in a rule of its own:
+
+| New rule (`pasted`) | Holds | Cited by steps of |
+|---|---|---|
+| `planning.explore-in-review` | `planning.explore-stance` 6.1–6.2 | `review.planning`, `review.delivery`, `review.worker` |
+| `planning.sufficiency-after-approval` | `planning.minimum-sufficiency` 1.6, 6.1, 7.1–7.6 | `change.write`, `review.planning`, `review.delivery`, `review.dispose` |
+| `planning.fidelity-in-delivery` | `planning.outcome-fidelity` 1.3, 2.1–2.3, 4.1–4.3, 8.1–8.2 | `change.write`, `change.complete`, `review.planning`, `review.delivery` |
+| `evidence.skipped-checks` | `evidence.validate-relative-to-claim` 6.1–7.2 | `change.execute`, `execute.worker`, `review.planning`, `review.delivery`, `review.worker`, `review.dispose` |
+| `evidence.proof-work` | `evidence.least-elaborate-method` 3.1–5.4 | `change.write`, `review.planning`, `review.delivery` |
+| `evidence.reuse-in-a-change` | `evidence.reuse-truthfully` 1.2, 4.1–4.4 | `change.write`, `change.execute`, `review.planning`, `review.delivery`, `review.dispose` |
+| `review.gate-scope` | `review.rigor` 5.1–5.2, 7.1–8.2 | the eight later actions that cite `review.rigor` |
+| `work.task-size` | `work.delegation` 2.1–2.3 | `change.write`, `change.execute`, `review.planning` |
+| `routing.open-items-at-a-close` | `routing.close-with-a-trace` 5.1–7.2; `routing.follow-up-outcomes` 2.1–3.3, 5.1–7.4, 10.1–10.3 | `change.propose` (`approve-meaning`), `change.complete` |
+
+- Each new rule is cited by every step outside the four built actions that cited the rule it was split from, so no later card lost a sentence in this group. The group that rewrites an action narrows the list to the steps that use the rule.
+- `owner.clear-communication` 1.2, a pointer of five words, is put back as it stood at the base and stays in the rule.
+- `sessions.planner-session` and `docs.one-owner` are unchanged and `pasted`; no step of the four built actions cites either now, and the "Structural changes" of those actions say what holds each for their cards. The trial's `code` rows for `sessions.planner-session` rested on the start command, which is not built for the five later actions that cite the rule, so the rows are `rule · kept`.
+
+**Four decisions of the executor, for the reviewer.**
+
+1. *A line may name a pasted rule beside a fetched one.* `delegate-research` names `sessions.context` and `sessions.owner-questions`; "Rare paths" of `idea.intent` names `routing.open-items-at-a-close`; the line for a sequence item in `change.propose` names `roadmap.sequencing`. Each rule stays `pasted` because another card's ordinary path needs it, and the card that names it meets it only on a rare path. The model says "one call" for the rules a situation needs and does not say that they must all be `fetched`. The check does not test this reach; the rows state it.
+2. *Test 2 for the session rules.* Starting a session is common in `change.execute` and `review.planning` for a change that is not simple. It is still a separate, visible act with a line that holds it back, and the same-context form of every hand-on exists (example D). If a later group finds that its ordinary path needs a part pasted, task 8.2 and the tasks like it split the rule then.
+3. *`roadmap.relationship` for a sequence item.* The situation is a property of the change and not a passing event. It is visible at the start (the origin entry, fact `sequence.item-status`), a standalone change never meets it, and each line holds back the step's judgment.
+4. *Sentence 4.1 of `planning.compose-existing`* ("In review") stays on the card of `change.propose`, where it was delivered at the base. No review action cited the rule.
+
+**Lines added to steps of later actions.** These are new text of those actions, and their groups list them: "Before the first launch" (`delegate-tasks`), "Before a launch" (`execute-now-or-hold`, `correction-reach`), "Who does the work" (`next-tasks`), "A sequence item" (`owner-acceptance`, `envelope-and-sequence`, `review-delivery`, `correction-reach`), "An experiment" (`investigate`, `write-plan`, `do-here`, `do-task`, `research-settled`, `outcome-evidenced`). Example D replaces the line in `investigate` in G4.
+
+### Task 4.5: corrections 2 to 6
+
+| Correction | What was done |
+|---|---|
+| 2 | `planning.compose-existing` is folded into `what-solution` (task 4.4) |
+| 3 | "Other open items" is in the pasted rule `routing.open-items-at-a-close`, which `approve-meaning` of `change.propose` cites, so the ordinary `became` close has it with no fetch. The disposition template was not used as the carrier: a card shows only the templates of what its steps `Produce`, and the route writes the disposition. The card of `change.propose` is 52,190 bytes (limit 95,000) |
+| 4 | `bin/record.mjs` was read: it writes any declared property given as an option, and the route's own refusal names the call. The item "Records" of `write-meaning` now gives the call with `--outcome became --target "change <name>"`. It is listed under "New text" with the finding as its source |
+| 5 | The eight step names the group removed were searched in K outside `reference/` and `trace/`. Corrected: the Definition of `active-change-paths`, the Definitions of the facts `follow-ups.new-ideas` and `idea.summary`, `docs/infrastructure-requirements.md`, and the comment of `templates/research/plan.md`. Pointers to paragraphs that moved were corrected in `change.complete` and in the record `idea-ledger`. All are under "Other text changed" in `rules.md` |
+| 6 | The two `M3:` marks are `Mark: session (Sb): …` rows, in `sessions.planner-session` 4.1–4.3 and `sessions.launches` 3.1–5.2 |
+
+Three places still name a removed step, and each is left on purpose:
+
+- **The Notes of `idea.intent`, `idea.propose-sequence` and `change.propose`.** Task 11.2 rewrites them.
+- **`schema/action-schema.md`, §10, the worked example.** It shows every step type on a six-step `idea.intent`. One sentence now says that three of its steps are no longer steps of the action. Rewriting the example to four steps would leave it with no review step, and is a schema change that `schema-changes.md` does not name.
+- **`templates/examples/`** (the worked run of one idea, with review entries of `review-objective`, `review-intent`, `review-sequence`, `review-solution` and `review-meaning`). No card shows these files, and `check-records` reads them as fixtures. They show the records as the actions wrote them before this change. Bringing them to the new shape removes five review entries and renumbers the run; it is reported to the planner as an open point and not done here.
+
+One more place waits for its group: the always-on topics `open-items` and `follow-ups` still point to `routing.follow-up-outcomes` for the closing paragraphs. That rule's added paragraph "Closing and cleanup" sends the reader on to `routing.open-items-at-a-close`. Group G2 sorts both topics and corrects the pointers.
+
+### Task 4.6: "Structural changes" and "New text"
+
+Each of the four action sections has its "Structural changes" table (63 differences, every one found by the check) and its "New text" table. The eight removed steps and the three removed review records name the owner's decision of 2026-11-20. The new sentences of the four cards were found with a word-overlap listing of every sentence now against every base sentence, and each candidate was read; a sentence that a `shortened` row already explains is not listed again. The rule sections `planning.protected-meaning`, `routing.close-with-a-trace` and `routing.follow-up-outcomes` have their "New text" tables.
+
+### Task 4.7: the gate for G1
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G1 --groups …/adoption/groups.md` | `0 problems`. 33 base elements, 688 sentences. Placements: `card · kept` 82, `card · shortened` 27, `code` 5, `removed · held` 1, `removed · repeats` 22, `rule · kept` 541, `rule · shortened` 7, `template` 3. No `removed · unprompted` |
+| `check-framework` | no `FAIL` |
+| `check-actions` | `0 problems`. Group 14: `withdraw` with committed records and no disposition is refused and prints `routing.close-with-a-trace`, the rule that "Rare paths" names |
+| `check-records`, `check-session`, `check-interface`, `check-server` | `0 problems` each |
+| `render.mjs --sizes` | every card and total `ok`. `idea.intent` 38,763; `idea.research` 23,317; `idea.propose-sequence` 38,486; `change.propose` 52,190 (at the base 72,510; 53,058; 63,647; 86,264) |
+| `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` | prints both rules in one call |
+| Rows read | no worker was used in this group; the executor wrote every row |
+
+Two Bash calls that ran the checkers reached the tool's time limit (the first had no longer limit set; the second waited on a process name that matched itself). They started nothing but the read-only checkers, which were run again to the end.

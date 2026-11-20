@@ -13,6 +13,9 @@
 //                                                                row holds (trace/lib/check.mjs lists the eleven checks). --summary prints
 //                                                                one line for each row. --through limits it to the groups up to G<n> of the
 //                                                                groups file of the change that wrote the tables. --kit reads another copy
+//   node openspec-kit2/bin/trace.mjs owner                      for the owner, in Markdown: the counts by placement, every removed sentence with
+//                                                                its text, reason and trace, every fetched rule with the line that names it,
+//                                                                every fetched fact, and every mark by roadmap item
 // An id that names two elements (the topic and the command `record-header`) prints both; `topic:<id>`, `rule:<id>`, `fact:<id>` or `action:<id>` picks one.
 // Reads only.
 import {resolve} from 'node:path';
@@ -20,16 +23,18 @@ import {printSplit} from '../trace/lib/split.mjs';
 import {printRows} from '../trace/lib/ledger.mjs';
 import {printOriginal} from '../trace/lib/original.mjs';
 import {printCheck} from '../trace/lib/check.mjs';
+import {printOwner} from '../trace/lib/owner.mjs';
 
 const [mode, ...rest] = process.argv.slice(2);
 const VALUED = ['--through', '--groups', '--kit'], opt = {};
 for (const v of VALUED) { const i = rest.indexOf(v); if (i >= 0) { opt[v.slice(2)] = rest[i + 1]; rest.splice(i, 2); } }
 const flags = rest.filter(x => x.startsWith('--')), args = rest.filter(x => !x.startsWith('--'));
-const usage = () => { console.error('usage: node trace.mjs split [--now] [<id>…] | rows <ledger> <row>… | original [--m1] <id>… | check [--summary] [--through G<n> --groups <file>] [--kit <dir>]'); process.exit(2); };
+const usage = () => { console.error('usage: node trace.mjs split [--now] [<id>…] | rows <ledger> <row>… | original [--m1] <id>… | check [--summary] [--through G<n> --groups <file>] [--kit <dir>] | owner'); process.exit(2); };
 if (mode === 'split') process.exit(printSplit(args, flags.includes('--now') ? 'now' : 'base'));
 else if (mode === 'rows' && args.length >= 2) process.exit(printRows(args[0], args.slice(1)));
 else if (mode === 'original' && args.length) process.exit(printOriginal(args, flags.includes('--m1')));
 else if (mode === 'check') { const through = opt.through ? Number(String(opt.through).replace(/^G/, '')) : null;
   if (opt.through && (!Number.isInteger(through) || !opt.groups)) usage();
   process.exit(printCheck({through, groups: opt.groups, ...(opt.kit ? {kit: resolve(opt.kit)} : {})}, flags)); }
+else if (mode === 'owner') process.exit(printOwner(opt.kit ? {kit: resolve(opt.kit)} : {}));
 else usage();
