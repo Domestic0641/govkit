@@ -273,7 +273,7 @@ The owner chose parts, with the standing line and the refusal, on
   the free checks and the rehearsal; one setup session with the `parts`
   row of §5a; `f-1`, `f-2`; then `fc-1`. Sessions: 4, giving 22 of 24.
   A failed bar stops and returns to the planner.
-- [ ] 8.4 The third scoring session (Fable 5.2 medium) scores `f-1`,
+- [x] 8.4 The third scoring session (Fable 5.2 medium) scores `f-1`,
   `f-2` and `fc-1` into `live-check/scores-final.md` (AE 9).
 - [ ] 8.5 Cleanup (protocol §13), including the "Known faults" entries in
   `K/docs/test-environment.md`: the probe was started in T; the probe's
