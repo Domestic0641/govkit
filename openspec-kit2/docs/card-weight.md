@@ -60,6 +60,10 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   standing line (schema §8b). The harness loads it once for a session.
 - **A card** carries each `pasted` rule its steps cite. The rule is shown in
   full the first time the session is given it, and in one line after that.
+- **The agent** fetches a `fetched` rule with `osgk rule <id>` when it sees
+  the situation that names the rule. A card shows nothing of it under its
+  rules: a line of a step, or of a rule the session holds, names the
+  situation and the command (schema §8b; `docs/placement-model.md`).
 - **A card arrives in parts** of at most 40,000 bytes, each run plainly; the
   design was chosen by W3's live comparison (schema §8b).
 - **A command** delivers a `linked` rule at the moment it applies. The
@@ -67,10 +71,11 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   "**Delivers.**". After W1 no rule is `linked`: every candidate failed
   schema §8b's test.
 
-Every card that cites a rule shows that rule's summary, the rule's
-`Summary` field (schema §8): in the always-on list, as the one line for a
+Every card that pastes a rule, or shows it in one line, shows that rule's
+summary, the rule's `Summary` field (schema §8): as the one line for a
 `pasted` rule given in full earlier in the session, and as the one line
-for a `linked` rule. The summary is one or two sentences for the agent,
+for a `linked` rule. A card does not repeat the always-on list: it says in
+one sentence that the always-on rules are in the instruction file. The summary is one or two sentences for the agent,
 at most 350 bytes, and the projection counts it in each one-line form.
 
 ## The reference small change

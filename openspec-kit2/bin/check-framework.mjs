@@ -1,7 +1,7 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
 // examples, and the card renderer. Writes nothing in the repository (one failing example uses a temporary directory). Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,6 +12,8 @@ import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
 import {ACTIONS as BUILT_ACTIONS} from './lib/action-admission.mjs';
 import {OBSERVED} from './lib/action-start.mjs';
+import {run as traceCheck} from '../trace/lib/check.mjs';
+import {cases as traceKnownAnswers} from '../trace/lib/known-answers.mjs';
 import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText, FACTS_LEAD} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -384,4 +386,16 @@ run('reference copies: a copy with one section removed, a missing copy of each, 
     const m3 = refTexts['framework-before-m3.md']; if (m3 != null && !referenceProblems(d, {...refTexts, 'framework-before-m3.md': m3.replace(`\n## ${a.id} · `, '\n## gone.action · ')}, manifests).some(m => m.startsWith(`${a.id}: no section`))) p.push('an action whose Notes name the M3 copy, and whose section is gone from it, is not reported'); }
   for (const n of ['reference/', 'trace/', 'bin/trace.mjs']) if (!referenceProblems(doc, refTexts, [['install-manifest.txt', `bin/osgk.mjs\n${n}\n`]]).some(m => m.includes(`names ${n}`))) p.push(`a manifest line "${n}" is not reported`);
   return p; });
+// ---- the placement tables (change adopt-outcome-cards, design D2): every sentence of the reference copy has one row in trace/table/,
+// and every row holds for framework.md. It reads this kit only: framework.md, reference/, trace/.
+const kitDir = dirname(frameworkPath);
+run('placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)', () => traceCheck({kit: kitDir}).problems);
+run('placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)', () => traceKnownAnswers().filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`));
+run('placement tables: a copy of framework.md in which one kept sentence is changed is reported', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-framework-')), a = 'Do not return control while useful work can proceed safely under existing authority.';
+  try { for (const n of ['reference', 'trace']) cpSync(join(kitDir, n), join(dir, n), {recursive: true});
+    const text = readFileSync(frameworkPath, 'utf8'); if (text.split(a).length !== 2) return ['the sentence to change is not in framework.md exactly once'];
+    writeFileSync(join(dir, 'framework.md'), text.replace(a, a.replace('safely ', '')));
+    return traceCheck({kit: dir}).problems.some(m => m.startsWith('owner.continue-or-stop') && m.includes('not word for word')) ? [] : ['the changed sentence of owner.continue-or-stop is not reported']; }
+  finally { rmSync(dir, {recursive: true, force: true}); } });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

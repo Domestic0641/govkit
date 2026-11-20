@@ -543,3 +543,77 @@ The list `FACT_WORDING_PENDING` is removed from `framework.mjs` and from S §11:
 | The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
 | `render.mjs --sizes` | every card and total `ok`; `review.dispose` 74,471 and `change.complete` 80,283 bytes |
 | Rows read | no worker was used in this group |
+
+## Task group 11: G8, and the closing of the text
+
+### Task 11.1: what is left
+
+- **`docs.agent-instructions`** is unchanged. Its `Applies` is `kit maintenance only (not shipped to hosted projects)`: no step cites it, no card pastes it and the static text does not hold it, so it reaches no session. Its section of `trace/table/rules.md` says so. It has one row, `rule · kept`, for its 12 sentences.
+- **`sessions.from-a-follow-up` and `sessions.another-repository`** keep the rows that example B gave them: each is whole, `rule · kept`, and `fetched`, named by the topic `follow-ups` ("Start now", "Another repository"). The check holds both.
+
+### Task 11.2: the Notes of the thirteen actions
+
+Each of the thirteen Notes now begins with the line "Original and placement", which names `reference/framework-before-m3.md`, section `## <id>`, and `trace/table/actions.md`, section `## <id>`.
+
+Sentences that named a removed step:
+
+| Action | Was | Now |
+|---|---|---|
+| `idea.intent` | "the `review-objective` step runs in this session before the approval (2026-10-26: the Review field replaces the separate `check-objective` step and its stop; …)" | "`develop-objective` checks the objective against its list "A sound objective" in this session before the approval; …" |
+| `idea.intent` | "The `review-intent` step is the intent's fidelity proof; both lines go to the action's review entry, committed by the pursue now route." | "The Self-check section of the intent entry is the intent's fidelity proof, committed with the entry by the pursue now route." |
+| `idea.intent` | "proportional spec reading in `read-context`" | "… in `develop-objective`" |
+| `idea.propose-sequence` | "A2 (2026-11): `review-sequence` gained the readability and link clause and Refs …" | "A2 (2026-11): the readability and link clause, now in the list "A sound sequence" of `what-sequence`, and Refs …" |
+| `change.propose` | "The `review-solution` step replaces the separate `check-solution` step (2026-10-26)." | removed |
+| `change.propose` | "A2 (2026-11): `review-solution` gained Refs … and the later-item clause (R601c);" | "A2 (2026-11): Refs … and the later-item clause (R601c), now in the list "A sound solution" of `what-solution`;" |
+| `change.propose` | "`review-meaning` rests on decision row R1221." | "the design's Self-check section rests on decision row R1221." |
+
+The Notes of `idea.research` named neither `conduct-where`, and no Notes named `target-name`.
+
+### Task 11.3: the search for removed step names
+
+This change removed eight steps and renamed none: `read-context`, `review-objective`, `review-intent` (`idea.intent`); `conduct-where` (`idea.research`); `review-sequence` (`idea.propose-sequence`); `review-solution`, `target-name`, `review-meaning` (`change.propose`). The search was a whole-word `grep` over K, leaving out `reference/` and `trace/`, which hold the originals and the tables on purpose.
+
+- **Corrected in this group:** the seven Notes sentences above. Corrected in group G1 (task 4.5, correction 5): the Definition of `active-change-paths`, the facts `follow-ups.new-ideas` and `idea.summary`, `docs/infrastructure-requirements.md`, the comment of `templates/research/plan.md`, and the pointers in `change.complete` and in the record `idea-ledger`.
+- **No message in `bin/` names one.**
+- **`framework.md` names none now.**
+
+**The expected result is not met in two places. Both were reported under task 4.5 and are open points for the planner.**
+
+| Place | What it holds | Why it was not changed |
+|---|---|---|
+| `schema/action-schema.md`, §10, the worked example | A six-step `idea.intent` with `read-context`, `review-objective` and `review-intent`, and a closing sentence that says these are no longer steps of the action | The example is there to show every step type. With four steps it has no review step. Rewriting it is a schema change that `adoption/schema-changes.md` does not name |
+| `templates/examples/` (`idea-ledger-run.md`, `idea-ledger/review.md`, `timeline.md`) | The worked run of one idea, with review entries headed `review-objective`, `review-intent`, `review-sequence`, `review-solution`, `review-meaning` | No card shows these files; `check-records` reads them as fixtures. Bringing them to the new shape removes five review entries and renumbers the run, which the plan does not describe |
+
+### Task 11.4: documents this change made untrue
+
+`docs/kit-map.md` and `docs/rule-mechanics.md` were read for the three subjects (the delivery kinds; a fixed context for execution; the always-on list on a card). Neither has a sentence on them: `kit-map.md` describes today's kit, and `rule-mechanics.md` lists mechanical reads and writes. Neither was changed.
+
+| File | Sentence corrected |
+|---|---|
+| `docs/context-transitions.md`, row 11 | "Fresh executor session" now reads: a fresh executor session, and for a simple change execution may run in the planner's session (`work.handed-on`; `change.execute` has Context `either`). The source cell names the owner's direction of 2026-11-20 and what the row said before |
+| `docs/context-transitions.md`, row 12 | "Fresh worker with a bounded, structured assignment" now reads: here when the unit is small or the next units depend on it, a fresh worker otherwise (`execute.worker` has Context `either`) |
+| `docs/card-weight.md`, "Where each rule is delivered" | A bullet is added for a `fetched` rule. The sentence "Every card that cites a rule shows that rule's summary … in the always-on list" now says that a card does not repeat the always-on list |
+| `runtime.md`, "Materialization" | The list of how a card shows a rule gains the `fetched` kind |
+
+Corrected in earlier groups: `docs/infrastructure-requirements.md` (G1), `docs/placement-model.md` (new, task group 3), `README.md` and `trace/README.md` of K (task group 3), and the schema (task groups 2, 6 and 7).
+
+### Task 11.5: the gate for G8
+
+| Check | Result |
+|---|---|
+| `node openspec-kit2/bin/trace.mjs check`, with no `--through` | `0 problems`: 124 elements (13 actions, 58 rules, 8 topics, 45 facts), 1,654 sentences, 409 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+
+**Rows by placement:** `card · kept` 296; `card · shortened` 53; `code` 9; `fact · kept` 38; `fact · shortened` 12; `removed · held` 42; `removed · repeats` 53; `rule · kept` 1,133; `rule · shortened` 13; `template` 5. A row may cover several sentences.
+
+**Rows `removed · unprompted`:** none. No sentence was removed on the ground that a capable model does it unprompted.
+
+**Always-on sentences removed whose carrier is on one card:** one row, `follow-ups` 12.1–12.3 ("During execution"), carried by `change.execute`.
+
+**Added to `check-framework`**, three lines, which read K only (`framework.md`, `reference/`, `trace/`) and nothing from `<C>`:
+
+- the whole table check on K's tables reports no problem;
+- the check gives its known answers (`trace/lib/known-answers.mjs`: the scratch kit without a defect, then one planted defect for each of the eleven checks);
+- the planted case: a copy of `framework.md` in which one kept sentence of `owner.continue-or-stop` loses a word is reported as "not word for word".
+
+The second line is more than the task asks. The comment in `known-answers.mjs` already said `check-framework` runs it, and it did not.

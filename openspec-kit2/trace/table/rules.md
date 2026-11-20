@@ -523,6 +523,14 @@ Unchanged, and `pasted` as at the base: `correction-reach` of `review.dispose` h
 |---|---|---|---|
 | 1.1–5.2 | rule · kept |  |  |
 
+## docs.agent-instructions
+
+Unchanged. Its `Applies` is `kit maintenance only (not shipped to hosted projects)`, as at the base: no step cites it, no card pastes it and the static text does not hold it, so it reaches no session. It governs how the kit's maintainers write agent instructions, this framework among them, and stays in the catalogue for them.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–7.1 | rule · kept |  |  |
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.

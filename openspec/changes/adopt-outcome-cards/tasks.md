@@ -101,11 +101,11 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 11. G8: what is left, and the closing of the text
 
-- [ ] 11.1 Place `docs.agent-instructions` (it reaches no session; its section says why) and confirm the rows that example B gave `sessions.from-a-follow-up` and `sessions.another-repository`.
-- [ ] 11.2 Add to the Notes of each of the thirteen actions one line that names its original (`K/reference/framework-before-m3.md`, section `## <id>`) and its section of `K/trace/table/actions.md`. Remove from the Notes each sentence that names a step which no longer exists, or correct the name.
-- [ ] 11.3 Search K (F, the templates, the documents, the messages in `bin/`) for the name of every step that this change removed or renamed. Expected: no place names one. List each place corrected in `evidence.md`.
-- [ ] 11.4 Correct the sentences in `K/docs/kit-map.md`, `K/docs/rule-mechanics.md`, `K/docs/context-transitions.md` and any other document of K that this change makes untrue (the delivery kinds; a fixed context for execution; the always-on list on a card). List each in `evidence.md`.
-- [ ] 11.5 The gate for G8, with `trace.mjs check` and no `--through`: `0 problems` for every element (Automated Evidence 3). Then add to `check-framework` the one line that runs this whole check on K's tables, reading nothing from `<C>`, with a planted case: a copy of F in which one kept sentence is changed is reported. Record the counts by placement, the list of `removed · unprompted` rows, and the list of always-on sentences whose carrier is on one card. Commit.
+- [x] 11.1 Place `docs.agent-instructions` (it reaches no session; its section says why) and confirm the rows that example B gave `sessions.from-a-follow-up` and `sessions.another-repository`.
+- [x] 11.2 Add to the Notes of each of the thirteen actions one line that names its original (`K/reference/framework-before-m3.md`, section `## <id>`) and its section of `K/trace/table/actions.md`. Remove from the Notes each sentence that names a step which no longer exists, or correct the name.
+- [x] 11.3 Search K (F, the templates, the documents, the messages in `bin/`) for the name of every step that this change removed or renamed. Expected: no place names one. List each place corrected in `evidence.md`.
+- [x] 11.4 Correct the sentences in `K/docs/kit-map.md`, `K/docs/rule-mechanics.md`, `K/docs/context-transitions.md` and any other document of K that this change makes untrue (the delivery kinds; a fixed context for execution; the always-on list on a card). List each in `evidence.md`.
+- [x] 11.5 The gate for G8, with `trace.mjs check` and no `--through`: `0 problems` for every element (Automated Evidence 3). Then add to `check-framework` the one line that runs this whole check on K's tables, reading nothing from `<C>`, with a planted case: a copy of F in which one kept sentence is changed is reported. Record the counts by placement, the list of `removed · unprompted` rows, and the list of always-on sentences whose carrier is on one card. Commit.
 
 ## 12. The budgets are set again, and the whole holds
 
