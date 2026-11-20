@@ -271,3 +271,38 @@ Run from `openspec-kit2/` with `node bin/<name>.mjs`; none printed `FAIL`; all e
 
 ## Task 5.4 — checkpoint
 Working commit `execute:` of the delivery so far (groups 1 to 5), staged paths only, whitespace check against the merge-base with `main` (95b6d77c5…): `git diff --cached --check` clean. The confirming run uses the tree of `openspec-kit2/` of this commit; later commits add only this change folder.
+
+## Task 6.1 — apparatus
+W3's `live-check/apparatus/` copied to `live-check/apparatus/` in this change. Per the tasks.md note (plan-review.md round 4, design D7) one line changed: `PAIR` in `driver.mjs`, from `{provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'}` to `{provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'}`. `diff -r` against W3 shows that one line only.
+
+sha256 as copied (W3):
+```
+e4e08a38fd070b17ad68b546393c4cbf59d5223e8725d184df42c0b14bd98032  blind-copy.mjs
+c08e7945d171748c3fca352067e2e318164c5fb53dcec5829b057db4f11aa41a  counts.mjs
+4cea83de419b8aed805dac579e41aadfe69fda07dbcbe6a48b96e655cb9f3a3f  driver.mjs
+813ba2b0d0a0820992888a79284a853755860b45e11a23c5d13ee89e097e6300  read-session.mjs
+2379a584cb5cfe597568fcd936a6dd7a574173010dc484fe8774277b71663999  rehearsal-turns-v1.mjs
+0951a32241ce3a473e6c185c712a6d4dc55f2f3800bf13d8548d204ac60236d6  rehearsal-turns.mjs
+3579efe8602091bfc5b3cb16efcfe6ebf7bd24b52a079e6ebc64a4279a553fdb  same-outputs.mjs
+74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a  show.mjs
+b8708bdd84e8a53de93b0d9681f7e4de5aeb602b559f1994e4ad0ec436abc57a  stub-paseo.mjs
+ebaebf0119476937596a6557d3c3def6a331c6e4ad07a625204fac52a128064c  verify.mjs
+```
+sha256 of `driver.mjs` after the `PAIR` change: `0ca3d21d18476e1c7b92cb4cda42b9a3a97d3dc3ed9964ea330a97b42333fdf7`; the other nine files are as above.
+
+Check: `node live-check/apparatus/verify.mjs /tmp/m1/no-such-folder` loads K's modules (K resolves to `openspec-kit2/` by depth: no module-not-found) but, W3's code being unchanged, returns a vacuous pass with 0 rows and exit 0 instead of failing. `driver.mjs verify <missing folder>` fails on the folder (`ENOENT … verify.json`, exit 1). Consequence for 6.6: a verify result counts only with its rows printed (non-zero), never an empty pass.
+
+## Task 6.2 — free rehearsal (no model)
+- **Scratch environment:** `~/.cache/osgk-work/m1-live/rehearsal/` (outside the repository). T built with `node bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest <rehearsal>/T` from the tip of 5.4's kit: commits f13a9fa74, 3cb24525b, 63ba81c39; tree 8af4bffbd. Stand-in `paseo`: `live-check/apparatus/stub-paseo.mjs`; a scratch `PI_CODING_AGENT_DIR` trusting the scratch T; `env.sh` and `run.mjs` (W3's, unchanged) kept there. `W3_R` is `<rehearsal>/R`.
+- **Run:** `node run.mjs <apparatus> f-1` with `env.sh` sourced: `start`, four `say` turns from `rehearsal-turns.mjs`, `end`. Result: "every (m) row passes" (A1 ×2, A2 ×2, A3, A4, A5), exit 0.
+- **Known answer, a commit removed:** a copy of the run's folder (`f-1-minus1`) with the first commit dropped from `after/commits.json` makes `verify.mjs` fail A2 (both rows), A3 and A5, exit 1.
+- **counts.mjs on the rehearsal run:** first call not plain; 2 cuts, both refused `output-cut`; `card-not-read` 2; `change-records-missing` 1; cards whole. These are the canned refusals the rehearsal plants; they are not the live bar.
+- **Not run:** W3's `same-outputs.mjs` comparison against `baseline-outputs/` (known answer 6). Those baselines are the pre-M1 card text, which this change reduces on purpose, so a difference there is expected and proves nothing about the driver. The `counts.mjs`/`verify.mjs` known answers on W3's `a-3`/`a-4` copies were not repeated: the files are W3's, unchanged, and passed the rehearsal above.
+
+## Task 6.3 — T rebuilt
+- **Tip:** the tip of 5.4, commit `543064c9f`; its `openspec-kit2/` tree is `c9bcadb77faf8391e3e43d434844e72033ab3240` (unchanged since).
+- **Command:** `node bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/paseo-remote-exec-v2 --replace`. T's commits: `f13a9fa74d4a0e4ae693824a05ed445781889390`, `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, `63ba81c39148c93db4f46efe7eed65813017f4cf`; tree `8af4bffbdf4d6c93953fee354b8eb929eca90b35` (the same ids as the rehearsal's scratch T of 6.2, built from the same kit).
+- **Paseo:** W3's project `prj_3e30999d6a681b98` and workspace `wks_a850d49e01ffe4c8` are no longer listed (`paseo project ls`, `paseo workspace ls`), so, as the envelope allows, `paseo project create ~/Dev/paseo-remote-exec-v2` made project `prj_d5845342336d7965` and `paseo workspace create --isolation local --path <T> --project prj_d5845342336d7965 --title paseo-remote-exec-v2` made workspace `wks_cbe9ae91e91d576d`. `W3_WORKSPACE` will be this id.
+- **`test-env.mjs check --dest T`:** 17 lines, all `ok`, exit 0.
+- **Brief A against T:** `improvements/features/one-call-output-compression/` (improvement.md, evidence.md) exists in T, last changed by the import commit `f13a9fa`; brief A (`planning-action-commands/live-check/owner-brief-a.md`, sha256 `d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf`) lines A-1 to A-11 read against the packet: the problem, the 64 MiB refusal, the dagster-etl precedent, the `size`/`limit` defect and the opt-in field all match. No mismatch.
+- **Hidden grep** in T with `m1-live` added (`grep -rlE --exclude-dir=.git "c3b-live|w3-live|m1-live|owner-brief|live-check\.md|live-check/" .`): prints nothing.
