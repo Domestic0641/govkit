@@ -508,3 +508,38 @@ Marks for item C5: `change.execute` on `are-the-tasks-done` (the start command r
 | The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
 | `render.mjs --sizes` | every card and total `ok`; `change.execute` 68,009, `execute.worker` 24,165, `review.delivery` 69,767 bytes |
 | Rows read | no worker was used in this group |
+
+## Task group 10: G7, findings and completion
+
+### Task 10.1: the two actions and the six rules
+
+| Action | Steps, records, routes, stops | What changed in the text |
+|---|---|---|
+| `review.dispose` | 3 steps, 2 records, 7 routes, and the one stop at the round limit with its `Stop` and `Ask`: all as at the base | Every sentence stays word for word, as opening lines and lists. Two calls of `ledger-query` name the fetched facts for the round and the execution approval |
+| `change.complete` | 6 steps, 2 records, 2 routes, and the acceptance stop: all as at the base | The steps already were opening lines with named paragraphs; their sentences stay. Each step has an item "What is observed" for its facts. Two sentences of `owner-acceptance` differ only in a pointer that groups G1 and G2 moved |
+
+- **`Ref` changes of `change.complete`:** `git.head` and `git.archive-location` leave (no call observes them for a step; the rows say what reads them); the helpers `review-baseline` and `integrate-paths` join the steps that give their calls.
+- **The route `archived`:** its Information line pointed to `routing.close-with-a-trace` for 'Other open items'. The paragraph has been in `routing.open-items-at-a-close` since group G1, so the pointer names that rule. Nothing the route writes changes. It is listed under "Structural changes".
+- **The six rules stay whole and `pasted`.** Each is cited by one action only. The model folds such a rule into its card unless a reason is recorded. The reasons recorded:
+
+| Rule | Why it stays a rule |
+|---|---|
+| `sessions.cleanup` | The owner's own wording (2026-11-16, roadmap item A6b); it holds for every route that integrates a branch; three commands and one rule name it |
+| `review.correction-routing` | The always-on rule `routing.feedback`, the pasted rule `recovery.bounded` and the command `ledger-query` name it by its id, for sessions that have no card of `review.dispose` |
+| `recovery.mechanical-resolution`, `recovery.spec-restoration`, `recovery.archived-change` | The owner had this text taken out of the step `archive-change` and made rules (change `draft-complete-workflow`, 2026-11-10). Folding it back would undo that decision |
+| `owner.continue-or-stop` | Its first sentence is the owner's wording; it states when any action continues, which is not particular to `review.dispose` |
+
+**For Change Review.** The model names three reasons for keeping such a rule ("long and `fetched`", "the owner's own wording", "a later item's action will cite it"). The reasons for `review.correction-routing` and for the three `recovery` rules are not among them word for word: one is that other text points to the rule by its id, the other is an owner decision about where the text lives, not about its wording. If the planner reads the model's list as closed, these four rules are to be folded into their cards.
+
+Marks for item C6: `review.dispose` on `read-open-items`; `ledger-query` on `correction-reach` (the round count); `link-inventory` on `ready-to-archive`; `integrate` on `record-completion`.
+
+The list `FACT_WORDING_PENDING` is removed from `framework.mjs` and from S §11: invariant 19 holds for all thirteen actions.
+
+### Task 10.2: the gate for G7
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G7 --groups …/adoption/groups.md` | `0 problems`: 121 elements, 1,619 sentences, 403 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok`; `review.dispose` 74,471 and `change.complete` 80,283 bytes |
+| Rows read | no worker was used in this group |

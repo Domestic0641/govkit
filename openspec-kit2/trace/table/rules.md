@@ -475,6 +475,54 @@ Unchanged, and `pasted` as at the base: the steps of `change.execute` and `execu
 |---|---|---|---|
 | 1.1–4.2 | rule · kept |  |  |
 
+## sessions.cleanup
+
+Unchanged, and `pasted` as at the base: `change.complete` takes the inventory before its acceptance stop and cleans up after every integration. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: it is the owner's own wording (owner, 2026-11-16, roadmap item A6b: the three classes, word for word); it holds for "every route that integrates a branch into the default branch … whatever its target"; and the commands `branch-cleanup`, `checkpoint-publish` and `session` and the rule `routing.open-items-at-a-close` name it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–9.1 | rule · kept |  |  |
+
+## review.correction-routing
+
+Unchanged, and `pasted` as at the base: `review.dispose` routes corrections on every run. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: other text names it by its id for sessions that have no card of `review.dispose`: the always-on rule `routing.feedback` ("No authority"), the pasted rule `recovery.bounded` and the command `ledger-query`. Its one-disposer sentence and local-finding clause are the owner's design of 2026-10-26.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–16.2 | rule · kept |  |  |
+
+## recovery.mechanical-resolution
+
+Unchanged, and `pasted` as at the base. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: the owner had this text taken out of the step `archive-change` and made a rule (restructure R3 of change `draft-complete-workflow`, 2026-11-10, on the owner's feedback of that day). Folding it back would undo that decision. Two steps of the card cite it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–3.1 | rule · kept |  |  |
+
+## recovery.spec-restoration
+
+Unchanged, and `pasted` as at the base. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: the owner had this text taken out of the step `archive-change` and made a rule (restructure R3 of change `draft-complete-workflow`, 2026-11-10, on the owner's feedback of that day).
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–2.1 | rule · kept |  |  |
+
+## recovery.archived-change
+
+Unchanged, and `pasted` as at the base. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: the owner decided that this paragraph is a rule (correction FB1-CR1 of change `draft-complete-workflow`, 2026-11-10). Four steps of the card cite it, so that it is stated once.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–2.4 | rule · kept |  |  |
+
+## owner.continue-or-stop
+
+Unchanged, and `pasted` as at the base: `correction-reach` of `review.dispose` holds the one stop at the round limit and continues without the owner otherwise. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: its first sentence is the owner's wording, and the paragraph "Permission to act is not permission to continue" was reworded on the owner's direction of 2026-11-16 (roadmap item A6b). It states when any action continues and when control returns, which is not particular to `review.dispose`.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–5.2 | rule · kept |  |  |
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.

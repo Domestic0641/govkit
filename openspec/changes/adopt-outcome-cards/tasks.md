@@ -96,8 +96,8 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 10. G7: findings and completion
 
-- [ ] 10.1 Write `review.dispose` and `change.complete`, and place the six rules first cited here, with their rows. The stop of `review.dispose` at the round limit and every record and route of `change.complete` stay. Mark mechanics with `C6`.
-- [ ] 10.2 The gate for G7. Commit.
+- [x] 10.1 Write `review.dispose` and `change.complete`, and place the six rules first cited here, with their rows. The stop of `review.dispose` at the round limit and every record and route of `change.complete` stay. Mark mechanics with `C6`.
+- [x] 10.2 The gate for G7. Commit.
 
 ## 11. G8: what is left, and the closing of the text
 

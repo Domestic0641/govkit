@@ -62,9 +62,6 @@ export const CONTEXTS = ['same', 'fresh', 'fork', 'either'];   // either: the ac
 export const INVOKED_CONTEXTS = ['fresh', 'either'];   // the Context of an action a delegate step invokes (invariant 7)
 export const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // preamble topics that are not in the static text: the first is its own section of a card, the second is on no card
 // The ids a text names in calls of `osgk rule` (a fetched rule is named this way, schema §8b): `osgk rule a.b c-d` gives ['a.b', 'c-d'].
-// Schema invariant 19, first sentence, is held for the actions that roadmap item M3 has rewritten. Change `adopt-outcome-cards` removes an
-// action from this list in the group that writes its fact wording, and removes the list with its last group (schema §11).
-export const FACT_WORDING_PENDING = ['change.complete', 'review.dispose'];
 export const FACT_DEFINITION_LIMIT = 300;   // bytes of UTF-8 text (schema §8, invariant 19)
 export const ruleCalls = text => [...String(text ?? '').matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];
@@ -394,7 +391,7 @@ export function check(doc) {
   // Invariant 19: a step names each fact of its Ref in its own text, and a Definition is at most 300 bytes.
   { const useOf = f => String(f.fields.Use).trim(), by = f => String(f.fields['Observed by'] ?? '').trim().replace(/^`|`$/g, '');
     for (const f of doc.facts) { const n = Buffer.byteLength(String(f.fields.Definition ?? '').trim()); if (n > FACT_DEFINITION_LIMIT) out.push(`fact ${f.id}: the Definition is ${n} bytes, over ${FACT_DEFINITION_LIMIT} (schema invariant 19)`); }
-    for (const a of doc.actions) { if (FACT_WORDING_PENDING.includes(a.id)) continue;
+    for (const a of doc.actions) {
       for (const s of a.steps ?? []) for (const id of s.ref?.facts ?? []) { const f = doc.facts.find(c => c.id === id); if (!f) continue;
         const cmd = doc.commands.some(c => c.id === by(f)) ? by(f) : null, byId = String(s.text).includes('`' + id + '`');
         const ok = useOf(f) === 'always' || !cmd ? byId : new RegExp(`osgk ${cmd.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(s.text);

@@ -487,3 +487,74 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.deliv
 | `review-delivery`: "The delivery carries out the plan:" | The short opening line of the step: the base sentence had none before its first clause | placement model, "A step is a short opening line and a list" |
 | `review-delivery`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you review the delivery." | The line that names the fetched rule | design D3 |
 | `outcome-evidenced`: "When the evidence holds an experiment, print `./osgk rule evidence.experiments` before you judge this line." | The line that names the fetched rule | design D3 |
+
+## review.dispose
+
+Element trace: `history/adopted-drafts/review.mapping.md`, section `review.dispose`. Every sentence stays word for word, as opening lines and lists. The three steps, the two records, the seven routes and the one stop stay.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `read-open-items`, `verify-each-finding`, `correction-reach`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `verify-each-finding`, Ref | `planning.sufficiency-after-approval` is added | Split in group G1 from `planning.minimum-sufficiency`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `verify-each-finding`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `verify-each-finding`, Ref | `evidence.reuse-in-a-change` is added | Split in group G1 from `evidence.reuse-truthfully`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `correction-reach`, Ref | `roadmap.relationship` leaves | The rule is `fetched`. The step's line "A sequence item" names it and the command | design D3 |
+| `correction-reach`, Ref | `sessions.route-kinds` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| `correction-reach`, Ref | `sessions.launches` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| `correction-reach`, Ref | `sessions.waiting` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| The steps, their types, `Options`, `Stop`, `Ask`, `Produces`; Records; the seven routes | none | The stop at the round limit, its question and every route stay as they were |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–3 | card · kept | The Purpose is unchanged. |  |
+| read-open-items 1–2 | card · kept | Each is an item with a lead. Mark: `review.dispose` (C6): the start command prints the open lines with the records they concern, and the list of what to read leaves the step. |  |
+| verify-each-finding 1–9 | card · kept | Each sentence is in an item with a lead; 6 to 9 are one item, "A follow-up for the target". |  |
+| correction-reach 1–14 | card · kept | Each sentence after the question is in an item with a lead; 13 and 14 are one item. The stop at the round limit is sentence 11, "The round", with the step's `Stop` and `Ask`, which are unchanged. Mark: `ledger-query` (C6): the route command counts the round and refuses a third unattended round, as `review.correction-routing`, "The round count", defines it. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `read-open-items`: "Read every open line addressed here, with the records it concerns." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `read-open-items`: "The open-items block of this card holds the open lines (`ledger.open-items`), and `./osgk ledger-query` finds the earlier entries." | The step names the printed fact it uses, and the built helper it lists | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `verify-each-finding`: "Verify each line against the whole change, then accept, narrow or reject it." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `correction-reach`: "`./osgk ledger-query execution-approval` gives the recorded execution approval of the plan a correction corrects." | The step gives the call that observes the fetched fact `review.execution-approval` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `correction-reach`: "`./osgk ledger-query rounds` gives the round within the current count." | The step gives the call that observes the fetched fact `review.round-count` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `correction-reach`: "Before you start a session for a correction, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`." | The line that names the three fetched session rules, in one call | design D3 |
+| `correction-reach`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you classify the sequence impact." | The line that names the fetched rule | design D3 |
+
+## change.complete
+
+Element trace: `history/adopted-drafts/complete.mapping.md`, section `change.complete`. The six steps already are opening lines with named paragraphs, and their sentences stay word for word. Every record, route and stop stays. Each step now names the facts it reads.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `owner-acceptance`, Ref | `planning.fidelity-in-delivery` is added | Split in group G1 from `planning.outcome-fidelity`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `owner-acceptance`, `record-completion`, Ref | `routing.open-items-at-a-close` is added | Split in group G1 from `routing.close-with-a-trace` and `routing.follow-up-outcomes`: it holds what a close needs on the ordinary path, which these two steps cited `routing.follow-up-outcomes` for | placement model, "A card pastes a rule whole"; the adoption, correction 3 |
+| `ready-to-archive`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `ready-to-archive`, Ref | `review-baseline` is added | The step gives the call of this helper for the fetched facts it lists, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+| `ready-to-archive`, `links-and-integration-check`, `record-completion`, Ref | `integrate-paths` is added | The step gives the call of this helper for the fetched facts it lists, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+| `owner-acceptance`, `ready-to-archive`, Ref | `roadmap.relationship` leaves | The rule is `fetched`. The line "A sequence item" of `owner-acceptance`, the first step, names it and the command | design D3 |
+| `ready-to-archive`, Ref | `git.head` leaves | The step reads the delivery commit from the review entry and from `review-baseline`. It reads no value of the checkout's own commit. The fact stays the `session` command's | placement model, "Facts"; design D5 |
+| `archive-change`, Ref | `git.archive-location` leaves | The step itself verifies "that the change exists only at its archive location". No call observes the fact for it: `admission` reads it when the action starts | placement model, "Facts"; design D5 |
+| Route `archived`, Information | The pointer for 'Other open items' names `routing.open-items-at-a-close` in place of `routing.close-with-a-trace` | The paragraph "Other open items" is in that rule since group G1. Nothing the route writes changes | the adoption, correction 3 and correction 5 |
+| The steps, their types, `Options`, `Stop`, `Ask`, `Produces`, `Mutates`, `Blocked if`; Records; the routes' names, kinds, targets, `Decided by` and `Command` | none | Every record and route stays |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–3 | card · kept | The Purpose is unchanged. |  |
+| owner-acceptance 1–10 | card · kept |  |  |
+| owner-acceptance 11 | card · shortened | Word for word but for its pointer: the paragraph on asking about unconfirmed follow-ups is the always-on topic `follow-ups`, "Asking", since example B. | design D3 (the paragraph moved in groups G1 and G2; `adoption/README.md`, correction 5) |
+| owner-acceptance 12 | card · shortened | Word for word but for its pointer: "Follow-ups for a closing change" is in `routing.open-items-at-a-close`, which the step cites. | design D3 (the paragraph moved in groups G1 and G2; `adoption/README.md`, correction 5) |
+| owner-acceptance 13–16 | card · kept |  |  |
+| ready-to-archive 1–3 | card · kept | Mark: `link-inventory` (C6): the helper inventories the links and computes the rewrites, and the three link paragraphs leave the step, as its Definition says. |  |
+| resolve-before-archive 1–2 | card · kept |  |  |
+| archive-change 1–6 | card · kept |  |  |
+| links-and-integration-check 1–6 | card · kept |  |  |
+| record-completion 1–16 | card · kept | Mark: `integrate` (C6): the route command refuses the archived route while a follow-up the change raised is unconfirmed or one for the change is open, and sentences 12 to 16 leave the step. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `owner-acceptance`: "The Facts section gives each sequence's items with their derived status (`sequence.item-status`). … `./osgk ledger-query acceptance` gives the results that an earlier acceptance entry records, and `./osgk project-context` the repository's publication policy, which says what a yes sets going." | The step names the printed fact and gives the calls that observe the two fetched facts | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `owner-acceptance`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you present the acceptance." | The line that names the fetched rule | design D3 |
+| `ready-to-archive`: "The Facts section gives the task counts (`plan.progress`) and the follow-ups the change raised, with their status (`follow-ups.raised`). … `./osgk review-baseline <change>` gives the review baseline, the delivery commit and whether the branch differs from that commit only in records. … `./osgk integrate-paths` gives the default branch's tip and, with the tip recorded for the practice archive, the spec paths the change touched that changed on the default branch since. … `./osgk integration-check` reads the project's declared pre-integration check." | The step names the two printed facts and gives the calls that observe the fetched facts | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `links-and-integration-check`: "`./osgk integrate-paths` says whether the default branch moved and which spec paths the change touched have changed on it since the practice archive, and `./osgk integration-check` reads the declared check and runs it." | The step gives the calls that observe the fetched facts | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `record-completion`: "`./osgk integrate-paths` returns the default branch's tip that the entry records." | The step gives the call that observes the fetched fact | owner, 2026-11-20 ("what is being observed and why"); design D5 |

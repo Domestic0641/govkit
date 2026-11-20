@@ -816,7 +816,7 @@ of it, and `reference/framework-before-m3.md` holds the action as it stood.)
 
 - The layout of a step's text, and the Self-check section in place of a self-review step: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` in §3 ("The layout of a step's text"; "Two kinds of review step"). The trial of roadmap item M2 ran with both.
 
-- Facts printed or fetched: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": the facts are referenced in the procedure, what is being observed and why, and need no long explanation); written by change `adopt-outcome-cards` in §2 (the Facts row), §8 (the Facts row), §8b ("What a card shows of a fact") and §9 (invariants 10 and 19). While that change rewrites the actions group by group, the checker holds invariant 19's first sentence for the actions already rewritten (`FACT_WORDING_PENDING` in `bin/lib/framework.mjs`, empty when its last group is done).
+- Facts printed or fetched: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": the facts are referenced in the procedure, what is being observed and why, and need no long explanation); written by change `adopt-outcome-cards` in §2 (the Facts row), §8 (the Facts row), §8b ("What a card shows of a fact") and §9 (invariants 10 and 19).
 
 - Work handed on: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": one pattern for work that is handed on); written by change `adopt-outcome-cards` in §3 (`delegate`), §6a (the value `either`, "The same in both forms", "A review in the same context", "Built in two items"), §7 (`Osgk-Context`) and §9 (invariants 7, 12 and 13). Nothing of it is built: roadmap items Sb and C5 build the hand-ons, and until then a built command reads `either` as `same`.
 
