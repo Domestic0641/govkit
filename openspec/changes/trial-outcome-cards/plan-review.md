@@ -174,3 +174,30 @@ Execution had not started: the planner held the launch for the owner's reading.
 ### Result
 
 **Stable.** The launch of Change Execute stays held until the owner says go.
+
+## Round 4
+
+### Owner direction after control returned
+
+On 2026-11-20 the owner read the whole `idea.intent` card and asked: "whya re the always on rules referenced when they are already loaded in agents.md. that is repetitive?" The planner answered that the list is W2's deliberate second showing, 4,021 bytes on each card, never tested, and outside the table's scope because the renderer writes it. The planner offered A, drop it on the trial cards through the trial patch, or B, keep it and record it for M3. The owner answered: "A."
+
+### Preflight
+
+- **Entry:** human, the owner's decision above. Coverage `bounded`: one more change in the trial patch, and no trial text or table row changes. Stage 1 in this session.
+- **Placement:** branch `change/trial-outcome-cards`, base `402a420b8`, tip `b9391216f`, clean before this record.
+
+### Disposition
+
+- **Accepted, on the owner's decision.** It changes protected meaning in one respect: the confirmed meaning named four command changes and said the renderer does not change. The fifth change is in the trial patch only; the adopted renderer is untouched.
+- **Comparison with the smaller option.** Keeping the list (B) tests less of the model and costs about 16 KB a session. Dropping it adds one line to the patch, two changed checks and one thing for the reading to look for. Nothing else is added.
+- **Risk stated to the owner:** if the reminder did real work, the run may show an always-on rule missed, and one easy run is weak evidence that it did not.
+
+### Correction and recheck
+
+- Design D5 has item 4, with the exact sentence, the two checks that change and what the reading looks for. D9 gives M3 the result and notes the schema's existing delivery kind `linked`. The proposal ("Changes after the preview", item 4; What Changes; Automated Evidence 6) and tasks 3.4a and 6.1 follow.
+- `check.mjs`: `0 problems`. `openspec validate --strict` passes. The trial text and table are unchanged since round 3.
+- **A gap the planner reported and did not correct:** the definitions of the facts `idea.summary` and `follow-ups.new-ideas` still name steps the trial removed. Facts are outside the trial's scope (design D1), and the owner did not ask for a change.
+
+### Result
+
+**Stable.** The launch of Change Execute stays held until the owner says go.

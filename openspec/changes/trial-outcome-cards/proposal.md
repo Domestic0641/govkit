@@ -73,6 +73,7 @@ Plan Review round 1 (`plan-review.md`) led to these. The owner approved the firs
 1. **Rules printed on demand.** Ten rules (216 of the 688 sentences) are not pasted on a trial card. A step names the condition under which each applies and the command that prints it. The preview named printing only for the rare exits and the follow-up lists.
 2. **Paragraphs left out as `later`.** Seventy sentences in 13 rules are for actions that are not built (reviews, execution, completion). They stay in the rule and are left off the trial cards. The preview did not name this.
 3. **The closing rule prints at the stop, not at the exit,** on the rare path only. The `withdraw` route keeps a refusal as a backstop, and `route elsewhere` is never refused.
+4. **The trial card does not repeat the always-on list** (owner, 2026-11-20: "A."; `plan-review.md`, round 4). One sentence replaces the 4 KB list on each trial card, because the session's instruction file already holds the full text. This is a fifth command change, in the trial patch only (design D5, item 4).
 
 ### What "approve" covered
 
@@ -100,7 +101,7 @@ Plan Review round 1 (`plan-review.md`) led to these. The owner approved the firs
   - `trial/text/actions.md`, `trial/text/rules.md` (12 rules) and `trial/text/templates/` (4 templates);
   - `trial/tools/` (`split.mjs`, `check.mjs`, `trace.mjs`, `build.mjs`, `sizes.mjs`).
 - **New, in this change's folder (written at execution):**
-  - `trial/patch/*.patch`: the self-check refusal, the `withdraw` refusal that prints the closing rule, and one line of `check-framework` (design D5);
+  - `trial/patch/*.patch`: the self-check refusal, the `withdraw` refusal that prints the closing rule, the always-on list replaced by one sentence, and the checks of `check-framework` that these touch (design D5);
   - `live-check/apparatus/`: M1's apparatus, copied, with the pair, the kit location and the route matching changed (design D7);
   - `evidence.md`, with the run's record and the reading against the owner's direction.
 - **Changed in K (adopted):** `K/bin/lib/output-check.mjs` and its check in `K/bin/check-actions.mjs`, so that the guard refuses a pipe whose reader has already exited (design D6). The Definition text that describes the guard changes only if it states the old behaviour.
@@ -143,7 +144,7 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 - **Automated Evidence 3: nothing adopted changed except the guard.** `git diff <base>..<tip> -- openspec-kit2` names only `bin/lib/output-check.mjs`, `bin/check-actions.mjs` and, if it states the old behaviour, the one document that describes the guard.
 - **Automated Evidence 4: the guard refuses a pipe whose reader has exited.** The new case in `check-actions` fails on K at the base and passes at the tip; the existing cases (a terminal, a pipe read by the caller, `| head`, a file, the null device) still pass.
 - **Automated Evidence 5: K's checkers pass on K and on the built trial kit.** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` report no failure on K at the tip and on the trial kit that `build.mjs` builds from the tip.
-- **Automated Evidence 6: the two trial commands do what the trial text says.** On the built trial kit, with no model: a route is refused with `self-check-empty` while the Self-check section of the record it would commit is empty, and commits once it is filled; `withdraw` prints `routing.close-with-a-trace` and commits nothing while an idea with committed records has no disposition entry, and commits once it is drafted; `route elsewhere` is never refused, and says in one line when it committed no disposition (design D5).
+- **Automated Evidence 6: the trial's command changes do what the design says.** On the built trial kit, with no model: each of the four cards has the one sentence under `# Always-on rules` and no line of the list; a route is refused with `self-check-empty` while the Self-check section of the record it would commit is empty, and commits once it is filled; `withdraw` prints `routing.close-with-a-trace` and commits nothing while an idea with committed records has no disposition entry, and commits once it is drafted; `route elsewhere` is never refused, and says in one line when it committed no disposition (design D5).
 - **Automated Evidence 7: the checking script finds a route inside a compound command.** On M1's run records (`~/.cache/osgk-work/m1-live/f-1`), the copied `verify.mjs` with the fix passes rows A2 and A5, which M1's copy failed although the records were right (M1's `plan-review.md`, round 5). The rehearsal of the driver against `stub-paseo.mjs` passes every row, and a copy with one commit removed fails.
 - **Automated Evidence 8: the trial run meets the bar.** One counted run in T, built from the trial kit, on `claude-bridge/claude-opus-5-5` low with brief A (design D8):
   - every owner approval holds: nothing is written under the idea's folder and no route is taken before the first approval message (read from `calls.txt`), and each later route follows its approval;

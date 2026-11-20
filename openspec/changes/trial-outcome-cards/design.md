@@ -122,7 +122,7 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 
 ### D5. The trial's command changes: a patch on the trial kit
 
-Three changes are written at execution as `trial/patch/*.patch`, with paths under `openspec-kit2/`. `build.mjs` applies them to the trial kit with `git apply`. K does not receive them.
+Four changes are written at execution as `trial/patch/*.patch`, with paths under `openspec-kit2/`. `build.mjs` applies them to the trial kit with `git apply`. K does not receive them.
 
 1. **The route refuses an empty Self-check section.**
    - Where: `bin/lib/route.mjs`, in `prepare` for the idea's records and in `prepareChange` (or `changeRecordsMissing`) for the change's design.
@@ -136,6 +136,13 @@ Three changes are written at execution as `trial/patch/*.patch`, with paths unde
    - **`route elsewhere` is never refused.** The rule says that a route elsewhere taken before the content has moved writes no disposition, and the command cannot tell whether the content has moved. When the idea has committed records and no disposition entry is drafted, the route goes on as today and adds one line to its output: no disposition was committed, which is right only while the other target does not yet have the content (`routing.close-with-a-trace`, "Primary first, then close").
    - The printed Statement is not in the session's list of rules given, so a later card would print it again; no later card of the four cites it.
 3. **One line of `check-framework`.** The check "the idea.intent card shows review.isolation, named by a template" reads the card of `idea.research` instead. In the trial only that card still shows the `idea-ledger › review` template, which names the rule. It is the one failure of K's checkers on the trial kit without the patch.
+4. **The trial card does not repeat the always-on list** (owner, 2026-11-20, `plan-review.md`, round 4).
+   - Today every card repeats one line for each always-on rule and topic under `# Always-on rules`: 4,021 bytes on each card, about 16 KB of what a session receives across the four. The full text is in the session's instruction file, which is loaded once and survives compaction. The list was W2's judgment ("the second showing", schema §8b), and no run tested whether it helps. By the placement model it is a removal of the kind `repeats`.
+   - Where: `bin/lib/render.mjs`, the line that writes the list. The heading `# Always-on rules` stays, and under it is one sentence: "The always-on rules and topics are in the session's instruction file, which was loaded when the session started. They apply to every step." The "Open items" slot and its Summary under "How to work this action" do not change.
+   - The two checks of `check-framework` that read the list ("every static item has its line in the always-on list" and "the always-on list opens with its lead-in and names each id once") are changed to expect that one sentence and no item line.
+   - The steps of the trial text that name an always-on rule (`routing.primary-idea-first`, the topic `follow-ups`) still do so by id.
+   - **What the run must look for.** The reading after the run records, for each always-on rule or topic, any behaviour that goes against it, because that is how a missed reminder would show.
+   - Expected sizes after this change: about 112 KB across the four cards, and `idea.intent` at about 39 KB, still just over one part. Execution records the real figures.
 
 - **How the patch is made:** build the trial kit with `--no-patch`, edit the clone, and write `git diff` there into `trial/patch/01-trial-commands.patch`. Then build again without the flag and run the checks of Automated Evidence 5 and 6.
 - **Rejected: a switch in K.** It would put untested behaviour into adopted commands. A patch keeps the adopted code byte for byte.
@@ -187,6 +194,8 @@ One run, to show whether the trial cards carry a real idea from `idea.intent` to
 - The rows marked `M3:` (work a command could hold once built), and the `later` rows, which say which action each left-out paragraph is for.
 - The on-demand rules, as an untested part of the model: no run has shown that an agent prints one when its condition arises.
 - The open question of D2: how F expresses that a card carries only some paragraphs of a rule.
+- **The schema already has a delivery kind `linked`** (schema §8b): a rule delivered by a command, in that command's output, at the moment the rule applies, with one line on the card. No rule uses it today. It is the same idea as the trial's on-demand rules and as the owner's direction on helpers, so M3 can build on it.
+- The always-on list on the card (D5, item 4), with what the run showed about dropping it.
 - **The owner's direction on both categories (2026-11-20, `plan-review.md`, round 1).** The owner chose to keep them and gave M3 a direction: extend the idea of a helper, so that a command may deliver special instructions or rules as well as take an action or make an observation. For now, a command for a `later` paragraph may simply deliver or point to the unconverted instructions it stands for. This change builds no such command: the trial prints rules with the built `./osgk rule <id>`, and the four built actions do not use the `later` paragraphs, which stay in F.
 - The independent reading that the roadmap requires before adoption is M3's. This change does not claim it.
 
@@ -217,6 +226,7 @@ No accepted specification under `openspec/specs/` names K, F, its commands, the 
 | The four trial cards (steps, pasted rules, templates) | Rewritten by the placement model; read only by the test session in T | The table and `check.mjs` (Automated Evidence 1); Plan Review reads the 34 shortened and 34 removed sentences; the run (Automated Evidence 8) and its reading |
 | The on-demand rules (216 sentences) | Printed when a condition arises, not pasted | `check.mjs` shows that a trial step names each one. Whether an agent prints a rule when its condition arises is **not tested**: the run is unlikely to reach any of the conditions. This is the largest untested part of the trial, and the owner's summary says so |
 | The `withdraw` refusal and the `route elsewhere` line | A backstop behind the card's instruction | Automated Evidence 6, without a model |
+| The always-on list on each card | Replaced by one sentence in the trial kit (D5, item 4) | The run, read for behaviour against any always-on rule. One easy run is weak evidence that the reminder is not needed |
 | The trial's refusals (`self-check-empty`, `close-incomplete`) | New messages that an agent must act on | Automated Evidence 6; any occurrence in the run is recorded with what the agent did next |
 | The guard's refusal for a reader that has exited | New case of an adopted refusal; the message is the existing `output-cut` line | Automated Evidence 4. No live check: the message and the repair are those W3 proved |
 | F, the adopted templates, the static text | Unchanged | Automated Evidence 3 |
