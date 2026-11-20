@@ -481,3 +481,9 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 - `README.md`: the comparison-mode entry and the `--step` usage line are gone; a new entry says an action command and `osgk rule` both refuse a cut call.
 - `bin/check-actions.mjs`: groups 14 to 16 (the removed modes) are dropped; group 13 keeps only the standing-line (AE 4) and `osgk rule` refusal (AE 3) tests; group 4 (byte-for-byte parts, AE 2) is back to its base text, with `pi/session-store.js` as on main; the harness-name scan no longer lists the removed module.
 - Checkers (AE 1): `check-framework` ok; `check-records`, `check-server`, `check-interface`, `check-actions` (13 groups) print 0 problems; `check-session` exits 0; `render.mjs --sizes` all ok (static text 47,749 of 53,000).
+
+### 8.2 The design text written
+
+- Written word for word from design D13's "The design text" in: `schema/action-schema.md` §8b (the standing-line and gap G16 paragraphs after the 2026-11-19 sentence; the static-text sentence; the reprinting sentence), `docs/card-weight.md` (first bullet extended, the parts bullet), `framework.md` (helper `rule`: What it prints, Kit source) and `docs/harness-adapters.md` (the Pi status cell and the new Claude Code row). The four action entries of `framework.md` are not edited, as D13 says.
+- Rewrite: the text is the owner-approved D13 text, inserted unchanged, so the same-context rewrite changed no word and no meaning.
+- Checkers (AE 1): `check-framework` ok (adapters references line unchanged), `check-records`, `check-server`, `check-interface`, `check-actions` print 0 problems, `check-session` exits 0; `render.mjs --sizes` every item ok (AE 10).

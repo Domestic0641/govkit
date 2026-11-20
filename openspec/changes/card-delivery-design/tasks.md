@@ -263,7 +263,7 @@ The owner chose parts, with the standing line and the refusal, on
     keep the byte-for-byte test of parts (AE 2, as amended), the refusal
     tests (AE 3) and the standing-line tests (AE 4).
   The checkers are clean (AE 1); commit.
-- [ ] 8.2 Write the design text exactly as design D13 drafts it, in
+- [x] 8.2 Write the design text exactly as design D13 drafts it, in
   `schema/action-schema.md` §8b, `docs/card-weight.md`, `framework.md`
   (helper `rule`) and `docs/harness-adapters.md` (Pi and Claude Code).
   The checkers are clean and `render.mjs --sizes` shows every item `ok`
