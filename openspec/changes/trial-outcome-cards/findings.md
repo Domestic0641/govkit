@@ -42,3 +42,45 @@ On 2026-11-20 the owner said of the cards' facts: "The facts shoukd be refeneced
 ### Result
 
 **One correction, routed to Change Execute.** Human Acceptance is not opened until it returns.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the return from Change Execute after round 1's correction. Coverage `bounded`; Stage 1 in this session.
+- **Placement:** branch `change/trial-outcome-cards`, round 1 record `46fdd9c9e`, delivered tip `3f7ee1cb6`, clean. Three commits: `1a312553d` (the check case), `2e4730fe4` and `3f7ee1cb6` (`evidence.md`).
+
+### What was checked
+
+- **The diff since `46fdd9c9e`** touches only `openspec-kit2/bin/check-actions.mjs` and `evidence.md`. The K diff from `402a420b8` is still only `bin/check-actions.mjs` and `bin/lib/output-check.mjs`.
+- **RF4.** The new case builds a made-up `/proc` in which one process holds a pipe and none reads it, and expects the command to go on with one empty line of output. Run here at the tip: `check-actions` `0 problems`; `check-framework` no failure.
+- **RF1, RF2, RF3, RF5, RF6.** Each correction is in `evidence.md` as round 1 asked, read line by line in the diff. No other statement changed.
+- **At the tip:** `check.mjs` `0 problems`; strict validation valid.
+- No paid session was used.
+
+### Result
+
+**Stable. No open finding.** Round 1's six findings are closed.
+
+### Automated Evidence, as verified by this review
+
+1 (the table), 2 (the originals), 3 (nothing adopted changed but the guard), 4 (the guard), 5 (K's checkers on K, and on the trial kit rebuilt at `1a312553d` as the executor recorded), 8 (the bar on `f-1`, re-read here with `verify.mjs`): hold. 6, 7 and 9 are taken from the executor's record and the isolated reviewer's reading of the patch and `verify.mjs`; they were not rerun here.
+
+### The outcome against the confirmed meaning
+
+The trial was to show whether outcome cards hold the boundaries at a lower cost. They held the boundaries on one easy run. The cost fell 32% against the best earlier run but missed the bar of about 2.5 million by 22%. No on-demand rule was tested, because no condition for one arose. The trial adopts nothing but the guard fix.
+
+### Owner direction for M3, received during the review (no effect on this delivery)
+
+On 2026-11-20 the owner asked whether routes can be simplified, whether more prose can become commands, whether rules can be shortened further and whether special rules can be delivered by a command, and said: "we should continue pushing the design tot he minimum". The trial's own counts: of 688 sentences, 11 moved into code and 3 into templates; 7 rule sentences were shortened and 242 kept; the Routes section was not examined; 216 sentences are on demand, where the agent must notice the condition itself. The planner's candidates, as estimates and not results:
+
+1. Decide "single change or sequence" on the route out of research, so that the sequence card does not load for a single change.
+2. Count calls as well as bytes: about 95% of the run's tokens were cache reads.
+3. Commands that detect a rule's condition and print the rule (`session start`, `sequence-status`).
+4. The route checks the "sound" lists through the Self-check section, and does the bookkeeping of `write-meaning`.
+5. Long rules split by action (`owner.authority`).
+6. A Routes section that gives names and when to take each, and leaves what a route writes to the command.
+
+### Human Acceptance
+
+Open, for the owner: Human Acceptance 1 (satisfied with the trial's result) and Human Acceptance 2 (whether M3 proceeds, the cost bar alone being missed).
