@@ -151,3 +151,29 @@ Not yet stable at the end of this round: two owner decisions were open (round 1,
 ### Result
 
 **Stable.** No finding and no owner decision is open. Execution is covered by the owner's approval of the meaning ("execution of the plan once Plan Review returns it stable").
+
+## Round 4
+
+### Owner direction after control returned
+
+- **The owner (2026-11-20), while execution was running:** "I prefer to use sonnet medium for the live test ."
+- **Effect.** The pair of the confirming run changes from `claude-bridge/claude-opus-5-5` low to `claude-bridge/claude-sonnet-5-5` medium. The pair is part of the effect envelope, so this is a change to protected meaning, made on the owner's own direction.
+- **Unchanged:** the cap of three sessions, the protocol, brief A, the bar of Automated Evidence 8, the stops, and every other envelope entry. The token estimate is W3's for Opus and is not measured for Sonnet.
+
+### Preflight
+
+- **Entry:** owner direction. **Coverage:** `bounded`: one value and the one line of the driver that holds it. **Rigor:** Verification. **Stage 1:** in this session.
+- **Baseline:** `fc07f5d7e`, preserved. Execution had ticked 12 tasks, none of group 6, and had started no session. No run folder existed.
+
+### Correction and recheck
+
+- **Changed:** design D7 ("The pair", "Apparatus") and the effect envelope; `model-roles.yaml` (`live-check`); a note at the head of task group 6.
+- **The driver.** W3's `driver.mjs` holds the pair in one constant, `PAIR`. The plan said the apparatus is copied unchanged. It now allows that one line to change, with the file's sha256 recorded before and after.
+- **What the proof now shows.** W3's final proof used Opus 5.5 low. A pass on Sonnet 5.5 medium shows that the reduced text carries the idea on that pair. A failure cannot be put down to the cuts alone, because no run of the unreduced text on this pair exists; it returns to the planner with the transcript.
+- **Minimum sufficiency.** No baseline run on Sonnet is added; the owner asked for the pair, not a comparison.
+- **`tasks.md`** carries the executor's uncommitted ticks, so its new note is left for the executor's own checkpoint. This round commits `design.md`, `model-roles.yaml` and this record.
+- **Not possible from here:** telling the running executor directly. The kit gives the planner no route to send to it. It reads the note when it reaches group 6.
+
+### Result
+
+**Stable.** No finding and no owner decision is open.
