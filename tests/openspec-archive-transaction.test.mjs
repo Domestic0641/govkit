@@ -1,21 +1,14 @@
 import assert from 'node:assert/strict';
-import { mkdtemp as makeTemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdtemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { existsSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import test, { after } from 'node:test';
+import test from 'node:test';
+import { tempDir } from './support/temp-dir.mjs';
 
-const tempRoots = new Set();
-const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
-test('OpenSpec archive transaction covers success, warnings, blocking, and retirement', async () => {
-  const success = await fixture('success', { delta: addedDelta() });
+test('OpenSpec archive transaction covers success, warnings, blocking, and retirement', async t => {
+  const success = await fixture(t, 'success', { delta: addedDelta() });
   const successResult = archive(success.root, 'success', ['--yes']);
   assert.equal(successResult.status, 0, successResult.stderr);
   const successJson = JSON.parse(successResult.stdout).archive;
@@ -24,14 +17,14 @@ test('OpenSpec archive transaction covers success, warnings, blocking, and retir
   assert.equal(await exists(successJson.path), true);
   assert.match(await readFile(join(success.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8'), /Requirement: Added behavior/);
 
-  const warning = await fixture('warning', { accepted: acceptedSpec('Original purpose.'), delta: modifiedDelta('Different delta purpose.') });
+  const warning = await fixture(t, 'warning', { accepted: acceptedSpec('Original purpose.'), delta: modifiedDelta('Different delta purpose.') });
   const warningResult = archive(warning.root, 'warning', ['--yes']);
   assert.equal(warningResult.status, 0, warningResult.stderr);
   const warningJson = JSON.parse(warningResult.stdout).archive;
   assert.ok(warningJson.warnings.some(value => /delta Purpose ignored/.test(value)));
   assert.match(await readFile(join(warning.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8'), /Original purpose/);
 
-  const loss = await fixture('scenario-loss', { accepted: acceptedSpec(), delta: modifiedScenarioLoss() });
+  const loss = await fixture(t, 'scenario-loss', { accepted: acceptedSpec(), delta: modifiedScenarioLoss() });
   const acceptedBeforeLoss = await readFile(join(loss.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8');
   const lossResult = archive(loss.root, 'scenario-loss', ['--yes']);
   assert.notEqual(lossResult.status, 0);
@@ -39,12 +32,12 @@ test('OpenSpec archive transaction covers success, warnings, blocking, and retir
   assert.equal(await readFile(join(loss.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8'), acceptedBeforeLoss);
   assert.equal(await exists(join(loss.root, 'openspec', 'changes', 'scenario-loss')), true);
 
-  const declared = await fixture('retire-declared', { accepted: acceptedSpec(), delta: removedDelta(), retireCapabilities: true });
+  const declared = await fixture(t, 'retire-declared', { accepted: acceptedSpec(), delta: removedDelta(), retireCapabilities: true });
   const declaredResult = archive(declared.root, 'retire-declared', ['--yes']);
   assert.equal(declaredResult.status, 0, declaredResult.stderr);
   assert.equal(await exists(join(declared.root, 'openspec', 'specs', 'canary', 'spec.md')), false);
 
-  const refused = await fixture('retire-refused', { accepted: acceptedSpec(), delta: removedDelta() });
+  const refused = await fixture(t, 'retire-refused', { accepted: acceptedSpec(), delta: removedDelta() });
   const refusedResult = archive(refused.root, 'retire-refused', ['--yes']);
   assert.notEqual(refusedResult.status, 0);
   assert.match(`${refusedResult.stdout}\n${refusedResult.stderr}`, /retire_capabilities/);
@@ -52,8 +45,8 @@ test('OpenSpec archive transaction covers success, warnings, blocking, and retir
   assert.equal(await exists(join(refused.root, 'openspec', 'changes', 'retire-refused')), true);
 });
 
-test('noninteractive diagnostics preserve flags and collision leaves no partial state', async () => {
-  const incomplete = await fixture('incomplete', { skipSpecs: true, incompleteTask: true });
+test('noninteractive diagnostics preserve flags and collision leaves no partial state', async t => {
+  const incomplete = await fixture(t, 'incomplete', { skipSpecs: true, incompleteTask: true });
   const blocked = archive(incomplete.root, 'incomplete');
   assert.notEqual(blocked.status, 0);
   const blockedJson = JSON.parse(blocked.stdout).status[0];
@@ -63,13 +56,13 @@ test('noninteractive diagnostics preserve flags and collision leaves no partial 
   const resumed = archive(incomplete.root, 'incomplete', ['--yes']);
   assert.equal(resumed.status, 0, resumed.stderr);
 
-  const skipped = await fixture('skip-update', { accepted: acceptedSpec(), delta: modifiedDelta(), incompleteTask: false });
+  const skipped = await fixture(t, 'skip-update', { accepted: acceptedSpec(), delta: modifiedDelta(), incompleteTask: false });
   const acceptedBeforeSkip = await readFile(join(skipped.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8');
   const skippedResult = archive(skipped.root, 'skip-update', ['--yes', '--skip-specs']);
   assert.equal(skippedResult.status, 0, skippedResult.stderr);
   assert.equal(await readFile(join(skipped.root, 'openspec', 'specs', 'canary', 'spec.md'), 'utf8'), acceptedBeforeSkip);
 
-  const collision = await fixture('collision', { delta: addedDelta() });
+  const collision = await fixture(t, 'collision', { delta: addedDelta() });
   const date = new Date().toISOString().slice(0, 10);
   const collisionPath = join(collision.root, 'openspec', 'changes', 'archive', `${date}-collision`);
   await mkdir(collisionPath, { recursive: true });
@@ -79,7 +72,7 @@ test('noninteractive diagnostics preserve flags and collision leaves no partial 
   assert.equal(await exists(join(collision.root, 'openspec', 'specs', 'canary', 'spec.md')), false);
 });
 
-test('qualified runtime contains snapshot rollback and partial-state recovery paths', async () => {
+test('qualified runtime contains snapshot rollback and partial-state recovery paths', async t => {
   const executable = spawnSync('sh', ['-c', 'command -v openspec'], { encoding: 'utf8' }).stdout.trim();
   // Walk up from the real executable to the package that holds dist/core/archive.js;
   // a `find` over the install prefix took 6-30 s and checked nothing more.
@@ -96,11 +89,12 @@ test('qualified runtime contains snapshot rollback and partial-state recovery pa
   assert.match(text, /Rollback also failed/);
 });
 
-test('injected cross-device move failure restores specs and active change', async () => {
-  const rollback = await fixture('rollback', { accepted: acceptedSpec(), delta: modifiedDelta() });
+test('injected cross-device move failure restores specs and active change', async t => {
+  const rollback = await fixture(t, 'rollback', { accepted: acceptedSpec(), delta: modifiedDelta() });
   const acceptedPath = join(rollback.root, 'openspec', 'specs', 'canary', 'spec.md');
   const acceptedBefore = await readFile(acceptedPath, 'utf8');
   const archiveTarget = await mkdtemp('/dev/shm/osgk-archive-rollback-');
+  t.after(() => rm(archiveTarget, { recursive: true, force: true }));
   await symlink(archiveTarget, join(rollback.root, 'openspec', 'changes', 'archive'));
   const fifo = join(rollback.root, 'openspec', 'changes', 'rollback', 'unsupported-fifo');
   const fifoResult = spawnSync('mkfifo', [fifo], { encoding: 'utf8' });
@@ -113,8 +107,8 @@ test('injected cross-device move failure restores specs and active change', asyn
   assert.equal(await exists(join(archiveTarget, `${new Date().toISOString().slice(0, 10)}-rollback`)), false);
 });
 
-async function fixture(name, options = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-archive-'));
+async function fixture(t, name, options = {}) {
+  const root = tempDir(t, 'osgk-archive-');
   const change = join(root, 'openspec', 'changes', name);
   await mkdir(change, { recursive: true });
   const metadata = ['schema: spec-driven'];

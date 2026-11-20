@@ -46,3 +46,12 @@ export function scene(t) {
   const command = (target,branch,tip,base,T,path,extra=[],cwd) => JSON.parse(spawnSync(resolve('osgk'),['integrate','--target',target,'--branch',branch,'--tip',tip,'--base',base,'--expected-default',T,'--path',path,'--json',...extra],{encoding:'utf8',cwd,env:{...process.env,PASEO_CLI:join(tools,'paseo'),PATH:tools+':'+process.env.PATH}}).stdout).result;
   return {fx, dir, tools, remote: fx.remote, caller: fx.work, run: gitRun, B: fx.base, releaseFile: join(dir,'release.json'), command};
 }
+
+// A merge that stops retains its `osgk-integrate-*` recovery worktree on purpose. A test that asserts on it calls this
+// so `t.after` removes the worktree and its parent folder even when an assertion fails.
+export function removeRecoveryWorktree(t, repository, worktree) {
+  t.after(() => {
+    spawnSync('git', ['-C', repository, 'worktree', 'remove', '--force', worktree], {stdio: 'ignore'});
+    rmSync(dirname(worktree), {recursive: true, force: true});
+  });
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, groupTimeout, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, groupTimeout, leftoverTempEntries, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
 
 // Forbidden patterns are assembled so this file does not itself match them.
 const quoted = (text) => `'${text}'`;
@@ -209,6 +209,12 @@ test('failureLines: a failing entry is named; passing entries are ignored', () =
   const entries = [{file: A, name: 'ok', passed: true}, {file: A, name: 'bad one', passed: false}, {file: B, name: 'bad two', passed: false}];
   assert.deepEqual(failureLines({entries, groupResults: [{size: 'small', status: 1}], sizes: {[A]: 'small', [B]: 'small'}}), [`failed: ${A}: "bad one"`, `failed: ${B}: "bad two"`]);
   assert.deepEqual(failureLines({entries: [{file: A, name: 'ok', passed: true}], groupResults: [{size: 'small', status: 0}], sizes: {[A]: 'small'}}), []);
+});
+
+test('leftoverTempEntries: names every osgk entry and ignores other tools', () => {
+  assert.deepEqual(leftoverTempEntries(['osgk-leak-probe-x', 'other-tool', 'osgk-preflight-y']), ['osgk-leak-probe-x', 'osgk-preflight-y']);
+  assert.deepEqual(leftoverTempEntries(['other-tool', 'jiti', 'osgk-test-logs']), []);
+  assert.deepEqual(leftoverTempEntries([]), []);
 });
 
 test('failureLines: a group that exits non-zero with no failing entry gets its own line', () => {

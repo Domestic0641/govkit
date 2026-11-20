@@ -1,19 +1,12 @@
 import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
-import { mkdtemp as makeTemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { delimiter, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test, { after } from 'node:test';
+import test from 'node:test';
+import { tempDir } from './support/temp-dir.mjs';
 
-const tempRoots = new Set();
 const fixturePrimaries = new Map();
-const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 import { completePreflight, resolveExecutable, run, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
 
 test('shared complete reports require exact package identity while legacy remains compatible', () => {
@@ -47,7 +40,7 @@ const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-comp
 delete process.env.PASEO_AGENT_ID;
 delete process.env.PASEO_AGENT_CWD;
 
-test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher', async () => {
+test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher', async t => {
   const attempts = [];
   const resolved = await resolveExecutable('openspec', {
     platform: 'win32',
@@ -62,7 +55,7 @@ test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launch
   assert.doesNotMatch(attempts.join('\n'), /\\openspec$/m);
 });
 
-test('Windows absolute and backslash paths are explicit, including spaces', async () => {
+test('Windows absolute and backslash paths are explicit, including spaces', async t => {
   for (const requested of ['C:\\Program Files\\npm\\openspec.cmd', '.\\local tools\\openspec.cmd']) {
     const attempts = [];
     const resolved = await resolveExecutable(requested, {
@@ -75,7 +68,7 @@ test('Windows absolute and backslash paths are explicit, including spaces', asyn
   }
 });
 
-test('missing Windows targets fail after ordered native candidates', async () => {
+test('missing Windows targets fail after ordered native candidates', async t => {
   const attempts = [];
   const failure = await captureReportedFailureAsync(() => resolveExecutable('openspec', {
     platform: 'win32',
@@ -153,8 +146,8 @@ test('non-Windows execution stays on the direct path', () => {
   assert.equal('windowsVerbatimArguments' in observed.options, false);
 });
 
-test('exact required version passes after contracts pass', async () => {
-  const fixture = await createFixture('1.8.0');
+test('exact required version passes after contracts pass', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).status, 'ready');
@@ -164,9 +157,9 @@ test('exact required version passes after contracts pass', async () => {
   assert.equal(JSON.parse(result.stdout).templates.tasks.source, 'package');
 });
 
-test('bootstrap admission accepts an unused change without change-dependent probes', async () => {
-  const callLog = join(await mkdtemp(join(tmpdir(), 'osgk-preflight-log-')), 'calls.log');
-  const fixture = await createFixture('1.8.0', { callLog, primaryOnly: true });
+test('bootstrap admission accepts an unused change without change-dependent probes', async t => {
+  const callLog = join(tempDir(t, 'osgk-preflight-log-'), 'calls.log');
+  const fixture = await createFixture(t, '1.8.0', { callLog, primaryOnly: true });
   const result = invokeBootstrap(fixture);
   assert.equal(result.status, 0, result.stderr);
   const admission = JSON.parse(result.stdout);
@@ -182,35 +175,35 @@ test('bootstrap admission accepts an unused change without change-dependent prob
   assert.doesNotMatch(calls, /^instructions$/m);
 });
 
-test('bootstrap admission fails for wrong runtime, malformed contracts, and existing names', async () => {
-  const wrongVersion = invokeBootstrap(await createFixture('1.7.9'));
+test('bootstrap admission fails for wrong runtime, malformed contracts, and existing names', async t => {
+  const wrongVersion = invokeBootstrap(await createFixture(t, '1.7.9'));
   assert.notEqual(wrongVersion.status, 0);
   assertFailure(wrongVersion, 'version_mismatch');
 
-  const malformed = invokeBootstrap(await createFixture('1.8.0', { malformedContract: 'list' }));
+  const malformed = invokeBootstrap(await createFixture(t, '1.8.0', { malformedContract: 'list' }));
   assert.notEqual(malformed.status, 0);
   assertFailure(malformed, 'contract_mismatch', { failedContract: 'list:changes' });
 
-  const existing = invokeBootstrap(await createFixture('1.8.0', { existingChange: 'x' }));
+  const existing = invokeBootstrap(await createFixture(t, '1.8.0', { existingChange: 'x' }));
   assert.notEqual(existing.status, 0);
   assertFailure(existing, 'change_already_exists', { failedContract: 'list.changes' });
 
-  const missingSchema = invokeBootstrap(await createFixture('1.8.0'), { schema: false });
+  const missingSchema = invokeBootstrap(await createFixture(t, '1.8.0'), { schema: false });
   assert.notEqual(missingSchema.status, 0);
   assertFailure(missingSchema, 'missing_schema');
 
 });
 
-test('direct root reports its real repository identity', async () => {
-  const fixture = await createFixture('1.8.0');
+test('direct root reports its real repository identity', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).repositoryIdentity, await realpath(fixture));
 });
 
 test('aliased root agrees with direct upstream roots in ordinary and bootstrap modes', async t => {
-  const fixture = await createFixture('1.8.0');
-  const alias = join(await mkdtemp(join(tmpdir(), 'osgk-alias-')), 'checkout');
+  const fixture = await createFixture(t, '1.8.0');
+  const alias = join(tempDir(t, 'osgk-alias-'), 'checkout');
   try { await symlink(fixture, alias, 'dir'); }
   catch (error) {
     if (['EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP'].includes(error.code)) {
@@ -225,17 +218,17 @@ test('aliased root agrees with direct upstream roots in ordinary and bootstrap m
   }
 });
 
-test('real separate Doctor root keeps the mismatch failure', async () => {
-  const doctorRoot = await mkdtemp(join(tmpdir(), 'osgk-other-root-'));
-  const result = invokeBootstrap(await createFixture('1.8.0', { doctorRoot }));
+test('real separate Doctor root keeps the mismatch failure', async t => {
+  const doctorRoot = tempDir(t, 'osgk-other-root-');
+  const result = invokeBootstrap(await createFixture(t, '1.8.0', { doctorRoot }));
   assert.notEqual(result.status, 0);
   assertFailure(result, 'doctor_root_mismatch', { failedContract: 'doctor.root' });
   assert.equal(JSON.parse(result.stderr).doctorRoot, doctorRoot);
 });
 
-test('nonexistent Doctor root fails closed with its role and path', async () => {
-  const doctorRoot = join(await mkdtemp(join(tmpdir(), 'osgk-missing-root-')), 'missing');
-  const result = invokeBootstrap(await createFixture('1.8.0', { doctorRoot }));
+test('nonexistent Doctor root fails closed with its role and path', async t => {
+  const doctorRoot = join(tempDir(t, 'osgk-missing-root-'), 'missing');
+  const result = invokeBootstrap(await createFixture(t, '1.8.0', { doctorRoot }));
   assert.notEqual(result.status, 0);
   assertFailure(result, 'root_unresolvable', { failedContract: 'root.doctor' });
   const failure = JSON.parse(result.stderr);
@@ -244,7 +237,7 @@ test('nonexistent Doctor root fails closed with its role and path', async () => 
   assert.equal(failure.reason, 'ENOENT');
 });
 
-test('wrong-typed structured values fail at their exact contract paths', async () => {
+test('wrong-typed structured values fail at their exact contract paths', async t => {
   const cases = [
     ['doctor', 'doctor:status'],
     ['list', 'list:changes'],
@@ -253,15 +246,15 @@ test('wrong-typed structured values fail at their exact contract paths', async (
     ['templates', 'templates:proposal'],
   ];
   for (const [wrongTypeContract, failedContract] of cases) {
-    const result = invokeBootstrap(await createFixture('1.8.0', { wrongTypeContract }));
+    const result = invokeBootstrap(await createFixture(t, '1.8.0', { wrongTypeContract }));
     assert.notEqual(result.status, 0, `${wrongTypeContract} unexpectedly passed`);
     assertFailure(result, 'contract_mismatch', { failedContract });
     assert.equal(JSON.parse(result.stderr).path, failedContract.split(':')[1]);
   }
 });
 
-test('upstream scaffold remains the name authority and ordinary admission follows it', async () => {
-  const fixture = await createFixture('1.8.0');
+test('upstream scaffold remains the name authority and ordinary admission follows it', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const bootstrap = invokeBootstrap(fixture);
   assert.equal(bootstrap.status, 0, bootstrap.stderr);
 
@@ -277,69 +270,69 @@ test('upstream scaffold remains the name authority and ordinary admission follow
   assert.equal(JSON.parse(ordinary.stdout).admissionMode, 'existing-change');
 });
 
-test('explicit unhealthy Doctor result blocks before mutation contracts', async () => {
-  const fixture = await createFixture('1.8.0', { doctorHealthy: false });
+test('explicit unhealthy Doctor result blocks before mutation contracts', async t => {
+  const fixture = await createFixture(t, '1.8.0', { doctorHealthy: false });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'doctor_unhealthy', { failedContract: 'doctor.health' });
 });
 
-test('explicit Doctor error blocks and unknown warnings are preserved', async () => {
-  const errorFixture = await createFixture('1.8.0', { doctorStatus: [{ severity: 'error', code: 'broken' }] });
+test('explicit Doctor error blocks and unknown warnings are preserved', async t => {
+  const errorFixture = await createFixture(t, '1.8.0', { doctorStatus: [{ severity: 'error', code: 'broken' }] });
   const errorResult = invoke(errorFixture);
   assert.notEqual(errorResult.status, 0);
   assertFailure(errorResult, 'doctor_unhealthy', { failedContract: 'doctor.health' });
 
   const warning = { severity: 'warning', code: 'future-warning', detail: { unfamiliar: true } };
-  const warningFixture = await createFixture('1.8.0', { doctorStatus: [warning] });
+  const warningFixture = await createFixture(t, '1.8.0', { doctorStatus: [warning] });
   const warningResult = invoke(warningFixture);
   assert.equal(warningResult.status, 0, warningResult.stderr);
   assert.deepEqual(JSON.parse(warningResult.stdout).doctor.status, [warning]);
 });
 
-test('Context runs only when Status root facts are incomplete', async () => {
-  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true });
+test('Context runs only when Status root facts are incomplete', async t => {
+  const fixture = await createFixture(t, '1.8.0', { incompleteStatusRoot: true });
   const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).context.invoked, true);
 });
 
-test('unresolved Context ambiguity blocks', async () => {
-  const contextRoot = await mkdtemp(join(tmpdir(), 'osgk-other-root-'));
-  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true, contextRoot });
+test('unresolved Context ambiguity blocks', async t => {
+  const contextRoot = tempDir(t, 'osgk-other-root-');
+  const fixture = await createFixture(t, '1.8.0', { incompleteStatusRoot: true, contextRoot });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'context_unresolved', { failedContract: 'context.root' });
 });
 
-test('schema and template provenance mismatch fails requalification', async () => {
-  const schemaFixture = await createFixture('1.8.0', { schemaSource: 'project' });
+test('schema and template provenance mismatch fails requalification', async t => {
+  const schemaFixture = await createFixture(t, '1.8.0', { schemaSource: 'project' });
   const schemaResult = invoke(schemaFixture);
   assert.notEqual(schemaResult.status, 0);
   assertFailure(schemaResult, 'schema_provenance_mismatch', { failedContract: 'schemas.provenance' });
 
-  const templateFixture = await createFixture('1.8.0', { templateSource: 'project' });
+  const templateFixture = await createFixture(t, '1.8.0', { templateSource: 'project' });
   const templateResult = invoke(templateFixture);
   assert.notEqual(templateResult.status, 0);
   assertFailure(templateResult, 'template_provenance_mismatch', { failedContract: 'templates.proposal.provenance' });
 });
 
-test('older runtime fails exact-version admission', async () => {
-  const fixture = await createFixture('1.7.9');
+test('older runtime fails exact-version admission', async t => {
+  const fixture = await createFixture(t, '1.7.9');
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'version_mismatch');
 });
 
-test('newer runtime also fails exact-version admission', async () => {
-  const fixture = await createFixture('1.9.0');
+test('newer runtime also fails exact-version admission', async t => {
+  const fixture = await createFixture(t, '1.9.0');
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'version_mismatch');
 });
 
-test('missing executable fails with path facts', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
+test('missing executable fails with path facts', async t => {
+  const root = tempDir(t, 'osgk-preflight-');
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   // These synthetic executables exercise retained legacy admission, not shared packages.
   const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1', requiredOpenSpecVersion: '1.8.0' }; // Explicit older-kit fixture, independent of the source pin.
@@ -350,41 +343,41 @@ test('missing executable fails with path facts', async () => {
   assertFailure(result, 'command_missing', { executable: false, detectedVersion: false });
 });
 
-test('unverifiable version fails before command probes', async () => {
-  const fixture = await createFixture('not-semver');
+test('unverifiable version fails before command probes', async t => {
+  const fixture = await createFixture(t, 'not-semver');
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'invalid_version');
 });
 
-test('exact runtime with a missing command fails command checks', async () => {
-  const fixture = await createFixture('1.8.0', { missingCommand: 'doctor' });
+test('exact runtime with a missing command fails command checks', async t => {
+  const fixture = await createFixture(t, '1.8.0', { missingCommand: 'doctor' });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'missing_command', { failedContract: 'command:doctor' });
 });
 
-test('exact runtime with incompatible structured output fails contract checks', async () => {
-  const fixture = await createFixture('1.8.0', { malformedContract: 'doctor' });
+test('exact runtime with incompatible structured output fails contract checks', async t => {
+  const fixture = await createFixture(t, '1.8.0', { malformedContract: 'doctor' });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'contract_mismatch', { failedContract: 'doctor:root.healthy' });
 });
 
-test('invalid JSON and failed probes retain complete runtime diagnostics', async () => {
-  const jsonFixture = await createFixture('1.8.0', { invalidJsonCommand: 'doctor' });
+test('invalid JSON and failed probes retain complete runtime diagnostics', async t => {
+  const jsonFixture = await createFixture(t, '1.8.0', { invalidJsonCommand: 'doctor' });
   const jsonResult = invoke(jsonFixture);
   assert.notEqual(jsonResult.status, 0);
   assertFailure(jsonResult, 'contract_mismatch', { failedContract: 'doctor:json' });
 
-  const commandFixture = await createFixture('1.8.0', { failingCommand: 'doctor' });
+  const commandFixture = await createFixture(t, '1.8.0', { failingCommand: 'doctor' });
   const commandResult = invoke(commandFixture);
   assert.notEqual(commandResult.status, 0);
   assertFailure(commandResult, 'command_failed', { failedContract: 'command:doctor --json' });
 });
 
-test('unexpected preflight errors remain one structured diagnostic', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
+test('unexpected preflight errors remain one structured diagnostic', async t => {
+  const root = tempDir(t, 'osgk-preflight-');
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), '{');
   const result = spawnSync(process.execPath, [script, '--root', root, '--change', 'x'], { encoding: 'utf8' });
@@ -394,8 +387,8 @@ test('unexpected preflight errors remain one structured diagnostic', async () =>
   assert.equal(typeof failure.remediation.action, 'string');
 });
 
-test('executable identity drift during preflight fails with complete facts', async () => {
-  const fixture = await createFixture('1.8.0', { driftExecutable: true });
+test('executable identity drift during preflight fails with complete facts', async t => {
+  const fixture = await createFixture(t, '1.8.0', { driftExecutable: true });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'executable_changed', { failedContract: 'executable.identity' });
@@ -403,8 +396,8 @@ test('executable identity drift during preflight fails with complete facts', asy
   assert.notEqual(failure.before, failure.after);
 });
 
-test('generic Git placement admits the exact change worktree without consulting Paseo', async () => {
-  const fixture = await createFixture('1.8.0');
+test('generic Git placement admits the exact change worktree without consulting Paseo', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   const admission = JSON.parse(result.stdout);
@@ -412,8 +405,8 @@ test('generic Git placement admits the exact change worktree without consulting 
   assert.equal('paseo' in admission, false);
 });
 
-test('generic Git placement refuses mutation from the primary checkout', async () => {
-  const fixture = await createFixture('1.8.0');
+test('generic Git placement refuses mutation from the primary checkout', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const result = invoke(fixture, { cwd: fixturePrimaries.get(fixture) });
   assert.notEqual(result.status, 0);
   const failure = JSON.parse(result.stderr);
@@ -421,15 +414,15 @@ test('generic Git placement refuses mutation from the primary checkout', async (
   assert.equal(failure.placement.reason, 'wrong-worktree');
 });
 
-test('Paseo environment and launcher failures are neutral to generic Git placement', async () => {
-  const fixture = await createFixture('1.8.0');
+test('Paseo environment and launcher failures are neutral to generic Git placement', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const result = invoke(fixture, { env: { PASEO_AGENT_ID: 'stale', PASEO_AGENT_CWD: '/wrong', PASEO_CLI: '/missing' } });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).placement.placement.outcome, 'placed-here');
 });
 
-test('generic Git placement stops when the canonical branch checkpoint moves', async () => {
-  const fixture = await createFixture('1.8.0');
+test('generic Git placement stops when the canonical branch checkpoint moves', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   gitRun(fixture, ['checkout', '--detach']);
   const primary = fixturePrimaries.get(fixture);
   gitRun(primary, ['checkout', 'change/x']);
@@ -443,8 +436,8 @@ test('generic Git placement stops when the canonical branch checkpoint moves', a
   assert.equal(failure.placement.reason, 'primary-checkout-mutation-refused');
 });
 
-test('generic Git placement stops during an active Git operation', async () => {
-  const fixture = await createFixture('1.8.0');
+test('generic Git placement stops during an active Git operation', async t => {
+  const fixture = await createFixture(t, '1.8.0');
   const marker = gitRun(fixture, ['rev-parse', '--git-path', 'MERGE_HEAD']);
   await writeFile(resolve(fixture, marker), `${gitRun(fixture, ['rev-parse', 'HEAD'])}\n`);
   const result = invoke(fixture);
@@ -455,10 +448,10 @@ test('generic Git placement stops during an active Git operation', async () => {
   assert.equal(failure.placement.operation, 'merge');
 });
 
-async function createFixture(version, options = {}) {
-  const primary = await mkdtemp(join(tmpdir(), 'osgk-preflight-primary-'));
+async function createFixture(t, version, options = {}) {
+  const primary = tempDir(t, 'osgk-preflight-primary-');
   const root = options.primaryOnly ? primary : `${primary}-wt`;
-  if (!options.primaryOnly) tempRoots.add(root);
+  if (!options.primaryOnly) t.after(() => rm(root, { recursive: true, force: true }));
   fixturePrimaries.set(root, primary);
   spawnSync('git', ['init', '-q'], { cwd: primary });
   spawnSync('git', ['commit', '--allow-empty', '-m', 'base'], { cwd: primary });
@@ -597,8 +590,8 @@ const gitRun = (cwd, args) => {
   return result.stdout.trim();
 };
 
-async function createPaseoFixture({ branch = true, change = 'x', duplicateWorkspaces = false, listBehavior = 'ok', publishedRemote = null } = {}) {
-  const root = await createFixture('1.8.0');
+async function createPaseoFixture(t, { branch = true, change = 'x', duplicateWorkspaces = false, listBehavior = 'ok', publishedRemote = null } = {}) {
+  const root = await createFixture(t, '1.8.0');
   await writeFile(join(root, 'base.txt'), 'base\n');
   gitRun(root, ['add', '-A']);
   gitRun(root, ['commit', '-m', 'base']);
@@ -607,13 +600,13 @@ async function createPaseoFixture({ branch = true, change = 'x', duplicateWorksp
   const workspaces = [{ workspaceId: 'wks_local', project: 'fixture', name: 'Local', isolation: 'local', cwd: root }];
   if (branch) {
     worktree = `${root}-wt`;
-    tempRoots.add(worktree);
+    t.after(() => rm(worktree, { recursive: true, force: true }));
     gitRun(root, ['worktree', 'add', '-b', `change/${change}`, worktree, 'main']);
     workspaces.push({ workspaceId: 'wks_change', project: 'fixture', name: 'Change', isolation: 'worktree', cwd: worktree });
   }
   if (duplicateWorkspaces) {
     const second = `${root}-wt2`;
-    tempRoots.add(second);
+    t.after(() => rm(second, { recursive: true, force: true }));
     gitRun(root, ['worktree', 'add', '--force', second, `change/${change}`]);
     workspaces.push({ workspaceId: 'wks_change_2', project: 'fixture', name: 'Change duplicate', isolation: 'worktree', cwd: second });
   }

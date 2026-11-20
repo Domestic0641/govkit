@@ -7,7 +7,7 @@ import {join, resolve, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {guardedPush, parseIntegrationArgs} from '../.openspec-kit/lib/integrate.mjs';
 import {gitFixture, run as gitRun, realGit, writeGitStandIn} from './support/git-template.mjs';
-import { paseoStandIn, ghStandIn, args } from './support/default-branch-fixture.mjs';
+import { paseoStandIn, ghStandIn, args, removeRecoveryWorktree } from './support/default-branch-fixture.mjs';
 
 test('integrate cleans a declared branch family only when --eligible-prefix names it', t => {
   const fx = gitFixture(t), dir = fx.dir, remote = fx.remote, caller = fx.work, tools = join(dir,'tools');
@@ -139,7 +139,7 @@ for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
       assert.equal(result.status, 'stopped', JSON.stringify(result));
       assert.equal(run(remote, ['rev-parse', 'main']), T);
       if (mode === 'net paths only') assert.match(result.reason, /scope|outside|approved/i);
-      else assert.ok(result.recoverableWorktree, JSON.stringify(result));
+      else { assert.ok(result.recoverableWorktree, JSON.stringify(result)); removeRecoveryWorktree(t, caller, result.recoverableWorktree); }
     }
   });
 }

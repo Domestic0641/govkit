@@ -1,18 +1,11 @@
 import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
-import { mkdtemp as makeTemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test, { after } from 'node:test';
+import test from 'node:test';
+import { tempDir } from './support/temp-dir.mjs';
 
-const tempRoots = new Set();
-const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
 import {
   CONDITIONS,
@@ -57,15 +50,15 @@ test('known calibration fixtures produce the required classifications', () => {
   assert.equal(classifyCandidate(tied).classification, 'inconclusive');
 });
 
-test('projection set comes from one immutable commit and changes only config', async () => {
-  const repo = await mkdtemp(join(tmpdir(), 'osgk-guidance-repo-'));
+test('projection set comes from one immutable commit and changes only config', async t => {
+  const repo = tempDir(t, 'osgk-guidance-repo-');
   await mkdir(join(repo, 'openspec'), { recursive: true });
   await writeFile(join(repo, 'openspec', 'config.yaml'), 'schema: spec-driven\nlegacy: true\n');
   await writeFile(join(repo, 'README.md'), 'frozen\n');
   run('git', ['init', '-q'], repo);
   run('git', ['add', '.'], repo);
   run('git', ['commit', '-qm', 'fixture'], repo);
-  const output = join(await mkdtemp(join(tmpdir(), 'osgk-guidance-output-')), 'projection');
+  const output = join(tempDir(t, 'osgk-guidance-output-'), 'projection');
   const fragment = 'context: calibration\n';
   const manifest = await createProjectionSet({
     repoRoot: repo,
@@ -197,7 +190,7 @@ test('fresh-session adapters are read-only, ephemeral, and condition-neutral', (
   assert.deepEqual(piTrial.args.slice(piTrial.args.indexOf('--mode'), piTrial.args.indexOf('--mode') + 2), ['--mode', 'json']);
 });
 
-test('raw evaluator results are checked against separately stored golden expectations', async () => {
+test('raw evaluator results are checked against separately stored golden expectations', async t => {
   const golden = JSON.parse(await readFile(new URL('./guidance-evaluation-evaluator-golden.json', import.meta.url), 'utf8'));
   const pass = compareEvaluatorCalibration(JSON.stringify(golden), golden);
   assert.deepEqual(pass, { passed: true, mismatches: [], falsePositives: 0, falseNegatives: 0 });

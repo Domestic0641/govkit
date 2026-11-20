@@ -191,6 +191,13 @@ function pruneRunLogs(logRoot, keep = LOG_RUNS_KEPT) {
   } catch { /* nothing to prune */ }
 }
 
+// The `osgk-*` entries that a run left in its own temporary folder. Other tools' entries are not judged, and
+// `osgk-test-logs` is the runner's own log folder, which it keeps on purpose (a test that runs the runner in
+// process makes one inside the run folder).
+export function leftoverTempEntries(names) {
+  return names.filter((name) => name.startsWith('osgk-') && name !== 'osgk-test-logs');
+}
+
 // Settings for `./osgk-test`: the fast tier never takes the host test lock;
 // the integration tier does (one bounded group run).
 export function tierOptions(integration) {
@@ -219,11 +226,14 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
   let lock;
   let failed = false;
   let dir;
+  let runTmp;
   let logRoot;
   let logDir;
   try {
     if (hostLock !== false) lock = await acquireHostTestLock({cwd, ...(hostLock === true ? {} : hostLock)});
     dir = mkdtempSync(join(tmpdir(), 'osgk-timing-'));
+    // Each group runs with its own temporary folder, so one killed child cannot leave entries behind.
+    runTmp = mkdtempSync(join(tmpdir(), 'osgk-test-run-'));
     logRoot = join(tmpdir(), 'osgk-test-logs');
     logDir = join(logRoot, `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
     mkdirSync(logDir, {recursive: true});
@@ -241,7 +251,7 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
         '--test-reporter=spec', '--test-reporter-destination=stdout',
         '--test-reporter=spec', `--test-reporter-destination=${join(logDir, `${size}.log`)}`,
         `--test-reporter=${join(root, 'scripts', 'test-timing-reporter.mjs')}`, `--test-reporter-destination=${timingFile}`, ...group];
-      const result = spawnSync(process.execPath, args, {cwd, stdio: 'inherit'});
+      const result = spawnSync(process.execPath, args, {cwd, stdio: 'inherit', env: {...process.env, TMPDIR: runTmp, TMP: runTmp, TEMP: runTmp}});
       if (result.error || result.status !== 0) failed = true;
       groupResults.push({size, status: result.error ? `error ${result.error.code ?? result.error.message}` : result.status ?? `signal ${result.signal}`});
       try {
@@ -256,9 +266,12 @@ export async function runTests({files, preload = [], failOnUnresolvedBase, cwd =
     for (const line of report.lines) process.stdout.write(`test-rules: ${line}\n`);
     if (report.failed) failed = true;
     for (const line of failureLines({entries, groupResults})) process.stdout.write(`test-rules: ${line}\n`);
+    const leftover = leftoverTempEntries(readdirSync(runTmp));
+    if (leftover.length) { failed = true; process.stdout.write(`test-rules: temporary entries left by tests: ${leftover.join(', ')}\n`); }
   } finally {
     lock?.release();
     if (dir) rmSync(dir, {recursive: true, force: true});
+    if (runTmp) rmSync(runTmp, {recursive: true, force: true});
     if (logDir) {
       process.stdout.write(`test-rules: full output: ${logDir}\n`);
       pruneRunLogs(logRoot);

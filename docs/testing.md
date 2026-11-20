@@ -298,6 +298,29 @@ A test file that runs git imports `./support/git-isolation.mjs` as its first imp
 
 `tests/support/git-template.mjs` builds a bare remote, a base commit and a working repository once per test process and gives each test a copy (`gitFixture(t)`), with the remote URL and its `insteadOf` section rewritten to the copy's own remote. It is used by six test files, through two support fixtures: `tests/support/default-branch-fixture.mjs` serves `tests/default-branch-integration.test.mjs`, `-lineage` and `-removal`, and `tests/support/branch-cleanup-fixture.mjs` serves `tests/branch-cleanup.test.mjs`, `-families` and `-removal`. The template has no linked worktrees and is built without cloning; a test that needs a second checkout of the remote uses `checkout()` (`init` plus `fetch`). It also writes the `git` stand-in the commands under test find on `PATH`: a shell script, not a Node script, because those commands run Git dozens of times per call and a Node start for each dominated both files (`openspec/changes/archive/2026-11-16-fix-archive-integration-tests/evidence/profile.md`). `tests/osgk-updater.test.mjs` uses only that stand-in (`writeGitStandIn`), for the same reason, and builds its own bounded projects.
 
+## Temporary folders
+
+A test removes every temporary folder, worktree and process it creates, including when it fails. The Kit's
+[testing standard](../.openspec-kit/standards/testing-and-evidence.md#fixtures) states the rule; this section
+holds this repository's apparatus.
+
+- **Make folders with the helper.** [`tests/support/temp-dir.mjs`](../tests/support/temp-dir.mjs) has two functions.
+  `tempDir(t, prefix)` makes a folder in the system temporary folder and removes it when the test `t` ends, even if
+  the test fails. `fileTempDir(prefix)` is for a folder made outside any test, such as module-level setup; it is
+  removed when the process exits. Do not make folders with a file-level `after()` hook: on Node 22 such a hook ran
+  before the file's tests, so it removed nothing.
+- **Remove a retained recovery worktree.** A failed merge keeps its `osgk-integrate-*` recovery worktree on purpose.
+  A test that asserts on one calls `removeRecoveryWorktree(t, repository, worktree)` from
+  `tests/support/default-branch-fixture.mjs`, which removes the worktree and its parent folder after the test.
+- **Each run has its own folder.** `runTests` in [`scripts/test-rules.mjs`](../scripts/test-rules.mjs) creates an
+  `osgk-test-run-*` folder, gives it to every test process as `TMPDIR`, `TMP` and `TEMP`, and removes it at the end,
+  even if a test process was killed. The timing folder and the run logs (`osgk-test-logs`) stay outside it.
+- **The guard.** After the tests, the runner lists that folder. If any `osgk-*` entry is left, the run fails and prints
+  `test-rules: temporary entries left by tests: <names>`. The guard ignores `osgk-test-logs`, the runner's own log folder, which a test that runs the runner in process
+  makes inside the run folder. The guard proves only `osgk-*` entries: other prefixes are
+  removed with the run folder but not checked. `leftoverTempEntries` in `scripts/test-rules.mjs` holds the decision
+  and `tests/test-rules.test.mjs` tests it.
+
 ## Direct integration and cleanup
 
 The shared command tests protect exact approved inputs, non-force publication,
