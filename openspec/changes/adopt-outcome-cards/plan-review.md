@@ -66,3 +66,73 @@ Checks made in this session, not taken from the reviewer:
 ### Result
 
 **Seven corrections, routed to Change Update in this session.** The plan is not stable until the return is reviewed.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the return from Change Update in this session, on 2026-11-20.
+- **Placement:** branch `change/adopt-outcome-cards`, base `46e1b8689`, round 1 baseline `c1d57caad`, tip `6ba1a879d`, clean.
+- **Complete-plan readiness: ready.** `openspec status` reports planning complete; `validate --strict` passes; one Evidence and Acceptance Plan and one Documentation Plan; the labels are unchanged; no delta artifact; 70 tasks.
+- **`skip_specs`:** reassessed after the correction and unchanged. The correction touches only this change's folder and names no accepted behaviour.
+- **Practice archive:** `passed` at `6ba1a879d`, no paths, no whitespace findings.
+- **Round count:** 2 of the current count.
+- **Coverage:** `bounded`. The diff `c1d57caad..6ba1a879d` touches seven plan files, 62 lines added and 35 removed, and every hunk belongs to one of round 1's seven corrections. The result and its framing are not replaced.
+- **Stage 1:** in this session.
+
+### What was checked
+
+Each correction was read in the diff against round 1's packet.
+
+| Finding | What the plan now says | Checked in |
+|---|---|---|
+| RF1 | `work.handed-on` limits execution in the planner's session to a simple change, in "Here or apart", in "A simple change in one session" and in its Summary. `sessions.context` keeps "Two contexts are fixed", with the execution context fixed for a change that is not simple. The profile `executor` and `review.planning` say the same. S §6a names the limit | Example D; `schema-changes.md` section 5; design D7; the proposal's list of readings |
+| RF2 | Part M3 of the reading has three more kinds of item: moved rows, delivery kinds and actions whole, each with its question. A rule section's head states a changed `Applies`, and check 8 compares it | `reading.md`; design D2 and D12; `adoption/README.md` |
+| RF3 | Each action is read whole for an unsupported duty, limit or permission and for a missing stop, record or exit. Check 6 says why the check cannot do this for an action | `reading.md`; design D2 |
+| RF4 | The `check-framework` line is added at task 11.5 and reads nothing from the change folder. Check 4 defines "reaches" for a sentence of the always-on text, and its one exception is listed and read | Tasks 2.5 and 11.5; design D2, D6 and D10 |
+| RF5 | S says the command that hands work on writes the line, built by Sb and C5, and that a built command reads `either` as `same` until then. D6 names the one line of `action-admission.mjs` and its case | `schema-changes.md` section 5; design D6; task 2.3 |
+| RF6 | Each packet is measured; over 400 KB it is split; the fifth session is used once, for the first of three needs; a second need returns to the planner | `reading.md`; task 13.1 and 13.4; design D12 |
+| RF7 | The patch is checked again before it is applied, and a three-way apply or a port by hand is allowed with the content unchanged | Task 4.2; design D8 |
+
+- No new defect was found in the corrected text.
+- The confirmed meaning, the effect envelope and every evidence label are unchanged. RF1 restores a boundary; it does not change what the owner approved.
+- No paid session was used in this round.
+
+### The plan against its checks
+
+- **Outcome and plan baselines.** The proposal compares the change with the split the owner did not take and with a plan that writes every placement, and names each piece of complexity it keeps with its reason. Stage 1 found no simpler complete alternative.
+- **Evidence.** Each agent-facing surface has a claim with a live check, a mechanical check, the independent reading, or a stated limit that the owner accepted. The reuse of M2's figures names their record and says what one run can show.
+- **The effect envelope** is the one the owner confirmed. Each entry has its limits, its recovery and its stop, and task 14.3 is the readiness check.
+- **Documentation.** The Documentation Plan names a reader, a change and a delivery source for each document, and each frozen draft says what may change.
+- **Roadmap:** no consequence.
+
+### Acceptance preview
+
+| Label | What will show it |
+|---|---|
+| Automated Evidence 1: the originals are whole | Task 1.1: `cmp` of each reference copy against its source, and each sha256 |
+| Automated Evidence 2: the table check finds what it should | Task 1.5: eleven planted defects, each reported |
+| Automated Evidence 3: every sentence in scope has one row, and every row holds | The gate of each group, and tasks 11.5, 12.2 and 15.4 at the tip |
+| Automated Evidence 4: K's checkers pass | The gate of each group and task 12.2; the planted cases of tasks 2.3 to 2.5, 6.1 and 11.5 |
+| Automated Evidence 5: the adopted command changes do what the design says | Tasks 4.2 and 6.5, with no model |
+| Automated Evidence 6: every card and total is within its budget | The gate of each group, and task 12.1 against the new limits |
+| Automated Evidence 7: nothing outside the scope changed | Task 12.3 |
+| Automated Evidence 8: the apparatus has known answers | Task 14.2 |
+| Automated Evidence 9: the repeated run meets the bar | Task 14.5: the rows A1 to A5, the reading of `calls.txt`, the end at `meaning written`, and at most 3,058,429 tokens |
+| Automated Evidence 10: the rare path | Task 14.6: rows RP1, RP2, RP4, RP5 and RP6, and RP3 with its call numbers |
+| Human Acceptance 1: the owner is satisfied with the cards | The summary at the head of `evidence.md`, the output of `trace.mjs owner`, and the cards the owner chooses |
+| Human Acceptance 2: the owner decides whether the result stands when the token bar alone is missed | Asked only if `f-1` passes every boundary row and uses more than 3,058,429 tokens |
+
+No acceptance is inferred. Both Human Acceptance items are the owner's, at Change Review.
+
+### Limits of this review
+
+- Stage 1 of round 1 ran no command and read F, S, the trial's tables and the ledgers in part. The sentence numbers and ledger rows in the examples were produced with the trial's tools at planning; the table check verifies them at execution, and a row number that does not hold returns as the examples say.
+- Round 2 was reviewed in the session that wrote the corrections.
+- The text of nine actions, of most rules and of 39 facts does not exist yet. This review covers the model, the examples and the rules by which the executor writes it.
+
+### Result
+
+**Stable. No open finding.** Round 1's seven findings are closed.
+
+The owner confirmed execution with the meaning on 2026-11-20 and did not say "plan only", so Change Execute starts in a fresh session on the change's `executor` pair (`claude-bridge/claude-fable-5-2`, medium).
