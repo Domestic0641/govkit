@@ -83,4 +83,8 @@ On 2026-11-20 the owner asked whether routes can be simplified, whether more pro
 
 ### Human Acceptance
 
-Open, for the owner: Human Acceptance 1 (satisfied with the trial's result) and Human Acceptance 2 (whether M3 proceeds, the cost bar alone being missed).
+The owner was asked three questions on 2026-11-20: whether they are satisfied with the trial's result, whether M3 proceeds given the missed cost bar, and whether the change may be completed. The owner answered: "Approve . And start m3 with fable high".
+
+- **Human Acceptance 1 (satisfied with the trial's result):** `passed`. Source: the owner's answer above, after reading the four cards during Plan Review and the summary presented at this review. Limitation: one run, one easy task, one model; no on-demand rule was tested.
+- **Human Acceptance 2 (M3 proceeds, the cost bar alone being missed):** `passed`. The owner decided that M3 proceeds and asked for it to start, with Fable 5.2 at high for its planner. The figures: 3,058,429 tokens against about 2.5 million.
+- **Completion:** approved by the same answer. Change Complete starts in its own session.
