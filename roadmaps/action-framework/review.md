@@ -151,6 +151,34 @@ episodes are in the [review history](review-history/README.md).
   and remote tips differ. No release was asked or given: none could be
   removed while local `main` is unpushed.
 
+- **Review:** automatic entry from Authoring at `023ba799b`, in this
+  session; coverage bounded, rigor Focused. Checked:
+  - the order line lists nineteen items and matches the item headings;
+  - M2, M3, Sb and C7 agree on dependencies;
+  - M1's Result agrees with the archived change's evidence (the sizes
+    after the correction, the token figures, the four refusals, the
+    discarded card, the waiver) and with the guard's code
+    (`openspec-kit2/bin/lib/output-check.mjs`, a pipe with no reader
+    goes on);
+  - the principle's text is the text the owner approved;
+  - M2 and M3 carry each part of the final preview, and nothing in them
+    removes an owner stop or removes text only because the owner's
+    direction does not mention it;
+  - the starting positions sit under the items that build execution
+    and the disposal of findings, marked untested;
+  - every link in the four files resolves, and the whitespace check is
+    clean;
+  - no other item changed.
+
+  One correction was made before the Authoring commit: the Result first
+  said two routes were not recognised by the checking script; the
+  evidence shows one route, run inside a compound command. No finding
+  is open. Observation, no change: C4 still owns C3b's gap G14 (a
+  review entry written after its approval); M2's record section bears
+  on it for the planning actions and does not settle it. Result:
+  stable. The limits above stand, and the outline's judgments are
+  checked sentence by sentence in M2's and M3's tables, not here.
+
 ## Measure and slim after W3 (2026-11-20)
 
 - **Source:** the owner, after the completion of item W3 (change
