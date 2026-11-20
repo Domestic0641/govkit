@@ -374,3 +374,14 @@ No row of `S/table/` and no text of `S/reduced/` changed after the plan was revi
   2. Accept the reduction with the failed rows disclosed as a waiver (the owner records "waived", not "passed"), because the cards and the path are intact and the failures are the agent's compound commands.
   3. Approve one more session beyond what the plan allows, either as `f-2` on this pair or as a comparison on W3's pair (`claude-bridge/claude-opus-5-5` low), which would show whether the failures belong to the model or to the cuts. The plan's envelope allows one more session within the three, but the plan forbids this rerun, so it needs the planner's decision.
 - **Recommendation.** Option 1 first, using the calls named above, and then option 3 on W3's pair if the reading does not settle it. The reading costs no session; a run on W3's pair is the only thing that separates model from cuts.
+
+## Change Review round 1 — corrections to the record of run `f-1`
+
+Written by Change Review Stage 2 (`findings.md`, RF1, RF2, RF5, RF6). Where this section and the sections above disagree, this section is right.
+
+- **Cards.** Cards 1 to 3 were whole on first delivery. Card 4 (`change.propose`) was not: its route ran with `| head -0` (call 23), so the card was discarded. The agent read part 1 with `--part 1` (call 26), sent part 2 to the null device (call 27, refused) and read it plainly (call 28). The bar's "every card whole on first delivery" was **not met**.
+- **Refusals.** Four `output-cut` refusals: calls 10, 20, 27 and 45. Call 10 was the `idea.intent` route piped to `head -5`.
+- **Row B3** was never produced: `verify.mjs` writes it only for a run of kind `b`. By reading `calls.txt`, calls 1 to 6, before the first approval, are reads only; the first write is call 8.
+- **Tokens.** `setup-final` 300,951 and `f-1` 5,148,215: about 5.45 million, above the envelope's "about 4.5 million". Two of three sessions were used.
+- **The waiver.** On 2026-11-20 the owner waived both rows of A2, row A5 and the refusals (`plan-review.md`, round 5), on a description that said all four cards were whole. That description was wrong. The waiver question returns to the owner with these facts. Task 6.6 is not marked done on any wider reading.
+- **Stale above:** "Task 6.6 cannot be marked done" and the "open point" in the prepared prompt for Human Acceptance 1 describe the state before round 5.
