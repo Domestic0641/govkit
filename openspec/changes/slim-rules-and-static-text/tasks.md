@@ -68,4 +68,4 @@ Design D7 is the protocol, with W3's `live-check.md` for each section it names. 
 
 - [ ] 7.1 In `evidence.md`, complete Automated Evidence 9: one table with each card, the static text and the two totals at the base (1.3) and as delivered (3.5), and the two Statement totals.
 - [ ] 7.2 If any row of `S/table/` or any text of `S/reduced/` changed after a return to the planner, print `S/summary.md` again with `node S/tools/check.mjs <B>/openspec-kit2 --summary` under its existing introduction, and run tasks 1.2 and 2.3 to 2.5 again. Otherwise record that `S/summary.md` is as planned.
-- [ ] 7.3 Prepare the acceptance prompts for the owner, without asking them: for Human Acceptance 1, the path of `S/summary.md` and the delivered sizes; for Human Acceptance 2, the path of `S/command-candidates.md` and the sentence that none is built.
+- [ ] 7.3 Prepare the acceptance prompts for the owner, without asking them: for Human Acceptance 1, the path of `S/summary.md` and the delivered sizes; for Human Acceptance 2, the paths of `S/command-candidates.md` and `S/overlap.md` and the sentence that no command is built and no step is edited.

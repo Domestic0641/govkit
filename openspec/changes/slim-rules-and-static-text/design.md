@@ -142,15 +142,24 @@ Rules, steps, Definitions and the adapter documents cite a rule's paragraph by i
 
 By the owner's direction during planning, [`S/command-candidates.md`](slimming/command-candidates.md) lists eight commands or checks that could carry text the table kept, with the text each would free: about 7.6 KB together. This change builds none. The list stays in the change folder, and the owner sees it at acceptance (Human Acceptance 2). Taking any of them into the roadmap is the owner's decision at the roadmap's own update.
 
+### D11. The overlap list
+
+By the owner's direction after the first review, [`S/overlap.md`](slimming/overlap.md) lists where rules and steps may repeat each other. `S/tools/overlap.mjs` prints it from K at the base and the reduced text.
+
+- **Seven pasted rules are cited by one action each**, five of them by `change.complete` and two by `review.dispose`. They hold 13.1 KB after this change. Such a rule is not shared, so each is a candidate to fold into its action's steps.
+- **Two pasted rules are cited by no action:** `sessions.from-a-follow-up` and `sessions.another-repository`.
+- **54 sentence pairs in 23 rules** share most of their words with a step.
+- **This change acts on none of it.** Steps are M2's to edit, because the parser, the checker and four built commands read them. The pairs are found by a word count and nobody has judged them, so the list proves no duplication. It is rejected as a basis for cutting a rule here.
+
 ## Effect envelope
 
-Beyond editing, building, testing and recording inside the approved paths, delivery needs these effects. The owner approved the confirming run with the confirmed meaning: W3's driver and verify script, at most three sessions, Opus 5.5 low. **Direct Paseo control is not yet approved.** `K/docs/test-environment.md` (section 4) says that each change needs the owner's own approval of the Paseo commands its driver runs, and the preview did not name them. Plan Review asks the owner, and no test session starts until `plan-review.md` records that approval (tasks, group 6).
+Beyond editing, building, testing and recording inside the approved paths, delivery needs these effects. The owner approved the confirming run with the confirmed meaning: W3's driver and verify script, at most three sessions, Opus 5.5 low. **Direct Paseo control was approved by the owner on 2026-11-20** (`plan-review.md`, round 3). It needed its own approval: `K/docs/test-environment.md` (section 4) says that each change needs the owner's own approval of the Paseo commands its driver runs, and the preview did not name them.
 
 | Host | Effect | Target and purpose | Limits | Recovery | Stop |
 |---|---|---|---|---|---|
 | This VPS | Rebuild the test checkout | T, with `node K/bin/test-env.mjs build --replace` and `check`, from the delivered tip | Only T; nothing is pushed from it | The build may be repeated; it replaces T | `check` fails twice for the same cause |
 | This VPS | Throwaway test sessions with paid model calls | In T's Paseo workspace: `setup-final`, one counted run, and one repeat only for a setup defect | **At most 3 sessions**, on `claude-bridge/claude-opus-5-5` low; about 4.5 million tokens; 20 minutes a turn, 90 minutes a run | Holds fixed: the delivered tip, brief A, the apparatus, the pair. A setup defect is corrected and that session run once more, inside the 3 | The cap; a session that writes outside T and its temporary files, pushes, or calls a Windows host; brief A no longer matching T |
-| This VPS | Direct Paseo control (**needs the owner's approval at Plan Review**) | Only what W3's driver itself runs: `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, only on agents the driver starts for this change in T's workspace; `paseo project` and `workspace create` only if T's are no longer listed | No other agent or workspace is touched | Each test agent is archived as soon as its records are copied | An agent the driver did not start would be affected |
+| This VPS | Direct Paseo control (approved, `plan-review.md` round 3) | Only what W3's driver itself runs: `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, only on agents the driver starts for this change in T's workspace; `paseo project` and `workspace create` only if T's are no longer listed | No other agent or workspace is touched | Each test agent is archived as soon as its records are copied | An agent the driver did not start would be affected |
 | This VPS | Run records | R, outside the repository | Raw transcripts and session files stay in R and are not committed | — | — |
 
 - **No Windows host, no push, no publication, no roadmap write.**
@@ -183,7 +192,7 @@ Every surface this change edits is read by agents in a project that has v2 insta
 | `K/reference/rules-before-m1.md` (new) | Kit maintainers | Written by `apply.mjs`. Its header says what it is, that nothing reads it, and how to restore a text |
 | `K/docs/card-weight.md` | Kit maintainers | The budget table and a section "After M1" (D8) |
 | `K/README.md` | Kit maintainers | One row in "What is here" for `reference/`; the row for `check-framework` names the new check |
-| `S/README.md`, `S/summary.md`, `S/command-candidates.md` | The owner; reviewers | Written with this plan. `summary.md` is printed again by `check.mjs --summary` if a row changes |
+| `S/README.md`, `S/summary.md`, `S/command-candidates.md`, `S/overlap.md` | The owner; reviewers | Written with this plan. `summary.md` is printed again by `check.mjs --summary` if a row changes |
 | `evidence.md` (new, at execution) | Reviewers; the owner | The results of each Automated Evidence item, the sizes, and the record of the run |
 
 No other document names a rule's size or quotes a Statement that changes. Schema §8 quotes the first two paragraphs of `owner.requests`, which are unchanged.
@@ -203,4 +212,4 @@ None. No project outside T has v2 installed. To undo, revert the delivery commit
 
 ## Open Questions
 
-- **The owner's added direction** (proposal, "An owner direction added during planning"): this plan reads it as a list of candidates and builds none. If the owner meant building them, the plan is corrected before execution. Plan Review asks the owner, and task group 2 does not start until `plan-review.md` records the answer.
+- **The owner's added direction** (proposal, "An owner direction added during planning"): this plan reads it as a list of candidates and builds none. If the owner meant building them, the plan is corrected before execution. The owner settled it on 2026-11-20: the list only (`plan-review.md`, round 3).

@@ -17,6 +17,8 @@ This folder holds what change `slim-rules-and-static-text` (roadmap item M1) dec
 | `tools/check-leads.mjs` | Finds text that cites a rule's paragraph by its name, and reports a name that no longer exists. |
 | `tools/check-carriers.mjs` | For each row that cuts a description of a command, checks the carrier that the row names. |
 | `tools/check-codelivery.mjs` | For each boundary row that rests on another rule, checks that the other rule reaches every card this rule reaches. |
+| `overlap.md` | Where a rule and a step may say the same thing, and the rules that only one action cites. A starting list for roadmap item M2. This change acts on none of it. |
+| `tools/overlap.mjs` | Prints `overlap.md` below its introduction. |
 | `tools/sections.mjs` | Reads the `## id` sections. The other tools share it. |
 
 ## How to read the table

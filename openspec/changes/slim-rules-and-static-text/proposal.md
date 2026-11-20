@@ -38,7 +38,7 @@ The owner confirmed this meaning on 2026-11-20 in the planning session (Pi sessi
 
 **What the approval covers:** the name; the meaning above; the effect envelope ([`design.md`](design.md), "Effect envelope"); and execution of the plan once Plan Review returns it stable. It covers no push, no roadmap write and no Windows action.
 
-**Not yet approved: direct Paseo control.** The confirming run's driver starts and drives its test sessions with the Paseo command line. Each change needs the owner's own approval for that (`K/docs/test-environment.md`, section 4), and the preview did not name the commands. Plan Review asks; no test session starts before the answer is recorded ([`design.md`](design.md), "Effect envelope").
+**Direct Paseo control: approved by the owner on 2026-11-20** ([`plan-review.md`](plan-review.md), round 3). The approval was needed because the confirming run's driver starts and drives its test sessions with the Paseo command line. Each change needs the owner's own approval for that (`K/docs/test-environment.md`, section 4), and the preview did not name the commands. The commands and limits are in [`design.md`](design.md), "Effect envelope".
 
 **Risks the owner accepted:** nothing tests the reduced text on a hard task before adoption, and Sb, C4, C5 and C6 test it in use; the test session has no guard, and runs on the kit arm that stopped at the plan commit in all eight of W3's kit runs.
 
@@ -50,7 +50,15 @@ While the table was being written, the owner wrote (2026-11-20): "And if you ide
 
 - **How this plan reads it:** the change also delivers a list of the commands and checks that could carry text the table had to keep, each with the text it would free. The list is [`slimming/command-candidates.md`](slimming/command-candidates.md).
 - **What it does not do:** it builds none of them. The confirmed boundary "no command's behaviour changes" stands. Building any candidate is a later decision for the owner and the roadmap.
-- **Open for the owner:** if the owner meant that such commands be built in this change, that widens the confirmed meaning and needs a plan correction before execution. Plan Review asks, and no edit of K starts before `plan-review.md` records the answer ([`tasks.md`](tasks.md), group 2).
+- **Settled by the owner on 2026-11-20:** the list only; no command is built in this change ([`plan-review.md`](plan-review.md), round 3).
+
+## A second owner direction: rules and steps
+
+After the first review the owner asked whether the steps should be part of this change, because steps and rules may repeat each other and a shared rule is meant to hold what more than one action needs.
+
+- **What the owner approved (2026-11-20):** the steps stay out of this change and remain roadmap item M2. This change adds one read-only list, [`slimming/overlap.md`](slimming/overlap.md): the rules that only one action cites, the pasted rules that no action cites, and the sentences that a rule and a step may both say.
+- **What it does not do.** It edits no step and removes no rule. The pairs are found by a word count and are not judged.
+- **Outside this change:** widening M2 so that it compares steps with rules and decides which rules stay shared is a roadmap update, made through the roadmap's own action.
 
 ## Compared with smaller and larger options
 
@@ -60,7 +68,7 @@ While the table was being written, the owner wrote (2026-11-20): "And if you ide
 - **Left out:** a scored comparison, an evaluation set, a second run on a weaker model, any schema or renderer change, and building any command.
 - **Kept beyond the bare minimum, with the reason:**
   - **One new check in `check-framework`** (design D6), because restoring a text later depends on the reference copy being complete and outside the install.
-  - **Six small tools in the change folder** (design D4), because a table of 1,435 sentences and an edit of 61 Statements cannot be checked or applied reliably by hand. They are not kit code and are not installed.
+  - **Seven small tools in the change folder** (design D4), because a table of 1,435 sentences and an edit of 61 Statements cannot be checked or applied reliably by hand. They are not kit code and are not installed.
   - **The candidates list**, by the owner's added direction.
 
 ## What Changes
@@ -125,4 +133,4 @@ The claims below are proved in the order of [`tasks.md`](tasks.md). Results go i
 ### Human Acceptance
 
 - **Human Acceptance 1: the owner is satisfied with what was cut.** The owner reads the one-line-per-rule summary ([`slimming/summary.md`](slimming/summary.md)), with the sizes before and after, and may read any rule's table and reduced text. One satisfaction decision.
-- **Human Acceptance 2: the owner has seen the candidates list** and knows that none is built.
+- **Human Acceptance 2: the owner has seen the candidates list and the overlap list** and knows that no command is built and no step is edited.

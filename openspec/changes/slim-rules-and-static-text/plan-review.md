@@ -114,4 +114,40 @@ Each changed surface was checked. Earlier proof was repeated only where its inpu
 
 ### Result
 
-**Not yet stable: two owner decisions are open** (round 1, "Owner decisions"). No finding remains open otherwise. Execution has not started and is not authorized until the plan is stable.
+Not yet stable at the end of this round: two owner decisions were open (round 1, "Owner decisions"). No finding remained open otherwise. Round 3 records the answers.
+
+## Round 3
+
+### Owner direction after control returned
+
+- **The owner's question (2026-11-20):** whether the steps should be part of this change, because steps and rules may repeat each other, and a shared rule is meant to hold what more than one action needs. "Thst suggests a review of the procedure and actions theneksves may be needed to fully understand what rules are needs moving forward".
+- **What the planner recommended in reply:**
+  1. Keep this change as planned, with the steps left to roadmap item M2.
+  2. Widen M2 through a roadmap update, so that it compares steps with rules and decides which rules stay shared.
+  3. Add a read-only overlap list to this change.
+  The reply also restated the two open decisions with their recommendations: the candidate commands are listed only, and direct Paseo control is approved for the confirming run.
+- **The owner's answer (2026-11-20):** "Approve".
+- **How it is read.** One word answered a reply that held several recommendations and no other proposal, so it is taken as approval of all of them:
+  - **Candidate commands:** the list only. No command is built in this change.
+  - **Direct Paseo control:** approved for this change, with the commands and limits of the design's effect envelope: `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, only on agents the driver starts for this change in T's workspace; `paseo project` and `workspace create` only if T's are no longer listed; at most three sessions on `claude-bridge/claude-opus-5-5` low.
+  - **The overlap list** is added to this change.
+  - **The M2 roadmap update** is outside this change. It needs the roadmap's own action and is not started here.
+- The owner can correct this reading at any point; nothing irreversible rests on it before execution's live run.
+
+### Preflight
+
+- **Entry:** owner direction on the review. It starts a new count of rounds.
+- **Coverage:** `bounded`. One list and one tool are added; no table row, reduced text, task order, boundary or envelope entry changes. **Rigor:** Verification. **Stage 1:** in this session.
+- **Baseline:** `c0b1eb4f5`, preserved. This round's commit is its successor.
+
+### Correction and recheck
+
+- **Added:** `slimming/overlap.md` and `slimming/tools/overlap.mjs`; a proposal section, design D11, a README row, and Human Acceptance 2 now names the list.
+- **The two gates** in the tasks (group 2 and group 6) are met by this record.
+- **What the list shows:** seven pasted rules cited by one action each (13.1 KB after this change), two pasted rules cited by no action, and 54 sentence pairs in 23 rules that share most of their words with a step. The pairs are not judged.
+- **Minimum sufficiency.** The list changes no delivered text and adds no task beyond showing it at acceptance. Folding the steps in was rejected: it would replace the confirmed meaning and reopen four built commands.
+- **Checks:** `check.mjs` on K at the base, `0 problems` with the same sizes as round 2; `openspec validate --strict`, valid; the whitespace check against the base, clean; the practice archive on the clean commit, recorded below.
+
+### Result
+
+**Stable.** No finding and no owner decision is open. Execution is covered by the owner's approval of the meaning ("execution of the plan once Plan Review returns it stable").
