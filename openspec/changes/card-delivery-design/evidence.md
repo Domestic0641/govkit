@@ -537,7 +537,7 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 ### 9.1 Schema §8b, the two passages (Findings 4 and 1)
 
 - **Change:** `openspec-kit2/schema/action-schema.md`, "The static text": the sentence about the two lines that are not rules now follows "Their full text is not on a card.", and the paragraph is rewrapped. "Once per session, where the runtime can tell": the sentence ending "its `fc-1` run is the live test." now ends as design D13 drafts it: "Its compaction run `fc-1`, like C3b's C-2, did not show it: the agent read card 1 again before the route, so this reprinting has no live proof."
-- **Check:** `git diff` shows only those two passages changed (4 lines added, 3 removed). Both read as D13's text word for word; the reprinting claim matches 8.4 ("`fc-1`: not shown").
+- **Check:** `git diff` shows only those two passages changed (4 lines added, 3 removed). Correction (Change Review round 2, Finding 5): the first version of this check said both passages read as D13's text word for word, which was not true. The reprinting sentence had "(owner, 2026-11-20); Its compaction run" where D13 has "(owner, 2026-11-20). Its compaction run". That one mark is now corrected on line 670 of the schema (1 line changed), so the sentence is D13's text word for word. The reprinting claim matches 8.4 ("`fc-1`: not shown").
 
 ### 9.2 Known faults (Findings 3 and 2)
 
@@ -551,3 +551,8 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 ### 9.4 Checks
 
 - **Commands and results** with group 9 staged: `check-framework`, `check-records`, `check-server`, `check-actions`, `check-session` all clean (0 problems); `render.mjs --sizes` every item `ok` (static rule text 47,749 of 53,000, unchanged); `openspec validate card-delivery-design --strict` passes. Tasks 1.1 to 9.4 ticked (53 of 53). Only `schema/action-schema.md`, `docs/test-environment.md`, this file and `tasks.md` changed; no code, no session, no removal or archive. The delivery is handed to the planner's Change Review round 2 (bounded).
+
+### 9.5 Change Review round 2, Finding 5 (implementation correction)
+
+- **Change:** `openspec-kit2/schema/action-schema.md` line 670 ("Once per session, where the runtime can tell"): "(owner, 2026-11-20); Its compaction run" is now "(owner, 2026-11-20). Its compaction run", as design D13 drafts it. 9.1's check above states the correction.
+- **Commands and results** with the change staged: `check-framework` (exit 0), `check-records`, `check-server`, `check-actions`, `check-session` all 0 problems; `render.mjs --sizes` every item `ok` (static rule text 47,749 of 53,000, unchanged); `openspec validate card-delivery-design --strict` passes. `git diff` before this entry: one line in the schema and the 9.1 check, nothing else. No code, no session started, nothing removed or archived.
