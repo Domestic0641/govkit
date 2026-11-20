@@ -85,6 +85,11 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 | `change.propose` | 7 | 4 | `review-solution` and `review-meaning` become the list "A sound solution" and the Self-check section of the design. `target-name` joins `what-solution` |
 
 - **The count of self-review steps.** The preview said seven. At the base the four actions have five steps in which an action reviews its own work (`review-objective`, `review-intent`, `review-sequence`, `review-solution`, `review-meaning`) and one that checks returned work (`review-research`). All five become record sections; nothing else is affected by the difference.
+- **The layout of a step (owner, 2026-11-20, `plan-review.md`, round 3).** A step is a short opening line and then a flat list. Each item starts with a bold lead that names its subject ("Read before you ask.", "Rare paths."), and the items of a criteria list start with their letter. The owner found this easier to read than a paragraph.
+  - The layout changes no sentence: every word of the earlier trial text is still there, in order, and about 200 words of leads are added across the four cards.
+  - Every item starts with `**` or `(`. The kit's parser reads a line `- Word: …` as a field of the step and drops one it does not know, and it drops a line indented deeper. `check.mjs` fails when a line of a trial step does not reach the parsed step.
+  - Nested lists are M3's, because they need the parser.
+- **Two judge steps in a row are kept** (the owner asked why, the same day). The first develops the artifact with the owner and may repeat. The second is the deciding step: it carries the owner stop, the Options and the Ask, and the routes and commit trailers name it. "Revise" returns from the second to the first. Joining them would change the names that routes, trailers and the checking script use, which is the schema's shape and M3's to change.
 - **The deciding steps keep their names** (`approve-and-pursue-now`, `approve-sequence`, `approve-meaning`, the writing steps), so routes, commit trailers and the checking script work unchanged.
 - **The shared pattern** is two new paragraphs of `planning.protected-meaning`.
 - **Rules printed on demand** (216 sentences in 10 rules). A rule that applies only when a named condition arises is not pasted. The step names the condition and the command `./osgk rule <id>`, which is built. This is an extension of the model's third place, and the owner did not see it in the preview (`plan-review.md`, RF4).
@@ -107,13 +112,13 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 
 | Card | Base, bytes | Trial, bytes | Parts, base | Parts, trial |
 |---|---|---|---|---|
-| `idea.intent` | 72,510 | 42,733 | 2 | 2 |
-| `idea.research` | 57,744 | 30,135 | 2 | 1 |
-| `idea.propose-sequence` | 35,170 | 25,555 | 1 | 1 |
-| `change.propose` | 41,287 | 27,654 | 2 | 1 |
-| Total | 206,711 | 126,077 | 7 | 5 |
+| `idea.intent` | 72,510 | 42,970 | 2 | 2 |
+| `idea.research` | 57,744 | 30,451 | 2 | 1 |
+| `idea.propose-sequence` | 35,170 | 25,834 | 1 | 1 |
+| `change.propose` | 41,287 | 28,198 | 2 | 1 |
+| Total | 206,711 | 127,453 | 7 | 5 |
 
-- **The aim of one part for each card is missed for `idea.intent`** by about 3,900 bytes (a part holds about 38,800). Nothing more is cut to reach it: the remaining text is boundary and judgment, and cutting for the size alone would break the model. The patch of D5 may change these figures slightly; execution records the final ones.
+- **The aim of one part for each card is missed for `idea.intent`** by about 4,200 bytes (a part holds about 38,800). Nothing more is cut to reach it: the remaining text is boundary and judgment, and cutting for the size alone would break the model. The patch of D5 may change these figures slightly; execution records the final ones.
 
 ### D5. The trial's command changes: a patch on the trial kit
 

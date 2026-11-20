@@ -10,6 +10,7 @@
 // 6. Every rule a trial step cites exists, and no trial step cites a rule the table sends elsewhere whole.
 // 7. A removal marked `repeats` names, in backticks, a rule or an always-on topic that reaches every trial card the removed
 //    sentence was on: the rule is always-on, or a step of that trial action cites it; or the reason names a step of that action, or quotes words that are on that card.
+// 8. No line of a trial step is lost by the kit's parser: every word of each step in text/actions.md is in the parsed step.
 // Reads only. Exit 1 on any problem.
 import {readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -25,7 +26,7 @@ const s = await scope(kit);
 // the trial framework, parsed with the kit's own parser
 const {parse, rulesOf} = await import(join(process.cwd(), kit, 'bin/lib/framework.mjs').replace(/^(?!\/)/, '/'));
 const trial = parse(trialFramework(readFileSync(join(kit, 'framework.md'), 'utf8'), readFileSync(join(T, 'text/actions.md'), 'utf8'), readFileSync(join(T, 'text/rules.md'), 'utf8')));
-const cardText = id => { const a = trial.actions.find(x => x.id === id); return norm([a.fields.Purpose, ...a.steps.map(x => x.text)].join(' ')); };
+const cardText = id => { const a = trial.actions.find(x => x.id === id); return norm([a.fields.Purpose, ...a.steps.map(x => x.text)].join('\n').replace(/\*\*/g, '').replace(/^- /gm, '')); };   // bullets and bold leads are layout, not words
 const ruleText = id => norm(trial.rules.find(r => r.id === id)?.fields.Statement ?? '');
 const baseRule = id => s.d.rules.find(r => r.id === id);
 
@@ -89,6 +90,10 @@ for (const a of trial.actions.filter(x => ACTIONS.includes(x.id))) for (const id
 const GAINS = ['routing.close-with-a-trace', 'planning.protected-meaning'], POINTER = {'routing.follow-up-outcomes': 'Closing and cleanup'};
 for (const [id] of sectionsOf(readFileSync(join(T, 'text/rules.md'), 'utf8'))) { const b = baseRule(id); if (!b) { bad(`text/rules.md: ${id} is no rule`); continue; }
   if (!GAINS.includes(id)) for (const u of ruleUnits(trial.rules.find(r => r.id === id).fields.Statement).filter((u, i, a) => !(POINTER[id] && a.find(x => x.id === u.id.split('.')[0] + '.1').text.startsWith(`**${POINTER[id]}.**`)))) if (!norm(b.fields.Statement).includes(norm(u.text.replace(/^\*\*[^*]+\*\* /, '')))) bad(`text/rules.md ${id}: "${u.text.slice(0, 60)}…" is not in the original`); }
+// 8. the parser keeps every line of a trial step (it drops a line it reads as an unknown field, or one indented deeper)
+{ const src = readFileSync(join(T, 'text/actions.md'), 'utf8'); for (const a of trial.actions.filter(x => ACTIONS.includes(x.id))) { const sec = sectionsOf(src).get(a.id).body, proc = sec.slice(sec.indexOf('**Procedure:**'), sec.indexOf('**Records:**'));
+    const have = norm(a.steps.map(x => [x.text, x.options, x.stop, x.ask, x.mutates, x.blocked].join(' ')).join(' '));
+    for (const l of proc.split('\n').filter(l => /^ {3}/.test(l) && !/^ {3}- (Options|Ref|Stop|Ask|Produces|Mutates|Blocked if|Invokes|Passes|Expects|Then|Of|Against):/.test(l))) if (!have.includes(norm(l))) bad(`${a.id}: the parser drops this line of a step: "${l.trim().slice(0, 60)}…"`); } }
 const units = s.actions.reduce((n, a) => n + actionUnits(a).length, 0) + s.rules.reduce((n, r) => n + ruleUnits(r.fields.Statement).length, 0);
 if (process.argv.includes('--summary')) for (const l of summary) console.log(l);
 // --owner: what a session of the trial no longer receives on its cards, for the owner to read (Human Acceptance 1)

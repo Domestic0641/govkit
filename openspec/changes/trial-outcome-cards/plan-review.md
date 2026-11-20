@@ -144,3 +144,33 @@ Human Acceptance 1 is one decision on the trial's result, read from `evidence.md
 ### Result
 
 **Stable.** No finding is open.
+
+## Round 3
+
+### Owner direction after control returned
+
+On 2026-11-20 the owner read the steps of `idea.intent` as the planner showed them and said: "I like how you formatted item 1. with bullets and bolded intro text. easier to rad than number 2. also wondering why we need 2 judge stpes one after the next? what is the rationale? wonder if we can convert these to more point form or procedural bullets/lists grouped under subjeadings s. easier to riad."
+
+Execution had not started: the planner held the launch for the owner's reading.
+
+### Preflight
+
+- **Entry:** human, the owner's feedback above. Coverage `bounded`: the layout of the trial steps changes and no sentence does. Stage 1 in this session.
+- **Placement:** branch `change/trial-outcome-cards`, base `402a420b8`, tip `bd65f52d1`, clean before this record.
+
+### Disposition
+
+- **The layout:** accepted, as a correction inside the confirmed meaning. Every trial step is now a short opening line and a flat list whose items start with a bold lead. Design D4 states the rule and its limit: the kit's parser allows no nested list and drops a list item that looks like a field, so every item starts with `**` or `(`.
+- **Two judge steps in a row:** answered, and kept. Design D4 gives the reason. Joining them is a change to the schema's shape, which is M3's.
+
+### Correction and recheck
+
+- `trial/text/actions.md` was rewritten by inserting line breaks and leads only. A word-by-word comparison with the earlier text shows every earlier word present, in order; the additions are the leads and the list markers.
+- `check.mjs` gains check 8: no line of a trial step is lost by the parser. It was tried on a copy with one item written as `- What you decide: …`, and it failed as it should.
+- `check.mjs`: `688 sentences; 162 rows`, `0 problems`. The trial kit builds; K's six checkers pass on it except the one known line of `check-framework`.
+- Sizes: 42,970, 30,451, 25,834 and 28,198 bytes; 127,453 in 5 parts.
+- `openspec validate --strict` passes.
+
+### Result
+
+**Stable.** The launch of Change Execute stays held until the owner says go.
