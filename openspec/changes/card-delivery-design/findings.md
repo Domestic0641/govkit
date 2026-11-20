@@ -92,3 +92,40 @@ All four findings are possible plan changes and go to Plan Review
 Stage 2 in this planner (`plan-review.md`, "Change Review round 1").
 No finding is an implementation-only correction. The rest of the
 delivery stands, and acceptance waits for the correction.
+
+## Round 2
+
+- **Provenance:** automatic, Change Execute's return for task group 9 at
+  `change/card-delivery-design@06e33fd80af6423d1d1938800cae4ce369378cb9`,
+  on plan base `c42df2874`.
+- **Coverage:** `bounded` (a delivery returned after review corrections).
+  **Round:** 2 of the count. Stage 1 runs in this planner session and
+  covers the changed surfaces and the proof that depends on them.
+- **Checked:**
+  - `git diff c42df2874 06e33fd80` touches only `schema/action-schema.md`
+    (two §8b passages), `docs/test-environment.md` (one row replaced, one
+    added), `evidence.md` and `tasks.md`.
+  - Finding 4: the static-text sentence now follows "Their full text is
+    not on a card.", and the paragraph is rewrapped.
+  - Finding 3: the escalation-2 row matches live-check §13.
+  - Finding 2: the new row and the 8.5 list are present. Nothing was
+    removed. `v-1`'s workspace is recorded as no longer listed.
+  - Findings 1 to 4 are addressed in substance.
+
+### Review Finding 5: the reprinting sentence is not D13's text, and 9.1 says it is
+
+- **Claim:** §8b, "Once per session, where the runtime can tell", reads
+  "(owner, 2026-11-20); Its compaction run `fc-1`, …". D13 drafts
+  "(owner, 2026-11-20). Its compaction run `fc-1`, …". `evidence.md` 9.1
+  says both passages "read as D13's text word for word".
+- **Evidence:** `openspec-kit2/schema/action-schema.md` line 670 at
+  `06e33fd80`; `design.md` D13, "The design text".
+- **Disposition:** an **implementation correction**, inside this change.
+  The meaning is unchanged. The approved text was written with one
+  wrong mark. Route: Change Execute, under the change's execution
+  authority:
+  - replace "; Its" with ". Its" in that sentence;
+  - make 9.1's check in `evidence.md` truthful;
+  - rerun the checkers and `openspec validate --strict`;
+  - commit and return for round 3 (`bounded`).
+  Nothing else changes.
