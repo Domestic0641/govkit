@@ -5,6 +5,180 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Outcome cards after the rule slimming (2026-11-20)
+
+- **Source:** the owner, after the completion of item M1 (change
+  `slim-rules-and-static-text`). Change Complete named four inputs for
+  this roadmap and wrote none: M2's scope, the delivered saving, the
+  waived live proof, and a gap in a built guard. The owner started this
+  session through the handoff helper with "Strat roadmap develop with
+  fable 5.2 medium"; the launch said to write no strategy before the
+  owner confirmed it.
+- **Owner confirmation, in order:**
+  1. A first preview kept M2 as an item that compared steps with rules
+     and then trimmed the steps. The owner did not approve it. The owner
+     asked instead to look at the procedures themselves, at what can
+     move into code, at one model for what goes in a step or a rule, and
+     at whether the cards can be less prescriptive; and asked for
+     initial recommendations from all the project's evidence, without
+     item letters or numbers.
+  2. The recommendations asked three questions: whether a redesign
+     replaces "Slim the procedures"; whether about 2.5 million tokens is
+     the bar for the test task; and whether one test run on four
+     rewritten cards is acceptable before adoption. The owner answered
+     "Appprve all three ."
+  3. The owner stated what matters to them in each action and asked
+     that it be captured in the roadmap "so I don't have to repeat it".
+     It was written to [`owner-direction.md`](owner-direction.md).
+  4. A revised preview then proposed writing each card up from that
+     statement. The owner corrected it: "My intent is not that my human
+     observations about what are important should become the only
+     guidepost"; "Any decision to remove content shuold not be solely
+     based on 'its not something that was mentioned by the human'";
+     "the cards are for the agent and the agent may need additional
+     instructions." The preview was withdrawn in three parts: writing
+     cards up from the statement; dropping the stop for costly research;
+     and keeping a rule only when a run shows the need.
+  5. The owner asked "shuld we revise all the actions at once?" and
+     "will hte outline pass happen now as part of hte roadmap", and
+     answered "approve" to doing the outline in this session. It was
+     written to [`procedures-outline.md`](procedures-outline.md).
+  6. The final preview carried: M1's Result; M2 as a trial with its
+     parts, bar and failure handling; M3; the later items moving the
+     marked mechanics; the restore rule; the principle's exact text;
+     three starting positions; the review in this session; and the
+     local merge without a push. It said that "approve" covers them all
+     and authorises no implementation. The owner answered "approve".
+- **What was found** (the detail is in the outline and in M1's Result):
+  - Cost: 4 to 6 million tokens for one easy idea to an approved plan
+    under the new framework; a bare agent 0.57 and 4.7 million; the
+    current kit about 1 million, to an earlier stopping point. Blind
+    quality scores did not separate them (18.5 to 22.5 of 25). Rule
+    summaries alone were the cheapest variant (2.6 million); steps
+    given one at a time the dearest (6.1 million).
+  - Owner approvals held in all eight kit runs of W3 and in neither
+    bare run.
+  - In all three runs of C3b's commands the entry of the "review before
+    approval" step was written after the approval (C3b's gap G14). In
+    M1 the author's own checks missed dropped boundary clauses and an
+    isolated reviewer found them.
+  - The outline: the thirteen action definitions are about 173 KB, of
+    which about 37 KB is Notes that no card shows and about 112 KB is
+    step text. By one reading, about 30 KB of the step text is
+    mechanics, about 20 KB repeats a rule or another step, about 12 KB
+    is special-case text, and about 50 KB is boundary, judgment,
+    criteria and shape.
+- **Limits:**
+  - All run evidence is from one easy task with two runs for each
+    variant.
+  - The outline is one session's reading and no test. The reading
+    before M1 was made the same way and overestimated the saving. The
+    rules were read through their summaries, sub-headings and
+    citations, not sentence by sentence. "A command could hold this"
+    was checked against the code only where the outline says "built".
+  - Cards are roughly half of what a planning session holds, so text
+    alone may not reach the bar; fewer turns must supply the rest.
+  - The self-review evidence shows entries written late and one defect
+    missed. It does not show that self-review never helps.
+- **Simpler options shown and not chosen:**
+  - Compare steps with rules and remove repeats only, with no change of
+    card shape. Cheaper and safer; it leaves method text in the steps
+    and builds nine more commands on it.
+  - One item for the trial and the rewrite together. It saves one round
+    of planning and review; a failed trial would then change work
+    already done on all thirteen actions.
+  - Rewrite all thirteen in full before any run. Workable; it stakes
+    the whole rewrite on one run of an easy task, and nine actions have
+    no command to run.
+  - No run in M2, leaving the first run of M1's text to Sb. A failure
+    there could come from the text or from new session code.
+  - A separate improvement record for the guard gap. M2's run depends
+    on the guard, so M2 fixes it.
+- **Accepted risk:** the trial is one run of an easy task. Text whose
+  removal matters only on a hard task, or in an action the trial does
+  not cover, shows its loss in a later item's run. The originals and
+  the trace to the original kit are kept for that.
+- **Base:** local `main@49cbf14a7`, which is 97 commits ahead of
+  `origin/main@a622dc550`.
+- **Waived, not passed:** the published default base and the
+  publication of this update. The owner chose the local route. The
+  update is merged into local `main` and not pushed.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry.
+  2. A new principle, "Prose is the last resort", in the text the owner
+     approved.
+  3. M1 gains a Result entry.
+  4. M2, "Slim the procedures", is replaced by M2, a trial of outcome
+     cards on the four built planning actions.
+  5. A new item M3 adopts the model and rewrites the thirteen actions.
+  6. The paragraph after them says that Sb, C4, C5 and C6 move the
+     marked mechanics into their commands, and holds the restore rule
+     with its trace to the converted kit and the original kit. The open
+     question gains M1's Result as evidence.
+  7. Sb, C4, C5 and C6 each gain a "From M3" line. C5 and C6 gain the
+     starting positions on the owner's three questions. Sb depends on
+     M3 in place of M2, and C7 depends on M3 as well.
+  8. The order line and its date.
+- **New support files:** `owner-direction.md` (commits `1b5c1a057` and
+  `67ec2e0cf`, then a pointer to M2 and M3) and `procedures-outline.md`
+  (`edee2a64c`). The first two commits were made on the owner's
+  direction to capture, before the item update was approved; they
+  changed no item.
+- **Different from the preview:**
+  - The preview did not name C7's dependency on M3, the "From M3" lines'
+    wording, or that the two uncited session rules are settled in Sb.
+  - M2 states that the trial runs from a trial copy and leaves to the
+    change's design how its command changes are kept apart from adopted
+    behaviour. The preview said only that nothing is adopted before the
+    trial passes.
+  - M3 repeats M2's run once on the adopted text, as the preview of the
+    two items first said; the final preview's short form left it out.
+  None changes an approved meaning.
+- **Not changed:** the objective, the cutover line, the other
+  principles, every Done item's approved text, and the outcome,
+  boundaries and proof of Sb, C4, E, C5, C6, R2 and C7 beyond the lines
+  named above.
+- **Not written:** no item for M1's eight command candidates, which
+  are input to M2, M3 and the open question.
+- **Improvement packets:** scanned the ten active packets. None is used
+  or changed. `features/optimize-harness-context-compaction` and
+  `features/live-check-design-lessons` are related and stay separate,
+  as on 2026-11-20 earlier.
+- **Branch inventory:** `branch-cleanup --sweep --dry-run` listed
+  `change/card-delivery-design`, `change/slim-rules-and-static-text`
+  and `roadmap/action-framework` as kept because their tips are not on
+  `origin/main`, and `change/report-only-ci` as kept because its local
+  and remote tips differ. No release was asked or given: none could be
+  removed while local `main` is unpushed.
+
+- **Review:** automatic entry from Authoring at `023ba799b`, in this
+  session; coverage bounded, rigor Focused. Checked:
+  - the order line lists nineteen items and matches the item headings;
+  - M2, M3, Sb and C7 agree on dependencies;
+  - M1's Result agrees with the archived change's evidence (the sizes
+    after the correction, the token figures, the four refusals, the
+    discarded card, the waiver) and with the guard's code
+    (`openspec-kit2/bin/lib/output-check.mjs`, a pipe with no reader
+    goes on);
+  - the principle's text is the text the owner approved;
+  - M2 and M3 carry each part of the final preview, and nothing in them
+    removes an owner stop or removes text only because the owner's
+    direction does not mention it;
+  - the starting positions sit under the items that build execution
+    and the disposal of findings, marked untested;
+  - every link in the four files resolves, and the whitespace check is
+    clean;
+  - no other item changed.
+
+  One correction was made before the Authoring commit: the Result first
+  said two routes were not recognised by the checking script; the
+  evidence shows one route, run inside a compound command. No finding
+  is open. Observation, no change: C4 still owns C3b's gap G14 (a
+  review entry written after its approval); M2's record section bears
+  on it for the planning actions and does not settle it. Result:
+  stable. The limits above stand, and the outline's judgments are
+  checked sentence by sentence in M2's and M3's tables, not here.
+
 ## Measure and slim after W3 (2026-11-20)
 
 - **Source:** the owner, after the completion of item W3 (change

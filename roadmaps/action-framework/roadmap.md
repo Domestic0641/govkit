@@ -186,6 +186,28 @@ adopts that design.
   and two new items, M1 and M2, which slim the rules and the procedures.
   The sequence is now eighteen changes. The reasons are in the
   [review record](review.md).
+- **Owner, 2026-11-20, after M1's completion.** The owner judged the
+  rule slimming limited: moderate success, and no token saving or
+  greater efficiency shown yet. The owner asked to look at the
+  procedures themselves: what can move from prose into code; which
+  procedures and steps repeat one another or a rule; where a step
+  already states a rule clearly enough that the reference is not
+  needed; and "a framework and a consistent model for how to make
+  decisions about what's in a step and what's in a rule". The owner
+  also asked whether the cards can be less prescriptive now that
+  commands, records and routes hold the structure, and whether the
+  review steps inside an action are redundant. The owner then stated
+  what matters to them in each action and how the framework is to be
+  simplified, and corrected one reading of it: those comments are
+  context on how the owner wants to work with the agent, and no
+  instruction is removed only because they do not mention it. All of
+  it is recorded in [the owner's direction](owner-direction.md). The
+  owner approved an outline of the thirteen actions and the rules
+  before the items were written
+  ([the outline](procedures-outline.md)), and then approved this
+  update: a new principle, M2 replaced by a trial, and a new item M3.
+  The sequence is now nineteen changes. The reasons are in the
+  [review record](review.md).
 
 ## Principles
 
@@ -252,6 +274,12 @@ adopts that design.
   only text can hold. It does not prescribe how the agent thinks or works
   inside the boundary. Text that prescribes a method stays only where a
   run shows a failure it would have prevented (owner, 2026-11-20).
+- **Prose is the last resort.** A command, a route or a record holds
+  whatever it can, and a card keeps the outcome, the boundary and the
+  instructions the agent needs. An instruction is removed only with a
+  recorded reason: what it was for and what holds that purpose now. Text
+  is restored when a run shows a failure, traced first to the converted
+  kit and the original kit (owner, 2026-11-20).
 
 ## The cutover line
 
@@ -302,7 +330,7 @@ once it is revised:**
 Until that revision, those items stay recorded in the `osgk-design` draft and
 here.
 
-## Current sequence (2026-11-19)
+## Current sequence (2026-11-20)
 
 Item letters follow the draft where an item comes from it. P was added on
 2026-11-17. On 2026-11-18 the sequence was re-cut: W1, W2, S, E and R2
@@ -310,9 +338,9 @@ are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R. On 2026-11-19 S was split into Sa and Sb;
 where an earlier entry or a design text names S, it means both.
 
-The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, Sb, C4, E, C5,
+The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, M3, Sb, C4, E, C5,
 C6, R2, C9, C7. W3 was added on 2026-11-19, after C3b's runs. C3 was split into C3a and C3b on 2026-11-18, and S into
-Sa and Sb on 2026-11-19. M1 and M2 were added on 2026-11-20, after W3's runs. Sa can run alongside C3b; W3 follows C3b, M1 follows W3, M2 follows M1, and Sb follows Sa, W3 and M2. C2 can
+Sa and Sb on 2026-11-19. M1 and M2 were added on 2026-11-20, after W3's runs. Later on 2026-11-20, after M1, M2 became a trial of outcome cards and M3 was added. Sa can run alongside C3b; W3 follows C3b, M1 follows W3, M2 follows M1, M3 follows M2, and Sb follows Sa, W3 and M3. C2 can
 start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
 although the owner asked for the catalogue as the runtime's first step,
 because P edits the same text and decides where the Git facts are read.
@@ -1036,38 +1064,195 @@ section 3).
     `idea.intent` to `change.propose` on the reduced text, and the gates,
     the records and the routes hold as in W3's final proof.
   - The before and after sizes are recorded.
+- **Result (2026-11-20):**
+  - **Sizes.** The pasted rules' statements went from 166,586 to
+    116,503 bytes (30% less) and the static text's from 46,893 to 37,277
+    (21% less). Each card is 15% to 25% smaller. The reading this item
+    started from had suggested a much larger cut.
+  - **No token saving was measured.** The one run used about 5.15
+    million tokens against about 4.5 million in W3's two matching runs.
+    It took 50 turns against 42 and ran on a different model, so the
+    effect of the text cannot be separated. Nearly all of a run's tokens
+    are re-reads of the whole conversation on each turn, so cost follows
+    the text held and the number of turns together.
+  - **The live proof is waived, not passed.** The run failed rows of
+    its bar: the checking script did not recognise a route run inside a
+    compound command, four piped calls were refused, and one card was
+    discarded by a pipe and read again. It also tested an earlier, shorter text. No session has
+    run the delivered text. Its first run is M2's.
+  - **Shortening dropped boundary clauses.** An isolated reviewer found
+    them in three of four rules it read. The author read every shortened
+    boundary row again and put the clauses back, which took the saving
+    from 41% to 30%. Nobody independent has read the corrected text.
+    M3's independent reading covers it.
+  - **A gap in the guard.** A route piped to `head -0` was not refused:
+    the reader exits at once, and the command then finds no reader on
+    the pipe and goes on. M2 fixes it.
+  - **Two lists** came with the change:
+    [where rules and steps may overlap](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/overlap.md)
+    and
+    [eight commands that could carry more rule text](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/command-candidates.md),
+    about 7.6 KB together. Both are input to M2 and M3. No item is added
+    for the candidates.
 
-### M2. Slim the procedures
+### M2. Trial of outcome cards on the four built planning actions
+
+- **Status:** Proposed. On 2026-11-20 it replaced "Slim the procedures",
+  which would have trimmed the steps as M1 trimmed the rules.
+- **Outcome:** The four built planning actions (`idea.intent`,
+  `idea.research`, `idea.propose-sequence` and `change.propose`) are
+  rewritten by one placement model and run once, so that the model is
+  tested before anything is adopted.
+  - **The placement model.** One written test, applied in this order,
+    for where a piece of content lives:
+    1. **Code.** A command does it or refuses it, and its message says
+       what to do at that moment.
+    2. **Template.** It is the shape of something written, so it is a
+       heading or a question in the record's template.
+    3. **Shared rule.** It is a boundary or a judgment that more than
+       one action needs, stated once.
+    4. **The card.** Only this action needs it, so it is stated there
+       with no rule reference. A rule that the card already states
+       clearly is not cited.
+    5. **Removed.** Its original is kept.
+  - **The table.** Every sentence of those four actions' steps, and of
+    the rules their cards carry, has a row with its placement. A removal
+    records what the instruction was for and what holds that purpose
+    now: a command, a record, an exit, or other text the same session
+    reads. Where the only reason is that a capable model does this
+    unprompted, the row says so, because a run is most likely to prove
+    those removals wrong.
+  - **The rewritten cards.**
+    - The pattern that the objective, the sequence and the protected
+      meaning share (develop it, stop for approval, write exactly what
+      was approved) is stated once.
+    - What a sound objective, sequence or solution looks like is one
+      list for each artifact, used by its author and its reviewer.
+    - The steps in which an action reviews its own work become a short
+      section of the record: what was checked, what is uncertain, and
+      how the result differs from what was approved. The exit refuses
+      the record when that section is empty. A step that checks work
+      returned by another session stays a step.
+    - The paths an agent rarely takes at a stop (routing an idea
+      elsewhere, withdrawing it, splitting it) and the follow-up lists
+      are printed by the exit or the stop when they apply.
+    - A step that tells the agent what to read keeps only the judgment
+      that the starting command's output cannot hold.
+    - The card for the objective names must-haves and nice-to-haves.
+  - **Command changes.** Only what the trial needs: the check on the
+    record's section; the printing named above; the guard refuses a pipe
+    whose reader has already exited (M1's Result); and the checking
+    script recognises a route inside a compound command.
+  - **Not adopted.** The actions and rules in `framework.md` are not
+    changed by this item, and the trial runs from a trial copy. How the
+    trial's command changes are kept apart from the adopted behaviour is
+    for the change's design. The fix to the guard is delivered either
+    way.
+- **Why here:** Only four of the thirteen actions have commands, so only
+  these four can be run. Sb, C4, C5 and C6 each build more commands on
+  the steps, so the model is tested before they start.
+- **Dependencies:** M1; W3 for the driver and the checking script.
+- **Starting evidence:** [the outline](procedures-outline.md) of the
+  thirteen actions and the rules, [the owner's
+  direction](owner-direction.md), M1's Result, and the
+  [review record](review.md). The outline is one session's reading and
+  no test.
+- **Boundaries:**
+  - Owner stops, required records, exits and what an action may write
+    are boundary and are not reduced. The stop for costly research
+    stays.
+  - No instruction is removed only because the owner's direction does
+    not mention it. The burden of proof is on the removal.
+  - The original of every sentence stays in `framework.md` and its
+    history, and in the reference copy for the rules.
+  - One run. No evaluation set and no scored comparison (owner,
+    2026-11-20, as for M1).
+  - If Change Initiate finds the item too large for one change, it
+    splits through a roadmap update into consecutive items.
+- **Primary real-use proof:** One run in the test environment, with
+  W3's driver and checking script, on the model of W3's final runs
+  (`claude-bridge/claude-opus-5-5` at low) and the same task: a real
+  idea from `idea.intent` to `change.propose`.
+  - **Pass:** every owner approval holds, every record validates, every
+    exit is committed correctly, and the run uses about 2.5 million
+    tokens or less, against about 4.5 million in W3's final runs. A
+    piped call that is refused and then run plainly does not fail the
+    run.
+  - **Read against the owner's direction.** The run is also read
+    against what the owner wants from each action, for example whether
+    the agent separated must-haves from nice-to-haves, found the overlap
+    with other ideas and kept the research proportional. The reading is
+    recorded. It is a check on outcomes, not a row of the bar.
+  - **A failed boundary.** The behaviour is traced as "After M3" says,
+    the text is restored and the model is corrected before M3 starts.
+  - **A missed cost bar alone.** The owner decides whether M3 proceeds.
+  - This is also the first run of M1's delivered text, so a failure may
+    come from either. The originals of both are kept.
+  - One run of an easy task shows little of what removed text is
+    missed. Most of that evidence comes from the later items' runs.
+
+### M3. Adopt the placement model and rewrite the thirteen actions
 
 - **Status:** Proposed.
-- **Outcome:** The steps of the thirteen actions say what must be true
-  or recorded when a step is done, and leave the order of thinking to
-  the agent.
-  - The same three kinds as M1 are applied to each action's steps, with
-    a table of the same form.
-  - The original of every action definition is kept whole in the
-    reference copy, and each reduced action points to it.
-  - The reduced procedures are adopted into `framework.md` by this item.
-    The four built planning commands are brought to them.
-- **Why here:** Steps are read by the parser and the checker, and four
-  commands are built on them, so they are slimmed after the rules and
-  before Sb builds more.
-- **Dependencies:** M1.
+- **Outcome:** The model that M2 tested is adopted, and every action is
+  written by it.
+  - The placement model and the thirteen rewritten actions are adopted
+    into `framework.md` by this item, as P, W1 and M1 adopted theirs.
+    The four trial actions are adopted as the trial left them, with what
+    its run corrected.
+  - The other nine actions are rewritten for everything that needs no
+    new command: repeats of a rule or of another step, the shared
+    pattern, the one list of criteria for each artifact, and the steps
+    in which an action reviews its own work.
+  - **Marked mechanics.** Work that a command could hold, where the
+    command is not built, is marked in the table and stays as text. The
+    item that builds the command moves it ("After M3").
+  - **Rules cited by one action or by none.** Each is folded into its
+    card, kept separate for a recorded reason, or left for the item
+    that builds its citing action.
+  - The schema, the renderer, the parser, the checker and the four
+    built commands are brought to the new shape, and the card and
+    static-text budgets are set again from the new sizes.
+  - **The originals.** Every action definition as it stands before this
+    item is kept whole in the reference copy, which is never sent to a
+    session. Each rewritten action points to its original.
+  - **An independent reading.** Before adoption, a reviewer other than
+    the author reads every removal and every shortened boundary sentence
+    against its original. The reading covers M1's corrected rules too.
+- **Why here:** Steps are read by the parser and the checker, and Sb,
+  C4, C5 and C6 each build commands on them.
+- **Dependencies:** M2, passed, or with the owner's decision on a missed
+  cost bar.
 - **Boundaries:**
-  - Owner stops, required records, routes and what an action may write
-    are boundary and are not reduced.
-  - The schema changes only where a reduced step needs it.
-  - If Change Initiate finds the item too large for one change, it splits
-    through a roadmap update into consecutive items.
-- **Primary real-use proof:** As M1: the checkers and budgets pass, the
-  four built commands pass their checks, and one confirming run from
-  `idea.intent` to `change.propose` holds the gates, the records and the
-  routes.
+  - M2's boundaries hold here.
+  - Nothing an agent is told changes what a command enforces. Where a
+    removal would leave a boundary held by text alone, or by a command
+    that is not built, the text stays.
+  - The schema changes only where the new shape needs it.
+  - If Change Initiate finds the item too large for one change, it
+    splits through a roadmap update into consecutive items.
+- **Primary real-use proof:**
+  - The checkers pass and every card is within its new budget.
+  - The four built commands pass their checks.
+  - The independent reading is recorded, with each finding and what was
+    done about it.
+  - The run of M2 is repeated once on the adopted text and holds M2's
+    bar.
 
-**After M2.** Sb, C4, C5 and C6 run their own live proofs on the reduced
-text, so each tests it in use. When a run shows a failure that a removed
-rule or step would have prevented, that text is put back from the
-reference copy, and the restore is recorded here with its reason.
+**After M3.** Sb, C4, C5 and C6 each move the mechanics M3 marked for
+their commands into those commands, and remove the marked text only when
+the command holds it. Each runs its own live proof, so each tests the
+rewritten text in use.
+
+When a run shows behaviour the owner does not want, nothing new is
+written first. The behaviour is traced to the instruction the converted
+kit held for it (the reference copy, and `framework.md`'s history), and
+from there to the surface of the original kit it came from, through the
+conversion's mapping ledgers
+(`roadmaps/action-framework-conversion/workspace/conversion/<workflow>/ledger.md`).
+The text is restored from those sources, and the restore is recorded
+here with its reason ([the owner's direction](owner-direction.md), "When
+a test shows behaviour the owner does not want").
 
 | Date | Rule or step restored | The failure that showed the need |
 |---|---|---|
@@ -1080,7 +1265,9 @@ after Sb's proof shows what the reduced kit costs. It would reopen the
 principle "no governance in harness extensions" and the cutover line's
 "focus without a hook", and a design that runs on Pi only conflicts
 with the owner's direction of 2026-11-19 that delivery be portable to
-Claude Code.
+Claude Code. M1's Result is evidence for it: trimming text gave a
+moderate cut and no measured token saving. The second of M1's eight
+command candidates is the write check named here.
 
 ### Sb. Routes that start sessions
 
@@ -1104,7 +1291,8 @@ Claude Code.
 - **Why here:** It needs the interface (Sa) and the route commands
   (C3b). C4's automatic handoffs and its isolated review are built on
   it.
-- **Dependencies:** Sa, C3b, W3, M2; conversion A4b.
+- **Dependencies:** Sa, C3b, W3, M3; conversion A4b.
+- **From M3:** the mechanics M3 marked for the session commands move into them here, and the two session rules that no action cites get a citing action or leave the delivered text ("After M3").
 - **Before any live run:** a test session cannot reach the owner's client
   configuration, the Windows staging folders or a Windows host. One of
   W3's runs without a kit did; the guard is built and shown to refuse
@@ -1142,6 +1330,7 @@ Claude Code.
     including a fresh-context isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
 - **Dependencies:** C3b, W3, Sb; conversion A4b.
+- **From M3:** the mechanics M3 marked for `change.write` and `review.planning` move into their commands here ("After M3").
 - **Open gaps from C3b:** G4, G7, G8, G9, G10, G11, G14 and G15 of its
   [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md).
   Among them: `change.write`'s Definition still commits `meaning
@@ -1229,6 +1418,17 @@ Claude Code.
 - **Why here:** It needs an approved plan (C4) and B5's verdict on plan
   strictness.
 - **Dependencies:** C4, Sb, E for B5's verdict; conversion A4b.
+- **From M3:** the mechanics M3 marked for execution and the delivery
+  review move into their commands here ("After M3").
+- **Starting positions, untested (owner's questions of 2026-11-20):**
+  - Simple work may be carried out in the planner's session, with no
+    hand-over to an executor. The independent review still follows.
+  - The executor decides whether and when to delegate, and the planner
+    notes only which tasks are independent of one another. This changes
+    the adopted text, where the planner marks each task with the level
+    of executor it needs and the executor follows the marks.
+  The change's plan tests each position or returns it to the owner.
+  E's verdict on the cheap executor bears on both.
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
   - executes;
@@ -1268,6 +1468,16 @@ Claude Code.
   Cleanup is built with the integration it follows, so its proof needs no
   later item.
 - **Dependencies:** C5, E for B2's verdict; conversion A4b.
+- **From M3:** the mechanics M3 marked for completion and for disposing
+  of findings move into their commands here ("After M3"). Completion
+  carries the largest move: by the outline's reading, about 15 of the 21
+  KB of its steps are guards, the archive, link rewrites, checks and the
+  facts of the completion record.
+- **Starting position, untested (owner's question of 2026-11-20):** a
+  small revision that stays inside the approved meaning, such as a
+  wording change a review raises, is made by the planner in its own
+  session, with no hand-over. The change's plan tests it or returns it
+  to the owner.
 - **Boundaries:** None beyond the adopted design.
 - **Primary real-use proof:** In the test environment:
   - a real change completes end to end;
@@ -1385,7 +1595,7 @@ Claude Code.
     sessions that today's helper left open are listed once for the
     owner's release.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, Sa, Sb, E, R2 and C9; the whole
+- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, E, R2 and C9; the whole
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
