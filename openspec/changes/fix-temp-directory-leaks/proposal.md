@@ -37,7 +37,7 @@ They are recorded here for the owner only.
 
 1. A shared helper, `tests/support/temp-dir.mjs`, creates temporary folders that
    are removed per test through `t.after`, with a file-exit sweep as a backstop.
-   The six files and two support fixtures above move to it.
+   The five test files and two support fixtures above move to it.
 2. Integration failure-path tests remove the recovery worktree
    (`git worktree remove --force`) and its parent folder after asserting on it.
 3. `integrate.mjs` removes its empty temporary folder when `git worktree add`
@@ -45,18 +45,23 @@ They are recorded here for the owner only.
 4. `runTests` in `scripts/test-rules.mjs` gives each run its own `TMPDIR` and
    deletes it in `finally`. Run logs (`osgk-test-logs`) stay outside it.
 5. A guard: the runner fails the lane and names every `osgk-*` entry left in the
-   run's `TMPDIR`. A deliberate-leak test proves the guard.
+   run's `TMPDIR`. A small test feeds the guard's decision function a
+   deliberately leaked entry, and a one-off deliberate-leak run proves it end
+   to end.
 6. Release notes tell vendored consumers (ADR, adr-production, dagster-etl,
    paseo-remote-exec) to take the fix through their own `./osgk upgrade`.
 7. Guidance: `.openspec-kit/standards/testing-and-evidence.md` and the project
    test guide (`docs/testing.md`) state that tests must clean up temporary
    resources, and that the cleanup must be proven, for example by a runner guard.
+   The release notes are a draft for the owner, who confirms them before any use.
 
 ## Outcome
 
 A test run, a successful integration, and an integration that fails before
 creating its worktree leave no new `osgk-*` entries in the system temporary
-folder. A failed merge still retains its reported recovery worktree.
+folder. The one exception is the run-log folder `osgk-test-logs`, which the
+runner keeps on purpose. A failed merge still retains its reported recovery
+worktree.
 
 ## Capabilities
 
