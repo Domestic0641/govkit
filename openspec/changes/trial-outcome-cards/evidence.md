@@ -427,3 +427,11 @@ The pairs differ: W3's `f-1` and `f-2` and this run used `claude-bridge/claude-o
 - **Sessions used out of three:** 2 (`setup-final`, `f-1`). `f-2` was not needed.
 - **Raw records** (not committed): `~/.cache/osgk-work/m2-live/f-1/` (session file `session.jsonl`, `calls.txt`, `cards/`, `turns/`, `before/`, `after/`, `verify.json`, `counts.json`, `replies.md`), `~/.cache/osgk-work/m2-live/setup-final/`, `~/.cache/osgk-work/m2-live/rehearsal/`, the scratch kit `~/.cache/osgk-work/m2-live/scratch-kit`, and M1's `~/.cache/osgk-work/m1-live/f-1` (read only, for 4.3 and 4.4).
 - **Limits.** One run. One easy task: a small, well-bounded idea with a clear brief. One model: `claude-opus-5-5` at `low`. Owner replies were written by the executor from brief A, not by the owner (four messages, each logged with its brief line). The rare paths were not reached: `route elsewhere`, `withdraw`, a split, delegated research, an experiment, a sequence item, and every on-demand rule except the closing one, which arose once and was not printed. The run does not test whether an agent prints an on-demand rule when its condition arises. The two commands of D5 (self-check refusal and the closing refusal) were tested without a model (Automated Evidence 6), not in the run: the run's agent wrote every Self-check section at the first try (`self-check-empty` 0) and never took a closing route (`close-incomplete` 0).
+
+## Final checks at the delivered tip (task 6.5)
+
+- Originals: `node <C>/trial/tools/build.mjs . --originals` is identical to `<C>/trial/originals/actions.md` (sha256 `d847d06b26904380f7650e52b1016cbe983bcca366b03524f92ce4361d47c227`), as in Automated Evidence 2.
+- K: `git diff 402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1..HEAD --stat -- openspec-kit2` shows only `bin/check-actions.mjs` (9 insertions) and `bin/lib/output-check.mjs` (17 insertions, 3 deletions).
+- The six checkers in `openspec-kit2/bin` (framework, actions, records, session, interface, server) all exit 0 with no FAIL lines.
+- `00-nested-lists.patch` is unchanged (sha256 `54279ab6a0b456eef6e92d1fb5cadcb1a625136b0f5cf4e8b2cefb064cfc10ad`).
+- The delivered tip is the commit that carries this section.
