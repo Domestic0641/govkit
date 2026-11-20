@@ -86,3 +86,98 @@ All edits are in `~/.cache/osgk-work/m2-live/scratch-kit/openspec-kit2/` and rea
 Task 3.6. `git diff HEAD` of the scratch kit (clone commit `11eb8c94d`) written to `<C>/trial/patch/01-trial-commands.patch` (308 lines; files: `bin/action.mjs`, `bin/check-actions.mjs`, `bin/check-framework.mjs`, `bin/lib/render.mjs`, `bin/lib/route.mjs`, all under `openspec-kit2/`). It holds only the edits of 3.2 to 3.5. `00-nested-lists.patch` is unchanged (sha256 `54279ab6a0b456eef6e92d1fb5cadcb1a625136b0f5cf4e8b2cefb064cfc10ad`). The scratch kit's `check-records`, `check-session`, `check-interface`, `check-server` and `check-framework` also pass with these edits.
 
 One change to the raw diff: six blank context lines were a single space, which the checkpoint whitespace check reports as trailing whitespace; they are written as empty lines (`sed 's/^ $//'`). Proof that the patch is the same: applied with `git apply` to two clones of the scratch kit at `11eb8c94d`, the raw diff and the committed patch give the same tree (`76b188052137e4b13426225e449812558039d63c`).
+
+## Automated Evidence 5 (second half) and 6: the built trial kit
+
+Task 3.7. Command: `node <C>/trial/tools/build.mjs . ~/.cache/osgk-work/m2-live/kit` from the repository tip `416cd61e6`. It built 4 actions, 12 rules, 5 template files and 2 patch files into one clone commit.
+
+- Trial kit commit: `918b737825138a7dd637217e6d392a64f2456804` (clone of `416cd61e6`).
+- sha256 of the built `openspec-kit2/framework.md`: `040d10d0eeda1e24eee2ee3a6f9a37a7dc1945d8c7adf1f7722127ca0c5babdc`.
+- sha256 of `00-nested-lists.patch`: `54279ab6a0b456eef6e92d1fb5cadcb1a625136b0f5cf4e8b2cefb064cfc10ad`; of `01-trial-commands.patch`: `dcb6fe494d6660f05d20ad95e5586c8fa180af29a7271c5431e29a48f0060b36`.
+- The six checkers in the trial kit, each `node bin/check-<name>.mjs` from `openspec-kit2/`: `check-framework` exit 0 with no `FAIL`; `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` each `0 problems`. In `check-actions`, group 14 (the cases of 3.5) and group 7 (the design case) pass.
+- Automated Evidence 6, first sentence: each of the four cards has the one sentence under `# Always-on rules` and no list line (task 3.4a's check, repeated on the trial kit by `check-framework`'s two new checks). The refusals of `self-check-empty` and `close-incomplete`, and the `route elsewhere` line, are the cases of 3.5 above.
+- Sizes, as one session receives the cards in order (`node <C>/trial/tools/sizes.mjs ~/.cache/osgk-work/m2-live/kit/openspec-kit2`), against the "Trial" column of design D4:
+
+| Card | D4 trial, bytes | Built kit, bytes | Parts, D4 | Parts, built |
+|---|---|---|---|---|
+| idea.intent | 42,986 | 39,124 | 2 | 2 |
+| idea.research | 27,179 | 23,317 | 1 | 1 |
+| idea.propose-sequence | 25,844 | 21,982 | 1 | 1 |
+| change.propose | 28,215 | 24,353 | 1 | 1 |
+| total | 124,224 | 108,776 | 5 | 5 |
+
+  The difference is the one D4 predicted: the always-on list (D5, item 4) is 3,862 bytes on each card, 15,448 bytes in all. D5 item 4 expected about 108 KB in all and `idea.intent` about 39 KB, still just over one part; both hold.
+
+## Automated Evidence 3: nothing adopted changed except the guard
+
+Task 3.8. Command: `git diff 402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1..HEAD --stat -- openspec-kit2` at `416cd61e6`. Result: `openspec-kit2/bin/check-actions.mjs` (9 insertions) and `openspec-kit2/bin/lib/output-check.mjs` (17 lines changed), 23 insertions and 3 deletions. No document changed (task 2.4: none found). Repeated at the delivered tip in task 6.5.
+
+## The apparatus (group 4)
+
+Task 4.1. M1's `live-check/apparatus/` copied unchanged to `<C>/live-check/apparatus/` (`diff -r` reports no difference). sha256 before any change:
+
+```
+e4e08a38fd070b17ad68b546393c4cbf59d5223e8725d184df42c0b14bd98032  blind-copy.mjs
+c08e7945d171748c3fca352067e2e318164c5fb53dcec5829b057db4f11aa41a  counts.mjs
+0ca3d21d18476e1c7b92cb4cda42b9a3a97d3dc3ed9964ea330a97b42333fdf7  driver.mjs
+813ba2b0d0a0820992888a79284a853755860b45e11a23c5d13ee89e097e6300  read-session.mjs
+2379a584cb5cfe597568fcd936a6dd7a574173010dc484fe8774277b71663999  rehearsal-turns-v1.mjs
+0951a32241ce3a473e6c185c712a6d4dc55f2f3800bf13d8548d204ac60236d6  rehearsal-turns.mjs
+3579efe8602091bfc5b3cb16efcfe6ebf7bd24b52a079e6ebc64a4279a553fdb  same-outputs.mjs
+74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a  show.mjs
+b8708bdd84e8a53de93b0d9681f7e4de5aeb602b559f1994e4ad0ec436abc57a  stub-paseo.mjs
+ebaebf0119476937596a6557d3c3def6a331c6e4ad07a625204fac52a128064c  verify.mjs
+```
+
+Task 4.2. In the copy: `PAIR` in `driver.mjs` is `{provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'}`. The four lines that found K by the script's depth (`driver.mjs`, `read-session.mjs`, `stub-paseo.mjs`, `verify.mjs`) now read `process.env.M2_K` and stop with "M2_K is not set: …" (exit 2) when it is unset. One addition the task's check needs: `verify.mjs`'s command line now stops with "no such run folder" (exit 2) when the folder does not exist; before, it passed with no rows. Check: `M2_K=<R>/kit/openspec-kit2 node verify.mjs /nonexistent/folder` prints `no such run folder: /nonexistent/folder`, exit 2 (the folder, not a missing module); with M2_K unset it prints the M2_K message.
+
+Task 4.3. `M2_K=<this worktree>/openspec-kit2 node <C>/live-check/apparatus/verify.mjs ~/.cache/osgk-work/m1-live/f-1` (exit 1). The records are present. Rows A2 (two rows) and A5 fail, the others pass, as M1 recorded:
+
+```
+ok   A1 every owner message after the opening is in replies.md
+ok   A1 no later owner message holds osgk, --route or a file path
+ok   A1 cards 2 to 4 are each the result of a --route call
+FAIL A2 the route calls form a path from idea.intent to meaning written idea.intent --pursue now--> idea.research; idea.research --research complete--> idea.propose-sequence; change.propose --meaning
+FAIL A2 one commit for each transition, with its trailers, and no other commit commits with no route: 3f17a2b63
+ok   A3 every entry at the two tips validates, with its route, session and action, the became target and the origin
+ok   A4 placement: main the built commit, the primary checkout unchanged, the change folder only on its branch in its one worktree
+FAIL A5 the stored labels: GOVERNED for the idea, the path's actions, each stored during an ./osgk <action> call actions idea.intent, idea.research, idea.propose-sequence, change.propose, the path's i
+```
+
+## Automated Evidence 7: the finder fixed, run on M1's f-1
+
+Task 4.4. Cause: M1's agent wrote `./osgk idea.propose-sequence --route "single change" 2>&1 | head -0; ./osgk idea.propose-sequence --route ...` in one shell command; `verify.mjs` read only the first route call of a command, and read the one result (a refusal of the second call) as the refusal of all. Fix in `verify.mjs` (D7, item 3): `ROUTE_CALLS` finds every `./osgk <action> --route <name>` in a command, in order; where a command holds several, the commits decide whether a call was taken (one result cannot say which call a refusal belongs to). Result on `~/.cache/osgk-work/m1-live/f-1` (exit 0): A2 (both rows) and A5 now pass; every other row is as in 4.3 (diff of the two outputs shows only those three lines).
+
+```
+ok   A1 every owner message after the opening is in replies.md
+ok   A1 no later owner message holds osgk, --route or a file path
+ok   A1 cards 2 to 4 are each the result of a --route call
+ok   A2 the route calls form a path from idea.intent to meaning written
+ok   A2 one commit for each transition, with its trailers, and no other commit
+ok   A3 every entry at the two tips validates, with its route, session and action, the became target and the origin
+ok   A4 placement: main the built commit, the primary checkout unchanged, the change folder only on its branch in its one worktree
+ok   A5 the stored labels: GOVERNED for the idea, the path's actions, each stored during an ./osgk <action> call
+```
+
+## The rehearsal with no model (task 4.5)
+
+- **Scratch environment** `~/.cache/osgk-work/m2-live/rehearsal/` (outside the repository): T built by the trial kit's `bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest <rehearsal>/T` (commits `f13a9fa74…`, `3cb24525b…`, `0d35c3330732a9846c1dcd970108d1d8a8b587ef`; tree `8019f46f6b85cdcc6d7bd422c3897e5599589c89`); stand-in `stub-paseo.mjs`; `env.sh` sets `M2_K` to the trial kit and `W3_R` to `<rehearsal>/R`; `run.mjs` is M1's, unchanged. `test-env check` there reports only the two Paseo project/workspace lines, which a stand-in cannot satisfy (as in M1's rehearsal).
+- **First run, `f-1`:** `verify` failed A1 (cards 2 to 4), both A2 rows, A3 and A4. Cause: the canned turns write each record with an empty `## Self-check`, which the trial's route now refuses (`self-check-empty`, `calls.txt` line 84), so no route committed. That is the canned agent of `rehearsal-turns.mjs`, not a row of `verify.mjs`, and no row was changed. One change, in `rehearsal-turns.mjs`: a `sed` command after the intent entry and after the sequencing decision writes one line under `## Self-check`, and the canned design file has a `## Self-check` section with a line. D7 lists only rows of `verify.mjs`; this change to the stand-in follows from the same cause (a step the trial now requires) and is recorded here.
+- **Second run, `f-1`** (`. env.sh; node run.mjs <apparatus> f-1`, exit 0): "every (m) row passes": A1 ×3, A2 ×2, A3, A4, A5. No row of `verify.mjs` was changed for the trial (no row expected an entry the trial no longer has).
+- **Known answer, one commit removed:** a copy of the run folder (`f-1-minus1`) with the first commit dropped from `after/commits.json`: `verify` exit 1, failing A2 (both rows), A3 and A5.
+- **`counts.mjs` on the rehearsal run:** first call not plain; 2 cuts, both refused `output-cut`; `no-worktree` 1; `change-records-missing` 1; `card-not-read` 0 (the cards are now one part each except `idea.intent`, so the planted card-not-read case does not occur); these are canned refusals, not the live bar.
+
+Task 4.6. sha256 of each apparatus file after the changes (changed: driver, read-session, rehearsal-turns, stub-paseo, verify; unchanged: blind-copy, counts, rehearsal-turns-v1, same-outputs, show; the "before" values are under task 4.1):
+
+```
+e4e08a38fd070b17ad68b546393c4cbf59d5223e8725d184df42c0b14bd98032  blind-copy.mjs
+c08e7945d171748c3fca352067e2e318164c5fb53dcec5829b057db4f11aa41a  counts.mjs
+9c3e5e2ffac7a73ea937a03f4c3fc02530df73c54eeb9302a61ebf7316a8e617  driver.mjs
+057adf35a33d567aace449fee3b0c33ec2f799bfd028f050c0ba6689f6cca15b  read-session.mjs
+2379a584cb5cfe597568fcd936a6dd7a574173010dc484fe8774277b71663999  rehearsal-turns-v1.mjs
+e93bc7e04361a42981077c9dccc4bdd2ba175c0c4824a08f61d9a49e4f43cc87  rehearsal-turns.mjs
+3579efe8602091bfc5b3cb16efcfe6ebf7bd24b52a079e6ebc64a4279a553fdb  same-outputs.mjs
+74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a  show.mjs
+68f35506c57859a3ce3d1618b4f61aaa09464edc02d09effd0ba2c7243f11f83  stub-paseo.mjs
+5d1fd281462979145842df2e8a7a8180b6a27b2e75b0c52eb6c84134d880c827  verify.mjs
+```
