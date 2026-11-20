@@ -101,6 +101,15 @@ episodes are in the [review history](review-history/README.md).
 - **Branch releases approved:** `change/card-delivery-design`,
   `change/framework-server-read-only`, `change/planning-action-commands`
   and `roadmap/action-framework`. `change/report-only-ci` is kept.
+- **Review:** automatic entry from Authoring at `0db34c78f`, in this
+  session; coverage bounded, rigor Focused. Checked: the order line
+  lists eighteen items and matches the item headings; M1, M2, Sb and C7
+  agree on dependencies; W3's Result agrees with the archived change's
+  design D13, evidence 8.5 and Human Acceptance entry; every new link
+  resolves; the principle's text is the text the owner approved; no
+  other item changed. No finding. Result: stable. The limits of the
+  rule reading above stand, and M1's table is where each judgment is
+  checked.
 
 ## Card delivery after C3b (2026-11-19)
 
