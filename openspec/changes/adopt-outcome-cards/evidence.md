@@ -457,3 +457,54 @@ Card sizes: `change.write` 71,339 → 68,319 bytes; `review.planning` 83,214 →
 | The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
 | `render.mjs --sizes` | every card and total `ok` |
 | Rows read | no worker was used in this group |
+
+## Task group 9: G6, execution and the delivery review
+
+### Task 9.1: the three actions, `build.coding`, and the other pairs of example D
+
+The actions were written as in group G5: a sentence left a card only where a rule or a template that the same card shows says it, and everything else stays word for word as opening lines and lists.
+
+| Line of example D, "The other pairs" | What was done |
+|---|---|
+| `change.execute`, Context | `same` → `either`. The profile stays `executor` |
+| `change.execute`, `next-tasks` | Cites `work.handed-on`; the item "Where the work runs" names the two forms. Options unchanged. The row carries the mark for item C5 on who decides delegation |
+| `change.execute`, `do-here` | Stays, marked `execute.worker` (C5) |
+| `execute.worker`, Context | `fresh` → `either` |
+| `execute.worker`, Purpose and steps | Purpose sentences 1, 4 and 5 hold in both forms. "Never calls the CLI and never ticks a task" stays. `sessions.owner-questions` leaves its card, as on `research.execute` |
+| `review.planning`, `execute-now-or-hold` | Done in group G5 |
+| `review.delivery`, Context | Stays `same`. `read-delivery` has the item "In the session that executed" |
+| `review.delivery`, the review entry | `K/templates/change-ledger/review.md`, section "Isolation", asks whether the presiding session executed the delivery under review. The template as it stood was first copied to `K/reference/templates-before-m3/change-ledger/review.md`, and its sha256 is in `K/trace/README.md` |
+| `review.isolation` | Gains the paragraph "In the same context as the work" |
+| `review.worker` | Unchanged by the pattern (group G5) |
+| Profile `executor` | The fixed session stays for a change that is not simple; one sentence allows the planner's session for a simple change |
+| The "Session context" paragraphs | Rewritten for `change.execute`, `execute.worker` and `review.delivery`; listed under "Other text changed with the pattern" in `K/trace/table/rules.md` |
+
+- **The template names no rule id.** A first wording of the new question named `work.handed-on`. The renderer pastes every rule that a shown template names, so the rule appeared on four cards that do not use it. The question now says "which is allowed only for a simple change".
+- **`execute.worker`, `is-each-task-done` 2** is placed in the evidence template, which the card now shows: its headings are the parts of the entry, and its Result section says what a live behaviour check and an experiment record.
+- **`delegate-tasks` 3 to 9 stay word for word.** They are the owner's record of 2026-11-09, and `recovery.bounded` says the same; the row says so.
+- **`git.head` leaves the `Ref` of `read-delivery`,** for the reason given in group G5. The helper `git-changes` joins the `Ref` of `are-the-tasks-done` and of `read-delivery`, which give its call.
+- `build.coding`: whole, `pasted`.
+- `change.execute` and `review.delivery` are off the list `FACT_WORDING_PENDING`.
+
+### Task 9.2: the carrier of the always-on removal
+
+`plan-executable` of `change.execute` keeps sentences 7 to 10 word for word, with "at each task boundary" and "take the blocked route". The check still lists `follow-ups` 12.1–12.3 with its one-card carrier and reports no problem.
+
+### Task 9.3: boundary sentences and marks
+
+| Element | Boundary changed | Trace of the row |
+|---|---|---|
+| `change.execute`, Context | Execution may run in the planner's session for a simple change | owner 2026-11-20, which narrows the owner's decision of 2026-11-09 (`execute.mapping.md`, Q7, point 1) |
+| `execute.worker`, purpose 1, 4, 5 | "This session" and "the orchestrator" hold in both forms; "never talks to the owner" becomes "it has no stop" | owner 2026-11-20, which changes the card's wording and narrows decision C3 |
+| Profile `executor`; the three "Session context" paragraphs | As above | The same, in "Other text changed with the pattern" |
+
+Marks for item C5: `change.execute` on `are-the-tasks-done` (the start command reads the plan and the ledger); `execute.worker` on `next-tasks` (who decides delegation) and on `do-here` (the hand-on in the same context); `review.delivery` on `read-delivery` (the start command reads the delivery against the baseline).
+
+### Task 9.4: the gate for G6
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G6 --groups …/adoption/groups.md` | `0 problems`: 113 elements, 1,443 sentences, 386 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok`; `change.execute` 68,009, `execute.worker` 24,165, `review.delivery` 69,767 bytes |
+| Rows read | no worker was used in this group |

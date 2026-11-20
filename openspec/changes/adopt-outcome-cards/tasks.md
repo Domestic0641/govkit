@@ -89,10 +89,10 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 9. G6: execution and the delivery review
 
-- [ ] 9.1 Write `change.execute`, `execute.worker` and `review.delivery`, and place `build.coding`, with their rows. Apply each line of example D, "The other pairs": the Context values, `next-tasks`, `do-here` with its mark, the rewording of `execute.worker`, the template `change-ledger/review.md`, `review.isolation`, the profile `executor` and the "Session context" paragraphs. Copy each template to `K/reference/templates-before-m3/` before changing it.
-- [ ] 9.2 Keep in `change.execute`, step `plan-executable`, the words "at each task boundary" and "take the blocked route", on which example B's removal of the topic's paragraph "During execution" rests.
-- [ ] 9.3 Give each boundary sentence that the pattern changes a `shortened` row whose Trace names the owner's direction of 2026-11-20 and the earlier decision it changes. Mark mechanics with `C5`.
-- [ ] 9.4 The gate for G6. Commit.
+- [x] 9.1 Write `change.execute`, `execute.worker` and `review.delivery`, and place `build.coding`, with their rows. Apply each line of example D, "The other pairs": the Context values, `next-tasks`, `do-here` with its mark, the rewording of `execute.worker`, the template `change-ledger/review.md`, `review.isolation`, the profile `executor` and the "Session context" paragraphs. Copy each template to `K/reference/templates-before-m3/` before changing it.
+- [x] 9.2 Keep in `change.execute`, step `plan-executable`, the words "at each task boundary" and "take the blocked route", on which example B's removal of the topic's paragraph "During execution" rests.
+- [x] 9.3 Give each boundary sentence that the pattern changes a `shortened` row whose Trace names the owner's direction of 2026-11-20 and the earlier decision it changes. Mark mechanics with `C5`.
+- [x] 9.4 The gate for G6. Commit.
 
 ## 10. G7: findings and completion
 

@@ -441,11 +441,15 @@ Unchanged, and `pasted` as at the base. Six actions cite it, and each meets it o
 
 ## review.isolation
 
-Unchanged in this group, and `pasted` as at the base: the two gate reviews decide isolation on every run. Group G6 adds the paragraph "In the same context as the work" (example D, "The other pairs").
+`pasted`, as at the base: the two gate reviews decide isolation on every run. No base sentence changes. One paragraph is added, "In the same context as the work" (example D, "The other pairs").
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–5.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "The review of a delivery by the session that executed it is allowed only where this rule gives no isolated review. … Where it gives one, the review steps run in `review.worker` as always." | The pattern lets a simple change run in one session, its delivery review included. The rule that decides isolation says where that ends | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); design D7; example D, reading 3 |
 
 ## recovery.bounded
 
@@ -462,6 +466,14 @@ Unchanged, and `pasted` as at the base: the steps that cite it write or judge do
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–6.2 | rule · kept |  |  |
+
+## build.coding
+
+Unchanged, and `pasted` as at the base: the steps of `change.execute` and `execute.worker` that cite it write code on their ordinary path.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–4.2 | rule · kept |  |  |
 
 ## Other text changed
 
@@ -487,3 +499,8 @@ Text that has no table section and that the pattern for work handed on changes (
 | Profile `worker`, Definition, first sentence | "Runs in a fresh session on one delegated packet, such as a research question; returns results to the planner and never talks with the owner." becomes "Does work that another action hands on, such as a research question: in a fresh session on one packet, or in the session that hands the work on (`work.handed-on`). It returns its result to the action that handed the work on. In a session of its own it never talks with the owner." | owner, 2026-11-20 (`owner-direction.md`, "The next phase"); example D, reading 2 |
 | `research.execute`, Notes, "Session context" | Rewritten for Context `either`: `idea.research` chooses when it hands the questions over | The same |
 | `idea.research`, Notes, "Session context" | One sentence added: the research runs in `research.execute` in either form, and `conduct-here` is the same-context form until roadmap item Sb builds the hand-on | The same |
+| Profile `executor`, Definition | "In a session of its own, apart from the target's planner session" and "its session is never the target's planner session, whatever its model" stay for a change that is not simple. One sentence is added: "For a simple change the planner's session may run the execution (`work.handed-on`, "A simple change in one session")." "It never talks with the owner" becomes "In a session of its own it never talks with the owner" | owner, 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1); example D, "The other pairs" |
+| `change.execute`, Notes, "Session context" | Opens with `either`: here, in the planner's session, only for a simple change; apart for any other. The rest of the paragraph is unchanged and describes the form apart | The same |
+| `execute.worker`, Notes, "Session context" | Opens with `either`: `change.execute` chooses for each unit; `do-here` is the same-context form until roadmap item C5 builds the hand-on. The rest is unchanged | The same |
+| `review.delivery`, Notes, "Session context" | "It never runs in the executor's session" becomes "It never runs in a separate executor's session", and one sentence says that the route `tasks done` continues in the planner's session when that session executed a simple change, and that the entry says the review was not independent | The same |
+| Template `templates/change-ledger/review.md`, section "Isolation" | One question is added: whether the presiding session executed the delivery under review; if it did, the entry says that the review was not independent. The template as it stood is in `reference/templates-before-m3/change-ledger/review.md` | The same |

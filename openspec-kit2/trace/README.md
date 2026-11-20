@@ -148,6 +148,7 @@ The check fails when a copy differs from the sha256 recorded here, or when a fil
 |---|---|---|
 | `reference/framework-before-m3.md` | `framework.md` whole, as it stood before item M3 (`main@46e1b8689`) | `183d381438c03c1979e27267648ff7f13998464bede8fc322f1d7841f82d061d` |
 | `reference/rules-before-m1.md` | The rules and preamble topics before item M1 reduced them | `23a0caf5c8d7a89d565cf2f69fc2d6e2e04a990e32968464789fcd87493dee3b` |
+| `reference/templates-before-m3/change-ledger/review.md` | A record template as it stood before item M3 | `4a5dc071396cae0faed11f22983aed407d65c4284945eb4d985af6164a255125` |
 | `reference/templates-before-m3/idea-ledger/sequencing-decision.md` | A record template as it stood before item M3 | `c9e20ca040017be2b9bf144d3a8ca52722df984e28686a40fd5254e650c2cb74` |
 | `reference/templates-before-m3/idea/intent.md` | A record template as it stood before item M3 | `5e2ea51828ffffa82b1db86cac4f4deb3303b4e33fd269c165a2624060bf2ff3` |
 | `reference/templates-before-m3/idea/sequence.md` | A record template as it stood before item M3 | `983a077d04222a2526900b46c0c6753ffd343e63854d7dde5a9adc6eb0060b1f` |

@@ -373,3 +373,117 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.worke
 | purpose 1–3 | card · kept | The Purpose is unchanged. |  |
 | read-product 1–3 | card · kept |  |  |
 | inspect-and-challenge 1–3 | card · kept |  |  |
+
+## change.execute
+
+Element trace: `history/adopted-drafts/execute.mapping.md`, section `change.execute`. Every sentence stays word for word, as opening lines and lists: much of the text is the owner's own wording, and no run of this action exists. The pattern for work handed on changes the Context and adds two sentences to `next-tasks`. `do-here` stays until item C5 builds the hand-on in the same context.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Context | `same` becomes `either` | The pattern: `review.planning` chooses where the execution runs. Here, in the planner's session, only for a simple change; apart for any other. The profile stays `executor` | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1); schema §6a; design D7 |
+| `are-the-tasks-done`, Ref | `evidence.reuse-in-a-change` is added | Split in group G1 from `evidence.reuse-truthfully`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `are-the-tasks-done`, Ref | `git-changes` is added | The step gives the call that observes the fetched fact `git.changes`, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+| `next-tasks`, Ref | `work.task-size` is added | Split in group G1 from `work.delegation`, which the step cites still. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `next-tasks`, Ref | `work.handed-on` is added | The pattern for work handed on: the step that chooses where the work runs cites the rule | owner 2026-11-20 (`owner-direction.md`, "The next phase"); design D7; example D, "The other pairs" |
+| `verify-units`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `verify-units`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `are-the-tasks-done`, `verify-units`, Ref | `sessions.route-kinds` leaves | The rule is `fetched`. The line "Before the first launch" of `delegate-tasks` names it and the command; a session that starts no other session takes its routes by their commands and needs none of it | design D3 |
+| `next-tasks`, Ref | `sessions.orchestration` leaves | The rule is `fetched`. The step's line "Who does the work" names it and the command | design D3 |
+| `do-here`, `verify-units`, Ref | `evidence.live-behaviour-check` leaves | The rule is `fetched`. The step's line "A live check" names it and the command | design D3 |
+| `do-here`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command | design D3 |
+| `delegate-tasks`, Ref | `sessions.launches` leaves | The rule is `fetched`. The step's line "Before the first launch" names it and the command | design D3 |
+| `delegate-tasks`, Ref | `sessions.waiting` leaves | The rule is `fetched`. The step's line "Before the first launch" names it and the command | design D3 |
+| The steps, their types, `Options`, `Invokes`, `Passes`, `Expects`, `Then`, `Blocked if`, `Produces`, `Mutates`; Records; the route | none |  |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–4 | card · kept | The Purpose is unchanged: "in this context or in fresh sessions" already states the two forms. |  |
+| are-the-tasks-done 1–11 | card · kept | Each sentence after the question is an item with a lead; 5 to 7 are one item, "A revised plan". Mark: `change.execute` (C5): the start command reads the plan and the ledger at their commits and prints them, and the list of what to read leaves the step. |  |
+| plan-executable 1–10 | card · kept | The first sentence is the opening line, as the owner wrote it. "At each task boundary" and "take the blocked route" stay: the removal of the paragraph "During execution" from the always-on topic `follow-ups` rests on them. |  |
+| next-tasks 1–5 | card · kept | The first sentence and the Options are the owner's wording. Mark: `execute.worker` (C5): the plan's marks for a level of executor stay as text until item C5 tests who decides delegation in execution. |  |
+| do-here 1 | card · kept | Mark: `execute.worker` (C5): the hand-on to execute.worker in the same context replaces this step, which repeats the worker's method. |  |
+| delegate-tasks 1–10 | card · kept | 3 to 9 are the owner's record of 2026-11-09 on a stopped worker session and stay word for word, although `recovery.bounded`, "When a session stops or is lost", says the same. |  |
+| verify-units 1–8 | card · kept | Each sentence after the first is an item with a lead. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `are-the-tasks-done`: "`./osgk chain-reader <target>` reads the plan and the ledger in one call, and `./osgk git-changes` gives the changed and untracked paths of the worktree." | The calls of the helpers; the second observes the fetched fact `git.changes` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `plan-executable`: "The CLI's state is in `plan.progress`." | The step names the printed fact it uses | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `next-tasks`: "You choose where each unit runs, and when (`work.handed-on`, "Here or apart"). … `do-here` is the form in this context, and `delegate-tasks` is the form apart." | The pattern for work handed on: the step that chooses where the tasks run cites the rule and names its two forms | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); design D7; example D, "The other pairs" |
+| `next-tasks`: "When the owner prescribes who does the work and with which model, or asks you to design that, print `./osgk rule sessions.orchestration` before you act on it." | The line that names the fetched rule | design D3 |
+| `do-here`: "Before you run an experiment, print `./osgk rule evidence.experiments`." | The line that names the fetched rule | design D3 |
+| `do-here`: "Before you run a live behaviour check, print `./osgk rule evidence.live-behaviour-check`." | The line that names the fetched rule | design D3 |
+| `delegate-tasks`: "`./osgk session read <reference>` reads the session and says where its record is, which is the fact `session.record`." | The step gives the call that observes the fetched fact it lists | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `delegate-tasks`: "Before you start the first worker session, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`." | The line that names the three fetched session rules, in one call | design D3 |
+| `verify-units`: "Before you judge the run of a live behaviour check, print `./osgk rule evidence.live-behaviour-check`." | The line that names the fetched rule | design D3 |
+
+## execute.worker
+
+Element trace: `history/adopted-drafts/execute.mapping.md`, section `execute.worker`. Written by example D, "The other pairs": the Purpose holds in both forms of the pattern, and the Context is `either`. The steps keep their sentences; the parts of an evidence entry are the template's, which the card now shows.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Context | `fresh` becomes `either` | The pattern: `change.execute` chooses where each unit runs | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); schema §6a; example D, "The other pairs" |
+| `is-each-task-done`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `do-task`, Ref | `evidence.live-behaviour-check` leaves | The rule is `fetched`. The step's line "A live check" names it and the command | design D3 |
+| `do-task`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command | design D3 |
+| `is-each-task-done`, Ref | `sessions.owner-questions` leaves | The Purpose states the boundary for this action: it has no stop, and a decision that only the owner can make goes back with the task's entry. The rest of the rule is for the session that brings a question to the owner | placement model, question 4; design D7; example D (the same change on `research.execute`) |
+| The steps, their types, `Produces`, `Mutates`; the route | none |  |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1 | card · shortened | "the tasks handed to this session" becomes "the tasks that `change.execute` hands over": in the same context no other session exists. The rest is word for word. | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on), which changes the card's wording of the conversion (`history/adopted-drafts/execute.mapping.md`, section `execute.worker`, Purpose) |
+| purpose 2–3 | card · kept |  |  |
+| purpose 4 | card · shortened | "the orchestrator" becomes "`change.execute`, which verifies each task and ticks it": the caller is an action, in either form. | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); execute R438 |
+| purpose 5 | card · shortened | The obligation sentence is whole. "This session never calls the CLI, never ticks a task" stays, as "This action never calls the CLI and never ticks a task": the caller ticks, in either form. "Never talks to the owner" becomes "it has no stop: a decision that only the owner can make goes back with the task's evidence entry, as a blocked task", which holds in both forms. | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on), which narrows the decision C3 (no CLI, no tick, no owner) in the card's wording of the conversion (`history/adopted-drafts/execute.mapping.md`, section `execute.worker`, Purpose); execute R73b |
+| do-task 1–6 | card · kept | Each sentence is in an item with a lead; 1 and 2 are "The start line". |  |
+| is-each-task-done 1 | card · kept |  |  |
+| is-each-task-done 2 | template | The parts of an evidence entry are the headings of the evidence template (Claim, Command or observation, Result, Path or commit, Limitation), which this card now shows (schema §2, "Templates on a returning action's card"). Its Result section says what the entry of a live behaviour check and of an experiment holds. The step keeps when the entry is drafted, the `task` property and the outcome values with "the exact unmet condition". | execute R87c, R174a |
+| is-each-task-done 3–4 | card · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `do-task`: "Carry out each task in the packet, in order." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `do-task`: "Before you run an experiment, print `./osgk rule evidence.experiments`." | The line that names the fetched rule | design D3 |
+| `do-task`: "Before you run a live behaviour check, print `./osgk rule evidence.live-behaviour-check`." | The line that names the fetched rule | design D3 |
+
+## review.delivery
+
+Element trace: `history/adopted-drafts/review.mapping.md`, section `review.delivery`. A gate review: its four steps, its record and its route stay. Each review step keeps its criteria word for word, as an opening line and a lettered list. `read-delivery` says what the entry records when the reviewing session executed the delivery.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `read-delivery`, `review-delivery`, `documents-match-plan`, `outcome-evidenced`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `read-delivery`, Ref | `git-changes` is added | The step gives the call that observes the fetched fact `git.changes`, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+| `review-delivery`, Ref | `evidence.reuse-in-a-change` is added | Split in group G1 from `evidence.reuse-truthfully`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `review-delivery`, `outcome-evidenced`, Ref | `planning.explore-in-review` is added | Split in group G1 from `planning.explore-stance`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `outcome-evidenced`, Ref | `planning.fidelity-in-delivery` is added | Split in group G1 from `planning.outcome-fidelity`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `outcome-evidenced`, Ref | `planning.sufficiency-after-approval` is added | Split in group G1 from `planning.minimum-sufficiency`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `outcome-evidenced`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `outcome-evidenced`, Ref | `evidence.proof-work` is added | Split in group G1 from `evidence.least-elaborate-method`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `read-delivery`, Ref | `git.head` leaves | The step reads the delivery at its commit, which `review-baseline` returns with the baseline. It reads no value of the checkout's own commit. The fact stays the `session` command's | placement model, "Facts"; design D5 |
+| `review-delivery`, `outcome-evidenced`, Ref | `roadmap.relationship` leaves | The rule is `fetched`. The line "A sequence item" of `review-delivery` names it and the command, before the delivery is reviewed; `outcome-evidenced` follows that step | design D3 |
+| `outcome-evidenced`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command | design D3 |
+| Context, Profile, Isolation; the steps, their types, `Of`, `Against`, `Produces`, `Blocked if`; Records; the route | none | The Context stays `same`. When the planner's session executed a simple change, the route `tasks done` continues there | example D, "The other pairs" |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–3 | card · kept | The Purpose is unchanged. |  |
+| read-delivery 1–5 | card · kept | Each is an item with a lead. Mark: `review.delivery` (C5): the start command reads the delivery against the baseline and prints it, and the list of what to read leaves the step. |  |
+| review-delivery 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: the items (a) to (i), under a new opening line. | review R100, R151a, R154a, R155a, R155c, R155d, R175a, R318, R394a, R394b, R395 |
+| review-delivery 2–4 | card · kept | 2 is item (j); 3 and 4 are the item "Follow-ups for the change". |  |
+| documents-match-plan 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (d). | review R149g, R150b, R298, R309, R325, R326 |
+| documents-match-plan 2–5 | card · kept | Each is an item with a lead. |  |
+| outcome-evidenced 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (i). | review R149d, R164a, R165a, R167, R303a, R305, R310, R350, R351, R360 |
+| outcome-evidenced 2 | card · kept | Item (j). |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `read-delivery`: "Read the delivery at its commit against the review baseline, and settle the coverage, the rigor and the scope of this review." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `read-delivery`: "The Facts section gives the task counts and the next task's state as the CLI reports them (`plan.progress`)." | The step names the printed fact it uses | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `read-delivery`: "`./osgk review-baseline <change>` returns the baseline, the delivery commit and the paths changed between them, and `./osgk git-changes` the changed and untracked paths of the worktree." | The step gives the calls that observe the fetched facts `review.baseline` and `git.changes` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `read-delivery`: "`./osgk ledger-query --kind review --of <baseline>` shows whether a review entry for the baseline exists, and `./osgk ledger-query coverage <entry>` gives the coverage the last disposition set." | The step gives the calls that observe the fetched fact `review.coverage` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `read-delivery`: "When this session executed the delivery under review, which `work.handed-on` allows only for a simple change, the review is not independent: say so in the entry's Isolation section (`review.isolation`, "In the same context as the work")." | The pattern: the review of a delivery by the session that executed it is not independent, and its entry says so | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); design D7; example D, "The other pairs" |
+| `review-delivery`: "The delivery carries out the plan:" | The short opening line of the step: the base sentence had none before its first clause | placement model, "A step is a short opening line and a list" |
+| `review-delivery`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you review the delivery." | The line that names the fetched rule | design D3 |
+| `outcome-evidenced`: "When the evidence holds an experiment, print `./osgk rule evidence.experiments` before you judge this line." | The line that names the fetched rule | design D3 |
