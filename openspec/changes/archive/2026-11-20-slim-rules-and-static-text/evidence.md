@@ -456,3 +456,10 @@ The owner was shown the delivered sizes, the review's findings and limits, and t
   - the delivered saving, 30% of the pasted rules and 21% of the static text, against the roadmap's larger estimate;
   - the real-use proof of M1 is waived, so the first run of the delivered text falls to M2 or Sb;
   - the guard that let a route piped to `head -0` through, a defect in a built command that no item names.
+
+## Change Complete (pre-integration check and integration)
+
+- **Used packets:** none; the change's history touches no `improvements/` path. Spec paths touched by this change: none.
+- **T has not moved:** T = `95b6d77c5862626c36634669e2a0b07e470331e6` is an ancestor of C, so the integrated tree is C's tree and no merge of T was needed.
+- **Pre-integration check:** X (step 5 tree) = `805b5bdc6576ca6e3df957be904cbec21f876581`; integrated tree I = `dc2db6f9a596c7931b23d5563202e9e3fc315923` (throwaway commit `3e7d210e…`, no ref). `pre-integration check: reused from 805b5bdc6576ca6e3df957be904cbec21f876581`, reason `only-evidence-differs`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. The check was not run again on I.
+- **Route:** local-only merge M into local `main` (owner: no push). No remote action.
