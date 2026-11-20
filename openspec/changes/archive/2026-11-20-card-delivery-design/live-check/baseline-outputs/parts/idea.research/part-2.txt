@@ -1,0 +1,177 @@
+part 2 of 3, 177 lines: this output continues in 1 more part(s). The card is one output: run each "next part" command at once, before you reply or do anything else, until a part ends "card complete". It needs no one's permission. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read a part again with --part, not by starting the action again.
+## Rule `research.sources-and-depth` · Research sources and depth
+
+**Start from the decision.** Start from the decision question, and scale research scope, depth and sources to the complexity, importance and scope of the objective; zero research is valid. Apply this rule, with the other research and evidence rules, whenever facts, ambiguity, risks or competing approaches can change an objective, architecture, sequence, scope, change boundary or proof of success, and whenever a claim, alternative or recommendation is developed or assessed, in any action, not only in planning.
+
+**The smallest course.** Choose the smallest research course that can resolve the decision: project inspection or evidence, external research, comparing alternatives, consequential questions to the owner, or no further research. A direct question already resolved by authoritative project evidence needs none. Match depth to the opportunity: a narrow, well-supported defect gets a concise diagnosis and likely fix; a consequential, ambiguous or option-rich one gets further investigation, brainstorming, comparison of credible approaches, and architecture or phasing.
+
+**Before gathering new evidence.** Identify the claim or decision it can change, the cheapest faithful method, its conditions and limitations, and the point past which more evidence is unlikely to change action. Increase depth only for consequence, uncertainty, weak evidence, credible alternatives, difficult reversal or material proof limits.
+
+**Sources, by fit.** Choose the sources and types of evidence most likely to prove or disprove the leading approaches quickly: the project's own repository and hosts, external research and best practice, public repositories and libraries, research papers, and direct experiments and observation.
+
+**Inspect the real project first.** Before relying on analogy, inspect source, configuration, tests, documentation, history, accepted specs, active plans, planning records, approved decisions, rejected paths and observed behaviour, and map the relevant architecture, integration points and hidden complexity.
+
+**Operational evidence and access.** Consult operational and governed-work evidence (logs, telemetry, incidents, support records, decisions, review findings, correction traces, evidence records) when it can support or contradict the problem, failure mode, hypothesis, solution, safeguard, recommendation or proof strategy. Learn which sources are available and authorized from the project's own instructions; never assume access or require an inventory, and use only the evidence clearly relevant.
+
+**External research.** Use proportional independent external research when current tools, APIs, standards, security, integrations, unfamiliar domains, disputed practice or external consensus can materially change the decision; never browse to make routine work look researched. Prefer current primary evidence; when consensus matters, compare independent authoritative sources rather than one summary or popularity. Select source classes by the question: official documentation, standards, source and changelogs for normative or upstream behaviour; independent empirical work for effects within its conditions; user and practitioner evidence for lived needs, failure modes, edge cases and emerging approaches.
+
+**Budget and stop.** Set a budget for each question (for example 30 minutes, 10 sources, one experiment). Use the smallest relevant evidence set, look for counterevidence, and state uncertainty and limitations. Stop when the question is answered to the confidence the decision needs, or the budget is spent, or more searching is unlikely to change the decision, whichever comes first. Return what was found, with confidence and what remains open.
+
+**Inputs, not authority.** Research and evidence are inputs, never authority, and grant no permission for any access, collection, retention, disclosure or effect (`owner.authority`).
+
+## Rule `evidence.experiments` · Experiments
+
+**The gate.** Select an experiment only when it is the cheapest faithful next method for a practical decision and at least one plausible result can change action, materially reduce risk, or supply value that earns the total expected effort. Technical interest, apparent rigor, available apparatus and sunk cost never justify one; a rare safety result may earn greater effort when its consequence and rationale are made explicit.
+
+**Record the gate in the research plan.** Proportionately: the decision, action or risk the result can change; the likely result and any less likely but consequential one; their practical value, avoided loss or uncertainty reduction; the cheapest evidence that distinguishes the relevant outcomes; the total design, execution, infrastructure, scoring, diagnosis, review and upkeep effort; the next evidence stage and the positive signal needed to enter it; and the stop point past which no plausible result repays more effort.
+
+**Define each measure first.** For each measure the result will use, define before selection its meaning and unit, the part of the experiment it covers, where its source information comes from, how it becomes the reported result, what to do when the information is unclear or the observation is unavailable, and one believable result that would change action or the view of risk. The exact tool or runtime source may stay as readiness work; the meaning may not.
+
+**Measures not chosen.** A measure whose meaning could shift, or none of whose results would affect a decision, is not chosen.
+
+**A yes is not readiness.** A yes at the gate means the experiment is worth doing, not that it is ready: it authorizes no pilot, data collection or run. Carry into readiness planning the practical decision, the exact claim, the observations that would support, contradict or leave it unresolved, the effort the answer is worth, the next-stage signal, the condition that ends the work and the measure definitions, separating what must exist before building the test from what must pass before scoring begins.
+
+**Stop when the setup costs more than the answer.** Stop, or use cheaper evidence, when checking and maintaining the setup would cost more than the answer is worth; effort already spent on the setup is no reason to continue.
+
+**Readiness is linked, not restated.** A worthwhile experiment is controlled: readiness first, then a setup checked against answers defined in advance, frozen before one generation is run. The readiness method is the experiment-readiness specification, which this rule links to and does not restate; its core safeguards, which no conditional activation weakens, follow.
+
+**Before scored observations.** Identify the practical question and frozen claim, the parts of the real evidence route that can affect it, the important technical, privacy and containment failures, and the cheapest checks that protect the conclusion, with no universal apparatus, fixed stages or maximum fault list. Stop if checking the setup costs more than the experiment can justify.
+
+**Check the scored route.** Check every applicable part of the actual scored route, and every important component (parser, comparison rule, aggregator, sanitizer, redactor, assignment record, state transition, validator, adapter, derivation, scorer, admission rule), against independently defined expected behaviour and failures, never against answers it generated itself. Name the actual executable path that will produce each decision-critical result so that no manual assessment becomes score authority. Explain any omitted part and let a simplified route qualify only what it checks; keep a live-uncertainty pilot separate from scored observations; setup checks, like excluded pilots, are not scored observations.
+
+**Two lists, and the failures that matter.** Before building, make two lists: what must exist before the test is built, and what must pass before scoring begins; stop before building when an item on the first list is missing, and stop before scoring while the complete checking path has not passed its tests. Among the known-answer cases include the selected failures that could invalidate the conclusion or hide a safety problem (malformed data, wrong types or values outside an allowed list, missing, unexpected or contradictory fields, a wrong calculation, a comparison missing either side, failed run states, the admission decision itself). An adapter that checks one field proves only that field; a person who notices an omitted scorer rule corrects the checked scorer and repeats the checks rather than applying the rule by hand.
+
+**One state per generation.** Record each assignment before dispatch and use one authoritative transition record so each generation ends in exactly one state (complete, invalid, failed-safety), with only complete generations admitting the comparison and a premature summary from broken software kept but quarantined. Repair before scored dispatch only under a new setup identity with every invalidated check repeated, and after scoring begins only through a separately identified successor under a reviewed recovery envelope or a new plan.
+
+**Preserve the derivation.** For each decision-critical derived value preserve the smallest privacy-safe authoritative observation, its source and an inspectable derivation, keeping a safe aggregate only while it still verifies the claim and otherwise marking the measure unqualified and blocking its comparison. Record requested, harness-selected and independently observed runtime settings as separate facts, proceeding with the limitation recorded when the claim does not depend on actual settings and stopping readiness when it does.
+
+## Rule `sessions.context` · Resume, branch or fresh
+
+**Where it applies.** At every route between actions where the session context could be reset: wherever the target action could run either in a session that already holds the work's context, or in a new one. It applies after a question, a review or a correction, and at an ordinary next step alike. It applies in the same way when a delegate step hands a unit back to the worker that did it.
+
+**Resume is the default.** The work continues in the session that already holds its context:
+
+- a planner action runs in the target's planner session (`sessions.planner-session`);
+- work that goes back to an executor or to a worker goes to that session, when it is still open (command `session`, `send`).
+
+**A reset needs a technical constraint or an issue.** Start a new session only for one of these reasons:
+
+1. the target action needs another profile or other permissions, as a read-only reviewer does;
+2. the action must be independent of the earlier conversation, as an isolated review is;
+3. another model is named for it;
+4. the session is closed or cannot be reached, or nothing can be delivered into it;
+5. its context is spent;
+6. it was off track;
+7. several units run at once.
+
+Nothing else is a reason.
+
+**Two ways to reset.**
+
+- **Fresh.** A new session starts from the records alone (command `session`, `start`). This is the usual reset.
+- **Branch.** A new session starts from a copy of an idle session's conversation, and the original's conversation is left as it was (command `session`, `branch`). Use a branch only when the conversation itself is needed and the same session cannot continue, for example because another model is named.
+
+**A branch carries the work on.** A branch is never a way to turn one session into several that do the same work. When a branch takes over the work of the session it copies, that session does no more of it, and is closed once the branch has started. A planner session is closed in this way only on the owner's explicit yes that names it (`sessions.planner-session`, "Taking over or replacing").
+
+**Who settles it.** The route's command settles what the records and the sessions show: the target action's Profile and Context, a model that the plan or an agreed orchestration names, whether the session is open and can be reached, and units that run at once. You judge the rest when you take the route: whether the session's context is spent, whether it was off track, and whether the conversation itself is needed. When you judge that a reset is needed, name it to the route's command, as fresh or as a branch, with its reason.
+
+**Each action's considerations.** An action whose incoming routes carry this choice adds its own short considerations to this rule. They are shown with every route that leads to the action. Read them before you choose.
+
+**Record a reset.** When the choice is not the default, the choice and its reason are recorded in one line. The route's command writes the line in the route's commit, from what it settled or from what you named. For a unit that a delegate step hands back, write the line in the entry that records the unit. A reset that the target action's own Profile or Context requires needs no line: the action's fields are the record.
+
+**Two contexts are fixed.** Execution runs in a session of its own and never in the planner session, because it has another profile and its own model. When the work comes back to it, that session is resumed like any other. An isolated review is always fresh, because it must be independent of the earlier conversation. Do not choose otherwise for either.
+
+**Changing the model partway.** A branch may run on another model than the session it copies. That carries one conversation on with a different model. Take the model for each step from the default pattern or from an agreed orchestration (`sessions.orchestration`), never from this rule.
+
+**When neither can be done.** Resuming and branching both depend on the harness. When a session can be neither resumed nor branched, start a fresh one, which reads the records. Every action can be entered in that way, because every decision is in the records (preamble `context-rules`).
+
+**What carries it.** This rule reads and writes through command `session`; its writes are the record template's and the route's.
+
+## Rule `research.credible-choices` · Credible choices
+
+**Scale to the decision.** Scale decision development to the consequence, uncertainty and reversibility of the decision. Frame the problem, the affected audience, the desired outcome and the material premise before narrowing. A direct, reversible decision may need only its project basis and conclusion; a consequential or ambiguous one develops only the credible alternatives that evidence can distinguish, including the existing or no-action baseline, build versus reuse, and minimal versus durable routes when they genuinely fit.
+
+**Compare, without ceremony.** Surface competing credible interpretations before choosing; compare viable options and their trade-offs, with a comparison table or sketch where it helps; brainstorm approaches where the decision warrants it. Require no brainstorming ceremony, option quota, unsupported novelty, universal external research or creativity detached from evidence, and no external research when direct project evidence already resolves the choice. External knowledge is useful when it can add, change or reject an alternative or challenge a premise.
+
+**Narrow through evidence.** Narrow through evidence rather than preference. When evidence supports a recommendation, state the preferred option, why it fits the owner's goals, and the alternatives with their trade-offs; recommend the simplest or safest approach that fits the evidence, even against an initial assumption.
+
+**Research decides no scope.** Research establishes which alternatives are credible and what the evidence supports; it never decides how much work is approved.
+
+## Rule `evidence.least-elaborate-method` · Least elaborate method
+
+**The order of methods.** Use the least elaborate safe and faithful evidence that can resolve the parent decision, in this order when each can answer the claim: accepted evidence or current-state inspection; a focused deterministic or static check; a bounded real-use or operator smoke observation; an affected integration check; a synthetic fixture or harness; a controlled scored experiment. The order never permits skipping prerequisite safety, permission, privacy, correctness, recovery or integration checks.
+
+**When an experiment is chosen.** A controlled scored experiment is chosen only when the decision needs comparison or causal attribution that cheaper methods cannot give. Uncertainty, agent involvement, reproducibility, available apparatus or the ability to write a scorer never activate it alone, and only then is the readiness method (`evidence.experiments`) applied.
+
+**Agent behaviour claims.** For a claim that agent behaviour changes, or is preserved, when agent-facing instructions or documentation change, accepted evidence, inspection and a focused deterministic or static check suffice only when they faithfully prove the claim; otherwise the claim gets a live behaviour check.
+
+**Named risks keep their broader proof.** A named shared-runtime, release, destructive-recovery, migration, security or permission risk still receives the broader proof its contract requires, whatever the order allows.
+
+**Material proof machinery.** When a plan proposes a fixture system, validator or scorer infrastructure, an experiment protocol, a dedicated proof venue, broad integration or release validation, or a persistent, configuration or privileged surface for evidence, record in the plan the decision-bearing claim, the method selected, the cheaper faithful alternatives considered, the proof-owned surfaces introduced, the prior evidence actually invalidated, and the stop or reframe condition. Ordinary focused tests need none of this and no new artifact.
+
+**Reassess a proof workstream.** Reassess when proof work becomes a workstream without new decision-bearing evidence. The warning signs are semantic, not quotas: setup-only corrections, repeated failure before the decision-bearing action, material proof-specific code or fixtures, durable surfaces added mainly for proof, broad reruns without a newly exposed shared risk, findings that keep enlarging the mechanism, substantial effort without new evidence, owner feedback that proof has displaced the outcome.
+
+**What the reassessment names.** The unresolved parent decision, the evidence actually gained, whether the next correction approaches the decision-bearing action, whether a cheaper direct, sequential, diagnostic or integration observation is now more faithful, and whether to continue, simplify, stop, split or seek explicit promotion, instead of adding another stage or repairing the apparatus. Sunk effort supplies no authority to continue.
+
+## Rule `work.delegation` · Strategic delegation
+
+To protect the presiding context and conserve tokens, delegate bounded, independent work to a fresh worker when it would consume significant context. Keep work that later steps depend on, or that is small.
+
+**One task, one worker.** A task is sized for one worker session: one worker can carry it out and prove it alone from repository-local sources, with its inputs, dependencies and proof stated on the task. Tasks that can run independently are marked so, and dependent ones are in order. Small related tasks may be grouped.
+
+## Rule `sessions.orchestration` · Flexible orchestration
+
+**A default pattern.** The routes, the profiles and the models of the actions are a default pattern, not a fixed one. The model the plan names, the model tiers, the executor levels and the default of `sessions.context` are parts of it. The default applies wherever the owner and an agreed orchestration say nothing.
+
+**The owner prescribes.** The owner may prescribe who does the work, in any detail: from naming one model for one session to laying out every part, with its session, its model and its order. Their words are the approval. Ask nothing more, unless something they prescribed is unclear or cannot be done.
+
+**The owner asks for a design.** When the owner asks you to design the sequence, propose it: each part, the session it runs in, its model and reasoning, the order, what each part receives and what it returns. Set it beside the default pattern, and say what it costs and what it saves. You may also propose one unasked, when the work is clearly better served by it than by the default.
+
+**Four limits.**
+
+1. The owner approves an orchestration that the agent designed before it is used.
+2. The agreed orchestration is recorded with the target. When it is agreed while a change is planned, it is part of the plan's design. Otherwise it is written, with the owner's words, in the entry that the current action commits. Nothing else stores it.
+3. A departure from it returns to the owner. A different model, session, order or number of parts than was agreed is proposed and approved before it is used. Repeating a part after a failure is not a departure when the orchestration says how a failure is handled; when it does not, `recovery.bounded` applies.
+4. An orchestration changes who does the work and with which model. It never changes which records are written, which approvals are asked or which reviews run. A proposal that would change those is a change to the actions, not an orchestration: say so, and route it as one.
+
+**An unavailable model stops the work.** When a model that the orchestration names cannot be used, stop and tell the owner. Never substitute another.
+
+**Running it.** Start each session of the orchestration with `osgk session start`, with the pair and the task that the orchestration names. The approved orchestration covers those launches (`sessions.launches`, "Who approves which launch"). Where the orchestration names a part's session, that settles its context. Where it says nothing, `sessions.context` applies. A part that carries one conversation on with another model starts as a branch (`sessions.context`, "Changing the model partway"). Wait as `sessions.waiting` says: a part that takes long is a long session. Commit each part's result before the next part starts, so that the sequence can be followed from the records.
+
+**A project's own sessions.** A project that orchestrates work of its own, outside the actions, uses the same interface. Its planner session is labelled OPERATE with the operation's name. It starts its work sessions with `start`, sends more work to one of them with `send`, and each of them returns to it with `return`, which goes to the session that started it.
+
+**What carries it.** This rule's writes are the record template's and the route's.
+
+## Rule `evidence.validate-relative-to-claim` · Validate relative to claim
+
+**Validate against the claim.** Validate evidence against the claim it supports. For material external evidence verify that the source was actually inspected, its provenance, its relevant date or version, its direct fit to the claim, its quality and independence or corroboration when consequence or dispute warrants it, counterevidence, and applicability to the project's version, environment, audience and constraints. A materially influential retrieved source also needs a re-inspectable locator and access date; add no retrieval metadata to stable local evidence or immutable identifiers for ceremony.
+
+**What each source class establishes.** Official documentation, standards, source and changelogs bound normative or upstream behaviour; independent empirical work supports effects only within its studied conditions; user research, issue trackers, forums and practitioner communities expose lived needs, failure modes, edge cases and hypotheses but establish no general truth or local proof. External evidence establishes only the external fact, observation or bounded inference it directly supports.
+
+**External basis apart from local proof.** A claim about current project behaviour, compatibility, feasibility, compliance or outcome needs the cheapest faithful project inspection or authorized local validation before it counts as locally supported. When that is unavailable or unauthorized, preserve the external basis, the applicability assessment and the unresolved local limitation. Reconcile external findings with the project's constraints, observed behaviour and owner decisions.
+
+**Observed apart from inferred.** Separate direct evidence, assumptions, desired outcomes, recommendations, owner decisions, rejected paths and unresolved questions, and record each source's date or version, applicability and limitation. Preserve the role each external source played and the premise, alternative, rejection or recommendation it affected, without presenting external support as local proof.
+
+**Meaning, not a score.** Keep evidence's meaning, provenance, applicability, uncertainty and limitations rather than flattening it into a score; report a claim as supported within tested conditions, contradicted, inconclusive or superseded. When evidence cannot be shared, preserve the limitation rather than claim reproducibility.
+
+**Levels of claim.** Implementation correctness, prototype feasibility, human assertion and apparatus qualification do not by themselves establish outcome value, causality, production fitness or generality. A passed lower-level claim never proves a higher one, and a higher-level failure never erases bounded lower-level evidence. Approval, waiver or authority alone never qualifies a runtime-dependent claim; permission only enables the observation.
+
+**An experiment's claims, one by one.** An experiment's evidence reports each claim separately: that the chosen evidence could answer the practical question; that the important components worked against known answers; that the complete route was checked; that the generation ran correctly; that privacy and containment held; and that a complete generation supports the planned comparison within its limits. Proof of an earlier item does not prove a later one.
+
+**A tool's state is context.** In every review and verification, a tool's state or instruction (the CLI's task state, a validator's pass) is context, never a verdict on the claim.
+
+**Not applicable versus not verified.** Keep "not applicable" (a check the plan does not define, an artifact intentionally skipped, or the correctness checks of a change that only removes or renames requirements) apart from "not verified" (an applicable check whose evidence is missing or unusable), and exclude the former from skipped-check counts and from the readiness assessment.
+
+**Check only what the evidence supports.** Mark the rest not verified with the specific reason: unreadable artifacts or tracking files; task tracking configured but no readable task, the reason taken from the tool's state; no usable requirements, scenarios or design decisions; an unlocatable baseline; unidentifiable implementation changes. When the tasks are the only usable artifact, only task completion is verified. A partially checked input set is not a fully verified check, nonzero totals alone establish no evaluable items, and an unchecked rename never counts as passing.
+
+**A skipped check never passes.** Treat every not-verified or partially verified check as skipped in the final assessment, report removals and renames separately from the implemented requirements, and when any check was skipped claim no readiness: say what was found in the checks that ran and which checks were not verified and why.
+
+## Rule `evidence.exploratory-vs-confirmatory` · Exploratory vs confirmatory
+
+**Developing is not testing.** Distinguish developing a claim from testing it: say which observations helped generate a claim and disclose when reusing that evidence weakens its confirmatory meaning.
+
+**Freeze before results.** Before representing later work as confirmatory, freeze, proportionately and before results are known: the decision-relevant claim, its audience or context and the predicted observation; the material conditions and any comparison or baseline; the support, contradiction and inconclusive criteria; the reused development evidence and its limitation; the decision the result can change and the reconsideration or stop conditions; and the authority the observation needs.
+
+**Otherwise it is exploratory.** Without that pre-result basis, label the observation exploratory and never reconstruct a prediction after seeing the result.
+
+end of part 2, 177 lines; if you saw fewer, run ./osgk idea.research --part 2 again plainly. The card is not complete. Run the next part now: ./osgk idea.research --part 3

@@ -1,0 +1,303 @@
+part 1 of 3, 303 lines: this output continues in 2 more part(s). The card is one output: run each "next part" command at once, before you reply or do anything else, until a part ends "card complete". It needs no one's permission. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read a part again with --part, not by starting the action again.
+<!-- run block -->
+run: idea.intent · target idea fixed-idea
+label: mode: GOVERNED · target: idea fixed-idea · action: idea.intent (replaced: no label)
+header values (record-header and follow-up add write them): session fixed-idea.intent · date 2000-01-01 · base fixedbase
+drafts, in the primary checkout /fixed/primary: ideas/fixed-idea/idea.md, ideas/fixed-idea/research.md, ideas/fixed-idea/ledger.md
+routes:
+- pursue now (next → idea.research): ./osgk idea.intent --route "pursue now"
+- left for now (end → left at its intent): ./osgk idea.intent --route "left for now"
+- route elsewhere (re-route → governance.routing): ./osgk idea.intent --route "route elsewhere"
+- withdraw (end → withdrawn): ./osgk idea.intent --route "withdraw"
+- blocked (blocked → review.dispose): ./osgk idea.intent --route "blocked"
+- findings (re-route → review.dispose): ./osgk idea.intent --route "findings"
+delivery: 3 parts
+print a rule again: ./osgk rule <id>
+
+# Action: idea.intent · Define the objective
+
+## Purpose
+
+Explore and define with the owner, in conversation, their concrete practical objective: the problem or opportunity, the owner-visible outcome and who it is for, the numbered definition of done and the measures of success. Approve it, write it as the intent entry, and send it to research or leave it at its intent for now. The same action takes in a defect, a documentation or usability finding, an enhancement or a capability idea, with whatever evidence arrived with it, and leaves it approved and recorded: no change created, no implementation authorized, no external effect.
+
+# How to work this action
+
+1. Read the always-on rules first.
+2. Follow the procedure step by step. At each step, check the rules and facts it references.
+3. Write each entry under its template, with the header the `record-header` topic describes.
+4. Finish by taking the route the procedure selects.
+
+## Open items
+
+FIXED SLOT open items
+
+The open lines routed to this action, pasted with it and applied as its own findings.
+
+(full rule: `open-items`, in the session's instruction file)
+
+# Always-on rules
+
+Each of these is given in full in the session's instruction file, which was loaded when the session started.
+
+- **Default blocked route** (`blocked-route`): Every action's one default route to review.dispose, taken when a concrete blocker stops progress.
+- **Context rules** (`context-rules`): Read every input from the repository at the observed commit, never from memory; a route carries only what its Information names.
+- **Record header** (`record-header`): The key: value header the record-header helper writes at the top of every entry.
+- **Default findings route** (`findings-route`): Every action's one default route to review.dispose, taken when its review entry has an open line.
+- **Follow-ups** (`follow-ups`): Anything noticed that belongs to another target is noted as a follow-up: one small file in the project's follow-up list, written through `osgk follow-up`, confirmed by the owner, and shown to its destination at the start of that target's next action.
+- **Owner messages** (`routing.owner-messages`): Read each owner message once for what it asks: an answer, a question, feedback, or a new request or switch. When it asks for work outside what this session is doing, find the target that work belongs to and ask before you switch.
+- **Working mode** (`routing.working-mode`): Do project-changing work in GOVERNED unless the owner knowingly chose DIRECT; use an established capability in OPERATE only for its accepted purpose; keep standalone questions and inspection READ-ONLY. Stay within what the mode allows, answer a question about work under way in that work's mode, and never infer DIRECT from urgency or small size.
+- **Target** (`routing.target`): Work on the target the owner means, and say which it is. Take it from the owner's direction, never from the branch, and look for an existing target before you create one.
+- **Entry action** (`routing.entry-action`): On the owner's direction, enter the action furthest along the target's workflow that its records admit now, and say which it is before you start. Do not start work from repository state or your own choice, and do not restart an action because its name was recorded at entry.
+- **Owner feedback** (`routing.feedback`): Record the owner's feedback on drafted or approved work in their own words, as an open line for `review.dispose` to decide. Do not apply feedback as an instruction: it grants no authority to correct anything.
+- **Primary idea first** (`routing.primary-idea-first`): When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
+- **Focus** (`routing.focus`): Know what this session is working on from its label, check every owner message against it, and write only what the label covers. Write nothing in an unlabelled session, switch target or mode only on the owner's yes, and never treat the label as permission.
+- **Progress updates** (`routing.progress`): During longer tool work, give the owner short updates on meaningful progress and what comes next. Do not narrate routine tool calls, and do not end your turn on an update.
+- **One planner session per target** (`sessions.planner`): Each target has one planner session, where the owner works on it. If another open session is already the target's planner, do not start the work here: tell the owner that session's name, and take over only on their explicit word.
+- **Privacy of records** (`records.privacy`): In every record and report, keep what locates a cause (stage, status, a safe error class) and leave out credentials, personal data, private paths, proprietary content and raw transcripts. When that limits a claim, say so; do not invent a substitute.
+- **Minimize owner interaction** (`owner.requests`): Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.
+
+# Procedure
+
+1. observe `read-context` · Before asking the owner anything, read what exists: the project's active changes with their task status and the list of its specs, the project's own context and conventions, and the idea's own intent, research and ledger, which every action re-reads on entry, whether the owner has returned to the idea or a correction brought it back. Read every idea's current summary (fact `idea.summary`, the intent's `summary` line) to find related targets and overlapping work without opening bodies. Read in full, with their scenarios, the specs and existing changes the objective rests on, rather than the inventory line; for a very large spec, read the requirements that match the objective with their scenarios, and say so. Gather only read-only input relevant to the objective, so the conversation builds on what the repository already holds instead of asking the owner for it. Read also the proposed ideas (`osgk follow-up list --new-idea`), and compare each with what the owner says they want to work on. Bring forward only those that align with it, connect to it or overlap it, and say how. Leave the others unmentioned (`routing.follow-up-outcomes`, 'Proposed ideas').
+   - Ref: rules `sessions.planner-session`; facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`, `follow-ups.new-ideas`; helpers `openspec-show`, `follow-up`
+2. judge `develop-objective` · Develop the objective with the owner in ordinary conversation, at a depth proportional to the idea's uncertainty and consequence: the actual problem or opportunity; the owner-visible outcome and the audience it serves; boundaries and non-goals; constraints and assumptions; the consequential choices still unresolved, as the open questions research should settle; and the numbered definition of done and the measures of success, each one observable claim that says who observes it. For an idea the owner leaves at its intent for now, settle the objective, the evidence and its limits, the likely value, the boundaries and the open points; alternatives and a recommendation wait for change.propose. Decide everything inside the owner's stated outcome and recommend a default for it; ask the owner only about choices that would change the objective's shape: its outcome, boundaries, done items or measures. Once the objective is clear, run `review-objective` and present one finished objective, with the recommended defaults, at `approve-and-pursue-now`.
+   - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`
+   - Produces: `idea` › intent
+3. review `review-objective` · before approval, a distinct proportional pass on the developed objective, with the assessment the reviews use and the minimum-sufficiency comparison: the objective is sound and justified for its audience; unique among existing ideas and related targets; every overlap with a proposed idea brought forward stated, with how it is managed; evidence and assumptions, alternatives and costs where developed, sensitive content, boundaries and unresolved points stated; every done item and measure an observable claim; how the entry will read to its owner. Correct a supported defect only when it stays within the intended result, its boundaries and the owner's authority, then recheck what it affects; do not expand the objective for a nonblocking opportunity; carry every other material finding into the approval, and raise there any finding that changes what would be presented, leaves more than one consequential option open, or cannot be resolved from the available authority and evidence. Overlap is checked at two layers: the objective here, from every idea's summary and the accepted specs; the solution at change.propose's `review-solution` step, from the proposed surface.
+   - Ref: rules `review.rigor`
+   - Produces: `idea-ledger` › review
+   - Of: `develop-objective`
+   - Against: `research` › report
+4. judge `approve-and-pursue-now` · Approve and pursue now?
+   When the objective has crystallized, summarize it as the intent entry would record it: the problem; the outcome and who it is for; boundaries; the evidence, its limitations and what it does not show; likely value; the numbered done items and measures of success; the open questions and which are deferred; and that approval creates no change and authorizes no implementation or external effect. Show it in prose adapted to the owner and the idea, never as files. Approval is the owner's explicit yes to the entry as presented, in their own message; it covers only that entry, and an entry whose outcome, boundaries, done items or measures differ needs a new approval. Answers to discovery questions, interest, deferral or agreement to revisit are not approval. The owner may approve the entry and leave the idea at its intent for now: the entry is written and committed exactly as for pursuing it, and the action ends there. If the objective, once discussed, overlaps substantially with an existing idea or target, the owner may route the idea there instead; nothing is written here, and the existing target takes the substance through its own governed update. When the overlap is with an item of another idea's sequence, present it for the owner's disposition. Withdraw this idea, because the work is already sequenced there: the idea is dropped and nothing is recorded. Or split the work between them: the owner approves here the planning operations that achieve the split. A split is carried as `routing.primary-idea-first` says: each side is a follow-up for the idea it affects. For an idea that already has committed records, the two escapes close it: route elsewhere, when another idea takes or replaces its content, and withdraw. Either needs the trace table of `routing.close-with-a-trace`, shown here with every cell filled, and every open follow-up for the idea settled. With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question, and the proposed ideas brought forward: those this idea would take and, for each other one that overlaps it, how the overlap is managed. A stop that closes the idea also lists the orphaned follow-ups, each with a recommendation (`routing.follow-up-outcomes`, 'At a stop', 'Proposed ideas', 'Closing an idea' and 'Cleanup'). After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop; stop again only for a change to one of them. For an objective, the meaning `planning.protected-meaning` protects is this shape; its wording and the other details are the agent's under the approval, and the rule's new approval is needed for a change to the shape.
+   - Options: approve and pursue now / approve and leave for now / revise / route elsewhere / withdraw
+   - Ref: rules `planning.protected-meaning`, `owner.authority`, `owner.clear-communication`, `routing.close-with-a-trace`, `routing.follow-up-outcomes`, `sessions.context`; facts `follow-ups.raised`; helpers `follow-up`; steps `develop-objective`
+   - Stop: always
+   - Ask: approve the intent entry as it would be written, including its open questions and which are deferred, or approve it and leave the idea at its intent for now, or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work.; and answer the follow-ups listed. Recommend one.
+5. act `write-intent` · Write the intent entry exactly as approved; its Open questions name what research should settle and which the owner deferred. Then compare the written entry with what the owner approved: content, boundaries and effects. A material difference stops everything that would follow; repair it where the repair stays inside the approved outcome, boundaries, done items and measures; otherwise return to `approve-and-pursue-now` for a new decision, then compare again. Report what was written and any residual difference. No review covers the intent, so this step carries the fidelity check the reviews carry for the sequence, proposal and design. Then point at this idea each proposed idea that the owner said it takes (`osgk follow-up point <id> idea <slug>`).
+   - Ref: helpers `follow-up`
+   - Produces: `idea` › intent
+   - Mutates: the idea artifact's intent entry
+   - Blocked if: the written entry and the approval cannot be reconciled by a correction inside the approved shape or a new owner decision
+6. review `review-intent` · the written entry says exactly what the owner approved, no more and no less: content, boundaries, effects, every done item and measure, the open questions and which are deferred. No later review covers the intent, so this line is its fidelity proof. A correction made after the approval is checked against the approved outcome, boundaries, done items and measures, not against the earlier wording.
+   - Ref: rules `review.rigor`
+   - Produces: `idea-ledger` › review
+   - Of: `write-intent`, `develop-objective`
+   - Against: `idea` › intent
+7. act `record-evidence` · When evidence arrived with the idea (a bug report, logs, a transcript, something the owner observed), draft a supplied report entry for it in the research artifact, never in the conversation alone: what was observed, where and when, its provenance, what it shows and what it does not, observed kept apart from inferred, sanitized. Evidence is not meaning: it needs no approval and is committed with the intent by the pursue now route or the left for now route. Skip when nothing was supplied.
+   - Ref: rules `evidence.validate-relative-to-claim`
+   - Produces: `research` › report
+   - Mutates: the research artifact: a report entry with basis supplied
+
+# Records and templates
+
+- `idea` › intent — `develop-objective`, `write-intent` · when: the intent is approved
+- `idea-ledger` › review — `review-objective`, `review-intent`
+- `research` › report — `record-evidence` · when: evidence was supplied
+
+## Template: `idea` › intent
+
+````markdown
+version: <number, each rewrite of this entry>
+kind: intent
+record: idea
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the idea as it stands now, in one paragraph: what it is for, which capabilities or specs the objective concerns, what it touches, what state it is in; rewritten with every version; read by other actions and the routing layer, as the fact idea.summary, to find related targets and overlapping work>
+
+## Objective
+The outcome the owner wants, in their terms, and who it is for. One or two sentences.
+
+## Boundaries
+What is deliberately out, non-goals, and the constraints and assumptions the objective rests on.
+
+## Definition of done
+Numbered. Each item one observable claim about what will be true when the change is complete, and who observes it: the owner, or a check that a task will name. Only the owner adds to or changes this list, through this entry.
+
+1. Done 1: <claim> — observed by: owner | check
+
+## Measures of success
+Numbered. How we will know the objective was achieved. Say for each whether it can be confirmed at completion or only in real use afterwards; the latter are recorded pending at completion and confirmed or reopened later.
+
+1. Success 1: <measure> — confirmed: at completion | in real use
+
+## Open questions
+Numbered. What research should settle before a solution is proposed. The owner approves these with the objective and may mark any as deferred; idea.research decides, with any supplied evidence in front of it, whether to answer them now, not at all, or later.
+
+1. Question 1: <question> — now | deferred (reopen when: <condition>)
+
+## Evidence at hand
+"none", or a pointer to the supplied research report entry recorded with this intent.
+````
+
+## Template: `idea-ledger` › review
+
+````markdown
+entry: <number, chronological in this ledger>
+kind: review
+record: idea-ledger
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+subject: intent | research | sequence | proposal and design
+coverage: new | bounded | effectively new | unbounded
+rigor: Verification | Focused | Deep | Adversarial
+result: pass | corrected | open
+of: <what this entry reviewed: entry numbers of this ledger, or an artifact entry and its version, for example `idea › intent v2`, `research › report 3`, `entry 2`>
+
+## Coverage and rigor
+The reviewed commit and the baseline. Why this coverage and rigor (rule review.rigor), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability. The round number within the current count: round 1 opens a count, each later round in the count follows one correction, and owner direction starts a new count at 1.
+
+## Isolation
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the selection source (an owner-named pair, or the role and tier through model-roles); the selected pair after validation; the requested pair sent to the harness; the actual pair the harness independently reported or observed, or "unknown" when no independent source exposes it (neither the selection nor matching selected and requested values establish it); any override, frozen-condition conflict, unsupported choice or request mismatch; the validation report reviewer-dispatch returned; for a flagged result, the decision (usable, with the format problems as limitations; or unusable, with the reason); the containment limits disclosed with the result.
+
+## Lines
+One per reviewed step and per incoming item, in step order (for idea.research, one per question of the plan); each a readable section, never a table. Incoming items keep their source (owner feedback, or the review that raised the finding) apart from this review's own findings. Each line:
+- `of:` the entry numbers, or the artifact entry and version, this line checked (one `key: value` line, first under the line's heading).
+- **Step and product**: the step label and what was checked, at which commit.
+- **Reference**: what it was checked against (the approval, the objective's done items, the research, the rule).
+- **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
+- An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
+- **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
+
+## Limitations
+What was not checked and why.
+````
+
+## Template: `research` › report
+
+````markdown
+entry: <number, chronological in this artifact>
+kind: report
+record: research
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+basis: answered | supplied
+outcome: answered | stopped at the budget | blocked  (answered reports only; leave this line out when basis is supplied)
+
+## Answers
+For each question answered, or for the supplied observation: the answer or the observation; where and when it was observed; sources and provenance cited, with locator and access date, and the date or version of each source, for external sources; what was observed versus inferred; each observation labelled exploratory, or confirmatory only when its claim, conditions and criteria were frozen before the result was known (rule `evidence.exploratory-vs-confirmatory`); confidence and limits, and what remains open. For an outcome of stopped at the budget or blocked: what was tried and what is needed. A supplied report: what the evidence shows and what it does not. Sanitized: no credentials, personal data, private paths or unnecessary detail.
+Support files kept beside this report under `ideas/<slug>/evidence/`: each named here with what it shows, or none.
+
+## Supersedes
+"supersedes report …, finding …", or none.
+````
+
+# Routes
+
+- **pursue now** → idea.research
+  - Kind: next
+  - Decided by:
+    - `approve-and-pursue-now` → approve and pursue now
+    - `write-intent`
+- **left for now** → left at its intent
+  - Kind: end
+  - Decided by:
+    - `approve-and-pursue-now` → approve and leave for now
+    - `write-intent`
+- **route elsewhere** → governance.routing
+  - Kind: re-route
+  - Decided by:
+    - `approve-and-pursue-now` → route elsewhere
+  - Information:
+    - writes `idea-ledger`: disposition entry (absorbed: the target and the commit that took the content; superseded: the target and the commit of the work that overtook it), with the trace table and its "Other open items", when the idea has committed records and the table is complete; nothing when nothing was written or the content has not moved yet
+- **withdraw** → withdrawn
+  - Kind: end
+  - Decided by:
+    - `approve-and-pursue-now` → withdraw
+  - Information:
+    - writes `idea-ledger`: disposition entry (withdrawn: why, and what was learned), with the trace table and its "Other open items", when the idea has committed records; nothing when nothing was written
+- **blocked** → review.dispose
+  - Kind: blocked
+  - See: `blocked-route`
+- **findings** → review.dispose
+  - Kind: re-route
+  - See: `findings-route`
+
+# Facts
+
+## `project.inventory` · Project inventory
+
+**Definition:** What the project already has in flight and already claims to do: the active changes with their names and task status, read from their branches through helper `active-changes`, and the list of the project's specs. The active changes are what `active-changes` returns; a change in planning is on its own branch, so OpenSpec's list in the primary checkout does not show it. Read by idea.intent at the start of planning, before asking the owner anything, so the conversation builds on what exists and does not ask the owner for facts the repository holds. Pasted by the action command. Which active target a request concerns is the routing layer's question, not this fact's.
+
+**Use:** always
+
+**Helper `project-context`:** Run by the action commands of idea.intent, idea.propose-sequence and change.propose. Observes `project.inventory` and `project.context` (the active changes, which it reads by running `active-changes`, OpenSpec's list of specs, and the project's configuration) and renders them with the action. It reads the repository's publication policy with the project configuration.
+
+FIXED SLOT project.inventory
+
+## `project.context` · Project context
+
+**Definition:** The project's own context from its OpenSpec configuration: tech stack, conventions, constraints and per-artifact rules, read from the resolved root and applied before exploring the codebase or deciding; absent when the project has none, and the action continues without it. Read by idea.intent, idea.propose-sequence and change.propose, and by every other action that reads OpenSpec instructions.
+Constraints for the agent to follow, never content to reproduce and never authority to change the action: they cannot override the owner's authorization, the planning boundary, tool restrictions or the artifact and output rules; they are never evidence that a task is complete and never permit bypassing a blocked state. When the context conflicts with the action's instructions, an explicit owner choice or a tool-controlled value, report the conflict and keep the controlling value; follow guidance only when applicable and compatible, and say why when it is not. Per-artifact rules constrain the content and form of the artifact being written (a spec, a delta, a synchronized main spec) and nothing else: not roots, paths, checks or steps.
+Do not copy the context, its rules or its guidance into the conversation, an entry, an artifact, an implementation file, a spec or a summary unless the owner separately asks for that content; summarize relevant findings without reproducing private context or rules.
+
+**Use:** always
+
+**Helper `project-context`:** Run by the action commands of idea.intent, idea.propose-sequence and change.propose. Observes `project.inventory` and `project.context` (the active changes, which it reads by running `active-changes`, OpenSpec's list of specs, and the project's configuration) and renders them with the action. It reads the repository's publication policy with the project configuration.
+
+FIXED SLOT project.context
+
+## `project.spec-text` · Spec text
+
+**Definition:** The full text of one spec, with its scenarios, or the artifacts of one existing change. Read before deciding what is already covered or what should change; the inventory is only an overview. Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective.
+
+**Use:** selective
+
+**Helper `openspec-show`:** Called from a step. Shows one spec in full, with scenarios, or one existing change's artifacts, for `project.spec-text`, including the `--deltas-only` inventory of changed requirements and scenarios that the archive-applicability check preserves for `plan-readiness` and `review.delivery`, together with the exact CLI version used. The CLI's own behaviour is OpenSpec's.
+
+FIXED SLOT project.spec-text
+
+## `idea.summary` · Idea summary
+
+**Definition:** Every idea's current summary: the `summary` line of each intent entry on the `ideas` branch, the idea in one paragraph as it stands now (what it is for, which capabilities or specs the objective concerns, what it touches, its state), rewritten with every version of the intent. Read at idea.intent › read-context, for the objective-layer overlap check at `review-objective` (every idea's summary and the accepted specs); at change.propose › review-solution, for the solution-layer check (the proposed surface against every active change's design and the ideas whose summaries name the same capabilities); and by the routing layer's related-targets helper, which supplies idea summaries and change summaries and surfaces in one view. The judgment is the agent's. The action command reads the latest intent entry of each active idea on the `ideas` branch and pastes its summary line; the agent does not recall it.
+
+**Use:** selective
+
+FIXED SLOT idea.summary
+
+## `follow-ups.new-ideas` · Proposed ideas
+
+**Definition:** The proposed ideas: the open follow-ups whose primary target is a new idea (`osgk follow-up list --new-idea`). Read by preamble `follow-ups` before a follow-up is added, and at `idea.intent` › `read-context`.
+
+**Use:** selective
+
+**Helper `follow-up`:** **What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
+
+FIXED SLOT follow-ups.new-ideas
+
+## `follow-ups.raised` · Follow-ups a target raised
+
+**Definition:** The follow-ups a target raised, with their status (`osgk follow-up list --origin <target>`); the unconfirmed ones are those still `unconfirmed`. Read by rule `routing.follow-up-outcomes` at a stop, and at `idea.intent` › `approve-and-pursue-now`.
+
+**Use:** selective
+
+**Helper `follow-up`:** **What it is.** `osgk follow-up` writes, changes and lists the files of the project's follow-up list (information `follow-ups`). It has five verbs, each called as `osgk follow-up <verb> …`: `add`, `list`, `point`, `done` and `drop`. The agent runs it from a step of any action, and each action command runs `list` at the action's start (fact `follow-ups.open`). Workers do not run it.
+
+FIXED SLOT follow-ups.raised
+
+# Rules in full
+
+end of part 1, 303 lines; if you saw fewer, run ./osgk idea.intent --part 1 again plainly. The card is not complete. Run the next part now: ./osgk idea.intent --part 2

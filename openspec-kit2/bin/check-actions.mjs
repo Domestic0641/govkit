@@ -884,9 +884,41 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 // Group 12: no harness name in the new scripts and modules (as C3a's group 9).
 await group(12, 'no harness name in the new scripts and modules', async () => {
   const p = [];
-  const scan = ['action.mjs', 'active-changes.mjs', 'project-context.mjs', 'active-change-paths.mjs', 'openspec-show.mjs', 'target-creation-check.mjs', 'worktree.mjs', 'record.mjs'].map(f => `bin/${f}`)
+  const scan = ['action.mjs', 'rule.mjs', 'active-changes.mjs', 'project-context.mjs', 'active-change-paths.mjs', 'openspec-show.mjs', 'target-creation-check.mjs', 'worktree.mjs', 'record.mjs'].map(f => `bin/${f}`)
     .concat(['action-admission.mjs', 'action-start.mjs', 'delivery.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
   for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_|\bpi\//i.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
+  return p;
+});
+
+// Group 13 (W3): the standing line (design D2) and the `osgk rule` refusal (D3), which hold for every card.
+await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
+  const p = [], AB = await imp('bin/agents-block.mjs');
+  const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|BASH_ENV$|ENV$|BASH_FUNC_)/.test(k)));
+  const repo = scratchRepo(join(TMP, 'g13-repo'));
+  let r;
+  // -- AE 4: the standing line follows RUN_LINE; check passes on the written file and fails when the line is removed
+  const want = 'Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `| head`, `| tail`, `| grep`, `2>&1 |`, `>` to a file). Its output is instructions that must reach you whole; a long output says how to get the rest.';
+  expect(p, AB.PLAIN_LINE === want, 'the standing line is not design D2\'s, word for word');
+  const af = join(TMP, 'g13-AGENTS.md'); AB.write(af); const lines = readFileSync(af, 'utf8').split('\n');
+  expect(p, lines[1] === AB.RUN_LINE && lines[2] === want, 'the standing line does not follow RUN_LINE in the written block');
+  expect(p, AB.check(af).ok, 'agents-block check fails on the file just written');
+  writeFileSync(af, readFileSync(af, 'utf8').replace(want + '\n', '')); expect(p, !AB.check(af).ok, 'agents-block check passes with the line removed');
+  const sizes = spawnSync(process.execPath, [join(K, 'bin/render.mjs'), '--sizes'], {encoding: 'utf8'});
+  expect(p, /static rule text \| \d+ \| 53000 \| ok/.test(sizes.stdout), `the static text is over its limit: ${(sizes.stdout.match(/static rule text.*/) ?? [''])[0]}`);
+  // -- AE 3 for `osgk rule`: cut ways print only the refusal and exit non-zero; run plainly it prints the rules in full
+  const OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
+  const q = a => `'${a.replace(/'/g, `'\\''`)}'`, osgk = join(K, 'bin/osgk.mjs'), out = join(TMP, 'g13-rule.txt');
+  const sh = tail => spawnSync('bash', ['-c', `${q(process.execPath)} ${q(osgk)} rule open-items routing.follow-up-outcomes ${tail}; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env: base});
+  const line = rest => `${OC}${rest}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk rule open-items routing.follow-up-outcomes`;
+  for (const [tail, where] of [['| head -3', '"head"'], ['| sed -n 1,5p', '"sed"'], [`> ${q(out)}`, 'a file'], ['> /dev/null', 'the null device']]) {
+    r = sh(tail); const seen = where === 'a file' ? readFileSync(out, 'utf8') : r.stdout;
+    expect(p, r.stderr.split('\n').includes(line(where)) && (where === 'the null device' || seen.trim() === line(where)), `rule ${tail}: not only the refusal: ${seen.slice(0, 80)} | ${r.stderr.slice(0, 80)}`);
+    expect(p, /status=[1-9]/.test(r.stderr), `rule ${tail}: the exit is zero`);
+  }
+  r = spawnSync(process.execPath, [osgk, 'rule', 'open-items', 'routing.follow-up-outcomes'], {encoding: 'utf8', cwd: repo, env: base});
+  expect(p, r.status === 0 && /^## Rule `open-items` · /m.test(r.stdout) && /^## Rule `routing.follow-up-outcomes` · /m.test(r.stdout) && !r.stdout.includes('output-cut'), `rule run plainly: ${r.status} ${r.stdout.slice(0, 80)}`);
+  r = spawnSync(process.execPath, [osgk, 'rule', 'open-items', 'nope.x'], {encoding: 'utf8', cwd: repo, env: base});
+  expect(p, r.status === 2 && r.stderr.includes('unknown-rule-id') && r.stdout === '', `an unknown id through osgk rule: ${r.status} ${r.stderr.slice(0, 80)}`);
   return p;
 });
 

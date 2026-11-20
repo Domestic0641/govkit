@@ -56,10 +56,12 @@ and the skill list) is outside the Static class on both sides.
 Schema §8b, "Rule delivery", is the full statement. In brief:
 
 - **The static instruction file** holds the 11 rules with `Applies:
-  always` and the 6 preamble topics, in full. The harness loads it once for
-  a session.
+  always` and the 6 preamble topics, in full, with the run line and the
+  standing line (schema §8b). The harness loads it once for a session.
 - **A card** carries each `pasted` rule its steps cite. The rule is shown in
   full the first time the session is given it, and in one line after that.
+- **A card arrives in parts** of at most 40,000 bytes, each run plainly; the
+  design was chosen by W3's live comparison (schema §8b).
 - **A command** delivers a `linked` rule at the moment it applies. The
   command's Definition in `framework.md` names each rule it delivers, under
   "**Delivers.**". After W1 no rule is `linked`: every candidate failed

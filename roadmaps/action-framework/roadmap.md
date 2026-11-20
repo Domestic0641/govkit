@@ -874,7 +874,7 @@ section 3).
 
 ### W3. Card delivery after C3b's runs
 
-- **Status:** Proposed.
+- **Status:** Done; [card-delivery-design](../../openspec/changes/archive/2026-11-20-card-delivery-design/).
 - **Outcome:** One design for delivering a card and its rules is chosen
   on evidence from live runs and built into the four planning commands,
   so that a card reaches the agent whole without relying on the refusal

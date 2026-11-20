@@ -1,0 +1,175 @@
+step 2 of 5, 175 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 2 of 5 · what-sequence
+
+2. judge `what-sequence` · Develop the sequence with the owner, from the approved objective and the research: the minimum viable sequence of bounded candidate changes that reaches one owner-visible functional outcome for its audience. Verify each item's result, the order and the real dependencies, the strategic boundaries, the important architecture, each item's primary real-use proof, the current evidence and the work already active. Keep from the research the source-shaped alternatives, the material external influence with its external-versus-local limits, and the narrowing rationale; consume earlier evidence as input and revalidate it. Compare with the simplest credible sequence and record why this one is recommended. Keep each item short: enough to understand what it will do, never its proposal, requirements, design or tasks. The sequence entry is the only canonical sequence; a brief or diagram elsewhere is a snapshot.
+   - Ref: rules `planning.explore-stance`, `roadmap.sequencing`, `planning.minimum-sufficiency`, `planning.change-boundaries`, `planning.outcome-fidelity`, `planning.protected-meaning`, `evidence.reuse-truthfully`; facts `project.context`
+   - Produces: `idea` › sequence
+
+## Template: `idea` › sequence
+
+````markdown
+version: <number, each rewrite of this entry>
+kind: sequence
+record: idea
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+
+## Roadmap objective
+Who it is for and what the whole sequence achieves. Its boundaries: what it deliberately leaves out.
+
+## Evidence and constraints
+Key facts from research (with references to the research entries), constraints, and approved decisions that shape the sequence.
+
+## Simpler alternative considered
+The simplest credible sequence that could still meet the objective, and why this one is recommended instead.
+
+## Items
+One block per item, in delivery order; each item's fields are `key: value` lines under its heading, so an item can be read as an observation. Items carry no status: an item is not started until a change's origin entry names it, underway while that change has no completion entry, and delivered once it has one (the `sequence-status` helper shows each item's current status and change). Dropping an item, or changing an item's result or scope, or the order, is a governed update through idea.propose-sequence.
+
+### <number>. <short name>
+result: what will exist or be true when this item is done.
+scope: what is in, and what is out.
+real-use-scenario: how the result will be shown to work in real use.
+depends-on: earlier items it really needs, or none. Why it comes here.
+key-research-findings: the findings that bear on this item, with references to the research entries. Every item has at least one; if none exist, research is incomplete.
+decisions: the paths chosen for this item and why.
+open-questions: remaining planning questions or options still to be settled at this item's propose step, or none.
+dropped: only when the owner has dropped the item through a governed update: when, and why. Otherwise omit the line.
+
+## Decisions and rejected paths
+Roadmap-level decisions: the decision, its rationale and its consequence.
+
+## Revision triggers
+What learning or evidence should cause the sequence to be reconsidered.
+
+## Owner approval
+The whole sequence as approved; which item the owner chose to start.
+````
+
+# Facts
+
+## `project.context` · Project context
+
+**Definition:** The project's own context from its OpenSpec configuration: tech stack, conventions, constraints and per-artifact rules, read from the resolved root and applied before exploring the codebase or deciding; absent when the project has none, and the action continues without it. Read by idea.intent, idea.propose-sequence and change.propose, and by every other action that reads OpenSpec instructions.
+Constraints for the agent to follow, never content to reproduce and never authority to change the action: they cannot override the owner's authorization, the planning boundary, tool restrictions or the artifact and output rules; they are never evidence that a task is complete and never permit bypassing a blocked state. When the context conflicts with the action's instructions, an explicit owner choice or a tool-controlled value, report the conflict and keep the controlling value; follow guidance only when applicable and compatible, and say why when it is not. Per-artifact rules constrain the content and form of the artifact being written (a spec, a delta, a synchronized main spec) and nothing else: not roots, paths, checks or steps.
+Do not copy the context, its rules or its guidance into the conversation, an entry, an artifact, an implementation file, a spec or a summary unless the owner separately asks for that content; summarize relevant findings without reproducing private context or rules.
+
+**Use:** always
+
+**Helper `project-context`:** Run by the action commands of idea.intent, idea.propose-sequence and change.propose. Observes `project.inventory` and `project.context` (the active changes, which it reads by running `active-changes`, OpenSpec's list of specs, and the project's configuration) and renders them with the action. It reads the repository's publication policy with the project configuration.
+
+FIXED SLOT project.context
+
+# Rules in full
+
+## Rule `planning.explore-stance` · Explore stance
+
+**When the stance applies.** Use it for a new or materially ambiguous objective, sequence or solution, and whenever conversational investigation would materially improve the meaning. A narrow, directly supported correction need not use it. The stance changes nothing and authorizes nothing; the action's approval step does.
+
+**Thinking partner, not interviewer.** Ask the questions that emerge, saying briefly why each matters and which decision it unlocks, grouped as `owner.requests` says. Follow no script, no fixed question format, no required sequence and no mandatory output. Think deeply, follow the conversation and a valuable tangent, and do not rush. Open several directions and let the owner follow what resonates.
+
+**Follow dependencies.** Settle the next blocking decision before its dependent details, revisit downstream assumptions when an earlier answer changes, and skip branches that do not matter to this goal.
+
+**Ground it in the project.** Inspect the artifacts, source, tests, docs and configuration before asking a factual question, and never ask the owner to repeat what can be verified. Reference existing specs and changes naturally. When evidence is missing, conflicting or inaccessible, state the limitation and ask only for the clarification needed to proceed.
+
+**Understand before writing.** Do not proceed to write without understanding what the owner wants. Ask about any ambiguity that would materially change scope, externally observable behaviour, compatibility or the definition of done, and when the context is unclear; make a reasonable assumption for a minor detail, record it in the entry, and continue. Do not fake understanding; dig deeper.
+
+**Challenge and reframe.** Challenge assumptions, the owner's and your own; reframe the problem; find analogies; identify what could go wrong and the gaps in understanding. Use plain ASCII diagrams wherever they clarify.
+
+**Keep the record in the conversation.** Until an approval writes it, separate confirmed decisions from proposed defaults and open questions.
+
+**Stop when the owner has clarity.** Let them pause, pivot or defer (the records stay where they are and the owner returns when they choose); do not exhaust every branch or force a proposal. Do not invent intent, priorities or external constraints: ask when only the owner can answer.
+
+**In a review.** At Deep or Adversarial rigor a review applies the stance read-only to probe premises, counterexamples, alternatives, trade-offs, hidden coupling and reversibility. It creates no artifact, implements nothing, captures no idea, receives no authoring conversation or private reasoning, disposes nothing and mutates no plan.
+
+## Rule `planning.outcome-fidelity` · Alignment
+
+**The confirmed result governs.** Every change has a result the owner confirmed. During planning identify every requirement and prerequisite that result needs and include all authorized work in the plan. During execution, work the plan requires stays unfinished until it is done; finishing a task or a part proves nothing about the result.
+
+**Read every result against it.** Before acceptance or completion, explain what each important partial, negative, stopped, inconclusive, not-applicable or other terminal result means for the confirmed outcome, proportionately: one clear sentence for a small change, never a new artifact or fixed fields. A change that does not achieve its outcome stays unfinished unless the owner grants an exact completion override. Recording a discovery, stopping, or obtaining a waiver does not prove the outcome; a waiver records what remains unresolved, its risk and its limitation.
+
+**Only the owner refines the outcome.** Only the owner refines the confirmed outcome, through the planning correction route; requirements, safeguards or implementation convenience never change it silently.
+
+**Pause before shifting work to the user.** Pause before turning an unexpected real-use problem into a user task or proof of completion. When the real workflow exposes a missing requirement, a new manual input asks for what the system could observe, calculate or restore, a workaround the change was meant to remove returns, a safeguard shifts reproducible work to the user, or acceptance could pass without the important interaction, the design may not preserve the outcome.
+
+**Send that evidence through review.** If that evidence could change the outcome or the plan, send it through `review.dispose`; existing security, permission, privacy, recovery, refusal and experiment-integrity requirements stay controlling.
+
+**Supporting work serves its objective.** Supporting work (prerequisites, split changes, optional reports or helpers, proof work) serves the objective that made it necessary. Wherever it is planned or reviewed, preserve that objective, why the work was discovered, the relevant requirements and its stopping conditions. Moving it into another file, component, sequence item, change or mechanism does not make it a separate outcome, and a separate module, file or change confers no independent value; work not useful on its own stays in the change that needs it.
+
+**When it may be separate.** It may still need its own sequence item or change only under the conditions `planning.change-boundaries` states; the separate piece still preserves the original objective, the discovery reason, the relevant requirements and the stopping conditions.
+
+**Making it an outcome is a different decision.** It needs useful value now (current users, immediate risk reduction) and the owner's explicit approval; separate scheduling, technical usefulness or possible later reuse is not enough.
+
+**Proof apparatus inherits the decision.** Proof apparatus, fixtures, validators, scorers, recovery, proof venues and evidence-only helpers inherit the decision's objective, value, effort boundary, next usable state and stopping conditions. Promoting them into a durable capability needs the owner's authority and evidence of present independent value. A persistent service, privileged helper, new configuration or credential surface, build pipeline, backup or recovery integration, reusable CLI or API, or separate install, upgrade or removal lifecycle triggers reconsideration without being an automatic prohibition.
+
+**The burden boundary.** When the change materially affects how a user or operator works, or promises setup, automation, migration, recovery, simplification or reduced operational burden, add a burden boundary with only the detail that protects the promise:
+- where the user starts, and what they should be able to accomplish;
+- the important interaction;
+- the reproducible work the system must do;
+- the actions that genuinely need the user (approval, attended authentication, entering an unavailable secret, an institutional decision);
+- the work that must not shift back to the user.
+
+**Proportionate, never a form.** Never make the boundary a mandatory six-field artifact for a trivial change. Observable, derivable or restorable state never becomes a user input because manual transcription is possible.
+
+**The early real-use check.** Plan the cheapest authorized early check starting where the real user or operator starts, continued far enough to expose missing requirements and work shifted to the user; a minimal read-only end-to-end check may be enough. Never perform unsafe, private, privileged, destructive or unauthorized effects. A test of one part proves that part, not the complete workflow or the promised burden reduction.
+
+**What a review checks.** A review checks, when relevant, whether the work still serves the objective that caused it; whether optional support became mandatory without reviewed need, or separately scheduled support is treated as its own outcome without approval; whether a series of corrections would materially change the approved plan, architecture, infrastructure, permissions, responsibilities, operating burden or lasting maintenance (then the affected work stops and the plan goes back through `review.dispose`); and whether a credible simpler complete approach was considered.
+
+**Comprehension failures are findings.** Later owner evidence that a passage was materially hard to understand is counterevidence to its earlier usability claim and re-enters the correction route. It is a comprehension failure, not a style preference; it grants no edit authority by itself and leaves unaffected evidence valid.
+
+## Rule `planning.protected-meaning` · Protected meaning
+
+**What protected meaning is.** Protected meaning is the planning intent the owner has agreed: the shared understanding of what the agent should do and why. It starts as an idea's objective and grows, through the idea's meaning and the change or roadmap plan, into a concrete governed change. At every point it is developed in conversation with the owner and recorded in durable artifacts. It defines and constrains what agents do, and changes only through the owner's governed approval.
+
+**Where it is recovered from.** Protected meaning is the settled consequential intent and constraints preserved by current approval, recovered from the artifacts and the recorded owner decisions, never from conversation memory. An unaccepted finding or recommendation stays advisory, and delivery evidence never silently redefines intent.
+
+**What an approved plan protects.** Every settled consequential element of an approved plan is protected: outcome, audience, requirements, behaviour, architecture, ownership, interfaces, state and data flow, tools, packages, mechanisms, dependencies, sequence, security, permissions, privacy, migration, failure, recovery, rollback, operations, documentation ownership, evidence, acceptance, constraints, non-goals, assumptions, rationale and rejected alternatives. A correction is material when it changes a settled decision and can materially affect one of those consequences; a low-level choice deliberately left open stays the step's discretion while credible alternatives are materially equivalent.
+
+**Confirm before writing.** Before writing anything that establishes or materially corrects protected meaning, first develop the result in ordinary conversation, then explain it so the owner can understand and confidently confirm or correct it, and stop for that confirmation. An earlier exact direction that already confirms the complete meaning and sequence stands in for it; feedback or a general direction such as "address these comments" approves no interpreted result. Read-only work, and writes that only record research, evidence or progress, need no confirmation: they can inform the protected meaning, but never change it.
+
+**What the explanation conveys.** The practical recommendation, intended result and why; the direct evidence, assumptions, unresolved points, credible alternatives and limitations that matter; the meaning that changes and the meaning, boundaries and non-goals that stay; the governing objective; the owner, boundaries and effects of the write, the affected artifacts and the material dependency, risk, documentation, evidence, acceptance and sequence consequences; material uncertainty and its consequence; and the exact decision, planning effects, mutation surfaces, which later effects the write does not authorize, and the proposed route. No fixed headings, order, template correspondence, structure or length.
+
+**Supporting detail is not the explanation.** An inventory of affected surfaces is supporting detail; it is not enough while the owner still has to translate the recommendation or discover what changes and what stays. Never reproduce complete file content to obtain approval.
+
+**What is not consent.** Silence, answers to design or clarifying questions, interest, and acceptance of a batch of recommendations are not consent to write. Keep the write confirmation separate from discovery questions; the owner decides, so offer and move on.
+
+**Write only what was confirmed.** After confirmation write only the disclosed result. A materially different result, file set or effect, or a correction after approval that could change the recommendation, the evidence's meaning, the outcome, boundaries or effects, needs a new approval before it is applied.
+
+**Readable to the owner.** Substantial protected entries must let the owner understand the practical outcome, boundaries, authority, risks, acceptance basis, decision requested, meaning and correction route without knowing the governance machinery: the practical problem and result before machinery, specialist terms defined before use, a concrete example where abstraction would hide a decision, and what the owner must assess separated from implementation detail. Proportionately, with no universal template, vocabulary or readability score.
+
+**Wording corrections.** Meaning-preserving wording and organization corrections to documentation follow the owning action's authority; a possible change to protected meaning, behaviour, permission, architecture, safety or another governed boundary uses the confirmation or correction route.
+
+## Rule `evidence.reuse-truthfully` · Reuse truthfully
+
+**Reuse for what it showed.** Reuse earlier governed evidence only for what it actually showed, under its own conditions. When a plan reuses evidence from an earlier change, stop when the authoritative result cannot be reconstructed safely.
+
+**Earlier research as input.** Consume an idea's earlier evidence, research, alternatives, architecture and phasing as planning input, revalidate their current applicability, and do not repeat the exploration; none of it is approved requirements, design or authority.
+
+**Where a first plan starts.** When a first plan relies on an earlier change's evidence, start from that change's own evidence and completion entries and the review entries and explicitly linked supplements that can change the cited claim. Preserve its authoritative terminal disposition unless an authorized owning record changed it, keep bounded supplements within their stated scope, and record current owner authority apart from historical evidence.
+
+**What is never a pass.** A favourable intermediate state, an archive event or a waiver never becomes a pass or current authority.
+
+**Gaps stay limitations.** Missing, conflicting, stale or inaccessible ownership, chronology, links or terminal evidence stays an explicit limitation or a blocked cause according to the claim it supports; no repository-wide history search without a concrete contradiction that can affect the claim.
+
+**A bounded correction's review.** It names its exact scope, the accepted findings it retains and the evidence that stays reusable.
+
+**Broader evidence and acceptance evidence.** Reuse broader evidence while its code basis, assumptions and covered claims remain unchanged; rerun it only for a named affected shared risk or an invalidated assumption, and record the reuse or invalidation rationale in the evidence entry, with no evidence-lease system. Acceptance evidence from before a revision stays valid when the accepted claim, behaviour, evidence and owner-visible consequence are unchanged. A material counterexample to an assumption that several accepted obligations share invalidates the broad claim until replacement proof covers the materially affected set; repairing the named example alone restores nothing, and the evidence the counterexample does not touch stays usable and is named.
+
+## Rules printed in full at an earlier step
+
+If you no longer have a rule's full text, print it with `osgk rule <id>`.
+
+- **Sequencing** (`roadmap.sequencing`): Propose the fewest bounded, independently useful changes that reach the objective, ordered only by real dependencies, for the owner to approve as one journey. Add no item for ceremony, and do not reuse an old approval for a different sequence.
+- **Minimum sufficiency** (`planning.minimum-sufficiency`): At every planning and implementation decision, choose the smallest complete result and design, and show what you removed and why. Add nothing speculative, and never call a result smaller when it weakens required behaviour, safety, delivery, documentation or proof.
+- **Change boundaries** (`planning.change-boundaries`): Make each change one sufficient outcome that can be delivered, proved and accepted on its own. Do not bundle outcomes joined only by timing, split by kind of task, or separate work in a way that leaves the original objective incomplete.
+
+Next: ./osgk idea.propose-sequence --step 3
+end of step 2, 175 lines; if you saw fewer, run ./osgk idea.propose-sequence --step 2 again plainly.

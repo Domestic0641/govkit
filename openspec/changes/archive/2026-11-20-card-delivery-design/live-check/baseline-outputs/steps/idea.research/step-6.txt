@@ -1,0 +1,151 @@
+step 6 of 6, 151 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 6 of 6 · review-research
+
+6. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap. A question that came back incomplete is a corrected line: another round is planned at `plan-questions` with what is still open and why the last round did not settle it, within the round limit; repeating a round the same way is not a new round. At the round limit, or when the cost passes the plan's threshold, the line stays open. A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
+   - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`, `sessions.context`, `sessions.route-kinds`, `sessions.owner-questions`
+   - Produces: `idea-ledger` › review
+   - Of: `conduct-here`, `delegate-research`
+   - Against: `research` › plan; `research` › report; `idea` › intent
+
+## Template: `idea-ledger` › review
+
+````markdown
+entry: <number, chronological in this ledger>
+kind: review
+record: idea-ledger
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+subject: intent | research | sequence | proposal and design
+coverage: new | bounded | effectively new | unbounded
+rigor: Verification | Focused | Deep | Adversarial
+result: pass | corrected | open
+of: <what this entry reviewed: entry numbers of this ledger, or an artifact entry and its version, for example `idea › intent v2`, `research › report 3`, `entry 2`>
+
+## Coverage and rigor
+The reviewed commit and the baseline. Why this coverage and rigor (rule review.rigor), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability. The round number within the current count: round 1 opens a count, each later round in the count follows one correction, and owner direction starts a new count at 1.
+
+## Isolation
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the selection source (an owner-named pair, or the role and tier through model-roles); the selected pair after validation; the requested pair sent to the harness; the actual pair the harness independently reported or observed, or "unknown" when no independent source exposes it (neither the selection nor matching selected and requested values establish it); any override, frozen-condition conflict, unsupported choice or request mismatch; the validation report reviewer-dispatch returned; for a flagged result, the decision (usable, with the format problems as limitations; or unusable, with the reason); the containment limits disclosed with the result.
+
+## Lines
+One per reviewed step and per incoming item, in step order (for idea.research, one per question of the plan); each a readable section, never a table. Incoming items keep their source (owner feedback, or the review that raised the finding) apart from this review's own findings. Each line:
+- `of:` the entry numbers, or the artifact entry and version, this line checked (one `key: value` line, first under the line's heading).
+- **Step and product**: the step label and what was checked, at which commit.
+- **Reference**: what it was checked against (the approval, the objective's done items, the research, the rule).
+- **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
+- An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
+- **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
+
+## Limitations
+What was not checked and why.
+````
+
+# Rules in full
+
+## Rule `review.rigor` · Rigor
+
+**Calibrate to the change.** Calibrate a review's scope, coverage and rigor to the change: scope, risk, uncertainty, reversibility and invalidated claims. A narrow, directly supported result receives concise verification; a consequential, uncertain, option-rich or potentially disproportionate result receives a fuller challenge of its material surface. The assessment compares expected value and risk reduction with introduced risk, implementation effort, routine operational overhead, maintenance burden, reversibility and the simplest credible complete alternative.
+
+**Record rigor and coverage first.** Every review records its rigor (Verification: concise verification of a narrow, directly supported result; Focused: a focused challenge of the result's material surface; Deep: a deep challenge of a consequential, uncertain or option-rich result; Adversarial: an adversarial review of the premise itself) and the coverage it reviews (`new`, `bounded`, `effectively new`, `unbounded`), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability, as the first line of the review entry, and inspects the complete necessary scope at that rigor. File count, capability count, document length, task count, first-result identity or context independence never substitute for that assessment, and the review consumes the recorded classification rather than reclassifying.
+
+**What coverage means.** The review baseline is the last independently reviewed commit and the claims that review covered. New: the target has no baseline. Bounded: every changed surface and direct effect is known, protected meaning is stable, and earlier review and proof are rechecked only where their evidence or assumptions changed. Effectively new: replacement-level reframing, extensive interacting changes or cumulative effects make the target equivalent to a first review. Unbounded: scope, authority, effects or evidence dependencies cannot be established reliably, a blocked cause. A review in context is still complete and proportionate: bounded names what is rechecked, never a smaller scope or rigor. A helper's refusal, limitation or usage text never changes coverage, and `revision` is not a coverage value. Where documentation is material, two sources exist, the documentation decision and the actual surfaces; review them separately, neither proving the other.
+
+**Bounded or effectively new.** A correction is bounded unless it replaces the result or its framing; size, the number of edited requirements and owner-approved meaning changes do not make it effectively new. The agent may only propose effectively new, with its reason, and it takes effect after the owner's yes, which also approves the isolated review that follows. Recheck a returned correction at bounded scope.
+
+**An owner-requested review.** It still gets its complete scope, limitations and proportional rigor; it is not narrowed automatically. Preserve input the owner supplied for the disposition, and record any external source and its limitations truthfully.
+
+**What every review does.** Inspect the scoped product and its primary evidence; verify that the claimed result actually occurred; challenge assumptions, alternatives, risks and affected claims; inspect completeness, correctness, omissions, inaccuracies, unintended effects, unfinished work, unnecessary complexity, redundancy, clarity, maintainability, compliance with project and kit instructions, standards and documentation, fidelity to the owner's intent without over-literal or over-broad substitution, and governance integrity (authority, scope, evidence, checkpoint, dependency, route and acceptance gaps). Return only material findings and limitations, each with its claim, evidence, confidence or limitation, smallest remedy and affected surface.
+
+**How to judge.** Judge completeness on objective items, correctness by reasonable inference from the code and files without demanding certainty, coherence by glaring inconsistencies without nitpicking style. Style preference alone, and necessary terminology that is understandable in context, are not findings.
+
+**What is repeated and reopened.** Review every changed surface and repeat earlier proof only when the change alters evidence or assumptions that proof relied on. A recorded disposition reopens no reviewed claim, and an earlier conclusion is reopened only for a concrete reason and to the affected extent.
+
+**The actual result, not the producer.** Review assesses the actual result; it reruns no producer evaluation, claims no hidden producer process and infers no acceptance. Judgment stays where a tool cannot settle the fact: notes, warnings, migration or retirement meaning, authority, recovery and unresolved applicability. When the plan or review scope requires it, review tests representative routing behaviour of a changed procedure.
+
+## Rule `sessions.route-kinds` · Three route kinds
+
+**Three kinds.** When a route is taken, its command does exactly one of three things:
+
+1. **Continue here.** The target action runs in this session.
+2. **Hand the work to another session, which returns to its caller.** The target action runs in a session other than this one, which receives a packet. When that session has finished, its result returns to its caller.
+3. **Return to the target's planner session.** The target action runs in the target's planner session, which receives a packet.
+
+**How the kind is settled.** The route's command settles the kind when the route is taken, from the target action's Profile and Context and from the session that takes the route. The agent does not choose the kind.
+
+| The target action | Kind |
+|---|---|
+| Profile `planner`, Context `same`, and this session is the target's planner session | continue here |
+| Profile `planner`, Context `same`, and this session is a planner session while the target has none open | continue here; this session becomes the target's planner session |
+| Profile `planner`, Context `same`, taken from any other session | return to the target's planner session |
+| Any other Profile, such as `executor`, `worker` or `reviewer`; or Context `fresh` or `fork` | hand the work to another session |
+| No target action: the route ends in an outcome, or goes to the routing layer | continue here |
+
+**Which session the work is handed to.** The kind says only that the work moves. `sessions.context` settles which session receives it: the session that already holds the work, which is the default; a branch of that session; or a fresh one. The same rule may also reset the context of a planner action. The route is then of the third kind, whatever the table gives: the target action runs in the target's planner session, which is now a new one ("A new planner session").
+
+**A session returns to its caller.** A session that was handed work returns in one of two ways:
+
+- A worker started by a delegate step has one route, its return. It returns its drafts to the session that started it, which is waiting for them (`sessions.waiting`).
+- A session that runs a whole action, such as execution, has that action's routes. The commit of the route it takes is its result, and that route returns to the target's planner session, which started it.
+
+**A new planner session.** When the context is reset for a planner action, as for a correction classed effectively new, the new session takes the planner's work over. It is started only once the owner's explicit yes names the older planner session, which is then closed (`sessions.planner-session`, "Taking over or replacing"). The owner's yes to an effectively new correction is that yes when its question named the session. Otherwise the route's command asks for it, as part of the transition. Nothing returns to the older session.
+
+**Return to the planner session.** The route's command finds the target's planner session and delivers the packet once (command `session`, `return`). Then one of three things is true:
+
+- The packet was delivered, and the planner session starts the target action.
+- No planner session was open. The command started a fresh one with the same packet, and that session is now the target's planner session.
+- The planner session is open but the packet could not be delivered now. The result stays in the records, and the planner session picks it up (`sessions.waiting`, "Picking up a result").
+
+The session that returned does not wait for a reply: its turn ends.
+
+**What a packet holds.** A packet tells a session what to enter, and explains nothing more. It names the target, the action, the route's commit and the approval the start rests on (command `session`, "The packet"). The receiving session reads everything else from the repository, and takes its authority from its own action and the records (preamble `context-rules`).
+
+**When a session has finished.** A session that has returned, or that has taken its route, stays open and idle, because the work may come back to it (`sessions.context`). It has finished when its work needs it no more: a reviewer, once its result is read; a worker, once its unit is verified; an executor, once its change is integrated; and any session, once another session has taken its work over. The session that started it closes it then (command `session`, `close`), and the cleanup at an integration closes those that are left (`sessions.cleanup`). No route closes a planner session by itself: a planner session is closed only on the owner's explicit yes that names it.
+
+**What carries it.** This rule reads and writes through command `session`.
+
+## Rule `sessions.owner-questions` · Questions come through the planner
+
+**A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what it returns:
+
+- A worker returns the need with its result. It writes the question exactly as it means it, with what the question is about and what was tried.
+- A session that runs a whole action, such as an executor, takes the blocked route. Its blocker entry gives the same exact question as what would unblock it, and names the session that asks (preamble `blocked-route`).
+
+Its turn ends there. `sessions.context` settles whether it carries on later with the answer.
+
+**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. An executor answers what the plan and the records already settle. It puts anything else in its own blocker entry, unchanged, and names the worker's session.
+
+**Settle it yourself when you may.** In the planner session, first decide whether the question needs the owner. Settle it yourself, without the owner, when the answer lies inside what the owner has already approved and inside your own authority as the planner (`owner.authority`). Record your answer, the approval it rests on, and that the planner gave it and not the owner, in the entry you commit.
+
+**What goes to the owner.** A question that needs the owner's authority goes to the owner: an approval, a change of meaning, an effect outside the approved envelope, or a choice that is the owner's to make. Never settle one of these yourself.
+
+**Bring it in your own words.** Ask the owner in the target's planner session, at the stop of the action the question is routed to (schema §4, "Where a step may stop"). Present the question in your own words. Add the context and perspective that the worker may lack: what is being asked, what it implies and what it means in practice. You may recommend. You may correct an assumption of the worker's, and you say that you do. When several questions are waiting, ask them at one stop (`owner.requests`).
+
+**Never change the issue or the facts.** Present the core issue and the facts as they are, in the most complete, clear, accurate and actionable way. The worker's exact question stays in the records, with the session that asked.
+
+**Record the answer in the owner's words.** The action that asked writes the owner's exact answer, in the owner's words, in the `authority` line of the entry it commits.
+
+**Briefing the worker.** You may brief the session that does the work in your own words. The recorded answer stays the authority: that session reads it from the records, as an open item that its action command pastes (preamble `open-items`).
+
+**After the answer.** `sessions.context` settles whether the session that asked carries on or another takes over. A session that was on track and needed only the answer resumes with it. A fresh one takes over when the session that asked was off track, when its context is spent, or when it can no longer be reached.
+
+**What carries it.** This rule's writes are the record template's and the route's.
+
+## Rules printed in full at an earlier step
+
+If you no longer have a rule's full text, print it with `osgk rule <id>`.
+
+- **Research sources and depth** (`research.sources-and-depth`): Start research from the decision it must settle, use the cheapest sources that can settle it, and stop when it has; no research is a valid answer. Inspect the real project first, and treat findings as inputs, never as authority.
+- **Validate relative to claim** (`evidence.validate-relative-to-claim`): Rest every claim on evidence you actually inspected, that fits the claim, and report its provenance, applicability and limits. Never pass off external support or a tool's state as local proof, a lower-level pass as a higher-level one, or a skipped check as a pass.
+- **Exploratory vs confirmatory** (`evidence.exploratory-vs-confirmatory`): Before presenting work as confirming a claim, freeze the claim, its prediction and its criteria before results are known. Say when evidence that generated a claim is reused for it; otherwise call the work exploratory.
+- **Resume, branch or fresh** (`sessions.context`): Carry work on in the session that already holds its context. Start a fresh or branched session only for a technical constraint or an issue you can name, and record the reason.
+
+This was the last step; the routes are in the outline.
+end of step 6, 151 lines; if you saw fewer, run ./osgk idea.research --step 6 again plainly.

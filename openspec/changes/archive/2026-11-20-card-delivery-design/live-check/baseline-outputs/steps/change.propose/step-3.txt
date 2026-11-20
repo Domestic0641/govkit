@@ -1,0 +1,7 @@
+step 3 of 7, 7 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 3 of 7 · target-name
+
+3. judge `target-name` · Fix the target name: the change's name, as the change folder will carry it, naming the outcome. It is approved with the meaning, and the change's branch and folder are created under it at once.
+
+Next: ./osgk change.propose --step 4
+end of step 3, 7 lines; if you saw fewer, run ./osgk change.propose --step 3 again plainly.

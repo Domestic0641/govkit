@@ -1,0 +1,58 @@
+step 6 of 7, 58 lines. Run card commands plainly (no pipe, no head or tail, no redirect to a file). Read it again with --step, not by starting the action again.
+# Step 6 of 7 · review-intent
+
+6. review `review-intent` · the written entry says exactly what the owner approved, no more and no less: content, boundaries, effects, every done item and measure, the open questions and which are deferred. No later review covers the intent, so this line is its fidelity proof. A correction made after the approval is checked against the approved outcome, boundaries, done items and measures, not against the earlier wording.
+   - Ref: rules `review.rigor`
+   - Produces: `idea-ledger` › review
+   - Of: `write-intent`, `develop-objective`
+   - Against: `idea` › intent
+
+## Template: `idea-ledger` › review
+
+````markdown
+entry: <number, chronological in this ledger>
+kind: review
+record: idea-ledger
+idea: <slug>
+action: <the action that wrote it>
+route: <the route it left by>
+date: <yyyy-mm-dd>
+session: <session id>
+source: <what the action read or worked on>
+purpose: <what it set out to do, and why>
+authority: <the owner's words it rests on, or none needed>
+base: <commit observed at entry>
+summary: <the result, in one line>
+subject: intent | research | sequence | proposal and design
+coverage: new | bounded | effectively new | unbounded
+rigor: Verification | Focused | Deep | Adversarial
+result: pass | corrected | open
+of: <what this entry reviewed: entry numbers of this ledger, or an artifact entry and its version, for example `idea › intent v2`, `research › report 3`, `entry 2`>
+
+## Coverage and rigor
+The reviewed commit and the baseline. Why this coverage and rigor (rule review.rigor), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability. The round number within the current count: round 1 opens a count, each later round in the count follows one correction, and owner direction starts a new count at 1.
+
+## Isolation
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the selection source (an owner-named pair, or the role and tier through model-roles); the selected pair after validation; the requested pair sent to the harness; the actual pair the harness independently reported or observed, or "unknown" when no independent source exposes it (neither the selection nor matching selected and requested values establish it); any override, frozen-condition conflict, unsupported choice or request mismatch; the validation report reviewer-dispatch returned; for a flagged result, the decision (usable, with the format problems as limitations; or unusable, with the reason); the containment limits disclosed with the result.
+
+## Lines
+One per reviewed step and per incoming item, in step order (for idea.research, one per question of the plan); each a readable section, never a table. Incoming items keep their source (owner feedback, or the review that raised the finding) apart from this review's own findings. Each line:
+- `of:` the entry numbers, or the artifact entry and version, this line checked (one `key: value` line, first under the line's heading).
+- **Step and product**: the step label and what was checked, at which commit.
+- **Reference**: what it was checked against (the approval, the objective's done items, the research, the rule).
+- **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
+- An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
+- **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
+
+## Limitations
+What was not checked and why.
+````
+
+## Rules printed in full at an earlier step
+
+If you no longer have a rule's full text, print it with `osgk rule <id>`.
+
+- **Rigor** (`review.rigor`): Set a review's scope, coverage and rigor from the change's stakes, and record them with the reason before reviewing. Inspect the whole necessary scope, return only material findings with their evidence and remedy, and do not repeat proof where nothing changed.
+
+Next: ./osgk idea.intent --step 7
+end of step 6, 58 lines; if you saw fewer, run ./osgk idea.intent --step 6 again plainly.

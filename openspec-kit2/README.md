@@ -262,6 +262,11 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   one commit on `change/<name>` and one on `ideas`.
 - A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
 
+- **A cut call is refused.** An action command whose output is piped to
+  another program or sent to a file prints only the refusal `output-cut
+  (retry-safe)` and does nothing else; `osgk rule` refuses a cut call too, and
+  prints no rule text ([schema §8b](schema/action-schema.md)).
+
 Routes to an action that is not built yet (`change.write`,
 `governance.routing`, `review.dispose`) are committed, and the command then
 stops with `not-built (stop)`.

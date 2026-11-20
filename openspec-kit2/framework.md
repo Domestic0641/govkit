@@ -4894,7 +4894,7 @@ draft
 **Definition:**
 **What it is for.** `osgk rule <id>…` prints the Statement of each rule or preamble topic named, in full. The agent calls it when it no longer has a rule's full text that a step cites, for example after the conversation was compacted, before that step; a card lists the rules the session was given in full earlier with this call (schema §8b).
 
-**What it prints.** For each id, the rule's or topic's title, id and Statement, as the catalogue holds them. It refuses an id that names no rule or topic. It writes nothing, and records nothing about what the session was given.
+**What it prints.** For each id, the rule's or topic's title, id and Statement, as the catalogue holds them. It refuses an id that names no rule or topic. It writes nothing, and records nothing about what the session was given. Output piped to another program or sent to a file is refused, `output-cut (retry-safe)`, and nothing is printed, as for an action command (schema §8b).
 
 **Effects:**
 None.
@@ -4902,7 +4902,7 @@ None.
 **Kit source:**
 Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D3: each rule's full text reaches a session once, and a rule can be printed again on demand (schema §8b).
 
-Built by change `lighter-design-tooling` (item W2) as `openspec-kit2/bin/rule.mjs`, and reached as `osgk rule` through the entry point of change `v2-session-and-test-environment` (item C3a), which removed the "Not built yet" paragraph.
+Built by change `lighter-design-tooling` (item W2) as `openspec-kit2/bin/rule.mjs`, and reached as `osgk rule` through the entry point of change `v2-session-and-test-environment` (item C3a), which removed the "Not built yet" paragraph. Change `card-delivery-design` (item W3, design D3) added the refusal of a cut call.
 
 ## sequence-status · Sequence status
 

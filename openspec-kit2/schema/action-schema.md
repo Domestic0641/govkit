@@ -595,7 +595,9 @@ that text in the instruction file survives compaction (H3).
 **The static text.** The static instruction file holds the eleven rules
 with `Applies: always` and six preamble topics: `blocked-route`,
 `context-rules`, `record-header`, `findings-route`, `open-items` and
-`follow-ups`. Their full text is not on a card. The card keeps the
+`follow-ups`. Their full text is not on a card. The file also holds two
+lines that are not rules: how to run `osgk`, and the standing line (see
+"How a card reaches the session whole"). The card keeps the
 always-on list at the top, which is the second showing and keeps the
 rules in view at each action start. `open-items` keeps its slot and
 Summary under "How to work this action". `how-to-work` stays its own
@@ -638,6 +640,25 @@ the route when a part is missing or cut, and names the part and the command
 that prints it. A compaction does not undo a read. The owner decided this on
 2026-11-19, after a first batch of runs in which agents fetched every part
 and cut most of them with a pipe of their own.
+Every session also carries one standing line in the static
+instruction file, written with the static rule text: run every
+`./osgk` command plainly, never piping, cutting or redirecting its
+output. Helper `rule` refuses a cut call as an action command does.
+Change `card-delivery-design` (roadmap item W3) compared this design
+in live runs with three others: rules by name, an outline then one
+step at a time, and rules sent by the harness. The owner chose this
+one on 2026-11-20. It was the only one that put every cited rule in
+the session whole on every first call without help from a harness,
+and no other gave better work for its cost. With the standing line,
+the first call was plain in all eight runs, against neither of
+C3b's two (`card-delivery-design`, `live-check/assessment.md`).
+
+**What the route check does not prove (gap G16).** The check proves
+that every part reached the session before the route, not that the
+agent read the whole card before its first steps. No check is added
+before the first steps. In the runs of W3, agents fetched every part
+as their next calls, and an enforced step order did not stop an
+agent working ahead (owner, 2026-11-20).
 
 **Printing a rule again.** Helper `rule` prints the Statement of each rule
 or topic named, and writes nothing. The action command also takes an
@@ -646,7 +667,7 @@ heading for rules given earlier: if you no longer have a rule's full
 text, for example after the conversation was compacted, print it before
 the step that cites it.
 
-**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. Change `v2-session-and-test-environment` (item C3a) built the detection as `bin/lib/given.mjs`.
+**Once per session, where the runtime can tell (owner, 2026-11-18).** A command prints a `pasted` rule once per session only where the runtime can tell that the session still holds the rule's full text. The runtime tells from the harness's own record of the session: a rule printed in full before the session's latest compaction, and not kept by it, counts as not given and is printed in full again. An adapter that cannot read such a record treats every rule as not given and prints it in full. The live comparison of change `lighter-design-tooling` (roadmap item W2) supports this design in one run of each option; its `evidence.md` holds the result. Change `v2-session-and-test-environment` (item C3a) built the detection as `bin/lib/given.mjs`. Change `card-delivery-design` (W3) kept this reprinting for the chosen design (owner, 2026-11-20). Its compaction run `fc-1`, like C3b's C-2, did not show it: the agent read card 1 again before the route, so this reprinting has no live proof.
 
 **When a rule is `linked`.** A rule is `linked` only when all three hold:
 
