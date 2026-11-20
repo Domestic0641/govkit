@@ -19,6 +19,7 @@ read-only.
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
 | `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
 | `templates/` | The record templates the framework names, with examples. |
+| `reference/` | The rules and preamble topics as they stood before item M1 reduced them. A reference copy: no command reads it for an agent; `check-framework` checks that it is complete; and the install does not copy it. |
 | `bin/framework-server.mjs` | The read-only front end (see below). It is not part of the release payload. |
 | `bin/server/worker-edges.mjs` | The pure functions that give the front end's flowchart its worker arrows. Kept out of `bin/lib/` so the install does not ship it. |
 | `vendor/` | The two browser libraries the front end serves, `marked` and `mermaid`, with their licences and `vendor/README.md` (versions, integrity, refresh). |
@@ -53,7 +54,7 @@ read-only.
 | `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
 | `bin/check-actions.mjs` | Checks the action commands and the six helpers without a model or a Paseo daemon. |
-| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards and the card budget. |
+| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copy of the rules. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser

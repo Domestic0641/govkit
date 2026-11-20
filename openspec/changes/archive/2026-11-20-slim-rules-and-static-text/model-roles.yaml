@@ -1,0 +1,24 @@
+# Change overlay for slim-rules-and-static-text (roadmap action-framework, item M1).
+# - planner: the owner named Fable 5.2 medium for this change's planner on
+#   2026-11-20 ("Start Change Initiate for M1 with Fable 5.2 medium as planner";
+#   launch approval "Ok approve ... planner pair named by the owner as Fable 5.2
+#   medium").
+# - live-check: the one confirming run of design D7, Sonnet 5.5 medium. The owner
+#   chose it on 2026-11-20 ("I prefer to use sonnet medium for the live test"),
+#   in place of Opus 5.5 low, the pair of W3's final proof.
+# - Change Review: the owner asked on 2026-11-20 for Fable medium ("And for
+#   change review use fable medium"). The planner role below already covers
+#   osgk-change-review and the isolated stage-1-change-review, so no tier is added.
+# Every other role keeps the kit's default. Every Claude model uses the
+# claude-bridge provider.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: medium
+  live-check:
+    workflows: []
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
