@@ -1,21 +1,14 @@
 import assert from 'node:assert/strict';
-import { mkdtemp as makeTemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import test, { after } from 'node:test';
+import test from 'node:test';
+import { tempDir } from './support/temp-dir.mjs';
 import { resolveExecutable, run } from '../.openspec-kit/bin/openspec-preflight.mjs';
 
 const openspecExecutable = await resolveExecutable('openspec');
-const tempRoots = new Set();
-const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
-test('isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-feature-policy-'));
+test('isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss', async t => {
+  const root = tempDir(t, 'osgk-feature-policy-');
   await mkdir(join(root, 'openspec', 'changes'), { recursive: true });
   await mkdir(join(root, 'openspec', 'specs', 'nested', 'capability'), { recursive: true });
   await writeFile(join(root, 'openspec', 'specs', 'nested', 'capability', 'spec.md'), acceptedSpec());

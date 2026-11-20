@@ -491,6 +491,13 @@ rule.
   the fixture cheaper than the risk it protects.
 - Treat a pass as proof only of the represented contract, never of integration,
   deployment, discovery, communication quality, or usability.
+- Make each test remove every temporary folder, worktree or process it creates,
+  including when the test fails. A passing suite does not show that it did.
+  Prove it mechanically, for example with a runner that gives each run its own
+  temporary folder and fails the run, naming each entry, when entries that
+  belong to the project are left in it. Such a guard proves only the entries it
+  checks. Do not count on a file-level cleanup hook whose timing the runner does
+  not guarantee.
 
 ## Prepare a worthwhile experiment
 

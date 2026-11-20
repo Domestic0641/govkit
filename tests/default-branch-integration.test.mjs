@@ -1,13 +1,14 @@
 import './support/git-isolation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync,realpathSync,existsSync,rmSync,rmdirSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync,realpathSync,existsSync,rmSync,rmdirSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {guardedPush, parseIntegrationArgs} from '../.openspec-kit/lib/integrate.mjs';
 import {gitFixture, run as gitRun, realGit, writeGitStandIn} from './support/git-template.mjs';
-import { ghStandIn, sha, args, scene } from './support/default-branch-fixture.mjs';
+import { ghStandIn, sha, args, scene, removeRecoveryWorktree } from './support/default-branch-fixture.mjs';
+import { tempDir } from './support/temp-dir.mjs';
 
 test('integration accepts exact facts and rejects unsafe inputs before effects', () => {
   assert.equal(parseIntegrationArgs(args, process.cwd()).expectedDefault, sha);
@@ -82,7 +83,7 @@ test('a conflicting default leaves a recoverable worktree, and a default that mo
   run(caller,['checkout','-b','default-update',M]);writeFileSync(join(caller,'base'),'default conflict\n');run(caller,['add','base']);run(caller,['commit','-m','default conflict']);
   const advanced=run(caller,['rev-parse','HEAD']);run(caller,['push','origin','HEAD:main']);run(caller,['checkout','improvement/conflict']);
   const conflict=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/conflict','--tip',conflictH,'--base',B,'--expected-default',advanced,'--path','base','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
-  const recovery=JSON.parse(conflict.stdout).result;assert.equal(recovery.status,'stopped');assert.equal(recovery.publication,'not-attempted');assert.ok(recovery.recoverableWorktree);
+  const recovery=JSON.parse(conflict.stdout).result;assert.equal(recovery.status,'stopped');assert.equal(recovery.publication,'not-attempted');assert.ok(recovery.recoverableWorktree);removeRecoveryWorktree(t,caller,recovery.recoverableWorktree);
   assert.match(run(recovery.recoverableWorktree,['status','--porcelain=v1']),/UU base/u);assert.equal(run(remote,['rev-parse','main']),advanced);assert.equal(run(caller,['rev-parse','HEAD']),conflictH);
   run(caller,['checkout','-b','improvement/ambiguous',advanced]);writeFileSync(join(caller,'ambiguous'),'value\n');run(caller,['add','ambiguous']);run(caller,['commit','-m','ambiguous']);const ambiguousH=run(caller,['rev-parse','HEAD']);
   // Move default at the second policy inspection, after merge preparation.
@@ -91,5 +92,17 @@ test('a conflicting default leaves a recoverable worktree, and a default that mo
   ghStandIn(tools,'race',{count:policyCount,raceT,caller});
   const raceArgs=['integrate','--target',caller,'--branch','improvement/ambiguous','--tip',ambiguousH,'--base',advanced,'--expected-default',advanced,'--path','ambiguous','--json'];
   const raced=JSON.parse(spawnSync(resolve('osgk'),raceArgs,{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}}).stdout).result;
-  assert.equal(raced.status,'stopped');assert.match(raced.reason,/default moved before publication/u);assert.ok(raced.recoverableWorktree);assert.equal(run(remote,['rev-parse','main']),raceT);
+  assert.equal(raced.status,'stopped');assert.match(raced.reason,/default moved before publication/u);assert.ok(raced.recoverableWorktree);removeRecoveryWorktree(t,caller,raced.recoverableWorktree);assert.equal(run(remote,['rev-parse','main']),raceT);
+});
+
+test('a failed worktree add stops without a recovery worktree and leaves no temporary folder', t => {
+  const {tools, caller, run, B} = scene(t);
+  run(caller,['checkout','-b','improvement/add-fails']);writeFileSync(join(caller,'approved'),'approved\n');
+  run(caller,['add','approved']);run(caller,['commit','-m','approved']);const H=run(caller,['rev-parse','HEAD']);
+  writeGitStandIn(tools,{before:'case " $* " in *" worktree add "*) echo "synthetic worktree add failure" >&2; exit 1;; esac'});
+  const privateTmp=tempDir(t,'osgk-add-fails-tmp-');
+  const r=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/add-fails','--tip',H,'--base',B,'--expected-default',B,'--path','approved','--json'],{encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH,TMPDIR:privateTmp}});
+  const result=JSON.parse(r.stdout).result;
+  assert.equal(result.status,'stopped',JSON.stringify(result));assert.equal(result.recoverableWorktree,null);assert.equal(result.publication,'not-attempted');
+  assert.deepEqual(readdirSync(privateTmp).filter(name=>name.startsWith('osgk-integrate-')),[]);
 });

@@ -197,7 +197,8 @@ export async function integrate(options) {
       return result; }
     const temporary = mkdtempSync(join(tmpdir(),'osgk-integrate-'));
     const worktree = join(temporary,'worktree');
-    git(root,['worktree','add','--detach',worktree,T]);
+    try { git(root,['worktree','add','--detach',worktree,T]); }
+    catch (error) { try { rmdirSync(temporary); } catch { /* best effort: keep the original stop reason */ } throw error; }
     result.recoverableWorktree=worktree;
     git(worktree,['-c','core.hooksPath=/dev/null','-c','user.name=OpenSpec Governance Kit','-c','user.email=osgk@users.noreply.github.com','merge','--no-ff','--no-edit',options.tip]);
     const M = output(worktree,['rev-parse','HEAD']);

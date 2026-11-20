@@ -1,24 +1,19 @@
-// Shared Pi extension fixture for the pi-extension test files: temporary roots removed after the run, the installed
+// Shared Pi extension fixture for the pi-extension test files: temporary roots removed by the exit sweep, the installed
 // Pi SDK and its loader, the extension source text, the bundled-extension harness and the native Bash recovery
 // fixture. The Pi SDK and the extension load on first use, so a file that needs neither does not pay for them.
 import './git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { cp, access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { cp, access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { after } from 'node:test';
+import { fileTempDir } from './temp-dir.mjs';
 import { createRequire } from 'node:module';
 
-const tempRoots = new Set();
-export const mkdtemp = async (...args) => {
-  const root = await makeTemp(...args);
-  tempRoots.add(root);
-  return root;
-};
-after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
+// Callers pass `join(tmpdir(), prefix)`. The folder is removed by the file-exit sweep in temp-dir.mjs.
+export const mkdtemp = async (path) => fileTempDir(basename(path));
 
 export const extensionPath = '.openspec-kit/pi/package/extensions/index.ts';
 export const source = await readFile(extensionPath, 'utf8');
@@ -72,7 +67,7 @@ export const unavailable = text => /Automatic Governance instructions are unavai
 export async function recoveryFixture(prefix, { prompt: promptOverride } = {}) {
   const { SessionManager } = await piSdk();
   const { registerActionBash } = await loadExtension();
-  const root = await mkdtemp(join(tmpdir(), prefix));
+  const root = fileTempDir(prefix);
   for (const path of ['.openspec-kit', '.agents', 'AGENTS.md', 'osgk']) await cp(path, join(root, path), { recursive: true });
   await mkdir(join(root, 'openspec/changes/active'), { recursive: true });
   await writeFile(join(root, 'openspec/changes/active/.openspec.yaml'), 'schema: spec-driven\n');

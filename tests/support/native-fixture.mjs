@@ -5,11 +5,11 @@ import {createRequire,syncBuiltinESMExports} from 'node:module';
 import assert from 'node:assert/strict';
 import test, {after, mock} from 'node:test';
 import fs from 'node:fs';
-import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
+import {cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
 import {join,resolve,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
+import {fileTempDir} from './temp-dir.mjs';
 import {loadAction,serveAction,telemetryProjection,actionSourceIdentity} from '../../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import {instructionSection,instructionPresent,factPresenters} from '../../.openspec-kit/lib/agent-action-runtime/template.mjs';
@@ -27,7 +27,7 @@ const assertUnavailable=(text,code,cause,message)=>{const m=UNAVAILABLE.exec(Str
 
 const capturedCalls=[];
 const root=resolve('.');
-const fixture=await realpath(await mkdtemp(join(tmpdir(),'cgf-native-')));
+const fixture=await realpath(fileTempDir('cgf-native-'));
 const previousAgentDir=process.env.PI_CODING_AGENT_DIR;
 const isolatedAgentDir=join(fixture,'isolated-agent');
 await mkdir(isolatedAgentDir);
@@ -37,7 +37,6 @@ after(async()=>{
  else process.env.PI_CODING_AGENT_DIR=previousAgentDir;
  if(process.env.CGF_FIXTURE_BUNDLE_PATH) execFileSync('git',['bundle','create',process.env.CGF_FIXTURE_BUNDLE_PATH,'HEAD'],{cwd:fixture});
  if(process.env.CGF_CAPTURE_PATH) await writeFile(process.env.CGF_CAPTURE_PATH,JSON.stringify({schema:'cgf-native-fixture-capture/v1',kind:'non-model SDK fixtures with synthetic native tool results and authored direction',fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),calls:capturedCalls},null,2)+'\n');
- await rm(fixture,{recursive:true,force:true});
 });
 await cp(join(root,'.openspec-kit'),join(fixture,'.openspec-kit'),{recursive:true});
 await cp(join(root,'osgk'),join(fixture,'osgk'));

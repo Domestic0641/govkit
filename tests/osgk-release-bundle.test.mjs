@@ -6,14 +6,15 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import test, {after} from 'node:test';
+import test from 'node:test';
+import { fileTempDir } from './support/temp-dir.mjs';
 import { tarOwnershipArguments, buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, main, prepareCanonicalSource, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, verifyPublished, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 // Existing release fixtures inspect a committed candidate snapshot, not dirty
 // HEAD or an immutable release claim. No network or publication is involved.
-const candidateRoot = mkdtempSync(join(tmpdir(), 'osgk-bundled-release-'));
+const candidateRoot = fileTempDir('osgk-bundled-release-');
 // Share the source's objects read-only instead of cloning; new commits land in the candidate's own store.
 execFileSync('git', ['init', '-q', candidateRoot], {stdio:'pipe'});
 const sourceObjects = join(execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding:'utf8'}).trim(), 'objects');
@@ -27,7 +28,6 @@ for (const path of ['.openspec-kit', '.pi/extensions', 'package.json', 'scripts/
 execFileSync('git',['-C',candidateRoot,'add','.']);
 execFileSync('git',['-C',candidateRoot,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-q','-m','Disposable bundled candidate']);
 const candidateCommit=execFileSync('git',['-C',candidateRoot,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
-after(()=>rmSync(candidateRoot,{recursive:true,force:true}));
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   assert.deepEqual(SUPPORTED_COMPATIBILITY_TAGS, [
