@@ -129,3 +129,21 @@ delivery stands, and acceptance waits for the correction.
   - rerun the checkers and `openspec validate --strict`;
   - commit and return for round 3 (`bounded`).
   Nothing else changes.
+
+## Round 3
+
+- **Provenance:** automatic, Change Execute's return for Finding 5 at
+  `change/card-delivery-design@990d952f08bb54655c4ee88497e1558a47d0a17c`.
+- **Coverage:** `bounded`. **Round:** 3 of the count. Stage 1 runs in this
+  planner session.
+- **Checked:**
+  - `git diff 3f4cdeb71 990d952f0` touches only the reprinting sentence
+    in `schema/action-schema.md` and `evidence.md` (9.1 corrected, 9.5
+    added).
+  - The sentence now reads "(owner, 2026-11-20). Its compaction run",
+    which is D13's text; no "; Its" remains.
+  - The five checkers exit 0; `render.mjs --sizes` reports every item
+    `ok`; `openspec validate card-delivery-design --strict` passes; no
+    task is open.
+- **Findings:** none. **Stage 2:** Finding 5 is resolved; Findings 1 to 4
+  were resolved in round 2. The delivery is ready for Human Acceptance 2.
