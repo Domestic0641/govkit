@@ -113,13 +113,15 @@ export function run({kit = KIT, root = ROOT, through = null, groups = null} = {}
       // 5. a removal that rests on code
       if (kindOf === 'code') { const named = ticks(r.why).map(x => x.replace(/^(?:\.\/)?osgk /, '').split(' ')[0]);
         const viaStart = /\b(start command|route command|the route|action command)\b/i.test(r.why) || named.some(x => BUILT.includes(x));
-        const unbuilt = cards === 'all' ? [] : cards.filter(a => !BUILT.includes(a));
+        // A card whose command is not built is covered when the row carries a mark that names that action (`Mark: <action> (<item>): …`).
+        const markedActions = [...r.why.matchAll(/Mark:\s*`?([a-z]+\.[a-z-]+)`?\s*\(/g)].map(m => m[1]);
+        const unbuilt = cards === 'all' ? [] : cards.filter(a => !BUILT.includes(a) && !markedActions.includes(a));
         if (named.some(builtCommand)) { /* a built helper holds it for every session */ }
         else if (viaStart) { if (cards === 'all' || unbuilt.length) bad(`${where}: placed in code on the start or route command, which is not built for ${cards === 'all' ? 'every session' : unbuilt.join(', ')}`); }
         else bad(`${where}: a code row names no built command (named: ${named.join(', ') || 'none'})`); }
       // 10. marks
       if (/(^|[.;] )M3: /.test(r.why)) bad(`${where}: a mark in the trial's form "M3:"; write "Mark: <command> (<item>): …"`);
-      for (const mk of r.why.matchAll(/Mark:\s*([^()]*?)\s*(?:\(([^)]*)\))?(:|$|\.)/g)) { const cmd = mk[1].replace(/`/g, '').trim(), item = (mk[2] ?? '').trim();
+      for (const mk of r.why.matchAll(/Mark:\s*([^()]*?)\s*(?:\(([^)]*)\))?(:|$|\.(?![a-z]))/g)) { const cmd = mk[1].replace(/`/g, '').trim(), item = (mk[2] ?? '').trim();
         if (!(now.commands.some(c => c.id === cmd) || act(cmd) || /^new \S/.test(cmd))) bad(`${where}: the mark names "${cmd}", which is no command of the catalogue, no action and not "new <name>"`);
         if (!ITEMS.includes(item)) bad(`${where}: the mark names the item "${item}", not one of ${ITEMS.join(', ')}`);
         marks.push({id: e.id, units: r.units, command: cmd, item, text: r.why.slice(mk.index)}); } }

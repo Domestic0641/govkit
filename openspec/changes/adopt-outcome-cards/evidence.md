@@ -299,3 +299,75 @@ One run of sentences: `follow-ups` 12.1–12.3, which `plan-executable` of `chan
 | The static text | 38,133 bytes at the base, 36,296 now (limit 42,000) |
 | `agents-block write`, then `check`, on a scratch file | the block (36,702 bytes with its markers and two run lines) equals a fresh render |
 | Rows read | no worker was used in this group |
+
+## Task group 6: G3, the facts
+
+### Task 6.1: the schema, the renderer and the checker
+
+- **S** has section 2 of `schema-changes.md`: the Facts rows of §2 and §8, "What a card shows of a fact" at the end of §8b, the sentence added to invariant 10, and invariant 19. §11 has one new entry, "Facts printed or fetched".
+- **Renderer** (`K/bin/lib/render.mjs`): the Facts section holds only the printed facts, each with its heading, its Definition and its slot, under the one sentence of §8b (`FACTS_LEAD`). The helpers stand under `# Helpers`. An action with no printed fact has no `# Facts` heading.
+- **Checker** (`K/bin/lib/framework.mjs`): invariant 19 reports a step that does not name a fact of its `Ref`, and a Definition over 300 bytes.
+- **Planted cases in `check-framework`:** three for invariant 19 (a printed fact not named, a fetched fact with no call, a Definition over 300 bytes); two runs for invariant 10 (every printed fact of a built action is one the start command observes; a planted `plan.progress` on `idea.intent` is reported); the render case holds a slot for exactly the printed facts, and a fact made fetched in a copy loses its slot.
+
+**Held for six actions until their groups.** Invariant 19's first sentence cannot hold for an action whose fact wording is not written yet, and task 6.4 leaves that wording to the later groups. The checker therefore skips the first sentence for `change.write`, `change.execute`, `change.complete`, `review.planning`, `review.delivery` and `review.dispose` (`FACT_WORDING_PENDING` in `framework.mjs`; S §11 says so). Each later group removes its actions from the list, and the last removes the list. The Definition limit holds for all 45 facts now.
+
+### Task 6.2: example C
+
+Applied as it stands: the six Definitions, the three `Use` values, the two step items of `idea.intent`, the rule `planning.project-context` (after `planning.unique-meaning`), and the rows. Every step that cites `project.context` cites the rule, also the two steps of `change.write`; group G5 lists those two `Ref` changes under "Structural changes" when it writes that action's section.
+
+Two things differ from the example's text, and both are in the rows:
+
+| Where | Difference | Why |
+|---|---|---|
+| `idea.summary` 1.4 | The row keeps the placement `code` and adds "Mark: `review.planning` (C4): its command prints the fact." | Check 5 fails a `code` row while a card that carried the sentence has no built command, and `review.planning` cites the fact. A fifth exact reading of design D2 is now in `check.mjs`: a `code` row covers an unbuilt action when a mark in the row names that action. The mark regex also reads a dotted action id now |
+| `project.spec-text` 1.2 | The row names the carrying step of `change.propose`: `what-solution`, "the inventory is only an overview" | The example leaves this to the executor |
+
+The "New text" lines begin with the step, as the check requires, and the line for "Follow-ups to confirm" gives its sentences without the bold lead.
+
+### Task 6.3: the other 39 facts
+
+Every fact has a `Use`, a Definition of at most 300 bytes and a row for every sentence in `K/trace/table/facts.md`. The largest Definitions are `git.removal-guards` (299 bytes) and `plan.progress` (298).
+
+| What | Count or list |
+|---|---|
+| `Use` changed, beyond example C | one: `sequence.item-status`, `selective` to `always` |
+| Facts no step cites | 20; each section says what reads it |
+| Definitions kept whole in their first sentence (`fact · kept`) | 38 rows |
+| Definitions shortened (`fact · shortened`) | 12 rows; each row quotes what stays or names what is cut |
+
+- **`sequence.item-status` is printed.** Two steps cite it: `single-change-or-sequence` of `change.propose` and `owner-acceptance` of `change.complete`. The built start command of `change.propose` already printed it, and every run of that action judges whether its change is an item of a sequence. `owner-acceptance` asks the realized question from it on every run of a sequence item.
+- **`follow-ups.raised` and `idea.summary`** are also cited outside `idea.intent`: by `ready-to-archive` of `change.complete` and by `objective-sound` of `review.planning`. Both steps read the value on every run, so printing holds for them too. Their commands are not built; items C6 and C4 build them.
+- **`ledger.open-items`, `ledger.target-admission`, `ledger.latest-action`, `change.archived-acceptance`, `plan.artifacts`, `follow-ups.open`** stay `always`. Only `ledger.open-items` is cited by a step (`read-open-items` of `review.dispose`); the others are read by `admission` or printed in the open-items block, and no card shows them in its Facts section.
+- **Sentences that were not what the value means** went three ways: how a command observes the value (`removed · held`, the command's Definition says it); which steps read it (`removed · held`, the `Ref:` lines say it); and a rule that a step or an always-on rule already states (`removed · repeats`, with the carrier named). Only `project.context` held a boundary that no other text stated, and it is the new rule.
+- The four facts whose `Use` changed say so in their Kit source.
+
+### Task 6.4: the fact wording in the steps
+
+| Step | Change |
+|---|---|
+| `what-sequence` of `idea.propose-sequence` | New item "The project's context", which names `project.context` and says what it is used for |
+| `what-solution` of `change.propose` | "Read first" gives the call `./osgk openspec-show <name>` and names `project.context` |
+| `single-change-or-sequence` of `change.propose` | "the `sequence-status` helper shows" becomes "that the Facts section gives (`sequence.item-status`)" |
+| `idea.research` | none: its steps cite no fact |
+
+In the other nine actions no `Ref:` line had to change with a `Use`: a `Ref` lists a fetched fact too. The only `Ref` change there is the rule `planning.project-context` on the two steps of `change.write` (task 6.2).
+
+### Task 6.5: the start command
+
+`factSlots` in `K/bin/lib/action-start.mjs` no longer holds its own list of facts per action. It takes the printed facts that the action's steps cite (`printedFacts` in `framework.mjs`), fills a slot for exactly those, and refuses a printed fact that it cannot observe. It no longer writes a line for the fetched `project.spec-text`. `check-actions`, group 3, checks for each of the four built actions that the printed facts are the expected ones, that the start filled exactly those, that the card has no empty fact slot, and that the Facts section is there only with a printed fact. Result: `0 problems`.
+
+| Card | Printed facts, each with a value |
+|---|---|
+| `idea.intent` | `project.inventory`, `project.context`, `idea.summary`, `follow-ups.new-ideas`, `follow-ups.raised` |
+| `idea.research` | none, and no Facts section |
+| `idea.propose-sequence` | `project.context` |
+| `change.propose` | `project.context`, `sequence.item-status` |
+
+### Task 6.6: the gate for G3
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G3 --groups …/adoption/groups.md` | `0 problems`: 97 elements, 1,138 sentences, 311 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok`; `idea.intent` 38,763 → 35,932 bytes, `change.propose` 52,190 → 50,983 |
+| Rows read | no worker was used in this group |

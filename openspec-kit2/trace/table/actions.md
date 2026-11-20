@@ -23,13 +23,14 @@ Structural changes:
 | `approve-and-pursue-now`, Ref | `follow-up` leaves | The start command prints the list the step asks about (fact `follow-ups.raised`). The card still shows the helper, which `write-intent` cites | placement model, question 4 |
 | `record-evidence`, Ref | `evidence.validate-relative-to-claim` leaves | What a supplied report holds, with observed kept apart from inferred, is in the template `research` › report, which the card shows | placement model, question 2 |
 | Options, Stop, Ask, Mutates, Blocked if, Produces of the steps that stay; the routes | none |  |  |
+| `develop-objective`, Ref | `planning.project-context` is added | The boundary on the project's own context was four sentences of the Definition of fact `project.context`, which the card printed. It is a pasted rule now, and each step that cites the fact cites it | owner, 2026-11-20 (a fact's definition says what its value means); design D5; example C |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1–3 | card · kept | The Purpose is unchanged. | |
 | read-context 1 | card · shortened | "Read before you ask" in `develop-objective`. The list of what to read is cut: the start command fills the fact slots `project.inventory`, `project.context` and `idea.summary` and the open-items block, which shows a re-entry and what changed. | planning R294, R296, R297, R298, R299a, R9b |
 | read-context 2 | card · shortened | "Compare the objective with every idea's summary" under "Overlap, found up front". The summaries are in the fact slot `idea.summary`. | planning R1214 |
-| read-context 3 | card · kept | Judgment the start command's output cannot hold. | |
+| read-context 3 | card · shortened | "Read in full, with their scenarios, the specs and existing changes the objective rests on, rather than the inventory line", then the call for the fetched fact, then "For a very large spec, read the requirements that match the objective with their scenarios, and say so." One sentence is two, around the call. Judgment the start command's output cannot hold. | planning R300 |
 | read-context 4 | removed · repeats | `planning.explore-stance`, "Ground it in the project": inspect before asking, and never ask the owner to repeat what can be verified. | planning R168a |
 | read-context 5 | card · shortened | "Compare the objective with … the proposed ideas". The list is in the fact slot `follow-ups.new-ideas`. | owner 2026-11-16 (designs D11, D12 of change `design-routing-follow-ups-and-focus`) |
 | read-context 6–7 | card · kept | | |
@@ -72,6 +73,9 @@ Structural changes:
 | `approve-and-pursue-now`: "Three paths are rare: route the idea to an existing idea or target that it overlaps, withdraw it, or split the work with an item of another idea's sequence. … When the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, or before you propose a split, print `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` and show the trace table at this stop, before the choice is final." | The line that names the fetched rule, and with it the pasted rule that a close needs | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
 | `approve-and-pursue-now`: "The withdraw route refuses a close that lacks its disposition entry." | The boundary holds even if the rule is not fetched: the command refuses and prints the rule | design D8 (`close-incomplete`) |
 | `write-intent`: "Fill the entry's Self-check section … and the route refuses the entry while the section is empty" | The Self-check section takes the place of `review-intent` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+| `develop-objective`: "The Facts section holds what the start observed, so that the conversation builds on what the repository holds: … (`project.inventory`), … (`project.context`), … (`idea.summary`) … (`follow-ups.new-ideas`)." | The step names each fact it uses and says why | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `develop-objective`: "`./osgk openspec-show <name>` prints one." | The command for the fetched fact | The same |
+| `approve-and-pursue-now`: "`follow-ups.raised` lists the follow-ups this idea raised, as the start saw them. … Ask about those still `unconfirmed`, and any you added since, in one list with one question (always-on topic `follow-ups`, "Asking")." | The step names the fact it uses | The same |
 
 ## idea.research
 
@@ -124,6 +128,7 @@ Structural changes:
 | `approve-sequence`, Ref | `planning.protected-meaning` leaves | It is still on the card: `what-sequence` cites it, and the step names it in its item "The pattern" | placement model, "A card pastes a rule whole" |
 | `approve-sequence`, Ref; `what-sequence`, Ref | `routing.follow-up-outcomes` leaves `approve-sequence` and is added to `what-sequence` | Item (d) of the list "A sound sequence" uses its paragraph "Proposed ideas". The asking at the stop is the always-on topic `follow-ups`, "Asking" | placement model, question 4 |
 | Options, Stop, Ask, Mutates, Produces of the steps that stay; the routes | none |  |  |
+| `what-sequence`, Ref | `planning.project-context` is added | The boundary on the project's own context was four sentences of the Definition of fact `project.context`, which the card printed. It is a pasted rule now, and each step that cites the fact cites it | owner, 2026-11-20 (a fact's definition says what its value means); design D5; example C |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -144,6 +149,7 @@ Structural changes:
 | `what-sequence`: "Before the stop, check the sequence against this list." | The author works to the list that `review-sequence` checked | placement model, "One list for each artifact"; roadmap item M2 |
 | `approve-sequence`: "The stop follows the pattern of `planning.protected-meaning`." | The pattern is stated once, in the rule | placement model, "One pattern for the three approvals"; roadmap item M2 |
 | `write-sequence`: "Fill the entry's Self-check section; the route refuses the entry while the section is empty." | The Self-check section takes the place of `review-sequence` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
+| `what-sequence`: "The Facts section holds the project's own context (`project.context`). … Hold the sequence to its conventions and constraints." | The step names the fact it uses and says why. The use was sentence 1.1 of the fact's Definition at the base: "applied before exploring the codebase or deciding" | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 
 ## change.propose
 
@@ -172,12 +178,15 @@ Structural changes:
 | `write-meaning`, Ref | `sessions.planner-session` leaves | The step holds the paragraph it used, "A change's commands run in its worktree", word for word in its item "Work in the worktree". The start command refuses a start outside the planner session, and the always-on rule `sessions.planner` states the rest | placement model, question 4 |
 | `write-meaning`, Ref | `target-creation-check` leaves | `worktree create`, which the step runs, runs that check itself and prints its result | item P (owner 2026-11-17, change `adopt-placement-decision`, design D1); placement model, question 1 |
 | Options, Stop, Ask, Mutates, Blocked if, Produces of the steps that stay; the routes | none |  |  |
+| `what-solution`, Ref | `planning.project-context` is added | The boundary on the project's own context was four sentences of the Definition of fact `project.context`, which the card printed. It is a pasted rule now, and each step that cites the fact cites it | owner, 2026-11-20 (a fact's definition says what its value means); design D5; example C |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1 | card · shortened | The clause naming the `review-meaning` step is cut with the step. | planning R1186 |
 | purpose 2–3 | card · kept | | |
-| what-solution 1–4 | card · kept | | |
+| what-solution 1 | card · kept | | |
+| what-solution 2 | card · shortened | The sentence is whole. The call `./osgk openspec-show <name>` for the fetched fact `project.spec-text` stands inside it, before "the inventory is only an overview". | planning R317 |
+| what-solution 3–4 | card · kept | | |
 | what-solution 5 | card · shortened | It restated five rules. Kept on the card: "Compose before building", item (d) (every must-have reached) and item (e) (supporting work tied to the objective). Cut as repeats of rules on the card: `research.credible-choices` ("Narrow through evidence"), `planning.outcome-fidelity` ("The confirmed result governs") and `evidence.reuse-truthfully` ("Earlier research as input"). | planning R43a; the rules' own rows |
 | what-solution 6 | card · kept | | |
 | review-solution 1 | card · shortened | The list "A sound solution", (a) to (h), and "Overlap of the solution", both in `what-solution`. "Alternatives not considered" joins (b). "The assessment the reviews use" is cut, as for the objective. | planning R1190, R199, R202, R601c |
@@ -185,7 +194,8 @@ Structural changes:
 | review-solution 3 | card · shortened | "Overlap of the solution": the solution's files and state against every active change's, and the ideas whose summaries name the same capabilities. The sentence about the other layer is cut. | planning R1219 |
 | target-name 1 | card · kept | In `what-solution`, "The name". | |
 | target-name 2 | card · shortened | "It is approved with the meaning." That the branch and folder are created under the name is `write-meaning` 1. | planning R1191 |
-| single-change-or-sequence 1–3 | card · kept | | |
+| single-change-or-sequence 1–2 | card · kept | | |
+| single-change-or-sequence 3 | card · shortened | "the `sequence-status` helper shows" is "that the Facts section gives (`sequence.item-status`)": the start command prints the fact. The rest is whole. | planning R1202 |
 | approve-meaning 1 | card · kept | | |
 | approve-meaning 2 | card · shortened | Kept: the opening; the before-and-after meaning; the problem, the explored direction and the design decisions with the alternatives rejected; the governing sequence item or standalone objective; the specification impact; how each done item is reached; the baseline and what was removed or routed; and the whole clause on the effect envelope. Cut as repeats of `planning.protected-meaning`, "What the explanation conveys", which is on the card: the recommendation and why ("The practical recommendation, the intended result and why"), the boundaries that change and stay ("the meaning that changes and the meaning, boundaries and non-goals that stay"), and the affected artifacts and consequences ("the affected artifacts and the material consequences for dependencies, risk, documentation, evidence, acceptance and sequence"). | planning R45c, R511, R512, R513, R514, R515, R516, R517, R522c |
 | approve-meaning 3 | card · kept | What approval sets going. | |
@@ -219,3 +229,6 @@ Structural changes:
 | `approve-meaning`: "The withdraw route refuses a close that lacks its disposition entry." | The boundary holds even if the rule is not fetched: the command refuses and prints the rule | design D8 (`close-incomplete`) |
 | `write-meaning`: "End the design with a section `## Self-check`: what you checked against the list in `what-solution`, what is uncertain, and how the written proposal and design differ from what the owner approved. … The route refuses the change while that section is empty." | The Self-check section takes the place of `review-meaning` | owner, 2026-11-20 (the Self-check section); design D8 (the route's refusal) |
 | `write-meaning`: "Start the disposition with `./osgk record-header --file ideas/<slug>/ledger.md --record idea-ledger --kind disposition --outcome became --target "change <name>"`, which writes its header with the `outcome` and `target` lines; the route refuses a disposition that lacks them." | The one refusal of the trial's run was a `became` disposition without its `outcome` and `target` lines. The helper writes both when asked (`bin/record.mjs`, read; the route's refusal names the same call), so the step names how (the adoption, correction 4) | archived change `trial-outcome-cards`, `findings.md`, Stage 2 (the refused attempt of run `f-1`, call 29) |
+| `what-solution`: "`./osgk openspec-show <name>` prints one" | The command for the fetched fact `project.spec-text` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `what-solution`: "Hold the solution to the project's own context, which the Facts section gives (`project.context`)." | The step names the fact it uses and says why. The use was sentence 1.1 of the fact's Definition at the base | The same |
+| `single-change-or-sequence`: "that the Facts section gives (`sequence.item-status`)" | The step names the printed fact in place of the helper | The same |

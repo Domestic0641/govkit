@@ -9,7 +9,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {realpathSync, writeSync} from 'node:fs';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
-import {load} from './lib/framework.mjs';
+import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
@@ -64,7 +64,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const held = givenFromFile(me.file);
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
-  const facts = factSlots(repo, {action, slug, env, defaultRef: def.ref});
+  const facts = factSlots(repo, {printed: printedFacts(doc, a), slug, env, defaultRef: def.ref});
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);

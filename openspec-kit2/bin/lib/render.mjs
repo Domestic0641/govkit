@@ -36,6 +36,9 @@ export const staticItems = doc => [...doc.topics.filter(t => !HIDDEN_TOPICS.incl
 // catalogue order. Each is a rule heading, a blank line and the Statement; nothing else.
 export const renderStatic = doc => staticItems(doc).map(x => `## Rule \`${x.id}\` · ${x.title}\n\n${x.fields.Statement}\n\n`).join('');
 
+// The one sentence that opens a card's Facts section (S §8b).
+export const FACTS_LEAD = 'The start of this action observed these values at the base that the run block names. Each fact says what its value means, then gives the value.';
+
 // options: given (ids of rules the session was given in full and still holds), full (ignore given), asBuilt (show every command as built).
 export function renderCard(doc, actionId, templatesDir, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
@@ -74,15 +77,13 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   const shown = new Set(), cmdById = id => doc.commands.find(c => c.id === id);
   for (const r of a.routes) { const c = r.command && cmdById(r.command); if (c && !shown.has(c.id)) { shown.add(c.id); out.push(`## Command \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
 
-  const facts = factsOf(a).map(id => doc.facts.find(f => f.id === id)).filter(Boolean);
-  out.push('# Facts', '');
-  for (const f of facts) {
-    out.push(`## \`${f.id}\` · ${f.title}`, '', `**Definition:** ${f.fields.Definition}`, '', `**Use:** ${f.fields.Use}`, '');
-    const cmd = doc.commands.find(c => c.id === String(f.fields['Observed by']).trim());
-    if (cmd) { out.push(`**Helper \`${cmd.id}\`:** ${commandText(cmd, asBuilt)}`, ''); shown.add(cmd.id); }
-    out.push(`<!-- slot: fact ${f.id} -->`, '');
-  }
-  for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) { shown.add(id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
+  // The Facts section (S §8b, "What a card shows of a fact"): only the printed facts, each with its Definition and its slot.
+  const facts = factsOf(a).map(id => doc.facts.find(f => f.id === id)).filter(f => f && String(f.fields.Use).trim() === 'always');
+  if (facts.length) out.push('# Facts', '', FACTS_LEAD, '');
+  for (const f of facts) out.push(`## \`${f.id}\` · ${f.title}`, '', String(f.fields.Definition).trim(), '', `<!-- slot: fact ${f.id} -->`, '');
+  const helpers = helpersOf(a).map(id => doc.commands.find(x => x.id === id)).filter(c => c && !shown.has(c.id));
+  if (helpers.length) out.push('# Helpers', '');
+  for (const c of helpers) { if (shown.has(c.id)) continue; shown.add(c.id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); }
 
   const staticIds = new Set(staticItems(doc).map(x => x.id)), ids = [...new Set([...rulesOf(a), ...namedRules(doc, shownText.join('\n'))])].filter(id => !staticIds.has(id));
   const delivered = deliveredBy(doc), linkedLines = [], givenLines = [];

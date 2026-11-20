@@ -62,6 +62,10 @@ export const CONTEXTS = ['same', 'fresh', 'fork', 'either'];   // either: the ac
 export const INVOKED_CONTEXTS = ['fresh', 'either'];   // the Context of an action a delegate step invokes (invariant 7)
 export const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // preamble topics that are not in the static text: the first is its own section of a card, the second is on no card
 // The ids a text names in calls of `osgk rule` (a fetched rule is named this way, schema §8b): `osgk rule a.b c-d` gives ['a.b', 'c-d'].
+// Schema invariant 19, first sentence, is held for the actions that roadmap item M3 has rewritten. Change `adopt-outcome-cards` removes an
+// action from this list in the group that writes its fact wording, and removes the list with its last group (schema §11).
+export const FACT_WORDING_PENDING = ['change.write', 'change.execute', 'change.complete', 'review.planning', 'review.delivery', 'review.dispose'];
+export const FACT_DEFINITION_LIMIT = 300;   // bytes of UTF-8 text (schema §8, invariant 19)
 export const ruleCalls = text => [...String(text ?? '').matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];
 export const TERMINAL = ['next', 're-route', 'end'];
@@ -243,6 +247,8 @@ export const deciding = s => s.type === 'judge' && String(s.options ?? '').trim(
 export const stops = a => (a.steps ?? []).filter(s => String(s.stop ?? '').trim()).map(s => ({label: s.label, stop: one(s.stop), ask: one(s.ask)}));
 export const rulesOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.rules ?? []))];
 export const factsOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.facts ?? []))];
+// The printed facts of an action: the facts its steps cite whose Use is `always` (schema §8, invariant 10).
+export const printedFacts = (doc, a) => factsOf(a).filter(id => String(doc.facts.find(f => f.id === id)?.fields.Use).trim() === 'always');
 export const helpersOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.helpers ?? []))];
 export const incoming = (doc, id) => doc.actions.flatMap(a => a.routes.filter(r => r.to === id).map(r => ({from: a.id, fromTitle: a.title, ...r})));
 // Everything a route commits: the action's records (terminal routes) plus its own writes.
@@ -385,6 +391,14 @@ export function check(doc) {
     const named = new Set(texts.flatMap(t => ruleCalls(t.text)));
     for (const r of doc.rules) if (applies(r) === 'fetched' && !named.has(r.id)) out.push(`${r.id}: Applies is fetched, but no step, no always or pasted rule and no topic of the static text names it in a call of \`osgk rule\` (schema invariant 18)`);
     for (const t of [...texts, ...doc.rules.filter(r => applies(r) === 'fetched').map(r => ({where: `rule ${r.id}`, text: r.fields.Statement}))]) for (const id of ruleCalls(t.text)) if (!doc.rules.some(r => r.id === id) && !(doc.topics ?? []).some(x => x.id === id)) out.push(`${t.where} names \`${id}\` in a call of \`osgk rule\`, which is no rule and no topic of the catalogue (schema invariant 18)`); }
+  // Invariant 19: a step names each fact of its Ref in its own text, and a Definition is at most 300 bytes.
+  { const useOf = f => String(f.fields.Use).trim(), by = f => String(f.fields['Observed by'] ?? '').trim().replace(/^`|`$/g, '');
+    for (const f of doc.facts) { const n = Buffer.byteLength(String(f.fields.Definition ?? '').trim()); if (n > FACT_DEFINITION_LIMIT) out.push(`fact ${f.id}: the Definition is ${n} bytes, over ${FACT_DEFINITION_LIMIT} (schema invariant 19)`); }
+    for (const a of doc.actions) { if (FACT_WORDING_PENDING.includes(a.id)) continue;
+      for (const s of a.steps ?? []) for (const id of s.ref?.facts ?? []) { const f = doc.facts.find(c => c.id === id); if (!f) continue;
+        const cmd = doc.commands.some(c => c.id === by(f)) ? by(f) : null, byId = String(s.text).includes('`' + id + '`');
+        const ok = useOf(f) === 'always' || !cmd ? byId : new RegExp(`osgk ${cmd.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(s.text);
+        if (!ok) out.push(`${a.id}: step \`${s.label}\` lists the fact \`${id}\` in Ref and does not name it in its text: ${useOf(f) === 'always' || !cmd ? 'write its id in backticks' : `give the call \`osgk ${cmd}\``} (schema invariant 19)`); } } }
   // A `linked` rule is delivered by one command (S §8b, design D5).
   const linked = doc.rules.filter(r => String(r.fields.Applies).trim() === 'linked');
   const delivers = deliveredBy(doc);

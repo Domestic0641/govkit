@@ -81,13 +81,15 @@ export function openItems(repo, {action, slug, defaultRef}) {
   return {first: !latest, header, lines, diffs, downstream: down, base, text};
 }
 
-// The fact slots (D5). Returns {<fact id>: text}.
-export function factSlots(repo, {action, slug, env = process.env, defaultRef}) {
+// The fact slots (schema invariant 10). `printed` holds the facts the action's steps cite whose Use is `always`; the start fills a slot for
+// exactly those and observes nothing else. Returns {<fact id>: text}.
+export function factSlots(repo, {printed, slug, env = process.env, defaultRef}) {
   const out = {}, target = `idea ${slug}`;
   const ctx = () => { try { return projectContext(repo, {env}); } catch (e) { return {ok: false, limitation: e.message.split('\n')[0]}; } };
   let pc = null;
-  const want = id => ({'project.inventory': ['idea.intent'], 'project.context': ['idea.intent', 'idea.propose-sequence', 'change.propose'], 'idea.summary': ['idea.intent'],
-    'follow-ups.new-ideas': ['idea.intent'], 'follow-ups.raised': ['idea.intent'], 'sequence.item-status': ['change.propose'], 'project.spec-text': ['idea.intent', 'change.propose']}[id] ?? []).includes(action);
+  const want = id => printed.includes(id);
+  const unknown = printed.filter(id => !OBSERVED.includes(id));
+  if (unknown.length) throw new Error(`the start command observes no value for the printed fact ${unknown.join(', ')}`);
   if (want('project.inventory') || want('project.context')) {
     pc = ctx();
     const text = renderContext(pc);
@@ -112,9 +114,10 @@ export function factSlots(repo, {action, slug, env = process.env, defaultRef}) {
       out['sequence.item-status'] = s ? [`sequence-status for ${slug}: version ${s.version}`, ...s.items.map(i => `- ${i.number}. ${i.name} — ${i.status}`)].join('\n') : `sequence-status for ${slug}: no sequence`;
     } catch (e) { out['sequence.item-status'] = `sequence-status could not be read: ${e.message.split('\n')[0]}`; }
   }
-  if (want('project.spec-text')) out['project.spec-text'] = 'Run when a step needs a spec\'s text: ./osgk openspec-show <name>';
   return out;
 }
+// The facts the start command can observe.
+export const OBSERVED = ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'sequence.item-status'];
 // Fills the card's slots. A slot the start has no value for keeps its comment line.
 export function fillSlots(card, {openItemsText, facts}) {
   // A function replacer: `$` sequences in project or record text are printed as they are.

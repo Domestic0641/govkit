@@ -369,6 +369,10 @@ New rule, `fetched`. It holds sentences 13.2–14.2 of the preamble topic `follo
 
 New rule, `fetched`. It holds sentences 17.2–18.3 of the preamble topic `follow-ups`. Named by that topic, "Common purpose", which every session carries.
 
+## planning.project-context
+
+New rule, `pasted`. It holds sentences 1.3–1.6 of the Definition of fact `project.context`, word for word. The four leads are new, as layout. Cited by every step that cites the fact: `develop-objective` of `idea.intent`, `what-sequence` of `idea.propose-sequence`, `what-solution` of `change.propose`, and `read-approved-meaning` and `write-plan` of `change.write`.
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.

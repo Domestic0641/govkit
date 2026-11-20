@@ -64,12 +64,12 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 [`adoption/examples/c-facts-on-one-card.md`](adoption/examples/c-facts-on-one-card.md) is applied as it stands.
 
-- [ ] 6.1 Put section 2 of `schema-changes.md` into S. Renderer: the Facts section and `# Helpers` as S §8b gives them. Checker: invariant 10 as changed and the new invariant 19, each with a planted case in `check-framework`.
-- [ ] 6.2 Apply example C: the six facts of `idea.intent`, the rule `planning.project-context`, the two step items and their rows.
-- [ ] 6.3 Sort the other 39 facts: `Use`, a Definition of at most 300 bytes, and a row for every sentence. Before a `Use` changes, read every step that cites the fact. A fact that no step cites says in its section what reads it.
-- [ ] 6.4 Rewrite the fact wording in the steps of `idea.research`, `idea.propose-sequence` and `change.propose`, as example C does for `idea.intent`. In the steps of the other nine actions, change only a `Ref:` line that must follow a fact's `Use`.
-- [ ] 6.5 `K/bin/lib/action-start.mjs` fills a slot for exactly the printed facts that the action's steps cite. Add the case to `check-actions`. Check: the four cards as the start command prints them hold a value for each printed fact and no empty slot (Automated Evidence 5).
-- [ ] 6.6 The gate for G3. Commit.
+- [x] 6.1 Put section 2 of `schema-changes.md` into S. Renderer: the Facts section and `# Helpers` as S §8b gives them. Checker: invariant 10 as changed and the new invariant 19, each with a planted case in `check-framework`.
+- [x] 6.2 Apply example C: the six facts of `idea.intent`, the rule `planning.project-context`, the two step items and their rows.
+- [x] 6.3 Sort the other 39 facts: `Use`, a Definition of at most 300 bytes, and a row for every sentence. Before a `Use` changes, read every step that cites the fact. A fact that no step cites says in its section what reads it.
+- [x] 6.4 Rewrite the fact wording in the steps of `idea.research`, `idea.propose-sequence` and `change.propose`, as example C does for `idea.intent`. In the steps of the other nine actions, change only a `Ref:` line that must follow a fact's `Use`.
+- [x] 6.5 `K/bin/lib/action-start.mjs` fills a slot for exactly the printed facts that the action's steps cite. Add the case to `check-actions`. Check: the four cards as the start command prints them hold a value for each printed fact and no empty slot (Automated Evidence 5).
+- [x] 6.6 The gate for G3. Commit.
 
 ## 7. G4: research, and the pattern for work handed on
 

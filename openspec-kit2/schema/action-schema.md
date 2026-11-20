@@ -73,7 +73,7 @@ In file order. Derived sections are not stored; the tool renders them.
 | Stop conditions | derived | Every `Stop` on a step, collected: condition and what is asked. |
 | Reviews | derived | Every review step, collected: what it checks, against what, its isolation, and the line it leaves in the action's review entry (§3, owner 2026-10-26). |
 | Rules | derived | Every rule a step `Ref`s, shown by its `Applies` (§8b): a `pasted` rule in full the first time the session is given it and in one line after; a `linked` rule in one line naming the command that delivers it. A `fetched` rule is not shown: a line of a step, or of a rule the session holds, names its situation and the command that prints it. `Applies: always` rules are in the static instruction file; the card says so in one sentence. |
-| Facts | derived | Every fact a step `Ref`s, with its Definition and Use. Always-used facts are observed by the command and pasted into their slot; a selectively-used fact shows the first paragraph of the helper that observes it, which the agent calls. |
+| Facts | derived | Every fact a step `Ref`s whose `Use` is `always`: its Definition and its value, which the action command observes and puts in the fact's slot. A fact whose `Use` is `selective` is not shown: the step that uses it gives the command that observes it. |
 | Commands | derived | The action command, the route commands, and every helper a step `Ref`s, each shown by the first paragraph of its Definition (§8); the command says the rest at use. |
 | Notes | yes | Free text, after the routes. |
 
@@ -478,7 +478,7 @@ Four. Steps reference items by id; the derived sections collect them.
 |---|---|---|
 | Rules | Status, Applies (`always` \| `pasted` \| `fetched` \| `linked`), Summary, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `fetched`: printed by the agent with `osgk rule <id>` when it sees the situation that a line on a card or in the static text names (§8b gives the test). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
 | Information | Category (artifact \| record \| payload), Status, Definition, Location, Write rules, Entries | What actions *write*. Entries carry Write (append \| update \| rewrite \| tick), Template, and Properties (§8a). `tick`: an entry with two writers (tasks, research questions): its writing action rewrites the body, unticked items only, and the executing action adds the completion marks; a ticked item is never edited or removed (undoing its work is a new item). |
-| Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
+| Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: printed. The action command observes it and prints it on the card of every action whose steps cite it. `selective`: fetched. The agent runs the observing command from the step, which gives the call. The Definition says what the value means, in at most 300 bytes of UTF-8 text (`docs/placement-model.md`, "Facts"). |
 | Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
 
 **Summary (owner, 2026-11-18; the field was named Intent until change `lighter-design-tooling`).** Every rule carries a Summary before its Statement: a summary of the rule written for the agent. It is one or two sentences addressed to the agent in the imperative, saying what the rule requires in general and the main thing it forbids. It is drawn only from the Statement: it adds no duty, no condition and no exception, and where it is shorter than the Statement, the Statement governs. It is at most 350 bytes of UTF-8 text. A card shows it wherever it shows a rule in one line (§8b). Example, `owner.requests`: *Involve the owner only where a decision needs them, and group everything that can be asked at one moment into a single request. Ask only questions whose answer can change something.*
@@ -707,6 +707,8 @@ The command itself says the rest of its Definition at use, with each rule
 it delivers. While a command's Definition opens with its "Not built yet"
 paragraph, the card shows the whole Definition (§8).
 
+**What a card shows of a fact (owner, 2026-11-20).** The card's `# Facts` section opens with one sentence: "The start of this action observed these values at the base that the run block names. Each fact says what its value means, then gives the value." Then each printed fact has its heading, its Definition and its slot. The label of the Definition, the fact's `Use` and the observing helper's paragraph are not shown. An action with no printed fact has no `# Facts` section. The helpers that a step lists under `Ref: helpers` are shown once each, under `# Helpers`.
+
 ## 9. Invariants the tool checks
 
 1. Every deciding step (has `Options`) is named by a route, or has a `Stop`, or `Produces` an entry.
@@ -719,7 +721,7 @@ paragraph, the card shows the whole Definition (§8).
 7. A `delegate` step names an action with a `return` route, and its `Expects` are that route's `drafts`. The invoked action's `Context` is `fresh` or `either`.
 8. A step with `Blocked if` is in an action with a `blocked` route (explicit or the preamble default).
 9. Every `Ref` resolves to a rule, fact or helper in the catalogues; a rule with `Applies: always` is cited by no step. A rule with `Applies: fetched` is cited by no step's `Ref`.
-10. Every `always` fact is observed by the action command of each action whose steps cite it.
+10. Every `always` fact is observed by the action command of each action whose steps cite it. The action command fills a slot for exactly those facts.
 11. A route's trailer names only entries the commit contains (checked at commit, not at edit).
 12. A contingent `Context` or `Profile` names a catalogued entry field, maps every value of it, and maps only to valid contexts (`same`, `fresh`, `fork`, `either`) or catalogued profiles. A contingency that names two records names the same entry and property on each, and both declare it.
 13. Every action has `Context` and `Profile`; a fixed `Context` is `same`, `fresh`, `fork` or `either`; the entry a contingency reads is written by some action that can precede this one (a route into it, transitively).
@@ -728,6 +730,7 @@ paragraph, the card shows the whole Definition (§8).
 15. A line may be marked `corrected` only if the correction mutated this action's own Records and the attempt count is within `recovery.bounded` and the round limit; otherwise it stays `open` (owner, 2026-10-26).
 17. A route's `Command` names a catalogued command of kind `route`; a route carries no Effects of its own (§6, §8).
 18. Every rule with `Applies: fetched` is named, in a call of `osgk rule`, by the text of at least one step, by the Statement of a rule with `Applies: always` or `pasted`, or by the Statement of a preamble topic of the static text. A call of `osgk rule` in such a text names only catalogued rules and topics.
+19. A step names each fact in its `Ref` in its own text: a fact whose `Use` is `always` by its id in backticks, and a fact whose `Use` is `selective` by a call of the command that observes it. A fact's Definition is at most 300 bytes.
 
 ## 10. Worked example: idea.intent
 
@@ -810,6 +813,8 @@ of it, and `reference/framework-before-m3.md` holds the action as it stood.)
 - A rule the agent fetches: settled 2026-11-20 (owner; `roadmaps/action-framework/owner-direction.md`, "The next phase"); written by change `adopt-outcome-cards` (roadmap item M3) in §2 (row "Rules"), §8 (the Rules row), §8b (the delivery table, "When a rule is `fetched`", "How a `fetched` rule is named", "`fetched` and `linked`") and §9 (invariants 9 and 18). `docs/placement-model.md` gives the test. No run had shown an agent fetching a rule when it was written.
 
 - The layout of a step's text, and the Self-check section in place of a self-review step: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` in §3 ("The layout of a step's text"; "Two kinds of review step"). The trial of roadmap item M2 ran with both.
+
+- Facts printed or fetched: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": the facts are referenced in the procedure, what is being observed and why, and need no long explanation); written by change `adopt-outcome-cards` in §2 (the Facts row), §8 (the Facts row), §8b ("What a card shows of a fact") and §9 (invariants 10 and 19). While that change rewrites the actions group by group, the checker holds invariant 19's first sentence for the actions already rewritten (`FACT_WORDING_PENDING` in `bin/lib/framework.mjs`, empty when its last group is done).
 
 - Work handed on: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": one pattern for work that is handed on); written by change `adopt-outcome-cards` in §3 (`delegate`), §6a (the value `either`, "The same in both forms", "A review in the same context", "Built in two items"), §7 (`Osgk-Context`) and §9 (invariants 7, 12 and 13). Nothing of it is built: roadmap items Sb and C5 build the hand-ons, and until then a built command reads `either` as `same`.
 

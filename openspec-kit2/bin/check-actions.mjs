@@ -253,12 +253,17 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
     expect(p, /^delivery: \d+ parts$/m.test(rb) && rb.includes('./osgk rule <id>'), `${action}: the run block lacks the delivery line or the rule line`);
     if (action === 'change.propose') expect(p, rb.includes('--route "meaning written" --decided single-change-or-sequence=<single change | sequence item> --change <name>') && rb.includes('from the primary checkout or from the change\'s worktree'), 'change.propose: meaning written lacks --decided, --change or where it may run');
     // facts
-    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'project.spec-text'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'sequence.item-status', 'project.spec-text']}[action];
+    // Schema invariant 10: a slot for exactly the printed facts the action's steps cite, each filled, and no slot left empty on the card.
+    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'sequence.item-status']}[action];
+    const printed = [...new Set(a.steps.flatMap(s => s.ref?.facts ?? []))].filter(id => String(doc.facts.find(f => f.id === id)?.fields.Use).trim() === 'always');
+    expect(p, JSON.stringify([...printed].sort()) === JSON.stringify([...want].sort()), `${action}: the printed facts its steps cite are ${printed.join(', ') || 'none'}, expected ${want.join(', ') || 'none'}`);
+    expect(p, JSON.stringify(Object.keys(r.facts).sort()) === JSON.stringify([...printed].sort()), `${action}: the start filled ${Object.keys(r.facts).join(', ') || 'no slot'}, not exactly the printed facts ${printed.join(', ') || 'none'}`);
+    expect(p, !/<!-- slot: fact /.test(t), `${action}: the card has an empty fact slot`);
+    expect(p, printed.length ? t.includes('\n# Facts\n') : !t.includes('\n# Facts\n'), `${action}: the Facts section ${printed.length ? 'is missing' : 'is shown with no printed fact'}`);
     for (const f of want) expect(p, !t.includes(`<!-- slot: fact ${f} -->`) && typeof r.facts[f] === 'string' && t.includes(r.facts[f]), `${action}: fact slot ${f} is not filled`);
     if (want.includes('project.inventory')) expect(p, /specs: alpha/.test(r.facts['project.inventory']), `${action}: project.inventory does not list the specs`);
     if (want.includes('idea.summary')) expect(p, r.facts['idea.summary'].includes('- one: intent 1 summary, revised'), `${action}: idea.summary is not the latest intent's summary`);
     if (want.includes('sequence.item-status')) expect(p, /1\. first — not started/.test(r.facts['sequence.item-status']), `change.propose: sequence.item-status: ${r.facts['sequence.item-status']}`);
-    if (want.includes('project.spec-text')) expect(p, r.facts['project.spec-text'].includes('./osgk openspec-show <name>'), `${action}: project.spec-text is not the command`);
     // rules: the held one in one line, the others in full
     if (rule) expect(p, !t.includes(`## Rule \`${rule}\` · `) && new RegExp(`^- \\*\\*.*\\(\\\`${rule.replace('.', '\\.')}\\\`\\)`, 'm').test(t.slice(t.indexOf('## Rules given in full earlier'))), `${action}: the held rule ${rule} is not in one line`);
     const full = run(action, 'one', me, {full: true});

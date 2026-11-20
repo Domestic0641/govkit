@@ -7,10 +7,12 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
+import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf, printedFacts} from './lib/framework.mjs';
 import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
-import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText} from './lib/render.mjs';
+import {ACTIONS as BUILT_ACTIONS} from './lib/action-admission.mjs';
+import {OBSERVED} from './lib/action-start.mjs';
+import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText, FACTS_LEAD} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fi = process.argv.indexOf('--framework');
@@ -114,6 +116,10 @@ const examples = [
   [9, /cites `owner\.clear-communication`, which is fetched: no step lists a fetched rule in Ref/, d => { d.rules.find(r => r.id === 'owner.clear-communication').fields.Applies = 'fetched'; }],
   [18, /sessions\.cleanup: Applies is fetched, but no step, no always or pasted rule and no topic of the static text names it/, d => { d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched'; for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); }],
   [18, /idea\.intent: step `[a-z-]+` names `no\.such-rule` in a call of `osgk rule`, which is no rule and no topic/, d => { act(d, 'idea.intent').steps[0].text += '\n- **A rare path.** Print `./osgk rule no.such-rule` first.'; }],
+  // Facts printed or fetched (schema §8, invariants 10 and 19).
+  [19, /idea\.intent: step `develop-objective` lists the fact `idea\.summary` in Ref and does not name it in its text: write its id in backticks/, d => { const st = act(d, 'idea.intent').steps[0]; st.text = st.text.replaceAll('`idea.summary`', 'the summaries'); }],
+  [19, /idea\.intent: step `develop-objective` lists the fact `project\.spec-text` in Ref and does not name it in its text: give the call `osgk openspec-show`/, d => { const st = act(d, 'idea.intent').steps[0]; st.text = st.text.replaceAll('osgk openspec-show', 'the show command'); }],
+  [19, /fact project\.inventory: the Definition is 3\d\d bytes, over 300/, d => { const f = d.facts.find(f => f.id === 'project.inventory'); f.fields.Definition = f.fields.Definition.trim() + ' ' + 'x'.repeat(300 - Buffer.byteLength(f.fields.Definition.trim())); }],
 ];
 for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {
   const d = clone(doc); mutate(d);
@@ -262,7 +268,28 @@ perAction('open items sit under How to work this action: the slot, the Summary a
 perAction('the always-on section is the heading and the one sentence, before the procedure', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
   return sec === 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.\n' ? [] : [`the section is not the one sentence: ${JSON.stringify(sec.slice(0, 120))}`]; });
-perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
+// Schema §8b, "What a card shows of a fact": a slot for each printed fact and for no fetched one; the Facts heading and its one sentence only
+// with a printed fact; no Definition label, no Use line; the helpers under their own heading.
+perAction('the run block slot, and a fact slot for exactly the printed facts', (a, c) => { const printed = printedFacts(doc, a), fetched = factsOf(a).filter(id => !printed.includes(id)), body = c.slice(0, c.indexOf('\n# Rules in full\n') < 0 ? c.length : c.indexOf('\n# Rules in full\n')), facts = body.includes('\n# Facts\n') ? body.slice(body.indexOf('\n# Facts\n')) : '';
+  return [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']),
+    ...printed.filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `printed fact ${id}: slot is not there exactly once`),
+    ...fetched.filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 0 || c.includes(`\n## \`${id}\` · `)).map(id => `fetched fact ${id}: the card shows it`),
+    ...(printed.length ? (count(c, `\n# Facts\n\n${FACTS_LEAD}\n`) === 1 ? [] : ['the Facts section does not open with its one sentence']) : (c.includes('\n# Facts\n') ? ['a Facts section with no printed fact'] : [])),
+    ...(/\*\*(Definition|Use):\*\*/.test(facts.split('\n# Helpers\n')[0]) ? ['the Facts section shows a Definition label or a Use line'] : []),
+    ...(/\n## Helper `/.test(facts.split('\n# Helpers\n')[0]) ? ['a helper is shown under Facts, not under Helpers'] : [])]; });
+// Schema invariant 10, last sentence: the start command of a built action can observe every fact it must print. That it fills a slot for
+// exactly those facts on a card is checked by check-actions, which runs the command.
+const unobserved = d => BUILT_ACTIONS.flatMap(id => printedFacts(d, d.actions.find(a => a.id === id)).filter(f => !OBSERVED.includes(f)).map(f => `${id}: the start command observes no value for the printed fact ${f}`));
+run('invariant 10: the start command of each built action observes every printed fact its steps cite', () => unobserved(doc));
+run('invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported', () => { const d = clone(doc);
+  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('plan.progress');
+  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact plan\.progress/.test(m)) ? [] : ['the planted fact was not reported']; });
+run('render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section', () => { const d = clone(doc), p = [];
+  d.facts.find(f => f.id === 'project.context').fields.Use = 'selective';
+  const seq = renderCard(d, 'idea.propose-sequence', templatesDir), intent = renderCard(d, 'idea.intent', templatesDir);
+  if (seq.includes('\n# Facts\n') || seq.includes('<!-- slot: fact ')) p.push('idea.propose-sequence still has a Facts section or a slot');
+  if (intent.includes('<!-- slot: fact project.context -->') || !intent.includes('<!-- slot: fact project.inventory -->')) p.push('idea.intent: the slots do not follow Use');
+  return p; });
 perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];
   if (!c.includes(head)) return [`${r.id} › ${r.entry}: no template section`];
