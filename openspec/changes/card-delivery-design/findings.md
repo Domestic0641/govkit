@@ -147,3 +147,21 @@ delivery stands, and acceptance waits for the correction.
     task is open.
 - **Findings:** none. **Stage 2:** Finding 5 is resolved; Findings 1 to 4
   were resolved in round 2. The delivery is ready for Human Acceptance 2.
+
+## Human Acceptance
+
+The one authoritative acceptance entry for this change.
+
+- **Human Acceptance 1 (the owner chooses the design): passed.** The owner
+  approved it with "Approve" on 2026-11-20 (design D13; `plan-review.md`,
+  "The owner's choice").
+- **Human Acceptance 2 (the owner accepts the delivery): passed.** The
+  owner replied "Accept." on 2026-11-20 at `2f308e1dc`. That accepts the
+  built design and the final proof: `f-1` and `f-2` met the bar.
+  - **Limitations accepted with it:**
+    - `fc-1` did not show reprinting, so reprinting has no live proof.
+    - The roadmap's "with and without refusal" was waived by the owner's
+      confirmed meaning.
+    - The round 1 Stage 1 result check was waived.
+- **Completion:** not yet approved. Acceptance alone does not approve
+  Change Complete.
