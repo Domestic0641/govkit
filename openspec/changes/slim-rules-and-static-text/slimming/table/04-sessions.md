@@ -27,12 +27,12 @@ Command `session`'s Definition already states most of what these rules describe.
 |---|---|---|---|
 | 1.1–2.3 | boundary | shorten | The three kinds, in one sentence. |
 | 3.1–3.2 | boundary | keep | The agent does not choose the kind. |
-| 4.1–4.7 | description | move | The table is what route command `session-launch` computes. It moves to that Definition, as paragraph "How the kind is settled", which today points here for it. |
+| 4.1–4.7 | description | move | The table is what route command `session-launch` computes. It moves to that Definition, as paragraph "The kinds, by target action". The Definition today points here for it. |
 | 5.1–5.2 | boundary | shorten | Pointer to `sessions.context`. |
-| 5.3–5.4 | description | cut | Restated in "A new planner session". |
+| 5.3–5.4 | description | move | A reset of a planner action overrides the table. `session-launch` is not built, so the sentence moves to its Definition, with the table (paragraph "The kinds, by target action"). |
 | 6.1–7.2 | description | cut | How a worker and an executor return is their own action's one route and command `session` ("`return`"). |
-| 8.1–8.2 | boundary | keep | A new planner session needs the owner's yes. |
-| 8.3–8.4 | description | cut | Route command `session-launch` asks as part of the transition (Definition, "How it settles and launches"). |
+| 8.1–8.3 | boundary | keep | A new planner session needs the owner's yes, and which yes counts. |
+| 8.4 | description | move | That the route's command asks otherwise. Moves to `session-launch`, paragraph "The kinds, by target action". |
 | 8.5 | boundary | keep | Nothing returns to the older session. |
 | 9.1–10.3 | description | shorten | The results of `return` are in command `session` ("`return`"). The agent's part stays: an undelivered result is picked up from the records. |
 | 11.1 | boundary | keep | After a return the turn ends. |
@@ -40,8 +40,8 @@ Command `session`'s Definition already states most of what these rules describe.
 | 12.2 | description | cut | Command `session` ("The packet") lists what it holds. |
 | 12.3 | boundary | keep | Authority comes from the receiver's own action. |
 | 13.1–13.2 | boundary | keep | When a session has finished; the agent judges it. |
-| 13.3 | boundary | shorten | Who closes it. The cleanup's part is in `sessions.cleanup`. |
-| 13.4 | boundary | shorten | No route closes a planner session. The owner's yes is in `sessions.planner-session`. |
+| 13.3 | boundary | shorten | Who closes it: kept here. The pointer to `sessions.cleanup` is dropped; the cleanup closes what is left whether or not this rule says so. |
+| 13.4 | boundary | keep | No route closes a planner session; only the owner's yes that names it does. |
 | 14.1 | description | cut | "What carries it" is required only of a `linked` rule. |
 
 ## sessions.context
@@ -87,7 +87,7 @@ Command `session`'s Definition already states most of what these rules describe.
 | 1.1–1.4 | boundary | keep | Only through the interface. |
 | 2.1–2.2 | description | cut | What a route's command does for the owner (`session-launch`). |
 | 3.1–3.8 | boundary | shorten | Where the pair comes from; no substitution; escalation. |
-| 4.1–5.8 | boundary | shorten | The approval table. The second half of the first row repeats `sessions.planner-session` ("Taking over or replacing"). |
+| 4.1–5.8 | boundary | shorten | The approval table, every row kept here. Only 4.1 and 4.2 are joined. |
 | 6.1–6.2 | boundary | shorten | A session outside a route. |
 | 7.1–7.3 | boundary | cut | The second row of the table says it, and `review.planning`'s step holds "plan only". |
 | 8.1–9.3 | boundary | keep | The launch setting. |
@@ -142,7 +142,7 @@ Command `session`'s Definition already states most of what these rules describe.
 | 8.3–8.6 | boundary | keep | A notice is not a result. |
 | 8.7 | description | cut | A dead process sends no notice (same paragraph of the Definition). "Picking up a result" already covers it. |
 | 9.1, 9.3 | boundary | keep | Report recorded progress. |
-| 9.2 | boundary | cut | `sessions.planner-session` ("A change's commands run in its worktree") says where to read. |
+| 9.2 | boundary | shorten | Where to read for a change: kept here, because `sessions.planner-session` is not on every card that carries this rule. |
 | 9.4 | description | cut | "There is no live feed" describes the harness. |
 | 10.1 | boundary | keep | A session with no owner waits in its turn. |
 | 10.2 | method | cut | The reason for 10.1. |

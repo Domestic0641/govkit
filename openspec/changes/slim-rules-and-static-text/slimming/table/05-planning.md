@@ -48,7 +48,7 @@ No command carries any of these rules. A cut here is method: something a capable
 | 3.1 | boundary | keep | Only the owner refines the outcome. |
 | 4.1–5.1 | boundary | shorten | The pause before work shifts to the user, and its route. "Existing security requirements stay controlling" restates `routing.working-mode` ("Safeguards remain"). |
 | 6.1–6.3 | boundary | shorten | Supporting work is not an outcome. |
-| 7.1 | boundary | cut | `planning.change-boundaries` ("Supporting work as a separate change") states the conditions itself. |
+| 7.1 | boundary | shorten | What a separate piece still preserves: kept here. The pointer to `planning.change-boundaries` for the conditions stays. |
 | 8.1 | boundary | keep | What making it an outcome needs. |
 | 9.1–9.2 | boundary | shorten | Proof apparatus is supporting work; joined to that paragraph. |
 | 9.3 | method | cut | A list of triggers for reconsideration "without being a prohibition". |
@@ -125,7 +125,7 @@ No command carries any of these rules. A cut here is method: something a capable
 | 5.1 | boundary | shorten | Statuses neither qualify nor block. |
 | 6.1–6.2 | boundary | shorten | Dependencies and planning ahead. |
 | 7.1–7.2 | boundary | shorten | An unapproved sequence. |
-| 7.3 | boundary | cut | `planning.unique-meaning` ("Coexistence without machinery") says it. |
+| 7.3 | boundary | keep | Independent items may be active together. `planning.unique-meaning` is not on every card that carries this rule. |
 | 8.1–8.2 | boundary | shorten | No change action moves the sequence. |
 | 9.1 | boundary | shorten | Realization is the owner's. |
 | 10.1 | boundary | shorten | The sequence impact of a correction. |

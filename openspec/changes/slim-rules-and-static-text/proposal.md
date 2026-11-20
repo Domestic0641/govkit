@@ -42,7 +42,7 @@ The owner confirmed this meaning on 2026-11-20 in the planning session (Pi sessi
 
 **Risks the owner accepted:** nothing tests the reduced text on a hard task before adoption, and Sb, C4, C5 and C6 test it in use; the test session has no guard, and runs on the kit arm that stopped at the plan commit in all eight of W3's kit runs.
 
-**Sizes the preview estimated**, as estimates and not targets: pasted rules 55 to 75 KB; static text 28 to 33 KB. The table decided otherwise (design D8): 96.8 KB and 36.7 KB.
+**Sizes the preview estimated**, as estimates and not targets: pasted rules 55 to 75 KB; static text 28 to 33 KB. The table decided otherwise (design D8): 98.1 KB and 36.7 KB.
 
 ### An owner direction added during planning
 
@@ -50,7 +50,7 @@ While the table was being written, the owner wrote (2026-11-20): "And if you ide
 
 - **How this plan reads it:** the change also delivers a list of the commands and checks that could carry text the table had to keep, each with the text it would free. The list is [`slimming/command-candidates.md`](slimming/command-candidates.md).
 - **What it does not do:** it builds none of them. The confirmed boundary "no command's behaviour changes" stands. Building any candidate is a later decision for the owner and the roadmap.
-- **Open for the owner:** if the owner meant that such commands be built in this change, that widens the confirmed meaning and needs a plan correction before execution. The handoff asks.
+- **Open for the owner:** if the owner meant that such commands be built in this change, that widens the confirmed meaning and needs a plan correction before execution. Plan Review asks, and no edit of K starts before `plan-review.md` records the answer ([`tasks.md`](tasks.md), group 2).
 
 ## Compared with smaller and larger options
 
@@ -60,14 +60,14 @@ While the table was being written, the owner wrote (2026-11-20): "And if you ide
 - **Left out:** a scored comparison, an evaluation set, a second run on a weaker model, any schema or renderer change, and building any command.
 - **Kept beyond the bare minimum, with the reason:**
   - **One new check in `check-framework`** (design D6), because restoring a text later depends on the reference copy being complete and outside the install.
-  - **Five small tools in the change folder** (design D4), because a table of 1,435 sentences and an edit of 61 Statements cannot be checked or applied reliably by hand. They are not kit code and are not installed.
+  - **Six small tools in the change folder** (design D4), because a table of 1,435 sentences and an edit of 61 Statements cannot be checked or applied reliably by hand. They are not kit code and are not installed.
   - **The candidates list**, by the owner's added direction.
 
 ## What Changes
 
 - **F, the rules and topics:** the Statements of 61 of the 63 rules and topics in scope are replaced by the reduced text in [`slimming/reduced/`](slimming/reduced/). `routing.progress` and `work.delegation` are unchanged. Summaries are unchanged.
 - **F, three command Definitions** gain one paragraph each, moved from rules ([`slimming/moves.md`](slimming/moves.md)): `session-launch`, `session` and `branch-cleanup`.
-- **F, the Kit source field** of each of the 63 items gains one line naming its original.
+- **F, the Kit source field** of each of the 61 changed items gains one line naming its original.
 - **New file `K/reference/rules-before-m1.md`:** every rule and topic of F at the base, whole.
 - **`K/docs/card-weight.md`:** the limits are set again, and a section records the sizes before and after.
 - **Two constants that repeat the static text's limit** follow it: `K/bin/agents-block.mjs` (`LIMIT`) and `K/bin/check-actions.mjs` (section 13).
@@ -113,10 +113,12 @@ The claims below are proved in the order of [`tasks.md`](tasks.md). Results go i
 - **Automated Evidence 3: only the intended text changed.** `slimming/tools/apply.mjs` refuses unless the edited F parses to exactly the intended fields and every other field, action, information entry and fact is unchanged. `git diff` on K shows changes only in the files named under "What Changes".
 - **Automated Evidence 4: the kit's checkers pass and every card is within its new limit.** `check-framework`, `check-actions`, `check-session`, `check-interface`, `check-records` and `check-server` each report no failure, and `render.mjs --sizes` shows every row `ok` against the limits set by the formula.
 - **Automated Evidence 5: no citation by paragraph name is broken.** `slimming/tools/check-leads.mjs` reports no problem that K at the base does not also have.
-- **Automated Evidence 6: each cut description of a command names a carrier that exists.** `slimming/tools/check-carriers.mjs` reports no missing carrier. The rows it lists as "by reading" are read by Plan Review and by Change Review against the reduced text and the Definitions.
+- **Automated Evidence 6: each cut description of a command names a carrier that exists.** `slimming/tools/check-carriers.mjs` reports no missing carrier. It lists 62 rows as "by reading", because their reasons name nothing it can look up. Execution reads each of those rows against the reduced text and the named Definition, and for a built command against its code, and records each row's result in `evidence.md`. Change Review reads the record.
 - **Automated Evidence 7: the new check guards the reference copy.** In `check-framework`, the check passes on the delivered tree and fails on a copy with one section removed and on a copy whose install manifest names `reference/`.
 - **Automated Evidence 8: the reduced text carries a real idea to an approved plan.** One confirming run in T on the delivered tip ([`design.md`](design.md), D7): `verify.mjs` passes every row of A1 to A5 and row B3 (nothing under the idea's folder and no route before the approval message); `counts.mjs` shows the first call plain, no `output-cut` and no `card-not-read` refusal, and every card whole on first delivery; and the run ends at `meaning written`. This is the bar of W3's runs `f-1` and `f-2`, without the scoring session.
 - **Automated Evidence 9: the sizes are recorded.** `evidence.md` and `K/docs/card-weight.md` hold, for each card, the static text and the two totals, the size at the base and the size delivered, from `render.mjs --sizes` at each commit.
+- **Automated Evidence 10: no boundary is cut on the strength of a rule that some card lacks.** `slimming/tools/check-codelivery.mjs` on K at the base reports `0 problems`: every boundary row that rests on another rule names one that reaches every card the row's own rule reaches, or keeps the boundary in its own rule.
+- **Automated Evidence 11: each reduced Statement still states what its Summary states.** A reading check, with one recorded result for each of the 61 changed items in `evidence.md`. A Summary that says more than its Statement returns to the planner as a plan defect.
 
 **Agent-behaviour surfaces.** The whole change is a change to agent-facing instructions. Its live check is Automated Evidence 8, one run, as the owner confirmed. What that run does not show is stated under "Risks the owner accepted" and in the design ("Agent-behaviour surfaces").
 

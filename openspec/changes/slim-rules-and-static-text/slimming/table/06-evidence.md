@@ -117,8 +117,8 @@ No command carries these rules, except that helper `model-roles` resolves the `l
 |---|---|---|---|
 | 1.1–2.1 | boundary | shorten | Observable evidence; nothing partial satisfies the outcome. |
 | 2.2 | method | cut | "Keep their own owners and stops" changes nothing an agent does. |
-| 3.1 | boundary | shorten | The burden boundary and the early check; `planning.outcome-fidelity` holds the detail. |
-| 3.2–3.3 | boundary | cut | `planning.outcome-fidelity` ("Pause before shifting work to the user") says it. |
+| 3.1 | boundary | shorten | The burden boundary and the early check: kept here. `planning.outcome-fidelity` holds the planning detail. |
+| 3.2–3.3 | boundary | shorten | What the early check's result means, and that blocked prerequisites keep their routes: kept here, because `planning.outcome-fidelity` is not on the executor's or the worker's card. |
 | 3.4 | boundary | keep | Execution never hands the owner system work. |
 | 4.1–4.2 | boundary | shorten | Real paths and the anchor scenario. |
 | 5.1–5.2 | boundary | shorten | The owner's observations. |

@@ -4,6 +4,8 @@ This is the summary the owner asked for in place of a stop to read the table (pr
 
 The sizes are of the Statements alone. Rendered sizes of the cards and of the static text, which add headings and the rest of a card, are in [`design.md`](../design.md), D8.
 
+**One exception to "boundary text stays".** 31 boundary sentences are cut because the same sessions still read the same boundary: in the same rule, in a preamble topic, in an always-on rule, or in a rule that is on every card this rule is on. `tools/check-codelivery.mjs` checks the last case. Every other boundary sentence is kept or shortened.
+
 `node tools/check.mjs <K at the base> --summary` prints this table.
 
 | Rule or topic | Where | Bytes before | Bytes after | Sentences kept / shortened / cut or moved | The largest cut, and why |
@@ -26,24 +28,24 @@ The sizes are of the Statements alone. Rendered sizes of the cards and of the st
 | `routing.progress` | static | 187 | 187 | 3 / 0 / 0 | Nothing is cut. |
 | `sessions.planner` | static | 1,319 | 1,065 | 6 / 4 / 3 | How the planner session is recognised is command `session`'s work (`osgk session find`). |
 | `sessions.planner-session` | pasted | 4,861 | 2,230 | 7 / 23 / 9 | The idea's label is command `session-label`'s Definition ("What it is", "Who writes it"). Where an idea's sessions run is in `sessions.launches` ("Where a session runs"). |
-| `sessions.route-kinds` | pasted | 4,625 | 1,956 | 10 / 13 / 16 | The table is what route command `session-launch` computes. It moves to that Definition, as paragraph "How the kind is settled", which today points here for it. |
+| `sessions.route-kinds` | pasted | 4,625 | 2,130 | 12 / 12 / 15 | The table is what route command `session-launch` computes. It moves to that Definition, as paragraph "The kinds, by target action". The Definition today points here for it. |
 | `sessions.context` | pasted | 4,282 | 2,835 | 14 / 26 / 2 | A reset the action's fields require is settled and recorded by the command. |
 | `sessions.owner-questions` | pasted | 3,253 | 2,033 | 3 / 21 / 6 | Applies `sessions.context` to this case and adds nothing. |
-| `sessions.launches` | pasted | 7,135 | 4,595 | 16 / 39 / 18 | Requirements on a harness's display, held as L1 to L4 in `docs/harness-adapters.md`, and `find`'s overview in command `session`. |
+| `sessions.launches` | pasted | 7,135 | 4,684 | 16 / 39 / 18 | Requirements on a harness's display, held as L1 to L4 in `docs/harness-adapters.md`, and `find`'s overview in command `session`. |
 | `sessions.from-a-follow-up` | pasted | 2,350 | 1,240 | 2 / 13 / 7 | What `--from-follow-up` does is command `session`'s. Its Definition names the option and points here, so the three sentences move there as paragraph "`--from-follow-up`". |
-| `sessions.waiting` | pasted | 3,853 | 2,649 | 12 / 16 / 9 | The meanings of `stalled` and `failed` are in command `session` ("`wait`"). The review's ceiling of sixty minutes is in `reviewer-dispatch`. |
+| `sessions.waiting` | pasted | 3,853 | 2,699 | 12 / 17 / 8 | The meanings of `stalled` and `failed` are in command `session` ("`wait`"). The review's ceiling of sixty minutes is in `reviewer-dispatch`. |
 | `sessions.orchestration` | pasted | 3,224 | 2,310 | 6 / 16 / 5 | Restate `sessions.context` ("Changing the model partway") and `sessions.waiting`. |
 | `sessions.cleanup` | pasted | 5,660 | 3,015 | 7 / 32 / 19 | An idle session the cleanup may not close is an "open session of a closed target", which "Listed with a recommendation" covers. |
 | `sessions.another-repository` | pasted | 1,570 | 1,177 | 9 / 4 / 3 | Preamble `follow-ups` ("Another repository") says when to ask. |
 | `planning.explore-stance` | pasted | 2,672 | 1,647 | 7 / 6 / 8 | Thinking deeply and opening directions is what a capable model does in discovery. |
 | `planning.minimum-sufficiency` | pasted | 6,568 | 2,866 | 5 / 18 / 5 | A design point about testing that the general rule covers. |
-| `planning.outcome-fidelity` | pasted | 5,693 | 2,653 | 8 / 19 / 5 | `planning.change-boundaries` ("Supporting work as a separate change") states the conditions itself. |
+| `planning.outcome-fidelity` | pasted | 5,693 | 2,898 | 8 / 20 / 4 | A list of triggers for reconsideration "without being a prohibition". |
 | `planning.protected-meaning` | pasted | 4,569 | 2,998 | 7 / 15 / 0 | Nothing is cut. |
 | `planning.change-boundaries` | pasted | 3,619 | 2,275 | 3 / 17 / 1 | Names the two steps that decide it. |
 | `planning.unique-meaning` | pasted | 2,542 | 1,600 | 5 / 6 / 2 | A rare case (two unfinished changes on one behaviour) whose handling follows from "Overlapping active changes". |
 | `planning.compose-existing` | pasted | 1,879 | 1,238 | 2 / 5 / 3 | Preferring the more maintainable design is ordinary practice. |
 | `records.privacy` | static | 958 | 889 | 3 / 1 / 0 | Nothing is cut. |
-| `roadmap.relationship` | pasted | 3,952 | 2,556 | 1 / 15 / 2 | Fact `sequence.item-status` defines each status in the same words, and helper `sequence-status` (built) derives and prints it. |
+| `roadmap.relationship` | pasted | 3,952 | 2,685 | 2 / 15 / 1 | Fact `sequence.item-status` defines each status in the same words, and helper `sequence-status` (built) derives and prints it. |
 | `roadmap.sequencing` | pasted | 1,313 | 987 | 1 / 6 / 1 | `planning.minimum-sufficiency` ("Not minimum files or words") says it. |
 | `research.sources-and-depth` | pasted | 3,878 | 1,570 | 2 / 10 / 7 | Planning the evidence before gathering it; "Budget and stop" keeps the limit. |
 | `research.credible-choices` | pasted | 1,579 | 854 | 3 / 3 / 3 | Framing the problem before narrowing. |
@@ -55,12 +57,12 @@ The sizes are of the Statements alone. Rendered sizes of the cards and of the st
 | `evidence.live-behaviour-check` | pasted | 3,818 | 2,392 | 4 / 15 / 2 | Recording that an alias's build is unknown. |
 | `verification.by-risk` | pasted | 859 | 680 | 0 / 5 / 0 | Nothing is cut. |
 | `verification.proportionate-tests` | pasted | 3,974 | 1,827 | 3 / 8 / 5 | A special case about link tests. |
-| `verification.observable-completion` | pasted | 3,988 | 2,195 | 3 / 10 / 4 | `planning.outcome-fidelity` ("Pause before shifting work to the user") says it. |
+| `verification.observable-completion` | pasted | 3,988 | 2,431 | 3 / 12 / 2 | "Keep their own owners and stops" changes nothing an agent does. |
 | `build.coding` | pasted | 1,424 | 916 | 4 / 3 / 3 | Conventions belong to each project. |
-| `review.rigor` | pasted | 4,912 | 2,996 | 9 / 12 / 6 | Where judgment stays, and testing a changed procedure's routing when the plan requires it. |
+| `review.rigor` | pasted | 4,912 | 3,044 | 10 / 12 / 5 | Where judgment stays, and testing a changed procedure's routing when the plan requires it. |
 | `review.isolation` | pasted | 1,647 | 1,352 | 2 / 8 / 1 | "The first delivery review of that plan then follows" says it carries forward. |
 | `review.correction-routing` | pasted | 8,300 | 5,578 | 12 / 33 / 7 | Restates "Where a correction goes". |
-| `recovery.bounded` | pasted | 6,614 | 3,718 | 5 / 27 / 6 | "When to stop and escalate" says it. |
+| `recovery.bounded` | pasted | 6,614 | 3,877 | 5 / 28 / 5 | "When to stop and escalate" says it. |
 | `recovery.mechanical-resolution` | pasted | 1,063 | 714 | 2 / 2 / 1 | "What carries it" is required only of a `linked` rule. The helper is named in the first paragraph. |
 | `recovery.spec-restoration` | pasted | 683 | 637 | 2 / 0 / 1 | "What carries it" is required only of a `linked` rule. The helper is named in the first paragraph. |
 | `recovery.archived-change` | pasted | 606 | 528 | 5 / 0 / 1 | "What carries it" is required only of a `linked` rule. |
@@ -70,6 +72,6 @@ The sizes are of the Statements alone. Rendered sizes of the cards and of the st
 | `owner.clear-communication` | pasted | 3,006 | 1,508 | 4 / 7 / 4 | `evidence.validate-relative-to-claim` ("Observed apart from inferred") holds the distinction. |
 | `work.delegation` | pasted | 527 | 527 | 5 / 0 / 0 | Nothing is cut. |
 | `docs.one-owner` | pasted | 4,244 | 2,221 | 7 / 9 / 6 | Grouping consumers, and what consumers state. |
-| `docs.quality` | pasted | 3,145 | 1,625 | 5 / 6 / 5 | A pointer back to `owner.clear-communication`, which points here. |
+| `docs.quality` | pasted | 3,145 | 1,764 | 6 / 6 / 4 | A pointer back to `owner.clear-communication`, which points here. |
 | **Static text, Statements** | | 46,893 | 35,859 | | |
-| **Pasted rules, Statements** | | 166,586 | 96,808 | | |
+| **Pasted rules, Statements** | | 166,586 | 98,077 | | |

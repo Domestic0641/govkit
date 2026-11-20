@@ -14,6 +14,8 @@ Each section below is appended, as written, to the end of the named command's De
 | Any other Profile, such as `executor`, `worker` or `reviewer`; or Context `fresh` or `fork` | hand the work to another session |
 | No target action: the route ends in an outcome, or goes to the routing layer | continue here |
 
+A reset of a planner action's context (`sessions.context`) overrides the table. The route is then of the third kind, whatever the table gives: the target action runs in the target's planner session, which is now a new one (`sessions.route-kinds`, "A new planner session"). A new planner session needs the owner's yes that names the older one. When no earlier yes named it, the command asks for it, as part of the transition.
+
 ## session
 
 **`--from-follow-up`.** With `--from-follow-up <id>`, `start` reads the follow-up and takes from it the target and the entry action: `idea.intent` for a new or an existing idea, and for a change the latest action its records allow to start (`routing.entry-action`). It starts a planner session labelled for that target, in the project's primary checkout (`sessions.launches`, "Where a session runs"). The packet carries the follow-up: its id, its summary, the owner's words and its analysis note. If the destination already has a planner session, the call starts nothing and returns that session's name.

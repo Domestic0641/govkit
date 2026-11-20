@@ -4,7 +4,7 @@
 //   1. writes <kit>/reference/rules-before-m1.md: every preamble topic and every rule of framework.md as it stands, whole
 //      (id, title and every field), with a short header. It refuses when the file already exists.
 //   2. replaces the Statement (and the Summary, where reduced/ gives one) of each item reduced/ holds;
-//   3. adds to that item's Kit source one line naming its section of the reference file;
+//   3. adds to each changed item's Kit source one line naming its section of the reference file;
 //   4. appends each section of moves.md to the Definition of the command it names;
 //   5. writes framework.md. Every edit replaces one field's text in place; no other byte of the file changes.
 // It refuses, changing nothing, when reduced/ names an id framework.md lacks, when moves.md names an unknown command, when a
@@ -49,7 +49,9 @@ const setField = (where, id, name, value) => { const [from, to] = part(where), h
 // 2 and 3. the reduced text and the pointer
 let changed = 0; const want = [];
 for (const [id, body] of reduced) { const x = byId.get(id), red = reducedOf(body), w = doc.topics.includes(x) ? 'preamble' : 'Rules', setF = (...a) => setField(w, ...a);
-  if (String(x.fields.Statement).trim() !== red.statement) changed++;
+  const same = String(x.fields.Statement).trim() === red.statement && (red.summary == null || String(x.fields.Summary).trim() === red.summary);
+  if (same) continue;                                 // an item the change leaves as it was gets no edit and no pointer
+  changed++;
   setF(id, 'Statement', red.statement); want.push([w, id, 'Statement', red.statement]);
   if (red.summary != null) { setF(id, 'Summary', red.summary); want.push([w, id, 'Summary', red.summary]); }
   const ks = `${String(x.fields['Kit source'] ?? '').trim()}\nReduced by change \`slim-rules-and-static-text\` (roadmap item M1). The text before it: \`${REF}\`, section \`${id}\`.`.trim();
@@ -62,7 +64,7 @@ for (const [w, id, name, v] of want) if (norm(lists(after)[w].find(x => x.id ===
 const strip = d => JSON.stringify(Object.entries(lists(d)).map(([w, list]) => list.map(x => ({id: x.id, fields: Object.fromEntries(Object.entries(x.fields).filter(([k]) => !want.some(e => e[0] === w && e[1] === x.id && e[2] === k)).map(([k, v]) => [k, norm(v)]))}))));
 if (strip(after) !== strip(doc)) stop('a field outside the intended edits changed');
 if (JSON.stringify(after.actions) !== JSON.stringify(doc.actions) || JSON.stringify(after.information) !== JSON.stringify(doc.information) || JSON.stringify(after.facts) !== JSON.stringify(doc.facts)) stop('the actions, information or facts changed');
-console.log(`${reduced.size} items in reduced/, ${changed} with a changed Statement; ${moves.size} Definitions extended; reference copy of ${all.length} items (${Buffer.byteLength(reference)} bytes)`);
+console.log(`${reduced.size} items in reduced/, ${changed} changed; ${moves.size} Definitions extended; reference copy of ${all.length} items (${Buffer.byteLength(reference)} bytes)`);
 if (!write) { console.log('nothing written (run with --write)'); process.exit(0); }
 mkdirSync(dirname(refPath), {recursive: true}); writeFileSync(refPath, reference); writeFileSync(fpath, out);
 console.log(`wrote ${REF} and framework.md`);

@@ -38,7 +38,7 @@
 
 **Pause before shifting work to the user.** Pause before turning an unexpected real-use problem into a user task or proof of completion: a missing requirement, a new manual input for what the system could observe or restore, a returning workaround, or an acceptance that could pass without the important interaction. If that evidence could change the outcome or the plan, send it through `review.dispose`.
 
-**Supporting work serves its objective.** Supporting work (prerequisites, split changes, helpers, proof work and apparatus) serves the objective that made it necessary. Moving it into another file, component, sequence item or change does not make it a separate outcome. Making it an outcome, or a durable capability, needs useful value now and the owner's explicit approval; possible later reuse is not enough.
+**Supporting work serves its objective.** Supporting work (prerequisites, split changes, helpers, proof work and apparatus) serves the objective that made it necessary. Moving it into another file, component, sequence item or change does not make it a separate outcome. It may be its own sequence item or change only under the conditions `planning.change-boundaries` states, and the separate piece still preserves the original objective, the discovery reason, the relevant requirements and the stopping conditions. Making it an outcome, or a durable capability, needs useful value now and the owner's explicit approval; possible later reuse is not enough.
 
 **The burden boundary.** When the change materially affects how a user or operator works, or promises less operational burden, state with only the detail that protects the promise: where the user starts, the important interaction, the reproducible work the system must do, the actions that genuinely need the user, and the work that must not shift back to them. Never make it a form for a trivial change.
 
@@ -116,7 +116,7 @@
 
 **Dependencies and planning ahead.** The change executes only when its item's real dependencies are met. It may be planned ahead of an unmet prerequisite only with the owner's planning-only authority, naming the target, the missing prerequisite, the reason and the later condition for going further. Never infer execution permission from a sequence's existence.
 
-**An unapproved sequence.** A sequence not yet approved may inform planning only with the owner's authorization, attributed with its source, commit and limits and never represented as approved. Missing or ambiguous sequence evidence stops the dependent effect without assuming another source.
+**An unapproved sequence.** A sequence not yet approved may inform planning only with the owner's authorization, attributed with its source, commit and limits and never represented as approved. Missing or ambiguous sequence evidence stops the dependent effect without assuming another source. Independent dependency-ready items may be active together, each change targeting one item, after material overlaps are resolved.
 
 **No change action moves the sequence.** No change action activates an item, selects a successor, or realizes or abandons the objective. Changing an item's result, scope or order goes back through `idea.propose-sequence` for the owner's approval. Every review checks whether the change still fits its item and whether what was learned changes the sequence.
 

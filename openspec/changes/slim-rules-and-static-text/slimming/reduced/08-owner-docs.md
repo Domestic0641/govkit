@@ -80,7 +80,7 @@ To protect the presiding context and conserve tokens, delegate bounded, independ
 
 ## docs.quality
 
-**For the reader and the task.** Write durable documents for their reader and the reader's task: plain and direct, complete, accurate to current behaviour, with the essentials first. Keep agent process narration, lifecycle history and delivery history out of user and operator documents.
+**For the reader and the task.** Write durable documents for their reader and the reader's task: plain and direct, complete, accurate to current behaviour, with the essentials first. Keep agent process narration, lifecycle history and delivery history out of user and operator documents. Preserve conditions, distinctions, responsibilities, consequences, permissions, uncertainty, safety rules, authority boundaries and stops.
 
 **Facts and currency.** Verify factual claims against their authoritative source. Keep a time-bound fact scoped and dated rather than turning it into an enduring claim, and remove stale instructions and links once their replacement is established.
 

@@ -6,7 +6,7 @@
 
 **What coverage means.** The baseline is the last independently reviewed commit and the claims that review covered. New: the target has no baseline. Bounded: every changed surface and direct effect is known, protected meaning is stable, and earlier review and proof are rechecked only where their evidence or assumptions changed. Effectively new: replacement-level reframing or extensive interacting changes make the target equivalent to a first review. Unbounded: scope, authority, effects or evidence dependencies cannot be established reliably, which is a blocked cause. Bounded names what is rechecked, never a smaller scope or rigor.
 
-**Bounded or effectively new.** A correction is bounded unless it replaces the result or its framing; size and owner-approved meaning changes do not make it effectively new. The agent may only propose effectively new, with its reason, and it takes effect after the owner's yes, which also approves the isolated review that follows.
+**Bounded or effectively new.** A correction is bounded unless it replaces the result or its framing; size and owner-approved meaning changes do not make it effectively new. The agent may only propose effectively new, with its reason, and it takes effect after the owner's yes, which also approves the isolated review that follows. Recheck a returned correction at bounded scope.
 
 **An owner-requested review.** It still gets its complete scope and proportional rigor; it is not narrowed automatically. Preserve input the owner supplied for the disposition.
 
@@ -68,7 +68,7 @@ A plan correction after delivery reaches execution again, so that the code match
 
 ## recovery.bounded
 
-**Retry only with a credible correction.** When an attempt fails (a test, a build, a tool or environment error, a run against a real system), retry only with a credible correction for a known cause, with a new reason each time, that keeps the protected meaning and stays within the assigned scope. An unknown cause justifies no further run; safe inspection may continue to find it.
+**Retry only with a credible correction.** When an attempt fails (a test, a build, a tool or environment error, a run against a real system), retry only with a credible correction for a known cause, with a new reason each time, that keeps the protected meaning and stays within the assigned scope. An unknown cause justifies no further run; safe inspection may continue to find it. Review rounds have their own limit: two correction rounds run unattended, and on the third `review.dispose` stops for the owner (`review.correction-routing`).
 
 **What may be changed.** A correction leaves unchanged the approved result or claim, the required behaviour, the success and failure conditions, the limits, and anything the run deliberately holds fixed (prompts, inputs, code under test, models, tools, comparisons). Never change a fixed subject or condition to improve an observed result. Fixing implementation, tests or fixtures to reach the approved result is permitted during execution. Record the change and its reason in the evidence entry, and preserve the failed run unchanged.
 

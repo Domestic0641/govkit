@@ -82,7 +82,7 @@ No command carries these rules.
 | 1.1–1.3 | boundary | shorten | For the reader and the task. |
 | 1.4 | description | cut | A pointer back to `owner.clear-communication`, which points here. |
 | 2.1 | method | cut | "Insert no other lens or checklist": nothing asks for one. |
-| 2.2 | boundary | cut | `owner.clear-communication` ("Simplification keeps every condition") and "Before an entry is written" say it. |
+| 2.2 | boundary | keep | What a document preserves. `owner.clear-communication` is not on every card that carries this rule. |
 | 3.1 | boundary | keep | Facts and currency. |
 | 4.1–4.3 | boundary | shorten | Organization. |
 | 5.1 | method | cut | Inspecting the set of related documents; `docs.one-owner` ("One treatment per consumer") holds the duty. |

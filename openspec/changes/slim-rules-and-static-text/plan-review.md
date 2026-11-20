@@ -1,0 +1,117 @@
+# Plan Review: slim-rules-and-static-text
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent a34a07f0), on 2026-11-20.
+- **Placement:** branch `change/slim-rules-and-static-text`, base `95b6d77c5` (local `main`), tip `62bafc445`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/slim-rules-and-static-text`, clean.
+- **Readiness:** `openspec status`: proposal, design and tasks complete; specs skipped (`skip_specs: true`); `openspec validate --strict` passes.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change slim-rules-and-static-text --target-ref main`: `passed`, no paths, no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Deep. The change rewrites the rule text that every session reads, and its proof includes paid live sessions.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`. The pair came from the host's `plan-reviewer` role: `claude-bridge/claude-opus-5-5`, `medium` (setting `ask-on-escalation`). `paseo-session: contained (pi-reviewer)`, session `0a04766f`, status `completed`, markers and Limitations found (12,093 bytes). The repository post-check passed; it cannot detect pushes or writes outside the worktree. The result is usable.
+
+### Stage 1 result
+
+Six Review Findings (RF1 to RF6) and a Limitations section. The full text is in the reviewer's session file, `~/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-slim-rules-and-static-text--/2026-11-20T05-26-30-610Z_01a1f76b-a9d2-705d-bfa9-840c124d7832.jsonl`.
+
+### Stage 2 dispositions
+
+Checks made in this session, not taken from the reviewer:
+
+- For RF1, a script listed every boundary row that is cut or shortened and names another rule, and compared the actions that cite each rule (`rulesOf` in `K/bin/lib/framework.mjs`). The reviewer had confirmed one failing row. The script found eleven.
+- For RF2, the Definition of `session-launch` in F was read (line 5125 on), with the original sentences 4.1 to 8.5 of `sessions.route-kinds`. The other two moves were read against their original sentences and hold.
+- For RF6, `apply.mjs` was read: it added the pointer line to all 63 items.
+
+#### RF1. A boundary cut as "stated elsewhere" can vanish from cards that lack the other rule
+
+- **Disposition:** accepted. Correction class: bounded, inside the confirmed meaning ("boundary text stays").
+- **What was found.** Eleven rows rested on a pasted rule that some card of the row's own rule does not carry. Seven were cuts and four were shortenings.
+- **Correction.**
+  - The sentences are back in the reduced text, shortened where they could be: `sessions.waiting` 9.2; `planning.outcome-fidelity` 7.1; `roadmap.relationship` 7.3; `verification.observable-completion` 3.2 and 3.3; `review.rigor` 4.3; `recovery.bounded` 1.3; `docs.quality` 2.2; `sessions.route-kinds` 13.4; and the second half of the first row of the approval table in `sessions.launches`.
+  - Two shortenings already kept the boundary in their own rule (`sessions.route-kinds` 13.3, `verification.observable-completion` 3.1). Their reasons now say so.
+  - A new tool, `slimming/tools/check-codelivery.mjs`, makes the check repeatable. It reports `12 boundary rows rest on another rule; 0 problems`. It is Automated Evidence 10 and task 1.2a.
+  - Design D1 states the rule. `summary.md` states the exception to "boundary text stays" and its count, 31 sentences.
+- **Effect on sizes.** Pasted Statements are 98,077 bytes after the change, not 96,808. Design D8 holds the new card sizes and limits.
+
+#### RF2. `sessions.route-kinds` lost a specification of an unbuilt command, and the table named the wrong carrier
+
+- **Disposition:** accepted, all three parts. Correction class: bounded, under owner decision 1 (a description of an unbuilt command moves into its Definition).
+- **Correction.**
+  - Rows 5.3 and 5.4 (a reset of a planner action overrides the table) now move to the Definition of `session-launch`, after the table.
+  - Row 8.3 (which yes counts as the owner's yes) is a boundary and stays in the rule. Row 8.4 (the command asks otherwise) moves to the same Definition paragraph.
+  - The row for 4.1 to 4.7 and `summary.md` name the paragraph as `moves.md` does: "The kinds, by target action".
+
+#### RF3. The owner's open question about building commands is not gated in the tasks
+
+- **Disposition:** accepted. **Owner decision required.**
+- **Correction.** Task group 2 now starts only when this record holds the owner's answer. The proposal and the design's Open Questions say the same.
+- **The question for the owner** is under "Owner decisions" below.
+
+#### RF4. Direct Paseo control is not approved
+
+- **Disposition:** accepted. **Owner decision required.** The plan already withheld tasks 6.4, 6.5 and 6.7 until this record holds the approval. No correction to the plan.
+
+#### RF5. The proof falls short of the roadmap's carrier standard, and nothing proves the Summary invariant
+
+- **Disposition:** accepted. Correction class: bounded; proof only.
+- **Correction.**
+  - Automated Evidence 6 and task 2.5 now give the count of "by reading" rows (62) and require one recorded result for each row in `evidence.md`, naming the file for a built command.
+  - Automated Evidence 11 and task 2.7 are new: each of the 61 Summaries is read against its reduced Statement, with one recorded result for each item.
+  - Either reading that fails returns to the planner as a plan defect.
+- **Not done at planning.** The 62 rows and the 61 Summaries were not read again in this round. The readings are execution work with a recorded result, and Change Review checks the record.
+
+#### RF6. The Kit source pointer was wrong for the two unchanged items
+
+- **Disposition:** accepted. Correction class: bounded.
+- **Correction.** `apply.mjs` now skips an item whose Statement and Summary are unchanged, so `routing.progress` and `work.delegation` get no pointer line. The reference copy still holds all 66 items. Design D6's check already covers only the items whose Kit source names the reference file.
+
+**Minimum sufficiency.** No correction changes the outcome, the scope, the boundaries or the effect envelope. The corrections add one small tool and two reading tasks, each for a gap in proof that the roadmap item's own boundary requires to be closed. Nothing else was added.
+
+**Sequence impact:** none.
+
+### Owner decisions
+
+Both are asked at control return. Neither is answered yet.
+
+1. **The candidate commands.** The owner wrote during planning: "And if you identify new commands that shoudn en considered to slim it further then that shoukd be part of this." The plan reads this as "list them" and builds none; `slimming/command-candidates.md` lists eight. Building any of them would widen the confirmed meaning ("no command is built") and needs a plan correction first.
+2. **Direct Paseo control for the confirming run.** W3's driver runs `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`, only on the agents it starts for this change in T's workspace; and `paseo project` and `workspace create` only if T's are no longer listed. At most three sessions, on `claude-bridge/claude-opus-5-5` low.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, a Change Update return in the same session.
+- **Coverage:** `bounded`. The corrections restore reviewed meaning and add proof; they replace neither the result nor its framing. **Rigor:** Focused. **Stage 1:** in this session; no helper call.
+- **Baseline:** round 1's reviewed commit `62bafc445`, preserved. The corrections are its successor.
+- **Practice archive**, on the clean successor commit: `passed`, no paths, no whitespace findings.
+
+### Bounded recheck
+
+Each changed surface was checked. Earlier proof was repeated only where its inputs changed.
+
+| Surface | Check | Result |
+|---|---|---|
+| Table and reduced text | `check.mjs <base K> --sizes` | `0 problems`; static 46,893 to 35,859; pasted 166,586 to 98,077 |
+| RF1 | `check-codelivery.mjs <base K>` | `12 boundary rows rest on another rule; 0 problems` |
+| RF2, RF6 | `apply.mjs --write` on a scratch clone at `62bafc445` with the corrected folder | `63 items in reduced/, 61 changed; 3 Definitions extended; reference copy of 66 items`; 61 pointer lines in F |
+| Reference copy | `check-reference.mjs` | `66 items compared; 0 problems` |
+| Citations by lead | `check-leads.mjs` | 55 checked, 0 problems; one citation was already broken at the base |
+| Carriers | `check-carriers.mjs` | 48 found, 62 by reading, 0 missing |
+| Kit checkers, on the scratch clone with the limits of D8 | `check-framework`, `check-actions`, `check-records`, `check-session`, `check-server`; `render.mjs --sizes` | 0 FAIL; every row within its new limit |
+| Plan | `openspec validate --strict`; `openspec status` | valid; planning complete |
+
+`check-interface` was not run again in this round. It passed on the first reduced text, and the corrections add sentences to rules without changing any command, heading or Summary. It runs at execution (Automated Evidence 4).
+
+### Acceptance preview
+
+| Label | Planned proof | Preview |
+|---|---|---|
+| Automated Evidence 1 to 7, 9, 10 | Tools and kit checkers | Each has a task with an expected output. All ran clean on the scratch clone in this round, except the new `check-framework` check (7), which is written at execution |
+| Automated Evidence 6 (reading part), 11 | Recorded readings | Tasks 2.5 and 2.7; a failure returns to the planner |
+| Automated Evidence 8 | One confirming live run | Blocked until owner decision 2 |
+| Human Acceptance 1, 2 | The owner's reading of `summary.md` and of the candidates list | The owner's, at acceptance |
+
+### Result
+
+**Not yet stable: two owner decisions are open** (round 1, "Owner decisions"). No finding remains open otherwise. Execution has not started and is not authorized until the plan is stable.

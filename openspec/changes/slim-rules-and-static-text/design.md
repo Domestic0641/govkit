@@ -38,7 +38,7 @@ The roadmap's reading (2026-11-20) judged about 75 KB of the rule text to be des
 - **Decisions.** `keep`, `shorten`, `cut` and `move`. The roadmap names three; `move` is a cut whose text goes to a command's Definition.
 - **A row covers one sentence or a run of them** that share a kind, a decision and a reason. One row per sentence would be 1,435 rows, with most reasons repeated. `S/tools/check.mjs` proves that each sentence is in exactly one row, so nothing is skipped.
 - **Sentences are numbered by a tool**, `S/tools/split.mjs`, so a row's reference is exact and can be checked.
-- **A boundary may be cut only where another rule or topic states it.** The row's reason names that rule. This is the one case the roadmap's "boundary text is kept" does not cover, and it applies its own principle: one statement of a boundary is enough. There are 39 such sentences.
+- **A boundary may be cut only where the same sessions still read it.** The row's reason names where: the same rule, a preamble topic, an always-on rule, or a pasted rule that every action citing this rule also cites. This is the one case the roadmap's "boundary text is kept" does not cover, and it applies its own principle: one statement of a boundary is enough. There are 31 such sentences. `S/tools/check-codelivery.mjs` checks every boundary row, cut or shortened, whose reason names another rule: that rule must reach every card this rule reaches, or the reason must say that the boundary is "kept here". Plan Review found seven rows that failed this, and their sentences were put back.
 - **Alternative rejected:** judging whole rules. It would hide which sentence of a rule is the boundary.
 
 ### D2. A description is cut only when its carrier was read
@@ -71,14 +71,14 @@ A move changes no behaviour: each paragraph describes what the Definition's comm
 - **`S/tools/apply.mjs`** writes the reference copy first, then replaces each Statement in place, adds the pointer line to each Kit source, and appends the moves. It edits only those fields. It refuses if the edited F does not parse to exactly the intended fields, or if any other field, action, information entry or fact differs.
 - **Why a tool.** Sixty-one Statements edited by hand is sixty-one chances of a slip, and the executor would have nothing to check the result against. The tool was run on a scratch clone at this plan's tip; D8's figures come from that run.
 - **Why in the change folder.** The tools serve this one adoption. They are not kit code, are not installed, and are archived with the change.
-- **Summaries are unchanged.** Each reduced Statement still states everything its Summary says, as schema §8 requires. `routing.primary-idea-first` gains the sentence "Never write into several ideas from one action", which its Summary had and its Statement lacked.
+- **Summaries are unchanged.** Each reduced Statement still states everything its Summary says, as schema §8 requires. No tool can check that, so execution reads each of the 61 Summaries against its reduced Statement and records the result for each rule (tasks, 2.7; Automated Evidence 11). `routing.primary-idea-first` gains the sentence "Never write into several ideas from one action", which its Summary had and its Statement lacked.
 - **The Statement style of schema §8 is kept:** paragraphs of one idea, each opening with a bold lead. `check.mjs` checks it.
 
 ### D5. The originals: one file, written before anything changes
 
 - **`K/reference/rules-before-m1.md`** holds all 66 rules and topics of F at the base, each with its title and every field, including the three items this change does not reduce. One file is easier to compare and to restore from than 66.
 - **It is written by `apply.mjs` before the first edit**, from the same parse, and `S/tools/check-reference.mjs` compares it with F at the base.
-- **The pointer.** Each reduced item's Kit source gains: "Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `<id>`." No card shows Kit source (`check-framework` checks that).
+- **The pointer.** The Kit source of each of the 61 changed items gains: "Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `<id>`." No card shows Kit source (`check-framework` checks that).
 - **Never sent to a session.** `K/install-manifest.txt` and `.openspec-kit/distribution.txt` do not name `reference/`, and no command reads it. Helper `rule` prints the reduced Statement.
 - **Alternative rejected:** leaving the originals to Git history. The owner asked to keep the original of everything for reference, and a file is found without knowing a commit.
 
@@ -111,26 +111,26 @@ Measured with `render.mjs --sizes` at the base and on a scratch clone of this pl
 
 | Item | At the base | After | New limit |
 |---|---|---|---|
-| `idea.intent` | 92,816 | 65,979 | 73,000 |
-| `idea.research` | 70,862 | 48,866 | 54,000 |
+| `idea.intent` | 92,816 | 66,027 | 73,000 |
+| `idea.research` | 70,862 | 49,227 | 55,000 |
 | `research.execute` | 37,473 | 24,462 | 27,000 |
-| `idea.propose-sequence` | 79,785 | 55,453 | 61,000 |
-| `change.propose` | 107,978 | 76,817 | 85,000 |
-| `change.write` | 101,826 | 67,928 | 75,000 |
-| `change.execute` | 111,101 | 79,259 | 88,000 |
-| `execute.worker` | 43,436 | 28,194 | 32,000 |
-| `change.complete` | 109,981 | 84,895 | 94,000 |
-| `review.planning` | 144,116 | 92,825 | 103,000 |
-| `review.delivery` | 105,026 | 68,841 | 76,000 |
-| `review.worker` | 23,738 | 17,131 | 19,000 |
-| `review.dispose` | 114,556 | 78,882 | 87,000 |
+| `idea.propose-sequence` | 79,785 | 55,746 | 62,000 |
+| `change.propose` | 107,978 | 77,239 | 85,000 |
+| `change.write` | 101,826 | 68,755 | 76,000 |
+| `change.execute` | 111,101 | 80,154 | 89,000 |
+| `execute.worker` | 43,436 | 28,728 | 32,000 |
+| `change.complete` | 109,981 | 85,712 | 95,000 |
+| `review.planning` | 144,116 | 94,094 | 104,000 |
+| `review.delivery` | 105,026 | 69,797 | 77,000 |
+| `review.worker` | 23,738 | 17,179 | 19,000 |
+| `review.dispose` | 114,556 | 79,531 | 88,000 |
 | Static rule text | 47,749 | 36,715 | 41,000 |
-| Reference small change, designed | 653,622 | 510,752 | 562,000 |
-| Reference small change, in full | 959,527 | 674,883 | 743,000 |
+| Reference small change, designed | 653,622 | 513,450 | 565,000 |
+| Reference small change, in full | 959,527 | 680,651 | 749,000 |
 
 - **The formula** is W1's: the measured figure plus 10%, rounded up to the next 1,000 bytes.
-- **Statements alone:** the static items go from 46,893 to 35,859 bytes (24% less), and the pasted rules from 166,586 to 96,808 (42% less).
-- **Against the preview's estimates.** The preview estimated 55 to 75 KB for the pasted rules and 28 to 33 KB for the static text, and said they were not targets. The table gives 96.8 KB and 36.7 KB. The difference is boundary text: of 1,435 sentences, 1,109 are boundary that is kept or shortened, 39 are boundary stated elsewhere, 95 are method and 192 are description.
+- **Statements alone:** the static items go from 46,893 to 35,859 bytes (24% less), and the pasted rules from 166,586 to 98,077 (41% less).
+- **Against the preview's estimates.** The preview estimated 55 to 75 KB for the pasted rules and 28 to 33 KB for the static text, and said they were not targets. The table gives 98.1 KB and 36.7 KB. The difference is boundary text: of 1,435 sentences, 1,118 are boundary that is kept or shortened, 31 are boundary stated elsewhere, 95 are method and 191 are description.
 - **`K/docs/card-weight.md`.** In "The budget", the Projected and Limit columns are set from the delivered figures, and the sentence above the table says so. A new section, "After M1", holds the table above with the delivered figures. "The projection" stays as W1's record and is marked as such in one sentence.
 - **Two constants repeat the static text's limit** and follow it: `LIMIT` in `K/bin/agents-block.mjs`, and the figure in the pattern of `K/bin/check-actions.mjs` section 13. Both are 53000 today.
 
@@ -203,4 +203,4 @@ None. No project outside T has v2 installed. To undo, revert the delivery commit
 
 ## Open Questions
 
-- **The owner's added direction** (proposal, "An owner direction added during planning"): this plan reads it as a list of candidates and builds none. If the owner meant building them, the plan is corrected before execution.
+- **The owner's added direction** (proposal, "An owner direction added during planning"): this plan reads it as a list of candidates and builds none. If the owner meant building them, the plan is corrected before execution. Plan Review asks the owner, and task group 2 does not start until `plan-review.md` records the answer.

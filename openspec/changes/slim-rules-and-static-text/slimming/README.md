@@ -16,6 +16,7 @@ This folder holds what change `slim-rules-and-static-text` (roadmap item M1) dec
 | `tools/check-reference.mjs` | Compares the reference copy with K at the base commit. |
 | `tools/check-leads.mjs` | Finds text that cites a rule's paragraph by its name, and reports a name that no longer exists. |
 | `tools/check-carriers.mjs` | For each row that cuts a description of a command, checks the carrier that the row names. |
+| `tools/check-codelivery.mjs` | For each boundary row that rests on another rule, checks that the other rule reaches every card this rule reaches. |
 | `tools/sections.mjs` | Reads the `## id` sections. The other tools share it. |
 
 ## How to read the table
@@ -50,8 +51,8 @@ A built command prints its Definition, after the first paragraph, each time it i
 
 ## The order of the tools
 
-1. On the base commit: `node tools/check.mjs <K>` reports `0 problems`.
+1. On the base commit: `node tools/check.mjs <K>` and `node tools/check-codelivery.mjs <K>` each report `0 problems`.
 2. `node tools/apply.mjs <K> --write` writes `K/reference/rules-before-m1.md` and edits `K/framework.md`. It changes only the fields it names and refuses anything else.
 3. `node tools/check-reference.mjs <K> <K at the base>`, `node tools/check-leads.mjs <K> <K at the base>` and `node tools/check-carriers.mjs <K>`.
 
-`check.mjs` and `split.mjs` read the original Statements, so they are run on K at the base commit, never on K after `apply.mjs`. To get K at the base, run `git archive 95b6d77c5 openspec-kit2 | tar -x -C <empty folder>`.
+`check.mjs`, `check-codelivery.mjs` and `split.mjs` read the original Statements, so they are run on K at the base commit, never on K after `apply.mjs`. To get K at the base, run `git archive 95b6d77c5 openspec-kit2 | tar -x -C <empty folder>`.

@@ -20,13 +20,13 @@
 
 **Which session the work is handed to.** `sessions.context` settles which session receives handed work: the one that already holds it, a branch of that session, or a fresh one.
 
-**A new planner session.** When the context is reset for a planner action, the new session takes the planner's work over. It is started only once the owner's explicit yes names the older planner session (`sessions.planner-session`, "Taking over or replacing"). Nothing returns to the older session.
+**A new planner session.** When the context is reset for a planner action, the new session takes the planner's work over. It is started only once the owner's explicit yes names the older planner session (`sessions.planner-session`, "Taking over or replacing"). The owner's yes to an effectively new correction is that yes when its question named the session. Nothing returns to the older session.
 
 **Return to the planner session.** The route's command delivers the packet once and tells you the result. When the packet could not be delivered now, the result stays in the records and the planner session picks it up (`sessions.waiting`, "Picking up a result"). After a return, do not wait for a reply: your turn ends.
 
 **What a packet holds.** A packet tells a session what to enter, and explains nothing more. The receiving session reads everything else from the repository, and takes its authority from its own action and the records (preamble `context-rules`).
 
-**When a session has finished.** A session that has returned, or that has taken its route, stays open and idle, because the work may come back to it. It has finished when its work needs it no more: a reviewer, once its result is read; a worker, once its unit is verified; an executor, once its change is integrated; and any session, once another has taken its work over. The session that started it closes it then (`osgk session close`). No route closes a planner session by itself.
+**When a session has finished.** A session that has returned, or that has taken its route, stays open and idle, because the work may come back to it. It has finished when its work needs it no more: a reviewer, once its result is read; a worker, once its unit is verified; an executor, once its change is integrated; and any session, once another has taken its work over. The session that started it closes it then (`osgk session close`). No route closes a planner session by itself: a planner session is closed only on the owner's explicit yes that names it.
 
 ## sessions.context
 
@@ -84,7 +84,7 @@ Nothing else is a reason.
 
 | Owner act | Launches it covers |
 |---|---|
-| The approved meaning of a change | a fresh planner session for the change, when a route needs one |
+| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
 | The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
 | An approved orchestration | every launch it names |
 | Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
@@ -141,7 +141,7 @@ A launch setting never implies an approval of meaning, an acceptance or a public
 
 **A session that stops without returning.** A session that you started may end its turn without taking a route or returning. The notice you then receive is not a result. Read what the session did. Then carry its work on in that session (`send`), take its question to the owner through the planner (`sessions.owner-questions`), or close it and do what the step that started it says for a failure. Never start a second session for the same work.
 
-**Say what is running, and how far it is.** When the owner writes while another session is working on the target, report that session's progress before you answer: its name, the tasks done and still open in the task ledger (fact `plan.progress`), and its last commit. Report only what the session has recorded.
+**Say what is running, and how far it is.** When the owner writes while another session is working on the target, report that session's progress before you answer: its name, the tasks done and still open in the task ledger (fact `plan.progress`), and its last commit. For a change, read both in the change's worktree. Report only what the session has recorded.
 
 **A session with no owner.** A session that runs a whole action and starts workers, such as an executor, waits for them in its turn with repeated `wait` calls, however long they take.
 

@@ -11,7 +11,7 @@
 | 3.7 | description | cut | A helper's refusal text does not change coverage; `revision` is not a value. Both describe the old tooling. |
 | 3.8 | boundary | keep | Documentation decision and surfaces are reviewed separately. Moved to the last paragraph. |
 | 4.1–4.2 | boundary | shorten | Bounded unless it replaces the result. |
-| 4.3 | boundary | cut | `review.correction-routing` ("Bounded corrections route automatically") says a correction returns for a bounded recheck. |
+| 4.3 | boundary | keep | A returned correction is rechecked at bounded scope. `review.correction-routing` is on `review.dispose` only. |
 | 5.1–5.2 | boundary | shorten | An owner-requested review. |
 | 6.1–6.2 | boundary | shorten | What every review does. The list of fifteen qualities is cut to those a model would not list unasked. |
 | 7.1 | method | cut | How to judge completeness, correctness and coherence. |
@@ -64,7 +64,7 @@
 |---|---|---|---|
 | 1.1, 2.1 | boundary | shorten | The rule and its reach. |
 | 1.2 | boundary | cut | "When to stop and escalate" says it. |
-| 1.3 | boundary | cut | `review.correction-routing` ("The limit stops for the owner") holds the review limit. |
+| 1.3 | boundary | shorten | Review rounds have their own limit: kept here. `review.correction-routing` is not on every card that carries this rule. |
 | 3.1–4.3 | boundary | shorten | What a correction rests on and may change. |
 | 5.1 | boundary | shorten | Before trying again. |
 | 6.1–6.2 | boundary | shorten | The fastest faithful check. |
