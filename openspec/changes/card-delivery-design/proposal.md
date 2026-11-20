@@ -135,6 +135,12 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
    the outputs is scored blind by a third session (owner: "should it be
    a blind review?", then "apprvoe"; design D12), and set beside cost
    in the assessment.
+12. **The owner's choice** (2026-11-20, "Approve", to the five
+    decisions of design D13): parts with the standing line and the
+    refusal; the other modes and the setting removed; reprinting after
+    a compaction kept and tested by `fc-1`; the final proof's bar on
+    delivery calls only; `record-header`, the single-change route and
+    rule summaries left for follow-ups.
 
 **Against the smallest complete plan** (as confirmed):
 
@@ -170,11 +176,13 @@ The owner confirmed this meaning on 2026-11-19 in the planner session
 - The live comparison runs: up to eight counted runs, then scoring,
   assessment and recommendation by Fable 5.2 (`live-check.md`).
 
-**After the owner's choice (by Change Update, D9):** the design text for
-the chosen design is drafted; the mode setting and unused modes are
-removed; the standing line is kept or removed; checkers and tests are
-adapted; reprinting after a compaction and G16 are decided; and the
-final proof runs (`live-check.md` section 11a).
+**After the owner's choice (by Change Update, D9 and D13):** parts is
+kept with the standing line and the refusal; the mode setting and the
+`by-name`, `steps` and `harness` modes are removed, and the kit's
+extension stores only, as before; checkers and tests are adapted; the
+design text drafted in D13 is written; reprinting after a compaction is
+kept and G16 is settled as a limit of the route check; and the final
+proof runs (`live-check.md` section 11a).
 
 ## Capabilities
 
@@ -209,7 +217,9 @@ payload (design, "Specification impact").
   `bin/action.mjs` (including its usage line), `bin/lib/action-start.mjs`,
   `bin/rule.mjs`, `bin/lib/given.mjs`, `bin/agents-block.mjs`, a new
   `bin/lib/delivery-mode.mjs`, and `bin/check-actions.mjs` for tests;
-  for arm 4 only, `pi/session-store.js` and `bin/check-session.mjs`.
+  for arm 4 only, `pi/session-store.js`, `bin/lib/given.mjs` and
+  `bin/check-session.mjs`, returned to their base content after the
+  choice (D13).
   Other files only where a task names them.
 - **K documentation:** `README.md` (the comparison modes, then the chosen
   design); `docs/test-environment.md` ("Known faults", at cleanup).
@@ -278,6 +288,9 @@ end of each task group.
 
 #### Automated Evidence 2: Each mode prints and refuses as designed
 
+After the choice (D13), only parts remains: its tests, including the
+byte-for-byte test, stay; the tests of the removed modes go with them.
+
 Tests in `check-actions.mjs`, for each built mode and for the four
 actions: the start output, parts, outline and steps hold what D4 to D6
 give them; `--step` refuses `step-not-read` out of order; a route
@@ -299,7 +312,7 @@ text stays within its limit.
 
 #### Automated Evidence 5: Arm 4's rule message is sent once and counted as held
 
-Only if arm 4 is built. A test with a stand-in `pi` object: a start
+Only while arm 4 is built; removed with it after the choice (D13). A test with a stand-in `pi` object: a start
 writes `rules-<n>.json`, the extension's `tool_result` handler sends one
 `osgk.rules` message with its text and deletes the request; `given`
 counts the rules in it as held; a later start loads none of them again,
@@ -331,16 +344,19 @@ owner's choice.
 #### Automated Evidence 9: The final proof holds
 
 A live check: `live-check.md`, section 11a. `f-1` and `f-2` valid and
-passing claim A's rows A1 to A5, with DL1 true, DL2 and DL3 zero and
-every output whole on first delivery; `fc-1` if reprinting is kept or
-`harness` is chosen; scored in
-`live-check/scores-final.md` by the second Fable 5.2 session. This is the
+passing claim A's rows A1 to A5, with DL1 true, no delivery call cut or
+refused (`output-cut`, `card-not-read`) and every output whole on first
+delivery; other refusals recorded (D13, decision 3); `fc-1`, since
+reprinting is kept; scored in
+`live-check/scores-final.md` by the third Fable 5.2 session. This is the
 roadmap's primary real-use proof.
 
 #### Automated Evidence 10: The design text matches the chosen design
 
-Set by the Change Update (design D9): the drafted text is in the four
-files, within their limits, and the checkers are clean.
+Set by the Change Update (design D13): the text D13 drafts is in
+`schema/action-schema.md` §8b, `docs/card-weight.md`, `framework.md`
+(helper `rule`) and `docs/harness-adapters.md`; `render.mjs --sizes`
+shows every item `ok`; the checkers are clean.
 
 #### Automated Evidence 11: Only the planned files changed
 
@@ -356,7 +372,9 @@ proposal's "Impact" names, plus any added by the Change Update.
 #### Human Acceptance 1: The owner chooses the design
 
 The owner chooses from `assessment.md` (design D9). The choice and its
-words are recorded in `evidence.md` and in the Change Update.
+words are recorded in `evidence.md` and in the Change Update. Done
+2026-11-20: "Approve" (design D13; `plan-review.md`, "The owner's
+choice").
 
 #### Human Acceptance 2: The owner accepts the delivery
 

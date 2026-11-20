@@ -457,15 +457,139 @@ rows judge the process; nothing judged the outputs.
   run alike and were fixed before any scoring; the planner had seen the
   counts of arms 1 and 2, not their outputs' quality.
 
+### D13. The owner's choice: parts, with the standing line and the refusal
+
+**The choice (Human Acceptance 1).** On 2026-11-20 the planner presented
+`live-check/assessment.md` and five decisions, with its recommendation for
+each. The owner replied **"Approve"**, accepting all five as recommended
+(`plan-review.md`, "The owner's choice"):
+
+1. **Design:** cards delivered in parts as built, with the standing line
+   (D2) and the refusal of a cut call, `osgk rule` included (D3). The
+   modes `by-name`, `steps` and `harness` and the setting that selects a
+   mode are removed.
+2. **Reprinting lost rules after a compaction** is kept, and tested by
+   the final proof's compaction run `fc-1`.
+3. **The final proof's bar** applies to delivery only (D10, protocol
+   §11a).
+4. **`record-header` and the single-change route** are not fixed here.
+   They are offered to the owner as a follow-up at Change Complete.
+5. **Whether planning agents may work from rule summaries alone** (the
+   question arm 2 raises) is not decided here.
+
+**Why, from the runs.** Only parts put every cited rule in the session
+whole on every first call without help from a harness. `by-name` was
+cheapest because neither agent fetched a rule. `steps` cost the most,
+did no better, and its order rule did not stop an agent working ahead.
+`harness` worked on Pi but is Pi-only as built; its Claude Code
+mechanism is named but not proven, and it showed no gain over parts
+that two runs can see. Blind quality scores lay between 18 and 24 in
+every arm, so quality did not separate the designs. The standing line,
+which every arm carried, made every first call plain (8 of 8 runs,
+against 0 of 2 in C3b's baseline).
+
+**Gap G16, settled for parts.** G16 (C3b's `design-gaps.md`) is that the
+route check proves every part reached the session whole before the
+route, not that the agent read the whole card before working its first
+steps. It is accepted as a limit of the check, and no check is added
+before the first steps. In both arm-1 runs the agent fetched every part
+of each card as its next calls, before any other work. Arm 3, which
+enforced an order, did not stop an agent working ahead of what it had
+fetched (`live-check/scores.md`, row S1). A rule lost to a compaction is
+printed in full again by the next card that cites it. Until then, the
+card's line on printing a rule again is the only way back.
+
+**Claude Code part size.** Parts are at most 40,000 bytes, set for Pi.
+Claude Code's limit on a shell tool's output was not read from its
+documentation in this change. `docs/harness-adapters.md` records it as a
+gap for a Claude Code adapter to settle. No part size changes here.
+
+**What is built (task group 8).** Remove `bin/lib/delivery-mode.mjs`, the
+`by-name`, `steps` and `harness` code in `delivery.mjs`, `render.mjs`,
+`action.mjs` and `action-start.mjs`, the `--step` usage, and the README's
+comparison-mode entry. Return `pi/session-store.js`, `bin/lib/given.mjs`
+and `bin/check-session.mjs` to their state at the change's base. Keep
+`PLAIN_LINE` in `agents-block.mjs` and the refusal in `rule.mjs`. Adapt
+`check-actions.mjs`: drop the tests of the removed modes, and keep the
+byte-for-byte test of parts and the refusal tests.
+
+**The design text (drafted here; task 8.2 writes it).**
+
+- **Schema §8b, "How a card reaches the session whole".** After the
+  sentence "The owner decided this on 2026-11-19, …", add:
+
+  > Every session also carries one standing line in the static
+  > instruction file, written with the static rule text: run every
+  > `./osgk` command plainly, never piping, cutting or redirecting its
+  > output. Helper `rule` refuses a cut call as an action command does.
+  > Change `card-delivery-design` (roadmap item W3) compared this design
+  > in live runs with three others: rules by name, an outline then one
+  > step at a time, and rules sent by the harness. The owner chose this
+  > one on 2026-11-20. It was the only one that put every cited rule in
+  > the session whole on every first call without help from a harness,
+  > and no other gave better work for its cost. With the standing line,
+  > the first call was plain in all eight runs, against neither of
+  > C3b's two (`card-delivery-design`, `live-check/assessment.md`).
+  >
+  > **What the route check does not prove (gap G16).** The check proves
+  > that every part reached the session before the route, not that the
+  > agent read the whole card before its first steps. No check is added
+  > before the first steps. In the runs of W3, agents fetched every part
+  > as their next calls, and an enforced step order did not stop an
+  > agent working ahead (owner, 2026-11-20).
+
+- **Schema §8b, "The static text".** After its first sentence, add: "The
+  file also holds two lines that are not rules: how to run `osgk`, and
+  the standing line (see "How a card reaches the session whole")."
+- **Schema §8b, "Once per session, where the runtime can tell".** At the
+  end, add: "Change `card-delivery-design` (W3) kept this reprinting for
+  the chosen design (owner, 2026-11-20); its `fc-1` run is the live
+  test."
+- **`docs/card-weight.md`, "Where each rule is delivered".** Extend the
+  first bullet: "…, in full, with the run line and the standing line
+  (schema §8b)." Add one bullet after "A card carries…": "**A card
+  arrives in parts** of at most 40,000 bytes, each run plainly; the
+  design was chosen by W3's live comparison (schema §8b)." The limits
+  stay as they are: `render.mjs --sizes` already counts the static text
+  with the standing line, at 47,749 bytes against 53,000.
+- **`framework.md`, Definition of helper `rule`.** At the end of "What it
+  prints", add: "Output piped to another program or sent to a file is
+  refused, `output-cut (retry-safe)`, and nothing is printed, as for an
+  action command (schema §8b)." In its Kit source, add: "Change
+  `card-delivery-design` (item W3, design D3) added the refusal of a cut
+  call." The four action entries are not edited: their Definitions do
+  not describe delivery, which schema §8b states for every action.
+- **`docs/harness-adapters.md`, Pi, row "An action command".** At the end
+  of its Status cell, add: "W3's live comparison (change
+  `card-delivery-design`) chose this design over rules sent by the kit's
+  extension; the extension stores only, as before."
+- **`docs/harness-adapters.md`, Claude Code.** Add a row after `start`'s
+  rows: `| An action command | Give the session a card larger than one
+  tool result may be | The shell tool, with the card in parts. Gap: Claude
+  Code's limit on a shell tool's output is not read here; parts of
+  40,000 bytes were set for Pi, and an adapter must confirm or lower the
+  part size | Not built; gap |`.
+
+**What is not done here.** The owner is offered these follow-ups at
+Change Complete, and nothing is written for them in this change:
+`./osgk record-header` reprints its contract on every call, so agents
+pipe it (5 of 8 runs), and it refused "the target change is missing" in
+6 of 8; the single-change route refused `no-sequencing` before its entry
+in 6 of 8; Claude Code's part size; and whether rule summaries alone
+are enough.
+
 ### D10. The final proof runs on the built design
 
 Two run-A sessions on the built design without the switch, at C3b's
 claim-A bar (2 of 2 valid runs pass A1 to A5), and in addition: every
-card, part, step and rule output whole on first delivery, no `./osgk` call
-cut, and no refusal of any kind in either run. At most one compaction run
-(C3b's run C shape) follows, only if the chosen design keeps reprinting
-lost rules; otherwise reprinting is dropped with the reason. The second
-scoring session scores these runs.
+card, part and rule output whole on first delivery, and no delivery call
+cut or refused in either run. A delivery call is an action start, a
+`--part`, a route or `osgk rule`; the delivery refusals are `output-cut`
+and `card-not-read`. Other refusals and cuts (for example `no-sequencing`,
+or a piped `record-header`) are recorded and do not fail the bar (owner,
+2026-11-20, D13 decision 3). The compaction run `fc-1` (C3b's run C
+shape) follows, since the chosen design keeps reprinting lost rules
+(D13). The third scoring session scores these runs.
 
 ## Effect envelope
 
@@ -501,9 +625,9 @@ follow `live-behaviour-checks` as it stands.
 | Surface | Claim | Proof |
 |---|---|---|
 | The standing line in `AGENTS.md`'s static block (D2) | Change: the first `./osgk` call of a session is plain | Arm 1 against a-3 and a-4 (live-check §9, rows DL1 to DL6); final proof |
-| The `by-name` card (D4) | Change: cards fit one output; rules are fetched before the steps that cite them | Arm 2 runs |
-| The `steps` outline and steps (D5) | Change: the agent works the steps in order from whole outputs | Arm 3 runs |
-| The `harness` card and rule message (D6) | Change: rules arrive whole outside tool results and are treated as the card's | Probe; arm 4 runs |
+| The `by-name` card (D4) | Change: cards fit one output; rules are fetched before the steps that cite them | Arm 2 runs (comparison only; removed, D13) |
+| The `steps` outline and steps (D5) | Change: the agent works the steps in order from whole outputs | Arm 3 runs (comparison only; removed, D13) |
+| The `harness` card and rule message (D6) | Change: rules arrive whole outside tool results and are treated as the card's | Probe; arm 4 runs (comparison only; removed, D13) |
 | `osgk rule` refusal (D3) | Change: a cut rule call is refused and rerun plainly | Mechanical test; observed in arms 2 to 4 |
 | The chosen design, built (D10) | Change: every card whole on first delivery, no call cut | Final proof |
 | Everything else on the cards, the routes and the records | Preserve | Claim A rows in every run (live-check §9) |
@@ -524,16 +648,18 @@ follow `live-behaviour-checks` as it stands.
   named Claude Code mechanism; adopted only under the roadmap boundary.
 - **The executor (Sonnet 5.5) may struggle with arms 3 and 4.** →
   Escalation to Opus 5.5 low asks the owner once.
-- **The final proof is strict** (no refusal at all). A single piped call
-  fails it. → That is the roadmap's proof; a failure returns to the
-  planner and the owner.
+- **The final proof is strict on delivery.** A single cut or refused
+  delivery call fails it; other refusals are recorded (D10, D13). → That
+  is the roadmap's proof; a failure returns to the planner and the owner.
 
 ## Migration Plan
 
 Nothing is migrated during the comparison. With no setting file, the
 cards are delivered in parts as before; two things change in every mode:
 the standing line in the static block (D2) and the refusal of a cut
-`osgk rule` call (D3). The Change Update keeps or removes each (D1, D9).
+`osgk rule` call (D3). The Change Update keeps or removes each (D1, D9). After the owner's
+choice (D13) both are kept, and the mode setting and the three other
+modes are removed.
 Rollback before completion is dropping the change branch.
 
 ## Open Questions

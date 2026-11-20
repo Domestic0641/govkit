@@ -241,23 +241,48 @@ to the planner, and never blocks group 7's arms 1 to 4.
 
 ## 8. After the owner's choice
 
-The planner's Change Update (design D9) replaces this group's tasks with
-exact ones before execution resumes. As planned now:
+The owner chose parts, with the standing line and the refusal, on
+2026-11-20 (design D13). These tasks replace the group as first planned.
 
-- [ ] 8.1 Build the chosen design without the mode setting: remove
-  `delivery-mode.mjs`, the setting and the unused modes, with their
-  README and usage entries; keep or remove the standing line and the
-  `osgk rule` refusal as chosen; if `harness` is not chosen, restore the
-  extension's header and the `check-session.mjs` check; adapt the
-  checkers and tests.
-- [ ] 8.2 Edit the design text as the Change Update drafts it (AE 10).
-- [ ] 8.3 The final proof (protocol §11a): free checks and the
-  rehearsal; one setup session; `f-1`, `f-2`; `fc-1` if reprinting is
-  kept or `harness` is chosen.
-- [ ] 8.4 The second scoring session scores the final proof into
-  `live-check/scores-final.md` (AE 9).
+- [ ] 8.1 Build the chosen design without the mode setting (design D13,
+  "What is built"):
+  - remove `bin/lib/delivery-mode.mjs` and every use of it;
+  - remove the `by-name`, `steps` and `harness` code from
+    `bin/lib/delivery.mjs`, `bin/lib/render.mjs` (`BY_NAME_SENTENCE`,
+    `HARNESS_SENTENCE`, `renderSteps`, `rulesMessage` and what only they
+    use), `bin/action.mjs` (with its usage line: no `--step`) and
+    `bin/lib/action-start.mjs`;
+  - return `pi/session-store.js`, `bin/lib/given.mjs` and
+    `bin/check-session.mjs` to their content at the change's base
+    (`git merge-base HEAD main`), and check that nothing else used them;
+  - keep `PLAIN_LINE` in `bin/agents-block.mjs` and the refusal in
+    `bin/rule.mjs`;
+  - in `README.md`, remove the comparison-mode entry and the `--step`
+    usage line; say in the action entry that `osgk rule` refuses a cut
+    call too;
+  - in `bin/check-actions.mjs`, drop the tests of the removed modes, and
+    keep the byte-for-byte test of parts (AE 2, as amended), the refusal
+    tests (AE 3) and the standing-line tests (AE 4).
+  The checkers are clean (AE 1); commit.
+- [ ] 8.2 Write the design text exactly as design D13 drafts it, in
+  `schema/action-schema.md` §8b, `docs/card-weight.md`, `framework.md`
+  (helper `rule`) and `docs/harness-adapters.md` (Pi and Claude Code).
+  The checkers are clean and `render.mjs --sizes` shows every item `ok`
+  (AE 10); commit.
+- [ ] 8.3 The final proof (protocol §11a): remove
+  `T/.git/osgk-delivery-mode` if it is there, and rebuild T from the tip;
+  the free checks and the rehearsal; one setup session with the `parts`
+  row of §5a; `f-1`, `f-2`; then `fc-1`. Sessions: 4, giving 22 of 24.
+  A failed bar stops and returns to the planner.
+- [ ] 8.4 The third scoring session (Fable 5.2 medium) scores `f-1`,
+  `f-2` and `fc-1` into `live-check/scores-final.md` (AE 9).
 - [ ] 8.5 Cleanup (protocol §13), including the "Known faults" entries in
-  `K/docs/test-environment.md`. Write the final records of `evidence.md`:
-  sessions used against the budget, AE 11 and AE 12.
+  `K/docs/test-environment.md`: the probe was started in T; the probe's
+  leftover Paseo workspace `wks_6deb6ed84c9631c5` (listed, not archived);
+  and the escalation-2 entry of §13. Correct `evidence.md` where it gives
+  the session cap as 22: it is 24. Write the final records of
+  `evidence.md`: sessions used against the budget, AE 11 and AE 12, and
+  the follow-ups for the owner at Change Complete (design D13, "What is
+  not done here").
 - [ ] 8.6 The checkers are clean; `openspec validate card-delivery-design
   --strict` passes; commit; hand off to Change Review.

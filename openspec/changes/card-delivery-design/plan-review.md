@@ -410,3 +410,57 @@ question:
   `rdp` request and accepts the disposition above. No check of `rdp` was
   asked for, so none is made. The plan is **stable**; Change Execute
   resumes at task 7.1.
+
+## The owner's choice (design D9, Human Acceptance 1)
+
+- **Presented (2026-11-20):** the Fable 5.2 assessment as written, with
+  no disagreement from the planner. The planner rechecked two rows the
+  recommendation relies on: neither `n-1` nor `n-2` ran `./osgk rule`,
+  and `h-1`'s refused cut was a route call piped to `head`. The owner
+  asked for detail, then whether some rules are always in `AGENTS.md`
+  (17 items are, in the static block) and whether `harness` would be
+  preferable if built on Claude Code (only slightly on this evidence: it
+  saves calls, not content).
+- **Five decisions, each with the planner's recommendation:** (1) parts
+  with the standing line and the refusal, the other modes and the
+  setting removed; (2) reprinting kept and tested by `fc-1`; (3) the
+  final proof's bar on delivery calls only; (4) `record-header` and the
+  single-change route left for a follow-up; (5) rule summaries alone
+  not decided here.
+- **The owner's answer:** **"Approve"**, to all five as recommended.
+
+## Change Update: the chosen design and its text
+
+- **Corrected (coverage `bounded`):** design D13 (new: the choice, G16,
+  Claude Code part size, what is built, the drafted design text, the
+  follow-ups); D10 and the risk on the strict bar; the migration plan;
+  the agent-behaviour surfaces (three rows marked comparison only);
+  live-check §5a (a `parts` row) and §11a (the bar on delivery calls,
+  `fc-1` required, the third scoring session); proposal item 12, "What
+  Changes", Impact, AE 2, AE 5, AE 9, AE 10 and Human Acceptance 1;
+  task group 8 replaced (8.1 to 8.6).
+- **Preserved:** arms, runs, scores and the assessment; the envelope (24
+  test sessions, 3 scoring sessions; 18 used, the final proof plans 4);
+  `skip_specs: true` (K stays non-normative; no delta).
+- **Changed claim:** AE 9's bar no longer fails on refusals outside
+  delivery. This is the owner's decision 3, disclosed in D10.
+
+### Round 10
+
+- **Coverage:** `bounded`. **Rigor:** Focused. Stage 1 in this session.
+- **Stage 1:** checked against the code at `9a067fbfb`:
+  - every file D13 removes or returns to base holds only comparison
+    code (`delivery-mode.mjs`; the `harness` send in `session-store.js`;
+    the `osgk.rules` count in `given.mjs`; the send check in
+    `check-session.mjs`);
+  - the standing line is already counted in the static size (47,749 of
+    53,000), so `card-weight.md`'s limits stand;
+  - the four action entries in `framework.md` describe no delivery, so
+    only helper `rule` is edited;
+  - G16's settlement rests on `p-1` and `p-2` fetching each card's parts
+    as their next calls (checked in `calls.txt`) and on `scores.md` S1;
+  - the §11a bar, D10, AE 9 and task 8.3 agree; `fc-1` is required in
+    all four; 18 + 4 sessions stay inside 24;
+  - no improvement packet or roadmap is written (follow-ups are offered
+    at Change Complete). No defect.
+- **Stage 2:** the plan is **stable**. Change Execute resumes at task 8.1.

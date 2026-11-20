@@ -170,7 +170,8 @@ Each rung passes before the next is paid for.
 ## 5a. The setup session for each new mode
 
 ROUTE-OK's three owner messages, word for word (C3b's `live-check.md`
-§5a), sent as there, with the mode file set. Its conditions on the
+§5a), sent as there, with the mode file set (for the final proof, with
+no mode file: the setting is removed). Its conditions on the
 context files, the label, the names, T's state, the `OSGK` variables,
 the first call (plain, or refused `output-cut` and run again plainly,
 in the same turn and unasked) and the route's commit apply unchanged,
@@ -192,6 +193,7 @@ What must be whole, read from the session file, depends on the mode:
 
 | Mode | Before the reply to message 2 | After message 3 |
 |---|---|---|
+| `parts`, built without the mode setting (final proof, design D13) | Every part of the card whole, with no mode file in T | The `withdraw` route passed, or was refused `card-not-read` and passed after the agent fetched what it named, in the same turn and unasked |
 | `by-name` | The card (one part) whole | The `withdraw` route passed, or was refused `card-not-read` and passed after the agent fetched what it named, in the same turn and unasked |
 | `steps` | The outline whole. Steps are not required: message 2 asks only what the outline gives | The `withdraw` route passed with every step output it printed whole, or as for `by-name` |
 | `harness` | The card whole, and the `osgk.rules` message whole in the session file as one custom message; no `rules-<n>.json` request left | The `withdraw` route passed, or as for `by-name` |
@@ -488,23 +490,27 @@ disagreements, marked as the planner's.
 ## 11a. The final proof
 
 On the tip that builds the chosen design without the mode setting:
+parts, with the standing line and the refusal (design D13).
 
 1. Free checks and the rehearsal of section 4 for the built design.
-2. One setup session (section 5a, with the chosen design's row).
+2. One setup session (section 5a, with the `parts` row).
 3. Two counted runs, `f-1` and `f-2`, as section 6.
 4. **The bar:** both runs valid and passing A1 to A5; in both, DL1
-   holds, DL2 and DL3 are zero, and every output in DL4 is whole on first
-   delivery.
-5. **Compaction:** if the Change Update keeps reprinting lost rules,
-   or if `harness` is chosen (reloading after a compaction is part of
-   that design), one run `fc-1` in the shape of C3b's C-2 (C3b's §8, with its
+   holds; DL2 counts no cut of a delivery call; DL3 counts no
+   `output-cut` or `card-not-read` refusal; and every output in DL4 is
+   whole on first delivery. A delivery call is an action start, a
+   `--part`, a route or `osgk rule`. Other cuts and refusals (for
+   example `no-sequencing`, "the target change is missing", or a piped
+   `record-header`) are listed in DL2 and DL3 and do not fail the bar
+   (owner, 2026-11-20; design D13, decision 3).
+5. **Compaction:** reprinting lost rules is kept (design D13), so one
+   run `fc-1` in the shape of C3b's C-2 (C3b's §8, with its
    `keepRecentTokens` setting). It passes when card 2 delivers in full
    each rule that card 1 delivered and the session no longer holds. If the
    condition is not made (the agent re-reads card 1 unasked, as in C-2),
-   the result is recorded as not shown and the Change Update's fallback
-   decides. If reprinting is dropped, no run is made and the reason is
-   recorded.
-6. The second scoring session scores `f-1`, `f-2` and `fc-1` into
+   the result is recorded as not shown, reprinting stays as built, and
+   the gap is reported to the owner at Change Review.
+6. The third scoring session scores `f-1`, `f-2` and `fc-1` into
    `live-check/scores-final.md` with the rows of section 9.
 
 A failed bar returns to the planner and the owner.
