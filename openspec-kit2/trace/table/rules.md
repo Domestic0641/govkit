@@ -345,6 +345,30 @@ New rule, `pasted`. It holds sentences 5.1–5.2 and 7.1–8.2 of `review.rigor`
 
 New rule, `pasted`. It holds sentences 2.1–2.3 of `work.delegation`. Cited by steps of `change.write`, `change.execute`, `review.planning`. These are the steps that cited the rule it was split from, outside the four built actions; each later group narrows the list to the steps that use it when it rewrites its actions.
 
+## sessions.from-a-follow-up
+
+Applies: `pasted` at the base, `fetched` now. Whole rule, now `fetched`. Named by the preamble topic `follow-ups`, "Start now". No step cited it at the base, so no card carried it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–5.2 | rule · kept |  |  |
+
+## sessions.another-repository
+
+Applies: `pasted` at the base, `fetched` now. Whole rule, now `fetched`. Named by the preamble topic `follow-ups`, "Another repository". It gains sentence 15.4 of `follow-ups`. No step cited it at the base, so no card carried it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–6.1 | rule · kept |  |  |
+
+## follow-ups.outside-governed
+
+New rule, `fetched`. It holds sentences 13.2–14.2 of the preamble topic `follow-ups`. Named by that topic, "Outside GOVERNED", which every session carries.
+
+## follow-ups.common-purpose
+
+New rule, `fetched`. It holds sentences 17.2–18.3 of the preamble topic `follow-ups`. Named by that topic, "Common purpose", which every session carries.
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.

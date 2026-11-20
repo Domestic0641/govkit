@@ -55,10 +55,10 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 [`adoption/examples/b-always-on-split.md`](adoption/examples/b-always-on-split.md) is applied as it stands.
 
-- [ ] 5.1 Apply example B: the preamble topic `follow-ups`, the two new fetched rules, the two session rules made `fetched`, and their rows.
-- [ ] 5.2 Sort the other seven preamble topics and the eleven rules with `Applies: always`, sentence by sentence, by the model, "The always-on text". For each line that names a fetched rule, confirm that it is enough to recognise the situation in a session with no card.
-- [ ] 5.3 Where a sentence moves onto a card of a later group, write it into that action's step now and give the row; the later group rewrites the step around it.
-- [ ] 5.4 The gate for G2. Record the size of the static text at the base and now. Commit.
+- [x] 5.1 Apply example B: the preamble topic `follow-ups`, the two new fetched rules, the two session rules made `fetched`, and their rows.
+- [x] 5.2 Sort the other seven preamble topics and the eleven rules with `Applies: always`, sentence by sentence, by the model, "The always-on text". For each line that names a fetched rule, confirm that it is enough to recognise the situation in a session with no card.
+- [x] 5.3 Where a sentence moves onto a card of a later group, write it into that action's step now and give the row; the later group rewrites the step around it.
+- [x] 5.4 The gate for G2. Record the size of the static text at the base and now. Commit.
 
 ## 6. G3: the facts
 

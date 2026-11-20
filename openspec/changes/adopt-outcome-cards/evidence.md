@@ -256,3 +256,46 @@ Each of the four action sections has its "Structural changes" table (63 differen
 | Rows read | no worker was used in this group; the executor wrote every row |
 
 Two Bash calls that ran the checkers reached the tool's time limit (the first had no longer limit set; the second waited on a process name that matched itself). They started nothing but the read-only checkers, which were run again to the end.
+
+## Task group 5: G2, the always-on text
+
+### Task 5.1: example B applied
+
+- The topic `follow-ups` has the four paragraphs of the example, word for word, and no paragraph "During execution" or "In OPERATE"; its other paragraphs are unchanged.
+- `follow-ups.outside-governed` and `follow-ups.common-purpose` are in the Rules catalogue after `routing.open-items-at-a-close`, as the example gives them.
+- `sessions.from-a-follow-up` and `sessions.another-repository` are `fetched`, each with the sentence added to its Kit source; `sessions.another-repository` has the paragraph "What the new session enters".
+- The rows and the four "New text" lines are in `K/trace/table/always-on.md`, and the four rule sections in `rules.md`.
+- Row 12.1–12.3 rests on `plan-executable` of `change.execute`: "at each task boundary" and "take the blocked route" are on that card. G6 must keep them.
+
+### Task 5.2: the other seven topics and the eleven always-on rules
+
+Each paragraph was read against the model, "The always-on text". Three sentences changed; every other sentence stays, word for word.
+
+| Element | Result | Why |
+|---|---|---|
+| `routing.owner-messages`, `routing.working-mode`, `routing.target`, `routing.entry-action`, `routing.focus`, `sessions.planner`, `owner.requests` | whole | Each governs what a session may do before any action has started (example B, "What follows the same way"). The numbered steps for DIRECT stay: the first must happen before any tool call, so a fetch could not deliver it in time |
+| `routing.feedback`, `routing.progress`, `records.privacy` | whole | Each can apply at any message or any step, in any mode |
+| `routing.primary-idea-first` | one sentence shortened | 1.4 named "the action's review entry", which three of the four built actions no longer write. It names the Self-check section too |
+| `blocked-route`, `context-rules`, `record-header`, `findings-route` | whole | Each holds at any step of any action |
+| `open-items` | two sentences shortened | 8.2 pointed to the paragraph of `follow-ups` that example B removed; 9.2 pointed to paragraphs that are now in `routing.open-items-at-a-close` and on the card of `change.propose` |
+| `how-to-work` | first line corrected | Correction 7: "The always-on rules are in your instruction file, and they apply to every step." |
+| `how-to-read-a-step` | whole | On no card and not in the static text; its section says whom it reaches |
+
+- **No further rule was split off.** Two candidates were weighed and left: the numbered steps for DIRECT in `routing.working-mode`, and the paragraphs of `routing.primary-idea-first` for a request that touches several ideas. Both apply before a card exists, in a session that has only the static text, and no run in this change can show an agent fetching them there.
+- **The lines that name a fetched rule in the static text** are the four of example B. Each names its situation in words a session with no card can recognise: the owner's "now" to a follow-up; an item noticed in DIRECT, OPERATE or READ-ONLY; the owner's yes to raising an item in another repository; recommending a merge of ideas.
+- The always-on text still names three fetched rules without a command, as a pointer inside a sentence that itself says what to do: `sessions.waiting` in `sessions.planner`, and `routing.close-with-a-trace` in `routing.primary-idea-first` and in `follow-ups`, "Common purpose".
+
+### Task 5.3: sentences moved onto a card of a later group
+
+One run of sentences: `follow-ups` 12.1–12.3, which `plan-executable` of `change.execute` already states. Nothing had to be written into a later step.
+
+### Task 5.4: the gate for G2
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G2 --groups …/adoption/groups.md` | `0 problems`. It lists one always-on removal whose carrier is on one card: `follow-ups` 12.1–12.3 (`change.execute`) |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok` |
+| The static text | 38,133 bytes at the base, 36,296 now (limit 42,000) |
+| `agents-block write`, then `check`, on a scratch file | the block (36,702 bytes with its markers and two run lines) equals a fresh render |
+| Rows read | no worker was used in this group |

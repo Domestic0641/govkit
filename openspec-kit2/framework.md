@@ -114,7 +114,7 @@ draft
 The order of work for any action: rules, procedure, entries, route.
 
 **Statement:**
-1. Read the always-on rules first.
+1. The always-on rules are in your instruction file, and they apply to every step.
 2. Follow the procedure step by step. At each step, check the rules and facts it references.
 3. Write each entry under its template, with the header the `record-header` topic describes.
 4. Finish by taking the route the procedure selects.
@@ -182,9 +182,9 @@ The open lines routed to this action, pasted with it and applied as its own find
 - run `osgk follow-up drop` with the owner's words, when the owner agrees that it is not needed;
 - or leave it `open` and say so. It is shown again at the target's next action.
 
-**During execution.** `change.execute` does not take up a follow-up for its change. A new one goes to `review.dispose` by the blocked route (preamble `follow-ups`, "During execution"). When a follow-up changes the plan, the plan is corrected before execution resumes, and the action that makes the correction runs `done`. One that concerns only the delivery stays `open` for `review.delivery`, which runs `osgk follow-up done` with the change and the delivery commit when the delivery carried it out. One the delivery did not carry out stays `open` for the acceptance stop.
+**During execution.** `change.execute` does not take up a follow-up for its change. A new one goes to `review.dispose` by the blocked route, which the session that runs `change.execute` takes at a task boundary. When a follow-up changes the plan, the plan is corrected before execution resumes, and the action that makes the correction runs `done`. One that concerns only the delivery stays `open` for `review.delivery`, which runs `osgk follow-up done` with the change and the delivery commit when the delivery carried it out. One the delivery did not carry out stays `open` for the acceptance stop.
 
-**Before a close.** A change is not archived while a follow-up for it is `open`. An idea settles every open follow-up for it when a change is proposed from it, except one that belongs to a later item of its sequence or to the sequence itself, and before it closes (`routing.follow-up-outcomes`, "The closing rule", "An idea that becomes a change" and "Closing an idea").
+**Before a close.** A change is not archived while a follow-up for it is `open`. An idea settles every open follow-up for it when a change is proposed from it, except one that belongs to a later item of its sequence or to the sequence itself, and before it closes (`routing.open-items-at-a-close`, "The closing rule" and "Closing an idea"; the card of `change.propose` for a change proposed from it).
 
 **Kit source:**
 `conversion/change/distillation.md` G40 (R9c, R14b, R29a, R41a, R42f, R43a, R84b, R95b, R104a, R108a, R126a); schema §6b (owner, 2026-10-26); STATUS 2026-10-26 ("the preamble's open-items fact"). The kit's packet fields, record names and label classes are cut as G40 records (M4, M8). Remediation C (2026-10-27): the whole procedure runs on every entry and the approval stop is not re-asked when unchanged (owner, AU2), except for an owner question routed to it (schema §4; A4a, 2026-11); the header line, the downstream list and the overtaken resolution (owner, the several-findings rule of 2026-10-27); the start-step sentence of 2026-10-26 is retired. The paragraphs on follow-ups: owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 after Change Review round 3 (design D10 of change `design-routing-follow-ups-and-focus`, items 4 and 5): a target's actions start with the follow-ups that are for it. Changed by the owner's answers after Change Review round 4 (design D11): the evidence is checked and not copied (for-owner Q13); an idea's follow-ups are settled when a change is proposed from it (Q12); `review.delivery` marks a delivered follow-up done (round 4 Review Finding 2). Changed by design D12: at `change.propose` the proposal and design take a follow-up, and at `change.write` the plan does (the review of D11, Review Findings 1 and 4).
@@ -213,7 +213,7 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 
 **A new idea.** A follow-up for a new idea needs the owner's yes that it is for a new idea, whoever raised the item. Unless the owner's message already asks for a new idea, add it as `unconfirmed` and ask in the same reply, naming the working name and whether it joins an existing proposed idea. Once confirmed it is a proposed idea, and it waits until planning finds it aligned with the work (`routing.follow-up-outcomes`, "Proposed ideas").
 
-**Start now.** Ask "start now?" only when waiting would cost work, as when ideas are to be merged into one sequence. The owner's "now" is a request to work on the follow-up's target now: start a planner session for that target (`sessions.from-a-follow-up`). This session keeps its own target.
+**Start now.** Ask "start now?" only when waiting would cost work, as when ideas are to be merged into one sequence. The owner's "now" is a request to work on the follow-up's target now: print `./osgk rule sessions.from-a-follow-up` before you start its planner session. This session keeps its own target.
 
 **No owner present.** A session with no owner to ask, such as an executor, adds each follow-up as `unconfirmed`. The owner is asked at the next stop where they are present.
 
@@ -221,21 +221,13 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 
 **At the destination.** Each action on an idea or a change starts with the open follow-ups for its target and treats each one as input to verify (preamble `open-items`).
 
-**During execution.** While a change is being executed, the session that runs `change.execute` checks for a new follow-up for the change at each task boundary: before it hands out the first unit, and each time it has verified the units in hand. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`, which decides what the follow-up touches. The executing session does not judge it.
+**Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY runs no action, so no route can commit a follow-up. When you notice an item there that belongs to a target, print `./osgk rule follow-ups.outside-governed` before you offer it to the owner.
 
-**Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY runs no action, so no route can commit a follow-up. Offer the item to the owner, and say that it is lost as project context unless it is recorded. With the owner's yes, enter the `idea.intent` of the idea the item belongs to, or create that idea through "approve and leave for now". That action adds the follow-up.
-
-**In OPERATE.** When the operation you are running is itself the project's way of capturing such items, follow that operation's own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability: offer it as "Outside GOVERNED" says.
-
-**Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. Ask the owner whether to raise it in that repository. On a yes, remove sensitive detail from the note and start a planner session in a qualified checkout of that repository on this host (`sessions.another-repository`). It enters that repository's own `idea.intent`; until the Governance Kit runs these actions, it uses the kit's Improvement Capture workflow (`osgk-improvement-capture`). If there is no such checkout, give the owner the sanitized note to take there by hand.
+**Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. Ask the owner whether to raise it in that repository. On a yes, print `./osgk rule sessions.another-repository` before you start anything there.
 
 **Excluded work.** Useful work the current target leaves out (optional, deferred or unrelated) is noted as a follow-up. An observation or finding never adds itself to the active scope, and it becomes an idea only through `idea.intent` and the owner's approval there.
 
-**Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence in their place, and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). The merge takes in ideas only: an active change stays under the idea its origin entry names. On the owner's yes:
-
-1. **Where the sequence lives.** Choose the idea that will hold the sequence and say which. If it is not the idea being worked on, add a follow-up for that idea naming the ideas to merge, and ask at once to switch. If the idea being worked on has nothing committed yet, add no follow-up and enter that idea's action with what was said (`routing.primary-idea-first`).
-2. **That idea's action merges.** It adds one follow-up for each other idea to be merged, merges their content and creates the sequence.
-3. **The other ideas close.** Each is closed as absorbed, with its trace table, by its own action (`routing.close-with-a-trace`). Move the content first: an idea closed before its content has moved cannot fill its trace table.
+**Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence in their place, and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). Before you recommend it, print `./osgk rule follow-ups.common-purpose`.
 
 **Cleanup.** A follow-up whose destination will never be worked on is listed for the owner at three cleanup moments only (`routing.follow-up-outcomes`, "Cleanup").
 
@@ -1423,7 +1415,7 @@ always
 When a request touches several ideas, work it in one idea, name that idea, and note what the request means for each other idea as a follow-up for it. Never write into several ideas from one action.
 
 **Statement:**
-**Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes (helper `active-changes`). Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated. Record the candidates compared and the reason for each judgment in the action's review entry, and nowhere else.
+**Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes (helper `active-changes`). Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated. Record the candidates compared and the reason for each judgment in the Self-check section of the entry the action writes, or in the action's review entry where it writes one, and nowhere else.
 
 **Primary idea first.** When a request touches several ideas, pick the primary: for a merge, the idea that keeps the content; for anything that creates a new idea, the new one. Say which it is and why, and enter its ordinary action. Never write into several ideas from one action.
 
@@ -1531,6 +1523,46 @@ This holds for every closing outcome. An idea that becomes a change, or whose se
 
 **Kit source:**
 Split from `routing.follow-up-outcomes`, paragraphs "The closing rule", "Follow-ups for a closing change", "Closing an idea", "Orphaned follow-ups", "Cleanup" and "At the close", and from `routing.close-with-a-trace`, paragraph "Other open items" with the two sentences after its list, by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20). The steps of `change.propose` and `change.complete` that close an idea or a change cite it: closing is on their ordinary path (archived change `trial-outcome-cards`, `findings.md`, RF1). The card of `idea.intent` names it with `routing.close-with-a-trace` in its line "Rare paths". Its origin is those rules' Kit sources: the owner's direction of 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D9 to D12).
+
+## follow-ups.outside-governed · A follow-up outside GOVERNED
+
+**Status:**
+draft
+
+**Applies:**
+fetched
+
+**Summary:**
+Outside GOVERNED no route can commit a follow-up: offer the item to the owner, and record it only through `idea.intent` on their yes. In OPERATE, follow the operation's own way of capturing such items when it has one.
+
+**Statement:**
+**Outside GOVERNED.** Offer the item to the owner, and say that it is lost as project context unless it is recorded. With the owner's yes, enter the `idea.intent` of the idea the item belongs to, or create that idea through "approve and leave for now". That action adds the follow-up.
+
+**In OPERATE.** When the operation you are running is itself the project's way of capturing such items, follow that operation's own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability: offer it as "Outside GOVERNED" says.
+
+**Kit source:**
+Split from the preamble topic `follow-ups`, paragraphs "Outside GOVERNED" and "In OPERATE", by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: an always-on rule may be split between what is always on and special conditions). The topic keeps the first sentence and the line that names this rule. Its Kit source gives the origin: the owner's direction of 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D9 to D12).
+
+## follow-ups.common-purpose · Merging ideas that share a purpose
+
+**Status:**
+draft
+
+**Applies:**
+fetched
+
+**Summary:**
+Merge ideas that share one purpose only on the owner's yes: choose the idea that holds the sequence, let that idea's action merge the content, then close each other idea as absorbed with its trace table. Move the content before you close an idea.
+
+**Statement:**
+**The merge.** The merge takes in ideas only: an active change stays under the idea its origin entry names. On the owner's yes:
+
+1. **Where the sequence lives.** Choose the idea that will hold the sequence and say which. If it is not the idea being worked on, add a follow-up for that idea naming the ideas to merge, and ask at once to switch. If the idea being worked on has nothing committed yet, add no follow-up and enter that idea's action with what was said (`routing.primary-idea-first`).
+2. **That idea's action merges.** It adds one follow-up for each other idea to be merged, merges their content and creates the sequence.
+3. **The other ideas close.** Each is closed as absorbed, with its trace table, by its own action (`routing.close-with-a-trace`). Move the content first: an idea closed before its content has moved cannot fill its trace table.
+
+**Kit source:**
+Split from the preamble topic `follow-ups`, paragraph "Common purpose", by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20). The topic keeps the recommendation, its cost and the line that names this rule. Its Kit source gives the origin: change `weight-design-catalogue`, design D2, which placed the paragraph in the static text, and mapping items H-X2 and O12 on moving an active change.
 
 ## routing.focus · Focus
 
@@ -1808,7 +1840,7 @@ Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-
 draft
 
 **Applies:**
-pasted
+fetched
 
 **Summary:**
 When the owner says "now" to a follow-up, start its own planner session with one call, `osgk session start --from-follow-up <id>`, and carry on here with this session's target. Do not switch this session to the follow-up's target.
@@ -1826,8 +1858,7 @@ When the owner says "now" to a follow-up, start its own planner session with one
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 5); roadmap item A6b ("A new session from a follow-up": one step, a fresh planner session, found later from the idea's commits and their trailers; Pi's context-carrying fork only if a real case shows that the conversation itself was the needed input). The owner reversed that last line at the early read (owner, 2026-11-16; design D5, C2): a branch is designed now, and "Fresh, or a branch" says when it is used (mapping, departure D5). Settles A6a's held item H-A6b-1 (`history/adopted-drafts/routing.mapping.md`); the changed sentence of preamble `follow-ups`, "Start now", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` (today an owner-requested session through the helper's non-change form, into the default Paseo workspace). The lookup from commits rests on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.from-a-follow-up`.
-
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.from-a-follow-up`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
 ## sessions.waiting · Waiting for a session's result
 
 **Status:**
@@ -1935,7 +1966,7 @@ Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text befor
 draft
 
 **Applies:**
-pasted
+fetched
 
 **Summary:**
 Start a session in another repository only after the owner's yes for that session and repository, in a verified checkout on this host. Remove sensitive detail from what it will receive first, and do not act there from this session.
@@ -1947,6 +1978,8 @@ Start a session in another repository only after the owner's yes for that sessio
 
 **A qualified checkout on this host.** The session starts only in a checkout on this host that is verified, from Git, to be that repository. Run that repository's own `osgk session start`, from its primary checkout. The new session starts fresh, never as a branch, and takes no authority, label or rule from this session.
 
+**What the new session enters.** It enters that repository's own `idea.intent`; until the Governance Kit runs these actions, it uses the kit's Improvement Capture workflow (`osgk-improvement-capture`).
+
 **Nothing returns here.** Do not wait for the new session, read it or close it. Tell the owner its name and where it runs.
 
 **No qualified checkout.** When this host has no qualified checkout of that repository, start nothing. Give the owner the text, with the sensitive detail removed, to take there themselves.
@@ -1955,8 +1988,7 @@ Start a session in another repository only after the owner's yes for that sessio
 
 **Kit source:**
 The change's confirmed meaning, decision 3 (owner, "approve", 2026-11-16, word for word); roadmap item A6b. Settles A6a's held item H-A6b-8 (`history/adopted-drafts/routing.mapping.md`); step 3 of preamble `follow-ups`, "Another repository", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` ("To open such a session in another OSGK-governed project … run that project's own helper from that project's primary checkout"; frame rows R2317 and R2319); `.openspec-kit/standards/improvement-proposals.md#Choose the repository before capture` (today the agent switches checkout itself where one is qualified, or gives a sanitized manual handoff); drift row SD5 (a session in a named place, checked before the packet).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.another-repository`.
-
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.another-repository`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
 ## planning.explore-stance · Explore stance
 
 **Status:**
