@@ -77,6 +77,8 @@ In file order. Derived sections are not stored; the tool renders them.
 | Commands | derived | The action command, the route commands, and every helper a step `Ref`s, each shown by the first paragraph of its Definition (§8); the command says the rest at use. |
 | Notes | yes | Free text, after the routes. |
 
+**Templates on a returning action's card.** An action whose only route is a `return` has no Records, so its card would show no template. Its card shows the template of each entry that its steps `Produce`, in the place where another card shows the templates of its Records.
+
 Retired: Decisions (now judge steps with ids), Agent profile as a free field
 (now `Profile`, §6a), route `Context transition` (now `Context` on the action,
 §6a), OpenSpec skill composed (a helper or a `Ref` on the step that uses it).

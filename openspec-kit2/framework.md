@@ -408,7 +408,7 @@ planner
 **Notes:**
 The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what would reopen them (owner, 2026-10-21/25). It is drafted before any delegation and committed by the terminal route, with the reports and the review entry. A corrected line at `review-research` (the round came back incomplete) returns to `plan-questions` for the next round inside this action, within the round limit; it is not a route. The framework's `conduct` and `another round` routes to research.execute are carried as the delegate step: a return route's caller is a delegate step and the planner's session waits (schema §3, §6; owner, 2026-10-21). The research assessment is the lines of `review-research`, one per question (owner, 2026-10-27; it was a separate `assess` step and assessment entry). "Objective in question" is an open line whose reach is the objective: the default findings route takes it to review.dispose, which routes it to idea.intent; it no longer travels forward to change.propose (owner, 2026-10-27, revising Q1 of 2026-10-25). There is no unproductive stop and no park (owner, 2026-10-27, revising Q2 of 2026-10-25): at the round limit, or when the cost passes the plan's threshold, the line stays open and review.dispose stops for the owner, who chooses another round with a changed plan or to proceed on the evidence at hand with the limitation recorded as the line's resolution.
 Drafted in pass 4b (distiller, 2026-10-25) from G13–G15 and G84.
-**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`).
+**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form; until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form.
 
 ## research.execute · Conduct research
 
@@ -416,23 +416,25 @@ Drafted in pass 4b (distiller, 2026-10-25) from G13–G15 and G84.
 Planning
 
 **Purpose:**
-Carry out the research plan, or the part of it handed to this session: answer each question within its budget and stop condition and draft a report entry for each, saying whether it was answered, stopped at the budget or blocked. Then return to the planner, who commits the reports and judges whether the plan is answered. This session changes nothing, reframes nothing and never talks to the owner.
+Answer the research questions that `idea.research` hands over, each within its budget and stop condition, and draft a report entry for each, saying whether it was answered, stopped at the budget or blocked. Then return to `idea.research`, which assesses the reports and commits them. This action changes nothing and reframes nothing, and it has no stop: a decision that only the owner can make goes back with the report, as a blocked question.
 
 **Context:**
-fresh
+either
 
 **Profile:**
 worker
 
 **Procedure:**
-1. observe `investigate` · For each question in the packet, within its budget and stop condition: inspect the real project before relying on analogy (source, configuration, tests, documentation, history, accepted specs, active plans, planning records, observed behavior); consult operational and governed-work evidence when it can support or contradict the claim; use proportional external research only when it can materially change the decision, preferring current primary sources and comparing independent ones when consensus matters; look for counterevidence; stop when the question is answered to the confidence the decision needs or the budget is spent. Validate each material claim against its source, its date or version, its fit and its applicability to the project; keep the external basis apart from local proof; label an observation exploratory unless its claim and criteria were frozen beforehand. Run an experiment only when the plan passed it through the gate and readiness, and only within the packet's limits.
-   - **An experiment.** Before you run an experiment, print `./osgk rule evidence.experiments`.
+1. observe `investigate` · Answer each question in the packet, within its budget and stop condition.
+   - **An experiment.** Run an experiment only when the plan passed it through the gate and readiness, and only within the packet's limits. Before you run one, print `./osgk rule evidence.experiments`.
    - Ref: rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`, `evidence.least-elaborate-method`
    - Produces: `research` › report
    - Blocked if: the packet is missing, truncated or inconsistent (never reconstruct the question from context)
 2. judge `what-is-established` · What is established, and how confidently?
-   For each question draft the report entry: the answer or observation; the sources cited with locators (a re-inspectable locator and access date for a material external source); observed kept apart from inferred; confidence and limits; the outcome: answered, stopped at the budget, or blocked. When validating a claim would need access, people, data, systems, collection or effects outside this session's permission, stop at the external basis that can be established, report the question as blocked (what was tried, what is needed) with the local limitation unresolved, and never obtain the permission yourself. Record what the planner needs to decide, not every search or note, sanitized.
-   - Ref: rules `evidence.validate-relative-to-claim`, `owner.authority`, `sessions.owner-questions`; steps `investigate`
+   - **One report entry for each question.** Draft it under the report template, with its outcome: answered, stopped at the budget, or blocked.
+   - **Beyond this session's permission.** When validating a claim would need access, people, data, systems, collection or effects outside this session's permission, stop at the external basis that can be established, report the question as blocked (what was tried, what is needed) with the local limitation unresolved, and never obtain the permission yourself.
+   - **What to record.** Record what the planner needs to decide, not every search or note, sanitized.
+   - Ref: rules `evidence.validate-relative-to-claim`; steps `investigate`
    - Produces: `research` › report
 
 **Records:**
@@ -448,7 +450,7 @@ worker
 
 **Notes:**
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
-**Session context.** A research question starts in a fresh worker. A follow-up on the same question resumes that worker, when its session is still open. A new question, or a worker whose result was off track, gets a fresh one.
+**Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
 
 ## idea.propose-sequence · Propose the sequence
 
@@ -740,7 +742,7 @@ executor
    work.delegation: independent tasks in parallel, dependent tasks in order; do in this context the tasks the plan marks for the executor's own level, and hand to a fresh worker only the task groups the plan marks for a lower level or for isolation. A unit is one task, or a small group of related tasks, sized for one worker session as the tasks entry marks them. Each unit's packet is its tasks and the plan they come from: the task's text and proof, the drafted documents it applies, and for an effect the design's envelope entry and recovery terms; the session that carried a unit out is recorded on its evidence entries. For an archived change the one unit is the correction of the delivered implementation: implementation files only, never the archived plan, specs, tasks, acceptance or review records, never archive again or unarchive. After `verify-units` the procedure returns here for the next tasks, until every task is done or the action is blocked.
    - **Who does the work.** When the owner prescribes who does the work and with which model, or asks you to design that, print `./osgk rule sessions.orchestration` before you act on it.
    - Options: same context / fresh / several fresh, in parallel
-   - Ref: rules `work.delegation`, `work.task-size`, `sessions.context`
+   - Ref: rules `work.delegation`, `work.task-size`, `sessions.context`, `work.handed-on`
    - Produces: `change-ledger` › evidence
 4. act `do-here` · Carry out the tasks kept in this context yourself, one at a time, as execute.worker's `do-task` writes it: the start line before the task's first tool call, the task done exactly as the plan writes it, its evidence entry drafted with it, under the same rules the worker follows.
    - **An experiment.** Before you run an experiment, print `./osgk rule evidence.experiments`.
@@ -984,7 +986,7 @@ by review.isolation
    Only when no line is open. Do not ask the owner: execution follows the approval of the meaning. Answer execute now when the owner approved the meaning that this plan carries and every finding of the reviews was fixed inside that meaning; execution then stays within the effects the approved design names. Answer hold when the owner said "plan only" at that approval and has not since said to start the plan, or when a recorded dependency is unmet. Plan stability alone supplies no execution authority: the authority is the approval of the meaning, and the answer is recorded with the approval it rests on. The answer persists through fidelity and bounded plan corrections; a meaning correction goes back to the owner at `change.propose`, and the approval of the corrected meaning covers execution again. Present the acceptance preview in the reply that reports the result: what execution must prove automatically (each task's proof) and what the owner will later observe or decide (the items marked for them), why each owner item remains necessary, and the task shape the plan takes, inviting feedback or a request for more detail; nothing here is recorded as acceptance, and the preview asks nothing.
    - **Before a launch.** Before you start a session for the execution, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`.
    - Options: execute now / hold
-   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`, `work.handed-on`
    - Produces: `change-ledger` › review
 
 **Records:**
@@ -1741,7 +1743,9 @@ Nothing else is a reason.
 
 **Record a reset.** A choice that is not the default is recorded in one line with its reason. The route's command writes it from what you named. For a unit that a delegate step hands back, write the line in the entry that records the unit.
 
-**Two contexts are fixed.** Execution runs in a session of its own and never in the planner session; when work comes back to it, that session is resumed like any other. An isolated review is always fresh. Do not choose otherwise for either.
+**Handed-on work.** Where an action whose Context is `either` first runs is chosen when the work is handed on (`work.handed-on`). That choice is not a reset and needs none of the reasons above. When work comes back to such an action, the session that did it is resumed like any other.
+
+**Two contexts are fixed.** The execution of a change that is not simple (`work.handed-on`, "A simple change in one session") runs in a session of its own and never in the planner session. An isolated review is always fresh. Do not choose otherwise for either.
 
 **Changing the model partway.** A branch may run on another model than the session it copies. Take the model for each step from the default pattern or from an agreed orchestration (`sessions.orchestration`), never from this rule.
 
@@ -1766,6 +1770,8 @@ Only the target's planner session asks the owner. A worker finishes what it safe
 **A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what the question is about and what was tried: a worker returns it with its result, and a session that runs a whole action takes the blocked route, where its blocker entry gives the same exact question and names the session that asks (preamble `blocked-route`). Its turn ends there.
 
 **A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. An executor answers what the plan and the records already settle, and puts anything else in its own blocker entry, unchanged, naming the worker's session.
+
+**In the planner's own session.** When an action that does handed-on work runs in the target's planner session (`work.handed-on`, "Here or apart"), that session still talks with the owner as the planner. The action gains no stop: a decision that only the owner can make goes back with its result, and the calling action asks it at its own stop or takes the blocked route.
 
 **Settle it yourself when you may.** In the planner session, settle a question without the owner when the answer lies inside what the owner has already approved and inside your own authority as the planner (`owner.authority`). Record your answer, the approval it rests on, and that the planner gave it and not the owner, in the entry you commit.
 
@@ -3053,6 +3059,29 @@ Write to the owner plainly and directly: lead with the practical point, and shap
 **Kit source:**
 `conversion/planning/distillation.md` G66 (R285, R496, R497, R522a, R1045); the first two sentences are the owner's wording, kept. `conversion/frame/distillation.md` G15 (R12a, R141, R143–R147, R693, R1397, R1598, R1710, R1808, R1812b, R1816a, R1888a, R1901a, R2082–R2084, R2085b); the same-context rewrite trigger cut (M7); pass 5b restored R1901a's trigger list (AU15). Merged 2026-10-26 (rules merge).
 Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `owner.clear-communication`.
+
+## work.handed-on · Work handed on
+
+**Status:**
+draft
+
+**Applies:**
+pasted
+
+**Summary:**
+Hand work to the action that does it and assess what comes back; run that action here or in fresh sessions, by the size of the work. Whichever you choose, the action starts through its command, writes its records and leaves by its route. Only a simple change is executed in its planner's session.
+
+**Statement:**
+**One pattern.** Work that one action hands to another follows one pattern, for research, for execution, for the tasks of an execution and for a review: the calling action plans the work; it hands the work to the action that does it; that action returns; and the caller assesses the result.
+
+**Here or apart.** The action that does the work runs here, in the session that hands it on, or apart, in one or more fresh sessions. Here, it does all of the handed work. Apart, the caller may hand the whole, single units or groups to as many workers as it finds efficient. Choose by the size of the work (`work.delegation`): here when the work is small or the next steps depend on it; apart when its output would crowd this session's context, when a cheaper model is named for it, or when independent units can run at once. The execution of a change is the one exception: it runs in the planner's session only for a simple change, as the last paragraph says.
+
+**The same in both.** In both forms the action starts through its command, writes its records and leaves by its route, and no owner stop changes. The command that hands the work on records the choice with its reason.
+
+**A simple change in one session.** For a simple change the whole chain may run in one session: the reviewed plan, execution, its tasks and the delivery review. A change is simple when `review.isolation` gives it no isolated review. The review of a delivery by the session that executed it is not independent, and its entry says so. For any other change, execution runs in a session of its own and never in the target's planner session, so that the session that presides over the delivery review did not do the work.
+
+**Kit source:**
+Owner, 2026-11-20 (`roadmaps/action-framework/owner-direction.md`, "The next phase": one pattern for work that is handed on; a simple change in one session). Roadmap `action-framework`, item M3, "One pattern for work handed on". Written by change `adopt-outcome-cards`; schema §3 (`delegate`) and §6a (`either`). Untested when written: roadmap items Sb and C5 build the hand-ons and run them first. The reading of "a simple change" is this change's (design D7).
 
 ## work.delegation · Strategic delegation
 
@@ -5209,7 +5238,7 @@ draft
 From the kit's worker role through `model-roles`: default `claude-bridge/claude-sonnet-5-5` thinking medium; first-line `claude-bridge/claude-opus-5-5` thinking low; extraordinary resolves to the planner role's same tier. For `execute.worker`, the pair is the level the plan marks for the task group, resolved through `model-roles`.
 
 **Definition:**
-Runs in a fresh session on one delegated packet, such as a research question; returns results to the planner and never talks with the owner. `execute.worker` and `research.execute` render for it; `change.execute`, which the kit's role covered, has the `executor` profile, and `change.complete` the planner's. It is the cheap delegated worker for research and discovery: work handed to it keeps search output out of the planner's context, and it runs at the worker role's model.
+Does work that another action hands on, such as a research question: in a fresh session on one packet, or in the session that hands the work on (`work.handed-on`). It returns its result to the action that handed the work on. In a session of its own it never talks with the owner. `execute.worker` and `research.execute` render for it; `change.execute`, which the kit's role covered, has the `executor` profile, and `change.complete` the planner's. It is the cheap delegated worker for research and discovery: work handed to it keeps search output out of the planner's context, and it runs at the worker role's model.
 
 **Kit source:**
 `conversion/frame/distillation.md` G59 (R327). First Definition sentence: `framework.md`. Explorer question (STATUS Q6 of 2026-10-18): no new profile; research.execute on this profile is the explorer, and its model is a model-role choice (owner, 2026-11-02, A3).

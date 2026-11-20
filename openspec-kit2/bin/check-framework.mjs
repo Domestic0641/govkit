@@ -284,6 +284,15 @@ run('invariant 10: the start command of each built action observes every printed
 run('invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported', () => { const d = clone(doc);
   d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('plan.progress');
   return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact plan\.progress/.test(m)) ? [] : ['the planted fact was not reported']; });
+// Schema §2, "Templates on a returning action's card": the card of an action whose only route is a return shows the template of each entry its steps Produce.
+run('render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other', () => { const c = cardOf('research.execute'), p = [];
+  if (count(c, '\n## Template: `research` › report\n') !== 1) p.push('the report template is not shown exactly once');
+  const pasted = [...c.matchAll(/\n## Rule `([a-z.-]+)` · /g)].map(m => m[1]).sort(), want = ['evidence.exploratory-vs-confirmatory', 'evidence.least-elaborate-method', 'evidence.validate-relative-to-claim', 'research.sources-and-depth'];
+  if (JSON.stringify(pasted) !== JSON.stringify(want)) p.push(`the card pastes ${pasted.join(', ')}`);
+  return p; });
+run('render: an action with Records shows the templates of its Records, not of every entry its steps Produce', () => { const d = clone(doc), a = d.actions.find(x => x.id === 'idea.intent');
+  a.steps[0].produces = [...(a.steps[0].produces ?? []), {id: 'idea', entry: 'sequence'}];
+  return renderCard(d, 'idea.intent', templatesDir).includes('## Template: `idea` › sequence') ? ['idea.intent shows the template of an entry that is not one of its Records'] : []; });
 run('render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section', () => { const d = clone(doc), p = [];
   d.facts.find(f => f.id === 'project.context').fields.Use = 'selective';
   const seq = renderCard(d, 'idea.propose-sequence', templatesDir), intent = renderCard(d, 'idea.intent', templatesDir);

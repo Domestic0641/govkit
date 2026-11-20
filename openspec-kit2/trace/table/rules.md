@@ -60,19 +60,32 @@ The five tests: (1) the agent is about to start another session, which is a choi
 
 ## sessions.context
 
-Unchanged, and `pasted` as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9 in group G4. No step of the four built actions cites it now: their route commands continue in the same session and cannot start, branch or choose one until item Sb builds that (the "Structural changes" of each action). `delegate-research` of `idea.research` names it in the call of its line "Before the first launch", for a unit handed back to its worker and for the line that records a reset.
+`pasted`, as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9, which is two paragraphs now: "Handed-on work" and "Two contexts are fixed". No step of the four built actions cites it now: their route commands continue in the same session.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–11.2 | rule · kept |  |  |
+| 1.1–8.3 | rule · kept |  |  |
+| 9.1 | rule · shortened | "Runs in a session of its own and never in the planner session" stays for a change that is not simple. For a simple change the owner lets execution run in the planner's session. "When work comes back to it, that session is resumed like any other" is now in "Handed-on work", for every such action. | owner 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
+| 9.2–9.3 | rule · kept |  |  |
+| 10.1–11.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Where an action whose Context is `either` first runs is chosen when the work is handed on (`work.handed-on`). … That choice is not a reset and needs none of the reasons above." | The choice of the pattern is told apart from a reset, which needs a reason | owner, 2026-11-20; design D7 |
+| "of a change that is not simple (`work.handed-on`, "A simple change in one session")" | The fixed context is narrowed to the changes that are not simple | The same |
+| "When work comes back to such an action, the session that did it is resumed like any other." | The second half of base sentence 9.1, said for every action whose Context is `either` | The same |
 
 ## sessions.owner-questions
 
-Unchanged, and `pasted` as at the base: steps of five later actions cite it. Example D adds a paragraph in group G4. `review-research` of `idea.research` no longer cites it: `delegate-research` states the boundary ("the worker never talks to the owner") and names the rule in the call of its line "Before the first launch".
+Unchanged, and `pasted` as at the base: steps of five later actions cite it. Example D adds the paragraph "In the planner's own session" after the second; no base sentence changes. `review-research` of `idea.research` no longer cites it: `delegate-research` states the boundary ("the worker never talks to the owner") and names the rule in the call of its line "Before the first launch".
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–7.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "When an action that does handed-on work runs in the target's planner session (`work.handed-on`, "Here or apart"), that session still talks with the owner as the planner. … The action gains no stop: a decision that only the owner can make goes back with its result, and the calling action asks it at its own stop or takes the blocked route." | In the same context the session that does the work is the session the owner works in, so "a worker never asks the owner" needs its exception said | owner, 2026-11-20; example D, reading 2 |
 
 ## sessions.launches
 
@@ -373,6 +386,17 @@ New rule, `fetched`. It holds sentences 17.2–18.3 of the preamble topic `follo
 
 New rule, `pasted`. It holds sentences 1.3–1.6 of the Definition of fact `project.context`, word for word. The four leads are new, as layout. Cited by every step that cites the fact: `develop-objective` of `idea.intent`, `what-sequence` of `idea.propose-sequence`, `what-solution` of `change.propose`, and `read-approved-meaning` and `write-plan` of `change.write`.
 
+## work.handed-on
+
+New rule, `pasted`. All of its text is new: the owner's pattern for work that is handed on (owner, 2026-11-20, `owner-direction.md`, "The next phase"; roadmap item M3; design D7; example D). No base sentence moved into it. Cited by `next-tasks` of `change.execute` and `execute-now-or-hold` of `review.planning`, the steps that choose where the work runs. `plan-questions` of `idea.research` cites it when roadmap item Sb builds the hand-on.
+
+| New text | Why | Source |
+|---|---|---|
+| "Work that one action hands to another follows one pattern, for research, for execution, for the tasks of an execution and for a review: the calling action plans the work; it hands the work to the action that does it; that action returns; and the caller assesses the result." | The owner's pattern, in its four steps | owner, 2026-11-20 (`owner-direction.md`, "The next phase"); roadmap item M3, "One pattern for work handed on" |
+| "The action that does the work runs here, in the session that hands it on, or apart, in one or more fresh sessions. … Here, it does all of the handed work. … Apart, the caller may hand the whole, single units or groups to as many workers as it finds efficient. … Choose by the size of the work (`work.delegation`): here when the work is small or the next steps depend on it; apart when its output would crowd this session's context, when a cheaper model is named for it, or when independent units can run at once. … The execution of a change is the one exception: it runs in the planner's session only for a simple change, as the last paragraph says." | The two forms and how to choose between them | The same; `work.delegation` for the choice by size |
+| "In both forms the action starts through its command, writes its records and leaves by its route, and no owner stop changes. … The command that hands the work on records the choice with its reason." | What does not differ between the forms | The same; example D, reading 1 |
+| "For a simple change the whole chain may run in one session: the reviewed plan, execution, its tasks and the delivery review. … A change is simple when `review.isolation` gives it no isolated review. … The review of a delivery by the session that executed it is not independent, and its entry says so. … For any other change, execution runs in a session of its own and never in the target's planner session, so that the session that presides over the delivery review did not do the work." | When the whole chain may run in one session | The same; design D7; example D, reading 3 |
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.
@@ -387,3 +411,13 @@ Text outside the Statements, Definitions of facts and steps that the tables cove
 | `schema/action-schema.md`, §10, closing note | One sentence says that the worked example keeps the earlier six-step shape and that three of its steps are no longer steps of `idea.intent` | G1 |
 | Step `owner-acceptance` of `change.complete` | Two pointers follow the paragraphs that moved: "At a stop" is the preamble topic `follow-ups`, "Asking"; "Follow-ups for a closing change" is in `routing.open-items-at-a-close` | G1 |
 | Step `ready-to-archive` of `change.complete`; record `idea-ledger` (Information) | The pointers to "At the close" and "Other open items" name `routing.open-items-at-a-close` | G1 |
+
+## Other text changed with the pattern
+
+Text that has no table section and that the pattern for work handed on changes (example D). Each line gives the place, the change, and its source.
+
+| Place | Change | Source |
+|---|---|---|
+| Profile `worker`, Definition, first sentence | "Runs in a fresh session on one delegated packet, such as a research question; returns results to the planner and never talks with the owner." becomes "Does work that another action hands on, such as a research question: in a fresh session on one packet, or in the session that hands the work on (`work.handed-on`). It returns its result to the action that handed the work on. In a session of its own it never talks with the owner." | owner, 2026-11-20 (`owner-direction.md`, "The next phase"); example D, reading 2 |
+| `research.execute`, Notes, "Session context" | Rewritten for Context `either`: `idea.research` chooses when it hands the questions over | The same |
+| `idea.research`, Notes, "Session context" | One sentence added: the research runs in `research.execute` in either form, and `conduct-here` is the same-context form until roadmap item Sb builds the hand-on | The same |

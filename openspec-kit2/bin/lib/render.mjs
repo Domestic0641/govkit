@@ -62,7 +62,10 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
 
   out.push('# Records and templates', '', ...(a.records ?? []).map(recordLine), '');
   const shownText = [];
-  for (const r of a.records ?? []) {
+  // Templates on a returning action's card (S §2): it has no Records, so the card shows the template of each entry its steps Produce.
+  const returning = a.routes.length === 1 && a.routes[0].kind === 'return';
+  const produced = returning ? (a.steps ?? []).flatMap(s => s.produces ?? []).filter((x, i, all) => all.findIndex(y => y.id === x.id && y.entry === x.entry) === i) : [];
+  for (const r of returning ? produced : a.records ?? []) {
     const e = doc.information.find(i => i.id === r.id)?.entries?.find(x => x.name === r.entry), t = String(e?.template ?? '').trim();
     if (!t) continue;
     out.push(`## Template: \`${r.id}\` › ${r.entry}`, '');

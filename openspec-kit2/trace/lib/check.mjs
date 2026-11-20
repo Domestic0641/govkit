@@ -200,7 +200,9 @@ export function run({kit = KIT, root = ROOT, through = null, groups = null} = {}
     const sources = new Map(); if (b && was === 'pasted') sources.set(r.id, bEl(r.id)); for (const mv of moved) if (mv.to === r.id && mv.dest === 'rule') sources.set(mv.from.id, mv.from);
     for (const src of sources.values()) { const cards = cardsOf(src);
       if (cards === 'all') { if (!calls(staticText).includes(r.id)) bad(`${r.id}: fetched, with sentences of the always-on ${src.kind} ${src.id}, and the always-on text does not name it in a call of \`osgk rule\``); }
-      else for (const a of cards) { const A = act(a); if (A && !calls(reaches(A)).includes(r.id)) bad(`${r.id}: fetched, with sentences that the card ${a} carried at the base (${src.id}), and nothing that card holds now names it in a call of \`osgk rule\``); } } }
+      // A card that no longer cites the rule the sentences came from needs no line: that Ref leaving is a structural change, which check 9
+      // holds to a reason and a source in the head of the action's section.
+      else for (const a of cards) { const A = act(a); if (A && src.kind === 'rule' && src.id !== r.id && !rulesOf(A).includes(src.id)) continue; if (A && !calls(reaches(A)).includes(r.id)) bad(`${r.id}: fetched, with sentences that the card ${a} carried at the base (${src.id}), and nothing that card holds now names it in a call of \`osgk rule\``); } } }
   for (const id of new Set(calls(reachingTexts))) if (!rule(id) && !topic(id)) bad(`a call of \`osgk rule\` names ${id}, which is no rule and no topic`);
 
   // 9. facts

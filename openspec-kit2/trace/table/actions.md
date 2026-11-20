@@ -102,9 +102,9 @@ Structural changes:
 | purpose 2 | removed · repeats | It restates five rules as "one decision path": `research.sources-and-depth`, `research.credible-choices`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory` and `evidence.experiments`. The first four are on the card. | planning R1168 |
 | research-needed 1–5 | card · kept | | |
 | plan-questions 1–2 | card · kept | | |
-| conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. | planning R1175 |
+| conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. Mark: `research.execute` (Sb): when the hand-on is built, this step cites work.handed-on and the item names the command. | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
-| conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. "As research.execute would" stays, because it says whose work this is. One sentence is added: for a simple plan this is every question, and no worker is started (owner, 2026-11-20). | planning R1176 |
+| conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. "As research.execute would" stays, because it says whose work this is. One sentence is added: for a simple plan this is every question, and no worker is started (owner, 2026-11-20). Mark: `research.execute` (Sb): the hand-on to research.execute in the same context replaces this step, which repeats that action's method. | planning R1176 |
 | delegate-research 1–3 | card · kept | | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
 
@@ -112,6 +112,34 @@ Structural changes:
 |---|---|---|
 | `research-needed`: "Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
 | `delegate-research`: "Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`." | The line that names the four fetched session rules, and with them the two pasted session rules and the helper's text that a launch needs | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+
+## research.execute
+
+Element trace: `history/adopted-drafts/planning.mapping.md`, section `research.execute`. Written by example D: the pattern for work handed on, applied to research. The hand-on is built by roadmap item Sb.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| Context | `fresh` becomes `either` | The pattern: the caller chooses where the action runs | owner 2026-11-20; schema §6a |
+| `investigate`, Ref | `evidence.experiments` leaves | The rule is `fetched`; the step's line names it | design D3 |
+| `what-is-established`, Ref | `owner.authority` leaves | The step states the one boundary of that rule which a research worker meets, and `research.sources-and-depth`, "Inputs, not authority", states the rest | placement model, question 4 |
+| `what-is-established`, Ref | `sessions.owner-questions` leaves | The Purpose states the boundary for this action; the rest of the rule is for the session that brings a question to the owner | placement model, question 4; design D7 |
+| Routes, `Blocked if`, `Produces` | none |  |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1 | card · shortened | "the research plan, or the part of it handed to this session" becomes "the research questions that `idea.research` hands over": in the same context no other session exists. | owner 2026-11-20 (`owner-direction.md`, "The next phase") |
+| purpose 2 | card · shortened | "the planner, who commits the reports and judges whether the plan is answered" becomes "`idea.research`, which assesses the reports and commits them": the caller is an action, in either form. | The same |
+| purpose 3 | card · shortened | "changes nothing and reframes nothing" stays. "Never talks to the owner" becomes "it has no stop: a decision that only the owner can make goes back with the report, as a blocked question", which holds in both forms. | The same; planning R1185, R1168 |
+| investigate 1 | card · shortened | The opening line of the step. The list of what to inspect, when to use external research and when to stop is cut: `research.sources-and-depth`, "Inspect the real project first", "External research" and "Budget and stop", says it, and this card pastes that rule. | planning R1183 |
+| investigate 2 | removed · repeats | `evidence.validate-relative-to-claim`, "Validate against the claim" and "External basis apart from local proof"; `evidence.exploratory-vs-confirmatory`, "Otherwise it is exploratory". The step cites both. | planning R1183 |
+| investigate 3 | card · kept |  |  |
+| what-is-established 1 | card · kept |  |  |
+| what-is-established 2 | template | The parts of a report entry are the report template's heading "Answers", which this card now shows (schema §2, "Templates on a returning action's card"). The outcome values stay in the step. | planning R421b |
+| what-is-established 3–4 | card · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `investigate`: "Before you run one, print `./osgk rule evidence.experiments`." | The line that names the fetched rule | design D3 |
 
 ## idea.propose-sequence
 

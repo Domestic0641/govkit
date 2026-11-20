@@ -371,3 +371,39 @@ In the other nine actions no `Ref:` line had to change with a `Use`: a `Ref` lis
 | The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
 | `render.mjs --sizes` | every card and total `ok`; `idea.intent` 38,763 → 35,932 bytes, `change.propose` 52,190 → 50,983 |
 | Rows read | no worker was used in this group |
+
+## Task group 7: G4, research and the pattern for work handed on
+
+### Task 7.1: templates on a returning action's card
+
+S §2 has the paragraph of section 6 of `schema-changes.md`. The renderer shows, for an action whose only route is a `return`, the template of each entry its steps `Produce`, each once. `check-framework` has two cases: the card of `research.execute` shows the report template once and pastes exactly the four rules its steps cite; and an action with Records still shows only the templates of its Records.
+
+The paragraph holds for the two other returning actions as well, so their cards grew before their groups rewrite them: `execute.worker` 26,687 → 29,745 bytes (limit 38,000) and `review.worker` 14,845 → 20,190 (limit 21,000). Groups G5 and G6 rewrite both.
+
+### Task 7.2: example D
+
+Applied as it stands: the rule `work.handed-on` (before `work.delegation`); the two paragraphs of `sessions.context`; the paragraph "In the planner's own session" of `sessions.owner-questions`; the first sentence of profile `worker`; the action `research.execute` whole, with its Notes paragraph; the two marks and the Notes sentence of `idea.research`; and the rows.
+
+| Point | What was done |
+|---|---|
+| Who cites `work.handed-on` | `next-tasks` of `change.execute` and `execute-now-or-hold` of `review.planning` cite it now, as the example names them. Groups G6 and G5 list the two `Ref` changes under "Structural changes" |
+| `sessions.context`, new text | Three lines, one more than the example names: "When work comes back to such an action, the session that did it is resumed like any other." is the second half of base sentence 9.1 in new words, and the check asks for it by name |
+| `work.handed-on`, new text | Its section lists every sentence, one row for each paragraph: no base sentence moved into it |
+| "Other text changed with the pattern" | A new free section at the end of `K/trace/table/rules.md`: profile `worker` and the two "Session context" paragraphs |
+
+**A sixth exact reading of design D2 in `check.mjs`.** The check held that a fetched rule is named on every card that carried its sentences at the base. `research.execute` carried `owner.authority`, from which `owner.overrides` was split, and example D takes `owner.authority` off its card with a stated reason. The check now passes a card that no longer cites the rule the sentences came from: that `Ref` leaving is a structural change, which check 9 already holds to a reason and a source. The line is still required on every card that keeps the parent rule.
+
+### Task 7.3: the built caller
+
+- `check-actions`: `0 problems`. The four built commands run as before.
+- The card of `idea.research` names two commands in a call, `osgk rule` and `osgk session`. Both are built. It names `research.execute` only as an action, never as a command to run.
+
+### Task 7.4: the gate for G4
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G4 --groups …/adoption/groups.md` | `0 problems`: 98 elements, 1,148 sentences, 323 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok`; `research.execute` 18,999 → 10,890 bytes |
+| Example D, "What the check confirms" | `Context: either` parses and invariant 7 accepts it (`check-framework`); the card shows the report template and pastes neither `owner.authority` nor `sessions.owner-questions`; every structural change is in the head of the section |
+| Rows read | no worker was used in this group |

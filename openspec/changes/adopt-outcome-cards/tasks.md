@@ -75,10 +75,10 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 [`adoption/examples/d-work-handed-on.md`](adoption/examples/d-work-handed-on.md) is applied as it stands.
 
-- [ ] 7.1 Put section 6 of `schema-changes.md` into S, and make the renderer show the templates of what a returning action's steps `Produce`. Check: the card of `research.execute` shows the report template.
-- [ ] 7.2 Apply example D: the rule `work.handed-on`; the changes to `sessions.context` and `sessions.owner-questions`; the profile `worker`; `research.execute` whole, with its rows and its "Structural changes"; and the marks and the one Notes sentence of `idea.research`.
-- [ ] 7.3 Check that the built caller is unchanged in what it runs: `check-actions` reports no failure, and the card of `idea.research` names no command that is not built.
-- [ ] 7.4 The gate for G4. Commit.
+- [x] 7.1 Put section 6 of `schema-changes.md` into S, and make the renderer show the templates of what a returning action's steps `Produce`. Check: the card of `research.execute` shows the report template.
+- [x] 7.2 Apply example D: the rule `work.handed-on`; the changes to `sessions.context` and `sessions.owner-questions`; the profile `worker`; `research.execute` whole, with its rows and its "Structural changes"; and the marks and the one Notes sentence of `idea.research`.
+- [x] 7.3 Check that the built caller is unchanged in what it runs: `check-actions` reports no failure, and the card of `idea.research` names no command that is not built.
+- [x] 7.4 The gate for G4. Commit.
 
 ## 8. G5: writing the plan and reviewing it
 
