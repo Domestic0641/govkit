@@ -430,6 +430,15 @@ function outputCases() {
     expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
     expect(p, state() === before, `${what} ${tail}: something changed`);
   }
+  // a reader that has already exited (D6): the output is a pipe, /proc lists processes, and nobody reads it. The refusal names
+  // it, and nothing changes. The subshell waits, so that `head -0` has exited before the command looks.
+  for (const [what, args] of calls) {
+    const before = state();
+    const gone = spawnSync('bash', ['-c', `(sleep 0.3; exec ${q(process.execPath)} ${q(act)} ${args.map(q).join(' ')}) | head -0; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env});
+    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    expect(p, gone.stderr.split('\n').includes(line) && /status=[1-9]/.test(gone.stderr), `${what} | head -0: no refusal for a reader that has exited: ${gone.stderr.slice(0, 160)}`);
+    expect(p, state() === before, `${what} | head -0: something changed`);
+  }
   // the reader not findable: the command goes on as before (in a subprocess whose output is a pipe this checker makes, so the
   // result does not depend on where the checker's own output goes)
   const pr = spawnSync('bash', ['-c', `${q(process.execPath)} -e ${q(`import(${JSON.stringify(pathToFileURL(join(K, 'bin/lib/output-check.mjs')).href)}).then(m=>console.error(JSON.stringify(m.outputTarget({proc: ${JSON.stringify(join(TMP, 'no-proc'))}}))))`)} | cat`], {encoding: 'utf8'});
