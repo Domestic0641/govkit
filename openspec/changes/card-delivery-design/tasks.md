@@ -275,7 +275,7 @@ The owner chose parts, with the standing line and the refusal, on
   A failed bar stops and returns to the planner.
 - [x] 8.4 The third scoring session (Fable 5.2 medium) scores `f-1`,
   `f-2` and `fc-1` into `live-check/scores-final.md` (AE 9).
-- [ ] 8.5 Cleanup (protocol §13), including the "Known faults" entries in
+- [x] 8.5 Cleanup (protocol §13), including the "Known faults" entries in
   `K/docs/test-environment.md`: the probe was started in T; the probe's
   leftover Paseo workspace `wks_6deb6ed84c9631c5` (listed, not archived);
   and the escalation-2 entry of §13. Correct `evidence.md` where it gives

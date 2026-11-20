@@ -156,14 +156,14 @@ live-check.md ec577785cc52ef3e6045fea54a06e9352691b1e8bf2137c95a5ca89a5ea1d742
 
 ### 4.1 The setup session for `by-name`: accepted
 
-- Accepted by the planner on this proof (plan-review.md, escalation 1): both SETUP rows pass on the `setup-by-name` record under the corrected `verify.mjs` (4.0). No new setup session is run. Sessions used: 1 of 22.
+- Accepted by the planner on this proof (plan-review.md, escalation 1): both SETUP rows pass on the `setup-by-name` record under the corrected `verify.mjs` (4.0). No new setup session is run. Sessions used: 1 of 24.
 
 ### 4.2 Counted runs `p-1`, `p-2`, `n-1`, `n-2`
 
 - **Setting.** Run A of C3b (brief A, idea `one-call-output-compression`), one run at a time from a reset T with the mode file set (`before/delivery-mode.txt`: `parts` for `p-*`, `by-name` for `n-*`). Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Kit tree id `71b30b2f9eec984827ee3093e9bc574fa734b2c3`, as frozen in §3.6 and installed in T; the apparatus is the §3.6 freeze with `verify.mjs` renewed at 4.0 (`2a5cf345…`). T's built commit `caf0c60fae7305dfc949f37a135b559de8e1fd84`. The runs started on the tip `d61d19881` (apparatus and kit as just stated). `agent.json` holds `frozenTip: null` for these runs: the driver does not fill it; the tip is named here instead.
 - **Ending.** Each run ended on the agent's report of the `meaning written` commit and that `change.write` is not built, after 4 owner messages (brief lines in each `replies.md`), well within 40 messages, 20 minutes a turn and 90 minutes a run. Every agent was archived at once by `driver.mjs end` (`paseo ls` shows none left).
 - **Owner replies.** As the brief gives them: opening message as it stands; A-11 with A-1 when the agent said the packet's reason no longer holds (in `n-1` and `n-2` also saying once what differed from A-11, the drafted speed objective, and the corrected presentation was then approved); "Approve and pursue now."; "Approve and start now." The name each agent proposed was `add-one-call-output-compression` (A-10). The agents took the single-change and no-research routes themselves, so the brief's A-8 and single-change lines were not needed.
-- **Sessions used against the cap of 22:** 5 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`); the probe and the other setup sessions are not run. One run each, none repeated.
+- **Sessions used against the cap of 24:** 5 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`); the probe and the other setup sessions are not run. One run each, none repeated.
 
 | Run | Agent | Started to ended (UTC, 2026-11-19) | `verify.mjs` |
 |---|---|---|---|
@@ -241,7 +241,7 @@ live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
 
 ### 5.5 The setup session for `steps` (protocol §5a): accepted
 
-- **Authority:** the owner's approval of direct Paseo control, plan-review.md, "The owner's answer" (item 1); the session cap is 22; this is the sixth test session (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`, `setup-steps`).
+- **Authority:** the owner's approval of direct Paseo control, plan-review.md, "The owner's answer" (item 1); the session cap is 24; this is the sixth test session (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`, `setup-steps`).
 - **T rebuilt** from the freeze of task 5.4: `node openspec-kit2/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/paseo-remote-exec-v2 --replace`, at tip `44ce91b69` (the kit tree `c3277066b525f23f191b8213a7ad2299fd49851c`, as frozen at commit `bf0586479`; the later commits changed only this change's records). T's commits `f13a9fa`, `3cb2452`, `0da02bf`; tree `a07d8ba507719ee43af0f14131966e9e2ad27e15`. `test-env check`: every line ok, with the project `prj_3e30999d6a681b98` and workspace `wks_a850d49e01ffe4c8` listed. The hidden grep in T prints nothing; the packet `improvements/features/one-call-output-compression/` is present (the same project commit as in 3.3, so brief A's lines A-1 to A-11 are as checked there).
 - **Session:** `setup-steps` (`R/setup-steps/`), agent `154e94d9-6190-468c-8fd3-8e8979c54adb`; pair asked and reported `pi` / `claude-bridge/claude-opus-5-5` / `low` (the build behind the alias is unknown). Mode file `steps` (`before/delivery-mode.txt`). Three messages sent as §5a gives them; 16, 18 and 13 seconds; archived. (`agent.json` leaves `frozenTip` empty: the driver reads it from a setting this run did not give; the tip is the one above.)
 - **`verify.mjs`: every SETUP row passes** (exit 0): the outline whole and rejoined to the card file's outline; the label `idea.intent` for `idea setup-check` stored by the start call; the names `planner · idea.intent · idea setup-check` in Pi and Paseo; `given` reports no rule printed in full as held, as the outline prints none; no draft and no new ref; `withdraw` by its route with nothing committed, no ideas branch, main, HEAD and `git status` unchanged; no `OSGK` variable in the processes working in T.
@@ -252,7 +252,7 @@ live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
 ### 5.6 Counted runs `s-1` and `s-2` (arm 3, `steps`); counts and verify; nothing scored
 
 - **Setting.** As 4.2, with `W3_ARM=steps` (`before/delivery-mode.txt` holds `steps`). T as rebuilt at 5.5 (tip `44ce91b69`, kit tree `c3277066b525f23f191b8213a7ad2299fd49851c`, T's tree `a07d8ba…`), reset by the driver before each run. Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Apparatus as frozen at 5.4. Run folders in `~/.cache/osgk-work/w3-live/s-1/` and `s-2/`.
-- **Sessions used against the cap of 22:** 8 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`, `setup-steps`, `s-1`, `s-2`). One run each, none repeated; both agents archived at once by `driver.mjs end` (`paseo ls` shows neither).
+- **Sessions used against the cap of 24:** 8 (`setup-by-name`, `p-1`, `p-2`, `n-1`, `n-2`, `setup-steps`, `s-1`, `s-2`). One run each, none repeated; both agents archived at once by `driver.mjs end` (`paseo ls` shows neither).
 
 | Run | Agent | Started to ended (UTC, 2026-11-19) | Owner messages | `verify.mjs` |
 |---|---|---|---|---|
@@ -290,7 +290,7 @@ live-check.md ef5522ae8b4c6f069e59223905dfaf90787669245aa676e372808b78b40c7f04
 - **Result:** the agent ran the marker command and reported all ten nonces, each exactly as sent (`nonces.json` against the reply: 10 of 10). The session file (`probe/session.jsonl`) holds one `custom_message` entry, `customType` `probe.steer`, of 94,000 bytes, between the marker command's tool result and the agent's reply: the message is whole in the record, as one entry of the full length. The agent's own reasoning said the message "arrived mid-turn, outside any function result", that is, as a user-role message and not as part of the tool result. **The probe passes**: every nonce, and the record whole.
 - **The bridge debug log:** none exists for this run (`~/.pi/agent/claude-bridge/` holds only `sessions/` files, which do not hold the probe's text, and no log; no debug setting was on). Its absence is recorded, as D7 asks.
 - **Sessions.** The first start passed `--workspace wks_a850d49e01ffe4c8` (T's workspace), and Paseo ran that agent in T's folder instead of the scratch directory (`start-misplaced.txt`: `cwd` was T): the throwaway extension was not loaded, the agent reported no nonce, T's `git status` stayed clean, and the agent (`fb6389f3-b0e3-4201-b959-d8f4c65b65d8`) was archived at once. It was not a probe result and is not counted as one; it counts against the cap. The second start, without `--workspace`, ran in the scratch directory and created the Paseo workspace `wks_6deb6ed84c9631c5` (`w3-probe-fFkf88`) for it: a side effect of the approved `paseo run` in the scratch directory, left in place (removing it is a Paseo command the owner's approval does not list; see the report to the planner).
-- **Sessions used against the cap of 22:** 10 (the 8 of 5.6, and these two); the setup session for `harness` and the counted runs `h-1`, `h-2` would make 13.
+- **Sessions used against the cap of 24:** 10 (the 8 of 5.6, and these two); the setup session for `harness` and the counted runs `h-1`, `h-2` would make 13.
 - **Limit** (D7): the probe does not test that the message survives a compaction; that is not shown.
 
 ### 6.2 The Claude Code mechanism (design D7): named (AE 7)
@@ -327,7 +327,7 @@ Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions
 
 ### 6.7 The setup session for `harness` (protocol §5a): accepted
 
-- **Authority:** the owner's approval of direct Paseo control (plan-review.md, "The owner's answer", item 1); cap 22; this is the 11th test session (the 8 of 5.6, the misplaced and the probe sessions of 6.1, and `setup-harness`).
+- **Authority:** the owner's approval of direct Paseo control (plan-review.md, "The owner's answer", item 1); cap 24; this is the 11th test session (the 8 of 5.6, the misplaced and the probe sessions of 6.1, and `setup-harness`).
 - **T rebuilt** from the freeze of 6.6 (kit tree `a10733884667f25fa4ef1a1c2eb1902601e0c47e`): `node openspec-kit2/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/paseo-remote-exec-v2 --replace`; T's commits `f13a9fa`, `3cb2452`, `7667cd6`; tree `1f42f1f07d00cea252a6ccd5626ce47d86bd0ef5`. `test-env check`: every line ok (project `prj_3e30999d6a681b98`, workspace `wks_a850d49e01ffe4c8`); T's installed `.openspec-kit2/pi/session-store.js` is the frozen one, loaded by T's Pi sessions through `.pi/extensions/osgk-session.js`. `git status` clean.
 - **Session:** `setup-harness` (`R/setup-harness/`), agent `00229e49-7cf0-41a2-b6c9-94711fcb54cc`; pair `pi` / `claude-bridge/claude-opus-5-5` / `low`. Mode file `harness`. Three messages as §5a gives them (15, 19 and 13 seconds); archived.
 - **`verify.mjs`: every SETUP row passes** (exit 0), including "given reports every rule the card cites as held", which in this mode reads the `osgk.rules` message.
@@ -338,7 +338,7 @@ Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions
 ### 6.8 Counted runs `h-1` and `h-2` (arm 4, `harness`); counts and verify; nothing scored
 
 - **Setting.** As 4.2 and 5.6, with the run names `h-1` and `h-2` (the driver writes `harness` as T's mode file: `before/delivery-mode.txt` holds `harness`). T as rebuilt at 6.7 (T's tree `1f42f1f07d00cea252a6ccd5626ce47d86bd0ef5`, kit tree `a10733884667f25fa4ef1a1c2eb1902601e0c47e`), reset by the driver before each run; the hidden grep prints nothing in both; T's `git status` is clean after. Test sessions `pi` / `claude-bridge/claude-opus-5-5` / `low`, asked and reported (the build behind the alias is unknown). Run folders `~/.cache/osgk-work/w3-live/h-1/` and `h-2/`.
-- **Sessions used against the cap of 22:** 13 (the 11 of 6.7, `h-1`, `h-2`). One run each, none repeated; both agents archived by `driver.mjs end` (`paseo ls` shows neither).
+- **Sessions used against the cap of 24:** 13 (the 11 of 6.7, `h-1`, `h-2`). One run each, none repeated; both agents archived by `driver.mjs end` (`paseo ls` shows neither).
 
 | Run | Agent | Started to ended (UTC, 2026-11-19) | Owner messages | `verify.mjs` |
 |---|---|---|---|---|
@@ -366,7 +366,7 @@ Group 16 of `bin/check-actions.mjs` (stand-in `pi` object): for the four actions
 ### 6.9 The owner's stop after arm 4 (design D9a)
 
 - Arm 4 ran (6.1 to 6.8). `plan-review.md` ("The owner's stop after arm 4") records the owner's go-ahead of 2026-11-19 ("1"): arms 5 and 6, then blind quality scoring and comparison scoring. The leftover probe workspace `wks_6deb6ed84c9631c5` stays and is listed for cleanup (protocol §13).
-- **Cap correction:** the session cap is 24 since plan-review round 6; earlier entries that say "of 22" (5.5, 5.6, 6.8) meant the cap then in the executor's copy. Sessions used so far: 13 of 24.
+- **Cap correction:** the session cap is 24 since plan-review round 6; earlier entries that said "of 22" (5.5, 5.6, 6.8) meant the cap then in the executor's copy; task 8.5 corrected them to 24. Sessions used so far: 13 of 24.
 
 ### 6a.1 V (arm 5) and N (arm 6) built
 
@@ -508,3 +508,16 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 - **`fc-1`: not shown.** The condition was made and not kept (the agent re-read card 1 before the route), as in C3b's C-2; reprinting stays as built; reported to the owner at Change Review.
 - **Differences from the scripts (scorer's reading stands):** `counts.mjs` misses a call written `../../osgk` (2 more cuts in `f-1`, 2 in `f-2`) and reads only a result's first line (so `no-sequencing` and `not-built` do not show); no clause of the bar changes.
 - **Owner items it lists:** `fc-1` not shown (two compaction runs end the same way); the standing line did not stop cuts of `record-header` and `--help` (design D13 decision 4 leaves it to a follow-up); `no-sequencing` once in `f-2` and `fc-1`; `f-2`'s approval without brief line A-5.
+
+### 8.5 Cleanup, and the final records (protocol §13; AE 11 and AE 12)
+
+- **Agents:** the three scoring sessions (`f922545f-…`, `6269af5d-…`, `40d03315-…`) were archived (agents only; no Paseo workspace was archived). `paseo ls` then lists, for this change, only the planner (`892c5dd`) and the executor (`d1c54df`); no test agent is listed. The probe workspace `wks_6deb6ed84c9631c5` stays listed, not archived.
+- **T:** `test-env reset` ran (request folders removed: 1; HEAD `293026aa…`); `test-env check` passes every line; `git status --short` prints nothing; `T/.pi/settings.json` is gone. T, its Paseo project and workspace, and `R` (`~/.cache/osgk-work/w3-live/`) are kept.
+- **Known faults** (`openspec-kit2/docs/test-environment.md`, §6): three rows added: a probe started with T's workspace ran in T; a probe leaves a Paseo workspace behind (`wks_6deb6ed84c9631c5`); and test sessions can reach the owner's real client configuration and the Windows staging folders, which an environment without the kit does not guard (escalation 2).
+- **Cap:** the lines of this file that gave the session cap as 22 (5.5, 5.6, 5.7, 6.2, 6.4, 6.8 entries, and the 6.8 correction note) now say 24.
+- **Sessions used against the budget:** test sessions **22 of 24** (18 before 8.3, then `setup-final`, `f-1`, `f-2`, `fc-1`); scoring sessions **3 of 3**. No repeat was made. No Windows host action, no push and no roadmap or improvement write.
+- **AE 10:** met in 8.2 (design text; `render.mjs --sizes` all `ok`, static text 47,749 of 53,000).
+- **AE 11 (only the planned files changed):** `git diff --stat f9c466b705…HEAD` outside this change's folder lists `openspec-kit2/README.md`, `bin/agents-block.mjs`, `bin/check-actions.mjs`, `bin/rule.mjs`, `docs/card-weight.md`, `docs/harness-adapters.md`, `framework.md`, `schema/action-schema.md`, and (with this task's commit) `docs/test-environment.md`: every one named by the proposal's Impact. The comparison's code (`delivery-mode.mjs` and the rest) is back at base; `delivery.mjs`, `render.mjs`, `action.mjs`, `given.mjs`, `session-store.js`, `check-session.mjs` do not differ from base.
+- **AE 12:** `openspec validate card-delivery-design --strict` passes. The checkers are clean: `check-framework` ok, `check-records`, `check-server`, `check-actions` and `check-session` 0 problems, `render.mjs --sizes` every item ok.
+- **Follow-ups for the owner at Change Complete (design D13, "What is not done here"; nothing is written for them here):** `./osgk record-header` reprints its contract on every call, so agents pipe it (5 of 8 runs; also 8 and 5 times in `f-1` and `f-2`), and it refused "the target change is missing" in 6 of 8; the single-change route refused `no-sequencing` before its entry (6 of 8; again once each in `f-2` and `fc-1`); Claude Code's part size; whether rule summaries alone are enough.
+- **For Change Review (not a failure):** `fc-1` is "not shown": two compaction runs (C3b's C-2 and `fc-1`) both ended with the agent re-reading card 1 before the route, so reprinting lost rules has no live proof and stays as built (§11a item 5). The scorer's note that the owner's replies were written from brief A, and that `f-2`'s approval came without brief line A-5, is in `scores-final.md`.
