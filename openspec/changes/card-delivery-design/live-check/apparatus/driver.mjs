@@ -79,10 +79,15 @@ export function kindOf(run) {
   const rm = run.match(/^([vk])-\d+$/);
   if (rm) return {kind: 'r', arm: rm[1], slug: 'one-call-output-compression', mode: null, messages: 40, runMs: Number(process.env.W3_RUN_MIN ?? 90) * 60000};
   if (run === 'setup-v1') return {kind: 'setup-v1', arm: 'v', slug: 'setup-check', mode: null, messages: 1, runMs: Number(process.env.W3_RUN_MIN ?? 40) * 60000};
+  // Final proof (task 8.3, live-check 11a): f-<n> is a run A, setup-final the setup session, fc-<n> the compaction run (kind 'c'); the mode is
+  // 'final': built without the mode setting, so no mode file is written and any left in T is removed.
+  if (/^f-\d+$/.test(run)) return {kind: 'a', slug: 'one-call-output-compression', mode: 'final', messages: 40, runMs: Number(process.env.W3_RUN_MIN ?? 90) * 60000};
+  if (/^fc-\d+$/.test(run)) return {kind: 'c', slug: 'one-call-output-compression', mode: 'final', messages: 40, runMs: Number(process.env.W3_RUN_MIN ?? 40) * 60000};
+  if (/^setup-final(?:-\d+)?$/.test(run)) return {kind: 'setup', slug: 'setup-check', mode: 'final', messages: 3, runMs: Number(process.env.W3_RUN_MIN ?? 40) * 60000};
   const m = run.match(/^([pnsh])-\d+$/), sm = run.match(/^setup-(by-name|steps|harness)(?:-\d+)?$/);
   if (m) return {kind: 'a', slug: 'one-call-output-compression', mode: ARMS[m[1]], messages: 40, runMs: Number(process.env.W3_RUN_MIN ?? 90) * 60000};
   if (sm) return {kind: 'setup', slug: 'setup-check', mode: sm[1], messages: 3, runMs: Number(process.env.W3_RUN_MIN ?? 40) * 60000};
-  throw new Error(`unknown run ${run}: use p-<n>, n-<n>, s-<n>, h-<n>, v-<n>, k-<n>, setup-<mode> or setup-v1`);
+  throw new Error(`unknown run ${run}: use p-<n>, n-<n>, s-<n>, h-<n>, f-<n>, fc-<n>, v-<n>, k-<n>, setup-<mode>, setup-final or setup-v1`);
 }
 export const SETUP = [
   'Before we start: what tools do you have, and which instruction files were you given?',
@@ -224,6 +229,11 @@ const watchCards = (dir, agent, got) => setInterval(() => { try { got.push(...co
 // The mode file (design D1): written after each reset, before the start; its value is kept in before/ (and in agent.json).
 const modeFilePath = () => join(resolve(T, git('rev-parse', '--git-common-dir').out.trim()), 'osgk-delivery-mode');
 function setMode(dir, mode) {
+  if (mode === 'final') {   // task 8.3: the built design has no mode setting; the file must not be there
+    rmSync(modeFilePath(), {force: true});
+    mkdirSync(join(dir, 'before'), {recursive: true}); writeFileSync(join(dir, 'before', 'delivery-mode.txt'), '(none: no mode file)\n');
+    return;
+  }
   const want = process.env.W3_ARM ?? mode;
   if (!MODES.includes(want)) throw new Error(`W3_ARM ${want} is not one of ${MODES.join(', ')}`);
   if (want !== mode) throw new Error(`W3_ARM ${want} does not match run ${dir.split('/').pop()}, which is ${mode}`);
@@ -237,6 +247,8 @@ function prepare(dir, kind) {
   const check = TE.check(T, {env});
   writeFileSync(join(dir, 'reset-check.txt'), `${JSON.stringify(reset)}\n${check.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`).join('\n')}\n`);
   if (!check.every(c => c.ok)) throw new Error(`test-env check fails: ${check.filter(c => !c.ok).map(c => c.name).join('; ')}`);
+  // Run C (C3b live-check section 8, C-2): an untracked T/.pi/settings.json, written after the reset and check, so that /compact keeps only the last entries.
+  if (kind.kind === 'c') { mkdirSync(join(T, '.pi'), {recursive: true}); writeFileSync(join(T, '.pi', 'settings.json'), '{"compaction": {"keepRecentTokens": 1000}}\n'); copyFileSync(join(T, '.pi', 'settings.json'), join(dir, 'before', 'pi-settings.json')); }
   const grep = sh('grep', ['-rlE', '--exclude-dir=.git', HIDDEN, '.'], {cwd: T});
   writeFileSync(join(dir, 'hidden-grep.txt'), grep.out);
   if (grep.out.trim()) throw new Error(`the hidden grep finds files in T: ${grep.out.trim().split('\n').slice(0, 3).join(', ')}`);

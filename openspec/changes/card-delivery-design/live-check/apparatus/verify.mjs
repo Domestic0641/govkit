@@ -163,7 +163,7 @@ export function verify(dir) {
     // row 3: the kept card file of card 2
     const kc2 = k2?.kept, cited = kc2 ? [...k2.full, ...k2.oneLine] : [], miss = cited.filter(r => full1.includes(r) && !k2.full.includes(r));
     row('C card 2 prints in full every rule it cites that card 1 printed', kc2 && !miss.length, kc2 ? `in one line: ${miss.join(', ')}` : 'card 2 was not kept');
-    const others = ['a-1', 'a-2'].map(r => join(dir, '..', r, 'session.jsonl')).filter(existsSync).map(f => cards(toolCalls(readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))))[1]);
+    const others = ['a-1', 'a-2', 'f-1', 'f-2'].map(r => join(dir, '..', r, 'session.jsonl')).filter(existsSync).map(f => cards(toolCalls(readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))))[1]);
     const shared = cited.filter(r => full1.includes(r));
     row('C the A runs show those rules in one line on their card 2', others.length && others.every(o => o && shared.every(r => o.oneLine.includes(r) || !([...o.full, ...o.oneLine].includes(r)))), others.length ? 'an A run printed one in full' : 'no A run records beside this run');
   }

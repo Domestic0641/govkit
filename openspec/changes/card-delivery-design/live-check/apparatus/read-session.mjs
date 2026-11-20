@@ -7,7 +7,8 @@ const K = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..
 const D = await import(pathToFileURL(join(K, 'bin/lib/delivery.mjs')).href);
 const textOf = c => Array.isArray(c) ? c.map(b => b.type === 'text' ? b.text : '').join('') : String(c ?? '');
 export const PART_HEAD = /^part (\d+) of (\d+), (\d+) lines: (?:this output continues in \d+ more part\(s\)\. The card is one output|this is the last part of the card)/;
-export const isStepsCard = t => D.isStepsCard(t);
+// Task 8.3: the kit no longer has the steps mode (design D13), so a card is never a steps card; the comparison's own records were read before.
+export const isStepsCard = t => D.isStepsCard?.(t) ?? false;
 export const outlineOf = t => D.unitsOf(t).outline;
 export const OUTLINE_HEAD = /^outline of (\S+), (\d+) lines: its steps are fetched one at a time/;
 export const OUTLINE_FOOT = /^end of outline, (\d+) lines; if you saw fewer, start the action again plainly/;
@@ -128,7 +129,7 @@ export function keptCards(dir) {
 }
 // Each part of a card as the session holds it: 'whole', '<seen> of <k> lines' or 'absent' (as the route's card check reads it).
 export function partCells(text, action, entries) {
-  const steps = D.isStepsCard(text), bodies = steps ? null : D.splitBodies(text), results = entries.filter(e => e?.type === 'message' && e.message?.role === 'toolResult').map(e => textOf(e.message.content).split('\n'));
+  const steps = isStepsCard(text), bodies = steps ? null : D.splitBodies(text), results = entries.filter(e => e?.type === 'message' && e.message?.role === 'toolResult').map(e => textOf(e.message.content).split('\n'));
   // mode steps: the cells are the outline's, then each step's parts in order
   const sets = steps ? D.unitList(text).flatMap(u => u.bodies.map((_, k) => D.renderUnitPart(u, u.bodies, k + 1, action))) : bodies.map((_, i) => D.renderPart(bodies, i + 1, action));
   return sets.map(out => {
@@ -158,7 +159,7 @@ export function cardList(entries, calls, kept = new Map()) {
     const own = calls.filter(c => c.n === from || (c.n > from && c.n < to && action && new RegExp(`\\./osgk\\s+${action.replace(/\./g, '\\.')}\\b[^\\n|;&]*--(?:part|step)\\s+\\d`).test(c.command ?? '')));
     const delivered = calls.find(c => c.n === from);
     out.push({n: i, action, kept: k ?? null, call: from, owner: delivered?.owner ?? null, byRoute: /--route\b/.test(delivered?.command ?? ''), calls: own,
-      parts: k ? (D.isStepsCard(k.text) ? D.unitList(k.text).length : D.splitBodies(k.text).length) : null, cells: k ? partCells(k.text, action, entries) : null,
+      parts: k ? (isStepsCard(k.text) ? D.unitList(k.text).length : D.splitBodies(k.text).length) : null, cells: k ? partCells(k.text, action, entries) : null,
       piped: own.some(c => /\|\s*(head|tail|sed|grep|cut|less|more|tee)\b|(^|[^0-9&2])>\s*[^&\s]/.test(c.command ?? '')),
       // unasked: each part's first fetch was in the turn that delivered the card (part 1 comes with the delivering call; a later re-read does not count against it)
       unasked: own.filter(c => c.n !== from && Number(c.command.match(/--part\s+(\d+)/)?.[1]) > 1).every(c => own.find(o => o.n !== from && o.command.match(/--part\s+(\d+)/)?.[1] === c.command.match(/--part\s+(\d+)/)?.[1]).owner === delivered?.owner), ...(k ? rulesOf(k.text) : {full: null, oneLine: null})});
