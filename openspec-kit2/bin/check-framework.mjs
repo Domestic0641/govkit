@@ -301,4 +301,23 @@ run('adapters: a framework path whose docs/ lacks one adapter document reports i
     const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
     return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
   finally { rmSync(dir, {recursive: true, force: true}); } });
+// ---- the reference copy of the rules (change slim-rules-and-static-text, design D6)
+const refPath = join(dirname(frameworkPath), 'reference', 'rules-before-m1.md'), refText = existsSync(refPath) ? readFileSync(refPath, 'utf8') : null;
+const manifests = ['install-manifest.txt', join('..', '.openspec-kit', 'distribution.txt')].map(n => join(dirname(frameworkPath), n)).filter(existsSync).map(p => [p, readFileSync(p, 'utf8')]);
+const referenceProblems = (d, ref, lists) => { const p = [];
+  if (ref == null) return ['reference/rules-before-m1.md is not beside the framework file'];
+  const named = [...d.topics, ...d.rules].filter(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'));
+  if (!named.length) p.push('no rule or topic names reference/rules-before-m1.md in its Kit source');
+  for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in the reference copy`);
+  for (const [name, body] of lists) if (body.split('\n').some(l => l.includes('reference/'))) p.push(`${name} has a line that names reference/`);
+  return p; };
+run('reference copy: every item whose Kit source names it has a section, and no install list names reference/', () => referenceProblems(doc, refText, manifests));
+run('reference copy: a copy with one section removed, a missing copy and a manifest line "reference/" are each reported', () => {
+  const p = [], id = [...doc.topics, ...doc.rules].find(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'))?.id;
+  if (!id || refText == null) return ['no reference copy to damage'];
+  const cut = refText.replace(new RegExp(`\n## ${id.replace(/[.]/g, '\\.')} · [\\s\\S]*?(?=\n## |$)`), '');
+  if (!referenceProblems(doc, cut, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
+  if (!referenceProblems(doc, null, manifests).some(m => /not beside the framework file/.test(m))) p.push('a missing reference copy is not reported');
+  if (!referenceProblems(doc, refText, [['install-manifest.txt', 'bin/osgk.mjs\nreference/\n']]).some(m => /names reference\//.test(m))) p.push('a manifest line "reference/" is not reported');
+  return p; });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

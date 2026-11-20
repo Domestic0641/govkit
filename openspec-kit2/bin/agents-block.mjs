@@ -14,7 +14,7 @@ export const END = '<!-- END OSGK STATIC RULES -->';
 export const RUN_LINE = 'Run `osgk` commands as `./osgk` from the repository root.';
 // W3 design D2: the one line that can reach the first call of a session. Adapter text like RUN_LINE, not a framework rule.
 export const PLAIN_LINE = 'Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `| head`, `| tail`, `| grep`, `2>&1 |`, `>` to a file). Its output is instructions that must reach you whole; a long output says how to get the rest.';
-export const LIMIT = 53000;   // CW's limit for the static text
+export const LIMIT = 41000;   // CW's limit for the static text
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const block = (kit = KIT) => `${BEGIN}\n${RUN_LINE}\n${PLAIN_LINE}\n\n${renderStatic(load(kit))}${END}\n`;

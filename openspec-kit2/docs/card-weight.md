@@ -92,6 +92,8 @@ correction: eight cards in three sessions.
 
 ## The projection
 
+The figures in this section are W1's record from before item M1; "After M1" below holds the figures now.
+
 The projection models schema §8b and the first-paragraph rule of schema
 §8 on the cards as C1's renderer showed them, before change `lighter-design-tooling` (item W2) built the design. In bytes:
 
@@ -142,29 +144,30 @@ is larger.
 
 ## The budget
 
-Each limit is the projected figure plus 10%, rounded up to the next whole
-kilobyte (1,000 bytes). It is a growth limit, not a claim of parity with
-v1. Each card has its own limit, so a small card cannot grow to the size of
-the largest without anyone seeing it.
+Each limit is the figure plus 10%, rounded up to the next whole
+kilobyte (1,000 bytes). The figures are those measured after change
+`slim-rules-and-static-text` (roadmap item M1). It is a growth limit, not
+a claim of parity with v1. Each card has its own limit, so a small card
+cannot grow to the size of the largest without anyone seeing it.
 
 | Limit | C1 | Projected | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,452 | 92,743 | 103,000 |
-| `idea.research` | 131,940 | 69,864 | 77,000 |
-| `research.execute` | 84,834 | 37,086 | 41,000 |
-| `idea.propose-sequence` | 131,359 | 79,717 | 88,000 |
-| `change.propose` | 164,986 | 107,691 | 119,000 |
-| `change.write` | 151,306 | 101,758 | 112,000 |
-| `change.execute` | 178,702 | 110,103 | 122,000 |
-| `execute.worker` | 105,127 | 43,051 | 48,000 |
-| `change.complete` | 192,978 | 109,511 | 121,000 |
-| `review.planning` | 210,928 | 143,175 | 158,000 |
-| `review.delivery` | 173,358 | 104,958 | 116,000 |
-| `review.worker` | 73,429 | 23,670 | 27,000 |
-| `review.dispose` | 164,760 | 113,046 | 125,000 |
-| Static rule text | — | 47,749 | 53,000 |
-| Reference small change, designed | 1,325,837 | 650,277 | 716,000 |
-| Reference small change, in full | 1,325,837 | 956,237 | 1,052,000 |
+| `idea.intent` | 148,452 | 66,027 | 73,000 |
+| `idea.research` | 131,940 | 49,227 | 55,000 |
+| `research.execute` | 84,834 | 24,462 | 27,000 |
+| `idea.propose-sequence` | 131,359 | 55,746 | 62,000 |
+| `change.propose` | 164,986 | 77,239 | 85,000 |
+| `change.write` | 151,306 | 68,755 | 76,000 |
+| `change.execute` | 178,702 | 80,154 | 89,000 |
+| `execute.worker` | 105,127 | 28,728 | 32,000 |
+| `change.complete` | 192,978 | 85,712 | 95,000 |
+| `review.planning` | 210,928 | 94,094 | 104,000 |
+| `review.delivery` | 173,358 | 69,797 | 77,000 |
+| `review.worker` | 73,429 | 17,179 | 19,000 |
+| `review.dispose` | 164,760 | 79,531 | 88,000 |
+| Static rule text | — | 36,715 | 41,000 |
+| Reference small change, designed | 1,325,837 | 513,450 | 565,000 |
+| Reference small change, in full | 1,325,837 | 680,651 | 749,000 |
 
 "Projected" is a card's full size, the static rule text's size, or the
 total. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
@@ -176,6 +179,35 @@ in full once in each session. The live comparison of change
 schema §8b's condition that the runtime can tell the session still holds
 the rule. Where it cannot tell, cards are printed in full and the limit
 for the reference small change in full applies.
+
+## After M1
+
+Change `slim-rules-and-static-text` (roadmap item M1) reduced the text of
+the rules and of the always-on text. In bytes, as built, with the limits
+of "The budget":
+
+| Item | At the base | After M1 | Limit |
+|---|---|---|---|
+| `idea.intent` | 92,816 | 66,027 | 73,000 |
+| `idea.research` | 70,862 | 49,227 | 55,000 |
+| `research.execute` | 37,473 | 24,462 | 27,000 |
+| `idea.propose-sequence` | 79,785 | 55,746 | 62,000 |
+| `change.propose` | 107,978 | 77,239 | 85,000 |
+| `change.write` | 101,826 | 68,755 | 76,000 |
+| `change.execute` | 111,101 | 80,154 | 89,000 |
+| `execute.worker` | 43,436 | 28,728 | 32,000 |
+| `change.complete` | 109,981 | 85,712 | 95,000 |
+| `review.planning` | 144,116 | 94,094 | 104,000 |
+| `review.delivery` | 105,026 | 69,797 | 77,000 |
+| `review.worker` | 23,738 | 17,179 | 19,000 |
+| `review.dispose` | 114,556 | 79,531 | 88,000 |
+| Static rule text | 47,749 | 36,715 | 41,000 |
+| Reference small change, designed | 653,622 | 513,450 | 565,000 |
+| Reference small change, in full | 959,527 | 680,651 | 749,000 |
+
+The Statements alone fell from 46,893 to 35,859 bytes for the static
+items and from 166,586 to 98,077 bytes for the pasted rules. The rules and
+topics as they stood before M1 are in `reference/rules-before-m1.md`.
 
 ## How the budget changes
 
