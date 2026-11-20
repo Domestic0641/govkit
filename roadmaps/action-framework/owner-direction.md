@@ -1,0 +1,169 @@
+# What the owner needs from the framework (2026-11-20)
+
+This file records the owner's direction of 2026-11-20 on what each action is
+for, where the owner is involved, and how the framework is to be simplified.
+The owner asked for it to be kept so that it need not be said again.
+
+It is the owner's direction, restated in plain words by the roadmap session
+that received it. It is input for every item that designs, rewrites or
+tests an action card. Where a card, a rule or a command disagrees with this
+file, raise the difference with the owner; do not settle it silently either
+way. The roadmap ([`roadmap.md`](roadmap.md)) remains the plan of record.
+
+## Where the owner is involved
+
+The owner approves three things in the life of an idea:
+
+1. the objective;
+2. the protected meaning of each change;
+3. completion, after a successful independent review.
+
+A sequence of several changes is strategy, so the owner also approves the
+sequence when there is one. A single change needs no such approval and goes
+straight on to its proposal.
+
+Apart from those, the owner is brought back in only when:
+
+- a finding or a blocker cannot be resolved without possibly changing
+  something the owner approved (the objective or a protected meaning); or
+- the same problem keeps coming back. Recovery has been tried about three
+  times and has not worked. The agent must not loop without end; it
+  escalates to the owner.
+
+A detail that changes while the work stays inside the approved meaning does
+not concern the owner. The owner need not be told.
+
+## What matters in each action
+
+The names are the actions' titles; the identifier each has in
+`openspec-kit2/framework.md` follows in brackets.
+
+| Action | What the owner wants from it |
+|---|---|
+| Define the objective (`idea.intent`) | The agent works with the owner in conversation to draw out the objective, and distils and defines it as clearly as it can. Central to this is separating must-haves from nice-to-haves. Any overlap with other ideas in the project is found and managed up front. Then the agent stops, and the owner approves the objective. |
+| Plan and assess research (`idea.research`) | Research is proportional and is enough to support the design of the solution. The planning agent writes the research plan and manages the proportion itself. Where it makes sense, above all for a complex or extensive plan, it delegates to a cheaper research worker to save tokens. A record of the research is kept. The research as delivered is sufficient to support high-quality decisions. |
+| Conduct research (`research.execute`) | The cheaper worker that carries out a delegated research plan. |
+| Propose the sequence (`idea.propose-sequence`) | Strategic advice on delivery: one change or a sequence, and how to break the objective down so that the work is manageable, safe, clear and most likely to succeed. This needs judgment about change boundaries and sequencing. It is the strategy layer. The owner approves a sequence. A single change goes straight to its proposal, ideally with no approval. |
+| Propose the protected meaning (`change.propose`) | A key moment. The planning agent uses the research to work out the best solution for the change, whether it stands alone or is one item of a sequence. It proposes the protected meaning, discusses it with the owner as needed, and gets the owner's approval. Only then are the proposal and the design written. They reflect the protected meaning and are its record. |
+| Write the plan (`change.write`) | The planner writes the tasks that will realize the plan. The planner also writes high-quality drafts of the documentation, so that the executor does not have to. |
+| Review the planning (`review.planning`) | Goes back through all the work and records so far, from the objective through the protected meaning to the plan and its tasks, and finds any issue. Its purpose is that they all agree with one another. |
+| Execute the plan (`change.execute`) | Usually runs in a fresh context on a cheaper class of model (Sonnet class), to save tokens. The executor is free to decide whether and when to delegate work to a cheaper model, above all for a larger change. |
+| Carry out tasks (`execute.worker`) | The cheaper worker the executor delegates to. |
+| Review the delivery (`review.delivery`) | Like the planning review, but it compares what was built with the plan. |
+| Review in isolation (`review.worker`) | The independent reviewer that a review may use. |
+| Dispose of findings (`review.dispose`) | Decides where each finding goes: back to the action where the decision it touches was settled. It decides whether and when the owner is brought in, by the rule under "Where the owner is involved". |
+| Complete the change (`change.complete`) | The owner approves completion, and only after a successful review. |
+
+## Findings and corrections
+
+Throughout the process, a finding that might block the work, or that
+contradicts an approved decision or a protected meaning, does not go
+straight to the owner. The agent assesses it and sends it to the action
+where that decision was settled. Much of the text in today's cards tries to
+steer toward this behaviour. This is the principle underneath it.
+
+## Follow-ups
+
+When work on one target shows an effect on another idea, that effect is
+parked as a follow-up, brought back at the right time, and managed
+strategically. The owner holds this to be important.
+
+## How the framework is to be simplified
+
+The first kit was built wholly on written rules, so it has a great deal of
+text. The new framework has action cards with formal ledgers, records and
+exits that commands drive. The point of that structure is to rely less on
+written rules. So the next phase is a more radical distillation, by these
+principles:
+
+- **The simplest possible version.** Go for the simplest version that
+  works.
+- **Out of prose, into commands, routes and records.** Move as much as
+  possible there.
+- **A smaller rule surface and a smaller procedure surface.** Reduce both
+  as far as possible.
+- **Simpler actions, more freedom.** A card gives the high-level outcomes
+  and goals and the core rules and principles. The agent finds the best way
+  inside the card's boundary. It still records the evidence, updates the
+  ledgers, leaves the records and chooses a structured exit.
+- **Steps may be removed.** Where the framework already holds the agent in
+  a contained and structured space, a step that only prescribes how to work
+  may go.
+- **One consistent model for what goes where.** A single way to decide what
+  belongs in a step and what belongs in a rule, with the aim of condensing.
+  It must answer these questions:
+  - what can move from prose into code;
+  - which procedures repeat one another, or repeat what a rule says;
+  - which steps carry repetitive procedural text that can be condensed;
+  - where text in a procedure would sit better in a rule;
+  - where a step already states a rule's content clearly enough that the
+    reference to the rule is unnecessary.
+- **Internal review steps may be redundant.** Some actions review their own
+  work in steps of their own. If there are specific questions the agent
+  must answer about its planning, a short section of the planning artifact
+  itself, such as the proposal, may be enough.
+
+The owner's assessment of the rule slimming that came first: it was
+limited. It had moderate success and has not yet shown a token saving or
+greater efficiency.
+
+## When a test shows behaviour the owner does not want
+
+The simplified framework is tested in use. When an agent behaves in a way
+that is concerning or not as expected, trace back before writing anything
+new:
+
+1. **The converted kit.** Find what instruction the converted and distilled
+   kit held for that behaviour. The originals are kept: the rules before
+   slimming are in `openspec-kit2/reference/rules-before-m1.md`, and the
+   action definitions are in `openspec-kit2/framework.md` and its Git
+   history until an item keeps their originals in the reference folder too.
+2. **The original kit.** Find which surfaces of the original kit that
+   instruction came from. The mapping ledgers account for the original
+   kit's text, statement by statement:
+   `roadmaps/action-framework-conversion/workspace/conversion/<workflow>/ledger.md`.
+   The original kit itself is `.openspec-kit/` and `.agents/skills/osgk-*/`.
+3. **Restore what is needed** from those sources.
+
+The reason: the original kit works. It was developed over time in response
+to observed behaviour. It is not perfect, but it is generally effective at
+encouraging the behaviour the owner wants and preventing the behaviour the
+owner does not want, and it reflects the requirements and priorities in
+this file.
+
+## Decisions the owner made on 2026-11-20
+
+The owner answered "Appprve all three" to these:
+
+1. The redesign of the action cards replaces the planned item that would
+   have slimmed the procedures by trimming them.
+2. The bar for the test task is about 2.5 million tokens.
+3. One test run on four rewritten planning cards is acceptable before
+   anything is adopted.
+
+The roadmap items that carry these are written only when the owner confirms
+their exact text.
+
+## Questions the owner raised and has not settled
+
+- **One session for simple work.** Execution is generally in a different
+  context from planning. For a simple task, can everything be done in one
+  session?
+- **Small revisions in the planner's context.** Can the planner make a
+  small revision that comes up in review, such as a wording change, in its
+  own context, without a hand-over to an executor?
+- **Who decides delegation in execution.** Is the decision to delegate made
+  in planning, or left to the executor? The owner wants this streamlined
+  and wants the agent to keep some freedom here, without the card being too
+  prescriptive.
+
+## How this record was made
+
+The owner spoke this direction in two messages on 2026-11-20, in the
+roadmap session that followed the completion of the rule slimming. The
+session restated it. Three points were checked against the adopted text and
+agree with it today: a single change needs no approval; the owner's stops
+that always apply are the objective, the sequence, the protected meaning
+and completion; and unattended correction rounds are limited (two run, and
+the third stops for the owner). The owner said "more than three times" and
+"after three retries"; the exact number is not changed by this file.
