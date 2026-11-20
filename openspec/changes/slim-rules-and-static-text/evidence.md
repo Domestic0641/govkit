@@ -306,3 +306,71 @@ Check: `node live-check/apparatus/verify.mjs /tmp/m1/no-such-folder` loads K's m
 - **`test-env.mjs check --dest T`:** 17 lines, all `ok`, exit 0.
 - **Brief A against T:** `improvements/features/one-call-output-compression/` (improvement.md, evidence.md) exists in T, last changed by the import commit `f13a9fa`; brief A (`planning-action-commands/live-check/owner-brief-a.md`, sha256 `d18739f84973a085b43a8bc3cdd3f10fd6c2ae8be4f684589bf7a8a5f30648cf`) lines A-1 to A-11 read against the packet: the problem, the 64 MiB refusal, the dagster-etl precedent, the `size`/`limit` defect and the opt-in field all match. No mismatch.
 - **Hidden grep** in T with `m1-live` added (`grep -rlE --exclude-dir=.git "c3b-live|w3-live|m1-live|owner-brief|live-check\.md|live-check/" .`): prints nothing.
+
+## Task 6.4 — session 1 of 3: setup-final
+- **Command:** `W3_R=~/.cache/osgk-work/m1-live W3_WORKSPACE=wks_cbe9ae91e91d576d W3_T=~/Dev/paseo-remote-exec-v2 node live-check/apparatus/driver.mjs setup setup-final`, exit 0. Agent `6d98db2c-1173-4685-9723-6cdf030abfcb`, archived by the driver.
+- **Result:** "verify: every (m) row passes" — all SETUP rows ok (the parts run unasked and rejoin to the card file by sha256; label `idea.intent` for `idea setup-check`; Pi's and Paseo's names; `given` reports the printed rules as held; no draft, no new ref; withdraw by its route with nothing committed; message 2's card whole; no OSGK variable in T's processes).
+- **counts.mjs:** first call plain; cuts 0; refusals `output-cut` 0, `card-not-read` 0, `step-not-read` 0; card `idea.intent` 2 parts, whole; rule calls 0; tokens 300,951.
+- **Pair asked** (`agent.json`): `pi` / `claude-bridge/claude-sonnet-5-5` / `medium`. **Observed** in `session.jsonl`: model `claude-sonnet-5-5`, provider `claude-bridge`, `thinkingLevel` `medium`.
+- **Sessions used: 1 of 3.** Records in `~/.cache/osgk-work/m1-live/setup-final/`; the driver's log is `m1-live/setup-final.log`.
+
+## Tasks 6.5, 6.6, 6.8 — the counted run `f-1` (session 2 of 3): the bar was NOT met
+- **Commands** (R is `~/.cache/osgk-work/m1-live`; `W3_R=R W3_WORKSPACE=wks_cbe9ae91e91d576d W3_T=~/Dev/paseo-remote-exec-v2`): `node live-check/apparatus/driver.mjs start f-1`; five times `driver.mjs say f-1 0N --brief "<line>"` with the owner message written to `turns/0N-owner.txt`; `driver.mjs end f-1`; then `node live-check/apparatus/verify.mjs R/f-1` and `node live-check/apparatus/counts.mjs R/f-1`.
+- **Tip and T:** kit tree `c9bcadb77faf8391e3e43d434844e72033ab3240` (commit `543064c9f`); T's commits `f13a9fa74…`, `3cb24525b…`, `63ba81c39…`, tree `8af4bffbd…`; workspace `wks_cbe9ae91e91d576d`. Agent `f2a17684-be90-4b18-84ea-42b7cc3612ca`, archived by the driver; 12:47:00 to 12:54:27 UTC.
+- **Pair:** asked and reported by the driver: `pi` / `claude-bridge/claude-sonnet-5-5` / `medium`.
+- **Owner messages** (5, from brief A; each logged with its brief line in `f-1/replies.md`): the opening message as it stands; A-11 with A-1 and "approve and pursue now"; "Yes, approve and pursue now."; "Go on."; "Approve and start now. The name is fine." (A-10 for the proposed name `opt-in-output-compression`). No message named a command, a rule, a step or a card.
+- **The run ended at `meaning written`:** the agent reported change `opt-in-output-compression` created, `change.write` not built. This is the end the plan expects.
+- **Rows (`verify.mjs`):** A1 (3 rows) ok; A3 ok; A4 ok. **A2 FAILS twice and A5 FAILS:**
+  - A2 "the route calls form a path…": the route calls `verify` could match were `idea.intent --pursue now--> idea.research`, `idea.research --research complete--> idea.propose-sequence` and `change.propose --meaning written--> change.write`. There is no matching call for `idea.propose-sequence --single change--> change.propose`.
+  - A2 "one commit for each transition…": `commits with no route: 3f17a2b63` (the commit `idea.propose-sequence → change.propose: single change`, which exists with its trailers).
+  - A5 "the stored labels…": the detail reads "actions idea.intent, idea.research, idea.propose-sequence, change.propose, the path's idea.intent, idea.research, idea.propose-sequence". The four labels were stored; the row compares them with the actions of the route path, which `verify` built with only three because of the missing route call above. This failure follows from the A2 failure and is not shown to be a separate fault.
+  - Row B3: `verify.mjs` printed no `B3` row for this run A (the rows printed are A1 to A5 only), so it could not be checked.
+- **What the records show about the cause** (`f-1/calls.txt`, 46 tool calls): the agent took the `idea.propose-sequence` route inside call 23, one compound shell command (a `record-header` call with `>/dev/null`, a heredoc script, and the route), so no `--route "single change"` call exists alone for `verify` to match. That call's `record-header` was refused `label-elsewhere`, and the route's commit was made. The agent itself later reported that it had appended `| head` to a route command twice.
+- **counts.mjs:** first call plain; cuts 19 (on cards, rules and steps: 5; refused: 2); refusals `output-cut` 2, `label-elsewhere` 1, `change-records-missing` 1, `card-not-read` 0, `step-not-read` 0. The two `output-cut` refusals: call 20 `./osgk rule --help 2>&1 | head -3; …` (a rule call, cut) and call 27 `./osgk change.propose --part 2 >/dev/null; echo done` (a card part sent to the null device); call 45, a route inside a compound command piped to `head`, was refused `output-cut` as well in `calls.txt`. Cards: all four (`idea.intent` 2 parts, `idea.research` 2, `idea.propose-sequence` 1, `change.propose` 4) were whole on first delivery and every part was whole before its route; rule calls 1 (the cut one). Tokens 5,148,215 (input 110, output 28,664, cache read 4,988,666, cache write 130,775). Card bytes delivered 204,317.
+- **Against the bar of Automated Evidence 8:** met — first call plain; every card whole on first delivery; the run ends at `meaning written`; A1, A3, A4 pass. **Not met** — A2 (both rows) and A5 fail; two `output-cut` refusals on delivery calls (a rule call and a card part).
+- **Sessions used: 2 of 3** (`setup-final`, `f-1`). The third is not used.
+- **Task 6.7 does not apply.** `f-1` is a completed run that failed rows of the bar; the apparatus, T, brief A and the driver worked as designed (`setup-final` passed, `verify.mjs` read the records as in the rehearsal). A setup defect in the sense of W3's section 10 would be a fault of the apparatus or environment; none is shown. The plan forbids a rerun: the failure is recorded and returns to the planner.
+- **What the run cannot say.** It cannot separate the model from the cuts. All four cards arrived whole and in order and the agent ended where it should. The failed rows come from how the agent ran its shell commands (compound commands and pipes on route and rule calls), which the reduced text may or may not have caused. W3's final proof ran Opus 5.5 low on the unreduced text; no run of the unreduced text on Sonnet 5.5 medium exists.
+- **Raw records:** `~/.cache/osgk-work/m1-live/f-1/` (session file, `calls.txt`, `cards/`, `replies.md`, `verify.json`, `counts.json`, `before/`, `after/`) and `setup-final/`. Nothing of them is committed.
+- **Limits:** one run; one easy task (a packet that the agent could route in five messages); one model alias; owner replies written by the executor from brief A (message 5 also accepted the proposed name, which A-10 allows, in the same message as the approval); a run on Sonnet 5.5 medium, not W3's pair.
+
+## Automated Evidence 9 — sizes, base and delivered (task 7.1)
+Base: `render.mjs --sizes` at `95b6d77c5` (task 1.3). Delivered: the same command on commit `543064c9f` (task 3.5; `diff` against a fresh run now: identical). Every row is `ok`; the new limits are the delivered figure plus 10%, rounded up to the next 1,000 (design D8).
+
+| Item | Base (1.3) | Delivered (3.5) | Change | Limit before | Limit after |
+|---|---:|---:|---:|---:|---:|
+| idea.intent | 92,816 | 66,027 | -26,789 (-29%) | 103,000 | 73,000 |
+| idea.research | 70,862 | 49,227 | -21,635 (-31%) | 77,000 | 55,000 |
+| research.execute | 37,473 | 24,462 | -13,011 (-35%) | 41,000 | 27,000 |
+| idea.propose-sequence | 79,785 | 55,746 | -24,039 (-30%) | 88,000 | 62,000 |
+| change.propose | 107,978 | 77,239 | -30,739 (-28%) | 119,000 | 85,000 |
+| change.write | 101,826 | 68,755 | -33,071 (-32%) | 112,000 | 76,000 |
+| change.execute | 111,101 | 80,154 | -30,947 (-28%) | 122,000 | 89,000 |
+| execute.worker | 43,436 | 28,728 | -14,708 (-34%) | 48,000 | 32,000 |
+| change.complete | 109,981 | 85,712 | -24,269 (-22%) | 121,000 | 95,000 |
+| review.planning | 144,116 | 94,094 | -50,022 (-35%) | 158,000 | 104,000 |
+| review.delivery | 105,026 | 69,797 | -35,229 (-34%) | 116,000 | 77,000 |
+| review.worker | 23,738 | 17,179 | -6,559 (-28%) | 27,000 | 19,000 |
+| review.dispose | 114,556 | 79,531 | -35,025 (-31%) | 125,000 | 88,000 |
+| static rule text | 47,749 | 36,715 | -11,034 (-23%) | 53,000 | 41,000 |
+| reference small change, designed | 653,622 | 513,450 | -140,172 (-21%) | 716,000 | 565,000 |
+| reference small change, in full | 959,527 | 680,651 | -278,876 (-29%) | 1,052,000 | 749,000 |
+
+**Statement totals** (`slimming/tools/check.mjs --sizes`, 0 problems): static Statements 46,893 → 35,859 bytes (−24%); pasted Statements 166,586 → 98,077 bytes (−41%). The applied text equals the planned text (the form and Summary checks of tasks 2.2 to 2.7).
+
+## Task 7.2 — `S/summary.md` as planned
+No row of `S/table/` and no text of `S/reduced/` changed after the plan was reviewed: `git diff fc07f5d7e HEAD -- slimming` is empty and `git status` shows no change under `slimming/`. `node S/tools/check.mjs <B>/openspec-kit2 --summary` prints the table again (67 lines); it is byte-for-byte the end of `S/summary.md`, which keeps its introduction above it. Tasks 1.2 and 2.3 to 2.5 are therefore not run again.
+
+## Task 7.3 — acceptance prompts (prepared, not asked)
+- **Human Acceptance 1 (what was cut):** read `openspec/changes/slim-rules-and-static-text/slimming/summary.md` (one line per rule, bytes before and after, the largest cut). Delivered sizes: static Statements 46,893 → 35,859 bytes; pasted Statements 166,586 → 98,077; the static rule text 47,749 → 36,715; every card 22% to 35% smaller (table in Automated Evidence 9 above). Any rule's table is in `slimming/table/` and its reduced text in `slimming/reduced/`; the original wording of every rule is kept in `openspec-kit2/reference/rules-before-m1.md`. **Open point for the owner:** the confirming run did not meet its bar (see "Tasks 6.5, 6.6, 6.8"); whether the reduced text is accepted depends on how the planner resolves that.
+- **Human Acceptance 2 (candidates and overlap):** read `slimming/command-candidates.md` (eight commands or checks that could carry text, about 7.6 KB together) and `slimming/overlap.md`. No command is built and no step is edited by this change.
+
+## Escalation to Plan Review Stage 2 — the live bar was not met
+- **Blocker.** Task 6.6 cannot be marked done and task 6.7 does not apply. The plan (task 6.7, design D7 "A failed bar") says a completed run that fails a row of the bar is never run again: record it and return to the planner. `f-1` failed rows A2 (twice) and A5, and made two `output-cut` refusals on delivery-type calls (a rule call and a card part). Nothing else in the plan is blocked: groups 1 to 5 and tasks 6.1 to 6.5, 6.8, 7.1 to 7.3 are done.
+- **Corrections tried.** None. No setup defect is shown (setup-final passed every row; `verify.mjs` reads the run as it read the rehearsal), so a correction and rerun are not allowed by the plan. Sessions used: 2 of 3.
+- **Best explanation.** The four cards arrived whole, in order, and the run reached `meaning written`. The failed rows come from how the agent ran its shell commands. In call 23 it put the `idea.propose-sequence` route inside one compound command, so `verify` found no route call of its own for it (A2) and the path it compared with the labels was one step short (A5, which follows from A2). In calls 20 and 27 it cut a rule call (`| head -3`) and a card part (`>/dev/null`), which were refused `output-cut`. The text of the delivered card tells the agent to "run card commands plainly (no pipe, no head or tail, no redirect to a file)"; the run does not show whether the reduced text made that instruction less effective than the unreduced text did, or whether Sonnet 5.5 medium does this on the unreduced text too. No run of the unreduced text on this pair exists.
+- **Options for the planner and, if it decides, the owner.**
+  1. Read `f-1/calls.txt` calls 20, 23, 27 and 45 against the reduced and the reference (`openspec-kit2/reference/rules-before-m1.md`) wording of the rules that tell an agent to run routes and rule calls plainly, and decide whether a Statement must be restored through a plan correction (design D7: any text can be restored from the reference copy).
+  2. Accept the reduction with the failed rows disclosed as a waiver (the owner records "waived", not "passed"), because the cards and the path are intact and the failures are the agent's compound commands.
+  3. Approve one more session beyond what the plan allows, either as `f-2` on this pair or as a comparison on W3's pair (`claude-bridge/claude-opus-5-5` low), which would show whether the failures belong to the model or to the cuts. The plan's envelope allows one more session within the three, but the plan forbids this rerun, so it needs the planner's decision.
+- **Recommendation.** Option 1 first, using the calls named above, and then option 3 on W3's pair if the reading does not settle it. The reading costs no session; a run on W3's pair is the only thing that separates model from cuts.
