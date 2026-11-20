@@ -266,3 +266,15 @@ The raw records in `~/.cache/osgk-work/m1-live/f-1/` (`calls.txt`, `verify.json`
 ### Result
 
 **Stable for task group 8.** Acceptance readiness waits for the owner's answer on the two points above and for the bounded Change Review round after group 8.
+
+### The owner's answer to round 6
+
+- **The owner (2026-11-20):** "Waive live bar", to the question that gave the corrected facts and two options (waive, or use the third session).
+- **Waived, not passed,** for Automated Evidence 8: both rows of A2; row A5; the four `output-cut` refusals (calls 10, 20, 27 and 45); card 4 not whole on first delivery; and row B3, which the run could not produce and which is covered only by a reading of `calls.txt`.
+- **Known limitations carried with the waiver:**
+  - The run tested the earlier reduced text. The delivered text has about 18 KB more of the original boundary wording in the pasted rules, and no session has run it.
+  - No run compares Sonnet 5.5 medium on the unreduced text, so the run cannot separate the model from the cuts.
+  - The two sessions used about 5.45 million tokens against an estimate of about 4.5 million.
+- **Skipped:** the third session, on either pair.
+- **Not answered:** whether the owner wants an isolated review of the corrected delivery. Without that request, the next Change Review round is bounded and runs in this session.
+- This replaces the round-5 waiver, which rested on a wrong description.
