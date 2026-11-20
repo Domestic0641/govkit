@@ -47,6 +47,7 @@ export function placement(cwd) {
 export function resolveContext(fieldText, ledgers = {}) {
   const t = String(fieldText ?? '').trim();
   if (['same', 'fresh', 'fork'].includes(t)) return t;
+  if (t === 'either') return 'same';   // either (schema §6a): the step or route that hands the work on chooses here or apart. No command hands work on yet (roadmap items Sb, C5), so a built command reads it as same.
   const m = t.match(/^by\s+(.+?)\s*›\s*review disposition\.coverage\s*→\s*(.+)$/);
   if (!m) return 'same';
   const map = Object.fromEntries(m[2].split('|').map(p => p.split(':').map(s => s.trim())).filter(p => p.length === 2));

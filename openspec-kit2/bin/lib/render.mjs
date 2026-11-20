@@ -5,9 +5,8 @@
 // source are never rendered.
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {stepLines, recordLine, routeLines, rulesOf, factsOf, helpersOf, paragraphs, deliveredBy, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
+import {stepLines, recordLine, routeLines, rulesOf, factsOf, helpersOf, paragraphs, deliveredBy, BLOCKED_TARGET, FINDINGS_TARGET, HIDDEN_TOPICS} from './framework.mjs';   // HIDDEN_TOPICS: how-to-work is its own section; how-to-read-a-step is not on a card
 
-const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // the first is its own section; the second is not on a card
 const LISTED_HIDDEN = [...HIDDEN_TOPICS, 'open-items'];       // not in the always-on list; open-items has its slot and Summary under How to work this action; its Statement is in the instruction file
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 // A template as the agent sees it: the file without its comment lines (H6).
@@ -88,6 +87,7 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   const delivered = deliveredBy(doc), linkedLines = [], givenLines = [];
   out.push('# Rules in full', '');
   for (const id of ids) { const r = doc.rules.find(x => x.id === id); if (!r) continue;
+    if (appliesOf(r) === 'fetched') continue;   // never on a card, also when a template names it: the agent prints it with `osgk rule` (S §8b)
     if (appliesOf(r) === 'linked') linkedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary} Delivered by command \`${(delivered.get(id) ?? ['?'])[0]}\`.`);
     else if (given.has(id)) givenLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
     else out.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }

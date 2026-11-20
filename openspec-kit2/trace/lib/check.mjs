@@ -22,10 +22,9 @@ import {createHash} from 'node:crypto';
 import {doc, elements, norm, ruleUnits, KIT} from './split.mjs';
 import {ledger, ledgerNames, ROOT} from './ledger.mjs';
 import {readTables, readGroups} from './tables.mjs';
-import {rulesOf, factsOf, STEP_PARTS} from '../../bin/lib/framework.mjs';
+import {rulesOf, factsOf, STEP_PARTS, HIDDEN_TOPICS, ruleCalls as calls} from '../../bin/lib/framework.mjs';
 import {ACTIONS as BUILT} from '../../bin/lib/action-admission.mjs';
 
-const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // as bin/lib/render.mjs: the first is on every card, the second on none; neither is in the static text
 const PLACE = /^(card|rule|fact)(?: \(([^)]+)\))? · (kept|shortened|restored)$|^(template|code)$|^removed · (repeats|held|unprompted)$/;
 const ITEMS = ['Sb', 'C4', 'C5', 'C6', 'after cutover'];
 const DECISION = /^(owner|item|change|frame decision|design|roadmap|placement model|Plan Review|finding|schema|the rules' own rows)\b/i;
@@ -37,7 +36,6 @@ const ticks = t => [...String(t).matchAll(/`([^`]+)`/g)].map(x => x[1]);
 const quotes = t => { const out = [], s = String(t); let i = s.indexOf('"'); while (i >= 0) { const j = s.lastIndexOf('"'); if (j <= i) break; out.push(s.slice(i + 1, j));   // the outermost pair, then each inner pair
     break; } for (const m of s.matchAll(/"([^"]+)"/g)) out.push(m[1]); return out; };
 const fragments = t => { const q = String(t), i = q.indexOf('"'), j = q.lastIndexOf('"'); return (i >= 0 && j > i ? q.slice(i + 1, j) : q).split(/\s*(?:…|\.\.\.)\s*/).map(plain).filter(x => /\w/.test(x)); };
-const calls = t => [...String(t).matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function run({kit = KIT, root = ROOT, through = null, groups = null} = {}) {

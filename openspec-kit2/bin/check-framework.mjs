@@ -109,10 +109,20 @@ const examples = [
   [16, /has Isolation but no review step to isolate/, d => { act(d, 'research.execute').fields.Isolation = 'by review.isolation'; }],
   ['D8', /owner\.requests: Summary is empty/, d => { d.rules.find(r => r.id === 'owner.requests').fields.Summary = ' '; }],
   [17, /whose Kind is helper; a route command is Kind: route/, d => { act(d, 'change.write').routes[0].command = 'plan-readiness'; }],
+  // The new shape of roadmap item M3 (schema §8b, §6a): a fetched rule, and work handed on.
+  [7, /invokes research\.execute, whose Context is same; an action that a delegate step invokes has Context fresh or either/, d => { act(d, 'research.execute').fields.Context = 'same'; }],
+  [9, /cites `owner\.clear-communication`, which is fetched: no step lists a fetched rule in Ref/, d => { d.rules.find(r => r.id === 'owner.clear-communication').fields.Applies = 'fetched'; }],
+  [18, /sessions\.cleanup: Applies is fetched, but no step, no always or pasted rule and no topic of the static text names it/, d => { d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched'; for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); }],
+  [18, /idea\.intent: step `[a-z-]+` names `no\.such-rule` in a call of `osgk rule`, which is no rule and no topic/, d => { act(d, 'idea.intent').steps[0].text += '\n- **A rare path.** Print `./osgk rule no.such-rule` first.'; }],
 ];
 for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {
   const d = clone(doc); mutate(d);
   return check(d).some(m => expect.test(m)) ? [] : ['check() did not report the mutation']; });
+// The accepting side of the same invariants: `either` is a context, and a fetched rule that a step names and no step cites is no problem.
+run('invariants 7, 9, 13 and 18 accept Context: either on an invoked action and a fetched rule that a step names', () => { const d = clone(doc);
+  act(d, 'research.execute').fields.Context = 'either'; d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched';
+  for (const a of d.actions) for (const st of a.steps) if (st.ref.rules.includes('sessions.cleanup')) { st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); st.text += '\n- **Closing sessions.** Print `./osgk rule sessions.cleanup` before you close one.'; }
+  return check(d).filter(m => /either|fetched|osgk rule/.test(m)); });
 // A route command on a Kind: route command is not a problem.
 run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
 
@@ -158,7 +168,7 @@ const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) 
 const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
 perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
 const isStatic = new Set(staticItems(doc).map(x => x.id));
-const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(cardOf(a.id)))])].filter(id => !isStatic.has(id) && doc.rules.some(r => r.id === id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked');
+const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(cardOf(a.id)))])].filter(id => !isStatic.has(id) && doc.rules.some(r => r.id === id) && !['linked', 'fetched'].includes(String(doc.rules.find(r => r.id === id).fields.Applies).trim()));
 function cardFences(c) { return [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n'); }
 perAction('each cited pasted rule has its heading once, in full', (a, c) => pastedOf(a).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`));
 perAction('no Statement of a static item is on the card', (a, c) => staticItems(doc).filter(x => c.includes(x.fields.Statement)).map(x => `the Statement of static item ${x.id} is on the card`));
@@ -166,7 +176,7 @@ perAction('every static item has its line in the always-on list, open-items unde
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
   return staticItems(doc).filter(x => x.id !== 'open-items').filter(x => count(sec, `(\`${x.id}\`): ${x.fields.Summary}`) !== 1).map(x => `static item ${x.id}: its line (title, id, Summary) is not there exactly once`); });
 perAction('each rule a rendered template names, and that is not static, has its heading once', (a, c) =>
-  namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked').filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
+  namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && !['linked', 'fetched'].includes(String(doc.rules.find(r => r.id === id).fields.Applies).trim())).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
 perAction('--given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given', (a, c) => {
   const ids = pastedOf(a), p = [];
   if (!ids.length) return p;
@@ -182,6 +192,18 @@ run('render: --given refuses an id that is no rule, and ignores a rule the card 
   try { renderCard(doc, 'idea.intent', templatesDir, {given: ['no.such.rule']}); p.push('no error for an id that is no rule'); } catch (e) { if (!/no rule no\.such\.rule/.test(e.message)) p.push('wrong error: ' + e.message); }
   const other = doc.rules.find(r => String(r.fields.Applies).trim() === 'pasted' && !pastedOf(doc.actions.find(a => a.id === 'idea.intent')).includes(r.id));
   if (renderCard(doc, 'idea.intent', templatesDir, {given: [other.id]}) !== cardOf('idea.intent')) p.push('a given rule the card does not show changed the card');
+  return p; });
+run('render: a fetched rule is pasted on no card, also when a template names it', () => {
+  // review.isolation is named by a template that the idea.intent card shows. In a copy it is made fetched and named by a line of a step.
+  const d = clone(doc), r = d.rules.find(r => r.id === 'review.isolation'), p = [];
+  if (!namedRules(doc, cardFences(cardOf('idea.intent'))).includes('review.isolation')) return ['the example no longer holds: no template on the idea.intent card names review.isolation'];
+  r.fields.Applies = 'fetched';
+  for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'review.isolation');
+  act(d, 'idea.intent').steps[0].text += '\n- **An isolated review.** Print `./osgk rule review.isolation` before you decide on one.';
+  const bad = check(d).filter(m => /review\.isolation/.test(m)); if (bad.length) p.push(`the copy is not sound: ${bad[0]}`);
+  for (const a of d.actions) { const card = renderCard(d, a.id, templatesDir);
+    if (card.includes(r.fields.Statement) || card.includes('\n## Rule `review.isolation` · ')) p.push(`${a.id}: the card holds the fetched rule`); }
+  if (!renderCard(d, 'idea.intent', templatesDir).includes('`./osgk rule review.isolation`')) p.push('the line that names the rule is not on the idea.intent card');
   return p; });
 run('render: a linked rule is one line under "Rules delivered by a command", naming the command', () => {
   const d = clone(doc), r = d.rules.find(r => r.id === 'planning.minimum-sufficiency'), c = d.commands.find(c => c.id === 'rule');
@@ -301,23 +323,31 @@ run('adapters: a framework path whose docs/ lacks one adapter document reports i
     const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
     return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
   finally { rmSync(dir, {recursive: true, force: true}); } });
-// ---- the reference copy of the rules (change slim-rules-and-static-text, design D6)
-const refPath = join(dirname(frameworkPath), 'reference', 'rules-before-m1.md'), refText = existsSync(refPath) ? readFileSync(refPath, 'utf8') : null;
+// ---- the reference copies (change slim-rules-and-static-text, design D6; change adopt-outcome-cards, design D10)
+// rules-before-m1.md holds the rules and topics before item M1; framework-before-m3.md holds framework.md whole before item M3.
+// Neither reaches a session: no install list names reference/, trace/ or bin/trace.mjs.
+const REF_COPIES = [{file: 'rules-before-m1.md', mustBeNamed: true}, {file: 'framework-before-m3.md', mustBeNamed: false}];
+const readRef = file => { const p = join(dirname(frameworkPath), 'reference', file); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+const refTexts = Object.fromEntries(REF_COPIES.map(c => [c.file, readRef(c.file)])), refText = refTexts['rules-before-m1.md'];
 const manifests = ['install-manifest.txt', join('..', '.openspec-kit', 'distribution.txt')].map(n => join(dirname(frameworkPath), n)).filter(existsSync).map(p => [p, readFileSync(p, 'utf8')]);
-const referenceProblems = (d, ref, lists) => { const p = [];
-  if (ref == null) return ['reference/rules-before-m1.md is not beside the framework file'];
-  const named = [...d.topics, ...d.rules].filter(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'));
-  if (!named.length) p.push('no rule or topic names reference/rules-before-m1.md in its Kit source');
-  for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in the reference copy`);
-  for (const [name, body] of lists) if (body.split('\n').some(l => l.includes('reference/'))) p.push(`${name} has a line that names reference/`);
+const NOT_INSTALLED = ['reference/', 'trace/', 'bin/trace.mjs'];
+const referenceProblems = (d, refs, lists) => { const p = [];
+  for (const {file, mustBeNamed} of REF_COPIES) { const ref = refs[file];
+    if (ref == null) { p.push(`reference/${file} is not beside the framework file`); continue; }
+    const named = [...d.topics, ...d.rules, ...d.facts, ...d.actions].filter(x => `${x.fields['Kit source'] ?? ''}\n${x.fields.Notes ?? ''}`.includes(`reference/${file}`));
+    if (mustBeNamed && !named.length) p.push(`no rule or topic names reference/${file} in its Kit source`);
+    for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in reference/${file}`); }
+  for (const [name, body] of lists) for (const n of NOT_INSTALLED) if (body.split('\n').some(l => l.trim() === n || l.trim().startsWith(n) || l.includes(`/${n}`))) p.push(`${name} has a line that names ${n}`);
   return p; };
-run('reference copy: every item whose Kit source names it has a section, and no install list names reference/', () => referenceProblems(doc, refText, manifests));
-run('reference copy: a copy with one section removed, a missing copy and a manifest line "reference/" are each reported', () => {
+run('reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs', () => referenceProblems(doc, refTexts, manifests));
+run('reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported', () => {
   const p = [], id = [...doc.topics, ...doc.rules].find(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'))?.id;
   if (!id || refText == null) return ['no reference copy to damage'];
   const cut = refText.replace(new RegExp(`\n## ${id.replace(/[.]/g, '\\.')} · [\\s\\S]*?(?=\n## |$)`), '');
-  if (!referenceProblems(doc, cut, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
-  if (!referenceProblems(doc, null, manifests).some(m => /not beside the framework file/.test(m))) p.push('a missing reference copy is not reported');
-  if (!referenceProblems(doc, refText, [['install-manifest.txt', 'bin/osgk.mjs\nreference/\n']]).some(m => /names reference\//.test(m))) p.push('a manifest line "reference/" is not reported');
+  if (!referenceProblems(doc, {...refTexts, 'rules-before-m1.md': cut}, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
+  for (const {file} of REF_COPIES) if (!referenceProblems(doc, {...refTexts, [file]: null}, manifests).some(m => m === `reference/${file} is not beside the framework file`)) p.push(`a missing reference/${file} is not reported`);
+  { const d = clone(doc), a = d.actions[0]; a.fields.Notes += '\nThe original is in `reference/framework-before-m3.md`, section `## ' + a.id + '`.';
+    const m3 = refTexts['framework-before-m3.md']; if (m3 != null && !referenceProblems(d, {...refTexts, 'framework-before-m3.md': m3.replace(`\n## ${a.id} · `, '\n## gone.action · ')}, manifests).some(m => m.startsWith(`${a.id}: no section`))) p.push('an action whose Notes name the M3 copy, and whose section is gone from it, is not reported'); }
+  for (const n of ['reference/', 'trace/', 'bin/trace.mjs']) if (!referenceProblems(doc, refTexts, [['install-manifest.txt', `bin/osgk.mjs\n${n}\n`]]).some(m => m.includes(`names ${n}`))) p.push(`a manifest line "${n}" is not reported`);
   return p; });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

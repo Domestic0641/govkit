@@ -65,3 +65,56 @@ Task 1.5. `node K/trace/lib/known-answers.mjs` builds a small kit in a scratch f
 ### Task 1.6: the six checkers after task group 1 (Automated Evidence 4)
 
 `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server`, run from `K`: each exits 0 (`0 problems`, or every line `ok`). F is unchanged in this group.
+
+## Task group 2: the parser, the renderer and the checker read the new values
+
+### Task 2.1: the nested-list patch
+
+`git apply <M2>/trial/patch/00-nested-lists.patch` applied cleanly. A step with an item and two nested items under it parses with the nested lines kept (`"Opening line.\n- **Lead.** Item.\n  - (a) nested one\n  - (b) nested two"`), `serialize` writes them back with five spaces of indentation, and a second parse gives the same text. The six checkers each exit 0.
+
+### Task 2.2: sections 1, 3 and 5 of `schema-changes.md` in S
+
+- Section 1 (a rule the agent fetches): §2 row "Rules", §8 row "Rules", the row for `fetched` in §8b's delivery table, the paragraph "Every card shows the summary", the three paragraphs on `fetched` after "How a `linked` rule names its command", invariant 9 and the new invariant 18. **Not yet in S:** the one paragraph on the always-on list (§8b, "The card does not repeat the always-on list"), which task 4.2 adds with the trial's patch `01`.
+- Section 3 (the text of a step): the paragraph "The layout of a step's text" in §3, and the three sentences at the end of "Two kinds of review step".
+- Section 5 (work handed on): `delegate` in §3, the value `either` and the three paragraphs in §6a, the paragraph on `Osgk-Context` in §7, and invariants 7 and 13.
+- §11 has three new lines, dated 2026-11-20, that name this change.
+- **Numbering, as the file permits:** the list of valid contexts stands in invariant 12 of S, not in 13. Both now name `either`: 12 where it lists the valid contexts of a contingency, and 13 for a fixed `Context`.
+
+### Task 2.3: the parser and the checker (Automated Evidence 4)
+
+- `K/bin/lib/framework.mjs`: `Applies: fetched` and `Context: either` are valid values. Invariant 7 reports a `delegate` step that invokes an action whose Context is not `fresh` or `either`. Invariant 9 reports a `fetched` rule in a step's `Ref`. Invariant 18 reports a `fetched` rule that no reaching text names in a call of `osgk rule`, and a call that names no catalogued rule or topic.
+- `K/bin/lib/action-admission.mjs`, `resolveContext`: `either` is read as `same` by a line of its own, which says that no command hands work on yet (Sb, C5). `check-actions`, group 1, has the case.
+- `check-framework` has four new cases with a planted defect, each reported: a `fetched` rule in a step's `Ref` (invariant 9); a `fetched` rule that no text names (18); a call of `osgk rule` that names no catalogued id (18); a `delegate` step that invokes an action whose Context is `same` (7). A fifth case shows the accepting side: `Context: either` on the invoked action and a `fetched` rule that a step names raise no problem.
+- K itself reports no failure: `check() reports no problem on framework.md` is `ok`. K has no fetched rule yet.
+
+### Task 2.4: the renderer
+
+`K/bin/lib/render.mjs` skips a rule with `Applies: fetched` when it writes "Rules in full", whether a step's `Ref` or a template brought the id. The case in `check-framework` ("render: a fetched rule is pasted on no card, also when a template names it") makes `review.isolation` fetched in a copy of F, names it in a line of a step of `idea.intent`, and renders all thirteen cards: none holds its Statement or its heading, and the `idea.intent` card holds the line. Result: `ok`.
+
+### Task 2.5: the reference copies and the install lists
+
+`check-framework` now checks both reference copies: `reference/rules-before-m1.md` as before, and `reference/framework-before-m3.md`, which must be beside the framework file and must hold a section for every item whose Kit source or Notes names it (the actions' Notes name it from task 11.2 on). It reports an install list (`K/install-manifest.txt`, `.openspec-kit/distribution.txt`) with a line that names `reference/`, `trace/` or `bin/trace.mjs`. The planted cases are each reported: a removed section, a missing copy of each, an action whose section is gone from the M3 copy, and a manifest line for each of the three names. Both runs are `ok`. The table check is not run from `check-framework` until task 11.5.
+
+### Task 2.6: the six checkers and the sizes after task group 2 (Automated Evidence 4 and 6)
+
+- The six checkers each exit 0.
+- `node K/bin/render.mjs --sizes`: every figure equals the base's (`diff` against the same command run on `git archive 46e1b8689 openspec-kit2`: no difference), and every line is `ok`.
+
+| Item | Bytes at the base | Limit at the base |
+|---|---|---|
+| `idea.intent` | 72,510 | 80,000 |
+| `idea.research` | 53,058 | 59,000 |
+| `research.execute` | 29,323 | 33,000 |
+| `idea.propose-sequence` | 63,647 | 71,000 |
+| `change.propose` | 86,264 | 95,000 |
+| `change.write` | 78,720 | 87,000 |
+| `change.execute` | 88,353 | 98,000 |
+| `execute.worker` | 33,741 | 38,000 |
+| `change.complete` | 93,505 | 103,000 |
+| `review.planning` | 107,456 | 119,000 |
+| `review.delivery` | 81,151 | 90,000 |
+| `review.worker` | 18,497 | 21,000 |
+| `review.dispose` | 90,491 | 100,000 |
+| Static rule text | 38,133 | 42,000 |
+| Reference small change, designed | 547,353 | 603,000 |
+| Reference small change, in full | 756,099 | 832,000 |

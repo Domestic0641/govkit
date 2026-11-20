@@ -115,6 +115,8 @@ await group(1, 'the label check and admission: each row of D3\'s two tables; a r
       r = L(label, {route});
       expect(p, !r.ok && r.code === 'label-elsewhere' && r.kind === 'owner-action' && /session-label clear/.test(r.message) && r.label === label, `${what}: a ${route ? 'route' : 'start'} is not refused label-elsewhere (owner-action) with the label`);
     }
+  // Context: either (schema §6a) is read as same until a command hands work on (roadmap items Sb, C5); fresh stays fresh.
+  expect(p, AD.resolveContext('either') === 'same' && AD.resolveContext('fresh') === 'fresh' && AD.resolveContext('same') === 'same', `Context either is not read as same: ${AD.resolveContext('either')}`);
   // The admission table, on a scratch repository.
   const repo = scratchRepo(join(TMP, 'g1-repo'), [
     {files: {'ideas/open/idea.md': recordText(entry(1, 'intent')), 'ideas/open/ledger.md': recordText(entry(1, 'review'))}},

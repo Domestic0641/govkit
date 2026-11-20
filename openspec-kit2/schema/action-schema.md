@@ -72,7 +72,7 @@ In file order. Derived sections are not stored; the tool renders them.
 | Routes | yes | How the action is left (§6). |
 | Stop conditions | derived | Every `Stop` on a step, collected: condition and what is asked. |
 | Reviews | derived | Every review step, collected: what it checks, against what, its isolation, and the line it leaves in the action's review entry (§3, owner 2026-10-26). |
-| Rules | derived | Every rule a step `Ref`s, shown by its `Applies` (§8b): a `pasted` rule in full the first time the session is given it and in one line after; a `linked` rule in one line naming the command that delivers it. `Applies: always` rules are in the static instruction file and listed at the action start. |
+| Rules | derived | Every rule a step `Ref`s, shown by its `Applies` (§8b): a `pasted` rule in full the first time the session is given it and in one line after; a `linked` rule in one line naming the command that delivers it. A `fetched` rule is not shown: a line of a step, or of a rule the session holds, names its situation and the command that prints it. `Applies: always` rules are in the static instruction file; the card says so in one sentence. |
 | Facts | derived | Every fact a step `Ref`s, with its Definition and Use. Always-used facts are observed by the command and pasted into their slot; a selectively-used fact shows the first paragraph of the helper that observes it, which the agent calls. |
 | Commands | derived | The action command, the route commands, and every helper a step `Ref`s, each shown by the first paragraph of its Definition (§8); the command says the rest at use. |
 | Notes | yes | Free text, after the routes. |
@@ -89,6 +89,8 @@ Steps are numbered for reading, but every reference (routes, `Ref: step`,
 blocker entries, Records) uses the label, so numbering can change freely.
 Renaming a label is an edit the tool propagates. Five types, a closed set, because each carries different fields and
 different checks (`review` added 2026-10-26).
+
+**The layout of a step's text (owner, 2026-11-20).** A step's text is a short opening line and then a list. Each item of the list opens with a bold lead that names its subject. An item may have one more level under it, for the items of a criteria list. An item of the first level never begins `- Word:` with a field's name, because the parser reads such a line as a field of the step. The parser keeps a line indented deeper than the step's text as text of the step.
 
 ### observe
 Reads something; changes nothing. Research is mostly observe steps.
@@ -131,11 +133,8 @@ folder is then written inside that worktree, and the route commits it there.
 - `Blocked if:` optional (§6, `blocked`).
 
 ### delegate
-Hands a bounded task to another session and waits for its return. The caller
-side of a `return` route.
-- `Invokes:` the worker action id. How many units (sessions) to open is the
-  presiding agent's judgment at the step; each unit starts the worker with the
-  worker's own `Context`.
+Hands a bounded piece of work to the action that does it, and waits for its return. The caller side of a `return` route. Work that one action hands to another follows one pattern (owner, 2026-11-20): the calling action plans the work; it hands the work to the action that does it; that action returns; and the caller assesses the result, in the step that `Then` names.
+- `Invokes:` the action that does the work. Where that action's `Context` is `either` (§6a), the presiding agent chooses at this step whether it runs here or apart. Here, the session that hands the work on runs the action, which does all of the handed work. Apart, the presiding agent decides how many sessions to open, and may hand the whole, single units or groups to as many as it finds efficient; each unit starts the action in a fresh session.
 - `Passes:` information items handed to the worker.
 - `Expects:` the `drafts` items the worker leaves.
 - `Then:` what this action does with the result (usually the next step).
@@ -154,7 +153,7 @@ Checks the output of earlier steps and leaves a line in the action's review entr
 - `Blocked if:` optional (the worker returned nothing usable).
 A review step has no Options and no Stop: it reports; `review.dispose` decides. Isolation is not the step's: the two gate actions carry it (§6a); a review step in any other action is a self-check and runs in that action's context.
 
-Two kinds of review step. A **self-check** sits in the producing action after the step it checks (the developed objective before the approval, the written entry after the write, the plan's fidelity to the design, each worker's unit before it is ticked); its findings are local by the Records test and are corrected there. A **gate review** is its own action, `review.planning` (the whole chain from objective to tasks, then whether execution starts or the plan is held) or `review.delivery` (the delivery against the plan, producing the evidence per done item that acceptance reads); nothing there is the action's own Record, so every finding is prior and goes to `review.dispose`. This is where principle 10 bites: the reviewer that may change nothing is a different action from the writer.
+Two kinds of review step. A **self-check** sits in the producing action after the step it checks (the developed objective before the approval, the written entry after the write, the plan's fidelity to the design, each worker's unit before it is ticked); its findings are local by the Records test and are corrected there. A **gate review** is its own action, `review.planning` (the whole chain from objective to tasks, then whether execution starts or the plan is held) or `review.delivery` (the delivery against the plan, producing the evidence per done item that acceptance reads); nothing there is the action's own Record, so every finding is prior and goes to `review.dispose`. This is where principle 10 bites: the reviewer that may change nothing is a different action from the writer. A self-check in a producing action may instead be the Self-check section of the record that the action writes (§5). The action then has no review step for it and writes no review entry for it. A step that checks work returned by another action stays a step, and so does every review step of a gate review.
 
 **Batches and interruption (owner, 2026-10-26).** Consecutive review steps run as one batch. An open line stops the procedure at the first non-review step that follows it, and the findings route leaves there; the agent does not carry a known prior finding into an approval or a write. Local findings never interrupt: they are corrected in place. `review.dispose` receives the whole entry, so a batch's open lines are disposed together.
 
@@ -334,7 +333,7 @@ settings and the records, before rendering. Routes do not carry them.
 
 Two stored fields on the action, each a fixed value or contingent:
 
-- `Context:` `same` (the session of this action's profile for this target: for a `planner` action, the target's planner session, whichever session took the route; when that profile has no open session for the target, one is started) | `fresh` (a new session with the payload only) | `fork` (a new session that starts from a copy of another session's conversation, which is left as it was). How many sessions a delegation opens is the delegate step's business (§3): the presiding agent decides the units, and each unit starts the worker with the worker's own `Context`. A unit that is handed back to the worker that did it continues in that worker's session (rule `sessions.context`).
+- `Context:` `same` (the session of this action's profile for this target: for a `planner` action, the target's planner session, whichever session took the route; when that profile has no open session for the target, one is started) | `fresh` (a new session with the payload only) | `fork` (a new session that starts from a copy of another session's conversation, which is left as it was) | `either` (owner, 2026-11-20): the action does work that another action hands on, and the step or route that hands the work on chooses where it runs. *Here*: the session that hands the work on continues as this action, whatever its profile. *Apart*: one or more fresh sessions. The agent chooses by the size of the work, within the limits of rule `work.handed-on`: the execution of a change runs in the planner's session only for a simple change. When work comes back to the action later, rule `sessions.context` settles the session as for any action. How many sessions a delegation opens is the delegate step's business (§3): the presiding agent decides the units, and each unit starts the worker with the worker's own `Context`. A unit that is handed back to the worker that did it continues in that worker's session (rule `sessions.context`).
 - `Profile:` the profile rendered for (Profiles catalogue: planner, researcher,
   reviewer, executor, ...).
 
@@ -375,6 +374,12 @@ reasoning must not be inherited; same when the conversation is the input) are
 stated once in the preamble; an action states only its value or contingency.
 
 **The field is the default, and the route settles the session (owner, 2026-11-16).** An action's `Context` and `Profile` say where the action belongs. When a route to the action is taken, rule `sessions.context` settles which session runs it. Resume is the default: the work continues in the session that already holds it, which for `same` is the session the field names. A reset needs one of that rule's reasons. It is `fresh`, or `fork` when the conversation itself is needed and the same session cannot continue. An action that a route enters with `Context: fresh` states such a reason itself, and is not resumed. A reset that the fields do not require is written as one line with the route's commit (§7). An action whose incoming routes carry this choice gives its own considerations in its Notes, in a paragraph that begins "**Session context.**". The tool shows that paragraph with every route that leads to the action.
+
+**The same in both forms (owner, 2026-11-20).** An action whose `Context` is `either` is the same action here and apart. It starts through its command, which admits it and renders its card; it writes its records or its drafts; and it leaves by its route. A `return` route commits nothing in either form: a route of the caller commits the drafts (§1). No stop is added or removed: an action with a `return` route has no stop here either, and a decision that only the owner can make goes back with its result (§4). So for a simple change one session may run the whole chain: the reviewed plan, `change.execute`, `execute.worker` and `review.delivery`. A change is simple when rule `review.isolation` gives it no isolated review. For any other change `change.execute` runs apart from the target's planner session.
+
+**A review in the same context.** When the session that presides over `review.delivery` is the session that ran `change.execute` for the delivery under review, the review is not independent, and its review entry says so. Rule `review.isolation` still decides when the review steps run in `review.worker`, whose `Context` stays `fresh`.
+
+**Built in two items.** Roadmap item Sb builds the hand-on from `idea.research` to `research.execute` in both forms, and item C5 builds those of execution, its tasks and the delivery review. Until an item builds a hand-on in the same context, the calling action keeps the step in which it does the work itself.
 
 A missing entry behind a `Context:` contingency reads `same` (owner,
 2026-10-27): on a first run no earlier action has written it, and there is no
@@ -419,6 +424,8 @@ commit contains.
 `Osgk-Session` names the session that made the commit: its profile, then its reference, as `osgk session` issued it. The line is repeated for each worker session whose drafts the commit carries. A target's sessions are found from these lines (command `session`, `find`). A line records who made a commit. It never says which session is the target's planner session now: the session's own label says that.
 
 `Osgk-Context` is written only when the session context was reset for a reason that the target action's own fields do not require (rule `sessions.context`, "Record a reset"). It names the choice, `fresh` or `branch`, and its reason, in one line. The route's command writes it in the route's commit. When a reset follows a delivery that failed after that commit, the line is stored with the session that was started, and that session's first commit carries it. A route that resumes writes no such line.
+
+For an action whose `Context` is `either`, the line is written each time the work is handed on. It names the action, the choice and the reason: `Osgk-Context: change.execute here, three small tasks`, or `Osgk-Context: research.execute fresh ×2, independent questions`. For a `next` or `re-route` route into such an action, the route's commit carries it. For a `delegate` step, the commit of the caller's route that carries the drafts does. The command that hands the work on writes the line. Roadmap item Sb builds it for research and item C5 for execution and its tasks. Until then no command writes it, and a built command reads `either` as `same`: `idea.research`, the one built caller, starts no `research.execute` and does the research in its step `conduct-here`.
 
 ### Where a commit lands
 
@@ -467,7 +474,7 @@ Four. Steps reference items by id; the derived sections collect them.
 
 | Catalogue | Item fields | Notes |
 |---|---|---|
-| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Summary, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
+| Rules | Status, Applies (`always` \| `pasted` \| `fetched` \| `linked`), Summary, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: delivered with the card of each action that cites it, in full once per session (§8b). `fetched`: printed by the agent with `osgk rule <id>` when it sees the situation that a line on a card or in the static text names (§8b gives the test). `linked`: delivered by one named command at the moment it applies, and shown on a card in one line (§8b gives the test). |
 | Information | Category (artifact \| record \| payload), Status, Definition, Location, Write rules, Entries | What actions *write*. Entries carry Write (append \| update \| rewrite \| tick), Template, and Properties (§8a). `tick`: an entry with two writers (tasks, research questions): its writing action rewrites the body, unticked items only, and the executing action adds the completion marks; a ticked item is never edited or removed (undoing its work is a new item). |
 | Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
 | Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
@@ -590,6 +597,7 @@ that text in the instruction file survives compaction (H3).
 |---|---|---|
 | The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | The always-on list at each action start: one line for each, with its title, id and Summary. |
 | A rule with `Applies: pasted` | With the card of each action that has a step citing it. | The Statement in full the first time the session is given it; one line on later cards. |
+| A rule with `Applies: fetched` | By the agent, with `osgk rule <id>`, when it sees the situation that names the rule. | Nothing under the card's rules. The line that names it sits where the situation arises: in a step, or in a paragraph of a `pasted` or `always` rule. |
 | A rule with `Applies: linked` | By a command, in that command's output, at the moment the rule applies. | One line: title, id, Summary and the command that delivers it. |
 
 **The static text.** The static instruction file holds the eleven rules
@@ -603,7 +611,7 @@ rules in view at each action start. `open-items` keeps its slot and
 Summary under "How to work this action". `how-to-work` stays its own
 section, and `how-to-read-a-step` stays off the card.
 
-**Every card shows the summary.** Every card that cites a rule shows that rule's Summary, whatever else it shows: in the always-on list, as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule.
+**Every card shows the summary.** Every card that pastes a rule, or shows it in one line, shows that rule's Summary: as the one line for a `pasted` rule given in full earlier in the session, and as the one line for a `linked` rule. A `fetched` rule's Summary is shown by `osgk rule` and by the front end.
 
 **Full text once per session.** When an action command renders a card
 for a session, it prints a `pasted` rule in full only if that session has
@@ -686,6 +694,12 @@ rule and the moment. The rule's Statement ends with its "**What carries
 it.**" paragraph naming the command. The framework is the one place each
 pairing is stated.
 
+**When a rule is `fetched` (owner, 2026-11-20).** A rule is `fetched` when it applies only in a named situation that is rare or special, and the agent can see that situation arise. `docs/placement-model.md`, "When a rule may be fetched", gives the five-part test. No command detects the situation: the agent recognises it from the line that names it and prints the rule with `osgk rule <id>`, which is one call. A rule is `fetched` for every card or for none. A rule that one action's ordinary path needs is `pasted`; where only part of a rule is special, that part is split off under its own id (`docs/placement-model.md`, "A card pastes a rule whole").
+
+**How a `fetched` rule is named.** At least one text that a session receives names the rule's id in a call of `osgk rule`: the text of a step, the Statement of a rule that is `always` or `pasted`, or the Statement of a preamble topic of the static text. The line gives the situation and what to hold back until the rule is read. No step lists a `fetched` rule in `Ref`, and the renderer never pastes one, also when a template names it. A `fetched` rule may name another `fetched` rule in the same way.
+
+**`fetched` and `linked`.** `linked` stays the narrower kind: a rule that applies only while one catalogued command runs, delivered in that command's output. No rule uses it. A command that detects a situation and prints the rule for it is listed in the roadmap under "After cutover".
+
 **What a card shows of a command.** A card shows a helper by its id, its
 title and the first paragraph of its Definition (§8, "A command's first
 paragraph").
@@ -702,17 +716,18 @@ paragraph, the card shows the whole Definition (§8).
 5. `Decided by` names steps of this action; with an answer, the step is deciding and the answer matches one of its `Options` by prefix; without an answer, it is a precondition.
 5a. A route `sets` only properties of the action's Records; a route `writes` no entry that is one of its Records. Removing an earlier version of a conditional record whose condition did not hold on this run is the route's own write, not the record (§5).
 6. A `return` route is the action's only route, is decided by a judge step, and its `drafts` items are written by a route of some caller.
-7. A `delegate` step names an action with a `return` route, and its `Expects` are that route's `drafts`.
+7. A `delegate` step names an action with a `return` route, and its `Expects` are that route's `drafts`. The invoked action's `Context` is `fresh` or `either`.
 8. A step with `Blocked if` is in an action with a `blocked` route (explicit or the preamble default).
-9. Every `Ref` resolves to a rule, fact or helper in the catalogues; a rule with `Applies: always` is cited by no step.
+9. Every `Ref` resolves to a rule, fact or helper in the catalogues; a rule with `Applies: always` is cited by no step. A rule with `Applies: fetched` is cited by no step's `Ref`.
 10. Every `always` fact is observed by the action command of each action whose steps cite it.
 11. A route's trailer names only entries the commit contains (checked at commit, not at edit).
-12. A contingent `Context` or `Profile` names a catalogued entry field, maps every value of it, and maps only to valid contexts or catalogued profiles. A contingency that names two records names the same entry and property on each, and both declare it.
-13. Every action has `Context` and `Profile`; the entry a contingency reads is written by some action that can precede this one (a route into it, transitively).
+12. A contingent `Context` or `Profile` names a catalogued entry field, maps every value of it, and maps only to valid contexts (`same`, `fresh`, `fork`, `either`) or catalogued profiles. A contingency that names two records names the same entry and property on each, and both declare it.
+13. Every action has `Context` and `Profile`; a fixed `Context` is `same`, `fresh`, `fork` or `either`; the entry a contingency reads is written by some action that can precede this one (a route into it, transitively).
 14. A review step names at least one earlier step in `Of`, only catalogue entries in `Against`, no Options and no Stop, and produces the review entry. An open line stops the procedure at the first non-review step after it, where the findings route leaves. A terminal route cannot be taken until every review step has its line in the action's review entry and every line is `pass` or `corrected`; an `open` line selects the default `findings` route to `review.dispose` (owner, 2026-10-26).
 16. `Isolation` is `by review.isolation` or absent, only on an action with a review step; an action with it is a caller of `review.worker` (owner, 2026-10-26).
 15. A line may be marked `corrected` only if the correction mutated this action's own Records and the attempt count is within `recovery.bounded` and the round limit; otherwise it stays `open` (owner, 2026-10-26).
 17. A route's `Command` names a catalogued command of kind `route`; a route carries no Effects of its own (§6, §8).
+18. Every rule with `Applies: fetched` is named, in a call of `osgk rule`, by the text of at least one step, by the Statement of a rule with `Applies: always` or `pasted`, or by the Statement of a preamble topic of the static text. A call of `osgk rule` in such a text names only catalogued rules and topics.
 
 ## 10. Worked example: idea.intent
 
@@ -786,6 +801,12 @@ not repeated. (The example was rewritten to the current names and shape on
 with its supplied-evidence step.)
 
 ## 11. Open points for the owner
+
+- A rule the agent fetches: settled 2026-11-20 (owner; `roadmaps/action-framework/owner-direction.md`, "The next phase"); written by change `adopt-outcome-cards` (roadmap item M3) in §2 (row "Rules"), §8 (the Rules row), §8b (the delivery table, "When a rule is `fetched`", "How a `fetched` rule is named", "`fetched` and `linked`") and §9 (invariants 9 and 18). `docs/placement-model.md` gives the test. No run had shown an agent fetching a rule when it was written.
+
+- The layout of a step's text, and the Self-check section in place of a self-review step: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` in §3 ("The layout of a step's text"; "Two kinds of review step"). The trial of roadmap item M2 ran with both.
+
+- Work handed on: settled 2026-11-20 (owner; `owner-direction.md`, "The next phase": one pattern for work that is handed on); written by change `adopt-outcome-cards` in §3 (`delegate`), §6a (the value `either`, "The same in both forms", "A review in the same context", "Built in two items"), §7 (`Osgk-Context`) and §9 (invariants 7, 12 and 13). Nothing of it is built: roadmap items Sb and C5 build the hand-ons, and until then a built command reads `either` as `same`.
 
 - Route commands on any route: decided 2026-10-26 (owner; STATUS decision log); written 2026-10-27 in §6 (the `Command` field and its paragraph) and §8 (the Commands row), remediation R1+R5; the invariant (§9, 17) written 2026-11 (A4a, change `adopt-planning-frame-change-drafts`). Parser and checker support, and the tool's view of each arrow's derived effects (commit, writes and sets, route command, target action command), are roadmap item C1's. First use: `execution-stop` on `review.dispose`'s routes that reach the plan or earlier (A1a).
 
