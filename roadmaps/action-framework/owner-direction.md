@@ -5,10 +5,24 @@ for, where the owner is involved, and how the framework is to be simplified.
 The owner asked for it to be kept so that it need not be said again.
 
 It is the owner's direction, restated in plain words by the roadmap session
-that received it. It is input for every item that designs, rewrites or
-tests an action card. Where a card, a rule or a command disagrees with this
-file, raise the difference with the owner; do not settle it silently either
-way. The roadmap ([`roadmap.md`](roadmap.md)) remains the plan of record.
+that received it. The roadmap ([`roadmap.md`](roadmap.md)) remains the plan
+of record.
+
+## How to read this file
+
+This file says what matters to the owner in how they want to work with the
+agent. It is context. It is not a specification of what a card contains,
+and it is not the only guide to that (owner, 2026-11-20).
+
+- **A card is for the agent.** The agent may need instructions the owner
+  never mentions.
+- **The kit's instructions exist for a reason.** No content is removed
+  only because this file does not mention it. A removal needs its own
+  reason: what the instruction was for, and what holds that purpose now.
+- **Use it as a check on outcomes.** A rewritten card, and a run of it,
+  should still deliver what this file says the owner wants from the
+  action. Where a card, a rule or a command works against that, raise the
+  difference with the owner.
 
 ## Where the owner is involved
 
