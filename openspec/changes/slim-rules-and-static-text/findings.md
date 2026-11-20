@@ -58,3 +58,57 @@ Checked in this session: `counts.json`, `cards.md`, `calls.txt` and `verify.json
 ### Result of the round
 
 **Not acceptance ready.** RF3 is a blocking plan defect, and the live-run waiver must go back to the owner with the corrected facts. No Human Acceptance is asked.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the executor's delivery of task group 8 returned to this planner session on 2026-11-20. It is the first correction round of this delivery review.
+- **Placement:** branch `change/slim-rules-and-static-text`, base `95b6d77c5`, delivered tip `f46f3b8a5`, clean.
+- **Coverage:** `bounded`: the Statements of F, the limits, two kit documents and the evidence record. **Stage 1:** in this session. The owner was offered an isolated review of the corrected text and did not ask for one.
+- **Tasks:** 43 of 43 ticked; `openspec validate --strict` valid.
+
+### Checks made in this session
+
+| Claim | Check | Result |
+|---|---|---|
+| F holds exactly the corrected reduced text | A script compared each of the 63 Statements in F with `slimming/reduced/` | 0 differences; 61 pointer lines; no Summary changed |
+| Nothing else in F changed | The same script compared actions, facts and information with the base | identical |
+| The table covers every sentence (AE 1) | `check.mjs` on K at the base | 0 problems; static 46,893 to 37,277; pasted 166,586 to 116,503 |
+| Co-delivery (AE 10) | `check-codelivery.mjs` | 12 rows, 0 problems |
+| The originals are whole (AE 2) | `check-reference.mjs` | 66 items, 0 problems |
+| Citations by lead (AE 5) | `check-leads.mjs` | 55 checked, 0 problems |
+| Carriers exist (AE 6) | `check-carriers.mjs` | 49 found, 61 by reading, 0 missing |
+| Limits (AE 4, AE 9) | `render.mjs --sizes` | every row `ok`; static rule text 38,133 of 42,000 |
+| Kit checkers (AE 4) | `check-framework`, `check-actions`, `check-records`, `check-session`, `check-server` | no FAIL |
+| RF5 | Read `K/README.md` and `K/docs/card-weight.md` | corrected as tasked |
+
+`check-interface` was not run again here; the executor's record of it is relied on.
+
+### Dispositions
+
+- **RF1, RF2 (the live run):** closed by the owner's waiver in `plan-review.md` ("The owner's answer to round 6"). Automated Evidence 8 is **waived, not passed**.
+- **RF3 (boundary clauses lost in shortening):** corrected in the plan and delivered. Limitation: the correction is the planner's second reading, and no independent reviewer has read the corrected text.
+- **RF4 (the reading records):** the record of Automated Evidence 6 now names a file for the 14 rows whose carrier is built. Two notes:
+  - One line said the Statement of `sessions.launches` keeps the rule of sentence 15.4. It does not; the code alone holds it. The line is corrected in `evidence.md` in this round.
+  - `sessions.context` 12.4 ("a reset that the action's own Profile or Context requires needs no line") is cut, and its carrier, `session-launch`, is not built and does not say this in so many words. The sentence gives the agent nothing to do, because the command writes the line. Accepted as a recorded limitation, not a defect.
+  - Automated Evidence 11 (each Summary against its Statement) was recorded before the correction, with one wrong `holds`. The correction only added text back, so no Summary lost cover; the reading was not repeated item by item.
+- **RF5, RF6:** corrected or disclosed.
+
+### Terminal results
+
+| Label | Result |
+|---|---|
+| Automated Evidence 1, 2, 3, 4, 5, 7, 9, 10 | passed |
+| Automated Evidence 6 | passed, with the limitation on `sessions.context` 12.4 |
+| Automated Evidence 11 | passed for the first reduced text with one error found by review; not repeated after the correction, which only restored text |
+| Automated Evidence 8 | **waived** by the owner on 2026-11-20, with the limitations recorded in `plan-review.md` |
+| Human Acceptance 1, 2 | asked of the owner now |
+
+### What the delivered result means for the confirmed outcome
+
+The outcome was rule text that holds the boundary, and the judgment only text can hold, and no more. The delivery removes method and description text and keeps boundary text: pasted rules are 30% smaller and the static text 21% smaller, less than the 41% and 24% first reported, because boundary clauses were put back. No live run has used the delivered text. The outcome's text part is delivered; its real-use proof is waived.
+
+### Result of the round
+
+**Stable. Ready for Human Acceptance.**

@@ -94,7 +94,7 @@ Each "by reading" row, read against the cut sentence and the reduced Statement i
 - sessions.launches 2.1–2.2: holds. Reason: What a route's command does for the owner (`session-launch`).
 - sessions.launches 12.1: holds. Carrier: `openspec-kit2/bin/session.mjs` (the `overlap` problem names the open session and the options, lines 233–235).
 - sessions.launches 14.1: holds. Carrier: `openspec-kit2/bin/session.mjs` (the label is built from target and action, lines 240–245, stored in the state, line 261, and copied to the harness through `bin/lib/session-adapter.mjs`, `labelPairs`).
-- sessions.launches 15.4: holds. Carrier: `openspec-kit2/bin/lib/session-ops.mjs`, `placeFor`, where `start` refuses a primary checkout that is not on the default branch (code `place-not-registered`). The Definition's "What `start` checks first" does not state it, so the Statement keeps the rule.
+- sessions.launches 15.4: holds. Carrier: `openspec-kit2/bin/lib/session-ops.mjs`, `placeFor`, where `start` refuses a primary checkout that is not on the default branch (code `place-not-registered`). The Definition's "What `start` checks first" does not state it. The Statement does not state it either (the sentence is cut): the code alone holds it. (Corrected by Change Review round 2; the earlier wording said the Statement keeps the rule.)
 - sessions.launches 21.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - sessions.from-a-follow-up 5.1: holds. Reason: What the call returns when the destination has a planner session. Moves with 4.1–4.3.
 - sessions.from-a-follow-up 5.3: holds. Reason: Preamble `open-items` says where a follow-up is shown.
