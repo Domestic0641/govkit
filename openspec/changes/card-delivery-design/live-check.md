@@ -536,6 +536,18 @@ Archive each agent when its run ends. After the final proof is scored,
 confirm with `paseo ls` that none of this change's agents is listed, reset
 T, and add to `K/docs/test-environment.md`, "Known faults", each
 environment fault met. Keep T, its Paseo project and workspace, and R.
-Also add there: test sessions run as the owner's user and can reach the
-owner's real client configuration and the Windows staging folders; an
-environment without the kit has no guard against that (escalation 2).
+Also add there: test sessions, with the kit or without it, run as the
+owner's user and can reach the owner's real client configuration and
+the Windows staging folders; no test environment has a guard against
+that, and the only practice is approval wording that ends the run at
+the plan commit (escalation 2; corrected by Change Review round 1,
+Finding 3). And: a test run of v1 created Paseo workspaces and a
+worktree outside V's folder through its handoff helper (Finding 2).
+
+**What is left outside T and R.** List in `evidence.md`, with the state
+`paseo workspace ls` shows: V and N with their Paseo projects and
+workspaces; the workspaces and worktree that `v-1` and `v-2` created
+(`~/.paseo/worktrees/374punay/`); and the probe's workspace and
+scratch directory. Nothing is removed or archived in this change. The
+owner decides at Change Complete whether each is kept or removed
+(Change Review round 1, Finding 2).

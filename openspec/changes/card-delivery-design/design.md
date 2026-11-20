@@ -538,13 +538,19 @@ byte-for-byte test of parts and the refusal tests.
   > as their next calls, and an enforced step order did not stop an
   > agent working ahead (owner, 2026-11-20).
 
-- **Schema §8b, "The static text".** After its first sentence, add: "The
-  file also holds two lines that are not rules: how to run `osgk`, and
-  the standing line (see "How a card reaches the session whole")."
+- **Schema §8b, "The static text".** After the sentence "Their full text
+  is not on a card.", add: "The file also holds two lines that are not
+  rules: how to run `osgk`, and the standing line (see "How a card
+  reaches the session whole")." Keep the paragraph's line wrapping.
+  (Placed here by Change Review round 1, Finding 4; first drafted after
+  the paragraph's first sentence, where it made "Their" ambiguous.)
 - **Schema §8b, "Once per session, where the runtime can tell".** At the
   end, add: "Change `card-delivery-design` (W3) kept this reprinting for
-  the chosen design (owner, 2026-11-20); its `fc-1` run is the live
-  test."
+  the chosen design (owner, 2026-11-20). Its compaction run `fc-1`, like
+  C3b's C-2, did not show it: the agent read card 1 again before the
+  route, so this reprinting has no live proof." (Corrected by Change
+  Review round 1, Finding 1; first drafted before `fc-1` ran, as "its
+  `fc-1` run is the live test".)
 - **`docs/card-weight.md`, "Where each rule is delivered".** Extend the
   first bullet: "…, in full, with the run line and the standing line
   (schema §8b)." Add one bullet after "A card carries…": "**A card

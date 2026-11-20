@@ -464,3 +464,43 @@ question:
   - no improvement packet or roadmap is written (follow-ups are offered
     at Change Complete). No defect.
 - **Stage 2:** the plan is **stable**. Change Execute resumes at task 8.1.
+
+## Change Review round 1: possible plan changes (Plan Review Stage 2)
+
+- **Source:** `findings.md`, round 1, Review Findings 1 to 4. The
+  isolated Stage 1 result was admitted by the owner ("Admit it",
+  2026-11-20), with the helper's result check waived.
+- **Disposition:** all four **accepted**, as plan-text defects that the
+  delivery exposed. Each stays within this change: the corrected text
+  says what the runs showed, and no confirmed meaning changes.
+  - **Finding 1:** D13's reprinting sentence was drafted before `fc-1`
+    ran. It now says that `fc-1` did not show reprinting. That is the
+    outcome §11a item 5 planned for, and it is reported to the owner at
+    Change Review. Reprinting stays as built, per the owner's decision 2.
+  - **Finding 2:** §13 now lists what is left outside T and R, and puts
+    keep-or-remove to the owner at Change Complete. Nothing is removed.
+  - **Finding 3:** §13's Known faults text now covers every test
+    environment, and names the approval wording as a practice, not a
+    guard.
+  - **Finding 4:** D13 moves its static-text sentence after "Their full
+    text is not on a card."
+- **Corrected (Change Update, coverage `bounded`):** design D13 (two
+  drafted passages); live-check §13; task group 9 (new). Preserved:
+  every run, score and verdict; the bar's result; the envelope (no
+  session added); `skip_specs: true`.
+- **Route:** Change Execute (group 9), then Change Review round 2,
+  `bounded`, in this planner.
+
+### Round 11
+
+- **Coverage:** `bounded`. **Rigor:** Verification. Stage 1 in this session.
+- **Stage 1:**
+  - D13's two passages, §13 and tasks 9.1 to 9.3 agree with the four
+    findings;
+  - the new wording claims only what `evidence.md` 8.3 to 8.5 records;
+  - group 9 touches only files already in Impact
+    (`schema/action-schema.md`, `docs/test-environment.md`,
+    `evidence.md`);
+  - no step removes or archives a workspace.
+  No defect.
+- **Stage 2:** the plan is **stable**. Change Execute runs group 9.
