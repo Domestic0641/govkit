@@ -242,6 +242,8 @@ write, and it may not depend on an entry that no step produces.
 
 **The review entry (owner, 2026-10-26).** Every action with a review step has `<ledger> › review` among its Records: one entry per run, drafted in the working tree as the procedure runs, holding one line per reviewed step and per incoming finding in its final state, committed by the terminal route. It is the proof that the review happened and why the action left by the route it took. Intermediate states of a corrected line are not kept; the attempt count and one sentence on what changed are.
 
+**The Self-check section (owner, 2026-11-20).** A record's template may end with a heading `## Self-check`. Under it the action that writes the record says what it checked, what is uncertain, and how the result differs from what the owner approved. The route refuses to commit an entry that is new in its commit and whose template has the heading while the section holds no line of text: `self-check-empty (retry-safe)`. For `change.propose`'s route `meaning written` the same holds for the Self-check section of the design. The command checks that the section is not empty and nothing more.
+
 **Conditional records (owner, 2026-10-25).** A record whose producing step
 may not run is conditional, and the Records line names the condition in text
 ("only when evidence was supplied", "only when the work is a sequence",
@@ -595,7 +597,7 @@ that text in the instruction file survives compaction (H3).
 
 | What | Delivered | What the card shows |
 |---|---|---|
-| The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | The always-on list at each action start: one line for each, with its title, id and Summary. |
+| The rules with `Applies: always`, and the preamble topics every card carried | In the static instruction file, in full. The harness loads it once for a session, and it survives compaction. | One sentence under `# Always-on rules`, which says where they are and that they apply to every step. |
 | A rule with `Applies: pasted` | With the card of each action that has a step citing it. | The Statement in full the first time the session is given it; one line on later cards. |
 | A rule with `Applies: fetched` | By the agent, with `osgk rule <id>`, when it sees the situation that names the rule. | Nothing under the card's rules. The line that names it sits where the situation arises: in a step, or in a paragraph of a `pasted` or `always` rule. |
 | A rule with `Applies: linked` | By a command, in that command's output, at the moment the rule applies. | One line: title, id, Summary and the command that delivers it. |
@@ -605,9 +607,7 @@ with `Applies: always` and six preamble topics: `blocked-route`,
 `context-rules`, `record-header`, `findings-route`, `open-items` and
 `follow-ups`. Their full text is not on a card. The file also holds two
 lines that are not rules: how to run `osgk`, and the standing line (see
-"How a card reaches the session whole"). The card keeps the
-always-on list at the top, which is the second showing and keeps the
-rules in view at each action start. `open-items` keeps its slot and
+"How a card reaches the session whole"). The card does not repeat the always-on list. Under its heading `# Always-on rules` it holds one sentence: "The always-on rules and topics are in the session's instruction file, which was loaded when the session started. They apply to every step." The trial of roadmap item M2 ran with that sentence, and its reading found no behaviour that went against an always-on rule (change `trial-outcome-cards`, `evidence.md`). That is one run of one easy task. `open-items` keeps its slot and
 Summary under "How to work this action". `how-to-work` stays its own
 section, and `how-to-read-a-step` stays off the card.
 
@@ -801,6 +801,8 @@ not repeated. (The example was rewritten to the current names and shape on
 with its supplied-evidence step.)
 
 ## 11. Open points for the owner
+
+- The Self-check section, and one sentence in place of the always-on list on a card: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` (roadmap item M3) in §5 ("The Self-check section") and §8b ("The static text"; the delivery table). Both come from the trial of roadmap item M2, with the refusals `self-check-empty` and `close-incomplete`.
 
 - A rule the agent fetches: settled 2026-11-20 (owner; `roadmaps/action-framework/owner-direction.md`, "The next phase"); written by change `adopt-outcome-cards` (roadmap item M3) in §2 (row "Rules"), §8 (the Rules row), §8b (the delivery table, "When a rule is `fetched`", "How a `fetched` rule is named", "`fetched` and `linked`") and §9 (invariants 9 and 18). `docs/placement-model.md` gives the test. No run had shown an agent fetching a rule when it was written.
 

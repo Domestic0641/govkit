@@ -44,3 +44,6 @@ What learning or evidence should cause the sequence to be reconsidered.
 
 ## Owner approval
 The whole sequence as approved; which item the owner chose to start.
+
+## Self-check
+Written after the entry, in three short parts. Checked: the list "A sound sequence" on the card, item by item. Uncertain: what could not be established, or none. Differs from the approval: how the written entry differs from what the owner approved, or no difference.

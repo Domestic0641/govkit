@@ -128,3 +128,29 @@ Delivered from `adoption/placement-model.md`. `diff` of the two shows one differ
 ### Task 3.3: `K/README.md`
 
 The table "What is here" has rows for `docs/placement-model.md`, `trace/` and `bin/trace.mjs`, the row for `reference/` names the three kinds of copy, and the rows for `docs/` and `bin/check-framework.mjs` are brought up to date. The group's commit follows. Task 3.2 (the page `K/trace/README.md`) is written in the same commit and is ticked after task 4.3, because its worked example walks rows that example A adds there.
+
+## Task group 4: G1, the four built planning actions and the 29 rules they cite
+
+### Task 4.1: the trial carried forward
+
+- The trial's four actions and twelve rule Statements were put into F with the trial's own `trialFramework` (`<M2>/trial/tools/build.mjs`), its five templates were copied over `K/templates/`, and the sections of its two tables were appended to `K/trace/table/actions.md` and `rules.md`.
+- `trace.mjs check --through G1` runs and reports 368 problems. By kind:
+
+| Kind | Count | Expected by the task |
+|---|---|---|
+| A row `rule · on demand` or `later`: "placement … is not defined" | 34 | Yes |
+| A sentence of a rule's text now that no row places, in the 14 rules those rows leave open or that gain text with no "New text" table | 263 | Yes: it follows from the two kinds above and from the missing "New text" tables |
+| A changed `Ref`, a step that is gone, a record that left Records: not listed under "Structural changes" | 63 | Yes |
+| A `code` row that rests on the start command, for a rule that cards without a command also paste (`sessions.planner-session` 1.1, 3.1–3.2, 4.1–4.3) | 3 | **No.** Examined below |
+| A `removed · repeats` row whose carrier is a step of one built card, for a rule that later cards also paste | 4 | **No.** Examined below |
+| A mark in the trial's form `M3:` | 1 | Correction 6 (task 4.5) |
+
+- **The two kinds the task did not name.** The trial's table described the four trial cards. This check reads every card that cited a rule at the base (design D2, check 4 and 5), so it reports a row that holds for the four built cards and not for the others. Of these 47 problems (the 7 rows above, and the sentences of `sessions.planner-session` and `docs.one-owner`, whose rows the trial wrote for its own cards while F kept the rules whole), none is a defect of the tool. Tasks 4.4 to 4.6 resolve them: each such rule is placed for every card that cites it.
+
+### Task 4.2: the trial's command patch (Automated Evidence 5, without the fact slots)
+
+- `git apply --check <M2>/trial/patch/01-trial-commands.patch` failed on `bin/check-framework.mjs`, which task group 2 had edited. `git apply --3way` then applied all five files cleanly. **Nothing was ported by hand.** A script compared the patch with K afterwards: all 135 added lines are in K, and no removed line of more than 40 characters is still there.
+- S has section 4 of `schema-changes.md` ("The Self-check section", §5) and the paragraph on the always-on list (§8b, "The static text"). The cell "What the card shows" of the first row of §8b's delivery table says the same, and §11 has its line.
+- One case of task 2.4 was changed to read the adopted text: it used a template on the `idea.intent` card that named `review.isolation`, and that card no longer has the review record. It now uses the `idea.research` card, as the trial's own changed case does. No case that checks a refusal was removed.
+- `check-actions`: `0 problems`. Its group 14 shows, with no model, on the scratch repository: a route is refused with `self-check-empty` while the Self-check section is empty and commits once it is filled; `withdraw` prints the closing rule and commits nothing while an idea with committed records has no disposition entry, and commits once it is drafted; `route elsewhere` is never refused.
+- `check-framework`: no `FAIL`. "render: the always-on section is the heading and the one sentence, before the procedure" and "the always-on section lists no item" are `ok`.

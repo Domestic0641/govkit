@@ -77,7 +77,7 @@ export function run({kit = KIT, root = ROOT, through = null, groups = null} = {}
     if (sec.file !== fileOf(e)) bad(`${e.id}: its section is in ${sec.file}, and belongs in ${fileOf(e)}`);
     const seen = new Map(), cards = cardsOf(e);
     for (const r of sec.rows) { rowCount++; const where = `${e.id} ${r.units}`, m = r.place.match(PLACE);
-      if (!m) { bad(`${where}: placement "${r.place}" is not defined`); continue; }
+      if (!m) { bad(`${where}: placement "${r.place}" is not defined`); for (const u of expand(e.units, r.units, where)) seen.set(u.id, r); continue; }
       const dest = m[1], form = m[3] ?? m[5] ?? '', key = m[1] ? `${m[1]} · ${form}` : m[4] ?? `removed · ${form}`, kindOf = m[1] ?? m[4] ?? 'removed';
       const mine = expand(e.units, r.units, where);
       for (const u of mine) { if (seen.has(u.id)) bad(`${e.id}: sentence ${u.id} is in two rows`); seen.set(u.id, r); count[key] = (count[key] ?? 0) + 1; }

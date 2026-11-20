@@ -2,7 +2,7 @@
 import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, listDrafts, commitFiles, readAt, ConflictError} from './git-store.mjs';
-import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf} from './records.mjs';
+import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {DRAFT_LINE} from './follow-ups.mjs';
 
@@ -22,6 +22,10 @@ export function decide(route, given = {}) {
   }
   return lines;
 }
+
+// The trial's refusal of an empty Self-check section (trial design D5, item 1): the section is there and holds no line of text.
+const emptySelfCheck = (where, what = '') => refuse('self-check-empty', 'retry-safe', `${where} has an empty "## Self-check" section${what}. Write what you checked, what is uncertain, and how the result differs from what the owner approved, under that heading. Nothing was committed.`);
+const hasText = lines => lines.some(l => l.trim() !== '');
 
 const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
 // The entries of `text` that are added or rewritten compared with `before` (null: every entry).
@@ -59,6 +63,8 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
       if (moved.length) throw refuse('follow-up-moved', 'retry-safe', `${d.path} was changed on ideas by ${moved.join(', ')} after this draft was copied at ${d.draftOf.slice(0, 9)}; read it again and apply the change again. Nothing was committed.`);
     }
     const added = newEntries(body, before);
+    if (d.kind === 'idea') for (const e of added) if (cat.def(get(e, 'record'), get(e, 'kind'))?.sections.includes('## Self-check') && !hasText(sectionLines(bodyOf(e), 'Self-check')))
+      throw emptySelfCheck(`${d.path} entry ${numberOf(e)} (${get(e, 'record')} ${get(e, 'kind')})`);
     if (d.kind === 'idea') for (const e of added) {
       if (get(e, 'action') !== label.action || get(e, kind) !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.path} entry ${numberOf(e)} names action ${get(e, 'action')} and ${kind} ${get(e, kind) ?? 'none'}, not this label's ${label.action} and ${label.target}. Nothing was committed.`);
     }
@@ -94,6 +100,9 @@ export function prepareChange({wt, name, label, routeName}) {
   const foreign = st.filter(p => p.startsWith('openspec/changes/') && !p.startsWith(folder));
   if (foreign.length) throw refuse('worktree-holds-other', 'stop', `the worktree ${wt} holds files of another change: ${foreign.join(', ')}. Only ${folder} is committed there. Nothing was committed.`);
   const files = [];
+  // the design of the change holds a Self-check section with text (trial design D5, item 1)
+  let design = null; try { design = readFileSync(join(wt, folder, 'design.md'), 'utf8'); } catch {}
+  if (design === null || !hasText(sectionLines(design, 'Self-check'))) throw emptySelfCheck(`${folder}design.md in ${wt}`, design === null ? ' (the file is missing)' : '');
   for (const path of st.filter(p => p.startsWith(folder))) {
     const abs = join(wt, path); let text; try { text = readFileSync(abs, 'utf8'); } catch { files.push({path, abs, deleted: true, added: []}); continue; }
     if (path !== `${folder}ledger.md`) { files.push({path, abs, original: text, after: text, added: []}); continue; }

@@ -172,9 +172,9 @@ const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(
 function cardFences(c) { return [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n'); }
 perAction('each cited pasted rule has its heading once, in full', (a, c) => pastedOf(a).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`));
 perAction('no Statement of a static item is on the card', (a, c) => staticItems(doc).filter(x => c.includes(x.fields.Statement)).map(x => `the Statement of static item ${x.id} is on the card`));
-perAction('every static item has its line in the always-on list, open-items under How to work this action', (a, c) => {
+perAction('the always-on section lists no item: no line of the list, and no static item\'s id', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
-  return staticItems(doc).filter(x => x.id !== 'open-items').filter(x => count(sec, `(\`${x.id}\`): ${x.fields.Summary}`) !== 1).map(x => `static item ${x.id}: its line (title, id, Summary) is not there exactly once`); });
+  return [...sec.split('\n').filter(l => /^- \*\*/.test(l)).map(l => `an item line is on the card: ${l.slice(0, 60)}`), ...staticItems(doc).filter(x => x.id !== 'open-items').filter(x => sec.includes(`(\`${x.id}\`)`)).map(x => `static item ${x.id} is named in the always-on section`)]; });
 perAction('each rule a rendered template names, and that is not static, has its heading once', (a, c) =>
   namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && !['linked', 'fetched'].includes(String(doc.rules.find(r => r.id === id).fields.Applies).trim())).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
 perAction('--given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given', (a, c) => {
@@ -194,16 +194,16 @@ run('render: --given refuses an id that is no rule, and ignores a rule the card 
   if (renderCard(doc, 'idea.intent', templatesDir, {given: [other.id]}) !== cardOf('idea.intent')) p.push('a given rule the card does not show changed the card');
   return p; });
 run('render: a fetched rule is pasted on no card, also when a template names it', () => {
-  // review.isolation is named by a template that the idea.intent card shows. In a copy it is made fetched and named by a line of a step.
+  // review.isolation is named by a template that the idea.research card shows. In a copy it is made fetched and named by a line of a step.
   const d = clone(doc), r = d.rules.find(r => r.id === 'review.isolation'), p = [];
-  if (!namedRules(doc, cardFences(cardOf('idea.intent'))).includes('review.isolation')) return ['the example no longer holds: no template on the idea.intent card names review.isolation'];
+  if (!namedRules(doc, cardFences(cardOf('idea.research'))).includes('review.isolation')) return ['the example no longer holds: no template on the idea.research card names review.isolation'];
   r.fields.Applies = 'fetched';
   for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'review.isolation');
-  act(d, 'idea.intent').steps[0].text += '\n- **An isolated review.** Print `./osgk rule review.isolation` before you decide on one.';
+  act(d, 'idea.research').steps[0].text += '\n- **An isolated review.** Print `./osgk rule review.isolation` before you decide on one.';
   const bad = check(d).filter(m => /review\.isolation/.test(m)); if (bad.length) p.push(`the copy is not sound: ${bad[0]}`);
   for (const a of d.actions) { const card = renderCard(d, a.id, templatesDir);
     if (card.includes(r.fields.Statement) || card.includes('\n## Rule `review.isolation` · ')) p.push(`${a.id}: the card holds the fetched rule`); }
-  if (!renderCard(d, 'idea.intent', templatesDir).includes('`./osgk rule review.isolation`')) p.push('the line that names the rule is not on the idea.intent card');
+  if (!renderCard(d, 'idea.research', templatesDir).includes('`./osgk rule review.isolation`')) p.push('the line that names the rule is not on the idea.research card');
   return p; });
 run('render: a linked rule is one line under "Rules delivered by a command", naming the command', () => {
   const d = clone(doc), r = d.rules.find(r => r.id === 'planning.minimum-sufficiency'), c = d.commands.find(c => c.id === 'rule');
@@ -249,7 +249,7 @@ run('rule: prints a named rule or topic in full, refuses an unknown id, and with
   const none = rule(), def = doc.commands.find(c => c.id === 'rule').fields.Definition;
   if (none.status !== 2 || !/^usage:/.test(none.stdout) || none.stdout.includes('Not built yet') || !none.stdout.includes(def.split(/\n\s*\n/)[1].trim())) p.push('no id: usage and the Definition without the "Not built yet" paragraph are not printed');
   return p; });
-run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
+run('render: the idea.research card shows review.isolation, named by a template', () => cardOf('idea.research').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.research card']);
 const openItems = doc.topics.find(t => t.id === 'open-items');
 perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card', (a, c) => {
   const head = c.split('\n# Always-on rules')[0], p = [];
@@ -259,12 +259,9 @@ perAction('open items sit under How to work this action: the slot, the Summary a
   if (count(c, '\n## Rule `open-items` · ') !== 0 || c.includes(openItems.fields.Statement)) p.push('the open-items rule is on the card in full');
   if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
   return p; });
-perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {
+perAction('the always-on section is the heading and the one sentence, before the procedure', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
-  const items = sec.split('\n').filter(l => l.startsWith('- ')), p = [];
-  if (!sec.startsWith('Each of these is given in full in the session\'s instruction file, which was loaded when the session started.\n\n')) p.push('the lead-in line is missing');
-  if (items.some(l => !/^- \*\*[^*]+\*\* \(`[^`]+`\): \S/.test(l))) p.push('a line is not `**<title>** (`<id>`): <text>`');
-  return p; });
+  return sec === 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.\n' ? [] : [`the section is not the one sentence: ${JSON.stringify(sec.slice(0, 120))}`]; });
 perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
 perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];
@@ -285,12 +282,13 @@ run('render: --json parses and carries the same action as parse()', () => {
 // ---- the card budget (design D4): the limits are CW's, found beside the framework file
 const cwPath = join(dirname(frameworkPath), 'docs', 'card-weight.md'), cwText = existsSync(cwPath) ? readFileSync(cwPath, 'utf8') : null;
 run('budget: every card, the static rule text and the reference small change are within the limits of card-weight.md', () => budgetProblems(doc, templatesDir, cwText));
-run('budget: a rule made 120,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
+run('budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
   // The rule is planning.minimum-sufficiency, or if the reference planner session no longer cites it on two cards, the pasted rule most of its cards cite.
   const planner = readBudget(cwText).sessions[0]?.cards ?? [], cites = id => planner.filter(c => rulesOf(doc.actions.find(a => a.id === c) ?? {steps: []}).includes(id)).length;
   const pasted = doc.rules.filter(r => String(r.fields.Applies).trim() === 'pasted').map(r => r.id);
   const id = cites('planning.minimum-sufficiency') >= 2 ? 'planning.minimum-sufficiency' : pasted.sort((x, y) => cites(y) - cites(x))[0];
-  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(120000);
+  // the trial cards are smaller, so the rule is made longer by more than at the base (trial design D5, item 4: 120,000 bytes no longer reach the designed limit)
+  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(200000);
   const out = budgetProblems(d, templatesDir, cwText), p = [];
   if (!out.some(m => /^idea\.intent: the card is \d+ bytes, over its limit/.test(m))) p.push('idea.intent is not named as over its limit');
   if (!out.some(m => /^the reference small change, designed, is \d+ bytes, over/.test(m))) p.push('the designed total is not named as over its limit');

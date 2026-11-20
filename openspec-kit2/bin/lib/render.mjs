@@ -52,7 +52,8 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   if (how) out.push('# How to work this action', '', how.fields.Statement, '');
   if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Summary, '', '(full rule: `open-items`, in the session\'s instruction file)', '');
 
-  out.push('# Always-on rules', '', 'Each of these is given in full in the session\'s instruction file, which was loaded when the session started.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Summary}`), '');
+  // The trial (trial design D5, item 4): the always-on text is in the session's instruction file; the card names it once and lists nothing.
+  out.push('# Always-on rules', '', 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.', '');
 
   out.push('# Procedure', '', ...(a.steps ?? []).flatMap((s, i) => stepLines(s, i)), '');
 
