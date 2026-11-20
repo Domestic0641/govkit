@@ -283,5 +283,5 @@ The owner chose parts, with the standing line and the refusal, on
   `evidence.md`: sessions used against the budget, AE 11 and AE 12, and
   the follow-ups for the owner at Change Complete (design D13, "What is
   not done here").
-- [ ] 8.6 The checkers are clean; `openspec validate card-delivery-design
+- [x] 8.6 The checkers are clean; `openspec validate card-delivery-design
   --strict` passes; commit; hand off to Change Review.
