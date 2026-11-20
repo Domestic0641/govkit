@@ -206,7 +206,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
   freeze for the v1 runs.
 - [x] 6a.3 `setup-v1` (protocol §6a). A failure returns to the planner
   (protocol §11).
-- [ ] 6a.4 Counted runs `v-1`, `v-2`, then `k-1`, `k-2`, one at a time, then `counts.mjs` on
+- [x] 6a.4 Counted runs `v-1`, `v-2`, then `k-1`, `k-2`, one at a time, then `counts.mjs` on
   each and compact records in `evidence.md` (AE 8). Score nothing.
 
 ## 7. Scoring, assessment and the owner's choice
