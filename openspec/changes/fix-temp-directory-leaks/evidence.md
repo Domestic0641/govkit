@@ -143,3 +143,11 @@ Full declared pre-integration check not run (Change Complete runs it). Covering 
 - Proof: `git diff --check` clean; `node --test tests/documentation-target-review.test.mjs` pass (docs anchors/locators); the section's links and anchors are unchanged and still resolve.
 - Same-context rewrite: the one added sentence was reviewed for plain wording; no meaning beyond D5 added.
 - Limitation: full pre-integration check not run (Change Complete runs it).
+
+## Completion: practice archive and pre-integration check
+
+- Accepted checkpoint **A** = `d7c50037500603738547a6c1b53d09be81e74f1c`; target **T** = `main` `46e1b8689f403d749882c80e8b35d0dd605a7dd3`.
+- Owner completion authority: "approve and complete." after Change Review round 2. The plan has no Human Acceptance label. No large tests were added. Origin roadmap item: none (standalone), so no Status edit.
+- Practice archive (`--target-ref <T> --run-integration-check`): `passed`, no whitespace findings, no paths. The change uses `skip_specs`, so no accepted spec changed.
+- `integrationCheck`: `pass`, checked tree id `116c6bbcd0cbc9a2d537a65f51311af006adba2c` on `T` `46e1b8689`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, `node scripts/pre-integration-check.mjs` exit 0 in 138.5 s.
+- Saved rehearsal JSON (outside the repository): `/tmp/osgk-complete/rehearsal.json`.
