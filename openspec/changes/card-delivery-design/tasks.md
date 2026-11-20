@@ -112,7 +112,7 @@ the planner with `node .openspec-kit/bin/session-handoff.mjs return`.
 - [x] 4.3 Run `counts.mjs` on each run, and `verify.mjs` on each run.
   Write each run's compact record into `evidence.md` (AE 8). Score
   nothing.
-- [ ] 4.4 The owner's stop after arms 1 and 2 (design D9a). Commit, then
+- [x] 4.4 The owner's stop after arms 1 and 2 (design D9a). Commit, then
   stop and return to the planner with
   `node .openspec-kit/bin/session-handoff.mjs return`, naming the four
   runs' records in `evidence.md` and their `counts.json` and
@@ -221,7 +221,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
   `live-check/quality-scores.md`; then write
   `live-check/quality-by-arm.md` from the key. Record the masked terms and
   the session in `evidence.md`.
-- [ ] 7.1 No further run of arm 5 or 6 (plan-review.md, escalation 2).
+- [x] 7.1 No further run of arm 5 or 6 (plan-review.md, escalation 2).
   Only after task 7.0 and group 6a are done (or a v1 failure is settled with
   the planner). Write `C/sittings/score-comparison.md` from protocol §10,
   including arms 5 and 6 for `live-check/research-comparison.md` only
@@ -231,12 +231,12 @@ to the planner, and never blocks group 7's arms 1 to 4.
   C/sittings/score-comparison.md --model claude-bridge/claude-fable-5-2
   --thinking medium --approval "<the owner's confirmation words in the
   proposal, 'Confirmed meaning'>"`. Wait for its return.
-- [ ] 7.2 Check that `live-check/scores.md` and `live-check/assessment.md`
+- [x] 7.2 Check that `live-check/scores.md` and `live-check/assessment.md`
   exist, cover every run and arm built, and hold every item protocol §10
   requires. Write the comparison summary
   of protocol §12 into `evidence.md` from `scores.md` (AE 8). Do not edit
   either file.
-- [ ] 7.3 The checkers are clean; commit. Stop and return to the planner
+- [x] 7.3 The checkers are clean; commit. Stop and return to the planner
   with the assessment (design D9). Do not start group 8.
 
 ## 8. After the owner's choice
