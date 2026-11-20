@@ -212,3 +212,13 @@ The raw records in `~/.cache/osgk-work/m1-live/f-1/` (`calls.txt`, `verify.json`
 ### Result
 
 **Returned to the owner** with one decision. Execution is otherwise complete: 32 of 34 tasks.
+
+### The owner's answer
+
+- **The owner (2026-11-20):** "1", to the two numbered options above. The failed rows of Automated Evidence 8 are **waived, not passed**: both rows of A2, row A5, and the bar's "no `output-cut` refusal".
+- **Known limitation carried with the waiver:** the bar's rows on plain calls are not shown on any pair for the reduced text, and no run compares Sonnet 5.5 medium on the unreduced text. The third session of the cap was not used.
+- **Skipped check:** the like-for-like run on W3's pair.
+- **Plan correction, bounded:** tasks 6.6 and 6.7 are closed in `tasks.md` with the waiver and "not applicable" stated in the task lines. Nothing else changes.
+- **Outside this change, for the owner:** the guard gap of finding 5 (a route piped to `head -0` was not refused) is not captured anywhere yet.
+
+**Stable.** The delivery goes to Change Review in this session.
