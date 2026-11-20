@@ -49,3 +49,22 @@ the return: `bounded`.
 - **Acceptance preview:** E1–E5 as in the design; no Human Acceptance label.
 - **Result:** stable. The owner's confirmation of the protected meaning covers
   Change Execute.
+
+## Round 3 (2026-11-20): Change Review round 1, Finding 1
+
+- **Entry:** Change Review round 1 (`findings.md`), delivered tip `203b6fcab`.
+  This is a new count.
+- **Finding:** during E1, `tests/host-test-lock.test.mjs` ran the runner in
+  process, so it made `osgk-test-logs` inside the outer run folder. Execution
+  exempted that name in `leftoverTempEntries`. D5 did not provide for this.
+- **Disposition:** accepted as a correction within protected meaning. The
+  owner's approved scope already names `osgk-test-logs` as the runner's
+  retained log folder. The other option, isolating `TMPDIR` in
+  `host-test-lock.test.mjs`, touches a file outside the listed paths for the
+  same result. The risk is low: a test that leaked a folder with exactly this
+  name would go unnoticed.
+- **Correction:** D5 records the exemption. New task 7.1: state it in the
+  `docs/testing.md` guard bullet. Class: bounded plan correction plus an
+  implementation correction.
+- **Result after Change Update:** stable; Change Execute (task 7.1) returns
+  to Change Review round 2.

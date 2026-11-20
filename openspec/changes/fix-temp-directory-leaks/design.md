@@ -117,6 +117,11 @@ starts with `osgk-`, set `failed = true` and print one line:
 `osgk-*` entries count. Other tools' scratch is out of OSGK's control, and
 `finally` removes it anyway.
 
+The guard ignores the name `osgk-test-logs`. That is the runner's own retained
+log folder, and a test that runs the runner in process
+(`tests/host-test-lock.test.mjs`) makes one inside the run folder. Correction
+from Change Review round 1 (`plan-review.md` round 3).
+
 Put the decision in a pure exported function,
 `leftoverTempEntries(names)`. It returns the `osgk-*` names, and the runner
 prints the line above when the list is not empty. `runTests` only lists the

@@ -35,3 +35,7 @@ Read the [design](design.md) first. Each task names its decision.
 - [x] 6.1 Run E1: both lanes green, with the guard passing, under a private `TMPDIR` that has no `osgk-*` entry other than `osgk-test-logs`. Record the commands, results and the count in `evidence.md`.
 - [x] 6.2 Record E2 to E4, including the one-off E3 revert run, which is not kept. Undo the revert before the next commit, and check `cgf-native-*` directly (D1).
 - [x] 6.3 Run E5: strict validation, the static test-rules check, and link checks.
+
+## 7. Corrections after Change Review round 1
+
+- [ ] 7.1 In `docs/testing.md` `## Temporary folders`, add to "The guard" bullet that it ignores `osgk-test-logs`, the runner's own log folder, which a test running the runner in process makes inside the run folder (D5, `plan-review.md` round 3). Change nothing else. Proof: link and anchor check, and `git diff --check`.
