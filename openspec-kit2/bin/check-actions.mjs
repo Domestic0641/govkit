@@ -904,7 +904,7 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   expect(p, AB.check(af).ok, 'agents-block check fails on the file just written');
   writeFileSync(af, readFileSync(af, 'utf8').replace(want + '\n', '')); expect(p, !AB.check(af).ok, 'agents-block check passes with the line removed');
   const sizes = spawnSync(process.execPath, [join(K, 'bin/render.mjs'), '--sizes'], {encoding: 'utf8'});
-  expect(p, /static rule text \| \d+ \| 41000 \| ok/.test(sizes.stdout), `the static text is over its limit: ${(sizes.stdout.match(/static rule text.*/) ?? [''])[0]}`);
+  expect(p, /static rule text \| \d+ \| 42000 \| ok/.test(sizes.stdout), `the static text is over its limit: ${(sizes.stdout.match(/static rule text.*/) ?? [''])[0]}`);
   // -- AE 3 for `osgk rule`: cut ways print only the refusal and exit non-zero; run plainly it prints the rules in full
   const OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
   const q = a => `'${a.replace(/'/g, `'\\''`)}'`, osgk = join(K, 'bin/osgk.mjs'), out = join(TMP, 'g13-rule.txt');

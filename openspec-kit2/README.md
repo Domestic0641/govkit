@@ -19,7 +19,7 @@ read-only.
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
 | `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters and the framework's history. |
 | `templates/` | The record templates the framework names, with examples. |
-| `reference/` | The rules and preamble topics as they stood before item M1 reduced them. A reference copy: nothing reads it and the install does not copy it. |
+| `reference/` | The rules and preamble topics as they stood before item M1 reduced them. A reference copy: no command reads it for an agent; `check-framework` checks that it is complete; and the install does not copy it. |
 | `bin/framework-server.mjs` | The read-only front end (see below). It is not part of the release payload. |
 | `bin/server/worker-edges.mjs` | The pure functions that give the front end's flowchart its worker arrows. Kept out of `bin/lib/` so the install does not ship it. |
 | `vendor/` | The two browser libraries the front end serves, `marked` and `mermaid`, with their licences and `vendor/README.md` (versions, integrity, refresh). |

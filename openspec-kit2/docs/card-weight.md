@@ -150,27 +150,27 @@ kilobyte (1,000 bytes). The figures are those measured after change
 a claim of parity with v1. Each card has its own limit, so a small card
 cannot grow to the size of the largest without anyone seeing it.
 
-| Limit | C1 | Projected | Limit |
+| Limit | C1 | Measured | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,452 | 66,027 | 73,000 |
-| `idea.research` | 131,940 | 49,227 | 55,000 |
-| `research.execute` | 84,834 | 24,462 | 27,000 |
-| `idea.propose-sequence` | 131,359 | 55,746 | 62,000 |
-| `change.propose` | 164,986 | 77,239 | 85,000 |
-| `change.write` | 151,306 | 68,755 | 76,000 |
-| `change.execute` | 178,702 | 80,154 | 89,000 |
-| `execute.worker` | 105,127 | 28,728 | 32,000 |
-| `change.complete` | 192,978 | 85,712 | 95,000 |
-| `review.planning` | 210,928 | 94,094 | 104,000 |
-| `review.delivery` | 173,358 | 69,797 | 77,000 |
-| `review.worker` | 73,429 | 17,179 | 19,000 |
-| `review.dispose` | 164,760 | 79,531 | 88,000 |
-| Static rule text | — | 36,715 | 41,000 |
-| Reference small change, designed | 1,325,837 | 513,450 | 565,000 |
-| Reference small change, in full | 1,325,837 | 680,651 | 749,000 |
+| `idea.intent` | 148,452 | 72,510 | 80,000 |
+| `idea.research` | 131,940 | 53,058 | 59,000 |
+| `research.execute` | 84,834 | 29,323 | 33,000 |
+| `idea.propose-sequence` | 131,359 | 63,647 | 71,000 |
+| `change.propose` | 164,986 | 86,264 | 95,000 |
+| `change.write` | 151,306 | 78,720 | 87,000 |
+| `change.execute` | 178,702 | 88,353 | 98,000 |
+| `execute.worker` | 105,127 | 33,741 | 38,000 |
+| `change.complete` | 192,978 | 93,505 | 103,000 |
+| `review.planning` | 210,928 | 107,456 | 119,000 |
+| `review.delivery` | 173,358 | 81,151 | 90,000 |
+| `review.worker` | 73,429 | 18,497 | 21,000 |
+| `review.dispose` | 164,760 | 90,491 | 100,000 |
+| Static rule text | — | 38,133 | 42,000 |
+| Reference small change, designed | 1,325,837 | 547,353 | 603,000 |
+| Reference small change, in full | 1,325,837 | 756,099 | 832,000 |
 
-"Projected" is a card's full size, the static rule text's size, or the
-total. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
+"Measured" is a card's full size, the static rule text's size, or the
+total, measured after item M1. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
 
 **The designed limit is confirmed (owner, 2026-11-18).** The limit for the
 reference small change, designed, assumes that a `pasted` rule is printed
@@ -188,25 +188,25 @@ of "The budget":
 
 | Item | At the base | After M1 | Limit |
 |---|---|---|---|
-| `idea.intent` | 92,816 | 66,027 | 73,000 |
-| `idea.research` | 70,862 | 49,227 | 55,000 |
-| `research.execute` | 37,473 | 24,462 | 27,000 |
-| `idea.propose-sequence` | 79,785 | 55,746 | 62,000 |
-| `change.propose` | 107,978 | 77,239 | 85,000 |
-| `change.write` | 101,826 | 68,755 | 76,000 |
-| `change.execute` | 111,101 | 80,154 | 89,000 |
-| `execute.worker` | 43,436 | 28,728 | 32,000 |
-| `change.complete` | 109,981 | 85,712 | 95,000 |
-| `review.planning` | 144,116 | 94,094 | 104,000 |
-| `review.delivery` | 105,026 | 69,797 | 77,000 |
-| `review.worker` | 23,738 | 17,179 | 19,000 |
-| `review.dispose` | 114,556 | 79,531 | 88,000 |
-| Static rule text | 47,749 | 36,715 | 41,000 |
-| Reference small change, designed | 653,622 | 513,450 | 565,000 |
-| Reference small change, in full | 959,527 | 680,651 | 749,000 |
+| `idea.intent` | 92,816 | 72,510 | 80,000 |
+| `idea.research` | 70,862 | 53,058 | 59,000 |
+| `research.execute` | 37,473 | 29,323 | 33,000 |
+| `idea.propose-sequence` | 79,785 | 63,647 | 71,000 |
+| `change.propose` | 107,978 | 86,264 | 95,000 |
+| `change.write` | 101,826 | 78,720 | 87,000 |
+| `change.execute` | 111,101 | 88,353 | 98,000 |
+| `execute.worker` | 43,436 | 33,741 | 38,000 |
+| `change.complete` | 109,981 | 93,505 | 103,000 |
+| `review.planning` | 144,116 | 107,456 | 119,000 |
+| `review.delivery` | 105,026 | 81,151 | 90,000 |
+| `review.worker` | 23,738 | 18,497 | 21,000 |
+| `review.dispose` | 114,556 | 90,491 | 100,000 |
+| Static rule text | 47,749 | 38,133 | 42,000 |
+| Reference small change, designed | 653,622 | 547,353 | 603,000 |
+| Reference small change, in full | 959,527 | 756,099 | 832,000 |
 
-The Statements alone fell from 46,893 to 35,859 bytes for the static
-items and from 166,586 to 98,077 bytes for the pasted rules. The rules and
+The Statements alone fell from 46,893 to 37,277 bytes for the static
+items and from 166,586 to 116,503 bytes for the pasted rules. The rules and
 topics as they stood before M1 are in `reference/rules-before-m1.md`.
 
 ## How the budget changes

@@ -57,44 +57,44 @@ already there: docs/cutover-adapter.md: `follow-ups` has no paragraph "Feedback 
 The one `already there` citation is broken at the base and is outside this change; left as it is.
 
 ## Automated Evidence 6 — carriers (task 2.5)
-`node S/tools/check-carriers.mjs openspec-kit2`, last line: `48 rows with a carrier found, 62 by reading, 0 with a carrier missing`.
+`node S/tools/check-carriers.mjs openspec-kit2`, last line: `48 rows with a carrier found, 62 by reading, 0 with a carrier missing` (at the first delivery; after the correction of task group 8 it reads 49 and 61, see "Corrections after Change Review round 1").
 
 Each "by reading" row, read against the cut sentence and the reduced Statement in F. "What carries it" sentences are cut from pasted (not `linked`) rules, which need none (schema §8b); the moved texts were found in the Definitions of `session-launch`, `session` and `branch-cleanup`. All 62 hold; none returns to the planner.
 
 - context-rules 1.1: holds. Reason: A heading sentence.
-- record-header 1.8: holds. Reason: Maps the v1 declaration onto the header and the route's commit. It asks nothing of the agent.
+- record-header 1.8: holds. Carrier: `openspec-kit2/bin/record.mjs` (the header comes from the session label and the route name, lines 14–33) and `bin/lib/route.mjs` (the route's commit).
 - findings-route 1.2: holds. Reason: How review steps are batched is the procedure's own order (schema §3).
 - open-items 1.4–1.5: holds. Reason: The header line and the closing list are visible in the pasted block. "Do not act on the other lines" stays as boundary.
-- open-items 1.12: holds. Reason: The header is written by the command (`record-header`), which takes the action and the authority from the label and the route.
-- open-items 1.13–1.14: holds. Reason: What the command pastes and where. The pasted block shows it.
-- follow-ups 1.3–1.4: holds. Reason: The file and its fields are what `osgk follow-up add` writes; its Definition ("`add`") lists them and prints at use.
+- open-items 1.12: holds. Carrier: `openspec-kit2/bin/record.mjs` (`action`, target and session are taken from the label; an option the label supplies is refused).
+- open-items 1.13–1.14: holds. Carrier: `openspec-kit2/bin/lib/action-start.mjs`, `openItems` (builds the pasted block; `fillSlots` puts it in the card).
+- follow-ups 1.3–1.4: holds. Carrier: `openspec-kit2/bin/follow-up.mjs`, `add`, and `bin/lib/follow-ups.mjs`, `addFollowUp` (the file and its fields).
 - follow-ups 14.2: holds. Reason: Names the step that says which follow-ups are new. The step says it.
-- follow-ups 15.4: holds. Reason: What `add` records (session and mode) is in its Definition ("What `add` fills in").
+- follow-ups 15.4: holds. Carrier: `openspec-kit2/bin/follow-up.mjs`, `fromLabel` (session from the caller, base from Git, action and target from a GOVERNED label; the mode as action otherwise).
 - follow-ups 25.1: holds. Reason: "What carries it" is required only of a `linked` rule (schema §8b); the Kit source field holds this line.
 - routing.target 3.3: holds. Reason: Whether several changes may be active is decided under "Overlapping targets".
 - routing.entry-action 1.3: holds. Reason: Points to a kit maintenance document (the cutover adapter), which a hosted session cannot read.
 - routing.entry-action 11.3: holds. Reason: "A conversation that creates no target records nothing" follows from READ-ONLY.
 - sessions.planner 3.5: holds. Reason: "There is no live feed" describes the harness.
-- routing.close-with-a-trace 1.4: holds. Reason: The route's command commits every entry.
-- routing.close-with-a-trace 2.6: holds. Reason: Describes the route's end.
+- routing.close-with-a-trace 1.4: holds. Carrier: `openspec-kit2/bin/lib/route.mjs` (one call, one commit, through `commitFiles` in `bin/lib/git-store.mjs`).
+- routing.close-with-a-trace 2.6: holds. Carrier: `openspec-kit2/bin/lib/route.mjs`, the same single commit that ends a route.
 - routing.close-with-a-trace 12.1–15.6: holds. Reason: A copy of the disposition template, which the agent already writes into.
 - routing.close-with-a-trace 16.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - routing.follow-up-outcomes 8.6: holds. Reason: A late answer waits for the next commit, as "Committing" says.
 - routing.follow-up-outcomes 9.4–9.5: holds. Reason: The steps that compare are named on their own cards. The condition stays in one clause.
-- routing.follow-up-outcomes 11.3: holds. Reason: `list` returns `authority` (Definition, "`list`").
+- routing.follow-up-outcomes 11.3: holds. Carrier: `openspec-kit2/bin/lib/follow-ups.mjs` (the listed record has `authority`, line 57; the printed list shows `owner:`, line 90), called from `bin/follow-up.mjs`, `list`.
 - routing.follow-up-outcomes 12.1: holds. Reason: "What carries it" is required only of a `linked` rule.
-- sessions.planner-session 8.6: holds. Reason: `osgk session close` and `--replaces` do it (Definition, "`close`", "What `start` does").
+- sessions.planner-session 8.6: holds. Carrier: `openspec-kit2/bin/session.mjs` (`start --replaces` closes the replaced session, line 278; `close`, `doClose`).
 - sessions.planner-session 12.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - sessions.route-kinds 5.3–5.4: holds. Reason: A reset of a planner action overrides the table. `session-launch` is not built, so the sentence moves to its Definition, with the table (paragraph "The kinds, by target action").
 - sessions.route-kinds 8.4: holds. Reason: That the route's command asks otherwise. Moves to `session-launch`, paragraph "The kinds, by target action".
 - sessions.route-kinds 14.1: holds. Reason: "What carries it" is required only of a `linked` rule.
-- sessions.context 12.4: holds. Reason: A reset the action's fields require is settled and recorded by the command.
+- sessions.context 12.4: holds, with a limit. The carrier is the Definition of `session-launch` ("How it settles and launches"), which is not built; the built `bin/session.mjs` `start` only stores a `--reason` it is given. The agent's part is stated in the Statement.
 - sessions.context 16.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - sessions.owner-questions 12.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - sessions.launches 2.1–2.2: holds. Reason: What a route's command does for the owner (`session-launch`).
-- sessions.launches 12.1: holds. Reason: The command refuses an overlap and names the session (Definition, "What `start` checks first"). The agent's part stays.
-- sessions.launches 14.1: holds. Reason: `start` writes the label (Definition, "What `start` does", step 3).
-- sessions.launches 15.4: holds. Reason: `start` refuses a wrong place (Definition, "What `start` checks first").
+- sessions.launches 12.1: holds. Carrier: `openspec-kit2/bin/session.mjs` (the `overlap` problem names the open session and the options, lines 233–235).
+- sessions.launches 14.1: holds. Carrier: `openspec-kit2/bin/session.mjs` (the label is built from target and action, lines 240–245, stored in the state, line 261, and copied to the harness through `bin/lib/session-adapter.mjs`, `labelPairs`).
+- sessions.launches 15.4: holds. Carrier: `openspec-kit2/bin/lib/session-ops.mjs`, `placeFor`, where `start` refuses a primary checkout that is not on the default branch (code `place-not-registered`). The Definition's "What `start` checks first" does not state it, so the Statement keeps the rule.
 - sessions.launches 21.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - sessions.from-a-follow-up 5.1: holds. Reason: What the call returns when the destination has a planner session. Moves with 4.1–4.3.
 - sessions.from-a-follow-up 5.3: holds. Reason: Preamble `open-items` says where a follow-up is shown.
@@ -119,7 +119,7 @@ Each "by reading" row, read against the cut sentence and the reduced Statement i
 - evidence.live-behaviour-check 8.1: holds. Reason: "What carries it" is required only of a `linked` rule.
 - review.rigor 3.7: holds. Reason: A helper's refusal text does not change coverage; `revision` is not a value. Both describe the old tooling.
 - review.correction-routing 6.3: holds. Reason: "Plan review has no delivery step" describes the action.
-- review.correction-routing 17.3: holds. Reason: Helper `openspec-archive-rehearsal` fails closed when validator and archive guards disagree (Definition, "What it is for").
+- review.correction-routing 17.3: holds. Carrier: `.openspec-kit/bin/openspec-archive-rehearsal.mjs` (the helper's Definition in F is marked not built; this file does the work: `archive-blocked` and `specs-invalid` when the archive or the strict validation fails), and the Definition "What it is for".
 - recovery.mechanical-resolution 4.1: holds. Reason: "What carries it" is required only of a `linked` rule. The helper is named in the first paragraph.
 - recovery.spec-restoration 3.1: holds. Reason: "What carries it" is required only of a `linked` rule. The helper is named in the first paragraph.
 - recovery.archived-change 3.1: holds. Reason: "What carries it" is required only of a `linked` rule.
@@ -385,3 +385,39 @@ Written by Change Review Stage 2 (`findings.md`, RF1, RF2, RF5, RF6). Where this
 - **Tokens.** `setup-final` 300,951 and `f-1` 5,148,215: about 5.45 million, above the envelope's "about 4.5 million". Two of three sessions were used.
 - **The waiver.** On 2026-11-20 the owner waived both rows of A2, row A5 and the refusals (`plan-review.md`, round 5), on a description that said all four cards were whole. That description was wrong. The waiver question returns to the owner with these facts. Task 6.6 is not marked done on any wider reading.
 - **Stale above:** "Task 6.6 cannot be marked done" and the "open point" in the prepared prompt for Human Acceptance 1 describe the state before round 5.
+
+## Corrections after Change Review round 1
+
+Task group 8. B is a fresh copy of K at the base (`/tmp/m1-B-*`, outside the repository).
+
+- **8.1** `check.mjs <B>/openspec-kit2 --sizes`: `0 problems`; `static Statements: 46893 -> 37277`; `pasted Statements: 166586 -> 116503`. `check-codelivery.mjs`: `12 boundary rows rest on another rule; 0 problems`.
+- **8.2** F reset to the base text, reference copy removed and rebuilt: `63 items in reduced/, 61 changed; 3 Definitions extended; reference copy of 66 items (295082 bytes)`, `wrote reference/rules-before-m1.md and framework.md`. `git diff --stat HEAD -- openspec-kit2/reference` prints nothing (the reference copy is unchanged).
+- **8.3** `check-reference.mjs`: `66 items compared; 0 problems`. `check-leads.mjs`: one `already there: docs/cutover-adapter.md` line (outside this change, left as it is), `55 citations by lead checked; 0 problems`. `check-carriers.mjs`: `49 rows with a carrier found, 61 by reading, 0 with a carrier missing`.
+- **8.4** The rows of "Automated Evidence 6" whose carrier is a built command now name the file that holds the behaviour (14 rows, read against the code). `sessions.launches` 15.4: `bin/lib/session-ops.mjs`, `placeFor`. `sessions.context` 12.4 is recorded with a limit: its carrier is the `session-launch` Definition, which is not built. The same section's other rows rest on a Definition or paragraph of F and are unchanged.
+- **8.5** `render.mjs --sizes` (before the limits were set) showed seven cards and both reference totals over the old limits. Limits computed as figure + 10%, rounded up to the next 1,000, and set in the budget table and in "After M1" of `docs/card-weight.md`; Statement totals there now read 46,893 to 37,277 and 166,586 to 116,503. `LIMIT` in `bin/agents-block.mjs` and the figure in section 13 of `bin/check-actions.mjs` changed from 41000 to 42000. `grep -rn "41000\|41,000" openspec-kit2/bin openspec-kit2/docs` finds nothing. Every row of `render.mjs --sizes` is `ok`; table in the "Sizes" block below (task 8.9).
+- **8.6** In `docs/card-weight.md`, "The budget": the column "Projected" is now "Measured", and the sentence under the table defines "Measured" as measured after item M1. "The projection" is unchanged as W1's record. `check-framework.mjs`: no FAIL; the three `budget:` checks print `ok`.
+- **8.7** `openspec-kit2/README.md`, row `reference/`: "nothing reads it" replaced by "no command reads it for an agent; `check-framework` checks that it is complete".
+- **8.8** Kit checkers from K, all exit 0 with no FAIL line: `check-framework` (last line: `ok reference copy: a copy with one section removed, a missing copy and a manifest line "reference/" are each reported`); `check-actions` (`0 problems`); `check-session` (`0 problems`); `check-records` (`0 problems`); `check-server` (`0 problems`); `check-interface` (`0 problems`).
+
+### Sizes after the correction (`node openspec-kit2/bin/render.mjs --sizes`)
+
+| Item | Bytes | Limit | Status |
+|---|---|---|---|
+| idea.intent | 72510 | 80000 | ok |
+| idea.research | 53058 | 59000 | ok |
+| research.execute | 29323 | 33000 | ok |
+| idea.propose-sequence | 63647 | 71000 | ok |
+| change.propose | 86264 | 95000 | ok |
+| change.write | 78720 | 87000 | ok |
+| change.execute | 88353 | 98000 | ok |
+| execute.worker | 33741 | 38000 | ok |
+| change.complete | 93505 | 103000 | ok |
+| review.planning | 107456 | 119000 | ok |
+| review.delivery | 81151 | 90000 | ok |
+| review.worker | 18497 | 21000 | ok |
+| review.dispose | 90491 | 100000 | ok |
+| static rule text | 38133 | 42000 | ok |
+| reference small change, designed | 547353 | 603000 | ok |
+| reference small change, in full | 756099 | 832000 | ok |
+
+Statement totals: static 46,893 to 37,277; pasted 166,586 to 116,503. The live run `f-1` was not repeated and no test session was started (owner direction for group 8; `plan-review.md` records no decision to repeat it). The figures of the earlier "Automated Evidence 9" table are superseded by this one.
