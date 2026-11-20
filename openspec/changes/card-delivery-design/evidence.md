@@ -513,7 +513,13 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 
 - **Agents:** the three scoring sessions (`f922545f-…`, `6269af5d-…`, `40d03315-…`) were archived (agents only; no Paseo workspace was archived). `paseo ls` then lists, for this change, only the planner (`892c5dd`) and the executor (`d1c54df`); no test agent is listed. The probe workspace `wks_6deb6ed84c9631c5` stays listed, not archived.
 - **T:** `test-env reset` ran (request folders removed: 1; HEAD `293026aa…`); `test-env check` passes every line; `git status --short` prints nothing; `T/.pi/settings.json` is gone. T, its Paseo project and workspace, and `R` (`~/.cache/osgk-work/w3-live/`) are kept.
-- **Known faults** (`openspec-kit2/docs/test-environment.md`, §6): three rows added: a probe started with T's workspace ran in T; a probe leaves a Paseo workspace behind (`wks_6deb6ed84c9631c5`); and test sessions can reach the owner's real client configuration and the Windows staging folders, which an environment without the kit does not guard (escalation 2).
+- **Known faults** (`openspec-kit2/docs/test-environment.md`, §6): three rows added: a probe started with T's workspace ran in T; a probe leaves a Paseo workspace behind (`wks_6deb6ed84c9631c5`); and test sessions can reach the owner's real client configuration and the Windows staging folders (escalation 2). *Corrected by Change Review round 1 (Findings 3 and 2), see 9.2:* the third row's cause is any test session, with the kit or without it, and no test environment catches it (the approval wording is a practice, not a guard); a fourth row records that v1's handoff in a test run created Paseo workspaces and a worktree.
+- **Left outside T and R** (protocol §13; added by Change Review round 1, Finding 2). Nothing is removed or archived in this change; the owner decides at Change Complete whether each is kept or removed. State from `paseo workspace ls` at `c42df2874`:
+  - **V**, `~/Dev/paseo-remote-exec-v1` (arm 5): listed, `wks_30ce94189e00477c`, project `paseo-remote-exec-v1`, isolation `local`; its project is `prj_f4757e09788d5ecf`.
+  - **N**, `~/Dev/paseo-remote-exec-nokit` (arm 6): listed, `wks_bde551d2d72d3fd3`, project `paseo-remote-exec-nokit`, isolation `local`; its project is `prj_fe67519c8018ed46`.
+  - **`v-2`'s worktree**, `~/.paseo/worktrees/374punay/add-one-call-output-compression` (branch `change/add-one-call-output-compression`, at `140c49f`, V's `main`): listed, `wks_6277eae953e31299`, project `paseo-remote-exec-v1`, isolation `worktree`.
+  - **`v-1`'s workspace** `wks_e4fcc3ae6b1964c5` (branch `change/one-call-output-compression`, named in 6a.4): **not listed** by `paseo workspace ls`, and V's `git branch` shows no such branch; it is already gone, and nothing in this change removed it.
+  - **The probe**, `/tmp/w3-probe-fFkf88` (holds `nonces.json`): listed, `wks_6deb6ed84c9631c5`, project `w3-probe-fFkf88`, isolation `local`.
 - **Cap:** the lines of this file that gave the session cap as 22 (5.5, 5.6, 5.7, 6.2, 6.4, 6.8 entries, and the 6.8 correction note) now say 24.
 - **Sessions used against the budget:** test sessions **22 of 24** (18 before 8.3, then `setup-final`, `f-1`, `f-2`, `fc-1`); scoring sessions **3 of 3**. No repeat was made. No Windows host action, no push and no roadmap or improvement write.
 - **AE 10:** met in 8.2 (design text; `render.mjs --sizes` all `ok`, static text 47,749 of 53,000).
@@ -525,3 +531,23 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 ### 8.6 Final checks
 
 - **Commands and results** at the working commit: `check-framework`, `check-records`, `check-server`, `check-actions`, `check-session` all clean (exit 0; 0 problems); `render.mjs --sizes` every item `ok` (static rule text 47,749 of 53,000); `openspec validate card-delivery-design --strict` passes. Tasks 1.1 to 8.6 are ticked (49 of 49). The delivery is handed to the planner's Change Review.
+
+## 9. Change Review round 1 corrections (text only; no code, no session)
+
+### 9.1 Schema §8b, the two passages (Findings 4 and 1)
+
+- **Change:** `openspec-kit2/schema/action-schema.md`, "The static text": the sentence about the two lines that are not rules now follows "Their full text is not on a card.", and the paragraph is rewrapped. "Once per session, where the runtime can tell": the sentence ending "its `fc-1` run is the live test." now ends as design D13 drafts it: "Its compaction run `fc-1`, like C3b's C-2, did not show it: the agent read card 1 again before the route, so this reprinting has no live proof."
+- **Check:** `git diff` shows only those two passages changed (4 lines added, 3 removed). Both read as D13's text word for word; the reprinting claim matches 8.4 ("`fc-1`: not shown").
+
+### 9.2 Known faults (Findings 3 and 2)
+
+- **Change:** `openspec-kit2/docs/test-environment.md`, §6. The escalation-2 row now gives its cause as any test session, with the kit or without it, and its fix as "Nothing catches it in any test environment", with the approval wording named as a practice, not a guard (live-check §13). A new row records that `v-1` and `v-2` created Paseo workspaces, a branch each and a worktree outside V's folder through v1's handoff helper; its fix is "Nothing": list at cleanup, remove only with the owner's approval.
+- **Check:** `git diff` shows one row replaced and one added; no other row changed.
+
+### 9.3 Evidence 8.5 (Findings 3 and 2)
+
+- **Change:** the Known faults sentence of 8.5 now matches 9.2, and a "Left outside T and R" list is added with each item's `paseo workspace ls` state (V, N, `v-2`'s worktree, the probe listed; `v-1`'s workspace not listed). I ran only `paseo workspace ls`, `git worktree list` and `git branch` in V; nothing was removed or archived.
+
+### 9.4 Checks
+
+- **Commands and results** with group 9 staged: `check-framework`, `check-records`, `check-server`, `check-actions`, `check-session` all clean (0 problems); `render.mjs --sizes` every item `ok` (static rule text 47,749 of 53,000, unchanged); `openspec validate card-delivery-design --strict` passes. Tasks 1.1 to 9.4 ticked (53 of 53). Only `schema/action-schema.md`, `docs/test-environment.md`, this file and `tasks.md` changed; no code, no session, no removal or archive. The delivery is handed to the planner's Change Review round 2 (bounded).

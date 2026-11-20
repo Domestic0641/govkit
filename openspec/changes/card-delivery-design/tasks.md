@@ -291,22 +291,22 @@ The owner chose parts, with the standing line and the refusal, on
 From `findings.md`, round 1, through `plan-review.md`, "Change Review
 round 1". Text only; no code, no session.
 
-- [ ] 9.1 In `openspec-kit2/schema/action-schema.md` §8b, write the two
+- [x] 9.1 In `openspec-kit2/schema/action-schema.md` §8b, write the two
   corrected passages exactly as design D13 now drafts them: move the
   "two lines that are not rules" sentence after "Their full text is not
   on a card.", with the paragraph rewrapped (Finding 4); replace the end
   of "Once per session, where the runtime can tell" (Finding 1).
-- [ ] 9.2 In `openspec-kit2/docs/test-environment.md`, Known faults:
+- [x] 9.2 In `openspec-kit2/docs/test-environment.md`, Known faults:
   rewrite the escalation-2 row as protocol §13 now says (cause: any test
   session runs as the owner's user, with or without the kit; fix:
   "Nothing catches it in any test environment"; the approval wording
   named as a practice, not a guard) (Finding 3); add a row for v1's
   handoff creating Paseo workspaces and a worktree in a test run
   (Finding 2).
-- [ ] 9.3 In `evidence.md` 8.5, correct the Known faults sentence to
+- [x] 9.3 In `evidence.md` 8.5, correct the Known faults sentence to
   match 9.2, and add the list of what is left outside T and R (protocol
   §13), each with its `paseo workspace ls` state; remove or archive
   nothing (Finding 2).
-- [ ] 9.4 The checkers are clean; `render.mjs --sizes` every item `ok`;
+- [x] 9.4 The checkers are clean; `render.mjs --sizes` every item `ok`;
   `openspec validate card-delivery-design --strict` passes; commit;
   hand off to Change Review (round 2, bounded).
