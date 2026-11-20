@@ -64,7 +64,7 @@ export const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // preambl
 // The ids a text names in calls of `osgk rule` (a fetched rule is named this way, schema §8b): `osgk rule a.b c-d` gives ['a.b', 'c-d'].
 // Schema invariant 19, first sentence, is held for the actions that roadmap item M3 has rewritten. Change `adopt-outcome-cards` removes an
 // action from this list in the group that writes its fact wording, and removes the list with its last group (schema §11).
-export const FACT_WORDING_PENDING = ['change.write', 'change.execute', 'change.complete', 'review.planning', 'review.delivery', 'review.dispose'];
+export const FACT_WORDING_PENDING = ['change.execute', 'change.complete', 'review.delivery', 'review.dispose'];
 export const FACT_DEFINITION_LIMIT = 300;   // bytes of UTF-8 text (schema §8, invariant 19)
 export const ruleCalls = text => [...String(text ?? '').matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];

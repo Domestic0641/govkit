@@ -397,6 +397,72 @@ New rule, `pasted`. All of its text is new: the owner's pattern for work that is
 | "In both forms the action starts through its command, writes its records and leaves by its route, and no owner stop changes. … The command that hands the work on records the choice with its reason." | What does not differ between the forms | The same; example D, reading 1 |
 | "For a simple change the whole chain may run in one session: the reviewed plan, execution, its tasks and the delivery review. … A change is simple when `review.isolation` gives it no isolated review. … The review of a delivery by the session that executed it is not independent, and its entry says so. … For any other change, execution runs in a session of its own and never in the target's planner session, so that the session that presides over the delivery review did not do the work." | When the whole chain may run in one session | The same; design D7; example D, reading 3 |
 
+## planning.unique-meaning
+
+Unchanged, and `pasted` as at the base. Cited by review steps of `review.planning` and by `review.dispose`: comparing meaning across targets is the ordinary work of those steps.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–5.3 | rule · kept |  |  |
+
+## evidence.live-behaviour-check
+
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "A live check" of `write-plan` (`change.write`), of `do-here` and `verify-units` (`change.execute`) and of `do-task` (`execute.worker`): the three cards that carried it at the base.
+
+The five tests: (1) the agent is about to plan, run or judge a live behaviour check; (2) a change meets it only when it touches an agent-facing surface and no faithful mechanical proof exists (`evidence.proof-work`, "Agent behaviour claims"), which a change of ordinary code does not; (3) each line holds that act back until the rule is printed; (4) what tells the agent that a live check is due stays on the cards: the item "An agent-facing surface" of `write-plan`, the pasted paragraph "Agent behaviour claims", and the task that names the check; (5) no stop, record or exit is in the rule. The sentence "a live behaviour check is judged from state, tool calls and transcript, never from the agent's own claims" stays in `verify-units`, so that boundary holds even if the rule is not fetched.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–6.4 | rule · kept |  |  |
+
+## verification.by-risk
+
+Unchanged, and `pasted` as at the base: choosing the proof of a task is the ordinary work of the steps that cite it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–2.2 | rule · kept |  |  |
+
+## verification.proportionate-tests
+
+Unchanged, and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–6.2 | rule · kept |  |  |
+
+## verification.observable-completion
+
+Unchanged, and `pasted` as at the base. Six actions cite it, and each meets it on its ordinary path: planning the proof, giving evidence, judging it, and the owner's acceptance.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–6.4 | rule · kept |  |  |
+
+## review.isolation
+
+Unchanged in this group, and `pasted` as at the base: the two gate reviews decide isolation on every run. Group G6 adds the paragraph "In the same context as the work" (example D, "The other pairs").
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–5.2 | rule · kept |  |  |
+
+## recovery.bounded
+
+Unchanged, and `pasted` as at the base. A failed attempt is an event, but it is on the ordinary path of execution, where fixing an implementation or a test to reach the approved result is everyday work (test 2 for a fetched rule fails). The planning and review steps that cite it plan and judge the recovery terms of every costly run. No part is split off: each paragraph is met by at least two of the seven citing actions.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–9.2 | rule · kept |  |  |
+
+## docs.quality
+
+Unchanged, and `pasted` as at the base: the steps that cite it write or judge documents on their ordinary path.
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| 1.1–6.2 | rule · kept |  |  |
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.

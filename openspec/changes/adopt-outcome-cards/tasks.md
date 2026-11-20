@@ -82,10 +82,10 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 8. G5: writing the plan and reviewing it
 
-- [ ] 8.1 Write `change.write`, `review.planning` and `review.worker` by the model and the examples, with their rows, "Structural changes" and "New text". `review.planning`'s step `execute-now-or-hold` cites `work.handed-on` (example D, "The other pairs"). Every gate-review step stays a step.
-- [ ] 8.2 Place the eight rules first cited here (`adoption/groups.md`, G5). Where one of these actions needs a rule that an earlier group made `fetched` on its ordinary path, split the rule and give the row its reason; the gate for the earlier group must still pass.
-- [ ] 8.3 Mark the mechanics a command could hold, with `C4` as the item for these two actions' commands.
-- [ ] 8.4 The gate for G5. Commit.
+- [x] 8.1 Write `change.write`, `review.planning` and `review.worker` by the model and the examples, with their rows, "Structural changes" and "New text". `review.planning`'s step `execute-now-or-hold` cites `work.handed-on` (example D, "The other pairs"). Every gate-review step stays a step.
+- [x] 8.2 Place the eight rules first cited here (`adoption/groups.md`, G5). Where one of these actions needs a rule that an earlier group made `fetched` on its ordinary path, split the rule and give the row its reason; the gate for the earlier group must still pass.
+- [x] 8.3 Mark the mechanics a command could hold, with `C4` as the item for these two actions' commands.
+- [x] 8.4 The gate for G5. Commit.
 
 ## 9. G6: execution and the delivery review
 

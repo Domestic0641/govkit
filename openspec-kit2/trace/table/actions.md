@@ -260,3 +260,116 @@ Structural changes:
 | `what-solution`: "`./osgk openspec-show <name>` prints one" | The command for the fetched fact `project.spec-text` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 | `what-solution`: "Hold the solution to the project's own context, which the Facts section gives (`project.context`)." | The step names the fact it uses and says why. The use was sentence 1.1 of the fact's Definition at the base | The same |
 | `single-change-or-sequence`: "that the Facts section gives (`sequence.item-status`)" | The step names the printed fact in place of the helper | The same |
+
+## change.write
+
+Element trace: `history/adopted-drafts/change.mapping.md`, section `change.write`. Rewritten as a card of opening lines and lists. The five steps, the records and the route stay. The criteria of the self-check are one list, "A sound plan", in `write-plan`. The self-check `review-plan-fidelity` stays a step, because its line is a record that the gate review reads; a Self-check section of a record would need the route command to refuse an empty one, and that command is not built.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `read-approved-meaning`, `write-plan`, Ref | `planning.project-context` is added to both | The boundary on the project's own context left the Definition of fact `project.context` and is a pasted rule, which each step that cites the fact cites | owner, 2026-11-20 (a fact's definition says what its value means); design D5; example C |
+| `write-plan`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command, before an experiment is planned | design D3 |
+| `write-plan`, Ref | `evidence.live-behaviour-check` leaves | The rule is `fetched` since this group. The step's line "A live check" names it and the command, before a live behaviour check is planned | design D3; placement model, "When a rule may be fetched" |
+| `write-plan`, Ref; `review-plan-fidelity`, Ref | `work.delegation` leaves both, and `work.task-size` is added to both | The steps named `work.delegation` for the size of a task. That standard is the rule `work.task-size` now, split from it in group G1. What stays in `work.delegation` is for a session that hands work on, which this action does not do | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8); placement model, "A card pastes a rule whole" |
+| `write-plan`, Ref | `planning.sufficiency-after-approval`, `planning.fidelity-in-delivery`, `evidence.proof-work` and `evidence.reuse-in-a-change` are added | Each holds paragraphs split in group G1 from a rule the step cited at the base (`planning.minimum-sufficiency`, `planning.outcome-fidelity`, `evidence.least-elaborate-method`, `evidence.reuse-truthfully`). The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| The steps, their types, `Of`, `Against`, `Options`, `Produces`, `Mutates`; Records; the route | none |  |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–4 | card · kept | The Purpose is unchanged. |  |
+| read-approved-meaning 1 | card · shortened | The sentence is whole, under "What to read". It names the two printed facts where it reads them, `project.context` and `plan.progress`, and one sentence after it gives the two calls. Mark: `change.write` (C4): the start command prints the commits, the two facts and the open items, and the list of what to read leaves the step. | change R414 |
+| read-approved-meaning 2–3 | card · kept |  |  |
+| plan-documentation 1–6 | card · kept | Each sentence is an item with a lead. The step is written to no outcome yet: no run of this action exists to show which of its method an agent does unprompted. |  |
+| write-plan 1–2 | card · kept |  |  |
+| write-plan 3 | card · shortened | Four items: "The tasks", "Proofs", "An agent-facing surface", and the choice the design leaves open. Cut: "that one worker can carry out and prove alone from repository-local sources, sized for one worker session (`work.delegation`), with its inputs, dependencies and proof stated; tasks that can run independently are marked so and dependent ones are in order; small related tasks may be grouped". The rule `work.task-size` says each of these, the step cites it, and the item names it. Everything else is word for word. | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8); change R15g, R191a |
+| write-plan 4–6 | card · kept |  |  |
+| write-plan 7 | card · shortened | "When the plan proposes material proof machinery, write the account that `evidence.proof-work`, "Material proof machinery", lists, with the task's proof or in the tasks." The five parts of the account are cut: that paragraph lists them, and the step cites the rule. | change R158b, R159, R160, R161, R162, R163 |
+| write-plan 8–14 | card · kept | 9 opens "On re-entry"; 10 to 12 are its item "The specs"; 13 is its item "The tasks"; 14 is "Before the route". Mark: `plan-readiness` (C4): the route command refuses an incomplete plan and names the exact failure, as its Definition says. |  |
+| review-plan-fidelity 1 | card · shortened | "The plan meets every item of the list "A sound plan" in `write-plan`, after re-reading every affected part of the plan, not only the edited files." The criteria are that list, items (a) to (e), word for word but for the size of a task, which is `work.task-size` in item (d). The step stays a step: its line in the review entry is a record that `plan-faithful` of `review.planning` reads. | change R10b, R15g, R56a, R103c; owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
+| review-plan-fidelity 2 | card · kept |  |  |
+| meaning-still-holds 1–6 | card · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `read-approved-meaning`: "Read what the plan is written from: the approved meaning and, on re-entry, the plan as it stands." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `read-approved-meaning`: "`./osgk chain-reader <target>` reads the records in one call, each with the commit it was read at, and `./osgk openspec-show <name>` prints one spec." | The calls of the two helpers the step lists, which are built | design D5; the Definitions of `chain-reader` and `openspec-show` |
+| `plan-documentation`: "Decide the documentation, and draft in full every document the decision names." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `write-plan`: "Write the specs and the tasks under the project's own conventions and per-artifact rules, which the Facts section gives (`project.context`)." | The step names the fact it uses and says why | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `write-plan`: "Each task is a bounded unit, sized, ordered and grouped as `work.task-size` says." | The item names the rule that holds the cut clauses | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
+| `write-plan`: "Before you plan an experiment, print the gate: `./osgk rule evidence.experiments`." | The line that names the fetched rule | design D3 |
+| `write-plan`: "Before you plan a live behaviour check, print `./osgk rule evidence.live-behaviour-check`." | The line that names the fetched rule | design D3 |
+| `write-plan`: "`plan.progress` shows which tasks are ticked." | The step names the fact it uses and says why | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `write-plan`: "Work to this list; `review-plan-fidelity` checks the plan against it." | One list for the artifact: its author works to the list that the self-check checks | placement model, "One list for each artifact" |
+
+## review.planning
+
+Element trace: `history/adopted-drafts/review.mapping.md`, section `review.planning`. A gate review: its eight steps, its record and its routes stay. Each review step keeps its criteria word for word, as an opening line and a lettered list.
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `read-plan`, `objective-sound`, `research-settled`, `solution-follows`, `done-items-reached`, `plan-faithful`, `envelope-and-sequence`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `objective-sound`, `solution-follows`, `plan-faithful`, Ref | `planning.sufficiency-after-approval` is added | Split in group G1 from `planning.minimum-sufficiency`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `objective-sound`, `research-settled`, `solution-follows`, `plan-faithful`, Ref | `planning.explore-in-review` is added | Split in group G1 from `planning.explore-stance`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `research-settled`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `research-settled`, `done-items-reached`, Ref | `evidence.reuse-in-a-change` is added | Split in group G1 from `evidence.reuse-truthfully`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `research-settled`, `done-items-reached`, Ref | `evidence.proof-work` is added | Split in group G1 from `evidence.least-elaborate-method`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `solution-follows`, `done-items-reached`, Ref | `planning.fidelity-in-delivery` is added | Split in group G1 from `planning.outcome-fidelity`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `plan-faithful`, Ref | `work.task-size` is added | Split in group G1 from `work.delegation`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `execute-now-or-hold`, Ref | `work.handed-on` is added | The pattern for work handed on: the step that chooses where the work runs cites the rule | owner 2026-11-20 (`owner-direction.md`, "The next phase"); design D7; example D, "The other pairs" |
+| `read-plan`, Ref | `git.head` leaves | The step reads the chain at the plan commit, which the records name and `chain-reader` returns with each record. It reads no value of the checkout's own commit. The fact stays the `session` command's | placement model, "Facts"; design D5 |
+| `research-settled`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command | design D3 |
+| `plan-faithful`, Ref | `work.delegation` leaves | The step named `work.delegation` for the size of a task. That standard is the rule `work.task-size` now, split from it in group G1 | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once); placement model, "A card pastes a rule whole" |
+| `envelope-and-sequence`, Ref | `roadmap.relationship` leaves | The rule is `fetched`. The step's line "A sequence item" names it and the command | design D3 |
+| `execute-now-or-hold`, Ref | `sessions.route-kinds` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| `execute-now-or-hold`, Ref | `sessions.launches` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| `execute-now-or-hold`, Ref | `sessions.waiting` leaves | The rule is `fetched`. The step's line "Before a launch" names it and the command | design D3 |
+| The steps, their types, `Of`, `Against`, `Options`, `Produces`, `Blocked if`; Records; the routes | none |  |  |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–3 | card · kept | The Purpose is unchanged. |  |
+| read-plan 1 | card · kept | Under "What to read". Mark: `review.planning` (C4): the start command reads the chain at the plan commit and prints it, and the list leaves the step. |  |
+| read-plan 2 | card · kept | Under "Coverage and rigor". |  |
+| read-plan 3–5 | card · kept | 5 is under "An isolated review". Mark: `reviewer-dispatch` (C4): the dispatch puts the aligned proposed ideas into the packet. |  |
+| objective-sound 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (d). Two changes: "and unique among existing ideas and active changes" opens item (a) as "It is unique …", and the item names the fact that holds every idea's summary, `idea.summary`. | review R775 |
+| research-settled 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (d). "Is" is added twice, so that (a) and (b) are sentences. | review R38a, R194, R248, R249 |
+| solution-follows 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (e). | review R58m, R241, R647, R666b, R668 |
+| done-items-reached 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: the items (a) to (f), under a new opening line. | review R58k, R74, R232a, R233, R235b, R240a, R408a, R452b, R742a |
+| plan-faithful 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (c). | review R25, R58e, R60, R200, R225a, R267, R268, R270 |
+| plan-faithful 2–4 | removed · repeats | `work.task-size`, "One task, one worker", says the three sentences, and the step cites it. Item (d) names the rule: "Each task is a bounded unit, sized, ordered and grouped as `work.task-size` says." | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
+| plan-faithful 5 | card · kept | Item (e). |  |
+| plan-faithful 6 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: the items (f) to (h). | review R511, R512, R655, R666a, R669 |
+| plan-faithful 7 | card · kept | Item (i). |  |
+| envelope-and-sequence 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (c). | review R58h, R286, R58g, R255 |
+| envelope-and-sequence 2 | card · kept | Item (d). |  |
+| execute-now-or-hold 1–8 | card · kept | Each sentence after the question is an item with a lead. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| `read-plan`: "Read the chain at the plan commit, and settle the coverage and the rigor of this review." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
+| `read-plan`: "`./osgk chain-reader <target> --at <commit>` reads the chain in one call." | The call of the built helper the step lists | design D5; the Definition of `chain-reader` |
+| `read-plan`: "`./osgk ledger-query --kind review --of <baseline>` shows whether a review entry for the baseline exists, and `./osgk ledger-query coverage <entry>` gives the coverage the last disposition set." | The step gives the calls that observe the fetched fact `review.coverage` | owner, 2026-11-20 ("what is being observed and why"); design D5; the Definition of `ledger-query` |
+| `done-items-reached`: "The plan reaches every done item of the intent, and its planned proof is sound:" | The short opening line of the step: the base sentence had none before its first clause | placement model, "A step is a short opening line and a list" |
+| `plan-faithful`: "Each task is a bounded unit, sized, ordered and grouped as `work.task-size` says." | The item names the rule that holds the three removed sentences | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
+| `research-settled`: "When the research or the plan holds an experiment, print `./osgk rule evidence.experiments` before you judge this line." | The line that names the fetched rule | design D3 |
+| `envelope-and-sequence`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you judge this line." | The line that names the fetched rule | design D3 |
+| `execute-now-or-hold`: "The route `plan passed` hands the plan to `change.execute` (`work.handed-on`). … Execution runs here, in this session, only for a simple change. … For any other change the route starts an executor apart." | The pattern for work handed on: the step that chooses where the execution runs cites the rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase"); design D7; example D, "The other pairs" |
+| `execute-now-or-hold`: "Before you start a session for the execution, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`." | The line that names the three fetched session rules, in one call | design D3 |
+
+## review.worker
+
+Element trace: `history/adopted-drafts/review.mapping.md`, section `review.worker`. Every sentence stays, word for word; the sentences after each opening line are items with a lead. Its card now shows the review entry's template (schema §2, "Templates on a returning action's card").
+
+| Field | Change | Why | Source |
+|---|---|---|---|
+| `inspect-and-challenge`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `inspect-and-challenge`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `inspect-and-challenge`, Ref | `planning.explore-in-review` is added | Split in group G1 from `planning.explore-stance`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+| `inspect-and-challenge`, Ref | `sessions.owner-questions` leaves | The Purpose states the boundary for this action: "never talk to the owner". The rest of the rule is for the session that brings a question to the owner | placement model, question 4; design D7; example D (the same change on `research.execute`) |
+| Context, Profile, the steps, their types, `Produces`; the route | none | The pattern for work handed on leaves this action as it is: an isolated review is always fresh | example D, "The other pairs" |
+
+| Sentences | Placement | What holds it now, and why | Trace |
+|---|---|---|---|
+| purpose 1–3 | card · kept | The Purpose is unchanged. |  |
+| read-product 1–3 | card · kept |  |  |
+| inspect-and-challenge 1–3 | card · kept |  |  |

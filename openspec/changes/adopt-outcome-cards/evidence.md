@@ -407,3 +407,53 @@ Applied as it stands: the rule `work.handed-on` (before `work.delegation`); the 
 | `render.mjs --sizes` | every card and total `ok`; `research.execute` 18,999 → 10,890 bytes |
 | Example D, "What the check confirms" | `Context: either` parses and invariant 7 accepts it (`check-framework`); the card shows the report template and pastes neither `owner.authority` nor `sessions.owner-questions`; every structural change is in the head of the section |
 | Rows read | no worker was used in this group |
+
+## Task group 8: G5, writing the plan and reviewing it
+
+### Task 8.1: the three actions
+
+How the three were written. No run of these actions exists, so no sentence was removed as something a capable model does unprompted. A sentence left a card only where a rule that the same card pastes says it. Everything else stays word for word, as a short opening line and a list with leads.
+
+| Action | Steps | What changed in the text |
+|---|---|---|
+| `change.write` | 5, as at the base | The criteria of the self-check are one list, "A sound plan", in `write-plan`; `review-plan-fidelity` checks against it. The size of a task and the parts of the account for proof machinery are named by their rules (`work.task-size`; `evidence.proof-work`). The two printed facts are named where they are read |
+| `review.planning` | 8, as at the base | Each review step keeps its criteria word for word, as an opening line and lettered items. Three sentences on the size of a task leave `plan-faithful`: `work.task-size` says them. `execute-now-or-hold` cites `work.handed-on` and says where execution runs |
+| `review.worker` | 2, as at the base | Every sentence stays. `sessions.owner-questions` leaves its card, as on `research.execute` |
+
+- **Every gate-review step stays a step,** and so does the self-check `review-plan-fidelity` of `change.write`. Its line in the review entry is a record that `plan-faithful` of `review.planning` reads, and no built route command could refuse an empty Self-check section in its place.
+- **`git.head` leaves the `Ref` of `read-plan`.** The step reads the chain at the plan commit, which the records name and `chain-reader` returns. No call observes the checkout's own commit for it, so invariant 19 could not hold for the fact there.
+- **Step names did not change,** so no command's Definition names a step that is gone.
+- `change.write` and `review.planning` are off the list `FACT_WORDING_PENDING`: invariant 19 holds for them.
+
+Card sizes: `change.write` 71,339 → 68,319 bytes; `review.planning` 83,214 → 86,050 (the lettered lists and four new lines add more than the three removed sentences take away); `review.worker` 20,190 → 17,865.
+
+### Task 8.2: the eight rules, and the rules fetched earlier
+
+| Rule | Placement |
+|---|---|
+| `planning.unique-meaning`, `verification.by-risk`, `verification.proportionate-tests`, `verification.observable-completion`, `review.isolation`, `docs.quality` | Whole, `pasted` as at the base |
+| `recovery.bounded` | Whole, `pasted`. A failed attempt is on the ordinary path of execution, so test 2 for a fetched rule fails |
+| `evidence.live-behaviour-check` | Whole, now `fetched`. The line "A live check" stands in the four steps that cited it: `write-plan` of `change.write`, `do-here` and `verify-units` of `change.execute`, `do-task` of `execute.worker`. Group G6 lists the three lines of its actions as new text |
+
+**Rules that an earlier group made `fetched`, on these actions' ordinary paths.** One case was weighed and no rule was split:
+
+- **The three session rules in `execute-now-or-hold` of `review.planning`.** For a change that is not simple, the route `plan passed` starts an executor, so a launch is on one of the step's ordinary branches. The rules stay `fetched`. A review run ends in findings, in a hold or in an execution in the same session about as often as in a launch; the launch is one visible act at the end of the action; and the line holds it back until the three rules are printed in one call. Pasting them would put 9,739 bytes on every run of the card, the bounded correction rounds included. Both placements give the agent the same text before it starts a session. **This is a judgment on test 2 that Change Review should check.**
+- `evidence.experiments` and `roadmap.relationship` stay `fetched` for these actions: an experiment in a plan, and a change that is an item of a sequence, are both visible before the step that names them and are met by few changes.
+
+### Task 8.3: marks
+
+| Row | Mark |
+|---|---|
+| `change.write`, `read-approved-meaning` 1 | `change.write` (C4): the start command prints the commits, the two facts and the open items |
+| `change.write`, `write-plan` 14 | `plan-readiness` (C4): the route command refuses an incomplete plan and names the failure |
+| `review.planning`, `read-plan` 1 | `review.planning` (C4): the start command reads the chain at the plan commit and prints it |
+| `review.planning`, `read-plan` 5 | `reviewer-dispatch` (C4): the dispatch puts the aligned proposed ideas into the packet |
+
+### Task 8.4: the gate for G5
+
+| Check | Result |
+|---|---|
+| `trace.mjs check --through G5 --groups …/adoption/groups.md` | `0 problems`: 109 elements, 1,354 sentences, 362 rows |
+| The six checkers | `check-framework` no `FAIL`; the other five `0 problems` |
+| `render.mjs --sizes` | every card and total `ok` |
+| Rows read | no worker was used in this group |
