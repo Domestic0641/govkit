@@ -5,6 +5,189 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## The last rewrite and the build-out (2026-11-20)
+
+- **Source:** the owner, at the planning of item M3. The owner had
+  accepted M2 and started M3's planner with "Approve . And start m3 with
+  fable high". Change Initiate for the proposed change
+  `adopt-outcome-cards` stopped before any planning authority and
+  reported that M3's text and the owner's directions disagreed. The
+  owner then said "let's switch to roadmap develop quickly. And let's
+  come up with the next strategic phase", in the same session.
+- **What Change Initiate found:**
+  - M3 adopted the four cards "as the trial left them" and asked the
+    repeated run to hold M2's bar of about 2.5 million tokens. That text
+    had already run at 3,058,429.
+  - Of the directions the owner gave during the trial, only shorter
+    rules fitted M3's text. Facts were not mentioned. More prose in
+    commands, simpler routes and research as one action were excluded by
+    "adopted as the trial left them", "everything that needs no new
+    command", "exits are not reduced" and "the schema changes only where
+    the new shape needs it".
+  - The nine other actions hold 246 sentences, and 15 rules that only
+    they cite hold 235 more. Only the four built actions can be proven
+    by a run.
+  - From the run's own token record: 36 model turns; the conversation
+    grew from about 25,000 to about 133,000 tokens; the cards account
+    for about 31% of the total and the text loaded at the start for
+    about 29%; 11 calls followed the approval of the meaning. The
+    planner's estimates of what is left to save: 0.5 to 0.8 million
+    tokens from fewer calls when records are written, about 0.35 million
+    from skipping the sequence card for a single change, and 0.1 to 0.2
+    million from shorter facts and rules split by action. These are
+    estimates from one run and no test.
+- **Owner confirmation, in order:**
+  1. Change Initiate recommended a roadmap update that split M3 in two:
+     the four built actions with command changes and a run, then the
+     other nine. The owner did not take it. The owner set the phase
+     instead (the roadmap's Source direction entry and
+     [`owner-direction.md`](owner-direction.md), "The next phase"): move
+     quickly to a kit that replaces the current one; at most one more
+     change to rewrite and condense; prose that could be a command
+     identified, not built; special rules fetched by the agent; the
+     always-on rules and the facts reviewed; the SDK trial postponed;
+     and every change tied back to the original kit, with that
+     documented.
+  2. The preview proposed: M3 as one change over everything a session
+     reads; the build-out in its present order; an "after cutover" list
+     of optimizations with the SDK question; and the trace as a standing
+     principle, documented, checked and kept through cutover. It said
+     that cost stays near 3 million, that the change is large, and that
+     fetching a rule on demand is untested.
+  3. The owner asked why a special rule is fetched with a command and
+     not through a link to a file, and gave new direction: research and
+     execution should have parity; the worker may run in the same
+     context or separate ones; and a simple change may run in one
+     session through routes in the same context, including the change
+     review. The answers: the rules are sections of one 633 KB file and
+     the command prints one of them whole; and today research and
+     execution differ, so the preview gained one pattern for work
+     handed on, with a caution that a review in the same context is not
+     independent.
+  4. The owner asked whether the direction is well founded and added
+     that the execution worker may do all the tasks in the same context
+     or be handed single tasks or groups in fresh contexts. The answer
+     gave the evidence for it and two cautions: the same context is not
+     always cheaper, and M1's isolated reviewer found what its author
+     missed.
+  5. Five decisions were put: the phase with the pattern in M3; a
+     review in the same context for a simple change, its record saying
+     that it was not independent; M3's run to cost no more than M2's
+     3,058,429 tokens, with about 2.5 million moved to after cutover;
+     one short extra session on a rare path; and the merge. The owner
+     answered "1. yes 2 yes 3 yes 4 yes 5 merge is fine....", then
+     "w push".
+- **Limits:**
+  - The pattern for work handed on has no run behind it. Its evidence is
+    indirect: M2's agent did simple research itself; M2's review sent a
+    wording correction to a separate session and back; and the current
+    kit reviews a bounded correction in the presiding session.
+  - No run has shown an agent fetching a rule on demand, and this
+    update relies on that for more rules, for parts of the always-on
+    text and for facts. M3's extra session tests one rare path.
+  - The token figures are one run of one easy task.
+  - The build-out items were not re-examined for speed. Only the lines
+    named below changed in them.
+- **Simpler options shown and not chosen:**
+  - M3 as it was written, with the owner's directions in a later item.
+    The nine actions would be written to a model that the later item
+    changes, and the cost bar would be missed again.
+  - M3 split in two. Recommended by Change Initiate, because the two
+    parts have different proofs and a failed run would then touch only
+    four actions. The owner chose one change, for speed.
+  - The call-saving commands built in M3. They are the largest savings
+    measured. The owner postponed them until after cutover.
+  - One file for each rule, read through a link. Workable; it adds a
+    second copy to keep in step with `framework.md`. The built command
+    is kept.
+- **Accepted risk:**
+  - M3 is one large change, and the nine actions without commands are
+    proven by reading only. A flaw that its run shows in the model is
+    corrected across all thirteen inside the change.
+  - The cost of the test task stays near 3 million tokens until after
+    cutover.
+  - A review in the same context is not independent.
+- **Base:** local `main@6403a82f2`, which is 132 commits ahead of
+  `origin/main@a622dc550`. The roadmap branch stood at `66979e564`,
+  already contained in `main`, and was fast-forwarded to the base.
+- **Publication:** the owner approved the merge with a push. The push
+  publishes local `main`, so it carries the 132 earlier local commits
+  with this update.
+- **Changes in `roadmap.md`:**
+  1. A new Source direction entry.
+  2. A new principle, "Keep the trace to the original kit".
+  3. The cutover line gains the trace, and a paragraph "After cutover,
+     as further optimization".
+  4. M2 gains its Result.
+  5. M3 is rewritten as "Rewrite and adopt everything a session reads".
+  6. "After M3" names the routes that Sb and C5 build and the table's
+     upkeep. The open question on an SDK orchestrator waits until after
+     cutover.
+  7. Sb gains the routes to `research.execute` and one proof line. C5
+     gains the routes for execution, tasks and the delivery review, one
+     proof line, and the owner's settlement of "one session for simple
+     work". C6's starting position is restated under the pattern. C7
+     keeps the trace sources reachable.
+  8. One sentence in the sequence paragraph.
+- **Changes in `owner-direction.md`:** a note on a review in the same
+  context; a new section "The next phase"; and the three open questions
+  restated with where each now stands.
+- **Different from the preview:**
+  - The preview said C4 builds the pattern for review. `review.planning`
+    already runs in the planner's session, so the roadmap places the
+    review in the same context with C5's delivery review and leaves C4
+    unchanged.
+  - Sb and C5 each gain a proof line for the same-context form. The
+    preview said only that their runs are the first tests.
+  - M3 says what follows when the extra session's agent does not fetch
+    the rule: the line that names the situation is corrected before
+    adoption.
+  - The owner's question on small revisions is read as settled by the
+    owner's own example. The question of who decides delegation keeps
+    its starting position. Both readings are this session's, and
+    `owner-direction.md` says so.
+  None changes an approved meaning.
+- **Not changed:** the objective, the other principles, the order of the
+  items, every Done item's approved text apart from M2's Result, and the
+  outcome, boundaries and proof of C4, E, R2 and C9.
+- **Improvement packets:** scanned the ten active packets. None is used
+  or changed. `features/optimize-harness-context-compaction` and
+  `features/live-check-design-lessons` are related and stay separate.
+- **Active changes:** `fix-temp-directory-leaks` changes tests and
+  `.openspec-kit/lib/integrate.mjs`; it does not touch this roadmap or
+  `openspec-kit2/`.
+- **Branch inventory:** `branch-cleanup --sweep --dry-run` listed
+  `change/card-delivery-design`, `change/fix-temp-directory-leaks`,
+  `change/slim-rules-and-static-text`, `change/trial-outcome-cards` and
+  `roadmap/action-framework` as kept because their tips are not on
+  `origin/main`, and `change/report-only-ci` as kept because its local
+  and remote tips differ. No release was asked.
+
+- **Review:** automatic entry from Authoring, in this session; coverage
+  bounded, rigor Focused. Checked:
+  - the order line lists nineteen items and matches the item headings;
+  - M3, "After M3", Sb, C5, C6, C7 and the cutover line agree on what M3
+    writes, what each later item builds and what waits until after
+    cutover;
+  - M2's Result agrees with the archived change's evidence (the token
+    totals, the sizes and parts, the sentence counts of design D1, the
+    untested rules) and with the run's token record
+    (`~/.cache/osgk-work/m2-live/f-1/session.jsonl`, 36 turns, 24,587 to
+    133,074 tokens; calls 21 to 31 follow the approval);
+  - the principle and M3 carry each part of the previews and of the
+    owner's three messages, and nothing in them removes an owner stop,
+    a required record or an exit;
+  - every quotation of the owner is in the session, corrected for
+    spelling only;
+  - every link in `roadmap.md` and `owner-direction.md` resolves, and
+    the whitespace check is clean;
+  - no other item changed.
+
+  One correction was made before the Authoring commit: the rewrite of
+  M3 had dropped the sentence "Each rewritten action points to its
+  original", and it is restored.
+  No finding is open. Result: stable. The limits above stand.
+
 ## Outcome cards after the rule slimming (2026-11-20)
 
 - **Source:** the owner, after the completion of item M1 (change
