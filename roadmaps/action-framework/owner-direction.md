@@ -47,6 +47,12 @@ Apart from those, the owner is brought back in only when:
 A detail that changes while the work stays inside the approved meaning does
 not concern the owner. The owner need not be told.
 
+**A review in the same context (owner, 2026-11-20).** For a simple change
+the review may run in the same session as the work it reviews (see "The
+next phase" below). Such a review is not independent, and its record says
+so. Anything larger still gets a separate reviewer, as the isolation rule
+decides.
+
 ## What matters in each action
 
 The names are the actions' titles; the identifier each has in
@@ -158,24 +164,81 @@ The owner answered "Appprve all three" to these:
 The owner approved the roadmap update that carries them later the same
 day. Items M2 and M3 of [the roadmap](roadmap.md) hold them.
 
-## Questions the owner raised and has not settled
+## The next phase (owner, 2026-11-20, at the planning of item M3)
 
-The roadmap records an untested starting position for each, which the
-owner approved as a starting position on 2026-11-20: the first and the
-third under the item that builds execution, the second under the item
-that builds the disposal of findings. Each is tested there or returned to
-the owner.
+The trial of outcome cards held its boundaries and cut the cost by about a
+third. The owner then set the next phase, in three messages. The roadmap's
+item M3 and its "After cutover" list hold it.
 
-- **One session for simple work.** Execution is generally in a different
-  context from planning. For a simple task, can everything be done in one
-  session?
-- **Small revisions in the planner's context.** Can the planner make a
-  small revision that comes up in review, such as a wording change, in its
-  own context, without a hand-over to an executor?
-- **Who decides delegation in execution.** Is the decision to delegate made
-  in planning, or left to the executor? The owner wants this streamlined
-  and wants the agent to keep some freedom here, without the card being too
-  prescriptive.
+- **Get to a working kit quickly.** The objective now is a kit that can
+  replace the current one. Further optimization is found afterwards and
+  built with the new kit itself.
+- **At most one more change to rewrite, condense and optimize.** It makes
+  one more pass over all the cards and adopts every approach that has
+  worked so far. After it comes the build-out.
+- **Prose that could be a command is identified.** It is marked, and built
+  later.
+- **Special rules are fetched by the agent.** A rule that is not used often,
+  or that is for a very special situation, comes off the card. The agent
+  recognises the situation and is given the command that retrieves the
+  rule. The owner did not mean a command that detects the situation.
+  - The owner asked why this is a command and not a link to a file. The
+    answer given: all the rules are sections of one large file, and the
+    command prints exactly one of them, whole, for one call.
+- **The always-on rules are reviewed again.** Does each really need to be
+  always on? A rule may be split between what is always on and special
+  conditions that are discovered when they arise.
+- **Facts are reviewed.** The preamble on facts; which facts are always
+  shown; and which are reached with a command. A step names the fact it
+  uses and says what is observed and why, with no long explanation.
+- **One pattern for work that is handed on.** The action that plans the
+  work invokes the action that does it, in the same context or a separate
+  one, and assesses what comes back.
+  - **Research.** The planning action writes the plan and invokes the
+    research worker. In separate contexts it may delegate parts of the
+    research to different workers "however it wishes", whichever is most
+    efficient. The worker returns to the planning action, which assesses
+    its work.
+  - **Execution.** The execution worker may do all the tasks in the same
+    context, or be handed single tasks or groups of tasks in fresh
+    contexts.
+  - **A simple change in one session.** The agent can decide to do the
+    whole thing in one session through routes in the same context. For
+    example, after a review the planner moves to an executor in the same
+    context, which moves to a worker in the same context to make the edit,
+    which moves to the change reviewer in the same context. The owner:
+    "this is new but i know this is important".
+- **The SDK trial is postponed** until after the new kit is working.
+- **Every change is tied back to the framework's first draft, and through
+  it to the original kit.** The original kit is "a tested and trusted
+  tool". When behaviour lapses, the trace leads to the kit source that
+  addressed that behaviour and shows how it was translated into the final
+  kit, which identifies where a decision has to be revisited. The owner
+  asked that this be preserved and documented. The roadmap holds it as the
+  principle "Keep the trace to the original kit".
+
+The owner also accepted, with this phase: that the cost of the test task
+stays near 3 million tokens until after cutover; that the one change is
+large; and one short extra test session on a rare path, to see whether an
+agent fetches a special rule.
+
+## Questions the owner raised on 2026-11-20, and where they stand
+
+- **One session for simple work.** Settled by "The next phase" above: yes,
+  through routes in the same context. Untested; the item that builds
+  execution tests it.
+- **Small revisions in the planner's context.** The owner's example above
+  describes this case: the edit is made through routes in the same
+  context, by the executor and the worker, and reviewed there. The roadmap
+  session reads the question as settled that way. Untested; the item that
+  builds the disposal of findings tests it.
+- **Who decides delegation in execution.** The owner's words for research
+  are that the agent delegates "however it wishes", by what is most
+  efficient, and for execution that the worker may do all the tasks or be
+  handed some. Whether the planner still marks each task for a level of
+  executor is not settled. The roadmap keeps its starting position (the
+  agent that hands work on decides) under the item that builds execution,
+  which tests it or returns it to the owner.
 
 ## How this record was made
 
@@ -187,3 +250,8 @@ that always apply are the objective, the sequence, the protected meaning
 and completion; and unattended correction rounds are limited (two run, and
 the third stops for the owner). The owner said "more than three times" and
 "after three retries"; the exact number is not changed by this file.
+
+The section "The next phase" was added later the same day, in the session
+that planned item M3 and then updated the roadmap. The owner dictated the
+first of its three messages; the quotations are corrected for spelling
+only.
