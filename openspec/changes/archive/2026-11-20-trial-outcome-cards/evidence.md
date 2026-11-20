@@ -475,3 +475,4 @@ The pairs differ: W3's `f-1` and `f-2` and this run used `claude-bridge/claude-o
 - **Used packets:** none; the change's history touches no `improvements/` path. Spec paths touched by this change: none.
 - **T has not moved:** T = `402a420b8ba15b6143b2835a8f5ddfb33ffc7dc1` is an ancestor of C, so the integrated tree is C's tree and no merge of T was needed.
 - **Route:** local-only merge M into local `main` (the owner's answer names no push). No remote action.
+- **Pre-integration check:** X (step 5 tree) = `856ea03323d2600bb995886458623d7587127198`; integrated tree I = `985d656e2a8916fa06ae54bada0cf8d9caa3de05` (throwaway commit `f2e814bf…`, no ref, parents T and the archive commit `4fab9694d…`). `pre-integration check: reused from 856ea03323d2600bb995886458623d7587127198`, reason `only-evidence-differs`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. The check was not run again on I; this is a reuse, not a pass.
