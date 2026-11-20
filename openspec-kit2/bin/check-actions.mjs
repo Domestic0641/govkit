@@ -3,7 +3,7 @@
 // under a label, the test environment and the harness-name scan. Needs no model, no Paseo daemon and no network: Paseo is a
 // stub (OSGK_PASEO_CLI), Pi's API a stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-actions.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync, appendFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync, appendFileSync, symlinkSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -430,10 +430,28 @@ function outputCases() {
     expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
     expect(p, state() === before, `${what} ${tail}: something changed`);
   }
+  // a reader that has already exited (D6): the output is a pipe, /proc lists processes, and nobody reads it. The refusal names
+  // it, and nothing changes. The subshell waits, so that `head -0` has exited before the command looks.
+  for (const [what, args] of calls) {
+    const before = state();
+    const gone = spawnSync('bash', ['-c', `(sleep 0.3; exec ${q(process.execPath)} ${q(act)} ${args.map(q).join(' ')}) | head -0; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env});
+    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    expect(p, gone.stderr.split('\n').includes(line) && /status=[1-9]/.test(gone.stderr), `${what} | head -0: no refusal for a reader that has exited: ${gone.stderr.slice(0, 160)}`);
+    expect(p, state() === before, `${what} | head -0: something changed`);
+  }
   // the reader not findable: the command goes on as before (in a subprocess whose output is a pipe this checker makes, so the
   // result does not depend on where the checker's own output goes)
   const pr = spawnSync('bash', ['-c', `${q(process.execPath)} -e ${q(`import(${JSON.stringify(pathToFileURL(join(K, 'bin/lib/output-check.mjs')).href)}).then(m=>console.error(JSON.stringify(m.outputTarget({proc: ${JSON.stringify(join(TMP, 'no-proc'))}}))))`)} | cat`], {encoding: 'utf8'});
   expect(p, /"ok":true/.test(pr.stderr) && /reader not found/.test(pr.stderr), `with the reader not findable the command does not go on: ${pr.stderr}`);
+  // /proc lists processes, none reads the pipe, and the probe write succeeds (a reader /proc does not show): the command goes
+  // on, and its output starts with one empty line (the probe's newline). A made-up listing: process 4242 holds fd 1 as
+  // pipe:[777]; process 4243 holds nothing. The subprocess's output is a pipe this checker makes, read by `cat`.
+  const fake = join(TMP, 'fake-proc');
+  mkdirSync(join(fake, '4242', 'fd'), {recursive: true}); mkdirSync(join(fake, '4243', 'fd'), {recursive: true});
+  symlinkSync('pipe:[777]', join(fake, '4242', 'fd', '1'));
+  const pw = spawnSync('bash', ['-c', `${q(process.execPath)} -e ${q(`import(${JSON.stringify(pathToFileURL(join(K, 'bin/lib/output-check.mjs')).href)}).then(m=>console.error(JSON.stringify(m.outputTarget({proc: ${JSON.stringify(fake)}, pid: 4242}))))`)} | cat`], {encoding: 'utf8'});
+  expect(p, /"ok":true/.test(pw.stderr) && /reader not found/.test(pw.stderr), `with no reader listed and the probe written the command does not go on: ${pw.stderr}`);
+  expect(p, pw.stdout === '\n', `with no reader listed and the probe written the output does not start with one empty line: ${JSON.stringify(pw.stdout)}`);
   return p;
 }
 

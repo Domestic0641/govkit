@@ -1097,8 +1097,7 @@ section 3).
 
 ### M2. Trial of outcome cards on the four built planning actions
 
-- **Status:** Proposed. On 2026-11-20 it replaced "Slim the procedures",
-  which would have trimmed the steps as M1 trimmed the rules.
+- **Status:** Done; [trial-outcome-cards](../../openspec/changes/archive/2026-11-20-trial-outcome-cards/).
 - **Outcome:** The four built planning actions (`idea.intent`,
   `idea.research`, `idea.propose-sequence` and `change.propose`) are
   rewritten by one placement model and run once, so that the model is

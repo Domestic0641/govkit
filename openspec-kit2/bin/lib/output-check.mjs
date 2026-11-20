@@ -3,9 +3,12 @@
 // - it goes on for a terminal, a socket, or a pipe read only by the process that started it or by one of its ancestors
 //   (how a harness's shell tool and the kit's checkers capture a command);
 // - it refuses a pipe read by any other process (`| head`, `| sed`, `| tee`), a regular file and the null device;
-// - where the reader of a pipe cannot be found (no /proc, or nothing readable there) it goes on, as before.
+// - where /proc lists no process that reads the pipe it writes one newline to the pipe: if that fails with EPIPE the reader
+//   has already exited (`| head -0`) and it refuses; if it succeeds a reader exists that /proc does not show (a runtime that
+//   holds a container's output) and it goes on, its output starting with one empty line;
+// - where /proc lists nothing at all it goes on with no probe, as before.
 // The reader is found through /proc. Names no harness.
-import {fstatSync, readdirSync, readFileSync, readlinkSync} from 'node:fs';
+import {fstatSync, readdirSync, readFileSync, readlinkSync, writeSync} from 'node:fs';
 import {join} from 'node:path';
 
 const read = f => { try { return readFileSync(f, 'utf8'); } catch { return null; } };
@@ -28,6 +31,10 @@ function readersOf(proc, id, self) {
   }
   return out;
 }
+// Whether /proc lists processes, so that finding no reader means there is none to find.
+function listsProcesses(proc) {
+  try { return readdirSync(proc).some(d => /^\d+$/.test(d)); } catch { return false; }
+}
 function ancestorsOf(proc, pid) {
   const out = new Set();
   for (let p = ppidOf(proc, pid); p && p > 0 && !out.has(p); p = ppidOf(proc, p)) out.add(p);
@@ -48,7 +55,11 @@ export function outputTarget({fd = 1, proc = '/proc', pid = process.pid} = {}) {
   const id = link(join(proc, String(pid), 'fd', String(fd)));
   if (!id || !/^pipe:\[\d+\]$/.test(id)) return {ok: true, kind: 'pipe, reader not found'};
   const readers = readersOf(proc, id, pid);
-  if (!readers.size) return {ok: true, kind: 'pipe, reader not found'};
+  if (!readers.size) {
+    if (!listsProcesses(proc)) return {ok: true, kind: 'pipe, reader not found'};
+    try { writeSync(fd, '\n'); } catch (e) { if (e.code === 'EPIPE') return {ok: false, kind: 'pipe', where: 'a reader that has already exited'}; }
+    return {ok: true, kind: 'pipe, reader not found'};
+  }
   const up = ancestorsOf(proc, pid), other = [...readers].find(r => !up.has(r));
   if (other === undefined) return {ok: true, kind: 'pipe read by the caller'};
   return {ok: false, kind: 'pipe', where: `"${commOf(proc, other)}"`};

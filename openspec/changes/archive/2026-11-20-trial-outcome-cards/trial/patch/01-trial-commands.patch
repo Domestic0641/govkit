@@ -1,0 +1,308 @@
+diff --git a/openspec-kit2/bin/action.mjs b/openspec-kit2/bin/action.mjs
+index e03ce8013..f2be012de 100644
+--- a/openspec-kit2/bin/action.mjs
++++ b/openspec-kit2/bin/action.mjs
+@@ -98,6 +98,20 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
+   if (!ad0.ok) throw new Refusal(ad0.message);
+   const repo = ad0.place.primary;
+   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
++  // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
++  // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
++  // in one line that no disposition was committed.
++  let noDisposition = null;
++  if (['idea.intent', 'change.propose'].includes(action) && ['withdraw', 'route elsewhere'].includes(r.name)) {
++    const ir = ideasRead(repo), records = ir && ['idea.md', 'ledger.md'].some(f => readAt(repo, ir.ref, `ideas/${slug}/${f}`) !== null);
++    if (records && !prep.files.some(f => f.added.includes('idea-ledger/disposition'))) {
++      if (r.name === 'route elsewhere') noDisposition = `no disposition was committed: this idea has committed records and this commit adds no idea-ledger › disposition entry. That is right only while the other target does not yet have the content (routing.close-with-a-trace, "Primary first, then close").`;
++      else {
++        const rule = doc.rules.find(x => x.id === 'routing.close-with-a-trace');
++        throw new Refusal([`close-incomplete (retry-safe): idea ${slug} has committed records, and withdrawing it needs its disposition entry (idea-ledger › disposition, outcome withdrawn) with the trace table. Draft the entry in ideas/${slug}/ledger.md, show the owner its trace table, and run the route again. Nothing was committed.`, '', `## Rule \`${rule.id}\` · ${rule.title}`, '', rule.fields.Statement].join('\n'));
++      }
++    }
++  }
+   // D9: the change's worktree, its folder's drafts and an approval commit already made
+   let wt = null, pc = null, approval = null;
+   if (mw) {
+@@ -135,6 +149,7 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
+     made = c.commit;
+     out.push(`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `files: ${prep.files.map(f => f.path).join(', ')}`);
+   }
++  if (noDisposition) out.push(noDisposition);
+   if (others.length) out.push('other drafts, left where they are:', ...others);
+   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
+   // 8. what comes next
+diff --git a/openspec-kit2/bin/check-actions.mjs b/openspec-kit2/bin/check-actions.mjs
+index 9a2e79001..1cbfdc3e1 100644
+--- a/openspec-kit2/bin/check-actions.mjs
++++ b/openspec-kit2/bin/check-actions.mjs
+@@ -58,7 +58,13 @@ process.exit(2);
+ }
+ // ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
+ const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+-const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
++// The trial: a route refuses an empty Self-check section, so a fixture that writes a record with `record.mjs write` also writes
++// the section's text, as the agent does after the helper.
++const SELF_CHECK = 'Checked: the list. Uncertain: none. Differs from the approval: no difference.';
++const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); } catch {} };
++const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
++  if (fill && script === 'bin/record.mjs' && args[0] === 'write' && r.status === 0 && args.includes('--file')) fillSelfCheck(args[args.indexOf('--file') + 1]);
++  return {status: r.status, out: r.stdout, err: r.stderr}; };
+ const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+ // The card's parts put in a fixture session's record as tool results, as a session that read them whole holds them (D10, a
+ // route's card check). With no card file for the session, a small card for the action is made first.
+@@ -586,9 +592,9 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes,
+   const committed = G(s.repo, ['show', 'ideas:ideas/one/idea.md']);
+   expect(p, committed.includes('route: left for now\n') && !committed.includes('route: pending') && readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') === committed, 'end: route: pending is not filled, or the draft differs from the commit');
+   expect(p, G(s.repo, ['log', '--format=%H', 'ideas', '--']).trim().split('\n').length === 2 && G(s.repo, ['log', '--format=%H', 'main', '--']).trim().split('\n').length === 1, 'end: not exactly one commit on ideas');
+-  // a route with no draft commits nothing
++  // a route with no draft commits nothing (the trial: not `withdraw`, which an idea with committed records cannot take without its disposition; cases 3.5 b to e)
+   const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
+-  r = route(s, 'withdraw');
++  r = route(s, 'left for now');
+   expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output) && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `no draft: ${r.error ?? r.output}`);
+   // next to a built action in the same context: pursue now, then the start of idea.research in the same call
+   s = setup('next'); intent(s);
+@@ -641,6 +647,84 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes,
+   return p;
+ });
+
++// Group 14, the trial's commands (trial design D5, items 1 and 2; no model): a route refuses an empty Self-check section; `withdraw`
++// refuses an idea with committed records and no disposition entry, and prints the closing rule; `route elsewhere` is never refused.
++await group(14, 'the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere is never refused', async () => {
++  const p = [], RULE = '## Rule `routing.close-with-a-trace` · ', NOTE = 'no disposition was committed';
++  const setup = (n, action) => {
++    const repo = scratchRepo(join(TMP, `g14-repo-${n}`)), ref = `sess-14-${n}`;
++    const env = labelled(join(TMP, `g14-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action}, repo);
++    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
++    const me = A.caller(env); readCard(me, env, action);
++    const out = {repo, env, me, f: x => join(repo, 'ideas/one', x)};
++    if (action !== 'idea.intent') {   // these actions are admitted once an intent entry is committed
++      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
++      const files = {'ideas/one/idea.md': readFileSync(out.f('idea.md'), 'utf8')};
++      if (action === 'change.propose') {
++        nodeRun('bin/record.mjs', ['write', '--file', out.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
++        files['ideas/one/ledger.md'] = readFileSync(out.f('ledger.md'), 'utf8');
++      }
++      commitOn(repo, 'ideas', files, 'records');
++    }
++    return out;
++  };
++  const empty = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, fill: false});
++  const filled = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
++  const route = (s, action, name) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
++  const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(s.repo, ['status', '--porcelain'])].join('\n--\n') + ['idea.md', 'ledger.md'].map(x => existsSync(s.f(x)) ? readFileSync(s.f(x), 'utf8') : '').join('\n--\n');
++  const intentArgs = s => ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent'];
++  const dispArgs = (s, outcome) => ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', `the idea is ${outcome}`, '--outcome', outcome, '--target', 'none'];
++  const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
++  const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
++  // (a) each of the three records with an empty Self-check section is refused, and the same route commits once the section has text
++  for (const [what, action, name, file, mk] of [
++    ['an intent entry', 'idea.intent', 'left for now', 'idea.md', s => empty(s, intentArgs(s))],
++    ['a sequence entry', 'idea.propose-sequence', 'sequence written', 'idea.md', s => empty(s, ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'sequence', '--summary', 'the sequence'])],
++    ['a sequencing decision', 'idea.propose-sequence', 'single change', 'ledger.md', s => empty(s, ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none'])],
++  ]) {
++    const s = setup(`a-${name.replace(/ /g, '-')}`, action), w = mk(s);
++    expect(p, w.status === 0, `(a) ${what}: the draft was not written: ${w.err.split('\n')[0]}`);
++    const before = snap(s), r = route(s, action, name);
++    expect(p, /^self-check-empty \(retry-safe\): ideas\/one\/[a-z.]+ entry \d+ \(idea[a-z-]* [a-z -]+\) has an empty "## Self-check" section\./.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(a) ${what}: not refused with self-check-empty: ${r.error ?? r.output}`);
++    expect(p, snap(s) === before, `(a) ${what}: the refusal changed a ref or a draft`);
++    fill(s.f(file));
++    const r2 = route(s, action, name);
++    expect(p, !r2.error && r2.commit && G(s.repo, ['rev-parse', 'ideas']).trim() === r2.commit, `(a) ${what}: the route did not commit once the section had text: ${r2.error ?? r2.output}`);
++  }
++  // (b) withdraw with committed records and no disposition entry prints the rule and commits nothing; with the entry drafted it commits
++  let s = setup('b', 'idea.intent'); filled(s, intentArgs(s));
++  let r = route(s, 'idea.intent', 'left for now');
++  expect(p, !r.error && r.commit, `(b) the intent was not committed first: ${r.error ?? r.output}`);
++  let before = snap(s); const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
++  r = route(s, 'idea.intent', 'withdraw');
++  expect(p, /^close-incomplete \(retry-safe\): idea one has committed records/.test(r.error ?? '') && (r.error ?? '').includes(`\n${RULE}Closing an idea: close with a trace\n`) && /\nClose an idea only when|\*\*What closing is\.\*\*/.test(r.error ?? '') && /Nothing was committed\./.test(r.error ?? ''), `(b) withdraw: not refused with close-incomplete and the rule: ${(r.error ?? r.output).slice(0, 200)}`);
++  expect(p, snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, '(b) the refusal changed a ref or a draft');
++  expect(p, filled(s, dispArgs(s, 'withdrawn')).status === 0, '(b) the disposition draft was not written');
++  r = route(s, 'idea.intent', 'withdraw');
++  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !(r.output ?? '').includes(NOTE), `(b) withdraw with the disposition drafted: ${r.error ?? r.output}`);
++  // the same for change.propose
++  s = setup('b-cp', 'change.propose');
++  r = route(s, 'change.propose', 'withdraw');
++  expect(p, /^close-incomplete \(retry-safe\)/.test(r.error ?? '') && (r.error ?? '').includes(RULE), `(b) change.propose withdraw: ${(r.error ?? r.output).slice(0, 200)}`);
++  // (c) withdraw with nothing committed goes on as at the base
++  s = setup('c', 'idea.intent'); r = route(s, 'idea.intent', 'withdraw');
++  expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output), `(c) withdraw with nothing committed: ${r.error ?? r.output}`);
++  s = setup('c-draft', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'withdraw');
++  expect(p, !r.error && r.commit && !/close-incomplete/.test(r.output) && !r.output.includes(NOTE), `(c) withdraw with only an uncommitted draft: ${r.error ?? r.output}`);
++  // (d) route elsewhere with committed records and no disposition entry is not refused: it commits as at the base and prints the line
++  s = setup('d', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
++  filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
++  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n') && r.output.includes(`\n${NOTE}: `) && /routing\.close-with-a-trace, "Primary first, then close"/.test(r.output), `(d) route elsewhere: ${r.error ?? r.output}`);
++  s = setup('d-none', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
++  expect(p, !r.error && r.commit && !r.output.includes(NOTE), `(d) route elsewhere with nothing committed before: ${r.error ?? r.output}`);
++  // (e) route elsewhere with the disposition entry drafted commits it, with no added line
++  s = setup('e', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
++  expect(p, filled(s, dispArgs(s, 'absorbed')).status === 0, '(e) the disposition draft was not written');
++  r = route(s, 'idea.intent', 'route elsewhere');
++  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !r.output.includes(NOTE), `(e) route elsewhere with the disposition drafted: ${r.error ?? r.output}`);
++  return p;
++});
++
+ // Group 6: the follow-up draft line (D8a), written by point, done and drop when they copy a committed file.
+ await group(6, 'the follow-up draft line: written by point, done and drop when they copy a committed file', async () => {
+   const p = [], fu = (id, status = 'open') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: idea one\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
+@@ -691,7 +775,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled,
+   const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
+   const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
+     const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
+-    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
++    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
+     const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
+     const d = rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha'], {env: s.env, cwd: s.repo});
+     return {wt, ok: w.ok && o.status === 0 && d.status === 0, err: `${o.err}${d.err}`.split('\n')[0]};
+@@ -731,7 +815,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled,
+   const drafts = (s, wt) => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8'), existsSync(join(wt, 'openspec/changes/alpha/ledger.md')) ? readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8') : null, G(wt, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
+   const origin = (s, wt) => rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
+   const disposition = (s, target = ['--target', 'change alpha']) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo});
+-  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n'); return w.path; };
++  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`); return w.path; };
+   // the origin entry missing
+   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
+   r = route(s);
+@@ -749,6 +833,18 @@ await group(7, 'change.propose\'s route: two commits, the became target filled,
+   expect(p, CRM.test(r.error ?? '') && r.error.includes("the idea's became disposition") && drafts(s, wt) === b4, `a disposition with no target line: ${r.error ?? r.output}`);
+   disposition(s); r = route(s);
+   expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `the route once the disposition is written: ${r.error ?? r.output}`);
++  // the trial (D5, item 1): the design needs a Self-check section with text; nothing is committed on either branch until it has
++  s = setup('sce'); w = write(s);
++  const dsg = join(w.wt, 'openspec/changes/alpha/design.md'), good = readFileSync(dsg, 'utf8');
++  for (const [what, text] of [['an empty section', '# Design\n\n## Self-check\n\n## Other\ntext\n'], ['no section', '# Design\n'], ['no file', null]]) {
++    if (text === null) rmSync(dsg); else writeFileSync(dsg, text);
++    const a0 = G(s.repo, ['rev-parse', 'change/alpha']).trim(), i0 = G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim();
++    r = route(s);
++    expect(p, /^self-check-empty \(retry-safe\): openspec\/changes\/alpha\/design\.md in \S+ has an empty "## Self-check" section/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `design with ${what}: ${r.error ?? r.output}`);
++    expect(p, G(s.repo, ['rev-parse', 'change/alpha']).trim() === a0 && G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() === i0, `design with ${what}: a branch moved`);
++  }
++  writeFileSync(dsg, good); r = route(s);
++  expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `design with text: ${r.error ?? r.output}`);
+   // refusals: no --change; no worktree; another change's files in the worktree; an origin entry for another change; another checkout
+   s = setup('refuse');
+   r = route(s, {change: null});
+@@ -869,7 +965,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
+   // 4. change.propose → change.write: the worktree, the change folder, the origin entry, the became disposition, the route
+   const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest});
+   const wt = join(dest, '.osgk-worktrees/alpha'), F = join(wt, 'openspec/changes/alpha');
+-  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
++  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
+   const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], wt);
+   w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha']);
+   r = go('change.propose', 'meaning written', {change: 'alpha', decided: {'single-change-or-sequence': 'single change'}});
+diff --git a/openspec-kit2/bin/check-framework.mjs b/openspec-kit2/bin/check-framework.mjs
+index b52442d87..4713ad2c9 100644
+--- a/openspec-kit2/bin/check-framework.mjs
++++ b/openspec-kit2/bin/check-framework.mjs
+@@ -162,9 +162,9 @@ const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(
+ function cardFences(c) { return [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n'); }
+ perAction('each cited pasted rule has its heading once, in full', (a, c) => pastedOf(a).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`));
+ perAction('no Statement of a static item is on the card', (a, c) => staticItems(doc).filter(x => c.includes(x.fields.Statement)).map(x => `the Statement of static item ${x.id} is on the card`));
+-perAction('every static item has its line in the always-on list, open-items under How to work this action', (a, c) => {
++perAction('the always-on section lists no item: no line of the list, and no static item\'s id', (a, c) => {
+   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
+-  return staticItems(doc).filter(x => x.id !== 'open-items').filter(x => count(sec, `(\`${x.id}\`): ${x.fields.Summary}`) !== 1).map(x => `static item ${x.id}: its line (title, id, Summary) is not there exactly once`); });
++  return [...sec.split('\n').filter(l => /^- \*\*/.test(l)).map(l => `an item line is on the card: ${l.slice(0, 60)}`), ...staticItems(doc).filter(x => x.id !== 'open-items').filter(x => sec.includes(`(\`${x.id}\`)`)).map(x => `static item ${x.id} is named in the always-on section`)]; });
+ perAction('each rule a rendered template names, and that is not static, has its heading once', (a, c) =>
+   namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked').filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
+ perAction('--given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given', (a, c) => {
+@@ -227,7 +227,7 @@ run('rule: prints a named rule or topic in full, refuses an unknown id, and with
+   const none = rule(), def = doc.commands.find(c => c.id === 'rule').fields.Definition;
+   if (none.status !== 2 || !/^usage:/.test(none.stdout) || none.stdout.includes('Not built yet') || !none.stdout.includes(def.split(/\n\s*\n/)[1].trim())) p.push('no id: usage and the Definition without the "Not built yet" paragraph are not printed');
+   return p; });
+-run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
++run('render: the idea.research card shows review.isolation, named by a template', () => cardOf('idea.research').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.research card']);
+ const openItems = doc.topics.find(t => t.id === 'open-items');
+ perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card', (a, c) => {
+   const head = c.split('\n# Always-on rules')[0], p = [];
+@@ -237,12 +237,9 @@ perAction('open items sit under How to work this action: the slot, the Summary a
+   if (count(c, '\n## Rule `open-items` · ') !== 0 || c.includes(openItems.fields.Statement)) p.push('the open-items rule is on the card in full');
+   if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
+   return p; });
+-perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {
++perAction('the always-on section is the heading and the one sentence, before the procedure', (a, c) => {
+   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
+-  const items = sec.split('\n').filter(l => l.startsWith('- ')), p = [];
+-  if (!sec.startsWith('Each of these is given in full in the session\'s instruction file, which was loaded when the session started.\n\n')) p.push('the lead-in line is missing');
+-  if (items.some(l => !/^- \*\*[^*]+\*\* \(`[^`]+`\): \S/.test(l))) p.push('a line is not `**<title>** (`<id>`): <text>`');
+-  return p; });
++  return sec === 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.\n' ? [] : [`the section is not the one sentence: ${JSON.stringify(sec.slice(0, 120))}`]; });
+ perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
+ perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
+   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];
+@@ -263,12 +260,13 @@ run('render: --json parses and carries the same action as parse()', () => {
+ // ---- the card budget (design D4): the limits are CW's, found beside the framework file
+ const cwPath = join(dirname(frameworkPath), 'docs', 'card-weight.md'), cwText = existsSync(cwPath) ? readFileSync(cwPath, 'utf8') : null;
+ run('budget: every card, the static rule text and the reference small change are within the limits of card-weight.md', () => budgetProblems(doc, templatesDir, cwText));
+-run('budget: a rule made 120,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
++run('budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
+   // The rule is planning.minimum-sufficiency, or if the reference planner session no longer cites it on two cards, the pasted rule most of its cards cite.
+   const planner = readBudget(cwText).sessions[0]?.cards ?? [], cites = id => planner.filter(c => rulesOf(doc.actions.find(a => a.id === c) ?? {steps: []}).includes(id)).length;
+   const pasted = doc.rules.filter(r => String(r.fields.Applies).trim() === 'pasted').map(r => r.id);
+   const id = cites('planning.minimum-sufficiency') >= 2 ? 'planning.minimum-sufficiency' : pasted.sort((x, y) => cites(y) - cites(x))[0];
+-  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(120000);
++  // the trial cards are smaller, so the rule is made longer by more than at the base (trial design D5, item 4: 120,000 bytes no longer reach the designed limit)
++  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(200000);
+   const out = budgetProblems(d, templatesDir, cwText), p = [];
+   if (!out.some(m => /^idea\.intent: the card is \d+ bytes, over its limit/.test(m))) p.push('idea.intent is not named as over its limit');
+   if (!out.some(m => /^the reference small change, designed, is \d+ bytes, over/.test(m))) p.push('the designed total is not named as over its limit');
+diff --git a/openspec-kit2/bin/lib/render.mjs b/openspec-kit2/bin/lib/render.mjs
+index c59d6e2f4..bfd804cb4 100644
+--- a/openspec-kit2/bin/lib/render.mjs
++++ b/openspec-kit2/bin/lib/render.mjs
+@@ -53,7 +53,8 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
+   if (how) out.push('# How to work this action', '', how.fields.Statement, '');
+   if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Summary, '', '(full rule: `open-items`, in the session\'s instruction file)', '');
+
+-  out.push('# Always-on rules', '', 'Each of these is given in full in the session\'s instruction file, which was loaded when the session started.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Summary}`), '');
++  // The trial (trial design D5, item 4): the always-on text is in the session's instruction file; the card names it once and lists nothing.
++  out.push('# Always-on rules', '', 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.', '');
+
+   out.push('# Procedure', '', ...(a.steps ?? []).flatMap((s, i) => stepLines(s, i)), '');
+
+diff --git a/openspec-kit2/bin/lib/route.mjs b/openspec-kit2/bin/lib/route.mjs
+index 805acc17f..8c1606ccb 100644
+--- a/openspec-kit2/bin/lib/route.mjs
++++ b/openspec-kit2/bin/lib/route.mjs
+@@ -2,7 +2,7 @@
+ import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
+ import {join} from 'node:path';
+ import {git, listDrafts, commitFiles, readAt, ConflictError} from './git-store.mjs';
+-import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf} from './records.mjs';
++import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
+ import {ideasRead} from './state.mjs';
+ import {DRAFT_LINE} from './follow-ups.mjs';
+
+@@ -23,6 +23,10 @@ export function decide(route, given = {}) {
+   return lines;
+ }
+
++// The trial's refusal of an empty Self-check section (trial design D5, item 1): the section is there and holds no line of text.
++const emptySelfCheck = (where, what = '') => refuse('self-check-empty', 'retry-safe', `${where} has an empty "## Self-check" section${what}. Write what you checked, what is uncertain, and how the result differs from what the owner approved, under that heading. Nothing was committed.`);
++const hasText = lines => lines.some(l => l.trim() !== '');
++
+ const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
+ // The entries of `text` that are added or rewritten compared with `before` (null: every entry).
+ function newEntries(text, before) {
+@@ -59,6 +63,8 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
+       if (moved.length) throw refuse('follow-up-moved', 'retry-safe', `${d.path} was changed on ideas by ${moved.join(', ')} after this draft was copied at ${d.draftOf.slice(0, 9)}; read it again and apply the change again. Nothing was committed.`);
+     }
+     const added = newEntries(body, before);
++    if (d.kind === 'idea') for (const e of added) if (cat.def(get(e, 'record'), get(e, 'kind'))?.sections.includes('## Self-check') && !hasText(sectionLines(bodyOf(e), 'Self-check')))
++      throw emptySelfCheck(`${d.path} entry ${numberOf(e)} (${get(e, 'record')} ${get(e, 'kind')})`);
+     if (d.kind === 'idea') for (const e of added) {
+       if (get(e, 'action') !== label.action || get(e, kind) !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.path} entry ${numberOf(e)} names action ${get(e, 'action')} and ${kind} ${get(e, kind) ?? 'none'}, not this label's ${label.action} and ${label.target}. Nothing was committed.`);
+     }
+@@ -94,6 +100,9 @@ export function prepareChange({wt, name, label, routeName}) {
+   const foreign = st.filter(p => p.startsWith('openspec/changes/') && !p.startsWith(folder));
+   if (foreign.length) throw refuse('worktree-holds-other', 'stop', `the worktree ${wt} holds files of another change: ${foreign.join(', ')}. Only ${folder} is committed there. Nothing was committed.`);
+   const files = [];
++  // the design of the change holds a Self-check section with text (trial design D5, item 1)
++  let design = null; try { design = readFileSync(join(wt, folder, 'design.md'), 'utf8'); } catch {}
++  if (design === null || !hasText(sectionLines(design, 'Self-check'))) throw emptySelfCheck(`${folder}design.md in ${wt}`, design === null ? ' (the file is missing)' : '');
+   for (const path of st.filter(p => p.startsWith(folder))) {
+     const abs = join(wt, path); let text; try { text = readFileSync(abs, 'utf8'); } catch { files.push({path, abs, deleted: true, added: []}); continue; }
+     if (path !== `${folder}ledger.md`) { files.push({path, abs, original: text, after: text, added: []}); continue; }

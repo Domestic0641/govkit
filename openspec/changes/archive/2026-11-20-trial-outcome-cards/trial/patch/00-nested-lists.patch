@@ -1,0 +1,13 @@
+diff --git a/openspec-kit2/bin/lib/framework.mjs b/openspec-kit2/bin/lib/framework.mjs
+index 6c022ae2c..2a1af2b97 100644
+--- a/openspec-kit2/bin/lib/framework.mjs
++++ b/openspec-kit2/bin/lib/framework.mjs
+@@ -138,7 +138,7 @@ export function parse(text) {
+         if (sfield === 'ref') step.ref = parseRef(v); else if (sfield === 'produces' || sfield === 'against') step[sfield] = parseEntries(v); else if (sfield === 'of') step.of = [...v.matchAll(/`([^`]+)`/g)].map(x => x[1].trim()); else if (sfield === 'passes' || sfield === 'expects') step[sfield] = parseInfoList(v);
+         else if (sfield === 'invokes') step.invokes = v.replace(/`/g, '').trim(); else step[sfield] = v; continue; }
+       if (step && sfield && /^ {5}\S/.test(line) && typeof step[sfield] === 'string') { step[sfield] += '\n' + line.slice(5); continue; }
+-      if (step && !sfield && /^ {3}\S/.test(line)) { step.text += '\n' + line.slice(3); continue; }
++      if (step && !sfield && /^ {3,}\S/.test(line)) { step.text += '\n' + line.slice(3); continue; }
+       continue; }
+     if (field === 'Records') {
+       const r = line.match(/^- `([^`]+)`\s*›\s*([^—]+?)\s*(?:—\s*(.*))?$/);
