@@ -1,8 +1,7 @@
 // The action commands' skeleton (C3b design D1, D2): `osgk <action> [<idea slug>]` starts or re-enters one of the four planning
-// actions in the calling session; `osgk <action> --part <n>` prints one part of the card last made for this session (mode `steps`,
-// a comparison mode of W3: `--step <n> [--part <k>]` prints one step). Everything
+// actions in the calling session; `osgk <action> --part <n>` prints one part of the card last made for this session. Everything
 // specific to an action comes from framework.md. Names no harness: the session adapter does that.
-// Usage: node bin/action.mjs <action> [<idea slug>] [--full] | <action> --part <n> | <action> --step <n> [--part <k>]
+// Usage: node bin/action.mjs <action> [<idea slug>] [--full] | <action> --part <n>
 // Step 0 of each call: output piped to another program or sent to a file is refused output-cut (D10).
 // Exit codes: 0 done; 1 refused (one line: code (recovery class): what and how to fix); 2 bad usage.
 import {join, dirname} from 'node:path';
@@ -11,12 +10,11 @@ import {realpathSync, writeSync} from 'node:fs';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load} from './lib/framework.mjs';
-import {renderCard, renderSteps} from './lib/render.mjs';
+import {renderCard} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
-import {deliver, deliverSteps, writeRulesRequest, stepsText, partOf, stepOf, cardCheck} from './lib/delivery.mjs';
-import {deliveryMode} from './lib/delivery-mode.mjs';
+import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
@@ -28,7 +26,7 @@ import {readAt} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug>] [--full] | <action> --part <n> | <action> --step <n> [--part <k>] (delivery mode steps) | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]';
+const USAGE = 'usage: osgk <action> [<idea slug>] [--full] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]';
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -45,7 +43,6 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
-  let mode; try { mode = deliveryMode(cwd); } catch (e) { throw new Refusal(e.message); }   // W3 design D1: the comparison's delivery mode
   const {state} = currentState(me, env), label = state?.label ?? null;
   // 2. the label check
   const lc = labelCheck(label, {action, target});
@@ -69,17 +66,10 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
   const facts = factSlots(repo, {action, slug, env, defaultRef: def.ref});
   // 7. the card
-  const routes = routesOf(a), dec = decidedOptions(routes), fill = t => fillSlots(t, {openItemsText: oi.text, facts});
-  const runBlockOf = line => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line});
-  let d;
-  if (mode === 'steps') {   // W3 design D5: the outline and every step output, each with its own slots filled
-    const r = renderSteps(doc, action, join(KIT, 'templates'), {given: heldIds, full});
-    d = deliverSteps({reference: me.reference, action, steps: r.steps.length, env, make: line => stepsText(fill(r.outline).replace('<!-- slot: run block -->', () => runBlockOf(line)), r.steps.map(fill))});
-  } else {
-    const cited = [], card = fill(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full, mode, cited}));
-    d = deliver({reference: me.reference, action, make: line => card.replace('<!-- slot: run block -->', () => runBlockOf(line)), env});
-    if (mode === 'harness') writeRulesRequest(me.reference, d.name, doc, cited, env);   // W3 design D6: the extension sends them as one message
-  }
+  const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
+  const routes = routesOf(a), dec = decidedOptions(routes);
+  const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}));
+  const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${label ? labelText(label).replace(/\n/g, ' · ') : 'no label'}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts};
 }
@@ -167,18 +157,6 @@ export function main(argv, env = process.env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
   if (!ACTIONS.includes(action)) throw new Refusal(`not-built (stop): osgk ${action} is not built yet.`);
-  const si = rest.indexOf('--step');
-  if (si >= 0) {
-    const n = Number(rest[si + 1]), pj = rest.indexOf('--part'), k = pj >= 0 ? Number(rest[pj + 1]) : 1;
-    if (!Number.isInteger(n) || n < 1) throw new Refusal(`--step needs a step number\n${USAGE}`, 2);
-    if (!Number.isInteger(k) || k < 1) throw new Refusal(`--part needs a part number\n${USAGE}`, 2);
-    if (rest.some((x, i) => i !== si && i !== si + 1 && i !== pj && i !== pj + 1)) throw new Refusal(`--step takes only a step number and --part\n${USAGE}`, 2);
-    const me = caller(env);
-    if (!me.reference) throw new Refusal('no-session (stop): a card\'s steps belong to the session that made it; run this inside that session.');
-    let r; try { r = stepOf({reference: me.reference, action, n, k, entries: n > 1 ? recordEntries(me.file) : null, place: me.file ?? undefined, env}); } catch (e) { throw new Refusal(`no-step (stop): ${e.message}`); }
-    if (r.refused) throw new Refusal(r.refused);
-    return {out: r.output};
-  }
   const pi = rest.indexOf('--part');
   if (pi >= 0) {
     const n = Number(rest[pi + 1]);

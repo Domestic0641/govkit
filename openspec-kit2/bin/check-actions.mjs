@@ -326,11 +326,8 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   let refused = false; try { D.partOf('agent-p', 2, 'idea.intent', env); } catch { refused = true; }
   expect(p, refused, 'a part past the last is not refused');
   const {execFileSync} = await import('node:child_process');
-  // W3 design D6 changes the extension for arm 4 only: the lines main has that are gone are the header's last words and the old tool_result handler
-  const diff = execFileSync('git', ['diff', '-U0', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
-  const gone = diff.split('\n').filter(l => l.startsWith('-') && !l.startsWith('---')).map(l => l.slice(1).trim()).filter(Boolean);
-  const mayGo = [/^\/\/ exec and on\.$/, /^pi\.on\('tool_result'/, /^if \(!apply\(ctx\)\) return;$/, /^return \{content: \[\.\.\.\(e\.content \?\? \[\]\), \{type: 'text', text: FAILED\}\]\};$/, /^\}\);$/, /^\/\/ session is idle, then delivers the packet or the notice through the adapter\. It calls only appendEntry, setSessionName,$/];
-  expect(p, gone.every(l => mayGo.some(r => r.test(l))), `pi/session-store.js differs from main's beyond D6: ${gone.filter(l => !mayGo.some(r => r.test(l))).join(' | ')}`);
+  const diff = execFileSync('git', ['diff', '--stat', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
+  expect(p, diff === '', "pi/session-store.js differs from main's");
   p.push(...outputCases(), ...routeCardCases(big));
   return p;
 });
@@ -888,41 +885,17 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 await group(12, 'no harness name in the new scripts and modules', async () => {
   const p = [];
   const scan = ['action.mjs', 'rule.mjs', 'active-changes.mjs', 'project-context.mjs', 'active-change-paths.mjs', 'openspec-show.mjs', 'target-creation-check.mjs', 'worktree.mjs', 'record.mjs'].map(f => `bin/${f}`)
-    .concat(['action-admission.mjs', 'action-start.mjs', 'delivery.mjs', 'delivery-mode.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
+    .concat(['action-admission.mjs', 'action-start.mjs', 'delivery.mjs', 'route.mjs', 'project.mjs', 'change-place.mjs', 'chain.mjs', 'git-store.mjs'].map(f => `bin/lib/${f}`));
   for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_|\bpi\//i.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
   return p;
 });
 
-// Group 13 (W3): the delivery mode setting (design D1), the standing line (D2) and the `osgk rule` refusal (D3), which hold in every mode.
-await group(13, 'W3: the mode setting, the standing line, the osgk rule refusal; with no setting file or with `parts`, a start is the same', async () => {
-  const p = [], DM = await imp('bin/lib/delivery-mode.mjs'), AB = await imp('bin/agents-block.mjs');
+// Group 13 (W3): the standing line (design D2) and the `osgk rule` refusal (D3), which hold for every card.
+await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
+  const p = [], AB = await imp('bin/agents-block.mjs');
   const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|BASH_ENV$|ENV$|BASH_FUNC_)/.test(k)));
-  // -- the mode setting: absent, each value, a bad value, a subfolder, a linked worktree, no repository
-  const repo = scratchRepo(join(TMP, 'g13-repo')), setting = join(repo, '.git', 'osgk-delivery-mode'), modeOf = cwd => { try { return DM.deliveryMode(cwd); } catch (e) { return e.message; } };
-  expect(p, modeOf(repo) === 'parts', `no setting file: ${modeOf(repo)}`);
-  for (const m of ['parts', 'by-name', 'steps', 'harness']) { writeFileSync(setting, `${m}\n`); expect(p, modeOf(repo) === m, `setting ${m}: ${modeOf(repo)}`); }
-  writeFileSync(setting, 'by-name\n'); mkdirSync(join(repo, 'sub')); expect(p, modeOf(join(repo, 'sub')) === 'by-name', 'a subfolder reads the repository\'s setting');
-  G(repo, ['worktree', 'add', '-q', '-b', 'wt', join(TMP, 'g13-wt')]); expect(p, modeOf(join(TMP, 'g13-wt')) === 'by-name', 'a linked worktree reads the common directory\'s setting');
-  expect(p, G(repo, ['status', '--porcelain']).trim() === '', 'the setting file is seen by git status');
-  for (const bad of ['nope', 'Parts', '', 'parts steps']) { writeFileSync(setting, `${bad}\n`); const r = modeOf(repo); expect(p, r.includes(setting) && r.includes('bad-delivery-mode'), `bad value "${bad}": ${r}`); }
-  { const bare = join(TMP, 'g13-bare'); mkdirSync(bare); expect(p, modeOf(bare) === 'parts', `outside a repository: ${modeOf(bare)}`); }
-  // -- a bad value refuses a start and names the file; with no file, and with `parts`, a start prints the same
-  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
-  const act = join(K, 'bin/action.mjs');
-  // each start is in a session of its own (a second start in one session replaces its label), and the session's reference is masked
-  const startIn = n => {
-    const ref = `sess-13-${n}`, file = fixtureSession(join(TMP, `g13-sessions-${n}`), {cwd: repo, reference: ref, id: ref, states: []});
-    const env = {...base, PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, `g13-tmp-${n}`)}, dir = A.requestDir(ref, env);
-    mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
-    const r = spawnSync(process.execPath, [act, 'idea.intent', 'one'], {encoding: 'utf8', cwd: repo, env});
-    return {status: r.status, stdout: r.stdout.split(ref).join('REF'), stderr: r.stderr};
-  };
-  writeFileSync(setting, 'nope\n');
-  let r = startIn('bad'); expect(p, r.status === 1 && r.stderr.includes('bad-delivery-mode') && r.stderr.includes(setting), `a bad setting does not refuse a start: ${r.status} ${r.stderr.slice(0, 100)}`);
-  rmSync(setting); const none = startIn('none');
-  writeFileSync(setting, 'parts\n'); const parts = startIn('parts');
-  expect(p, none.status === 0 && parts.status === 0 && none.stdout === parts.stdout && /^part 1 of /m.test(parts.stdout), `a start with no setting file and with "parts" differ: ${none.status}/${parts.status}`);
-  rmSync(setting);
+  const repo = scratchRepo(join(TMP, 'g13-repo'));
+  let r;
   // -- AE 4: the standing line follows RUN_LINE; check passes on the written file and fails when the line is removed
   const want = 'Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `| head`, `| tail`, `| grep`, `2>&1 |`, `>` to a file). Its output is instructions that must reach you whole; a long output says how to get the rest.';
   expect(p, AB.PLAIN_LINE === want, 'the standing line is not design D2\'s, word for word');
@@ -946,203 +919,6 @@ await group(13, 'W3: the mode setting, the standing line, the osgk rule refusal;
   expect(p, r.status === 0 && /^## Rule `open-items` · /m.test(r.stdout) && /^## Rule `routing.follow-up-outcomes` · /m.test(r.stdout) && !r.stdout.includes('output-cut'), `rule run plainly: ${r.status} ${r.stdout.slice(0, 80)}`);
   r = spawnSync(process.execPath, [osgk, 'rule', 'open-items', 'nope.x'], {encoding: 'utf8', cwd: repo, env: base});
   expect(p, r.status === 2 && r.stderr.includes('unknown-rule-id') && r.stdout === '', `an unknown id through osgk rule: ${r.status} ${r.stderr.slice(0, 80)}`);
-  return p;
-});
-
-// Group 14 (W3, arm 2): mode `by-name` (design D4) for the four actions.
-await group(14, 'W3: mode by-name: no rule text on a card, a line for each cited rule, one part, osgk rule prints rules that `given` then counts as held', async () => {
-  const p = [], doc = (await imp('bin/lib/framework.mjs')).load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
-  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g14-tmp')};
-  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
-    const as = R.renderCard(doc, action, tpl, {}), by = R.renderCard(doc, action, tpl, {mode: 'by-name'});
-    const pasted = [...as.matchAll(/^## Rule `([^`]+)` · /gm)].map(m => m[1]);   // the rules as built prints in full
-    expect(p, pasted.length > 0, `${action}: as built prints no rule in full`);
-    expect(p, !/^## Rule `/m.test(by) && !by.includes('# Rules in full') && by.includes('# Rules this card cites\n\n' + R.BY_NAME_SENTENCE + '\n'), `${action}: by-name prints a rule heading, "Rules in full", or lacks the heading and D4's sentence`);
-    expect(p, by.split(R.BY_NAME_SENTENCE).length === 2, `${action}: D4's sentence is not printed exactly once`);
-    for (const id of pasted) {
-      const r = doc.rules.find(x => x.id === id);
-      expect(p, by.includes(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}\n`), `${action}: no line for ${id}`);
-      expect(p, !by.includes(r.fields.Statement), `${action}: the Statement of ${id} is printed`);
-    }
-    // a start's text: one part within 40,000 bytes, and a route sees that one part
-    const ref = `g14-${action}`, file = fixtureSession(join(TMP, `g14-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []}), me = {reference: ref, file};
-    const d = D.deliver({reference: ref, action, make: line => by.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
-    expect(p, d.parts === 1 && d.bytes <= 40000 && d.output.startsWith('part 1 of 1, '), `${action}: not one part within 40,000 bytes: ${d.parts} parts, ${d.bytes} bytes`);
-    let cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
-    expect(p, !cc.ok && cc.message.includes('1 of its 1 parts') && cc.message.includes(`./osgk ${action} --part 1`) && !cc.message.includes('--part 2'), `${action}: a route with nothing read: ${cc.message?.slice(0, 120)}`);
-    toolResult(file, D.partOf(ref, 1, action, env));
-    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env}); expect(p, cc.ok, `${action}: a route after part 1 is whole: ${cc.message}`);
-    // `./osgk rule <id> <id>` prints both in full, and `given` counts both as held; a card then lists them in one line, not as cited
-    const [a, b] = pasted, out = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'rule', a, b], {encoding: 'utf8', env: cleanEnv()});
-    expect(p, out.status === 0 && GV.printedIn(out.stdout).join() === [a, b].join(), `${action}: osgk rule ${a} ${b}: ${out.status} ${out.stderr.slice(0, 80)}`);
-    toolResult(file, out.stdout);
-    const g = GV.givenFromFile(file); expect(p, g.rules[a] === 'held' && g.rules[b] === 'held', `${action}: given does not count both rules as held: ${JSON.stringify(g.rules)}`);
-    const again = R.renderCard(doc, action, tpl, {mode: 'by-name', given: [a, b]});
-    for (const id of [a, b]) { const r = doc.rules.find(x => x.id === id); expect(p, again.includes('## Rules given in full earlier in this session') && !again.slice(0, again.indexOf('## Rules given in full earlier')).includes(`(\`${id}\`)`) , `${action}: the held rule ${id} is still listed as cited`); }
-  }
-  return p;
-});
-
-// Group 15 (W3, arm 3): mode `steps` (design D5) for the four actions: the outline and each step hold what D5 lists, every output is
-// within 40,000 bytes, a rule is in full only at the first step that cites it, `--step` waits for the step before it (`step-not-read`),
-// a route waits for the outline and every step fetched (and not for a step not fetched), and a cut `--step` is refused.
-await group(15, 'W3: mode steps: the outline and each step, sizes, a rule in full once, step order, the route check, a cut --step refused', async () => {
-  const p = [], FW = await imp('bin/lib/framework.mjs'), doc = FW.load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
-  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g15-tmp')};
-  const heads = text => [...text.matchAll(/^## Rule `([^`]+)` · /gm)].map(m => m[1]);
-  const printedUnits = (action, list) => list.flatMap(u => Array.from({length: u.bodies.length}, (_, i) => D.renderUnitPart(u, u.bodies, i + 1, action)));
-  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
-    const a = doc.actions.find(x => x.id === action), N = a.steps.length, built = R.renderCard(doc, action, tpl, {});
-    const {outline, steps} = R.renderSteps(doc, action, tpl), staticIds = new Set(R.staticItems(doc).map(x => x.id));
-    // -- the outline
-    expect(p, steps.length === N, `${action}: ${steps.length} steps, not ${N}`);
-    expect(p, outline.startsWith('<!-- slot: run block -->\n') && outline.includes(`# Action: ${a.id} · ${a.title}\n`) && outline.includes('## Purpose\n') && outline.includes('# How to work this action\n') && outline.includes('<!-- slot: open items -->') && outline.includes('# Always-on rules\n'), `${action}: the outline lacks the run block, Purpose, How to work, the open items slot or the always-on list`);
-    a.steps.forEach((s, i) => expect(p, outline.includes(`\n${i + 1}. ${s.type} \`${s.label}\` · `), `${action}: the outline has no line for step ${i + 1}`));
-    expect(p, !/^ {3}- (Ref|Produces|Stop|Ask|Options):/m.test(outline) && !/^## Rule `/m.test(outline) && !/^## Template: /m.test(outline) && !outline.includes('# Facts\n'), `${action}: the outline holds a step's fields, a rule, a template or a fact`);
-    expect(p, outline.includes('# Routes\n') && a.routes.every(r => outline.includes(`- **${r.name}** → ${r.to}\n`)), `${action}: the outline lacks the routes`);
-    for (const r of a.routes) if (r.command) expect(p, outline.includes(`## Command \`${r.command}\` · `), `${action}: the outline lacks the command ${r.command}`);
-    expect(p, outline.endsWith(`\nFetch step 1 now: ./osgk ${action} --step 1\n`), `${action}: the outline does not end with the fetch line`);
-    // -- each step: its text, templates, facts, helpers, closing line
-    a.steps.forEach((s, i) => {
-      const t = steps[i], where = `${action} step ${i + 1}`;
-      expect(p, t.startsWith(`# Step ${i + 1} of ${N} · ${s.label}\n`) && FW.stepLines(s, i).every(l => t.includes(l + '\n')), `${where}: the step's own lines are not on it`);
-      for (const r of s.produces ?? []) expect(p, t.includes(`## Template: \`${r.id}\` › ${r.entry}\n`), `${where}: no template for ${r.id} › ${r.entry}`);
-      for (const f of s.ref.facts) expect(p, t.includes(`## \`${f}\` · `) && t.includes(`<!-- slot: fact ${f} -->`), `${where}: fact ${f} is not on it with its slot`);
-      for (const h of s.ref.helpers) expect(p, t.includes(`\`${h}\``), `${where}: helper ${h} is not on it`);
-      expect(p, t.endsWith(i < N - 1 ? `\nNext: ./osgk ${action} --step ${i + 2}\n` : '\nThis was the last step; the routes are in the outline.\n'), `${where}: the closing line is wrong`);
-      expect(p, !t.includes('osgk-unit'), `${where}: a marker line is in the step`);
-    });
-    // -- a rule is in full at one step only, and every rule the built card prints in full is in full at a step
-    const inFull = steps.flatMap(heads), asBuilt = heads(built).filter(id => !staticIds.has(id));
-    expect(p, new Set(inFull).size === inFull.length, `${action}: a rule is in full at two steps: ${inFull.filter((x, i) => inFull.indexOf(x) !== i)}`);
-    for (const id of asBuilt) expect(p, inFull.includes(id), `${action}: ${id} is in full on the card and at no step`);
-    const cites = (s, i, id) => s.ref.rules.includes(id) || R.namedRules(doc, FW.stepLines(s, i).join('\n')).includes(id);   // by Ref or by its id in the step's text
-    for (const id of a.steps.flatMap(s => s.ref.rules).filter(id => !staticIds.has(id))) {   // each cited rule is in full at the first step that cites it, and not at a later one
-      const first = a.steps.findIndex((s, i) => cites(s, i, id));
-      expect(p, steps.findIndex(t => heads(t).includes(id)) === first, `${action}: ${id} is not in full at step ${first + 1}, the first step that cites it`);
-    }
-    const twice = [...new Set(a.steps.flatMap(s => s.ref.rules))].filter(id => !staticIds.has(id)).find(id => a.steps.filter((s, i) => cites(s, i, id)).length > 1);
-    if (twice) { const second = a.steps.findIndex((s, i) => cites(s, i, twice) && i > a.steps.findIndex((x, j) => cites(x, j, twice))); expect(p, steps[second].includes(`(\`${twice}\`): `) && !heads(steps[second]).includes(twice), `${action}: ${twice}, cited again at step ${second + 1}, is not one line there`); }
-    // -- a held rule is a line at its first step, not in full
-    const held = asBuilt[0], hs = R.renderSteps(doc, action, tpl, {given: [held]});
-    expect(p, !hs.steps.some(t => heads(t).includes(held)) && hs.steps.some(t => t.includes('## Rules given in full earlier in this session') && t.includes(`(\`${held}\`): `)), `${action}: a held rule ${held} is still in full or has no line`);
-    // -- sizes: the outline is one part; no printed output is over 40,000 bytes or 1,500 lines; the parts rejoin to the step
-    const ref = `g15-${action}`, file = fixtureSession(join(TMP, `g15-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []});
-    const d = D.deliverSteps({reference: ref, action, steps: N, env, make: line => D.stepsText(outline.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), steps)});
-    expect(p, d.parts === N && d.text.includes(`\ndelivery: outline and ${N} steps\n`) && d.output.startsWith(`outline of ${action}, `) && d.output.endsWith(`start the action again plainly: ./osgk ${action} <idea slug>\n`), `${action}: the start does not print the outline, or the run block's delivery line is wrong`);
-    const units = D.unitsOf(d.text);
-    expect(p, units.steps.length === N && units.steps.every((t, i) => t === steps[i]) && units.outline.startsWith('<!-- run block -->'), `${action}: the card file does not hold the outline and the steps as made`);
-    const dir = A.requestDir(ref, env), list = [{name: 'the outline', step: 0, of: N, bodies: D.splitBodies(units.outline)}, ...units.steps.map((t, i) => ({name: `step ${i + 1}`, step: i + 1, of: N, bodies: D.splitBodies(t)}))];
-    expect(p, list[0].bodies.length === 1, `${action}: the outline is more than one part`);
-    for (const t of printedUnits(action, list)) expect(p, Buffer.byteLength(t) <= D.MAX_BYTES && t.split('\n').length - 1 <= D.MAX_LINES, `${action}: an output is over 40,000 bytes or 1,500 lines`);
-    list.slice(1).forEach(u => expect(p, u.bodies.join('') === units.steps[u.step - 1], `${action}: the parts of step ${u.step} do not rejoin to it`));
-    // -- step order: step n waits for step n-1 whole (every part of it)
-    const stepOut = (n, k = 1, entries = null) => D.stepOf({reference: ref, action, n, k, entries, place: 'x', env});
-    const rec = () => GV.recordEntries(file);
-    expect(p, stepOut(1).output === D.renderUnitPart(list[1], list[1].bodies, 1, action), `${action}: --step 1 does not print step 1 as the card file has it`);
-    if (N > 2) {
-      let r = stepOut(3, 1, rec()); expect(p, r.refused?.startsWith('step-not-read (retry-safe): step 3 waits for step 2') && r.refused.includes(`./osgk ${action} --step 2`), `${action}: --step 3 before step 2 is not refused step-not-read: ${r.refused?.slice(0, 100)}`);
-      const all2 = printedUnits(action, [list[2]]);
-      const cut = all2[0].split('\n'); toolResult(file, cut.slice(0, Math.floor(cut.length / 2)).join('\n'));   // step 2 cut
-      r = stepOut(3, 1, rec()); expect(p, !!r.refused && /of \d+ lines/.test(r.refused), `${action}: --step 3 after a cut step 2 is not refused with the lines seen: ${r.refused?.slice(0, 100)}`);
-      for (const t of all2) toolResult(file, t);
-      r = stepOut(3, 1, rec()); expect(p, !r.refused && r.output === D.renderUnitPart(list[3], list[3].bodies, 1, action), `${action}: --step 3 is refused after step 2 is whole: ${r.refused}`);
-      r = D.stepOf({reference: ref, action, n: 3, entries: null, place: 'x', env}); expect(p, r.refused?.startsWith('no-session-record (stop)'), `${action}: --step 3 with no record: ${r.refused?.slice(0, 80)}`);
-    }
-    expect(p, (() => { try { stepOut(N + 1); } catch (e) { return e.message.startsWith(`no step ${N + 1}`); } })(), `${action}: a step past the last is not refused`);
-    expect(p, (() => { try { D.partOf(ref, 1, action, env); } catch (e) { return e.message.includes('steps'); } })(), `${action}: --part on a steps card is not refused`);
-    // -- the route check: the outline whole; a printed step whole; a step not fetched does not block it
-    const rfile = fixtureSession(join(TMP, `g15-r-${action}`), {cwd: TMP, reference: ref, id: ref, states: []}), chk = () => D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(rfile), env});
-    let cc = chk(); expect(p, !cc.ok && cc.message.startsWith('card-not-read (retry-safe)') && cc.message.includes('the outline: not in the session') && cc.message.includes(`./osgk ${action} one`), `${action}: a route with nothing read: ${cc.message?.slice(0, 120)}`);
-    const ocut = d.output.split('\n'); toolResult(rfile, ocut.slice(0, 20).join('\n'));
-    cc = chk(); expect(p, !cc.ok && /the outline: 20 of \d+ lines/.test(cc.message), `${action}: a cut outline: ${cc.message?.slice(0, 120)}`);
-    toolResult(rfile, d.output); cc = chk(); expect(p, cc.ok, `${action}: a route with the outline whole and no step fetched is refused (an early route): ${cc.message}`);
-    const s1 = printedUnits(action, [list[1]]);
-    toolResult(rfile, s1[0].split('\n').slice(0, 30).join('\n'));
-    cc = chk(); expect(p, !cc.ok && cc.message.includes('step 1') && cc.message.includes(`./osgk ${action} --step 1`) && !cc.message.includes('step 2'), `${action}: a route with step 1 cut: ${cc.message?.slice(0, 160)}`);
-    for (const t of s1) toolResult(rfile, t); cc = chk(); expect(p, cc.ok, `${action}: a route after step 1 is whole is refused: ${cc.message}`);
-    // a compaction does not undo a whole output; a route call's own result holds it too
-    expect(p, D.cardCheck({reference: ref, action, slug: 'one', entries: null, place: 'x', env}).message?.startsWith('no-session-record (stop)'), `${action}: no record is not refused no-session-record`);
-  }
-  // -- a real start in mode steps, and the commands through `action.mjs`
-  const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|BASH_ENV$|ENV$|BASH_FUNC_)/.test(k)));
-  const repo = scratchRepo(join(TMP, 'g15-repo')), ref = 'sess-15', file = fixtureSession(join(TMP, 'g15-sessions'), {cwd: repo, reference: ref, id: ref, states: []});
-  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n'); writeFileSync(join(repo, '.git', 'osgk-delivery-mode'), 'steps\n');
-  const cenv = {...base, PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'g15-tmp2')}, cdir = A.requestDir(ref, cenv);
-  mkdirSync(cdir, {recursive: true}); writeFileSync(join(cdir, 'ready'), 'osgk-session-store/1\n');
-  const act = join(K, 'bin/action.mjs'), run = args => spawnSync(process.execPath, [act, ...args], {encoding: 'utf8', cwd: repo, env: cenv});
-  let r = run(['idea.intent', 'one']);
-  expect(p, r.status === 0 && /^outline of idea\.intent, \d+ lines: /m.test(r.stdout) && r.stdout.includes('delivery: outline and 7 steps') && r.stdout.includes('Fetch step 1 now: ./osgk idea.intent --step 1') && !r.stdout.includes('# Rules in full') && !r.stdout.includes('osgk-unit') && !r.stdout.includes('<!-- slot'), `a start in steps mode: ${r.status} ${r.stderr.slice(0, 100)} ${r.stdout.slice(0, 100)}`);
-  toolResult(file, r.stdout);
-  r = run(['idea.intent', '--step', '3']); expect(p, r.status === 1 && r.stderr.startsWith('step-not-read (retry-safe): step 3 waits for step 2'), `--step 3 first through the command: ${r.status} ${r.stderr.slice(0, 120)}`);
-  r = run(['idea.intent', '--step', '1']); expect(p, r.status === 0 && r.stdout.startsWith('step 1 of 7, ') && r.stdout.includes('# Step 1 of 7 · read-context') && r.stdout.includes('# Facts') && !r.stdout.includes('<!-- slot: fact project.inventory -->'), `--step 1 through the command: ${r.status} ${r.stderr.slice(0, 120)}`);
-  toolResult(file, r.stdout); const s2 = run(['idea.intent', '--step', '2']); expect(p, s2.status === 0 && s2.stdout.startsWith('step 2 of 7, '), `--step 2 after step 1 whole: ${s2.status} ${s2.stderr.slice(0, 120)}`);
-  r = run(['idea.intent', '--step', '9']); expect(p, r.status === 1 && r.stderr.startsWith('no-step (stop): no step 9'), `--step 9: ${r.status} ${r.stderr.slice(0, 100)}`);
-  r = run(['idea.intent', '--step', 'x']); expect(p, r.status === 2, `--step x: ${r.status}`);
-  r = run(['idea.intent', '--part', '1']); expect(p, r.status === 1 && r.stderr.includes('delivered in steps'), `--part on a steps card: ${r.status} ${r.stderr.slice(0, 100)}`);
-  // a cut --step prints only the refusal and exits non-zero; the same for a start, which stays as the other modes' (group 4)
-  const q = a => `'${a.replace(/'/g, `'\\''`)}'`, OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
-  for (const [tail, where, piped] of [['| head -3', '"head"', true], ['> /dev/null', 'the null device', false]]) {
-    const c = spawnSync('bash', ['-c', `${q(process.execPath)} ${q(act)} idea.intent --step 1 ${tail}; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env: cenv});
-    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk idea.intent --step 1`;
-    expect(p, c.stderr.split('\n').includes(line) && (!piped || c.stdout.trim() === line) && /status=[1-9]/.test(c.stderr), `--step 1 ${tail}: not refused output-cut: ${c.stdout.slice(0, 80)} | ${c.stderr.slice(0, 100)}`);
-  }
-  return p;
-});
-
-// Group 16 (W3, arm 4): mode `harness` (design D6): the card, the request file, the extension's one send, `given` reading the message,
-// the route check while a request is left and after the message or the `osgk rule` fallback.
-await group(16, 'W3: mode harness: the card sentence, rules-<n>.json, the one osgk.rules send, given reads it, the route check and its fallback', async () => {
-  const p = [], FW = await imp('bin/lib/framework.mjs'), doc = FW.load(K), R = await imp('bin/lib/render.mjs'), GV = await imp('bin/lib/given.mjs');
-  const tpl = join(K, 'templates'), env = {TMPDIR: join(TMP, 'g16-tmp')};
-  const {default: sessionStore} = await import(pathToFileURL(join(K, 'pi/session-store.js')).href);
-  for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
-    const cited = [], hc = R.renderCard(doc, action, tpl, {mode: 'harness', cited}), bn = R.renderCard(doc, action, tpl, {mode: 'by-name'});
-    expect(p, hc.split(R.HARNESS_SENTENCE).length === 2 && !hc.includes(R.BY_NAME_SENTENCE) && !/^## Rule `/m.test(hc), `${action}: the harness card lacks D6's sentence once, or prints a rule`);
-    expect(p, hc === bn.replace(R.BY_NAME_SENTENCE, R.HARNESS_SENTENCE), `${action}: the harness card is not the by-name card with D6's sentence`);
-    expect(p, cited.length > 0 && D.citedIds(hc).join() === cited.join(), `${action}: the ids the card lists (${D.citedIds(hc)}) are not the ones it cites (${cited})`);
-    expect(p, cited.every(id => { const r = doc.rules.find(x => x.id === id); return !hc.includes(r.fields.Statement); }), `${action}: a Statement is on the card`);
-    const msg = R.rulesMessage(doc, cited); let total = Buffer.byteLength(msg); expect(p, msg.startsWith('osgk rules\n\n## Rule `') && total < 94000, `${action}: the message is ${total} bytes`);
-    expect(p, GV.printedIn(msg).join() === cited.join(), `${action}: printedIn does not find the rules in the message`);
-    // a start: the card, then the request
-    const ref = `g16-${action}`, file = fixtureSession(join(TMP, `g16-s-${action}`), {cwd: TMP, reference: ref, id: ref, states: []});
-    const d = D.deliver({reference: ref, action, make: line => hc.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
-    const dir = A.requestDir(ref, env), name = D.writeRulesRequest(ref, d.name, doc, cited, env);
-    expect(p, name === `rules-${d.name.match(/\d+/)[0]}.json` && JSON.parse(readFileSync(join(dir, name), 'utf8')).text === msg, `${action}: the request is ${name}`);
-    // the route is refused while the request is left, and names the fallback
-    toolResult(file, D.partOf(ref, 1, action, env));
-    let cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
-    expect(p, !cc.ok && cc.message.startsWith('card-not-read') && cc.message.includes(`./osgk rule ${cited.join(' ')}`) && cc.message.includes(name), `${action}: a route with the request left: ${cc.message?.slice(0, 140)}`);
-    // the extension sends the one message, with that text, and deletes the request
-    const sent = [], hs = {};
-    sessionStore({on: (e, h) => { hs[e] = h; }, appendEntry() {}, setSessionName() {}, sendMessage: (m, o) => sent.push([m, o])}, {TMPDIR: env.TMPDIR, PASEO_AGENT_ID: ref});
-    const r0 = await hs.tool_result({content: [{type: 'text', text: 'out'}]}, {sessionManager: {getSessionId: () => ref, getEntries: () => []}});
-    expect(p, sent.length === 1 && sent[0][0].customType === 'osgk.rules' && sent[0][0].content === msg && sent[0][1].deliverAs === 'steer' && !existsSync(join(dir, name)) && r0 === undefined, `${action}: the extension's send: ${sent.length} sent, request ${existsSync(join(dir, name)) ? 'left' : 'deleted'}`);
-    // without the message in the record the route still refuses; with it, it passes, and given counts the rules as held
-    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env});
-    expect(p, !cc.ok && cc.message.includes(`./osgk rule ${cited.join(' ')}`), `${action}: a route before the message is in the record: ${cc.message?.slice(0, 120)}`);
-    appendFileSync(file, JSON.stringify({type: 'custom_message', customType: 'osgk.rules', content: sent[0][0].content, display: false, id: 'cm1', parentId: 'tr2'}) + '\n');
-    cc = D.cardCheck({reference: ref, action, slug: 'one', entries: GV.recordEntries(file), env}); expect(p, cc.ok, `${action}: a route after the message: ${cc.message}`);
-    const g = GV.givenFromFile(file); expect(p, cited.every(id => g.rules[id] === 'held'), `${action}: given does not count the message's rules as held: ${JSON.stringify(g.rules)}`);
-    expect(p, R.renderCard(doc, action, tpl, {mode: 'harness', given: cited}).includes('## Rules given in full earlier in this session'), `${action}: a held rule is listed again as cited`);
-    // the fallback: a request left and `./osgk rule <ids>` printed whole is enough
-    const ref2 = `${ref}-fb`, file2 = fixtureSession(join(TMP, `g16-s2-${action}`), {cwd: TMP, reference: ref2, id: ref2, states: []});
-    const d2 = D.deliver({reference: ref2, action, make: line => hc.replace('<!-- slot: run block -->', `<!-- run block -->\nrun: ${action}\n${line}`), env});
-    D.writeRulesRequest(ref2, d2.name, doc, cited, env); toolResult(file2, D.partOf(ref2, 1, action, env));
-    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env}); expect(p, !cc.ok, `${action}: the fallback case starts refused`);
-    const out = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'rule', ...cited], {encoding: 'utf8', env: cleanEnv()}); toolResult(file2, out.stdout);
-    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env});
-    expect(p, cc.ok || /rules have not reached/.test(cc.message) && !/not whole/.test(cc.message), `${action}: after the fallback: ${cc.message?.slice(0, 160)}`);
-    // the request is still left, so the check names it; once the extension has sent it (or it is gone), the printed rules are enough
-    rmSync(join(A.requestDir(ref2, env), `rules-${d2.name.match(/\d+/)[0]}.json`), {force: true});
-    cc = D.cardCheck({reference: ref2, action, slug: 'one', entries: GV.recordEntries(file2), env}); expect(p, cc.ok, `${action}: the fallback does not pass the route: ${cc.message?.slice(0, 160)}`);
-  }
-  // the extension: a request it cannot send is renamed, the result gains one line; other requests are untouched; nothing else is sent
-  const d = join(TMP, 'g16-ext'), envx = {TMPDIR: d, PASEO_AGENT_ID: 'agent-g16'}, dirx = A.requestDir('agent-g16', envx), sent = [], hs = {};
-  mkdirSync(dirx, {recursive: true}); writeFileSync(join(dirx, 'rules-1.json'), '{not json'); writeFileSync(join(dirx, 'rules-2.json'), JSON.stringify({ids: ['x'], text: 'osgk rules\n\nbody'}));
-  sessionStore({on: (e, h) => { hs[e] = h; }, appendEntry() {}, setSessionName() {}, sendMessage: (m, o) => sent.push([m, o])}, envx);
-  const r = await hs.tool_result({content: [{type: 'text', text: 'out'}]}, {sessionManager: {getSessionId: () => 'x', getEntries: () => []}});
-  expect(p, sent.length === 1 && existsSync(join(dirx, 'rules-1.failed')) && !existsSync(join(dirx, 'rules-2.json')) && r.content.length === 2 && /rules of the card were not sent/.test(r.content[1].text), 'a request that cannot be sent is not renamed and reported');
   return p;
 });
 

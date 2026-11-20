@@ -474,3 +474,10 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 
 - `check-framework`, `check-records`, `check-server`, `check-session` and `check-actions`: 0 problems each (`check-interface` is not among this task's checkers and no K file changed since 3.6). `openspec validate card-delivery-design --strict`: valid. `git diff --cached --check`: clean.
 - Group 8 is not started (design D9). The stop returns to the planner with `live-check/assessment.md`; `research-comparison.md` is research only.
+
+### 8.1 The chosen design built without the mode setting
+
+- Removed `bin/lib/delivery-mode.mjs`. Returned `bin/action.mjs`, `bin/lib/delivery.mjs` and `bin/lib/render.mjs` (which held only the mode code for this change besides the unused refactors) and `pi/session-store.js`, `bin/lib/given.mjs` and `bin/check-session.mjs` to their content at the base `f9c466b70` (`git diff f9c466b70 --` is empty for these six). Nothing else named the removed code (`grep` for `delivery-mode`, `osgk.rules`, `by-name`, `renderSteps`, `--step` in `openspec-kit2/`: no match). `PLAIN_LINE` (`agents-block.mjs`) and the refusal (`rule.mjs`) are kept.
+- `README.md`: the comparison-mode entry and the `--step` usage line are gone; a new entry says an action command and `osgk rule` both refuse a cut call.
+- `bin/check-actions.mjs`: groups 14 to 16 (the removed modes) are dropped; group 13 keeps only the standing-line (AE 4) and `osgk rule` refusal (AE 3) tests; group 4 (byte-for-byte parts, AE 2) is back to its base text, with `pi/session-store.js` as on main; the harness-name scan no longer lists the removed module.
+- Checkers (AE 1): `check-framework` ok; `check-records`, `check-server`, `check-interface`, `check-actions` (13 groups) print 0 problems; `check-session` exits 0; `render.mjs --sizes` all ok (static text 47,749 of 53,000).

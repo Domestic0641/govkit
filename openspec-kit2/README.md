@@ -237,7 +237,6 @@ Each is run inside an agent session with a label, in three forms:
 ```
 osgk <action> [<idea slug>]                     start the action, or enter it again
 osgk <action> --part <n>                        print part n of the card
-osgk <action> --step <n> [--part <k>]           print step n (comparison mode steps)
 osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>]
 ```
 
@@ -252,29 +251,10 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   one commit on `change/<name>` and one on `ideas`.
 - A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
 
-- **A comparison mode** (change `card-delivery-design`, W3; removed with the
-  choice of one design). The file `osgk-delivery-mode` in the repository's git
-  common directory holds one word that selects how a card is delivered:
-  `parts` (as above; also with no file), `by-name`, `steps` or `harness`. Under `by-name`
-  the card prints no rule text: "Rules this card cites" gives one line for each
-  rule and the agent prints a rule with `osgk rule <id>…` before the step that
-  cites it. Under `steps` a start prints an outline (the run block, the
-  purpose, the procedure as one line for each step, the routes) and the agent
-  fetches each step with `--step <n>`, which prints that step with its
-  templates, facts, helpers and rules (a rule in full at the first step that
-  cites it); `--step <n>` is refused `step-not-read` until step n−1 is whole in
-  the session's record, and a route is refused until the outline and every step
-  fetched are whole, a step not yet fetched not blocking it. Under `harness` the
-  card is the `by-name` card with a sentence saying that the full text of the
-  rules it cites has been added to the session as a separate message headed
-  "osgk rules": the start leaves a request file `rules-<n>.json`, and the Pi
-  extension (`pi/session-store.js`, which then sends exactly this one kind of
-  message, custom type `osgk.rules`) sends it after that call; `given` counts
-  the rules in it as held, and a route is refused `card-not-read` while the
-  request is left or a cited rule is not whole in the record, naming
-  `osgk rule <ids>` as the fallback. Any other word is
-  refused, naming the file. In every mode the standing
-  line in `AGENTS.md` and the refusal of a cut `osgk rule` call hold.
+- **A cut call is refused.** An action command whose output is piped to
+  another program or sent to a file prints only the refusal `output-cut
+  (retry-safe)` and does nothing else; `osgk rule` refuses a cut call too, and
+  prints no rule text ([schema §8b](schema/action-schema.md)).
 
 Routes to an action that is not built yet (`change.write`,
 `governance.routing`, `review.dispose`) are committed, and the command then

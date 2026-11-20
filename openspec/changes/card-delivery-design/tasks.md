@@ -244,7 +244,7 @@ to the planner, and never blocks group 7's arms 1 to 4.
 The owner chose parts, with the standing line and the refusal, on
 2026-11-20 (design D13). These tasks replace the group as first planned.
 
-- [ ] 8.1 Build the chosen design without the mode setting (design D13,
+- [x] 8.1 Build the chosen design without the mode setting (design D13,
   "What is built"):
   - remove `bin/lib/delivery-mode.mjs` and every use of it;
   - remove the `by-name`, `steps` and `harness` code from

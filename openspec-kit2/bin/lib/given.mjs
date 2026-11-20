@@ -33,8 +33,6 @@ export function given(entries, skip = staticIds()) {
   let keptIndex = -1, compacted = false;
   entries.forEach((e, i) => {
     if (e.type === 'compaction') { compacted = true; keptIndex = index.get(e.firstKeptEntryId) ?? Infinity; compactions.push({entry: e.id, firstKeptEntryId: e.firstKeptEntryId, keptIndex}); return; }
-    // W3 design D6: the kit's own custom message `osgk.rules` counts like a user message or a tool result
-    if (e.type === 'custom_message' && e.customType === 'osgk.rules') { for (const id of printedIn(textOf(e.content))) if (!skip.has(id)) last.set(id, i); return; }
     if (e.type !== 'message' || (e.message?.role !== 'user' && e.message?.role !== 'toolResult')) return;
     for (const id of printedIn(textOf(e.message.content))) if (!skip.has(id)) last.set(id, i);
   });
