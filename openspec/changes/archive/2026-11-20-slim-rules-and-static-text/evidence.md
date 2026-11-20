@@ -431,3 +431,28 @@ The owner was shown the delivered sizes, the review's findings and limits, and t
 - **Human Acceptance 1 (what was cut):** accepted. The owner was told that the live run is waived and not passed, that no session has run the delivered text, and that no independent reviewer has read the corrected text.
 - **Human Acceptance 2 (the command candidates and the overlap list):** accepted. No command was built and no step was edited.
 - **Completion:** the same answer accepts archiving the change and integrating it into local `main`, with no push.
+
+## Change Complete (pre-archive record)
+
+- **A / T:** A = `dfa29afdb297958750e37e2676871f37caf401d6`; T = local `main` = `95b6d77c5862626c36634669e2a0b07e470331e6`, which is also the change's base. Remote `main` is `a622dc550` and is 77 commits behind local `main`; the published base is waived, as planned. Owner authority: "Accept", 2026-11-20 (archive and integrate into local `main`; no push).
+- **Review record:** `findings.md`, round 2, covers the delivery at `f46f3b8a5`; the commits after it change records only. Automated Evidence 8 is waived, not passed.
+- **Large-test disposal:** the change adds no test file; nothing deleted.
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, item M1, read at T. Edit unit: the single `- **Status:** Proposed.` line. Replacement: `- **Status:** Done; [slim-rules-and-static-text](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/).` Preparation-entry state: blob `a0294875bf7a4abde018a34ba05770c0f143fe1b`, the same as at T, clean.
+- **Specs:** `skip_specs: true`, no deltas; no accepted-spec sync.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref 95b6d77c5… --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, no paths, no whitespace findings, spec combination `passed` with no comparisons. Saved at `/tmp/m1-saved/rehearsal.json`.
+- **integrationCheck:** `pass`, tree `805b5bdc6576ca6e3df957be904cbec21f876581`, T commit `95b6d77c5862626c36634669e2a0b07e470331e6`, declaration from T digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0, 125,367 ms.
+- **Links:** every relative link in the change stays inside its folder, so none is rewritten. No file outside the change links to its active path.
+- **Route:** local-only. The Paseo workspace `wks_c9b59af81ba624d1` and its worktree are retained.
+
+## Change Complete (archive record)
+
+- **Archive:** `openspec-native.mjs archive slim-rules-and-static-text --json --yes` succeeded once: archived as `2026-11-20-slim-rules-and-static-text`, `specsUpdated: false` (`skip_specs: true`), no warnings. The active folder is gone.
+- **Comparison with the practice archive** (`--compare-synced /tmp/m1-saved/rehearsal.json`): `passed`, no paths.
+- **Links:** none rewritten; every relative link stays inside the archived folder.
+- **Roadmap effect:** only M1's Status line (Done; link to this archive). No other roadmap write and no objective archive.
+- **Paseo:** workspace `wks_c9b59af81ba624d1` and its worktree are retained.
+- **Strategy reconciliation (step 8):** M1's own Done edit is not material. Material input for Roadmap Develop, not written here:
+  - the owner's direction that steps and rules be compared in M2 (`plan-review.md`, round 3), with `slimming/overlap.md` as its input;
+  - the delivered saving, 30% of the pasted rules and 21% of the static text, against the roadmap's larger estimate;
+  - the real-use proof of M1 is waived, so the first run of the delivered text falls to M2 or Sb;
+  - the guard that let a route piped to `head -0` through, a defect in a built command that no item names.

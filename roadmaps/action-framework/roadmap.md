@@ -988,7 +988,7 @@ section 3).
 
 ### M1. Slim the rules and the always-on text
 
-- **Status:** Proposed.
+- **Status:** Done; [slim-rules-and-static-text](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/).
 - **Outcome:** The rule text that reaches a session holds the boundary
   and the judgment that only text can hold, and no more.
   - **The table.** Every rule in `framework.md` (46 pasted and 11
