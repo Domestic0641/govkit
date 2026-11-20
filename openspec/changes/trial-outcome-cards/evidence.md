@@ -296,3 +296,26 @@ The 16 rules and the publication topic that T's `AGENTS.md` holds (the always-on
 - `evidence.experiments`: did not arise; no experiment was proposed.
 
 So the run **does not test** that an agent prints a rule when its condition arises, except that in one case (the closing) the condition arose and the agent wrote a conforming record without it.
+
+## Automated Evidence 9: sizes and costs (task 6.2)
+
+**Cards, bytes and parts, at the base and in the trial kit** (`node <C>/trial/tools/sizes.mjs`, a card alone, with the always-on text of each; base from task 1.3, trial from task 3.7):
+
+| Card | Base bytes | Base parts | Trial bytes | Trial parts | Change |
+|---|---|---|---|---|---|
+| idea.intent | 72,510 | 2 | 39,124 | 2 | -46% |
+| idea.research | 57,744 | 2 | 23,317 | 1 | -60% |
+| idea.propose-sequence | 35,170 | 1 | 21,982 | 1 | -38% |
+| change.propose | 41,287 | 2 | 24,353 | 1 | -41% |
+| total | 206,711 | 7 | 108,776 | 5 | -47% |
+
+**Cost of the run, `f-1` beside the earlier runs** (`counts.json` of each run, `counts.mjs`; the token totals of M1's and W3's runs match their evidence records):
+
+| Run | Pair asked | Tokens (total) | of which cache read | Tool calls | `./osgk` calls | `--part` calls | `osgk rule` calls | Card bytes delivered | Owner messages |
+|---|---|---|---|---|---|---|---|---|---|
+| W3 `f-1` | opus-5-5, low | 4,519,859 | 4,357,367 | 38 | 22 | 5 | 0 | 254,512 (3, 2, 2, 2 parts) | 4 |
+| W3 `f-2` | opus-5-5, low | 4,624,114 | 4,456,814 | 37 | 19 | 5 | 0 | 254,497 (3, 2, 2, 2 parts) | 4 |
+| M1 `f-1` | **sonnet-5-5, medium** | 5,148,215 | 4,988,666 | 46 | 33 | 5 | 1 | 204,317 (2, 2, 1, 2 parts) | 5 |
+| **M2 `f-1`** | opus-5-5, low | **3,058,429** | 2,920,236 | 31 | 19 | 1 | 0 | 118,604 (2, 1, 1, 1 parts) | 4 |
+
+The pairs differ: W3's `f-1` and `f-2` and this run used `claude-bridge/claude-opus-5-5` low; M1's `f-1` used `claude-bridge/claude-sonnet-5-5` medium (the pair `driver.mjs` then held; task 4.2 changed it). The tasks differ little (the same idea and brief A), but a single run each, so the totals show size and not a measured effect. This run's total is 32% below W3's `f-1` and 41% below M1's `f-1`, and is still 22% above the bar's 2.5 million. About 95% of every total is cache read, which grows with the number of calls and the context held at each call; the output tokens are almost the same in all four runs (28,000 to 30,000).
