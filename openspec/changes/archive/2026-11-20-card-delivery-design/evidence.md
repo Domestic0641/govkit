@@ -567,3 +567,12 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 - **integrationCheck:** `pass`, tree `cfe206256e758a81261079c14d8e99eccb1c4095`, T commit `a622dc550529885d5d55b3963de1d4a8d6850b63`, declaration from T digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
 - **Link rewrites precomputed:** `proposal.md` lines 252 and 272, `../../../.openspec-kit/standards/testing-and-evidence.md#…` becomes `../../../../.openspec-kit/standards/testing-and-evidence.md#…` (archive is one directory deeper). All other internal links are same-folder and unchanged. No incoming links to the active path exist.
 - **Route:** local-only (owner: no push). Paseo workspace `wks_c0a591a7f6a4a360` and its worktree are retained.
+
+## 11. Change Complete (archive record)
+
+- **Archive:** `openspec-native.mjs archive card-delivery-design --json --yes` succeeded once: archived as `2026-11-20-card-delivery-design`, `specsUpdated: false` (`skip_specs: true`), no warnings. The active folder is gone.
+- **Comparison with the practice archive** (`--compare-synced /tmp/cd-saved/rehearsal.json`): `passed`, no paths.
+- **Links:** the two `proposal.md` links to `.openspec-kit/standards/testing-and-evidence.md` were rewritten for the archive depth (`../../../` to `../../../../`); every relative link resolves from the archived location.
+- **Roadmap effect:** only W3's Status line (Done; link to this archive). No other roadmap write and no objective archive.
+- **Paseo:** workspace `wks_c0a591a7f6a4a360` and its worktree are retained (ordinary completion).
+- **Strategy reconciliation (step 8):** W3's own Done edit is not material. Material input for Roadmap Develop: the owner-waived "tested with and without refusal" (roadmap item text for design 1), and the chosen design replacing the roadmap's four-way comparison outcome; see the closing report. Accepted truth stands without it.

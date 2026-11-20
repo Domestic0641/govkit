@@ -249,7 +249,7 @@ the `osgk rule` refusal and the chosen design as built (design,
 
 **Proof Method Gate.** This change plans proof machinery: a live
 comparison with a driver and scoring. Applying
-[the method selection](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method):
+[the method selection](../../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method):
 
 - *The claim and the method.* The question is which delivery design
   makes an agent receive and follow its cards best, at what cost. Only
@@ -269,7 +269,7 @@ comparison with a driver and scoring. Applying
 - *When it stops or is reframed.* `live-check.md`, section 11.
 
 Because the gate selects a controlled scored experiment,
-[experiment readiness](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
+[experiment readiness](../../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
 applies. Its record is `live-check.md`: the question and its decision
 use (section 1, design D9); the arms and baseline (section 1); the
 known-answer checks before any paid session (section 4); the ladder
