@@ -556,3 +556,14 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 
 - **Change:** `openspec-kit2/schema/action-schema.md` line 670 ("Once per session, where the runtime can tell"): "(owner, 2026-11-20); Its compaction run" is now "(owner, 2026-11-20). Its compaction run", as design D13 drafts it. 9.1's check above states the correction.
 - **Commands and results** with the change staged: `check-framework` (exit 0), `check-records`, `check-server`, `check-actions`, `check-session` all 0 problems; `render.mjs --sizes` every item `ok` (static rule text 47,749 of 53,000, unchanged); `openspec validate card-delivery-design --strict` passes. `git diff` before this entry: one line in the schema and the 9.1 check, nothing else. No code, no session started, nothing removed or archived.
+
+## 10. Change Complete (pre-archive record)
+
+- **A / T:** A = `5dae0c25ee80328561b2443cc8e6b0561b5273c2`; T = local and remote `main` = `a622dc550529885d5d55b3963de1d4a8d6850b63`. Owner authority: launch "Yes", 2026-11-20 ("Sync, archive, integrate locally; no push").
+- **Large-test disposal:** no test file was added by this change (the diff against the merge base touches only `openspec-kit2/**` non-test files and this change's folder); nothing deleted, committed or recorded.
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, item W3, read at T with `git show`. Edit unit: the single `- **Status:** Proposed.` line. Intended replacement: `- **Status:** Done; [card-delivery-design](../../openspec/changes/archive/2026-11-20-card-delivery-design/).` Preparation-entry state: the branch file was blob `10971097e226f12aa091592ca98ce474377bfe48` (clean worktree). The prepared file is T's bytes with only that replacement.
+- **Specs:** `skip_specs: true`, no deltas; no accepted-spec sync.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref a622dc550… --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, no paths, whitespace findings none. Saved outside the repository at `/tmp/cd-saved/rehearsal.json`.
+- **integrationCheck:** `pass`, tree `cfe206256e758a81261079c14d8e99eccb1c4095`, T commit `a622dc550529885d5d55b3963de1d4a8d6850b63`, declaration from T digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
+- **Link rewrites precomputed:** `proposal.md` lines 252 and 272, `../../../.openspec-kit/standards/testing-and-evidence.md#…` becomes `../../../../.openspec-kit/standards/testing-and-evidence.md#…` (archive is one directory deeper). All other internal links are same-folder and unchanged. No incoming links to the active path exist.
+- **Route:** local-only (owner: no push). Paseo workspace `wks_c0a591a7f6a4a360` and its worktree are retained.
