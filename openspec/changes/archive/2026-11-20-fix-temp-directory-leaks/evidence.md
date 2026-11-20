@@ -151,3 +151,10 @@ Full declared pre-integration check not run (Change Complete runs it). Covering 
 - Practice archive (`--target-ref <T> --run-integration-check`): `passed`, no whitespace findings, no paths. The change uses `skip_specs`, so no accepted spec changed.
 - `integrationCheck`: `pass`, checked tree id `116c6bbcd0cbc9a2d537a65f51311af006adba2c` on `T` `46e1b8689`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, `node scripts/pre-integration-check.mjs` exit 0 in 138.5 s.
 - Saved rehearsal JSON (outside the repository): `/tmp/osgk-complete/rehearsal.json`.
+
+## Completion: archive
+
+- `openspec-native.mjs archive fix-temp-directory-leaks --json --yes`: archived as `openspec/changes/archive/2026-11-20-fix-temp-directory-leaks`, `specsUpdated: false` (`skip_specs`). No warnings.
+- `--compare-synced` against the saved rehearsal: `passed`. The active change folder is gone.
+- Links: all internal links are sibling-relative and unchanged; there are no incoming links to the old active path.
+- Roadmap: standalone change, no Status edit. Workspace and worktree are retained by default.
