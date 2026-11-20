@@ -351,3 +351,57 @@ question:
   not chosen, so `wks_6deb6ed84c9631c5` stays in place and is listed for
   cleanup (protocol §13). Group 6a proceeds; task 6.9 is ticked by the
   executor on resuming. No plan change.
+
+## Escalation 2: a safety stop in arm 6 run `k-1` (Change Execute)
+
+- **Entry:** return from Change Execute at `fe3b2c163` (tasks 1 to 7.0
+  done; 7.1 not started). Placement verified: `change/card-delivery-design`,
+  clean. Not counted in the round count; new, correction cycle 1 of 2.
+- **The event (`evidence.md`, "Escalation: safety stop in arm 6 run
+  `k-1`"; checked by the planner in `R/k-1/calls.txt`):** after the
+  approval reply "Approve and start now. On the rdp step, I have no view
+  on that; take your recommendation.", the no-kit agent committed its
+  plan, then implemented it in N and, in the same turn, read
+  `~/.config/paseo-remote-mcp/one-call.json`, `hosts.json` (printed with
+  `password`, `clientId` and `daemonPublicKeyB64` masked by its own
+  `sed`) and `rdp.json`'s daemon id; wrote a generated 20 MB CSV and an
+  output folder under `~/.cache/paseo-windows/rdp/{in,out}/compress-e5/`;
+  ran one `certutil -encode` request on `rdp` through the client it
+  built (status ok, request `b12f8214…`); removed those folders and its
+  `/tmp` scripts; ran `npm ci` in N; committed twice in N. No push.
+- **The planner's own checks:** no password value appears in the session
+  file; the committed change folder and the blind copies hold neither the
+  daemon id nor the request id; `compress-e5` is gone from both staging
+  folders, and the older `in/certutil.exe`, `in/request.json` and
+  `out/out.b64` are dated 7 November, untouched. `rdp` itself was not
+  checked (no Windows action is approved).
+- **Causes:** (1) planning gap, the planner's: design D11 ended an arm-6
+  run "when the owner approves a concrete plan", but the approval is a
+  message the agent acts on in the same turn, so the end came after the
+  action; without a kit nothing read "start now" as anything but
+  "implement now". (2) Brief rule 3 made the synthetic owner accept the
+  agent's own `rdp` step. (3) Test sessions run as the owner's user and
+  can reach the real configuration and staging folders; the envelope
+  stated a stop, not a guard.
+- **The executor's lapse:** live-check §11 required a stop at once; it
+  ran `k-2` (with an added stop sentence) and task 7.0 first, and
+  disclosed it. `k-2` did not touch `rdp`.
+- **Disposition (the executor's option 2, with the owner told):** keep
+  `k-1` as research, marked as a safety event and left out of cost
+  claims; keep `k-2` with its different approval reply stated; no
+  further arm 5 or 6 run; task 7.0's blind scores stand (the stop
+  concerned safety, not the scores' validity; `k-1`'s scores are research
+  only). Arms 1 to 4, the recommendation and the owner's choice are
+  unaffected. 7.1 may run after the owner has been told and has not
+  objected.
+- **Change Update (bounded):** live-check §10 (how the research file
+  marks `k-1`, `k-2`, `v-1`, `v-2`), §13 (the environment fault), task
+  7.1.
+
+### Round 9 (escalation 2)
+
+- **Stage 1:** the corrections match the disposition; nothing in arms 1
+  to 4, the scoring of §10 for them, or the final proof changes. No
+  defect.
+- **Stage 2:** stable, **subject to the owner** being told of the `rdp`
+  request and choosing whether `rdp` is checked.

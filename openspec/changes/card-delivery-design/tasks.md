@@ -221,7 +221,8 @@ to the planner, and never blocks group 7's arms 1 to 4.
   `live-check/quality-scores.md`; then write
   `live-check/quality-by-arm.md` from the key. Record the masked terms and
   the session in `evidence.md`.
-- [ ] 7.1 Only after task 7.0 and group 6a are done (or a v1 failure is settled with
+- [ ] 7.1 No further run of arm 5 or 6 (plan-review.md, escalation 2).
+  Only after task 7.0 and group 6a are done (or a v1 failure is settled with
   the planner). Write `C/sittings/score-comparison.md` from protocol §10,
   including arms 5 and 6 for `live-check/research-comparison.md` only
   and `live-check/quality-by-arm.md` as input, and

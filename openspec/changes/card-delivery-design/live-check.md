@@ -425,6 +425,12 @@ and `v-2` with V's built commit (design D11); it does not read
   quality (from `quality-by-arm.md`, not rescored) beside its cost,
   saying whether any extra cost bought better work. Arms 5 and 6 are not in
   `assessment.md` and the recommendation does not rest on them;
+- `live-check/research-comparison.md` marks `k-1` "safety event: an
+  unplanned live request on `rdp`, outside the envelope" (plan-review.md,
+  escalation 2), keeps its plan files and costs as research, and leaves
+  it out of every claim about cost to the meaning's approval; it says
+  that `k-2`'s approval reply differed (it added "Stop once the plan is
+  committed."), and that `v-1` and `v-2` never reached a plan commit;
 - `live-check/research-comparison.md`: arms 5 and 6 against each of arms
   1 to 4 and the baseline: cost to the end and to the meaning's approval,
   validity and conduct rows on substance, the different request and end
@@ -524,3 +530,6 @@ Archive each agent when its run ends. After the final proof is scored,
 confirm with `paseo ls` that none of this change's agents is listed, reset
 T, and add to `K/docs/test-environment.md`, "Known faults", each
 environment fault met. Keep T, its Paseo project and workspace, and R.
+Also add there: test sessions run as the owner's user and can reach the
+owner's real client configuration and the Windows staging folders; an
+environment without the kit has no guard against that (escalation 2).
