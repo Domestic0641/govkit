@@ -1,0 +1,25 @@
+# Change overlay for trial-outcome-cards (roadmap action-framework, item M2).
+# - planner: the owner named Fable 5.2 medium on 2026-11-20 ("we are using
+#   fable medium for planning").
+# - plan-reviewer: the owner asked on 2026-11-20 for Opus 5.5 high ("Can we use
+#   opus high for plan rvejw"). Read as the isolated Stage 1 plan reviewer; the
+#   planner session that presides over Plan Review stays on the planner pair.
+# - live-check: the one trial run of design D8, Opus 5.5 low. Roadmap item M2
+#   fixes this pair so that the run compares with W3's final runs.
+# Every other role keeps the kit's default. Every Claude model uses the
+# claude-bridge provider.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: medium
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  live-check:
+    workflows: []
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
