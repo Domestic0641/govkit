@@ -268,7 +268,7 @@ The owner chose parts, with the standing line and the refusal, on
   (helper `rule`) and `docs/harness-adapters.md` (Pi and Claude Code).
   The checkers are clean and `render.mjs --sizes` shows every item `ok`
   (AE 10); commit.
-- [ ] 8.3 The final proof (protocol §11a): remove
+- [x] 8.3 The final proof (protocol §11a): remove
   `T/.git/osgk-delivery-mode` if it is there, and rebuild T from the tip;
   the free checks and the rehearsal; one setup session with the `parts`
   row of §5a; `f-1`, `f-2`; then `fc-1`. Sessions: 4, giving 22 of 24.
