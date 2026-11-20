@@ -177,3 +177,38 @@ Not yet stable at the end of this round: two owner decisions were open (round 1,
 ### Result
 
 **Stable.** No finding and no owner decision is open.
+
+## Round 5: escalation from Change Execute, the live bar was not met
+
+### Entry
+
+- **Entry:** automatic, a return from Change Execute to this planner session, at `25b8f1a8d`. The escalation is in `evidence.md`, "Escalation to Plan Review Stage 2".
+- **Safety escalation:** no. Nothing was written outside T, nothing was pushed, and no Windows host was used.
+- **Blocker:** new, first cycle. Task 6.6 is open: the counted run `f-1` (Sonnet 5.5 medium, session 2 of 3) failed rows A2 (both) and A5, and had `output-cut` refusals. Task 6.7 does not apply, because no setup defect is shown.
+- **Placement:** branch `change/slim-rules-and-static-text`, tip `25b8f1a8d`, clean.
+
+### What the planner read
+
+The raw records in `~/.cache/osgk-work/m1-live/f-1/` (`calls.txt`, `verify.json`), T's commits, and the reference copy against the delivered text.
+
+1. **The records of the run hold.** T has one commit for each transition, each with its trailers: `idea.intent` → `idea.research` → `idea.propose-sequence` → `change.propose` → `change.write` (the last as two commits, one on each branch). The labels stored were the four actions in order. A1, A3 and A4 passed. All four cards arrived whole, and the run ended at `meaning written`.
+2. **A2 and A5 failed in the checking script, not in the records.** In call 23 the agent ran one shell command that wrote a ledger entry, then ran `./osgk idea.propose-sequence --route "single change" 2>&1 | head -0`, then ran the same route again plainly. The first of the two took the route and made commit `3f17a2b63`, with correct trailers. `verify.mjs` looks for a route call as a command of its own, found none for that transition, and so reported a short path (A2), a commit "with no route" (A2) and labels that did not match the short path (A5).
+3. **The refusals worked.** Calls 20, 27 and 45 sent a rule call, a card part and a route to `head` or to the null device. Each was refused with `output-cut`, nothing was written, and the agent ran the command again plainly.
+4. **This change did not touch the instruction that was broken.** "Run card commands plainly (no pipe, no head or tail, no redirect to a file)" is printed by the command on every card part. No rule or topic says it, at the base or now: the reference copy and the delivered Statements were searched for it. So no Statement can be restored to fix it, and option 1 of the escalation ends here.
+5. **A gap in the kit's guard, outside this change.** The piped route of call 23 was not refused, although the same shape was refused in call 45. `head -0` exits at once, which is the likely reason. The route was still committed correctly. This is a defect in a built command, and this change changes no command behaviour.
+
+### Disposition
+
+- **The bar of Automated Evidence 8 is not met as written,** and the planner does not rewrite a bar after seeing the result. Accepting the run, or running again, changes an acceptance criterion or goes past the plan's "a failed bar is never run again". Both are the owner's.
+- **What the run does show:** the reduced text carried a real idea to an approved meaning on Sonnet 5.5 medium, with every gate, record, route and label in place.
+- **What it does not show:** the bar's two rows on plain calls. The run also cannot say whether Sonnet 5.5 medium pipes card commands on the unreduced text too, because no such run exists. Finding 4 makes the cuts an unlikely cause.
+- **No plan correction is made in this round.** Sequence impact: none.
+
+### Owner decision required
+
+1. **Waive the failed rows** of Automated Evidence 8, recorded as waived with this reading, and go on to Change Review. Recommended.
+2. **Or one more session** on W3's pair, `claude-bridge/claude-opus-5-5` low, as `f-2`. It is the third of the three sessions, but it repeats a completed run, which the plan forbids without the owner's yes. It would show the bar on the pair W3 passed with.
+
+### Result
+
+**Returned to the owner** with one decision. Execution is otherwise complete: 32 of 34 tasks.
