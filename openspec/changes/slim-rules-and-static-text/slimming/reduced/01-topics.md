@@ -2,9 +2,9 @@
 
 **One default route.** Every action has one default `blocked` route to `review.dispose`. Blocked means that a concrete safety, access, external-state or inseparable-work condition prevents progress, and no safe action within the action's current authority can resolve it. Calling a blocker approved does not make it valid.
 
-**When to take it.** Take it when required input is missing, truncated, inaccessible or inconsistent: reconstruct nothing, summarize nothing and ask nothing. Take it also when the target or the authorized entry contradicts the records; when git, identity, validation or the commit fails; when an overlap cannot be separated; when a written entry cannot be reconciled with its approval; when an interrupted write left an artifact partly written; and when review coverage is unbounded or baseline facts are missing or untrusted. An isolated review that fails is not a cause (`reviewer-dispatch`). Otherwise finish the action.
+**When to take it.** Take it when required input is missing, truncated, inaccessible or inconsistent: reconstruct nothing, summarize nothing and ask nothing. A missing prerequisite artifact that the action reads is such a cause. Take it also when the target or the authorized entry contradicts the records; when git, identity, validation or the commit fails; when an overlap cannot be separated; when a written entry cannot be reconciled with its approval; when an interrupted write left an artifact partly written (on re-entry the procedure runs from its first step and writes only what is missing); when the command finds an incomplete correction packet; and when review coverage is unbounded or baseline facts are missing or untrusted. An isolated review that fails is not a cause (`reviewer-dispatch`). Otherwise finish the action.
 
-**Owner questions.** An owner decision, permission or direction is asked only at a step whose `Stop` permits it. At any other step it is a blocker, and the blocker entry gives the question exactly as you mean it (`sessions.owner-questions`).
+**Owner questions.** An owner decision, permission or direction is asked only at a step whose `Stop` permits it. At any other step it is a blocker, and the blocker entry gives the question exactly as you mean it, as what would unblock the action, and names the session that asks (`sessions.owner-questions`).
 
 **The entry.** The route writes the blocker entry to the target's ledger: what stopped, at which step, and what would unblock it. Where possible, analyse a material planning correction into an exact proposal first, so that `review.dispose` receives a decision to make and not a symptom.
 
@@ -24,7 +24,7 @@
 
 **Base and checkpoint.** The `base` an entry carries is the commit the command observed at entry. It is not the checkpoint the route committed.
 
-**A direction for a later point.** An owner direction about what must happen at a later boundary is recorded as the approval on the entry that the boundary's step reads, such as the review entry's `execution-approved` property. It is applied and discharged when that boundary is reached, and it is never copied into a route. A stop, hold or no-write direction for the current session lives in the session and needs no record.
+**A direction for a later point.** An owner direction about what must happen at a later boundary is recorded as the approval on the entry that the boundary's step reads, such as the review entry's `execution-approved` property. It is applied and discharged when that boundary is reached, and it is never copied into a route. A stop, hold or no-write direction for the current session lives in the session and needs no record. A receiving action checks the exact result of its predecessor and its own gate, under the unchanged originating authority, even when the entry names differ.
 
 ## findings-route
 
@@ -44,7 +44,7 @@
 
 **Approval stops.** Do not ask again at an approval stop when what was approved is unchanged, unless an open item routed to that stop is an owner question for it.
 
-**Follow-ups for this target.** A follow-up for this target is input to verify, not a finding to apply. Take it up within this action's own procedure and approval: check its analysis note and its evidence as claims, and write no copy of them. A change to the objective, the sequence or the plan is developed and approved here. An `unconfirmed` follow-up is not shown, and the three workers are shown none.
+**Follow-ups for this target.** A follow-up for this target is input to verify, not a finding to apply. Take it up within this action's own procedure and approval: check its analysis note and its evidence as claims, and write no copy of them. A change to the objective, the sequence or the plan is developed and approved here. An `unconfirmed` follow-up is not shown. The three workers are shown none: the action that launches a worker tells it what it needs to know from them.
 
 **What to do with one.** Then settle it with the helper:
 
@@ -64,7 +64,7 @@
 
 **Write it at the time.** Add the follow-up when you notice the item, with `osgk follow-up add`. Write its analysis note yourself, from what you saw, so that a reader at the destination sees at once why it matters, what the owner wanted and what the evidence shows. The note has nine headings: the primary target, and why it is this target; why it matters; the owner's intent, in their words when they raised it; what happened; the evidence, as links to a commit, file or entry and never as copies; related targets, for context only; the likely cause; a possible fix, or a new idea's outline; and what you did not check. Write "not applicable" under a heading that does not fit.
 
-**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point`. If the owner answers "drop", run `osgk follow-up drop`. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and the named target only.
+**The owner raised it.** When the owner's message contains the item, or the owner has told this session to note such items for that target, add the follow-up with the owner's words. Tell the owner in one sentence, "Noted for X: …", and carry on. If the owner names another target, run `osgk follow-up point` to it with their words. If the owner answers "drop", run `osgk follow-up drop` with their words. If the owner answers "now", do as "Start now" says. An instruction to note such items holds for this session and the named target only.
 
 **You raised it.** When the item comes from your own work, or from a review finding that belongs to another target, add the follow-up without the owner's words. It is `unconfirmed`, and its destination does not see it yet.
 
@@ -80,13 +80,13 @@
 
 **At the destination.** Each action on an idea or a change starts with the open follow-ups for its target and treats each one as input to verify (preamble `open-items`).
 
-**During execution.** While a change is being executed, the session that runs `change.execute` checks for a new follow-up for the change at each task boundary. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`, which decides what the follow-up touches. The executing session does not judge it.
+**During execution.** While a change is being executed, the session that runs `change.execute` checks for a new follow-up for the change at each task boundary: before it hands out the first unit, and each time it has verified the units in hand. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`, which decides what the follow-up touches. The executing session does not judge it.
 
 **Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY runs no action, so no route can commit a follow-up. Offer the item to the owner, and say that it is lost as project context unless it is recorded. With the owner's yes, enter the `idea.intent` of the idea the item belongs to, or create that idea through "approve and leave for now". That action adds the follow-up.
 
 **In OPERATE.** When the operation you are running is itself the project's way of capturing such items, follow that operation's own procedure (`routing.working-mode`, "OPERATE"). A defect or an enhancement noticed in the capability being operated belongs to the project that owns the capability: offer it as "Outside GOVERNED" says.
 
-**Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. Ask the owner whether to raise it in that repository. On a yes, remove sensitive detail from the note and start a planner session in a qualified checkout of that repository on this host (`sessions.another-repository`). If there is no such checkout, give the owner the sanitized note to take there by hand.
+**Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. Ask the owner whether to raise it in that repository. On a yes, remove sensitive detail from the note and start a planner session in a qualified checkout of that repository on this host (`sessions.another-repository`). It enters that repository's own `idea.intent`; until the Governance Kit runs these actions, it uses the kit's Improvement Capture workflow (`osgk-improvement-capture`). If there is no such checkout, give the owner the sanitized note to take there by hand.
 
 **Excluded work.** Useful work the current target leaves out (optional, deferred or unrelated) is noted as a follow-up. An observation or finding never adds itself to the active scope, and it becomes an idea only through `idea.intent` and the owner's approval there.
 

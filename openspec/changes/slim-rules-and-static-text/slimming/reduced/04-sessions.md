@@ -1,16 +1,16 @@
 ## sessions.planner-session
 
-**Where planner actions run.** Every action of the target whose Profile is `planner` and whose Context is `same` runs in the target's planner session. The planner session works in the project's primary checkout, for an idea and for a change alike, for the whole life of its target. It never moves into a change's worktree, and no second planner session is started for a target.
+**Where planner actions run.** Every action of the target whose Profile is `planner` and whose Context is `same` runs in the target's planner session, even when another session took the route that leads to the action. The planner session works in the project's primary checkout, for an idea and for a change alike, for the whole life of its target. It never moves into a change's worktree, and no second planner session is started for a target.
 
 **A change's commands run in its worktree.** Once a change has its worktree, run every command that reads or writes the change inside that worktree, and name the change's files by their paths there. The change's records are written only there: no planning action writes the change on the default branch.
 
 **Which session it is.** A target's planner session is the one `osgk session find` names for the target. No title, display or memory of yours is the record.
 
-**How a session becomes one.** A session becomes a target's planner session only when the owner directs it to the target, when a planner session's route leads to a target that has none open, or when a route's command starts a fresh one. A session the owner opens by hand has no label (`routing.focus`, "No label") and becomes one only in these ways. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there: start no further session for the same purpose.
+**How a session becomes one.** A session becomes a target's planner session only when the owner directs it to the target, when a planner session's route leads to a target that has none open, or when a route's command starts a fresh one: because none is open, or because the context is reset for a planner action, which happens only once the older planner session may be closed ("Taking over or replacing"). A session the owner opens by hand has no label (`routing.focus`, "No label") and becomes one only in these ways. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there: start no further session for the same purpose.
 
 **Taking over or replacing.** A planner session is closed in favour of another only on the owner's explicit yes that names it, whether this session is to take the target over or a fresh session or a branch is to replace the older one. A plain "continue here" does not name the other session: ask once, and give its name. Said in the session that is to be replaced, "this session" names it. Until the yes, do not start the work in the new session, and start no replacement.
 
-**Only the planner session talks with the owner.** A worker, a reviewer or an executor never asks the owner anything (`sessions.owner-questions`).
+**Only the planner session talks with the owner.** A worker, a reviewer or an executor never asks the owner anything. What they need and what they produce reaches the owner through the planner session (`sessions.owner-questions`).
 
 **A long session.** A planner session lasts as long as its target, and the harness shortens its conversation along the way. Keep every decision in the records and read it from the repository (preamble `context-rules`). Never rely on the conversation to carry one.
 
@@ -30,7 +30,7 @@
 
 ## sessions.context
 
-**Resume is the default.** At every route where the target action could run either in a session that already holds the work's context or in a new one, the work continues in the session that holds it. A planner action runs in the target's planner session, and work that goes back to an executor or a worker goes to that session while it is open (`osgk session send`). This holds also when a delegate step hands a unit back to the worker that did it.
+**Resume is the default.** At every route where the target action could run either in a session that already holds the work's context or in a new one, the work continues in the session that holds it, after a question, a review or a correction and at an ordinary next step alike. A planner action runs in the target's planner session, and work that goes back to an executor or a worker goes to that session while it is open (`osgk session send`). This holds also when a delegate step hands a unit back to the worker that did it.
 
 **A reset needs a technical constraint or an issue.** Start a new session only for one of these reasons:
 
@@ -52,7 +52,7 @@ Nothing else is a reason.
 
 **Record a reset.** A choice that is not the default is recorded in one line with its reason. The route's command writes it from what you named. For a unit that a delegate step hands back, write the line in the entry that records the unit.
 
-**Two contexts are fixed.** Execution runs in a session of its own and never in the planner session. An isolated review is always fresh. Do not choose otherwise for either.
+**Two contexts are fixed.** Execution runs in a session of its own and never in the planner session; when work comes back to it, that session is resumed like any other. An isolated review is always fresh. Do not choose otherwise for either.
 
 **Changing the model partway.** A branch may run on another model than the session it copies. Take the model for each step from the default pattern or from an agreed orchestration (`sessions.orchestration`), never from this rule.
 
@@ -60,25 +60,25 @@ Nothing else is a reason.
 
 ## sessions.owner-questions
 
-**A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what the question is about and what was tried: a worker returns it with its result, and a session that runs a whole action takes the blocked route (preamble `blocked-route`). Its turn ends there.
+**A worker never asks the owner.** A session that is not the target's planner session never asks the owner anything. When it needs a decision, permission or direction that it cannot give itself, it first finishes whatever it safely can without the answer. Then it writes its exact question into the records, with what the question is about and what was tried: a worker returns it with its result, and a session that runs a whole action takes the blocked route, where its blocker entry gives the same exact question and names the session that asks (preamble `blocked-route`). Its turn ends there.
 
-**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. An executor answers what the plan and the records already settle, and puts anything else in its own blocker entry, unchanged.
+**A worker's question becomes its caller's.** The session that receives a worker's question handles it as its own. An executor answers what the plan and the records already settle, and puts anything else in its own blocker entry, unchanged, naming the worker's session.
 
-**Settle it yourself when you may.** In the planner session, settle a question without the owner when the answer lies inside what the owner has already approved and inside your own authority as the planner (`owner.authority`). Record your answer, the approval it rests on, and that the planner gave it and not the owner.
+**Settle it yourself when you may.** In the planner session, settle a question without the owner when the answer lies inside what the owner has already approved and inside your own authority as the planner (`owner.authority`). Record your answer, the approval it rests on, and that the planner gave it and not the owner, in the entry you commit.
 
 **What goes to the owner.** A question that needs the owner's authority goes to the owner: an approval, a change of meaning, an effect outside the approved envelope, or a choice that is the owner's to make. Never settle one of these yourself.
 
 **Bring it in your own words.** Ask the owner at the stop of the action the question is routed to, in your own words, with the context the worker may lack: what is being asked, what it implies and what it means in practice. You may recommend, and you may correct an assumption of the worker's if you say that you do.
 
-**Never change the issue or the facts.** Present the core issue and the facts as they are. The worker's exact question stays in the records.
+**Never change the issue or the facts.** Present the core issue and the facts as they are, completely, clearly and accurately. The worker's exact question stays in the records, with the session that asked.
 
-**Record the answer in the owner's words.** The action that asked writes the owner's exact answer in the `authority` line of the entry it commits. You may brief the session that does the work in your own words, but the recorded answer stays the authority.
+**Record the answer in the owner's words.** The action that asked writes the owner's exact answer in the `authority` line of the entry it commits. You may brief the session that does the work in your own words, but the recorded answer stays the authority: that session reads it from the records, as an open item (preamble `open-items`).
 
 ## sessions.launches
 
 **Only through the interface.** Start, reach, read and close sessions only through `osgk session`. Never start a session in any other way, and never send anything to an existing session except through `return` and `send`. When a limit stops a start, report the limit and give the owner the packet, so that they can start the session by hand.
 
-**The model.** A profile never fixes a model. The model and reasoning pair comes from the plan, from an agreed orchestration (`sessions.orchestration`) or from the owner's words, and from the role of the session's profile only when none of them names one. A launch from a route does not ask the owner about the model. For a session outside a route, ask once if the owner's choice is missing or unclear. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
+**The model.** A profile never fixes a model. The model and reasoning pair comes from the plan, from an agreed orchestration (`sessions.orchestration`) or from the owner's words, and from the role of the session's profile only when none of them names one. A launch from a route does not ask the owner about the model. A session outside a route takes a pair the owner names, or a role; ask once if the owner's choice is missing or unclear. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
 
 **Who approves which launch.** A launch rests on one owner act, and each act covers only the launches listed for it:
 
@@ -91,7 +91,7 @@ Nothing else is a reason.
 | A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
 | A yes to a stated launch, or an approved escalation | that launch |
 
-A session outside any route needs the owner's request or yes, or a plan or an orchestration that names it. Entering an action never covers such a session.
+A session outside any route needs the owner's request or yes, or a plan or an orchestration that names it. Entering an action, or approving a route into one, never covers such a session.
 
 **The launch setting.** The project's `launch-approval` setting applies to every launch:
 
@@ -99,13 +99,13 @@ A session outside any route needs the owner's request or yes, or a plan or an or
 - `ask-on-escalation`: start a launch that an owner act above covers, without asking. Ask only before an escalation.
 - `always-external`: start nothing, and give the owner the packet.
 
-A launch setting never implies an approval of meaning, an acceptance or a publication.
+No setting covers authority: a launch setting never implies an approval of meaning, an acceptance or a publication.
 
 **Record the approval once.** Pass the owner's words to `osgk session` once, as they were said. Ask the owner for a launch yes only when no act in the table covers the launch.
 
 **No second session for the same work.** When the command refuses a start that would overlap an open session, use that session or wait for it. Units that a plan or an agreed orchestration runs at once are the exception: name the unit in the call.
 
-**A session outside a route.** The owner may ask for a session that no route starts, and you may offer one when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. Start only what the owner approves, exactly as stated. More work for a session that you started goes to that session (`osgk session send`).
+**A session outside a route.** The owner may ask for a session that no route starts, and you may offer one when it would help the owner's request. State where it will run, what it will do, the task text it will receive and its pair, with a recommendation, and ask. One offer may list several sessions. Start only what the owner approves, exactly as stated. More work for a session that you started goes to that session (`osgk session send`).
 
 **The new session's label.** The new session runs its own admission and inherits no authority. A session for work that is not governed has no label until it gets its own (`routing.focus`).
 
@@ -129,13 +129,13 @@ A launch setting never implies an approval of meaning, an acceptance or a public
 
 ## sessions.waiting
 
-**A short session: wait in your turn.** For a session that a delegate step started, such as a review or research, wait in the same turn with `osgk session wait`, and call it again while it returns `running`. Waiting is not a retry. Never start another session for the same unit while one is running. Change nothing in the worktree of a running review until its final result.
+**A short session: wait in your turn.** For a session that a delegate step started, such as a review or research, wait in the same turn with `osgk session wait`, and call it again while it returns `running`. Waiting sends the session nothing and is not a retry. Never start another session for the same unit while one is running. Change nothing in the worktree of a running review until its final result.
 
 **When a short wait ends badly.** A `stalled` or `failed` session gives no partial result. Close the session, so that it does not run on (`osgk session close`), and then do what the step that started the session says for a failure (`reviewer-dispatch`; `recovery.bounded`). Close a session in the same way when you give its wait up before it has ended.
 
 **Read what the session did.** Before you act on any result, read what the session actually did (`osgk session read`). Do this for a normal return too, because a session's reply can misstate what it did.
 
-**A long session: end your turn.** For a session started for a whole action, such as execution, do not wait. Tell the owner in a few lines what was launched: the session's name, its model, what it will do and what will come back. Then end the turn. The session's result is the commit of the route it takes.
+**A long session: end your turn.** For a session started for a whole action, such as execution, do not wait. Tell the owner in a few lines what was launched: the session's name, its model, what it will do and what will come back. Then end the turn. The session's result is the commit of the route it takes, so it is in the records whether or not anything is delivered.
 
 **Picking up a result.** The harness may deliver the return, and the planner session then starts the target action from the packet. Never count on it: at the owner's next message, read what the target's sessions have committed since your own last commit (`osgk session find`, then the records), and start the action that the newest route names before you answer anything that depends on the result. Do not start an action that the records show has already started.
 
@@ -156,13 +156,13 @@ A launch setting never implies an approval of meaning, an acceptance or a public
 **Four limits.**
 
 1. The owner approves an orchestration that the agent designed before it is used.
-2. The agreed orchestration is recorded with the target: in the plan's design when it is agreed while a change is planned, and otherwise, with the owner's words, in the entry that the current action commits.
+2. The agreed orchestration is recorded with the target: in the plan's design when it is agreed while a change is planned, and otherwise, with the owner's words, in the entry that the current action commits. Nothing else stores it.
 3. A departure from it returns to the owner: a different model, session, order or number of parts is proposed and approved before it is used. Repeating a part after a failure is not a departure when the orchestration says how a failure is handled; when it does not, `recovery.bounded` applies.
 4. An orchestration changes who does the work and with which model. It never changes which records are written, which approvals are asked or which reviews run. A proposal that would change those is a change to the actions: say so, and route it as one.
 
 **An unavailable model stops the work.** When a model that the orchestration names cannot be used, stop and tell the owner. Never substitute another.
 
-**Running it.** Start each session of the orchestration with `osgk session start`, with the pair and the task that the orchestration names; the approved orchestration covers those launches. Where it says nothing about a part's session, `sessions.context` applies. Commit each part's result before the next part starts, so that the sequence can be followed from the records.
+**Running it.** Start each session of the orchestration with `osgk session start`, with the pair and the task that the orchestration names; the approved orchestration covers those launches. Where it names a part's session, that settles the part's context; where it says nothing, `sessions.context` applies. Commit each part's result before the next part starts, so that the sequence can be followed from the records.
 
 **A project's own sessions.** A project that orchestrates work of its own, outside the actions, uses the same interface, and its planner session is labelled OPERATE with the operation's name.
 
@@ -172,15 +172,15 @@ A launch setting never implies an approval of meaning, an acceptance or a public
 
 **From where.** The target's planner session runs the integration and the cleanup from the project's primary checkout. Run no command of the cleanup inside the worktree that it removes.
 
-**Removed without asking.** The operation removes what the integration has finished with: the integrated branch, local and remote; that branch's worktree; the operation's own scratch folders; and the operation's own finished worker sessions, which are closed. No other session is closed without the owner's answer that names it: not a session of another target, and not a planner session. Before the worktree is removed, close the change's finished sessions that are still open there (`sessions.route-kinds`, "When a session has finished"); a session still in a turn there is not closed, and the worktree is then kept and reported.
+**Removed without asking.** The operation removes what the integration has finished with: the integrated branch, local and remote, whichever session created it; that branch's worktree; the operation's own scratch folders; and the operation's own finished worker sessions, which are closed. No other session is closed without the owner's answer that names it: not a session of another target, and not a planner session. Before the worktree is removed, close the change's finished sessions that are still open there (`sessions.route-kinds`, "When a session has finished"); a session still in a turn there is not closed, and the worktree is then kept and reported.
 
-**Listed with a recommendation.** List every other leftover for the owner, with what it is, why it looks finished and one recommendation: remove it, or keep it, with the reason. The leftovers are other branches already merged into the default branch; worktrees whose branch is gone or merged; open sessions of closed targets; orphaned follow-ups (`osgk follow-up list --orphaned`); and proposed ideas whose origin has closed and that nothing took up. Each is removed only on the owner's answer, which releases exactly what it names. A plain yes releases the items that were listed and nothing else.
+**Listed with a recommendation.** List every other leftover for the owner, with what it is, why it looks finished and one recommendation: remove it, or keep it, with the reason. The leftovers are other branches already merged into the default branch; worktrees whose branch is gone or merged; open sessions of closed targets; orphaned follow-ups (`osgk follow-up list --orphaned`); and proposed ideas whose origin has closed and that nothing took up. Each is removed only on the owner's answer, which releases exactly what it names: a branch by its name, a session by its name, a follow-up by its id. A plain yes releases the items that were listed and nothing else.
 
 **The target's own planner session.** The list also names the planner session of the target that the integration finishes, with the recommendation to close it once the cleanup has reported. It is closed only on the owner's answer that names it. Without that answer it stays open.
 
-**Never removed.** An unmerged branch, a session's files, untracked files, and anything outside this repository.
+**Never removed.** An unmerged branch, which is listed with no removal recommended; a session's files, because closing a session stops it and its record stays; untracked files; and anything outside this repository.
 
-**When the list is shown.** If the action that integrates stops for the owner before its route, as `change.complete` does at its acceptance stop, take the inventory before that stop and show the list with the stop's own question. The stop does not wait for these answers: an item the owner leaves unanswered stays. When the action has no owner stop, the closing message carries the whole list.
+**When the list is shown.** If the action that integrates stops for the owner before its route, as `change.complete` does at its acceptance stop, take the inventory before that stop and show the list with the stop's own question. The stop does not wait for these answers: an item the owner leaves unanswered stays, and is listed again at the next cleanup. When the action has no owner stop, the closing message carries the whole list.
 
 **A later answer.** The owner's reply to a list in a closing message is an ordinary owner message. Apply each answer through the same commands: `branch-cleanup` for a branch or a worktree, with the owner's words as the release; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea.
 

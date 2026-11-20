@@ -30,7 +30,7 @@ No command carries any of these rules. A cut here is method: something a capable
 | 5.1–5.5 | method | shorten | The four moves become one paragraph. What stays is what a model would not supply: both baselines, what is not a lower bound, and the four classes of addition. The long lists of dimensions are cut. |
 | 6.1 | boundary | shorten | Proportion. |
 | 6.2 | description | cut | Says at which step of which action the comparison is made. Each of those steps cites the rule and says so. |
-| 7.1 | boundary | cut | "At every planning and implementation decision" in the first paragraph covers implementation. |
+| 7.1 | boundary | shorten | The smallest implementation, with its two duties: record why required complexity is necessary, and send a plan-changing result to review. Put back after Change Review round 1. |
 | 8.1–8.2 | boundary | keep | What is shown before an approval, and that a bare claim does not count. |
 | 9.1 | boundary | shorten | Repeat when the result grows. The list of thirteen dimensions is cut to four. |
 | 9.2 | method | cut | No quota of alternatives; nothing asks for one. |
@@ -56,7 +56,7 @@ No command carries any of these rules. A cut here is method: something a capable
 | 11.1 | boundary | keep | Never a form. |
 | 11.2 | boundary | cut | "A new manual input for what the system could observe or restore" in the pause paragraph says it. |
 | 12.1, 12.3 | boundary | keep | The early real-use check. |
-| 12.2 | boundary | cut | "Authorized" in 12.1, and the safeguards of every mode. |
+| 12.2 | boundary | shorten | Put back after Change Review round 1: the sentence adds a limit that the paragraph named as its cover does not state. |
 | 13.1 | description | cut | Lists what the review steps check; `review.planning` and `review.delivery` state their own checks. |
 | 14.1–14.2 | boundary | shorten | A comprehension failure is a finding and no edit authority. |
 

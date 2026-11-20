@@ -48,7 +48,7 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 **Target kinds.** A target is an idea or a change, new or existing, and each action works on exactly one. A change belongs to one idea, as its single change or as one item of its sequence.
 
-**Resolving a reference.** Use a named target. Otherwise take it from the conversation, or from the repository when only one candidate exists (`active-changes`). When it is still ambiguous, ask: list the few most recently changed candidates and recommend one. Always say which target is being used.
+**Resolving a reference.** Use a named target. Otherwise take it from the conversation, or from the repository when only one candidate exists (`active-changes`). When it is still ambiguous, ask: list the few most recently changed candidates, each with its name, its status and when it last changed, and recommend one. Always say which target is being used and how to choose another.
 
 **Evidence on demand.** Read the project inventory and the ideas' summaries (facts `project.inventory`, `idea.summary`) when evidence is needed to identify a target or tell candidates apart, not for every message. Facts are evidence, never permission.
 
@@ -58,13 +58,13 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 **Before creating a target.** Before you create anything for a new idea or change, check afresh, without writing, that no target already has its name (helper `target-creation-check`). An exact collision, active or archived, stops creation until the owner decides to reuse or rename. A related target with a different name is reported for the owner's judgment. A clear result grants nothing else.
 
-**The repository.** Decide which repository owns the target before naming a path or writing: the project's own, or the Governance Kit's for the kit's own behaviour. When ownership cannot be resolved, stop, give the owner the item with sensitive detail removed to take there by hand, and do not record it in this repository instead. A target found in the wrong repository is moved, with an approval for the move, never copied.
+**The repository.** Decide which repository owns the target before naming a path or writing: the project's own, or the Governance Kit's for the kit's own behaviour. When ownership or the kit repository's identity cannot be resolved, stop, give the owner the item with sensitive detail removed to take there by hand, and do not record it in this repository instead. A target found in the wrong repository is moved, with an approval for the move, never copied.
 
 **Strategy.** Strategy (priorities, order, dependencies across changes) goes to an idea with a sequence, never into a change. A strategic request made during other work is a follow-up or a switch, and it leaves the current target as it is.
 
 ## routing.entry-action
 
-**Latest admitted action.** Enter the latest admitted action of the target's workflow: the action furthest along the workflow that the target's records allow to start now, not the action run most recently. Enter another admitted action only when the owner asks. When several items of a sequence are admitted, offer the earliest and let the owner pick another. A closed idea admits nothing: new work is a new idea.
+**Latest admitted action.** Enter the latest admitted action of the target's workflow: the action furthest along the workflow that the target's records allow to start now, not the action run most recently. Enter another admitted action only when the owner asks. When several items of a sequence are admitted, offer the earliest and let the owner pick another. A closed idea admits nothing: new work is a new idea, and an idea that became a change is routed as that change.
 
 **Say it before starting.** State the action about to be entered and its scope, and wait for the owner, unless their request named that action and target.
 
@@ -72,13 +72,13 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 **Unclear position.** When the current position is unclear, rebuild it from the target's records, the predecessor's result and the owner's current direction, never from the entry alone. Stop the affected work if it cannot be resolved safely.
 
-**The action checks admission.** Choosing an action admits nothing and authorizes no effect: the action command checks admission from the records, and the action keeps its own prerequisites, approvals and stops. A request for an action the records do not admit goes to the action they do admit, and creates no competing state.
+**The action checks admission.** Choosing an action admits nothing and authorizes no effect: the action command checks admission from the records, and the action keeps its own prerequisites, approvals and stops. A request for an action the records do not admit goes to the action they do admit (incomplete planning to its planning action, unfinished execution to `change.execute`, a completed delivery to `review.delivery`), and creates no competing state.
 
 **Not owner entries.** `review.dispose`, the three workers (`research.execute`, `execute.worker`, `review.worker`) and a correction's re-entry of `change.write` are reached only by a route. An owner request to correct written work is feedback (`routing.feedback`).
 
 **Owner-requested review.** The owner may ask for a review of an eligible sequence, complete plan or completed delivery at any time. It runs the same review action under the same rules, and the request grants authority to review only.
 
-**Direction that is also an approval.** An owner direction that names an action is also the answer to the stop that guards it when it covers exactly what that stop presents. Asking to execute a reviewed plan that is held as "plan only" is the owner's word to start it: `review.planning` is entered again and records the owner's words. When the plan is unchanged since it passed, repeat no check.
+**Direction that is also an approval.** An owner direction that names an action is also the answer to the stop that guards it when it covers exactly what that stop presents. Asking to execute a reviewed plan that is held as "plan only" is the owner's word to start it: `review.planning` is entered again and records the owner's words. When the plan is unchanged since it passed, repeat no check: the recorded results of the review steps stand.
 
 **Separate requests.** A separately requested strategy correction or independent outcome enters its own target. It is never forced into the current one, and the current target's plan is corrected only for what the request actually changes in it.
 
@@ -86,9 +86,9 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 ## routing.feedback
 
-**An open line.** Owner feedback on drafted or approved work (an intent, research, a sequence, a plan, a delivery) is written as an open line of a review entry in the target's ledger, in the owner's words and marked as the owner's. It is routed to `review.dispose`, which verifies it against the whole target and accepts or narrows it. A request for a simple explanation is a question, not feedback.
+**An open line.** Owner feedback on drafted or approved work (an intent, research, a sequence, a plan, a delivery) is written as an open line of a review entry in the target's ledger, in the owner's words and marked as the owner's, apart from the review's own findings. It is routed to `review.dispose`, which verifies it against the whole target and accepts or narrows it. A request for a simple explanation is a question, not feedback.
 
-**No authority.** Feedback grants no authority to correct anything. `review.dispose` decides any correction and routes it to the action whose work it changes (`review.correction-routing`). The action that receives feedback never applies it as it stands.
+**No authority.** Feedback grants no authority to correct anything. `review.dispose` decides any correction and routes it to the action whose work it changes (`review.correction-routing`). The action that receives a question or feedback never applies it as it stands.
 
 **During execution.** Owner input during unfinished execution is kept the same way, and execution continues with what it does not touch. Input that would change the plan reaches `change.write` only by the **correct plan** route of `review.dispose`.
 
@@ -100,7 +100,7 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 ## routing.primary-idea-first
 
-**Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes (helper `active-changes`). Open in full only what plausibly overlaps. Record the candidates compared and the reason for each judgment in the action's review entry, and nowhere else.
+**Reading related ideas.** Read every idea's summary and each sequence's item status (facts `idea.summary`, `sequence.item-status`) and the active changes (helper `active-changes`). Open in full only what plausibly overlaps, and leave the rest unread and unchanged. Judge each as overlapping, related but separate, or unrelated. Record the candidates compared and the reason for each judgment in the action's review entry, and nowhere else.
 
 **Primary idea first.** When a request touches several ideas, pick the primary: for a merge, the idea that keeps the content; for anything that creates a new idea, the new one. Say which it is and why, and enter its ordinary action. Never write into several ideas from one action.
 
@@ -110,7 +110,7 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 **Unclear primary.** When more than one idea could own the request, or the overlap is unclear or split between ideas, stop for the owner with the candidates compared, the reasons and one recommendation, and write nothing.
 
-**Outside a sequence.** Work that an existing sequence covers, or that contributes to its objective, is entered as that sequence's item. It is treated as standalone only on the owner's explicit decision, made after they have seen the relationship, order, dependencies, overlap and risks, and recorded in the change's origin entry.
+**Outside a sequence.** Work that an existing sequence covers, or that contributes to its objective, is entered as that sequence's item. It is treated as standalone only on the owner's explicit decision, made after they have seen the relationship, order, dependencies, overlap and risks, and recorded in the change's origin entry; it changes nothing else.
 
 ## routing.focus
 
@@ -148,7 +148,7 @@ During longer tool work, briefly update the owner on meaningful progress and wha
 
 **Never two.** When the owner asks you to work on a target, and another open session is already that target's planner session, do not start the work here. Tell the owner that session's name, so that they can open it from the harness's list of sessions. Take the work over only on the owner's explicit yes that names that session (`sessions.planner-session`, "Taking over or replacing").
 
-**At each owner message.** When another session is working on your target, do this before you answer. Read what the target's sessions have recorded since your own last commit (`osgk session find`, then the records). If a result has come back, start the action that its route names (`sessions.waiting`, "Picking up a result"). If the session is still running, tell the owner in one line how far it is.
+**At each owner message.** When another session is working on your target, do this before you answer. Read what the target's sessions have recorded since your own last commit (`osgk session find`, then the records). If a result has come back, start the action that its route names (`sessions.waiting`, "Picking up a result"). If the session is still running, tell the owner in one line how far it is: its name, the tasks done and still open in the task ledger, and its last commit.
 
 **No state line.** Write no line of state at the end of a reply. The session's label is its name in the harness's own list of sessions.
 

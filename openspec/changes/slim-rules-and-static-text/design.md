@@ -38,7 +38,8 @@ The roadmap's reading (2026-11-20) judged about 75 KB of the rule text to be des
 - **Decisions.** `keep`, `shorten`, `cut` and `move`. The roadmap names three; `move` is a cut whose text goes to a command's Definition.
 - **A row covers one sentence or a run of them** that share a kind, a decision and a reason. One row per sentence would be 1,435 rows, with most reasons repeated. `S/tools/check.mjs` proves that each sentence is in exactly one row, so nothing is skipped.
 - **Sentences are numbered by a tool**, `S/tools/split.mjs`, so a row's reference is exact and can be checked.
-- **A boundary may be cut only where the same sessions still read it.** The row's reason names where: the same rule, a preamble topic, an always-on rule, or a pasted rule that every action citing this rule also cites. This is the one case the roadmap's "boundary text is kept" does not cover, and it applies its own principle: one statement of a boundary is enough. There are 31 such sentences. `S/tools/check-codelivery.mjs` checks every boundary row, cut or shortened, whose reason names another rule: that rule must reach every card this rule reaches, or the reason must say that the boundary is "kept here". Plan Review found seven rows that failed this, and their sentences were put back.
+- **A boundary may be cut only where the same sessions still read it.** The row's reason names where: the same rule, a preamble topic, an always-on rule, or a pasted rule that every action citing this rule also cites. This is the one case the roadmap's "boundary text is kept" does not cover, and it applies its own principle: one statement of a boundary is enough. There are 28 such sentences. `S/tools/check-codelivery.mjs` checks every boundary row, cut or shortened, whose reason names another rule: that rule must reach every card this rule reaches, or the reason must say that the boundary is "kept here". Plan Review found seven rows that failed this, and their sentences were put back.
+- **What "shorten" may do.** A shortened boundary row says every limit, duty, condition and exception of its sentences in fewer words. It may drop an example from a list of examples when the general statement stays, and a repeat of what the same rule says elsewhere. It may not drop a distinct limit, duty, condition or exception. Change Review round 1 found that the first reduced text broke this in many rows. The planner then read every boundary row of all 61 items against its original and put the lost clauses back (`findings.md`, RF3; `plan-review.md`, round 6). No tool can check this; it rests on that reading and on the Summary reading of Automated Evidence 11.
 - **Alternative rejected:** judging whole rules. It would hide which sentence of a rule is the boundary.
 
 ### D2. A description is cut only when its carrier was read
@@ -102,7 +103,7 @@ One run, to show that the reduced text still carries a real idea from `idea.inte
 - **The pair.** `claude-bridge/claude-sonnet-5-5`, thinking medium. The owner chose it on 2026-11-20, after the plan was stable, in place of W3's `claude-bridge/claude-opus-5-5` low (`plan-review.md`, round 4). [`model-roles.yaml`](model-roles.yaml) names it as the `live-check` role.
   - **One line of the copied driver changes for it:** `PAIR` in `live-check/apparatus/driver.mjs`. Every other byte of the apparatus stays W3's.
   - **What this changes about the proof.** W3's final proof ran on Opus 5.5 low, so this run is no longer the same pair on shorter text. A pass shows that the reduced text carries the idea on Sonnet 5.5 medium. A failure may come from the model or from the cuts, and the run alone cannot say which; it returns to the planner with the transcript.
-- **The bar** (Automated Evidence 8): `verify.mjs` passes every row of A1 to A5 and row B3; `counts.mjs` shows the first call plain, no `output-cut` or `card-not-read` refusal, and every card whole on first delivery; the run ends at `meaning written`, with `change.write` reported not built.
+- **The bar** (Automated Evidence 8): `verify.mjs` passes every row of A1 to A5; row B3 (nothing written before the first approval) is checked by reading `calls.txt`, because `verify.mjs` writes that row only for another kind of run; `counts.mjs` shows the first call plain, no `output-cut` or `card-not-read` refusal, and every card whole on first delivery; the run ends at `meaning written`, with `change.write` reported not built.
 - **No scoring session.** The executor records `verify.json` and the counts. The planner reads them at Change Review.
 - **A failed bar** is not a setup defect and is not run again. It returns to the planner, who looks for the rule concerned; any text can be restored from the reference copy through a plan correction.
 - **What the run cannot show.** One run, one easy task, one model, with owner replies written by the executor from a brief. It shows that nothing broke on that path. It does not show that an agent decides as well on a hard task. The owner accepted that.
@@ -113,26 +114,26 @@ Measured with `render.mjs --sizes` at the base and on a scratch clone of this pl
 
 | Item | At the base | After | New limit |
 |---|---|---|---|
-| `idea.intent` | 92,816 | 66,027 | 73,000 |
-| `idea.research` | 70,862 | 49,227 | 55,000 |
-| `research.execute` | 37,473 | 24,462 | 27,000 |
-| `idea.propose-sequence` | 79,785 | 55,746 | 62,000 |
-| `change.propose` | 107,978 | 77,239 | 85,000 |
-| `change.write` | 101,826 | 68,755 | 76,000 |
-| `change.execute` | 111,101 | 80,154 | 89,000 |
-| `execute.worker` | 43,436 | 28,728 | 32,000 |
-| `change.complete` | 109,981 | 85,712 | 95,000 |
-| `review.planning` | 144,116 | 94,094 | 104,000 |
-| `review.delivery` | 105,026 | 69,797 | 77,000 |
-| `review.worker` | 23,738 | 17,179 | 19,000 |
-| `review.dispose` | 114,556 | 79,531 | 88,000 |
-| Static rule text | 47,749 | 36,715 | 41,000 |
-| Reference small change, designed | 653,622 | 513,450 | 565,000 |
-| Reference small change, in full | 959,527 | 680,651 | 749,000 |
+| `idea.intent` | 92,816 | 72,510 | 80,000 |
+| `idea.research` | 70,862 | 53,058 | 59,000 |
+| `research.execute` | 37,473 | 29,323 | 33,000 |
+| `idea.propose-sequence` | 79,785 | 63,647 | 71,000 |
+| `change.propose` | 107,978 | 86,264 | 95,000 |
+| `change.write` | 101,826 | 78,720 | 87,000 |
+| `change.execute` | 111,101 | 88,353 | 98,000 |
+| `execute.worker` | 43,436 | 33,741 | 38,000 |
+| `change.complete` | 109,981 | 93,505 | 103,000 |
+| `review.planning` | 144,116 | 107,456 | 119,000 |
+| `review.delivery` | 105,026 | 81,151 | 90,000 |
+| `review.worker` | 23,738 | 18,497 | 21,000 |
+| `review.dispose` | 114,556 | 90,491 | 100,000 |
+| Static rule text | 47,749 | 38,133 | 42,000 |
+| Reference small change, designed | 653,622 | 547,353 | 603,000 |
+| Reference small change, in full | 959,527 | 756,099 | 832,000 |
 
 - **The formula** is W1's: the measured figure plus 10%, rounded up to the next 1,000 bytes.
-- **Statements alone:** the static items go from 46,893 to 35,859 bytes (24% less), and the pasted rules from 166,586 to 98,077 (41% less).
-- **Against the preview's estimates.** The preview estimated 55 to 75 KB for the pasted rules and 28 to 33 KB for the static text, and said they were not targets. The table gives 98.1 KB and 36.7 KB. The difference is boundary text: of 1,435 sentences, 1,118 are boundary that is kept or shortened, 31 are boundary stated elsewhere, 95 are method and 191 are description.
+- **Statements alone:** the static items go from 46,893 to 37,277 bytes (21% less), and the pasted rules from 166,586 to 116,503 (30% less). Before Change Review round 1 the figures were 35,859 and 98,077; the difference is boundary clauses that had been dropped inside shortened rows and were put back (`findings.md`, RF3).
+- **Against the preview's estimates.** The preview estimated 55 to 75 KB for the pasted rules and 28 to 33 KB for the static text, and said they were not targets. The table gives 116.5 KB and 37.3 KB. The difference is boundary text: of 1,435 sentences, 1,121 are boundary that is kept or shortened, 28 are boundary stated elsewhere, 95 are method and 191 are description.
 - **`K/docs/card-weight.md`.** In "The budget", the Projected and Limit columns are set from the delivered figures, and the sentence above the table says so. A new section, "After M1", holds the table above with the delivered figures. "The projection" stays as W1's record and is marked as such in one sentence.
 - **Two constants repeat the static text's limit** and follow it: `LIMIT` in `K/bin/agents-block.mjs`, and the figure in the pattern of `K/bin/check-actions.mjs` section 13. Both are 53000 today.
 

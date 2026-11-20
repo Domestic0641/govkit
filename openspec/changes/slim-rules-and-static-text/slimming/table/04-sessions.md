@@ -101,7 +101,7 @@ Command `session`'s Definition already states most of what these rules describe.
 | 14.1 | description | cut | `start` writes the label (Definition, "What `start` does", step 3). |
 | 14.2–14.3 | boundary | keep | No inherited authority. |
 | 15.1–15.3 | boundary | shorten | Where sessions run. |
-| 15.4 | description | cut | `start` refuses a wrong place (Definition, "What `start` checks first"). |
+| 15.4 | description | cut | `start` refuses a primary checkout that is not on the default branch. The code enforces it (`bin/lib/session-ops.mjs`); the Definition does not state it. |
 | 15.5 | boundary | shorten | Another place is named in the launch. |
 | 16.1–18.2 | description | cut | Requirements on a harness's display, held as L1 to L4 in `docs/harness-adapters.md`, and `find`'s overview in command `session`. |
 | 18.3 | boundary | keep | A display is never the record. |
@@ -186,7 +186,7 @@ Command `session`'s Definition already states most of what these rules describe.
 | 13.1–13.2, 13.4, 13.6 | boundary | shorten | When the list is shown. |
 | 13.3, 13.5 | description | cut | Where answers are recorded and what the closing message adds follow from "Report". |
 | 14.1–14.2 | boundary | keep | A later answer and its commands. |
-| 14.3 | boundary | cut | "An item the owner leaves unanswered stays" is in "When the list is shown". |
+| 14.3 | boundary | shorten | Put back after Change Review round 1: the sentence adds a limit that the paragraph named as its cover does not state. |
 | 15.1–15.3 | description | cut | Command `branch-cleanup` guards every removal; its Definition lists each guard and that it reports what it keeps. |
 | 16.1 | boundary | keep | The report. |
 | 16.2 | description | move | What the report says when the primary checkout was kept. Moves to `branch-cleanup`, paragraph "The primary checkout", with 2.4. |

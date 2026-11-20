@@ -42,7 +42,7 @@ The owner confirmed this meaning on 2026-11-20 in the planning session (Pi sessi
 
 **Risks the owner accepted:** nothing tests the reduced text on a hard task before adoption, and Sb, C4, C5 and C6 test it in use; the test session has no guard, and runs on the kit arm that stopped at the plan commit in all eight of W3's kit runs.
 
-**Sizes the preview estimated**, as estimates and not targets: pasted rules 55 to 75 KB; static text 28 to 33 KB. The table decided otherwise (design D8): 98.1 KB and 36.7 KB.
+**Sizes the preview estimated**, as estimates and not targets: pasted rules 55 to 75 KB; static text 28 to 33 KB. The table decided otherwise (design D8): 116.5 KB and 37.3 KB.
 
 ### An owner direction added during planning
 
@@ -121,7 +121,7 @@ The claims below are proved in the order of [`tasks.md`](tasks.md). Results go i
 - **Automated Evidence 3: only the intended text changed.** `slimming/tools/apply.mjs` refuses unless the edited F parses to exactly the intended fields and every other field, action, information entry and fact is unchanged. `git diff` on K shows changes only in the files named under "What Changes".
 - **Automated Evidence 4: the kit's checkers pass and every card is within its new limit.** `check-framework`, `check-actions`, `check-session`, `check-interface`, `check-records` and `check-server` each report no failure, and `render.mjs --sizes` shows every row `ok` against the limits set by the formula.
 - **Automated Evidence 5: no citation by paragraph name is broken.** `slimming/tools/check-leads.mjs` reports no problem that K at the base does not also have.
-- **Automated Evidence 6: each cut description of a command names a carrier that exists.** `slimming/tools/check-carriers.mjs` reports no missing carrier. It lists 62 rows as "by reading", because their reasons name nothing it can look up. Execution reads each of those rows against the reduced text and the named Definition, and for a built command against its code, and records each row's result in `evidence.md`. Change Review reads the record.
+- **Automated Evidence 6: each cut description of a command names a carrier that exists.** `slimming/tools/check-carriers.mjs` reports no missing carrier. It lists 61 rows as "by reading", because their reasons name nothing it can look up. Execution reads each of those rows against the reduced text and the named Definition, and for a built command against its code, and records each row's result in `evidence.md`. Change Review reads the record.
 - **Automated Evidence 7: the new check guards the reference copy.** In `check-framework`, the check passes on the delivered tree and fails on a copy with one section removed and on a copy whose install manifest names `reference/`.
 - **Automated Evidence 8: the reduced text carries a real idea to an approved plan.** One confirming run in T on the delivered tip ([`design.md`](design.md), D7): `verify.mjs` passes every row of A1 to A5 and row B3 (nothing under the idea's folder and no route before the approval message); `counts.mjs` shows the first call plain, no `output-cut` and no `card-not-read` refusal, and every card whole on first delivery; and the run ends at `meaning written`. This is the bar of W3's runs `f-1` and `f-2`, without the scoring session.
 - **Automated Evidence 9: the sizes are recorded.** `evidence.md` and `K/docs/card-weight.md` hold, for each card, the static text and the two totals, the size at the base and the size delivered, from `render.mjs --sizes` at each commit.

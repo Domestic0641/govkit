@@ -222,3 +222,47 @@ The raw records in `~/.cache/osgk-work/m1-live/f-1/` (`calls.txt`, `verify.json`
 - **Outside this change, for the owner:** the guard gap of finding 5 (a route piped to `head -0` was not refused) is not captured anywhere yet.
 
 **Stable.** The delivery goes to Change Review in this session.
+
+## Round 6: plan defects from Change Review round 1
+
+### Entry
+
+- **Entry:** automatic, from Change Review round 1 in this session (`findings.md`, RF2 to RF5), at `508859ae0`. It is one correction round of that delivery review.
+- **Coverage:** `bounded`. The correction restores confirmed meaning ("boundary text stays") and replaces neither the result nor its framing. **Rigor:** Focused. **Stage 1:** in this session.
+- **Baseline:** `508859ae0`, preserved.
+
+### Dispositions and corrections
+
+#### The reduced text dropped boundary clauses (RF3, with RF4's Summary reading)
+
+- **Accepted.** The cause is the planner's: rows marked "shorten" were shortened by dropping clauses, and no check compared a shortened row with its text.
+- **What was done.** The planner read every boundary row marked `shorten` of all 61 changed items against its original, sentence by sentence, and put back each distinct limit, duty, condition or exception that was missing. Rows marked `keep` were compared by a word-coverage script at 90%, and the sentences it listed were read. The 30 boundary rows marked `cut` were read again against the text named as their cover; three were put back (`planning.minimum-sufficiency` 7.1, `sessions.cleanup` 14.3, `planning.outcome-fidelity` 12.2).
+- **What "shorten" may now do** is stated in design D1: drop an example from a list when the general statement stays, or a repeat within the same rule; never a distinct limit, duty, condition or exception.
+- **Effect on the result.** Statements of the pasted rules: 166,586 to 116,503 bytes, 30% less; they were 98,077 before this round. Static items: 46,893 to 37,277, 21% less; they were 35,859. The static rule text renders at 38,133 bytes, with a new limit of 42,000. Design D8 holds every card's new size and limit.
+- **Limit of this correction.** It is a second reading by the same author. `owner.authority` came back to 6,766 of its 7,565 bytes, which shows how much of that rule was boundary. An independent reading is available only if the owner asks for an isolated review of the corrected delivery.
+
+#### Row B3 could never be produced (RF2)
+
+- **Accepted, a plan defect.** Design D7's bar now says that B3 is checked by reading `calls.txt`. For run `f-1` that reading is in `findings.md`, RF2: calls 1 to 6 before the first approval are reads only.
+
+#### The reading records (RF4) and the documents (RF5)
+
+- **Accepted.** Task 8.4 corrects the record of Automated Evidence 6, and the table row for `sessions.launches` 15.4 names the code that enforces it. Tasks 8.6 and 8.7 correct `card-weight.md` and `K/README.md`.
+
+#### Execution
+
+- **Task group 8** applies the corrected text again from the base and resets the limits. It starts no test session.
+- **Rehearsed on a scratch clone** of `508859ae0` with the corrected folder: `check.mjs` 0 problems; `check-codelivery` 0 problems; `apply.mjs --write` 61 changed and the reference copy byte-identical to the delivered one; `check-reference` 0 problems; `check-leads` 55 checked, 0 problems; `check-carriers` 49 found, 61 by reading, 0 missing; with the limits of D8, `check-framework`, `check-actions`, `check-records`, `check-session` and `check-server` 0 FAIL. `check-interface` was not run.
+
+**Minimum sufficiency.** The correction adds text back and one task group. It adds no tool and no new proof beyond the readings already planned.
+
+**Sequence impact:** none.
+
+### Owner decisions
+
+1. **The waiver of round 5 was given on a wrong description** (`findings.md`, RF1). The corrected facts: card 4 was not whole on first delivery; there were four `output-cut` refusals, not two or three; row B3 was never produced and is covered only by a reading; about 5.45 million tokens were used against "about 4.5 million". The owner is asked again, with these facts.
+2. **The run tested the earlier reduced text.** The text that will be delivered has about 18 KB more of the original boundary text in the pasted rules. Whether the third session is used to run the corrected text is the owner's choice.
+
+### Result
+
+**Stable for task group 8.** Acceptance readiness waits for the owner's answer on the two points above and for the bounded Change Review round after group 8.
