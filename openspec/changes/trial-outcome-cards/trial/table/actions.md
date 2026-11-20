@@ -4,7 +4,7 @@ One section for each action. A row names sentences of the action as it stands at
 
 ## idea.intent
 
-Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.intent`. Steps: seven become four. `read-context` joins `develop-objective`; `review-objective` and `review-intent` become the list "A sound objective" and the Self-check section of the intent entry. The record `idea-ledger › review` leaves the Records. Refs dropped: `sessions.planner-session`, `research.sources-and-depth`, `review.rigor`, `routing.close-with-a-trace`, `sessions.context`, `evidence.validate-relative-to-claim`. Options, Stop, Ask, Mutates, Blocked if and the routes are unchanged.
+Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.intent`. Steps: seven become four. `read-context` joins `develop-objective`; `review-objective` and `review-intent` become the list "A sound objective" and the Self-check section of the intent entry. The record `idea-ledger › review` leaves the Records. Refs dropped: `sessions.planner-session`, `research.sources-and-depth`, `review.rigor`, `routing.close-with-a-trace`, `sessions.context`, `evidence.validate-relative-to-claim`. Options, Stop, Ask, Mutates, Blocked if and the routes are unchanged. The Notes are not rewritten: they are not shown on a card, and where they name a removed step they describe the action before the trial. M3 rewrites them.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -16,24 +16,24 @@ Element trace: `history/adopted-drafts/planning.mapping.md`, section `idea.inten
 | read-context 5 | card · shortened | "Compare the objective with … the proposed ideas". The list is in the fact slot `follow-ups.new-ideas`. | owner 2026-11-16 (designs D11, D12 of change `design-routing-follow-ups-and-focus`) |
 | read-context 6–7 | card · kept | | |
 | develop-objective 1 | card · shortened | The first sentence of `develop-objective`. The list of the objective's parts is cut from the sentence: the intent template's headings hold it, and the list "A sound objective", items (a) to (c) and (g), states what each must be. | planning R40, R167, R195, R1026 |
-| develop-objective 2 | removed · held | The intent template has no heading for alternatives or a recommendation, and `change.propose` develops them. What an idea left at its intent settles is the template's headings, the same as for one pursued. | planning R196 |
+| develop-objective 2 | card · kept | In `develop-objective`, after "What you decide". | |
 | develop-objective 3 | card · kept | The owner's decision boundary (A3; B1b H1 kept it). | |
 | develop-objective 4 | card · shortened | "Before the stop, check the objective against this list" and, in `approve-and-pursue-now`, "Present one finished objective, with the recommended defaults". | planning R199, R1044 |
 | review-objective 1 | card · shortened | The list "A sound objective", (a) to (h), in `develop-objective`: one list, used when developing and when checking. "Sensitive content" is cut from the list: the always-on rule `records.privacy` holds it. "The assessment the reviews use" is cut: `review.rigor` is for a review entry, and this action writes none in the trial. | planning R199, R201, R202, R1030, R1034, R1066 |
 | review-objective 2 | card · shortened | "Correct what falls short when the correction stays inside what the owner has said, and raise the rest at the stop." "Do not expand the objective for a nonblocking opportunity" is cut: item (d) and `planning.minimum-sufficiency` hold it. | planning R204, R205, R1067 |
 | review-objective 3 | removed · repeats | Each card states its own layer: "Overlap, found up front" here and "Overlap of the solution" in `change.propose`. | planning R1219 |
 | approve-and-pursue-now 1 | card · kept | | |
-| approve-and-pursue-now 2 | card · shortened | "Present one finished objective … as the intent entry would record it, and say that approval creates no change and authorizes no implementation or external effect." The list of parts is cut: the intent template's headings hold it. | planning R376, R215, R1046 |
+| approve-and-pursue-now 2 | card · shortened | "Present one finished objective … as the intent entry would record it, with its likely value, and say that approval creates no change and authorizes no implementation or external effect." The other parts in the list are cut: the intent template's headings hold them. "Likely value" stays, because the template has no heading for it. | planning R376, R215, R1046 |
 | approve-and-pursue-now 3 | card · kept | | |
 | approve-and-pursue-now 4 | rule (planning.protected-meaning) · shortened | "The pattern": approval is the owner's explicit yes to what was presented, in their own message. That a different shape needs a new approval is sentence 17, kept. | planning R392a, R1156, R220 |
 | approve-and-pursue-now 5 | removed · repeats | `planning.protected-meaning`, "What is not consent", and `owner.authority`, "Advisory, direction and existing grants". | planning R1156 |
 | approve-and-pursue-now 6 | card · kept | | |
-| approve-and-pursue-now 7 | rule (routing.close-with-a-trace) · kept | "At the approval stop". Printed by the route `route elsewhere` when it is taken. The card names the path in one sentence. | |
+| approve-and-pursue-now 7 | rule (routing.close-with-a-trace) · kept | "At the approval stop". The card names the path in one sentence and says to print the rule and show its trace table at the stop, before the owner's choice is final. | |
 | approve-and-pursue-now 8–11 | rule (routing.close-with-a-trace) · kept | "Overlap with an item of another idea's sequence". The card says to print the rule before a split is proposed. | |
 | approve-and-pursue-now 12 | rule (routing.close-with-a-trace) · kept | "At the approval stop". | |
 | approve-and-pursue-now 13 | rule (routing.close-with-a-trace) · shortened | "At the approval stop": "shown here" becomes "shown at the stop", and the rule's own name is dropped. | owner 2026-11-15 (change `design-routing-follow-ups-and-focus`, confirmed meaning) |
 | approve-and-pursue-now 14 | removed · repeats | The always-on topic `follow-ups`, "Asking", says to ask about every unconfirmed follow-up in one list at the action's next stop, and the fact slot `follow-ups.raised` prints them. The proposed ideas brought forward are in "Overlap, found up front", and the Ask asks for the answers. | owner 2026-11-16 (design D10, D12 of change `design-routing-follow-ups-and-focus`) |
-| approve-and-pursue-now 15 | rule (routing.close-with-a-trace) · shortened | "Cleanup", moved there from `routing.follow-up-outcomes`: the orphaned follow-ups are listed at the stop that closes an idea. Printed by the closing route. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| approve-and-pursue-now 15 | rule (routing.close-with-a-trace) · shortened | "Cleanup", moved there from `routing.follow-up-outcomes`: the orphaned follow-ups are listed at the stop that closes an idea. Printed at the stop when a closing path arises. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
 | approve-and-pursue-now 16 | removed · repeats | Sentence 17, kept, and `planning.protected-meaning`, "Write only what was confirmed" and "Wording corrections". | owner 2026-11-02 (A3; B1 design input) |
 | approve-and-pursue-now 17 | card · kept | | |
 | write-intent 1–3 | card · kept | | |
@@ -59,7 +59,7 @@ Element trace: `planning.mapping.md`, section `idea.research`. Steps: six become
 | conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
 | conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. | planning R1176 |
-| delegate-research 1–3 | card · kept | One sentence is added: print the session interface and four session rules before the first launch. | |
+| delegate-research 1–3 | card · kept | One sentence is added: print the session interface and six session rules before the first launch. | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
 
 ## idea.propose-sequence
@@ -97,13 +97,13 @@ Element trace: `planning.mapping.md`, section `change.propose`. Steps: seven bec
 | target-name 2 | card · shortened | "It is approved with the meaning." That the branch and folder are created under the name is `write-meaning` 1. | planning R1191 |
 | single-change-or-sequence 1–3 | card · kept | One sentence is added: for a sequence item, print `roadmap.relationship` and `roadmap.sequencing`. | |
 | approve-meaning 1 | card · kept | | |
-| approve-meaning 2 | card · shortened | Kept: the opening, the specification impact, how each done item is reached, the baseline and what was removed or routed, and the whole clause on the effect envelope. Cut as repeats of `planning.protected-meaning`, "What the explanation conveys": the recommendation and why, before-and-after meaning, the problem and direction, the boundaries that change and stay, the governing item or objective, and the affected artifacts and consequences. | planning R45c, R511, R512, R513, R514, R515, R516, R517, R522c |
+| approve-meaning 2 | card · shortened | Kept: the opening; the before-and-after meaning; the problem, the explored direction and the design decisions with the alternatives rejected; the governing sequence item or standalone objective; the specification impact; how each done item is reached; the baseline and what was removed or routed; and the whole clause on the effect envelope. Cut as repeats of `planning.protected-meaning`, "What the explanation conveys", which is on the card: the recommendation and why ("The practical recommendation, the intended result and why"), the boundaries that change and stay ("the meaning that changes and the meaning, boundaries and non-goals that stay"), and the affected artifacts and consequences ("the affected artifacts and the material consequences for dependencies, risk, documentation, evidence, acceptance and sequence"). | planning R45c, R511, R512, R513, R514, R515, R516, R517, R522c |
 | approve-meaning 3 | card · kept | What approval sets going. | |
 | approve-meaning 4 | removed · repeats | `planning.protected-meaning`, "The pattern" and "Confirm before writing". | planning R524a |
 | approve-meaning 5 | removed · held | The Ask of the stop asks for "the owner's disposition" of an overlap, and item (c) of the list requires every overlap stated with how it is managed. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 6 | rule (routing.close-with-a-trace) · shortened | "Overlap with an item of another idea's sequence": the sentence gains "At `change.propose`" and is otherwise whole. The card says to print the rule first. | owner 2026-11-02 (A3, walkthrough #4) |
 | approve-meaning 7 | rule (routing.close-with-a-trace) · kept | The same paragraph. | |
-| approve-meaning 8 | rule (routing.close-with-a-trace) · shortened | "At the approval stop": "Either needs the trace table, shown at the stop with every cell filled, and every open follow-up for the idea settled." It is the sentence `idea.intent` held too (12 and 13). The closing route prints the rule and commits nothing until the close is complete (trial patch); the card says so in one sentence. | planning R1206, R1207 |
+| approve-meaning 8 | rule (routing.close-with-a-trace) · shortened | "At the approval stop": "Either needs the trace table, shown at the stop with every cell filled, and every open follow-up for the idea settled." It is the sentence `idea.intent` held too (12 and 13). The card says to print the rule and show its trace table at the stop, before the owner's choice is final. | planning R1206, R1207 |
 | approve-meaning 9 | rule (routing.close-with-a-trace) · kept | "At the approval stop". | |
 | approve-meaning 10–11 | removed · repeats | The always-on topic `follow-ups`, "Asking". | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
 | approve-meaning 12 | card · shortened | "Every open follow-up for the idea is settled here: …". The ordinal is dropped. | owner 2026-11-16 (design D11, for-owner Q12) |

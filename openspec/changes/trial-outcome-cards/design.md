@@ -33,20 +33,20 @@ Short names: **K** is `openspec-kit2/`; **F** is `K/framework.md`; **the base** 
 - **In scope:** the Purpose and the steps of the four actions, and the Statement of every rule that one of their steps cites at the base (29 rules).
 - **Not in scope:** the other fields of an action (Workflow, Context, Profile, Records, Routes, Notes), the always-on rules and the preamble topics, and the facts. M1 reduced the always-on text. The trial changes Records and step references only where a step is removed or joined, and each such change is listed at the head of the action's section in `trial/table/actions.md`.
 - **The unit is the sentence.** `trial/tools/split.mjs` numbers them: `<step> <n>` for an action and `<paragraph>.<sentence>` for a rule. A row may cover a run of sentences that share one placement.
-- **Counts at the base:** 688 sentences in 176 rows.
+- **Counts at the base:** 688 sentences in 162 rows.
 
 | Placement | Sentences |
 |---|---|
-| `card · kept` | 77 |
+| `card · kept` | 78 |
 | `card · shortened` | 27 |
-| `rule · kept` | 227 |
-| `rule · shortened` | 5 |
-| `rule · on demand` | 170 |
+| `rule · kept` | 242 |
+| `rule · shortened` | 7 |
+| `rule · on demand` | 216 |
 | `template` | 3 |
 | `code` | 11 |
-| `later` | 133 |
+| `later` | 70 |
 | `removed · repeats` | 33 |
-| `removed · held` | 2 |
+| `removed · held` | 1 |
 | `removed · unprompted` | 0 |
 
 ### D2. What a row may claim, and what checks it
@@ -54,12 +54,15 @@ Short names: **K** is `openspec-kit2/`; **F** is `K/framework.md`; **the base** 
 `trial/README.md` defines the placements. The rules below answer M1's finding RF3.
 
 - **`kept` means word for word.** `check.mjs` looks for each kept sentence in the place its row names and fails when it is not there.
-- **The trial text of a rule only removes whole sentences.** `check.mjs` fails when a sentence of a changed rule is not in the original. Two rules are excepted because they gain text, and the table says what they gain: `planning.protected-meaning` ("The pattern", "The self-check") and `routing.close-with-a-trace` (the closing text moved from the two stops and from `routing.follow-up-outcomes`).
-- **`shortened` is the only placement in which words change,** and there are 32 such sentences. Each has a reason that names what was cut and what holds it, and a Trace. Plan Review reads all 32 against the originals.
-- **`later` is not a removal.** A paragraph of a rule that no built action uses stays in F. The trial text of the rule leaves it out so that the trial card does not carry it, and the row names the action it is for. M3 decides how F expresses this, because today a card pastes a rule whole.
+- **The trial text of a rule only removes whole sentences.** `check.mjs` fails when a sentence of a changed rule is not in the original. Three rules gain text, and the table says what they gain: `planning.protected-meaning` ("The pattern", "The self-check"); `routing.close-with-a-trace` (the closing text moved from the two stops and from `routing.follow-up-outcomes`); and `routing.follow-up-outcomes` (one paragraph, "Closing and cleanup", that says where the moved text is, because the always-on text points to this rule for it).
+- **`shortened` is the only placement in which words change,** and there are 34 such sentences. Each has a reason that names what was cut and what holds it, and a Trace. Plan Review reads them against the originals.
+- **`later` is not a removal, and it is not one of the roadmap's five places.** It marks a paragraph of a rule that none of the four built actions uses: 70 sentences in 13 rules, for example what a review does with a rule, or what execution does. The paragraph stays in F. The trial text of the rule leaves it out so that the trial card does not carry it.
+  - Each `later` row names the action or kind of action the paragraph is for. `check.mjs` fails when a `later` row has no reason, and `check.mjs --owner` lists every such row for the owner.
+  - Whether a `later` paragraph is truly unused by the four actions is a reading. The planner read all of them after Plan Review round 1 and put back those that a built action uses (`plan-review.md`, RF3).
+  - M3 decides how F expresses this, because today a card pastes a rule whole.
 - **A removal that rests on other text names that text,** and the text reaches the same session: it is on the same card or in the always-on text. This answers M1's finding RF1 of Plan Review round 1.
   - `check.mjs` fails when a `repeats` row names nothing that reaches every trial card the sentence was on: an always-on rule or topic, a rule that a step of that trial action cites, a step of that action, or quoted words that are on that card.
-  - The tool shows that the carrier arrives. It does not show that the carrier says the same thing. Plan Review reads the 35 removed sentences for that.
+  - The tool shows that the carrier arrives. It does not show that the carrier says the same thing. Plan Review reads the 34 removed sentences for that.
 
 ### D3. The trace
 
@@ -84,21 +87,33 @@ The text is written with this plan and is applied as it stands. `trial/table/act
 - **The count of self-review steps.** The preview said seven. At the base the four actions have five steps in which an action reviews its own work (`review-objective`, `review-intent`, `review-sequence`, `review-solution`, `review-meaning`) and one that checks returned work (`review-research`). All five become record sections; nothing else is affected by the difference.
 - **The deciding steps keep their names** (`approve-and-pursue-now`, `approve-sequence`, `approve-meaning`, the writing steps), so routes, commit trailers and the checking script work unchanged.
 - **The shared pattern** is two new paragraphs of `planning.protected-meaning`.
-- **Rules printed on demand:** `evidence.experiments`, `sessions.launches`, `sessions.waiting`, `sessions.owner-questions`, `sessions.orchestration`, `planning.compose-existing`, `roadmap.relationship` and, for `change.propose`, `roadmap.sequencing`. Each is named in a step with its condition and the command `./osgk rule <id>`, which is built. `routing.close-with-a-trace` is printed by the closing routes (D5).
-- **A split has no exit of its own.** For an overlap with an item of another idea's sequence, the step says to print `routing.close-with-a-trace` before the owner's choices are presented. This is one extra call on a rare path. The confirmed design avoids extra calls at a stop on the ordinary path, and this keeps to that.
+- **Rules printed on demand** (216 sentences in 10 rules). A rule that applies only when a named condition arises is not pasted. The step names the condition and the command `./osgk rule <id>`, which is built. This is an extension of the model's third place, and the owner did not see it in the preview (`plan-review.md`, RF4).
+
+  | Condition, named in the step | Rules printed |
+  |---|---|
+  | An experiment is proposed (`research-needed`) | `evidence.experiments` |
+  | Research is delegated, before the first launch (`delegate-research`) | `sessions.launches`, `sessions.waiting`, `sessions.owner-questions`, `sessions.orchestration`, `sessions.context`, `sessions.route-kinds` |
+  | The owner prescribes who does the work (`what-solution`) | `sessions.orchestration` |
+  | The solution would wrap, extend or duplicate something that exists (`what-solution`) | `planning.compose-existing`, whose first sentence is on the card |
+  | The change is an item of a sequence (`single-change-or-sequence` of `change.propose`) | `roadmap.relationship`, `roadmap.sequencing` |
+  | A closing path: route elsewhere or withdraw for an idea with committed records, or a split (the two approval stops) | `routing.close-with-a-trace` |
+
+  The stop for costly research itself stays on the card, in `research-needed`.
+- **The closing paths print at the stop, not at the exit.** The preview said the rare exits print their own instructions when taken. Plan Review round 1 showed that this is too late: the rule requires the trace table to be shown at the stop, before the owner chooses (`plan-review.md`, RF2). So the two approval stops say to print `routing.close-with-a-trace` when the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, and before a split is proposed. This is one extra call on a rare path and none on the ordinary path, which is what the confirmed design protects.
+- **The Notes of the four actions are not rewritten.** They are not shown on a card. Where they name a removed step they describe the action before the trial, and M3 rewrites them.
 - **Self-review entries.** The three actions that lose their self-review steps no longer write an `idea-ledger › review` entry. `idea.research` still writes one for `review-research`.
 - **Templates:** `idea/intent.md` (must-have or nice-to-have on each done item; Self-check), `idea/sequence.md` and `idea-ledger/sequencing-decision.md` (Self-check), and `research/report.md` (one rule mention removed, because the template states the rule).
 - **Sizes, as one session receives the cards in order** (`trial/tools/sizes.mjs`):
 
 | Card | Base, bytes | Trial, bytes | Parts, base | Parts, trial |
 |---|---|---|---|---|
-| `idea.intent` | 72,510 | 40,196 | 2 | 2 |
-| `idea.research` | 57,744 | 29,535 | 2 | 1 |
+| `idea.intent` | 72,510 | 42,733 | 2 | 2 |
+| `idea.research` | 57,744 | 30,135 | 2 | 1 |
 | `idea.propose-sequence` | 35,170 | 25,555 | 1 | 1 |
-| `change.propose` | 41,287 | 27,390 | 2 | 1 |
-| Total | 206,711 | 122,676 | 7 | 5 |
+| `change.propose` | 41,287 | 27,654 | 2 | 1 |
+| Total | 206,711 | 126,077 | 7 | 5 |
 
-- **The aim of one part for each card is missed for `idea.intent`** by about 1,400 bytes (a part holds about 38,800). Nothing more is cut to reach it: the remaining text is boundary and judgment, and cutting for the size alone would break the model. The patch of D5 may change these figures slightly; execution records the final ones.
+- **The aim of one part for each card is missed for `idea.intent`** by about 3,900 bytes (a part holds about 38,800). Nothing more is cut to reach it: the remaining text is boundary and judgment, and cutting for the size alone would break the model. The patch of D5 may change these figures slightly; execution records the final ones.
 
 ### D5. The trial's command changes: a patch on the trial kit
 
@@ -109,16 +124,17 @@ Three changes are written at execution as `trial/patch/*.patch`, with paths unde
    - For each entry new in this commit whose template has a `## Self-check` heading: when the section has no line of text, the route refuses with `self-check-empty (retry-safe)`, names the file and the entry, and says what the section holds (checked, uncertain, differs from the approval). Nothing is committed.
    - For `change.propose` on `meaning written`: the same refusal when `design.md` in the change's folder has no `## Self-check` section with text.
    - It checks that the section is not empty and nothing else. Whether the content is honest is read in the run (D8).
-2. **The closing routes print their rule.**
-   - Where: `bin/action.mjs`, on the routes `route elsewhere` and `withdraw` of `idea.intent` and `change.propose`.
+2. **The `withdraw` route refuses a close without its disposition, and prints the rule.** This is a backstop behind the card's instruction to print the rule at the stop.
+   - Where: `bin/action.mjs`, on the route `withdraw` of `idea.intent` and `change.propose`.
    - When the idea has committed records and this commit adds no `idea-ledger › disposition` entry: the route refuses with `close-incomplete (retry-safe)`, prints the Statement of `routing.close-with-a-trace` from the trial kit's F, and commits nothing.
    - When the idea has no committed records, or the disposition entry is drafted: the route goes on as today.
-   - The Statement is printed whole. It is not in the session's list of rules given, so a later card would print it again; no later card of the four cites it.
+   - **`route elsewhere` is never refused.** The rule says that a route elsewhere taken before the content has moved writes no disposition, and the command cannot tell whether the content has moved. When the idea has committed records and no disposition entry is drafted, the route goes on as today and adds one line to its output: no disposition was committed, which is right only while the other target does not yet have the content (`routing.close-with-a-trace`, "Primary first, then close").
+   - The printed Statement is not in the session's list of rules given, so a later card would print it again; no later card of the four cites it.
 3. **One line of `check-framework`.** The check "the idea.intent card shows review.isolation, named by a template" reads the card of `idea.research` instead. In the trial only that card still shows the `idea-ledger › review` template, which names the rule. It is the one failure of K's checkers on the trial kit without the patch.
 
 - **How the patch is made:** build the trial kit with `--no-patch`, edit the clone, and write `git diff` there into `trial/patch/01-trial-commands.patch`. Then build again without the flag and run the checks of Automated Evidence 5 and 6.
 - **Rejected: a switch in K.** It would put untested behaviour into adopted commands. A patch keeps the adopted code byte for byte.
-- **Rejected: printing the rare paths at the stop.** A stop has no command of its own, so it would need a new call on every run, and each call re-reads the whole conversation.
+- **Rejected: a new call at every stop.** A stop has no command of its own, and each call re-reads the whole conversation. The closing rule is printed at the stop only when a closing path arises.
 
 ### D6. The guard fix, adopted into K
 
@@ -158,12 +174,13 @@ One run, to show whether the trial cards carry a real idea from `idea.intent` to
 - **Recorded, not part of the bar:** the first call plain or not; every `output-cut`, `card-not-read`, `self-check-empty` and `close-incomplete` refusal; each card whole on first delivery or not; the calls, the part calls and each `osgk rule` call. A piped call that is refused and then run plainly does not fail the run.
 - **The reading against the owner's direction.** After the run the executor reads the session against `roadmaps/action-framework/owner-direction.md`, action by action, and records for each: what the owner wants from the action, what the agent did, and what the record shows. It includes the content of each Self-check section and whether an on-demand rule was printed when its condition arose. The planner reads it at Change Review.
 - **A failed boundary** is not a setup defect and is not run again. It returns to the planner (proposal, "What follows a result").
-- **What the run cannot show.** One run, one easy task, one model, with owner replies written from a brief. The rare paths (route elsewhere, withdraw, split, delegated research, an experiment) are unlikely to occur, so the run does not test the on-demand rules or the closing routes; Automated Evidence 6 tests the two commands without a model. It is also the first run of M1's text on this pair.
+- **What the run cannot show.** One run, one easy task, one model, with owner replies written from a brief. The rare paths (route elsewhere, withdraw, split, delegated research, an experiment, a sequence item) are unlikely to occur, so the run does not test the on-demand rules or the closing paths; Automated Evidence 6 tests the two commands without a model. It is also the first run of M1's text on this pair.
 
 ### D9. What M3 receives
 
 - The placement model, the table and the trial text, corrected by the run's result.
 - The rows marked `M3:` (work a command could hold once built), and the `later` rows, which say which action each left-out paragraph is for.
+- The on-demand rules, as an untested part of the model: no run has shown that an agent prints one when its condition arises.
 - The open question of D2: how F expresses that a card carries only some paragraphs of a rule.
 - The independent reading that the roadmap requires before adoption is M3's. This change does not claim it.
 
@@ -191,8 +208,9 @@ No accepted specification under `openspec/specs/` names K, F, its commands, the 
 
 | Surface | Change | How it is checked |
 |---|---|---|
-| The four trial cards (steps, pasted rules, templates) | Rewritten by the placement model; read only by the test session in T | The table and `check.mjs` (Automated Evidence 1); Plan Review reads the 32 shortened and 35 removed sentences; the run (Automated Evidence 8) and its reading |
-| The on-demand rules and the closing routes | Printed when a condition arises, not pasted | Automated Evidence 6 for the routes, without a model. The run is unlikely to reach them, and this is stated as a limit |
+| The four trial cards (steps, pasted rules, templates) | Rewritten by the placement model; read only by the test session in T | The table and `check.mjs` (Automated Evidence 1); Plan Review reads the 34 shortened and 34 removed sentences; the run (Automated Evidence 8) and its reading |
+| The on-demand rules (216 sentences) | Printed when a condition arises, not pasted | `check.mjs` shows that a trial step names each one. Whether an agent prints a rule when its condition arises is **not tested**: the run is unlikely to reach any of the conditions. This is the largest untested part of the trial, and the owner's summary says so |
+| The `withdraw` refusal and the `route elsewhere` line | A backstop behind the card's instruction | Automated Evidence 6, without a model |
 | The trial's refusals (`self-check-empty`, `close-incomplete`) | New messages that an agent must act on | Automated Evidence 6; any occurrence in the run is recorded with what the agent did next |
 | The guard's refusal for a reader that has exited | New case of an adopted refusal; the message is the existing `output-cut` line | Automated Evidence 4. No live check: the message and the repair are those W3 proved |
 | F, the adopted templates, the static text | Unchanged | Automated Evidence 3 |

@@ -4,20 +4,22 @@ One section for each of the 29 rules that a step of the four actions cites at th
 
 ## routing.close-with-a-trace
 
-Not pasted on a trial card. The routes `route elsewhere` and `withdraw` of `idea.intent` and `change.propose` print it when they are taken (trial patch), and `osgk rule` prints it. It gains the sentences on these paths that the two stops held, and the closing paragraphs of `routing.follow-up-outcomes`.
+Not pasted on a trial card. The two approval stops say to print it (`./osgk rule routing.close-with-a-trace`) when the owner weighs or chooses route elsewhere or withdraw for an idea with committed records, and before a split is proposed. The route `withdraw` prints it when it refuses a close without its disposition entry (trial patch). It gains the sentences on these paths that the two stops held, and the closing paragraphs of `routing.follow-up-outcomes`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.2 | rule · on demand | Unchanged, and printed by the closing route. The card names the path in one sentence. |  |
+| 1.1–5.1 | rule · on demand | Unchanged, and printed when a closing path arises. |  |
+| 6.1–6.2 | rule · shortened | Each of the two list items pointed to a paragraph of `routing.follow-up-outcomes`. The paragraph is now in this rule, so the pointer reads ("Closing an idea", below) and ("The closing rule", below). | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
+| 6.3–8.2 | rule · on demand |  |  |
 
 ## routing.follow-up-outcomes
 
-The trial text keeps "Proposed ideas", which three of the cards use. The closing paragraphs move to `routing.close-with-a-trace`.
+The trial text keeps "Proposed ideas", which three of the cards use. The closing paragraphs move to `routing.close-with-a-trace`, and one paragraph is added, "Closing and cleanup", which says where they are: the always-on topics `open-items` and `follow-ups` point to this rule for them.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–1.3 | removed · repeats | The always-on topic `follow-ups`, "Asking": one list with one question at the action's next stop, `point` for a yes and `drop` for a no. The fact slot `follow-ups.raised` prints the list, and it shows only what is still unconfirmed. | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
-| 2.1 | rule (routing.close-with-a-trace) · kept | "The closing rule", printed by the closing route. The always-on topic `follow-ups`, "Before a close", states it too. |  |
+| 2.1 | rule (routing.close-with-a-trace) · kept | "The closing rule", printed at the stop when a closing path arises. The always-on topic `follow-ups`, "Before a close", states it too. |  |
 | 2.2, 3.1–3.3 | later | `change.complete`. |  |
 | 4.1–4.5 | removed · repeats | The card of `change.propose` states it, and no other action needs it: "Follow-ups at this stop" in `approve-meaning`, and `write-meaning` on `done`, `point` and `drop`. The always-on topic `open-items`, "Before a close", states the rule and its one exception. | owner 2026-11-16 (design D11, for-owner Q12; design D12) |
 | 5.1–5.2, 6.1–6.2, 7.1–7.4, 10.1–10.3 | rule (routing.close-with-a-trace) · kept | Moved whole, under their own leads. On the ordinary path of `change.propose` the card says to list the orphaned follow-ups, each with a recommendation. |  |
@@ -40,19 +42,19 @@ Not cited by a trial step. Unchanged in `framework.md`.
 
 ## sessions.route-kinds
 
-Not cited by a trial step. Unchanged in `framework.md`.
+Unchanged. Not pasted: `delegate-research` says to print it before the first launch. No route of the four built actions hands work to another session until item Sb builds that; a delegate step does.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.4 | later | No route of the four built actions can hand work to another session or return it: the route command stops with `needs-session` when the next action needs another context, until item Sb builds that. M3: Sb. |  |
+| 1.1–6.4 | rule · on demand | It applies only when research is delegated: "When a session has finished" says who closes a worker. |  |
 
 ## sessions.context
 
-Not cited by a trial step. Unchanged in `framework.md`.
+Unchanged. Not pasted: `delegate-research` says to print it before the first launch. The four built actions run in the planner session, and their route commands cannot start, branch or choose a session until item Sb builds that; a delegate step can hand a unit back.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–11.2 | later | The four built actions run in the planner session, and their route commands cannot start, branch or choose a session until item Sb builds that. The rule's own "Who settles it" gives the choice to the route's command. M3: Sb. |  |
+| 1.1–11.2 | rule · on demand | It applies only when research is delegated: a unit handed back to its worker, and the line that records a reset. |  |
 
 ## sessions.owner-questions
 
@@ -179,8 +181,7 @@ Unchanged.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.3 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 5.1 | later | The review and verification actions. |  |
+| 1.1–5.1 | rule · kept | Boundary or judgment that the trial cards use. |  |
 | 6.1–6.5, 7.1–7.2 | later | Verification of a delivery: its checks, and what counts as skipped. |  |
 
 ## evidence.exploratory-vs-confirmatory
@@ -223,31 +224,18 @@ Cited by `review-research` alone in the trial.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–3.6 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 4.1–4.3 | later | `review.dispose` and a returned correction. |  |
+| 1.1–4.3 | rule · kept | Boundary or judgment that the trial cards use. |  |
 | 5.1–5.2 | later | A review the owner requested. |  |
 | 6.1–6.5 | rule · kept |  |  |
 | 7.1–7.2, 8.1–8.2 | later | `review.planning` and `review.delivery`. |  |
 
 ## owner.authority
 
+Unchanged.
+
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–3.1 | rule · kept | Boundary or judgment that the trial cards use. |  |
-| 3.2–3.3 | later | Integration and completion. |  |
-| 3.4 | rule · kept |  |  |
-| 3.5 | later | Target creation and the launch helpers. |  |
-| 3.6–4.4 | rule · kept |  |  |
-| 5.1 | later | The review actions. |  |
-| 6.1–7.7 | rule · kept |  |  |
-| 8.1 | later | Execution: corrections under an approved meaning. |  |
-| 8.2–8.3 | rule · kept |  |  |
-| 9.1–9.2 | later | Execution and the correction route. For the three planning stops, `planning.protected-meaning`, "Write only what was confirmed", says when a new approval is needed. |  |
-| 10.1–11.2 | rule · kept |  |  |
-| 11.3 | later | Execution. |  |
-| 12.1 | rule · kept |  |  |
-| 12.2–12.4 | later | Publication: `checkpoint-publish` is not built, and each route command of the four actions prints that nothing was published. M3: the item that builds it. |  |
-| 13.1–14.3 | rule · kept |  |  |
+| 1.1–14.3 | rule · kept | The authority boundary of every approval. Kept whole. |  |
 
 ## owner.clear-communication
 

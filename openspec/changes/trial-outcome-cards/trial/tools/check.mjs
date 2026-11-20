@@ -1,8 +1,10 @@
 // Checks the table against the originals and the trial text.
-// Usage: node check.mjs <openspec-kit2 dir at the base> [--summary]      run from the repository root
+// Usage: node check.mjs <openspec-kit2 dir at the base> [--summary | --owner]      run from the repository root
+//   --owner prints, in Markdown, every removed sentence with its reason and trace, the `later` rows and the rules printed on demand
 // 1. Every sentence of the four actions (Purpose and steps) and of the rules their steps cite is in exactly one row.
 // 2. Every placement is one the README defines.
 // 3. A row marked `kept` has each of its sentences word for word in the place it names: the trial card, or the trial text of the rule.
+// 2a. Every row except a sentence kept unchanged has a reason; `later` is used only for a rule's paragraph.
 // 4. A rule marked `on demand` is unchanged or extended only, and a trial step names it with the command that prints it.
 // 5. A removal, a shortening and a move into code or a template has a Trace; every ledger row a Trace cites exists.
 // 6. Every rule a trial step cites exists, and no trial step cites a rule the table sends elsewhere whole.
@@ -41,7 +43,7 @@ const expand = (us, spec, where) => { const out = [], lab = spec.match(/^([a-z][
   for (const x of (lab ? lab[2] : spec).split(/,\s*/)) { const [a, b] = x.split('–').map(y => pre + y.trim()), i = us.findIndex(u => u.id === a), j = b === pre + 'undefined' || !x.includes('–') ? i : us.findIndex(u => u.id === b);
     if (i < 0 || j < i) { bad(`${where}: "${x}" names no sentence`); continue; } out.push(...us.slice(i, j + 1)); }
   return out; };
-const count = {}, flagged = [], summary = [];
+const count = {}, flagged = [], summary = [], later = [], removed = [];
 const item = (kind, id, us, rows) => { const seen = new Map();
   if (!rows) { bad(`${id}: no section in the table`); return; }
   for (const r of rows) { const where = `${id} ${r.units}`, m = r.place.match(PLACE);
@@ -59,7 +61,8 @@ const item = (kind, id, us, rows) => { const seen = new Map();
         if (ACTIONS.some(a => rulesOf(trial.actions.find(x => x.id === a)).includes(dest))) bad(`${where}: ${dest} is on demand, but a trial step cites it, so it is pasted`); } }
     const needsTrace = kindOf === 'removed' || form === 'shortened' || kindOf === 'code' || kindOf === 'template';
     if (needsTrace && !r.trace) bad(`${where}: "${r.place}" needs a Trace`);
-    if (kindOf !== 'later' && form !== 'kept' && form !== 'on demand' && !r.why) bad(`${where}: no reason`);
+    if (form !== 'kept' && form !== 'on demand' && !r.why) bad(`${where}: no reason`);
+    if (kindOf === 'later') { later.push({id, units: r.units, why: r.why, n: mine.length}); if (kind !== 'rule') bad(`${where}: later is for a rule's paragraph only`); }
     for (const part of r.trace.split(/;(?![^(]*\))/).map(x => x.trim()).filter(Boolean)) { const lm = part.match(/^([a-z-]+) (R\d.*)$/);
       if (lm && LEDGERS.includes(lm[1])) { for (const row of lm[2].split(/,\s*/)) { if (!/^R\d+[a-z]?$/.test(row)) bad(`${where}: "${row}" is not a ledger row`); else if (!led(lm[1]).has(row)) bad(`${where}: ledger ${lm[1]} has no row ${row}`); } }
       else if (!/^(owner|item|change|frame decision|the rules' own rows)\b/.test(part)) bad(`${where}: Trace "${part.slice(0, 40)}" names neither ledger rows nor a decision`); }
@@ -72,6 +75,7 @@ const item = (kind, id, us, rows) => { const seen = new Map();
         const quoted = [...r.why.matchAll(/"([^"]+)"/g)].map(x => x[1]), card = cardText(a);
         const ok = named.some(x => always(x) || cited.includes(x) || stepOf(a, x)) || quoted.some(q => card.includes(norm(q)));
         if (!ok) bad(`${where}: removed as a repeat, but nothing it names reaches the trial card ${a} (named: ${named.join(', ') || 'none'})`); } }
+    if (kindOf === 'removed') removed.push({id, units: r.units, place: r.place, why: r.why, trace: r.trace, text: mine.map(u => u.text)});
     summary.push(`${id} | ${r.units} | ${r.place}`); }
   for (const u of us) if (!seen.has(u.id)) bad(`${id}: sentence ${u.id} has no row`); };
 const A = rowsOf('actions.md'), R = rowsOf('rules.md');
@@ -82,11 +86,20 @@ for (const id of [...A.keys(), ...R.keys()]) if (!s.actions.some(a => a.id === i
 for (const a of trial.actions.filter(x => ACTIONS.includes(x.id))) for (const id of rulesOf(a)) { if (!trial.rules.some(r => r.id === id)) bad(`${a.id} cites ${id}, which is no rule`);
   const rows = R.get(id) ?? []; if (rows.length && rows.every(r => /^later$|on demand$/.test(r.place))) bad(`${a.id} cites ${id}, but the table keeps none of it on a card`); }
 // the trial text of a rule only removes, except where the table says it gains text
-const GAINS = ['routing.close-with-a-trace', 'planning.protected-meaning'];
+const GAINS = ['routing.close-with-a-trace', 'planning.protected-meaning'], POINTER = {'routing.follow-up-outcomes': 'Closing and cleanup'};
 for (const [id] of sectionsOf(readFileSync(join(T, 'text/rules.md'), 'utf8'))) { const b = baseRule(id); if (!b) { bad(`text/rules.md: ${id} is no rule`); continue; }
-  if (!GAINS.includes(id)) for (const u of ruleUnits(trial.rules.find(r => r.id === id).fields.Statement)) if (!norm(b.fields.Statement).includes(norm(u.text.replace(/^\*\*[^*]+\*\* /, '')))) bad(`text/rules.md ${id}: "${u.text.slice(0, 60)}…" is not in the original`); }
+  if (!GAINS.includes(id)) for (const u of ruleUnits(trial.rules.find(r => r.id === id).fields.Statement).filter((u, i, a) => !(POINTER[id] && a.find(x => x.id === u.id.split('.')[0] + '.1').text.startsWith(`**${POINTER[id]}.**`)))) if (!norm(b.fields.Statement).includes(norm(u.text.replace(/^\*\*[^*]+\*\* /, '')))) bad(`text/rules.md ${id}: "${u.text.slice(0, 60)}…" is not in the original`); }
 const units = s.actions.reduce((n, a) => n + actionUnits(a).length, 0) + s.rules.reduce((n, r) => n + ruleUnits(r.fields.Statement).length, 0);
 if (process.argv.includes('--summary')) for (const l of summary) console.log(l);
+// --owner: what a session of the trial no longer receives on its cards, for the owner to read (Human Acceptance 1)
+if (process.argv.includes('--owner')) { const cell = t => String(t).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  console.log('## Removed\n\n| Where | The original | Why, and what holds it now | Trace |\n|---|---|---|---|');
+  for (const x of removed) console.log(`| \`${x.id}\` ${x.units} (${x.place.replace('removed · ', '')}) | ${cell(x.text.join(' '))} | ${cell(x.why)} | ${cell(x.trace)} |`);
+  console.log('\n## Left out of the trial cards, kept in the rule (`later`)\n\n| Rule and sentences | Sentences | Which action it is for |\n|---|---|---|');
+  for (const x of later) console.log(`| \`${x.id}\` ${x.units} | ${x.n} | ${cell(x.why)} |`);
+  console.log('\n## Printed on demand, not pasted\n\n| Rule | Sentences | When |\n|---|---|---|');
+  for (const [id, rows] of R) for (const r of rows.filter(r => /on demand$/.test(r.place))) console.log(`| \`${id}\` ${r.units} | ${expand(ruleUnits(baseRule(id).fields.Statement), r.units, id).length} | ${cell(r.why)} |`);
+  process.exit(problems.length ? 1 : 0); }
 console.log(`${s.actions.length} actions and ${s.rules.length} rules; ${units} sentences; ${[...A.values(), ...R.values()].reduce((n, x) => n + x.length, 0)} rows`);
 console.log(Object.entries(count).sort().map(([k, v]) => `${k}: ${v}`).join('; '));
 console.log(`removed because a capable model does it unprompted: ${flagged.length}${flagged.length ? ' (' + flagged.join('; ') + ')' : ''}`);

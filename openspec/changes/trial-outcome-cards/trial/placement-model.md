@@ -14,7 +14,7 @@ Ask the questions in this order and stop at the first yes.
    - It becomes a heading, or a question under a heading, in the record's template. The card shows the template, so the step does not list the record's parts again.
 3. **Shared rule.** Is this a boundary or a judgment that more than one action needs?
    - It is stated once, in one rule.
-   - A rule that applies only when a condition arises is printed on demand. The step names the condition and the command that prints the rule (`./osgk rule <id>`). A rule that a closing route needs is printed by that route when it is taken.
+   - A rule that applies only when a condition arises is printed on demand. The step names the condition and the command that prints the rule (`./osgk rule <id>`). No run has tested this yet.
    - A paragraph of a rule that no built action needs stays in the rule and is marked `later` in the table. The trial card does not carry it.
 4. **The card.** Does only this action need it?
    - It is stated in the step, with no rule reference. A rule that the card already states clearly is not cited.
@@ -45,6 +45,6 @@ The trial has no `unprompted` removal.
 - **One pattern for the three approvals.** The objective, the sequence and the protected meaning share one pattern: develop it, stop for the owner's approval, then write exactly what was approved. It is stated once, in `planning.protected-meaning` ("The pattern"). Each approval step says only what is particular to it.
 - **One list for each artifact.** "A sound objective", "A sound sequence" and "A sound solution" are each one lettered list in the step that develops the artifact. The author works to the list and checks against it before the stop.
 - **A self-check section in place of self-review steps.** A step in which an action reviews its own work becomes a short section of the record it writes: what was checked, what is uncertain, and how the result differs from what the owner approved. The route refuses the record while the section is empty. A step that checks work returned by another session stays a step (`review-research`).
-- **Rare paths are printed when they apply.** Routing an idea elsewhere and withdrawing it are named on the card in one sentence. The closing route prints the full rule when it is taken and commits nothing until the close is complete. The follow-up lists come from the start command and the always-on text.
+- **Rare paths are printed when they apply.** Routing an idea elsewhere, withdrawing it and splitting it are named on the card in one sentence, which says to print the closing rule and show its trace table at the stop, before the owner's choice is final. The `withdraw` route refuses a close that lacks its disposition entry. The follow-up lists come from the start command and the always-on text.
 - **"Read first" keeps only judgment.** A step that tells the agent what to read keeps the judgment that the start command's output cannot hold. The list of what to read is cut where the start command already prints it.
 - **Must-haves and nice-to-haves.** The objective's done items are each marked as one or the other, in the intent template.

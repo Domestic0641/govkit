@@ -1,0 +1,115 @@
+# Plan Review: trial-outcome-cards
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent 41025dd5), on 2026-11-20.
+- **Placement:** branch `change/trial-outcome-cards`, base `402a420b8` (local `main`), tip `1b8d5e746`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/trial-outcome-cards`, clean.
+- **Readiness:** `openspec status`: proposal, design and tasks complete; specs skipped (`skip_specs: true`); `openspec validate --strict` passes.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change trial-outcome-cards --target-ref main`: `passed`, no paths, no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Deep. The change rewrites agent-facing instructions for four actions, and its proof includes paid live sessions.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`. The pair came from the change's `plan-reviewer` role, as the owner asked on 2026-11-20: `claude-bridge/claude-opus-5-5`, `high`; requested and observed agree. `paseo-session: contained (pi-reviewer)`, session `3d8badcc`, status `completed`, markers and Limitations found (16,194 bytes). The repository post-check passed; it cannot detect pushes or writes outside the worktree. The result is usable.
+
+### Stage 1 result
+
+Eight Review Findings (RF1 to RF8) and a Limitations section. The reviewer had no shell: it ran no tool, read about 15 of the shortened and removed sentences against their originals, and checked the `later` rows of four rules. The full text is in the reviewer's session file under `~/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-trial-outcome-cards--/`, session `3d8badcc`.
+
+### Stage 2 dispositions
+
+**An error of order, recorded.** The corrections below were made in the working tree before this record was written. The skill asks for the record first. Nothing was committed before the record, and the record and the corrections are one commit.
+
+Checks made in this session, not taken from the reviewer:
+
+- For RF1 and RF2, the original rule (`K/framework.md`, `routing.close-with-a-trace`, "Primary first, then close" and "Empty cells") and the trial text of both stops were read.
+- For RF3, every `later` row was printed with its sentences and read against the four trial actions (133 sentences at the reviewed tip).
+- For RF5, the two original steps and `planning.protected-meaning`, "What the explanation conveys", were read clause by clause.
+- For RF6, `K/framework.md` was searched for every pointer to `routing.follow-up-outcomes`.
+- After the corrections: `check.mjs` reports `0 problems`; the trial kit builds; K's six checkers pass on it except the one known line of `check-framework`; `openspec validate --strict` passes.
+
+#### RF1. The new exit refusal blocks a legitimate "route elsewhere"
+
+- **Disposition:** accepted. Correction class: bounded. The plan broke the boundary "exits are not reduced".
+- **Confirmed:** the rule says that a route elsewhere taken before the content has moved writes no disposition, and the command cannot tell whether the content has moved.
+- **Correction:** design D5, item 2: only `withdraw` is refused. `route elsewhere` is never refused; it adds one line when it committed no disposition. Tasks 3.3 and 3.5 follow, with the missing case as 3.5 (d).
+
+#### RF2. The close rule is printed after the owner's choice
+
+- **Disposition:** accepted. Correction class: bounded, and it changes one design decision that the owner confirmed ("rare paths print at the exit, with no new call at the stop"). It is reported to the owner below.
+- **Confirmed:** the rule requires the trace table to be shown at the stop with every cell filled, and "Dropped, owner approved" is valid only for a part approved at that stop. Printing at the exit is too late.
+- **Correction:** both approval stops now say to print `routing.close-with-a-trace` and show its trace table at the stop, when the owner weighs or chooses route elsewhere or withdraw for an idea with committed records, and before a split. There is no extra call on the ordinary path, which is what the confirmed decision protects. The `withdraw` refusal stays as a backstop. Design D4 and D5, the placement model, and the proposal ("Changes after the preview") say so.
+
+#### RF3. `later` acts as an untraced removal, and some rows cover text the four actions use
+
+- **Disposition:** accepted, all three remedies. Correction class: bounded, restoring text.
+- **Confirmed by the full reading:** the reviewer's five rows, and others of the same kind. Eleven `later` rows in all were wrong or doubtful.
+- **Correction:**
+  - `owner.authority` is unchanged in the trial: every sentence is kept. The planner had left out eleven of its sentences, in seven rows, as `later`. The reviewer named three rows; two more (11.3 and 12.4) apply to the planning approvals as well. The rule is the authority boundary of every approval, so no part of it is cut for the trial.
+  - `sessions.context` and `sessions.route-kinds` are printed on demand before the first launch in `delegate-research`.
+  - `evidence.validate-relative-to-claim` 5.1 and `review.rigor` 4.1 to 4.3 are back in the trial text: `review-research` is a review, and it can hand a unit back.
+  - `check.mjs` fails when a `later` row has no reason or is used for an action's sentence, and `check.mjs --owner` lists every `later` row.
+  - `later` went from 133 sentences to 70. The remaining rows were read: each is for a review, execution, acceptance, completion, publication or `change.write`.
+- **Not done:** no tool can check that a `later` paragraph is unused by the four actions. Design D2 says it is a reading.
+
+#### RF4. Two placement categories that the approved meaning does not name carry a large part of the scope
+
+- **Disposition:** accepted as a matter for the owner. After the corrections the two categories are 286 of 688 sentences: 216 printed on demand (10 rules) and 70 left out as `later` (13 rules).
+- **Assessment:**
+  - Both fit the roadmap's model in kind: a shared rule is still stated once, and nothing is removed from F. But the preview named printing only for the rare exits and the follow-up lists, and it did not name `later`.
+  - The on-demand rules are about 31 KB of the 80 KB that the trial cards lose, so the choice bears on what the run measures.
+  - No run will test whether an agent prints a rule when its condition arises. Brief A reaches none of the conditions.
+- **Route:** the owner decides (below). The plan now states both categories with their counts in the proposal ("Changes after the preview"), design D2 and D4, Human Acceptance 1 and task 6.4.
+
+#### RF5. Some "repeats" and "held" removals are not covered
+
+- **Disposition:** accepted. Correction class: bounded, restoring text.
+- **Correction:**
+  - `idea.intent` `develop-objective` 2 is back whole on the card (`card · kept`), and "with its likely value" is back in `approve-and-pursue-now`.
+  - `change.propose` `approve-meaning` 2 has back the before-and-after meaning, "the problem, the explored direction and the important design decisions with the alternatives rejected" (the reviewer named the third part; the first two parts of that clause were not in the rule either), and the governing sequence item or standalone objective. The row now quotes the words of the rule that hold each clause still cut.
+
+#### RF6. Stale cross-references
+
+- **Disposition:** accepted. Correction class: bounded.
+- **Correction:**
+  - The trial `routing.close-with-a-trace` points to its own paragraphs.
+  - The trial `routing.follow-up-outcomes` gains one paragraph, "Closing and cleanup", that says where the moved text is. The always-on topics are not changed, and they point to this rule.
+  - The line "Trial text … not adopted" is no longer added to the Notes, so the test session's kit does not say that it is a trial.
+  - The Notes are not rewritten. The table and design D4 say so, and that M3 rewrites them.
+
+#### RF7. The owner's view of the removals is neither readable nor complete
+
+- **Disposition:** accepted. Correction class: bounded.
+- **Correction:** `check.mjs --owner` prints every removed sentence with its original text, reason and trace, the `later` rows with the action each is for, and the rules printed on demand with their conditions. Human Acceptance 1 and task 6.4 use it.
+
+#### RF8. Inconsistencies
+
+- **Disposition:** accepted. Correction class: bounded.
+- **Correction:** the proposal's "Why" says five steps; the confirmed-meaning text keeps the preview's "seven" with a note. Task 6.5 repeats the comparison of Automated Evidence 2 at the delivered tip.
+
+### The reviewer's limitations, as they stand
+
+- The counts, the sizes, the ledger rows and the base were not checked by the reviewer. The planner's own runs of the tools are the evidence, and execution task group 1 repeats them.
+- About half of the shortened and removed sentences were not read by the reviewer. The planner wrote them. An independent reading of every removal is required by the roadmap before adoption, in M3; this change does not claim it.
+- The guard fix's premise (a write to a pipe with no reader fails with `EPIPE` under Node on this host) is not tested in the plan. Task 2.1 reproduces the defect before the fix, and a different result returns to the planner.
+- Brief A's fit with the bar was not checked by the reviewer. W3 and M1 ran it against the same rows.
+
+### Owner decision required
+
+**The trial leaves 286 of 688 sentences off the cards in two ways that the preview did not name.** Both keep the text in the rule; neither removes anything.
+
+1. **Printed on demand (216 sentences, 10 rules, about 31 KB).** A step names a condition, and the agent runs `./osgk rule <id>` when it arises: an experiment, delegated research, a prescribed orchestration, building on something that exists, a sequence item, and the closing paths.
+   - **For:** these rules apply to rare paths, and pasting them costs every session. The roadmap's model asks for exactly this for the rare exits.
+   - **Against:** nothing tests that an agent prints a rule when its condition arises. Brief A reaches none of the conditions.
+2. **Left out as `later` (70 sentences, 13 rules).** Paragraphs for actions that are not built: reviews, execution, acceptance, completion, publication.
+   - **For:** the four built actions do not use them.
+   - **Against:** "unused" is the planner's reading, and the first reading was wrong or doubtful for eleven rows.
+
+**Options**
+
+- **A (recommended): keep both, as the corrected plan has them.** The owner's summary at acceptance shows both lists, and says that no run tested the on-demand rules. M3 receives that as an open point.
+- **B: paste the on-demand rules again, and keep `later`.** The four cards grow by about 31 KB, to about 157 KB against 207 KB at the base. The trial then tests less of the model and costs more.
+- **C: paste both again.** The trial then tests only the steps.
+
+### Result of the round
+
+The plan was corrected for RF1 to RF3 and RF5 to RF8. **It is not declared stable**, and execution does not start, until the owner answers the decision above. A bounded recheck of the corrections follows the answer.

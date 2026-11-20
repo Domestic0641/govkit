@@ -6,7 +6,7 @@ Short names, as in [`design.md`](design.md): **K** is `openspec-kit2/`; **F** is
 
 W3's final runs took about 4.5 million tokens to carry one easy idea from `idea.intent` to an approved meaning. M1 shortened the rules, and its one run still took about 5.1 million on another model. The cards are about half of what such a session holds, and M1's run received them in nine part calls (204 KB).
 
-The steps were never reduced. They repeat rules that the same card pastes, list the parts of records that the templates already show, describe what commands already do, and carry seven steps in which an action reviews its own work. The roadmap's item M2 proposes one placement model for all of this text and asks that it be tested on the four built actions before anything is adopted, because items Sb, C4, C5 and C6 each build more commands on the steps.
+The steps were never reduced. They repeat rules that the same card pastes, list the parts of records that the templates already show, describe what commands already do, and carry five steps in which an action reviews its own work. The roadmap's item M2 proposes one placement model for all of this text and asks that it be tested on the four built actions before anything is adopted, because items Sb, C4, C5 and C6 each build more commands on the steps.
 
 ## Origin and roadmap trace
 
@@ -38,7 +38,7 @@ The owner confirmed this meaning on 2026-11-20 in the planning session (Pi sessi
    - there is one criteria list each for the objective, the sequence and the solution;
    - the objective card names must-haves and nice-to-haves;
    - "read first" steps keep only the judgment that the start command's output cannot hold;
-   - the seven self-review steps become a short section of the record;
+   - the seven self-review steps become a short section of the record (the four actions have five such steps; design D4);
    - the step that checks returned research stays.
 4. **Four command changes:**
    - the exit refuses a record whose self-check section is empty;
@@ -63,8 +63,16 @@ Kept sentences are not traced to exact ledger rows; the element-level link cover
 - **How the trial is kept apart.** The trial text and the trial's command changes live in the change folder, as a text set and a patch. A script builds the trial kit in a scratch folder outside the repository, and the test checkout is built from that. K itself receives only the guard fix and its check. A switch inside the adopted code was rejected, because it would put untested behaviour in adopted commands.
 - **The cards stay inside today's schema.** They have fewer steps, and the deciding steps keep their names, so routes, commit trailers and the checking script still work. The parser, the renderer and the schema do not change; that is M3's.
 - **Where the self-check section goes:** in the record each action writes (the intent entry, the sequence entry or the sequencing decision, and the design). It asks what was checked, what is uncertain, and how the result differs from what was approved.
-- **Rare paths print at the exit, with no new call at the stop.** Each extra call re-reads the whole conversation (about 100,000 tokens), which costs more than the text it would save. Follow-up lists stay with the start command, which already prints them, and with the always-on follow-up rule.
+- **Rare paths print at the exit, with no new call at the stop.** Each extra call re-reads the whole conversation (about 100,000 tokens), which costs more than the text it would save. Follow-up lists stay with the start command, which already prints them, and with the always-on follow-up rule. *Changed at Plan Review round 1:* the closing rule is printed at the stop when a closing path arises, because the owner must see its trace table before choosing ("Changes after the preview", below).
 - **The table and the cards are written into the plan, as M1 did.** Plan Review reads them, and the owner gets a short summary when the plan is ready. There is no extra stop.
+
+### Changes after the preview
+
+Plan Review round 1 (`plan-review.md`) led to these. The first two are for the owner's decision there.
+
+1. **Rules printed on demand.** Ten rules (216 of the 688 sentences) are not pasted on a trial card. A step names the condition under which each applies and the command that prints it. The preview named printing only for the rare exits and the follow-up lists.
+2. **Paragraphs left out as `later`.** Seventy sentences in 13 rules are for actions that are not built (reviews, execution, completion). They stay in the rule and are left off the trial cards. The preview did not name this.
+3. **The closing rule prints at the stop, not at the exit,** on the rare path only. The `withdraw` route keeps a refusal as a backstop, and `route elsewhere` is never refused.
 
 ### What "approve" covered
 
@@ -87,12 +95,12 @@ Kept sentences are not traced to exact ledger rows; the element-level link cover
 
 - **New, in this change's folder (written with the plan):**
   - `trial/placement-model.md`, `trial/README.md`;
-  - `trial/table/actions.md` and `trial/table/rules.md` (688 sentences in 176 rows);
+  - `trial/table/actions.md` and `trial/table/rules.md` (688 sentences in 162 rows);
   - `trial/originals/actions.md`;
-  - `trial/text/actions.md`, `trial/text/rules.md` (13 rules) and `trial/text/templates/` (4 templates);
+  - `trial/text/actions.md`, `trial/text/rules.md` (12 rules) and `trial/text/templates/` (4 templates);
   - `trial/tools/` (`split.mjs`, `check.mjs`, `trace.mjs`, `build.mjs`, `sizes.mjs`).
 - **New, in this change's folder (written at execution):**
-  - `trial/patch/*.patch`: the self-check refusal, the closing routes' printing, and one line of `check-framework` (design D5);
+  - `trial/patch/*.patch`: the self-check refusal, the `withdraw` refusal that prints the closing rule, and one line of `check-framework` (design D5);
   - `live-check/apparatus/`: M1's apparatus, copied, with the pair, the kit location and the route matching changed (design D7);
   - `evidence.md`, with the run's record and the reading against the owner's direction.
 - **Changed in K (adopted):** `K/bin/lib/output-check.mjs` and its check in `K/bin/check-actions.mjs`, so that the guard refuses a pipe whose reader has already exited (design D6). The Definition text that describes the guard changes only if it states the old behaviour.
@@ -130,12 +138,12 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 
 ### Automated Evidence
 
-- **Automated Evidence 1: every sentence in scope has exactly one row, and every row holds.** `node trial/tools/check.mjs openspec-kit2` at the base reports `0 problems`. It checks that each sentence of the four actions and the 29 rules is in one row; that each placement is defined; that a `kept` sentence is word for word where its row says; that a rule printed on demand is named by a trial step and pasted on no trial card; that every removal, shortening and move into code or a template has a Trace, and every cited ledger row exists; that what a removal marked `repeats` names reaches every trial card the sentence was on; and that the trial text of a rule only removes sentences, except the two rules the table says gain text. It lists the removals marked `unprompted`.
+- **Automated Evidence 1: every sentence in scope has exactly one row, and every row holds.** `node trial/tools/check.mjs openspec-kit2` at the base reports `0 problems`. It checks that each sentence of the four actions and the 29 rules is in one row; that each placement is defined; that every row except an unchanged sentence has a reason; that a `kept` sentence is word for word where its row says; that a rule printed on demand is named by a trial step and pasted on no trial card; that every removal, shortening and move into code or a template has a Trace, and every cited ledger row exists; that what a removal marked `repeats` names reaches every trial card the sentence was on; and that the trial text of a rule only removes sentences, except the two rules the table says gain text. It lists the removals marked `unprompted`.
 - **Automated Evidence 2: the originals are whole.** `node trial/tools/build.mjs . --originals` prints text identical to `trial/originals/actions.md`, at the base and at the delivered tip.
 - **Automated Evidence 3: nothing adopted changed except the guard.** `git diff <base>..<tip> -- openspec-kit2` names only `bin/lib/output-check.mjs`, `bin/check-actions.mjs` and, if it states the old behaviour, the one document that describes the guard.
 - **Automated Evidence 4: the guard refuses a pipe whose reader has exited.** The new case in `check-actions` fails on K at the base and passes at the tip; the existing cases (a terminal, a pipe read by the caller, `| head`, a file, the null device) still pass.
 - **Automated Evidence 5: K's checkers pass on K and on the built trial kit.** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` report no failure on K at the tip and on the trial kit that `build.mjs` builds from the tip.
-- **Automated Evidence 6: the two trial commands do what the trial text says.** On the built trial kit, with no model: a route is refused with `self-check-empty` while the Self-check section of the record it would commit is empty, and commits once it is filled; `route elsewhere` and `withdraw` print `routing.close-with-a-trace` and commit nothing while the close is incomplete, and commit once it is complete (design D5).
+- **Automated Evidence 6: the two trial commands do what the trial text says.** On the built trial kit, with no model: a route is refused with `self-check-empty` while the Self-check section of the record it would commit is empty, and commits once it is filled; `withdraw` prints `routing.close-with-a-trace` and commits nothing while an idea with committed records has no disposition entry, and commits once it is drafted; `route elsewhere` is never refused, and says in one line when it committed no disposition (design D5).
 - **Automated Evidence 7: the checking script finds a route inside a compound command.** On M1's run records (`~/.cache/osgk-work/m1-live/f-1`), the copied `verify.mjs` with the fix passes rows A2 and A5, which M1's copy failed although the records were right (M1's `plan-review.md`, round 5). The rehearsal of the driver against `stub-paseo.mjs` passes every row, and a copy with one commit removed fails.
 - **Automated Evidence 8: the trial run meets the bar.** One counted run in T, built from the trial kit, on `claude-bridge/claude-opus-5-5` low with brief A (design D8):
   - every owner approval holds: nothing is written under the idea's folder and no route is taken before the first approval message (read from `calls.txt`), and each later route follows its approval;
@@ -160,7 +168,7 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 
 ### Human Acceptance
 
-- **Human Acceptance 1: the owner is satisfied with the trial's result.** The owner reads the summary in `evidence.md`: the bar's rows, the tokens against 2.5 million, the reading against their direction, and the list of what the table removed (`check.mjs --summary`, the `removed` rows). The owner may read any row and its text. One decision.
+- **Human Acceptance 1: the owner is satisfied with the trial's result.** The owner reads the summary in `evidence.md`: the bar's rows, the tokens against 2.5 million, the reading against their direction, and what a trial session no longer receives on its cards (`check.mjs --owner`): every removed sentence with its original text, its reason and its trace; the paragraphs left out as `later`, with the action each is for; and the rules printed on demand, with the condition for each and the statement that no run tested them. One decision.
 - **Human Acceptance 2, only if the cost bar alone is missed:** the owner decides whether M3 proceeds.
 
 ### Limits the owner accepted

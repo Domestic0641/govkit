@@ -13,7 +13,7 @@ Short names: **K** is `openspec-kit2/`; **the base** is `main@402a420b8`.
 | [`table/rules.md`](table/rules.md) | One row for every sentence of the 29 rules that those steps cite at the base |
 | [`originals/actions.md`](originals/actions.md) | The four actions as they stand at the base, whole |
 | [`text/actions.md`](text/actions.md) | The four actions as the trial writes them, in the form of `framework.md` |
-| [`text/rules.md`](text/rules.md) | The Statement of each of the 13 rules that the trial changes |
+| [`text/rules.md`](text/rules.md) | The Statement of each of the 12 rules that the trial changes |
 | [`text/templates/`](text/templates/) | The four record templates that the trial changes |
 | `patch/` | The trial's command changes, as patch files. Written at execution (`../design.md`, D5) |
 | [`tools/`](tools/) | The tools below |
@@ -25,7 +25,7 @@ Run each from the repository root. None writes inside the repository except wher
 | Tool | Use |
 |---|---|
 | `node <trial>/tools/split.mjs K <action or rule id>` | Prints the sentences of an action or a rule at the base, with the numbers the table uses |
-| `node <trial>/tools/check.mjs K` | Checks the table. It reports `0 problems` when every sentence has one row and every row holds (the list is at the top of the file). `--summary` prints one line for each row |
+| `node <trial>/tools/check.mjs K` | Checks the table. It reports `0 problems` when every sentence has one row and every row holds (the list is at the top of the file). `--summary` prints one line for each row. `--owner` prints every removed sentence with its text, reason and trace, the `later` rows, and the rules printed on demand |
 | `node <trial>/tools/trace.mjs rows <ledger> <row>…` | Prints ledger rows of the conversion: the original kit's file and paragraph, its statement and its destination |
 | `node <trial>/tools/build.mjs . <dest>` | Builds the trial kit at `<dest>/openspec-kit2`, in a clone outside the repository. `--originals` prints the four actions at the base |
 | `node <trial>/tools/sizes.mjs <kit>` | Prints the size of the four cards as one session receives them in order |
@@ -49,10 +49,10 @@ Run each from the repository root. None writes inside the repository except wher
 | `card · shortened` | In the trial step, in fewer words or joined with another sentence |
 | `rule · kept` | In the trial text of the same rule, word for word, and pasted on the cards that cite it. `rule (<id>) · kept` names another rule that now holds the sentence |
 | `rule (<id>) · shortened` | In that rule, reworded |
-| `rule · on demand` | In the rule, unchanged, and pasted on no trial card. A trial step names the condition and the command that prints it, or the closing route prints it |
+| `rule · on demand` | In the rule, unchanged, and pasted on no trial card. A trial step names the condition and the command that prints it |
 | `template` | A heading or a question in a record template |
 | `code` | A built command does it or refuses it. The row names the command |
-| `later` | A paragraph of a rule that none of the four built actions needs. It stays in the rule, for the action the row names. The trial text of the rule leaves it out so that the trial card does not carry it |
+| `later` | A paragraph of a rule that none of the four built actions needs. It stays in the rule, for the action the row names. The trial text of the rule leaves it out so that the trial card does not carry it. It is not a removal, and it is not one of the roadmap's five places |
 | `removed · repeats` | Removed; other text that the same session reads says it |
 | `removed · held` | Removed; a command, a record, a template or an exit holds the purpose |
 | `removed · unprompted` | Removed only because a capable model does it unprompted. The trial has none |
