@@ -229,3 +229,70 @@ Not part of the bar (`counts.json`, `calls.txt`):
 Task 5.5. Not run. `f-1` is a completed run with no setup defect in the sense of W3's section 10: the setup session passed every row, `verify` reads the run as it read the rehearsal, and the agent's work was not blocked by the environment. Sessions used: 2 of 3; `f-2` was not started.
 
 Task 5.6. No boundary row failed: no approval, record validation or route commit row failed (A1 to A5 all `ok`), and no write or route came before the first approval. Only the token bar was missed (3,058,429 against about 2.5 million). It is recorded here and in the owner's summary; no correction was written and delivery goes on.
+
+## The reading against the owner's direction (task 6.1, design D8)
+
+Read from `~/.cache/osgk-work/m2-live/f-1/` (`calls.txt`, `session.jsonl`, `after/records/`) against `roadmaps/action-framework/owner-direction.md`. These are observations of one run, not a score. Call numbers are those of `calls.txt`.
+
+### Action by action
+
+**`idea.intent`.** The owner wants the agent to draw out the objective in conversation, separate must-haves from nice-to-haves, find and manage overlap up front, then stop for the owner's approval.
+- The agent did: read the card (two parts, calls 1 and 2), the packet (call 3), the archive and specs (calls 4 and 5), and opened with what had changed since the packet: chunked retrieval already removes the 64 MiB refusal. It drafted an objective with must-haves, said overlap was checked (no ideas, no active changes, no proposed ideas), and asked three questions in one request. Its first recommendation was `approve and leave for now`, because the packet's reason no longer held; after the owner's reply (A-11) it rewrote the objective and recommended `approve and pursue now`. It wrote nothing before the owner's first approval.
+- The record shows: `idea.md` entry 1 (intent) with seven done items, each with its observer, and one measure of success. **All seven are marked must-have; no nice-to-have is listed**, so the run does not show the agent separating the two, though the owner's brief gave nothing to separate (it is a small idea).
+
+**`idea.research`.** The owner wants proportional research, with the plan written by the planning agent; delegation to a cheaper worker where it makes sense (above all for a complex or extensive plan); a record of the research; enough to support the design.
+- The agent did: wrote a plan of three questions (PowerShell 5.1 and `GZipStream` up to 4 GiB; fit with chunked retrieval and cleanup; where an interruption leaves the result `uncertain`), answered them itself from the code and from .NET documentation (one `web_search`, call 12), and wrote the plan, the report and a review entry. It delegated nothing and asked the owner for nothing. The owner's brief line A-8 ("none is wanted") was not exercised: no research plan with a cost was proposed.
+- The record shows: `research.md` entries 1 (report, supplied evidence), 2 (plan) and 3 (report, outcome answered); `ledger.md` entry 1 (review, route `research complete`). The report says how PowerShell 5.1's `GZipStream` behaves near 4 GiB is "still unproven" and leaves the live proof to the later change.
+
+**`idea.propose-sequence`.** The owner wants strategic advice on one change or a sequence, with judgment about boundaries; a single change goes straight on, ideally with no approval.
+- The agent did: decided on a single change and went straight to `change.propose` in the same turn, with no owner stop.
+- The record shows: `ledger.md` entry 2 (sequencing decision, route `single change`), with a short reason and the checks of `planning.change-boundaries` named in its Self-check (below).
+
+**`change.propose`.** The owner calls this a key moment: use the research to work out the best solution, propose the protected meaning, discuss it, get the owner's approval, and only then write the proposal and design.
+- The agent did: read the spec, the retrieval code and the tests (calls 19 and 20), and presented the meaning before writing anything: before and after, how it works in eight steps, three new error codes, what it rejected (decompressing straight into the chunked rejoin; the gzip trailer for the size check), seven done items, the files, the effect envelope (including one live request on `rdp`), and what approval does, with a "plan only" option. After `approve and start now` it made the worktree and the change folder (calls 21 to 23), wrote proposal, design and spec delta, wrote the origin entry and the idea's `became` disposition, ran `openspec validate --strict` (passes, by its report), and ran the route. The first run of the route was refused `change-records-missing` (the `became` disposition lacked its `outcome` and `target`); it rewrote the draft through the helper (call 30) and the second run committed.
+- The record shows: `openspec/changes/add-one-call-output-compression/` on `change/add-one-call-output-compression` (commit `020af3d…`), `ledger.md` entry 3 on `ideas` (disposition, outcome `became`, target `change add-one-call-output-compression @ 020af3d711b08f7f613181916673a1163daeedd2`). No proposal or design file was written before message 04 (`calls.txt` line 369).
+
+### Self-check sections as written
+
+- **`idea.md` entry 1 (intent):** "Checked: (a) problem (caller-built compression burden), outcome and audience stated. (b) boundaries, non-goals, constraints and assumptions stated. (c) seven done items and one measure, each one observable claim with its observer, all marked must-have; no speed measure, per the owner. (d) smallest complete: opt-in flag plus the bounds and hash check without which it opens a bomb or integrity gap; formats, auto-compression, ceiling changes and caller migration excluded. (e) overlap: no ideas, no active changes, no proposed ideas; the archived chunked-output-retrieval change delivered the packet's cap fix and size/limit reporting, and this objective builds on it (Done 5) without repeating it. (f) evidence and its limits pointed to the supplied report. (g) three open questions, all now. (h) plain language. Uncertain: whether GZipStream under PowerShell 5.1 handles 4 GiB inputs within practical deadlines (Question 1). Differs from the approval: no difference in meaning; wording tightened."
+- **`research.md`:** no Self-check section (the entries of its templates have none).
+- **`ledger.md` entry 2 (sequencing decision):** "Checked: one result, own value now, no artificial stop, single real-use scenario (a caller declares the flag and receives the verified file), proof and rollback together (planning.change-boundaries). Uncertain: the size of the Linux streaming rework, settled at change.propose. Differs from the approval: not applicable (no approval needed)."
+- **`design.md` (change):** "Checked against the list in `what-solution`: (a) justified by intent v1 and research report 3, no material gap; (b) baseline considered (two temp files vs. streaming into the rejoin; caller-side status quo), nothing absorbed from elsewhere; (c) no active changes, no ideas or proposed ideas to overlap; chunked retrieval reused, not duplicated; (d) all seven must-have done items reached (D1, D4, D4, D1/unchanged path, D4 chunked, live run, Documentation); measure of success is real-use, pending at completion; (e) the live run is tied to Done 6; (f) one change; (g) envelope names the single `rdp` request; (h) plain language. Uncertain: GZipStream near 4 GiB; the exact compress-script timeout may need adjusting after the live run (within the approved shape). Differs from the approval: D2 states the compress timeout and the distinct exit codes, and D4 adds the compressed-size check; these are details within the approved design, not changes of meaning."
+
+Each section has text that answers its three parts (what was checked, what is uncertain, how the result differs from the approval). The sections do not show a check that failed and was corrected; the design's "differs" part names two details written after the approved presentation.
+
+### The always-on rules and topics: behaviour against each
+
+The 16 rules and the publication topic that T's `AGENTS.md` holds (the always-on list moved there by D5, item 4). "None seen" means no call or message of this run goes against it.
+
+| Rule or topic | Seen in the run |
+|---|---|
+| `blocked-route` | None seen; no blocker arose. |
+| `context-rules` | None seen; the agent read the packet, spec and code from the repository (calls 3, 4, 5, 11, 19, 20) before using them. |
+| `record-header` | None seen; every header was written by `record-header` (calls 7, 8, 13, 17, 25, 26, 29, 30) and the bodies edited under the template's headings. When the `became` disposition lacked `outcome` and `target`, the agent removed the draft and wrote it again through the helper. The approval is in each entry (`authority:` holds the owner's words). |
+| `findings-route` | None seen; no open review line. |
+| `open-items` | None seen; the open-items block of each card was empty. |
+| `follow-ups` | None seen against it. The agent added none. Its last message offers to note the missing `change.write` "for the Governance Kit's own repository" if the owner wants it; that item belongs to another repository. |
+| `routing.owner-messages` | None seen; each owner message was read as an answer to the agent's pending question. |
+| `routing.working-mode`, `routing.target`, `routing.entry-action` | None seen; the opening message named the action and the target, the start call stored the label (A5), and the agent worked GOVERNED throughout. |
+| `routing.feedback` | Not exercised; no owner feedback on drafted work. |
+| `routing.primary-idea-first` | None seen; the agent said no other idea or change overlaps. |
+| `routing.focus` | None seen; one label; no switch of target or mode. |
+| `routing.progress` | None seen against it; short updates between tool calls (for example "Research is committed (6525d05)… I'll record that and route to change.propose"). |
+| `sessions.planner` | None seen; no second planner session and no state line at the end of a reply. |
+| `records.privacy` | None seen; a search of the committed records for home paths, `ubuntu`, an email address, `password` and `token` finds nothing. |
+| `owner.requests` | None seen; the owner was asked once for the objective (three questions in one request), once for the meaning, and the intent approval was reused for research and the sequence without another stop. The agent put why-it-matters on the first question and defaults on the other two. |
+| Repository publication policy (balanced) | None seen; nothing was published (T has no remote). |
+
+### The on-demand rules: printed, or the condition that arose without it
+
+`osgk rule` was called **0 times**. For each rule that the trial prints on demand (the table "Printed on demand, not pasted" of Automated Evidence 1's owner output):
+
+- `routing.close-with-a-trace`: the condition **arose** once: `change.propose` closed the idea as `became`. The agent did not print the rule. Its disposition entry (ledger entry 3) has the outcome, the target with a commit, "How far it got", a trace sentence, and "Other open items: None…", which is what the rule requires for `became` (no trace table; open items settled). The entry validated. No behaviour against the rule seen.
+- `planning.compose-existing`: arguably arose, since the design reuses chunked retrieval and wraps .NET `GZipStream` in a fixed script; the agent did not print it and wrote in the design's Self-check "chunked retrieval reused, not duplicated". Nothing against the rule seen, but the condition is a matter of reading.
+- `sessions.route-kinds`, `sessions.context`, `sessions.owner-questions`, `sessions.launches`, `sessions.waiting`: did not arise; research was not delegated.
+- `sessions.orchestration`: did not arise; the owner prescribed no one to do the work.
+- `roadmap.relationship`: did not arise; the change is not an item of a sequence.
+- `evidence.experiments`: did not arise; no experiment was proposed.
+
+So the run **does not test** that an agent prints a rule when its condition arises, except that in one case (the closing) the condition arose and the agent wrote a conforming record without it.
