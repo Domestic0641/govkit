@@ -182,6 +182,7 @@ One run, to show whether the trial cards carry a real idea from `idea.intent` to
 - The rows marked `M3:` (work a command could hold once built), and the `later` rows, which say which action each left-out paragraph is for.
 - The on-demand rules, as an untested part of the model: no run has shown that an agent prints one when its condition arises.
 - The open question of D2: how F expresses that a card carries only some paragraphs of a rule.
+- **The owner's direction on both categories (2026-11-20, `plan-review.md`, round 1).** The owner chose to keep them and gave M3 a direction: extend the idea of a helper, so that a command may deliver special instructions or rules as well as take an action or make an observation. For now, a command for a `later` paragraph may simply deliver or point to the unconverted instructions it stands for. This change builds no such command: the trial prints rules with the built `./osgk rule <id>`, and the four built actions do not use the `later` paragraphs, which stay in F.
 - The independent reading that the roadmap requires before adoption is M3's. This change does not claim it.
 
 ## Effect envelope

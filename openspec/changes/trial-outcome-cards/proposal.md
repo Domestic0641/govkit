@@ -68,7 +68,7 @@ Kept sentences are not traced to exact ledger rows; the element-level link cover
 
 ### Changes after the preview
 
-Plan Review round 1 (`plan-review.md`) led to these. The first two are for the owner's decision there.
+Plan Review round 1 (`plan-review.md`) led to these. The owner approved the first two on 2026-11-20 ("A", "I like both of these ideas").
 
 1. **Rules printed on demand.** Ten rules (216 of the 688 sentences) are not pasted on a trial card. A step names the condition under which each applies and the command that prints it. The preview named printing only for the rare exits and the follow-up lists.
 2. **Paragraphs left out as `later`.** Seventy sentences in 13 rules are for actions that are not built (reviews, execution, completion). They stay in the rule and are left off the trial cards. The preview did not name this.

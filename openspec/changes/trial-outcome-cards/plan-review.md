@@ -113,3 +113,34 @@ Checks made in this session, not taken from the reviewer:
 ### Result of the round
 
 The plan was corrected for RF1 to RF3 and RF5 to RF8. **It is not declared stable**, and execution does not start, until the owner answers the decision above. A bounded recheck of the corrections follows the answer.
+
+### The owner's answer
+
+On 2026-11-20 the owner answered: "A", and "I like both of these ideas. essentially we extend the idea of helpers to include commnds that provide special isntrucitons/rules or comands that take actions/observations... for now the \"later\" commands can simply deliver/repeat/reference the unconverted instructeions that represent htem?" The owner also asked when they review the new cards.
+
+- **Option A stands:** both categories are kept as the corrected plan has them.
+- **The direction about helpers is for M3,** and is recorded in design D9. It changes nothing in this trial: rules are printed with the built `./osgk rule <id>`; the `later` paragraphs stay in `framework.md`, and none of the four built actions uses them. A command that delivers the unconverted text of a `later` paragraph is not built here.
+- **The owner's question about reading the cards** is answered in the planner's reply: the plan's only owner reading was at acceptance, after the one run.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** the owner's answer to round 1. Coverage `bounded`: the corrections restore text and narrow one refusal, and replace neither the result nor its framing. Stage 1 in this session.
+- **Placement:** branch `change/trial-outcome-cards`, base `402a420b8`, worktree as in round 1, clean before this record.
+
+### Bounded recheck
+
+- `check.mjs`: `4 actions and 29 rules; 688 sentences; 162 rows`, `0 problems`, no `unprompted` removal.
+- The trial kit builds from the tip. K's six checkers pass on it except the one line of `check-framework` that the patch of design D5 changes.
+- Sizes: 42,733, 30,135, 25,555 and 27,654 bytes; 126,077 in 5 parts (design D4).
+- Each correction of round 1 was read in the plan: D5 item 2 with tasks 3.3 and 3.5; the two approval stops; `owner.authority` absent from `trial/text/rules.md`, so unchanged; the restored clauses on the two cards; the pointers of the two routing rules; `check.mjs --owner`.
+- `openspec validate --strict` passes, and the practice archive is `passed`.
+
+### Acceptance preview
+
+Human Acceptance 1 is one decision on the trial's result, read from `evidence.md`. Human Acceptance 2 applies only if the cost bar alone is missed.
+
+### Result
+
+**Stable.** No finding is open.
