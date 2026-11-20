@@ -423,3 +423,11 @@ Task group 8. B is a fresh copy of K at the base (`/tmp/m1-B-*`, outside the rep
 | reference small change, in full | 756099 | 832000 | ok |
 
 Statement totals: static 46,893 to 37,277; pasted 166,586 to 116,503. The live run `f-1` was not repeated and no test session was started (owner direction for group 8; `plan-review.md` records no decision to repeat it). The figures of the earlier "Automated Evidence 9" table are superseded by this one.
+
+## Human Acceptance (2026-11-20)
+
+The owner was shown the delivered sizes, the review's findings and limits, and the two lists, and answered "Accept".
+
+- **Human Acceptance 1 (what was cut):** accepted. The owner was told that the live run is waived and not passed, that no session has run the delivered text, and that no independent reviewer has read the corrected text.
+- **Human Acceptance 2 (the command candidates and the overlap list):** accepted. No command was built and no step was edited.
+- **Completion:** the same answer accepts archiving the change and integrating it into local `main`, with no push.
