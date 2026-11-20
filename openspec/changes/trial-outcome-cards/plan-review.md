@@ -235,3 +235,7 @@ On 2026-11-20 the owner read the steps of the other three cards and said they "s
 ### Result
 
 **Stable.** The launch of Change Execute stays held until the owner says go.
+
+### Owner release
+
+On 2026-11-20, after reading the four cards, the owner said "go". The hold on Change Execute ends. Execution starts in a fresh session at the tip that carries this record, inside the effect envelope of the design.
