@@ -92,11 +92,11 @@ The parser (`bin/lib/framework.mjs`), the renderer (`bin/lib/render.mjs`) and th
 
 **§6a, the `Context:` bullet, add a value:** `same | fresh | fork | either`, with:
 
-> `either` (owner, 2026-11-20): the action does work that another action hands on, and the step or route that hands the work on chooses where it runs. *Here*: the session that hands the work on continues as this action, whatever its profile. *Apart*: one or more fresh sessions. The agent chooses by the size of the work (rule `work.handed-on`). When work comes back to the action later, rule `sessions.context` settles the session as for any action.
+> `either` (owner, 2026-11-20): the action does work that another action hands on, and the step or route that hands the work on chooses where it runs. *Here*: the session that hands the work on continues as this action, whatever its profile. *Apart*: one or more fresh sessions. The agent chooses by the size of the work, within the limits of rule `work.handed-on`: the execution of a change runs in the planner's session only for a simple change. When work comes back to the action later, rule `sessions.context` settles the session as for any action.
 
 **§6a, add after the paragraph "The field is the default, and the route settles the session":**
 
-> **The same in both forms (owner, 2026-11-20).** An action whose `Context` is `either` is the same action here and apart. It starts through its command, which admits it and renders its card; it writes its records or its drafts; and it leaves by its route. A `return` route commits nothing in either form: a route of the caller commits the drafts (§1). No stop is added or removed: an action with a `return` route has no stop here either, and a decision that only the owner can make goes back with its result (§4). So for a simple change one session may run the whole chain: the reviewed plan, `change.execute`, `execute.worker` and `review.delivery`.
+> **The same in both forms (owner, 2026-11-20).** An action whose `Context` is `either` is the same action here and apart. It starts through its command, which admits it and renders its card; it writes its records or its drafts; and it leaves by its route. A `return` route commits nothing in either form: a route of the caller commits the drafts (§1). No stop is added or removed: an action with a `return` route has no stop here either, and a decision that only the owner can make goes back with its result (§4). So for a simple change one session may run the whole chain: the reviewed plan, `change.execute`, `execute.worker` and `review.delivery`. A change is simple when rule `review.isolation` gives it no isolated review. For any other change `change.execute` runs apart from the target's planner session.
 >
 > **A review in the same context.** When the session that presides over `review.delivery` is the session that ran `change.execute` for the delivery under review, the review is not independent, and its review entry says so. Rule `review.isolation` still decides when the review steps run in `review.worker`, whose `Context` stays `fresh`.
 >
@@ -104,7 +104,7 @@ The parser (`bin/lib/framework.mjs`), the renderer (`bin/lib/render.mjs`) and th
 
 **§7, the paragraph on `Osgk-Context`, add:**
 
-> For an action whose `Context` is `either`, the line is always written. It names the action, the choice and the reason: `Osgk-Context: change.execute here, three small tasks`, or `Osgk-Context: research.execute fresh ×2, independent questions`. For a `next` or `re-route` route into such an action, the route's commit carries it. For a `delegate` step, the commit of the caller's route that carries the drafts does.
+> For an action whose `Context` is `either`, the line is written each time the work is handed on. It names the action, the choice and the reason: `Osgk-Context: change.execute here, three small tasks`, or `Osgk-Context: research.execute fresh ×2, independent questions`. For a `next` or `re-route` route into such an action, the route's commit carries it. For a `delegate` step, the commit of the caller's route that carries the drafts does. The command that hands the work on writes the line. Roadmap item Sb builds it for research and item C5 for execution and its tasks. Until then no command writes it, and a built command reads `either` as `same`: `idea.research`, the one built caller, starts no `research.execute` and does the research in its step `conduct-here`.
 
 **§9, invariant 7, add at the end:** "The invoked action's `Context` is `fresh` or `either`."
 

@@ -58,11 +58,14 @@ The tables, their cells and the placements are in [`adoption/README.md`](adoptio
 1. **Coverage.** Every sentence of every element in scope at the base is in exactly one row. No row names a sentence that does not exist.
 2. **Kept is word for word.** A sentence placed `kept` is in the place its row names, word for word. A `restored` sentence holds every word of its base sentence, in order.
 3. **A reason and a trace.** Every row except a `kept` one has a reason. Every removal, shortening, restoring and move into code or a template has a Trace, and every ledger row a Trace cites exists.
-4. **A removal that rests on other text.** What a `removed · repeats` row names is a step, or a paragraph of a rule or topic, that exists now and that reaches every card the sentence was on at the base: it is on that card, or in the always-on text. A removal rests on a `fetched` rule only when the line that names that rule stands in the rule, topic or step the sentence was removed from.
+4. **A removal that rests on other text.** What a `removed · repeats` row names is a step, or a paragraph of a rule or topic, that exists now and that reaches every session the sentence reached at the base.
+   - For a sentence of a step or of a pasted rule, that is every card the sentence was on: the carrier is on that card, or in the always-on text.
+   - For a sentence of the always-on text, that is every session: the carrier is in the always-on text. The one exception is a sentence that only one action's session acts on. Its row names that action and says so, and the carrier is on that action's card (the model, "The always-on text"). The check lists every such row, and the independent reading reads each.
+   - A removal rests on a `fetched` rule only when the line that names that rule stands in the rule, topic or step the sentence was removed from.
 5. **A removal that rests on code.** A `code` row names a command of the Commands catalogue whose Status says it is built.
-6. **New text is listed.** For a rule, a topic and a fact, every sentence of the text now is word for word a `kept` sentence, or is quoted by a `shortened` or `restored` row, or is listed under "New text". For an action, the "New text" table lists what the author added with no base sentence behind it; the check verifies that each listed sentence is in the step it names.
+6. **New text is listed.** For a rule, a topic and a fact, every sentence of the text now is word for word a `kept` sentence, or is quoted by a `shortened` or `restored` row, or is listed under "New text". For an action, the "New text" table lists what the author added with no base sentence behind it; the check verifies that each listed sentence is in the step it names. It cannot do more for an action: a step is rewritten as an opening line and a list, so its sentences do not map one to one onto the base. The independent reading covers the other direction: it reads each action whole for a duty, a limit or a permission that nothing supports (D12).
 7. **Structure.** Every difference between an action's fields at the base and now is listed in the section's "Structural changes". A stop, a record or a route that existed at the base and does not exist now fails the check unless its line names an owner decision as its source.
-8. **Fetched rules.** A rule with `Applies: fetched` is in no step's `Ref`, and a call of `osgk rule` names it in text that reaches a session. Where sentences moved into a fetched rule, the line that names the rule reaches every card that carried those sentences at the base.
+8. **Fetched rules.** A rule with `Applies: fetched` is in no step's `Ref`, and a call of `osgk rule` names it in text that reaches a session. The head of a rule's section states its `Applies` at the base and now when the two differ, and the check compares both with the reference copy and with F. Where sentences moved into a fetched rule, the line that names the rule reaches every card that carried those sentences at the base.
 9. **Facts.** A Definition is at most 300 bytes. Each fact in a step's `Ref` is named in that step's text.
 10. **Marks.** A mark names a command of the catalogue, or `new` with a name, and one of `Sb`, `C4`, `C5`, `C6` or `after cutover`.
 11. **The reference copies** are whole: each has the sha256 that `K/trace/README.md` records.
@@ -108,10 +111,11 @@ S changes as [`adoption/schema-changes.md`](adoption/schema-changes.md) gives it
 | Where | What it must do |
 |---|---|
 | Parser (`K/bin/lib/framework.mjs`) | Read `Applies: fetched` and `Context: either`. Keep a line of a step's text that is indented deeper than the step (the trial's `00-nested-lists.patch`) |
-| Checker (`check` in the same file, and `K/bin/check-framework.mjs`) | Invariant 7 with `either`; invariant 9 with `fetched`; invariant 10 with the slots; invariant 13 with `either`; the new invariants 18 and 19. One case with a planted defect for each. The reference-copy check also covers `reference/framework-before-m3.md`, and no install list names `trace/` or `bin/trace.mjs`. One line of `check-framework` runs the table check of D2 |
+| Checker (`check` in the same file, and `K/bin/check-framework.mjs`) | Invariant 7 with `either`; invariant 9 with `fetched`; invariant 10 with the slots; invariant 13 with `either`; the new invariants 18 and 19. One case with a planted defect for each. The reference-copy check also covers `reference/framework-before-m3.md`, and no install list names `trace/` or `bin/trace.mjs`. From task 11.5 on, when every table is complete, one line of `check-framework` runs the whole table check of D2. Until then the gate runs the table check on its own, limited to the finished groups |
 | Renderer (`K/bin/lib/render.mjs`) | Never paste a `fetched` rule, also when a template names it. One sentence under `# Always-on rules`. The Facts section and `# Helpers` as S §8b gives them. The templates of what a returning action's steps `Produce` |
 | Budget (`K/bin/lib/budget.mjs`, `K/docs/card-weight.md`) | No code change is expected. The limits change in D11 |
 | The four built commands | `K/bin/lib/action-start.mjs` fills a slot for exactly the printed facts that the action's steps cite. `K/bin/action.mjs` and `K/bin/lib/route.mjs` get the trial's two refusals (D8). Code that names a step follows the step's new name or its removal |
+| `K/bin/lib/action-admission.mjs` | `resolveContext` reads `either` as `same`, by a line of its own that says why: no command hands work on yet (Sb, C5). Today the value would fall through to `same` unsaid. One case in `check-actions` shows it. No command writes `Osgk-Context`, as at the base |
 | `K/bin/rule.mjs` | No change. It prints any rule or topic by id, several in one call |
 | The front end (`K/bin/framework-server.mjs`, `K/bin/server/`) | Only what `check-server` and `check-interface` need to pass with the new values |
 
@@ -123,6 +127,7 @@ S changes as [`adoption/schema-changes.md`](adoption/schema-changes.md) gives it
 - **One pattern** (owner, 2026-11-20): the calling action plans the work; it hands the work to the action that does it, in the same context or in separate ones; that action returns; and the caller assesses the result.
 - **In S:** a new `Context` value, `either`; the `delegate` step as the caller side of the pattern; "the same in both forms"; a review in the same context; and the `Osgk-Context` line that records the choice ([`adoption/schema-changes.md`](adoption/schema-changes.md), section 5).
 - **In F:** a new pasted rule, `work.handed-on`; changes to `sessions.context`, `sessions.owner-questions` and the profiles; and `research.execute` written whole. [`adoption/examples/d-work-handed-on.md`](adoption/examples/d-work-handed-on.md) is the worked example, and its section "The other pairs" gives the rule for execution, its tasks and the delivery review.
+- **Execution apart, except for a simple change.** The owner's decision of 2026-11-09 that execution never runs in the planner session is narrowed, not withdrawn: it holds for every change that `review.isolation` gives an isolated review. `work.handed-on`, `sessions.context` and the profile `executor` say so (Plan Review, round 1, RF1).
 - **Three readings of the owner's direction** are made in example D and are for Plan Review to check: what "leaves by a committed route" means for an action with a `return` route; what the exception to "a worker never talks to the owner" is; and what "a simple change" is.
 - **Built actions stay runnable** (confirmed design decision 3). `idea.research` keeps `conduct-here` and names no command that is not built. Its rows are marked for Sb.
 - **Nothing of the pattern can be run here.** Sb's run is its first test for research, and C5's for execution, tasks and the delivery review.
@@ -138,6 +143,7 @@ The trial's two patch files are applied to K (confirmed design decision 4). Both
 | `01-trial-commands.patch` | The route refuses an empty Self-check section (`self-check-empty`). `withdraw` refuses a close without its disposition and prints the closing rule (`close-incomplete`). `route elsewhere` says in one line when it committed no disposition. One sentence replaces the always-on list on the card. The cases of `check-actions` and the lines of `check-framework` that go with these | Group G1, with the text they check |
 
 - **Why `01` waits for G1.** Its cases read the trial's templates and steps. Applied to the base text alone, `check-actions` reports 10 problems (run at planning, in a scratch copy).
+- **`01` is checked again before it is applied.** Task group 2 edits two of its files first. If `git apply --check` fails then, a three-way apply or a port by hand is allowed, as long as each change the patch makes is in K afterwards; the record lists what was ported by hand.
 - **The cases follow the adopted text.** Where G1's text differs from the trial's, a case is changed to read the adopted text. A case that checks a refusal is never removed.
 - **The refusal prints the rule that the adopted line names.** If G1 splits `routing.close-with-a-trace`, `withdraw` prints the fetched part.
 - **Nothing else changes in a command,** beyond D6's table.
@@ -167,7 +173,7 @@ The tables, the originals and the tool move into K (confirmed design decision 7;
 - **Never sent to a session.** No install list names `reference/`, `trace/` or `bin/trace.mjs`, and `check-framework` checks it. The modules are outside `bin/lib/`, which the install copies whole.
 - **Each rewritten action points to its original:** one line in its Notes names the section of the reference copy and the action's section of the table.
 - **A whole copy of F, not sections.** It is one file whose sha256 is the base's, and K's own parser reads it, so the splitter numbers the originals with no second parser. Git stores it as the blob it already has.
-- **The check is permanent.** After this change, an item that changes a sentence of F and not its row fails `check-framework`.
+- **The check is permanent.** After this change, an item that changes a sentence of F and not its row fails `check-framework`. The permanent check covers every element and reads nothing from this change's folder; `--through` and `--groups` serve only the gates of this delivery.
 - **The tool is built from the trial's** `split.mjs`, `check.mjs` and `trace.mjs`, which stay in the archive unchanged.
 
 ### D11. The budgets
@@ -183,7 +189,8 @@ The tables, the originals and the tool move into K (confirmed design decision 7;
 [`adoption/reading.md`](adoption/reading.md) is the protocol.
 
 - **Who:** sessions on Opus 5.5 at high. The author is Fable 5.2 with Sonnet 5.5 workers. At most five sessions, read-only.
-- **What:** every removal, every shortened sentence, every move into code or a template, every "New text" and "Structural changes" row of this change; and the 300 boundary rows that M1 shortened or cut, against the text before M1.
+- **What:** every removal, every shortened sentence, every move into code or a template, every "New text" and "Structural changes" row of this change; every sentence moved into a fetched rule or onto one card, and every rule whose delivery kind changed; each of the thirteen actions read whole for additions that nothing supports; and the 300 boundary rows that M1 shortened or cut, against the text before M1.
+- **Sized before it starts.** Task 13.1 measures each packet. The planner's estimate for part M3 is about 500 KB in all; a packet over 400 KB is split.
 - **A finding is settled by restoring** the original words. Anything else returns to the planner, and a finding the executor does not agree with is decided at Change Review.
 - **Before the live check.** The run then tests text that has been read.
 - **Rejected: the isolated change reviewer does the reading.** It would come after the runs, and a restored clause would then be untested. The change reviewer still reviews the delivery.

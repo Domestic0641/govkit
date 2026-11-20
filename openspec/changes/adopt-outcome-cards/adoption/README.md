@@ -24,7 +24,7 @@ Each example says what the executor may change in it. Everything else in an exam
 The tables are `K/trace/table/actions.md`, `rules.md`, `always-on.md` and `facts.md`. `K/trace/README.md` explains them to a maintainer (task 3.2). The executor carries the trial's two tables forward into them and writes the rest.
 
 - **One section for each element:** an action, a rule, a preamble topic or a fact, under a heading `## <id>`. A rule with `Applies: always` at the base is in `always-on.md`, with the topics.
-- **The head of a section** says in one or two lines what became of the element as a whole: unchanged, rewritten, now `fetched`, split, folded into a card, or new.
+- **The head of a section** says in one or two lines what became of the element as a whole: unchanged, rewritten, now `fetched`, split, folded into a card, or new. For a rule whose delivery kind changed it states both: "Applies: `pasted` at the base, `fetched` now".
 - **One row for every sentence** of the element as it stands at the base, numbered as `node K/bin/trace.mjs split <id>` prints them. A row may cover a run of sentences that share one placement.
 - **Four cells:** Sentences; Placement; "What holds it now, and why"; Trace.
 - **A table "New text"** under the rows lists each sentence of the element's text now that no sentence of the base stands behind, with why it was added and its source: the owner's direction with its date, or a design decision of this change.

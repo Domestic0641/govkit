@@ -87,7 +87,7 @@ The owner confirmed the meaning, the name and the effect envelope on 2026-11-20 
 
 The owner confirmed outcomes and limits. The plan had to make them exact, and each point below is a planner's choice inside that meaning. Plan Review checks each; none widens the envelope.
 
-- **Three readings of the pattern for work handed on,** in [`adoption/examples/d-work-handed-on.md`](adoption/examples/d-work-handed-on.md): an action with a `return` route commits nothing in either form; in the same context the doing action gains no stop; and a change is "simple" when `review.isolation` gives it no isolated review.
+- **Three readings of the pattern for work handed on,** in [`adoption/examples/d-work-handed-on.md`](adoption/examples/d-work-handed-on.md): an action with a `return` route commits nothing in either form; in the same context the doing action gains no stop; and a change is "simple" when `review.isolation` gives it no isolated review. Execution in the planner's session is allowed only for a simple change; for any other the earlier rule stands, that execution runs in a session of its own.
 - **One reading of "the preamble on facts",** in [`adoption/examples/c-facts-on-one-card.md`](adoption/examples/c-facts-on-one-card.md): what a card prints for each fact before its value.
 - **The rare path** is a withdrawal of an idea that was first left at its objective, because a withdrawal with nothing committed needs no rule ([`design.md`](design.md), D13).
 - **The reading of M1's rules** compares the text before M1 with the text at the base, for the 300 boundary rows that M1 shortened or cut ([`design.md`](design.md), D12).

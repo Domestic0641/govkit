@@ -21,7 +21,7 @@ Each is the planner's reading of the owner's direction. Plan Review checks them.
 
 1. **"Leaves by a committed route."** The roadmap says that in every form each action "leaves by a committed route". An action with a `return` route commits nothing itself: a route of its caller commits its drafts (schema §1, the one commit invariant). This plan keeps that in both forms. What the separate form commits, the same-context form commits too, which is what item Sb's proof asks: "the same records and route commits as the separate form".
 2. **The exception to "a worker never talks to the owner".** In the same context the session that does the work is the session the owner works in, so the sentence cannot hold as written. The reading: the session still talks with the owner as its planner, but the doing action gains no stop. A decision that only the owner can make goes back with the action's result, and the caller asks it at its own stop or takes the blocked route (schema §4, "Where a step may stop"). The owner's stops do not change.
-3. **"A simple change."** A review in the same context is allowed only for a simple change. The reading: a change is simple when `review.isolation` gives it no isolated review, which is rigor Verification. A change above that rigor is executed apart from its planner session, so that the session that presides over its delivery review did not do the work.
+3. **"A simple change."** A review in the same context is allowed only for a simple change. The reading: a change is simple when `review.isolation` gives it no isolated review, which is rigor Verification. A change above that rigor is executed apart from its planner session, so that the session that presides over its delivery review did not do the work. So the owner's decision of 2026-11-09 that execution never runs in the planner session is narrowed to the changes that are not simple, and it is not withdrawn. The owner's "same context" for execution is the worker doing the tasks in the executor's session, which holds for every change.
 
 ## The new rule
 
@@ -37,16 +37,16 @@ draft
 pasted
 
 **Summary:**
-Hand work to the action that does it and assess what comes back; run that action here or in fresh sessions, by the size of the work. Whichever you choose, the action starts through its command, writes its records and leaves by its route.
+Hand work to the action that does it and assess what comes back; run that action here or in fresh sessions, by the size of the work. Whichever you choose, the action starts through its command, writes its records and leaves by its route. Only a simple change is executed in its planner's session.
 
 **Statement:**
 **One pattern.** Work that one action hands to another follows one pattern, for research, for execution, for the tasks of an execution and for a review: the calling action plans the work; it hands the work to the action that does it; that action returns; and the caller assesses the result.
 
-**Here or apart.** The action that does the work runs here, in the session that hands it on, or apart, in one or more fresh sessions. Here, it does all of the handed work. Apart, the caller may hand the whole, single units or groups to as many workers as it finds efficient. Choose by the size of the work (`work.delegation`): here when the work is small or the next steps depend on it; apart when its output would crowd this session's context, when a cheaper model is named for it, or when independent units can run at once.
+**Here or apart.** The action that does the work runs here, in the session that hands it on, or apart, in one or more fresh sessions. Here, it does all of the handed work. Apart, the caller may hand the whole, single units or groups to as many workers as it finds efficient. Choose by the size of the work (`work.delegation`): here when the work is small or the next steps depend on it; apart when its output would crowd this session's context, when a cheaper model is named for it, or when independent units can run at once. The execution of a change is the one exception: it runs in the planner's session only for a simple change, as the last paragraph says.
 
 **The same in both.** In both forms the action starts through its command, writes its records and leaves by its route, and no owner stop changes. The command that hands the work on records the choice with its reason.
 
-**A simple change in one session.** For a simple change the whole chain may run in one session: the reviewed plan, execution, its tasks and the delivery review. A change is simple when `review.isolation` gives it no isolated review. The review of a delivery by the session that executed it is not independent, and its entry says so.
+**A simple change in one session.** For a simple change the whole chain may run in one session: the reviewed plan, execution, its tasks and the delivery review. A change is simple when `review.isolation` gives it no isolated review. The review of a delivery by the session that executed it is not independent, and its entry says so. For any other change, execution runs in a session of its own and never in the target's planner session, so that the session that presides over the delivery review did not do the work.
 
 **Kit source:**
 Owner, 2026-11-20 (`roadmaps/action-framework/owner-direction.md`, "The next phase": one pattern for work that is handed on; a simple change in one session). Roadmap `action-framework`, item M3, "One pattern for work handed on". Written by change `adopt-outcome-cards`; schema §3 (`delegate`) and §6a (`either`). Untested when written: roadmap items Sb and C5 build the hand-ons and run them first. The reading of "a simple change" is this change's (design D7).
@@ -62,17 +62,16 @@ Paragraph 9, "Two contexts are fixed", becomes two paragraphs:
 
 > **Handed-on work.** Where an action whose Context is `either` first runs is chosen when the work is handed on (`work.handed-on`). That choice is not a reset and needs none of the reasons above. When work comes back to such an action, the session that did it is resumed like any other.
 >
-> **One context is fixed.** An isolated review is always fresh. Do not choose otherwise.
+> **Two contexts are fixed.** The execution of a change that is not simple (`work.handed-on`, "A simple change in one session") runs in a session of its own and never in the planner session. An isolated review is always fresh. Do not choose otherwise for either.
 
 Rows, in `trace/table/rules.md`, section `sessions.context`:
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 9.1 | rule · shortened | "When work comes back to such an action, the session that did it is resumed like any other" stays. "Execution runs in a session of its own and never in the planner session" is withdrawn by the owner: for a simple change execution may run in the planner's session. | owner 2026-11-20 (`owner-direction.md`, "The next phase"), which changes the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
-| 9.2 | rule · kept | | |
-| 9.3 | rule · shortened | "Do not choose otherwise." "For either" is cut, because one fixed context is left. | The same |
+| 9.1 | rule · shortened | "Runs in a session of its own and never in the planner session" stays for a change that is not simple. For a simple change the owner lets execution run in the planner's session. "When work comes back to it, that session is resumed like any other" is now in "Handed-on work", for every such action. | owner 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
+| 9.2–9.3 | rule · kept | | |
 
-New text of the section: the first two sentences of "Handed-on work" (source: owner, 2026-11-20; design D7).
+New text of the section: the first two sentences of "Handed-on work", and the words "of a change that is not simple (`work.handed-on`, "A simple change in one session")" (source: owner, 2026-11-20; design D7).
 
 ### `sessions.owner-questions`
 
@@ -181,17 +180,17 @@ Group G6 writes these by the same pattern. Each is a rule for the executor, not 
 
 | Element | What changes |
 |---|---|
-| `change.execute`, Context | `same` becomes `either`. Its profile stays `executor` |
+| `change.execute`, Context | `same` becomes `either`: here only for a simple change, apart for any other. Its profile stays `executor` |
 | `change.execute`, `next-tasks` | Cites `work.handed-on`. Its Options stay. The agent that hands work on decides whether and when; the plan's marks for a level of executor stay as text until item C5 tests the owner's open question ("Who decides delegation in execution") |
 | `change.execute`, `do-here` | Stays, marked `Mark: execute.worker (C5)`: it repeats the worker's method |
 | `execute.worker`, Context | `fresh` becomes `either` |
 | `execute.worker`, Purpose and steps | Reworded as `research.execute` is: "this session" where it means a separate session, "never talks to the owner" and "returns to the orchestrator" are made to hold in both forms. "Never calls the CLI, never ticks a task" stays: the caller ticks, in either form |
-| `review.planning`, `execute-now-or-hold` | Cites `work.handed-on`: the route `plan passed` runs `change.execute` here for a simple change, or starts an executor apart |
+| `review.planning`, `execute-now-or-hold` | Cites `work.handed-on`: the route `plan passed` runs `change.execute` here only for a simple change. For any other change it starts an executor apart |
 | `review.delivery`, Context | Stays `same`. When the planner's session ran the execution, the route `tasks done` continues there |
 | `review.delivery`, the review entry | The template `change-ledger/review.md`, heading "Isolation", gains the question whether the presiding session executed the delivery under review; if so, the entry says that the review was not independent |
 | `review.isolation` | Gains one paragraph, "In the same context as the work": the review of a delivery by the session that executed it is allowed only where this rule gives no isolated review; where it gives one, the review steps run in `review.worker` as always |
 | `review.worker` | Context stays `fresh`. Nothing of the pattern changes it |
-| Profile `executor` | "In a session of its own, apart from the target's planner session" and "Its session is never the target's planner session" are withdrawn by the owner's direction of 2026-11-20; the Definition says both forms |
+| Profile `executor` | "In a session of its own, apart from the target's planner session" and "Its session is never the target's planner session" stay for a change that is not simple. For a simple change the Definition says that the planner's session may run the execution (owner, 2026-11-20) |
 | The "Session context" paragraphs of the Notes | Rewritten for each action above, as for `research.execute` |
 
 Each boundary sentence that the pattern changes gets a `shortened` row whose Trace names the owner's direction of 2026-11-20 and the earlier decision it changes, as the row for `sessions.context` 9.1 does.
@@ -205,4 +204,4 @@ Each boundary sentence that the pattern changes gets a `shortened` row whose Tra
 
 ## Permitted changes to this example at execution
 
-Punctuation that the parser or the checker needs, and the position of the new rule in the catalogue. A change to the three readings, to the words of `work.handed-on`, to what `research.execute` may do, or to which Refs leave its card returns to planning.
+Punctuation that the parser or the checker needs, and the position of the new rule in the catalogue. A change to the three readings, to the words of `work.handed-on`, to when execution may run in the planner's session, to what `research.execute` may do, or to which Refs leave its card returns to planning.
