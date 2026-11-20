@@ -576,3 +576,10 @@ Task 4.4's stop took place at `e404ed8d3` and `plan-review.md` records the owner
 - **Roadmap effect:** only W3's Status line (Done; link to this archive). No other roadmap write and no objective archive.
 - **Paseo:** workspace `wks_c0a591a7f6a4a360` and its worktree are retained (ordinary completion).
 - **Strategy reconciliation (step 8):** W3's own Done edit is not material. Material input for Roadmap Develop: the owner-waived "tested with and without refusal" (roadmap item text for design 1), and the chosen design replacing the roadmap's four-way comparison outcome; see the closing report. Accepted truth stands without it.
+
+## 12. Change Complete (pre-integration check and integration)
+
+- **Used packets:** none; the change's history touches no `improvements/` path. Specs paths touched by this change: none, so no spec-combination drift against T.
+- **T moved** from the base: T = `a622dc550529885d5d55b3963de1d4a8d6850b63` is not an ancestor of C (`06d2b8acfd01994ffa033b91d7729f72375b85ca`); the merge is conflict-free (`git merge-tree --write-tree`), no mechanical merge was needed.
+- **Pre-integration check:** X (step 5 tree) = `cfe206256e758a81261079c14d8e99eccb1c4095`; integrated tree I = `6c08f9975cfdb2441fed7a2e24e4546ba9e88831` (throwaway commit `f60a42a9…`, no ref); result `pass`, declaration from T digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0, 174,577 ms; reuse not applied (tree differs in `proposal.md` archived link rewrites). The lane ran 161 s against its 120 s budget and one test in `tests/osgk-updater.test.mjs` was over its 10 s budget; neither failed the check.
+- **Route:** local-only merge M into local `main` (owner: no push). No remote action.
