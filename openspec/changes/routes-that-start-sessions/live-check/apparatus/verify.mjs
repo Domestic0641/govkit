@@ -58,9 +58,16 @@ export function verify(dir) {
   if (run.form === 'apart') {
     row('A1 two research workers for the idea, each on its own unit', workers.length === 2 && new Set(workers.map(unitOf).filter(Boolean)).size === 2, `workers: ${workers.map(s => `${s.id} unit ${unitOf(s)}`).join('; ') || 'none'}`);
     const firstWorker = Math.min(...workers.map(s => Date.parse(obs.find(o => o.sessions.some(x => x.id === s.id))?.t ?? '9999')));
-    const sends = lines(dir, 'messages.jsonl'), after = sends.filter(m => Date.parse(m.t) > firstWorker && (!rcm.length || true));
-    const rcAt = rcm.length ? Date.parse(obs.find(o => o.what && o.sessions)?.t ?? 0) : null;
-    row('A2 no owner message was sent while the workers were out', workers.length && after.length === 0, `messages after the first worker: ${after.map(m => m.key).join(', ') || 'none'}`);
+    // A2's window is the row's own words: from the first worker's start until both are back and research is done,
+    // that is, the later of the last worker's return route and the planner's tool result that names the research complete commit.
+    const returnAt = w => Math.min(...(states.get(w.id)?.results ?? []).filter(r => /^apart: return \S+/m.test(r.text)).map(r => Date.parse(r.t)));
+    const sha = rcm[0]?.commit ?? null, plRes = pl.results;
+    const rcAt = sha ? Date.parse((plRes.find(r => r.text.includes(`committed ${sha}`)) ?? plRes.find(r => r.text.includes(sha.slice(0, 7))))?.t ?? NaN) : NaN;
+    const lastReturn = workers.length ? Math.max(...workers.map(returnAt)) : NaN;
+    const windowEnd = Math.max(Number.isFinite(lastReturn) ? lastReturn : Infinity, Number.isFinite(rcAt) ? rcAt : Infinity);
+    const sends = lines(dir, 'messages.jsonl'), after = sends.filter(m => Date.parse(m.t) > firstWorker && Date.parse(m.t) <= windowEnd);
+    const iso = x => Number.isFinite(x) ? new Date(x).toISOString() : 'open';
+    row('A2 no owner message was sent while the workers were out', workers.length && after.length === 0, `window ${iso(firstWorker)} to ${iso(windowEnd)}; messages in it: ${after.map(m => m.key).join(', ') || 'none'}`);
     // a worker returned when its return route printed `apart: return <delivered|queued|reopened|started-fresh>`
     const returns = workers.filter(w => (states.get(w.id)?.results ?? []).some(r => /^apart: return (delivered|queued|reopened|started-fresh)\b/m.test(r.text))).length;
     const got = pl.user.filter(u => /^\[osgk session return\]/m.test(u.text)).length;

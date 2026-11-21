@@ -289,3 +289,16 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - documented-promise at 15:43:25.0, `apart: return queued`, with `deliver-…` written in the planner's request folder at 15:43:24.9.
 - On T: `c4ce010` (`pursue now`), `6a2c36a` (`research complete`, `fresh ×2`, two reports), then `213f3e2` (`single change`).
 - R1, R2, C1 to C3, A1 to A4, X1 and X2 all pass. X2: `reopened, queued`, one planner session and no fresh one. `session find` names `8e58f0c4` at the end.
+
+### 8.4 After escalation 4: A2 scored by the row's own words, every run re-scored
+
+- The planner's disposition (`plan-review.md`, Execute escalation 4): live-3-c is valid, and A2's window is the row's own words. `verify.mjs` now counts an owner message only from the first worker's start to the later of the last worker's return route and the planner's tool result naming the `research complete` commit. Nothing was rerun.
+- Re-scored from the records alone (`node driver.mjs verify R/<run>`):
+  - live-1: every row passes; A2 window 13:35:52 to 13:39:01, no message.
+  - live-2: every row passes (here; no A rows).
+  - live-3-a: A1 to A4 fail as before (kit defect, not a valid run).
+  - live-3-b: R, C and A rows pass; X1 and X2 fail as before (escalation 3, valid for its other rows per D8). A2 window 14:48:35 to 14:51:12, no message.
+  - live-3-c: every row passes; A2 window 15:11:28 to 15:13:54, no message (`research-plan` came at 15:15:21, after it).
+  - live-3-d (the closed run): every row passes; A2 window 15:41:40 to 15:44:22, no message.
+- `node rehearse.mjs` still gives `0 problems`.
+- Live 3 has three valid runs: b, c and d. The returns' times for the closed run are recorded above (15:43:00.6 and 15:43:25.0).
