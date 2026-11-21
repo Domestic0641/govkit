@@ -25,3 +25,13 @@
 | RF10 small inaccuracies | Accepted | Why names `action-admission.mjs`; column is "Where it now lives". |
 
 - **Expected coverage of the return:** `bounded`. No protected meaning changes: outcome items 1–7, boundaries, envelope and acceptance are unchanged; the added `--entry`/`--action` keep "one call" and make the agent's existing duty under `routing.entry-action` explicit.
+
+## Round 2
+
+- **Entry provenance:** automatic, Change Update return (`57c019891`), round 2 of the current count.
+- **Baseline:** `change/routing-adapter`, base `1d08bc0d9`, tip `57c019891`, clean. Validation strict: valid; `isPlanningComplete: true`. Practice archive: `passed`, no paths or findings.
+- **Coverage / rigor:** `bounded` / Focused; Stage 1 context-integrated in this session.
+- **Stage 1:** each RF1–RF10 correction checked against its finding and the code it cites (`route.mjs` `message`, `action.mjs` `settleRoute` and `route`'s lock, `follow-ups.mjs` `FOR`/`checkNote`, `action-admission.mjs` `plannerLookup` and `recordsRequire` (idea.intent is admitted for any open idea, so the second form's re-entry holds), `session-adapter.mjs` workspace functions). Every correction addresses its finding. No new defect found. Outcome items 1–7, boundaries, envelope and acceptance are unchanged; an existing-change destination still reaches its route and admission and stops `not-built`, as the confirmed meaning says for unbuilt actions.
+- **Stage 2:** no item needs disposition. **Plan stable.**
+- **Acceptance preview:** Automated Evidence 1–9, Live 1–4 and Human Acceptance 1 each name an observable result and where it is recorded (`evidence.md`). Limits: live runs on the default low-cost test model; G3 records rather than verifies the owner's words; A3 and unbuilt actions are proven to their route and admission only.
+- **Execution authority:** the owner's "Approve" covered Change Execute once the plan is stable (proposal, "What 'Approve' covered"); no "plan only".
