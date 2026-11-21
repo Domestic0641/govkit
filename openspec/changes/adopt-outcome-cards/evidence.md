@@ -917,7 +917,7 @@ ea86388bc294f6f60e9da8018951be1efe4cfcbb39d09f4bd8a280382665360e  verify-rare.mj
 5d1fd281462979145842df2e8a7a8180b6a27b2e75b0c52eb6c84134d880c827  verify.mjs
 ```
 
-### Task 14.3: readiness (not complete: one item needs the owner)
+### Task 14.3: readiness
 
 At the tip `115f7e8fd` (the reading settled). No paid session has been started.
 
@@ -933,3 +933,5 @@ At the tip `115f7e8fd` (the reading settled). No paid session has been started.
 | The free checks at this tip | The rehearsal's T rebuilt at the same tip (the same tree, `6b853cc5…`). `run.mjs <apparatus> f-1`: exit 0, every A row passes. `run-rare.mjs <apparatus> rp-1`: exit 0, RP1 to RP6 pass, RP3 `fetched at the stop`. The records of the first rehearsal are kept as `R-at-696746c19` |
 
 **Why the executor stops here.** The effect envelope allows Paseo control "only in T's workspace (`wks_a850d49e01ffe4c8`)", and the protocol uses T's project and workspace "when `paseo` still lists them". Neither is listed, and the envelope does not list making a project or a workspace (the envelope of `slim-rules-and-static-text` did). The two commands are `paseo project create ~/Dev/paseo-remote-exec-v2` and `paseo workspace create --isolation local --path ~/Dev/paseo-remote-exec-v2 --project <project id> --title paseo-remote-exec-v2` (`docs/test-environment.md`, section 2). They need the owner's yes.
+
+**The owner's answer, 2026-11-21:** "I archived it or deleted it … so either recover it or recreate it". `paseo` has no command that recovers an archived workspace, so both were made again: `paseo project create ~/Dev/paseo-remote-exec-v2` gave project `prj_0ceb69c011c14a1f`, and `paseo workspace create --isolation local --path ~/Dev/paseo-remote-exec-v2 --project prj_0ceb69c011c14a1f --title paseo-remote-exec-v2` gave workspace `wks_30ef9bddcfc166ac`. `check --dest` now prints every line `ok`. Every command of the live check runs with `W3_WORKSPACE=wks_30ef9bddcfc166ac`. Readiness is complete.
