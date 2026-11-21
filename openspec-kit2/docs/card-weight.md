@@ -161,10 +161,10 @@ cannot grow to the size of the largest without anyone seeing it.
 | Limit | C1 | Measured | Limit |
 |---|---|---|---|
 | `idea.intent` | 148,452 | 36,438 | 40,000 |
-| `idea.research` | 131,940 | 24,307 | 26,000 |
+| `idea.research` | 131,940 | 29,411 | 33,000 |
 | `research.execute` | 84,834 | 11,323 | 12,000 |
 | `idea.propose-sequence` | 131,359 | 39,251 | 43,000 |
-| `change.propose` | 164,986 | 53,865 | 57,000 |
+| `change.propose` | 164,986 | 57,599 | 64,000 |
 | `change.write` | 151,306 | 70,994 | 76,000 |
 | `change.execute` | 178,702 | 69,388 | 75,000 |
 | `execute.worker` | 105,127 | 24,523 | 27,000 |
@@ -178,7 +178,7 @@ cannot grow to the size of the largest without anyone seeing it.
 | Reference small change, in full | 1,325,837 | 606,895 | 653,000 |
 
 "Measured" is a card's full size, the static rule text's size, or the
-total, measured after item M3. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
+total, measured after item M3. Two limits were revised by change `routes-that-start-sessions` (roadmap item Sb), by the same method, from the figure measured once that change was built: `idea.research` from 26,000 to 33,000 and `change.propose` from 57,000 to 64,000. The change restored rule `sessions.context`, which is `pasted`, to the route steps of four cards. Those steps had lost it at M3 only because no reset could be named to a route until Sb built one. The rule's placement decided the restore, and the limits followed it (owner, 2026-11-21: "The decision should be based on principles and not the arbitrary limit"). "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
 
 **The designed limit is confirmed (owner, 2026-11-18).** The limit for the
 reference small change, designed, assumes that a `pasted` rule is printed

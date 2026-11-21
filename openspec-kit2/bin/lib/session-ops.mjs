@@ -4,6 +4,8 @@
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
+import {withTargetLock, TargetBusy} from './target-lock.mjs';
+export {TargetBusy};
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 let catalogue = null;
@@ -15,6 +17,17 @@ export const actionIds = () => doc().actions.map(a => a.id);
 // The launch decision (design D3's table). `call`: {approval, coveredBy, escalationApproval, tier, pairSource, stronger}.
 // Returns {start: true} or {start: false, code, fix}. `launch-external` returns the packet for the owner.
 export const THINKING_ORDER = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+// The owner acts and the launches each covers (moved from F's rule `sessions.launches`, Sb D7), printed when a launch that
+// none of them covers is refused.
+export const LAUNCH_ACTS = `A launch rests on one owner act, and each act covers only the launches listed for it:
+| Owner act | Launches it covers |
+|---|---|
+| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
+| The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
+| An approved orchestration | every launch it names |
+| Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
+| A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
+| A yes to a stated launch, or an approved escalation | that launch |`;
 export function launchDecision(setting, call) {
   const text = v => typeof v === 'string' && v.trim().length > 0;
   if (setting === 'always-external') return {start: false, code: 'launch-external', fix: 'the setting is always-external: give the owner the packet below to start the session'};
@@ -28,7 +41,7 @@ export function launchDecision(setting, call) {
     return {start: false, code: 'launch-not-approved', fix: 'the setting is always-ask: pass the owner\'s yes to this launch as --approval "<owner\'s words>"'};
   }
   if (setting === 'ask-on-escalation' && (text(call.approval) || text(call.coveredBy))) return {start: true};
-  return {start: false, code: 'launch-not-approved', fix: 'pass --approval "<owner\'s words>" or --covered-by "<owner act>"'};
+  return {start: false, code: 'launch-not-approved', fix: `pass --approval "<owner's words>" or --covered-by "<owner act>", naming one act of this table:\n${LAUNCH_ACTS}`};
 }
 // Whether a named pair is stronger than the role's: only judged for the same model, by its thinking level.
 export function stronger(named, rolePair) {
@@ -36,10 +49,17 @@ export function stronger(named, rolePair) {
   return THINKING_ORDER.indexOf(named.thinking) > THINKING_ORDER.indexOf(rolePair.thinking);
 }
 
+// The one place that takes the target lock (Sb design D3). The three claimants (an action command's start, `session start
+// --profile planner`, and `session return`'s lookup through its fresh start) and the route command call it around their
+// lookup and their claim. Re-entrant: a call that already holds the lock goes on. Throws TargetBusy after the wait.
+export function claimPlanner(repo, target, fn, {env = process.env} = {}) {
+  return withTargetLock(repo, target, fn, {env});
+}
+
 // ---- start: the call (design D4) ----
 export const START_VALUED = ['--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
   '--escalation-approval', '--approval', '--covered-by', '--place', '--task-file', '--task-by', '--replaces', '--unit', '--reason',
-  '--ceiling', '--from-follow-up'];
+  '--ceiling', '--from-follow-up', '--fresh-for'];
 export const START_FLAGS = ['--wait', '--json'];
 export const PAIR_SOURCES = ['plan', 'orchestration', 'owner'];
 const RECOVERY = {form: 'retry-safe', approval: 'owner-action', state: 'stop'};
@@ -47,7 +67,7 @@ const CLASS = {'unknown-option': 'form', 'bad-target': 'form', 'bad-profile': 'f
   'pair-unavailable': 'state', 'no-profile': 'state', 'launch-not-approved': 'approval', 'escalation-not-approved': 'approval',
   'launch-external': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
   'place-not-registered': 'state', 'place-ambiguous': 'state', 'no-caller-reference': 'state', 'host-memory': 'state',
-  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state'};
+  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form'};
 export const recoveryOf = code => RECOVERY[CLASS[code] ?? 'state'];
 
 // The distance between two option names (Levenshtein).
@@ -123,6 +143,11 @@ export function deriveRepo(gitRun, cwd) {
     if (gitRun(top, ['remote', 'set-head', 'origin', '--auto']) !== null) { head = gitRun(top, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim(); r.recorded = !!head; }
   }
   if (head) r.defaultBranch = head.replace(/^origin\//, '');
+  else {
+    // As qualifiedDefault takes it (Sb D6, decision 2): the branch the primary checkout has checked out; none for a detached HEAD.
+    const b = gitRun(r.primary, ['symbolic-ref', '--short', '-q', 'HEAD'])?.trim();
+    if (b) { r.defaultBranch = b; r.defaultFrom = 'primary checkout'; }
+  }
   return r;
 }
 // The place a session runs in (design D4, "The place"), and the branch and commit of the packet.
@@ -163,11 +188,13 @@ const realOr = p => { try { return realpathSync(p); } catch { return p; } };
 
 // ---- start: the packet (design D4, "The packet") ----
 // kind: start | send | return | notice. f: {from, target, action, repo, branch, commit, approval, coveredBy, setting, pair,
-// pairSource, place, task, taskBy, title, commitOfResult, note}. A packet with no task text names the command that enters
+// pairSource, place, task, taskBy, title, commitOfResult, note, unit}. With a unit, the packet names it and the entry line
+// runs the action for that unit. A packet with no task text names the command that enters
 // the action on its last line.
 export function composePacket(kind, f) {
   const lines = [`[osgk session ${kind}] from ${f.from ?? 'unknown'}`];
   if (f.target) lines.push(`target: ${f.target}`, `action: ${f.action ?? 'none'}`);
+  if (f.target && f.unit) lines.push(`unit: ${f.unit}`);
   else if (f.title) lines.push(`title: ${f.title}`);
   if (f.repo) lines.push(`repository: ${f.repo}`);
   if (f.branch) lines.push(`branch: ${f.branch}`);
@@ -180,6 +207,7 @@ export function composePacket(kind, f) {
   if (f.commitOfResult) lines.push(`result: commit ${f.commitOfResult}`);
   if (f.note) lines.push(f.note);
   if (f.task) lines.push(`task (written by the ${f.taskBy === 'owner' ? 'owner' : 'agent'}):`, f.task.trimEnd());
+  else if (f.action && f.unit && /^idea \S+$/.test(f.target ?? '')) lines.push(`enter the action: ./osgk ${f.action} ${f.target.split(' ')[1]} --unit ${f.unit}`);
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }

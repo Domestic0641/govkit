@@ -280,7 +280,7 @@ planner
    - **Follow-ups to confirm.** `follow-ups.raised` lists the follow-ups this idea raised, as the start saw them. Ask about those still `unconfirmed`, and any you added since, in one list with one question (always-on topic `follow-ups`, "Asking").
    - **Rare paths.** Three paths are rare: route the idea to an existing idea or target that it overlaps, withdraw it, or split the work with an item of another idea's sequence. When the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, or before you propose a split, print `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` and show the trace table at this stop, before the choice is final. The withdraw route refuses a close that lacks its disposition entry.
    - Options: approve and pursue now / approve and leave for now / revise / route elsewhere / withdraw
-   - Ref: rules `owner.authority`, `owner.clear-communication`; facts `follow-ups.raised`; steps `develop-objective`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`; facts `follow-ups.raised`; steps `develop-objective`
    - Stop: always
    - Ask: approve the intent entry as it would be written, including its open questions and which are deferred, or approve it and leave the idea at its intent for now, or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work.; and answer the follow-ups listed. Recommend one.
 3. act `write-intent` · Write the intent entry exactly as approved; its Open questions name what research should settle and which the owner deferred.
@@ -356,19 +356,18 @@ planner
    - **A defect.** For a defect against an accepted spec, confirming the spec and the failure is usually the whole research.
    - **Spikes and experiments.** A spike or investigation the conversation suggested is a research question with its budget and stop condition; a proposed experiment first passes the experiment gate. Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`.
    - Options: some now / none, the evidence resolves it / none now, questions deferred
-   - Ref: rules `research.sources-and-depth`
+   - Ref: rules `research.sources-and-depth`, `sessions.context`
    - Produces: `research` › plan
 2. judge `plan-questions` · For each question, first fix the decision it serves, its scope, the authority and evidence permitted, and which record will own the result; then choose the smallest course that resolves it, with a budget and a stop condition.
    - **Alternatives and experiments.** Credible alternatives are developed only where evidence can distinguish them; a controlled experiment is chosen only when cheaper methods cannot answer the decision and the gate admits it, and its gate record goes in the plan.
    - **Where each question is answered.** Then decide where each question is answered. Same context only for small questions, or questions whose answers the next steps depend on, with little output; otherwise a fresh session, because search output in this context pushes the planner's own instructions back; several in parallel for independent questions. Record the choice per question in the plan.
-   - Ref: rules `research.sources-and-depth`, `research.credible-choices`, `evidence.least-elaborate-method`, `work.delegation`
+   - Ref: rules `research.sources-and-depth`, `research.credible-choices`, `evidence.least-elaborate-method`, `work.delegation`, `work.handed-on`
    - Stop: only if the cost or time of the planned research is significant (an experiment, paid runs, external access, or many fresh sessions)
    - Ask: approve the research plan: its questions, budgets and stop conditions, and any experiment the gate admitted
    - Produces: `research` › plan
-3. observe `conduct-here` · Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question. For a simple plan that is every question, and no worker is started.
-   - Ref: rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
-   - Produces: `research` › report
-4. delegate `delegate-research` · Hand each delegated question, or independent group of questions, to a fresh research.execute session and wait.
+3. delegate `delegate-research` · Hand on each unit.
+   - **Here.** `./osgk research.execute <slug> --unit <name>`, then `return`. A simple plan has no worker.
+   - **Apart.** Start one worker per unit, then wait: `./osgk session start --profile worker --target "idea <slug>" --action research.execute --unit <name> --covered-by "idea.research entered for idea <slug>, step delegate-research"`.
    - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`.
    - **The packet.** Each unit receives its packet from the plan: the question, sources and methods, budget and stop condition, and what to return.
    - **The worker.** The worker never reframes the question and never talks to the owner.
@@ -377,13 +376,13 @@ planner
    - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked; `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `review-research`
    - Blocked if: a unit returns nothing usable
-5. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap.
+4. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap.
    - **Incomplete.** A question that came back incomplete is a corrected line: another round is planned at `plan-questions` with what is still open and why the last round did not settle it, within the round limit; repeating a round the same way is not a new round.
    - **At the limit.** At the round limit, or when the cost passes the plan's threshold, the line stays open.
    - **The objective in question.** A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
-   - Of: `conduct-here`, `delegate-research`
+   - Of: `delegate-research`
    - Against: `research` › plan; `research` › report; `idea` › intent
-   - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
+   - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`, `sessions.context`
    - Produces: `idea-ledger` › review
 
 **Records:**
@@ -403,14 +402,14 @@ planner
   - Decided by:
     - `review-research`
   - Information:
-    - writes `research`: report entries drafted at `conduct-here` or returned by research.execute
+    - writes `research`: report entries returned by research.execute
     - passes `idea`: intent
 
 **Notes:**
 **Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## idea.research`. `trace/table/actions.md`, section `## idea.research`, says where each of its sentences is now.
 The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what would reopen them (owner, 2026-10-21/25). It is drafted before any delegation and committed by the terminal route, with the reports and the review entry. A corrected line at `review-research` (the round came back incomplete) returns to `plan-questions` for the next round inside this action, within the round limit; it is not a route. The framework's `conduct` and `another round` routes to research.execute are carried as the delegate step: a return route's caller is a delegate step and the planner's session waits (schema §3, §6; owner, 2026-10-21). The research assessment is the lines of `review-research`, one per question (owner, 2026-10-27; it was a separate `assess` step and assessment entry). "Objective in question" is an open line whose reach is the objective: the default findings route takes it to review.dispose, which routes it to idea.intent; it no longer travels forward to change.propose (owner, 2026-10-27, revising Q1 of 2026-10-25). There is no unproductive stop and no park (owner, 2026-10-27, revising Q2 of 2026-10-25): at the round limit, or when the cost passes the plan's threshold, the line stays open and review.dispose stops for the owner, who chooses another round with a changed plan or to proceed on the evidence at hand with the limitation recorded as the line's resolution.
 Drafted in pass 4b (distiller, 2026-10-25) from G13–G15 and G84.
-**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form; until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form.
+**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form: here, this session runs the command and its route gives the label back to this action; apart, fresh workers run it and return.
 
 ## research.execute · Conduct research
 
@@ -454,7 +453,7 @@ worker
 **Notes:**
 **Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## research.execute`. `trace/table/actions.md`, section `## research.execute`, says where each of its sentences is now.
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
-**Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
+**Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers: the planner session runs `./osgk research.execute <slug> --unit <name>`, keeps its profile, and the route `return` gives its label back to `idea.research`. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
 
 ## idea.propose-sequence · Propose the sequence
 
@@ -475,7 +474,7 @@ planner
    - **One sufficient outcome.** A change is one sufficient outcome. An objective that needs several sequenced changes, with decisions that must stay durable across them, becomes a sequence here, before any solution is proposed; research or architecture inside one sufficient change does not by itself need a sequence.
    - **A single change.** A single change routes straight to change.propose, where the owner sees the decision; the route records the decision and its reason as a sequencing decision entry, which needs no approval, and the choice is not revisited there except through its "several after all" route. For a single change, write the sequencing decision entry and fill its Self-check section; the route refuses the entry while the section is empty.
    - Options: single change / sequence
-   - Ref: rules `planning.change-boundaries`, `planning.minimum-sufficiency`
+   - Ref: rules `planning.change-boundaries`, `planning.minimum-sufficiency`, `sessions.context`
 2. judge `what-sequence` · Develop the sequence with the owner, from the approved objective and the research: the minimum viable sequence of bounded candidate changes that reaches one owner-visible functional outcome for its audience.
    - **The project's context.** The Facts section holds the project's own context (`project.context`). Hold the sequence to its conventions and constraints.
    - **Verify.** Verify each item's result, the order and the real dependencies, the strategic boundaries, the important architecture, each item's primary real-use proof, the current evidence and the work already active.
@@ -494,7 +493,7 @@ planner
    - **What to present.** Present the whole conditional journey as the sequence entry would record it, so the objective, the sequencing rationale, the dependencies, the boundaries and each next usable state are easy to understand: each item with its result, scope, real-use scenario and dependencies; the simpler sequence considered and why this one is recommended; which item to start with.
    - **The pattern.** The stop follows the pattern of `planning.protected-meaning`.
    - Options: approve and start now / revise
-   - Ref: rules `owner.authority`, `owner.clear-communication`; steps `what-sequence`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`; steps `what-sequence`
    - Stop: always
    - Ask: approve the sequence entry as it would be written; choose the first item.; and answer the follow-ups listed. Recommend one.
 4. act `write-sequence` · Write the sequence entry exactly as approved, with the first item marked as the owner chose.
@@ -578,7 +577,7 @@ planner
    - **Several after all.** If developing the solution shows that the objective needs several sequenced changes, route to idea.propose-sequence ("several after all") instead of proposing one change; the sequence question is otherwise decided before this action and recorded in the ledger's sequencing decision.
    - **A sequence item.** For a sequence item: the meaning stays inside the item's result and scope and the sequence's boundaries, its real dependencies are met, read from the derived item statuses that the Facts section gives (`sequence.item-status`) (or the owner's planning-only authority names the unmet prerequisite and the later condition), and its open questions are settled. For a sequence item, first print `./osgk rule roadmap.relationship roadmap.sequencing`.
    - Options: single change / sequence item / several after all
-   - Ref: facts `sequence.item-status`; helpers `sequence-status`
+   - Ref: rules `sessions.context`; facts `sequence.item-status`; helpers `sequence-status`
 3. judge `approve-meaning` · Approve the meaning?
    - **What to present.** Present the solution as the proposal and design will record it, in prose and shaped around what the owner must decide. The stop follows the pattern of `planning.protected-meaning`. Include each of these:
      - concrete before-and-after meaning for each intended change;
@@ -594,7 +593,7 @@ planner
    - **The close.** Approving closes the idea, with the disposition became: the answers are recorded in its "Other open items", and the orphaned follow-ups (`./osgk follow-up list --orphaned`) are listed, each with a recommendation to drop it or to point it at a target that will take it.
    - **Rare paths.** Two paths are rare: the owner routes the idea to an existing target that the solution overlaps, or withdraws it because the objective or its solutions are unwise or unjustified. When the owner weighs or chooses either, or for an overlap with an item of another idea's sequence, print `./osgk rule routing.close-with-a-trace` and show its trace table at this stop, before the choice is final. The withdraw route refuses a close that lacks its disposition entry.
    - Options: approve and start now / revise / route elsewhere / withdraw
-   - Ref: rules `owner.authority`, `owner.clear-communication`, `routing.open-items-at-a-close`; steps `what-solution`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `routing.open-items-at-a-close`, `sessions.context`; steps `what-solution`
    - Stop: always
    - Ask: approve the proposal and design as they would be written, including the effect envelope, and the target name; or, before anything is written, route the idea to an existing target the solution overlaps, or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap the solution review found, the owner's disposition of it.; and answer the follow-ups listed. Recommend one.
 4. act `write-meaning` · Once the owner has approved:
@@ -1859,7 +1858,7 @@ Run every planner action of a target in its one planner session, which works in 
 
 **Which session it is.** A target's planner session is the one `osgk session find` names for the target. No title, display or memory of yours is the record.
 
-**How a session becomes one.** A session becomes a target's planner session only when the owner directs it to the target, when a planner session's route leads to a target that has none open, or when a route's command starts a fresh one: because none is open, or because the context is reset for a planner action (a fresh session, or a branch of the planner session, takes the work over), which happens only once the older planner session may be closed ("Taking over or replacing"). A session the owner opens by hand has no label (`routing.focus`, "No label") and becomes one only in these ways. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there: start no further session for the same purpose.
+**How a session becomes one.** A session becomes a target's planner session when the owner directs it to the target; in every other case the route's command makes it one (command `session-launch`), and you start no planner session yourself. The command continues a planner session whose route leads to a target that has none open, or starts a fresh one because none is open or because the context is reset for a planner action (a fresh session, or a branch of the planner session, takes the work over), which happens only once the older planner session may be closed ("Taking over or replacing"). A session the owner opens by hand has no label (`routing.focus`, "No label") and becomes one only in these ways. When the owner opens a fresh session so that an action runs with a fresh context, the action runs there: start no further session for the same purpose.
 
 **Taking over or replacing.** A planner session is closed in favour of another only on the owner's explicit yes that names it, whether this session is to take the target over or a fresh session or a branch is to replace the older one. A plain "continue here" does not name the other session: ask once, and give its name. Said in the session that is to be replaced, "this session" names it. Until the yes, do not start the work in the new session, and start no replacement.
 
@@ -1993,16 +1992,7 @@ Start, reach, read and close sessions only through `osgk session`, with the mode
 
 **The model.** A profile never fixes a model. The model and reasoning pair comes from the plan, from an agreed orchestration (`sessions.orchestration`) or from the owner's words, and from the role of the session's profile only when none of them names one. A launch from a route does not ask the owner about the model. A session outside a route takes a pair the owner names, or a role; ask once if the owner's choice is missing or unclear. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
 
-**Who approves which launch.** A launch rests on one owner act, and each act covers only the launches listed for it:
-
-| Owner act | Launches it covers |
-|---|---|
-| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
-| The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
-| An approved orchestration | every launch it names |
-| Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
-| A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
-| A yes to a stated launch, or an approved escalation | that launch |
+**Who approves which launch.** A launch rests on one owner act, and each act covers only the launches listed for it; `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers.
 
 A session outside any route needs the owner's request or yes, or a plan or an orchestration that names it. Entering an action, or approving a route into one, never covers such a session.
 
@@ -5140,7 +5130,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Two things are not built: `--from-follow-up`, an option of `start` and `branch`, and a session with the profile `reviewer`. Each call is refused, and an action that needs one stops and reports it; until the reviewer's session is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, as `reviewer-dispatch` says. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
+**Two things are not built yet:** `--from-follow-up`, an option of `start` and `branch`, and a session with the profile `reviewer`. Each call is refused, and an action that needs one stops and reports it; until the reviewer's session is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, as `reviewer-dispatch` says. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
 
 **What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has eight operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find` and `close`. A session's label is read and written by command `session-label`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 
@@ -5160,6 +5150,7 @@ draft
 - the task text, for a session outside a route, with who wrote it;
 - `--from-follow-up <id>`, in place of the target, the action and the task (`sessions.from-a-follow-up`);
 - `--replaces <reference>`, for a session that the new one replaces;
+- `--fresh-for <entry>`, when a route starts a fresh planner session for an approved effectively new correction: the ledger entry it is fresh for is stored with the session, so that a later route reads its Context as `same`;
 - `--unit <name>`, when a plan or an agreed orchestration runs several units of one action at once;
 - the reason, when the start resets a session context (`sessions.context`, "Record a reset"). It is stored with the session;
 - `--wait`, to wait for the result in the same call, and `--ceiling <minutes>`, the longest the session may run.
@@ -5172,6 +5163,7 @@ draft
 - a caller whose own label names a different change from the one named;
 - a session that would overlap: an open session already has the same target, action and profile, and the call names no unit of its own. The refusal names the session it found. For the profile `planner` the action is not compared, because a target has one planner session. The check looks among the target's sessions as `find` lists them;
 - a place that does not exist, that is not a registered worktree or checkout of the expected repository, or that matches more than one;
+- for a session with no target, a folder that has no workspace of its own in the harness: the command never makes one, because the harness would otherwise put the session in the caller's workspace;
 - a caller whose own reference cannot be read, because the new session records it as the session that started it;
 - a host with too little free memory for one more session. It measures memory only, and sets no limit on the number of sessions.
 
@@ -5180,13 +5172,13 @@ It derives the repository, the branch, the commit and the default branch from Gi
 **What `start` does.** In this order, it:
 
 1. issues the reference;
-2. creates the session in the place, with its profile's tools (a reviewer's are read-only);
+2. creates the session in the place, with its profile's tools (a reviewer's are read-only): for a target, in the target's workspace, which two starts at once find or make only once; with no target, in the existing workspace of its folder;
 3. stores the label by `session-label`'s rules, through its adapter (`session-label` acts only on the calling session), and the profile and the starting session's reference with it;
 4. names it by `session-label`'s rules ("The session's name"), through its adapter;
 5. checks that the session exists in the intended place;
 6. delivers the packet.
 
-If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`.
+If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`, with the start's owner words as the reason when the start has them.
 
 **The packet.** `start`, `branch`, `send` and `return` compose the packet from structured fields. The caller writes none of it, except a task text. It holds:
 
@@ -5232,6 +5224,7 @@ With `--wait`, it waits for the result in the same call. It sends once. It chang
 - `queued`: the session is in a turn. The packet is delivered when that turn ends, with no message from the owner.
 - `started-fresh`: no planner session was open, so it started a fresh one with the packet, as `start` does, with the planner's role. The caller names the action that the fresh session enters, with `--action`.
 - `left-in-records`, with the reason: the packet cannot be delivered into an open session, more than one session claims the target, no planner session is open and the call names no action for a fresh one, or the harness cannot hold a packet for the end of a turn. Nothing was sent, and the result waits in the records.
+- `reopened`: no planner session was open, and the target's newest closed planner session was brought back: the packet was delivered to it, it is running or idle again, and its `closing` mark is removed. When the target's Context reads `fresh`, or the reopen fails, `return` starts a fresh one instead (`started-fresh`, with the failure as its reason).
 - `self`: the caller is itself the session the return would go to. Nothing was sent.
 
 **`wait`.** `osgk session wait` waits for a session's turn to end. It takes one or more references. Each call waits at most ten minutes. For each session it returns one of:
@@ -5245,7 +5238,7 @@ It sends the session nothing. A call that was interrupted is run again, and cont
 
 **When a started session's turn ends.** A session that `start` or `branch` started, other than a planner session, tells the session that started it when a turn that a packet started ends without a `return`. The interface sends one notice for that turn: the session's name and reference, how the turn ended, and its last reply. It sends none while the session that started it is waiting for it with `wait`, none while the session is being closed, and none for a turn that the owner started in that session. When the session that started it is closed or missing, the notice goes to the target's planner session; a session with no target then tells nobody. The notice is delivered as `return` delivers a packet: at once to an `idle` session, and at the end of its turn to one that is in a turn. A session whose process ends before its turn does sends nothing.
 
-**`read`.** `osgk session read` reads one session without changing it. With no reference it reads the calling session. It takes a reference, or none. It returns the state, the label, the profile, the name, the place, the session that started it, the pair and, when the turn has ended, the last reply. It also returns where the session's own record is, so that the caller can see what the session actually did.
+**`read`.** `osgk session read` reads one session without changing it. With no reference it reads the calling session. It takes a reference, or none. It returns the state, the label, the profile, the name, the place, the session that started it, the pair and, when the turn has ended, the last reply. It also returns where the session's own record is, so that the caller can see what the session actually did. It prints the contract first and the fields last, so that the end of its output holds the fields.
 
 **`find`.** `osgk session find` lists a target's sessions. It takes a target. It reads the session trailers of the target's commits, and asks the adapter for each session's state and label as they are now. It returns each session with its profile, the actions and commits it made, its state and its label. It names the target's planner session: the open session whose label names the target and whose profile is `planner`. When there is none, or more than one, it says so. A session that has committed nothing yet is listed only when the adapter can list sessions by their stored label. When it cannot, only the session that started it knows it. `find` reads the session trailer of every commit on the target's branch and the `ideas` branch for the target, and returns each session once with its last commit.
 
@@ -5271,7 +5264,7 @@ It does not close a `running` session, with two exceptions: a route's command th
 
 **The checks that are kept.** `start` collects every problem in the request before any effect and refuses with all of them; it needs exactly one registered worktree on the target's branch at the packet's checkpoint, and a known default branch; it finds the harness's launcher only where the owner set it or on `PATH`; it builds the packet from the request's fields only; and it tries a launch at most twice. Every refused result carries the packet for the owner. `return` delivers only to the planner session of the same repository. `close` waits until the session is idle, then stops it and keeps its files.
 
-**`--from-follow-up`.** With `--from-follow-up <id>`, `start` reads the follow-up and takes from it the target and the entry action: `idea.intent` for a new or an existing idea, and for a change the latest action its records allow to start (`routing.entry-action`). It starts a planner session labelled for that target, in the project's primary checkout (`sessions.launches`, "Where a session runs"). The packet carries the follow-up: its id, its summary, the owner's words and its analysis note. If the destination already has a planner session, the call starts nothing and returns that session's name.
+**`--from-follow-up`.** Not built: roadmap item R2a builds it, and until then `start` refuses it and names R2a. With `--from-follow-up <id>`, `start` reads the follow-up and takes from it the target and the entry action: `idea.intent` for a new or an existing idea, and for a change the latest action its records allow to start (`routing.entry-action`). It starts a planner session labelled for that target, in the project's primary checkout (`sessions.launches`, "Where a session runs"). The packet carries the follow-up: its id, its summary, the owner's words and its analysis note. If the destination already has a planner session, the call starts nothing and returns that session's name.
 
 **Effects:**
 `start` starts one session, and closes the session it replaces. `branch` starts one session from a copy of another's conversation, and closes the session it replaces. `send` sends one message to a session that the caller started. `return` sends one packet, at once or at the end of the receiver's turn, or starts one fresh planner session. A started session whose turn ends without a return sends one notice to the session that started it. `close` stops one session and marks it closed. `wait` stops a session that is still running at its ceiling, and is otherwise read-only. `read` and `find` are read-only. `start` and `branch` may record the remote's default branch locally when `origin/HEAD` is not set. No operation otherwise writes to the repository, commits, pushes or deletes a session's files.
@@ -5343,7 +5336,7 @@ route
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `.openspec-kit/bin/session-handoff.mjs start`, which does this work.
+**Built by roadmap item Sb** inside each action's route command (`osgk <action> --route <name>`, which takes `--approval` for an owner's yes and `--reset fresh --reason`): it settles the kind and the Context before the commit, under the target lock, writes the `Osgk-Context` line, and calls `osgk session` after the commit. A branch of a session is not built: a reset is to a fresh session only.
 
 **What it is for.** Run by the route command of every `next` and `re-route` route; also the manual fallback. Before the route's commit, it settles the route's kind from the target action's Profile and Context (`sessions.route-kinds`): continue here, hand the work to another session, or return to the target's planner session. It also settles which session receives the work (`sessions.context`): the session that already holds it, which is the default; a branch of that session; or a fresh one.
 

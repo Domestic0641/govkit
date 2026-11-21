@@ -36,16 +36,22 @@ function newEntries(text, before) {
 }
 
 // Steps 3-5: the drafts this route commits, checked and filled in memory. Returns {files: [{path, abs, before, after, added}], others}.
-export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
+// folded (Sb D2, idea.research's research complete): {text, files} from research-units' fold: research.md's text with the unit
+// files' entries, and the unit files, which are left out of the commit; the unit files' and the workers' follow-up files'
+// research.execute entries for the same idea are accepted.
+export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null}) {
   const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
   const {drafts} = listDrafts({repo, remote});
-  const mine = [], others = [];
+  const mine = [], others = [], researchPath = `ideas/${slug}/research.md`;
+  if (folded && !drafts.some(d => d.path === researchPath && realpathSync(d.checkout) === realpathSync(repo))) drafts.push({kind: 'idea', path: researchPath, checkout: repo, committed: 'changed'});
   for (const d of drafts) {
     if (realpathSync(d.checkout) !== realpathSync(repo)) { others.push(d); continue; }
     const abs = join(repo, d.path), text = readFileSync(abs, 'utf8');
-    if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text}); continue; }
-    const m = text.match(DRAFT_LINE);
-    if (d.committed === 'changed' ? m?.[2] === me : get(parseRecord(text).entries[0] ?? {header: []}, 'session') === me) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
+    if (folded?.files.includes(d.path)) continue;
+    if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text, ...(folded && d.path === researchPath ? {text: folded.text, original: text} : {})}); continue; }
+    const m = text.match(DRAFT_LINE), first = d.committed === 'new' ? (() => { try { return parseRecord(text).entries[0] ?? null; } catch { return null; } })() : null;
+    const workers = folded && first && get(first, 'action') === 'research.execute' && get(first, 'idea') === slug;
+    if (workers || (d.committed === 'changed' ? m?.[2] === me : get(parseRecord(text).entries[0] ?? {header: []}, 'session') === me)) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
     else others.push(d);
   }
   const [kind, name] = label.target.split(' '), files = [];
@@ -66,21 +72,23 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
     if (d.kind === 'idea') for (const e of added) if (cat.def(get(e, 'record'), get(e, 'kind'))?.sections.includes('## Self-check') && !hasText(sectionLines(bodyOf(e), 'Self-check')))
       throw emptySelfCheck(`${d.path} entry ${numberOf(e)} (${get(e, 'record')} ${get(e, 'kind')})`);
     if (d.kind === 'idea') for (const e of added) {
+      if (folded && get(e, 'action') === 'research.execute' && get(e, kind) === name) continue;
       if (get(e, 'action') !== label.action || get(e, kind) !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.path} entry ${numberOf(e)} names action ${get(e, 'action')} and ${kind} ${get(e, kind) ?? 'none'}, not this label's ${label.action} and ${label.target}. Nothing was committed.`);
     }
     // the fill: route: pending becomes the route's name in each entry new in this commit
     const addedKeys = new Set(added.map(pieceKey));
     for (const e of rec.entries) if (addedKeys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
-    files.push({path: d.path, abs: d.abs, original: d.text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
   }
   return {files, others, tip: ideas?.tip ?? null};
 }
 
 // Step 7: the message of schema §7.
-export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`}) {
+// context: the Osgk-Context line's value when the route settled a reset (Sb D1; S §7), else null.
+export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null}) {
   const head = `${action} → ${route.to}: ${decided.at(-1)?.answer ?? route.name}`;
-  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
+  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
   return `${head}\n\n${t.join('\n')}\n`;
 }
 

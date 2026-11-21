@@ -12,13 +12,14 @@ import {join, dirname, resolve, relative, basename, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {homedir} from 'node:os';
-import {install, manifest, DIR, WRAPPER, EXTENSION, IGNORED} from './install.mjs';
+import {install, manifest, DIR, WRAPPER, EXTENSION, GUARD, IGNORED} from './install.mjs';
 import {check as blockCheck} from './agents-block.mjs';
 import {paseo, sessionsRoot, readEntries, requestDir, ENTRY_TYPE} from './lib/session-adapter.mjs';
 import {loadRoles} from './lib/model-roles.mjs';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MARKER = 'osgk-test-env.json';
+export const GUARD_PATH = '.pi/extensions/osgk-test-guard.js';
 const V1_BEGIN = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->', V1_END = '<!-- END OPENSPEC GOVERNANCE KIT -->';
 export const LEAKS = () => {
   const top = spawnSync('git', ['-C', K, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'}).stdout.trim();
@@ -81,6 +82,10 @@ export function build({source, at, dest, replace = false, kit = K}) {
   commits.push(commitAll('Remove the Governance Kit (v1)'));
   // 3. Install v2.
   install(dest, kit);
+  // The guard for test sessions (Sb D5), in the test checkout only: install never writes it.
+  mkdirSync(join(dest, '.pi', 'extensions'), {recursive: true});
+  writeFileSync(join(dest, GUARD_PATH), GUARD);
+  writeFileSync(join(dest, DIR, 'pi', 'test-guard.js'), readFileSync(join(kit, 'pi', 'test-guard.js')));
   commits.push(commitAll('Install the Governance Kit (action framework)'));
   const tree = git(dest, ['rev-parse', 'HEAD^{tree}']).trim();
   const marker = {source, at: commit, commits, tree, v1, branch: 'main'};
@@ -148,6 +153,9 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   if (read('osgk') !== WRAPPER) differ.push('osgk');
   if (read('.pi/extensions/osgk-session.js') !== EXTENSION) differ.push('.pi/extensions/osgk-session.js');
   add('the installed kit equals this kit', !differ.length, differ.slice(0, 8).join(', '));
+  const guard = read(GUARD_PATH);
+  const guardCode = read(`${DIR}/pi/test-guard.js`), kitGuard = readFileSync(join(kit, 'pi', 'test-guard.js'), 'utf8');
+  add('the guard for test sessions is installed', guard === GUARD && guardCode === kitGuard, guard === null ? `${GUARD_PATH} is missing` : guard !== GUARD ? `${GUARD_PATH} differs from the kit's` : `${DIR}/pi/test-guard.js is missing or differs from the kit's`);
   const roles = loadRoles({kit: join(dest, DIR), repo: dest, env});
   const set = roles.settings ?? {};
   add('the settings file reads', roles.usable, roles.usable ? `launch-approval ${set['launch-approval']?.value} (${set['launch-approval']?.layer ?? 'default'}), session-adapter ${set['session-adapter']?.value ?? 'detected'}` : roles.reason);

@@ -46,9 +46,14 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–3.2 | rule · kept |  |  |
-| 4.1 | rule · restored | Words put back from before M1: "a fresh session, or a branch of the planner session, takes the work over". Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. | finding R1-5 of the independent reading (session 1) |
-| 4.2–4.3 | rule · kept | Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |  |
+| 4.1 | rule · shortened | "A session becomes a target's planner session when the owner directs it to the target", the case the owner decides. The cases a route decides are now the route command's (command `session-launch`, built by Sb): one new sentence says so, and the next keeps the words put back from before M1, "a fresh session, or a branch of the planner session, takes the work over" (finding R1-5 of the independent reading, session 1). | change `routes-that-start-sessions`, design D7 |
+| 4.2–4.3 | rule · kept |  |  |
 | 5.1–7.3 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "A session becomes a target's planner session when the owner directs it to the target; in every other case the route's command makes it one (command `session-launch`), and you start no planner session yourself." | The mark on 4.1 and 4.2–4.3: the ways a session becomes one, other than the owner's, are the route command's | change `routes-that-start-sessions`, design D7 |
+| "The command continues a planner session whose route leads to a target that has none open, or starts a fresh one because none is open or because the context is reset for a planner action (a fresh session, or a branch of the planner session, takes the work over), which happens only once the older planner session may be closed ("Taking over or replacing")." | The rest of the base 4.1, with the words put back from before M1 | The same |
 
 ## sessions.route-kinds
 
@@ -100,7 +105,9 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–2.6 | rule · kept |  |  |
-| 3.1–5.2 | rule · kept | Mark: `session` (Sb): `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers (command candidate 4 of item M1). |  |
+| 3.1 | rule · shortened | One clause is added: `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers. | change `routes-that-start-sessions`, design D7 |
+| 4.1–4.8 | code | Command `session-launch` (`osgk session start`) prints the table with its refusal `launch-not-approved` for a launch that no act covers (command candidate 4 of item M1). | change `routes-that-start-sessions`, design D7 |
+| 5.1–5.2 | rule · kept |  |  |
 | 6.1–15.2 | rule · kept |  |  |
 
 ## sessions.waiting
@@ -647,4 +654,8 @@ Text that has no table section and that the pattern for work handed on changes (
 | `change.execute`, Notes, "Session context" | Opens with `either`: here, in the planner's session, only for a simple change; apart for any other. The rest of the paragraph is unchanged and describes the form apart | The same |
 | `execute.worker`, Notes, "Session context" | Opens with `either`: `change.execute` chooses for each unit; `do-here` is the same-context form until roadmap item C5 builds the hand-on. The rest is unchanged | The same |
 | `review.delivery`, Notes, "Session context" | "It never runs in the executor's session" becomes "It never runs in a separate executor's session", and one sentence says that the route `tasks done` continues in the planner's session when that session executed a simple change, and that the entry says the review was not independent | The same |
+| `idea.research`, Notes, "Session context", last sentence (Sb) | "until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form" becomes: here, this session runs the command and its route gives the label back; apart, fresh workers run it and return | change `routes-that-start-sessions`, design D2 and D7 |
+| `research.execute`, Notes, "Session context" (Sb) | The sentence on the form here names the command and says that the planner session keeps its profile and that the route `return` gives its label back to `idea.research` | The same |
+| `templates/research/plan.md`, leading comment and section "Questions" (Sb) | A unit of questions is a section `### Unit <name>` with its packet, its `Where: here, <reason>` or `Where: fresh, <reason>` line and its `What to return:` line, which `osgk research.execute` reads | The same |
+| Helper `session`, Definition, first sentence (Sb) | "**Not built yet.** Two things are not built:" becomes "**Two things are not built yet:**": the helper is built, and the sentence names the two parts that are not, so a `code` row may rest on it | change `routes-that-start-sessions`, design D7 |
 | Template `templates/change-ledger/review.md`, section "Isolation" | One question is added: whether the presiding session executed the delivery under review; if it did, the entry says that the review was not independent. The template as it stood is in `reference/templates-before-m3/change-ledger/review.md` | The same |

@@ -41,6 +41,8 @@ read-only.
 | `bin/check-interface.mjs` | Checks the session interface without a model or a Paseo daemon. |
 | `config/` | The kit's default model roles and the thresholds of the host memory check. |
 | `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session, delivers a packet left for the session when its turn ends, and reports a turn that ended without a return. |
+| `pi/test-guard.js` | The guard for test sessions: refuses a tool call that names the owner's client configuration or the Windows staging folders, or reaches a Windows host. `test-env build` installs it in a test checkout only; `install` never does. |
+| `bin/lib/research-units.mjs` | Reads a research plan's units and their packets, the unit files of report entries, and folds them into the research artifact (`research.execute`). |
 | `install-manifest.txt` | The paths an install copies. |
 | `bin/record.mjs` | Writes, reads and shows ledger and artifact entries; commits and publishes them without a checkout (see "Records"). |
 | `bin/sequence-status.mjs` | Prints each sequence item's derived status and the change behind it (see "Records"). |

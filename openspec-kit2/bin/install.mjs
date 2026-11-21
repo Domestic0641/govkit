@@ -19,6 +19,8 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 exec node "$here/${DIR}/bin/osgk.mjs" "$@"
 `;
 export const EXTENSION = `export {default} from '../../${DIR}/pi/session-store.js';\n`;
+// The guard for test sessions (Sb D5): written by `test-env build` only, never by `install`.
+export const GUARD = `export {default} from '../../${DIR}/pi/test-guard.js';\n`;
 
 const refuse = m => Object.assign(new Error(`install (owner-action): ${m}`), {code: 1});
 export const IGNORED = ['/ideas/', '/follow-ups/'];

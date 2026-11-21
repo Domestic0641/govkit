@@ -6,7 +6,7 @@
 import {readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {parse, rulesOf, factsOf} from '../../bin/lib/framework.mjs';
+import {parse, rulesOf, factsOf, ruleNamedBy} from '../../bin/lib/framework.mjs';
 
 export const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REFERENCE = 'reference/framework-before-m3.md';
@@ -50,7 +50,7 @@ export const elements = d => [
   ...d.facts.map(f => ({kind: 'fact', id: f.id, title: f.title, item: f, units: ruleUnits(f.fields.Definition)}))];
 // An id may be given as `topic:<id>` or `fact:<id>` when it names both a topic or a fact and another element (the topic and the command `record-header`; facts and actions share no id today).
 export const find = (d, id) => { const m = String(id).match(/^(action|rule|topic|fact):(.+)$/); return elements(d).filter(e => m ? e.kind === m[1] && e.id === m[2] : e.id === id); };
-export const citedBy = (d, e) => e.kind === 'rule' ? d.actions.filter(a => rulesOf(a).includes(e.id)).map(a => a.id) : e.kind === 'fact' ? d.actions.filter(a => factsOf(a).includes(e.id)).map(a => a.id) : [];
+export const citedBy = (d, e) => e.kind === 'rule' ? (n => [...n.actions, ...n.topics])(ruleNamedBy(d, e.id)) : e.kind === 'fact' ? d.actions.filter(a => factsOf(a).includes(e.id)).map(a => a.id) : [];
 export const norm = t => String(t).replace(/\s+/g, ' ').trim();
 
 export const printSplit = (ids, which, kit = KIT, log = console.log) => { const d = doc(which, kit); let all = elements(d), missing = 0;

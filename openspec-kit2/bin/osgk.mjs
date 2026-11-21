@@ -29,8 +29,8 @@ export const COMMANDS = {
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };
-export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
-const ACTION_WHAT = {'idea.intent': 'write or revise an idea\'s intent', 'idea.research': 'research an idea', 'idea.propose-sequence': 'propose one change or a sequence of changes', 'change.propose': 'propose a change\'s meaning and create its branch and worktree'};
+export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
+const ACTION_WHAT = {'idea.intent': 'write or revise an idea\'s intent', 'idea.research': 'research an idea', 'idea.propose-sequence': 'propose one change or a sequence of changes', 'change.propose': 'propose a change\'s meaning and create its branch and worktree', 'research.execute': 'answer one unit of a research plan (--unit <name>), here or in a worker'};
 export const usage = () => ['usage: osgk <command> <arguments>', '', 'Actions (run inside an agent session: osgk <action> <idea slug>, then --part <n> and --route "<name>"):',
   ...ACTION_IDS.map(a => `  ${a.padEnd(22)} ${ACTION_WHAT[a]}`), '', 'Commands:', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(22)} ${what}`)].join('\n');
 // Commands F catalogues that are run by the action commands and never by an agent.

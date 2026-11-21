@@ -215,6 +215,18 @@ export function workspaceFor({project, folder, title}, env = process.env, {make 
   const r = paseo(['workspace', 'create', '--isolation', 'local', '--path', folder, '--project', project.id, '--title', title, '--json'], env), w = r.ok ? json(r) : null;
   return w?.workspaceId ? {ok: true, id: w.workspaceId, made: true} : {ok: false, code: 'workspace-create-failed', detail: r.err.split('\n')[0] || 'workspace create failed'};
 }
+// The existing workspace of a folder, for a title-only start (no target): found, never made. Paseo puts a session
+// started with no --workspace in the caller's workspace, so a title-only start names the folder's own.
+// {ok, id} or {ok: false, code, detail}.
+export function workspaceOfFolder(folder, env = process.env) {
+  const list = json(paseo(['workspace', 'ls', '--json'], env));
+  if (!Array.isArray(list)) return {ok: false, code: 'workspace-unreadable', detail: 'the workspace list cannot be read'};
+  // a target's own workspaces (titled `idea <slug>`, `change <name>`, or `… · worktree`) are on the same folder; they are not the folder's
+  const m = list.filter(w => real(w.cwd) === real(folder) && !/^(idea|change) \S+/.test(w.name ?? ''));
+  if (m.length > 1) return {ok: false, code: 'workspace-ambiguous', detail: `${m.length} workspaces are on ${folder}: ${m.map(w => w.workspaceId).join(', ')}`};
+  if (!m.length) return {ok: false, code: 'workspace-missing', detail: `no harness workspace is on ${folder}; register the folder with the harness first`};
+  return {ok: true, id: m[0].workspaceId};
+}
 // Sessions whose title carries the marker, in the folder. null when the list cannot be read.
 function byMarker(marker, folder, env) {
   const list = json(paseo(['ls', '--all', '--json'], env));
