@@ -47,3 +47,15 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 
 - Materially new writing: the two tool descriptions and the timeout fix sentence in `index.ts` (agent-facing text; wording fixed by design Decisions 1 and 3, so no meaning change) and this evidence record. Each was reread against the design wording after the final edit; no meaning change and nothing to return to Update.
 - Pre-existing, unrelated full-suite failure (`generated catalog`, `governance-actions.html` drift at base) is reported in 3.1 for the planner; no improvement packet was written because that is outside this plan.
+
+## Change Review round 1
+
+- **Provenance:** automatic return from Change Execute to planner session `4489f110`; delivery `690ae05a1`, plan baseline `8bff36aa4`, base `main@e9df4c4`.
+- **Coverage / Stage 1:** `new`; isolated read-only reviewer `ae473aed` (pi-reviewer, `claude-bridge/claude-opus-5-5`, low); result validated and usable.
+- **Presiding checks:** strict validation passed; `tests/pi-extension-recovery.test.mjs` and `tests/agent-action-runtime-bash-interruption.test.mjs` 10/10 pass; `tests/governance-fact-catalog.test.mjs` fails 1 test on both `690ae05a1` and a detached `8bff36aa4` checkout, so that drift was already there and this change didn't cause it. Diff read in full against design Decisions 1–4.
+- **Review Finding 1** (`timeoutSource in sources` accepts inherited keys): accepted as a real but unreachable defect. The only producer, `timeoutSourceOf`, returns only `call`, `injected` or `unknown`. Disposition: nonblocking, not corrected in this change.
+- **Review Finding 2** (Decision 3 wording broader than spec): no defect. The spec governs and the code matches it. No action.
+- **Review Finding 3** (catalog drift in the full suite): confirmed pre-existing and unrelated. Nonblocking for this change; recommended to the owner as a separate improvement capture.
+- **Outcome:** both confirmed outcomes are delivered. The descriptions drop the false claim and advise an explicit timeout. The timeout report names the limit and source, and the live check (`evidence/live-timeout-check.md`) shows `injected` at 120 s and `call` at 3 s under claude-bridge.
+- **Automated Evidence:** tasks 1.2, 2.3 pass; task 3.1 pass except the pre-existing catalog-drift test. **Live observation (3.2):** passed, from recorded excerpts; the raw JSON in `/tmp/btd-live/` was not re-inspected.
+- **Result:** stable; ready for Human Acceptance.
