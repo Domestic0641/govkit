@@ -21,5 +21,6 @@ bin/openspec-show.mjs
 bin/target-creation-check.mjs
 bin/worktree.mjs
 bin/openspec-preflight.mjs
+bin/plan-readiness.mjs
 config/
 bin/model-roles.mjs

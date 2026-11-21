@@ -15,3 +15,17 @@ Results in the order of [`tasks.md`](tasks.md), each under the Automated Evidenc
 ### 1.3 Group 1 checkers (Automated Evidence 1)
 
 All six checkers and `trace.mjs check` report 0 problems before the group commit.
+
+### 2.1 `plan-readiness` checks 1 to 5 (D4)
+
+`K/bin/lib/readiness.mjs` and `K/bin/plan-readiness.mjs` (manifest, `COMMANDS`). Done items are read through the origin entry's idea, whose idea ledger must hold a `became` disposition for the change, and its latest intent's "Definition of done". The tasks template gains `Owner observes: <done item n>` beside `Level:` and `Isolated:`. Proof: `check-actions` group 20 on scratch changes with a fake CLI: a complete plan is ready with the trailer text `Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed` (and `osgk plan-readiness alpha` prints ready); checks 1 (planning incomplete; a missing artifact), 2 (proposal edited), 3 (a task with no `Proof:`), 4 (done item 3 unnamed) and 5 (CLI total 3 against 2 lines) each give their one exact line. Result: ok.
+
+### 2.2 The archive rehearsal, check 6 (Automated Evidence 3, open item 33)
+
+`rehearse()` copies `openspec/specs` (and `config.yaml`/`schemas` when present) and the change folder without its `drafts/` into a fresh `osgk-rehearsal-*` folder under the system's temporary folder, compares each `MODIFIED` requirement's scenario names with the accepted ones (a dropped name or a repeated name fails), runs `openspec validate <name> --type change --strict` then `openspec archive <name> --yes` there, checks the archived result for repeated names, and removes the copy in a `finally`. A setup error is a failure line. No delta files: "no deltas", passing. `--type change` is added to D4's validate call because a change and a capability with the same name are otherwise ambiguous to OpenSpec 1.14.1 (observed); it changes no meaning. Proof: `check-actions` group 21, run against the pinned OpenSpec 1.14.1 from the runtime store: the dropped scenario "Two" and the repeated "Two" each fail with their exact line; a faithful delta passes; a malformed `drafts/broken.md` leaves the result identical; `skip_specs` with no deltas passes with "no deltas"; no `osgk-rehearsal-*` folder is left and the primary checkout is clean. Result: ok.
+
+Observation for the live proof: from Node, `openspec` on this host's path is upstream 1.8.0 (`~/.local/bin/openspec`); 1.14.1 is the bash function of today's kit and the runtime store's copy. T has no `.openspec-kit`, so in T K's helpers need `OSGK_OPENSPEC_CLI` set to the runtime store's 1.14.1 (task 9.2's readiness).
+
+### 2.3 Group 2 checkers (Automated Evidence 1)
+
+All six checkers and `trace.mjs check` report 0 problems before the group commit.

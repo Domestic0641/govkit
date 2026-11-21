@@ -128,6 +128,30 @@ const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.
   artifactPaths: Object.fromEntries([['proposal', 'proposal.md'], ['specs', 'specs/**/*.md'], ['design', 'design.md'], ['tasks', 'tasks.md']].map(([k, f]) => {
     const abs = join(repo, 'openspec/changes', name, f); return [k, {outputPath: f, resolvedOutputPath: abs, existingOutputPaths: files.includes(f) ? [abs] : []}]; }))});
 
+// ---- C4: a scratch change at "meaning written" with its worktree, built straight with git (no route): `ideas` holds idea one's
+// intent (two numbered done items) and a became disposition; change/<name> holds the approval commit (proposal, design, origin
+// entry) and the plan files written in the worktree. Returns {repo, wt, F (the change folder), ap (the approval commit), os}.
+const INTENT = n => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: check`).join('\n')}\n`;
+const ORIGIN = (name, authority = 'Approve', planOnly = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: none\n\n## Planning only\n${planOnly}\n`;
+const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
+const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
+function scratchChange(dir, {name = 'alpha', done = 2, tasks = TASKS_OK, specs = {}, authority, planOnly} = {}) {
+  const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done), 'ideas/one/ledger.md': BECAME(name)}}]);
+  writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n/.osgk-worktrees/\n');
+  const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
+  G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
+  mkdirSync(F, {recursive: true});
+  writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), '# Design\n'); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly));
+  G(wt, ['add', '.']); G(wt, ['commit', '-qm', `meaning written\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/${name}\n`]);
+  const ap = G(wt, ['rev-parse', 'HEAD']).trim();
+  writeFileSync(join(F, 'tasks.md'), tasks);
+  for (const [p, text] of Object.entries(specs)) { mkdirSync(dirname(join(F, p)), {recursive: true}); writeFileSync(join(F, p), text); }
+  const os = fakeOpenspec(join(dir, 'os'));
+  const boxes = tasks.split('\n').filter(l => /^\s*- \[( |x|X)\] /.test(l)).length;
+  os.set({status: {[name]: statusOf(wt, name)}, apply: {[name]: {changeName: name, progress: {total: boxes, complete: 0, remaining: boxes}, tasks: []}}});
+  return {repo, wt, F, ap, os, name};
+}
+
 // The fake every labelled session's env names, so that a route that runs the preflight (G9) finds a pinned CLI.
 const OS_ANY = fakeOpenspec(join(TMP, 'openspec-any'), {anyStatus: true});
 // Group 1: the label check and admission (D3's two tables).
@@ -1313,6 +1337,70 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the li
   os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
   expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
+  return p;
+});
+
+// Group 20: plan-readiness checks 1 to 5 (C4 task 2.1, design D4).
+const RD = await imp('bin/lib/readiness.mjs');
+await group(20, 'plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready', async () => {
+  const p = [];
+  const run = (c, env = {}) => RD.readiness({repo: c.repo, wt: c.wt, name: c.name, env: cleanEnv({OSGK_OPENSPEC_CLI: c.os.bin, ...env})});
+  let c = scratchChange(join(TMP, 'g20-ok')), r = run(c);
+  expect(p, r.ok && r.lines.length === 0 && r.rehearsal === 'no deltas' && RD.trailer(r) === 'Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed', `a complete plan: ${JSON.stringify(r)}`);
+  const cli = nodeRun('bin/osgk.mjs', ['plan-readiness', 'alpha'], {cwd: c.wt, env: {OSGK_OPENSPEC_CLI: c.os.bin}});
+  expect(p, cli.status === 0 && /^plan-readiness: ready · openspec 1\.14\.1 · no deltas/.test(cli.out), `osgk plan-readiness: ${cli.out} ${cli.err}`);
+  const one = (what, r, re) => expect(p, !r.ok && r.lines.length === 1 && re.test(r.lines[0]), `${what}: ${JSON.stringify(r.lines)}`);
+  // 1. status
+  c.os.set({status: {alpha: {...statusOf(c.wt, 'alpha'), isPlanningComplete: false}}});
+  one('check 1, planning incomplete', run(c), /^check 1: openspec status reports isPlanningComplete false$/);
+  c.os.set({status: {alpha: statusOf(c.wt, 'alpha')}}); rmSync(join(c.F, 'design.md'));
+  r = run(c); expect(p, !r.ok && r.lines.some(l => /^check 1: the artifact design .* does not exist$/.test(l)) && r.lines.some(l => /^check 2: design\.md differs/.test(l)), `check 1, a missing artifact: ${JSON.stringify(r.lines)}`);
+  // 2. proposal edited after the approval
+  c = scratchChange(join(TMP, 'g20-2')); appendFileSync(join(c.F, 'proposal.md'), 'more\n');
+  one('check 2', run(c), /^check 2: proposal\.md differs from its text at the approval commit [0-9a-f]{9}$/);
+  // 3. a task with no Proof:
+  c = scratchChange(join(TMP, 'g20-3'), {tasks: TASKS_OK + '- [ ] 1.3 No proof here. Depends on: none.\n'});
+  one('check 3', run(c), /^check 3: a task has no Proof: field with text: - \[ \] 1\.3 No proof here/);
+  // 4. a done item no task names
+  c = scratchChange(join(TMP, 'g20-4'), {done: 3});
+  one('check 4', run(c), /^check 4: done item 3 of idea one is named by no task's Proof: or Owner observes:$/);
+  // 5. the CLI's ledger disagrees with the checkbox lines
+  c = scratchChange(join(TMP, 'g20-5')); c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  one('check 5', run(c), /^check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
+  return p;
+});
+
+// Group 21: plan-readiness check 6, the archive rehearsal (C4 task 2.2; Automated Evidence 3; open item 33). It runs the pinned
+// OpenSpec 1.14.1 itself (the runtime store's copy on this host), because what is rehearsed is OpenSpec's archive.
+await group(21, 'the archive rehearsal: a dropped scenario and a repeated name fail; skip_specs with no deltas passes; drafts/ changes nothing; no copy left', async () => {
+  const p = [], store = join(process.env.XDG_DATA_HOME || join(process.env.HOME, '.local/share'), 'osgk', 'rt');
+  const gen = existsSync(store) ? readdirSync(store).find(d => d.startsWith('1.14.1-')) : null;
+  const real = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
+  if (!real || !existsSync(real)) return [`OpenSpec 1.14.1 is not in the runtime store ${store}; the rehearsal needs the pinned CLI`];
+  const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
+  const delta = scen => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.\n\n${scen.map(s => `#### Scenario: ${s}\n- **WHEN** a\n- **THEN** b\n`).join('\n')}`;
+  const mk = (n, specs) => {
+    const c = scratchChange(join(TMP, `g21-${n}`), {specs});
+    mkdirSync(join(c.wt, 'openspec/specs/alpha'), {recursive: true}); writeFileSync(join(c.wt, 'openspec/specs/alpha/spec.md'), SPEC);
+    writeFileSync(join(c.F, 'proposal.md'), '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n');
+    return c;
+  };
+  const tmpBefore = readdirSync(tmpdir()).filter(d => d.startsWith('osgk-rehearsal-')).length;
+  const run = c => RD.rehearse({wt: c.wt, name: c.name, env: cleanEnv({OSGK_OPENSPEC_CLI: real})});
+  let c = mk('drop', {'specs/alpha/spec.md': delta(['One'])}), r = run(c);
+  expect(p, !r.ok && r.deltas === 1 && r.lines.some(l => l === 'rehearsal: alpha MODIFIED "Alpha works" drops the accepted scenario "Two" with no REMOVED operation'), `a dropped scenario: ${JSON.stringify(r.lines)}`);
+  c = mk('dup', {'specs/alpha/spec.md': delta(['One', 'Two', 'Two'])}); r = run(c);
+  expect(p, !r.ok && r.lines.some(l => l === 'rehearsal: alpha MODIFIED "Alpha works" repeats the scenario name "Two"'), `a repeated name: ${JSON.stringify(r.lines)}`);
+  c = mk('good', {'specs/alpha/spec.md': delta(['One', 'Two'])}); r = run(c);
+  expect(p, r.ok && r.deltas === 1, `a faithful delta passes: ${JSON.stringify(r.lines)}`);
+  const good = JSON.stringify(r.lines);
+  mkdirSync(join(c.F, 'drafts'), {recursive: true}); writeFileSync(join(c.F, 'drafts/broken.md'), '## MODIFIED Requirements\n### Requirement: Alpha works\n#### Scenario: Two\n#### Scenario: Two\n```\nunclosed');
+  r = run(c);
+  expect(p, r.ok && JSON.stringify(r.lines) === good, `a malformed file under drafts/ changed the result: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g21-skip')); r = run(c);
+  expect(p, r.ok && r.deltas === 0 && r.note === 'no deltas', `skip_specs with no deltas: ${JSON.stringify(r)}`);
+  expect(p, readdirSync(tmpdir()).filter(d => d.startsWith('osgk-rehearsal-')).length === tmpBefore, 'a temporary copy was left');
+  expect(p, G(c.repo, ['status', '--porcelain']) === '' , 'the rehearsal wrote in the primary checkout');
   return p;
 });
 

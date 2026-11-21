@@ -26,6 +26,7 @@ export const COMMANDS = {
   'openspec-show': ['openspec-show.mjs', [], 'openspec show <name> --json, with the CLI version'],
   'target-creation-check': ['target-creation-check.mjs', [], 'check that no target has a new change\'s name'],
   'worktree': ['worktree.mjs', [], 'create, verify or print a change\'s worktree'],
+  'plan-readiness': ['plan-readiness.mjs', [], 'whether a change\'s plan is ready for review, with each failing check'],
   'openspec-preflight': ['openspec-preflight.mjs', [], 'check the OpenSpec CLI against the pinned version and read a change\'s state'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
