@@ -100,3 +100,9 @@ Limitation: the live run covered the change-independent work route only. The cha
 - Stale references left unchanged as the plan records: `roadmaps/action-framework-conversion/roadmap.md` line 738 (a later Roadmap Develop run owns it). No roadmap Status write (standalone).
 - Paseo workspace `wks_752e0dd86eaa1257` is retained.
 - Strategy reconciliation: no origin item; no material roadmap consequence beyond the D1 conflict already disclosed to the owner in the proposal (not recorded in the roadmap until a Roadmap Develop run takes it up).
+
+## Change Complete: pre-integration check before integration
+
+- X (practice checked tree) = `5ebd388ad47f870a4df90d12ba00886f5ac0d3fd`; I (integrated tree of T `270a93851` and C `22da9a2ba`) = `56f580434b858bc80b6b92905dfd1e30d59aa1a3`.
+- `./osgk integration-check run --ref <throwaway two-parent commit of I> --practice <saved JSON>` → `pass`, exit 0, 148.7 s, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. Reuse did not apply (`tree-differs: improvements/archive/2026-11-21-kit-work-return-across-worktrees/disposition.md`), so the check ran in full.
+- Both runs passed; the earlier Change Review note that the integration lane ran over its 120 s budget was not caused by this change and did not fail the pre-integration check.
