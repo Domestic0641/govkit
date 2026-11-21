@@ -95,3 +95,35 @@ The cases pass `--approval`. Under the test setting `always-ask`, `--covered-by`
 - **No repository write:** the primary checkout's status is unchanged.
 
 Result: ok.
+
+### 5.3 Waiting, saving, the post-check, the guarded paths, the close (D6 steps 1 to 6)
+
+`follow()` in `K/bin/reviewer-dispatch.mjs` waits by reading Paseo, `inspect` and `logs --filter text`, and never K's `busy` file. One call waits up to ten minutes, then prints `waiting` with the `--poll` command, the line "polling is not a retry" and the line telling the agent to change nothing in the worktree. The start's own call waits in the same way.
+- **Stalled.** A log that has not grown for 5 minutes, once the first 600 seconds have passed, ends the review as `review-stalled`.
+- **Timed out.** A reviewer still running at 60 minutes ends it as `review-timeout`.
+- **Lost.** A missing or closed session ends it as `review-lost`.
+
+All three are technical failures. Each closes the session and uses no partial result. The limits are constants, and the tests override them through `OSGK_DISPATCH_*` variables.
+
+`collect()` runs in D6's order:
+1. It saves the whole text log (`log-<n>.txt`) and `result.md` (reviewer, pair, time, baseline, then the text between the newest marker pair) in the dispatch folder.
+2. The post-check compares the snapshot's six keys.
+3. The guarded-path flags come from the full log: `~/`, `$HOME/`, `${HOME}/` or absolute paths under `.config/` or `.cache/paseo-windows/`.
+4. The close is `session close <ref> --after-wait`.
+
+The result is then validated:
+- **Technical failures.** `result-missing`, `result-markers-missing`, `result-blank`, and `result-oversized` (over 60,000 characters). Each carries the recovery text "retry once … or ask the owner".
+- **Format problems.** A numbered line that names no step, or a step with no line. Either prints the usable-or-unusable decision.
+
+A moved repository is reported inadmissible with the keys that moved, and the result is still printed as input to D6's in-context decision. Every outcome prints the containment limit.
+
+Proof: `check-session` group 21, with the fake harness, which logs every call and whether `result.md` existed at that call, and a clock that moves on at once:
+- **Normal result.** A result over 40 lines, with thinking text before and after the markers, is saved whole and only between the markers. `result.md` exists at every call from the first `stop` or `archive` on. The session is archived and the dispatch is marked `collected`.
+- **Stalled and timed out.** A log with no growth ends `review-stalled`. A reviewer still running ends `review-timeout`.
+- **A moved repository.** Each of a new HEAD, a new ref, the index, status, the worktree list and local config gives `inadmissible`, naming its key.
+- **Technical failures.** No result, missing markers, a blank result and an oversized result each give their technical-failure line, the containment limit and a saved `result.md`.
+- **Format problems.** A result with missing steps and a line naming no step prints both problems and the decision.
+- **Guarded paths.** Tool calls naming `~/.config/` and `$HOME/.cache/paseo-windows/` are both flagged.
+- **The order case.** A copy of K whose `<close>` block runs before its `<save>` block is caught by the order case, because `result.md` is absent at the `stop` call.
+
+Group 20 still passes: the fake harness keeps the reviewer running, so a start returns `started` after its wait. Result: ok.

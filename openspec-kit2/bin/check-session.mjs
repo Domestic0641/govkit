@@ -995,6 +995,32 @@ await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prom
   return p;
 });
 
+// A fake harness for reviewer-dispatch (C4 tasks 5.2, 5.3): inspect, logs (the text log, or the full log with the tool
+// calls), ls with a label filter, agent update, stop and archive. Every call is logged with whether DISPATCH_RESULT existed then.
+export function dispatchHarness(dir) {
+  mkdirSync(dir, {recursive: true});
+  const file = join(dir, 'state.json'), calls = join(dir, 'calls.jsonl'), bin = join(dir, 'paseo');
+  writeFileSync(file, JSON.stringify({agents: {}})); writeFileSync(calls, '');
+  writeFileSync(bin, `#!/usr/bin/env node
+const fs=require('fs');const a=process.argv.slice(2);const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));
+fs.appendFileSync(${JSON.stringify(calls)},JSON.stringify({a,result:!!process.env.DISPATCH_RESULT&&fs.existsSync(process.env.DISPATCH_RESULT)})+'\\n');
+const save=()=>fs.writeFileSync(F,JSON.stringify(d));const out=x=>console.log(typeof x==='string'?x:JSON.stringify(x));const ag=Object.values(d.agents);
+if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x)process.exit(1);out({Id:x.id,Name:x.name,Provider:'pi-reviewer',Model:'m',Thinking:'low',Status:x.status,Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:null})}
+else if(a[0]==='logs'){const x=d.agents[a[1]];if(!x)process.exit(1);process.stdout.write(a.includes('--filter')?(x.text||''):(x.full||x.text||''))}
+else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status,cwd:x.cwd})))}
+else if(a[0]==='agent'&&a[1]==='update'){const x=d.agents[a[2]];if(x){const i=a.indexOf('--name');if(i>=0)x.name=a[i+1];save()}out('updated')}
+else if(a[0]==='stop'){const x=d.agents[a[1]];if(x){x.status='idle';save()}out('stopped')}
+else if(a[0]==='archive'){const x=d.agents[a[1]];if(!x)process.exit(1);x.archived=true;save();out('archived')}
+else process.exit(2);
+`);
+  chmodSync(bin, 0o755);
+  const data = () => JSON.parse(readFileSync(file, 'utf8'));
+  return {bin, data, set: (id, o) => { const s = data(); s.agents[id] = {...(s.agents[id] ?? {id, labels: {}}), ...o}; writeFileSync(file, JSON.stringify(s)); },
+    calls: () => readFileSync(calls, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))};
+}
+// A clock whose sleep moves time on at once.
+export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += ms; }});
+
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
 export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan'} = {}) {
@@ -1015,9 +1041,10 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
 }
 await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only', async () => {
   const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
-  const root = join(TMP, 'g20'), env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'}); mkdirSync(env.TMPDIR, {recursive: true});
-  const calls = [], ok = (args) => { calls.push(args); return {r: {result: 'started', reference: `rev-${calls.length}`, pair: 'claude-bridge/claude-opus-5-5 medium'}}; };
-  const run = (c, extra = [], start = ok) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start});
+  const root = join(TMP, 'g20'), h = dispatchHarness(join(root, 'paseo'));
+  const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
+  const calls = [], ok = (args) => { calls.push(args); const id = `rev-${calls.length}`; h.set(id, {name: 'reviewer · review.worker · change x', status: 'running', cwd: root}); return {r: {result: 'started', reference: id, pair: 'claude-bridge/claude-opus-5-5 medium'}}; };
+  const run = (c, extra = [], start = ok) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start, c: fakeClock()});
   const PR = {kind: 'review', action: 'review.planning', extra: 'coverage: new\nrigor: Focused\n'};
   // isolated: the first plan review at Focused
   let c = dispatchRepo(join(root, 'iso')), r = run(c);
@@ -1061,6 +1088,71 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
   r = run(c, ['--owner-request', 'Isolate it.']); expect(p, r.result === 'started' && /^round 3;/.test(r.lines[1]), `round three: ${JSON.stringify(r)}`);
   // nothing written in the repository by the dispatch
   expect(p, spawnSync('git', ['-C', c.repo, 'status', '--porcelain'], {encoding: 'utf8'}).stdout === '', 'the dispatch wrote in the primary checkout');
+  return p;
+});
+
+// Group 21 (C4 task 5.3, design D6 steps 1 to 6): waiting, saving, the post-check, the guarded paths, the close, and the
+// validation of the result, against the fake harness and a clock that moves on at once.
+await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
+  const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g21');
+  const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence'];
+  let n = 0;
+  // a dispatch started and left waiting: the reviewer is running, so the start's call ends with "waiting"
+  const begin = (o = {}, R = RDm) => {
+    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k});
+    const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
+      OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '100', OSGK_DISPATCH_GRACE_MS: '3000', OSGK_DISPATCH_STALL_MS: '2000', OSGK_DISPATCH_TIMEOUT_MS: '600000', ...o.env});
+    mkdirSync(env.TMPDIR, {recursive: true}); env.DISPATCH_RESULT = join(DPm.dispatchDir(k, env), 'result.md');
+    h.set('rv', {name: `reviewer · review.worker · change ${k}`, status: 'running', cwd: c.wt, labels: {'osgk-profile': 'reviewer', 'osgk-started-by': 'boss'}, text: 'thinking…\n'});
+    const clock = fakeClock(), start = () => ({r: {result: 'started', reference: 'rv', pair: 'm low'}});
+    const r = R.dispatch([k], {env, cwd: c.wt, start, c: clock});
+    if (r.result !== 'started' || !/^waiting: /m.test(r.lines.join('\n'))) p.push(`${k}: the start did not wait: ${JSON.stringify(r).slice(0, 300)}`);
+    return {k, h, c, env, clock, poll: () => R.dispatch([k, '--poll'], {env, cwd: c.wt, c: clock})};
+  };
+  const good = STEPS.map((s, i) => `${i + 1}. ${s}: pass. Checked against the design at the plan commit.`).concat(Array.from({length: 40}, (_, i) => `${i + 7}. plan-faithful: finding ${i + 1}, detail.`)).join('\n');
+  const text = r => r.lines.join('\n');
+  // 1. a result: thinking outside the markers, over 40 lines, saved whole and only between the markers, before the close
+  let x = begin();
+  x.h.set('rv', {status: 'idle', text: `thinking about the plan…\n${DPm.BEGIN}\n${good}\n${DPm.END}\nmore thinking after\n`, full: 'tool read openspec/changes/x/tasks.md\n'});
+  let r = x.poll(), saved = existsSync(x.env.DISPATCH_RESULT) ? readFileSync(x.env.DISPATCH_RESULT, 'utf8') : '';
+  expect(p, r.result === 'collected' && saved.endsWith(`\n\n${good}\n`) && !saved.includes('thinking') && /^reviewer: rv\npair: m low\nsaved: /.test(saved), `the saved result: ${JSON.stringify(r).slice(0, 300)} ${saved.slice(0, 200)}`);
+  expect(p, text(r).includes(good) && /post-check: the repository is unchanged/.test(text(r)) && /format: every line names a step/.test(text(r)) && text(r).includes(DPm.CONTAINMENT), `the printed result: ${text(r).slice(-600)}`);
+  const cl = x.h.calls(), closeAt = cl.findIndex(q => q.a[0] === 'stop' || q.a[0] === 'archive');
+  expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
+  expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected', 'the dispatch is not marked collected');
+  // 2. no growth: review-stalled, closed, no result used
+  x = begin(); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
+  expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\): the reviewer's log has not grown/.test(r.lines[0]) && x.h.data().agents.rv.archived, `stalled: ${JSON.stringify(r).slice(0, 300)}`);
+  // 3. still running at the limit: review-timeout
+  x = begin({env: {OSGK_DISPATCH_STALL_MS: '9999999', OSGK_DISPATCH_TIMEOUT_MS: '2500'}}); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
+  expect(p, r.result === 'failed' && /^review-timeout \(technical-failure\)/.test(r.lines[0]), `timeout: ${JSON.stringify(r).slice(0, 300)}`);
+  // 4. each move of the repository: inadmissible, the result still returned as input
+  const G2 = (c, ...a) => spawnSync('git', ['-C', c.wt, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+  for (const [what, key, move] of [['HEAD', 'head', c => G2(c, 'commit', '-q', '--allow-empty', '-m', 'moved')], ['a ref', 'refs', c => G2(c, 'branch', 'side')],
+    ['the index', 'index', c => { writeFileSync(join(c.wt, 'new.txt'), 'x'); G2(c, 'add', 'new.txt'); }], ['status', 'status', c => writeFileSync(join(c.wt, 'stray.txt'), 'x')],
+    ['the worktree list', 'worktrees', c => G2(c, 'worktree', 'add', '-q', '--detach', join(c.repo, '..', 'extra'))], ['local config', 'config', c => G2(c, 'config', '--local', 'osgk.x', '1')]]) {
+    x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
+    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
+  // 5. technical failures, each with its class
+  for (const [what, t, re] of [['no result', '', /^result-missing \(technical-failure\)/], ['no markers', 'just text\n', /^result-markers-missing \(technical-failure\)/],
+    ['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+    r = x.poll(); expect(p, r.result === 'failed' && re.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
+  // 6. missing steps: the usable-or-unusable decision
+  x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n1. objective-sound: pass.\n2. a line about nothing\n${DPm.END}\n`}); r = x.poll();
+  expect(p, r.result === 'collected' && /- no line for the step plan-faithful/.test(text(r)) && /- a line names no step: 2\. a line about nothing/.test(text(r)) && /usable, with the format problems as limitations, or unusable, with the reason/.test(text(r)), `format problems: ${text(r).slice(0, 600)}`);
+  // 7. a tool call naming ~/.config/: flagged
+  x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`, full: `tool read ~/.config/paseo/config.json\ntool read ${join(root, 'home')}/.cache/paseo-windows/x\n`}); r = x.poll();
+  expect(p, r.result === 'collected' && /guarded-path flag: ~\/\.config\/ in: tool read ~\/\.config\/paseo\/config\.json/.test(text(r)) && /guarded-path flag: .*\/\.cache\/paseo-windows\//.test(text(r)) && /^flagged: the reviewer read a guarded path/m.test(text(r)), `the guarded path: ${text(r).slice(-700)}`);
+  // 8. a copy that closes before it saves fails the order case
+  const copy = join(root, 'kcopy'); cpSync(K, copy, {recursive: true, filter: src => !/\/(vendor|reference|node_modules|\.git)(\/|$)/.test(src)});
+  const f = join(copy, 'bin/reviewer-dispatch.mjs'), src = readFileSync(f, 'utf8'), sv = src.slice(src.indexOf('  // <save>'), src.indexOf('  // </save>') + '  // </save>\n'.length), cs = src.slice(src.indexOf('  // <close>'), src.indexOf('  // </close>') + '  // </close>\n'.length);
+  writeFileSync(f, src.replace(sv, '\u0000').replace(cs, sv).replace('\u0000', cs));
+  const RC = await import(pathToFileURL(f).href);
+  x = begin({}, RC); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); x.poll();
+  const cc = x.h.calls(), at = cc.findIndex(q => q.a[0] === 'stop' || q.a[0] === 'archive');
+  expect(p, at > 0 && !cc[at].result, 'the copy that closes first was not caught by the order case');
   return p;
 });
 

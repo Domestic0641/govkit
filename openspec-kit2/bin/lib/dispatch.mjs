@@ -115,3 +115,41 @@ export function snapshot(wt) {
     status: r(['status', '--porcelain=v1', '--untracked-files=all']), worktrees: r(['worktree', 'list', '--porcelain']), config: r(['config', '--local', '--list'])};
 }
 export const snapshotDiff = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]);
+
+// ---- Waiting, saving, checking, closing (D6 steps 1 to 6) ----
+export const LIMITS = env => ({
+  call: Number(env.OSGK_DISPATCH_CALL_MS) || 10 * 60000,      // one dispatch call waits up to ten minutes
+  grace: Number(env.OSGK_DISPATCH_GRACE_MS) || 600000,       // the stall rule applies after the first 600 seconds
+  stall: Number(env.OSGK_DISPATCH_STALL_MS) || 5 * 60000,     // a log that has not grown for 5 minutes
+  timeout: Number(env.OSGK_DISPATCH_TIMEOUT_MS) || 60 * 60000, // still running at 60 minutes
+  step: Number(env.OSGK_DISPATCH_STEP_MS) || 5000,
+});
+export const MAX_RESULT = 60000;
+export const CONTAINMENT = 'Containment limit: the reviewer is read-only by Paseo\'s provider configuration (pi-reviewer) plus the post-check, not a sandbox. The post-check cannot see writes outside the repository. The test guard does not load in a reviewer session: its tools (read, grep, find, ls) cannot write, run commands or reach a network or another host, but they can read files outside the checkout; the guarded-path flag detects such a read after the fact and does not prevent it.';
+// The paths the test guard refuses, as `~`, `$HOME` or absolute.
+export const guardedPaths = home => [
+  ...['.config/', '.cache/paseo-windows/'].flatMap(p => [`~/${p}`, `$HOME/${p}`, `\${HOME}/${p}`, ...(home ? [`${home.replace(/\/$/, '')}/${p}`] : [])])];
+export function flagPaths(log, home) {
+  const hits = new Set();
+  for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);
+  return [...hits];
+}
+// The result: the text between the newest pair of markers. {ok, text} or {ok: false, code, detail}.
+export function extract(log) {
+  const s = String(log ?? '');
+  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s text log is empty'};
+  const b = s.lastIndexOf(BEGIN), e = b < 0 ? -1 : s.indexOf(END, b + BEGIN.length);
+  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the log has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
+  const text = s.slice(b + BEGIN.length, e).replace(/^\n/, '').replace(/\n$/, '');
+  if (!text.trim()) return {ok: false, code: 'result-blank', detail: 'the text between the markers is blank'};
+  if (text.length > MAX_RESULT) return {ok: false, code: 'result-oversized', detail: `${text.length} characters, over ${MAX_RESULT}`};
+  return {ok: true, text};
+}
+// The format: numbered lines, each naming a step; every step has a line.
+export function validate(text, steps) {
+  const lines = text.split('\n').filter(l => /^\s*\d+[.)]\s/.test(l)), problems = [];
+  for (const l of lines) if (!steps.some(s => l.includes(s))) problems.push(`a line names no step: ${l.trim().slice(0, 120)}`);
+  for (const s of steps) if (!lines.some(l => l.includes(s))) problems.push(`no line for the step ${s}`);
+  if (!lines.length) problems.push('no numbered line');
+  return problems;
+}

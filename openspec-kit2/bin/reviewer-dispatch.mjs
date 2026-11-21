@@ -11,7 +11,11 @@ import {resolve, join} from 'node:path';
 import * as DP from './lib/dispatch.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {placement} from './lib/action-admission.mjs';
-import {startRun} from './session.mjs';
+import {startRun, doClose} from './session.mjs';
+import * as AD from './lib/session-adapter.mjs';
+import {homedir} from 'node:os';
+
+const CLOCK = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
 
 export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request "<owner\'s words>"] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json]';
 const VALUED = ['owner-request', 'feedback-file', 'approval', 'repo'], FLAGS = ['poll', 'json'];
@@ -30,13 +34,14 @@ export function parse(argv) {
 }
 
 // One call. {result: 'in-context' | 'started' | 'refused' | 'failed', lines, …}. `start` is session start's startRun.
-export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = startRun, now = () => new Date()} = {}) {
+export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = startRun, c = CLOCK, close = closeReviewer} = {}) {
+  const now = () => new Date(c.now());
   const p = parse(argv);
   if (p.bad) return {result: 'usage', lines: [p.bad, USAGE]};
   const {name, o} = p;
   try {
     const primary = placement(o.repo ? resolve(cwd, o.repo) : cwd).primary, wt = worktreeVerify(primary, name).path;
-    if (o.poll) return {result: 'refused', lines: ['not-built (stop): --poll waits on the open dispatch, which task 5.3 builds']};
+    if (o.poll) return follow({name, wt, env, c, close});
     const d = DP.decide({repo: primary, wt, name, ownerRequest: o['owner-request'] ?? null});
     if (!d.isolate) return {result: 'in-context', lines: ['in context: run the six review steps here', `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
     const round = DP.guards({name, d, env});
@@ -50,20 +55,74 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
       ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
     const {r} = start(args, {env, cwd: wt});
     const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, round, reasons: d.reasons, packet: packetFile, snapshot: snap,
-      started: now().toISOString(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: env.PASEO_AGENT_ID ?? null, profile: 'reviewer', target: `change ${name}`};
+      started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: env.PASEO_AGENT_ID ?? null, profile: 'reviewer', target: `change ${name}`};
     const data = DP.readDispatch(name, env);
     if (r.result !== 'started') {   // a failed attempt is recorded, and does not count
       data.dispatches.push({...rec, state: 'failed', failure: r.result === 'refused' ? r.problems.map(x => x.code).join(', ') : `uncertain: ${r.detail}`}); DP.writeDispatch(name, data, env);
       const lines = r.result === 'refused' ? r.problems.map(x => `${x.code} (start-refused): ${x.fix}`) : [`start-uncertain (stop): ${r.detail}; settle it with: osgk session read ${r.reference ?? '<reference>'}`];
       return {result: 'failed', lines: [...lines, 'A technical failure: retry once after a credible correction within your authority; otherwise stop and ask the owner to choose a retry or the review in context.']};
     }
-    data.dispatches.push({...rec, state: 'open'}); DP.writeDispatch(name, data, env);
-    return {result: 'started', reference: r.reference, lines: [`isolated: ${d.reasons.join('; ')}`, `round ${round}; reviewer ${r.reference} (${r.pair}) started on packet ${packetFile}`,
-      `packet parts: ${pk.parts.join(' · ')}`, NO_CHANGE, `continue with: osgk reviewer-dispatch ${name} --poll`]};
+    data.dispatches.push({...rec, steps: pk.steps, state: 'open'}); DP.writeDispatch(name, data, env);
+    const head = [`isolated: ${d.reasons.join('; ')}`, `round ${round}; reviewer ${r.reference} (${r.pair}) started on packet ${packetFile}`, `packet parts: ${pk.parts.join(' · ')}`];
+    const w = follow({name, wt, env, c, close});
+    return {...w, result: w.result === 'waiting' ? 'started' : w.result, reference: r.reference, lines: [...head, ...w.lines]};
   } catch (e) {
     if (e instanceof DP.Refusal) return {result: 'refused', lines: [e.message]};
     return {result: 'refused', lines: [`refused (stop): ${e.message.split('\n')[0]}`]};
   }
+}
+
+// The close (D6 step 5): `session close <ref>`; a reviewer is never resumed.
+export function closeReviewer(ref, {env, cwd}) {
+  const r = doClose([ref, '--after-wait'], {env, cwd});
+  return ['closed', 'already-closed'].includes(r.result) ? {ok: true, result: r.result} : {ok: false, detail: r.reason ?? (r.problems ?? []).join('; ') ?? r.result};
+}
+const technical = (code, detail) => [`${code} (technical-failure): ${detail}`, 'No partial result is used. Retry once after a credible correction within your authority (a new dispatch); otherwise stop and ask the owner to choose a retry or the review in context.'];
+
+// Waits on the open dispatch for one call (D6 step 1), then collects it (steps 2 to 6) once the reviewer is idle.
+export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
+  const data = DP.readDispatch(name, env), rec = data.dispatches.find(x => x.state === 'open');
+  if (!rec) return {result: 'refused', lines: [`no-open-dispatch (stop): change ${name} has no open dispatch; start one with: osgk reviewer-dispatch ${name}`]};
+  const L = DP.LIMITS(env), t0 = c.now(), save = () => DP.writeDispatch(name, data, env), ref = rec.reference;
+  const end = (state, lines, extra = {}) => { Object.assign(rec, {state, ended: new Date(c.now()).toISOString(), ...extra}); save(); return {result: state === 'collected' ? 'collected' : 'failed', lines: [...lines, DP.CONTAINMENT]}; };
+  for (;;) {
+    const h = AD.hostSession(ref, env), log = AD.paseo(['logs', ref, '--filter', 'text'], env).out;
+    if (rec.logLength === undefined || log.length > rec.logLength) { rec.logLength = log.length; rec.grewMs = c.now(); }
+    if (h.state === 'running') rec.sawRunning = true;
+    if (h.state === 'missing' || h.state === 'closed') return end('failed', technical('review-lost', `the reviewer ${ref} is ${h.state}`));
+    if (h.state === 'idle' && (rec.sawRunning || log.trim())) return collect({name, wt, env, c, close, data, rec, log, end});
+    const age = c.now() - rec.startedMs;
+    if (age >= L.timeout || (age >= L.grace && c.now() - rec.grewMs >= L.stall)) {
+      const code = age >= L.timeout ? 'review-timeout' : 'review-stalled', cl = close(ref, {env, cwd: wt});
+      return end('failed', [...technical(code, age >= L.timeout ? `the reviewer ${ref} was still running at ${Math.round(L.timeout / 60000)} minutes` : `the reviewer's log has not grown for ${Math.round((c.now() - rec.grewMs) / 1000)} seconds`),
+        `close: ${cl.ok ? cl.result : `left: ${cl.detail}`}`]);
+    }
+    if (c.now() - t0 >= L.call) { save(); return {result: 'waiting', lines: [`waiting: the reviewer ${ref} is ${h.state}, ${Math.round(age / 1000)} seconds in; polling is not a retry`, NO_CHANGE, `continue with: osgk reviewer-dispatch ${name} --poll`]}; }
+    c.sleep(L.step);
+  }
+}
+function collect({name, wt, env, close, data, rec, log, end}) {
+  const ref = rec.reference, dir = DP.dispatchDir(name, env), at = new Date().toISOString();
+  // <save> 2. save first: the whole text log, and the text between the markers, before anything can end the session
+  writeFileSync(join(dir, `log-${rec.n}.txt`), log, {mode: 0o600});
+  const x = DP.extract(log);
+  writeFileSync(join(dir, 'result.md'), `reviewer: ${ref}\npair: ${rec.pair}\nsaved: ${at}\nbaseline: ${rec.baseline}\n\n${x.ok ? x.text : `(no result: ${x.code}: ${x.detail})`}\n`, {mode: 0o600});
+  // </save>
+  // 3. the post-check; 4. the guarded paths, from the full log with the tool calls
+  const moved = DP.snapshotDiff(rec.snapshot, DP.snapshot(wt));
+  const flags = DP.flagPaths(AD.paseo(['logs', ref], env).out, env.HOME ?? homedir());
+  // <close> 5. close
+  const cl = close(ref, {env, cwd: wt});
+  // </close>
+  const closeLine = `close: ${cl.ok ? cl.result : `left: ${cl.detail}`}`, flagLines = flags.map(f => `guarded-path flag: ${f}`);
+  const flagDecision = flags.length ? ['flagged: the reviewer read a guarded path. Record the flag in the review entry\'s Isolation section; in T the driver stops the batch and returns to the owner.'] : [];
+  if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
+  const problems = DP.validate(x.text, rec.steps ?? []);
+  const lines = [`result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
+    moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the six review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
+    ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
+    ...flagLines, ...flagDecision, closeLine];
+  return end('collected', lines, {result: join(dir, 'result.md'), inadmissible: moved, flags, formatProblems: problems});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
