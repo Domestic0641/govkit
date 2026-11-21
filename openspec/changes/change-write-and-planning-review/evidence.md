@@ -53,3 +53,15 @@ All six checkers and `trace.mjs check` report 0 problems. Group 3 was committed 
 ### 4.2 Group 4 checkers
 
 All six checkers and `trace.mjs check` report 0 problems. Result: ok.
+
+### 5.1 The reviewer profile (D6)
+
+`K/bin/lib/session-adapter.mjs` has one table, `PROFILE_PROVIDERS = {reviewer: 'pi-reviewer'}`, read through `providerFor`. `inventoryHas`, `launch` and `verify` take the provider from it. `verify` therefore accepts `pi-reviewer` only for the reviewer profile. `launch` takes a `prompt` that replaces the holding prompt. `labelPairs` adds `osgk-started-by` for a reviewer. `hasLabel` asks Paseo's list filtered by a label, because Paseo's `ls` and `inspect` do not print labels (observed on this host). In `K/bin/session.mjs`, `start` no longer refuses the profile. A reviewer must pass `--task-file`. A provider `pi-reviewer` that `paseo provider ls --json` does not list as available refuses `reviewer-provider-missing` before any start. A reviewer is launched with the packet as its first prompt. `storeFor` (the request) and `deliver` are skipped. `session read` reports a session that has no stored state and carries `osgk-profile=reviewer`: its target and action come from its name, its starter from the `osgk-started-by` label, and its record line says it keeps none. Proof: `check-session` group 19, with the fake harness:
+- the `run` call carries provider `pi-reviewer` and the packet as its prompt, nothing is sent after it, the session's place is the change's worktree, and no request folder exists;
+- the label copy holds the profile, the target and `osgk-started-by=boss`, and `session read` prints all three with the record line;
+- an executor starts under `pi`;
+- a reviewer with no packet is refused;
+- `verify` passes `pi-reviewer` for a reviewer and refuses it for a planner;
+- with no `pi-reviewer` listed, the start refuses `reviewer-provider-missing` and no agent is added.
+
+The cases pass `--approval`. Under the test setting `always-ask`, `--covered-by` is refused `launch-not-approved` by the existing launch decision, which this task does not change. Result: ok.

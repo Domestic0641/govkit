@@ -2,7 +2,7 @@
 // environment (design D13). Needs no model, no Paseo daemon and no network: Paseo is a stub (OSGK_PASEO_CLI), Pi's API a
 // stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-session.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, chmodSync, cpSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, chmodSync, cpSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -587,10 +587,10 @@ await group(11, 'a claim not yet applied: find needs both the pending request an
 // ---- The 50-start group (Sb design D3, Automated Evidence 3): a fake harness whose calls take a file lock around their
 // read-modify-write, and whose lookups (`ls --label`) and launches (`run`) are slowed so that two claims overlap.
 const RACE_MODELS = [{id: 'claude-bridge/claude-opus-5-5', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-sonnet-5-5', thinkingOptionIds: ['low', 'medium']}];
-export function raceHarness(dir, {delayMs = 150} = {}) {
+export function raceHarness(dir, {delayMs = 150, providers = [{provider: 'pi', status: 'available'}]} = {}) {
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'data.json'), bin = join(dir, 'paseo');
-  writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers: [{provider: 'pi', status: 'available'}], models: RACE_MODELS}));
+  writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers, models: RACE_MODELS}));
   writeFileSync(bin, `#!/usr/bin/env node
 const fs=require('fs'),path=require('path');const a=process.argv.slice(2);const F=${JSON.stringify(file)},LK=F+'.lock';
 const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
@@ -609,7 +609,7 @@ else if(a[0]==='project'&&a[1]==='create'){const p={projectId:'prj_'+(d.projects
 else if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived));
 else if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 else if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
-else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null};save();out({agentId:id,status:'running'})}
+else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null,prompt:a[a.length-1]};save();out({agentId:id,status:'running'})}
 else if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x){code=1}else out({Id:x.id,Name:x.name,Provider:x.provider||'pi',Model:x.model||'m',Thinking:x.thinking||'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:x.parent||null})}
 else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status||'idle',cwd:x.cwd})))}
 else if(a[0]==='logs')out('');
@@ -946,6 +946,52 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
     const m = A.marked(id, 'closing', e) ? readFileSync(join(d, 'closing'), 'utf8') : null;
     expect(p, r.result === 'started' && m === '' && !extra.some((v, i) => i % 2 && r.replaced?.includes(v)), `a ${extra.at(-2)} replace: ${r.result}${r.problems ? ` ${JSON.stringify(r.problems)}` : ''}, closing mark ${JSON.stringify(m)}, replaced ${r.replaced}`);
   }
+  return p;
+});
+
+// Group 19 (C4 task 5.1, design D6): the reviewer profile. It starts under pi-reviewer with its packet as the first prompt,
+// writes no request, keeps its profile, target and starting session in Paseo's label copy, and `session read` reports it from
+// there. Every other profile keeps pi; verify accepts pi-reviewer for the reviewer only; a missing provider refuses with no start.
+await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prompt, no request, read from Paseo\'s copy; pi for the rest; reviewer-provider-missing', async () => {
+  const p = [], root = join(TMP, 'g19'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const both = [{provider: 'pi', status: 'available'}, {provider: 'pi-reviewer', status: 'available'}];
+  const setup = (n, providers) => {
+    const h = raceHarness(join(root, `paseo-${n}`), {delayMs: 0, providers});
+    h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+    const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+      OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+    mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+    return {h, env};
+  };
+  const packet = join(root, 'packet.md'); writeFileSync(packet, 'THE PACKET\nsix parts\n');
+  const start = (env, profile, extra = []) => { const r = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--profile', profile, '--target', 'change alpha',
+    '--action', profile === 'reviewer' ? 'review.worker' : 'change.execute', '--approval', 'Start the reviewer.', ...extra, '--json'], {env, cwd: repo, encoding: 'utf8'});
+    try { return JSON.parse(r.stdout); } catch { return {result: 'no-output', out: (r.stdout + r.stderr).slice(0, 400)}; } };
+  let {h, env} = setup('ok', both), r = start(env, 'reviewer', ['--task-file', packet, '--task-by', 'agent']);
+  const ag = r.reference && h.data().agents[r.reference];
+  expect(p, r.result === 'started' && ag?.provider === 'pi-reviewer' && ag.prompt === 'THE PACKET\nsix parts\n' && !ag.sent, `the reviewer start: ${JSON.stringify(r).slice(0, 400)} ${JSON.stringify(ag)}`);
+  expect(p, ag && realpathSync(ag.cwd) === realpathSync(wt), `the reviewer's place: ${ag?.cwd}`);
+  expect(p, r.reference && !existsSync(A.requestDir(r.reference, env)), 'a request was written for the reviewer');
+  expect(p, ag?.labels?.['osgk-profile'] === 'reviewer' && ag.labels['osgk-target'] === 'change-alpha' && ag.labels['osgk-started-by'] === 'boss', `the label copy: ${JSON.stringify(ag?.labels)}`);
+  const rd = r.reference ? spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout : '';
+  expect(p, /\nprofile: reviewer\n/.test(rd) && /target: change alpha/.test(rd) && /action: review\.worker/.test(rd) && /\nstarted by: boss\n/.test(rd) && /\nrecord: none: a reviewer keeps no record; .*Paseo's label copy/.test(rd), `session read: ${rd}`);
+  // every other profile keeps pi
+  r = start(env, 'executor', ['--task-file', packet, '--task-by', 'agent']);
+  expect(p, r.result === 'started' && h.data().agents[r.reference]?.provider === 'pi', `an executor's provider: ${JSON.stringify(r).slice(0, 300)}`);
+  // a reviewer needs its packet
+  r = start(env, 'reviewer');
+  expect(p, r.result === 'refused' && r.problems.some(x => x.code === 'missing-option' && /--task-file <packet>/.test(x.fix)), `a reviewer with no packet: ${JSON.stringify(r).slice(0, 300)}`);
+  // verify: pi-reviewer only for a reviewer
+  h.add({rv: {id: 'rv', name: 'x', cwd: wt, status: 'idle', provider: 'pi-reviewer', model: 'm', thinking: 'low', labels: {}}});
+  const ok = A.verify('rv', {place: wt, pair: {model: 'm', thinking: 'low'}, profile: 'reviewer'}, env), planner = A.verify('rv', {place: wt, pair: {model: 'm', thinking: 'low'}, profile: 'planner'}, env);
+  expect(p, ok.ok && !planner.ok && /provider pi-reviewer/.test(planner.detail), `verify: ${JSON.stringify([ok, planner])}`);
+  // the provider missing: refused, and nothing started
+  ({h, env} = setup('missing', [{provider: 'pi', status: 'available'}]));
+  const before = Object.keys(h.data().agents).length;
+  r = start(env, 'reviewer', ['--task-file', packet, '--task-by', 'agent']);
+  expect(p, r.result === 'refused' && r.problems.some(x => x.code === 'reviewer-provider-missing' && /pi-reviewer/.test(x.fix)) && Object.keys(h.data().agents).length === before, `the provider missing: ${JSON.stringify(r).slice(0, 300)}`);
   return p;
 });
 

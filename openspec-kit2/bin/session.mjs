@@ -32,15 +32,24 @@ export function readSession(reference, me = caller(), env = process.env) {
   const self = me.reference === reference && !!me.file;
   const h = hostSession(reference, env);
   const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place, env));
-  const state = self ? currentState(me, env).state : currentState({reference, file}, env).state;
+  let state = self ? currentState(me, env).state : currentState({reference, file}, env).state;
+  // C4 D6: a reviewer stores nothing; its profile, target and action are Paseo's label copy and its name, and it says so
+  const reviewer = !state && h.state !== 'missing' && AD.hasLabel(reference, 'osgk-profile', 'reviewer', env) ? reviewerOf(reference, me, env) : null;
+  if (reviewer) state = reviewer;
   return {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,
     name: h.state === 'missing' ? null : hostName(reference, env), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null, ...(state?.unit !== undefined ? {unit: state.unit} : {}),
     ...(state?.freshFor ? {freshFor: state.freshFor} : {}), ...(state?.replaces ? {replaces: state.replaces} : {}),
     lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null,
-    record: file && (self || state) ? file : NO_RECORD,
+    record: reviewer ? REVIEWER_RECORD : file && (self || state) ? file : NO_RECORD,
   };
+}
+const REVIEWER_RECORD = 'none: a reviewer keeps no record; profile, target and action are read from Paseo\'s label copy and the session\'s name';
+function reviewerOf(reference, me, env) {
+  const m = /^reviewer · (\S+) · ((?:change|idea) \S+)/.exec(AD.hostName(reference, env) ?? '');
+  return {profile: 'reviewer', label: m ? {mode: 'GOVERNED', target: m[2], action: m[1]} : null,
+    startedBy: me.reference && AD.hasLabel(reference, 'osgk-started-by', me.reference, env) ? me.reference : null};
 }
 export function showSession(s) {
   return [`reference: ${s.reference}`, `state: ${s.state}`, `label:`, ...labelText(s.label).split('\n').map(l => `  ${l}`),
@@ -181,7 +190,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   const add = (code, fix, correct) => problems.push({code, fix, ...(correct ? {correct} : {})});
   if (o['from-follow-up'] !== undefined) add('not-built', '--from-follow-up starts a planner session for another target, which is not built yet (roadmap item R2a builds it); start with --target and --action', {remove: '--from-follow-up'});
   if (!o.profile) add('missing-option', 'pass --profile <profile>', {add: ['--profile', '<profile>']});
-  else if (o.profile === 'reviewer') add('not-built', 'the profile reviewer needs read-only tools and the collection of its result, which are not built yet (C4)');
+  else if (o.profile === 'reviewer' && o['task-file'] === undefined) add('missing-option', 'a reviewer starts with its packet as the first prompt: pass --task-file <packet> --task-by agent (reviewer-dispatch writes it)', {add: ['--task-file', '<packet>']});
   else if (!ALL_PROFILES.includes(o.profile)) add('bad-profile', `"${o.profile}" is not a profile (${ALL_PROFILES.join(', ')})`);
   let target = null;
   if (o.target !== undefined && o.title !== undefined) add('bad-target', 'pass either --target with --action, or --title, not both');
@@ -221,7 +230,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     if (!rolePair.ok) add('no-profile', `${rolePair.detail}; set the role in a settings layer, or name a pair (--model, --thinking, --pair-source)`);
     else { pair = rolePair.pair; pairSource = `role ${rolePair.role}, tier ${tier}`; }
   }
-  if (pair) { const inv = AD.inventoryHas(pair, env); if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
+  if (pair) { const inv = AD.inventoryHas(pair, env, AD.providerFor(o.profile));
+    if (!inv.ok && o.profile === 'reviewer' && inv.reason === 'provider-unavailable') add('reviewer-provider-missing', `Paseo lists no available provider ${inv.provider} (paseo provider ls --json); a reviewer runs only under it, and no configuration is changed`);
+    else if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
   const setting = loaded.settings['launch-approval'].value;
   const decision = launchDecision(setting, {approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
     pairSource: o['pair-source'], stronger: pair && rolePair?.ok && o.model ? stronger(pair, rolePair.pair) : false});
@@ -283,18 +294,19 @@ export function startEffects({options: o, plan}, env = process.env) {
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
     ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {})};
-  const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state)}, env);
+  // C4 D6: a reviewer starts on its packet, under its provider, and writes no request: it loads no K extension, so it keeps no record
+  const reviewer = o.profile === 'reviewer';
+  const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state), provider: AD.providerFor(o.profile), ...(reviewer ? {prompt: plan.task} : {})}, env);
   if (l.status === 'uncertain') return {result: 'uncertain', marker: l.marker, reference: l.reference ?? null, detail: l.detail, packet};
   const ref = l.reference;
-  const stored = AD.storeFor(ref, state, {name, env});
-  if (stored.warning) warnings.push(stored.warning);
+  if (!reviewer) { const stored = AD.storeFor(ref, state, {name, env}); if (stored.warning) warnings.push(stored.warning); }
   const det = AD.detach(ref, env); if (det) warnings.push(det);
-  const v = AD.verify(ref, {place: where.place, pair}, env);
+  const v = AD.verify(ref, {place: where.place, pair, profile: o.profile}, env);
   if (!v.ok) {
     const c = AD.stopAndArchive(ref, env);
     return {result: 'refused', problems: [{code: 'place-mismatch', fix: `the session ${ref} is not as intended (${v.detail}); it was ${c.ok ? 'stopped and closed' : `not closed: ${c.detail}`}, and nothing was delivered`}], packet, reference: ref};
   }
-  const sent = AD.deliver(ref, packet, env);
+  const sent = reviewer ? {ok: true} : AD.deliver(ref, packet, env);
   if (!sent.ok) return {result: 'uncertain', reference: ref, marker: l.marker, detail: `the session started, but the packet's delivery ${sent.unknown ? 'has an unknown outcome' : `failed: ${sent.detail}`}`, packet};
   const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings};
   // Sb D1: replacing the caller marks it closing only now that the fresh session started, and closes it when its turn ends
@@ -495,7 +507,7 @@ export function doSend(argv, {env = process.env, cwd = process.cwd(), c = clock}
   const packet = composePacket('send', {from: me.reference, target: o.target, action: o.action, repo,
     branch: o.target ? (kind === 'change' ? `change/${name}` : branchTip(repo, 'ideas').ref ? 'ideas' : null) : null,
     commit: o.target && kind === 'change' ? branchTip(repo, `change/${name}`).tip : null, task: text, taskBy: o.by});
-  const sent = AD.deliver(ref, packet, env);
+  const sent = reviewer ? {ok: true} : AD.deliver(ref, packet, env);
   if (!sent.ok) return {result: 'not-delivered', reason: `the harness cannot deliver into it: ${sent.detail}`};
   const r = {result: 'delivered', reference: ref};
   if (o.wait) r.wait = doWait([ref], {env, c, me});
