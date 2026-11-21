@@ -745,11 +745,13 @@ function bypassedKit(dir) {
 export const CLAIMANT_PAIRS = [['action', 'action'], ['action', 'start'], ['action', 'return'], ['start', 'start'], ['start', 'return'], ['return', 'return'],
   ['route', 'start'], ['route', 'return'], ['nested', 'start']];   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
 
-// Group 12: the 50-start check (Sb D3, Automated Evidence 3): 50 rounds for each pair of CLAIMANT_PAIRS, one
-// winner each; a copy with the lock bypassed shows two winners in at least one round.
-await group(12, 'the 50-start check: nine pairs of claimants (a route and a nested call among them), 50 rounds each, one winner a round, no lock left; bypassed, two winners', async () => {
+// Group 12: the 50-start check (Sb D3, Automated Evidence 3): 5 rounds for each pair of CLAIMANT_PAIRS by default,
+// OSGK_RACE_ROUNDS=50 for the full proof run once per change; one winner each; a copy with the lock bypassed shows
+// two winners in at least one round.
+const RACE_ROUNDS = Number(process.env.OSGK_RACE_ROUNDS) || 5;
+await group(12, `the 50-start check: nine pairs of claimants (a route and a nested call among them), ${RACE_ROUNDS} rounds each, one winner a round, no lock left; bypassed, two winners`, async () => {
   const root = join(TMP, 'g12'), repo = raceRepo(join(root, 'repo'));
-  const rounds = Number(process.env.OSGK_RACE_ROUNDS) || 50;
+  const rounds = RACE_ROUNDS;
   const r = await raceRounds({pairs: CLAIMANT_PAIRS, rounds, root: join(root, 'locked'), repo});
   const p = r.problems.slice(0, 12);
   if (r.problems.length > 12) p.push(`… and ${r.problems.length - 12} more`);
