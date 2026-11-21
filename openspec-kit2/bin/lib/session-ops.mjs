@@ -188,11 +188,13 @@ const realOr = p => { try { return realpathSync(p); } catch { return p; } };
 
 // ---- start: the packet (design D4, "The packet") ----
 // kind: start | send | return | notice. f: {from, target, action, repo, branch, commit, approval, coveredBy, setting, pair,
-// pairSource, place, task, taskBy, title, commitOfResult, note}. A packet with no task text names the command that enters
+// pairSource, place, task, taskBy, title, commitOfResult, note, unit}. With a unit, the packet names it and the entry line
+// runs the action for that unit. A packet with no task text names the command that enters
 // the action on its last line.
 export function composePacket(kind, f) {
   const lines = [`[osgk session ${kind}] from ${f.from ?? 'unknown'}`];
   if (f.target) lines.push(`target: ${f.target}`, `action: ${f.action ?? 'none'}`);
+  if (f.target && f.unit) lines.push(`unit: ${f.unit}`);
   else if (f.title) lines.push(`title: ${f.title}`);
   if (f.repo) lines.push(`repository: ${f.repo}`);
   if (f.branch) lines.push(`branch: ${f.branch}`);
@@ -205,6 +207,7 @@ export function composePacket(kind, f) {
   if (f.commitOfResult) lines.push(`result: commit ${f.commitOfResult}`);
   if (f.note) lines.push(f.note);
   if (f.task) lines.push(`task (written by the ${f.taskBy === 'owner' ? 'owner' : 'agent'}):`, f.task.trimEnd());
+  else if (f.action && f.unit && /^idea \S+$/.test(f.target ?? '')) lines.push(`enter the action: ./osgk ${f.action} ${f.target.split(' ')[1]} --unit ${f.unit}`);
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }

@@ -251,7 +251,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   const label = target ? {mode: 'GOVERNED', target, action: o.action} : null;
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
     commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
-    pair, pairSource, task, taskBy: o['task-by']});
+    pair, pairSource, task, taskBy: o['task-by'], unit: o.unit});
   return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet,
     name: label ? sessionName(label, o.profile) : o.title?.trim().slice(0, 120)}};
 }

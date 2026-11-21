@@ -851,6 +851,18 @@ await group(15, 'a title-only start: the folder\'s existing workspace named, a t
   return p;
 });
 
+// Group 16: a worker's start packet with a unit names it, and its entry line runs the action for that unit; without a
+// unit the entry line stays `./osgk rule <action>`.
+await group(16, 'a start packet with a unit: a unit line and the entry line ./osgk research.execute <slug> --unit <name>; without one, the rule line', async () => {
+  const p = [], SO = await import(pathToFileURL(join(K, 'bin/lib/session-ops.mjs')).href);
+  const base = {from: 'plan-1', target: 'idea one', action: 'research.execute', repo: '/r', branch: 'main', commit: 'c', place: '/r', coveredBy: 'x', setting: 'ask-on-escalation'};
+  const w = SO.composePacket('start', {...base, unit: 'current-limits'}).split('\n'), n = SO.composePacket('start', base).split('\n');
+  expect(p, w.includes('unit: current-limits'), `no unit line: ${w.join(' | ')}`);
+  expect(p, w.at(-1) === 'enter the action: ./osgk research.execute one --unit current-limits', `entry line: ${w.at(-1)}`);
+  expect(p, !n.some(l => l.startsWith('unit:')) && n.at(-1) === 'enter the action: ./osgk rule research.execute', `no unit: ${n.join(' | ')}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

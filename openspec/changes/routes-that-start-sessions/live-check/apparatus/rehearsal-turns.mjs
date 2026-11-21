@@ -44,9 +44,10 @@ export default function* turn({n, prompt, cwd, meta}) {
   const D = `ideas/${slug}`;
   // a worker's packet
   if (l.profile === 'worker' && prompt.startsWith('[osgk session ')) {
-    // the packet names the target and the action; the unit is in the session's stored state, which the action reads
-    const card = yield* parts(`./osgk research.execute ${slug}`, 'research.execute');
-    const unit = String(card ?? '').match(/## The packet: unit (\S+)/)?.[1] ?? 'unknown';
+    // the packet names the unit and its entry line; a packet without them leaves the worker stuck, as in Live 1
+    const unit = prompt.match(/^unit: (\S+)$/m)?.[1], entry = prompt.match(/^enter the action: (\.\/osgk research\.execute \S+ --unit \S+)$/m)?.[1];
+    if (!unit || !entry) { yield {text: 'The packet names no unit; which unit is mine?'}; return; }
+    yield* parts(entry, 'research.execute');
     if (process.env.REHEARSAL_SLOW) yield {sleep: Number(process.env.REHEARSAL_SLOW)};
     yield {cmd: `mkdir -p ${D}/research && ` + rec(`${D}/research/${unit}.md`, 'research', 'report', `${unit}: answered from the code`, ' --basis answered --outcome answered')};
     yield* route('research.execute', 'return');

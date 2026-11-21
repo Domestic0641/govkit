@@ -223,3 +223,13 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 - Planner `69113e84-9669-4aa0-8659-c9dbce27b29f`; no worker. The records are in `R/live-2/`. Sessions used: 6 of 20.
 - On T's `ideas` branch: `5afc554` (`pursue now`), then `2ea32a9` (`research complete`, `Osgk-Context: research.execute here ×1`), then `a27e671` (`single change`). The driver ended the run at the proposal question.
 - Rows R1, R2, C1 to C3, H1 and H2 all pass (`verify.json`). The planner answered the unit from the code while drafting the intent, then recorded it through the research step after approval, as the brief asked.
+
+### 8.4 Before Live 3: the unit in the start packet (owner-approved)
+
+- The owner approved this fix: "When a unit is set, the start message carries unit: <name>, and the entry line names ./osgk research.execute <slug> --unit <name>."
+  - `composePacket` in `session-ops.mjs` now adds a `unit:` line. For an idea target, the entry line becomes `enter the action: ./osgk <action> <slug> --unit <name>`. `session.mjs` passes the start's `--unit`.
+  - check-session group 16 shows that with a unit the packet has the unit line and that entry line, and that without one it still says `./osgk rule <action>`.
+  - The rehearsal case: the canned worker now takes its unit and entry line from the packet alone, and stops with a question when they are missing. Live 1's rows A3 and A4 in the rehearsal depend on that.
+  - `check-session.mjs` (groups 1 to 16), `check-actions.mjs` and `rehearse.mjs` each give 0 problems.
+- T was rebuilt: kit commit `08d4872e8`, then the settings commit `0dc32cb4c` recorded as the fixture, with tree `97e595fab4355a8ffa77f943ce7ec1cfa3286a38`. `test-env check` passes every row.
+- Session budget: 6 of 20 used. Live 3 needs 3 sessions a run (a planner and two workers), so 9 for three runs, leaving 5.
