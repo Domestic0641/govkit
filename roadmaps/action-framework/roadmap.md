@@ -1512,7 +1512,7 @@ command candidates is the write check named here.
 
 ### Sb. Routes that start sessions
 
-- **Status:** Proposed.
+- **Status:** Done; [routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).
 - **Outcome:** The second part of conversion A6b's session design, as
   A4b adopted it: the planner session and the launches that routes make,
   on Sa's interface and C3b's route commands.

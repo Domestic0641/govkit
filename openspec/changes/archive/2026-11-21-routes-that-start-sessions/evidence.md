@@ -441,3 +441,21 @@ Change Review (round 1 of a new count; `findings.md`, "Group 10 review") at deli
 
 - **Human Acceptance 1: passed.** On 2026-11-21 the owner answered "Approve and complete" to the question: "Do you accept Human Acceptance 1 and approve starting Change Complete?". Before answering, the owner was shown the summary at the head of this file, the gaps and what was not tested, and how to look at T's project list in Paseo. Limitation: the owner did not report what they saw in Paseo; the acceptance is their answer to that question.
 - **Completion:** the same answer approves Change Complete, at review checkpoint `e22da3108`.
+
+## Change Complete: pre-archive record
+
+- **Placement and checkpoints.** Branch `change/routes-that-start-sessions`; accepted checkpoint **A** = `4b2457afd2c0ffe4360e3f5803c5f8e35a2fb746`; qualified target **T** = `main` at `65c1e8f48ec961c3568f8e7aa101aec40ac70977` (equal to `origin/main` after fetch); planning base **B** = `bd9ba52b47fe6d9a144a4a4a5ec2b0aec405deba`. Repository publication policy: balanced.
+- **Specifications.** `skip_specs: true`; the change has no deltas. No accepted-specification effect. `validate --strict`: valid.
+- **Large-test disposal.** No `tests/*.test.mjs` file was added by the change (`git diff --name-status B..A` shows none). No-op: nothing deleted, committed or recorded.
+- **Origin item.** Roadmap `action-framework`, item **Sb**. Entry state: `roadmaps/action-framework/roadmap.md` at **A** has the same bytes as at **T** (sha256 `5da4437cbcefe17febf57e1b5b2bd86c2bd84875f2c282eb8e2a500dca975cca`), with `- **Status:** Proposed.` at line 1515. Edit unit: that single list item, replaced by `- **Status:** Done; [routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).` Prepared from **T**'s file; no other roadmap difference.
+- **Practice archive.** `openspec-archive-rehearsal.mjs --change routes-that-start-sessions --target-ref main --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`; whitespace checks clean; `specCombination` passed with no compared paths. Saved JSON outside the repository: `/tmp/rtss/rehearsal1.json`.
+- **Pre-integration check (practice).** `integrationCheck.status: pass`, checked tree `833e6a619fa4e9be9cd37db53d6e7aa2a8ac2205` on **T** `65c1e8f48ec961c3568f8e7aa101aec40ac70977`; declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, one run, exit 0, 153 s.
+
+## Change Complete: archive and result
+
+- **Real archive.** `openspec-native.mjs archive routes-that-start-sessions --json --yes` exit 0: archived as `openspec/changes/archive/2026-11-21-routes-that-start-sessions`, `specsUpdated: false` (`skip_specs`). No warnings. The active folder no longer exists.
+- **Comparison with the practice archive.** `openspec-archive-rehearsal.mjs --change routes-that-start-sessions --compare-synced /tmp/rtss/rehearsal1.json --json`: `passed`, no differing paths.
+- **Links.** 15 relative or inline link destinations in the archived Markdown were inventoried; none pointed to the retired active path and none needed a rewrite. The one destination that does not resolve from the archive is the roadmap-relative Done link quoted in the pre-archive section, which is correct from `roadmaps/action-framework/roadmap.md`. No incoming reference to the active path exists in the repository.
+- **Roadmap effect.** Only `roadmaps/action-framework/roadmap.md` item Sb: `Status: Proposed.` → `Done; [routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).`
+- **Strategy reconciliation input (step 8).** Carried gaps: design gap P10 (renaming a workspace the owner opened) already returned to item R2a; RF6 (a planner closed before its workers finish archives the target's workspace) returned to HA L6 / `branch-cleanup`; `started-fresh`, `left-in-records` and `self` not reached live (Automated Evidence only); one unexplained `check-interface` exit 1 (limitation). Their owner items already exist in the roadmap, and Sb's Done status changes no priority, sequence, dependency, boundary or objective. Judged not material: no separate Roadmap Develop entry.
+- **Workspace.** The Paseo workspace and worktree for this change are retained (human managed); no archive of it.
