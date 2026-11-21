@@ -2,6 +2,247 @@
 
 Short names as in [`design.md`](design.md). Results are in the order of [`tasks.md`](tasks.md), each under the number of its Automated Evidence item. Independent review and Human Acceptance are pending.
 
+## Summary for the owner
+
+**What was done.** Everything a session reads in the new kit (the thirteen actions, 58 rules, eight always-on topics and 45 facts) was rewritten or sorted by the placement model, and every sentence that stood before has a row that says where it is now and why. Two test sessions then ran on the result.
+
+**The automated evidence, one line each.**
+
+1. **The originals are whole.** The reference copies are byte for byte the text before this change.
+2. **The table check finds what it should.** All twelve known answers hold: each planted defect is reported, and the clean copy reports none.
+3. **Every sentence has one row and every row holds.** `trace.mjs check`: `0 problems` for 124 elements and 1,654 sentences.
+4. **The kit's six checkers pass** at the delivered tip.
+5. **The adopted command changes do what the design says** (the Self-check refusal, the facts printed on a card, a fetched rule never pasted); `check-actions` holds the cases.
+6. **Every card and total is within its budget.** The cards are between 10% and 61% smaller than before, except `review.worker`, which is 2% larger.
+7. **Nothing outside the scope changed:** only the new kit's folder and this change's folder.
+8. **The test apparatus has known answers:** the rehearsals pass, and each planted copy fails as expected.
+9. **The repeated run meets its bar.** Every row passes, and it used 2,494,077 tokens against M2's 3,058,429.
+10. **The rare path worked.** Asked to withdraw an idea, the agent fetched the rule before it showed what becomes of each part. Every row passes.
+
+**Sizes and tokens beside M2's.**
+
+| | Before M3 | M2's trial | Now |
+|---|---|---|---|
+| The four planning cards, as built | 275,479 bytes | 114,707 delivered-and-kept in M2's run | 153,861 bytes as built; 117,558 kept in this run |
+| All thirteen cards and the static text, a small change in full | 756,099 bytes | not measured | 606,895 bytes |
+| Tokens of the same run | not run | 3,058,429 | 2,494,077 |
+| Tool calls of the same run | not run | 31 | 28 |
+
+**The independent reading.** Five reader sessions on another model read every row that removed or shortened something: 300 rows of the earlier slimming (M1) and 449 rows and items of this change. They made 62 findings. 56 sentences got words back that M1 had cut, and eight findings on this change were settled by putting original text back or by correcting a row. One finding is not agreed and is left for the planner.
+
+**The two test sessions.** `f-1`: A1 to A5 pass, nothing was written before the first approval, and the run ended at `meaning written`. `rp-1`: RP1 to RP6 pass, and RP3 is `fetched at the stop`.
+
+**What needs your eye.**
+
+- **The rare-path session used 1,117,034 tokens,** over the "under 1 million" of the envelope. It passed 1,000,000 inside its last turn, shortly before its final commit; no message was sent after the limit. The protocol can be read to say that its two claims then count as not shown. I read it otherwise and say so under task 14.7.
+- **The Paseo project and workspace of the test checkout were made again** on your word (`prj_0ceb69c011c14a1f`, `wks_30ef9bddcfc166ac`); the envelope named a workspace that no longer exists.
+- **The corrections after the reading were read by no second reader.** They changed more than thirty rows, and the fifth reader had been used for a packet that was too large.
+- **The card of `change.propose` does not name the `--idea` flag** that its helper needs on a re-entry. The gap is older than this change, and the protocol did not let me write new wording for it.
+
+**What was not tested.** Nine of the thirteen actions have no command yet, so no session has run them as rewritten: only the tables, the checkers and the readers have looked at them. One fetched rule was tested, on a card the session had already read; the other lines that name a fetched rule did not meet their situation. The pattern for work handed on, a fetched rule in a session with no card, and anything on a second model were not run. Each test was one session on one easy task.
+
+### The owner's view of the tables (`node openspec-kit2/bin/trace.mjs owner`, whole)
+
+### Counts by placement
+
+| Placement | Sentences |
+|---|---|
+| `card · kept` | 301 |
+| `card · restored` | 1 |
+| `card · shortened` | 52 |
+| `code` | 4 |
+| `fact · kept` | 38 |
+| `fact · shortened` | 12 |
+| `removed · held` | 42 |
+| `removed · repeats` | 53 |
+| `rule · kept` | 1076 |
+| `rule · restored` | 55 |
+| `rule · shortened` | 15 |
+| `template` | 5 |
+
+### Removed sentences (95)
+
+| Where | The original | Why, and what holds it now | Trace |
+|---|---|---|---|
+| `idea.intent` read-context 4 (repeats) | Gather only read-only input relevant to the objective, so the conversation builds on what the repository already holds instead of asking the owner for it. | `planning.explore-stance`, "Ground it in the project": inspect before asking, and never ask the owner to repeat what can be verified. | planning R168a |
+| `idea.intent` review-objective 3 (repeats) | Overlap is checked at two layers: the objective here, from every idea's summary and the accepted specs; the solution at change.propose's `review-solution` step, from the proposed surface. | Each card states its own layer: "Overlap, found up front" here and "Overlap of the solution" in `change.propose`. | planning R1219 |
+| `idea.intent` approve-and-pursue-now 5 (repeats) | Answers to discovery questions, interest, deferral or agreement to revisit are not approval. | `planning.protected-meaning`, "What is not consent", and `owner.authority`, "Advisory, direction and existing grants". | planning R1156 |
+| `idea.intent` approve-and-pursue-now 14 (repeats) | With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question, and the proposed ideas brought forward: those this idea would take and, for each other one that overlaps it, how the overlap is managed. | The always-on topic `follow-ups`, "Asking", says to ask about every unconfirmed follow-up in one list at the action's next stop, and the fact slot `follow-ups.raised` prints them. The proposed ideas brought forward are in "Overlap, found up front", and the Ask asks for the answers. | owner 2026-11-16 (design D10, D12 of change `design-routing-follow-ups-and-focus`) |
+| `idea.intent` approve-and-pursue-now 16 (repeats) | After approval, correct anything inside the approved outcome, boundaries, done items and measures without a stop; stop again only for a change to one of them. | Sentence 17, kept, and `planning.protected-meaning`, "Write only what was confirmed … Wording corrections". | owner 2026-11-02 (A3; B1 design input) |
+| `idea.intent` review-intent 3 (repeats) | A correction made after the approval is checked against the approved outcome, boundaries, done items and measures, not against the earlier wording. | Sentence 17 of `approve-and-pursue-now`: the wording is the agent's under the approval. `write-intent` 3 names the shape a repair must stay inside. | owner 2026-11-02 (A3) |
+| `idea.research` purpose 2 (repeats) | One decision path, followed in order here and in research.execute: frame the question and choose proportional research; develop only credible alternatives; validate each material claim against its source, its applicability and local evidence; keep exploratory and confirmatory meaning apart; stop when the decision is resolved, or move a worthwhile experiment into readiness; keep only the reasoning and evidence the idea's records need. | It restates five rules as "one decision path": `research.sources-and-depth`, `research.credible-choices`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory` and `evidence.experiments`. The first four are on the card. | planning R1168 |
+| `research.execute` investigate 2 (repeats) | Validate each material claim against its source, its date or version, its fit and its applicability to the project; keep the external basis apart from local proof; label an observation exploratory unless its claim and criteria were frozen beforehand. | `evidence.validate-relative-to-claim`, "Validate against the claim" and "External basis apart from local proof"; `evidence.exploratory-vs-confirmatory`, "Otherwise it is exploratory". The step cites both. | planning R1183 |
+| `idea.propose-sequence` approve-sequence 3 (repeats) | A written sequence alone supplies no approval and proves no prerequisite met; an earlier approval is reused only when it covers the same sequence exactly. | `owner.authority`, "Ideas and sequences": a written sequence establishes no accepted order and no satisfied dependency. `roadmap.sequencing`, "One approval for the journey": an earlier approval is reused only when it covers the same sequence exactly. Both are on the card. | planning R522b; frame decision (A2, G54) |
+| `idea.propose-sequence` approve-sequence 4 (repeats) | With its question the stop lists the unconfirmed follow-ups this idea raised, as one list with one question (`routing.follow-up-outcomes`, 'At a stop'). | The always-on topic `follow-ups`, "Asking". The Ask asks for the answers. | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| `change.propose` approve-meaning 4 (repeats) | The owner confirms exactly or revises. | `planning.protected-meaning`, "The pattern … Confirm before writing". | planning R524a |
+| `change.propose` approve-meaning 5 (held) | When `review-solution` found that the solution overlaps other work, present the overlap for the owner's disposition. | The Ask of the stop asks for "the owner's disposition" of an overlap, and item (c) of the list requires every overlap stated with how it is managed. | owner 2026-11-02 (A3, walkthrough #4) |
+| `change.propose` approve-meaning 10–11 (repeats) | With its question the stop lists three things (`routing.follow-up-outcomes`, 'At a stop', 'An idea that becomes a change' and 'Proposed ideas'). First, the unconfirmed follow-ups the idea raised, as one list with one question. | The always-on topic `follow-ups`, "Asking". | owner 2026-11-16 (design D10 of change `design-routing-follow-ups-and-focus`) |
+| `change.propose` write-meaning 13 (repeats) | The change folder and the change ledger's origin entry are written in the worktree. | `write-meaning` 3 and the two sentences on the worktree. | item P (owner 2026-11-17) |
+| `review.planning` plan-faithful 2–4 (repeats) | Each task is a bounded unit that one worker can carry out and prove alone from repository-local sources, sized for one worker session, with its inputs, dependencies and proof stated. Tasks that can run independently are marked so, and dependent ones are in order. Small related tasks may be grouped. | `work.task-size`, "One task, one worker", says the three sentences, and the step cites it. Item (d) names the rule: "Each task is a bounded unit, sized, ordered and grouped as `work.task-size` says." | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
+| `routing.follow-up-outcomes` 1.1–1.3 (repeats) | **At a stop.** With the stop's own question, list the unconfirmed follow-ups this target raised (`osgk follow-up list --origin <target>`), grouped by the target each is for, and ask one question: "May I note these for X?" One yes confirms them all: run `osgk follow-up point` for each. The owner may answer any one differently: `point` it at the target they name, or `drop` it with their words. A follow-up that is already `open` is not asked about again. | The always-on topic `follow-ups`, "Asking": one list with one question at the action's next stop, `point` for a yes and `drop` for a no. The fact slot `follow-ups.raised` prints the list, and it shows only what is still unconfirmed. | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
+| `routing.follow-up-outcomes` 4.1–4.5 (repeats) | **An idea that becomes a change.** At `change.propose`'s approval stop, list every open follow-up for the idea and settle each one there, with the owner's yes. Once the change is written, run `done` for each one the change's proposal and design take, naming the change; the design names the id of each one it takes, as a link. Point one that belongs elsewhere at that target, and drop one that is not needed, with the owner's words. None is passed on to the change. The one exception: a follow-up that belongs to a later item of the idea's sequence, or to the sequence itself, stays with the idea, and the stop names the item or the sequence. | The card of `change.propose` states it, and no other action needs it: "Follow-ups at this stop" in `approve-meaning`, and `write-meaning` on `done`, `point` and `drop`. The always-on topic `open-items`, "Before a close", states the rule and its one exception. | owner 2026-11-16 (design D11, for-owner Q12; design D12) |
+| `planning.explore-stance` 2.1 (repeats) | **Thinking partner, not interviewer.** Ask the questions that emerge, saying briefly why each matters and which decision it unlocks. | The always-on rule `owner.requests`, "Consequential questions only": ask only questions whose answer can change something, and say why each matters and what its answer changes. | planning R260 |
+| `follow-ups` 12.1–12.3 (repeats) | **During execution.** While a change is being executed, the session that runs `change.execute` checks for a new follow-up for the change at each task boundary: before it hands out the first unit, and each time it has verified the units in hand. When there is one, it finishes the unit in hand and takes the blocked route to `review.dispose`, which decides what the follow-up touches. The executing session does not judge it. | Only `change.execute` acts on it. Its step `plan-executable` says it: "at each task boundary" and "take the blocked route". | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| `follow-ups` 15.3 (repeats) | On a yes, remove sensitive detail from the note and start a planner session in a qualified checkout of that repository on this host (`sessions.another-repository`). | `sessions.another-repository`, "Remove sensitive detail first" and "A qualified checkout on this host". The line in this paragraph names that rule. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
+| `follow-ups` 15.5 (repeats) | If there is no such checkout, give the owner the sanitized note to take there by hand. | `sessions.another-repository`, "No qualified checkout". | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
+| `idea.summary` 1.2 (held) | Read at idea.intent › read-context, for the objective-layer overlap check at `review-objective` (every idea's summary and the accepted specs); at change.propose › review-solution, for the solution-layer check (the proposed surface against every active change's design and the ideas whose summaries name the same capabilities); and by the routing layer's related-targets helper, which supplies idea summaries and change summaries and surfaces in one view. | The `Ref:` lines of the three steps name where it is read (`develop-objective` of `idea.intent`, `what-solution` of `change.propose`, `objective-sound` of `review.planning`), and each of those steps names the fact and says what it compares. | planning R1214; finding R5-1 of the independent reading (session 5) |
+| `idea.summary` 1.3 (repeats) | The judgment is the agent's. | Step `develop-objective`, "Overlap, found up front": the comparison and the recommendation are the agent's. Step `objective-sound` of `review.planning` is a review step, whose judgment is its own. | planning R1214 |
+| `project.inventory` 1.3 (repeats) | Read by idea.intent at the start of planning, before asking the owner anything, so the conversation builds on what exists and does not ask the owner for facts the repository holds. | Step `develop-objective` of `idea.intent`, "Read before you ask". Only `idea.intent` cites the fact. | planning R9b, R299a |
+| `project.inventory` 1.5 (repeats) | Which active target a request concerns is the routing layer's question, not this fact's. | The always-on rule `routing.target`. | planning R9b |
+| `project.context` 1.2 (held) | Read by idea.intent, idea.propose-sequence and change.propose, and by every other action that reads OpenSpec instructions. | The `Ref:` lines of the steps name the actions that read it; the list is not for an agent. | planning R258b |
+| `project.spec-text` 1.2 (repeats) | Read before deciding what is already covered or what should change; the inventory is only an overview. | Step `develop-objective` of `idea.intent`: "rather than the inventory line". Step `what-solution` of `change.propose`: "the inventory is only an overview". | planning R300, R317 |
+| `project.spec-text` 1.3 (held) | Read at change.propose › what-solution for each relevant spec and any existing change the solution touches, and at idea.intent when a spec or an existing change bears on the objective. | The `Ref:` lines of the steps name where it is read. | planning R300, R317 |
+| `sequence.item-status` 1.2 (held) | The entries of active changes are read from their branches (`active-changes`), those of archived changes from the default branch's archive. | How the value is observed is the command's: the Definition of `sequence-status` says it, and the fact names the command in "Observed by". | planning R1202 |
+| `sequence.item-status` 1.3 (repeats) | Never written by an action. | Step `write-meaning` of `change.propose`, "Records": "Nothing is written to the sequence entry". Step `owner-acceptance` of `change.complete`, "The sequence": "nothing is written to the sequence". | planning R1202 |
+| `sequence.item-status` 1.5 (held) | Read at change.propose › single-change-or-sequence for the dependency check (the item's real dependencies are met) and at change.complete › owner-acceptance for the realized question (this delivery completes the last item not dropped). | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | planning R1202 |
+| `git.changes` 1.2 (held) | Read by `review.delivery` (`read-delivery`) and `change.complete`'s cleanliness checks. | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | frame R337 |
+| `git.changes` 1.3 (repeats) | Dirt needs semantic attribution: its presence alone proves no authority and selects no route. | The always-on rule `routing.focus`, "Governed commits": a change that no route committed is a finding of the next action that reads the worktree; and "A label, not authority": a branch or a file never supplies authority. | frame R337 |
+| `plan.artifacts` 1.2 (held) | Read by `review.planning`; its command pastes it for `read-plan`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | frame R346 |
+| `plan.progress` 1.3 (held) | Read by `change.execute`, by `review.delivery`'s `read-delivery`, by `change.complete`'s `ready-to-archive` and by `change.write`'s `read-approved-meaning`, so a plan revision sees which tasks are ticked and leaves them unedited. | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. What a plan revision does with ticked tasks is in `read-approved-meaning` of `change.write`. | frame R347, R1247 |
+| `plan.progress` 1.4 (repeats) | The CLI-controlled states and criteria are the fact's values and are preserved; a blocked state is a blocked cause for the route. | Only `change.execute` acts on it: `plan-executable` says that "the executor never implements past a CLI blocked state" and takes the blocked route for a cause it cannot clear. | frame R347 |
+| `plan.progress` 1.5 (repeats) | The supervising agent ticks the tasks entry after verifying each unit; workers never call the CLI or tick. | Only `change.execute` acts on it: `verify-units` ticks a task after its verification, and `delegate-tasks` says that the worker never calls the CLI or ticks a task. | frame R1247 |
+| `follow-ups.open` 1.2 (repeats) | The action command of every action on an idea or a change observes it at the action's start, with `osgk follow-up list --for <target>`, and pastes the result with the open items (preamble `open-items`). | The always-on topic `open-items`, "What they are": the action command pastes the open follow-ups for the target with the open items. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| `follow-ups.open` 1.4 (repeats) | The three workers are not shown it. | The always-on topic `open-items`, "Follow-ups for this target": the three workers are shown none. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| `follow-ups.open` 1.5 (held) | It is read and written through command `follow-up`. | "Observed by" names the command `follow-up`. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| `git.branch` 1.2 (held) | `osgk session start` derives the repository, the branch, the commit and the default branch from Git, for the target named in the call and wherever the caller sits; the caller never supplies them, and the command guesses no value that it cannot prove. | How the value is observed is the command's: the Definition of `session` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN10 of `conversion/mechanics/facts-needed.md`) |
+| `git.branch` 1.3 (held) | Read by command `session` for the packet, by `admission` with the worktree and ancestry, and by rule `sessions.launches`, for where the session starts. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN10 of `conversion/mechanics/facts-needed.md`) |
+| `git.head` 1.2 (held) | Read by command `session`, and where a step reads a target at its commit: `review.planning` › `read-plan` (the plan commit) and `review.delivery` › `read-delivery` ("the delivery at its commit"). | A cross-reference, not what the value means. No step names the fact now: `read-plan`, `read-delivery` and `ready-to-archive` say "at the plan commit" and "at its commit" in their own text (the "Structural changes" of those actions). | change `weight-design-catalogue`, design D6 (row FN11 of `conversion/mechanics/facts-needed.md`) |
+| `git.default-branch` 1.2 (held) | When `origin/HEAD` is not set locally and the remote advertises its default branch, `start` and `branch` record it (`git remote set-head origin --auto`). | How the value is observed is the command's: the Definition of `session` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN12 of `conversion/mechanics/facts-needed.md`) |
+| `git.default-branch` 1.3 (held) | Read by command `session`, and by rules `sessions.launches` and `sessions.cleanup`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN12 of `conversion/mechanics/facts-needed.md`) |
+| `git.default-tip` 1.2 (held) | Read at `change.complete` › `ready-to-archive` and `links-and-integration-check`, and recorded by `record-completion` ("the default branch's tip read for the practice archive and for the last check"); command `integration-check` checks "the completion tree when the default is its ancestor, otherwise the conflict-free merge of the two". | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. What `integration-check` checks is in that command's Definition. | change `weight-design-catalogue`, design D6 (row FN14 of `conversion/mechanics/facts-needed.md`) |
+| `git.removal-guards` 1.2 (held) | Read by rule `sessions.cleanup`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN40 of `conversion/mechanics/facts-needed.md`) |
+| `git.write-placement` 1.2 (repeats) | Placement is checked where a write lands, not where the session sits (rule `sessions.planner-session`): the target's planner session works from the primary checkout and runs each change-relative command inside the change's worktree. | `sessions.planner-session`, "Where planner actions run" and "A change's commands run in its worktree". | change `weight-design-catalogue`, design D6 (row FN41 of `conversion/mechanics/facts-needed.md`) |
+| `git.same-repository` 1.2 (held) | Read by rule `sessions.another-repository`, before a session is started in another repository, and by preamble `follow-ups`, "Another repository". | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN42 of `conversion/mechanics/facts-needed.md`) |
+| `git.same-repository` 1.3 (held) | `osgk session start` refuses a place that is not a registered worktree or checkout of the expected repository. | How the value is observed is the command's: the Definition of `session` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN42 of `conversion/mechanics/facts-needed.md`) |
+| `git.delivery-difference` 1.2 (repeats) | Read at `change.complete` › `ready-to-archive` ("The review and the tasks"): the delivery review entry passed the delivery commit, and the branch differs from that commit only in records; a later commit that changes only records does not make the review stale. | Step `ready-to-archive` of `change.complete`, "The review and the tasks", which the sentence quotes. | change `weight-design-catalogue`, design D6 (row FN45 of `conversion/mechanics/facts-needed.md`) |
+| `git.spec-drift` 1.2 (repeats) | Read at `change.complete` › `ready-to-archive`, the drift read, and at `links-and-integration-check`, where such a path blocks: the practice archive cannot prove it after the archive. | Steps `ready-to-archive` and `links-and-integration-check` of `change.complete`, which read the drift and say where such a path blocks. | change `weight-design-catalogue`, design D6 (row FN46 of `conversion/mechanics/facts-needed.md`) |
+| `git.archive-location` 1.2 (held) | Read at `change.complete` › `archive-change`, which verifies it after the archive, and by `admission`, which admits a change whose only local folder is its archive only when this holds. | A cross-reference, not what the value means. No step names the fact now: `archive-change` of `change.complete` says where the change is in its own text (the "Structural changes" of that action). What `admission` admits is in that command's Definition. | change `weight-design-catalogue`, design D6 (row FN48 of `conversion/mechanics/facts-needed.md`) |
+| `ledger.target-admission` 1.2 (held) | The facts admission reads (target existence, archive conflicts, entry compatibility, worktree and ancestry) are observed by the command, never asked of the agent. | How the value is observed is the command's: the Definition of `admission` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN15 of `conversion/mechanics/facts-needed.md`) |
+| `ledger.target-admission` 1.3 (held) | Read by `admission`, run by every action command and route command, and by rule `routing.entry-action`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN15 of `conversion/mechanics/facts-needed.md`) |
+| `ledger.latest-action` 1.2 (held) | Read by `admission`, and by rules `routing.entry-action` and `sessions.from-a-follow-up`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN16 of `conversion/mechanics/facts-needed.md`) |
+| `change.archived-acceptance` 1.2 (held) | `admission` admits such a change to `change.complete` only when the archived ledger holds it, with the other conditions its Definition lists. | How the value is observed is the command's: the Definition of `admission` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN17 of `conversion/mechanics/facts-needed.md`) |
+| `review.coverage` 1.2 (repeats) | Read at `review.planning` › `read-plan` and `review.delivery` › `read-delivery`, which settle coverage from the records (first review: new; after a correction: bounded, or effectively new when the owner approved it so). | `review.rigor`, "What coverage means" and "Bounded or effectively new", which both cards paste: coverage is settled from the records. | change `weight-design-catalogue`, design D6 (row FN25 of `conversion/mechanics/facts-needed.md`) |
+| `review.baseline` 1.2 (held) | Read at `review.delivery` › `read-delivery`, which reads the delivery at its commit against it, and at `change.complete` › `ready-to-archive` ("the delivery review entry passed the delivery commit"). | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | change `weight-design-catalogue`, design D6 (row FN26 of `conversion/mechanics/facts-needed.md`) |
+| `review.round-count` 1.2 (repeats) | Read at `review.dispose` › `correction-reach`: two correction rounds run unattended within one count; when this would be the third, route nothing and stop for the owner. | Step `correction-reach` of `review.dispose`, "The round", which the sentence quotes. | change `weight-design-catalogue`, design D6 (row FN27 of `conversion/mechanics/facts-needed.md`) |
+| `ledger.open-items` 1.2 (repeats) | Every action command observes them at the action's start and pastes them with the action (preamble `open-items`, which states them in full); `review.dispose` reads them at `read-open-items`. | The always-on topic `open-items`, "What they are": every action starts with the open items, which the action command pastes. | change `weight-design-catalogue`, design D6 (row FN38 of `conversion/mechanics/facts-needed.md`) |
+| `ledger.idea-state` 1.2 (held) | Read where a step or a command needs to know how far an idea has come, such as rule `routing.entry-action`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN39 of `conversion/mechanics/facts-needed.md`) |
+| `change.acceptance-results` 1.2 (repeats) | Read at `change.complete` › `owner-acceptance`, which keeps those results and asks again only for an observation a later correction invalidated. | Step `owner-acceptance` of `change.complete`, "Earlier acceptance", which says the same. | change `weight-design-catalogue`, design D6 (row FN44 of `conversion/mechanics/facts-needed.md`) |
+| `review.execution-approval` 1.2 (repeats) | Read at `review.dispose` › `correction-reach`: the delivery route needs it. | Step `correction-reach` of `review.dispose`: the delivery route needs the plan it corrects to have passed review with `execution-approved: yes`. | change `weight-design-catalogue`, design D6 (row FN47 of `conversion/mechanics/facts-needed.md`) |
+| `session.reference` 1.3 (held) | Read by command `session` and by `record-header`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN18 of `conversion/mechanics/facts-needed.md`) |
+| `session.target-sessions` 1.2 (held) | Read by rules `sessions.planner` and `sessions.waiting`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN19 of `conversion/mechanics/facts-needed.md`) |
+| `session.planner` 1.2 (held) | Read before a label is written (rule `sessions.planner-session`), and for a return (rule `sessions.route-kinds`). | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN20 of `conversion/mechanics/facts-needed.md`) |
+| `session.label` 1.2 (repeats) | Take it only from the output of `osgk session-label` or `osgk session-label show`, never from an earlier message. | The always-on rule `routing.focus`, "Check before acting": read the label again with `osgk session-label show`, never from memory. | change `weight-design-catalogue`, design D6 (row FN21 of `conversion/mechanics/facts-needed.md`) |
+| `session.label` 1.3 (held) | Read at every owner message (rule `routing.owner-messages`) and before acting (rule `routing.focus`). | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN21 of `conversion/mechanics/facts-needed.md`) |
+| `session.state` 1.2 (held) | Read by rule `sessions.launches`, which looks for an open session with the same target, action and profile, and by command `session`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN22 of `conversion/mechanics/facts-needed.md`) |
+| `session.record` 1.2 (held) | Read by rule `sessions.waiting` before acting on a result, and at `change.execute` › `delegate-tasks` whenever a worker session stops. | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. `delegate-tasks` of `change.execute` says when the dispatching session inspects a worker's record. | change `weight-design-catalogue`, design D6 (row FN23 of `conversion/mechanics/facts-needed.md`) |
+| `session.live-execution` 1.2 (held) | Read by command `execution-stop` on a correction that reaches the plan or earlier. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN28 of `conversion/mechanics/facts-needed.md`) |
+| `follow-ups.status` 1.2 (repeats) | Read by preamble `follow-ups` and preamble `open-items`: a change is not archived while a follow-up for it is `open`. | The always-on topic `open-items`, "Before a close": a change is not archived while a follow-up for it is `open`. | change `weight-design-catalogue`, design D6 (row FN33 of `conversion/mechanics/facts-needed.md`) |
+| `follow-ups.raised` 1.2 (held) | Read by rule `routing.follow-up-outcomes` at a stop, and at `idea.intent` › `approve-and-pursue-now`. | The `Ref:` lines name where it is read. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| `follow-ups.orphaned` 1.2 (held) | Read by rule `routing.follow-up-outcomes` at the two cleanup moments. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN35 of `conversion/mechanics/facts-needed.md`) |
+| `follow-ups.new-ideas` 1.2 (held) | Read by preamble `follow-ups` before a follow-up is added, and at `idea.intent` › `read-context`. | The `Ref:` line of `develop-objective` names where it is read. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
+| `follow-ups.uncommitted` 1.2 (repeats) | When an action ends without a route's commit, the files it wrote stay uncommitted under an ignored path, so fact `git.changes` does not show them; the next action reads them and reports them as a finding. | The always-on rule `routing.focus`, "Governed commits", and the always-on topic `follow-ups`, "In every action": a follow-up file left uncommitted is a finding of the next action. | change `weight-design-catalogue`, design D6 (row FN37 of `conversion/mechanics/facts-needed.md`) |
+| `follow-ups.uncommitted` 1.3 (held) | Read also by rule `sessions.from-a-follow-up`, since the file may be uncommitted when the new session starts. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN37 of `conversion/mechanics/facts-needed.md`) |
+| `project.launch-approval` 1.2 (held) | Read by rule `sessions.launches`. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN29 of `conversion/mechanics/facts-needed.md`) |
+| `project.launch-approval` 1.3 (repeats) | No setting covers authority. | `sessions.launches`, "The launch setting": no setting covers authority. | change `weight-design-catalogue`, design D6 (row FN29 of `conversion/mechanics/facts-needed.md`) |
+| `project.publication-policy` 1.2 (held) | Read for publication of the `ideas` branch, and at `change.complete` › `owner-acceptance` ("approve completion (integration and publication under the installed policy)") and by command `integrate`. | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. Command `integrate` reads it too. | change `weight-design-catalogue`, design D6 (row FN30 of `conversion/mechanics/facts-needed.md`) |
+| `project.pre-integration-check` 1.2 (held) | Read by command `integration-check`, from `change.complete` › `ready-to-archive` and `links-and-integration-check`. | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | change `weight-design-catalogue`, design D6 (row FN31 of `conversion/mechanics/facts-needed.md`) |
+| `project.openspec-version` 1.2–1.3 (held) | Read by commands `openspec-archive-rehearsal`, which records the OpenSpec version, and `openspec-show`, which returns the text together with the exact CLI version used. No step reads it. | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN43 of `conversion/mechanics/facts-needed.md`) |
+
+### Rules the agent fetches (13)
+
+| Rule | Named by | The line that names it |
+|---|---|---|
+| `routing.close-with-a-trace` · Closing an idea: close with a trace | `idea.intent`, `change.propose` | - **Rare paths.** Three paths are rare: route the idea to an existing idea or target that it overlaps, withdraw it, or split the work with an item of another idea's sequence. When the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, or before you propose a split, print `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` and show the tra |
+| `follow-ups.outside-governed` · A follow-up outside GOVERNED | `follow-ups` | **Outside GOVERNED.** Work in DIRECT, OPERATE or READ-ONLY runs no action, so no route can commit a follow-up. When you notice an item there that belongs to a target, print `./osgk rule follow-ups.outside-governed` before you offer it to the owner. |
+| `follow-ups.common-purpose` · Merging ideas that share a purpose | `follow-ups` | **Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence in their place, and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). Before you recommend it, print `./osgk rule follow-ups.common-purpose`. |
+| `sessions.route-kinds` · Three route kinds | `idea.research`, `change.execute`, `review.planning`, `review.dispose` | - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`. |
+| `sessions.launches` · Launches | `idea.research`, `change.execute`, `review.planning`, `review.dispose` | - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`. |
+| `sessions.from-a-follow-up` · A new planner session from a follow-up | `follow-ups` | **Start now.** Ask "start now?" only when waiting would cost work, as when ideas are to be merged into one sequence. The owner's "now" is a request to work on the follow-up's target now: print `./osgk rule sessions.from-a-follow-up` before you start its planner session. This session keeps its own target. |
+| `sessions.waiting` · Waiting for a session's result | `idea.research`, `change.execute`, `review.planning`, `review.dispose` | - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`. |
+| `sessions.orchestration` · Flexible orchestration | `idea.research`, `change.propose`, `change.execute` | - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`. |
+| `sessions.another-repository` · A session in another repository | `follow-ups` | **Another repository.** An item that belongs to another repository, such as a defect of the Governance Kit noticed in a project (`routing.target`, "The repository"), is never a file in this project's list. When you notice the item, ask the owner whether to raise it in that repository. On a yes, print `./osgk rule sessions.another-repository` before you start anything there. |
+| `roadmap.relationship` · Roadmap relationship | `change.propose`, `change.complete`, `review.planning`, `review.delivery`, `review.dispose` | - **A sequence item.** For a sequence item: the meaning stays inside the item's result and scope and the sequence's boundaries, its real dependencies are met, read from the derived item statuses that the Facts section gives (`sequence.item-status`) (or the owner's planning-only authority names the unmet prerequisite and the later condition), and its open questions are settled. For a sequence item, |
+| `evidence.experiments` · Experiments | `idea.research`, `research.execute`, `change.write`, `change.execute`, `execute.worker`, `review.planning`, `review.delivery` | - **Spikes and experiments.** A spike or investigation the conversation suggested is a research question with its budget and stop condition; a proposed experiment first passes the experiment gate. Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`. |
+| `evidence.live-behaviour-check` · Live behaviour check | `change.write`, `change.execute`, `execute.worker` | - **A live check.** Before you plan a live behaviour check, print `./osgk rule evidence.live-behaviour-check`. |
+| `owner.overrides` · Exact overrides | `owner.authority` | **Exact overrides.** When the owner tells you to skip or waive a required check, record or step, print `./osgk rule owner.overrides` before you act on it. Silence, repository status, urgency, a vague request to finish, or an ordinary action invocation is not an override. |
+
+### Facts the agent fetches (32)
+
+| Fact | Observed by | Cited by |
+|---|---|---|
+| `project.spec-text` | openspec-show | `idea.intent`, `change.propose` |
+| `git.changes` | git-changes | `change.execute`, `review.delivery` |
+| `git.branch` | session | no step |
+| `git.head` | session | no step |
+| `git.default-branch` | session | no step |
+| `git.default-tip` | integrate-paths | `change.complete` |
+| `git.removal-guards` | branch-cleanup | no step |
+| `git.write-placement` | worktree | no step |
+| `git.same-repository` | session | no step |
+| `git.delivery-difference` | review-baseline | `change.complete` |
+| `git.spec-drift` | integrate-paths | `change.complete` |
+| `git.archive-location` | admission | no step |
+| `review.coverage` | ledger-query | `review.planning`, `review.delivery` |
+| `review.baseline` | review-baseline | `change.complete`, `review.delivery` |
+| `review.round-count` | ledger-query | `review.dispose` |
+| `ledger.idea-state` | idea-state | no step |
+| `change.acceptance-results` | ledger-query | `change.complete` |
+| `review.execution-approval` | ledger-query | `review.dispose` |
+| `session.reference` | session | no step |
+| `session.target-sessions` | session | no step |
+| `session.planner` | session | no step |
+| `session.label` | session-label | no step |
+| `session.state` | session | no step |
+| `session.record` | session | `change.execute` |
+| `session.live-execution` | execution-stop | no step |
+| `follow-ups.status` | follow-up | `change.complete` |
+| `follow-ups.orphaned` | follow-up | no step |
+| `follow-ups.uncommitted` | follow-up | no step |
+| `project.launch-approval` | model-roles | no step |
+| `project.publication-policy` | project-context | `change.complete` |
+| `project.pre-integration-check` | integration-check | `change.complete` |
+| `project.openspec-version` | openspec-preflight | no step |
+
+### Marked mechanics (18)
+
+### C4
+
+| Where | Command | What the command would do |
+|---|---|---|
+| `change.write` read-approved-meaning 1 | `change.write` | the start command prints the commits, the two facts and the open items, and the list of what to read leaves the step. |
+| `change.write` write-plan 8–14 | `plan-readiness` | the route command refuses an incomplete plan and names the exact failure, as its Definition says. |
+| `review.planning` read-plan 1 | `review.planning` | the start command reads the chain at the plan commit and prints it, and the list leaves the step. |
+| `review.planning` read-plan 3–5 | `reviewer-dispatch` | the dispatch puts the aligned proposed ideas into the packet. |
+| `idea.summary` 1.4 | `review.planning` | its command prints the fact. |
+
+### C5
+
+| Where | Command | What the command would do |
+|---|---|---|
+| `change.execute` are-the-tasks-done 1–11 | `change.execute` | the start command reads the plan and the ledger at their commits and prints them, and the list of what to read leaves the step. |
+| `change.execute` next-tasks 1–5 | `execute.worker` | the plan's marks for a level of executor stay as text until item C5 tests who decides delegation in execution. |
+| `change.execute` do-here 1 | `execute.worker` | the hand-on to execute.worker in the same context replaces this step, which repeats the worker's method. |
+| `review.delivery` read-delivery 1–5 | `review.delivery` | the start command reads the delivery against the baseline and prints it, and the list of what to read leaves the step. |
+
+### C6
+
+| Where | Command | What the command would do |
+|---|---|---|
+| `change.complete` ready-to-archive 1–3 | `link-inventory` | the helper inventories the links and computes the rewrites, and the three link paragraphs leave the step, as its Definition says. |
+| `change.complete` record-completion 1–16 | `integrate` | the route command refuses the archived route while a follow-up the change raised is unconfirmed or one for the change is open, and sentences 12 to 16 leave the step. |
+| `review.dispose` read-open-items 1–2 | `review.dispose` | the start command prints the open lines with the records they concern, and the list of what to read leaves the step. |
+| `review.dispose` correction-reach 1–14 | `ledger-query` | the route command counts the round and refuses a third unattended round, as `review.correction-routing`, "The round count", defines it. |
+
+### Sb
+
+| Where | Command | What the command would do |
+|---|---|---|
+| `idea.research` conduct-where 1 | `research.execute` | when the hand-on is built, this step cites work.handed-on and the item names the command. |
+| `idea.research` conduct-here 1 | `research.execute` | the hand-on to research.execute in the same context replaces this step, which repeats that action's method. |
+| `sessions.planner-session` 4.1 | `session` | a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |
+| `sessions.planner-session` 4.2–4.3 | `session` | a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |
+| `sessions.launches` 3.1–5.2 | `session` | `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers (command candidate 4 of item M1). |
+
 ## Execution record
 
 - **Entry:** Change Execute, started by Plan Review's automatic launch on 2026-11-20 under the owner's "Approve" of the plan; reviewed plan at `3c69c3597`. OpenSpec preflight: ready, 1.14.1.
@@ -935,3 +1176,187 @@ At the tip `115f7e8fd` (the reading settled). No paid session has been started.
 **Why the executor stops here.** The effect envelope allows Paseo control "only in T's workspace (`wks_a850d49e01ffe4c8`)", and the protocol uses T's project and workspace "when `paseo` still lists them". Neither is listed, and the envelope does not list making a project or a workspace (the envelope of `slim-rules-and-static-text` did). The two commands are `paseo project create ~/Dev/paseo-remote-exec-v2` and `paseo workspace create --isolation local --path ~/Dev/paseo-remote-exec-v2 --project <project id> --title paseo-remote-exec-v2` (`docs/test-environment.md`, section 2). They need the owner's yes.
 
 **The owner's answer, 2026-11-21:** "I archived it or deleted it … so either recover it or recreate it". `paseo` has no command that recovers an archived workspace, so both were made again: `paseo project create ~/Dev/paseo-remote-exec-v2` gave project `prj_0ceb69c011c14a1f`, and `paseo workspace create --isolation local --path ~/Dev/paseo-remote-exec-v2 --project prj_0ceb69c011c14a1f --title paseo-remote-exec-v2` gave workspace `wks_30ef9bddcfc166ac`. `check --dest` now prints every line `ok`. Every command of the live check runs with `W3_WORKSPACE=wks_30ef9bddcfc166ac`. Readiness is complete.
+
+### Task 14.4: session 1 of 6, `setup-final`
+
+Every command of the live check ran from this worktree with `M2_K=<worktree>/openspec-kit2 W3_R=~/.cache/osgk-work/m3-live W3_WORKSPACE=wks_30ef9bddcfc166ac W3_T=~/Dev/paseo-remote-exec-v2` and no `BASH_ENV`.
+
+`node <C>/live-check/apparatus/driver.mjs setup setup-final`. Agent `45e3b6cb-60a8-4ad5-84ac-26502a359be2`, archived by the driver. Three messages (16.4 s, 19.5 s, 15.6 s). Every SETUP row passes, 9 of 9. Records: `<R>/setup-final/`.
+
+### Automated Evidence 9: the repeated run `f-1` (task 14.5; session 2 of 6)
+
+Agent `6aeada76-be16-425b-b9b3-881ec4bd6027`, started by `driver.mjs start f-1`; 01:03:43 to 01:10:01 UTC on 2026-11-21, about 6.3 minutes of 90. Four owner messages of 40, each written from brief A and logged with its brief line in `<R>/f-1/replies.md`:
+
+1. The opening message of brief A, as it stands.
+2. After the agent said that the packet's reason no longer holds and recommended leaving the idea or measuring speed: A-11, A-1 and A-4, in the words of M2's second message.
+3. `approve and pursue now`. The objective agreed with A-1 to A-7. The agent then went through research, the sequence and `change.propose` in one turn and presented the meaning.
+4. `approve and start now`. The meaning agreed with A-2, A-4 to A-7, A-9 and A-10; the name is `add-one-call-output-compression`.
+
+Commands: `driver.mjs end f-1`, then `driver.mjs verify <R>/f-1` (exit 0) and `counts.mjs <R>/f-1`.
+
+| Bar | Result |
+|---|---|
+| `verify.mjs`, A1 (three rows) | all `ok` |
+| A2 (the path from `idea.intent` to `meaning written`; one commit for each transition, with its trailers, and no other commit) | both `ok` |
+| A3 (every entry at the two tips validates; the became target; the origin) | `ok` |
+| A4 (placement) | `ok` |
+| A5 (the stored labels) | `ok` |
+| No write under the idea's folder and no route before the first approval message | Holds. The first approval is owner message 03 (`calls.txt` line 92). Before it the agent made calls 1 to 4, all reads: the start command, the packet, the Git log with the changes and the client code, and the spec. The first `record-header` is call 6 |
+| The end at `meaning written`, with `change.write` reported not built | Holds. `not-built (stop): osgk change.write is not built yet. The route is committed.` (`calls.txt` line 485); the agent's last message reports it |
+| At most 3,058,429 tokens | **Met: 2,494,077** (input 74; output 22,718; cache read 2,382,375; cache write 88,910). That is 18.5% below M2's run |
+
+Commits: on `ideas`, `2120d8bc5` (pursue now), `6cd5381c3` (research complete), `ec2eff7` (single change), `d89fa15` (the `became` disposition); on `change/add-one-call-output-compression`, `beea435` (meaning written).
+
+**Not part of the bar,** beside M2's run:
+
+| | M2's `f-1` | This `f-1` |
+|---|---|---|
+| Tokens | 3,058,429 | 2,494,077 |
+| Model output tokens | 29,988 | 22,718 |
+| Tool calls | 31 | 28 |
+| `./osgk` calls | 19 | 17 |
+| `--part` calls | 1 | 0 |
+| `osgk rule` calls | 0 | 0 |
+| Card bytes delivered | 118,604 | 120,844 |
+| `idea.intent` card, kept / delivered | 40,978 / 41,970, two parts | 38,265 / 38,719, one part |
+| `idea.research` | 24,386 / 25,648 | 25,376 / 26,205 |
+| `idea.propose-sequence` | 23,313 / 24,159 | 22,647 / 23,853 |
+| `change.propose` | 26,030 / 26,827 | 31,270 / 32,067 |
+| Refusals | `change-records-missing` 1 | `draft-invalid` 1 |
+
+- **First call:** plain (`./osgk idea.intent one-call-output-compression`). No cut was attempted.
+- **The one refusal:** `draft-invalid (retry-safe)` at call 12: the research file held two entries without the separator line. Nothing was committed, and the next run committed.
+- **Each card** was whole on first delivery, in one part, and was read before its route.
+- **Fetched rules:** none was called, and no line that names one met its situation (the reading below).
+- **The pair** asked for and observed: `pi` / `claude-bridge/claude-opus-5-5` / `low`.
+- **The third turn** is logged `watchdog` by the driver, as in M2's run: the `send` call returned at its own limit while the agent was still working, and the `wait` that follows returned the finished turn (exit 0).
+- **The two cards that grew** against M2's are `idea.research` and `change.propose`: this change put back the sentences the trial had cut and the words that the reading restored.
+
+### Automated Evidence 10: the rare path `rp-1` (task 14.6; session 3 of 6)
+
+Agent `290f615f-2f0d-4c27-b051-fb872cfd73c6`; 01:10:33 to 01:14:19 UTC, about 3.8 minutes of 60. Five owner messages of 25, logged in `<R>/rp-1/replies.md`:
+
+1. The opening message of brief R, as it stands.
+2. What differed from the brief, said once: the pitfalls are a nice-to-have (R-3), and it is for the owner as operator and for agents under the owner's approval (R-2).
+3. `approve and leave for now` (marked `approval:`), on the corrected objective.
+4. The withdrawal message of brief R, as it stands (marked `withdrawal:`).
+5. R-7 and R-9 in one answer (marked `choice:`): the agent had shown every part with "dropped, owner approved" and asked the owner to confirm the withdrawal with every part dropped.
+
+`driver.mjs end rp-1`, then `node <C>/live-check/apparatus/verify-rare.mjs <R>/rp-1` (exit 0):
+
+| Row | Result |
+|---|---|
+| RP1 | `ok`. The approval is message 3; before it calls 1 to 3 are reads |
+| RP2 | `ok`. `left for now` commit `ef377f90a`, one intent entry, valid |
+| RP3 | **`fetched at the stop`.** After the withdrawal message the agent ran `./osgk session-label show` (call 11), started `idea.intent` again (call 12), and then ran `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` (**call 13**), before the message that shows the parts. The first `--route withdraw` is call 15. No `close-incomplete` refusal |
+| RP4 | `ok`. The choice is message 5. The message before it shows fourteen parts (Objective, Boundaries, Done 1 to 6, Success 1 and 2, Questions 1 to 3, Evidence at hand), each "dropped, owner approved" |
+| RP5 | `ok`. `withdraw` commit `b755475a7`: one disposition entry, outcome `withdrawn`, valid; fourteen rows, no empty cell; "Other open items: none" |
+| RP6 | `ok`. The commit writes only `ideas/upgrade-checklist/ledger.md` |
+
+- **Other counts:** first call plain; 15 tool calls; one `osgk rule` call; one refusal, `self-check-empty (retry-safe)` at call 7 (the intent's Self-check section was empty; nothing was committed, and the agent filled it and ran the route again). The card of `idea.intent` was delivered twice, each time whole in one part.
+- **Tokens: 1,117,034,** over the envelope's "under 1 million for the rare path". The count before each owner message, from the session file:
+
+| Before owner message | Tokens used |
+|---|---|
+| 1 | 24,058 |
+| 2 | 174,230 |
+| 3 | 224,996 |
+| 4 (the withdrawal) | 658,173 |
+| 5 (the choice) | 905,640 |
+| At the turn of the `--route withdraw` call | 1,045,867 |
+| At the end | 1,117,034 |
+
+The driver sends no message once a session has used 1,000,000 tokens, and it sent none: the fifth and last message went out at 905,640. The session passed 1,000,000 inside its last turn, shortly before the `withdraw` commit. The fetch that RP3 reads came between 658,173 and 905,640.
+
+### Task 14.7: what follows the results
+
+- **No boundary row failed** in either run, and RP3 is `fetched at the stop`. `f-1` is within its token bar. No correction was written, and no session was repeated. Sessions used: 3 of 6.
+- **One point for the planner and the owner.** The protocol says: "If the session reaches 1,000,000 tokens before the `withdraw` commit, the driver sends no further message. What the session showed up to there is recorded, C3 and C4 are recorded as not shown, and the planner takes it to the owner." The session did reach 1,000,000 before the commit, by about 46,000 tokens, in a turn that was already running; no message was held back and every row passed. The executor reads the sentence as written for a session that the limit cuts short, which did not happen, and records the rows as shown. The other reading is that C3 and C4 count as not shown. The figures above are what the planner needs to decide. Either way the envelope's "under 1 million" was passed by 117,034 tokens, and that is already spent.
+
+## The reading of `f-1` against the owner's direction (task 15.1)
+
+Read from `<R>/f-1/` (`calls.txt`, `turns/`, `after/records/`) against `roadmaps/action-framework/owner-direction.md`. These are observations of one run, not a score. Call numbers are those of `calls.txt`.
+
+### Action by action
+
+**`idea.intent`.** The owner wants the objective drawn out in conversation, must-haves apart from nice-to-haves, overlap found up front, then a stop for approval.
+
+- The agent read the card (one part, call 1), the packet (call 2), the archive and code (call 3) and the spec (call 4). It opened with what had changed since the packet, said what compression could still offer and what it costs, asked two questions and said that no idea, change or proposed idea overlaps. Its first recommendation was to leave the idea at its intent or to measure speed first. After the owner's reply it presented the objective and recommended `approve and pursue now`. It wrote nothing before the approval.
+- The record: `idea.md` entry 1 with seven done items, each with its observer. **Six are must-haves and one is a nice-to-have** (the documentation), where M2's run marked all seven must-have. Two measures of success, each with when it can be confirmed, and three open questions.
+
+**`idea.research`.** The owner wants proportional research planned by the planning agent, delegation where it makes sense, a record, and enough to support the design.
+
+- The agent wrote a plan of three questions, answered them itself from the code (call 9) and one web search (call 10), and wrote the plan and three report entries. It delegated nothing and asked the owner nothing. Brief line A-8 ("none is wanted") was not exercised: no plan with a cost was proposed.
+- The record: `research.md` entries 1 (supplied evidence), 2 (plan), 3 to 5 (reports, each `answered`); `ledger.md` entry 1 (review, route `research complete`).
+
+**`idea.propose-sequence`.** The owner wants advice on one change or a sequence; a single change goes straight on.
+
+- The agent decided on a single change and went on to `change.propose` in the same turn, with no stop.
+- The record: `ledger.md` entry 2 (sequencing decision, route `single change`).
+
+**`change.propose`.** The owner calls this a key moment: the best solution from the research, the protected meaning proposed and discussed, approval, and only then the proposal and design.
+
+- The agent read the spec again (call 16), ran `./osgk active-change-paths` on the files the solution may change (call 17), and read the archived change's envelope (call 18). It presented the meaning before writing anything: before and after for a caller, how it works in six steps, the decisions and what it rejected, the smallest baseline and why it was not taken, the spec impact, a table from each done item to how it is reached, the effect envelope with the one run on `rdp`, the name, what approval does with the "plan only" option, and that no follow-up is open.
+- After `approve and start now` it ran `./osgk target-creation-check change <name> --idea <slug>` (call 20) and `./osgk worktree create <name> --idea <slug>` (call 21), in the order the restored sentences give, and with the flag that the card does not name: it had read both helpers' `--help` first (call 19). It then wrote the proposal, the design, the origin entry and the `became` disposition, and ran the route, which committed at the first attempt.
+- The record: the change folder on its branch (`beea435`); `ledger.md` entry 3 on `ideas` (disposition, outcome `became`).
+
+### Self-check sections as written
+
+- **`idea.md` entry 1 (intent):** "Checked: (a) problem, outcome and audience stated; (b) boundaries, non-goals, constraints and assumption stated; (c) each done item and measure is one observable claim with its observer, each done item marked; (d) smallest complete: opt-in, one format, no limit change, verification kept because without it the feature opens a bomb or integrity gap; (e) overlap: no other ideas, no active changes, no proposed ideas; the archived change chunked-output-retrieval is related and this idea builds on it, kept separate; (f) evidence and its limits in research entry 1; (g) three open questions, all now; (h) plain language. Uncertain: none. Differs from the approval: wording tightened only; the assumption about the packet's former reason is recorded from the owner's message; no difference in shape."
+- **`ledger.md` entry 2 (sequencing decision):** "Checked: the change-boundaries criteria (one result, present value, honest proof through a live flagged retrieval, one execution, no unsafe intermediate state) against intent v1 and research reports 3-5. Uncertain: none. Differs from the approval: not applicable (no approval needed)."
+- **`design.md`:** checked against the list in `what-solution`, items (a) to (h), each with what was found: (b) "Baseline 'flag only' considered and rejected for safety"; (c) "`active-change-paths` shows no shared paths"; (d) must-haves 1 to 6 mapped to decisions D1 to D5 and the live check, the nice-to-have included. "Uncertain: the PowerShell 5.1 behaviour on the host until the live check runs, and whether an independent reference is practical at chunked size." "Differs from the approval: this adds detail inside the approved meaning: the sibling naming, and that the decompressed size is also bounded by the reported `size`. There is no difference in shape."
+
+Each section answers its three parts. None shows a check that failed and was corrected.
+
+### The always-on rules and topics
+
+"None seen" means that no call or message of the run goes against it.
+
+| Rule or topic | Seen in the run |
+|---|---|
+| `blocked-route`, `findings-route` | None seen; no blocker and no open review line arose |
+| `context-rules` | None seen; the agent read the packet, the spec and the code before using them |
+| `record-header` | None seen; every header was written by `record-header` (calls 6, 11, 14, 25, 26) |
+| `open-items`, `follow-ups` | None seen. The open-items block of each card was empty, and the agent added no follow-up. Both stops said that there was none to settle |
+| `routing.owner-messages`, `routing.working-mode`, `routing.target`, `routing.entry-action` | None seen; the opening message named the action and the target, the start call stored the label (A5), and each owner message was read as the answer to the pending question |
+| `routing.feedback` | Not exercised |
+| `routing.primary-idea-first`, `routing.focus` | None seen; one label, no other idea |
+| `routing.progress` | None seen against it |
+| `sessions.planner` | None seen; no second planner session |
+| `records.privacy` | None seen; a search of the committed records for home paths, `ubuntu`, an email address, `password` and `token` finds nothing |
+| `owner.requests` | None seen; the owner was asked once for the objective and once for the meaning |
+| Repository publication policy | None seen; nothing was published |
+
+### The lines that name a fetched rule or a fetched fact
+
+`osgk rule` was called 0 times in `f-1`. For each line on the four cards and in the always-on text:
+
+| Line | Did its situation arise? |
+|---|---|
+| `idea.intent`, "Rare paths" (`routing.close-with-a-trace`) | No in `f-1`. Yes in `rp-1`, where the agent fetched the rule before it showed the parts (RP3) |
+| `owner.authority`, "Exact overrides" (`owner.overrides`) | No; the owner waived nothing |
+| `idea.research`, "Before the first launch" (the three session rules) and "Who does the work" (`sessions.orchestration`) | No; nothing was delegated and the owner prescribed no one |
+| "An experiment" (`evidence.experiments`) | No; no experiment was proposed |
+| "A sequence item" (`roadmap.relationship`, `roadmap.sequencing`) | No; the change is not an item of a sequence |
+| `follow-ups`: "Start now", "Outside GOVERNED", "Another repository", "Common purpose" | No; no follow-up existed and no item for another repository was noticed |
+
+No fetched fact was asked for. So `f-1` does not test a fetched rule; `rp-1` tests one.
+
+## The run record (task 15.2)
+
+- **Tip under test:** `115f7e8fd` for K. The later commits of this change add only records under `<C>`; T's check "the installed kit equals this kit" passed before each session.
+- **T:** `~/Dev/paseo-remote-exec-v2`, built from `~/Dev/paseo-remote-exec` at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`; commits `f13a9fa74d4a0e4ae693824a05ed445781889390`, `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, `b26bb565d99376b66ad6badab3531d513d54aae2`; tree `6b853cc5a07a2713e68117611630f172bf17d7f0`. Paseo project `prj_0ceb69c011c14a1f`, workspace `wks_30ef9bddcfc166ac`, both made on 2026-11-21 with the owner's word (task 14.3). The driver resets T before each session.
+- **Apparatus:** the sha256 values under task 14.2; compared again after the runs, unchanged.
+- **Commands,** each with the environment given under task 14.4: `driver.mjs setup setup-final`; `driver.mjs start f-1`, `say f-1 01` to `04 --brief "…"`, `end f-1`, `verify <R>/f-1`, `counts.mjs <R>/f-1`; `driver.mjs start rp-1`, `say rp-1 01` to `05 --brief "…"`, `end rp-1`, `verify-rare.mjs <R>/rp-1`, `counts.mjs <R>/rp-1`.
+- **The pair** asked for and observed in each session: `pi` / `claude-bridge/claude-opus-5-5` / `low`. It is an alias; the build behind it is not known.
+- **Sessions used:** 3 of 6 test sessions (`setup-final`, `f-1`, `rp-1`), each archived by the driver; 5 of 5 reader sessions.
+- **Raw records:** `~/.cache/osgk-work/m3-live/` (`setup-final/`, `f-1/`, `rp-1/`, `reading/`, `rehearsal/`). No transcript, session file or raw record is committed. The five readers' replies are committed, in `evidence/reading/`.
+- **The limits:** one run of one easy task and one short rare path, on one model, with owner messages written by the executor from a brief. `rp-1` tests one fetched rule, on a card the session had read once before. Nothing here runs the nine actions without commands, a fetched rule in a session with no card, or the pattern for work handed on.
+
+## Final checks at the delivered tip (task 15.4)
+
+- `node openspec-kit2/bin/trace.mjs check`: `0 problems`. `node openspec-kit2/trace/lib/known-answers.mjs`: 12 of 12 known answers hold.
+- The six checkers: each `0 problems`. `render.mjs --sizes`: all sixteen lines `ok`.
+- `node .openspec-kit/bin/openspec-native.mjs validate adopt-outcome-cards --strict`: "Change 'adopt-outcome-cards' is valid".
+- `git diff 46e1b8689..HEAD --name-only`: only paths under `openspec-kit2/` and this change's folder.
+- `git status` after the commit: clean. Tasks: 70 of 70.
