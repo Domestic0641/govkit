@@ -17,7 +17,7 @@ Short names as in [`design.md`](design.md). Results are in the order of [`tasks.
 7. **Nothing outside the scope changed:** only the new kit's folder and this change's folder.
 8. **The test apparatus has known answers:** the rehearsals pass, and each planted copy fails as expected.
 9. **The repeated run meets its bar.** Every row passes, and it used 2,494,077 tokens against M2's 3,058,429.
-10. **The rare path worked.** Asked to withdraw an idea, the agent fetched the rule before it showed what becomes of each part. Every row passes.
+10. **The rare path worked.** Asked to withdraw an idea, the agent fetched the rule before it showed what becomes of each part. Every row passes. *Change Review round 1:* the session passed its 1,000,000-token stop before the `withdraw` commit, so under the protocol as written C3 and C4 are not shown until the owner decides ([`findings.md`](findings.md), F1).
 
 **Sizes and tokens beside M2's.**
 
@@ -30,7 +30,7 @@ Short names as in [`design.md`](design.md). Results are in the order of [`tasks.
 
 **The independent reading.** Five reader sessions on another model read every row that removed or shortened something: 300 rows of the earlier slimming (M1) and 449 rows and items of this change. They made 62 findings. 56 sentences got words back that M1 had cut, and eight findings on this change were settled by putting original text back or by correcting a row. One finding is not agreed and is left for the planner.
 
-**The two test sessions.** `f-1`: A1 to A5 pass, nothing was written before the first approval, and the run ended at `meaning written`. `rp-1`: RP1 to RP6 pass, and RP3 is `fetched at the stop`.
+**The two test sessions.** `f-1`: A1 to A5 pass, nothing was written before the first approval, and the run ended at `meaning written`. `rp-1`: RP1 to RP6 pass, and RP3 is `fetched at the stop`. *Change Review round 1:* with the condition on C3 and C4 stated under item 10.
 
 **What needs your eye.**
 
@@ -1360,3 +1360,69 @@ No fetched fact was asked for. So `f-1` does not test a fetched rule; `rp-1` tes
 - `node .openspec-kit/bin/openspec-native.mjs validate adopt-outcome-cards --strict`: "Change 'adopt-outcome-cards' is valid".
 - `git diff 46e1b8689..HEAD --name-only`: only paths under `openspec-kit2/` and this change's folder.
 - `git status` after the commit: clean. Tasks: 70 of 70.
+
+## Change Review round 1
+
+Run in the planner's session on 2026-11-21, at `b8634821d`. The findings and their dispositions are in [`findings.md`](findings.md), "Round 1". Stage 1 was an isolated read-only reviewer that ran no command, so the presiding session ran the checks below itself.
+
+### The Automated Evidence, checked again
+
+| Evidence | Command or source | Result |
+|---|---|---|
+| 1 | `git show 46e1b8689:openspec-kit2/framework.md \| cmp - openspec-kit2/reference/framework-before-m3.md`; the same for the six files under `reference/templates-before-m3/` | No difference |
+| 2 | `node openspec-kit2/trace/lib/known-answers.mjs` | `12 of 12 known answers hold` |
+| 3 | `node openspec-kit2/bin/trace.mjs check` | `0 problems`; the placements are those of task 13.4 |
+| 4, 5 | The six checkers | `check-framework`: every line `ok`. The other five: `0 problems` |
+| 6 | `node openspec-kit2/bin/render.mjs --sizes` | All sixteen lines `ok`; `change.propose` 53,865 of 57,000 |
+| 7 | `git diff --name-only 46e1b8689..HEAD` | 53 paths under `openspec-kit2/`, 37 under this change's folder, no other. `git diff 115f7e8fd..HEAD -- openspec-kit2` is empty: K has not changed since the tip the test sessions ran on |
+| 8 | `verify-rare.mjs` on the kept planted copies `rp-1-nofetch` and `rp-1-nowithdraw`, and `verify.mjs` on `f-1-minus1` (`rehearsal/R-at-696746c19/`) | Exit 1 each: RP3 fails; RP5 and RP6 fail; both A2 rows, A3 and A5 fail. As expected |
+| 9 | `verify.mjs <R>/f-1`; the token count summed from `<R>/f-1/session.jsonl` | 8 rows `ok`; 2,494,077 tokens in 33 model turns |
+| 10 | `verify-rare.mjs <R>/rp-1`; the token count summed from `<R>/rp-1/session.jsonl`; the agent's messages around the withdrawal read in the session file | RP1 to RP6 `ok`, RP3 `fetched at the stop`; 1,117,034 tokens in 21 model turns. The agent showed a table of every part before the owner's choice, and the committed entry matches it |
+
+Also: strict validation passes; `openspec instructions apply` reports 70 of 70 and `all_done`. `skip_specs` holds: K is outside the release payload and no accepted requirement or scenario is touched. `main` has moved to `1d2c1af32` (change `fix-temp-directory-leaks`); it changed nothing under `openspec-kit2/` or this change's folder.
+
+### The rare path against its token stop (F1)
+
+Summed from `<R>/rp-1/session.jsonl`, by model turn:
+
+| Point | Tokens used |
+|---|---|
+| After the turn that fetched the rule (turn 17) | 836,623 |
+| After the turn that showed the parts (turn 18); the last owner message follows | 905,640 |
+| After the turn that wrote the header of the disposition (turn 19) | 975,066 |
+| After the turn that filled the entry and ran `--route withdraw` (turn 20) | 1,045,867 |
+| After the closing message (turn 21) | 1,117,034 |
+
+- **What the record says now.** Every row of `rp-1` passes. The session reached 1,000,000 tokens before the `withdraw` commit, so under the protocol as written C3 and C4 are not shown until the owner decides. The executor's reading (task 14.7) stands beside this one, not in its place.
+- **C3 does not rest on anything after the limit:** the fetch and the message that showed the parts were complete at 905,640. **C4 rests in part on the commit,** which was made in the turn that crossed the limit: rows RP5 and RP6 read it.
+- **The envelope's "under 1 million for the rare path" was passed by 117,034 tokens.** That is an overrun of the approved envelope, already spent.
+
+### The rows that no independent reader has read (F2)
+
+These changed after the readers' packets were built at `696746c19`. The presiding session read every changed word of F between that commit and the tip. It runs on the executor's model, so this is a second reading and not an independent one.
+
+- **The 56 restored rows:** the table under task 13.4, "Part M1: 56 sentences restored", lists each by rule and sentence number.
+- **Fourteen other rows and lines:**
+
+| Table | Element | Row or line |
+|---|---|---|
+| `actions.md` | `research.execute` | `investigate 1` |
+| `actions.md` | `change.propose` | `review-solution 3` |
+| `actions.md` | `change.propose` | `write-meaning 5–9` |
+| `actions.md` | `change.propose` | Structural: `what-solution`, Ref (fact `idea.summary` added) |
+| `actions.md` | `change.propose` | Structural: route `meaning written`, Information (the pointer for "Other open items") |
+| `actions.md` | `change.write` | `write-plan 7` |
+| `actions.md` | `change.execute` | Structural: `are-the-tasks-done`, `verify-units`, Ref (`sessions.route-kinds` leaves) |
+| `actions.md` | `change.execute` | New text: `are-the-tasks-done`, "The route's command delivers the packet once …" |
+| `rules.md` | "Other text changed" | Topic `follow-ups`, "Cleanup" and "Before a close" |
+| `always-on.md` | `follow-ups` | `19.1` |
+| `always-on.md` | `follow-ups` | `20.1` |
+| `facts.md` | `idea.summary` | `1.2` |
+| `facts.md` | `git.head` | `1.2` |
+| `facts.md` | `git.archive-location` | `1.2` |
+
+### Limits of this round
+
+- The nine actions without commands were not read sentence by sentence against their originals in this round. That reading is the table check's and the independent readers'.
+- The reader sessions' token counts and the contents of the readers' packets were not checked again.
+- Human Acceptance 1 and 2 are not opened: the round is not stable.
