@@ -92,3 +92,24 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 ### 3.3 Checkers and commit
 
 - `bash /tmp/sb-checkers.sh`: every checker exits 0, and `trace check` reports 0 problems.
+
+## Group 4: research is handed on, here or apart (tasks 4.1–4.6)
+
+- **4.1** `research.execute` is in `ACTIONS` and the command catalogue. `osgk research.execute <slug> --unit <name>` reads the unit's packet from the newest plan entry (`K/bin/lib/research-units.mjs`), refuses `packet-missing` for a missing, duplicate, empty or truncated unit, skips the planner lookup and lock, keeps the profile, stores `unit`, and prints the packet on the card. Report entries go to `ideas/<slug>/research/<unit>.md`; `owner question` is an outcome.
+- **4.2** The route `return` refuses `reports-missing` until each question has an entry and commits nothing. Here: it restarts `idea.research`, so the label goes back and the card is reissued. Apart: `session return --action idea.research --covered-by "route return of research.execute for idea <slug>"`. When `startedBy` is closed or missing, the fallback uses the target-less return from group 3, which takes the caller's label target. No separate `--target` retry was added.
+- **4.3** `research complete` folds the unit files in the plan's order, renumbers the entries, removes the unit files after the commit, commits the workers' follow-ups, and writes `Osgk-Context: research.execute here ×a, fresh ×b`. `prepare` accepts the `research.execute` entries.
+- **4.4** F's `idea.research`:
+  - `conduct-here` is removed.
+  - `plan-questions` cites `work.handed-on`.
+  - `delegate-research` has the items "Here" and "Apart".
+  - `review-research`'s `Of`, the route's `writes` and both "Session context" notes are updated.
+  - The plan template describes `### Unit` sections.
+  - Trace rows are in `trace/table/actions.md` and `rules.md`, and `trace.mjs check` reports 0 problems.
+  - **Card budget:** citing `work.handed-on` pastes about 2.2 kB, which took the card to 26,830 bytes, over its 26,000 limit. The new prose was cut until the card measured 25,979 bytes. The limit in `docs/card-weight.md` was **not** raised, because the plan does not authorize that. The Purpose sentence and `conduct-where 2–3` stay word for word. The "Apart" item names only the option, because `session help` and the `session start` refusal give the full command and owner act.
+- **4.5** check-actions group 17 covers:
+  - `packet-missing`, and a truncated packet;
+  - the packet on the card, with no planner lookup;
+  - a return that commits nothing (`reports-missing` first), then here goes back to `idea.research`;
+  - after the here form, the card check passes and the commit carries `here ×1`;
+  - apart, two workers write at the same time, a follow-up is added, the return passes D1's covered-by, and the commit carries `fresh ×2` with each entry once, the follow-up committed and the unit files gone.
+- **4.6** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.

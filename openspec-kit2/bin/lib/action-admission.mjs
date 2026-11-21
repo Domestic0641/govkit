@@ -7,7 +7,7 @@ import {git, readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 

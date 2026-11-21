@@ -4,7 +4,7 @@
 // stub (OSGK_PASEO_CLI), Pi's API a stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-actions.mjs [<group number>…]   Exit 1 on any problem.
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, chmodSync, appendFileSync, symlinkSync} from 'node:fs';
-import {execFileSync, spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync, spawn} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -578,7 +578,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
   const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
-  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
   expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
   expect(p, cw.status === 1 && /^not-built \(stop\): osgk change\.write is not built yet\./.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
@@ -1150,6 +1150,81 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   s = setup('reset', 'idea.propose-sequence'); decision(s); calls.length = 0;
   r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch(), reset: {to: 'fresh', reason: 'the context is full'}});
   expect(p, !r.error && msgOf(s, r.commit).includes('Osgk-Context: fresh, the context is full\n') && calls[0]?.[0] === 'start' && calls[0][1].includes('--reason'), `--reset fresh: ${r.error ?? r.output}`);
+  return p;
+});
+
+// Group 17: research handed on, here and apart (Sb D2; Automated Evidence 5), with no model.
+await group(17, 'research.execute: packet-missing, the packet on the card, a return that commits nothing, the fold of units here and apart', async () => {
+  const p = [];
+  const setup = n => {
+    const repo = scratchRepo(join(TMP, `g17-repo-${n}`)), ref = `sess-17-${n}`;
+    const env = labelled(join(TMP, `g17-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.research'}, repo);
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const me = A.caller(env); readCard(me, env, 'idea.research');
+    const f = x => join(repo, 'ideas/one', x);
+    nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+    commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(f('idea.md'), 'utf8')}, 'records');
+    return {repo, env, me, f};
+  };
+  const unitText = (name, where, qs) => `### Unit ${name}\nWhere: ${where}\n${qs.map(q => `- [ ] ${q}`).join('\n')}\nSources and methods: the docs.\nBudget and stop: one hour.\nWhat to return: one report entry per question.\n`;
+  const plan = (s, units) => {
+    nodeRun('bin/record.mjs', ['write', '--file', s.f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+    appendFileSync(s.f('research.md'), `\n${units.join('\n')}`);
+  };
+  const report = (s, unit, n, {inSession = true, session = 'w'} = {}) => {
+    const file = join(s.repo, `ideas/one/research/${unit}.md`); mkdirSync(dirname(file), {recursive: true});
+    const base = ['write', '--file', file, '--record', 'research', '--kind', 'report', '--summary', `report ${n}`, '--basis', 'answered', '--outcome', 'answered', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'];
+    return inSession ? nodeRun('bin/record.mjs', base, {env: s.env, cwd: s.repo})
+      : nodeRun('bin/record.mjs', [...base, '--idea', 'one', '--action', 'research.execute', '--route', 'return', '--session', session, '--base', 'abc1234'], {cwd: s.repo});
+  };
+  const find = () => ({planner: null, sessions: []});
+  const tryIt = f => { try { return f(); } catch (e) { return {error: e.message}; } };
+  // here: packet-missing before the plan names the unit; the card prints the packet; the return commits nothing
+  let s = setup('here');
+  let r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, r.error && /^packet-missing \(stop\)/.test(r.error), `no plan: not packet-missing: ${r.error ?? 'started'}`);
+  plan(s, [unitText('u1', 'here', ['what does the API return?'])]);
+  writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('What to return: one report entry per question.\n', ''));
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, r.error && /packet-missing[\s\S]*truncated/.test(r.error), `a truncated packet: ${r.error ?? 'started'}`);
+  appendFileSync(s.f('research.md'), 'What to return: one report entry per question.\n');
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: 'someone-else', sessions: []})}));
+  const st = A.currentState(s.me, s.env).state;
+  expect(p, !r.error && /## The packet: unit u1/.test(r.output) && /what does the API return\?/.test(r.output) && st?.label?.action === 'research.execute' && st.profile === 'planner' && st.unit === 'u1', `here: the start (no planner lookup, profile kept, packet on the card): ${r.error ?? r.output.slice(0, 200)} ${JSON.stringify(st)}`);
+  const tip0 = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = tryIt(() => AC.route({action: 'research.execute', routeName: 'return', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, r.error && /^reports-missing/.test(r.error), `a return with no report: ${r.error ?? r.output}`);
+  report(s, 'u1', 1);
+  r = tryIt(() => AC.route({action: 'research.execute', routeName: 'return', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, !r.error && r.commit === null && G(s.repo, ['rev-parse', 'ideas']).trim() === tip0 && A.currentState(s.me, s.env).state?.label?.action === 'idea.research' && /here: the label is back in idea.research/.test(r.output), `here: the return: ${r.error ?? r.output.slice(0, 300)}`);
+  // after the same-session form, idea.research's route passes its card check and commits the fold, with the Osgk-Context line
+  readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'research complete', cwd: s.repo, env: s.env, me: s.me, find, launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
+  let msg = r.commit ? G(s.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+  let res = r.commit ? G(s.repo, ['show', `${r.commit}:ideas/one/research.md`]) : '';
+  expect(p, !r.error && msg.includes('Osgk-Context: research.execute here ×1\n') && /kind: report/.test(res) && /action: research.execute/.test(res) && !existsSync(join(s.repo, 'ideas/one/research/u1.md'))
+    && !G(s.repo, ['ls-tree', '-r', '--name-only', 'ideas']).includes('research/u1.md'), `here: research complete: ${r.error ?? r.output} | ${msg}`);
+  // apart: two units, two workers writing at the same time, a follow-up from one; the return goes to startedBy
+  s = setup('apart');
+  plan(s, [unitText('u1', 'fresh', ['q one']), unitText('u2', 'fresh', ['q two', 'q three'])]);
+  mkdirSync(join(s.repo, 'ideas/one/research'), {recursive: true});
+  // the two workers write at the same time, each into its own unit's file; a worker writes its own entries one after another
+  const write = list => list.map(([u, n, w]) => spawn(process.execPath, [join(K, 'bin/record.mjs'), 'write', '--file', join(s.repo, `ideas/one/research/${u}.md`), '--record', 'research', '--kind', 'report', '--summary', `${u} report ${n}`, '--basis', 'answered', '--outcome', 'answered', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--idea', 'one', '--action', 'research.execute', '--route', 'return', '--session', w, '--base', 'abc1234', '--json'], {cwd: s.repo, env: cleanEnv(), stdio: 'ignore'})).map(k => new Promise(res => { k.on('exit', res); k.on('error', res); }));
+  await Promise.all(write([['u1', 1, 'w1'], ['u2', 1, 'w2']])); await Promise.all(write([['u2', 2, 'w2']]));
+  writeFileSync(join(TMP, 'g17-note.md'), ['Primary target', 'Why it matters', "Owner's intent", 'What happened', 'Evidence', 'Related targets', 'Likely cause', 'Possible fix', 'Not checked'].map(h => `## ${h}\nnot checked\n`).join('\n'));
+  const fu = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea another', '--slug', 'a-thing', '--note-file', join(TMP, 'g17-note.md'), '--idea', 'one', '--action', 'research.execute', '--route', 'return', '--session', 'w1', '--source', 's', '--purpose', 'p', '--base', 'abc1234', '--summary', 'a thing for another target', '--json'], {cwd: s.repo});
+  const wenv = {...s.env, PI_SESSION_ID: 'w2', PI_SESSION_FILE: fixtureSession(join(TMP, 'g17-w2'), {cwd: s.repo, reference: 'w2', id: 'w2', states: [{label: {mode: 'GOVERNED', target: 'idea one', action: 'research.execute'}, profile: 'worker', unit: 'u2', startedBy: s.me.reference}]})};
+  const calls = [];
+  r = tryIt(() => AC.route({action: 'research.execute', routeName: 'return', cwd: s.repo, env: wenv, me: A.caller(wenv), find, launch: {doReturn: a => { calls.push(a); return {result: 'delivered', reference: s.me.reference}; }}}));
+  expect(p, !r.error && r.commit === null && calls.length === 1 && calls[0].join(' ') === '--action idea.research --covered-by route return of research.execute for idea one' && /your turn ends/.test(r.output), `apart: the return: ${r.error ?? r.output}`);
+  readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'research complete', cwd: s.repo, env: s.env, me: s.me, find}));
+  msg = r.commit ? G(s.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+  res = r.commit ? G(s.repo, ['show', `${r.commit}:ideas/one/research.md`]) : '';
+  const files = r.commit ? G(s.repo, ['ls-tree', '-r', '--name-only', r.commit]) : '';
+  const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
+  expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
+    `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
   return p;
 });
 

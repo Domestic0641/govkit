@@ -361,14 +361,13 @@ planner
 2. judge `plan-questions` · For each question, first fix the decision it serves, its scope, the authority and evidence permitted, and which record will own the result; then choose the smallest course that resolves it, with a budget and a stop condition.
    - **Alternatives and experiments.** Credible alternatives are developed only where evidence can distinguish them; a controlled experiment is chosen only when cheaper methods cannot answer the decision and the gate admits it, and its gate record goes in the plan.
    - **Where each question is answered.** Then decide where each question is answered. Same context only for small questions, or questions whose answers the next steps depend on, with little output; otherwise a fresh session, because search output in this context pushes the planner's own instructions back; several in parallel for independent questions. Record the choice per question in the plan.
-   - Ref: rules `research.sources-and-depth`, `research.credible-choices`, `evidence.least-elaborate-method`, `work.delegation`
+   - Ref: rules `research.sources-and-depth`, `research.credible-choices`, `evidence.least-elaborate-method`, `work.delegation`, `work.handed-on`
    - Stop: only if the cost or time of the planned research is significant (an experiment, paid runs, external access, or many fresh sessions)
    - Ask: approve the research plan: its questions, budgets and stop conditions, and any experiment the gate admitted
    - Produces: `research` › plan
-3. observe `conduct-here` · Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question. For a simple plan that is every question, and no worker is started.
-   - Ref: rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
-   - Produces: `research` › report
-4. delegate `delegate-research` · Hand each delegated question, or independent group of questions, to a fresh research.execute session and wait.
+3. delegate `delegate-research` · Hand on each unit.
+   - **Here.** `./osgk research.execute <slug> --unit <name>`, then `return`. A simple plan has no worker.
+   - **Apart.** Wait for one worker per unit (`--unit <name>`).
    - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`.
    - **The packet.** Each unit receives its packet from the plan: the question, sources and methods, budget and stop condition, and what to return.
    - **The worker.** The worker never reframes the question and never talks to the owner.
@@ -377,11 +376,11 @@ planner
    - Expects: `research`: report entries, one per question, each answered, stopped at the budget or blocked; `follow-ups`: the follow-ups the worker drafted, if any
    - Then: `review-research`
    - Blocked if: a unit returns nothing usable
-5. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap.
+4. review `review-research` · the research is complete for the decision it serves, one line per question of the plan: each answered to the confidence the decision needs within its budget, or deferred with its reopening condition; key claims spot-checked against their sources, observed kept apart from inferred, contradictions resolved or flagged; no material gap.
    - **Incomplete.** A question that came back incomplete is a corrected line: another round is planned at `plan-questions` with what is still open and why the last round did not settle it, within the round limit; repeating a round the same way is not a new round.
    - **At the limit.** At the round limit, or when the cost passes the plan's threshold, the line stays open.
    - **The objective in question.** A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
-   - Of: `conduct-here`, `delegate-research`
+   - Of: `delegate-research`
    - Against: `research` › plan; `research` › report; `idea` › intent
    - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
    - Produces: `idea-ledger` › review
@@ -403,14 +402,14 @@ planner
   - Decided by:
     - `review-research`
   - Information:
-    - writes `research`: report entries drafted at `conduct-here` or returned by research.execute
+    - writes `research`: report entries returned by research.execute
     - passes `idea`: intent
 
 **Notes:**
 **Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## idea.research`. `trace/table/actions.md`, section `## idea.research`, says where each of its sentences is now.
 The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what would reopen them (owner, 2026-10-21/25). It is drafted before any delegation and committed by the terminal route, with the reports and the review entry. A corrected line at `review-research` (the round came back incomplete) returns to `plan-questions` for the next round inside this action, within the round limit; it is not a route. The framework's `conduct` and `another round` routes to research.execute are carried as the delegate step: a return route's caller is a delegate step and the planner's session waits (schema §3, §6; owner, 2026-10-21). The research assessment is the lines of `review-research`, one per question (owner, 2026-10-27; it was a separate `assess` step and assessment entry). "Objective in question" is an open line whose reach is the objective: the default findings route takes it to review.dispose, which routes it to idea.intent; it no longer travels forward to change.propose (owner, 2026-10-27, revising Q1 of 2026-10-25). There is no unproductive stop and no park (owner, 2026-10-27, revising Q2 of 2026-10-25): at the round limit, or when the cost passes the plan's threshold, the line stays open and review.dispose stops for the owner, who chooses another round with a changed plan or to proceed on the evidence at hand with the limitation recorded as the line's resolution.
 Drafted in pass 4b (distiller, 2026-10-25) from G13–G15 and G84.
-**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form; until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form.
+**Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form: here, this session runs the command and its route gives the label back to this action; apart, fresh workers run it and return.
 
 ## research.execute · Conduct research
 
@@ -454,7 +453,7 @@ worker
 **Notes:**
 **Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## research.execute`. `trace/table/actions.md`, section `## research.execute`, says where each of its sentences is now.
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
-**Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
+**Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers: the planner session runs `./osgk research.execute <slug> --unit <name>`, keeps its profile, and the route `return` gives its label back to `idea.research`. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
 
 ## idea.propose-sequence · Propose the sequence
 

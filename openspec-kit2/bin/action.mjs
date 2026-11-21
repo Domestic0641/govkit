@@ -6,7 +6,7 @@
 // Exit codes: 0 done; 1 refused (one line: code (recovery class): what and how to fix); 2 bad usage.
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {realpathSync, writeSync} from 'node:fs';
+import {realpathSync, writeSync, rmSync} from 'node:fs';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
@@ -15,7 +15,7 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
-import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
+import {ACTIONS, labelCheck, admit, plannerLookup, placement} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
@@ -25,11 +25,12 @@ import {decide, prepare, message, commit, prepareChange, commitChange, fillBecam
 import {worktreeVerify} from './lib/change-place.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
+import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
 import {readAt} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug>] [--full] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"]';
+const USAGE = 'usage: osgk <action> [<idea slug>] [--full] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"]';
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -42,7 +43,7 @@ export function routesOf(a) {
 }
 
 // A start (D2). opts: {action, slug, full, cwd, env, me, find}. Returns {output, delivery, label, replaced}.
-export function start({action, slug, full = false, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
+export function start({action, slug, full = false, unit = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
@@ -54,18 +55,31 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const worked = label?.mode === 'GOVERNED' && label.target === target;
   const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find)});
   if (!ad.ok) throw new Refusal(ad.message);
+  // research.execute (Sb D2): the unit's packet from the drafted plan entry in the primary checkout, never reconstructed
+  const isPlannerAction = (String(a.fields.Profile ?? '').trim() || 'planner') === 'planner';
+  let packet = null;
+  if (action === 'research.execute') {
+    unit = unit ?? state?.unit ?? null;
+    if (!unit) throw new Refusal(`missing-option (retry-safe): research.execute needs --unit <name>, the plan's unit it answers. Nothing was written.`);
+    const pk = packetOf(ad.place.primary, slug, unit);
+    if (!pk.ok) throw new Refusal(`packet-missing (stop): ${pk.why}. The packet is never reconstructed from context: idea.research drafts it at plan-questions. Nothing was written.`);
+    packet = pk.unit;
+  }
   // 4-5. the planner-session lookup and the label, under the target lock for a planner action (Sb D3): the lock is released
   // once the label's request and its harness copy are both written, which is what `find` reads (Sb task 1.2).
   const next = {mode: 'GOVERNED', target, action}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const name = sessionName(next, profile);
   const claim = () => {
-    const pl = plannerLookup(target, me.reference, find);
-    if (!pl.ok) throw new Refusal(pl.message);
+    if (isPlannerAction) {   // Sb D2: an action whose Profile is not planner skips the planner lookup and the target lock
+      const pl = plannerLookup(target, me.reference, find);
+      if (!pl.ok) throw new Refusal(pl.message);
+    }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
-    return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {})}, {name, env});
+    return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
+      ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
   };
   let warning;
-  try { ({warning} = profile === 'planner' ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
+  try { ({warning} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
   catch (e) { if (e instanceof TargetBusy) throw new Refusal(e.message); throw e; }
   // 6. the helpers
   const repo = ad.place.primary, def = qualifiedDefault(repo), base = baseOf(repo, def.ref);
@@ -76,7 +90,8 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
-  const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}));
+  const packetText = packet ? `\n\n## The packet: unit ${packet.name}\n\nFrom the drafted plan entry in ${join(repo, `ideas/${slug}/research.md`)}. Draft one report entry for each question, with its outcome (answered, stopped at the budget, blocked, or owner question with the question), in ${join(repo, unitFile(slug, packet.name))}: \`./osgk record write --file ${unitFile(slug, packet.name)} --record research --kind report …\`. Follow-ups go through \`./osgk follow-up add\`. Then: \`./osgk research.execute --route return\`.\n\n${packet.packet}` : '';
+  const make = line => card.replace('<!-- slot: run block -->', () => runBlock({action, slug, label: next, replaced: label ? labelText(label).replace(/\n/g, ' · ') : 'no label', reference: me.reference, date: today(), base, primary: repo, routes, decidedOptions: dec, deliveryLine: line}) + packetText);
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${label ? labelText(label).replace(/\n/g, ' · ') : 'no label'}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts};
@@ -84,6 +99,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
 export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, launch = {doReturn, startRun}}) {
+  if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), routes = routesOf(a);
   const {state} = currentState(me, env), label = state?.label ?? null;
@@ -108,7 +124,10 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const ad0 = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
-  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  // Sb D2: research complete folds the unit files into research.md (in memory; the unit files are removed after the commit)
+  let folded = null;
+  if (action === 'idea.research' && r.name === 'research complete') { try { folded = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; } }
+  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
   // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
   // in one line that no disposition was committed.
@@ -157,13 +176,15 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   }
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), context: plan.line});
+    const researchLine = folded ? `research.execute ${folded.choice}` : null;
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), context: [researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
     }
     made = c.commit;
     out.push(`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `files: ${prep.files.map(f => f.path).join(', ')}`);
+    if (folded) { for (const f of folded.files) rmSync(join(repo, f), {force: true}); out.push(`folded into research.md and removed: ${folded.files.join(', ')}`); }
   }
   if (noDisposition) out.push(noDisposition);
   if (others.length) out.push('other drafts, left where they are:', ...others);
@@ -209,6 +230,36 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   };
   if (r.kind === 'end' || !ACTIONS.includes(r.to)) return go();
   try { return claimPlanner(repo, target, go, {env}); } catch (e) { if (e instanceof TargetBusy) throw new Refusal(`${e.message.replace(/ Run the command again\.$/, '')} Nothing was committed; run the route again.`); throw e; }
+}
+
+// research.execute's route `return` (Sb D2): each question of the unit has a drafted report entry with its outcome; nothing is
+// committed (S §6). Here (the planner session ran it): the label goes back to idea.research and its card is reissued. Apart (a
+// worker): `session return` to the session that started it, or to the target's planner when that one is closed or missing.
+export function researchReturn({routeName, cwd, env, me, find, launch}) {
+  if (routeName !== 'return') throw new Refusal(`no-such-route (stop): research.execute has one route, "return". Nothing was written.`);
+  if (!me.reference) throw new Refusal('no-session (stop): a route runs inside the session that started the action.');
+  const {state} = currentState(me, env), label = state?.label ?? null;
+  const lc = labelCheck(label, {action: 'research.execute', target: label?.target ?? '', route: true});
+  if (!lc.ok) throw new Refusal(lc.message);
+  if (!/^idea \S+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): research.execute works for an idea, not ${label.target}. Nothing was written.`);
+  const slug = label.target.split(' ')[1], unit = state?.unit ?? null;
+  const place = placement(cwd);
+  if (!unit) throw new Refusal(`no-unit (stop): this session's stored state names no unit; start the action with ./osgk research.execute ${slug} --unit <name>. Nothing was written.`);
+  const pk = packetOf(place.primary, slug, unit);
+  if (!pk.ok) throw new Refusal(`packet-missing (stop): ${pk.why}. Nothing was written.`);
+  const rep = unitReports(place.primary, slug, unit, pk.unit.questions);
+  if (!rep.ok) throw new Refusal(`reports-missing (retry-safe): ${rep.why}. Draft one report entry for each question of unit ${unit}, with its outcome, then run the route again. Nothing was written.`);
+  const out = [`research.execute return: unit ${unit}, ${rep.reports.length} report entr${rep.reports.length === 1 ? 'y' : 'ies'} drafted in ${unitFile(slug, unit)}; nothing committed (idea.research's route research complete commits them).`];
+  if ((state?.profile ?? 'planner') === 'planner') {
+    const s2 = start({action: 'idea.research', slug, cwd, env, me, find});
+    out.push('here: the label is back in idea.research; go on at review-research.', s2.output);
+    return {output: out.join('\n'), exit: 0, commit: null, next: s2};
+  }
+  const rr = launch.doReturn(['--action', 'idea.research', '--covered-by', `route return of research.execute for ${label.target}`], {env, cwd});
+  const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
+  out.push(`apart: return ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`, ...(rr.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code}: ${x.fix}`),
+    ok ? 'your turn ends: the planner session assesses the reports.' : 'the reports are drafted and were not handed on: settle the return above.');
+  return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
 }
 
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
@@ -268,11 +319,14 @@ export function main(argv, env = process.env) {
     const r = route({action, routeName: name, decided, change, ownerWords, reset, env});
     return {out: r.output, exit: r.exit};
   }
-  const unknown = rest.find(x => x.startsWith('--') && x !== '--full');
+  const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;
+  if (ui >= 0 && action !== 'research.execute') throw new Refusal(`--unit belongs to research.execute\n${USAGE}`, 2);
+  const left = ui >= 0 ? rest.filter((_, i) => i !== ui && i !== ui + 1) : rest;
+  const unknown = left.find(x => x.startsWith('--') && x !== '--full');
   if (unknown) throw new Refusal(`unknown option "${unknown}"\n${USAGE}`, 2);
-  const slugs = rest.filter(x => !x.startsWith('--'));
+  const slugs = left.filter(x => !x.startsWith('--'));
   if (slugs.length !== 1) throw new Refusal(`${action} needs one idea slug\n${USAGE}`, 2);
-  return {out: start({action, slug: slugs[0], full: rest.includes('--full'), env}).output};
+  return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, env}).output};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {

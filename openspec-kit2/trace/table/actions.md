@@ -94,7 +94,11 @@ Structural changes:
 | `delegate-research`, Ref | `session` leaves | The same line prints `./osgk session help`, the helper's own text, before the first launch. A plan that delegates nothing never needs it | roadmap item M2 (the trial card); placement model, "Rare paths are named, and their rule is fetched" |
 | `review-research`, Ref | `sessions.route-kinds` leaves | The rule is `fetched`. The line "Before the first launch" of `delegate-research` names it: it applies only once a worker was started | design D3; owner, 2026-11-20 (special rules are fetched) |
 | `review-research`, Ref | `sessions.owner-questions` leaves | `delegate-research` states the boundary for this card, "the worker never talks to the owner", and names the rule in its line. The rest of the rule is for a session that brings a worker's question to the owner, which arises only after a launch | placement model, question 4 |
-| Stop, Ask, Invokes, Passes, Expects, Then, Blocked if, Of, Against, Produces of the steps that stay; the routes | none |  |  |
+| Step `conduct-here` | Gone, with its Refs and its Produces. A unit kept in this session runs `research.execute` here (`osgk research.execute <slug> --unit <name>`), which drafts the report entries; the item "Here" of `delegate-research` names the command | Sb built the hand-on in the same context, which the mark on `conduct-here 1` named | roadmap `action-framework`, item Sb; change `routes-that-start-sessions`, design D2 and D7 |
+| `plan-questions`, Ref | `work.handed-on` is added | The mark on `conduct-where 1`: once the hand-on is built, the step cites the pattern for work handed on | roadmap `action-framework`, item Sb; change `routes-that-start-sessions`, design D2 and D7 |
+| `review-research`, Of | `conduct-here` leaves; `delegate-research` stays | The step is gone; every unit is handed on at `delegate-research` | roadmap `action-framework`, item Sb; change `routes-that-start-sessions`, design D2 and D7 |
+| Route `research complete`, Information | `writes` names the report entries returned by research.execute; `conduct-here` leaves it | The route's command folds the unit files and writes the `Osgk-Context` line (Sb D2) | roadmap `action-framework`, item Sb; change `routes-that-start-sessions`, design D2 and D7 |
+| Stop, Ask, Invokes, Passes, Expects, Then, Blocked if, Against, Produces of the steps that stay; the other route | none |  |  |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -102,10 +106,11 @@ Structural changes:
 | purpose 2 | removed · repeats | It restates five rules as "one decision path": `research.sources-and-depth`, `research.credible-choices`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory` and `evidence.experiments`. The first four are on the card. | planning R1168 |
 | research-needed 1–5 | card · kept | | |
 | plan-questions 1–2 | card · kept | | |
-| conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`. Mark: `research.execute` (Sb): when the hand-on is built, this step cites work.handed-on and the item names the command. | planning R1175 |
+| conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`, which cites `work.handed-on` (Sb). | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
-| conduct-here 1 | card · shortened | "Answer the questions kept in this context yourself, within each one's budget and stop condition, as research.execute would, and draft a report entry per question." The method list is cut: it repeats the three rules the step cites. "As research.execute would" stays, because it says whose work this is. One sentence is added: for a simple plan this is every question, and no worker is started (owner, 2026-11-20). Mark: `research.execute` (Sb): the hand-on to research.execute in the same context replaces this step, which repeats that action's method. | planning R1176 |
-| delegate-research 1–3 | card · kept | | |
+| conduct-here 1 | code | `osgk research.execute <slug> --unit <name>`, run in this session, prints research.execute's card with the unit's packet; that action's method replaces the step's. The sentence "for a simple plan … no worker is started" is the item "Here" of `delegate-research`: "A simple plan has no worker." | planning R1176 |
+| delegate-research 1 | card · shortened | "Hand on each unit.", with the items "Here" and "Apart", which name the command and the option (Sb D2). Cut to keep the card within its limit in `docs/card-weight.md`. | change `routes-that-start-sessions`, design D2 |
+| delegate-research 2–3 | card · kept | | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
 
 | New text | Why | Source |
