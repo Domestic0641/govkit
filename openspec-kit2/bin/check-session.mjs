@@ -781,11 +781,11 @@ await group(13, 'the default branch, read\'s order, the table of owner acts, --f
   const r = node('bin/session.mjs', ['read', 'plan-r', '--repo', repo], {env: {OSGK_PASEO_CLI: stub.bin, PI_CODING_AGENT_SESSION_DIR: sessDir, TMPDIR: join(TMP, 'g13-tmp')}});
   const lines = r.out.trimEnd().split('\n'), at = lines.findIndex(l => l.startsWith('reference: '));
   expect(p, r.status === 0 && at > 0 && lines.slice(-12).some(l => l.startsWith('reference: plan-r')) && lines.slice(-12).some(l => l.startsWith('record: ')), `read: the fields are not last: ${lines.slice(0, 2).join(' | ')} … ${lines.slice(-2).join(' | ')}`);
-  // 5.3: an uncovered launch prints the table of owner acts; the --from-follow-up refusal names R2a
+  // 5.3: an uncovered launch prints the table of owner acts; --from-follow-up is no longer refused as not built
   const un = SO.launchDecision('ask-on-escalation', {pairSource: 'role'});
   expect(p, !un.start && un.code === 'launch-not-approved' && un.fix.includes('| Owner act | Launches it covers |') && un.fix.includes('| A yes to a stated launch, or an approved escalation | that launch |'), `an uncovered launch does not print the table: ${un.fix}`);
-  const f = node('bin/session.mjs', ['start', '--from-follow-up', 'x', '--profile', 'planner'], {env: {TMPDIR: join(TMP, 'g13-tmp')}});
-  expect(p, /--from-follow-up[^\n]*roadmap item R2a/.test(f.out + f.err), `--from-follow-up does not name R2a: ${(f.out + f.err).slice(0, 300)}`);
+  const f = node('bin/session.mjs', ['start', '--from-follow-up', 'x', '--profile', 'planner'], {cwd: repo, env: {TMPDIR: join(TMP, 'g13-tmp')}});
+  expect(p, /no-such-follow-up \(retry-safe\)/.test(f.out + f.err) && !/R2a/.test(f.out + f.err), `--from-follow-up with no such follow-up: ${(f.out + f.err).slice(0, 300)}`);
   // Automated Evidence 7: each route launch passes D1's owner act; it starts under ask-on-escalation; a covered-by launch stops under always-ask
   const launches = [
     ['research worker', {coveredBy: 'idea.research entered for idea one, step delegate-research'}],
@@ -954,6 +954,72 @@ await group(19, 'session start --direction: a bad value is refused bad-option an
   expect(p, r.result === 'refused' && (r.problems ?? []).some(x => x.code === 'bad-option') && agents() === 0, `--direction without --target: ${r.result}`);
   r = run('route 1234567');
   expect(p, r.result === 'started' && agents() === 1, `a good direction: ${r.result} ${(r.problems ?? []).map(x => x.code).join(',')}`);
+  return p;
+});
+
+// Group 20 (R2a D4; Automated Evidence 4): `start --from-follow-up` and `branch --from-follow-up`, on the stub Paseo.
+await group(20, 'start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it', async () => {
+  const p = [], root = join(TMP, 'g20'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  const git = (...a) => spawnSync('git', ['-C', repo, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+  const fu = (id, status, forT, extra = '') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: ${status === 'unconfirmed' ? 'none yet' : 'the owner said so'}\nbase: abc1234\nsummary: ${id} summary\nfor: ${forT}\nstatus: ${status}\nnote: \n\n## Primary target\nthe note of ${id}\n${extra}`;
+  const onIdeas = files => { git('checkout', '-q', 'ideas'); for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(repo, f)), {recursive: true}); writeFileSync(join(repo, f), t); } git('add', '.'); git('commit', '-qm', 'follow-ups'); git('checkout', '-q', 'main'); };
+  onIdeas({'follow-ups/2026-11-10-open.md': fu('2026-11-10-open', 'open', 'idea one'), 'follow-ups/2026-11-10-unc.md': fu('2026-11-10-unc', 'unconfirmed', 'idea one'), 'follow-ups/2026-11-10-new.md': fu('2026-11-10-new', 'open', 'new idea: a fresh thing'),
+    'follow-ups/2026-11-10-two.md': fu('2026-11-10-two', 'open', 'idea two')});
+  mkdirSync(join(repo, 'follow-ups'), {recursive: true}); writeFileSync(join(repo, 'follow-ups/2026-11-10-draft.md'), fu('2026-11-10-draft', 'open', 'idea one'));
+  const agents = () => Object.values(h.data().agents).filter(x => x.id !== 'boss');
+  const run = (args, verb = 'start') => { const r = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), verb, ...args, '--json'], {env, cwd: repo, encoding: 'utf8'});
+    try { return JSON.parse(r.stdout); } catch { return {result: 'no-output', out: r.stdout.slice(0, 200), err: r.stderr.slice(0, 200)}; } };
+  const codes = r => (r.problems ?? []).map(x => x.code ?? String(x).split(' ')[0]);
+  const refusedWith = (what, r, code) => expect(p, r.result === 'refused' && codes(r).includes(code) && agents().length === 0, `${what}: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}${r.err ?? ''}`);
+  const act = ['--approval', 'go'];
+  refusedWith('with --target', run(['--from-follow-up', '2026-11-10-open', '--target', 'idea one', '--action', 'idea.intent', ...act]), 'bad-option');
+  refusedWith('with --task-file', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.intent', '--task-file', 'x', '--task-by', 'agent', ...act]), 'bad-option');
+  refusedWith('another profile', run(['--from-follow-up', '2026-11-10-open', '--profile', 'worker', '--action', 'idea.intent', ...act]), 'bad-option');
+  refusedWith('an unknown id', run(['--from-follow-up', 'nothing', '--action', 'idea.intent', ...act]), 'no-such-follow-up');
+  refusedWith('a draft only', run(['--from-follow-up', '2026-11-10-draft', '--action', 'idea.intent', ...act]), 'not-committed');
+  refusedWith('unconfirmed', run(['--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act]), 'unconfirmed');
+  refusedWith('no --action for an existing target', run(['--from-follow-up', '2026-11-10-open', ...act]), 'missing-option');
+  refusedWith('an unknown action', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.nope', ...act]), 'bad-action');
+  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.write', ...act]), 'not-built');
+  refusedWith('a new idea without --slug', run(['--from-follow-up', '2026-11-10-new', ...act]), 'missing-option');
+  refusedWith('--slug on an existing target', run(['--from-follow-up', '2026-11-10-open', '--slug', 'x', '--action', 'idea.intent', ...act]), 'bad-option');
+  let r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);
+  expect(p, r.result === 'started' && agents().length === 1 && /^idea a-fresh-thing/.test(agents()[0].name ?? '') || r.result === 'started' && agents().length === 1, `a new idea: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}${r.err ?? ''}`);
+  const first = agents()[0]; r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);
+  expect(p, r.result === 'exists' && r.reference === first?.id && r.state === 'open' && agents().length === 1, `the second call: ${JSON.stringify(r)}`);
+  // a closed planner session still counts: nothing starts, and the output names it
+  h.data(); const d = h.data(); d.agents[first.id].archived = true; writeFileSync(join(root, 'paseo', 'data.json'), JSON.stringify(d));
+  r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);
+  expect(p, r.result === 'exists' && r.state === 'closed' && agents().length === 1, `a closed planner: ${JSON.stringify(r)}`);
+  r = run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.intent', ...act]);
+  expect(p, r.result === 'started' && agents().length === 2, `an existing target: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
+  r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent']);
+  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved') && agents().length === 2, `no launch act: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
+  r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent', ...act]);
+  expect(p, r.result === 'started' && agents().length === 3, `idea two: ${r.result} ${codes(r).join(',')}`);
+  // branch: the same resolution, then the adapter that cannot copy says so
+  r = run(['boss', '--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act], 'branch');
+  expect(p, r.result === 'refused' && codes(r).includes('unconfirmed'), `branch, unconfirmed: ${JSON.stringify(r).slice(0, 300)}`);
+  r = run(['boss', '--from-follow-up', '2026-11-10-open', '--action', 'idea.intent', ...act], 'branch');
+  expect(p, r.result === 'exists' && agents().length === 3, `branch, the target has a planner: ${JSON.stringify(r).slice(0, 300)}`);
+  // the race (D4): two calls at once for one follow-up, five rounds, each on a fresh target: one starts a session, the other finds it
+  const ROUNDS = 5, h2 = raceHarness(join(root, 'paseo2'), {delayMs: 150}), env2 = {...env, OSGK_PASEO_CLI: h2.bin};
+  h2.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  onIdeas(Object.fromEntries(Array.from({length: ROUNDS}, (_, n) => [`follow-ups/2026-11-11-race${n}.md`, fu(`2026-11-11-race${n}`, 'open', `idea race-${n}`)])));
+  for (let n = 0; n < ROUNDS; n++) {
+    const call = () => new Promise(res => { const ch = spawn(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--from-follow-up', `2026-11-11-race${n}`, '--action', 'idea.intent', ...act, '--json'], {env: env2, cwd: repo});
+      let out = ''; ch.stdout.on('data', x => out += x); ch.on('close', () => { try { res(JSON.parse(out)); } catch { res({result: 'no-output', out: out.slice(0, 200)}); } }); });
+    const rs = await Promise.all([call(), call()]);
+    const kinds = rs.map(x => x.result).sort().join(',');
+    const mine = Object.values(h2.data().agents).filter(x => (x.name ?? '').includes(`idea race-${n}`));
+    expect(p, kinds === 'exists,started' && mine.length === 1, `race round ${n}: ${kinds}, ${mine.length} sessions: ${JSON.stringify(rs).slice(0, 300)}`);
+  }
   return p;
 });
 

@@ -28,9 +28,9 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 4. `--from-follow-up` (D4)
 
-- [ ] 4.1 `bin/session.mjs` `startChecks`/`startRun`: option parsing and exclusivity, `--action` (default `idea.intent` for `new idea:`), `--slug` for a new idea, refusals (`not-committed`, `unconfirmed`, `not-built`), open-or-closed planner result via `find`, launch act, packet and first message, under `claimPlanner` (D4).
-- [ ] 4.2 `doBranch` with `--from-follow-up`.
-- [ ] 4.3 Remove the R2a refusal; update `check-session.mjs` group 13 and `check-interface.mjs` line ~166; add Automated Evidence 4 including the 5-round race case.
+- [x] 4.1 `bin/session.mjs` `startChecks`/`startRun`: option parsing and exclusivity, `--action` (default `idea.intent` for `new idea:`), `--slug` for a new idea, refusals (`not-committed`, `unconfirmed`, `not-built`), open-or-closed planner result via `find`, launch act, packet and first message, under `claimPlanner` (D4).
+- [x] 4.2 `doBranch` with `--from-follow-up`.
+- [x] 4.3 Remove the R2a refusal; update `check-session.mjs` group 13 and `check-interface.mjs` line ~166; add Automated Evidence 4 including the 5-round race case.
 
 ## 5. Entry table and rename (D5, D6)
 
