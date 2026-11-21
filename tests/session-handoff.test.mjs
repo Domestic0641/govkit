@@ -1344,17 +1344,17 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
  * A fake Paseo daemon. Agents carry labels as `k=v` strings; `ls --label` filters by them and `inspect` never shows them,
  * as the real CLI does. Every call is recorded.
  */
-async function world(seed = {}, { change = 'x', sendFails = false, profile = 'ask-on-escalation', env = {}, entry = 'osgk-plan-review', approval, extra = {} } = {}) {
+async function world(seed = {}, { change = 'x', sendFails = false, profile = 'ask-on-escalation', env = {}, entry = 'osgk-plan-review', approval, extra = {}, waiter = {} } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'osgk-world-'));
   const repository = join(root, 'repository'); const workspace = join(root, 'workspace'); const elsewhere = join(root, 'elsewhere');
   await mkdir(repository); await mkdir(workspace); await mkdir(elsewhere);
-  const agents = new Map(); const calls = []; const sends = [];
+  const agents = new Map(); const calls = []; const sends = []; const timeouts = []; const deferred = [];
   const add = (Id, fields) => agents.set(Id, { Id, Name: `#1 change-execute [5c7a7c40]`, Cwd: workspace, Provider: 'pi', Model: 'provider/model',
     Thinking: 'high', Status: 'idle', Archived: false, labels: [], ...fields });
   for (const [id, fields] of Object.entries(typeof seed === 'function' ? seed({ workspace, elsewhere }) : seed)) add(id, fields);
   const labelled = (role, owner = change) => [`osgk-change=${owner}`, `osgk-role=${role}`];
-  const run = async args => {
-    calls.push(args);
+  const run = async (args, timeout) => {
+    calls.push(args); timeouts.push(timeout);
     if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['high'] }]);
     if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
     if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: `change/${change}`, isolation: 'worktree' }]);
@@ -1370,7 +1370,14 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     if (args[0] === 'send') {
       if (sendFails && args[1] !== 'new-session') throw Error('send failed');
       sends.push({ id: args[1], text: await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8') });
+      waiter.afterSend?.(agents.get(args[1]), sends.length);
       return '{}';
+    }
+    // `waiter.outcome` is how the waiter's `paseo wait` ends: idle (the planner becomes idle), timeout or fail; `waiter.after` may then change the planner.
+    if (args[0] === 'wait' && waiter.outcome) {
+      if (waiter.outcome === 'fail') throw Error('wait failed');
+      if (waiter.outcome === 'timeout') return JSON.stringify({ status: 'timeout' });
+      if (waiter.outcome === 'idle') { const target = agents.get(args[1]); if (target) target.Status = 'idle'; waiter.after?.(agents, args); return JSON.stringify({ status: 'idle' }); }
     }
     if (args[0] === 'wait') return JSON.stringify({ status: agents.get(args[1])?.Status === 'running' ? 'timeout' : 'idle' });
     if (args[0] === 'archive') agents.get(args[1]).Archived = true;
@@ -1391,9 +1398,11 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
     checkAdmission: admit, launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: `change/${change}`, checkpoint: 'abc' }], run,
+    // No test spawns a real waiter: a queued return is recorded here.
+    defer: async details => { deferred.push(details); return { resultFile: '/state/returns/r-1/result.json', pid: 4242 }; },
     // The temporary directories are not Git repositories: the workspace and repository form one repository, `elsewhere` another.
     gitCommonDir: dir => (dir === elsewhere || dir.startsWith(`${elsewhere}/`) ? 'repo-elsewhere' : 'repo-main'), ...extra };
-  return { options, calls, sends, agents, workspace, elsewhere, labelled, start: more => sessionHandoff('start', { ...options, ...more }),
+  return { options, calls, sends, timeouts, deferred, agents, workspace, elsewhere, labelled, start: more => sessionHandoff('start', { ...options, ...more }),
     clean: () => rm(root, { recursive: true, force: true }) };
 }
 const labelsOf = args => args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : []));
@@ -1453,7 +1462,6 @@ test('an executor\'s Change Review returns to the planner and falls back like Pl
   } finally { await w.clean(); }
   for (const [reason, seed, named] of [
     ['planner-not-found', () => ({ exec: executor() }), []],
-    ['planner-busy', () => ({ exec: executor(), plan: planner({ Status: 'running' }) }), []],
     ['planner-ambiguous', () => ({ exec: executor(), p1: planner(), p2: planner() }), ['p1', 'p2']],
   ]) {
     const f = await world(seed, { entry: 'osgk-change-review' });
@@ -1472,7 +1480,6 @@ test('every fallback launches a labelled fresh planner and reports why; closing 
   const cases = [
     ['planner-not-found', () => ({ exec: executor() }), {}, []],
     ['planner-ambiguous', () => ({ exec: executor(), p1: planner(), p2: planner() }), {}, ['p1', 'p2']],
-    ['planner-busy', () => ({ exec: executor(), plan: planner({ Status: 'running' }) }), {}, []],
     ['planner-provider-mismatch', () => ({ exec: executor(), plan: planner({ Provider: 'codex' }) }), {}, ['plan']],
     ['planner-wrong-worktree', ({ elsewhere }) => ({ exec: executor(), plan: planner({ Cwd: elsewhere }) }), {}, []],
     ['fresh-planner-owner-request', () => ({ exec: executor(), plan: planner() }), { freshPlanner: 'owner-request' }, ['plan']],
@@ -2577,7 +2584,6 @@ test('return fallbacks: only planner-not-found with approval starts one fresh pl
   const cases = [
     ['planner-not-found', () => ({ worker: {} })],
     ['planner-ambiguous', () => ({ worker: {}, a: workPlanner(), b: workPlanner() })],
-    ['planner-busy', () => ({ worker: {}, a: workPlanner({ Status: 'running' }) })],
     ['planner-provider-mismatch', () => ({ worker: {}, a: workPlanner({ Provider: 'claude' }) })],
     // A planner in another repository is not this work's planner (it was `planner-wrong-worktree` when the route compared worktrees).
     ['planner-not-found', ({ elsewhere }) => ({ worker: {}, a: workPlanner({ Cwd: elsewhere }) })],
@@ -2896,4 +2902,291 @@ test('review-poll is in the usage text and refuses a missing --session whole, wi
   const extra = await main(['review-poll', '--session', 'abc', '--round', '2'], tmpdir());
   assert.equal(extra.reason, 'unknown-option'); assert.equal(extra.option, '--round');
   assert.equal(extra.correctedCommand, 'node .openspec-kit/bin/session-handoff.mjs review-poll --session abc');
+});
+
+// ---- Queued return delivery (detached waiter), self-return and one work planner ----
+
+import { deliverToPlanner } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+import { startDeferredReturn, runDeferredReturn, stateRoot, waitSeconds } from '../.openspec-kit/lib/session-handoff/deferred-return.mjs';
+import { chmod } from 'node:fs/promises';
+
+const noSleep = async () => {};
+
+test('E1: a busy planner queues the return on the change route: one waiter, no send, no session, no admission', async () => {
+  for (const entry of ['osgk-plan-review', 'osgk-change-review']) {
+    const w = await world(() => ({ exec: executor(), plan: planner({ Status: 'running' }) }), { entry, extra: { checkAdmission: async () => { throw Error('admission must not run'); } } });
+    try {
+      const argv = ['start', '--entry', entry];
+      const result = await w.start({ argv });
+      assert.equal(result.status, 'queued', JSON.stringify(result)); assert.equal(result.reason, 'planner-busy-delivery-queued');
+      assert.equal(result.sessionId, 'plan'); assert.equal(result.resultFile, '/state/returns/r-1/result.json'); assert.equal(result.plannerFallback, undefined);
+      assert.equal(Object.hasOwn(result, 'manualHandoff'), false); assert.equal(result.admission, undefined);
+      assert.equal(w.sends.length, 0); assert(!w.calls.some(args => ['run', 'provider'].includes(args[0])));
+      assert.equal(w.deferred.length, 1);
+      const [job] = w.deferred;
+      assert.equal(job.plannerId, 'plan'); assert(job.packet.startsWith('Return approval:'));
+      assert.deepEqual(job.recheck, { kind: 'change', change: 'x', cwd: w.workspace });
+      assert.deepEqual(job.fallback, { kind: 'change', argv, cwd: w.workspace });
+    } finally { await w.clean(); }
+  }
+  // The waiter cannot start: the earlier busy fallback still holds.
+  const broken = await world(() => ({ exec: executor(), plan: planner({ Status: 'running' }) }));
+  try {
+    const result = await broken.start({ defer: async () => { throw Error('no waiter'); } });
+    assert.equal(result.status, 'launched'); assert.equal(result.plannerFallback, 'planner-busy');
+    assert.equal(broken.sends.filter(sent => sent.id === 'plan').length, 0);
+  } finally { await broken.clean(); }
+  // The approval check now runs before the busy check, so a queued return never lacks the approval it needs.
+  const ask = await world(() => ({ exec: executor(), plan: planner({ Status: 'running' }) }), { profile: 'always-ask', approval: { ownerWords: '' } });
+  try {
+    const result = await ask.start({ approval: undefined });
+    assert.equal(result.status, 'refused', JSON.stringify(result)); assert.equal(ask.deferred.length, 0);
+  } finally { await ask.clean(); }
+  assert.equal(handoffResult('paseo', 'queued', 'r', 'p').manualHandoff, undefined);
+});
+
+test('E1: a busy work planner queues the return with the result file and the manual packet', async () => {
+  const w = await world({ worker: {}, a: workPlanner({ Status: 'running' }) });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(w, { defer: w.options.defer }));
+    assert.equal(result.status, 'queued', JSON.stringify(result)); assert.equal(result.resultFile, '/state/returns/r-1/result.json');
+    assert.equal(result.sessionId, 'a'); assert(result.manualHandoff.includes('Result: blocked on X.'));
+    assert.equal(w.sends.length, 0); assert(!w.calls.some(args => args[0] === 'run'));
+    assert.deepEqual(w.deferred[0].recheck, { kind: 'work', workId: 'job-1', repositoryCwd: w.workspace }); assert.deepEqual(w.deferred[0].fallback, { kind: 'work' });
+    // With approval the busy planner is still not replaced; a waiter that cannot start is the old planner-busy fallback.
+    const failed = await returnToWorkPlanner(returnOptions(w, { approval: { ownerWords: 'yes' }, defer: async () => { throw Error('no waiter'); } }));
+    assert.equal(failed.status, 'fallback'); assert.equal(failed.reason, 'planner-busy'); assert(failed.manualHandoff);
+    assert(!w.calls.some(args => args[0] === 'run'));
+  } finally { await w.clean(); }
+  // Under always-ask without approval nothing is queued.
+  const ask = await world({ worker: {}, a: workPlanner({ Status: 'running' }) });
+  try {
+    const result = await returnToWorkPlanner(returnOptions(ask, { profiles: { ...ask.options.profiles, launchApproval: 'always-ask' }, defer: ask.options.defer }));
+    assert.equal(result.reason, 'launch-confirmation-required'); assert.equal(ask.deferred.length, 0);
+  } finally { await ask.clean(); }
+});
+
+/** A waiter job in a temporary state directory, started with a stub spawn. */
+async function queued(w, { recheck, fallback = null, packet = 'PKT', timeoutSeconds = 100, state, plannerId = 'plan' }) {
+  const spawned = [];
+  const child = { pid: 4321, unref() { this.unrefed = true; } };
+  const env = { XDG_STATE_HOME: state };
+  const started = await startDeferredReturn({ plannerId, packet, recheck, fallback, timeoutSeconds, env, launcher: { executable: '/stub' },
+    spawn: (...args) => { spawned.push(args); return child; } });
+  return { ...started, dir: join(started.resultFile, '..'), spawned, child, env };
+}
+const changeCheck = w => ({ kind: 'change', change: 'x', cwd: w.workspace });
+const result = async file => JSON.parse(await readFile(file, 'utf8'));
+
+test('E2: the waiter sends once when the planner is idle, writes each outcome, and removes the packet files', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    const w = await world(() => ({ plan: planner({ Status: 'running' }) }), { waiter: { outcome: 'idle' } });
+    try {
+      const job = await queued(w, { recheck: changeCheck(w), state });
+      assert.equal((await result(job.resultFile)).status, 'waiting');
+      assert.equal(job.spawned.length, 1); assert.equal(job.spawned[0][2].detached, true); assert.equal(job.spawned[0][2].stdio, 'ignore'); assert.equal(job.child.unrefed, true);
+      assert.equal(job.spawned[0][1][1], job.dir);
+      assert(job.resultFile.startsWith(stateRoot(job.env))); assert.equal(statSync(job.dir).mode & 0o777, 0o700); assert.equal(statSync(job.resultFile).mode & 0o777, 0o600);
+      assert.equal(statSync(join(job.dir, 'packet.txt')).mode & 0o777, 0o600);
+      const done = await runDeferredReturn(job.dir, { run: w.options.run, sleep: noSleep });
+      assert.equal(done.status, 'returned'); assert.equal((await result(job.resultFile)).status, 'returned');
+      assert.deepEqual(w.sends.map(sent => [sent.id, sent.text]), [['plan', 'PKT']]);
+      assert(!existsSync(join(job.dir, 'packet.txt'))); assert(!existsSync(join(job.dir, 'job.json')));
+      const wait = w.calls.findIndex(args => args[0] === 'wait'); const seconds = Number(w.calls[wait][3]);
+      assert(seconds > 0 && seconds <= 100, String(seconds)); assert.equal(w.timeouts[wait], (seconds + 60) * 1000);
+    } finally { await w.clean(); }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E2: a wait that times out or fails, or a recheck that finds another planner, sends nothing and keeps the packet', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  const gone = agents => agents.delete('plan');
+  const cases = [
+    ['planner-wait-timeout', { outcome: 'timeout' }],
+    ['planner-wait-failed', { outcome: 'fail' }],
+    ['planner-recheck-failed', { outcome: 'idle', after: gone }, 'planner-gone'],
+    ['planner-recheck-failed', { outcome: 'idle', after: agents => { agents.set('p2', { ...agents.get('plan'), Id: 'p2' }); } }, 'planner-not-only'],
+    ['planner-recheck-failed', { outcome: 'idle', after: agents => { gone(agents); agents.set('other', { ...planner(), Id: 'other', Cwd: agents.get('exec')?.Cwd, Provider: 'pi', Status: 'idle', Archived: false }); } }, 'planner-id-differs'],
+    ['planner-recheck-failed', { outcome: 'idle', after: agents => { agents.get('plan').Provider = 'codex'; } }, 'planner-provider-mismatch'],
+    ['planner-recheck-failed', { outcome: 'idle', after: agents => { agents.get('plan').Cwd = '/tmp'; } }, 'planner-wrong-worktree'],
+  ];
+  try {
+    for (const [status, waiter, reason] of cases) {
+      const w = await world(() => ({ plan: planner({ Status: 'running' }), exec: executor() }), { waiter });
+      try {
+        const job = await queued(w, { recheck: changeCheck(w), state });
+        const done = await runDeferredReturn(job.dir, { run: w.options.run, sleep: noSleep });
+        assert.equal(done.status, status, JSON.stringify(done)); if (reason) assert.equal(done.reason, reason);
+        assert.equal(done.manualHandoff, 'PKT'); assert.equal(w.sends.length, 0);
+        assert.deepEqual(await result(job.resultFile), done); assert(!existsSync(join(job.dir, 'packet.txt')) && !existsSync(join(job.dir, 'job.json')));
+      } finally { await w.clean(); }
+    }
+    // A failed send is ambiguous and never resent; it launches nothing.
+    const sendFail = await world(() => ({ plan: planner({ Status: 'running' }) }), { sendFails: true, waiter: { outcome: 'idle' } });
+    try {
+      const job = await queued(sendFail, { recheck: changeCheck(sendFail), state, fallback: { kind: 'change', argv: ['start'], cwd: sendFail.workspace } });
+      const fallbacks = [];
+      const done = await runDeferredReturn(job.dir, { run: sendFail.options.run, sleep: noSleep, runFallback: async spec => { fallbacks.push(spec); return {}; } });
+      assert.equal(done.status, 'ambiguous'); assert.equal(done.reason, 'return-send-failed-no-retry'); assert.equal(done.manualHandoff, 'PKT');
+      assert.equal(sendFail.calls.filter(args => args[0] === 'send').length, 1); assert.equal(fallbacks.length, 0);
+    } finally { await sendFail.clean(); }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E2: the same planner found running again is waited for again, and the packet is sent once', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    let turns = 0;
+    const w = await world(() => ({ plan: planner({ Status: 'running' }) }), { waiter: { outcome: 'idle', after: agents => { if (++turns === 1) agents.get('plan').Status = 'running'; } } });
+    try {
+      const job = await queued(w, { recheck: changeCheck(w), state });
+      const done = await runDeferredReturn(job.dir, { run: w.options.run, sleep: noSleep });
+      assert.equal(done.status, 'returned'); assert.equal(w.calls.filter(args => args[0] === 'wait').length, 2); assert.equal(w.sends.length, 1);
+      assert(!existsSync(join(stateRoot(job.env), 'locks', 'plan.lock')));
+    } finally { await w.clean(); }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E2: two waiters for one planner send one at a time, once each; a lock of a dead process is removed', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    const seen = [];
+    const w = await world(() => ({ plan: planner({ Status: 'running' }) }), { waiter: { outcome: 'idle',
+      afterSend: agent => { seen.push(agent.Status); agent.Status = 'running'; } } });
+    try {
+      const a = await queued(w, { recheck: changeCheck(w), state, packet: 'PKT-A' }); const b = await queued(w, { recheck: changeCheck(w), state, packet: 'PKT-B' });
+      await writeFile(join(stateRoot(a.env), 'locks', 'plan.lock'), '999999999');
+      const tick = () => new Promise(resolve => setTimeout(resolve, 1));
+      const [first, second] = await Promise.all([runDeferredReturn(a.dir, { run: w.options.run, sleep: tick, lockRetryMs: 1 }), runDeferredReturn(b.dir, { run: w.options.run, sleep: tick, lockRetryMs: 1 })]);
+      assert.deepEqual([first.status, second.status], ['returned', 'returned']);
+      assert.deepEqual(w.sends.map(sent => sent.text).sort(), ['PKT-A', 'PKT-B']); assert.deepEqual(seen, ['idle', 'idle']);
+      assert(!existsSync(join(stateRoot(a.env), 'locks', 'plan.lock')));
+    } finally { await w.clean(); }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E2: a failed change-route wait reruns the original start once with the reason; a work-route wait launches nothing', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    for (const kind of ['change', 'work']) {
+      const w = await world(() => ({ plan: planner({ Status: 'running' }) }), { waiter: { outcome: 'timeout' } });
+      try {
+        const fallback = kind === 'change' ? { kind, argv: ['start', '--entry', 'osgk-plan-review'], cwd: w.workspace } : { kind };
+        const job = await queued(w, { recheck: changeCheck(w), state, fallback });
+        const runs = [];
+        const done = await runDeferredReturn(job.dir, { run: w.options.run, sleep: noSleep, runFallback: async spec => { runs.push(spec); return { status: 'launched' }; } });
+        assert.equal(done.status, 'planner-wait-timeout');
+        if (kind === 'work') { assert.equal(runs.length, 0); assert.equal(done.fallbackLaunch, undefined); continue; }
+        assert.equal(runs.length, 1); assert.equal(runs[0].reason, 'planner-wait-timeout'); assert.deepEqual(runs[0].fallback.argv, ['start', '--entry', 'osgk-plan-review']);
+        assert.deepEqual((await result(job.resultFile)).fallbackLaunch, { status: 'launched' });
+      } finally { await w.clean(); }
+    }
+    // The rerun start skips the return, reports the reason, and keeps every launch check.
+    const reason = 'planner-wait-timeout';
+    const rerun = await world(() => ({ exec: executor(), plan: planner() }), { env: { OSGK_RETURN_FALLBACK: reason } });
+    try {
+      const launched = await rerun.start({});
+      assert.equal(launched.status, 'launched', JSON.stringify(launched)); assert.equal(launched.plannerFallback, reason);
+      assert(!rerun.sends.some(sent => sent.id === 'plan')); assert.equal(rerun.deferred.length, 0);
+      const stale = await rerun.start({ inspectWorktrees: () => [{ cwd: rerun.workspace, branch: 'change/x', checkpoint: 'changed' }] });
+      assert.equal(stale.status, 'refused'); assert.equal(stale.reason, 'packet-checkpoint-or-worktree-mismatch');
+    } finally { await rerun.clean(); }
+    const unknown = await world(() => ({ exec: executor(), plan: planner() }), { env: { OSGK_RETURN_FALLBACK: 'because' } });
+    try {
+      const refused = await unknown.start({});
+      assert.equal(refused.status, 'refused'); assert.equal(refused.reason, 'return-fallback-reason-unknown'); assert.equal(unknown.calls.length, 0);
+    } finally { await unknown.clean(); }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E2: starting a waiter removes old final results only, honours the wait limit setting, and a start failure leaves nothing', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    const root = stateRoot({ XDG_STATE_HOME: state });
+    const seed = async (name, status, ageDays) => {
+      await mkdir(join(root, name), { recursive: true }); const file = join(root, name, 'result.json');
+      await writeFile(file, JSON.stringify({ status })); const when = new Date(Date.now() - ageDays * 86_400_000); await utimes(file, when, when);
+    };
+    await seed('r-old-final', 'returned', 8); await seed('r-old-waiting', 'waiting', 30); await seed('r-new-final', 'returned', 1);
+    const w = await world({});
+    try {
+      await queued(w, { recheck: changeCheck(w), state });
+      assert(!existsSync(join(root, 'r-old-final'))); assert(existsSync(join(root, 'r-old-waiting'))); assert(existsSync(join(root, 'r-new-final')));
+      const before = readdirSync(root).length;
+      await assert.rejects(startDeferredReturn({ plannerId: 'plan', packet: 'P', recheck: changeCheck(w), env: { XDG_STATE_HOME: state }, launcher: { executable: '/stub' }, spawn: () => { throw Error('spawn failed'); } }));
+      assert.equal(readdirSync(root).length, before);
+    } finally { await w.clean(); }
+    assert.equal(waitSeconds({}), 86_400); assert.equal(waitSeconds({ OSGK_RETURN_WAIT_SECONDS: '600' }), 600);
+    assert.equal(waitSeconds({ OSGK_RETURN_WAIT_SECONDS: '0' }), 86_400); assert.equal(waitSeconds({ OSGK_RETURN_WAIT_SECONDS: '99999999' }), 86_400);
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
+test('E3: a planner that is the sender is named and never queued; the work route returns the manual packet', async () => {
+  const w = await world({ wp: workPlanner({ Status: 'running' }) });
+  try {
+    for (const status of ['running', 'idle']) {
+      w.agents.get('wp').Status = status;
+      const out = await returnToWorkPlanner(returnOptions(w, { env: { PASEO_AGENT_ID: 'wp' }, defer: w.options.defer }));
+      assert.equal(out.status, 'fallback', JSON.stringify(out)); assert.equal(out.reason, 'planner-is-sender'); assert(out.manualHandoff);
+      assert.equal(w.deferred.length, 0); assert.equal(w.sends.length, 0);
+    }
+    const change = await deliverToPlanner({ run: w.options.run, find: async () => [{ id: 'me', provider: 'pi', status: 'running', cwd: w.workspace }], cwd: w.workspace,
+      launchApproval: async () => 'ask-on-escalation', packet: 'P', env: { PASEO_AGENT_ID: 'me' }, defer: w.options.defer });
+    assert.deepEqual(change, { fallback: 'planner-is-sender' });
+  } finally { await w.clean(); }
+  const rerun = await world(() => ({ exec: executor(), plan: planner() }), { env: { OSGK_RETURN_FALLBACK: 'planner-is-sender' } });
+  try {
+    const launched = await rerun.start({});
+    assert.equal(launched.status, 'launched'); assert.equal(launched.plannerFallback, 'planner-is-sender');
+  } finally { await rerun.clean(); }
+});
+
+test('E4: a work start refuses when several planners are registered; none or one behaves as before', async () => {
+  const two = await world({ exec: {}, a: workPlanner(), b: { labels: ['osgk-work-planner-job-1=yes'] } });
+  try {
+    const refused = await workStart(two, { workId: 'job-1' });
+    assert.equal(refused.status, 'refused', JSON.stringify(refused)); assert.equal(refused.reason, 'work-planner-ambiguous');
+    assert.deepEqual([...refused.plannerIds].sort(), ['a', 'b']); assert(!two.calls.some(args => args[0] === 'run'));
+  } finally { await two.clean(); }
+  const none = await world({ exec: {} });
+  try {
+    assert.equal((await workStart(none, { workId: 'job-1' })).status, 'launched');
+    assert.deepEqual(none.agents.get('exec').labels, ['osgk-work-planner-job-1=yes']);
+  } finally { await none.clean(); }
+});
+
+test('E4: mark-planner --work-id refuses another planner, and --replace moves the role caller-first', async () => {
+  const seed = () => ({ me: {}, o1: { labels: ['osgk-work-planner-job-1=yes'] }, o2: { labels: ['osgk-work=job-1', 'osgk-role=planner'] },
+    o3: { labels: ['osgk-work-planner-job-1=yes', 'osgk-work=job-1', 'osgk-role=planner'] } });
+  const w = await world(seed);
+  const mark = (more = {}, run = w.options.run) => markPlanner({ workId: 'job-1', repository: w.workspace, platform: 'linux', env: { PASEO_AGENT_ID: 'me' },
+    launcher: { executable: '/stub' }, run, gitCommonDir: w.options.gitCommonDir, ...more });
+  try {
+    const refused = await mark();
+    assert.equal(refused.status, 'refused', JSON.stringify(refused)); assert.equal(refused.reason, 'mark-planner-other-planner');
+    assert.deepEqual([...refused.plannerIds].sort(), ['o1', 'o2', 'o3']); assert(!w.calls.some(args => args[0] === 'agent')); assert.deepEqual(w.agents.get('me').labels, []);
+    // An overwrite that cannot be confirmed leaves the caller labelled and says so.
+    const incomplete = await mark({ replace: true }, async (args, timeout) => { if (args[0] === 'agent' && args[2] === 'o2') throw Error('daemon'); return w.options.run(args, timeout); });
+    assert.equal(incomplete.status, 'ambiguous'); assert.equal(incomplete.reason, 'mark-planner-replace-incomplete'); assert(incomplete.plannerIds.includes('o2'));
+    const order = w.calls.filter(args => args[0] === 'agent').map(args => args[2]);
+    assert.equal(order[0], 'me');
+    const moved = await mark({ replace: true });
+    assert.equal(moved.status, 'marked', JSON.stringify(moved)); assert.deepEqual(moved.replaced, ['o2']); // the failed attempt already moved o1 and o3
+    assert(w.agents.get('me').labels.includes('osgk-work-planner-job-1=yes'));
+    assert(w.agents.get('o1').labels.includes('osgk-work-planner-job-1=replaced')); assert(w.agents.get('o2').labels.includes('osgk-role=replaced-planner'));
+    assert(w.agents.get('o3').labels.includes('osgk-work-planner-job-1=replaced') && w.agents.get('o3').labels.includes('osgk-role=replaced-planner'));
+    assert.equal((await mark()).status, 'marked'); // now the only planner, idempotent without --replace
+    assert.equal((await findWorkPlannerIds(w)).join(), 'me');
+  } finally { await w.clean(); }
+});
+const findWorkPlannerIds = async w => (await (await import('../.openspec-kit/lib/session-handoff/paseo.mjs')).findWorkPlanners(w.options.run, 'job-1', w.workspace, w.options.gitCommonDir)).map(agent => agent.id);
+
+test('E4: --replace is accepted only for mark-planner --work-id and refused at parsing elsewhere', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  for (const args of [['mark-planner', '--replace'], ['close-source', '--agent', 'a', '--replace'], ['return', '--work-id', 'job-1', '--packet-file', '/none', '--replace']]) {
+    const refused = await main(args, process.cwd());
+    assert.equal(refused.status, 'refused', args.join(' ')); assert(refused.problems.some(problem => problem.code === 'option-outside-mark-planner-work'), args.join(' '));
+  }
+  assert(JSON.stringify((await main(['--help'])).usage).includes('mark-planner [--work-id <id> [--replace]]'));
 });

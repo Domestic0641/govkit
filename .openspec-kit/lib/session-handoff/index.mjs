@@ -7,7 +7,7 @@ export function handoffResult(implementation, status, reason, packet, details = 
     implementation,
     status,
     reason,
-    ...(['launched', 'completed', 'returned', 'pending'].includes(status) && reason !== 'review-collected-with-warnings' ? {} : { manualHandoff: packet }),
+    ...(['launched', 'completed', 'returned', 'queued', 'pending'].includes(status) && reason !== 'review-collected-with-warnings' ? {} : { manualHandoff: packet }),
   };
 }
 

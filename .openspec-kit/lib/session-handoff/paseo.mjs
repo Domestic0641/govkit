@@ -18,12 +18,15 @@ const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-chang
 const NON_CHANGE_ENTRIES = { 'osgk-improvement-capture': 'improvement', 'osgk-roadmap-develop': 'roadmap' };
 const TARGET_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FRESH_PLANNER = new Set(['owner-request', 'effectively-new']);
+/** Reasons a start may be rerun with: the return's own fallback reasons, then those of a queued return's waiter. */
+const RETURN_FALLBACK_REASONS = new Set(['planner-not-found', 'planner-ambiguous', 'planner-busy', 'planner-lookup-failed', 'planner-provider-mismatch',
+  'planner-wrong-worktree', 'planner-is-sender', 'planner-wait-timeout', 'planner-wait-failed', 'planner-recheck-failed']);
 const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-review': 'planner', 'osgk-change-execute': 'executor' };
 /** `"<words>"` plus the optional note, the one approval form every packet header uses. */
 const approvalText = (approval, setting, escalationApproval) => (approval?.ownerWords
   ? `${JSON.stringify(approval.ownerWords)}${approval.note ? ` (${approval.note})` : ''}`
   : `no launch approval needed under ${setting}${escalationApproval ? `; escalation approval ${JSON.stringify(escalationApproval)}` : ''}${approval?.note ? ` (agent note: ${approval.note})` : ''}`);
-const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
+export const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
 const WORK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 /** Labels of a project-chosen work identity; never `osgk-change`, so change routes cannot see these sessions. */
 export const workLabels = (id, role) => [`osgk-work=${id}`, `osgk-role=${role}`];
@@ -80,8 +83,8 @@ export function defaultBranchOf(root) {
 }
 const SET_HEAD_FIX = 'git remote set-head origin --auto';
 
-const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
-const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
+export const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
+export const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
 
 /** The real path of a directory's Git common directory; null when it is not readable as a checkout. `--git-common-dir` works on every Git version. */
 export function defaultGitCommonDir(dir) {
@@ -128,11 +131,16 @@ export async function findWorkPlanners(run, id, repositoryCwd, gitCommonDir = de
 /** Every non-archived agent with this change's role label, as inspected. */
 export const findRoleAgents = (run, change, role) => findLabelledAgents(run, roleLabels(change, role));
 
+/** Start the detached waiter of a queued return; the module loads only when a planner is busy. */
+const startWaiter = (details, env) => import('./deferred-return.mjs').then(module => module.startDeferredReturn({ ...details, env }));
+
 /**
- * Send the packet to the one idle `pi` planner `find` returns; otherwise `{ fallback: <reason> }`. Sends once, never retries.
+ * Send the packet to the one idle `pi` planner `find` returns; a busy one gets the packet from one detached waiter (`queued`).
+ * Otherwise `{ fallback: <reason> }`. Sends once, never retries.
  * With `cwd`, the planner must also run in exactly that worktree (the change route); the work route filters by repository inside `find`.
+ * `recheck` and `fallback` are the plain-data specs the waiter rebuilds its lookup and failure path from; `defer` starts it (injectable).
  */
-export async function deliverToPlanner({ run, find, cwd, approval, launchApproval, packet }) {
+export async function deliverToPlanner({ run, find, cwd, approval, launchApproval, packet, env = process.env, defer, recheck, fallback = null }) {
   let planners;
   try { planners = await find(); }
   catch { return { fallback: 'planner-lookup-failed' }; }
@@ -141,9 +149,15 @@ export async function deliverToPlanner({ run, find, cwd, approval, launchApprova
   const [planner] = planners;
   if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
   if (cwd && !await sameDirectory(planner.cwd, cwd)) return { fallback: 'planner-wrong-worktree' };
-  if (planner.status !== 'idle') return { fallback: 'planner-busy' };
+  if (env.PASEO_AGENT_ID && planner.id === env.PASEO_AGENT_ID) return { fallback: 'planner-is-sender' };
   if ((await launchApproval()) === 'always-ask' && !approval?.ownerWords) {
     return { status: 'refused', reason: 'launch-confirmation-required', plannerId: planner.id };
+  }
+  if (planner.status !== 'idle') {
+    try {
+      const { resultFile, pid } = await (defer ?? (details => startWaiter(details, env)))({ plannerId: planner.id, packet, recheck, fallback });
+      return { status: 'queued', reason: 'planner-busy-delivery-queued', sessionId: planner.id, resultFile, waiterPid: pid };
+    } catch { return { fallback: 'planner-busy' }; }
   }
   try { await sendPacket(run, planner.id, packet); }
   catch { return { status: 'ambiguous', reason: 'return-send-failed-no-retry', sessionId: planner.id }; }
@@ -172,7 +186,7 @@ export function composeWorkPacket({ approval, change, branch, checkpoint, worksp
 }
 
 /** Send one packet through a private temporary file; the file never outlives the call. */
-async function sendPacket(run, id, packet) {
+export async function sendPacket(run, id, packet) {
   const directory = await mkdtemp(join(tmpdir(), 'osgk-handoff-'));
   try {
     const path = join(directory, 'packet.txt');
@@ -220,6 +234,8 @@ export async function startLifecycle(options) {
   const work = options.work === true;
   let nonChange = Object.hasOwn(NON_CHANGE_ENTRIES, entry) ? NON_CHANGE_ENTRIES[entry] : null;
   let admission = null; let closeAgents = []; let plannerFallback = null;
+  // Set only by a queued return's waiter, which reruns this start after its wait failed: the return is skipped and the reason reported.
+  const returnFallback = env.OSGK_RETURN_FALLBACK || null;
   const sourceSession = work || nonChange || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
   let placed = null; let setting;
   const compose = extra => options.rawPacket ?? (work ? composeWorkPacket : nonChange ? composeNonChangePacket : composeLifecyclePacket)(
@@ -232,6 +248,7 @@ export async function startLifecycle(options) {
   const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository, change, env, platform }));
   const refuseProblems = list => result('refused', list[0].code, { problems: list, attempts: [] });
   if (entry === 'osgk-change-initiate' && !sourceSession) return result('fallback', 'source-session-unavailable');
+  if (returnFallback && !RETURN_FALLBACK_REASONS.has(returnFallback)) return result('refused', 'return-fallback-reason-unknown');
   /** The primary checkout, on the repository default branch; a failure is a ready result to return. */
   const primaryDefault = () => {
     const inspect = options.inspectCheckout ?? inspectGitCheckout;
@@ -347,8 +364,10 @@ export async function startLifecycle(options) {
   /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
   const returnToPlanner = async () => {
     const returnPacket = compose({ returning: true });
-    const outcome = await deliverToPlanner({ run, find: () => findLabelledAgents(run, roleLabels(change, 'planner')), cwd: placed.cwd, approval,
-      launchApproval: async () => (await profilesOf()).launchApproval, packet: returnPacket });
+    const outcome = await deliverToPlanner({ run, find: () => findLabelledAgents(run, roleLabels(change, 'planner')), cwd: placed.cwd, approval, env, defer: options.defer,
+      launchApproval: async () => (await profilesOf()).launchApproval, packet: returnPacket,
+      recheck: { kind: 'change', change, cwd: placed.cwd },
+      fallback: Array.isArray(options.argv) ? { kind: 'change', argv: options.argv, cwd: placed.cwd } : null });
     if (outcome.fallback) return outcome;
     packet = returnPacket;
     const { status, reason, ...details } = outcome;
@@ -358,7 +377,9 @@ export async function startLifecycle(options) {
   const ensureWorkPlanner = async target => {
     const refuse = () => result('refused', 'work-planner-not-registered');
     try {
-      if ((await findWorkPlanners(run, options.workId, target, options.gitCommonDir)).length) return null;
+      const registered = await findWorkPlanners(run, options.workId, target, options.gitCommonDir);
+      if (registered.length > 1) return result('refused', 'work-planner-ambiguous', { plannerIds: registered.map(agent => agent.id) });
+      if (registered.length) return null;
       const caller = env.PASEO_AGENT_ID;
       if (!caller) return refuse();
       const observed = JSON.parse(await run(['inspect', caller, '--json']));
@@ -371,7 +392,8 @@ export async function startLifecycle(options) {
   let id;
   try {
     const returnable = entry === 'osgk-plan-review' || entry === 'osgk-change-review';
-    if (!work && returnable && freshPlanner) plannerFallback = `fresh-planner-${freshPlanner}`;
+    if (!work && returnable && returnFallback) plannerFallback = returnFallback;
+    else if (!work && returnable && freshPlanner) plannerFallback = `fresh-planner-${freshPlanner}`;
     else if (!work && returnable && env.PASEO_AGENT_ID && (await profilesOf()).launchApproval !== 'always-external') {
       placed = await place();
       if (placed.failure) return placed.failure;
@@ -511,11 +533,30 @@ export async function markPlanner(options) {
   if (observed?.Id !== agent || observed.Archived !== false) return result('refused', 'mark-planner-unknown');
   if (typeof observed.Cwd !== 'string' || !await sameDirectory(observed.Cwd, repository)) return result('refused', 'mark-planner-wrong-worktree');
   const labels = workId ? [workPlannerLabel(workId)] : roleLabels(change, 'planner');
+  let others = [];
+  if (workId) {
+    try { others = (await findWorkPlanners(run, workId, repository, options.gitCommonDir)).filter(other => other.id !== agent); }
+    catch { return result('refused', 'mark-planner-lookup-failed'); }
+    if (others.length && !options.replace) return result('refused', 'mark-planner-other-planner', { plannerIds: others.map(other => other.id) });
+  }
   try {
     await run(['agent', 'update', agent, '--json', ...labels.flatMap(pair => ['--label', pair])]);
     if (!(await listLabelled(run, labels)).includes(agent)) return result('ambiguous', 'mark-planner-not-confirmed');
   } catch { return result('ambiguous', 'mark-planner-outcome-unknown'); }
-  return result('marked', 'planner-marked');
+  if (!others.length) return result('marked', 'planner-marked');
+  // Paseo cannot remove a label, so each other planner's registration is overwritten with a value that no lookup counts.
+  const replaced = others.map(other => other.id);
+  try {
+    const byLabel = new Set(await listLabelled(run, [workPlannerLabel(workId)]));
+    const byRole = new Set(await listLabelled(run, workLabels(workId, 'planner')));
+    for (const id of replaced) {
+      if (byLabel.has(id)) await run(['agent', 'update', id, '--json', '--label', `osgk-work-planner-${workId}=replaced`]);
+      if (byRole.has(id)) await run(['agent', 'update', id, '--json', '--label', 'osgk-role=replaced-planner']);
+    }
+    const remaining = (await findWorkPlanners(run, workId, repository, options.gitCommonDir)).map(other => other.id);
+    if (remaining.length !== 1 || remaining[0] !== agent) return result('ambiguous', 'mark-planner-replace-incomplete', { plannerIds: remaining });
+  } catch { return result('ambiguous', 'mark-planner-replace-incomplete', { plannerIds: replaced }); }
+  return result('marked', 'planner-marked', { replaced });
 }
 
 /** The work-return packet: fields composed here, the returning session's text verbatim, and its source session. */
@@ -527,7 +568,7 @@ export function composeWorkReturnPacket({ workId, approval, setting, cwd, agent,
   return parts.join('\n\n');
 }
 
-/** Return a packet to the work identity's planner; only a missing planner with owner approval starts a fresh one. Never waits, polls or retries. */
+/** Return a packet to the work identity's planner; only a missing planner with owner approval starts a fresh one. The sender never waits, polls or retries; a busy planner's return is queued to one detached waiter. */
 export async function returnToWorkPlanner(options) {
   const { workId, repository, approval, packetText, platform = process.platform, env = process.env } = options;
   const { result: base, run, launcher, guard } = operation(options, 'return');
@@ -546,9 +587,12 @@ export async function returnToWorkPlanner(options) {
   const setting = profiles.launchApproval;
   packet = composeWorkReturnPacket({ workId, approval, setting, cwd, agent: env.PASEO_AGENT_ID, text: packetText, sourceSession: (options.readSource ?? readSourceSession)(env) });
   if (setting === 'always-external') return result('fallback', 'launch-approval-always-external');
-  const outcome = await deliverToPlanner({ run, find: () => findWorkPlanners(run, workId, cwd, options.gitCommonDir), approval,
-    launchApproval: async () => setting, packet });
-  if (!outcome.fallback) { const { status, reason, ...details } = outcome; return result(status, reason, details); }
+  const outcome = await deliverToPlanner({ run, find: () => findWorkPlanners(run, workId, cwd, options.gitCommonDir), approval, env, defer: options.defer,
+    launchApproval: async () => setting, packet, recheck: { kind: 'work', workId, repositoryCwd: cwd }, fallback: { kind: 'work' } });
+  if (!outcome.fallback) {
+    const { status, reason, ...details } = outcome;
+    return status === 'queued' ? { ...result(status, reason, details), manualHandoff: packet } : result(status, reason, details);
+  }
   if (outcome.fallback !== 'planner-not-found' || !approval?.ownerWords) return result('fallback', outcome.fallback);
   const fresh = `${packet}\n\nNo planner could take this return (planner-not-found); you are a fresh planner for work ${workId}.`;
   const launched = await startLifecycle({ ...options, work: true, workId, role: 'planner', workspace: cwd, task: fresh, rawPacket: fresh,

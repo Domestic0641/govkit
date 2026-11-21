@@ -14,7 +14,7 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> --approval "<owner words>"'
   + ' | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent] [--work-id <id>]'
   + ' | close-source --agent <id>'
-  + ' | mark-planner [--work-id <id>]'
+  + ' | mark-planner [--work-id <id> [--replace]]'
   + ' | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity\'s planner)'
   + ' | review-poll --session <id> (after a pending review start; waits up to 600 s per call)'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>; --help prints this text'
@@ -96,6 +96,8 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
   try {
     const work = rest.includes('--work');
     if (work) rest.splice(rest.indexOf('--work'), 1);
+    const replace = rest.includes('--replace');
+    if (replace) rest.splice(rest.indexOf('--replace'), 1);
     const { flags, problems, order } = parse(rest);
     implementation = labelOf(flags.implementation, flags.reviewKind, flags.entry, work);
     let guard = null;
@@ -133,6 +135,9 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
           checkpoint: derived.checkpoint, setting, identityExempt: Boolean(flags.workspace || (flags.entry === 'osgk-change-initiate' && flags.target !== undefined)) }));
       }
     }
+    if (replace && !(operation === 'mark-planner' && flags.workId !== undefined)) {
+      problems.push({ field: '--replace', code: 'option-outside-mark-planner-work', fix: '--replace applies only to mark-planner --work-id <id>; remove it.' });
+    }
     if (operation === 'review-poll') {
       if (flags.sessionId === undefined) problems.push({ field: '--session', code: 'session-required', fix: 'Pass --session with the sessionId from the pending result.' });
       for (const key of Object.keys(flags).filter(name => !['sessionId', 'implementation'].includes(name))) {
@@ -160,6 +165,8 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     const derived = implementation === 'manual' ? {} : workForm ? { ...(() => { try { return deriveTarget(cwd); } catch { return {}; } })() } : deriveTarget(cwd);
     const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target', 'role', 'workspace', 'taskSource', 'workId', 'sessionId']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
+    if (replace) fields.replace = true;
+    if (operation === 'start') fields.argv = args;
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
     if (returnText !== undefined) fields.packetText = returnText;
