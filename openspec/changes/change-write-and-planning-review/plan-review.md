@@ -78,3 +78,28 @@ Repeated only the checks the corrections invalidated: each of RF1 to RF9 against
 | R2-3. Between `--poll` calls nothing told the presiding agent not to edit the worktree | **Accepted.** Each call's output says so | Bounded; D6 | Change Update |
 
 Expected coverage of the return: `bounded`.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return at `17facf0fe`, implementing R2-1 to R2-3. Same branch and worktree, clean. Readiness ready; `validate --strict` passes; practice archive `passed`, no findings.
+- **Coverage:** `bounded`. **Rigor:** Verification. **Stage 1:** context-integrated, in this session. Round 3 of the current count.
+
+### Stage 1 and Stage 2
+
+- R2-1: every row of D12's run table names the command its first message runs; the paragraph above the table gives the reason (R2a) and limits the message to that.
+- R2-2: D6 step 2 says `result.md` is under the request root, outside the repository.
+- R2-3: D6 step 1 says each dispatch call's output tells the presiding agent to change nothing in the worktree until the final result.
+- No item needs disposition or correction. **The plan is stable.**
+
+### Acceptance preview
+
+- **Automated Evidence 1 to 8:** each has its check in the tasks (groups 1 to 8) and its result in `evidence.md`. AE2 covers `change.write`'s start, the route side for a change label and `plan written`'s refusals; AE3 the rehearsal and `drafts/`; AE4 `review.planning`'s admission, re-entry with a drafted line and the authority from the origin entry; AE5 the dispatch's order, collection between markers, stall, post-check and guarded-path flag; AE6 the six B2 scenarios; AE7 the lineage under the 50-start group; AE8 the scope diff and the closed marks.
+- **Live 1 to 3:** in T within the owner-approved effect envelope (at most 24 Sonnet 5.5 medium sessions; Sb's Paseo list plus `pi-reviewer` reviewer sessions), after the reviewer setup check. Live 3 is three runs over the five B2 cells beyond case 1. A guarded-path flag stops the batch and returns to the owner.
+- **Human Acceptance 1:** the owner reads the summary at the head of `evidence.md` and looks at T's session list in Paseo. Not inferred.
+- **Returned by name, not accepted here:** G10 and G14 to C6, G15 to R2a, M3's F8 to C5.
+
+**Execution authority:** the owner's "Approve" confirmed Change Execute once Plan Review returns the plan stable (proposal, "What 'Approve' covered"). The owner did not say "plan only".
+
+**Disclosed to the owner with the handoff:** reviewer sessions in T run without Sb's test guard (round 1, RF8); they can read files outside the checkout but cannot write, run commands or reach a host, and a guarded read is flagged and stops the batch.
