@@ -63,3 +63,11 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 ## Human Acceptance
 
 - **Result:** passed. The owner accepted the delivery at `5e0cc40` and approved Change Complete ("Appprve and complete"). The minor review findings stay unfixed, as presented.
+
+## Change Complete attempt 1: pre-archive gate stopped
+
+- **A:** `848072d00`. **T:** `origin/main` `bd9ba52b47fe6d9a144a4a4a5ec2b0aec405deba`, an ancestor of A (T has not moved since the branch point). Origin item: standalone, so the roadmap Status edit is a no-op. No large tests were added.
+- **Practice archive with `--run-integration-check`:** `integration-check-failed`; the integration check returned `fail` on tree `d99afa4e838eac1edcad751056d433514bf252b0` against T's declaration (run took 272 s). The suite lane was 238.6 s of its 120 s budget. Saved JSON: `/tmp/btd-complete/rehearsal.json`. Full suite log: `/tmp/osgk-test-logs/2026-11-21T05-58-12-483Z-3926936`.
+- **Cause:** `tests/governance-fact-catalog.test.mjs` "generated catalog is stable and check mode detects drift" fails; `generate-agent-action-catalog.mjs --check` reports `.openspec-kit/docs/generated/governance-actions.html drift`. Regenerating on A changes only four `sourceIdentity` hash lines in that file. The cause is this change's edit to `.openspec-kit/pi/package/extensions/index.ts`, which feeds the source identity.
+- **Correction to the earlier record:** the 3.1 and Review round 1 entries called this drift pre-existing and unrelated. A clean checkout of T passes `--check` (exit 0), while A fails it, so the drift comes from this change. The claim was wrong.
+- **Disposition:** a delivery defect. It routes to Change Execute (regenerate the catalog with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`), then a fresh Change Review, then Complete again. Nothing was archived, synced, linked or integrated, and no roadmap file was prepared. No waiver was requested or recorded.
