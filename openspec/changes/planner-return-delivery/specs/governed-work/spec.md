@@ -31,6 +31,14 @@ When this change's labelled executor starts Plan Review without `--fresh-planner
 - **WHEN** the planner is busy and the detached waiter cannot be started
 - **THEN** the helper launches a fresh planner and reports `planner-busy`
 
+#### Scenario: Queued delivery fails
+- **WHEN** a queued change-route return's waiter finishes without delivering
+- **THEN** the waiter reruns the original start once, which skips the return, launches a fresh labelled planner under every launch check, and reports the waiter's reason as `plannerFallback`
+
+#### Scenario: Planner is the executor itself
+- **WHEN** the only labelled planner of the change is the calling agent
+- **THEN** the helper launches a fresh planner and reports `planner-is-sender`
+
 #### Scenario: Owner asks for a fresh planner
 - **WHEN** the start includes `--fresh-planner owner-request`
 - **THEN** the helper launches a fresh planner and reports `fresh-planner-owner-request`
@@ -95,7 +103,7 @@ The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<
 
 #### Scenario: Planner is busy
 - **WHEN** exactly one live `pi` planner registered for the identity is not idle and is not the sender
-- **THEN** the helper starts one detached waiter, starts no session, and reports `queued` with the result-file path
+- **THEN** the helper starts one detached waiter, starts no session, and reports `queued` with the result-file path and `manualHandoff`, and the sender includes that path in its final report
 
 #### Scenario: Planner is the sender
 - **WHEN** the only registered planner is the returning agent itself
@@ -131,25 +139,33 @@ The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<
 
 #### Scenario: Change route unchanged
 - **WHEN** this change's labelled executor starts Plan Review or Change Review
-- **THEN** the change return route keeps its exact-worktree check, never considers work-labelled sessions, and differs only by queued delivery to a busy planner
+- **THEN** the change return route keeps its exact-worktree check and never considers work-labelled sessions; its queued delivery and failure launch follow its own requirement
 
 ## ADDED Requirements
 
 ### Requirement: A queued return is delivered once by a detached waiter
-For a queued return the helper SHALL start one detached process and return without waiting. The process SHALL wait for the planner to become idle, up to 24 hours by default. It SHALL then check again that exactly one planner is found, with the same id, provider `pi`, the change route's worktree and status idle. Only then SHALL it send the packet once. It SHALL write every outcome to the reported result file and SHALL NOT retry, wait a second time or start a session.
+For a queued return the helper SHALL start one detached process and return without waiting. The process SHALL wait for the planner to be idle, up to 24 hours by default, and SHALL send each packet at most once. Before sending, it SHALL hold the planner's delivery lock and check that exactly one planner is found, with the same id, provider `pi`, the change route's worktree and idle status. It SHALL write every outcome to the reported result file.
 
 #### Scenario: Planner becomes idle
 - **WHEN** the waited planner becomes idle and the recheck passes
 - **THEN** the waiter sends the packet once and the result file records `returned`
 
+#### Scenario: Several returns to one busy planner
+- **WHEN** several queued returns wait on the same planner
+- **THEN** only the waiter holding that planner's lock rechecks and sends; a waiter that finds the same planner busy again releases the lock and waits again until its deadline, and every packet is sent at most once
+
 #### Scenario: Wait limit reached
-- **WHEN** the planner is not idle within the limit, or the wait fails
+- **WHEN** the planner is not idle before the deadline, or the wait fails
 - **THEN** the waiter sends nothing and the result file records `planner-wait-timeout` or `planner-wait-failed` with the manual handoff
 
 #### Scenario: Recheck fails
-- **WHEN** after the wait the planner is gone, busy again or not the only planner, or its provider or worktree differs
+- **WHEN** after the wait the planner is gone or not the only planner, or its id, provider or worktree differs
 - **THEN** the waiter sends nothing and the result file records `planner-recheck-failed` with the manual handoff
+
+#### Scenario: Work route failure
+- **WHEN** a work-route waiter finishes without delivering
+- **THEN** it starts no session; the result file is the only record, and its path was already in the sender's report
 
 #### Scenario: Result file while waiting
 - **WHEN** the helper reports `queued`
-- **THEN** the reported result file already exists, records `waiting`, and is readable only by the owner
+- **THEN** the reported result file already exists in the per-user state directory, records `waiting`, and is readable only by the OS user running the helper

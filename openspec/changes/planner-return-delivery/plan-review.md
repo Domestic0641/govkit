@@ -47,3 +47,30 @@ Reviewer note on the disposition link: it points at the active change path. Chan
 Expected coverage of the combined correction: `bounded`. It refines delivery and failure reporting; it does not replace the result or its framing.
 
 Stability: **not stable**. Q1 and Q2 await the owner.
+
+### Owner decision
+
+- **Owner words:** "Appprve" (2026-11-21). This answers the round 1 Q1 and Q2 recommendations as presented.
+- **Q1:** a lock per planner; a waiter may wait again before its single send, within the 24 h deadline.
+- **Q2:**
+  - change route: a failed queued return reruns the original start once, launching a fresh planner under every launch check;
+  - work route: the `queued` result carries the result-file path and the manual handoff, and the sender includes the path in its final report.
+- **Coverage:** `bounded`. The correction refines delivery and failure reporting; the result and its framing are unchanged. It stays in this session.
+- **Execution:** the owner's confirmation of this protected-meaning correction also confirms Change Execute of the corrected plan once it is stable.
+
+### Change Update (bounded, this session)
+
+The correction is applied across all plan files:
+
+- **Findings 1–8:** `design.md` Decisions 2–3, Risks, Documentation Plan, E2, E3 and E6.
+- **Spec:** two new change-route scenarios, a new "Several returns to one busy planner" scenario, a rewritten waiter requirement, a work-route failure scenario, and wording fixes ("OS user", the "unchanged" scenario).
+- **Tasks:** 1.1, 1.3, 3.1, 4.2 and 4.3.
+- **Proposal:** the correction is recorded under Confirmed meaning.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, from the Change Update of round 1.
+- **Coverage / rigor:** `bounded` / Focused, so Stage 1 runs context-integrated in this session. It is round 2 in the current count.
+- **Readiness:** see the checks below. The practice archive is rerun on the round 2 checkpoint.

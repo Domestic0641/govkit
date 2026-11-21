@@ -90,6 +90,18 @@ The owner confirmed this with "Approve" (2026-11-21):
    the consumer contract, which today says "a busy planner is a reported
    fallback, never a wait". Add the matching spec delta.
 
+**Plan Review correction, confirmed by the owner with "Appprve" (2026-11-21)**
+(round 1 Q1 and Q2 in [`plan-review.md`](plan-review.md)):
+
+- **Q1.** Only one queued return at a time is delivered to a given planner,
+  under a lock per planner. A waiter that finds the planner busy again waits
+  again, within the same 24 h limit. Each return is still sent at most once.
+  This replaces "checks again ... and sends once" for that case.
+- **Q2.** When a queued change-route return fails, the waiter launches a fresh
+  planner, as a busy planner does today. A work-route `queued` result includes
+  the result-file path, and the sender includes that path in its final report
+  to the owner. Nothing new is sent to any session.
+
 Confirmation covers these plan files, the adopted packet archive, Plan Review,
 and then Change Execute once the plan is stable. The live check is part of
 execution.
@@ -115,6 +127,7 @@ execution.
 
 - `deliverToPlanner` gains a self-return check and a deferred-delivery path for
   a busy single planner, shared by both routes.
+- Waiter state lives in a per-user state directory, not `/tmp`.
 - A new detached waiter module performs the wait, recheck, single send and
   result-file write.
 - `start --work --work-id` refuses an ambiguous planner registration.
