@@ -53,3 +53,22 @@ One newly exposed defect (RN1); this is the round's one allowed batch.
 ### Route
 
 RN1 to a fresh Change Execute under "Yes approve all", returning here for round 3 (coverage `bounded`, Stage 1 in this session). No live run.
+
+## Round 3 (round 2 correction, RN1)
+
+- **Provenance:** automatic. Change Execute returned the RN1 correction at `f20775052`, base of the batch `13294a143`. It touched 4 paths: `openspec-kit2/bin/session.mjs`, `openspec-kit2/bin/check-session.mjs`, `openspec-kit2/framework.md` and this change's `evidence.md`.
+- **Coverage:** `bounded` (a correction of a review finding). **Rigor:** Focused. **Stage 1:** context-integrated, in this session. Round 3 of the count.
+- **Checks made in this session:** read the batch's full diff. `K/bin/session.mjs:302` now takes the self-replace close's owner words only from `--approval`. `doClose` with no reference writes the `closing` mark as `''` when no words are given, and every reader tests only whether the mark exists (`session.mjs:75, 455, 666`), so a mark with no words changes nothing else. A named `--replaces` close (`session.mjs:304`) already passed only `--approval`. All six checkers exit 0 at the tip (check-framework with no `FAIL`; the other five `0 problems`), and group 18 passes. `trace.mjs check`: `0 problems`. `rehearse.mjs`: `0 problems`. `validate --strict`: valid. `git diff --check` against the merge base is clean, and every changed path is under `openspec-kit2/` or this change's folder. `openspec status` and `instructions apply` report 41 of 41 tasks complete, `all_done`.
+- **Mutation check (this session):** in a throwaway copy made with `git archive HEAD` in `/tmp`, with the old line `o.approval ?? o['covered-by'] ?? o.reason` restored, group 18 failed with 2 problems. So the new cases tell the old behaviour from the new, as evidence.md says. The copy was deleted afterwards.
+
+### Stage 1 and Stage 2
+
+| Item | Assessment | Disposition |
+|---|---|---|
+| RN1 | Applied as routed. A `--covered-by` replace and a reset replace (covered-by naming the reset, plus `--reason`) each start, each leave an empty `closing` mark, and neither text appears in `replaced`. F's sentence at `framework.md:5181` now ends "when the start has them"; no trace row quotes it | Resolved |
+
+No new finding. No difference from the objective or the plan: the correction narrows one line and adds one test case. `skip_specs` still holds (no accepted requirement changed). Earlier evidence still applies, because the correction changes only the close reason in the self-replace path, which only group 18 exercises.
+
+### Result
+
+Stable. Delivery is ready for acceptance. Human Acceptance 1 is open for the owner.
