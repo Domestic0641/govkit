@@ -231,7 +231,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     else { pair = rolePair.pair; pairSource = `role ${rolePair.role}, tier ${tier}`; }
   }
   if (pair) { const inv = AD.inventoryHas(pair, env, AD.providerFor(o.profile));
-    if (!inv.ok && o.profile === 'reviewer' && inv.reason === 'provider-unavailable') add('reviewer-provider-missing', `Paseo lists no available provider ${inv.provider} (paseo provider ls --json); a reviewer runs only under it, and no configuration is changed`);
+    if (!inv.ok && o.profile === 'reviewer' && inv.reason === 'provider-unavailable') add('reviewer-provider-missing', AD.providerMissing(inv.provider));
     else if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
   const setting = loaded.settings['launch-approval'].value;
   const decision = launchDecision(setting, {approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
@@ -507,7 +507,7 @@ export function doSend(argv, {env = process.env, cwd = process.cwd(), c = clock}
   const packet = composePacket('send', {from: me.reference, target: o.target, action: o.action, repo,
     branch: o.target ? (kind === 'change' ? `change/${name}` : branchTip(repo, 'ideas').ref ? 'ideas' : null) : null,
     commit: o.target && kind === 'change' ? branchTip(repo, `change/${name}`).tip : null, task: text, taskBy: o.by});
-  const sent = reviewer ? {ok: true} : AD.deliver(ref, packet, env);
+  const sent = AD.deliver(ref, packet, env);
   if (!sent.ok) return {result: 'not-delivered', reason: `the harness cannot deliver into it: ${sent.detail}`};
   const r = {result: 'delivered', reference: ref};
   if (o.wait) r.wait = doWait([ref], {env, c, me});

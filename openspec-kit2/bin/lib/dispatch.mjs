@@ -9,7 +9,7 @@ import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
-import {requestRoot} from './session-adapter.mjs';
+import {requestRoot, GUARDED_PATHS} from './session-adapter.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BEGIN = '<<<OSGK REVIEW RESULT BEGIN>>>', END = '<<<OSGK REVIEW RESULT END>>>';
@@ -128,7 +128,7 @@ export const MAX_RESULT = 60000;
 export const CONTAINMENT = 'Containment limit: the reviewer is read-only by Paseo\'s provider configuration (pi-reviewer) plus the post-check, not a sandbox. The post-check cannot see writes outside the repository. The test guard does not load in a reviewer session: its tools (read, grep, find, ls) cannot write, run commands or reach a network or another host, but they can read files outside the checkout; the guarded-path flag detects such a read after the fact and does not prevent it.';
 // The paths the test guard refuses, as `~`, `$HOME` or absolute.
 export const guardedPaths = home => [
-  ...['.config/', '.cache/paseo-windows/'].flatMap(p => [`~/${p}`, `$HOME/${p}`, `\${HOME}/${p}`, ...(home ? [`${home.replace(/\/$/, '')}/${p}`] : [])])];
+  ...GUARDED_PATHS.flatMap(p => [`~/${p}`, `$HOME/${p}`, `\${HOME}/${p}`, ...(home ? [`${home.replace(/\/$/, '')}/${p}`] : [])])];
 export function flagPaths(log, home) {
   const hits = new Set();
   for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);

@@ -15,7 +15,7 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
-import {ACTIONS, CHANGE_ACTIONS, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
+import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
 import {admitChange, openItemsChange, planProgress, runBlockChange} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
@@ -46,8 +46,12 @@ export function routesOf(a) {
 }
 
 // A start (D2). opts: {action, slug, full, cwd, env, me, find}. Returns {output, delivery, label, replaced}.
+// C4 D7: review.worker runs in a reviewer session, which has no shell; its card is the packet's first part, and the dispatch
+// takes its return route on the worker's behalf.
+export const reviewerOnly = action => `reviewer-only (stop): ${action} is worked only inside an isolated reviewer session, which has no shell and runs no command. Its card is the first part of the packet that osgk ${DISPATCHED[action]} builds, and the dispatch takes its return route when it collects the result. Run osgk ${DISPATCHED[action]} <name> from review.planning instead.`;
 export function start({action, slug, target: given = null, full = false, unit = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
   // C4 D1: the target is `idea <slug>` or `change <name>`; an action of CHANGE_ACTIONS takes a change
+  if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const tg = given ?? (CHANGE_ACTIONS.includes(action) ? `change ${slug}` : `idea ${slug}`);
   if (tg.startsWith('change ')) return startChange({action, name: tg.slice(7), full, cwd, env, me, find});
   // 1. the caller
@@ -408,6 +412,7 @@ export function main(argv, env = process.env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
   if (!ACTIONS.includes(action)) throw new Refusal(`not-built (stop): osgk ${action} is not built yet.`);
+  if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const pi = rest.indexOf('--part');
   if (pi >= 0) {
     const n = Number(rest[pi + 1]);

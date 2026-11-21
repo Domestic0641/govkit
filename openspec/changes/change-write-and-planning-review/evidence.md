@@ -127,3 +127,17 @@ Proof: `check-session` group 21, with the fake harness, which logs every call an
 - **The order case.** A copy of K whose `<close>` block runs before its `<save>` block is caught by the order case, because `result.md` is absent at the `stop` call.
 
 Group 20 still passes: the fake harness keeps the reviewer running, so a start returns `started` after its wait. Result: ok.
+
+### 5.4 `review.worker` (D7)
+
+`review.worker` is added to `ACTIONS` and to `osgk`'s action list. `DISPATCHED` in `K/bin/lib/action-admission.mjs` names `reviewer-dispatch` as the command that works it. `osgk review.worker …`, `start` and `route` each refuse `reviewer-only (stop)` and name `osgk reviewer-dispatch <name>`. When `collect()` collects a result, it reads `review.worker`'s route `return` (of kind `return`, to `caller`) from F. It prints "route: return (review.worker → caller), taken by reviewer-dispatch on the reviewer's behalf" and records `route: return` in the dispatch. If F gave no such route, the result would be a technical failure, `route-unchecked`.
+
+Proof:
+- `check-actions` group 24: the refusal comes from the entry point (exit 1), from `start` and from `route`.
+- `check-session` group 21: the collected dispatch has `route: return` and prints the route line.
+
+Result: ok.
+
+### 5.5 Group 5 checkers
+
+All six checkers and `trace.mjs check` report 0 problems. The harness-name scans were run against two new files. `reviewer-dispatch.mjs` was added to the scanned lists of `check-interface` and `check-session` (`bin/lib/dispatch.mjs` is scanned with `bin/lib/`). The adapter now holds its harness specifics: `providerMissing`, `GUARDED_PATHS` and `hostLog`. `check-interface` group 2's reviewer case, which expected `not-built`, now expects `missing-option` and `reviewer-provider-missing`. `check-actions` group 8 now expects `review.worker` in `osgk help`. Result: ok.

@@ -182,6 +182,11 @@ export const PROVIDER = 'pi';
 // loads, so it writes none of K's files; every other profile keeps `pi`.
 export const PROFILE_PROVIDERS = {reviewer: 'pi-reviewer'};
 export const providerFor = profile => PROFILE_PROVIDERS[profile] ?? PROVIDER;
+export const providerMissing = provider => `the harness lists no available provider ${provider}; a reviewer runs only under it, and no configuration is changed`;
+// The paths the test guard refuses (C4 D6 step 4), relative to the home folder.
+export const GUARDED_PATHS = ['.config/', '.cache/paseo-windows/'];
+// A session's log: its text (the assistant's words) or the full log with its tool calls. '' when it cannot be read.
+export const hostLog = (id, {full = false} = {}, env = process.env) => paseo(['logs', id, ...(full ? [] : ['--filter', 'text'])], env).out;
 export function inventoryHas({model, thinking}, env = process.env, provider = PROVIDER) {
   const ls = paseo(['provider', 'ls', '--json'], env), providers = json(ls);
   if (!Array.isArray(providers)) return {ok: false, reason: 'inventory-unreadable', detail: ls.err.split('\n')[0] || 'no provider list'};

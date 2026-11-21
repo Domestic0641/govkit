@@ -9,12 +9,15 @@ import {pathToFileURL} from 'node:url';
 import {realpathSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 import * as DP from './lib/dispatch.mjs';
+import {load} from './lib/framework.mjs';
+import {fileURLToPath} from 'node:url';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {placement} from './lib/action-admission.mjs';
 import {startRun, doClose} from './session.mjs';
 import * as AD from './lib/session-adapter.mjs';
 import {homedir} from 'node:os';
 
+const KIT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CLOCK = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
 
 export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request "<owner\'s words>"] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json]';
@@ -55,7 +58,7 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
       ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
     const {r} = start(args, {env, cwd: wt});
     const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, round, reasons: d.reasons, packet: packetFile, snapshot: snap,
-      started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: env.PASEO_AGENT_ID ?? null, profile: 'reviewer', target: `change ${name}`};
+      started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: AD.caller(env).reference ?? null, profile: 'reviewer', target: `change ${name}`};
     const data = DP.readDispatch(name, env);
     if (r.result !== 'started') {   // a failed attempt is recorded, and does not count
       data.dispatches.push({...rec, state: 'failed', failure: r.result === 'refused' ? r.problems.map(x => x.code).join(', ') : `uncertain: ${r.detail}`}); DP.writeDispatch(name, data, env);
@@ -86,7 +89,7 @@ export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
   const L = DP.LIMITS(env), t0 = c.now(), save = () => DP.writeDispatch(name, data, env), ref = rec.reference;
   const end = (state, lines, extra = {}) => { Object.assign(rec, {state, ended: new Date(c.now()).toISOString(), ...extra}); save(); return {result: state === 'collected' ? 'collected' : 'failed', lines: [...lines, DP.CONTAINMENT]}; };
   for (;;) {
-    const h = AD.hostSession(ref, env), log = AD.paseo(['logs', ref, '--filter', 'text'], env).out;
+    const h = AD.hostSession(ref, env), log = AD.hostLog(ref, {}, env);
     if (rec.logLength === undefined || log.length > rec.logLength) { rec.logLength = log.length; rec.grewMs = c.now(); }
     if (h.state === 'running') rec.sawRunning = true;
     if (h.state === 'missing' || h.state === 'closed') return end('failed', technical('review-lost', `the reviewer ${ref} is ${h.state}`));
@@ -110,7 +113,7 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   // </save>
   // 3. the post-check; 4. the guarded paths, from the full log with the tool calls
   const moved = DP.snapshotDiff(rec.snapshot, DP.snapshot(wt));
-  const flags = DP.flagPaths(AD.paseo(['logs', ref], env).out, env.HOME ?? homedir());
+  const flags = DP.flagPaths(AD.hostLog(ref, {full: true}, env), env.HOME ?? homedir());
   // <close> 5. close
   const cl = close(ref, {env, cwd: wt});
   // </close>
@@ -122,7 +125,11 @@ function collect({name, wt, env, close, data, rec, log, end}) {
     moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the six review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
     ...flagLines, ...flagDecision, closeLine];
-  return end('collected', lines, {result: join(dir, 'result.md'), inadmissible: moved, flags, formatProblems: problems});
+  // 6. the worker's route, taken on its behalf (C4 D7): review.worker's `return`, checked against F
+  const rt = load(KIT).actions.find(a => a.id === 'review.worker')?.routes.find(q => q.name === 'return');
+  if (!rt || rt.kind !== 'return') return end('failed', [...technical('route-unchecked', 'F gives review.worker no route `return` of kind return'), closeLine], {result: join(dir, 'result.md')});
+  lines.push(`route: return (review.worker → ${rt.to}), taken by reviewer-dispatch on the reviewer's behalf: the result above is returned to this session`);
+  return end('collected', lines, {result: join(dir, 'result.md'), inadmissible: moved, flags, formatProblems: problems, route: 'return'});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {

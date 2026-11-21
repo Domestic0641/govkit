@@ -498,7 +498,7 @@ process.exit(2);
 // Group 9: no harness name where the design says none may be (design D13, item 9).
 await group(9, 'no harness name in the command scripts, the modules other than the adapter, and F\'s three commands', async () => {
   const p = [];
-  const scan = ['osgk.mjs', 'session-label.mjs', 'session.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs'].map(f => `bin/${f}`)
+  const scan = ['osgk.mjs', 'session-label.mjs', 'session.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs', 'reviewer-dispatch.mjs'].map(f => `bin/${f}`)
     .concat(readdirSync(join(K, 'bin/lib')).filter(f => f.endsWith('.mjs') && f !== 'session-adapter.mjs').map(f => `bin/lib/${f}`));
   for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_/.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
   const F = readFileSync(join(K, 'framework.md'), 'utf8');
@@ -1120,7 +1120,8 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, text(r).includes(good) && /post-check: the repository is unchanged/.test(text(r)) && /format: every line names a step/.test(text(r)) && text(r).includes(DPm.CONTAINMENT), `the printed result: ${text(r).slice(-600)}`);
   const cl = x.h.calls(), closeAt = cl.findIndex(q => q.a[0] === 'stop' || q.a[0] === 'archive');
   expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
-  expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected', 'the dispatch is not marked collected');
+  expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
+  expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
   // 2. no growth: review-stalled, closed, no result used
   x = begin(); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
   expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\): the reviewer's log has not grown/.test(r.lines[0]) && x.h.data().agents.rv.archived, `stalled: ${JSON.stringify(r).slice(0, 300)}`);

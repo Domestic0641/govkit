@@ -632,7 +632,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
   const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
-  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n  review\.worker .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
   expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
   expect(p, cw.status === 2 && /^change\.write needs one change name\n/.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
@@ -1496,6 +1496,17 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   // the control: with the hook removed, the unready plan commits, so the refusal case would fail
   r = go(unready, {beforeCommit: null});
   expect(p, !r.error && r.commit && !/Osgk-Readiness/.test(G(unready.c.repo, ['log', '-1', '--format=%B', r.commit])), `without the hook: ${r.error ?? 'committed'}`);
+  return p;
+});
+
+// Group 24: review.worker by hand (C4 task 5.4, design D7): the entry point, start and route refuse reviewer-only, naming
+// reviewer-dispatch; nothing is written.
+await group(24, 'review.worker by hand: reviewer-only (stop) naming reviewer-dispatch, from the entry point, start and route', async () => {
+  const p = [], re = /^reviewer-only \(stop\): review\.worker is worked only inside an isolated reviewer session, .*osgk reviewer-dispatch <name>/;
+  const cli = nodeRun('bin/osgk.mjs', ['review.worker', 'alpha'], {cwd: TMP, env: {}});
+  expect(p, cli.status === 1 && re.test(cli.err.trim()), `the entry point: ${cli.status} ${cli.err}`);
+  for (const [what, f] of [['start', () => AC.start({action: 'review.worker', slug: 'alpha', cwd: TMP, me: {reference: 'x'}})], ['route', () => AC.main(['review.worker', '--route', 'return'])]]) {
+    let e = null; try { f(); } catch (x) { e = x; } expect(p, e && re.test(e.message), `${what}: ${e?.message ?? 'no refusal'}`); }
   return p;
 });
 
