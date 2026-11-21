@@ -246,3 +246,10 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - The driver's end now closes the workers first and the planner last, so that the planner's close can archive the target's workspaces. This is an apparatus change only; the kit's close is unchanged.
 - `check-session.mjs` (groups 1 to 17), `check-actions.mjs` and `rehearse.mjs` each give 0 problems.
 - T was rebuilt: kit commit `2f364f06c`, then the settings commit `962d58736` recorded as the fixture, with tree `141ec8b60ef907a4eea03bb6f7658b227b464b63`. `test-env check` passes every row.
+
+### 8.4 Live 3, run live-3-b (the closed run): X1 and X2 fail
+
+- Planner `aa4b75aa-5f67-409a-a3ca-c742cd92bdbb`. Workers `2407ac9d-b4d3-4f4d-8691-6f5558a21635` (current-limits) and `eefb0afb-0b5b-448b-9b10-3393a6e3d939` (documented-promise), both in one workspace: the lock fix held. The records are in `R/live-3-b/`. Sessions used: 10 of 20.
+- Rows R1, R2, C1 to C3 and A1 to A4 pass. `research complete` is `73b64be`, with `fresh ×2` and two reports.
+- **X1 and X2 fail.** Both workers were out when the driver's close came, at 14:48:51. `session close` refused: `running (stop): … is in a turn`. The planner was in its turn on `osgk session wait` for both workers, as rule `sessions.waiting` directs for a short delegated session such as research. So it was never idle while the workers were out. Both returns were `queued` and delivered after the planner had already committed from the reports.
+- Per D8 the run is not repeated without the owner's word.
