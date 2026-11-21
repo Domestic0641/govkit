@@ -71,3 +71,10 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 - **Cause:** `tests/governance-fact-catalog.test.mjs` "generated catalog is stable and check mode detects drift" fails; `generate-agent-action-catalog.mjs --check` reports `.openspec-kit/docs/generated/governance-actions.html drift`. Regenerating on A changes only four `sourceIdentity` hash lines in that file. The cause is this change's edit to `.openspec-kit/pi/package/extensions/index.ts`, which feeds the source identity.
 - **Correction to the earlier record:** the 3.1 and Review round 1 entries called this drift pre-existing and unrelated. A clean checkout of T passes `--check` (exit 0), while A fails it, so the drift comes from this change. The claim was wrong.
 - **Disposition:** a delivery defect. It routes to Change Execute (regenerate the catalog with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`), then a fresh Change Review, then Complete again. Nothing was archived, synced, linked or integrated, and no roadmap file was prepared. No waiver was requested or recorded.
+
+## Change Complete attempt 1 correction (Execute)
+
+- **Defect:** the generated catalog `.openspec-kit/docs/generated/governance-actions.html` was stale because this change edits `.openspec-kit/pi/package/extensions/index.ts`, which feeds its `sourceIdentity` hashes. This corrects the "pre-existing" claim in 3.1 and Change Review round 1. A clean `origin/main` (`bd9ba52b4`) passes `--check`.
+- **Correction:** ran `node .openspec-kit/bin/generate-agent-action-catalog.mjs`. Only four `sourceIdentity` hash lines changed (4 insertions, 4 deletions).
+- **Failing part rerun:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0. `node --test tests/governance-fact-catalog.test.mjs` → 4 pass, 0 fail.
+- **Not run:** the full declared check; Change Complete reruns it. Earlier Change Review and acceptance predate this regeneration, so a fresh Change Review follows.
