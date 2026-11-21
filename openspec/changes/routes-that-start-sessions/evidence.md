@@ -373,3 +373,8 @@ Each of Sa's route-only failure modes, with the observation in Live 1 to 3 that 
   - A worker that ends without returning (F1's notice) was not reached live.
   - live-3-c's records for the workers were copied after the run's end (`run.recovered`), and A2 was scored with the window that escalation 4 set.
   - One model pair and one test project; each live form ran with one idea.
+
+## Final checks (task 9.3)
+
+- At the end, `check-interface` group 2 failed one case, "a titled session". It still expected the old title-only start with no workspace; the owner-approved title-only fix (8.3) changed that behaviour, and the 8.3 record names only `check-session` and `check-actions`. The case now expects `place-not-registered` with nothing made when the folder has no workspace of its own, and the folder's workspace named once it has one, as check-session group 15 does. This is a check matched to approved behaviour, not a change to it.
+- Then, at the delivered tip: `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` exit 0 with no failed case; `trace.mjs check` and `rehearse.mjs` give `0 problems`; `openspec-native.mjs validate routes-that-start-sessions --strict` says the change is valid; `git diff --name-only bd9ba52b4..HEAD` names no path outside K and this change's folder (Automated Evidence 1 and 8).
