@@ -607,6 +607,7 @@ else if(a[0]==='provider'&&a[1]==='models')out(d.models);
 else if(a[0]==='project'&&a[1]==='ls')out(d.projects);
 else if(a[0]==='project'&&a[1]==='create'){const p={projectId:'prj_'+(d.projects.length+1),name:path.basename(a[2]),kind:'git',path:a[2]};d.projects.push(p);save();out(p)}
 else if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived));
+else if(a[0]==='workspace'&&a[1]==='rename'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(!w||process.env.RACE_RENAME_FAIL){console.error('rename failed');process.exit(1)}w.name=a[3];save();out('renamed')}
 else if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 else if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
 else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null};save();out({agentId:id,status:'running'})}
@@ -842,17 +843,18 @@ await group(15, 'a title-only start: the folder\'s existing workspace named, a t
   const start = () => S.startRun(['--profile', 'planner', '--title', 'an idea', '--approval', 'Start it.', '--task-file', task, '--task-by', 'owner'], {env, cwd: repo}).r;
   const agents = () => Object.keys(h.data().agents).length;
   // none on the folder (a target's own workspace there does not count)
-  h.addWorkspaces([{workspaceId: 'wks_t', project: 'primary', name: 'idea one', isolation: 'local', cwd: repo}]);
+  // (D5's fallback takes a single target-titled workspace, so two are put there; group 21 covers the single one)
+  h.addWorkspaces([{workspaceId: 'wks_t', project: 'primary', name: 'idea one', isolation: 'local', cwd: repo}, {workspaceId: 'wks_t2', project: 'primary', name: 'change x', isolation: 'local', cwd: repo}]);
   const n0 = agents(), r0 = start();
   expect(p, r0.result === 'refused' && r0.problems?.[0]?.code === 'place-not-registered', `no workspace on the folder: not refused place-not-registered: ${JSON.stringify(r0).slice(0, 300)}`);
   expect(p, agents() === n0, 'no workspace on the folder: a session was launched');
-  expect(p, h.data().workspaces.length === 1, 'no workspace on the folder: a workspace was made');
+  expect(p, h.data().workspaces.length === 2, 'no workspace on the folder: a workspace was made');
   // the folder's own workspace
   h.addWorkspaces([{workspaceId: 'wks_f', project: 'primary', name: 'primary', isolation: 'local', cwd: repo}]);
   const r1 = start(), a1 = h.data().agents[r1.reference];
   expect(p, r1.result === 'started', `with the folder's workspace: not started: ${JSON.stringify(r1).slice(0, 300)}`);
   expect(p, a1?.workspace === 'wks_f', `the launch did not name the folder's workspace: ${a1?.workspace}`);
-  expect(p, h.data().workspaces.length === 2, 'a workspace was made');
+  expect(p, h.data().workspaces.length === 3, 'a workspace was made');
   return p;
 });
 
@@ -1020,6 +1022,67 @@ await group(20, 'start --from-follow-up: its refusals, a new idea, an entry acti
     const mine = Object.values(h2.data().agents).filter(x => (x.name ?? '').includes(`idea race-${n}`));
     expect(p, kinds === 'exists,started' && mine.length === 1, `race round ${n}: ${kinds}, ${mine.length} sessions: ${JSON.stringify(rs).slice(0, 300)}`);
   }
+  return p;
+});
+
+// Group 21 (R2a D5; Automated Evidence 7): the workspace rename, on the stub Paseo.
+await group(21, 'the workspace rename: first write, the idea-to-change follow, each guard, a failure, and the folder fallback', async () => {
+  const p = [], root = join(TMP, 'g21'), AD = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href);
+  const wsOf = (h, id) => h.data().workspaces.find(w => w.workspaceId === id);
+  const world = (name, {ws, agents}) => {
+    const h = raceHarness(join(root, name), {delayMs: 0}); h.addWorkspaces(ws); h.add(agents);
+    return {h, env: cleanEnv({HOME: root, OSGK_PASEO_CLI: h.bin, OSGK_PASEO_TIMEOUT_MS: '20000', PATH: process.env.PATH})};
+  };
+  const agent = (id, cwd) => ({id, name: id, cwd, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}});
+  const gov = (target, profile = 'planner') => ({label: {mode: 'GOVERNED', target, action: 'idea.intent'}, profile});
+  const dir = join(root, 'folder'); mkdirSync(dir, {recursive: true});
+  const plain = {workspaceId: 'w1', project: 'prj', name: 'folder', cwd: dir};
+  // (a) the first write renames a plain workspace; the second write finds the title already the target's
+  let w = world('a', {ws: [plain], agents: {me: agent('me', dir)}});
+  let n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, /^workspace renamed: folder → idea one/.test(n ?? '') && wsOf(w.h, 'w1').name === 'idea one', `first write: ${n} ${wsOf(w.h, 'w1').name}`);
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, n === null && wsOf(w.h, 'w1').name === 'idea one', `title already the target's: ${n}`);
+  n = AD.workspaceRename('me', gov('idea two'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
+  expect(p, n === null && wsOf(w.h, 'w1').name === 'idea one', `a later write of the same kind: ${n}`);
+  // (b) the idea-to-change follow, for a planner only
+  n = AD.workspaceRename('me', gov('change add-x', 'worker'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
+  expect(p, n === null && wsOf(w.h, 'w1').name === 'idea one', `a worker does not follow: ${n}`);
+  n = AD.workspaceRename('me', gov('change add-x'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
+  expect(p, /→ change add-x/.test(n ?? '') && wsOf(w.h, 'w1').name === 'change add-x', `the follow: ${n}`);
+  // not GOVERNED, no target, a clear
+  n = AD.workspaceRename('me', {label: {mode: 'DIRECT', scope: 'x'}, profile: 'planner'}, null, w.env);
+  expect(p, n === null, `a DIRECT label: ${n}`);
+  // guards
+  w = world('g1', {ws: [plain, {workspaceId: 'w2', project: 'prj', name: 'idea one', cwd: join(root, 'elsewhere')}], agents: {me: agent('me', dir)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, /^rename-skipped: another workspace is already titled/.test(n ?? '') && wsOf(w.h, 'w1').name === 'folder', `title taken: ${n}`);
+  w = world('g2', {ws: [plain], agents: {me: agent('me', dir), other: agent('other', dir)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, /^rename-skipped: 1 other session is in the workspace/.test(n ?? '') && wsOf(w.h, 'w1').name === 'folder', `another session: ${n}`);
+  w = world('g3', {ws: [plain, {workspaceId: 'w3', project: 'prj', name: 'again', cwd: dir}], agents: {me: agent('me', dir)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, /^rename-skipped: 2 workspaces are on/.test(n ?? ''), `two workspaces: ${n}`);
+  w = world('g4', {ws: [], agents: {me: agent('me', dir)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, /^rename-skipped: no workspace is on/.test(n ?? ''), `none: ${n}`);
+  // a failure is a note
+  w = world('f', {ws: [plain], agents: {me: agent('me', dir)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, {...w.env, RACE_RENAME_FAIL: '1'});
+  expect(p, /^rename-failed: /.test(n ?? '') && wsOf(w.h, 'w1').name === 'folder', `a failure: ${n}`);
+  // the fallback: a renamed workspace is the folder's own for a title-only start
+  w = world('fb', {ws: [{...plain, name: 'idea one'}], agents: {}});
+  let f = AD.workspaceOfFolder(dir, w.env);
+  expect(p, f.ok && f.id === 'w1', `fallback with one target-titled workspace: ${JSON.stringify(f)}`);
+  w = world('fb2', {ws: [{...plain, name: 'idea one'}, {workspaceId: 'w4', project: 'prj', name: 'change x', cwd: dir}], agents: {}});
+  f = AD.workspaceOfFolder(dir, w.env);
+  expect(p, !f.ok && f.code === 'workspace-missing', `fallback with two: ${JSON.stringify(f)}`);
+  // through the label store: the note reaches the caller's output
+  const w2 = world('s', {ws: [plain], agents: {me: agent('me', dir)}});
+  const st = AD.store({reference: 'me', adapter: 'paseo'}, gov('idea one'), {name: 'n', env: {...w2.env, PI_CODING_AGENT_SESSION_DIR: join(root, 'sess')}, prev: null});
+  expect(p, /workspace renamed/.test(st.warning ?? '') && wsOf(w2.h, 'w1').name === 'idea one', `store: ${st.warning}`);
+  const st2 = AD.store({reference: 'me', adapter: 'paseo'}, gov('idea one'), {name: 'n', env: {...w2.env, PI_CODING_AGENT_SESSION_DIR: join(root, 'sess')}});
+  expect(p, !/rename/.test(st2.warning ?? ''), `store without prev: ${st2.warning}`);
   return p;
 });
 

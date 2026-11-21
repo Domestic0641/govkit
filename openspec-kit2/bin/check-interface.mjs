@@ -824,6 +824,25 @@ await group(9, 'no harness name: F outside its Kit source, the checked scripts, 
   return p;
 });
 
+// Group 11 (routing-adapter D6; Automated Evidence 6): the entry table `osgk help` prints is cutover-adapter A2's table.
+await group(11, 'osgk help prints the entry table of A2, each action marked built or not built', async () => {
+  const p = [], doc = readFileSync(join(K, 'docs/cutover-adapter.md'), 'utf8');
+  const a2 = doc.slice(doc.indexOf('## A2'), doc.indexOf('## A3'));
+  const rows = a2.split('\n').filter(l => /^\| .*\| `[a-z.-]+` \|/.test(l)).map(l => l.split('|').slice(1, 4).map(c => c.trim().replace(/`/g, '')));
+  const ET = await import(pathToFileURL(join(K, 'bin/lib/entry-table.mjs')).href);
+  expect(p, rows.length === 8 && JSON.stringify(rows) === JSON.stringify(ET.ENTRY_ROWS), `the table in A2 differs from entry-table.mjs: ${JSON.stringify(rows).slice(0, 200)}`);
+  const notOwner = [...a2.matchAll(/Not entered on owner direction[^:]*:([^\n]*)/g)][0]?.[1] ?? '';
+  expect(p, JSON.stringify([...notOwner.matchAll(/`([a-z.-]+)`/g)].map(m => m[1]).slice(0, 5)) === JSON.stringify(ET.NOT_OWNER_ENTRIES), `A2's "Not entered" list differs: ${notOwner.slice(0, 160)}`);
+  const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'help'], {encoding: 'utf8'});
+  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
+  for (const [, , action] of ET.ENTRY_ROWS) {
+    const line = r.stdout.slice(r.stdout.indexOf('Owner intent')).split('\n').find(l => l.startsWith(`  ${action} `));
+    expect(p, !!line && line.includes(built.includes(action) ? ' built ' : 'not built'), `help marks ${action} wrongly: ${line}`);
+  }
+  expect(p, r.stdout.includes('Not entered on owner direction: ' + ET.NOT_OWNER_ENTRIES.join(', ')), 'help lacks the "Not entered" line');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

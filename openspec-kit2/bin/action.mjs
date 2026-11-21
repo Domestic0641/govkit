@@ -84,7 +84,7 @@ export function start({action, slug, full = false, unit = null, owner = null, cw
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
-      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
+      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env, prev: state?.label ?? null});
   };
   let warning;
   try { ({warning} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }

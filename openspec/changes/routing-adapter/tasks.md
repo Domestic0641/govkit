@@ -34,9 +34,9 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 5. Entry table and rename (D5, D6)
 
-- [ ] 5.1 New `bin/lib/entry-table.mjs`; `bin/osgk.mjs` `usage()` prints it with built/not built; `check-interface.mjs` compares it with CA A2 (Automated Evidence 6).
-- [ ] 5.2 `bin/lib/session-adapter.mjs` `workspaceRename`; call from the label store per D5's conditions and guards; `workspaceOfFolder` fallback; failure or skip is a printed note only.
-- [ ] 5.3 Stub-Paseo checks for Automated Evidence 7 in `check-session.mjs`.
+- [x] 5.1 New `bin/lib/entry-table.mjs`; `bin/osgk.mjs` `usage()` prints it with built/not built; `check-interface.mjs` compares it with CA A2 (Automated Evidence 6).
+- [x] 5.2 `bin/lib/session-adapter.mjs` `workspaceRename`; call from the label store per D5's conditions and guards; `workspaceOfFolder` fallback; failure or skip is a printed note only.
+- [x] 5.3 Stub-Paseo checks for Automated Evidence 7 in `check-session.mjs`.
 
 ## 6. Text, trace rows and docs
 
