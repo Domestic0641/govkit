@@ -85,6 +85,7 @@ On 2026-11-21 the owner confirmed, with "Yes approve all", the meaning, the name
 - The meaning above and the name `routes-that-start-sessions`. That includes the live runs in T with at most 20 short test sessions, and the boundaries the preview lists. The design and its effect envelope were written after this yes and are checked against it by Plan Review.
 - The pairs: planner Opus 5.5 medium, plan reviewer Opus 5.5 high, executor Opus 5.5 low, test sessions Sonnet 5.5 medium.
 - Change Execute of the plan once Plan Review returns it stable. The owner did not say "plan only".
+- **The test checkout moved.** The preview named `~/Dev/remote-exec-sessions`, which has no Paseo project. At Execute escalation 2 the owner approved running the live proof in `~/Dev/paseo-remote-exec-v2` instead, with no new project or workspace ([`plan-review.md`](plan-review.md)).
 - It did not name the Paseo commands that the live proof runs. `K/docs/test-environment.md` requires each live change's own approval of them. The owner gave it at Plan Review round 1 ("Appprve", [`plan-review.md`](plan-review.md), "Owner decision on RF7"), and the effect envelope records it.
 - It did not cover any change to an accepted specification, a push, a Windows host action, or any write to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
 

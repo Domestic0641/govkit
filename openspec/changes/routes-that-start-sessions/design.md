@@ -6,7 +6,7 @@ Short names:
 - **The base** is `main@bd9ba52b4`, where this change's branch starts.
 - **Sa** is the archived change `session-interface-paseo-adapter` (`openspec/changes/archive/2026-11-19-session-interface-paseo-adapter`); **P1** to **P11** are its design gaps and **F1** to **F18** its failure modes (`design-gaps.md`, `failure-catalogue.md`).
 - **M3** is the archived change `adopt-outcome-cards`; **the marks** are its five Sb rows in `node K/bin/trace.mjs owner`.
-- **T** is the test checkout `~/Dev/remote-exec-sessions`, with its local origin `~/Dev/remote-exec-sessions-origin.git`; **R** is the run folder `~/.cache/osgk-work/sb-live/`, outside the repository.
+- **T** is the test checkout `~/Dev/paseo-remote-exec-v2`, with its Paseo project `paseo-remote-exec-v2` and workspace `wks_30ef9bddcfc166ac`, and no remote. The owner moved the live proof here from `~/Dev/remote-exec-sessions`, which has no Paseo project, at Execute escalation 2 ([`plan-review.md`](plan-review.md)); **R** is the run folder `~/.cache/osgk-work/sb-live/`, outside the repository.
 - **The three claimants** are the three calls that can make a session a target's planner session: an action command's start (`osgk <action> <slug>`), `osgk session start --profile planner`, and the fresh start inside `osgk session return`.
 
 ## Context
@@ -173,16 +173,16 @@ The owner's "Yes approve all" approved the live runs in T with at most 20 short 
 | Effect | Target and purpose | Limits | Recovery and stop |
 |---|---|---|---|
 | Paid test sessions, on `claude-bridge/claude-sonnet-5-5` medium only | The live proof in T (D8) | At most 20 short sessions; 20 minutes a turn; 60 minutes a run | A failed row is not rerun without the owner's word; a setup defect gets one repeat; the 20 used up stops the batch and returns it to the owner |
-| Throwaway checkout | T and its local origin, rebuilt from K with `K/bin/test-env.mjs` | Only T and `~/Dev/remote-exec-sessions-origin.git`. The source `~/Dev/paseo-remote-exec` is read, never written | `build --replace` rebuilds; `check` must pass before each run |
-| Paseo control by the driver and the interface | Start, message, read, close and reopen T's test sessions. The driver runs only `osgk session` commands, and `paseo ls`, `inspect` and `logs` to observe. Through `osgk session`, the kit runs `paseo run`, `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models` | Only agents and workspaces that the driver or the kit creates in T's Paseo project. No new project, nothing sent to any other session, no change to Paseo's configuration. Counted within the 20 test sessions | Each session is closed once its records are copied |
+| Throwaway checkout | T, rebuilt from K with `K/bin/test-env.mjs` | Only T. `~/Dev/remote-exec-sessions`, its origin and its leftover worktree are not touched. The source `~/Dev/paseo-remote-exec` is read, never written | `build --replace` rebuilds; `check` must pass before each run |
+| Paseo control by the driver and the interface | Start, message, read, close and reopen T's test sessions. The driver runs only `osgk session` commands, and `paseo ls`, `inspect` and `logs` to observe. Through `osgk session`, the kit runs `paseo run`, `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models` | Only agents and workspaces that the driver or the kit creates in T's Paseo project `paseo-remote-exec-v2`. No new project and no new workspace for T, nothing sent to any other session, no change to Paseo's configuration. Counted within the 20 test sessions | Each session is closed once its records are copied |
 | Run records | R | Outside the repository; no transcript, session file or raw record committed | Kept after the change for review |
 | Scratch copies | The no-model checks' scratch repositories and fake harnesses | Under the system's temporary folder; removed when the check ends | None needed |
 
 Workers the executor starts and the lifecycle's own sessions and reviews go through `session-handoff.mjs` under the plan's launch authority. They are not envelope effects.
 
-**Writes in this repository:** K (`bin/`, `pi/`, F, S, `docs/`, `trace/`, `README.md`) and this change's folder. Nothing under `.openspec-kit/`, `.agents/`, `openspec/specs/`, `roadmaps/` or `improvements/`. Nothing outside the repository except T, its origin, R and scratch copies; nothing under `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
+**Writes in this repository:** K (`bin/`, `pi/`, F, S, `docs/`, `trace/`, `README.md`) and this change's folder. Nothing under `.openspec-kit/`, `.agents/`, `openspec/specs/`, `roadmaps/` or `improvements/`. Nothing outside the repository except T, R and scratch copies; nothing under `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
 
-**Readiness** is task 8.1: T rebuilt and checked with the guard in place, the guard's test passing, `paseo` listing T's project, and the test pair resolving.
+**Readiness** is task 8.1: T rebuilt and checked with the guard in place, the guard's test passing, `paseo` listing T's project and workspace, the test pair resolving, and T having no remote, so that decision 2's default branch (the primary checkout's branch) is the one in use.
 
 ## Specification impact
 
