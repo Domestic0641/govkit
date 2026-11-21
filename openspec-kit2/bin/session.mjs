@@ -297,9 +297,9 @@ export function startEffects({options: o, plan}, env = process.env) {
   const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings};
   // Sb D1: replacing the caller marks it closing only now that the fresh session started, and closes it when its turn ends
   // (the detached close of `session close` with no reference). A refused or uncertain start returned above, with no mark.
-  // The close's reason is the start's owner words: --approval, else --covered-by (a route passes the disposition's authority
-  // as one of them), else the --reason of a reset.
-  const words = o.approval ?? o['covered-by'] ?? o.reason;
+  // The close's reason is the start's owner words, which come only from --approval. A --covered-by text or a reset's
+  // --reason is not the owner's words: the close then records none, and the fresh session's stored reason and replaces keep the trail.
+  const words = o.approval;
   if (o.replaces && o.replaces === caller(env).reference) { const c = doClose(words ? ['--owner-words', words] : [], {env}); out.replaced = `${c.result}${c.note ? `: ${c.note}` : ''}${c.reason ? ` (${c.reason})` : ''}${c.problems ? `: ${c.problems.join('; ')}` : ''}`; }
   else if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;

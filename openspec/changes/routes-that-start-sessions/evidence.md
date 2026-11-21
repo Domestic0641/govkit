@@ -404,3 +404,18 @@ Checks at the correction tip (before the commit, with every change in the workin
 - `openspec-native.mjs validate routes-that-start-sessions --strict`: valid.
 - `git diff --check` against the merge base: clean. Every changed path is under `openspec-kit2/` or this change's folder.
 - **Limitation:** the live records in R were scored with the earlier `verify.mjs`. Their `Osgk-Context` lines have no reason, so a rescore with the corrected scorer would fail A4 and H2 on that line alone. They are not rescored, because the live runs predate RF2.
+
+## Change Review round 2 correction (RN1)
+
+Base `13294a143`. Applied as `findings.md`'s round 2 table routes RN1, under the owner's "Yes approve all" for this batch. No live run and no test session.
+
+- **RN1, owner words on the self-replace close.** `startEffects` in `K/bin/session.mjs` now passes `--owner-words` to the caller's close only from `--approval`. A `--covered-by` text or a reset's `--reason` is not the owner's words, so the close then records none; the fresh session's stored `reason` and `replaces` keep the trail. The close of a named `--replaces` session already passed only `--approval` and is unchanged.
+- **Check.** `check-session` group 18 adds two cases under `launch-approval: ask-on-escalation` (a project layer in the group's repository), each on its own target: a `--covered-by` replace, and a reset replace (`--covered-by "… reset: …"` with `--reason`). Each starts, leaves an empty `closing` mark and a `replaced` line naming neither text. With the old line restored, both cases fail (the mark holds the covered-by text), so the case tells the two apart.
+- **F wording.** F's `session start` sentence for `--replaces` (D9 item 4) now ends "with the start's owner words as the reason when the start has them". No trace row quotes the sentence; `trace.mjs check` gives `0 problems`.
+
+Checks at the correction tip (before the commit, with every change in the working tree):
+
+- `check-framework` (no `FAIL`), `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` each exit 0 with `0 problems`; `trace.mjs check`: `0 problems`.
+- `node live-check/apparatus/rehearse.mjs`: `0 problems`.
+- `openspec-native.mjs validate routes-that-start-sessions --strict`: valid.
+- `git diff --check`: clean. The changed paths are `openspec-kit2/bin/session.mjs`, `openspec-kit2/bin/check-session.mjs`, `openspec-kit2/framework.md` and this file.

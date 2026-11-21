@@ -5178,7 +5178,7 @@ It derives the repository, the branch, the commit and the default branch from Gi
 5. checks that the session exists in the intended place;
 6. delivers the packet.
 
-If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`, with the start's owner words as the reason.
+If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`, with the start's owner words as the reason when the start has them.
 
 **The packet.** `start`, `branch`, `send` and `return` compose the packet from structured fields. The caller writes none of it, except a task text. It holds:
 

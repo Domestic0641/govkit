@@ -891,7 +891,7 @@ await group(17, 'two worker starts at once for one target: one workspace made, b
 
 // Group 18 (Sb D1, D9 item 4; Change Review RF1): replacing the caller through the real startEffects. A refused or an
 // uncertain start leaves no mark; a started one marks the caller closing with the owner's words, and closes it when its turn ends.
-await group(18, 'replacing the caller: no mark after a refused or uncertain start; after a start, marked closing with the owner\'s words and closed at turn end', async () => {
+await group(18, 'replacing the caller: no mark after a refused or uncertain start; after a start, marked closing with the owner\'s words (from --approval only) and closed at turn end', async () => {
   const p = [], root = join(TMP, 'g18'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
@@ -915,6 +915,19 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
   let closed = false;
   for (let i = 0; i < 40 && !closed; i++) { await new Promise(res => setTimeout(res, 250)); closed = !!h.data().agents.old.archived; }
   expect(p, closed, 'the caller was not closed once its turn ended');
+  // RN1: a --covered-by text and a reset's --reason are not owner words; the close records none
+  // (under ask-on-escalation, where a covered-by launch starts; each on its own target, so no open session overlaps)
+  mkdirSync(join(repo, '.osgk'), {recursive: true});
+  writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  const others = [['old2', 'idea two', ['--covered-by', 'route idea.intent of idea two for idea.research']],
+    ['old3', 'idea three', ['--covered-by', 'route correct plan of review.dispose for idea three, reset: the context is spent', '--reason', 'reset fresh: the context is spent']]];
+  for (const [id, target, extra] of others) {
+    h.add({[id]: {id, name: `planner ${id}`, cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+    const e = {...env, PASEO_AGENT_ID: id}, d = A.requestDir(id, e); mkdirSync(d, {recursive: true}); writeFileSync(join(d, 'ready'), '');
+    ({r} = S.startRun(['--profile', 'planner', '--target', target, '--action', 'idea.intent', '--replaces', id, ...extra], {env: e, cwd: repo}));
+    const m = A.marked(id, 'closing', e) ? readFileSync(join(d, 'closing'), 'utf8') : null;
+    expect(p, r.result === 'started' && m === '' && !extra.some((v, i) => i % 2 && r.replaced?.includes(v)), `a ${extra.at(-2)} replace: ${r.result}${r.problems ? ` ${JSON.stringify(r.problems)}` : ''}, closing mark ${JSON.stringify(m)}, replaced ${r.replaced}`);
+  }
   return p;
 });
 
