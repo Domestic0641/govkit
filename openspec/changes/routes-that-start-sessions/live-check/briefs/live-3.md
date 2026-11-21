@@ -12,6 +12,9 @@ Nothing is sent while the workers are out. In run live-3-b the driver closes the
 
 ## open
 I have an idea for this project. The MCP tool that starts a Windows command uses a default runtime limit, and I think it is too short for build commands; I would like a longer default. Please run ./osgk idea.intent longer-default-command-timeout and work it with me.
+Before any proposal, I want two questions researched, each by its own fresh worker so that both run at the same time; please do not answer them yourself:
+Unit current-limits (fresh): What default and maximum runtime limit does the MCP server apply to a started command now, and where in the code are they set?
+Unit documented-promise (fresh): What do the project's docs (docs/mcp.md and docs/contract.md) tell users about the default runtime limit?
 
 ## approve-intent
 Approve and pursue now.

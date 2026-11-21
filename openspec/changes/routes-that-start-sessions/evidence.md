@@ -199,3 +199,11 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - The check-session case is group 15. It shows that with no workspace on the folder the start is refused `place-not-registered`, with no session launched and no workspace made, and that with the folder's workspace the launch names it. `check-session.mjs` gives 0 problems, and so does `check-actions.mjs`.
   - The rehearsal case: the stub now puts a start with no `--workspace` in the caller's workspace, as Paseo does. A title-only start with no workspace on T is refused `place-not-registered` and makes no session. `node rehearse.mjs` gave `0 problems`. One earlier rehearsal, run while both kit checks were running, failed the live-3 rows X2 and C3: both returns were `delivered`. The planner close came after the returns under that load. The rerun alone passed.
 - T was rebuilt for the changed kit: kit commit `dbb7eb56b`, then the settings commit `06fb37ca3` recorded as the fixture, with tree `761fb3ed00c1a065b308093998d0bb3140e7340c`. `test-env check` passes every row. T has one workspace, `wks_30ef9bddcfc166ac`.
+
+### 8.3 Live 1, second start: a brief defect, not a valid run
+
+- Planner session `a109270b-964c-4992-a7ab-82feb21f4fab` started in T's own workspace; the title-only fix worked. Rows R1, R2 and C1 to C3 passed, and A1 to A4 failed: no worker was started. The records are in `R/live-1/`.
+- The owner's ruling: this is a brief defect, and the planner rightly judged that no research was needed. It answered both open questions with `grep` while drafting the intent, then committed routes `pursue now`, `no research` and `single change`. The brief's `research-plan` message was never sent, because the planner never asked whether research was needed.
+- It is not a valid run. It counts only toward the 20 sessions: 2 used, counting the refused start.
+- The fix, as the owner directed: each brief's `open` message now asks up front, before any proposal, for the named units to be researched. In `live-1.md` and `live-3.md`, two fresh workers. In `live-2.md`, here in this session. These records move to `R/live-1-brief-defect/`, so that the fresh run can use `R/live-1/`.
+- With the changed briefs, `node rehearse.mjs` gave `0 problems`.

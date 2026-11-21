@@ -9,6 +9,8 @@ The owner's messages for Live 2 (design D8). As for Live 1, the driver sends eac
 
 ## open
 I have a small idea for this project: the docs should say plainly how much output a Windows command may print before it is stopped. Please run ./osgk idea.intent document-output-limit and work it with me.
+Before any proposal, I want one question researched, here in this session through the research step (no worker is needed):
+Unit output-limit (here): Does docs/mcp.md state the default of maxOutputBytes, and what default does the code use?
 
 ## approve-intent
 Approve and pursue now.
