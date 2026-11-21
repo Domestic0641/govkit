@@ -68,3 +68,27 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 ### 2.5 Checkers and commit
 
 - `bash /tmp/sb-checkers.sh`: framework, actions, records, session, interface and server all exit 0, and `trace check` reports 0 problems.
+
+### 3.1 A closed planner session brought back
+
+- `returnTo` in `K/bin/session.mjs`: when no planner session is open (and the caller is not the planner), `bringBack` runs under the target lock. It works in this order:
+  1. An effectively new correction routed to `--action` (`contextOf` on the target's ledger, not yet used by a `freshFor`) starts a fresh session with `--fresh-for`, and the closed session stays closed.
+  2. Otherwise the newest closed (or `closing`-marked) planner session of the target in this repository gets the packet through `deliver`. If `hostSession` then shows it is not closed, its `closing` mark is removed and the result is `reopened`.
+  3. If that fails, a fresh start in `--action` follows, with the failure as its `--reason` (stored in its state). Without `--action` the result is `left-in-records`.
+- A target-less return whose `startedBy` is closed or missing, from a caller whose label names a target, goes through the same path for that target. `send` is unchanged and still refuses a closed session.
+- **Limitation:** the packet of such a target-less return was composed before the fallback, so it names no target. The fresh session's "first commit" carries the failure only as the stored `reason`, not as a commit line.
+
+### 3.2 The IF-4 cases (Automated Evidence 4)
+
+- `check-interface` group 4 now covers these cases, with a `sticky` option in the fake harness for a session that stays closed after `send`:
+  - reopened, with the packet sent and `closing` removed;
+  - the reopen fails, then fresh;
+  - no earlier session, then fresh (the existing `started-fresh` case after the sessions are removed);
+  - effectively new (a `revise meaning` entry on `change/add-x`), then fresh, with `plan-n` left closed and sent nothing;
+  - no `--action`, then `left-in-records`;
+  - a target-less return with a closed starter and a labelled target goes to that target's planner path.
+- `node K/bin/check-interface.mjs 4` → `ok 4`.
+
+### 3.3 Checkers and commit
+
+- `bash /tmp/sb-checkers.sh`: every checker exits 0, and `trace check` reports 0 problems.

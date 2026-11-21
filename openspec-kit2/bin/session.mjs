@@ -124,6 +124,9 @@ function main() {
 import {loadChanges, ideasRead, ideaSlugs, loadIdea} from './lib/state.mjs';
 import {readLedgers} from './lib/ledger.mjs';
 import {routeLeadsTo} from './lib/session-ops.mjs';
+import {load as loadFramework} from './lib/framework.mjs';
+import * as AA from './lib/action-admission.mjs';
+const loadFw = () => loadFramework(joinPath(dirOf(toPath(import.meta.url)), '..'));
 function statusOf(repo, kind, name) {
   let ledgers = [];
   try { ledgers = readLedgers(repo, {kind, name}).ledgers.filter(l => l.ledger === (kind === 'change' ? 'change-ledger' : 'idea-ledger')); } catch { return 'no route recorded'; }
@@ -392,18 +395,19 @@ function returnTo({o, me, repo, packet, done, env, cwd, c}) {
     if (open.length > 1) return done({result: 'left-in-records', reason: `more than one session claims ${o.target}: ${open.map(s => s.reference).join(', ')}`});
     if (!open.length) {
       if (me.reference && f.sessions.some(s => s.reference === me.reference && s.profile === 'planner')) return done({result: 'self'});
-      const action = o.action ?? null;
-      if (!action) return done({result: 'left-in-records', reason: `no planner session of ${o.target} is open, and no --action names the action a fresh one would enter`});
-      const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
-      const chk = startChecks(args, {env, cwd});
-      if (chk.problems.length) return done({result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)});
-      chk.plan.packet = packet;
-      const r = startEffects(chk, env);
-      return done(r.result === 'started' ? {result: 'started-fresh', reference: r.reference, name: r.name} : {result: 'left-in-records', reason: `the fresh start was ${r.result}: ${r.detail ?? r.problems?.map(p => p.code).join(', ')}`});
+      return done(bringBack({o, f, me, repo, packet, env, cwd}));
     }
     dest = open[0].reference;
   } else {
-    dest = readSession(me.reference, me, env).startedBy ?? null;
+    const mine = readSession(me.reference, me, env);
+    dest = mine.startedBy ?? null;
+    // Sb D2: a target-less return whose destination is closed or missing goes to the planner of the caller's label's target
+    const t = mine.label?.target ?? null;
+    const gone = !dest || ['closed', 'missing'].includes(AD.hostSession(dest, env).state);
+    if (gone && t && /^(idea|change) \S+$/.test(t)) {
+      try { return claimPlanner(repo, t, () => returnTo({o: {...o, target: t}, me, repo, packet, done, env, cwd, c}), {env}); }
+      catch (e) { if (!(e instanceof TargetBusy)) throw e; return done({result: 'left-in-records', reason: e.message}); }
+    }
     if (!dest) return done({result: 'left-in-records', reason: 'the caller\'s stored state names no session that started it'});
   }
   if (dest === me.reference) return done({result: 'self'});
@@ -416,6 +420,37 @@ function returnTo({o, me, repo, packet, done, env, cwd, c}) {
   }
   const q = deliverOrQueue(dest, {packet, from: me.reference, kind: 'return'}, env, c);
   return done({...q, reference: dest});
+}
+
+// No planner session of the target is open (Sb D2): an effectively new correction routed to the action starts a fresh one,
+// leaving the closed one closed; else the newest closed planner session in this repository is brought back with the packet;
+// else, or when that fails, a fresh one in the named action; else left in the records. Under the caller's target lock.
+function bringBack({o, f, me, repo, packet, env, cwd}) {
+  const action = o.action ?? null, [kind, name] = o.target.split(' ');
+  let note = null;
+  if (action) {
+    const field = loadFw().actions.find(a => a.id === action)?.fields.Context;
+    const ctx = AA.contextOf(field, AA.contextLedgers(repo, {slug: kind === 'idea' ? name : null, change: kind === 'change' ? name : null}),
+      {action, leadsTo: x => routeLeadsTo('review.dispose', x), used: k => f.sessions.some(s => s.profile === 'planner' && s.freshFor === k)});
+    if (ctx.context === 'fresh') return fresh({o, action, packet, env, cwd, extra: ['--fresh-for', ctx.entry.key], note: `an effectively new correction (${ctx.entry.key}): the closed planner session stays closed`});
+  }
+  const closed = f.sessions.filter(s => s.profile === 'planner' && s.label?.target === o.target && s.reference !== me.reference
+    && (s.state === 'closed' || AD.marked(s.reference, 'closing', env)) && sameRepo(s.cwd ?? AD.hostSession(s.reference, env).place, repo));
+  if (closed.length) {
+    const back = closed[0], sent = AD.deliver(back.reference, packet, env), h = sent.ok ? AD.hostSession(back.reference, env) : null;
+    if (sent.ok && h && !['closed', 'missing'].includes(h.state)) { AD.unmark(back.reference, 'closing', env); return {result: 'reopened', reference: back.reference, name: back.name ?? null}; }
+    note = `reopen of ${back.reference} failed: ${sent.ok ? `it is ${h?.state ?? 'unknown'} after the delivery` : sent.detail}`;
+  }
+  if (!action) return {result: 'left-in-records', reason: `no planner session of ${o.target} is open${note ? ` (${note})` : ''}, and no --action names the action a fresh one would enter`};
+  return fresh({o, action, packet, env, cwd, extra: [], note});
+}
+function fresh({o, action, packet, env, cwd, extra, note}) {
+  const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
+  const chk = startChecks(args, {env, cwd});
+  if (chk.problems.length) return {result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)};
+  chk.plan.packet = packet;
+  const r = startEffects(chk, env);
+  return r.result === 'started' ? {result: 'started-fresh', reference: r.reference, name: r.name, ...(note ? {note} : {})} : {result: 'left-in-records', reason: `the fresh start was ${r.result}: ${r.detail ?? r.problems?.map(p => p.code).join(', ')}`};
 }
 
 export function doSend(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {

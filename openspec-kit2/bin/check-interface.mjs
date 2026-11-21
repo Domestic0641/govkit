@@ -64,7 +64,7 @@ if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);cons
 if(a[0]==='logs'){const x=d.agents[a[1]];out(x&&x.reply||'')}
 if(a[0]==='agent'&&a[1]==='update'){const x=d.agents[a[2]]||(d.agents[a[2]]={id:a[2],labels:{}});for(let i=3;i<a.length;i++){if(a[i]==='--name')x.name=a[++i];else if(a[i]==='--label'){const [k,...v]=a[++i].split('=');(x.labels=x.labels||{})[k]=v.join('=')}}save();out('updated')}
 if(a[0]==='agent'&&a[1]==='detach'){const x=d.agents[a[2]];if(x){x.parent=null;save()}out('detached')}
-if(a[0]==='send'){const x=d.agents[a[1]];if(!x){process.stderr.write('not found\\n');process.exit(1)}(x.sent=x.sent||[]).push(fs.readFileSync(opt('--prompt-file'),'utf8'));if(x.archived)x.archived=false;x.status='running';save();out('sent')}
+if(a[0]==='send'){const x=d.agents[a[1]];if(!x){process.stderr.write('not found\\n');process.exit(1)}(x.sent=x.sent||[]).push(fs.readFileSync(opt('--prompt-file'),'utf8'));if(x.archived&&!(d.sticky||[]).includes(x.id))x.archived=false;x.status='running';save();out('sent')}
 if(a[0]==='stop'){const x=d.agents[a[1]];if(x){x.status='idle';save()}out('stopped')}
 if(a[0]==='archive'){const x=d.agents[a[1]];if(!x){process.exit(1)}x.archived=true;x.status='closed';save();out('archived')}
 process.stderr.write('stub: unknown call '+a.join(' ')+'\\n');process.exit(2);
@@ -351,6 +351,10 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   w.stub.set({agents: {...w.stub.data().agents, 'starter-1': {...w.stub.data().agents['starter-1'], archived: true}}});
   r = w.op('work-1', ['return']);
   expect(p, r.out.startsWith('left-in-records') && /is closed/.test(r.out), `starter closed: ${first(r)}`);
+  // the starter closed, and the caller's label names a target: the return goes to that target's planner (Sb D2)
+  w.agent('work-2', {state: {label: {mode: 'GOVERNED', target: 'idea one', action: 'research.execute'}, profile: 'worker', startedBy: 'starter-1'}});
+  r = w.op('work-2', ['return']);
+  expect(p, r.out.startsWith('left-in-records') && /no planner session of idea one is open/.test(r.out), `starter closed, a labelled target: ${r.out.split('\n').slice(0, 3).join(' | ')}`);
   w.agent('lone-1', {state: {label: null, profile: 'worker', startedBy: null}});
   expect(p, w.op('lone-1', ['return']).out.startsWith('left-in-records'), 'no starter recorded');
   // another repository; the harness refuses the delivery.
@@ -364,8 +368,29 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   r = w.op('exec-1', ['return', '--target', 'change add-x']);
   expect(p, r.out.startsWith('left-in-records') && /refused the delivery/.test(r.out), `the harness refuses: ${first(r)}`);
   w.stub.set({fail: null});
+  // Sb D2 (IF-4, Automated Evidence 4): the closed planner session is brought back with the packet, its closing mark removed.
+  const archive = id => w.stub.set({agents: {...w.stub.data().agents, [id]: {...w.stub.data().agents[id], archived: true, status: 'closed'}}});
+  archive('plan-1'); A.mark('plan-1', 'closing', '', w.env);
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery']);
+  expect(p, r.out.startsWith('reopened') && !w.stub.data().agents['plan-1'].archived && w.stub.data().agents['plan-1'].sent?.at(-1).startsWith('[osgk session return] from exec-1') && !A.marked('plan-1', 'closing', w.env), `reopened: ${first(r)}`);
+  // the reopen fails (the session stays closed after the delivery): a fresh one starts, the failure in its reason
+  archive('plan-1'); w.stub.set({sticky: ['plan-1']});
+  let n0 = Object.keys(w.stub.data().agents).length;
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery', '--approval', 'yes, a new planner']);
+  expect(p, r.out.startsWith('started-fresh') && Object.keys(w.stub.data().agents).length === n0 + 1, `reopen fails, then fresh: ${first(r)}`);
+  w.stub.set({sticky: []});
+  // no earlier session (plan-1 and the fresh one gone from the harness and their records): fresh
+  { const ag = w.stub.data().agents; for (const id of Object.keys(ag)) if (id !== 'exec-1') delete ag[id]; w.stub.set({agents: ag}); }
+  // the effectively new correction: a fresh one, the closed one left closed
+  w.agent('plan-n', {state: planner('change add-x')}); archive('plan-n');
+  mkdirSync(join(w.repo.wt, 'openspec/changes/add-x'), {recursive: true});
+  writeFileSync(join(w.repo.wt, 'openspec/changes/add-x/ledger.md'), 'entry: 7\nkind: review disposition\nrecord: change-ledger\naction: review.dispose\nroute: revise meaning\nauthority: owner: "plan-n can go"\ncoverage: effectively new\n\nbody\n');
+  g(w.repo.wt, 'add', '-A'); g(w.repo.wt, 'commit', '-qm', 'ledger');
+  n0 = Object.keys(w.stub.data().agents).length;
+  r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'change.propose', '--approval', 'yes, plan-n can go']);
+  expect(p, r.out.startsWith('started-fresh') && w.stub.data().agents['plan-n'].archived && !w.stub.data().agents['plan-n'].sent && Object.keys(w.stub.data().agents).length === n0 + 1, `effectively new, then fresh: ${first(r)}`);
+  { const ag = w.stub.data().agents; for (const id of Object.keys(ag)) if (id !== 'exec-1') delete ag[id]; w.stub.set({agents: ag}); }
   // no planner open: started-fresh by start's checks; refused by the launch decision: left-in-records with the packet.
-  w.stub.set({agents: {...w.stub.data().agents, 'plan-1': {...w.stub.data().agents['plan-1'], archived: true}}});
   // no planner open and no --action: left-in-records with the reason, and nothing started (escalation after task 9.5).
   const before = Object.keys(w.stub.data().agents).length;
   r = w.op('exec-1', ['return', '--target', 'change add-x', '--approval', 'yes, a new planner']);

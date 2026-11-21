@@ -34,9 +34,9 @@ Design D1 and D9 are the specification.
 
 Design D4 is the specification.
 
-- [ ] 3.1 In `doReturn`, after the open lookup: the effectively new check; else the newest closed planner session in the same repository, sent with `deliver`, checked with `hostSession`, its `closing` mark removed, result `reopened`; a failure falls through with its line stored for the fresh session's first commit; else a fresh start in the named action, or `left-in-records` without one. Apply the same to a target-less return whose destination (`startedBy`) is closed or missing, when the caller's label names a target. `send` keeps refusing a closed session.
-- [ ] 3.2 Add the cases to `check-interface` (group IF-4) with the fake harness: reopened; reopen fails then fresh; no earlier session then fresh; effectively new then fresh with the old one left closed; no `--action` then `left-in-records` (Automated Evidence 4).
-- [ ] 3.3 Run the checkers. Commit this group.
+- [x] 3.1 In `doReturn`, after the open lookup: the effectively new check; else the newest closed planner session in the same repository, sent with `deliver`, checked with `hostSession`, its `closing` mark removed, result `reopened`; a failure falls through with its line stored for the fresh session's first commit; else a fresh start in the named action, or `left-in-records` without one. Apply the same to a target-less return whose destination (`startedBy`) is closed or missing, when the caller's label names a target. `send` keeps refusing a closed session.
+- [x] 3.2 Add the cases to `check-interface` (group IF-4) with the fake harness: reopened; reopen fails then fresh; no earlier session then fresh; effectively new then fresh with the old one left closed; no `--action` then `left-in-records` (Automated Evidence 4).
+- [x] 3.3 Run the checkers. Commit this group.
 
 ## 4. Research is handed on, here or apart
 
