@@ -45,3 +45,11 @@ The run block prints the chain at the tip (`chainRead`/`renderChain`), the artif
 ### 3.4 Group 3 checkers (Automated Evidence 1)
 
 All six checkers and `trace.mjs check` report 0 problems. Group 3 was committed in two commits: task 3.1 alone (a WIP checkpoint after the 50-round run), then 3.2 to 3.4.
+
+### 4.1 `plan written` checks readiness before the commit (D2; Automated Evidence 2)
+
+`route()` in `K/bin/action.mjs` gains `beforeCommit`. The table `BEFORE_COMMIT` keys a check by `<action>/<route>`. A caller may pass its own check, or `null` for none. The check runs in `routeChange` after `prepareChange` and before any write. For `change.write/plan written`, a proposal or design in the change set refuses `meaning-edited (stop)`. Otherwise `readiness()` runs on the worktree. Any failure refuses `plan-not-ready (retry-safe)` with the count, "go back to write-plan", and each exact line. When the plan is ready, the commit message gains `Osgk-Readiness: ready; openspec <v>; <n> delta files rehearsed`. Every sentence of `write-plan` stays on the card. The trace row `write-plan 8–14` records the mark as closed, and `trace.mjs owner` no longer lists it. Proof: `check-actions` group 23 refuses `meaning-edited` (an edited proposal) and readiness checks 1, 3, 4 and 5, each with its exact line, with `change/alpha`, the index and the worktree status unchanged. A ready plan is committed with `Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed`. The control is the unready plan of check 3, routed with `beforeCommit: null`: it commits, with no readiness trailer, so the refusal case depends on the hook. Check 6 (the rehearsal) is covered by group 21 against the real 1.14.1. Result: ok.
+
+### 4.2 Group 4 checkers
+
+All six checkers and `trace.mjs check` report 0 problems. Result: ok.

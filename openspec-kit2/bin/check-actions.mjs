@@ -1461,6 +1461,44 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
   return p;
 });
 
+// Group 23: the route `plan written` checks readiness before the commit (C4 task 4.1, design D2; Automated Evidence 2).
+await group(23, 'plan written: meaning-edited and each readiness failure refused with nothing committed; a ready plan committed with Osgk-Readiness; without the hook an unready plan commits', async () => {
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  const setup = (n, o = {}) => {
+    const c = scratchChange(join(TMP, `g23-${n}`), {design, ...o}), ref = `sess-23-${n}`;
+    const env = {...labelled(join(TMP, `g23-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const s = {env, me: A.caller(env)};
+    try { AC.start({action: 'change.write', slug: 'alpha', cwd: c.wt, env, me: s.me, find: none}); } catch (e) { p.push(`${n}: the start refused: ${e.message}`); }
+    readCard(s.me, env, 'change.write');
+    return {c, s};
+  };
+  const go = ({c, s}, o = {}) => { try { return AC.route({action: 'change.write', routeName: 'plan written', cwd: c.wt, env: s.env, me: s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
+  const snap = c => [G(c.repo, ['rev-parse', 'change/alpha']).trim(), G(c.wt, ['diff', '--cached', '--name-only']), G(c.wt, ['status', '--porcelain'])].join('|');
+  const refused = (what, x, re, o) => { const before = snap(x.c), r = go(x, o);
+    expect(p, r.error && re.test(r.error) && snap(x.c) === before, `${what}: ${r.error ?? r.output?.slice(0, 200)}; HEAD and the index unchanged: ${snap(x.c) === before}`); };
+  // the proposal edited: meaning-edited, before readiness runs
+  let x = setup('meaning'); appendFileSync(join(x.c.F, 'proposal.md'), 'edited\n');
+  refused('meaning-edited', x, /^meaning-edited \(stop\): openspec\/changes\/alpha\/proposal\.md changed in the worktree since the approval commit\. .*Nothing was committed\.$/s);
+  // each readiness failure: the exact line, "go back to write-plan", nothing committed
+  x = setup('proof', {tasks: TASKS_OK + '- [ ] 1.3 No proof here. Depends on: none.\n'});
+  refused('check 3', x, /^plan-not-ready \(retry-safe\): plan-readiness found 1 failure; go back to write-plan, .*Nothing was committed\.\n- check 3: a task has no Proof: field with text: - \[ \] 1\.3 No proof here/);
+  const unready = x;
+  x = setup('done', {done: 3}); refused('check 4', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 4: done item 3 of idea one is named by no task's Proof: or Owner observes:$/);
+  x = setup('ledger'); x.c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  refused('check 5', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
+  x = setup('status'); x.c.os.set({status: {alpha: {...statusOf(x.c.wt, 'alpha'), isPlanningComplete: false}}});
+  refused('check 1', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 1: openspec status reports isPlanningComplete false$/);
+  // a ready plan: committed with the trailer
+  x = setup('ok'); let r = go(x);
+  const tip = G(x.c.repo, ['rev-parse', 'change/alpha']).trim(), msg = G(x.c.repo, ['log', '-1', '--format=%B', tip]);
+  expect(p, !r.error && r.commit === tip && /\nOsgk-Readiness: ready; openspec 1\.14\.1; 0 delta files rehearsed\n/.test(msg) && /Osgk-Route: plan written\n/.test(msg), `a ready plan: ${r.error ?? msg}`);
+  // the control: with the hook removed, the unready plan commits, so the refusal case would fail
+  r = go(unready, {beforeCommit: null});
+  expect(p, !r.error && r.commit && !/Osgk-Readiness/.test(G(unready.c.repo, ['log', '-1', '--format=%B', r.commit])), `without the hook: ${r.error ?? 'committed'}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

@@ -40,8 +40,8 @@ Design D1 is the specification.
 
 Design D2 is the specification.
 
-- [ ] 4.1 Add the `beforeCommit` hook to `route()` in `K/bin/action.mjs`, run after the drafts are prepared and before any write. For `plan written`, refuse `meaning-edited` when the proposal or design is in the change set, run `plan-readiness`, refuse `plan-not-ready (retry-safe)` with each failure and "go back to write-plan", and on success commit with `Osgk-Readiness: ready; openspec <version>; <n> delta files rehearsed`. Keep every sentence of `write-plan` on the card; close the mark `write-plan 8–14` in `K/trace/table/actions.md` as satisfied by this refusal (D2). Proof (Automated Evidence 2): `check-actions` gives each readiness failure refused with nothing committed (HEAD and the index unchanged), and a ready plan committed with the trailer; a copy with the hook removed commits an unready plan, so the case fails. Depends on: 2.2, 3.2.
-- [ ] 4.2 Run the checkers. Commit this group.
+- [x] 4.1 Add the `beforeCommit` hook to `route()` in `K/bin/action.mjs`, run after the drafts are prepared and before any write. For `plan written`, refuse `meaning-edited` when the proposal or design is in the change set, run `plan-readiness`, refuse `plan-not-ready (retry-safe)` with each failure and "go back to write-plan", and on success commit with `Osgk-Readiness: ready; openspec <version>; <n> delta files rehearsed`. Keep every sentence of `write-plan` on the card; close the mark `write-plan 8–14` in `K/trace/table/actions.md` as satisfied by this refusal (D2). Proof (Automated Evidence 2): `check-actions` gives each readiness failure refused with nothing committed (HEAD and the index unchanged), and a ready plan committed with the trailer; a copy with the hook removed commits an unready plan, so the case fails. Depends on: 2.2, 3.2.
+- [x] 4.2 Run the checkers. Commit this group.
 
 ## 5. The reviewer session and `reviewer-dispatch`
 

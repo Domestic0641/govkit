@@ -17,6 +17,7 @@ import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, CHANGE_ACTIONS, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
 import {admitChange, openItemsChange, planProgress, runBlockChange} from './lib/change-start.mjs';
+import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
@@ -141,20 +142,37 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
 }
 
+// The checks a route runs after its drafts are prepared and before any write (C4 D2): `<action>/<route>` → fn({repo, wt, name,
+// files, env}) returning null (go on, no trailer), {trailer} (go on, the trailer added to the commit) or {refusal} (nothing is
+// written). Generic, so that later routes may name their own; only `plan written` has one.
+export const BEFORE_COMMIT = {
+  'change.write/plan written': ({repo, wt, name, files, env}) => {
+    const frozen = files.filter(f => [`openspec/changes/${name}/proposal.md`, `openspec/changes/${name}/design.md`].includes(f.path)).map(f => f.path);
+    if (frozen.length) return {refusal: `meaning-edited (stop): ${frozen.join(' and ')} changed in the worktree since the approval commit. The proposal and design are frozen: what undermines them leaves through the meaning check (meaning-still-holds), not through an edit here. Nothing was committed.`};
+    const r = readiness({repo, wt, name, env});
+    if (!r.ok) return {refusal: [`plan-not-ready (retry-safe): plan-readiness found ${r.lines.length} failure${r.lines.length === 1 ? '' : 's'}; go back to write-plan, fix each, and run the route again. Nothing was committed.`, ...r.lines.map(l => `- ${l}`)].join('\n')};
+    return {trailer: readinessTrailer(r)};
+  },
+};
+
 // A change target's route (C4 D1, "The route side"): the label is `change <name>`; the route commits the change folder's files
 // in the worktree on change/<name> and nothing on ideas.
-function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch}) {
+function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit}) {
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const ad = admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  // C4 D2: the check before the commit
+  const hook = beforeCommit !== undefined ? beforeCommit : BEFORE_COMMIT[`${action}/${r.name}`] ?? null;
+  const checked = hook ? hook({repo: place.primary, wt: ad.wt, name, files: pc.files, env}) : null;
+  if (checked?.refusal) throw new Refusal(checked.refusal);
   const go = () => {
     const plan = settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
     const out = []; let made = null;
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
-      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
+      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
       try { made = commitChange({wt: ad.wt, name, files: pc.files, msg}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
     }
@@ -183,7 +201,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, launch = {doReturn, startRun}}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), routes = routesOf(a);
@@ -200,7 +218,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (isChange) {
     if (change !== null && change !== slug) throw new Refusal(`bad-option (retry-safe): this session's label is for change ${slug}; --change ${change} names another. Nothing was committed.`);
     let dec; try { dec = decide(r, decided); } catch (e) { throw new Refusal(e.message); }
-    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch});
+    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit});
   }
   const mw = action === 'change.propose' && r.name === 'meaning written';
   if (mw && !/^[a-z0-9][a-z0-9.-]*$/.test(change ?? '')) throw new Refusal(`needs-change (retry-safe): the route "meaning written" needs --change <name>, the change the owner approved. Nothing was committed.`);
