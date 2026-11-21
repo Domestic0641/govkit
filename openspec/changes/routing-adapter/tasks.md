@@ -40,11 +40,11 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 6. Text, trace rows and docs
 
-- [ ] 6.1 F: `routing.entry-action` (names `./osgk help`); helper `admission` (idea/change kinds, recorded direction); command `session` (`start`, `branch`, `--from-follow-up` built) and `session-label` (`direction`); `idea.intent` and `change.propose` route elsewhere (`--to`, two forms); `sessions.from-a-follow-up` and the "Two things are not built yet" paragraph (only the reviewer profile stays unbuilt).
-- [ ] 6.2 CA A2 (printed by `osgk help`) and A4 (`--to`, second form). HA L3 and the Paseo rename row (built).
-- [ ] 6.3 One row in `trace/table/` for each changed sentence of F; `node bin/trace.mjs check` passes.
-- [ ] 6.3a Check for Automated Evidence 9 (owner feedback through the default `findings` route) in `bin/check-actions.mjs`.
-- [ ] 6.4 All K checkers pass at this group's commit (Automated Evidence 1); Automated Evidence 8 scope diff recorded.
+- [x] 6.1 F: `routing.entry-action` (names `./osgk help`); helper `admission` (idea/change kinds, recorded direction); command `session` (`start`, `branch`, `--from-follow-up` built) and `session-label` (`direction`); `idea.intent` and `change.propose` route elsewhere (`--to`, two forms); `sessions.from-a-follow-up` and the "Two things are not built yet" paragraph (only the reviewer profile stays unbuilt).
+- [x] 6.2 CA A2 (printed by `osgk help`) and A4 (`--to`, second form). HA L3 and the Paseo rename row (built).
+- [x] 6.3 One row in `trace/table/` for each changed sentence of F; `node bin/trace.mjs check` passes.
+- [x] 6.3a Check for Automated Evidence 9 (owner feedback through the default `findings` route) in `bin/check-actions.mjs`.
+- [x] 6.4 All K checkers pass at this group's commit (Automated Evidence 1); Automated Evidence 8 scope diff recorded.
 
 ## 7. Live proof (D7)
 

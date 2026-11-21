@@ -633,6 +633,14 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   s = setup('blocked'); intent(s);
   r = route(s, 'blocked');
   expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n'), `blocked: ${r.error ?? r.output}`);
+  // owner feedback (CA A3; Automated Evidence 9): drafted as an open review line, it leaves by the default findings route to review.dispose, not built
+  s = setup('feedback'); intent(s);
+  const fb = nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the objective is vague', '--summary', 'owner feedback',
+    '--subject', 'intent', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › intent', '--json'], {env: s.env, cwd: s.repo});
+  const lf = join(s.repo, 'ideas/one/ledger.md');
+  if (existsSync(lf)) writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open: the objective is vague; evidence: the owner said so; smallest remedy: restate it; affects the intent\n$2'));
+  r = route(s, 'findings');
+  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
   // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
   s = setup('moved'); intent(s);
   r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});

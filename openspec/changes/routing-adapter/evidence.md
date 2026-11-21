@@ -72,3 +72,10 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
 
 ### 5.3 Stub-Paseo checks (Automated Evidence 7)
 - `check-session.mjs` group 21: first write, same-title no-op, later write, worker not following, planner following, DIRECT label, the guards (title taken, other session, two workspaces, none), a failure, the fallback with one and two, and `store` with and without `prev`. The stub gained `workspace rename`.
+
+### 6.1–6.4 Text, trace rows, docs
+- `framework.md`: `routing.entry-action` gains "The table" (`./osgk help`); command `session`'s "Two things are not built yet" is now "One thing" (the reviewer profile) and `--from-follow-up` is described as built (`--action`, `--slug`, `exists`, the caller's launch act); `sessions.from-a-follow-up` names `--action` and `--slug` and the `exists` result; command `session-label` names `direction`; `idea.intent`'s and `change.propose`'s route-elsewhere notes name `--to` and `--entry` and the follow-up. Helper `admission`'s direction text was written in group 1.
+- Trace rows: `trace/table/always-on.md` (New text for `routing.entry-action`) and `trace/table/rules.md` (`sessions.from-a-follow-up` sentences 1.2 and 5.1 shortened, one New text line). `node bin/trace.mjs check`: 0 problems.
+- Docs: `cutover-adapter.md` A2 (printed by `osgk help`) and A4 (`--to`, the follow-up, the second form); `harness-adapters.md` L3's rename is built.
+- 6.3a: `check-actions.mjs` group 5 drafts owner feedback as an open review line in the idea's ledger and takes the default `findings` route: committed with `idea.intent → review.dispose: findings`, then `not-built` at `review.dispose`.
+- 6.4, Automated Evidence 1: `check-framework`, `check-actions`, `check-records`, `check-server`, `check-session`, `check-interface` and `trace.mjs check` all report no failure at this group's commit. Automated Evidence 8: `git diff <merge-base>..HEAD --stat` names only paths under `openspec-kit2/` and `openspec/changes/routing-adapter/`.

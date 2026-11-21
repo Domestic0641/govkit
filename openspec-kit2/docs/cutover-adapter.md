@@ -10,7 +10,7 @@ The target kinds are **idea** and **change**. Today's roadmap target is an idea 
 
 ## A2 · Entry actions
 
-The entry table that replaces today's entry routes (`routing.entry-action`, "Latest admitted action"):
+The entry table that replaces today's entry routes (`routing.entry-action`, "Latest admitted action"). `osgk help` prints it, with each action marked built or not built (`bin/lib/entry-table.mjs`; `check-interface` compares the two):
 
 | Owner intent | Target | Entry action | v1 entry it replaces |
 |---|---|---|---|
@@ -31,11 +31,11 @@ Owner feedback on drafted or approved work is written as an open review line and
 
 ## A4 · Route elsewhere
 
-The **route elsewhere** escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. `routing.primary-idea-first` carries it out:
+The **route elsewhere** escape of `idea.intent` and `change.propose` arrives at `governance.routing` with the idea's intent and research. The route is taken with `--to "<idea <slug> | change <name>>" --entry <action id>`, which names the existing target and its entry action. `routing.primary-idea-first` carries it out:
 
 1. The existing target is the primary. Its ordinary action is entered with the intent and research that were passed.
-2. The idea that was routed is the other side. If it has committed records, a follow-up for it says that it is to be closed.
-3. Once the primary has committed what it took, the routed idea's own action closes it with a trace (`routing.close-with-a-trace`). It takes **route elsewhere** again, now with its trace complete, and that route writes the disposition.
+2. The idea that was routed is the other side. If it has committed records, the route commits a follow-up for it that says it is to be closed. The route then starts the entry action's planner session for the target, or sends the work to the planner session it has; an entry action that is not built starts nothing.
+3. Once the primary has committed what it took, the routed idea's own action closes it with a trace (`routing.close-with-a-trace`). It takes **route elsewhere** again (the second form), now with its trace complete and the follow-up listed in the disposition's open items, and that route writes the disposition and marks the follow-up done in the same commit.
 4. This second **route elsewhere** has nothing left to route, because the primary already holds the content. Routing reports the close, names the target and the commit, and enters no action.
 
 If nothing was written for the routed idea, nothing is recorded. Its writes are the record template's and the route's.
