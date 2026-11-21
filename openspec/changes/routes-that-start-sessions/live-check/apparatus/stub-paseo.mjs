@@ -129,13 +129,16 @@ async function waitIdle(id, ms) { const end = Date.now() + ms; while (Date.now()
 const [c1, c2] = a;
 if (c1 === '__run') { await runner(c2); process.exit(0); }
 if (c1 === 'project' && c2 === 'ls') out([{projectId: 'prj_stub', name: 'stub-project', path: process.env.STUB_T}]);
-if (c1 === 'workspace' && c2 === 'ls') out([{workspaceId: 'wks_stub', project: 'stub-project', name: 'stub-project', cwd: process.env.STUB_T}, ...ws()]);
+if (c1 === 'workspace' && c2 === 'ls') out([...(process.env.STUB_NO_WS ? [] : [{workspaceId: 'wks_stub', project: 'stub-project', name: 'stub-project', cwd: process.env.STUB_T}]), ...ws()]);
 if (c1 === 'workspace' && c2 === 'create') { const w = {workspaceId: `wks_${ws().length + 1}`, project: 'stub-project', name: opt('--title'), cwd: opt('--path')}; writeJson(join(HOME, 'workspaces.json'), [...ws(), w]); out(w); }
 if (c1 === 'workspace' && c2 === 'archive') { writeJson(join(HOME, 'workspaces.json'), ws().filter(w => w.workspaceId !== a[2])); out('archived'); }
 if (c1 === 'provider' && c2 === 'ls') out([{provider: 'pi', status: 'available'}]);
 if (c1 === 'provider' && c2 === 'models') out([{id: 'claude-bridge/claude-sonnet-5-5', thinkingOptionIds: ['low', 'medium', 'high']}]);
 if (c1 === 'run') {
-  const n = readdirSync(join(HOME, 'agents')).length + 1, id = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`, cwd = opt('--cwd');
+  const n = readdirSync(join(HOME, 'agents')).length + 1, id = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  // as Paseo: with no --workspace, an agent-scoped caller's session goes to the caller's workspace, whatever --cwd says
+  const caller = process.env.PASEO_AGENT_ID && existsSync(join(dirOf(process.env.PASEO_AGENT_ID), 'meta.json')) ? meta(process.env.PASEO_AGENT_ID) : null;
+  const cwd = !opt('--workspace') && caller ? caller.cwd : opt('--cwd');
   const sd = join(A.sessionsRoot(), `--stub-${n}--`); mkdirSync(sd, {recursive: true}); mkdirSync(dirOf(id), {recursive: true});
   const labels = {}; for (let i = 0; i < a.length; i++) if (a[i] === '--label') { const [k, ...v] = a[i + 1].split('='); labels[k] = v.join('='); }
   const m = {id, cwd, file: join(sd, `2026-11-21T00-00-${String(n).padStart(2, '0')}-000Z_pi-${n}.jsonl`), name: opt('--title'), labels, provider: opt('--provider'), model: opt('--model'), thinking: opt('--thinking'), workspace: opt('--workspace'), archived: false, created: new Date().toISOString()};

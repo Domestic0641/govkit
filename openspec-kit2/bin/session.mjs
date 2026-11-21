@@ -268,6 +268,10 @@ export function startEffects({options: o, plan}, env = process.env) {
     const ws = AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env);
     if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : 'place-not-registered', fix: ws.detail}], packet};
     workspace = ws.id;
+  } else {
+    const ws = AD.workspaceOfFolder(where.place, env);
+    if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : 'place-not-registered', fix: ws.detail}], packet};
+    workspace = ws.id;
   }
   const state = {label, profile: o.profile, startedBy: me.reference, pair: {...pair, source: plan.pairSource},
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),

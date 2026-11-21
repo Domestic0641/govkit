@@ -606,7 +606,7 @@ else if(a[0]==='project'&&a[1]==='create'){const p={projectId:'prj_'+(d.projects
 else if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived));
 else if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 else if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
-else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null};save();out({agentId:id,status:'running'})}
+else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null};save();out({agentId:id,status:'running'})}
 else if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x){code=1}else out({Id:x.id,Name:x.name,Provider:x.provider||'pi',Model:x.model||'m',Thinking:x.thinking||'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:x.parent||null})}
 else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status||'idle',cwd:x.cwd})))}
 else if(a[0]==='logs')out('');
@@ -620,7 +620,8 @@ if(text)console.log(text);process.exit(code);
 `);
   chmodSync(bin, 0o755);
   const data = () => JSON.parse(readFileSync(file, 'utf8'));
-  return {bin, data, add: agents => { const d = data(); Object.assign(d.agents, agents); writeFileSync(file, JSON.stringify(d)); }};
+  return {bin, data, add: agents => { const d = data(); Object.assign(d.agents, agents); writeFileSync(file, JSON.stringify(d)); },
+    addWorkspaces: ws => { const d = data(); d.workspaces.push(...ws); writeFileSync(file, JSON.stringify(d)); }};
 }
 // One claimant, in a process of its own: action (an action command's start), start (`session start --profile planner`),
 // return (`session return --target --action`, which starts a fresh planner session when none is open). Prints one JSON line.
@@ -818,6 +819,35 @@ await group(14, 'the guard: each pattern refused as ~, $HOME and the absolute pa
     const r = await call(tool, input);
     expect(p, r === undefined, `an ordinary call is refused: ${tool} ${JSON.stringify(input)}: ${JSON.stringify(r)}`);
   }
+  return p;
+});
+
+// Group 15: a title-only start (no target) names the existing harness workspace of its folder, found and never made; with
+// none it is refused place-not-registered and launches nothing. Paseo would otherwise put it in the caller's workspace.
+await group(15, 'a title-only start: the folder\'s existing workspace named, a target\'s workspace on the folder passed over; none, refused place-not-registered with nothing made', async () => {
+  const p = [], root = join(TMP, 'g15'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'boss', cwd: join(root, 'elsewhere'), status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const task = join(root, 'task.md'); writeFileSync(task, 'An idea.\n');
+  const start = () => S.startRun(['--profile', 'planner', '--title', 'an idea', '--approval', 'Start it.', '--task-file', task, '--task-by', 'owner'], {env, cwd: repo}).r;
+  const agents = () => Object.keys(h.data().agents).length;
+  // none on the folder (a target's own workspace there does not count)
+  h.addWorkspaces([{workspaceId: 'wks_t', project: 'primary', name: 'idea one', isolation: 'local', cwd: repo}]);
+  const n0 = agents(), r0 = start();
+  expect(p, r0.result === 'refused' && r0.problems?.[0]?.code === 'place-not-registered', `no workspace on the folder: not refused place-not-registered: ${JSON.stringify(r0).slice(0, 300)}`);
+  expect(p, agents() === n0, 'no workspace on the folder: a session was launched');
+  expect(p, h.data().workspaces.length === 1, 'no workspace on the folder: a workspace was made');
+  // the folder's own workspace
+  h.addWorkspaces([{workspaceId: 'wks_f', project: 'primary', name: 'primary', isolation: 'local', cwd: repo}]);
+  const r1 = start(), a1 = h.data().agents[r1.reference];
+  expect(p, r1.result === 'started', `with the folder's workspace: not started: ${JSON.stringify(r1).slice(0, 300)}`);
+  expect(p, a1?.workspace === 'wks_f', `the launch did not name the folder's workspace: ${a1?.workspace}`);
+  expect(p, h.data().workspaces.length === 2, 'a workspace was made');
   return p;
 });
 

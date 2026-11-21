@@ -37,6 +37,11 @@ try {
   const c = JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', TMP, '--title', 'executor', '--provider', 'pi', '--model', 'claude-bridge/claude-sonnet-5-5', '--thinking', 'medium', 'hold: reply only ready']).out);
   env.PASEO_AGENT_ID = c.agentId;
   const D = (...a) => sh(process.execPath, [join(HERE, 'driver.mjs'), ...a]);
+  // a title-only start where T has no harness workspace: refused place-not-registered, and no session is made
+  { writeFileSync(join(TMP, 'task.md'), 'An idea.\n'); const n0 = JSON.parse(sh(env.OSGK_PASEO_CLI, ['ls', '--all', '--json']).out).length;
+    const r = sh(join(T, 'osgk'), ['session', 'start', '--profile', 'planner', '--title', 'no-workspace', '--approval', 'Start it.', '--task-file', join(TMP, 'task.md'), '--task-by', 'owner', '--json'], {cwd: T, env: {...env, STUB_NO_WS: '1'}});
+    const d = (() => { try { return JSON.parse(r.out); } catch { return null; } })(), n1 = JSON.parse(sh(env.OSGK_PASEO_CLI, ['ls', '--all', '--json']).out).length;
+    step('a title-only start with no workspace on its folder is refused place-not-registered and makes no session', {ok: d?.result === 'refused' && d.problems?.[0]?.code === 'place-not-registered' && n1 === n0, out: r.out, err: r.err}); }
   for (const [run, seq] of [['live-1-r1', ['approve-intent', 'research-plan']], ['live-2-r1', ['approve-intent', 'research-plan']], ['live-3-b-r1', ['approve-intent', ['research-plan', '--close-when-workers', '2']]]]) {
     if (run.startsWith('live-3')) env.REHEARSAL_SLOW = '4000'; else delete env.REHEARSAL_SLOW;
     if (!step(`${run}: start`, D('start', run)).ok) continue;
