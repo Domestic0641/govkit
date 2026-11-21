@@ -365,7 +365,7 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   // the starter closed, and the caller's label names a target: the return goes to that target's planner (Sb D2)
   w.agent('work-2', {state: {label: {mode: 'GOVERNED', target: 'idea one', action: 'research.execute'}, profile: 'worker', startedBy: 'starter-1'}});
   r = w.op('work-2', ['return']);
-  expect(p, r.out.startsWith('left-in-records') && /no planner session of idea one is open/.test(r.out), `starter closed, a labelled target: ${r.out.split('\n').slice(0, 3).join(' | ')}`);
+  expect(p, r.out.startsWith('left-in-records') && /no planner session of idea one is open/.test(r.out) && /^target: idea one$/m.test(r.out.slice(r.out.indexOf('packet'))), `starter closed, a labelled target (the packet names it, Change Review RF5): ${r.out.split('\n').slice(0, 3).join(' | ')}`);
   w.agent('lone-1', {state: {label: null, profile: 'worker', startedBy: null}});
   expect(p, w.op('lone-1', ['return']).out.startsWith('left-in-records'), 'no starter recorded');
   // another repository; the harness refuses the delivery.
@@ -389,6 +389,8 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   let n0 = Object.keys(w.stub.data().agents).length;
   r = w.op('exec-1', ['return', '--target', 'change add-x', '--action', 'review.delivery', '--approval', 'yes, a new planner']);
   expect(p, r.out.startsWith('started-fresh') && Object.keys(w.stub.data().agents).length === n0 + 1, `reopen fails, then fresh: ${first(r)}`);
+  { const ref = (r.out.match(/^started-fresh (\S+)/m) ?? r.out.match(/reference: (\S+)/) ?? [])[1], st = ref ? A.pendingRequests(ref, w.env).at(-1)?.state : null;
+    expect(p, /^fresh, the closed planner session plan-1 could not be reopened: /.test(st?.pendingContext ?? ''), `the failed reopen's line is not stored for the fresh session's first commit (D4 step 3, RF5): ${ref} ${JSON.stringify(st?.pendingContext)}`); }
   w.stub.set({sticky: []});
   // no earlier session (plan-1 and the fresh one gone from the harness and their records): fresh
   { const ag = w.stub.data().agents; for (const id of Object.keys(ag)) if (id !== 'exec-1') delete ag[id]; w.stub.set({agents: ag}); }

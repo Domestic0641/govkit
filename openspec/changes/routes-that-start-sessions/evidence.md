@@ -17,7 +17,7 @@ The change lets an action's route start, find and bring back the sessions that d
 
 **Live (real model, test project T)**
 
-- Live 1, research in two fresh workers: both returned to the planner with no manual step, and the route committed both reports.
+- Live 1, research in two fresh workers: both returned to the planner with no manual step, and the route committed both reports. The planner did not wait on the returns: it committed `research complete` from its own `session wait`, and the two returns arrived afterwards as one queued packet. One kit defect showed in this run: the start packet did not name the worker's unit, so one worker asked for it (fixed before Live 3, owner-approved, 8.4).
 - Live 2, research in the same session: the same records and commit, with `here ×1`.
 - Live 3, never a second planner: one planner session in each of three valid runs (b, c and d). In live-3-d the planner was closed while both workers were out; the first return reopened it, the second was queued and delivered, and no fresh one started.
 - Live 4, the route-only failure modes: F1, F2, F11 and F18 shown handled; F3 shown for a closed planner.
@@ -27,10 +27,16 @@ The change lets an action's route start, find and bring back the sessions that d
 - F3's `started-fresh` and `left-in-records`, and F4's `self`, were not reached live; they rest on Automated Evidence 4.
 - live-3-b's closed run failed because planners wait in their turn (escalation 3); live-3-d passed after the driver closed mid-turn.
 - live-3-c's A2 was scored with the window the planner set in escalation 4.
+- Closing a planner session before its workers have finished archives the target's workspace while the workers still work in it (Change Review RF6). The behaviour is the base's (`closeOne` is unchanged), and a later start reuses the workspace by its title, so it leaves clutter, not a second workspace. It is returned to the item that owns cleanup (HA L6, `branch-cleanup`).
+
+**Which kit each live run used**
+
+- Each run used T rebuilt from K at the tip of that time; the later kit fixes were not in the earlier runs. live-1-refused: T's kit commit `45220eac4`. live-1-brief-defect, live-1 and live-2: `dbb7eb56b` (with the title-only start fix). live-3-a: `08d4872e8` (with the unit in the start packet). live-3-b to d: `2f364f06c` (with one workspace for two starts at once). None of them had the Change Review round 1 corrections, which are proven with no model only.
 
 **Not tested**
 
 - The effectively new path live (planned for R2b); the race live; a worker that ends without returning; other model pairs.
+- In the no-model race proof, the route claimant does not commit a route (no built route leads to `idea.intent`), so the commit step itself is not inside the race (2.4).
 
 **How to look at T in Paseo (Human Acceptance 1)**
 
@@ -98,7 +104,7 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - a refused fresh start: exit 1, the commit kept, "old-p stays the planner session", one launch;
   - D9, idea ledger: `review.dispose`'s `revise objective` (not built, so `settleRoute` directly) settles `fresh` with the line and `--fresh-for idea-ledger #3`;
   - `--reset fresh --reason "the context is full"`: the commit carries `Osgk-Context: fresh, the context is full`, the start passes `--reason`.
-- The mark after the start (task 2.3) is in the code path but is not driven by group 16, whose launches are stubbed. Live 1–4 exercise it.
+- The mark after the start (task 2.3) is in the code path but is not driven by group 16, whose launches are stubbed. No live run drove it either: no live run replaced its caller. Corrected at Change Review round 1 (RF1): `check-session` group 18 now drives it through the real `startEffects` with the fake harness (see "Change Review round 1 corrections").
 - `check-session` group 12 adds three pairs: route × start, route × return, and nested × start. The route claimant runs route()'s hand-on under `claimPlanner`: `settleRoute` (with `--reset fresh`), then `startRun`, or `doReturn` to the planner it found. The nested claimant runs the start in a child process that inherits the token. 50 rounds each, one winner a round. **Limitation:** the route claimant does not commit a route (no built route leads to `idea.intent`), so the commit step itself is not inside the race.
 - Found while doing this: under `always-ask`, a reset's `--covered-by` is refused, so `--reset` now passes `--approval` when owner words are given.
 
@@ -113,7 +119,7 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   2. Otherwise the newest closed (or `closing`-marked) planner session of the target in this repository gets the packet through `deliver`. If `hostSession` then shows it is not closed, its `closing` mark is removed and the result is `reopened`.
   3. If that fails, a fresh start in `--action` follows, with the failure as its `--reason` (stored in its state). Without `--action` the result is `left-in-records`.
 - A target-less return whose `startedBy` is closed or missing, from a caller whose label names a target, goes through the same path for that target. `send` is unchanged and still refuses a closed session.
-- **Limitation:** the packet of such a target-less return was composed before the fallback, so it names no target. The fresh session's "first commit" carries the failure only as the stored `reason`, not as a commit line.
+- **Limitation (corrected at Change Review round 1, RF5):** the packet of such a target-less return was composed before the fallback, so it named no target, and the fresh session carried a failed reopen only as its stored `reason`, not as a commit line. Both now follow D2 and D4 step 3; see "Change Review round 1 corrections".
 
 ### 3.2 The IF-4 cases (Automated Evidence 4)
 
@@ -378,3 +384,23 @@ Each of Sa's route-only failure modes, with the observation in Live 1 to 3 that 
 
 - At the end, `check-interface` group 2 failed one case, "a titled session". It still expected the old title-only start with no workspace; the owner-approved title-only fix (8.3) changed that behaviour, and the 8.3 record names only `check-session` and `check-actions`. The case now expects `place-not-registered` with nothing made when the folder has no workspace of its own, and the folder's workspace named once it has one, as check-session group 15 does. This is a check matched to approved behaviour, not a change to it.
 - Then, at the delivered tip: `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface` and `check-server` exit 0 with no failed case; `trace.mjs check` and `rehearse.mjs` give `0 problems`; `openspec-native.mjs validate routes-that-start-sessions --strict` says the change is valid; `git diff --name-only bd9ba52b4..HEAD` names no path outside K and this change's folder (Automated Evidence 1 and 8).
+
+## Change Review round 1 corrections
+
+Base `86c9f470b`. Applied as `findings.md`'s Stage 2 table routes them, under the owner's "Yes approve all" for this batch. No live run and no test session.
+
+- **RF1, the close when the caller is replaced.** `startEffects` passes the start's owner words (`--approval`, else `--covered-by`, which carries a route's disposition authority, else a reset's `--reason`) to the close. A close with no reference now takes `--owner-words`, writes them into the `closing` mark and returns them as the reason. New `check-session` group 18 drives the real `startEffects` with the fake harness, with two new switches (`RACE_WS_FAIL`, `RACE_RUN_FAIL`). A refused start and an uncertain start leave no mark. A started one marks the caller `closing` with the words, does not close it while it is busy, and closes it once its turn ends. Evidence 2.4 is corrected: no live run drove this path.
+- **RF2, the reason in the research line.** Each unit's `Where:` line now carries its reason (`Where: fresh, <reason>`). `packetOf` refuses `packet-missing` when the line has no reason. `fold` writes `Osgk-Context: research.execute <choice>, <reasons>`, giving each reason once, in the plan's order, joined by "; ". Updated to match: the plan template, `rules.md` row 659, S §7's built sentence, `check-actions` (`here ×1, one small question`; `fresh ×2, independent questions`), the rehearsal's plan sections, and `verify.mjs` rows A4 and H2, which now need a reason after the choice. F's sentence "Record the choice per question in the plan." is unchanged: changing it breaks its placement row, and the template carries the reason.
+- **RF3, starting a worker.** F's `delegate-research` "Apart" again names the start: `./osgk session start --profile worker --target "idea <slug>" --action research.execute --unit <name> --covered-by "idea.research entered for idea <slug>, step delegate-research"` (D2, and D1's table). The trace row `delegate-research 1` is updated. `render.mjs --sizes`: `idea.research` 29,666 against its limit of 33,000, so the limit is unchanged.
+- **RF4, the records of the start-path fixes.** HA L1: the workspace is made when the target's first session starts, under the lock. HA L2: a start with no target uses its folder's existing workspace and otherwise refuses `place-not-registered`, with its source. L3 and L4 say nothing that conflicts, so they are unchanged. F's `session` command: a new refusal for a session with no target whose folder has no workspace; step 2 names the workspace for each case; `--replaces` closes with the start's owner words as the reason.
+- **RF5, plan conformance.** (a) A target-less return that falls back to its label's target now recomposes the packet with that target, its branch and the branch tip, plus `--action idea.research` for a research worker. `check-interface` group 4 checks that the packet names `target: idea one`. (b) A failed reopen's line now reads `the closed planner session <ref> could not be reopened: <detail>` (D4 step 3). It is stored with the fresh session as `pendingContext`, `fresh, <line>`, and is kept when the action's start relabels the session. The session's first route commit (the change commit when one is made, otherwise the commit on `ideas`) writes it as `Osgk-Context`, and the stored state then drops it. Checked in `check-interface` group 4 (stored for the fresh session) and `check-actions` group 16 (written in the first commit, then gone). Both fit within a bounded change, so no gap is returned.
+- **RF6:** named in the summary's "Gaps returned", for HA L6 and `branch-cleanup`.
+- **RF7:** the summary now says that the Live 1 planner committed from its own `session wait` with the returns arriving after, names the unit defect seen in Live 1, says which kit build each live run used, and says that the race proof's route claimant does not commit.
+
+Checks at the correction tip (before the commit, with every change in the working tree):
+
+- `check-framework` (no `FAIL`), `check-actions`, `check-records`, `check-session` (50 rounds for each of 9 pairs; bypassed copy shows two winners), `check-interface` and `check-server` each exit 0 with `0 problems`; `trace.mjs check`: `0 problems`.
+- `node live-check/apparatus/rehearse.mjs`: `0 problems`.
+- `openspec-native.mjs validate routes-that-start-sessions --strict`: valid.
+- `git diff --check` against the merge base: clean. Every changed path is under `openspec-kit2/` or this change's folder.
+- **Limitation:** the live records in R were scored with the earlier `verify.mjs`. Their `Osgk-Context` lines have no reason, so a rescore with the corrected scorer would fail A4 and H2 on that line alone. They are not rescored, because the live runs predate RF2.

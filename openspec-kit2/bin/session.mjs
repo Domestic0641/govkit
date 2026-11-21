@@ -280,7 +280,7 @@ export function startEffects({options: o, plan}, env = process.env) {
   const state = {label, profile: o.profile, startedBy: me.reference, pair: {...pair, source: plan.pairSource},
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
-    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {})};
+    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {})};
   const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state)}, env);
   if (l.status === 'uncertain') return {result: 'uncertain', marker: l.marker, reference: l.reference ?? null, detail: l.detail, packet};
   const ref = l.reference;
@@ -297,7 +297,10 @@ export function startEffects({options: o, plan}, env = process.env) {
   const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings};
   // Sb D1: replacing the caller marks it closing only now that the fresh session started, and closes it when its turn ends
   // (the detached close of `session close` with no reference). A refused or uncertain start returned above, with no mark.
-  if (o.replaces && o.replaces === caller(env).reference) { const c = doClose([], {env}); out.replaced = `${c.result}${c.note ? `: ${c.note}` : ''}${c.problems ? `: ${c.problems.join('; ')}` : ''}`; }
+  // The close's reason is the start's owner words: --approval, else --covered-by (a route passes the disposition's authority
+  // as one of them), else the --reason of a reset.
+  const words = o.approval ?? o['covered-by'] ?? o.reason;
+  if (o.replaces && o.replaces === caller(env).reference) { const c = doClose(words ? ['--owner-words', words] : [], {env}); out.replaced = `${c.result}${c.note ? `: ${c.note}` : ''}${c.reason ? ` (${c.reason})` : ''}${c.problems ? `: ${c.problems.join('; ')}` : ''}`; }
   else if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;
 }
@@ -387,17 +390,20 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
   const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
   const [kind, name] = (o.target ?? '').split(' ');
   const commit = o.commit ?? (o.target ? branchTip(repo, kind === 'change' ? `change/${name}` : 'ideas').tip : gitRun(repo, ['rev-parse', 'HEAD'])?.trim());
-  const packet = composePacket('return', {from: me.reference, target: o.target, action: o.action, repo, branch: o.target ? (kind === 'change' ? `change/${name}` : 'ideas') : null,
-    commitOfResult: commit, task: text, taskBy: o.by, note: o.target ? null : 'this is a return to the session that started the sender'});
+  // The packet names the target it goes to: a target-less return that falls back to its label's target (Sb D2) recomposes it.
+  const compose = t => { const [k, n] = (t ?? '').split(' '), br = t ? (k === 'change' ? `change/${n}` : 'ideas') : null;
+    return composePacket('return', {from: me.reference, target: t, action: o.action, repo, branch: br,
+      commitOfResult: t === o.target ? commit : (o.commit ?? branchTip(repo, br).tip), task: text, taskBy: o.by, note: t ? null : 'this is a return to the session that started the sender'}); };
+  const packet = compose(o.target);
   const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
-  if (!o.target) return returnTo({o, me, repo, packet, done, env, cwd, c});
+  if (!o.target) return returnTo({o, me, repo, packet, done, env, cwd, c, compose});
   // A return to a target's planner session takes the target lock from its lookup through its reopen or fresh start (Sb D3).
   try { return claimPlanner(repo, o.target, () => returnTo({o, me, repo, packet, done, env, cwd, c}), {env}); } catch (e) {
     if (!(e instanceof TargetBusy)) throw e;
     return {result: 'refused', problems: [e.message], packet};
   }
 }
-function returnTo({o, me, repo, packet, done, env, cwd, c}) {
+function returnTo({o, me, repo, packet, done, env, cwd, c, compose}) {
   let dest;
   if (o.target) {
     const f = findSessions(o.target, repo, me, env);
@@ -415,7 +421,8 @@ function returnTo({o, me, repo, packet, done, env, cwd, c}) {
     const t = mine.label?.target ?? null;
     const gone = !dest || ['closed', 'missing'].includes(AD.hostSession(dest, env).state);
     if (gone && t && /^(idea|change) \S+$/.test(t)) {
-      try { return claimPlanner(repo, t, () => returnTo({o: {...o, target: t}, me, repo, packet, done, env, cwd, c}), {env}); }
+      const p2 = compose(t), done2 = r => ({...done(r), packet: p2});
+      try { return claimPlanner(repo, t, () => returnTo({o: {...o, target: t}, me, repo, packet: p2, done: done2, env, cwd, c}), {env}); }
       catch (e) { if (!(e instanceof TargetBusy)) throw e; return done({result: 'left-in-records', reason: e.message}); }
     }
     if (!dest) return done({result: 'left-in-records', reason: 'the caller\'s stored state names no session that started it'});
@@ -449,16 +456,18 @@ function bringBack({o, f, me, repo, packet, env, cwd}) {
   if (closed.length) {
     const back = closed[0], sent = AD.deliver(back.reference, packet, env), h = sent.ok ? AD.hostSession(back.reference, env) : null;
     if (sent.ok && h && !['closed', 'missing'].includes(h.state)) { AD.unmark(back.reference, 'closing', env); return {result: 'reopened', reference: back.reference, name: back.name ?? null}; }
-    note = `reopen of ${back.reference} failed: ${sent.ok ? `it is ${h?.state ?? 'unknown'} after the delivery` : sent.detail}`;
+    note = `the closed planner session ${back.reference} could not be reopened: ${sent.ok ? `it is ${h?.state ?? 'unknown'} after the delivery` : sent.detail}`;
   }
   if (!action) return {result: 'left-in-records', reason: `no planner session of ${o.target} is open${note ? ` (${note})` : ''}, and no --action names the action a fresh one would enter`};
-  return fresh({o, action, packet, env, cwd, extra: [], note});
+  return fresh({o, action, packet, env, cwd, extra: [], note, pending: note});
 }
-function fresh({o, action, packet, env, cwd, extra, note}) {
+// pending: an Osgk-Context line stored with the fresh session for its first commit (D4 step 3; S §7).
+function fresh({o, action, packet, env, cwd, extra, note, pending = null}) {
   const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
   const chk = startChecks(args, {env, cwd});
   if (chk.problems.length) return {result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)};
   chk.plan.packet = packet;
+  if (pending) chk.options.pendingContext = `fresh, ${pending}`;
   const r = startEffects(chk, env);
   return r.result === 'started' ? {result: 'started-fresh', reference: r.reference, name: r.name, ...(note ? {note} : {})} : {result: 'left-in-records', reason: `the fresh start was ${r.result}: ${r.detail ?? r.problems?.map(p => p.code).join(', ')}`};
 }
@@ -542,11 +551,11 @@ export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock
   const ref = pos[0] ?? null;
   if (!ref) {
     if (!me.reference) return {result: 'refused', problems: ['no-caller-reference (stop): the caller\'s own reference cannot be read']};
-    AD.mark(me.reference, 'closing', '', env);
+    AD.mark(me.reference, 'closing', o['owner-words'] ?? '', env);
     const s = readSession(me.reference, me, env);
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'close-self', me.reference, s.name ?? ''], {detached: true, stdio: 'ignore', env});
     child.unref();
-    return {result: 'closed', reference: me.reference, note: 'the calling session is closed once this turn ends'};
+    return {result: 'closed', reference: me.reference, note: 'the calling session is closed once this turn ends', ...(o['owner-words'] ? {reason: o['owner-words']} : {})};
   }
   const s = readSession(ref, me, env);
   if (s.state === 'missing') return {result: 'left', reference: ref, reason: 'the session is missing'};

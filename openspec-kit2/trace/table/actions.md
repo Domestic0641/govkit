@@ -109,7 +109,7 @@ Structural changes:
 | conduct-where 1 | card · shortened | "Then decide where each question is answered", in `plan-questions`, which cites `work.handed-on` (Sb). | planning R1175 |
 | conduct-where 2–3 | card · kept | In `plan-questions`. | |
 | conduct-here 1 | code | `osgk research.execute <slug> --unit <name>`, run in this session, prints research.execute's card with the unit's packet; that action's method replaces the step's. The sentence "for a simple plan … no worker is started" is the item "Here" of `delegate-research`: "A simple plan has no worker." | planning R1176 |
-| delegate-research 1 | card · shortened | "Hand on each unit.", with the items "Here" and "Apart", which name the command and the option (Sb D2). Cut to keep the card within its limit in `docs/card-weight.md`. | change `routes-that-start-sessions`, design D2 |
+| delegate-research 1 | card · shortened | "Hand on each unit.", with the items "Here" and "Apart", which name the command for each form: `research.execute --unit` here, and apart the worker's `session start` with D1's `--covered-by` (Sb D2; the start instruction restored at Change Review round 1, RF3, within the card's limit). | change `routes-that-start-sessions`, design D2 |
 | delegate-research 2–3 | card · kept | | |
 | review-research 1–4 | card · kept | A step that checks returned work stays a step. | |
 

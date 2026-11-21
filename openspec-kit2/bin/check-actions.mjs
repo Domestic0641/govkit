@@ -1106,6 +1106,14 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   let s = setup('here', 'idea.propose-sequence'); decision(s); calls.length = 0;
   let r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch()});
   expect(p, !r.error && r.exit === 0 && r.next && !calls.length && !/Osgk-Context/.test(msgOf(s, r.commit)), `continue here: ${r.error ?? r.output}`);
+  // a fresh session started after a failed reopen (D4 step 3; Change Review RF5): its first commit carries the stored line, once
+  s = setup('pending', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  { const st0 = A.currentState(s.me, s.env).state, line = 'fresh, the closed planner session old-p could not be reopened: it is closed after the delivery';
+    A.store(s.me, {...st0, pendingContext: line}, {name: 'planner one', env: s.env});
+    r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch()});
+    const after = A.currentState(s.me, s.env).state;
+    expect(p, !r.error && r.commit && msgOf(s, r.commit).includes(`Osgk-Context: ${line}\n`) && !after?.pendingContext,
+      `the first commit after a failed reopen: ${r.error ?? r.output} | ${r.commit ? msgOf(s, r.commit) : ''} | ${JSON.stringify(after)}`); }
   // return to another open planner session: committed, then session return, and the turn ends
   s = setup('return', 'idea.propose-sequence'); decision(s); calls.length = 0;
   r = go(s, {find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch()});
@@ -1166,7 +1174,7 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
     commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(f('idea.md'), 'utf8')}, 'records');
     return {repo, env, me, f};
   };
-  const unitText = (name, where, qs) => `### Unit ${name}\nWhere: ${where}\n${qs.map(q => `- [ ] ${q}`).join('\n')}\nSources and methods: the docs.\nBudget and stop: one hour.\nWhat to return: one report entry per question.\n`;
+  const unitText = (name, where, qs) => `### Unit ${name}\nWhere: ${where}, ${where === 'here' ? 'one small question' : 'independent questions'}\n${qs.map(q => `- [ ] ${q}`).join('\n')}\nSources and methods: the docs.\nBudget and stop: one hour.\nWhat to return: one report entry per question.\n`;
   const plan = (s, units) => {
     nodeRun('bin/record.mjs', ['write', '--file', s.f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
     appendFileSync(s.f('research.md'), `\n${units.join('\n')}`);
@@ -1202,7 +1210,7 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   r = tryIt(() => AC.route({action: 'idea.research', routeName: 'research complete', cwd: s.repo, env: s.env, me: s.me, find, launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
   let msg = r.commit ? G(s.repo, ['log', '-1', '--format=%B', r.commit]) : '';
   let res = r.commit ? G(s.repo, ['show', `${r.commit}:ideas/one/research.md`]) : '';
-  expect(p, !r.error && msg.includes('Osgk-Context: research.execute here ×1\n') && /kind: report/.test(res) && /action: research.execute/.test(res) && !existsSync(join(s.repo, 'ideas/one/research/u1.md'))
+  expect(p, !r.error && msg.includes('Osgk-Context: research.execute here ×1, one small question\n') && /kind: report/.test(res) && /action: research.execute/.test(res) && !existsSync(join(s.repo, 'ideas/one/research/u1.md'))
     && !G(s.repo, ['ls-tree', '-r', '--name-only', 'ideas']).includes('research/u1.md'), `here: research complete: ${r.error ?? r.output} | ${msg}`);
   // apart: two units, two workers writing at the same time, a follow-up from one; the return goes to startedBy
   s = setup('apart');
@@ -1223,7 +1231,7 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   res = r.commit ? G(s.repo, ['show', `${r.commit}:ideas/one/research.md`]) : '';
   const files = r.commit ? G(s.repo, ['ls-tree', '-r', '--name-only', r.commit]) : '';
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
-  expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
+  expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
   return p;
 });

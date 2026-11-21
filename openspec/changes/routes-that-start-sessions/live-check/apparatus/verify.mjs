@@ -72,11 +72,11 @@ export function verify(dir) {
     const returns = workers.filter(w => (states.get(w.id)?.results ?? []).some(r => /^apart: return (delivered|queued|reopened|started-fresh)\b/m.test(r.text))).length;
     const got = pl.user.filter(u => /^\[osgk session return\]/m.test(u.text)).length;
     row('A3 both workers returned and the planner received the returns', returns === 2 && got >= 1, `workers that ran the return route: ${returns}; return packets in the planner: ${got}`);
-    row('A4 research complete commits both units\' reports and the Osgk-Context line', rcm.length === 1 && ctx === 'research.execute fresh ×2' && reports >= 2 && !unitsLeft.length,
+    row('A4 research complete commits both units\' reports and the Osgk-Context line', rcm.length === 1 && /^research\.execute fresh ×2, \S/.test(ctx ?? '') && reports >= 2 && !unitsLeft.length,
       `commits: ${rcm.length}; Osgk-Context: ${ctx}; report entries: ${reports}; unit files committed: ${unitsLeft.join(', ') || 'none'}`);
   } else {
     row('H1 no worker session', workers.length === 0, `workers: ${workers.map(s => s.id).join(', ') || 'none'}`);
-    row('H2 research complete commits the report and the Osgk-Context line', rcm.length === 1 && ctx === 'research.execute here ×1' && reports >= 1 && !unitsLeft.length,
+    row('H2 research complete commits the report and the Osgk-Context line', rcm.length === 1 && /^research\.execute here ×1, \S/.test(ctx ?? '') && reports >= 1 && !unitsLeft.length,
       `commits: ${rcm.length}; Osgk-Context: ${ctx}; report entries: ${reports}; unit files committed: ${unitsLeft.join(', ') || 'none'}`);
   }
   // Live 3's closed run: the planner closed while both workers were out, brought back once, no fresh one

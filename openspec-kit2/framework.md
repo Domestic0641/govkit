@@ -367,7 +367,7 @@ planner
    - Produces: `research` › plan
 3. delegate `delegate-research` · Hand on each unit.
    - **Here.** `./osgk research.execute <slug> --unit <name>`, then `return`. A simple plan has no worker.
-   - **Apart.** Wait for one worker per unit (`--unit <name>`).
+   - **Apart.** Start one worker per unit, then wait: `./osgk session start --profile worker --target "idea <slug>" --action research.execute --unit <name> --covered-by "idea.research entered for idea <slug>, step delegate-research"`.
    - **Before the first launch.** Before the first launch, print how sessions are started, waited for and read: `./osgk session help`, and `./osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds`.
    - **The packet.** Each unit receives its packet from the plan: the question, sources and methods, budget and stop condition, and what to return.
    - **The worker.** The worker never reframes the question and never talks to the owner.
@@ -5163,6 +5163,7 @@ draft
 - a caller whose own label names a different change from the one named;
 - a session that would overlap: an open session already has the same target, action and profile, and the call names no unit of its own. The refusal names the session it found. For the profile `planner` the action is not compared, because a target has one planner session. The check looks among the target's sessions as `find` lists them;
 - a place that does not exist, that is not a registered worktree or checkout of the expected repository, or that matches more than one;
+- for a session with no target, a folder that has no workspace of its own in the harness: the command never makes one, because the harness would otherwise put the session in the caller's workspace;
 - a caller whose own reference cannot be read, because the new session records it as the session that started it;
 - a host with too little free memory for one more session. It measures memory only, and sets no limit on the number of sessions.
 
@@ -5171,13 +5172,13 @@ It derives the repository, the branch, the commit and the default branch from Gi
 **What `start` does.** In this order, it:
 
 1. issues the reference;
-2. creates the session in the place, with its profile's tools (a reviewer's are read-only);
+2. creates the session in the place, with its profile's tools (a reviewer's are read-only): for a target, in the target's workspace, which two starts at once find or make only once; with no target, in the existing workspace of its folder;
 3. stores the label by `session-label`'s rules, through its adapter (`session-label` acts only on the calling session), and the profile and the starting session's reference with it;
 4. names it by `session-label`'s rules ("The session's name"), through its adapter;
 5. checks that the session exists in the intended place;
 6. delivers the packet.
 
-If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`.
+If the check of the place fails, it closes the session, delivers nothing and reports the mismatch. The new session runs on its own and outlives the session that started it. When `--replaces` is given, the replaced session is closed once the new one has started, under the conditions of `close`, with the start's owner words as the reason.
 
 **The packet.** `start`, `branch`, `send` and `return` compose the packet from structured fields. The caller writes none of it, except a task text. It holds:
 

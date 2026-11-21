@@ -595,6 +595,8 @@ export function raceHarness(dir, {delayMs = 150} = {}) {
 const fs=require('fs'),path=require('path');const a=process.argv.slice(2);const F=${JSON.stringify(file)},LK=F+'.lock';
 const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
 if(a[0]==='run'||(a[0]==='ls'&&a.includes('--label')))nap(${delayMs});
+if(a[0]==='workspace'&&a[1]==='create'&&process.env.RACE_WS_FAIL){console.error('no workspace');process.exit(1)}
+if(a[0]==='run'&&process.env.RACE_RUN_FAIL){console.error('lost');process.exit(1)}
 if(a[0]==='workspace'&&a[1]==='ls'&&process.env.RACE_WS_NAP)nap(Number(process.env.RACE_WS_NAP));
 for(let i=0;;i++){try{fs.mkdirSync(LK);break}catch{nap(5)}}
 let code=0,text='';const out=x=>{text=typeof x==='string'?x:JSON.stringify(x)};
@@ -884,6 +886,35 @@ await group(17, 'two worker starts at once for one target: one workspace made, b
   expect(p, rs.every(r => r.result === 'started'), `not both started: ${rs.map(r => `${r.result} ${(r.problems ?? []).map(x => x.code).join(',')}`).join('; ')}`);
   expect(p, ws.length === 1, `${ws.length} workspaces titled "idea one"`);
   expect(p, agents.length === 2 && agents.every(x => x.workspace === ws[0]?.workspaceId), `the workers are not both in the one workspace: ${agents.map(x => x.workspace).join(', ')}`);
+  return p;
+});
+
+// Group 18 (Sb D1, D9 item 4; Change Review RF1): replacing the caller through the real startEffects. A refused or an
+// uncertain start leaves no mark; a started one marks the caller closing with the owner's words, and closes it when its turn ends.
+await group(18, 'replacing the caller: no mark after a refused or uncertain start; after a start, marked closing with the owner\'s words and closed at turn end', async () => {
+  const p = [], root = join(TMP, 'g18'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({old: {id: 'old', name: 'planner one', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'old'});
+  const dir = A.requestDir('old', env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), ''); writeFileSync(join(dir, 'busy'), '');
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const words = 'owner: "start fresh and close planner one"';
+  const args = ['--profile', 'planner', '--target', 'idea one', '--action', 'idea.intent', '--replaces', 'old', '--approval', words];
+  let {r} = S.startRun(args, {env: {...env, RACE_WS_FAIL: '1'}, cwd: repo});
+  expect(p, r.result === 'refused' && !A.marked('old', 'closing', env), `a refused start: ${r.result}, closing mark ${A.marked('old', 'closing', env)}`);
+  ({r} = S.startRun(args, {env: {...env, RACE_RUN_FAIL: '1'}, cwd: repo}));
+  expect(p, r.result === 'uncertain' && !A.marked('old', 'closing', env), `an uncertain start: ${r.result}, closing mark ${A.marked('old', 'closing', env)}`);
+  ({r} = S.startRun(args, {env, cwd: repo}));
+  const mark = A.marked('old', 'closing', env) ? readFileSync(join(dir, 'closing'), 'utf8') : null;
+  expect(p, r.result === 'started' && mark === words && r.replaced?.includes(words), `a start: ${r.result}, closing mark ${JSON.stringify(mark)}, replaced ${r.replaced}`);
+  await new Promise(res => setTimeout(res, 2500));
+  expect(p, !h.data().agents.old.archived, 'the caller was closed while in its turn');
+  rmSync(join(dir, 'busy'));
+  let closed = false;
+  for (let i = 0; i < 40 && !closed; i++) { await new Promise(res => setTimeout(res, 250)); closed = !!h.data().agents.old.archived; }
+  expect(p, closed, 'the caller was not closed once its turn ended');
   return p;
 });
 

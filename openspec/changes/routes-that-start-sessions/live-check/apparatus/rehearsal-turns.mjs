@@ -38,7 +38,7 @@ function* route(action, name, extra = '') {
 const slugOf = text => text.match(/\.\/osgk idea\.intent ([a-z0-9-]+)/)?.[1];
 const label = meta => ({target: meta.labels?.['osgk-target'] ?? '', action: meta.labels?.['osgk-action'] ?? '', profile: meta.labels?.['osgk-profile'] ?? ''});
 const unitsIn = text => [...text.matchAll(/^Unit ([a-z0-9-]+) \((here|fresh)\): (.+)$/gm)].map(m => ({name: m[1], where: m[2], question: m[3]}));
-const unitSection = u => `### Unit ${u.name}\nWhere: ${u.where}\n- [ ] ${u.question} (serves: whether to take the idea forward)\nSources and methods: read the repository's code and docs.\nBudget and stop: 15 minutes; stop when the code answers it.\nWhat to return: one report entry for the question.\n`;
+const unitSection = u => `### Unit ${u.name}\nWhere: ${u.where}, ${u.where === 'here' ? 'one small question whose answer the next step needs' : 'independent questions'}\n- [ ] ${u.question} (serves: whether to take the idea forward)\nSources and methods: read the repository's code and docs.\nBudget and stop: 15 minutes; stop when the code answers it.\nWhat to return: one report entry for the question.\n`;
 
 export default function* turn({n, prompt, cwd, meta}) {
   if (HOLD.test(prompt)) { yield {text: 'ready'}; return; }

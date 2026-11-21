@@ -76,7 +76,7 @@ export function start({action, slug, full = false, unit = null, cwd = process.cw
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
-      ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
+      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
   };
   let warning;
   try { ({warning} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
@@ -166,7 +166,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
-      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, context: plan.line});
+      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
       try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       approval = made1;
       out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
@@ -177,7 +177,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const researchLine = folded ? `research.execute ${folded.choice}` : null;
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), context: [researchLine, plan.line].filter(Boolean).join('; ') || null});
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
@@ -186,6 +186,8 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     out.push(`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `files: ${prep.files.map(f => f.path).join(', ')}`);
     if (folded) { for (const f of folded.files) rmSync(join(repo, f), {force: true}); out.push(`folded into research.md and removed: ${folded.files.join(', ')}`); }
   }
+  // the line stored for this session's first commit (Sb D4 step 3; S §7) is written now; the stored state drops it
+  if (state?.pendingContext && (made || made1)) { const {pendingContext, schema, reference, ...rest} = state; store(me, rest, {name: state.name ?? sessionName(label, state.profile ?? 'planner'), env}); }
   if (noDisposition) out.push(noDisposition);
   if (others.length) out.push('other drafts, left where they are:', ...others);
   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
