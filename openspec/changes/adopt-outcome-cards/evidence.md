@@ -1444,3 +1444,14 @@ Applied in Change Execute on 2026-11-21, on `9414352fd`, exactly as [`findings.m
 | `node .openspec-kit/bin/openspec-native.mjs validate adopt-outcome-cards --strict` | "Change 'adopt-outcome-cards' is valid" |
 
 **Kept and limits.** `f-1` and `rp-1` were not run again, as the finding says, so no session has read the new item. The new item and the shortened sentence have had no independent reading. F1 and F5 are with the owner and are untouched.
+
+## Human Acceptance
+
+The one acceptance entry of this change. Change Review was stable at `40383ea0b` when it was asked ([`findings.md`](findings.md)).
+
+| Label | Result | Source and limits |
+|---|---|---|
+| Human Acceptance 1: the owner is satisfied with the cards | **passed** | The owner, 2026-11-21: "Ok approve and complete". Given after the summary of results and limits, the card of `idea.intent` shown with its differences from the trial's card, and, earlier, the procedure and routes of `change.propose`. The owner did not read the other eleven cards or the list of removed sentences one by one |
+| Human Acceptance 2: the owner decides if the token bar alone is missed | **not applicable** | `f-1` used 2,494,077 tokens against a bar of 3,058,429 |
+
+The same message approves completing the change. Two limits were decided by the owner before acceptance and are not part of it: the rare path's token limit is waived, and the three worked examples are deferred (`findings.md`, "The owner's decisions on F1 and F5").
