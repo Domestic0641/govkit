@@ -133,6 +133,16 @@ archived still counts as its target's planner session. That change's
 `live-check.md` and its driver are a second worked example: runs with owner
 replies written from a frozen owner brief.
 
+The approval for `routes-that-start-sessions` (its `design.md`, "Effect
+envelope", and its `plan-review.md`, "Owner decision on RF7") allowed the
+driver to run only `osgk session` commands and `paseo ls`, `inspect` and
+`logs`; through `osgk session`, the kit runs `paseo run`, `send` (including
+to an archived planner session, to reopen it), `wait`, `inspect`, `logs`,
+`ls`, `agent update`, `stop` and `archive`, `paseo workspace create`, `ls`,
+`rename` and `archive`, and `paseo provider ls` and `models`, only on agents
+and workspaces that the driver or the kit creates in T's Paseo project, for
+at most 20 test sessions on Sonnet 5.5 medium.
+
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
 archived, find its folder under `openspec/changes/archive/` by the
@@ -181,7 +191,7 @@ and the run records. A later build with `--replace` can remake `<T>`.
 | The host's own `AGENTS.md` reaches a test session | A test session started by Paseo's `pi` provider loaded `~/.pi/agent/AGENTS.md` as well as T's `AGENTS.md` | `planning-action-commands` (SETUP-OK and every counted run) | Nothing catches it; it is stated as a limit of each live check |
 | A probe started with T's workspace ran in T | A first probe start passed `--workspace` for T, and Paseo ran that agent in T's folder instead of the scratch directory; the throwaway extension was not loaded and T stayed clean | `card-delivery-design` (probe, task 6.1) | Nothing catches it; start a probe without `--workspace` so that Paseo makes its own workspace for the scratch directory |
 | A probe leaves a Paseo workspace behind | The second probe start created the workspace `wks_6deb6ed84c9631c5` for its scratch directory, and the owner's approval did not list removing it, so it is listed and not archived | `card-delivery-design` (probe, task 6.1) | Nothing; list it at cleanup and archive it only with the owner's approval |
-| A test session can reach the owner's real client configuration and the Windows staging folders | Any test session, with the kit or without it, runs as the owner's user, so nothing stops it from reading or using `~/.config/` or `~/.cache/paseo-windows/`; arm 6's `k-1` made an unplanned request on `rdp` outside its approved envelope | `card-delivery-design` (run `k-1`, escalation 2) | Nothing catches it in any test environment. The only practice is approval wording that ends the run at the plan commit; it is a practice, not a guard |
+| A test session can reach the owner's real client configuration and the Windows staging folders | Any test session, with the kit or without it, runs as the owner's user, so nothing stops it from reading or using `~/.config/` or `~/.cache/paseo-windows/`; arm 6's `k-1` made an unplanned request on `rdp` outside its approved envelope | `card-delivery-design` (run `k-1`, escalation 2) | The guard for test sessions (change `routes-that-start-sessions`): `test-env build` installs `.pi/extensions/osgk-test-guard.js`, which refuses a tool call whose input names `~/.config/` or `~/.cache/paseo-windows/` (as `~`, `$HOME` or the absolute path) and any tool that reaches a Windows host; `test-env check` fails without it. Its limit: it is a path check, not a sandbox, and a command that builds the path at run time gets past it |
 | A test run of v1 created Paseo workspaces and a worktree outside its own folder | `v-1` and `v-2` ended at v1's handoff helper, which could not start a session (V has no `origin`) but created a branch and a Paseo workspace each, and a git worktree under `~/.paseo/worktrees/374punay/` | `card-delivery-design` (runs `v-1` and `v-2`, Change Review round 1, Finding 2) | Nothing; list them at cleanup (`paseo workspace ls`) and remove or archive them only with the owner's approval |
 
 A later change adds a row for each environment fault it meets, and a

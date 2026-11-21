@@ -46,9 +46,14 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–3.2 | rule · kept |  |  |
-| 4.1 | rule · restored | Words put back from before M1: "a fresh session, or a branch of the planner session, takes the work over". Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. | finding R1-5 of the independent reading (session 1) |
-| 4.2–4.3 | rule · kept | Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |  |
+| 4.1 | rule · shortened | "A session becomes a target's planner session when the owner directs it to the target", the case the owner decides. The cases a route decides are now the route command's (command `session-launch`, built by Sb): one new sentence says so, and the next keeps the words put back from before M1, "a fresh session, or a branch of the planner session, takes the work over" (finding R1-5 of the independent reading, session 1). | change `routes-that-start-sessions`, design D7 |
+| 4.2–4.3 | rule · kept |  |  |
 | 5.1–7.3 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "A session becomes a target's planner session when the owner directs it to the target; in every other case the route's command makes it one (command `session-launch`), and you start no planner session yourself." | The mark on 4.1 and 4.2–4.3: the ways a session becomes one, other than the owner's, are the route command's | change `routes-that-start-sessions`, design D7 |
+| "The command continues a planner session whose route leads to a target that has none open, or starts a fresh one because none is open or because the context is reset for a planner action (a fresh session, or a branch of the planner session, takes the work over), which happens only once the older planner session may be closed ("Taking over or replacing")." | The rest of the base 4.1, with the words put back from before M1 | The same |
 
 ## sessions.route-kinds
 
