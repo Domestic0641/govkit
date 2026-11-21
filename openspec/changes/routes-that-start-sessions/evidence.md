@@ -123,3 +123,20 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 - **5.4** New `ruleNamedBy` and `uncitedRules` in `K/bin/lib/framework.mjs`. A fetched rule that a preamble topic paragraph names in an `osgk rule` call, with its bold situation lead, counts as cited. `trace.mjs split` now shows `sessions.from-a-follow-up` as cited by topic follow-ups ("Start now") and `sessions.another-repository` as cited by topic follow-ups ("Another repository"). A new check-framework case passes, and a planted fetched rule named nowhere is still reported.
 - **5.5** check-session group 13 covers 5.1–5.3. It also covers Automated Evidence 7: each D1 route launch act starts under `ask-on-escalation`; under `always-ask` each covered-by launch stops with `launch-not-approved`, and an `--approval` launch starts because it carries the owner's words. The actual arguments each route passes are checked in check-actions groups 16 and 17.
 - **Checkers:** framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.
+
+## Group 6: the guard for test sessions (tasks 6.1–6.4)
+
+- **6.1** `K/pi/test-guard.js` registers one `tool_call` handler.
+  - **Paths refused:** any call whose input names `~/.config/` or `~/.cache/paseo-windows/` is blocked. Each path is matched as `~/`, `$HOME/`, `${HOME}/` and the absolute home path, and also without its trailing slash.
+  - **Tools refused:** names starting with `mcp__rdp`, `mcp__work-laptop` or `mcp__home-laptop`, and `windows_host_connect`.
+  - **Refusal text:** it says this is a test checkout and names the matched pattern. Every other call goes through.
+  - **Limit:** it is a path check, not a sandbox.
+- **6.2** `test-env build` writes `.pi/extensions/osgk-test-guard.js` (export `GUARD` in `install.mjs`) and copies `pi/test-guard.js` into the installed kit folder, both in the third commit. `test-env check` has a new row, "the guard for test sessions is installed". It fails when the extension line is missing or differs, or when the guard code differs from the kit's. `install` does not write the guard, and `pi/test-guard.js` is not in `install-manifest.txt`.
+- **6.3** check-session group 14 calls the handler directly:
+  - 2 directories × 4 path forms × 3 tools are each refused with their pattern;
+  - a bare `~/.config` is refused;
+  - the four Windows tool names are refused;
+  - three ordinary calls are let through.
+
+  check-session group 8 adds two plants, a copy without the guard and an edited guard, and `check` names each one. The existing install case still lists exactly five written paths, without the guard (Automated Evidence 6).
+- **6.4** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.

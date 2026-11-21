@@ -63,10 +63,10 @@ Design D6 and the `sessions.launches` row of D7 are the specification.
 
 Design D5 is the specification.
 
-- [ ] 6.1 Write `K/pi/test-guard.js`: the `tool_call` handler that refuses the paths and tool names of D5 and lets every other call through.
-- [ ] 6.2 `K/bin/test-env.mjs`: `build` writes `.pi/extensions/osgk-test-guard.js`; `check` fails when it is missing or differs. `K/bin/install.mjs` does not write it.
-- [ ] 6.3 Add the guard's cases to `check-session`: planted calls for each pattern (as `~`, `$HOME` and the absolute path) refused; an ordinary call let through; `check` failing on a copy of T without the guard; `install` output without it (Automated Evidence 6).
-- [ ] 6.4 Run the checkers. Commit this group.
+- [x] 6.1 Write `K/pi/test-guard.js`: the `tool_call` handler that refuses the paths and tool names of D5 and lets every other call through.
+- [x] 6.2 `K/bin/test-env.mjs`: `build` writes `.pi/extensions/osgk-test-guard.js`; `check` fails when it is missing or differs. `K/bin/install.mjs` does not write it.
+- [x] 6.3 Add the guard's cases to `check-session`: planted calls for each pattern (as `~`, `$HOME` and the absolute path) refused; an ordinary call let through; `check` failing on a copy of T without the guard; `install` output without it (Automated Evidence 6).
+- [x] 6.4 Run the checkers. Commit this group.
 
 ## 7. The text and the trace
 

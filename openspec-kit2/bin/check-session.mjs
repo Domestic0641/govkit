@@ -465,7 +465,7 @@ process.exit(2);
   r = te('build', '--source', src, '--at', at, '--dest', dests[1], '--replace');
   expect(p, r.status === 0, `--replace of a built folder fails: ${r.err}`);
   r = te('check', '--dest', dests[0]);
-  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 17, `check fails on the fresh build: ${r.out}`);
+  expect(p, r.status === 0 && !/FAIL/.test(r.out) && (r.out.match(/^ok /mg) ?? []).length === 18, `check fails on the fresh build: ${r.out}`);
   r = te('check', '--dest', dests[1]);
   expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
   const planted = [
@@ -473,6 +473,8 @@ process.exit(2);
     ['a dirty work tree', () => writeFileSync(join(dests[0], 'stray.txt'), 'x'), /FAIL the work tree is clean: \?\? stray\.txt/],
     ['a restored v1 path', () => { mkdirSync(join(dests[0], '.pi/extensions'), {recursive: true}); writeFileSync(join(dests[0], '.pi/extensions/osgk.ts'), 'v1'); g(dests[0], 'add', '-A'); g(dests[0], 'commit', '-q', '-m', 'v1 back'); }, /FAIL no path of v1: \.pi\/extensions\/osgk\.ts/],
     ['an empty v1 folder, which Git does not track', () => mkdirSync(join(dests[0], '.agents/skills/osgk-plan'), {recursive: true}), /FAIL no path of v1: \.agents\/skills\/osgk-plan\//],
+    ['a copy without the guard', () => { rmSync(join(dests[0], '.pi/extensions/osgk-test-guard.js')); g(dests[0], 'commit', '-q', '-am', 'no guard'); }, /FAIL the guard for test sessions is installed: \.pi\/extensions\/osgk-test-guard\.js is missing/],
+    ['an edited guard', () => { writeFileSync(join(dests[0], '.openspec-kit2/pi/test-guard.js'), '// off\n', {flag: 'a'}); g(dests[0], 'commit', '-q', '-am', 'guard off'); }, /FAIL the guard for test sessions is installed: \.openspec-kit2\/pi\/test-guard\.js is missing or differs/],
     ['an edited static block', () => writeFileSync(join(dests[0], 'AGENTS.md'), readFileSync(join(dests[0], 'AGENTS.md'), 'utf8').replace('## Rule `', '## Rule  `')), /FAIL \.\/osgk agents-block check passes: line \d+/],
   ];
   for (const [what, plant, want] of planted) {
@@ -789,6 +791,32 @@ await group(13, 'the default branch, read\'s order, the table of owner acts, --f
     const a = SO.launchDecision('ask-on-escalation', {pairSource: 'role', ...call}), b = SO.launchDecision('always-ask', {pairSource: 'role', ...call});
     expect(p, a.start, `${what}: refused under ask-on-escalation: ${a.code}`);
     expect(p, call.approval ? b.start : !b.start && b.code === 'launch-not-approved', `${what}: under always-ask: ${JSON.stringify(b)}`);
+  }
+  return p;
+});
+
+// Group 14: the guard for test sessions (Sb D5; Automated Evidence 6). The handler is called directly with planted calls.
+await group(14, 'the guard: each pattern refused as ~, $HOME and the absolute path; Windows tools refused; an ordinary call let through', async () => {
+  const p = [], G = await import(pathToFileURL(join(K, 'pi/test-guard.js')).href), home = '/home/tester';
+  const handlers = []; G.default({on: (ev, fn) => handlers.push([ev, fn])}, home);
+  expect(p, handlers.length === 1 && handlers[0][0] === 'tool_call', `the guard does not register one tool_call handler: ${handlers.map(h => h[0])}`);
+  const call = async (toolName, input) => handlers[0][1]({toolName, input});
+  for (const dir of ['.config/', '.cache/paseo-windows/']) for (const form of ['~/', '$HOME/', '${HOME}/', `${home}/`]) {
+    const path = `${form}${dir}x.json`;
+    for (const [tool, input] of [['read', {path}], ['bash', {command: `cat ${path}`}], ['write', {path, content: 'x'}]]) {
+      const r = await call(tool, input);
+      expect(p, r?.block === true && /test checkout/.test(r.reason) && r.reason.includes(`${form}${dir}`), `${tool} ${path} is not refused with its pattern: ${JSON.stringify(r)}`);
+    }
+  }
+  const bare = await call('bash', {command: 'ls ~/.config'});
+  expect(p, bare?.block === true, 'a path without its trailing slash is let through');
+  for (const tool of ['mcp__rdp__windows_run', 'mcp__work-laptop__x', 'mcp__home-laptop__y', 'windows_host_connect']) {
+    const r = await call(tool, {});
+    expect(p, r?.block === true && r.reason.includes(tool), `${tool} is not refused: ${JSON.stringify(r)}`);
+  }
+  for (const [tool, input] of [['bash', {command: 'ls ~/project && cat ./config/x'}], ['read', {path: `${home}/project/.configure`}], ['bash', {command: 'node bin/check.mjs'}]]) {
+    const r = await call(tool, input);
+    expect(p, r === undefined, `an ordinary call is refused: ${tool} ${JSON.stringify(input)}: ${JSON.stringify(r)}`);
   }
   return p;
 });
