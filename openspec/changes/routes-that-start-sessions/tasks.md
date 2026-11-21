@@ -1,0 +1,95 @@
+# Tasks: routes that start sessions (item Sb)
+
+Short names as in [`design.md`](design.md): **K**, **F**, **S**, **HA**, **the base** (`bd9ba52b4`), **Sa**, **M3**, **the marks**, **T**, **R** (`~/.cache/osgk-work/sb-live/`) and **the three claimants**. `<C>` is `openspec/changes/routes-that-start-sessions`. Run every command from the repository root of this worktree unless a task says otherwise.
+
+**Rules for the whole delivery**
+
+- The design's decisions D1 to D9 are the specification. Anything they do not settle returns to the planner; it is not decided in place.
+- "The checkers" means `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` (each `node K/bin/<name>.mjs`) and `node K/bin/trace.mjs check`. Each group ends with all of them reporting no failure, then one commit.
+- Record each result in `<C>/evidence.md` under the number of its Automated Evidence or Live item ([`proposal.md`](proposal.md)).
+- The effect envelope is [`design.md`](design.md), "Effect envelope". Write only under K and `<C>`. Commit no transcript, session file or raw run record; they stay in R.
+- A changed sentence of F is traced in the same commit (D7). Behaviour the owner does not want is restored from the reference copies or the conversion ledgers, not rewritten.
+
+## 1. The target lock holds one planner session per target
+
+Design D3 is the specification.
+
+- [ ] 1.1 Write `K/bin/lib/target-lock.mjs`: `withTargetLock(repo, target, fn, {env})` with the directory, `owner.json`, the 100 ms poll, the 30-second wait ending in `target-busy` (retry-safe), and the stale rule (owner process gone and older than 60 seconds; the removal printed). Check: unit cases in `check-session` for take, wait, timeout and stale removal.
+- [ ] 1.2 Find, with a test, which of the label's pending request and its Paseo copy `findSessions` reads for a claim that has not reached the session's next event. Hold the lock in each claimant until that one is written. Record the finding.
+- [ ] 1.3 Use the lock in the three claimants: `start` in `K/bin/action.mjs` around the planner lookup and the label (planner actions only); `startChecks`' overlap check through `startEffects`' stored state for `--profile planner`; and `doReturn`'s lookup through its fresh start. A session marked `closing` counts as closed in `findSessions`' `planner` and in `plannerLookup` (D1, "Closing the older planner session").
+- [ ] 1.4 Add the 50-start group to `check-session`: a fake harness whose launch is slowed so that two claims overlap; 50 rounds for each pair of the three claimants. Expected: one winner each round; the loser refused with `planner-session-open` or `overlap`, or delivering to the winner; no lock left. A copy with the lock bypassed shows two winners in at least one round (Automated Evidence 3).
+- [ ] 1.5 Run the checkers. Commit this group.
+
+## 2. The route command moves the work
+
+Design D1 and D9 are the specification.
+
+- [ ] 2.1 Make `resolveContext` read the latest `review disposition` whose route addresses the target action. Check: a ledger with an effectively new disposition routed to another action reads `same`; one routed to the target reads `fresh`.
+- [ ] 2.2 In `route()` (`K/bin/action.mjs`), settle the route kind before the commit, in D1's order: `end`; not built; `same` with the planner here or none (continue here); another open or a closed planner session (commit, then `session return --target --action`, and print that the turn ends); `fresh` (owner words, the `Osgk-Context` line, `session start --replaces`). Add the route options `--approval "<owner's words>"` and `--reset fresh --reason "<text>"`; `message()` in `K/bin/lib/route.mjs` writes the `Osgk-Context` line when one is settled.
+- [ ] 2.3 Make `--replaces <the caller>` close the calling session when its turn ends, by the detached close of `session close` with no reference, and mark it `closing` at once.
+- [ ] 2.4 Add the no-model cases to `check-actions`: continue here; `not-built`; return to another open planner session; D9's effectively new case and its case without naming words (`owner-words-needed`, nothing committed); a `--reset fresh` with its reason in the line (Automated Evidence 2).
+- [ ] 2.5 Run the checkers. Commit this group.
+
+## 3. A closed planner session is brought back
+
+Design D4 is the specification.
+
+- [ ] 3.1 In `doReturn`, after the open lookup: the effectively new check; else the newest closed planner session in the same repository, sent with `deliver`, checked with `hostSession`, its `closing` mark removed, result `reopened`; a failure falls through with its line stored for the fresh session's first commit; else a fresh start in the named action, or `left-in-records` without one. Apply the same to a target-less return whose caller is closed, when the caller's label names a target. `send` keeps refusing a closed session.
+- [ ] 3.2 Add the cases to `check-interface` (group IF-4) with the fake harness: reopened; reopen fails then fresh; no earlier session then fresh; effectively new then fresh with the old one left closed; no `--action` then `left-in-records` (Automated Evidence 4).
+- [ ] 3.3 Run the checkers. Commit this group.
+
+## 4. Research is handed on, here or apart
+
+Design D2 is the specification.
+
+- [ ] 4.1 Add `research.execute` to `ACTIONS`, with `osgk research.execute <slug> --unit <name>`: admission, the label check (the same target, profile kept), no planner lookup for a non-planner action, the packet read from the drafted plan entry's unit and printed on the card, and the refusal `packet-missing`.
+- [ ] 4.2 Write `osgk research.execute --route return`: each question of the unit has a drafted report entry with its outcome; nothing is committed; here, the label's action goes back to `idea.research`; apart, `session return` to `startedBy`, falling back to `--target "idea <slug>" --action idea.research`.
+- [ ] 4.3 Make `idea.research`'s route `research complete` commit the report entries of both forms, the workers' follow-ups (added unconfirmed) and the one `Osgk-Context` line naming the choice per unit.
+- [ ] 4.4 Edit F's `idea.research`: remove `conduct-here`; reword the Purpose, `plan-questions` ("Where each question is answered" is the hand-on choice), `delegate-research` (both forms; cites `work.handed-on`; names the command), `review-research`'s `Of`, the route `research complete`'s `writes`, and the Notes' "Session context". Edit `research.execute`'s Notes ("Session context"). Trace every sentence (D7).
+- [ ] 4.5 Add the no-model cases to `check-actions`: a start without a packet is refused; the card prints the packet; the return route commits nothing; `research complete` commits the reports, follow-ups and `Osgk-Context` line, once with a unit here and once with two units apart and a fake harness (Automated Evidence 5).
+- [ ] 4.6 Run the checkers. Commit this group.
+
+## 5. The smaller decisions and the launch table
+
+Design D6 and the `sessions.launches` row of D7 are the specification.
+
+- [ ] 5.1 `deriveRepo`: the default branch as `qualifiedDefault` takes it; `default-branch-unknown` only for a detached primary HEAD.
+- [ ] 5.2 `showSession`: the contract text first, the fields last.
+- [ ] 5.3 `session start`: a refused uncovered launch (`launch-not-approved`) prints the table of owner acts from `sessions.launches`; the rule keeps one sentence that points to the command. The `--from-follow-up` refusal names R2a.
+- [ ] 5.4 `check-framework`: a fetched rule that a preamble topic names with its situation counts as cited. Check: `sessions.from-a-follow-up` and `sessions.another-repository` are no longer reported as cited by no action; a planted fetched rule named nowhere is still reported.
+- [ ] 5.5 Add the cases for 5.1 to 5.3 to `check-session` (Automated Evidence 7). Run the checkers. Commit this group.
+
+## 6. The guard for test sessions
+
+Design D5 is the specification.
+
+- [ ] 6.1 Write `K/pi/test-guard.js`: the `tool_call` handler that refuses the paths and tool names of D5 and lets every other call through.
+- [ ] 6.2 `K/bin/test-env.mjs`: `build` writes `.pi/extensions/osgk-test-guard.js`; `check` fails when it is missing or differs. `K/bin/install.mjs` does not write it.
+- [ ] 6.3 Add the guard's cases to `check-session`: planted calls for each pattern (as `~`, `$HOME` and the absolute path) refused; an ordinary call let through; `check` failing on a copy of T without the guard; `install` output without it (Automated Evidence 6).
+- [ ] 6.4 Run the checkers. Commit this group.
+
+## 7. The text and the trace
+
+Design D6 and D7 are the specification.
+
+- [ ] 7.1 F: `sessions.planner-session` "How a session becomes one" keeps the cases the owner decides and points to the route command for the others; the command entries `session` (`start`, `return`'s `reopened`, `read`'s order) and `session-launch`; and decision 4's sentence on `--from-follow-up`. Trace every sentence.
+- [ ] 7.2 S: §6a "Built in two items" and the last paragraph of §7. HA: the Paseo table's `send` and `return`, the layout line of decision 3, L3's rename not built, and the guard's limit. `K/docs/test-environment.md`: the guard. `K/README.md`: the file table.
+- [ ] 7.3 Close the marks in the tables. Check: `node K/bin/trace.mjs owner` lists nothing under Sb; `trace.mjs check` reports `0 problems`. Record P10 in `<C>/evidence.md` as returned to R2a.
+- [ ] 7.4 Run the checkers. Run `git diff bd9ba52b4..HEAD --stat` and confirm it names only paths under K and `<C>` (Automated Evidence 8). Commit this group.
+
+## 8. The live proof
+
+Design D8 is the specification.
+
+- [ ] 8.1 Readiness. Rebuild T from K at the tip under test (`node K/bin/test-env.mjs build --replace`) with the change's `live-check` pair in T's settings layer, and run `check` (the guard included). Confirm that `paseo` lists T's project and that the pair resolves. Record the tip, T's commits and tree id.
+- [ ] 8.2 Write the driver and the briefs in `<C>/live-check/`, with no model: a rehearsal on a scratch copy with a fake harness passes every row, and a copy with one commit removed fails.
+- [ ] 8.3 Live 1, apart. Then Live 2, here. Reset T between runs. Record each row.
+- [ ] 8.4 Live 3, three valid runs, each with the overlap of the two returns recorded from the request folders. A run without the overlap is recorded as not valid and repeated within the 20 sessions.
+- [ ] 8.5 Live 4: for each of F1, F2, F3, F4, F11 and F18, the observation in Live 1 to 3 that shows it handled, or the named gap.
+- [ ] 8.6 Act on the results as the proposal's "What follows a result" says. A failed boundary row returns to the planner with the records; write no correction in place. Close every test session once its records are copied to R.
+
+## 9. The record for review and acceptance
+
+- [ ] 9.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed; the sessions used out of 20; where the raw records are in R; and the limits.
+- [ ] 9.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result in one line, the gaps returned, what was not tested, and how to look at T's project list in Paseo (Human Acceptance 1).
+- [ ] 9.3 Run the checkers, `node .openspec-kit/bin/openspec-native.mjs validate routes-that-start-sessions --strict` and `git status` (expected clean after the commit). Commit, and hand the delivery to Change Review.
