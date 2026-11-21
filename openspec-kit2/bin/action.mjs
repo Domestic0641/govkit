@@ -23,6 +23,7 @@ import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
 import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
+import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
@@ -151,6 +152,9 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     if (!pc.files.length && !approval) throw new Refusal(`no-change-folder (stop): openspec/changes/${change}/ in ${wt.path} has nothing to commit and change/${change} has no approval commit. Write the change folder first. Nothing was committed.`);
     const crm = changeRecordsMissing({repo, wt: wt.path, name: change, slug, files: prep.files, approval, ideasRef: ideasRead(repo)?.ref ?? null});
     if (crm) throw new Refusal(crm);
+    // G9 (C4 design D3): the ordinary preflight before commit 1, OpenSpec's lines kept
+    const pf = preflight({repo: wt.path, change, env});
+    if (!pf.ok) throw new Refusal(`preflight-failed (stop): openspec-preflight (ordinary) in ${wt.path}: ${pf.failure}. Nothing was committed on either branch.`);
   }
   // 6. admission again
   const ad = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});

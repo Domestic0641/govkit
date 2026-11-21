@@ -65,7 +65,7 @@ const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writ
 const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
   if (fill && script === 'bin/record.mjs' && args[0] === 'write' && r.status === 0 && args.includes('--file')) fillSelfCheck(args[args.indexOf('--file') + 1]);
   return {status: r.status, out: r.stdout, err: r.stderr}; };
-const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+const labelled = (dir, ref, label, cwd) => ({OSGK_OPENSPEC_CLI: join(TMP, 'openspec-any', 'openspec'), PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
 // The card's parts put in a fixture session's record as tool results, as a session that read them whole holds them (D10, a
 // route's card check). With no card file for the session, a small card for the action is made first.
 function toolResult(file, text) {
@@ -104,6 +104,32 @@ const recordText = (...es) => es.join('\n---\n\n');
 // What a refusal must leave unchanged: every ref, the primary checkout's status, and a request folder.
 const snapshot = (repo, dir) => JSON.stringify([G(repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(repo, ['status', '--porcelain']), existsSync(dir) ? readdirSync(dir).sort() : null]);
 
+// ---- C4: a fake OpenSpec CLI (design D13). Its answers come from a JSON file beside it, so a case changes them by rewriting it:
+// {version, status: {<change>: object|null}, list, apply: {<change>: object}, fail: {<sub>: "<stderr>"}}. It logs each call.
+function fakeOpenspec(dir, cfg = {}) {
+  mkdirSync(dir, {recursive: true});
+  const data = join(dir, 'openspec.json'), bin = join(dir, 'openspec'), log = join(dir, 'calls.log');
+  writeFileSync(data, JSON.stringify({version: '1.14.1', status: {}, list: {changes: []}, apply: {}, fail: {}, ...cfg}));
+  writeFileSync(bin, `#!/usr/bin/env node
+const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
+fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
+if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}
+if(a[0]==='--version'){console.log(d.version);process.exit(0)}
+if(a[0]==='list'){console.log(JSON.stringify(d.list));process.exit(0)}
+if(a[0]==='status'){const n=a[a.indexOf('--change')+1];const s=d.status[n]||(d.anyStatus?{changeName:n,schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{proposal:{outputPath:'proposal.md',existingOutputPaths:[]}}}:null);if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+if(a[0]==='instructions'){const n=a[a.indexOf('--change')+1];const s=d.apply[n];if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+if(d.passthrough){const r=require('child_process').spawnSync(d.passthrough,a,{stdio:'inherit'});process.exit(r.status??1)}
+process.exit(2);
+`);
+  chmodSync(bin, 0o755);
+  return {bin, data, log, set: c => writeFileSync(data, JSON.stringify({...JSON.parse(readFileSync(data, 'utf8')), ...c}))};
+}
+const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.md', 'tasks.md']} = {}) => ({changeName: name, schemaName: 'spec-driven', isPlanningComplete: complete,
+  artifactPaths: Object.fromEntries([['proposal', 'proposal.md'], ['specs', 'specs/**/*.md'], ['design', 'design.md'], ['tasks', 'tasks.md']].map(([k, f]) => {
+    const abs = join(repo, 'openspec/changes', name, f); return [k, {outputPath: f, resolvedOutputPath: abs, existingOutputPaths: files.includes(f) ? [abs] : []}]; }))});
+
+// The fake every labelled session's env names, so that a route that runs the preflight (G9) finds a pinned CLI.
+const OS_ANY = fakeOpenspec(join(TMP, 'openspec-any'), {anyStatus: true});
 // Group 1: the label check and admission (D3's two tables).
 await group(1, 'the label check and admission: each row of D3\'s two tables; a refusal leaves refs, status and the request folder unchanged', async () => {
   const p = [], env = {TMPDIR: join(TMP, 'g1-tmp')}, reqDir = A.requestDir('agent-1', env);
@@ -207,7 +233,9 @@ await group(3, 'the card: run block, open items on a first run and a re-entry, f
   const p = [], doc = FW.load(K), env = {TMPDIR: join(TMP, 'g3-tmp'), OSGK_OPENSPEC_CLI: join(TMP, 'g3-openspec')};
   writeFileSync(env.OSGK_OPENSPEC_CLI, `#!/usr/bin/env node
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'}]}));process.exit(0)}
-if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
+if(a==='--version'){console.log('1.14.1');process.exit(0)}
+if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{}}));process.exit(0)}process.exit(3);
 `); chmodSync(env.OSGK_OPENSPEC_CLI, 0o755);
   const H = (n, kind, action, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: x\nidea: one\naction: ${action}\nroute: pending\ndate: 2026-11-0${n}\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: BASE\nsummary: ${kind} ${n} summary\n${extra}\nbody ${n}\n`;
   const repo = scratchRepo(join(TMP, 'g3-repo'));
@@ -490,7 +518,9 @@ await group(8, 'the helpers: active-changes, project-context, active-change-path
   const stub = join(stubDir, 'openspec');
   writeFileSync(stub, `#!/usr/bin/env node
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'},{id:'beta'}]}));process.exit(0)}
-if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
+if(a==='--version'){console.log('1.14.1');process.exit(0)}
+if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{}}));process.exit(0)}process.exit(3);
 `); chmodSync(stub, 0o755);
   const env = {...process.env, OSGK_OPENSPEC_CLI: stub};
   let r = P.projectContext(repo, {env});
@@ -550,7 +580,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   const place = join(repo, '.osgk-worktrees', 'fresh');
   expect(p, w.ok && w.created && w.path === place && G(repo, ['rev-parse', 'change/fresh']).trim() === observed && w.tip === observed, `worktree create: ${JSON.stringify(w)}`);
   expect(p, readFileSync(join(repo, '.git/info/exclude'), 'utf8').split('\n').filter(l => l === '/.osgk-worktrees/').length === 1 && G(repo, ['status', '--porcelain']) === status0, 'the exclude line is missing or git status changed');
-  expect(p, /next, inside the worktree: cd .* && openspec new change fresh/.test(CP.renderCreate(w)), 'create does not end with the call that makes the change folder');
+  expect(p, /next, inside the worktree: cd .* && openspec new change fresh/.test(CP.renderCreate(w, {ok: true, version: '1.14.1'})), 'create does not end with the call that makes the change folder');
   w = CP.worktreeCreate(repo, 'fresh', {base: observed});
   expect(p, w.ok && !w.created && w.path === place && !w.excluded && CP.worktreeList(repo).filter(x => x.branch === 'change/fresh').length === 1, `a second call does not reuse: ${JSON.stringify(w)}`);
   w = CP.worktreeCreate(repo, 'mine', {idea: 'my-idea'});
@@ -878,6 +908,14 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const other = join(TMP, 'g7-other'); G(s.repo, ['worktree', 'add', '-q', '-b', 'change/zeta', other]);
   r = route({...s, repo: other});
   expect(p, /^wrong-checkout \(stop\)/.test(r.error ?? ''), `another worktree: ${r.error ?? r.output}`);
+  // G9 (C4 task 1.2): the ordinary preflight runs before commit 1; a failure refuses preflight-failed with OpenSpec's lines kept
+  s = setup('g9'); w = write(s);
+  const osBad = fakeOpenspec(join(TMP, 'g7-os-bad'), {fail: {status: 'Error: schema spec-driven could not be resolved'}});
+  const tips = () => G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']);
+  const t0 = tips();
+  r = route({...s, env: {...s.env, OSGK_OPENSPEC_CLI: osBad.bin}});
+  expect(p, /^preflight-failed \(stop\): openspec-preflight \(ordinary\)/.test(r.error ?? '') && r.error.includes('Error: schema spec-driven could not be resolved') && /Nothing was committed on either branch/.test(r.error) && tips() === t0, `G9 refusal: ${r.error ?? r.output}`);
+  expect(p, readFileSync(osBad.log, 'utf8').includes('status --change alpha --json'), 'G9: the preflight did not read status for the change');
   return p;
 });
 
@@ -957,7 +995,9 @@ await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequenc
   TE.build({source: src, at: G(src, ['rev-parse', 'main']).trim(), dest});
   const stub = join(TMP, 'g9-openspec'); writeFileSync(stub, `#!/usr/bin/env node
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[]}));process.exit(0)}
-if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}process.exit(3);
+if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
+if(a==='--version'){console.log('1.14.1');process.exit(0)}
+if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{}}));process.exit(0)}process.exit(3);
 `); chmodSync(stub, 0o755);
   const ref = 'sess-9', env = {...labelled(join(TMP, 'g9-sessions'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, dest), OSGK_OPENSPEC_CLI: stub};
   const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
@@ -979,7 +1019,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none']);
   r = go('idea.propose-sequence', 'single change'); steps.push(['idea.propose-sequence', w.status, r.error ?? null, r.commit, labelNow()]);
   // 4. change.propose → change.write: the worktree, the change folder, the origin entry, the became disposition, the route
-  const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest});
+  const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest, env});
   const wt = join(dest, '.osgk-worktrees/alpha'), F = join(wt, 'openspec/changes/alpha');
   mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
   const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], wt);
@@ -1233,6 +1273,46 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  return p;
+});
+
+// Group 18: openspec-preflight (C4 task 1.1).
+await group(18, 'openspec-preflight: a wrong version refuses naming both; bootstrap refuses an existing folder; ordinary returns the status fields; nothing is written', async () => {
+  const p = [], repo = scratchRepo(join(TMP, 'g18-repo')), os = fakeOpenspec(join(TMP, 'g18-os'));
+  os.set({status: {one: statusOf(repo, 'one')}});
+  const env = {OSGK_OPENSPEC_CLI: os.bin}, before = G(repo, ['status', '--porcelain', '--ignored']);
+  const pf = args => nodeRun('bin/openspec-preflight.mjs', [...args, '--repo', repo, '--json'], {env});
+  let r = pf(['--change', 'one']), j = JSON.parse(r.out || '{}');
+  expect(p, r.status === 0 && j.ok && j.schemaName === 'spec-driven' && j.artifactPaths?.tasks && j.isPlanningComplete === true, `ordinary: ${r.out} ${r.err}`);
+  r = pf(['--bootstrap', '--change', 'two']); j = JSON.parse(r.out || '{}');
+  expect(p, r.status === 0 && j.ok && j.mode === 'bootstrap' && readFileSync(os.log, 'utf8').includes('list --json'), `bootstrap, no folder: ${r.out} ${r.err}`);
+  mkdirSync(join(repo, 'openspec/changes/one'), {recursive: true});
+  r = pf(['--bootstrap', '--change', 'one']); j = JSON.parse(r.out || '{}');
+  expect(p, r.status === 1 && !j.ok && /exists already/.test(j.failure), `bootstrap, folder exists: ${r.out}`);
+  rmSync(join(repo, 'openspec'), {recursive: true, force: true});
+  os.set({version: '1.13.0'});
+  for (const args of [['--change', 'one'], ['--bootstrap', '--change', 'two']]) {
+    r = nodeRun('bin/openspec-preflight.mjs', [...args, '--repo', repo], {env});
+    expect(p, r.status === 1 && /^preflight-failed \(stop\)/.test(r.err) && r.err.includes('1.13.0') && r.err.includes('1.14.1'), `wrong version (${args.join(' ')}): ${r.err}`);
+  }
+  os.set({version: '1.14.1', fail: {status: 'Error: no openspec directory'}});
+  r = nodeRun('bin/openspec-preflight.mjs', ['--change', 'one', '--repo', repo], {env});
+  expect(p, r.status === 1 && r.err.includes('Error: no openspec directory'), `OpenSpec's lines kept: ${r.err}`);
+  expect(p, G(repo, ['status', '--porcelain', '--ignored']) === before, 'something was written');
+  return p;
+});
+
+// Group 19: worktree create runs the bootstrap preflight before it prints `openspec new change <name>` (C4 task 1.2, G7).
+await group(19, 'worktree create: the bootstrap preflight decides whether the line that makes the change folder is printed', async () => {
+  const p = [], repo = scratchRepo(join(TMP, 'g19-repo')), os = fakeOpenspec(join(TMP, 'g19-os'));
+  let r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 0 && /openspec-preflight \(bootstrap\): ready/.test(r.out) && /next, inside the worktree: cd .* && openspec new change alpha/.test(r.out) && readFileSync(os.log, 'utf8').includes('list --json'), `ready: ${r.out} ${r.err}`);
+  os.set({version: '1.15.0'});
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'beta'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 1 && /preflight-failed \(stop\): openspec-preflight \(bootstrap\): OpenSpec 1\.15\.0 answered, and K is pinned to 1\.14\.1/.test(r.out) && !/openspec new change/.test(r.out), `wrong version: ${r.out} ${r.err}`);
+  os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
   return p;
 });
 

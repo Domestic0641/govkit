@@ -20,5 +20,6 @@ bin/active-change-paths.mjs
 bin/openspec-show.mjs
 bin/target-creation-check.mjs
 bin/worktree.mjs
+bin/openspec-preflight.mjs
 config/
 bin/model-roles.mjs
