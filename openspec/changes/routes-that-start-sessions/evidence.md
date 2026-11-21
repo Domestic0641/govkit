@@ -8,7 +8,7 @@ The change lets an action's route start, find and bring back the sessions that d
 
 - 1, K's checkers: all seven pass at the delivered tip. One stale case in `check-interface` group 2 was found and fixed at the end (see "Final checks").
 - 2, the route moves the work: here, not-built and the fresh-planner reset all behave as planned, for both ledgers.
-- 3, one winner in 50: 50 rounds for each of the six claimant pairs, always one winner; without the lock, two winners.
+- 3, one winner in 50: the full proof, 50 rounds for each of the nine claimant pairs, was run once at `41080ed96` (`OSGK_RACE_ROUNDS=50`, see "Group 10"): always one winner; without the lock, two winners. An ordinary `check-session` run now does 5 rounds per pair.
 - 4, a closed planner is brought back: `reopened`, a fresh one when none existed, and fresh after an approved reset.
 - 5, the research command: both forms commit the reports and the `Osgk-Context` line; two units writing together both land once.
 - 6, the guard refuses the private paths and the Windows tools, and `test-env check` fails without it.
@@ -419,3 +419,12 @@ Checks at the correction tip (before the commit, with every change in the workin
 - `node live-check/apparatus/rehearse.mjs`: `0 problems`.
 - `openspec-native.mjs validate routes-that-start-sessions --strict`: valid.
 - `git diff --check`: clean. The changed paths are `openspec-kit2/bin/session.mjs`, `openspec-kit2/bin/check-session.mjs`, `openspec-kit2/framework.md` and this file.
+
+## Group 10: the 50-start check's rounds (tasks 10.1–10.3)
+
+Owner-approved after Change Review round 3 ("Approve": 5 rounds per pair by default, the full 50 run once per change and recorded). No live run and no test session.
+
+- **10.1.** `check-session` group 12 now runs `OSGK_RACE_ROUNDS` rounds per pair, 5 when unset; the group's title and its `rounds:` line both name the count. The copy with the lock bypassed is unchanged (10 rounds of start × start and action × action). Commit `41080ed96`.
+- **10.2, full proof (Automated Evidence 3).** At tip `41080ed96`, `OSGK_RACE_ROUNDS=50 node openspec-kit2/bin/check-session.mjs` → `ok 12`, "50 rounds for each of 9 pairs", `0 problems`, exit 0; the bypassed copy showed two winners in 10 of 10 start × start and 9 of 10 action × action rounds. The whole checker took 6 min 17 s (load about 10 on 4 CPUs).
+- **10.2, ordinary run.** At the same tip with no override, `node openspec-kit2/bin/check-session.mjs` → `ok 12`, "5 rounds for each of 9 pairs", `0 problems`, in 1 min 23 s for the whole checker. So group 12 dropped from about 5 min to well under 1 min of that run; the group is not timed on its own.
+- **10.3, checks at the tip.** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-server` exit 0 with `0 problems`; `trace.mjs check`: `0 problems`; `rehearse.mjs`: `0 problems`; `validate routes-that-start-sessions --strict`: valid. `check-interface`: one run of four exited 1 under load, with its output not kept; the three runs after it each exited 0 with `0 problems`. Not explained; reported, not waived.

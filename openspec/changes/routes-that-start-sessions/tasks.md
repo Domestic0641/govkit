@@ -96,6 +96,6 @@ Design D8 is the specification.
 
 ## 10. The 50-start check's rounds (owner, 2026-11-21, after Change Review round 3)
 
-- [ ] 10.1 In `K/bin/check-session.mjs` group 12, make the default 5 rounds for each pair of `CLAIMANT_PAIRS`, with `OSGK_RACE_ROUNDS` still overriding it; keep the copy with the lock removed as it is. Say in the group's title and printed line how many rounds ran.
-- [ ] 10.2 Run `OSGK_RACE_ROUNDS=50 node K/bin/check-session.mjs` once at the tip and record in `<C>/evidence.md` under Automated Evidence 3: the tip, the rounds, the result, and the time. Record the time of an ordinary run of group 12 too.
-- [ ] 10.3 Run the checkers, `rehearse.mjs` and `validate --strict`; update the owner summary's Automated Evidence 3 line to say where the 50-round proof was run.
+- [x] 10.1 In `K/bin/check-session.mjs` group 12, make the default 5 rounds for each pair of `CLAIMANT_PAIRS`, with `OSGK_RACE_ROUNDS` still overriding it; keep the copy with the lock removed as it is. Say in the group's title and printed line how many rounds ran.
+- [x] 10.2 Run `OSGK_RACE_ROUNDS=50 node K/bin/check-session.mjs` once at the tip and record in `<C>/evidence.md` under Automated Evidence 3: the tip, the rounds, the result, and the time. Record the time of an ordinary run of group 12 too.
+- [x] 10.3 Run the checkers, `rehearse.mjs` and `validate --strict`; update the owner summary's Automated Evidence 3 line to say where the 50-round proof was run.
