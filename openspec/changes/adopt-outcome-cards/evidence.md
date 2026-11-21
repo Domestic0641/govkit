@@ -916,3 +916,20 @@ e93bc7e04361a42981077c9dccc4bdd2ba175c0c4824a08f61d9a49e4f43cc87  rehearsal-turn
 ea86388bc294f6f60e9da8018951be1efe4cfcbb39d09f4bd8a280382665360e  verify-rare.mjs
 5d1fd281462979145842df2e8a7a8180b6a27b2e75b0c52eb6c84134d880c827  verify.mjs
 ```
+
+### Task 14.3: readiness (not complete: one item needs the owner)
+
+At the tip `115f7e8fd` (the reading settled). No paid session has been started.
+
+| Item | Result |
+|---|---|
+| T rebuilt | `node bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/paseo-remote-exec-v2 --replace`, run from K. Commits `f13a9fa74d4a0e4ae693824a05ed445781889390`, `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, `b26bb565d99376b66ad6badab3531d513d54aae2`; tree `6b853cc5a07a2713e68117611630f172bf17d7f0` |
+| `check --dest` | 13 lines `ok` (clean; no remote; the installed kit equals this kit; Pi trusts the folder; no other branch or worktree). **2 lines fail:** "a Paseo project exists for it" and "a Paseo workspace exists for it" |
+| `paseo` lists T's project and workspace | **No.** `paseo project ls` and `paseo workspace ls` list neither the design's `prj_3e30999d6a681b98` / `wks_a850d49e01ffe4c8` nor M1's and M2's `prj_d5845342336d7965` / `wks_cbe9ae91e91d576d`. Only the source checkout's own project is listed |
+| The pair resolves | `paseo provider models pi` lists `claude-bridge/claude-opus-5-5` |
+| Brief A against T | sha256 `d18739f8…30648cf`, as in M2. The packet `improvements/features/one-call-output-compression/` is in T with the blob ids of M2's run (`improvement.md` `f7f4e5ca…`, `evidence.md` `3df5e0bc…`) |
+| Brief R against T | sha256 `7740dbee…e34ba4be5`. `roadmaps/operator-lifecycle/` and `docs/operator-guide.md` exist in T |
+| Hidden grep | `grep -rlE --exclude-dir=.git "c3b-live|w3-live|m2-live|m3-live|owner-brief|live-check\.md|live-check/" .` in T prints nothing (exit 1) |
+| The free checks at this tip | The rehearsal's T rebuilt at the same tip (the same tree, `6b853cc5…`). `run.mjs <apparatus> f-1`: exit 0, every A row passes. `run-rare.mjs <apparatus> rp-1`: exit 0, RP1 to RP6 pass, RP3 `fetched at the stop`. The records of the first rehearsal are kept as `R-at-696746c19` |
+
+**Why the executor stops here.** The effect envelope allows Paseo control "only in T's workspace (`wks_a850d49e01ffe4c8`)", and the protocol uses T's project and workspace "when `paseo` still lists them". Neither is listed, and the envelope does not list making a project or a workspace (the envelope of `slim-rules-and-static-text` did). The two commands are `paseo project create ~/Dev/paseo-remote-exec-v2` and `paseo workspace create --isolation local --path ~/Dev/paseo-remote-exec-v2 --project <project id> --title paseo-remote-exec-v2` (`docs/test-environment.md`, section 2). They need the owner's yes.
