@@ -1,0 +1,58 @@
+# Plan Review: change-write-and-planning-review
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent `29568559`), on 2026-11-21.
+- **Placement:** branch `change/change-write-and-planning-review`, base `1d08bc0d9` (local `main`), tip `a44419f90`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/change-write-and-planning-review`, clean.
+- **Complete-plan readiness: ready.**
+  - `openspec status`: proposal, design and tasks done; specs skipped (`skip_specs: true`); `isPlanningComplete: true`. `validate --strict` passes.
+  - One Evidence and Acceptance Plan, in the proposal: Automated Evidence 1 to 8, Live 1 to 3, Human Acceptance 1.
+  - One Documentation Plan, in the design. No delta artifact; no accepted specification names K.
+  - Task ledger: 37 tasks in ten groups (`openspec instructions apply`), each group ending with the checkers and a commit.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change change-write-and-planning-review --target-ref main`: `passed`, no paths, no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Focused. The change adds the first session that returns a result to its caller, a check before a commit, and paid live sessions; K is not normative and is installed only in T, so a mistake is easy to reverse.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`. Pair from the change's `plan-reviewer` role, which the owner approved: requested and observed `claude-bridge/claude-fable-5-2`, `low`; `paseo-session: contained (pi-reviewer)`, session `61b19aa1`. Repository post-check `completed`; it cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash. Validation: markers and Limitations found, no problems.
+
+### Stage 1 result
+
+Nine Review Findings (RF1 to RF9) and a Limitations section. The reviewer found no simpler complete alternative and agreed with the one-change shape, the gaps' routing and the `skip_specs` reasoning. It had no shell and ran nothing; its Limitations name the claims it took on the design's word (OpenSpec 1.14.1, `pi-reviewer`'s flags, the five marks) and the owner's approval, which it did not read.
+
+### Stage 2 dispositions
+
+Checks made in this session, not taken from the reviewer:
+
+- The Limitations' three claims: `openspec --version` is `1.14.1`; `~/.paseo/config.json` defines `pi-reviewer` with the stated flags; `trace.mjs owner` lists five rows under C4. `openspec status` reports `isPlanningComplete: true` for this `skip_specs` change.
+- RF1: `change.propose` has no review step since M3. Its route writes the change ledger's origin entry, which carries "the owner's 'plan only', or none" (F, `change.propose` Routes) and an `authority` header (`K/templates/change-ledger/origin.md`).
+- RF2: `K/trace/table/actions.md` rows 293 and 339 mark `write-plan 8–14` and `read-plan 3–5` as **card · kept**. The marks ask the commands to enforce or supply, not to move text.
+- RF3: `findSessionFile` finds a record only through the extension's entry; `hostLastReply` falls back to the last 40 lines of `paseo logs --filter text`; `isBusy` reads the extension's `busy` file (`K/bin/lib/session-adapter.mjs`). Today's kit collects `pi-reviewer` results from the whole text log between fixed markers and waits on Paseo's status with a log-growth stall rule (`.openspec-kit/lib/session-handoff/review.mjs`): a working precedent.
+- RF5: `route()` is at `K/bin/action.mjs` line 101.
+- RF6: `K/install-manifest.txt` lists each installed `bin/*.mjs`; `K/bin/osgk.mjs` holds `COMMANDS`. F's `reviewer-dispatch` entry names all refs, the working tree, shared configuration and a residue allowlist in the post-check. F's `read-plan` sentence 4 names a recorded readiness defect, which D2's refusal makes unreachable.
+- RF8: the owner approved reviewer sessions under `pi-reviewer` ("plus starting reviewer sessions under `pi-reviewer`"). `pi-reviewer` has no shell, no MCP and no extensions, so it cannot make a request to a host or write anything; it can read files. The consequence for the test guard was not shown to the owner. This is a disclosure and a detection inside the approved effect, not a wider one: the plan names the limit and adds a check that stops the batch if a reviewer reads a guarded path.
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| RF1. `plan passed` reads its authority from a record that does not exist | **Accepted.** The origin entry is the source | Bounded; D9, task 6.2 | Change Update |
+| RF2. Moving `write-plan` 8–14 takes the re-entry instructions off the card | **Accepted.** No sentence moves; the commands enforce or supply | Bounded; D2, D5, D15, tasks 4.1, 6.1 | Change Update |
+| RF3. The reviewer cannot be waited on or collected as designed | **Accepted,** with today's kit's collection method and a first-run setup check | Bounded; D6, tasks 5.1, 5.3, 9.2 | Change Update |
+| RF4. Live run (c) is not executable as written | **Accepted.** A run table with starting state, session, stop point and count | Bounded; D11, D12, envelope, tasks 9.x | Change Update |
+| RF5. The route side of the change target is not tasked; wrong file | **Accepted.** | Bounded; D1, D2, D8, tasks 3.x, 4.1, 6.3 | Change Update |
+| RF6. Installation and document surfaces left out | **Accepted.** | Bounded; D4, D5, D6, D15, tasks 1.1, 2.1, 5.2, 7.1 | Change Update |
+| RF7. `review.planning` refuses its own re-entry once a draft exists | **Accepted.** | Bounded; D5, task 6.1 | Change Update |
+| RF8. The missing guard in reviewer sessions is disclosed only under Risks | **Accepted,** as disclosure and detection inside the approval | Bounded; D6, envelope, proposal | Change Update |
+| RF9. The F8 observation cannot test the line | **Accepted.** F8's test returns to C5 by name | Bounded; D9, D10, D12, task 7.5 | Change Update |
+
+**Minimum sufficiency.** No correction adds an outcome. RF2 removes work (no text moves). RF4 removes runs: run (c) is three runs, not four. RF3 reuses a working method. RF8 adds one read of logs the dispatch already collects. Nothing is routed to a later item except F8's real test, which needs `change.execute` (C5).
+
+**The correction packet,** for Change Update in this session. Expected coverage of the return: `bounded`.
+
+1. **RF1.** D9: the route reads the change ledger's origin entry at the approval commit, its `authority` header and its planning-only line ("the owner's 'plan only', or none"), prints them and writes `Osgk-Authority: meaning approved at <commit>: "<authority>"`. A missing origin entry refuses `no-approval`. Task 6.2 and Automated Evidence 4 follow.
+2. **RF2.** No sentence of `write-plan` or `read-plan` leaves the card. Mark `write-plan 8–14` closes because `plan written` refuses an unready plan (D2); mark `read-plan 3–5` closes because `reviewer-dispatch` puts the aligned ideas into the packet, and sentence 5 is reworded to say the dispatch does it. Mark `read-plan 1` and `read-approved-meaning 1` close as D1 and D5 say (the list of what to read leaves; the judgment sentences stay). D2, D5, D15, tasks 3.3, 4.1, 6.1.
+3. **RF3.** D6: the reviewer is started by `paseo run` with the packet as its first prompt (no holding prompt), with fixed result markers in the packet. The dispatch waits on Paseo's status (`inspect`, idle after the packet's turn), with the stall rule (no log growth for 5 minutes after the first 600 seconds) and the 60-minute limit, and reads the whole `paseo logs <id> --filter text`, keeping the text between the markers. No session file, no `busy` file, no label store. `verify` accepts `pi-reviewer` for the reviewer profile only; `startEffects` writes no request for it. Tasks 5.1 and 5.3: no-model cases where the fake log has thinking text outside the markers and a long result; task 9.2: one real reviewer session in T on a fixed small packet, collected whole, counted in the 24.
+4. **RF4.** D11 and D12 gain a run table: each run's starting state and how it is obtained (rebuild, or the saved end state of run (a) restored), the session (a new planner session the driver opens with the owner's message), the stop point (the driver stops the session when the named route commit lands), and the sessions counted. Run (c) is three runs: `change.propose` case 2 (stop at `meaning written`), `change.write` case 2 (stop at `plan written`), and case 3 on both actions as one run (`change.propose` re-entry approves a revised meaning after a staged research report; the handoff continues into `change.write`, whose start names the newer proposal; stop at `plan written`). Case 2 on `change.propose` is a fidelity correction with no re-approval. Time limits: 20 minutes a turn, 70 for a turn that waits on a reviewer; 120 minutes a run.
+5. **RF5.** D1 and task 3.2 name the route side: `route()` in `K/bin/action.mjs` accepts a change label; `prepare`, `admit`, `recordsRequire`, `openItems` and `factSlots` read a change target's records (the change ledger at the tip of `change/<name>` in the worktree, and the idea's records on `ideas`); open items for a change target come from the change ledger's dispositions addressing the action. The `meaning written` handoff runs `change.write`'s start with the change's worktree as its place and prints "run the next commands from <worktree>". Task 4.1's file reference is corrected.
+6. **RF6.** Tasks 1.1, 2.1 and 5.2 add each new helper to `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs`. D15 and task 7.1 add F's `session` entry, the `reviewer` profile and `openspec-apply-instructions`. `read-plan` sentence 4 is reworded: the readiness result is the plan commit's `Osgk-Readiness` trailer; a plan commit without it is refused at admission (`no-readiness`). D6's post-check compares HEAD, every ref (`git for-each-ref`), the index, `git status --porcelain`, `git worktree list` and `git config --local --list`; K's residue allowlist is empty, and F's entry says so.
+7. **RF7.** D5's clean-worktree check allows one change: this action's drafted review entry in the change ledger. The reviewer may read it; before dispatch it holds only the first line, which the packet already carries.
+8. **RF8.** The envelope's test-session row and the proposal's "What the plan adds" name the limit: reviewer sessions run without the test guard and can read files outside the checkout, but have no shell, MCP or network tool. The dispatch reads the reviewer's tool calls from `paseo logs <id>` and flags any path the guard refuses; in T the driver stops the batch on a flag and returns to the owner. Task 5.3 and 9.x follow.
+9. **RF9.** D9 and D12 drop the F8 row. D10 and task 7.5 return F8's real test (the three rules printed before an execution launch) to C5 by name.

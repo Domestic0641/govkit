@@ -141,9 +141,11 @@ Each point is a planner's choice inside the meaning. Plan Review checks each; no
 - **The readiness trailer** (D2): the plan commit records `plan-readiness`'s result, and `review.planning` reads it instead of rerunning it.
 - **`Owner observes:`** (D4): a task field naming the done item an owner observation covers, which readiness checks and the acceptance preview lists.
 - **The isolation reasons** (D6): first plan review at Focused rigor or above, an approved effectively new correction, or the owner's request. The helper decides; the model never does.
-- **The reviewer's session** (D6): no label in the provider's session, because no K extension loads under `pi-reviewer`; its identity is kept in Paseo's label copy and the dispatch file.
+- **The reviewer's session** (D6): no label in the provider's session, because no K extension loads under `pi-reviewer`; its identity is kept in Paseo's label copy and the dispatch file. The dispatch waits and collects by Paseo's status and full text log, as today's kit does for `pi-reviewer`.
+- **The reviewer's containment limit** (D6, effect envelope): reviewer sessions run without Sb's test guard. Their tools cannot write, run commands or reach a network or another host, but can read files outside the checkout. The dispatch flags any read of a path the guard refuses, and in T a flag stops the batch and returns to the owner. This names a consequence of the approved `pi-reviewer` sessions; it adds no effect.
+- **The live run table** (D12): how each run starts, the session it uses, where it stops and what it costs; run (c) is three runs, with case 3 on both actions in one run.
 - **`review.worker` runs no command** (D7): the reviewer has no shell, so `reviewer-dispatch` takes the worker's `return` route for it.
-- **The authority trailer** (D9): `plan passed` records the approval commit and the owner's words it rests on.
+- **The authority trailer** (D9): `plan passed` records the approval commit and the origin entry's authority and planning-only line it rests on.
 - **B2 case 3 on `change.propose` is staged** with a research report (D11), because a closed idea's intent cannot be rewritten.
 
 ## Compared with smaller and larger options
@@ -161,7 +163,8 @@ Each point is a planner's choice inside the meaning. Plan Review checks each; no
   - new helpers `K/bin/openspec-preflight.mjs`, `K/bin/plan-readiness.mjs` and `K/bin/reviewer-dispatch.mjs`, with their libraries;
   - `session start --profile reviewer` under Paseo's provider `pi-reviewer` (`K/bin/session.mjs`, `K/bin/lib/session-adapter.mjs`);
   - `worktree create` runs the bootstrap preflight; `meaning written` runs the ordinary preflight and hands off to `change.write`.
-- **F:** `change.write`, `review.planning`, `review.worker` and `change.propose`'s `write-meaning`, and the command entries `change.write`, `plan-readiness`, `openspec-preflight`, `openspec-archive-rehearsal`, `reviewer-dispatch` and `worktree`.
+- **F:** `change.write`, `review.planning`, `review.worker` and `change.propose`'s `write-meaning`; the `session` entry and the `reviewer` profile; and the command entries `change.write`, `plan-readiness`, `openspec-preflight`, `openspec-archive-rehearsal`, `openspec-apply-instructions`, `reviewer-dispatch` and `worktree`.
+- **Installation:** `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs` name the new helpers.
 - **Templates:** `K/templates/change/tasks.md` gains `Owner observes:`; the worked examples are corrected (F5); a new example `K/templates/examples/correction-run.md`.
 - **Docs:** `K/schema/action-schema.md` §6a, `K/docs/harness-adapters.md`, `K/docs/test-environment.md`, `K/README.md`.
 - **The trace:** every changed sentence of F has its row in `K/trace/table/`; the C4 marks are closed.
@@ -202,7 +205,7 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 - **Automated Evidence 2: `change.write`.** With no model: the start moves the label, prints the artifact paths and the commits read, names a proposal newer than the tasks, and refuses each admission failure of D1. `plan written` is refused for each readiness failure with nothing committed, and committed with the readiness trailer when ready.
 - **Automated Evidence 3: readiness and the rehearsal.** A dropped scenario and a repeated scenario name fail; `skip_specs` with no deltas passes; a malformed file under `drafts/` changes nothing (open item 33); the proposal or design edited after approval fails.
 - **Automated Evidence 4: `review.planning` and its routes.** Admission refusals (no plan commit, plan moved, dirty worktree); `plan passed` and `hold` refused with lines open; the authority trailer; the preview's content; every handoff of D8.
-- **Automated Evidence 5: the dispatch.** Each isolation outcome (isolated, in context, undecidable); the round and one-reviewer guards; the order save, post-check, close; a moved repository gives an inadmissible result; no result, a blank or an oversized result give a technical failure; a flagged result prints the decision; the reviewer profile starts under `pi-reviewer`.
+- **Automated Evidence 5: the dispatch.** Each isolation outcome (isolated, in context, undecidable); the round and one-reviewer guards; the order save, post-check, close; the result collected whole and only between the markers; a stalled log ends `review-stalled`; a moved repository gives an inadmissible result; no result, missing markers, a blank or an oversized result give a technical failure; a flagged result prints the decision; a guarded path is flagged; the reviewer profile starts under `pi-reviewer`.
 - **Automated Evidence 6: the B2 scenarios.** The six no-model scenarios of D11, one per cell.
 - **Automated Evidence 7: the lineage holds one planner session.** The 50-start group of `check-session`, run with a change target whose idea already has a planner session.
 - **Automated Evidence 8: nothing outside the scope changed.** `git diff <base>..<tip> --stat` names only paths under K and this change's folder; `trace.mjs owner` lists nothing under C4.
@@ -211,9 +214,9 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 
 In T, reset between runs, on the test-session pair, with at most 24 short test sessions ([`design.md`](design.md), D12):
 
-- **Live 1 (run a):** a real idea goes from its proposal to a reviewed plan by the handoffs, with an isolated review at Focused rigor. "Plan passed" is taken with no owner stop, its commit records the approval it rests on, and the reply shows the acceptance preview and asks nothing. Recorded as an observation: whether the agent printed the three session rules (F8).
+- **Live 1 (run a):** a real idea goes from its proposal to a reviewed plan by the handoffs, with an isolated review at Focused rigor. "Plan passed" is taken with no owner stop, its commit records the approval it rests on, and the reply shows the acceptance preview and asks nothing. Before it, one reviewer session on a fixed packet shows the collection path works in T. M3's finding F8 cannot be tested here, because no execution launch happens; it returns to C5 by name.
 - **Live 2 (run b):** a plan approved "plan only" ends at `hold` with the preview.
-- **Live 3 (run c):** the six B2 runs, judged by the roadmap's pass and fail criteria, each with its compaction observation.
+- **Live 3 (run c):** the B2 cells beyond case 1, in three runs, judged by the roadmap's pass and fail criteria, each with its compaction observation. Case 1's cells come from Live 1.
 
 ### What follows a result
 
@@ -233,3 +236,4 @@ Completion then needs the owner's approval, as the lifecycle sets it.
 - The routed correction is staged, because `review.dispose` is C6's.
 - The scenarios are no-model checks and example text, not accepted OpenSpec scenarios.
 - K's preflight and rehearsal are smaller than today's kit's.
+- Reviewer sessions can read files outside the checkout; the flag detects a guarded read after the fact and does not prevent it.

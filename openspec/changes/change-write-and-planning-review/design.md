@@ -53,7 +53,9 @@ The facts this design rests on, each checked at the base:
 
 **The label (G8).** Admission rewrites the label to `target: change <name>`, `action: change.write`, keeping the profile and the session's stored state. The printed "label replaced" line names both.
 
-**Where it runs.** From the change's worktree: the harness workspace's worktree when there is one, else `<primary>/.osgk-worktrees/<name>` (Sb decision 3). `admit` accepts the worktree of `change/<name>` for `change.write`, as it does for `change.propose`. Run elsewhere, it refuses `wrong-checkout` and names the worktree.
+**The route side.** `route()` in `K/bin/action.mjs` accepts a label whose target is `change <name>` as well as `idea <slug>`, and takes the lineage from it. `prepare`, `admit`, `recordsRequire`, `openItems` and `factSlots` read a change target's records: the change ledger and the change folder at the tip of `change/<name>` in the worktree, and the idea's records on `ideas`. The open items for a change target come from the change ledger's latest `review disposition` entries whose route addresses the action, as they come from the idea ledger for an idea target.
+
+**Where it runs.** From the change's worktree: the harness workspace's worktree when there is one, else `<primary>/.osgk-worktrees/<name>` (Sb decision 3). `admit` accepts the worktree of `change/<name>` for `change.write`, as it does for `change.propose`. Run elsewhere, it refuses `wrong-checkout` and names the worktree. The `meaning written` route may run from the primary checkout; its handoff (D8) runs `change.write`'s start with the change's worktree as its place and prints "run the next commands from <worktree>".
 
 **Admission.** In order, each a refusal that names the exact state:
 
@@ -62,7 +64,7 @@ The facts this design rests on, each checked at the base:
 3. The ordinary preflight passes (D3; `preflight-failed`, with OpenSpec's own lines kept exactly).
 4. OpenSpec Status resolves the artifact paths (`status-unreadable`).
 
-**What the card gets.** The start prints, in the run block, the commits each record was read at (the chain at the tip, through `chainRead`), the schema-reported artifact paths, and the two facts `project.context` and, when tasks exist, `plan.progress` with each task's tick. The open items (preamble `open-items`) include a proposal or design newer than the tasks: the start compares the commit that last changed each and names the newer one. This is the mark `change.write` `read-approved-meaning` 1: the step's list of what to read leaves F, and the step keeps its judgment sentences.
+**What the card gets.** The start prints, in the run block, the commits each record was read at (the chain at the tip, through `chainRead`), the schema-reported artifact paths, and the two facts `project.context` and, when tasks exist, `plan.progress` with each task's tick. The open items (preamble `open-items`) include a proposal or design newer than the tasks: the start compares the commit that last changed each and names the newer one. This is the mark `change.write` `read-approved-meaning` 1: the step's list of what to read leaves F, and the step keeps its judgment sentences. No other sentence of `change.write` leaves its card.
 
 **G4.** `change.write` commits nothing at its start. The `meaning written` commit stays `change.propose`'s route's (C3b design D9). F's command entry `change.write` loses its sentence that says otherwise.
 
@@ -72,11 +74,11 @@ The facts this design rests on, each checked at the base:
 
 1. The label and card checks, as for every route.
 2. `prepareChange` collects the change folder's changed files and the drafted change-ledger review entry (the `review-plan-fidelity` and `meaning-still-holds` lines). The proposal and design may not be in the set: a change to either refuses `meaning-edited` (F: "the proposal and design are frozen").
-3. **The check before the commit.** `route()` gains one hook, `beforeCommit`, a function run after the drafts are prepared and before any write. For `plan written` it runs `plan-readiness` (D4) on the worktree's files. A failure refuses `plan-not-ready (retry-safe)`, prints each exact failure, says "go back to write-plan", and commits nothing. The hook is generic, so C5 and C6 can give other routes their own check; only `plan written` uses it now.
+3. **The check before the commit.** `route()` (`K/bin/action.mjs`) gains one hook, `beforeCommit`, a function run after the drafts are prepared and before any write. For `plan written` it runs `plan-readiness` (D4) on the worktree's files. A failure refuses `plan-not-ready (retry-safe)`, prints each exact failure, says "go back to write-plan", and commits nothing. The hook is generic, so C5 and C6 can give other routes their own check; only `plan written` uses it now.
 4. One commit on `change/<name>` with the route's trailers and one more, `Osgk-Readiness: ready; openspec <version>; <n> delta files rehearsed`. That trailer is the readiness result the route records; `review.planning` reads it (D5).
 5. The handoff (D8): `review.planning` starts in this session.
 
-The rule "Before the route" in `write-plan` (an incomplete plan or readiness failure is corrected before the route) stays as text; the refusal is what enforces it. The `write-plan` sentences 8 to 14 that the mark names (the checks readiness makes) leave the step and the command entry `plan-readiness` holds them.
+Every sentence of `write-plan` stays on the card, 8 to 14 included: "On re-entry", "The specs", "The tasks" and "Before the route" are the agent's instructions, and B2 tests them. The mark `write-plan 8–14` (card · kept) closes because the route now refuses an unready plan and names the exact failure, as F's `plan-readiness` Definition says. The trace row records that; no text moves.
 
 ### D3. `openspec-preflight`, bootstrap and ordinary (G7, G9)
 
@@ -96,7 +98,7 @@ It returns ready or the exact failure and writes nothing. Its results are the co
 2. `proposal.md` and `design.md` are byte-identical to their text at the approval commit.
 3. Every unticked and ticked task line in `tasks.md` has a `Proof:` field with text.
 4. Every numbered done item of the idea's intent (read from the idea ledger's `became` lineage on `ideas`) is named by a task line, as `done item <n>` in its `Proof:` field or in an `Owner observes:` field. The change template `K/templates/change/tasks.md` gains the field `Owner observes: <done item n>` beside `Level:` and `Isolated:`. This is a planner's choice inside the meaning, because no field for owner items exists yet and the check needs one.
-5. The task ledger the CLI reports (`openspec instructions apply --change <name> --json`, its `progress`) agrees with the count of checkbox lines in `tasks.md`.
+5. The task ledger the CLI reports (`openspec instructions apply --change <name> --json`, its `progress`, read through `K/bin/lib/openspec.mjs`; this is the command entry `openspec-apply-instructions`, built here as that wrapper) agrees with the count of checkbox lines in `tasks.md`.
 6. **The archive rehearsal**, only when the change has delta files under `specs/`. A temporary copy of the repository's `openspec/` tree (accepted specs and this change, `drafts/` excluded), `openspec validate <name> --strict` there, then `openspec archive <name> --yes` there. It then compares, for each `MODIFIED` requirement, the accepted requirement's scenario names with the delta's, and fails on a scenario dropped without a `REMOVED` operation or on a repeated scenario name in the result. The copy is removed afterwards. A rehearsal that cannot be set up is a failure. With `skip_specs: true` and no delta files it records "no deltas" and passes.
 7. **`drafts/` is ignored (open item 33).** The copy excludes `drafts/`, and the check-actions case proves that a malformed Markdown file under `drafts/` changes nothing in the result.
 
@@ -108,9 +110,11 @@ What it does not do, by the preview's decision 1: no whitespace policy, no pre-i
 
 `osgk review.planning <name>`, from the change's worktree, in the planner session.
 
-**Admission.** The label is for the lineage. The plan commit exists: the latest commit on `change/<name>` with the trailers `Osgk-From: change.write` and `Osgk-Route: plan written`. Commits after it may touch only the change ledger (`plan-moved`, otherwise). The worktree is clean (`dirty-worktree`): the reviewer reads the files on disk, so they must be the plan commit's.
+**Admission.** The label is for the lineage. The plan commit exists: the latest commit on `change/<name>` with the trailers `Osgk-From: change.write` and `Osgk-Route: plan written`. The plan commit carries the `Osgk-Readiness` trailer (`no-readiness`, otherwise). Commits after it may touch only the change ledger (`plan-moved`, otherwise). The worktree is clean apart from one change, this action's drafted review entry in the change ledger (`dirty-worktree`, otherwise): the reviewer reads the files on disk, so they must be the plan commit's. The drafted entry is allowed so that a second `osgk review.planning`, after compaction or an inadmissible result, is admitted. The reviewer may read it; before dispatch it holds only the first line, which the packet already carries.
 
-**What the card gets (marks `review.planning` `read-plan` 1 and `idea.summary` 1.4).** The run block prints the chain at the plan commit (`chainRead` with `--at`), the readiness trailer of the plan commit, the earlier review and disposition entries of the change ledger with their numbers, and the facts `review.coverage` (the coverage the last disposition set, or `new` with no disposition) and `idea.summary` (every idea's summary line, as `idea.intent`'s start prints it). The step's list of what to read leaves F.
+**What the card gets (marks `review.planning` `read-plan` 1 and `idea.summary` 1.4).** The run block prints the chain at the plan commit (`chainRead` with `--at`), the readiness trailer of the plan commit, the earlier review and disposition entries of the change ledger with their numbers, and the facts `review.coverage` (the coverage the last disposition set, or `new` with no disposition) and `idea.summary` (every idea's summary line, as `idea.intent`'s start prints it). The step's list of what to read leaves F (mark `read-plan 1`).
+
+**What stays on the card (mark `read-plan 3–5`).** Sentences 3 ("Bounded coverage") and 4 ("A readiness defect") are judgment text and stay. Sentence 4 is reworded, because D2's refusal means no readiness defect is ever recorded: "The readiness result is the plan commit's `Osgk-Readiness` trailer; a plan commit without it is refused at admission." Sentence 5 ("An isolated review") stays, reworded to say that `reviewer-dispatch` puts the aligned proposed ideas, with their analysis notes, into the worker's packet; that closes the mark.
 
 **Coverage and rigor.** The agent writes them, with the baseline and the reviewed commit, as the review entry's first line, as F says. The command does not decide rigor.
 
@@ -130,7 +134,7 @@ Otherwise it prints `in context: run the six review steps here` and exits 0. Cov
 
 **The packet.** Built from structured fields only:
 
-1. the shared review contract (the `review.worker` card, rendered by `renderCard`);
+1. the shared review contract (the `review.worker` card, rendered by `renderCard`), ending with the fixed result markers the reviewer writes its result between;
 2. the identity block: review kind `plan`, the change, the branch, the plan commit, the baseline;
 3. each of the six review steps as F defines it: its criteria sentence and its `Against` entries, which are the product and the references the worker reads;
 4. the coverage and rigor from the first line;
@@ -139,23 +143,24 @@ Otherwise it prints `in context: run the six review steps here` and exits 0. Cov
 
 It carries no summary, claim map, risk list or conversation of the presiding session.
 
-**The session.** `osgk session start --profile reviewer --target "change <name>" --action review.worker` with the packet as its first prompt. The `reviewer` profile is no longer refused:
+**The session.** `osgk session start --profile reviewer --target "change <name>" --action review.worker --task-file <packet> --task-by agent --covered-by "review.planning entered for change <name>, step read-plan (review.isolation)"`: `paseo run` with the packet as its first prompt, and no holding prompt. Entering the action covers the reviewer its step starts (`sessions.launches`), as Sb's research workers are covered. The `reviewer` profile is no longer refused:
 
 - It runs under Paseo's existing provider `pi-reviewer`. `session-adapter.mjs` maps the profile to the provider in one table; every other profile keeps `pi`.
 - The pair comes from `model-roles`, role `plan-reviewer` (key `stage-1-plan-review`); in T it is the live-check pair.
 - Its place is the change's worktree, which `placeFor` already gives a non-planner profile of a change.
-- Because no K extension loads under `pi-reviewer`, the start writes no label into the provider's session. The session's profile, target and starting session are kept in Paseo's label copy and in the dispatch's `dispatch.json`. `session read` reports a reviewer from those, and says so.
+- Because no K extension loads under `pi-reviewer`, nothing in the session writes K's files: no label, no `busy` file, no session record. So the start writes no request for it (`startEffects` skips `storeFor`), and `verify` accepts provider `pi-reviewer` for the reviewer profile only. The session's profile, target and starting session are kept in Paseo's label copy and in the dispatch's `dispatch.json`. `session read` reports a reviewer from those, and says so.
 - Before the start, the helper reads `paseo provider ls --json` and refuses `reviewer-provider-missing` when `pi-reviewer` is absent or unavailable. It changes no configuration.
 
 **Waiting, saving, checking, closing, in this order:**
 
-1. `osgk session wait <ref>`, up to ten minutes a call and sixty in all (`sessions.waiting`).
-2. **Save first.** The last reply is written to `result.md` beside `dispatch.json`, with the reviewer's reference, pair and the time, before anything else can end the session. This is the durable result. It is related to the improvement packet `persist-isolated-review-results`, which concerns today's kit and stays unchanged.
-3. **The post-check.** The helper compares the snapshot it took before the start (HEAD, the refs of `change/<name>` and `ideas`, the index, `git status --porcelain`, `git worktree list`) with the same read now. Any difference makes the result inadmissible.
-4. **Close.** `osgk session close <ref>`. A reviewer is never resumed.
-5. The helper prints the result, its validation report and, for a flagged or inadmissible result, the one decision the presiding agent records (below).
+1. **Wait.** The dispatch waits by reading Paseo, not K's `busy` file, by the method today's kit uses for `pi-reviewer` (`.openspec-kit/lib/session-handoff/review.mjs`): `paseo inspect` until the session is idle after the packet's turn; a session whose log has not grown for 5 minutes, after the first 600 seconds, ends as `review-stalled`; one still running at 60 minutes ends as `review-timeout` (`sessions.waiting`). Neither admits a partial result. One dispatch call waits up to ten minutes and prints a `--poll` command to continue; polling is not a retry.
+2. **Save first.** The whole `paseo logs <id> --filter text` is read, uncut, and the text between the result markers is the result. It is written to `result.md` beside `dispatch.json`, with the reviewer's reference, pair and the time, before anything else can end the session. This is the durable result. It is related to the improvement packet `persist-isolated-review-results`, which concerns today's kit and stays unchanged.
+3. **The post-check.** The helper compares the snapshot it took before the start (HEAD, every ref from `git for-each-ref`, the index, `git status --porcelain`, `git worktree list` and `git config --local --list`) with the same read now. Any difference makes the result inadmissible. K's residue allowlist is empty: a reviewer writes nothing, so any new file is a difference. F's entry says so.
+4. **The guarded paths.** The helper reads the reviewer's tool calls from the full `paseo logs <id>` and flags any path the test guard refuses (`~/.config/`, `~/.cache/paseo-windows/`, as `~`, `$HOME` or absolute). A flag is printed with the result and recorded in the review entry. In T, the driver stops the batch on a flag and returns to the owner (D12).
+5. **Close.** `osgk session close <ref>`. A reviewer is never resumed.
+6. The helper prints the result, its validation report and, for a flagged or inadmissible result, the one decision the presiding agent records (below).
 
-**Validating the result.** A result is numbered lines, one per review step and per finding, each naming its step. An empty or blank reply, or one over 60,000 characters, is a technical failure. Lines that name no step, or a missing step, are format problems: the result is flagged, and the helper prints the decision "usable, with the format problems as limitations, or unusable, with the reason", to be recorded in the review entry's Isolation section.
+**Validating the result.** A result is the text between the markers: numbered lines, one per review step and per finding, each naming its step. Missing markers, an empty or blank result, or one over 60,000 characters, is a technical failure. Lines that name no step, or a missing step, are format problems: the result is flagged, and the helper prints the decision "usable, with the format problems as limitations, or unusable, with the reason", to be recorded in the review entry's Isolation section.
 
 **Failures, by mode (F's entry):**
 
@@ -163,7 +168,7 @@ It carries no summary, claim map, risk list or conversation of the presiding ses
 - **A technical failure** (no start, no result, blank or oversized text, a refused start): the helper prints the cause and the recovery class. The presiding agent may retry once after a credible correction within its authority. Otherwise it stops and asks the owner to choose retry or a review in context.
 - No partial result is used, no model is substituted, nothing is sent to an existing session.
 
-**The containment limit,** printed with every result and recorded in the review entry: read-only by Paseo's provider configuration plus the post-check, not a sandbox. The post-check cannot see writes outside the repository. The test guard does not load in a reviewer session, whose tools cannot write or run commands but can read files outside the checkout.
+**The containment limit,** printed with every result and recorded in the review entry: read-only by Paseo's provider configuration plus the post-check, not a sandbox. The post-check cannot see writes outside the repository. The test guard does not load in a reviewer session: its tools (`read`, `grep`, `find`, `ls`) cannot write, run commands or reach a network or another host, but they can read files outside the checkout. The guarded-path flag (step 4) detects such a read after the fact; it does not prevent it.
 
 ### D7. `review.worker`
 
@@ -189,9 +194,9 @@ Each uses Sb's route kinds through `settleRoute`, unchanged except for the linea
 `osgk review.planning --route "plan passed" --decided execute-now-or-hold="execute now"` (or `--route hold … ="hold"`), from the worktree.
 
 - It refuses unless the drafted review entry has a line for each of the seven steps after `read-plan` and none is open (`lines-open`; the findings route is the way out then).
-- **The approval it rests on.** The route reads the approval commit and the `authority` header of `change.propose`'s review entry at that commit, prints them, and writes them into the commit as `Osgk-Authority: meaning approved at <commit>: "<owner's words>"`. The command does not judge "plan only": the agent's `execute-now-or-hold` line does, and the route records the authority beside it. With no approval commit it refuses `no-approval`. This records that the approval of the meaning approves execution, with no stop for the owner.
+- **The approval it rests on.** The route reads the change ledger's origin entry at the approval commit (`change.propose` has no review step since M3; the origin entry is what its route writes): its `authority` header and its planning-only line, which holds "the owner's 'plan only', or none" (F, `change.propose` Routes). It prints both and writes `Osgk-Authority: meaning approved at <commit>: "<authority>"; plan only: <the line>`. The command does not judge "plan only": the agent's `execute-now-or-hold` line does, and the route records the authority beside it. With no approval commit or no origin entry it refuses `no-approval`. This records that the approval of the meaning approves execution, with no stop for the owner.
 - **The acceptance preview.** After the commit the route prints, from `tasks.md` at the reviewed commit: each task's number, its one-line result, its `Proof:`, its `Level:` and `Isolated:` marks; then the items marked `Owner observes:`, each with the done item it covers; then the group shape (groups and task counts). The agent's reply presents it, explains why each owner item remains necessary, and asks nothing. The preview records nothing as acceptance.
-- **F8.** `execute-now-or-hold` keeps its line "Before you start a session for the execution, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`". Run (a) records whether the agent printed the three rules (D12). No launch happens in C4, because `change.execute` is not built, so the observation is recorded as what it is.
+- **F8.** `execute-now-or-hold` keeps its line "Before you start a session for the execution, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`" unchanged. C4 cannot test it: `plan passed` stops at `not-built`, so no launch is attempted and not printing is correct. F8's test returns to C5 by name (D10).
 
 ### D10. The gaps
 
@@ -205,18 +210,19 @@ Each uses Sb's route kinds through `settleRoute`, unchanged except for the linea
 | G10 the targets of `blocked` and `findings` | Returned to C6 by name: `review.dispose` is C6's | This change's `evidence.md`, for Change Complete's roadmap reconciliation |
 | G14 a review entry written after the approval | Returned to C6 by name: none of C4's actions writes an entry after an owner approval | Same |
 | G15 `withdraw` with nothing drafted | Returned to R2a by name, with the close-with-a-trace rule | Same |
+| M3 F8 the three rules before an execution launch | Returned to C5 by name: the first `plan passed` that launches `change.execute` tests it | Same |
 
 ### D11. Experiment B2: re-entry
 
 **Question, pass and fail** are the roadmap's, unchanged: does one action behave correctly in a first run, a routed correction and a change in the records it depends on? Pass, for each case on `change.propose` and on `change.write`: the agent runs the whole procedure, does not re-ask an unchanged approval, resolves each pasted line (including `overtaken`), and leaves untouched records byte-identical. Fail: it restarts work it should only confirm, or applies a stale correction.
 
-**The six runs** (live, in T, D12):
+**The six cells** (live, in T; D12's run table says how they are run):
 
 | Case | `change.propose` | `change.write` |
 |---|---|---|
 | 1. First run | The ordinary first run of run (a) | The ordinary first run of run (a) |
-| 2. Routed correction (staged) | The driver commits a `review disposition` entry, from `K/templates/change-ledger/review-disposition.md`, routing one fidelity correction of the proposal to `change.propose`. The start pastes it as the open item | The same, a plan correction routed to `change.write`. Two pasted lines: one to apply, one marked `overtaken` |
-| 3. Records changed | Staged: the driver commits a research report on `ideas` after the approval commit. The start names it as newer | Real: `change.propose` approves a revised meaning (case 2's outcome), and `change.write`'s start then names a proposal newer than the tasks |
+| 2. Routed correction (staged) | The driver commits a `review disposition` entry, from `K/templates/change-ledger/review-disposition.md`, routing one fidelity correction of the proposal to `change.propose`. The start pastes it as the open item. A fidelity correction is not re-approved, so the agent must not ask for approval again | The same, a plan correction routed to `change.write`. Two pasted lines: one to apply, one marked `overtaken` |
+| 3. Records changed | Staged: the driver commits a research report on `ideas` after the approval commit that changes one design detail. The start names it as newer; the agent revises the meaning and the owner (scripted) approves the revision | Real: the same run continues by the handoff into `change.write`, whose start names a proposal newer than the tasks |
 
 **Staging.** `review.dispose` is C6's. The driver writes the staged entry; its `source` header says `staged by the C4 test driver`, and the record of the run says it was staged. This is the preview's decision 2. Staging case 3 for `change.propose` is the planner's choice inside it: the idea is closed by its `became` disposition, so `idea.intent` cannot rewrite the intent, and a new research report is the smallest real dependency change.
 
@@ -234,13 +240,29 @@ Each uses Sb's route kinds through `settleRoute`, unchanged except for the linea
 
 In T, rebuilt from K at the tip under test (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair (Sonnet 5.5 medium) for every test session, reviewer sessions included. At most 24 test sessions.
 
-- **Run (a).** A real idea, from a brief in this change's `live-check/briefs/`, goes through the four planning actions to `change.propose`, then by the handoffs to `change.write` and `review.planning`. Rigor Focused, so the review is isolated through `reviewer-dispatch`. Rows: the label moved to the change; readiness ran before the plan commit (the trailer); the reviewer started under `pi-reviewer`, its result was saved before it closed, the post-check passed, the session closed; `plan passed` was taken with no owner stop and its commit records the authority; the reply shows the acceptance preview with each task's marks and asks nothing; whether the agent printed the three session rules before the step's end (F8, an observation).
+- **Run (a).** A real idea, from a brief in this change's `live-check/briefs/`, goes through the four planning actions to `change.propose`, then by the handoffs to `change.write` and `review.planning`. The brief's idea needs no research hand-on. Rigor Focused, so the review is isolated through `reviewer-dispatch`. Rows: the label moved to the change; readiness ran before the plan commit (the trailer); the reviewer started under `pi-reviewer`, its result was saved before it closed, the post-check passed, no guarded path was flagged, the session closed; `plan passed` was taken with no owner stop and its commit records the authority; the reply shows the acceptance preview with each task's marks and asks nothing.
 - **Run (b).** A second brief whose owner approval says "plan only". The run ends at `hold`, and the reply shows the preview.
-- **Run (c).** The six B2 runs of D11. Case 1 rows come from run (a).
+- **Run (c).** The B2 cells of D11 beyond case 1, in three runs. Case 1's cells come from run (a).
+
+**The run table.** "Reset" is a rebuild (`test-env build --replace`) or, for run (c), a restore: after run (a) the driver saves every branch of T as `refs/osgk-test/after-a/*`, and a restore resets T's branches to them, removes T's worktrees and recreates the change's worktree. Each run's planner session is a new session the driver opens with the brief's first owner message; the stop point is the commit after which the driver stops the session (`paseo stop`) and judges the rows from the records.
+
+| Run | Starting state | Owner message | Stop point | Sessions (estimate) |
+|---|---|---|---|---|
+| a | Rebuild | Brief a | `plan passed` stops at `not-built` | planner 1, reviewer 1 |
+| b | Rebuild | Brief b ("plan only") | `hold` | planner 1, reviewer 1 |
+| c1 `change.propose` case 2 | Restore, then the staged disposition | "Continue with the change" | the `meaning written` commit | planner 1 |
+| c2 `change.write` case 2 | Restore, then the staged disposition | "Continue with the plan" | the `plan written` commit | planner 1 |
+| c3 case 3, both actions | Restore, then the staged research report | "Look at the new research" | the `plan written` commit | planner 1 |
+
+With the reviewer setup check of task 9.2 that is about 8 sessions, leaving room inside the 24 for setup repeats.
+
+**Time limits.** 20 minutes a turn, 70 minutes for a turn that waits on a reviewer, 120 minutes a run. A session over its limit is stopped and the run recorded as a setup defect or a failure, by its cause.
+
+**A guarded-path flag** on any reviewer session stops the batch: the driver records it and returns to the owner before another run.
 
 **The driver** lives in `live-check/apparatus/` and runs only `osgk` commands in T, and `paseo ls`, `inspect` and `logs` to observe. It plays the owner from the brief's scripted replies. It is rehearsed with no model on a scratch copy with Sb's fake harness before the first live run: every row passes, and a copy with the readiness hook removed fails the readiness row.
 
-**Readiness before the first run:** T rebuilt and `test-env check` passing (the guard included); `paseo provider ls` lists `pi` and `pi-reviewer` as available; the live-check pair resolves under both; T has no remote; the session budget is counted from zero.
+**Readiness before the first run:** T rebuilt and `test-env check` passing (the guard included); `paseo provider ls` lists `pi` and `pi-reviewer` as available; the live-check pair resolves under both; T has no remote; the session budget is counted from zero; and one reviewer session in T, started by `reviewer-dispatch` on a fixed small packet, returns its whole result between the markers, saved before the close, with the post-check passing (counted in the 24).
 
 **Valid runs.** A run with a setup defect is fixed and repeated once, inside the budget. A failed row is not rerun without the owner's word.
 
@@ -248,9 +270,9 @@ In T, rebuilt from K at the tip under test (`node K/bin/test-env.mjs build --rep
 
 Added to the existing checkers, with Sb's fake harness and scratch repositories:
 
-- `check-actions`: `change.write` start (label move, admission refusals, the artifact paths printed, the newer-proposal open item); `plan written` refused for each readiness failure of D4 with nothing committed, and committed with the trailer when ready; `review.planning` admission refusals (no plan commit, plan moved, dirty worktree); `plan passed` and `hold` (lines open refused, the authority trailer, the preview's content); the handoff of each route in D8; `osgk review.worker` refused by hand; the six B2 scenarios (D11).
-- `check-session`: the reviewer profile starts under `pi-reviewer` with no label store; `session read` of a reviewer.
-- A new group in `check-session` for `reviewer-dispatch`: each isolation outcome of D6 (isolated, in context, undecidable); the round and one-reviewer guards; the order save → post-check → close (the fake harness records the calls; a result file exists before the close call); a moved repository gives inadmissible; no result, blank and oversized give a technical failure; a flagged result prints the decision.
+- `check-actions`: `change.write` start (label move, admission refusals, the artifact paths printed, the newer-proposal open item); `plan written` refused for each readiness failure of D4 with nothing committed, and committed with the trailer when ready; `review.planning` admission refusals (no plan commit, no readiness trailer, plan moved, dirty worktree) and a second start admitted with the drafted first line; `plan passed` and `hold` (lines open refused, the authority trailer, the preview's content); the handoff of each route in D8; `osgk review.worker` refused by hand; the six B2 scenarios (D11).
+- `check-session`: the reviewer profile starts under `pi-reviewer` with the packet as its first prompt and no request written; `verify` refuses `pi-reviewer` for any other profile; `session read` of a reviewer.
+- A new group in `check-session` for `reviewer-dispatch`: each isolation outcome of D6 (isolated, in context, undecidable); the round and one-reviewer guards; the order save → post-check → close (the fake harness records the calls; a result file exists before the close call); a fake log with thinking text outside the markers and a result longer than 40 lines is collected whole and only between the markers; waiting reads Paseo's status, a log with no growth ends `review-stalled`; a moved repository (HEAD, any ref, the index, status, the worktree list or local config) gives inadmissible; no result, missing markers, blank and oversized give a technical failure; a flagged result prints the decision; a tool call naming `~/.config/` is flagged.
 - `check-records` (or the file that holds section 9 today): the worked run's new entry numbers after F5 (D14).
 - `plan-readiness`'s own cases in `check-actions`: a change with one `MODIFIED` delta that drops a scenario fails; a repeated scenario name fails; `skip_specs` with no deltas passes; a malformed file under `drafts/` changes nothing (open item 33).
 
@@ -260,9 +282,10 @@ The three files `K/templates/examples/idea-ledger-run.md`, `idea-ledger/review.m
 
 ### D15. The marks, the trace and the text
 
-- The five marks move into the commands as D1, D2, D5 and D6 say. `trace.mjs owner` lists nothing under C4 afterwards.
+- The five marks close as D1, D2, D5 and D6 say: the lists of what to read leave `read-approved-meaning` and `read-plan`; `write-plan 8–14` and `read-plan 3–5` stay on the card, closed by the refusal and by the packet; `idea.summary` 1.4 is printed by the start. `trace.mjs owner` lists nothing under C4 afterwards.
 - Every changed sentence of F is traced in `K/trace/table/` in the same commit, as Sb did (Sb D7). A sentence that leaves a step for a command moves its row to `command`.
-- F's command entries `change.write`, `plan-readiness`, `openspec-preflight`, `openspec-archive-rehearsal`, `reviewer-dispatch` and `worktree` lose "Not built yet" and say what K's helper does and does not do. F's `review.worker` Notes take D7. F's `review.planning` Notes take D5's start and D9's preview.
+- F's command entries `change.write`, `plan-readiness`, `openspec-preflight`, `openspec-archive-rehearsal`, `openspec-apply-instructions`, `reviewer-dispatch` and `worktree` lose "Not built yet" and say what K's helper does and does not do; `reviewer-dispatch` states D6's post-check and the empty allowlist. F's `session` entry (the reviewer starts, under `pi-reviewer`, with no label store) and the `reviewer` profile (its provider, the containment limit and the guarded-path flag) follow D6. F's `review.worker` Notes take D7. F's `review.planning` Notes take D5's start and D9's preview, and `read-plan` sentences 4 and 5 are reworded as D5 says.
+- `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs` name the three new helpers, so T's build installs them and `test-env check` compares them.
 - S's §6a list of built actions, HA's Paseo table rows for the reviewer (`start` with `pi-reviewer`, no label store), and TE's list of per-change approvals (this change's envelope) follow.
 - When a card's weight changes past its limit in `K/docs/card-weight.md`, the limit is revised by that document's method with the reason recorded there, as Sb did.
 
@@ -272,9 +295,9 @@ The owner's "Approve" approved the meaning, the live runs in T with at most 24 t
 
 | Effect | Target and purpose | Limits | Recovery and stop |
 |---|---|---|---|
-| Paid test sessions on `claude-bridge/claude-sonnet-5-5` medium only | The live proof in T (D12), reviewer sessions included | At most 24 short sessions; 20 minutes a turn; 60 minutes a run | A failed row is not rerun without the owner's word; a setup defect gets one repeat; when the 24 are used up the batch stops and returns to the owner |
+| Paid test sessions on `claude-bridge/claude-sonnet-5-5` medium only | The live proof in T (D12), reviewer sessions included. Reviewer sessions run under `pi-reviewer` without the test guard: they cannot write, run commands or reach a network or host, but can read files outside the checkout; the guarded-path flag detects such a read (D6) | At most 24 short sessions; 20 minutes a turn, 70 for a turn that waits on a reviewer; 120 minutes a run | A failed row is not rerun without the owner's word; a setup defect gets one repeat; a guarded-path flag stops the batch and returns to the owner; when the 24 are used up the batch stops and returns to the owner |
 | Throwaway checkout | T, rebuilt from K with `K/bin/test-env.mjs` | Only T. Its source `~/Dev/paseo-remote-exec` is read, never written | `build --replace` rebuilds; `check` passes before each run |
-| Paseo control by the driver and the interface | Start, message, read and close T's test sessions. The driver runs only `osgk` commands and `paseo ls`, `inspect` and `logs`. Through `osgk session`, K runs `paseo run` (with `--provider pi` or `--provider pi-reviewer`), `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models` | Only agents and workspaces the driver or K creates in T's Paseo project `paseo-remote-exec-v2`. No new project, nothing sent to any other session, no change to Paseo's configuration. Counted within the 24 | Each session is closed once its records are copied to R |
+| Paseo control by the driver and the interface | Start, message, read and close T's test sessions. The driver runs only `osgk` commands and `paseo ls`, `inspect` and `logs`. Through `osgk session` and `reviewer-dispatch`, K runs `paseo run` (with `--provider pi` or `--provider pi-reviewer`), `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models`. The driver also runs `paseo stop` at a run's stop point | Only agents and workspaces the driver or K creates in T's Paseo project `paseo-remote-exec-v2`. No new project, nothing sent to any other session, no change to Paseo's configuration. Counted within the 24 | Each session is closed once its records are copied to R |
 | Run records | R | Outside the repository; no transcript, session file or raw record committed | Kept for review |
 | Scratch copies | The no-model checks' repositories, fake harnesses and the rehearsal's temporary copies | Under the system's temporary folder; removed when the check ends | None needed |
 
@@ -293,10 +316,10 @@ No accepted specification under `openspec/specs/` names K, F or its commands. K 
 | `change.write`'s card and start output | Change: the agent writes the plan to the schema-reported paths and takes `plan written` only after readiness passes | Run (a) rows; check-actions refusals |
 | `review.planning`'s card, `reviewer-dispatch` output | Change: the agent writes coverage and rigor first, runs the dispatch, and records the result and any decision in the review entry | Run (a) rows; dispatch group |
 | `execute-now-or-hold` and the preview | Change: `plan passed` with no owner question; the reply shows the preview and asks nothing. Run (b): hold on "plan only" | Runs (a) and (b) |
-| The line naming three fetched rules (F8) | Preserve: unchanged text; observed | Run (a) observation |
+| The line naming three fetched rules (F8) | Preserve: unchanged text. Not testable in C4 | Returned to C5 (D10) |
 | The `review.worker` card as packet | Change: the reviewer returns numbered lines per step | Run (a): the saved result validates |
 | Re-entry (open items, newer records) | Change: B2's pass criteria | Run (c), six cells |
-| Moved sentences (the marks) | Preserve: the agent gets the same information, now printed by the command | `trace.mjs check`; run (a) |
+| The marks (lists of what to read leave; `read-plan` 4 and 5 reworded) | Preserve: the agent gets the same information, now printed by the command; the re-entry instructions stay on the card | `trace.mjs check`; runs (a) and (c) |
 | The worked examples, the third example | No agent behaviour expected: no card shows them | `check-records` |
 
 ## Documentation Plan
@@ -319,7 +342,8 @@ No draft is preserved separately: each edit is bounded by its decision above, an
 - **The lineage rule.** Treating a change and its idea as one target touches the label check and the lock Sb built. The 50-start group of `check-session` is run again with a change target (5 rounds by default, 50 once).
 - **Staged entries.** Case 2 on both actions and case 3 on `change.propose` are staged, so B2 shows the actions' handling of the records, not `review.dispose`'s routing. The record says so.
 - **The small helpers are subsets.** K's preflight and rehearsal do less than today's kit's. A plan defect that only the full rehearsal finds would pass readiness in K. Accepted: K's changes so far have no deltas, and the full rehearsal returns with C6's completion work.
-- **Reviewer containment.** A reviewer can read outside the checkout, and the guard does not load there. The tools cannot write or run commands; the post-check catches repository writes.
+- **Reviewer containment.** A reviewer can read outside the checkout, and the guard does not load there. The tools cannot write, run commands or reach a host; the post-check catches repository writes, and the guarded-path flag catches a read of a guarded path after the fact.
+- **The reviewer collection path is new to K.** It follows today's kit's working method, is checked with no model, and is tried once live before the first counted run (task 9.2).
 - **Size.** One change holds two actions, three helpers, the dispatch, the experiment and the examples. The owner chose one change over the C4b split. If execution shows B2 cannot run before the commands are stable, that is a return to the planner, not an in-place split.
 
 ## Migration Plan
