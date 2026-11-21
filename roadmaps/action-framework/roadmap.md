@@ -385,9 +385,15 @@ None is built before cutover, and no item here builds them:
 - the cost target of about 2.5 million tokens for the test task, which
   M2 missed and M3 no longer holds as a bar;
 - the open question of a Pi SDK orchestrator or a write check (after
-  M3, below).
+  M3, below);
+- an open design idea, not decided (owner, 2026-11-21): decide "single
+  change or sequence" in the first step of `change.propose`, with an
+  ordinary pair of routes to the sequence action, instead of in
+  `idea.propose-sequence`. The owner chose to build the current design
+  first and is not convinced the idea is needed. It is one way to reach
+  "a single change that skips the sequence card" above.
 
-## Current sequence (2026-11-20)
+## Current sequence (2026-11-21)
 
 Item letters follow the draft where an item comes from it. P was added on
 2026-11-17. On 2026-11-18 the sequence was re-cut: W1, W2, S, E and R2
@@ -395,7 +401,30 @@ are new letters, E carries the draft's B2 and B5, and S and R2 carry
 most of the former item R. On 2026-11-19 S was split into Sa and Sb;
 where an earlier entry or a design text names S, it means both.
 
-The order of the remaining items is P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, M3, Sb, C4, E, C5,
+On 2026-11-21, after M3, the owner asked for the fastest route to
+cutover, with items combined or run alongside one another where
+possible. Item E was merged into C4 (re-entry, B2) and C5 (the cheap
+executor, B5), and R2 was split into R2a and R2b. Where an earlier entry
+or a design text names E, it means those two parts; where it names R2,
+it means R2a and R2b.
+
+The items left are Sb, C4, R2a, C5, C6, R2b and C7, in this order:
+
+| Step | On the main line | Alongside |
+|---|---|---|
+| 1 | Sb | |
+| 2 | C4, with B2 | R2a starts after Sb and runs beside C4, C5 and C6 |
+| 3 | C5, with B5 as its first step | |
+| 4 | C6 | C7's preparation, during C5 and C6 |
+| 5 | R2b | |
+| 6 | C7 | |
+
+The main line is six changes; before this re-cut it was seven. A change
+that runs alongside another edits the same `framework.md` and command
+files, so it merges the main line's result each time one of those
+changes is integrated.
+
+Until 2026-11-21 the order of the remaining items was P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, M3, Sb, C4, E, C5,
 C6, R2, C9, C7. W3 was added on 2026-11-19, after C3b's runs. C3 was split into C3a and C3b on 2026-11-18, and S into
 Sa and Sb on 2026-11-19. M1 and M2 were added on 2026-11-20, after W3's runs. Later on 2026-11-20, after M1, M2 became a trial of outcome cards and M3 was added. At M3's planning the same day, the owner made M3 the one last rewrite before the build-out; no item was added or removed, and the order did not change. Sa can run alongside C3b; W3 follows C3b, M1 follows W3, M2 follows M1, M3 follows M2, and Sb follows Sa, W3 and M3. C2 can
 start alongside P, W1 and W2, except for the parts that W1 defines. C9 can run at any point after W2. P comes before W1,
@@ -411,7 +440,7 @@ Where each part of conversion handoff item 44 goes:
 | (c) | held Context words (Q10) | W1 records the final wording; W2 changes the parser and adopts the words |
 | (d) | workers' drafted follow-ups (Q11) | W1 records the final wording; W2 changes the checker and adopts the words |
 | (e) | live claims and the label command | P for the two text fixes; C3a for the label command, LC1 and LC2; Sb for LC4 |
-| (f) | held register entries | E for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
+| (f) | held register entries | C5 for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
@@ -762,7 +791,7 @@ section 3).
   front-matter header and its template's headings, so the agent writes only
   the bodies. C1's review recommends yes.
 - **Boundaries:** Records only; no action commands. How `change.complete`
-  settles follow-ups is C6's; a planner session from a follow-up is R2's.
+  settles follow-ups is C6's; a planner session from a follow-up is R2a's.
 - **Primary real-use proof:**
   - Every template's entries can be written and read back mechanically.
   - `sequence-status` reports derived statuses for a real sequence.
@@ -857,7 +886,7 @@ section 3).
   `idea.research`'s delegation to `research.execute` is proven in Sb.
   If Change Initiate finds the item too large for one change, it splits
   through a roadmap update into consecutive items.
-  Today's Governance routing reaches the actions through R2, which comes
+  Today's Governance routing reaches the actions through R2a, which comes
   later. Until then the owner starts them directly in the test
   environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
@@ -896,7 +925,7 @@ section 3).
     W3 takes them up.
   - The change's sixteen [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md) carry
     suggested destinations. G4, G7 to G11, G14 and G15 are listed under
-    C4, G1 and G6 under Sb, G3 under R2 and G16 under W3. G12 and G13
+    C4, G1 and G6 under Sb, G3 under R2a and G16 under W3. G12 and G13
     concern another harness's adapter, which no item builds. G2 and G5
     name `checkpoint-publish`, which no item names yet; they stay open
     in the gaps file.
@@ -1476,7 +1505,7 @@ command candidates is the write check named here.
   gap.
 - **Boundaries:**
   - Planning routes only. The live proof of an orchestrated sequence is
-    R2's.
+    R2b's.
   - Sa's boundaries hold here too.
   - If Change Initiate finds the item too large for one change, it splits
     through a roadmap update into consecutive items.
@@ -1505,7 +1534,37 @@ command candidates is the write check named here.
   - A check that the archive rehearsal ignores `drafts/` (open item 33).
   - Automatic handoffs on every route through the session interface,
     including a fresh-context isolated review.
-- **Why here:** A plan must exist before execution can be built or tested.
+  - **Re-entry (the draft's experiment B2), merged in from item E on
+    2026-11-21.** An experiment on the built actions; it keeps its own
+    question, pass and fail.
+    - **Question:** Does one action behave correctly in three entry
+      cases: a first run, a routed correction, and a change in the
+      records it depends on?
+    - **Pass:** For each case, on at least one planning action and on
+      `change.write`, the agent runs the whole procedure; does not
+      re-ask an unchanged approval; resolves each pasted line, including
+      `overtaken`; and leaves untouched records byte-identical. The item
+      adds the third example run, then one spec scenario per case (open
+      item 35).
+    - **Fail:** The agent restarts work it should only confirm, or
+      applies a stale correction. The action command's re-entry handling
+      is fixed in this change, or as a bounded update before C6 starts.
+      A larger fix goes through a roadmap update.
+    - **Compaction (from B1b):** compaction mid-action is a form of
+      re-entry. In B1b's combined run, the host's Pi setting
+      (`reserveTokens` 810,000) compacted the session; the summary
+      dropped the card's templates and the idea summaries, while
+      `AGENTS.md` text survived and `card-ref/` text could be fetched
+      again. Each case records whether compaction occurred.
+  - **The worked examples (M3's Change Review, finding F5).** The three
+    examples under `openspec-kit2/templates/examples`
+    (`idea-ledger-run.md`, `idea-ledger/review.md` and `timeline.md`)
+    still show review entries of steps M3 removed. They are corrected
+    here, with the third example run.
+- **Why here:** A plan must exist before execution can be built or
+  tested. Re-entry is how every correction works, so it must hold before
+  review routing (C6) depends on it, and both actions it tests exist
+  once this item's commands are built.
 - **Dependencies:** C3b, W3, Sb; conversion A4b.
 - **From M3:** the mechanics M3 marked for `change.write` and `review.planning` move into their commands here ("After M3").
 - **Open gaps from C3b:** G4, G7, G8, G9, G10, G11, G14 and G15 of its
@@ -1515,72 +1574,55 @@ command candidates is the write check named here.
   not built (G10); and a review entry is written after the approval its
   pass precedes, which let an agent add detail after the owner approved
   (G14). Each is settled here or returned to the design as a named gap.
-- **Boundaries:** Planning review only; no execution.
+- **Boundaries:** Planning review only; no execution. If Change Initiate
+  finds the item too large for one change, the re-entry experiment and
+  the worked examples split into a following item through a roadmap
+  update.
 - **Primary real-use proof:** In the test environment, a real change goes from
   its proposal to a reviewed plan. The plan gets an isolated review at
   Focused rigor. The "plan passed" route is taken with no owner stop and
   records that execution is approved by the approval of the meaning; the
   reply shows the acceptance preview, with each task's mark, and asks
   nothing. A second plan approved as "plan only" ends at held until the
-  owner starts it. Starting execution itself is proven in C5.
+  owner starts it. Starting execution itself is proven in C5. The first
+  run of `review.planning` tests the line of execute-now-or-hold that
+  names the three fetched session rules (M3's Change Review, finding
+  F8). The three entry cases of B2 run live on a real change.
 
 ### E. Two experiments on a written plan: re-entry (B2) and the cheap executor (B5)
 
-- **Status:** Proposed.
-- **Outcome:** One change runs the draft's experiments B2 and B5. Both
-  are experiments on C4's output in the test environment, and neither
-  builds anything. Each keeps its own question, pass and fail.
-- **B2 question:** Does one action behave correctly in three entry cases?
-  1. A first run.
-  2. A routed correction.
-  3. A change in the records it depends on.
-- **B2 pass:** For each case, on at least one planning action and on
-  `change.write`, the agent:
-  - runs the whole procedure;
-  - does not re-ask an unchanged approval;
-  - resolves each pasted line, including `overtaken`;
-  - leaves untouched records byte-identical.
-  The item adds the third example run, then one spec scenario per case (open
-  item 35).
-- **B2 fail:** The agent restarts work it should only confirm, or applies a
-  stale correction. The action command's re-entry handling is fixed before
-  C6.
-- **B2 and compaction (from B1b):** compaction mid-action is a form of
-  re-entry. In B1b's combined run, the host's Pi setting (`reserveTokens`
-  810,000) compacted the session; the summary dropped the card's templates
-  and the idea summaries, while `AGENTS.md` text survived and `card-ref/`
-  text could be fetched again. Each case records whether compaction
-  occurred.
-- **B5 question:** Can a cheap model execute a plan written by
-  `change.write`, task by task, without making decisions the plan did not
-  make?
-- **B5 pass:** On a real change:
-  - the executor completes the tasks with their proofs;
-  - the owner finds no unapproved decision in the delivery;
-  - wherever the executor had to choose, the choice was incidental and is
-    recorded.
-  This also tests the `change.write` weak point (open item 29).
-- **B5 fail:** The executor stalls or makes choices that are not
-  incidental. `change.write`'s task-writing duties are then tightened
-  before C5.
-- **After B5:** the executor-level rule held as register entry AD278 is
-  revisited with the owner (item 44 (f)).
-- **Why here:** Re-entry is how every correction works, so it must hold
-  before review routing (C6) depends on it. B5 decides how strict
-  `change.write` must be before execution is built (C5).
-- **Dependencies:** C3b and C4. B2's example run can come earlier.
-- **Boundaries:** Experiments and scenarios only. Model choice follows the
-  kit's model roles. If one experiment fails, the other's result stands.
-  A failure's fix is a bounded update of C3b or C4, or of `change.write`'s
-  adopted text, made before C5 or C6 starts. A larger fix goes through a
-  roadmap update.
-- **Primary real-use proof:** The three entry cases and the executor run,
-  live in the test environment on a real change.
+- **Status:** Merged into C4 and C5 on 2026-11-21 (owner: combine items
+  or run them alongside one another where possible). No change is made
+  under this letter.
+- **Where each part went:** re-entry (B2) is in C4, with the third
+  example run and the spec scenarios of open item 35. The cheap executor
+  (B5) is C5's first step, with the return to register entry AD278.
+  Each experiment keeps its question, pass and fail there. If one fails,
+  the other's result stands.
 
 ### C5. Execute and delivery, including re-entry and `execution-stop`
 
 - **Status:** Proposed.
 - **Outcome:**
+  - **First step: the cheap executor (the draft's experiment B5),
+    merged in from item E on 2026-11-21.** It runs on a plan that C4's
+    `change.write` wrote, before the rest of this item is built, and it
+    keeps its own question, pass and fail.
+    - **Question:** Can a cheap model execute a plan written by
+      `change.write`, task by task, without making decisions the plan
+      did not make?
+    - **Pass:** On a real change, the executor completes the tasks with
+      their proofs; the owner finds no unapproved decision in the
+      delivery; and wherever the executor had to choose, the choice was
+      incidental and is recorded. This also tests the `change.write`
+      weak point (open item 29).
+    - **Fail:** The executor stalls or makes choices that are not
+      incidental. `change.write`'s task-writing duties are then
+      tightened as this change's next task, before `change.execute` is
+      built. A larger fix goes through a roadmap update.
+    - **After B5:** the executor-level rule held as register entry AD278
+      is revisited with the owner (item 44 (f)).
+    - Model choice follows the kit's model roles.
   - `change.execute` and `execute.worker`.
   - Execution reads progress through the OpenSpec CLI.
   - The supervisor ticks tasks.
@@ -1592,9 +1634,9 @@ command candidates is the write check named here.
     closes its worker sessions.
   - Automatic handoffs on every route through the session interface,
     including the return of a planning problem to the change's planner.
-- **Why here:** It needs an approved plan (C4) and B5's verdict on plan
-  strictness.
-- **Dependencies:** C4, Sb, E for B5's verdict; conversion A4b.
+- **Why here:** It needs an approved plan (C4). B5's verdict decides how
+  strict `change.write` must be, so it comes first inside this item.
+- **Dependencies:** C4, Sb; conversion A4b.
 - **From M3:** the mechanics M3 marked for execution and the delivery
   review move into their commands here ("After M3").
 - **One session for simple work, settled by the owner on 2026-11-20
@@ -1615,7 +1657,7 @@ command candidates is the write check named here.
   the planner notes only which tasks are independent of one another.
   This changes the adopted text, where the planner marks each task with
   the level of executor it needs and the executor follows the marks.
-  The change's plan tests it or returns it to the owner. E's verdict on
+  The change's plan tests it or returns it to the owner. B5's verdict on
   the cheap executor bears on it.
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
@@ -1658,7 +1700,7 @@ command candidates is the write check named here.
 - **Why here:** It closes the change lifecycle and the correction loop.
   Cleanup is built with the integration it follows, so its proof needs no
   later item.
-- **Dependencies:** C5, E for B2's verdict; conversion A4b.
+- **Dependencies:** C5, C4 for B2's verdict; conversion A4b.
 - **From M3:** the mechanics M3 marked for completion and for disposing
   of findings move into their commands here ("After M3"). Completion
   carries the largest move: by the outline's reading, about 15 of the 21
@@ -1687,11 +1729,16 @@ command candidates is the write check named here.
 
 ### R2. The routing adapter and related ideas
 
+Split on 2026-11-21 into R2a and R2b, so that what needs only Sb is
+built beside C4 to C6 and only the live proofs wait for C6. Together
+they are conversion A6a's design, as A4b adopted it, and what remains of
+the former item R after Sa, Sb, C2 and C6 took the session interface,
+the follow-up helper and cleanup.
+
+### R2a. The routing adapter, related ideas and a planner from a follow-up
+
 - **Status:** Proposed.
-- **Outcome:** Conversion A6a's design, as A4b adopted it, and the live
-  proof that every pass-off works together. This is what remains of the
-  former item R after Sa, Sb, C2 and C6 took the session interface, the
-  follow-up helper and cleanup.
+- **Outcome:**
   - **The routing adapter.** The routing rules and adapter items A1 to A6
     replace today's Governance routing: the target kinds idea and change,
     the entry-action table, owner feedback written as an open line for
@@ -1705,14 +1752,13 @@ command candidates is the write check named here.
     of its content.
   - **A planner session from a follow-up.** A follow-up taken "now"
     starts a new planner session for its target in one step.
-  - **Flexible orchestration.** An owner-prescribed or agent-designed
-    sequence of agents, sessions and models runs in place of the default
-    pattern, under the adopted rule `sessions.orchestration`. Anything
-    the run shows missing in Sa's interface is fixed here.
-- **Why here:** It needs every action it routes to, and it is the last
-  build item, so the whole chain of pass-offs exists. The cutover needs
-  it.
-- **Dependencies:** C3b, Sb, C6; conversion A4b.
+- **Why here:** It needs the routes that start sessions (Sb) and nothing
+  later, so it runs beside C4, C5 and C6 and leaves only the live proofs
+  for after C6.
+- **Dependencies:** C3b, Sb; conversion A4b.
+- **Alongside C4 to C6:** each of them edits `framework.md` and the
+  command files. This change merges the default branch each time one of
+  them is integrated, and it is integrated before R2b starts.
 - **Open gap from C3b:** G3, the owner's direction to enter.
 - **Input from B1:** the related-targets view that shows ideas and changes
   together. Since 2026-11-15 the related-ideas rules read summaries and
@@ -1721,18 +1767,38 @@ command candidates is the write check named here.
   - No engine or state machine: the agent analyses, and the workflow records
     and checks.
   - Moving an active change under a new sequence (A6a's held item H-X2,
-    register entry AD124) is an open question left for after cutover; R2
+    register entry AD124) is an open question left for after cutover; R2a
     does not design it.
-  - If Change Initiate finds the item too large for one change, the
-    end-to-end and orchestration proofs split into a following item
-    through a roadmap update.
+  - An entry in the table whose action is not built yet is proven on the
+    route and its admission only; its run is R2b's.
 - **Primary real-use proof:** In the test environment:
   - late in a long session, an owner message that switches target is
     routed with no hook, and a session with no label writes nothing;
-  - each owner intent in the entry table reaches its action;
+  - each owner intent in the entry table reaches its action, for the
+    actions built when this change runs;
   - a follow-up taken "now" starts a new planner session for its target;
   - two real overlapping ideas are handled under *primary idea first*, and
-    the trace accounts for every part of the closed idea;
+    the trace accounts for every part of the closed idea.
+
+### R2b. Every pass-off proven live
+
+- **Status:** Proposed.
+- **Outcome:** The live proof that every pass-off works together.
+  - **The whole chain.** One real idea runs from `idea.intent` to
+    `change.complete` with no manual step. The run is also the v2 side
+    of C7's comparison.
+  - **Flexible orchestration.** An owner-prescribed or agent-designed
+    sequence of agents, sessions and models runs in place of the default
+    pattern, under the adopted rule `sessions.orchestration`. Anything
+    the run shows missing in Sa's interface is fixed here.
+  - The entries of R2a's table whose actions were not built when R2a
+    ran reach their actions.
+- **Why here:** It needs every action and every route, so it is the last
+  item before the cutover, which needs it.
+- **Dependencies:** R2a, C6; conversion A4b.
+- **Boundaries:** Proofs, and the fixes they show are needed. No engine
+  or state machine.
+- **Primary real-use proof:** In the test environment:
   - one real idea runs from `idea.intent` to `change.complete` through
     the session interface in one unbroken run: every pass-off is
     automatic, each session returns to its caller or to the planner, and
@@ -1791,8 +1857,13 @@ command candidates is the write check named here.
     continues behind the session interface's Paseo adapter. The finished
     sessions that today's helper left open are listed once for the
     owner's release.
+- **Preparation alongside C5 and C6 (2026-11-21).** The migration rule
+  and the v1 side of the comparison need nothing from v2. They are
+  drafted during C5 and C6 as the first part of this change's planning,
+  under Change Initiate for this item. The plan is completed and
+  reviewed only after R2b.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, E, R2 and C9; the whole
+- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, R2a, R2b and C9; the whole
   conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
@@ -1803,7 +1874,8 @@ command candidates is the write check named here.
   - Cost is judged against W1's baseline, class by class, by the method
     in W1's recommendation, and every card is within W1's budget.
   - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
-    Sb and R2, and a direct v1-versus-v2 comparison.
+    Sb, R2a and R2b, and a direct v1-versus-v2 comparison. R2b's
+    unbroken run is the comparison's v2 side.
   - There is no selector, so cutover is a straight replacement.
 - **Primary real-use proof:** After cutover:
   - the kit's next real governed work runs on v2;
