@@ -82,7 +82,13 @@ async function turn(id, prompt) {
     if (step.sleep) { await new Promise(r => setTimeout(r, step.sleep)); last = ''; continue; }
     const cid = `call-${n}-${++k}`;
     add(m, msg('assistant', [{type: 'toolCall', id: cid, name: 'bash', arguments: {command: step.cmd}}]));
-    const r = spawnSync('bash', ['-c', step.cmd], {cwd: m.cwd, env, encoding: 'utf8', maxBuffer: 1 << 26});
+    // as a harness stop does, a stop interrupts the call in progress (a planner waiting in its turn, for one)
+    const r = await new Promise(res => {
+      const ch = spawn('bash', ['-c', step.cmd], {cwd: m.cwd, env, detached: true}); let o = '', e = '';
+      ch.stdout.on('data', d => { o += d; }); ch.stderr.on('data', d => { e += d; });
+      const t = setInterval(() => { if (existsSync(join(dirOf(id), 'stop'))) { try { process.kill(-ch.pid, 'SIGTERM'); } catch {} } }, 100);
+      ch.on('close', code => { clearInterval(t); res({stdout: o, stderr: e, status: code ?? 143}); });
+    });
     applyRequests(m);
     last = (r.stdout ?? '') + (r.stderr ?? '') + (r.status ? `\n\nCommand exited with code ${r.status}` : '');
     add(m, msg('toolResult', [{type: 'text', text: last}], {toolCallId: cid, toolName: 'bash', isError: !!r.status}));

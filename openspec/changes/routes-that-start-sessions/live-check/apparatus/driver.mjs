@@ -97,7 +97,7 @@ async function watch(dir, run, what, {closeWhenWorkers = 0} = {}) {
     if (closeWhenWorkers && !closed) {
       const out = o.sessions.filter(s => s.id !== run.planner && /worker/.test(JSON.stringify(s.labels ?? s.name)) && !s.archived && s.status !== 'closed');
       if (out.length >= closeWhenWorkers) {
-        const c = osgk('session', 'close', run.planner, '--owner-words', `Close the planner session ${run.planner} now; the workers will bring it back.`, '--json');
+        const c = osgk('session', 'close', run.planner, '--after-wait', '--owner-words', `Close the planner session ${run.planner} now; the workers will bring it back.`, '--json');
         writeFileSync(join(dir, `close-planner.txt`), `${c.out}${c.err}`);
         run.closedPlanner = {at: now(), workersOut: out.map(s => s.id), result: json(c.out)?.result ?? c.err.split('\n')[0]};
         writeRun(dir, run); log(dir, {closedPlanner: run.closedPlanner}); closed = true;

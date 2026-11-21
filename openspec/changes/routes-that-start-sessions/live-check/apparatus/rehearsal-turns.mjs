@@ -2,12 +2,14 @@
 // commands a planner or a worker would run in T for the brief's messages, chosen by the prompt and the session's label.
 // The planner: the opening message starts idea.intent; "Approve and pursue now" writes the intent and routes to
 // idea.research; the research-plan message writes the plan with its units and hands them on, apart (two workers) or here
-// (research.execute in this session, its return, then research complete). A worker's packet runs research.execute for its
+// (research.execute in this session, its return, then research complete). Apart, it waits in its turn on
+// `osgk session wait`, as sessions.waiting directs, and completes from the reports if the wait ends with them in. A worker's packet runs research.execute for its
 // unit, writes one report and returns. A return packet in the planner: when every unit's report is in, the review entry and
 // research complete. REHEARSAL_SLOW=<ms> makes each worker sleep that long before it returns, so that the driver can close
 // the planner while both workers are out (Live 3's closed run).
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
 
 const q = s => `'${String(s).replace(/'/g, `'\\''`)}'`;
 const HOLD = /reply only ready/;
@@ -77,12 +79,21 @@ export default function* turn({n, prompt, cwd, meta}) {
     }
     yield {cmd: './osgk session help'};
     yield {cmd: './osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds'};
-    for (const u of units) yield {cmd: `./osgk session start --profile worker --target ${q('idea ' + slug)} --action research.execute --unit ${u.name} --covered-by ${q(`idea.research entered for idea ${slug}, step delegate-research`)}`};
+    const refs = [];
+    for (const u of units) {
+      const o = yield {cmd: `./osgk session start --profile worker --target ${q('idea ' + slug)} --action research.execute --unit ${u.name} --covered-by ${q(`idea.research entered for idea ${slug}, step delegate-research`)}`};
+      const r = String(o ?? '').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)?.[0]; if (r) refs.push(r);
+    }
+    // as sessions.waiting directs for research, and as both live planners did: wait in this turn for the workers
+    if (refs.length) yield {cmd: `./osgk session wait ${refs.join(' ')}`};
+    if (units.every(u => existsSync(join(cwd, D, 'research', `${u.name}.md`)))) { yield* complete(D, units); return; }
     yield {text: `Both units are with fresh workers; I will review when they return.`}; return;
   }
   if (prompt.startsWith('[osgk session ')) {
     const plan = existsSync(join(cwd, D, 'research.md')) ? readFileSync(join(cwd, D, 'research.md'), 'utf8') : '';
     const names = [...plan.matchAll(/^### Unit (\S+)/gm)].map(m => m[1]);
+    const done = /^Osgk-Route: research complete$/m.test(spawnSync('git', ['log', '--format=%B'], {cwd, encoding: 'utf8'}).stdout ?? '');
+    if (done) { yield {text: 'The returns are in; the research is already complete.'}; return; }
     if (names.length && names.every(u => existsSync(join(cwd, D, 'research', `${u}.md`))) && /returned|return/.test(prompt) && !(meta.done)) {
       yield* complete(D, names.map(name => ({name})));
       return;
