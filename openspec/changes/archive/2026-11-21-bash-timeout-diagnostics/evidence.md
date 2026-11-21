@@ -87,3 +87,18 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 - **Correction to round 1:** round 1 wrongly called the catalog drift pre-existing and unrelated. It came from this change's edit to `index.ts` and is now fixed.
 - **Acceptance:** the delivered behaviour is unchanged, so the earlier Human Acceptance (passed) still stands; completion approval ("Appprve and complete") carries forward.
 - **Result:** stable.
+
+## Change Complete attempt 2: pre-archive gate
+
+- **A:** `98781b8be`. **T:** `origin/main` `bd9ba52b47fe6d9a144a4a4a5ec2b0aec405deba`, an ancestor of A. Standalone change, so the roadmap Status edit is a no-op. The change added no test files, so no large-test disposal.
+- **Practice archive** (`--run-integration-check`): `passed`. Saved JSON: `/tmp/btd-complete2/rehearsal.json`.
+- **integrationCheck:** `pass` on tree `103fd901ca1898e03d3eee902406228beac9d65a` against T's declaration (digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, `node scripts/pre-integration-check.mjs`, exit 0, 189.7 s). This clears the attempt 1 failure (catalog drift), fixed by `c963dc701`.
+- **Workspace:** the Paseo workspace and worktree are retained.
+
+## Change Complete attempt 2: archive result
+
+- **Archive:** `openspec-native archive --json --yes` ran once and succeeded with no warnings. Archived as `openspec/changes/archive/2026-11-21-bash-timeout-diagnostics`. Spec sync: `agent-action-runtime` +1 added, 1 modified, 0 removed, 0 renamed.
+- **Divergence check:** `--compare-synced /tmp/btd-complete2/rehearsal.json` → `passed`, no divergent paths. The active change has no working copy.
+- **Links:** the only internal link (`evidence/live-timeout-check.md`) is relative within the change and resolves from the archive. No incoming links to the active path.
+- **Roadmap:** standalone change, no roadmap write and no strategic follow-up.
+- **Pre-integration check:** see attempt 2 pre-archive gate (tree `103fd901ca1898e03d3eee902406228beac9d65a`, pass). The integration step may report `reused` when the tree differs only in this archived evidence.
