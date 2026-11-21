@@ -39,47 +39,69 @@ After the label check, the drafts and admission, and **before** the commit, the 
 
 1. **An `end` route** commits and ends, as now.
 2. **A target that is not built** (not in `ACTIONS`) commits and stops with `not-built`, as now.
-3. **The target's Context.** `resolveContext` reads the coverage of the latest `review disposition` entry **whose route addresses the target action** (the open item routed to it, S §6b), not of any disposition in the ledger. A missing entry reads `same` (S §6a).
+3. **The target's Context.** `resolveContext` reads the ledger that the target action's Context field names, from that ledger's place: `idea-ledger` is `ideas/<slug>/ledger.md` in the idea's place; `change-ledger` is `openspec/changes/<name>/ledger.md` at the tip of `change/<name>`, where the name is the route's `--change` or the label's change. In that ledger it reads the coverage of the latest `review disposition` entry **whose route addresses the target action** (the open item routed to it, S §6b), not of any disposition in the ledger. A missing ledger or entry reads `same` (S §6a).
+   - **When `fresh` is used up.** An effectively new disposition reads `fresh` only while no planner session for the target has started after the commit that added the entry. The test is D4 step 2's: the start time of the target's newest planner session in `findSessions`, open or closed, against the entry's commit time. Once the fresh session has started, the same entry reads `same`.
+   - **Admission reads it the same way.** `admit` takes the Context from the same function with the same ledgers. So the fresh session that the route started reads `same` when it enters its action and is admitted (no `needs-fresh-session`), and a later route into that action is not reset again.
 4. **`same`, a planner action.** Under the target lock (D3), the command finds the target's planner session:
    - it is this session, or none is open and none is closed for the target: the target action **continues here** (kind 1). The command commits, then starts the target action in this session, as now.
    - another session is open and is the planner session: the command commits, then **returns the work to it** (kind 3), by `session return --target <target> --action <target action>`, and tells the agent that its turn ends.
    - none is open but a closed one exists: as the previous case; `return` brings it back (D4).
-5. **`fresh`, from an approved effectively new correction** (kind 3, a reset). The command needs the owner's words that name the older planner session (`sessions.planner-session`, "Taking over or replacing"). It takes them from the route's `--approval "<owner's words>"` or from the `authority` line of the disposition entry. When they name it, the command commits with `Osgk-Context: fresh, effectively new correction, review disposition <n>`, then starts a fresh planner session with `session start --profile planner --target <target> --action <target action> --replaces <older> --approval "<words>"`. When they do not, it commits nothing, starts nothing and stops with `owner-words-needed`, naming the session the owner's yes must name. The older planner session is the one `findSessions` names for the target, open or closed. When there is none, nothing is replaced, no words are needed, and the fresh session starts.
+5. **`fresh`, from an approved effectively new correction** (kind 3, a reset). The command needs the owner's words that name the older planner session (`sessions.planner-session`, "Taking over or replacing"). It takes them from the route's `--approval "<owner's words>"` or from the `authority` line of the disposition entry. When they name it, the command commits with `Osgk-Context: fresh, effectively new correction, review disposition <n>`, then starts a fresh planner session with `session start --profile planner --target <target> --action <target action> --replaces <older> --approval "<words>"`. The owner's words are the launch's approval. When they do not, it commits nothing, starts nothing and stops with `owner-words-needed`, naming the session the owner's yes must name. The older planner session is the one `findSessions` names for the target, open or closed. When there is none, nothing is replaced, no words are needed, and the fresh session starts.
 6. **A target whose Context is `either`** is never the target of a built route: `research.execute` is reached only by `idea.research`'s delegate step (D2).
 
-**Closing the older planner session.** `--replaces` on the calling session itself closes it when its turn ends, by the same detached close that `session close` with no reference uses. Until then the older session is marked `closing`, and the planner lookup (`plannerLookup`, `findSessions`'s `planner`) treats a session marked `closing` as closed. Otherwise the fresh session's own start would be refused with `planner-session-open`.
+**Closing the older planner session.** `--replaces` on the calling session itself closes it when its turn ends, by the same detached close that `session close` with no reference uses. The older session is marked `closing`, and the planner lookup (`plannerLookup`, `findSessions`'s `planner`) treats a session marked `closing` as closed. Otherwise the fresh session's own start would be refused with `planner-session-open`.
+
+- **When the mark is set.** The fresh session's stored state records `replaces: <older>`, and the planner lookup for that session and for its start ignores the session it replaces. So neither the start nor the fresh session's first action command waits for the mark. The mark is set only after `startEffects` reports that the fresh session started.
+- **When the fresh start fails.** A refused start sets no mark: the older session stays open and remains the planner session, and the route reports the refusal after its own commit. An uncertain start sets no mark either; the route reports it with the reference to check, and the caller stays the planner session until the owner or a later `session find` settles it.
 
 **Why before the commit.** S §7 says that the route's commit carries the reset line. At the base the context is resolved after the commit, so the line could never be written.
 
-**Other resets.** The seven reasons of `sessions.context` that the agent judges (a spent context, off track) are named to the route command with `--reset fresh --reason "<text>"`. They follow case 5 with the agent's reason in the line. A route with no `--reset` resumes.
+**Other resets.** The seven reasons of `sessions.context` that the agent judges (a spent context, off track) are named to the route command with `--reset fresh --reason "<text>"`. They follow case 5 with the agent's reason in the line. A route with no `--reset` resumes. The route's usage text names `--reset fresh --reason`, and `sessions.context` is cited in the Refs of the steps whose routes may take it (D7).
+
+**The owner act each route launch passes.** `launchDecision` starts a session only with `--approval` or `--covered-by`, and only `--approval` under `always-ask`. Each launch a route makes passes:
+
+| Launch | What it passes |
+|---|---|
+| A research worker (D2) | `--covered-by "idea.research entered for idea <slug>, step delegate-research"`: `sessions.launches` says that entering an action covers the workers its steps start |
+| `return`'s fresh start (D4 step 4), and a route's return that ends in one | `--covered-by "route <route> of <action> for <target>"` |
+| The fresh planner of an effectively new correction (case 5) | `--approval "<owner's words>"` |
+| A fresh planner for an agent-judged reset (`--reset fresh`) | `--covered-by "route <route> of <action> for <target>, reset: <reason>"` |
+
+T keeps `launch-approval: ask-on-escalation`, which `test-env check` reports. Under `always-ask`, a launch that only has `--covered-by` stops with `launch-not-approved`. The route's own commit is already made then; the route reports that the launch needs the owner's yes and nothing else is started.
 
 ### D2. Handing research on
 
 - **The command.** `osgk research.execute <slug> --unit <name>` is a fifth built action command, with the skeleton of the other four (C3b design D1, D2): admission, the label check, the card. Its packet is the unit's packet in the research plan entry that `plan-questions` drafted in the idea's folder of the primary checkout; the card prints it. Admission refuses a unit whose packet is missing, truncated or inconsistent (`packet-missing`), as the step `investigate` says, and never reconstructs it. Here, the calling planner session runs the command, which switches its label's action to `research.execute` for the same target and keeps its profile. Apart, `idea.research` starts each unit with `session start --profile worker --target "idea <slug>" --action research.execute --unit <name>`, and the packet tells the worker to run the command.
 - **No planner lookup for a worker.** An action whose Profile is not `planner` skips the planner-session lookup and the target lock: a worker for the target runs while the planner session is open, and `session start`'s overlap check (same target, action, profile and unit) still holds.
 - **The return route.** `osgk research.execute --route return` checks that each question of the packet has a drafted report entry with its outcome, commits nothing (S §6), and then:
-  - here: switches the label back to `idea.research`, with no session call, and the agent goes on at `review-research`;
-  - apart: runs `session return` with no target, to the session that started it (`startedBy`). When that session is closed or missing, it returns with `--target "idea <slug>" --action idea.research` to the target's planner session, and D4 applies.
+  - here: switches the label back to `idea.research`, with no session call, and reissues `idea.research`'s card at its current step (the card `writeCard` would write for `idea.research`). The newest card is then `idea.research`'s again, so the later route's card check and `--part` read the right card. The agent goes on at `review-research`;
+  - apart: runs `session return` with no target, to the session that started it (`startedBy`). It passes `--covered-by` as the table in D1 says. When that session is closed or missing, it returns with `--target "idea <slug>" --action idea.research` to the target's planner session, and D4 applies.
 - **`idea.research`.** `conduct-here` is removed. `plan-questions` keeps its choice per question, "same context or a fresh session", and that choice is now the hand-on choice. `delegate-research` covers both forms: the questions kept here run `research.execute` here; the others go to as many fresh sessions as the plan's units, and the planner waits (`session wait`). `review-research`'s `Of` names `delegate-research` only. The route `research complete` commits the report entries from both forms, the follow-ups the workers drafted (added with `osgk follow-up add`, unconfirmed), and one `Osgk-Context` line naming the choice, for example `Osgk-Context: research.execute here ×1, fresh ×2, independent questions`.
-- **Where a worker's drafts are.** A worker apart runs in the primary checkout, the idea's place, and writes its drafts there as `research.execute` drafts with its own reference in the header (`session`); the route reads them as other sessions' drafts that the caller's route commits (`K/bin/lib/route.mjs`, `prepare`).
+- **Where a unit's drafts are.** Every unit, here or apart, drafts into its own files in the idea's place (the primary checkout): `ideas/<slug>/research/<unit>.md` for its report entries and `ideas/<slug>/follow-ups/<unit>.md` for its follow-ups. So no two sessions write one file.
+  - **The fold.** `idea.research`'s route `research complete` folds the unit files into `research.md` and the follow-ups file, numbering the entries in the order of the plan's units. It then removes the unit files and commits the folded files. A unit file is never committed, so `check-records` sees only the existing record files.
+  - **`prepare`.** For that route, `prepare` (`K/bin/lib/route.mjs`) accepts added entries in the unit files whose `action` is `research.execute` and whose target is the same idea. Any other mismatch is still `entry-elsewhere`.
+  - **Rejected: one shared file with a write lock.** Agents edit entry bodies in place after the append, and a lock on the append does not cover that.
+- **A worker's question for the owner.** A worker never asks the owner. It writes the question as its report entry's outcome `owner question`, with the question; the planner asks it at `review-research`.
 - **The pair.** A worker's pair is the role the settings give the `worker` profile; in T, the test-session pair (D8).
 - **Stops.** `research.execute` has no stop in either form (F). The research plan's stop at `plan-questions` is unchanged.
 
 ### D3. One planner session per target: the target lock
 
 - **The lock.** One directory per target, `<request root>/locks/<repo-key>/<target-key>`, where the request root is Sa's (`requestRoot`), `<repo-key>` is a short hash of the repository's common Git directory and `<target-key>` the target with every character outside `[a-z0-9-]` replaced. It is made with one `mkdir`, which either makes it or fails. Its owner writes `owner.json` inside it (process id, session reference, time).
-- **What it covers.** Each of the three claimants takes the lock before it looks for the target's planner session, and releases it after its claim is visible to `findSessions`: the label stored for the session (the pending request and the Paseo label copy, Sa design D5) for an action's start; the started session's stored state for `session start` and for `return`'s fresh start. The executor confirms by test which of these `findSessions` reads before the release, and holds the lock until that one is in place.
+- **One layer takes it.** The lock is taken in one function, `claimPlanner(repo, target, fn)` in `K/bin/lib/session-ops.mjs`. The three claimants call it: `start` in `K/bin/action.mjs`, `startChecks` for `--profile planner`, and `doReturn`. The route command calls it too, before its lookup, and holds it through its commit and the call it makes (`start`, `session return` or `session start`).
+- **Re-entrant.** The holder passes `OSGK_TARGET_LOCK=<lock path>:<token>` to any process it starts, and records the token in `owner.json`. A claimant whose environment holds the token of the lock it needs goes on without waiting and does not release it. So a route that calls `session return`, which may start a fresh session, never waits on its own lock.
+- **What it covers.** Each claimant takes the lock before it looks for the target's planner session, and releases it after its claim is visible to `findSessions`: the label stored for the session (the pending request and the Paseo label copy, Sa design D5) for an action's start; the started session's stored state for `session start` and for `return`'s fresh start. The executor confirms by test which of these `findSessions` reads before the release, and holds the lock until that one is in place.
 - **When it is held.** A claimant that finds the lock waits, polling every 100 ms, for up to 30 seconds, then refuses with `target-busy` (retry-safe). A lock older than 60 seconds whose owner process is gone is removed, and the removal is printed.
 - **What the loser does.** After the lock, the loser looks again and sees the winner's claim: an action's start is refused with `planner-session-open`, as now; `session start` with `overlap`; and `return` delivers to the winner (D4).
 - **No list of sessions.** The lock holds no session list and is removed at once; the record of who is the planner stays the label (F, `sessions.planner-session`, "Which session it is").
-- **The 50-start check** (Automated Evidence 3) is a new group of `check-session`, with a fake harness whose launch is slowed so that two claims overlap.
+- **The 50-start check** (Automated Evidence 3) is a new group of `check-session`, with a fake harness whose launch is slowed so that two claims overlap. It runs 50 rounds for each of the six pairs of claimants, including each claimant against itself (return × return is the main race: two workers returning at once), and for the paths started from a route (a route against a start, a route against a return). It also checks that a nested call holding the token does not wait.
 
 ### D4. A closed planner session is brought back
 
-In `session return --target <target>` (and the fallback of a target-less return whose caller is closed):
+In `session return --target <target>` (and the fallback of a target-less return whose destination, `startedBy`, is closed or missing):
 
 1. Under the lock, an open planner session is used, as now.
-2. With none open: when the target's records hold an approved effectively new correction routed after the newest closed planner session last worked (its last commit in `findSessions`), `return` starts a fresh planner session, as D1 case 5.
+2. With none open: when the target's Context reads `fresh` (D1 step 3: an approved effectively new correction committed after the newest planner session started), `return` starts a fresh planner session, as D1 case 5.
 3. Otherwise, the newest closed planner session of the target that `findSessions` names, in the same repository, is brought back: `return` sends the packet with the adapter's `deliver` (Paseo reopens an archived agent when a message arrives, P7), checks with `hostSession` that it is running or idle, removes its `closing` mark and reports `reopened`. A delivery that fails, or a session that does not come back, falls through to step 4, and the line `the closed planner session <ref> could not be reopened: <detail>` is printed and stored for the fresh session's first commit (S §7, reason 4 of `sessions.context`).
 4. With no closed one: a fresh planner session, in the action that `--action` names. With no `--action`, `left-in-records`, as now (P8). Every built caller of `return --target` names the action.
 
@@ -104,11 +126,12 @@ In `session return --target <target>` (and the fallback of a target-less return 
 
 | Mark | Where it goes |
 |---|---|
-| `idea.research` `conduct-where` 1 | `delegate-research` cites `work.handed-on`, and the item names the command |
+| `idea.research` `conduct-where` 1 | `plan-questions` cites `work.handed-on`, as the mark says (`rules.md:456`); `delegate-research` names the command |
 | `idea.research` `conduct-here` 1 | The step is removed; `research.execute` here replaces it (D2) |
 | `sessions.planner-session` 4.1, 4.2–4.3 | The route command starts the fresh planner session and writes its label (D1, D4); the paragraph "How a session becomes one" keeps the cases the owner decides and points to the command for the others |
 | `sessions.launches` 3.1–5.2 | `session start` prints the table of owner acts when it refuses an uncovered launch; the rule keeps one sentence that points to it |
 
+- **Rows that say no reset can be named.** Rows 22, 92, 155 and 201 of `K/trace/table/actions.md` say that a route "cannot start, branch or choose a session until item Sb builds that, so no reset can be named to it". Each moves to `command` (`--reset fresh --reason`, D1), and `sessions.context` is restored to those steps' Refs.
 - **The trace.** Every changed or removed sentence of F gets its row in `K/trace/table/actions.md` or `rules.md` with its placement (`command`, `moved`, `removed`), and `trace.mjs check` reports `0 problems`. A mark that is moved is closed in the table, so `trace.mjs owner` no longer lists it under Sb.
 - **Restoring, not rewriting.** When a live run or the review shows behaviour the owner does not want, the sentence that addressed it is found in `K/reference/framework-before-m3.md`, `reference/rules-before-m1.md` or the conversion ledgers, and its words are restored. No new instruction text is written to fix a behaviour.
 - **S.** §6a "Built in two items" and §7's last paragraph change from "until then" to "Sb built the research hand-on; C5 builds execution's". `resolveContext`'s comment and its reading of `either` as `same` stay for C5's actions.
@@ -120,23 +143,36 @@ In `session return --target <target>` (and the fallback of a target-less return 
 - **The runs.** A driver in this change's `live-check/` folder starts the planner session in T, writes the owner's messages from a brief, and copies the records. At most 20 sessions in all:
   - **Live 1** (apart): an idea with two independent research questions; the planner hands both to fresh workers; both return with no manual step; `research complete` commits two reports and the `Osgk-Context` line.
   - **Live 2** (here): an idea with one small question; the same records and commits, with `here ×1`.
-  - **Live 3** (three valid runs): the planner session is closed by the driver while two workers are out; both return at once; the closed session is reopened once, no fresh one starts, and `session find` names one planner session at the end. Each run counts as valid only when both returns overlap within two seconds (from the request folders' times).
+  - **Live 3** (three valid runs): no second planner session is started, through the real action command and `session find`, in any run. In one of the runs the driver closes the planner session after both workers are out, so both return while it is closed. Expected: the closed session is reopened once, no fresh one starts, and `session find` names one planner session at the end. A valid run is one with no setup defect. The timing of the two returns is recorded but not required; the race itself is proved by Automated Evidence 3.
   - **Live 4**: the survey's route-only failure modes F1, F2, F3, F4, F11 and F18, each shown by an observation in Live 1 to 3 or returned as a named gap in `evidence.md`.
 - **Stop rules.** A completed run that failed a row is not run again without the owner's word. A setup defect is named and fixed before its one repeat. Using up the 20 sessions stops the batch and returns it to the owner.
 
 ### D9. The effectively new path, with no model
 
-A group of `check-actions` builds a scratch idea whose idea ledger holds a `review disposition` entry routed to `change.propose`, `coverage: effectively new`, with `authority:` quoting owner words that name the older planner session, and a fake harness. The session in `idea.propose-sequence` takes `single change`. Expected: the route's commit carries `Osgk-Context: fresh, effectively new correction, review disposition <n>`; one fresh planner session starts in `change.propose`; the older session is marked `closing` and closed when its turn ends, with the owner's words as the reason; the fresh session's start is not refused. A second case without the naming words commits nothing and stops with `owner-words-needed`.
+A group of `check-actions` with a fake harness runs the path twice, once for each ledger:
+
+- **`idea.intent`:** a scratch idea whose idea ledger holds a `review disposition` entry routed to `idea.intent`, `coverage: effectively new`.
+- **`change.propose`:** a scratch change whose change ledger, at the tip of `change/<name>`, holds such an entry routed to `change.propose`.
+
+In each, the entry's `authority:` quotes owner words that name the older planner session. Expected in each:
+
+1. The route's commit carries `Osgk-Context: fresh, effectively new correction, review disposition <n>`.
+2. One fresh planner session starts in the target action, with the owner's words as `--approval`.
+3. The fresh session's own start of the action is admitted (it reads `same`), and is not refused with `planner-session-open` or `needs-fresh-session`.
+4. The older session is marked `closing` only after the fresh start, and is closed when its turn ends, with the owner's words as the reason.
+5. A second route into the same action is not reset again.
+
+Two more cases: without the naming words, the route commits nothing and stops with `owner-words-needed`; with the fresh start refused by the fake harness, the older session is not marked and stays open.
 
 ## Effect envelope
 
-The owner approved this envelope with the protected meaning. Everything runs on this VPS. No Windows host, no push and no publication.
+The owner's "Yes approve all" approved the live runs in T with at most 20 short test sessions, the pairs and the boundaries the preview showed (proposal, "Confirmed meaning"). The owner approved the Paseo row separately, at Plan Review round 1 ("Appprve", recorded in [`plan-review.md`](plan-review.md), "Owner decision on RF7"), as `K/docs/test-environment.md` requires. Everything runs on this VPS. No Windows host, no push and no publication.
 
 | Effect | Target and purpose | Limits | Recovery and stop |
 |---|---|---|---|
 | Paid test sessions, on `claude-bridge/claude-sonnet-5-5` medium only | The live proof in T (D8) | At most 20 short sessions; 20 minutes a turn; 60 minutes a run | A failed row is not rerun without the owner's word; a setup defect gets one repeat; the 20 used up stops the batch and returns it to the owner |
 | Throwaway checkout | T and its local origin, rebuilt from K with `K/bin/test-env.mjs` | Only T and `~/Dev/remote-exec-sessions-origin.git`. The source `~/Dev/paseo-remote-exec` is read, never written | `build --replace` rebuilds; `check` must pass before each run |
-| Paseo control by the driver and the interface | Start, message, read, close and reopen T's test sessions | Only sessions in T's workspaces, and only those the driver or the interface starts | Each is closed once its records are copied |
+| Paseo control by the driver and the interface | Start, message, read, close and reopen T's test sessions. The driver runs only `osgk session` commands, and `paseo ls`, `inspect` and `logs` to observe. Through `osgk session`, the kit runs `paseo run`, `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models` | Only agents and workspaces that the driver or the kit creates in T's Paseo project. No new project, nothing sent to any other session, no change to Paseo's configuration. Counted within the 20 test sessions | Each session is closed once its records are copied |
 | Run records | R | Outside the repository; no transcript, session file or raw record committed | Kept after the change for review |
 | Scratch copies | The no-model checks' scratch repositories and fake harnesses | Under the system's temporary folder; removed when the check ends | None needed |
 
@@ -171,21 +207,22 @@ Every surface below is read only by a session in a checkout that has K installed
 
 | Document | Reader | Change |
 |---|---|---|
-| F | A session in a K checkout | `idea.research`, `research.execute`'s Notes, the marked rule sentences, the `session` and `session-launch` command entries |
+| F | A session in a K checkout | `idea.research`, `research.execute`'s Notes, the marked rule sentences, the `session` and `session-launch` command entries, `sessions.context` restored to the Refs of the four route steps (D7) |
 | S | Kit maintainers | §6a and §7 on the built hand-on |
 | HA | Kit maintainers | The Paseo table (`send`, `return`), the layout (decision 3, L3's rename not built), the guard's limit |
-| `K/docs/test-environment.md` | Kit maintainers running live checks | The guard: what it refuses, where it is installed, its limit |
+| `K/docs/test-environment.md` | Kit maintainers running live checks | The guard: what it refuses, where it is installed, its limit. This change's Paseo approval added to the list of per-change approvals (the commands, scope and budget in the effect envelope) |
 | `K/README.md` | Kit maintainers | The new command, the lock module and the guard in the file table |
 | This change's `evidence.md` | Owner, reviewers | Results, the gaps returned (P10), the summary for acceptance |
 
 ## Risks / Trade-offs
 
-- **The lock is held across a slow call.** `session start` launches a session while it holds the lock, which takes about 17 seconds (Sa's median). → The wait is 30 seconds; a claimant that times out refuses with `target-busy`, retry-safe, and starts nothing.
+- **The lock is held across a slow call.** `session start` launches a session while it holds the lock, which takes about 17 seconds (Sa's median), and a route holds it through its commit and that call. → The wait is 30 seconds; a claimant that times out refuses with `target-busy`, retry-safe, and starts nothing. Nested calls do not wait, because the lock is re-entrant (D3).
 - **A stale lock blocks a target.** → An owner process that is gone and an age over 60 seconds free it, and the removal is printed.
 - **A reopened session's context was compacted or is stale.** → It reads the records first (preamble `context-rules`); the packet says what to enter.
 - **The guard gives false comfort.** → Its limit is written where a maintainer reads it, and nothing else depends on it.
 - **The owner words for an effectively new correction are not where the command looks** until C6 builds `review.dispose`. → The command stops with `owner-words-needed`, never starts without them; C6 settles where the yes is recorded.
-- **Live 3's overlap may not happen.** → A run counts only when the returns overlap; the 50-start check carries the race proof.
+- **Live 3's two returns may not overlap in time.** → Live 3 does not require it; the 50-start check, with return × return, carries the race proof.
+- **Unit files left behind.** A unit file that a failed route did not fold stays in the idea's place. → It is never committed, and the next `research complete` folds it.
 
 ## Migration Plan
 

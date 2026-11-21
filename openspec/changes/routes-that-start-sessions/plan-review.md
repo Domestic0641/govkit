@@ -63,4 +63,13 @@ Checks made in this session, not taken from the reviewer:
 11. **RF11.** Proposal trace: session-sourced facts: none needed, because no built card cites a fact whose source is a session (task 7.3 checks this with `check-framework`'s fact list and records it); a worker's question for the owner: the report entry's outcome `owner question` with the question, which the planner asks at `review-research` (D2); a restore: recorded in `evidence.md` and passed to Change Complete's roadmap reconciliation, since this change writes no roadmap.
 12. **RF12.** D4: "a target-less return whose destination (`startedBy`) is closed or missing".
 
-Owner decision pending for RF7 before Change Update.
+### Owner decision on RF7
+
+On 2026-11-21 the owner answered the question at the end of this round, "Do you approve the Paseo commands, scope and budget above?", with "Appprve". The approved effects for the live proof in T:
+
+- The driver runs only `osgk session` commands, and `paseo ls`, `inspect` and `logs` to observe.
+- Through `osgk session`, the kit runs `paseo run`, `send` (including to an archived planner session to reopen it), `wait`, `inspect`, `logs`, `ls`, `agent update`, `stop` and `archive`; `paseo workspace create`, `ls`, `rename` and `archive`; and `paseo provider ls` and `models`.
+- Scope: only agents and workspaces that the driver or the kit creates in T's Paseo project. No new project, nothing sent to any other session, no change to Paseo's configuration.
+- Budget: at most 20 test sessions, all on `claude-bridge/claude-sonnet-5-5` medium.
+
+The correction packet goes to Change Update in this session. Expected coverage of the return: `bounded`.

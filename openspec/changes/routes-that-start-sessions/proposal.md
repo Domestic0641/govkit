@@ -16,6 +16,10 @@ Item Sb is the next step of the build-out after M3. C4 and R2a depend on it.
 ## Origin and roadmap trace
 
 - **Roadmap:** `action-framework`, item **Sb, "Routes that start sessions"** (`roadmaps/action-framework/roadmap.md` at the base, Status: Proposed), in the "Current sequence" and "After M3". Its outcome: the mechanics M3 marked for the session commands move into those commands; the two session rules that no action cites get a citation or leave the delivered text; the routes from `idea.research` to `research.execute` are built in the same context and in separate ones, and the step that does research in place goes; the placement tables are updated for every changed text; the item runs its own live proof; and behaviour the owner does not want is traced to the reference or conversion ledgers and restored from there, not written new.
+- **Roadmap lines this plan settles without a build:**
+  - "The facts whose source is a session are built here, where the cards read them." None needs building if no built card cites a fact whose source is a session. Task 7.3 checks this against `check-framework`'s fact list and records the result in `evidence.md`; a fact found returns to the planner.
+  - "A worker's question for the owner comes back through the planner." Built in D2: the worker writes the question as its report entry's outcome `owner question`, and the planner asks it at `review-research`.
+  - A restore, which "After M3" says "is recorded here". This change writes no roadmap. A restore is recorded in `evidence.md` and passed to Change Complete's roadmap reconciliation.
 - **Dependencies:** Sa and M3, both complete and archived (`openspec/changes/archive/2026-11-19-session-interface-paseo-adapter`, `openspec/changes/archive/2026-11-21-adopt-outcome-cards`).
 - **Inputs from Sa:** design gaps P8 (who supplies the action a fresh planner enters), P9 (`session read` prints its fields first), P10 (renaming a workspace the owner opened) and P11 (a closed planner session on `return`), all with Sb as their suggested destination (`…/session-interface-paseo-adapter/design-gaps.md`).
 - **Inputs from M3:** the five marks for Sb (`node K/bin/trace.mjs owner`, section "Sb"): `idea.research` `conduct-where` 1 and `conduct-here` 1; `sessions.planner-session` 4.1 and 4.2–4.3; and `sessions.launches` 3.1–5.2.
@@ -27,7 +31,7 @@ Item Sb is the next step of the build-out after M3. C4 and R2a depend on it.
 
 ## Confirmed meaning
 
-The owner confirmed the meaning, the name, the pairs and Change Execute after a stable Plan Review on 2026-11-21 with "Yes approve all". The source is Pi session `01a1fc02-a459-75a7-a955-c98aebae1f2f` (Paseo agent `4b1132c2-3eb9-4f0b-bdf5-2fe38969aa6a`): the preview in the message that begins "I've read the roadmap item", the owner's addition "And if there is a major change and plan becomes effectively new we can route to fresh esession planner . That's the exception to returning to same planning context", and the reply that begins "Yes. The adopted design already says this". The text below is the preview with that reply's two corrections folded in (parts 1 and 4) and its proof added under acceptance, without the footer and questions.
+On 2026-11-21 the owner confirmed, with "Yes approve all", the meaning, the name, the pairs, and Change Execute once Plan Review returns the plan stable. The source is Pi session `01a1fc02-a459-75a7-a955-c98aebae1f2f` (Paseo agent `4b1132c2-3eb9-4f0b-bdf5-2fe38969aa6a`): the preview in the message that begins "I've read the roadmap item", the owner's addition "And if there is a major change and plan becomes effectively new we can route to fresh esession planner . That's the exception to returning to same planning context", and the reply that begins "Yes. The adopted design already says this". The text below is the preview with that reply's two corrections folded in (parts 1 and 4) and its proof added under acceptance, without the footer and questions.
 
 > **The problem**
 >
@@ -78,9 +82,10 @@ The owner confirmed the meaning, the name, the pairs and Change Execute after a 
 
 ### What "Yes approve all" covered
 
-- The meaning above, the name `routes-that-start-sessions` and the effect envelope ([`design.md`](design.md), "Effect envelope").
+- The meaning above and the name `routes-that-start-sessions`. That includes the live runs in T with at most 20 short test sessions, and the boundaries the preview lists. The design and its effect envelope were written after this yes and are checked against it by Plan Review.
 - The pairs: planner Opus 5.5 medium, plan reviewer Opus 5.5 high, executor Opus 5.5 low, test sessions Sonnet 5.5 medium.
 - Change Execute of the plan once Plan Review returns it stable. The owner did not say "plan only".
+- It did not name the Paseo commands that the live proof runs. `K/docs/test-environment.md` requires each live change's own approval of them. The owner gave it at Plan Review round 1 ("Appprve", [`plan-review.md`](plan-review.md), "Owner decision on RF7"), and the effect envelope records it.
 - It did not cover any change to an accepted specification, a push, a Windows host action, or any write to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
 
 ### What the plan adds to the confirmed meaning
@@ -92,6 +97,9 @@ Each point is a planner's choice inside the meaning. Plan Review checks each; no
 - **How `idea.research` chooses** (D2): the existing per-question choice at `plan-questions` becomes the hand-on choice; the step `delegate-research` covers both forms; the `Osgk-Context` line records it.
 - **Where the guard lives** (D5): `.pi/extensions/osgk-test-guard.js`, written by `test-env build` only and checked by `test-env check`.
 - **The research worker's profile and pair** (D2): `worker`, on the role the settings give it; in T, the test-session pair.
+- **Where a research unit drafts** (D2): its own files in the idea's place, folded into the idea's record files by `research complete`.
+- **When an effectively new correction is used up** (D1): once a planner session for the target has started after it.
+- **The owner act each route launch passes** (D1): a table; T keeps `launch-approval: ask-on-escalation`.
 
 ## Compared with smaller and larger options
 
@@ -102,9 +110,9 @@ Each point is a planner's choice inside the meaning. Plan Review checks each; no
 ## What Changes
 
 - **Code in K:**
-  - the route command settles one of the three route kinds and moves the work (`K/bin/action.mjs`, `K/bin/lib/action-admission.mjs`, `K/bin/lib/route.mjs`);
+  - the route command settles one of the three route kinds and moves the work (`K/bin/action.mjs`, `K/bin/lib/action-admission.mjs`, `K/bin/lib/route.mjs`), reading the change ledger as well as the idea ledger;
   - a new action command `osgk research.execute` with its `return` route, and `idea.research`'s `delegate-research` step in both forms;
-  - a per-target lock around lookup and claim (new `K/bin/lib/target-lock.mjs`), used by an action's start, `session start --profile planner` and `return`'s fresh start;
+  - a per-target lock around lookup and claim (new `K/bin/lib/target-lock.mjs`), re-entrant, taken in one place and used by an action's start, `session start --profile planner`, `return` and the route command;
   - `return` brings a closed planner session back, except after an approved effectively new correction;
   - `session start` uses the primary checkout's branch when there is no remote default (decision 2), and its refusal of `--from-follow-up` names R2a;
   - `session read` prints its fields last (decision 5);
@@ -150,12 +158,12 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 ### Automated Evidence
 
 - **Automated Evidence 1: K's checkers pass.** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` report no failure at each group's commit and at the delivered tip.
-- **Automated Evidence 2: the route command moves the work.** With no model, on a scratch repository and the fake harness of `check-session`: a `next` route into a `same` planner action continues here; a route whose target is not built stops with `not-built`; a route whose target reads `fresh` from an approved effectively new correction starts a fresh planner session that replaces the old one, its commit carries `Osgk-Context: fresh, <reason>`, and the old session is closed with the owner's words that named it; with no such words, nothing starts and the route stops for the owner.
-- **Automated Evidence 3: one winner in 50.** With no model, two claims of the same target at the same moment, repeated 50 times for each pair of the three claimants (an action's start, `session start --profile planner`, `return`'s fresh start): exactly one claims the target each time, the other is refused or delivers to the winner, and no lock is left behind. A copy with the lock removed shows two winners in at least one of the 50.
+- **Automated Evidence 2: the route command moves the work.** With no model, on a scratch repository and the fake harness of `check-session`: a `next` route into a `same` planner action continues here; a route whose target is not built stops with `not-built`; a route whose target reads `fresh` from an approved effectively new correction starts a fresh planner session that replaces the old one, its commit carries `Osgk-Context: fresh, <reason>`, and the old session is closed with the owner's words that named it. This runs once for `idea.intent` (idea ledger) and once for `change.propose` (change ledger). The fresh session's own start is admitted, and a second route into the action is not reset again. With no naming words, nothing starts and the route stops for the owner; with the fresh start refused, the old session stays open and unmarked.
+- **Automated Evidence 3: one winner in 50.** With no model, two claims of the same target at the same moment, repeated 50 times for each of the six pairs of the three claimants (an action's start, `session start --profile planner`, `return`), including each against itself, and for routes against a start and against a return: exactly one claims the target each time, the other is refused or delivers to the winner, and no lock is left behind. A nested call that holds the lock's token does not wait. A copy with the lock removed shows two winners in at least one of the 50.
 - **Automated Evidence 4: a closed planner session is brought back.** With no model and the fake harness: `return` to a target whose planner session is closed delivers to it and reports `reopened`; with no earlier planner session it starts a fresh one in the named action; after an approved effectively new correction it starts fresh and leaves the old session closed.
-- **Automated Evidence 5: the research command.** With no model: `osgk research.execute` admits only with a packet, renders its card, and its `return` route commits nothing; `idea.research`'s `research complete` route commits the drafted reports, the follow-ups and the `Osgk-Context` line, in both forms.
+- **Automated Evidence 5: the research command.** With no model: `osgk research.execute` admits only with a packet, renders its card, and its `return` route commits nothing; `idea.research`'s `research complete` route commits the drafted reports, the follow-ups and the `Osgk-Context` line, in both forms. After the same-session form, the `idea.research` route passes its card check. Two units writing at the same time both reach the commit, each entry once.
 - **Automated Evidence 6: the guard refuses.** With no model, the extension's handler refuses a tool call that names `~/.config/`, `~/.cache/paseo-windows/` or a Windows host tool, and lets an ordinary call through; `test-env check` fails on a T without the guard; `install.mjs` never writes it.
-- **Automated Evidence 7: the smaller decisions.** `session start` in a repository with no remote uses the primary checkout's branch; `session read` prints the fields last; a refused uncovered launch prints the table of owner acts; `--from-follow-up` is refused with R2a named.
+- **Automated Evidence 7: the smaller decisions.** `session start` in a repository with no remote uses the primary checkout's branch; `session read` prints the fields last; a refused uncovered launch prints the table of owner acts; `--from-follow-up` is refused with R2a named; each route launch passes the owner act in the design's table, starts under `ask-on-escalation` and stops with `launch-not-approved` under `always-ask`.
 - **Automated Evidence 8: nothing outside the scope changed.** `git diff <base>..<tip> --stat` names only paths under K and this change's folder.
 
 ### Live proof
@@ -164,7 +172,7 @@ In T, reset between runs, on the test-session pair, with at most 20 short test s
 
 - **Live 1:** research handed to another session returns to the planner session with no manual step, and the planner's route commits the report.
 - **Live 2:** a small research plan runs in the same session, with the same records and route commits as Live 1 apart from the `Osgk-Context` line.
-- **Live 3:** a second planner session is never started, through the real action command and `session find`, in 3 of 3 valid runs. One of the runs has two workers return together while the planner session is closed: the one closed session is brought back, and no fresh one starts.
+- **Live 3:** a second planner session is never started, through the real action command and `session find`, in 3 of 3 valid runs. One of the runs has two workers return together while the planner session is closed: the one closed session is brought back, and no fresh one starts. A valid run is one with no setup defect; the timing of the two returns is recorded, not required.
 - **Live 4:** every failure mode in Sa's survey that only a route can show is shown handled or returned as a named gap.
 
 ### What follows a result
