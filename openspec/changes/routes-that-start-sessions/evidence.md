@@ -169,3 +169,13 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - C: run the live proof in another checkout that has a project, such as `~/Dev/paseo-remote-exec-v2` (`prj_0ceb69c011c14a1f`). This changes T and the envelope's target.
 - **Recommendation:** A. It is the documented one-time setup step, it keeps T and R as planned, and it adds no session to the budget.
 - **Also for the planner:** `build --replace` leaves the old fixture worktree folder `~/Dev/remote-exec-sessions-compress-command-output` outside T. The envelope does not name it. It should be removed (`git worktree remove`) before the rebuild, or kept and named.
+
+## Group 8: the live proof (tasks 8.1–8.6)
+
+- **8.1 Readiness** at the tip under test `7a56682c8`. T is `~/Dev/paseo-remote-exec-v2`, as the owner directed at Execute escalation 2.
+  - `node K/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest T --replace` built three commits: `f13a9fa74` (import), `3cb24525b` (v1 removed) and `273761927` (kit and guard installed).
+  - The settings commit `6a7e27426` adds T's `.osgk/model-roles.yaml`. It sets `session-adapter: paseo` and `launch-approval: ask-on-escalation`, and puts the `planner`, `plan-reviewer`, `worker` and `live-check` roles on `claude-bridge/claude-sonnet-5-5` medium. `test-env record-fixture` records `6a7e27426` as T's fixture commit, with no remote. The tree id is `e26f165708a0cafaadc33ac563692d1ad971d399`.
+  - `test-env check --dest T` passes every row. These include the guard row, `launch-approval ask-on-escalation (project)`, `session-adapter paseo`, no remote, no extra branch or worktree, and the Paseo project `prj_0ceb69c011c14a1f` and workspace `wks_30ef9bddcfc166ac`.
+  - `paseo project ls` lists `paseo-remote-exec-v2` at T's path, and `paseo workspace ls` lists `wks_30ef9bddcfc166ac`.
+  - `./osgk model-roles` in T resolves the `planner` and `worker` profiles and the `live-check` key to `claude-bridge/claude-sonnet-5-5 medium`, and reports it as in the live inventory.
+  - `~/Dev/remote-exec-sessions`, its origin and its leftover worktree were not touched.
