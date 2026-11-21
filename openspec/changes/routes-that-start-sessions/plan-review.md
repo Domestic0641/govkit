@@ -1,0 +1,66 @@
+# Plan Review: routes-that-start-sessions
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent `ea9f2ecb`), on 2026-11-21.
+- **Placement:** branch `change/routes-that-start-sessions`, base `bd9ba52b4` (local `main`), tip `4baf833ec`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/routes-that-start-sessions`, clean.
+- **Complete-plan readiness: ready.**
+  - `openspec status`: proposal, design and tasks complete; specs skipped (`skip_specs: true`); `isPlanningComplete: true`. `validate --strict` passes.
+  - One Evidence and Acceptance Plan, in the proposal: Automated Evidence 1 to 8, Live 1 to 4, Human Acceptance 1.
+  - One Documentation Plan, in the design. No delta artifact; no accepted specification names K.
+  - Task ledger: nine groups, each ending with the checkers and a commit.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change routes-that-start-sessions --target-ref main`: `passed`, no paths, no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Deep. Concurrency (the per-target lock), a safety guard for test sessions, and paid live sessions are part of the proof. K is not normative and is installed only in T, so a mistake is easy to reverse.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`. Pair from the change's `plan-reviewer` role, which the owner approved: requested and observed `claude-bridge/claude-opus-5-5`, `high`; `paseo-session: contained (pi-reviewer)`, session `2fc38913`. Repository post-check `completed`; it cannot detect pushes or writes outside the worktree. Validation: markers and Limitations found, no problems.
+
+### Stage 1 result
+
+Twelve Review Findings (RF1 to RF12) and a Limitations section. The reviewer confirmed the quoted owner words against the source session, the fit with roadmap item Sb, the one-change shape and the plan's account of the base code. The reviewer had no shell and ran nothing.
+
+### Stage 2 dispositions
+
+Checks made in this session, not taken from the reviewer:
+
+- RF1: `K/bin/lib/action-admission.mjs` line 100 refuses `needs-fresh-session` when the Context is not `same` and the session has worked the target.
+- RF2: F line 549 reads `change.propose`'s Context from `change-ledger` only; `action.mjs` line 159 and `admit` (line 99) pass `resolveContext` only `idea-ledger`. The change ledger is `openspec/changes/<name>/ledger.md` (`records.mjs` line 20).
+- RF3: `delivery.mjs` `writeCard` unlinks the older cards (line 27); the route's card check reads `newestCard` (line 88).
+- RF4: `route.mjs` `prepare` refuses an added entry whose `action` differs from the label's (`entry-elsewhere`, lines 69 and 114).
+- RF6: `session-ops.mjs` `launchDecision` starts under `ask-on-escalation` only with `--approval` or `--covered-by` (line 30). T's `.osgk/model-roles.yaml` sets `launch-approval: ask-on-escalation`.
+- RF7: `K/docs/test-environment.md` lines 112 to 123 require each live change's own approval of the Paseo commands, scope and budget. The confirmed preview (proposal, "Confirmed meaning") names no commands. `design.md` was written after the owner's yes, so the proposal's "What 'Yes approve all' covered" overclaims.
+- RF8: the proposal's Live 3 asks for 3 of 3 valid runs, *one* of which has two workers return together while the planner session is closed. The design's two-second overlap in every run is a planner addition, not the owner's meaning.
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| RF1. The fresh planner session is refused at its own start | **Accepted.** | Bounded; design D1, D9, admission | Change Update |
+| RF2. D9's ledger cannot make `change.propose` read `fresh` | **Accepted.** Build the change-ledger read; the owner was told both actions | Bounded; D1, D9, task 2.1 | Change Update |
+| RF3. The same-session form breaks `idea.research`'s card check | **Accepted.** | Bounded; D2, tasks 4.2, 4.5 | Change Update |
+| RF4. Parallel workers write the same files; `prepare` refuses their entries | **Accepted.** | Bounded; D2, tasks 4.3, 4.5 | Change Update |
+| RF5. The lock's layer and nesting are not settled | **Accepted.** | Bounded; D3, tasks 1.3, 1.4 | Change Update |
+| RF6. The owner act each route launch passes is not named | **Accepted.** | Bounded; D1, D2, D4, D8 | Change Update |
+| RF7. Direct Paseo control in T is not approved | **Accepted.** Owner decision needed: it adds to the effect envelope | Protected meaning (effect envelope) | Owner, then Change Update |
+| RF8. Live 3's overlap rule is unlikely within 20 sessions | **Accepted,** with the reviewer's second remedy, which restores the owner's wording | Bounded; D8, task 8.4 | Change Update |
+| RF9. Failure around the `closing` mark | **Accepted.** | Bounded; D1, task 2.3 | Change Update |
+| RF10. Trace rows go stale; citation placement differs from the mark | **Accepted.** | Bounded; D7, task 4.4 | Change Update |
+| RF11. Three roadmap lines are not dispositioned | **Accepted.** | Bounded; proposal trace, D7 | Change Update |
+| RF12. D4 names the wrong session | **Accepted.** | Bounded; wording | Change Update |
+
+**Minimum sufficiency.** No correction adds an outcome. RF7 adds no work; it records approval for effects the live proof already needs. RF8 removes work (the overlap rule). RF4 and RF5 keep one lock module and reuse it. Nothing is routed to a later item.
+
+**The correction packet,** for Change Update in this session after the owner's answer on RF7. Expected coverage of the return: `bounded`.
+
+1. **RF1.** D1 case 5: an effectively new disposition reads `fresh` only while no planner session for the target has *started* after the disposition entry was committed (the same test as D4 step 2). `admit` takes the reading from the same function, so the fresh session that the route started reads `same` and is admitted; a later route into the action reads `same`. D9 gains two cases: the fresh session's own start is admitted; a second route into `change.propose` is not reset again.
+2. **RF2.** `resolveContext` reads the ledger named in the target action's Context field: `idea-ledger` from the idea's place, `change-ledger` from `openspec/changes/<name>/ledger.md` at the tip of `change/<name>` (the route's `--change`, or the label's change). A missing ledger reads `same`. D9 runs twice: `idea.intent` with an idea-ledger disposition, and `change.propose` with a change-ledger disposition. Automated Evidence 2 and task 2.1 say so.
+3. **RF3.** `research.execute --route return` in the same session reissues `idea.research`'s card (the card `writeCard` would write for `idea.research` at its current step), so the newest card is `idea.research`'s again. Automated Evidence 5 gains a case: the same-session form, then `idea.research --route "research complete"`, passes the card check.
+4. **RF4.** Each unit drafts into its own files: `ideas/<slug>/research/<unit>.md` for its report entries and `ideas/<slug>/follow-ups/<unit>.md` for its follow-ups, so no two sessions write one file. `prepare` accepts, for `idea.research`'s route `research complete`, added entries in those unit files whose `action` is `research.execute` and whose target is the same idea; any other mismatch is still `entry-elsewhere`. The route folds the unit files into `research.md` and the follow-ups file, numbering the entries in the order of the plan's units, removes the unit files, and commits the folded files; a unit file is never committed, so `check-records` sees only the existing record files. A shared file with a write lock was rejected: agents edit entry bodies in place after the append, which a lock on the append does not cover. Automated Evidence 5 gains a case with two units writing at the same time.
+5. **RF5.** The lock is taken in one layer only: the claim functions (`claimPlanner` in a new place in `session-ops.mjs`, called by `start`, by `startChecks` for `--profile planner`, and by `doReturn`). The lock is re-entrant: its holder passes `OSGK_TARGET_LOCK=<lock path>:<token>` to any process it starts, and a claimant whose environment holds the token of the lock it needs goes on without waiting. The route command takes the lock before its lookup and holds it through the commit and the call it makes. Automated Evidence 3 runs all six pairs including each claimant against itself (return × return is the headline race), plus the paths started from a route.
+6. **RF6.** The owner act each route launch passes: a research worker passes `--covered-by "idea.research entered for idea <slug>, step delegate-research"` (`sessions.launches`: entering an action covers the workers its steps start); `return`'s fresh start and the route's planner start for a same-context hand-on pass `--covered-by "route <name> of <action> for <target>"`; the effectively new start passes `--approval "<owner's words>"` (D1 case 5). T keeps `launch-approval: ask-on-escalation`, which `test-env check` reports; under `always-ask` a route launch stops with `launch-not-approved` and nothing is committed after the route's own commit. Automated Evidence 7 gains a case for each.
+7. **RF7.** After the owner's answer: the envelope's Paseo row names the approved commands, scope and budget; the proposal's "What 'Yes approve all' covered" names what the preview showed and cites this record for the Paseo approval; the Documentation Plan adds this change's approval line to `test-environment.md`'s list. "Confirmed meaning" says Change Execute follows "once Plan Review returns the plan stable".
+8. **RF8.** Live 3: 3 of 3 valid runs with no second planner session. One run has the driver close the planner session after both workers are out, so both return while it is closed; expected: one reopen, no fresh start. A valid run is one with no setup defect. The two-second overlap rule is removed; Automated Evidence 3 carries the race proof.
+9. **RF9.** The `closing` mark is set only after `startEffects` reports the fresh session started, and is not set on a refusal or an uncertain start; on an uncertain start the route reports it and the caller stays the planner session. D9 gains a case where the fresh start is refused: the older session is not marked and stays open.
+10. **RF10.** D7 lists the rows `trace/table/actions.md` 22, 92, 155 and 201: each moves to `command` (`--reset fresh --reason`), and `sessions.context` is restored to those steps' Refs with the reset named in the route's usage text. The citation of `work.handed-on` goes on `plan-questions`, as the mark at `rules.md:456` says; `delegate-research` names the command.
+11. **RF11.** Proposal trace: session-sourced facts: none needed, because no built card cites a fact whose source is a session (task 7.3 checks this with `check-framework`'s fact list and records it); a worker's question for the owner: the report entry's outcome `owner question` with the question, which the planner asks at `review-research` (D2); a restore: recorded in `evidence.md` and passed to Change Complete's roadmap reconciliation, since this change writes no roadmap.
+12. **RF12.** D4: "a target-less return whose destination (`startedBy`) is closed or missing".
+
+Owner decision pending for RF7 before Change Update.
