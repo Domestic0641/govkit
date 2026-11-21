@@ -83,3 +83,11 @@ Limitation: the live run covered the change-independent work route only. The cha
 
 - Finding 5 (lock held until the send shows as a running turn): kept. Decision 2 requires one delivery at a time per planner. The hold is at most 10 s (20 polls of 500 ms) and also ends when `inspect` fails. Residual risk: if the planner does not show as running within 10 s, the next waiter may see it idle and send as well. The result is two turns queued in the planner, never a duplicate of one packet, and the single-send rule still holds per packet.
 - Reviewer's minor observations: the recheck does not repeat the sender check (the sender check ran at start; nothing changes it during the wait); `EPERM` counts a lock holder as alive (the safe choice: the lock is never taken from a live process); the library caller without argv is now documented by a code comment (task 5.1). No other correction.
+
+## Change Complete: practice archive and pre-integration check
+
+- A = `5ae7659a42c7b874d3f263ba3a36ea4f357d98ea`; T = `270a938514ba99b17ece7b19a85904068748decd` (`origin/main`).
+- Practice archive: `openspec-archive-rehearsal.mjs --change planner-return-delivery --target-ref <T> --run-integration-check --json` → `passed`; no whitespace findings. Saved outside the repository at `/tmp/osgk-prc/rehearsal.json`.
+- integrationCheck: `pass`, checked tree `5ebd388ad47f870a4df90d12ba00886f5ac0d3fd`, T commit `270a93851…`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a` (T's declaration), run 232.4 s, exit 0.
+- Large tests: the change adds no test files; nothing to dispose of. Roadmap Status: standalone change; no-op.
+- Link to rewrite: `improvements/archive/2026-11-21-kit-work-return-across-worktrees/disposition.md` links the active change path; it moves to the archive path.
