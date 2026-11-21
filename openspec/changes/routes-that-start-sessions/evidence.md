@@ -174,8 +174,18 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 
 - **8.1 Readiness** at the tip under test `7a56682c8`. T is `~/Dev/paseo-remote-exec-v2`, as the owner directed at Execute escalation 2.
   - `node K/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest T --replace` built three commits: `f13a9fa74` (import), `3cb24525b` (v1 removed) and `273761927` (kit and guard installed).
-  - The settings commit `6a7e27426` adds T's `.osgk/model-roles.yaml`. It sets `session-adapter: paseo` and `launch-approval: ask-on-escalation`, and puts the `planner`, `plan-reviewer`, `worker` and `live-check` roles on `claude-bridge/claude-sonnet-5-5` medium. `test-env record-fixture` records `6a7e27426` as T's fixture commit, with no remote. The tree id is `e26f165708a0cafaadc33ac563692d1ad971d399`.
+  - The settings commit `a18681b80` adds T's `.osgk/model-roles.yaml`. It sets `session-adapter: paseo` and `launch-approval: ask-on-escalation`, and puts the `planner`, `plan-reviewer`, `worker` and `live-check` roles on `claude-bridge/claude-sonnet-5-5` medium. `test-env record-fixture` records `a18681b80` as T's fixture commit, with no remote. The tree id is `5893b089bdcdb6d393e117ff755176ab51df0a8a`.
   - `test-env check --dest T` passes every row. These include the guard row, `launch-approval ask-on-escalation (project)`, `session-adapter paseo`, no remote, no extra branch or worktree, and the Paseo project `prj_0ceb69c011c14a1f` and workspace `wks_30ef9bddcfc166ac`.
   - `paseo project ls` lists `paseo-remote-exec-v2` at T's path, and `paseo workspace ls` lists `wks_30ef9bddcfc166ac`.
   - `./osgk model-roles` in T resolves the `planner` and `worker` profiles and the `live-check` key to `claude-bridge/claude-sonnet-5-5 medium`, and reports it as in the live inventory.
   - `~/Dev/remote-exec-sessions`, its origin and its leftover worktree were not touched.
+
+### 8.2 The driver, the briefs and the rehearsal
+
+- The apparatus is in `live-check/apparatus/`: `driver.mjs` (start, say, end, verify), `verify.mjs` (the rows, from the records alone), `stub-paseo.mjs` (the fake harness), `rehearsal-turns.mjs` (canned turns, no model) and `rehearse.mjs`. The briefs `live-check/briefs/live-1.md`, `live-2.md` and `live-3.md` hold every owner message; the driver writes none of its own.
+- The driver runs only `osgk session` start, send, read, find and close, and `paseo ls`, `inspect` and `logs`.
+- `node rehearse.mjs` gave `0 problems`. live-1-r1, live-2-r1 and live-3-b-r1 passed every row, including X1 (the planner session was closed while both workers were out) and X2 (one `reopened`, no fresh planner session). A copy of live-1-r1 with its research complete commit removed fails A4.
+- Defects the rehearsal found and fixed:
+  - The kit: the research.execute packet named a command that does not exist, `./osgk record write`. It now names `./osgk record-header` (`openspec-kit2/bin/action.mjs`). `check-actions.mjs` still gives 0 problems.
+  - T: the hidden grep found the change's name in the comment of T's `.osgk/model-roles.yaml`. The comment was reworded and the settings commit was amended to `a18681b80`, which is now the recorded fixture. `test-env check` passes every row. The grep leaves out `.openspec-kit2/`, the kit's installed copy.
+  - The driver: `session close` refuses unless the owner's words name the session, so the driver's closing words now give the reference.
