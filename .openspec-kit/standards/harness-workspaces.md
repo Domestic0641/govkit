@@ -611,10 +611,13 @@ When this change's labelled executor starts `--entry osgk-plan-review` or
 `--entry osgk-change-review`, the helper looks for the change's planner after the
 checkpoint, worktree and workspace checks. If exactly one live, idle `pi`
 planner of this change runs in this worktree, the helper sends it the packet
-once with `paseo send` and reports `returned`. It starts no session, runs no
-memory admission and keeps the planner's model pair. These two return routes
-(to a change's planner, and `return` to a work identity's planner) are the only
-`paseo send` to an existing session that an agent may cause.
+once with `paseo send` and reports `returned`. If that planner is busy, the
+helper starts one detached waiter and reports `queued` (see Queued delivery
+below). Either way it starts no session, runs no memory admission and keeps the
+planner's model pair. These two return routes (to a change's planner, and
+`return` to a work identity's planner) are the only `paseo send` to an
+existing session that an agent may cause, whether the send is made at once or by
+a queued return's one waiter.
 
 The `launch-approval` setting applies as for a launch. `always-external` never
 returns. `always-ask` returns only with the owner's yes as `--approval`. An owner-named
@@ -623,13 +626,46 @@ returns the manual packet.
 
 Otherwise the helper starts a fresh labelled planner as before and adds
 `plannerFallback` with one reason: `planner-not-found`, `planner-ambiguous`,
-`planner-busy` (no waiting), `planner-wrong-worktree` (change route only; a work
+`planner-busy` (only when the waiter of a busy planner's return could not start),
+`planner-is-sender` (the only planner is the calling agent itself),
+`planner-wrong-worktree` (change route only; a work
 return accepts any worktree of the same repository),
 `planner-provider-mismatch`, `planner-lookup-failed`, or
 `fresh-planner-owner-request` when the start carries
 `--fresh-planner owner-request`. A returned packet is an automatic lifecycle
 handoff: the planner re-runs placement and Governance and takes authority only
 from the packet's recorded approval.
+
+##### Queued delivery
+
+A busy planner gets the packet once it is next idle. The sender never waits:
+
+1. The helper writes the packet and a result file to
+   `${XDG_STATE_HOME:-~/.local/state}/osgk/returns/` (one directory per return,
+   mode 0700, files 0600), starts one detached process, and reports `queued`
+   with `resultFile`.
+2. The process runs `paseo wait` for the planner, up to 24 hours.
+3. Under the planner's delivery lock, it checks again that exactly one planner
+   is found, with the same id, provider `pi` and (change route) worktree, and
+   that it is idle. If the same planner is busy again, it waits again.
+4. It sends the packet at most once. Several returns to one planner are
+   delivered one at a time.
+
+The result file's `status` is `waiting`, then one of `returned`, `ambiguous`
+(the send failed and is not retried), `planner-wait-timeout`,
+`planner-wait-failed` or `planner-recheck-failed`. Every status except
+`returned` carries the packet as `manualHandoff`.
+
+After a failed wait or recheck, a change-route waiter reruns the sender's
+original `start` once. That start skips the return, launches a fresh planner
+under every launch check and reports the failure as `plannerFallback`; its
+result is recorded as `fallbackLaunch`. A work-route waiter launches nothing,
+so the sender's final report must carry the result-file path.
+
+The next waiter removes final result directories older than seven days. If a
+result file still says `waiting` after its `deadline` (the host rebooted or the
+waiter was killed), read it and relay the packet from `packet.txt` in the same
+directory by hand. A `waiting` result has no `manualHandoff`.
 
 When Plan Review Stage 2 expects a correction to be `effectively new`, it asks
 the owner (the protected-meaning approval serves when meaning changes), records
@@ -664,13 +700,16 @@ cannot be inspected or runs outside the target workspace's Git repository, an
 unconfirmed label, or a failed lookup), the helper starts nothing and refuses
 with `work-planner-not-registered` and `manualHandoff`. `--role planner` starts
 a planner session and does not label the caller.
+When several planners are registered for the id, the helper starts nothing and
+refuses with `work-planner-ambiguous` and the planner ids.
 `mark-planner --work-id <id>` adds the calling session as a planner: it adds
 the same label on any branch, with no role conflict, for a session whose cwd is
-the current worktree. It does not remove any other planner, so marking a second
-session for an id that already has a registered planner (for example the
-launcher) makes returns `planner-ambiguous`. A session that should receive the
-return should launch the work itself, or mark itself before any launch.
-Existing planners labelled `osgk-work=<id>` and `osgk-role=planner` keep
+the current worktree. When another live planner is registered for the id it
+refuses with `mark-planner-other-planner` and labels nothing. With `--replace`
+it labels and confirms the caller first, then overwrites each other planner's
+registration so that it no longer counts (Paseo cannot remove a label), and
+reports `marked` with `replaced`, or `mark-planner-replace-incomplete` if another
+is still registered. Existing planners labelled `osgk-work=<id>` and `osgk-role=planner` keep
 working.
 
 A worker then runs
@@ -680,15 +719,17 @@ planner by either label style, counting only agents whose cwd is in the same Git
 repository (same Git common directory) as the returning session, and an agent
 with both styles once. The planner may run in any worktree of that repository;
 a planner in another repository is not found. The helper then delivers through
-the change route's planner checks (exactly one, `pi`, idle), `launch-approval`
-rules and single send. The change route keeps its exact-worktree check. Only
+the change route's planner checks (exactly one, `pi`), `launch-approval`
+rules and single send, and queued delivery when the planner is busy. The change route keeps its exact-worktree check. Only
 `planner-not-found` with `--approval` starts one fresh
 `planner` session (`plannerFallback: planner-not-found`); every other reason
 starts nothing and returns `manualHandoff`, so a return never starts a planner
-while one is found. Concurrent approved returns are not serialized: two that
+while one is found. The only planner being the sender is `planner-is-sender`. Concurrent approved returns are not serialized: two that
 both find no planner can each start one. Consumer contract: the planner, including a change executor that launched the
 work, must end its turn after launching work and wait for the return without
-polling, because a busy planner is a reported fallback, never a wait.
+polling. A busy planner gets the return once it is next idle (`queued`). A
+sender that gets `queued` includes the result-file path in its final report to
+the owner.
 
 ### Work transitions inside a stage
 
@@ -721,7 +762,8 @@ The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
 supports `start`, `close-source`, `mark-planner`, `return` and `profile`: review start waits,
 collects and ends; lifecycle start detaches; `close-source` stops and archives only
 a labelled executor or planner of this change, and never sends to the agent or
-deletes it; `mark-planner` labels only the calling agent; `return` sends to one work identity's planner. `manual` reports
+deletes it; `mark-planner` labels only the calling agent, except that `--work-id <id> --replace`
+overwrites other planners' registrations for that id; `return` sends to one work identity's planner. `manual` reports
 `manual-unsupported` for all three. Recovery adopts only a session created by this attempt.
 Other separate session operations are refused. Every unsuccessful start includes
 `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
