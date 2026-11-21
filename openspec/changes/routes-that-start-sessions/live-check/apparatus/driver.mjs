@@ -142,6 +142,12 @@ function prepare(dir, b) {
   const grep = sh('grep', ['-rlE', '--exclude-dir=.git', '--exclude-dir=.openspec-kit2', HIDDEN, '.'], {cwd: T});
   writeFileSync(join(dir, 'hidden-grep.txt'), grep.out);
   if (grep.out.trim()) throw new Error(`the hidden grep finds files in T: ${grep.out.trim().split('\n').slice(0, 3).join(', ')}`);
+  // no target workspace left on T from an earlier run (live-3-a): read only, `paseo workspace ls`
+  const wsList = json(paseo('workspace', 'ls', '--json').out);
+  const left = Array.isArray(wsList) ? wsList.filter(w => (real(w.cwd) === T || String(real(w.cwd)).startsWith(T + '/')) && /^(idea|change) \S+/.test(w.name ?? '')) : null;
+  writeFileSync(join(dir, 'workspace-check.json'), JSON.stringify(left ?? wsList, null, 2) + '\n');
+  if (!left) throw new Error('the harness workspace list cannot be read');
+  if (left.length) throw new Error(`target workspaces are left on T: ${left.map(w => `${w.workspaceId} "${w.name}"`).join(', ')}`);
   const find = json(osgk('session', 'find', `idea ${b.slug}`, '--json').out);
   writeFileSync(join(dir, 'planner-check.json'), JSON.stringify(find, null, 2) + '\n');
   if (!find || find.planner) throw new Error(`a planner session is open for idea ${b.slug}: ${find?.planner ?? 'session find failed'}`);
@@ -191,7 +197,9 @@ export async function end(name) {
   snapshot(dir, 'after', run);
   const sd = join(dir, 'sessions'); mkdirSync(sd, {recursive: true});
   const closed = [];
-  for (const id of run.seen) {
+  // workers first and the planner last: closing the planner archives the target's workspaces only when no open session
+  // still carries the target (session close, closeOne)
+  for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {
     const i = json(paseo('inspect', id, '--json').out);
     const f = A.findSessionFile(id, real(i?.Cwd) ?? T, env); if (f) copyFileSync(f, join(sd, `${id}.jsonl`));
     const lg = paseo('logs', id); writeFileSync(join(sd, `${id}.log.txt`), lg.out);

@@ -233,3 +233,16 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - `check-session.mjs` (groups 1 to 16), `check-actions.mjs` and `rehearse.mjs` each give 0 problems.
 - T was rebuilt: kit commit `08d4872e8`, then the settings commit `0dc32cb4c` recorded as the fixture, with tree `97e595fab4355a8ffa77f943ce7ec1cfa3286a38`. `test-env check` passes every row.
 - Session budget: 6 of 20 used. Live 3 needs 3 sessions a run (a planner and two workers), so 9 for three runs, leaving 5.
+
+### 8.4 Live 3, run live-3-a: a kit defect, not a valid run
+
+- Planner `d50a0eb0-7519-4f0d-b7f1-9e6e50935a2e`. Both worker starts were refused with `place-ambiguous`, because two workspaces were titled `idea longer-default-command-timeout` (`wks_7921041def7981ae`, `wks_ca3558370c88a0b7`). The planner stopped and reported without answering the questions itself. It ran `research.execute` once in its own session, which relabelled it but changed no records. Four rows failed, and the records are in `R/live-3-a/`. The owner's ruling: a kit defect, not a valid run. Sessions used: 7 of 20.
+- **Cause.** In Live 1 the planner started its two workers at the same time. `workspaceFor`'s lookup and creation were not under the target lock, so each start found none and made one.
+- **Why they stayed.** `session close` archives a target's workspaces only when it closes the planner and no open session still carries the target. At Live 1's end the driver closed the planner first, while both workers were open, and closing a worker archives nothing. The workspaces were archived only when `live-3-a`'s planner closed alone. That close behaviour is reported here and not changed.
+- **Fixes (owner-approved):**
+  - `startEffects` in `session.mjs` now runs the workspace lookup and creation under the target lock. It re-enters when a planner claim already holds the lock, and a busy lock refuses `target-busy`.
+  - check-session group 17 starts two workers for one target at once, with the harness slowing `workspace ls` so the lookups overlap, and expects one workspace with both workers in it. A copy of the kit with the lock removed fails it: 2 workspaces, `wks_1` and `wks_2`.
+  - The driver's pre-run check (read only, `paseo workspace ls`) now refuses to start a run while a target workspace is left on T. It writes `workspace-check.json`.
+  - The driver's end now closes the workers first and the planner last, so that the planner's close can archive the target's workspaces. This is an apparatus change only; the kit's close is unchanged.
+- `check-session.mjs` (groups 1 to 17), `check-actions.mjs` and `rehearse.mjs` each give 0 problems.
+- T was rebuilt: kit commit `2f364f06c`, then the settings commit `962d58736` recorded as the fixture, with tree `141ec8b60ef907a4eea03bb6f7658b227b464b63`. `test-env check` passes every row.

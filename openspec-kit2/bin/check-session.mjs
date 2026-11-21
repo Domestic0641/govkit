@@ -595,6 +595,7 @@ export function raceHarness(dir, {delayMs = 150} = {}) {
 const fs=require('fs'),path=require('path');const a=process.argv.slice(2);const F=${JSON.stringify(file)},LK=F+'.lock';
 const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
 if(a[0]==='run'||(a[0]==='ls'&&a.includes('--label')))nap(${delayMs});
+if(a[0]==='workspace'&&a[1]==='ls'&&process.env.RACE_WS_NAP)nap(Number(process.env.RACE_WS_NAP));
 for(let i=0;;i++){try{fs.mkdirSync(LK);break}catch{nap(5)}}
 let code=0,text='';const out=x=>{text=typeof x==='string'?x:JSON.stringify(x)};
 try{const d=JSON.parse(fs.readFileSync(F,'utf8'));const save=()=>fs.writeFileSync(F,JSON.stringify(d));const opt=n=>{const i=a.indexOf(n);return i>=0?a[i+1]:undefined};
@@ -860,6 +861,29 @@ await group(16, 'a start packet with a unit: a unit line and the entry line ./os
   expect(p, w.includes('unit: current-limits'), `no unit line: ${w.join(' | ')}`);
   expect(p, w.at(-1) === 'enter the action: ./osgk research.execute one --unit current-limits', `entry line: ${w.at(-1)}`);
   expect(p, !n.some(l => l.startsWith('unit:')) && n.at(-1) === 'enter the action: ./osgk rule research.execute', `no unit: ${n.join(' | ')}`);
+  return p;
+});
+
+// Group 17: two worker starts for one target at once (Live 3's live-3-a): the workspace lookup and its creation run under
+// the target lock, so both workers land in one workspace and neither is refused. The harness slows `workspace ls` so that
+// the two lookups overlap.
+await group(17, 'two worker starts at once for one target: one workspace made, both started in it', async () => {
+  const p = [], root = join(TMP, 'g17'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', RACE_WS_NAP: '400'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  const one = unit => new Promise(res => {
+    const ch = spawn(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--profile', 'worker', '--target', 'idea one', '--action', 'research.execute', '--unit', unit, '--approval', 'Start both.', '--json'], {env, cwd: repo});
+    let out = ''; ch.stdout.on('data', x => out += x); ch.on('close', () => { try { res(JSON.parse(out)); } catch { res({result: 'no-output', out: out.slice(0, 300)}); } });
+  });
+  const rs = await Promise.all([one('a'), one('b')]), d = h.data();
+  const ws = d.workspaces.filter(w => w.name === 'idea one'), agents = Object.values(d.agents).filter(x => x.id !== 'boss');
+  expect(p, rs.every(r => r.result === 'started'), `not both started: ${rs.map(r => `${r.result} ${(r.problems ?? []).map(x => x.code).join(',')}`).join('; ')}`);
+  expect(p, ws.length === 1, `${ws.length} workspaces titled "idea one"`);
+  expect(p, agents.length === 2 && agents.every(x => x.workspace === ws[0]?.workspaceId), `the workers are not both in the one workspace: ${agents.map(x => x.workspace).join(', ')}`);
   return p;
 });
 

@@ -168,6 +168,7 @@ import {roleFor, resolvePair, TIERS} from './lib/model-roles.mjs';
 import {checkAdmission} from './lib/admission.mjs';
 import * as AD from './lib/session-adapter.mjs';
 import {sessionName} from './lib/label.mjs';
+import {withTargetLock} from './lib/target-lock.mjs';
 
 const gitRun = (dir, args) => git(dir, args, {soft: true});
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -265,8 +266,11 @@ export function startEffects({options: o, plan}, env = process.env) {
     const project = AD.projectFor(d.primary, env);
     if (!project.ok) return {result: 'refused', problems: [{code: 'place-not-registered', fix: `the harness project cannot be found or made: ${project.detail}`}], packet};
     const worktree = target.startsWith('change ') && where.place !== d.primary;
-    const ws = AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env);
-    if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : 'place-not-registered', fix: ws.detail}], packet};
+    // under the target lock (re-entered when a planner claim holds it): two starts at once find or make one workspace
+    let ws;
+    try { ws = withTargetLock(d.primary, target, () => AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env), {env}); }
+    catch (e) { if (!(e instanceof TargetBusy)) throw e; ws = {ok: false, code: 'target-busy', detail: e.message}; }
+    if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : ws.code === 'target-busy' ? 'target-busy' : 'place-not-registered', fix: ws.detail}], packet};
     workspace = ws.id;
   } else {
     const ws = AD.workspaceOfFolder(where.place, env);
