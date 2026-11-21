@@ -1455,3 +1455,22 @@ The one acceptance entry of this change. Change Review was stable at `40383ea0b`
 | Human Acceptance 2: the owner decides if the token bar alone is missed | **not applicable** | `f-1` used 2,494,077 tokens against a bar of 3,058,429 |
 
 The same message approves completing the change. Two limits were decided by the owner before acceptance and are not part of it: the rare path's token limit is waived, and the three worked examples are deferred (`findings.md`, "The owner's decisions on F1 and F5").
+
+## Completion (2026-11-21)
+
+Change Complete ran on `change/adopt-outcome-cards` from accepted checkpoint **A** = `9bee2def23b8948b1fad8b2a659d2cd1d55fae9a`, against target **T** = `1d2c1af32d47b01bd0b740df8f9523c9cf6b7b5d` (`main`, which had moved from the base `46e1b8689` by the `fix-temp-directory-leaks` change and touched nothing under `openspec-kit2/` or this change).
+
+| Step | Result |
+|---|---|
+| Authority | The owner approved completion ("Ok approve and complete"). Review blockers: none open; the rare path's token limit stays **waived**, not met, as decided before acceptance |
+| Large tests | This change added no test file; nothing disposed of |
+| Origin item | `roadmaps/action-framework/roadmap.md`, item M3: Status changed from `Proposed.` to `Done; [adopt-outcome-cards](../../openspec/changes/archive/2026-11-21-adopt-outcome-cards/).` The file at **T** and at the base were byte-identical (blob `8d2accbe0`). This is the only roadmap write |
+| Practice archive | `passed` against **T**, with `--roadmap-file`; spec combination `passed`, no comparisons (`skip_specs`) |
+| Pre-integration check | `pass`, tree `1c6f966213b0fa1f158b6b4ce11e05200d602d66`, **T** `1d2c1af32`, declaration digest `a614c071…` (`node scripts/pre-integration-check.mjs`, 229 s). Over-budget notices for four medium tests were advisory. The rehearsal JSON is saved outside the repository at `~/.cache/rehearsal-adopt-outcome-cards.json` |
+| Real archive | `openspec-native archive adopt-outcome-cards --json --yes`: archived as `2026-11-21-adopt-outcome-cards`, `specsUpdated: false` |
+| Synced-spec comparison | `--compare-synced` `passed`, no divergence |
+| Strict specs validation | 29 passed, 0 failed |
+| Links | 103 repository-relative links inventoried from the archived location; none resolves differently from the active location. One link (`adoption/placement-model.md` to `../trace/README.md`) was already unresolved before archive and is left as delivered. No incoming link to the active path |
+| `git diff --check` | clean |
+| Publication | Not performed: the owner's launch approval says "No push and no publication". Local-only route |
+| Roadmap reconciliation | Material input for Roadmap Develop: F5 (worked examples under `openspec-kit2/templates/examples` still show review entries of removed steps) and F8 (item C4's first run of review.planning tests the line naming the three fetched session rules) |

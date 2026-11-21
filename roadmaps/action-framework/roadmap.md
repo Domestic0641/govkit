@@ -1277,7 +1277,7 @@ section 3).
 
 ### M3. Rewrite and adopt everything a session reads
 
-- **Status:** Proposed.
+- **Status:** Done; [adopt-outcome-cards](../../openspec/changes/archive/2026-11-21-adopt-outcome-cards/).
 - **Outcome:** One change rewrites the thirteen actions, the rules, the
   always-on text and the facts by the placement model, and adopts the
   result into `framework.md`, as P, W1 and M1 adopted theirs. It is the
