@@ -6,7 +6,8 @@
 // Exit codes: 0 done; 1 refused (one line: code (recovery class): what and how to fix); 2 bad usage.
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {realpathSync, writeSync, rmSync} from 'node:fs';
+import {realpathSync, writeSync, rmSync, mkdtempSync, writeFileSync, existsSync, readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
@@ -26,14 +27,14 @@ import {worktreeVerify} from './lib/change-place.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
-import {readAt} from './lib/git-store.mjs';
+import {readAt, git} from './lib/git-store.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
-import {listFollowUps} from './lib/follow-ups.mjs';
+import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord} from './lib/records.mjs';
-import {ideasRead} from './lib/state.mjs';
+import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"]';
+const USAGE = 'usage: osgk <action> [<idea slug>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>]';
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -105,7 +106,7 @@ export function start({action, slug, full = false, unit = null, owner = null, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, launch = {doReturn, startRun}}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, launch = {doReturn, startRun}}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), routes = routesOf(a);
@@ -116,6 +117,11 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (label.action !== action || !/^idea [a-z0-9-]+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): this session is in ${label.action} for ${label.target}, not in ${action}. Nothing was written.`);
   const slug = label.target.slice(5), r = routes.find(x => x.name === routeName);
   if (!r) throw new Refusal(`no-such-route (stop): ${action} has no route "${routeName}". Its routes: ${routes.map(x => `"${x.name}"`).join(', ')}. Nothing was committed.`);
+  // routing-adapter D1: --to and --entry belong to route elsewhere
+  if ((to !== null || entry !== null) && r.name !== 'route elsewhere') throw new Refusal(`bad-option (retry-safe): --to and --entry belong to the route "route elsewhere", not "${r.name}". Nothing was committed.`);
+  if (to !== null && !/^(idea|change) [a-z0-9][a-z0-9.-]*$/.test(to)) throw new Refusal(`bad-option (retry-safe): --to is "idea <slug>" or "change <name>", not "${to}". Nothing was committed.`);
+  if (to === label.target) throw new Refusal(`bad-option (retry-safe): --to names the idea being routed, ${to}. Name the target that takes its content. Nothing was committed.`);
+  if (entry !== null && !doc.actions.some(x => x.id === entry)) throw new Refusal(`bad-option (retry-safe): --entry names no action: "${entry}". Nothing was committed.`);
   // 1a. the card (D10, "A route waits for the whole card")
   const cc = cardCheck({reference: me.reference, action, slug, entries: recordEntries(me.file), place: me.file ?? undefined, env});
   if (!cc.ok) throw new Refusal(cc.message);
@@ -134,6 +140,11 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   // Sb D2: research complete folds the unit files into research.md (in memory; the unit files are removed after the commit)
   let folded = null;
   if (action === 'idea.research' && r.name === 'research complete') { try { folded = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; } }
+  if (to !== null) {   // the destination must exist: an idea with a committed idea.md, or a change with a folder, a branch or an archive marker
+    const [dk, dn] = to.split(' '), ir = ideasRead(repo);
+    const there = dk === 'idea' ? !!ir && readAt(repo, ir.ref, `ideas/${dn}/idea.md`) !== null : changeExists(repo, dn);
+    if (!there) throw new Refusal(`no-such-target (stop): ${to} does not exist (${dk === 'idea' ? `ideas/${dn}/idea.md is not committed on the ideas branch` : `no change folder, branch or archive marker for ${dn}`}). Nothing was committed.`);
+  }
   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
   // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
@@ -149,6 +160,14 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       }
     }
   }
+  // routing-adapter D1: the first form of route elsewhere (no closing disposition drafted) names its destination and entry action; the
+  // second form takes them from the disposition, and a given --to must match its target
+  let closing = null;
+  if (r.name === 'route elsewhere') {
+    closing = prep.files.flatMap(f => f.entries ?? []).find(e => e.kind === 'idea-ledger/disposition' && ['absorbed', 'superseded'].includes(e.outcome)) ?? null;
+    if (!closing && (to === null || entry === null)) throw new Refusal(`missing-option (retry-safe): route elsewhere needs ${[to === null ? '--to "<idea <slug>|change <name>>"' : null, entry === null ? '--entry <action>' : null].filter(Boolean).join(' and ')}: the target that takes the content and the action that starts there. Nothing was committed.`);
+    if (closing && to !== null && !new RegExp(`^target: ${to.replace(/[.]/g, '\\.')} @ `, 'm').test(closing.text)) throw new Refusal(`bad-option (retry-safe): --to ${to} is not the target of idea ${slug}'s disposition. Nothing was committed.`);
+  }
   // routing-adapter D2: a disposition that closes the idea (withdrawn, or absorbed or superseded by route elsewhere) is committed
   // only with its trace table filled, and an absorbing or superseding one with the to-be-closed follow-up in "Other open items".
   if (['idea.intent', 'change.propose'].includes(action) && ['withdraw', 'route elsewhere'].includes(r.name)) {
@@ -157,7 +176,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       const gaps = traceGaps(disp.text);
       if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or "dropped, owner approved" and run the route again. Nothing was committed.`);
       if (r.name === 'route elsewhere') {
-        const open = listFollowUps({repo, filters: {for: `idea ${slug}`}}).filter(x => /^to be closed:/.test(x.summary));
+        const open = listFollowUps({repo}).filter(x => x.for === `idea ${slug}` && /^to be closed:/.test(x.summary) && ['open', 'unconfirmed'].includes(x.status));
         const items = sectionLines(bodyOf(parseRecord(disp.text).entries[0]), 'Other open items').join('\n');
         const missing = open.filter(x => !items.includes(x.id));
         if (missing.length) throw new Refusal(`open-items-incomplete (retry-safe): the "Other open items" of idea ${slug}'s disposition does not list the to-be-closed follow-up ${missing.map(x => x.id).join(', ')}. List each by its id as done (what took it). Nothing was committed.`);
@@ -178,11 +197,55 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const ad = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad.ok) throw new Refusal(ad.message);
   if (ad.tip !== prep.tip) throw new Refusal(`changed (stop): the ideas tip moved while the route read its drafts. Run the command again. Nothing was committed.`);
+  // 6b. routing-adapter D1: route elsewhere's follow-up. The first form (committed records, nothing closing drafted) adds the
+  // to-be-closed follow-up to this commit; the second form marks it done in this commit. Both are drafted here, after every check
+  // that can refuse, and read back by a second prepare so that the commit carries them. A follow-up already added is not added again.
+  let followUp = null, closedBy = null;
+  if (r.name === 'route elsewhere') {
+    const ir2 = ideasRead(repo), records = !!ir2 && ['idea.md', 'ledger.md'].some(f => readAt(repo, ir2.ref, `ideas/${slug}/${f}`) !== null);
+    const mine = () => listFollowUps({repo}).filter(x => x.for === `idea ${slug}` && /^to be closed:/.test(x.summary) && ['open', 'unconfirmed'].includes(x.status));
+    let made0 = null;
+    if (!closing && records) {
+      const have = mine().find(x => x.summary === `to be closed: content routed to ${to}`);
+      if (have) followUp = have.id;
+      else {
+        const words = String(ownerWords ?? '').replace(/\s+/g, ' ').trim(), at = x => readAt(repo, ir2.ref, `ideas/${slug}/${x}`) !== null;
+        const paths = ['idea.md', 'research.md'].filter(at).map(x => `ideas/${slug}/${x}`).join(', ');
+        const note = [['Primary target', to], ['Why it matters', "closing keeps the idea's content traceable"], ["Owner's intent", words || `routed elsewhere at ${action}`],
+          ['What happened', `${action} route elsewhere to ${to} (the commit that adds this follow-up)`], ['Evidence', paths], ['Related targets', to], ['Likely cause', 'overlap found at the approval stop'],
+          ['Possible fix', `after ${to} commits the content, re-enter idea.intent for ${slug} and take route elsewhere again with the trace table filled`], ['Not checked', `whether ${to} takes all of it`]]
+          .map(([h, t]) => `## ${h}\n${t}`).join('\n\n');
+        try {
+          made0 = addFollowUp({repo, for: `idea ${slug}`, slug: `close-${slug}`, summary: `to be closed: content routed to ${to}`, noteText: note, owner: words || undefined,
+            header: {idea: slug, action, route: 'pending', session: me.reference, source: `${action} route elsewhere to ${to}`, purpose: "keep the idea's content traceable until it is closed", base: git(repo, ['rev-parse', 'HEAD']).trim()}});
+        } catch (e) { throw new Refusal(`follow-up-failed (retry-safe): the to-be-closed follow-up could not be drafted: ${e.message}. Nothing was committed.`); }
+        followUp = made0.id;
+      }
+    }
+    if (closing) {
+      const m = /^target: (idea|change) (\S+) @ ([0-9a-f]{7,40})$/m.exec(closing.text);
+      closedBy = m ? {by: `${m[1]} ${m[2]}`, ref: m[3], outcome: closing.outcome} : null;
+      const open = mine();
+      if (closedBy) for (const x of open) {
+        // a file left in the checkout by an earlier commit of the same text is no draft; drop it so that the copy carries its draft line
+        const left = join(git(repo, ['rev-parse', '--show-toplevel']).trim(), 'follow-ups', `${x.id}.md`);
+        if (existsSync(left) && ir2 && readFileSync(left, 'utf8') === readAt(repo, ir2.ref, `follow-ups/${x.id}.md`)) rmSync(left, {force: true});
+        try { doneFollowUp({repo, id: x.id, by: closedBy.by, ref: closedBy.ref, session: me.reference}); } catch (e) { throw new Refusal(`follow-up-failed (retry-safe): follow-up ${x.id} could not be marked done: ${e.message}. Nothing was committed.`); }
+        followUp = followUp ? `${followUp}, ${x.id}` : x.id;
+      }
+    }
+    if (made0 || (closing && followUp)) {
+      try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); }
+      catch (e) { if (made0) rmSync(made0.path, {force: true}); if (e.refusal) throw new Refusal(e.message); throw e; }
+      if (ad.tip !== prep.tip) { if (made0) rmSync(made0.path, {force: true}); throw new Refusal(`changed (stop): the ideas tip moved while the route read its drafts. Run the command again. Nothing was committed.`); }
+    }
+  }
   // 6a. where the target action runs, settled before the commit so that the commit can carry the Osgk-Context line (Sb D1),
   // under the target lock from the lookup through the commit and the call it makes (D3).
   const target = label.target;
   const go = () => {
-  const plan = settleRoute({doc, action, r, slug, target, change: change ?? label.change ?? null, me, find, repo, ownerWords, reset});
+  const away = r.name === 'route elsewhere' && !closing;
+  const plan = away ? {kind: 'destination', line: null} : closing ? {kind: 'closed', line: null} : settleRoute({doc, action, r, slug, target, change: change ?? label.change ?? null, me, find, repo, ownerWords, reset});
   // 7. the commit (for meaning written: commit 1 on change/<name>, then commit 2 on ideas)
   const out = [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}`);
   let made = null, made1 = null;
@@ -199,7 +262,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const researchLine = folded ? `research.execute ${folded.choice}` : null;
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: [...prep.files.flatMap(f => f.added), ...(followUp ? followUp.split(', ').map(x => `follow-ups/${x}`) : [])], destination: away ? `${to} ${entry}` : null, direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
@@ -210,10 +273,19 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   }
   // the line stored for this session's first commit (Sb D4 step 3; S §7) is written now; the stored state drops it
   if ((state?.pendingContext || state?.pendingDirection) && (made || made1)) { const {pendingContext, pendingDirection, schema, reference, ...rest} = state; store(me, rest, {name: state.name ?? sessionName(label, state.profile ?? 'planner'), env}); }
-  if (noDisposition) out.push(noDisposition);
+  if (noDisposition) out.push(noDisposition + (followUp ? ` The to-be-closed follow-up is ${followUp}.` : ''));
   if (others.length) out.push('other drafts, left where they are:', ...others);
   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
   // 8. what comes next, as settled before the commit (Sb D1)
+  if (followUp) out.push(`${closing ? 'marked done' : 'to-be-closed follow-up'}: ${followUp}`);
+  if (plan.kind === 'closed') {
+    out.push(closedBy ? `closed: idea ${slug} ${closedBy.outcome} by ${closedBy.by} @ ${closedBy.ref}` : `closed: idea ${slug} (its disposition names no target and commit that can be read).`, 'no action is entered.');
+    return {output: out.join('\n'), exit: 0, commit: made};
+  }
+  if (plan.kind === 'destination') {
+    if (!made) { out.push('the route committed nothing, so nothing was handed to the destination.'); return {output: out.join('\n'), exit: 1, commit: made}; }
+    return {commit: made, followUp, ...settleDestination({to, entry, slug, action, commit: made, ownerWords, me, find, launch, env, cwd, repo, out})};
+  }
   if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
   if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
   if (plan.line && !made && !made1) out.push(`the reset line was not written: this route committed nothing (Osgk-Context: ${plan.line}).`);
@@ -254,6 +326,54 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   };
   if (r.kind === 'end' || !ACTIONS.includes(r.to)) return go();
   try { return claimPlanner(repo, target, go, {env}); } catch (e) { if (e instanceof TargetBusy) throw new Refusal(`${e.message.replace(/ Run the command again\.$/, '')} Nothing was committed; run the route again.`); throw e; }
+}
+
+// A change exists when it has a folder, a branch or an archive marker (resolveTarget); where the default branch cannot be found, its branch or its folder in the checkout.
+function changeExists(repo, name) {
+  try { return resolveTarget(repo, 'change', name).state !== 'unknown'; }
+  catch { return !!git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}`], {soft: true})?.trim() || existsSync(join(repo, 'openspec/changes', name)); }
+}
+
+// routing-adapter D1: after a first-form route elsewhere is committed, the destination takes the work, under the destination's lock
+// (taken after the routed idea's lock was released, so two opposite route elsewheres cannot wait on each other). An entry action that
+// is not built starts nothing. Otherwise the destination's planner session, open or closed, gets the work by `session return`; with
+// none, a fresh planner session starts in the entry action. Both carry the packet and the direction `route <commit>`.
+export function settleDestination({to, entry, slug, action, commit, ownerWords, me, find, launch, env, cwd, repo, out}) {
+  if (!ACTIONS.includes(entry)) {
+    out.push(`not-built (stop): osgk ${entry} is not built yet. The route is committed.`);
+    return {output: out.join('\n'), exit: 1};
+  }
+  const words = String(ownerWords ?? '').replace(/\s+/g, ' ').trim(), by = `route elsewhere of ${action} for idea ${slug}`;
+  const act = words ? ['--approval', words] : ['--covered-by', by];
+  const have = ['idea.md', 'research.md'].filter(f => readAt(repo, commit, `ideas/${slug}/${f}`) !== null).map(f => `ideas/${slug}/${f}`);
+  const text = [`Idea ${slug}'s content is routed to ${to} (route elsewhere at ${action}, commit ${commit} on the ideas branch).`, `Read at that commit: ${have.join(', ') || 'nothing committed'}.`,
+    `Start in ${entry}. When ${to} has the content committed, idea ${slug} is closed by re-entering idea.intent for it and taking route elsewhere again with its trace table filled.`].join('\n');
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-destination-')), file = join(dir, 'packet.md');
+  writeFileSync(file, text + '\n');
+  try {
+    return claimPlanner(repo, to, () => {
+      const f = find(to);
+      if (f.planner) {
+        const rr = launch.doReturn(['--target', to, '--action', entry, ...act, '--text-file', file, '--by', 'agent', '--direction', `route ${commit}`], {env, cwd});
+        const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
+        out.push(`destination: return to the planner session of ${to}: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`, ...(rr.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code}: ${x.fix}`),
+          ok ? `your turn ends: ${entry} for ${to} continues in that session. Do not start it here.` : 'the route is committed, and the work was not handed on: settle the return above before anything else.');
+        return {output: out.join('\n'), exit: ok ? 0 : 1, returned: rr};
+      }
+      const {r: sr} = launch.startRun(['--profile', 'planner', '--target', to, '--action', entry, ...act, '--task-file', file, '--task-by', 'agent', '--direction', `route ${commit}`], {env, cwd});
+      if (sr.result !== 'started') {
+        out.push(`destination: the start in ${to} was ${sr.result}: ${(sr.problems ?? []).map(x => `${x.code} (${recoveryOf(x.code)}): ${x.fix}`).join('; ') || sr.detail || ''}`,
+          ...(sr.result === 'uncertain' ? [`check it with: osgk session read ${sr.reference ?? '<reference>'}.`] : []), 'The route is committed; nothing else was started.');
+        return {output: out.join('\n'), exit: 1, fresh: sr};
+      }
+      out.push(`destination: started ${sr.reference} (${sr.name}) in ${entry} for ${to}.`, `your turn ends: ${entry} for ${to} continues in that session. Do not start it here.`);
+      return {output: out.join('\n'), exit: 0, fresh: sr};
+    }, {env});
+  } catch (e) {
+    if (!(e instanceof TargetBusy)) throw e;
+    out.push(`${e.message} The route is committed; nothing was handed on.`);
+    return {output: out.join('\n'), exit: 1};
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 }
 
 // research.execute's route `return` (Sb D2): each question of the unit has a drafted report entry with its outcome; nothing is
@@ -327,20 +447,22 @@ export function main(argv, env = process.env) {
   }
   const ri = rest.indexOf('--route');
   if (ri >= 0) {
-    const decided = {}; let change = null, name = null, ownerWords = null, reset = null;
+    const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null;
     for (let i = 0; i < rest.length; i++) {
       const x = rest[i], v = rest[i + 1];
       if (x === '--route') { name = v; i++; }
       else if (x === '--decided') { const eq = (v ?? '').indexOf('='); if (eq < 1) throw new Refusal(`--decided needs <step>=<answer>\n${USAGE}`, 2); decided[v.slice(0, eq)] = v.slice(eq + 1); i++; }
       else if (x === '--change') { change = v; i++; }
       else if (x === '--approval') { ownerWords = v; i++; }
+      else if (x === '--to') { to = v ?? null; i++; }
+      else if (x === '--entry') { entry = v ?? null; i++; }
       else if (x === '--reset') { reset = {...(reset ?? {}), to: v}; i++; }
       else if (x === '--reason') { reset = {...(reset ?? {}), reason: v}; i++; }
       else throw new Refusal(`unexpected argument "${x}"\n${USAGE}`, 2);
     }
     if (!name) throw new Refusal(`--route needs a route name\n${USAGE}`, 2);
     if (reset && !reset.to) throw new Refusal(`--reason goes with --reset fresh\n${USAGE}`, 2);
-    const r = route({action, routeName: name, decided, change, ownerWords, reset, env});
+    const r = route({action, routeName: name, decided, change, ownerWords, reset, to, entry, env});
     return {out: r.output, exit: r.exit};
   }
   const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;

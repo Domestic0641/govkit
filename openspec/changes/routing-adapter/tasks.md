@@ -20,11 +20,11 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 3. Route elsewhere reaches the target (D1)
 
-- [ ] 3.1 `bin/action.mjs` main and `route`: `--to` and `--entry` parsing, refusals (missing, wrong route, missing destination, self).
-- [ ] 3.2 First form: `Osgk-Destination` trailer; the to-be-closed follow-up via `addFollowUp` with D1's note; packet with intent, research and commit.
-- [ ] 3.2a New `settleDestination` (D1): source lock released after the commit, destination lock taken after; unbuilt entry → `not-built`, nothing started; open or closed planner → `doReturn`; none → `startRun` with the launch act; `direction: route <commit>`.
-- [ ] 3.3 Second form: trace and open-items checks, disposition commit marking the follow-up done, `closed: … absorbed by <to> @ <commit>`, no action entered.
-- [ ] 3.4 Replace `check-actions.mjs`'s `not-built … governance.routing` expectation (line ~631) and add Automated Evidence 2 for `idea.intent` and `change.propose`.
+- [x] 3.1 `bin/action.mjs` main and `route`: `--to` and `--entry` parsing, refusals (missing, wrong route, missing destination, self).
+- [x] 3.2 First form: `Osgk-Destination` trailer; the to-be-closed follow-up via `addFollowUp` with D1's note; packet with intent, research and commit.
+- [x] 3.2a New `settleDestination` (D1): source lock released after the commit, destination lock taken after; unbuilt entry → `not-built`, nothing started; open or closed planner → `doReturn`; none → `startRun` with the launch act; `direction: route <commit>`.
+- [x] 3.3 Second form: trace and open-items checks, disposition commit marking the follow-up done, `closed: … absorbed by <to> @ <commit>`, no action entered.
+- [x] 3.4 Replace `check-actions.mjs`'s `not-built … governance.routing` expectation (line ~631) and add Automated Evidence 2 for `idea.intent` and `change.propose`.
 
 ## 4. `--from-follow-up` (D4)
 

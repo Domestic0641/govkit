@@ -626,9 +626,9 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   r = route(s, 'pursue now', {find: () => ({planner: 'sess-other', sessions: []})});
   expect(p, G(s.repo, ['rev-parse', 'ideas']).trim() === nrTip && (r.error || r.commit === null), `a second run of the route commits: ${r.error ?? r.output}`);
   // re-route to an action not built
-  s = setup('reroute'); intent(s);
-  r = route(s, 'route elsewhere');
-  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk governance\.routing is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  s = setup('reroute'); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
+  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.write'});
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.write is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
   // blocked (a preamble route) to review.dispose, not built
   s = setup('blocked'); intent(s);
   r = route(s, 'blocked');
@@ -687,11 +687,12 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   };
   const empty = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, fill: false});
   const filled = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
-  const route = (s, action, name) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
+  const route = (s, action, name, o = {}) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), ...o}); } catch (e) { return {error: e.message}; } };
   const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(s.repo, ['status', '--porcelain'])].join('\n--\n') + ['idea.md', 'ledger.md'].map(x => existsSync(s.f(x)) ? readFileSync(s.f(x), 'utf8') : '').join('\n--\n');
   const intentArgs = s => ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent'];
   const dispArgs = (s, outcome) => ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', `the idea is ${outcome}`, '--outcome', outcome, '--target', 'none'];
   const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
+  const AWAY = {to: 'idea two', entry: 'idea.intent'};   // route elsewhere names the target that takes the content and the action that starts there
   const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
   // routing-adapter D2: the disposition's trace table and "Other open items", written as the agent writes them under the headings
   const trace = (s, rows, items = 'none') => { const t = readFileSync(s.f('ledger.md'), 'utf8'), tab = ['| Part | Where it now lives |', '|---|---|', ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join('\n');
@@ -740,10 +741,10 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   s = setup('c-draft', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'withdraw');
   expect(p, !r.error && r.commit && !/close-incomplete/.test(r.output) && !r.output.includes(NOTE), `(c) withdraw with only an uncommitted draft: ${r.error ?? r.output}`);
   // (d) route elsewhere with committed records and no disposition entry is not refused: it commits as at the base and prints the line
-  s = setup('d', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
-  filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
+  s = setup('d', 'idea.intent'); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
+  filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere', AWAY);
   expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n') && r.output.includes(`\n${NOTE}: `) && /routing\.close-with-a-trace, "Primary first, then close"/.test(r.output), `(d) route elsewhere: ${r.error ?? r.output}`);
-  s = setup('d-none', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
+  s = setup('d-none', 'idea.intent'); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere', AWAY);
   expect(p, !r.error && r.commit && !r.output.includes(NOTE), `(d) route elsewhere with nothing committed before: ${r.error ?? r.output}`);
   // (e) route elsewhere with the disposition entry drafted commits it, with no added line
   s = setup('e', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
@@ -1186,6 +1187,76 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   s = setup('reset', 'idea.propose-sequence'); decision(s); calls.length = 0;
   r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch(), reset: {to: 'fresh', reason: 'the context is full'}});
   expect(p, !r.error && msgOf(s, r.commit).includes('Osgk-Context: fresh, the context is full\n') && calls[0]?.[0] === 'start' && calls[0][1].includes('--reason'), `--reset fresh: ${r.error ?? r.output}`);
+  // route elsewhere reaches its destination (routing-adapter D1; Automated Evidence 2), from idea.intent and from change.propose
+  const two = s => commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
+  const away = (s, action, o = {}) => go2(s, action, 'route elsewhere', {to: 'idea two', entry: 'idea.propose-sequence', ...o});
+  const go2 = (s, action, name, o = {}) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, ...o}); } catch (e) { return {error: e.message}; } };
+  const none = {find: () => ({planner: null, sessions: []})}, openTwo = {find: () => ({planner: 'two-p', sessions: [{reference: 'two-p', name: 'planner two', profile: 'planner', state: 'idle', label: {target: 'idea two'}}]})};
+  const intent = (s) => { nodeRun('bin/record.mjs', ['write', '--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo}); };
+  for (const action of ['change.propose', 'idea.intent']) {
+    // refusals: nothing committed
+    const prep = s => { two(s); if (action === 'idea.intent') { intent(s); go2(s, action, 'left for now', none); } else { decision(s); commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': readFileSync(s.f('ledger.md'), 'utf8')}, 'decision'); } };
+    s = setup(`ea-${action}`, action); prep(s);
+    const tip = () => G(s.repo, ['rev-parse', 'ideas']).trim(), t0 = tip(); calls.length = 0;
+    for (const [what, o, re] of [['neither option', {}, /^missing-option \(retry-safe\)/], ['no --entry', {to: 'idea two'}, /^missing-option .*--entry/], ['no --to', {entry: 'idea.intent'}, /^missing-option .*--to/],
+      ['the routed idea', {to: 'idea one', entry: 'idea.intent'}, /^bad-option .*names the idea being routed/], ['no such idea', {to: 'idea nine', entry: 'idea.intent'}, /^no-such-target \(stop\): idea nine/],
+      ['no such change', {to: 'change nine', entry: 'idea.intent'}, /^no-such-target \(stop\): change nine/], ['a bad target', {to: 'two', entry: 'idea.intent'}, /^bad-option .*--to is/], ['an unknown entry', {to: 'idea two', entry: 'idea.nope'}, /^bad-option .*--entry names no action/]]) {
+      r = go2(s, action, 'route elsewhere', {...none, ...o});
+      expect(p, re.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && tip() === t0 && !calls.length, `${action} route elsewhere, ${what}: ${r.error ?? r.output}`);
+    }
+    r = go2(s, action, action === 'idea.intent' ? 'left for now' : 'withdraw', {...none, to: 'idea two', entry: 'idea.intent'});
+    expect(p, /^bad-option .*belong to the route "route elsewhere"/.test(r.error ?? '') && tip() === t0, `${action}: --to on another route: ${r.error ?? r.output}`);
+    // an entry action that is not built: committed, with the trailer and the follow-up, and nothing started
+    calls.length = 0;
+    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.write', launch: launch()});
+    let fid = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1], m = r.commit ? msgOf(s, r.commit) : '';
+    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.write is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.write\n')
+      && fid && m.includes(`follow-ups/${fid}`) && /^to be closed: content routed to idea two$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]).match(/^summary: .*$/m)?.[0].replace('summary: ', '') ?? ''), `${action} not built: ${r.error ?? r.output} | ${m}`);
+    const fu = fid ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
+    expect(p, /^for: idea one$/m.test(fu) && /^status: unconfirmed$/m.test(fu) && /^## Primary target\nidea two\n/m.test(fu) && /ideas\/one\/idea\.md/.test(fu) && /\nroute elsewhere/.test(fu.split('\n## ')[0]) === false || /^route: route elsewhere$/m.test(fu), `${action}: the follow-up: ${fu.slice(0, 400)}`);
+    // a built entry with no planner session: a fresh start with the packet, the launch act and the direction; with the owner's words, --approval and an open follow-up
+    s = setup(`eb-${action}`, action); prep(s); calls.length = 0;
+    r = away(s, action, {...none, launch: launch(), ownerWords: 'yes, route it to two'});
+    const a2 = calls[0]?.[1]?.join(' ') ?? '', msg2 = r.commit ? msgOf(s, r.commit) : '';
+    expect(p, !r.error && r.exit === 0 && calls.length === 1 && calls[0][0] === 'start' && a2.startsWith('--profile planner --target idea two --action idea.propose-sequence --approval yes, route it to two --task-file ')
+      && a2.endsWith(`--task-by agent --direction route ${r.commit}`) && msg2.includes('Osgk-Destination: idea two idea.propose-sequence\n') && /your turn ends: idea\.propose-sequence for idea two/.test(r.output), `${action} fresh start: ${r.error ?? r.output} | ${a2}`);
+    const fid2 = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1];
+    expect(p, fid2 && /^status: open$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid2}.md`])), `${action}: the follow-up with the owner's words is open`);
+    // an open planner session of the destination: session return with the packet and the direction, no start
+    s = setup(`ec-${action}`, action); prep(s); calls.length = 0;
+    r = away(s, action, {...openTwo, launch: launch()});
+    expect(p, !r.error && r.exit === 0 && calls.length === 1 && calls[0][0] === 'return' && calls[0][1].join(' ').startsWith('--target idea two --action idea.propose-sequence --covered-by route elsewhere of ' + action + ' for idea one --text-file ')
+      && calls[0][1].join(' ').endsWith(`--by agent --direction route ${r.commit}`) && /your turn ends/.test(r.output), `${action} return: ${r.error ?? r.output} | ${calls[0]?.[1]?.join(' ')}`);
+    // a start that is refused leaves the route committed and says so
+    s = setup(`ed-${action}`, action); prep(s); calls.length = 0;
+    r = away(s, action, {...none, launch: launch('refused')});
+    expect(p, !r.error && r.exit === 1 && r.commit && /destination: the start in idea two was refused: overlap/.test(r.output) && /The route is committed; nothing else was started\./.test(r.output), `${action} refused start: ${r.error ?? r.output}`);
+  }
+  // the second form: the closing disposition with its trace table, the to-be-closed follow-up marked done in the same commit, no action entered
+  {
+    s = setup('second', 'idea.intent'); two(s); intent(s); go2(s, 'idea.intent', 'left for now', none); calls.length = 0;
+    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'change.write'});   // the first form leaves the follow-up
+    const fid = r.output.match(/to-be-closed follow-up: (\S+)/)?.[1];
+    expect(p, fid, `the second form's setup: ${r.error ?? r.output}`);
+    commitOn(s.repo, 'ideas', {}, 'noop');
+    nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'absorbed by two', '--outcome', 'absorbed', '--target', 'idea two @ abc1234', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+    const L = s.f('ledger.md'), put = (rows, items) => writeFileSync(L, readFileSync(L, 'utf8').replace(/\| Part[\s\S]*?\n(?=## )/, '').replace(/^## Trace\n/m, `## Trace\n| Part | Where it now lives |\n|---|---|\n${rows}\n\n`).replace(/^## Other open items\n[^\n]*\n?/m, `## Other open items\n${items}\n`));
+    fillSelfCheck(L);
+    const before = G(s.repo, ['rev-parse', 'ideas']).trim(); calls.length = 0;
+    put('| Objective | idea two @ abc1234 |', 'none');
+    r = go2(s, 'idea.intent', 'route elsewhere', none);
+    expect(p, new RegExp(`^open-items-incomplete \\(retry-safe\\): .*follow-up ${fid}`).test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === before, `second form, follow-up not listed: ${r.error ?? r.output}`);
+    put('| Objective | |', `${fid}: done`);
+    r = go2(s, 'idea.intent', 'route elsewhere', none);
+    expect(p, /^trace-incomplete \(retry-safe\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === before, `second form, empty trace row: ${r.error ?? r.output}`);
+    put('| Objective | idea two @ abc1234 |', `${fid}: done`);
+    r = go2(s, 'idea.intent', 'route elsewhere', {...none, to: 'idea three'});
+    expect(p, /^(no-such-target|bad-option)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === before, `second form, --to that is not the disposition's target: ${r.error ?? r.output}`);
+    r = go2(s, 'idea.intent', 'route elsewhere', {...none, launch: launch()});
+    const fut = r.commit ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
+    expect(p, !r.error && r.exit === 0 && r.commit && !calls.length && /^closed: idea one absorbed by idea two @ abc1234$/m.test(r.output) && /no action is entered/.test(r.output) && /^status: done$/m.test(fut) && /done: idea two, abc1234/.test(fut)
+      && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !/Osgk-Destination/.test(msgOf(s, r.commit)), `second form: ${r.error ?? r.output} | ${fut}`);
+  }
   return p;
 });
 
