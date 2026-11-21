@@ -120,3 +120,5 @@ Two points are carried to the roadmap at completion, and create no scope here:
 
 - the worked examples of the planning run still show review entries of removed steps (F5);
 - the first run of `review.planning`, in item C4, tests the line that names the three fetched session rules in `execute-now-or-hold` (F8).
+
+**One figure is slightly out of date, and is left as it is.** `K/docs/card-weight.md`, "After M3", was measured before the correction of round 1. Two cards differ from it now: `change.propose` is 54,161 bytes, not 53,865, and `change.complete` is 81,755, not 81,786. Both are inside their limits, and the limits do not change. It is nonblocking and is not sent back: the next item that measures the cards writes the table again.
