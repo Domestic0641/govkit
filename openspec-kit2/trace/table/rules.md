@@ -40,12 +40,13 @@ The rule keeps "Proposed ideas", the judgment that five cards share. Its closing
 
 ## sessions.planner-session
 
-Unchanged, and `pasted` as at the base: steps of five later actions cite it. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: steps of five later actions cite it. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–3.2 | rule · kept |  |  |
-| 4.1–4.3 | rule · kept | Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |  |
+| 4.1 | rule · restored | Words put back from before M1: "a fresh session, or a branch of the planner session, takes the work over". Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. | finding R1-5 of the independent reading (session 1) |
+| 4.2–4.3 | rule · kept | Mark: `session` (Sb): a route's command starts the fresh planner session and writes its label, so the ways a session becomes one are the command's. |  |
 | 5.1–7.3 | rule · kept |  |  |
 
 ## sessions.route-kinds
@@ -60,11 +61,13 @@ The five tests: (1) the agent is about to start another session, which is a choi
 
 ## sessions.context
 
-`pasted`, as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9, which is two paragraphs now: "Handed-on work" and "Two contexts are fixed". No step of the four built actions cites it now: their route commands continue in the same session.
+`pasted`, as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9, which is two paragraphs now: "Handed-on work" and "Two contexts are fixed". No step of the four built actions cites it now: their route commands continue in the same session. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.3 | rule · kept |  |  |
+| 1.1–8.1 | rule · kept |  |  |
+| 8.2 | rule · restored | Words put back from before M1: "in the route's commit, from what it settled or". | finding R1-6 of the independent reading (session 1) |
+| 8.3 | rule · kept |  |  |
 | 9.1 | rule · shortened | "Runs in a session of its own and never in the planner session" stays for a change that is not simple. For a simple change the owner lets execution run in the planner's session. "When work comes back to it, that session is resumed like any other" is now in "Handed-on work", for every such action. | owner 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
 | 9.2–9.3 | rule · kept |  |  |
 | 10.1–11.2 | rule · kept |  |  |
@@ -132,37 +135,50 @@ The paragraph "In a review" is split off as the pasted rule `planning.explore-in
 
 ## planning.minimum-sufficiency
 
-The sentence on implementation and the paragraphs "Restoration needs no request" and "In review" are split off as the pasted rule `planning.sufficiency-after-approval`.
+The sentence on implementation and the paragraphs "Restoration needs no request" and "In review" are split off as the pasted rule `planning.sufficiency-after-approval`. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–1.5 | rule · kept |  |  |
 | 1.6 | rule (planning.sufficiency-after-approval) · kept | Under the lead "The smallest implementation". It applies once a plan is approved, which no action of the four built ones reaches. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
-| 2.1–5.3 | rule · kept |  |  |
+| 2.1–3.3 | rule · kept |  |  |
+| 4.1 | rule · restored | Words put back from before M1: "compatibility … state, recovery, environment coverage". | finding R2-1 of the independent reading (session 2) |
+| 5.1–5.3 | rule · kept |  |  |
 | 6.1 | rule (planning.sufficiency-after-approval) · kept | It applies to an implementation that violates accepted requirements. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 7.1–7.6 | rule (planning.sufficiency-after-approval) · kept | It is for a gate review and for `review.dispose`. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## planning.outcome-fidelity
 
-The sentence on execution and three paragraphs are split off as the pasted rule `planning.fidelity-in-delivery`.
+The sentence on execution and three paragraphs are split off as the pasted rule `planning.fidelity-in-delivery`. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–1.2 | rule · kept |  |  |
 | 1.3 | rule (planning.fidelity-in-delivery) · kept | Under the lead "Unfinished until done". It applies during execution. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
-| 2.1–2.3 | rule (planning.fidelity-in-delivery) · kept | It applies before acceptance or completion. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 2.1 | rule (planning.fidelity-in-delivery) · restored | Words put back from before M1: "or other terminal result". It applies before acceptance or completion. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). | finding R2-2 of the independent reading (session 2) |
+| 2.2–2.3 | rule (planning.fidelity-in-delivery) · kept | It applies before acceptance or completion. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 3.1–3.2 | rule · kept |  |  |
 | 4.1–4.3 | rule (planning.fidelity-in-delivery) · kept | It applies when real use shows an unexpected problem: in execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
-| 5.1–7.3 | rule · kept |  |  |
+| 5.1–5.5 | rule · kept |  |  |
+| 5.6 | rule · restored | Words put back from before M1: "fixtures, validators, scorers, recovery, proof venues and evidence-only helpers … next usable state". | finding R2-3 of the independent reading (session 2) |
+| 6.1 | rule · restored | Words put back from before M1: "setup, automation, migration, recovery, simplification or … and what they should be able to accomplish". | finding R2-4 of the independent reading (session 2) |
+| 6.2 | rule · restored | Words put back from before M1: "Observable, derivable or restorable state never becomes a user input because manual transcription is possible.". | finding R2-5 of the independent reading (session 2) |
+| 7.1–7.3 | rule · kept |  |  |
 | 8.1–8.2 | rule (planning.fidelity-in-delivery) · kept | It applies to owner evidence that arrives after a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## planning.protected-meaning
 
-Every sentence is kept. Two paragraphs are added, "The pattern" and "The self-check": the shared pattern of the objective, the sequence and the meaning, stated once (roadmap item M2; owner 2026-11-20).
+Every sentence is kept. Two paragraphs are added, "The pattern" and "The self-check": the shared pattern of the objective, the sequence and the meaning, stated once (roadmap item M2; owner 2026-11-20). Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.2 | rule · kept | The core boundary of the three approval stops. |  |
+| 1.1–1.5 | rule · kept | The core boundary of the three approval stops. |  |
+| 2.1 | rule · restored | Words put back from before M1: "state and … tools, packages, mechanisms … failure … rollback, operations". The core boundary of the three approval stops. | finding R2-6 of the independent reading (session 2) |
+| 2.2–3.3 | rule · kept | The core boundary of the three approval stops. |  |
+| 4.1 | rule · restored | Words put back from before M1: "the governing objective; the owner of the write … the planning effects and mutation surfaces". The core boundary of the three approval stops. | finding R2-7 of the independent reading (session 2) |
+| 4.2–6.2 | rule · kept | The core boundary of the three approval stops. |  |
+| 7.1 | rule · restored | Words put back from before M1: "Proportionately, with no universal template, vocabulary or readability score.". The core boundary of the three approval stops. | finding R2-8 of the independent reading (session 2) |
+| 8.1–8.2 | rule · kept | The core boundary of the three approval stops. |  |
 
 | New text | Why | Source |
 |---|---|---|
@@ -172,29 +188,37 @@ Every sentence is kept. Two paragraphs are added, "The pattern" and "The self-ch
 
 ## planning.change-boundaries
 
-Unchanged.
+Unchanged but for words put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–7.1 | rule · kept | The judgment of `single-change-or-sequence` in two actions. |  |
+| 1.1–3.3 | rule · kept | The judgment of `single-change-or-sequence` in two actions. |  |
+| 4.1 | rule · restored | Words put back from before M1: "failure … or reconsideration points". The judgment of `single-change-or-sequence` in two actions. | finding R2-9 of the independent reading (session 2) |
+| 4.2–7.1 | rule · kept | The judgment of `single-change-or-sequence` in two actions. |  |
 
 ## planning.compose-existing
 
-Folded into the card of `change.propose`, the one action whose step cited it, and gone from the Rules catalogue (the model, "Rules cited by one action or by none"). It is not fetched: the reading of the trial's run found that its condition "is a matter of reading", because composing what exists is the ordinary way to a solution, so tests 1 and 2 fail (correction 2 of the adoption).
+Folded into the card of `change.propose`, the one action whose step cited it, and gone from the Rules catalogue (the model, "Rules cited by one action or by none"). It is not fetched: the reading of the trial's run found that its condition "is a matter of reading", because composing what exists is the ordinary way to a solution, so tests 1 and 2 fail (correction 2 of the adoption). Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.1 | card (change.propose) · kept | In `what-solution`, the item "Compose before building" and the three items under it. Sentence 4.1 stays with the others: no review action cited the rule at the base, and on this card it tells the author what the delivery review holds the result to. |  |
+| 1.1–1.2 | card (change.propose) · kept | In `what-solution`, the item "Compose before building" and the three items under it. Sentence 4.1 stays with the others: no review action cited the rule at the base, and on this card it tells the author what the delivery review holds the result to. |  |
+| 2.1 | card (change.propose) · restored | Words put back from before M1: "skills … artifacts". In `what-solution`, the item "Compose before building" and the three items under it. Sentence 4.1 stays with the others: no review action cited the rule at the base, and on this card it tells the author what the delivery review holds the result to. | finding R2-10 of the independent reading (session 2) |
+| 2.2–4.1 | card (change.propose) · kept | In `what-solution`, the item "Compose before building" and the three items under it. Sentence 4.1 stays with the others: no review action cited the rule at the base, and on this card it tells the author what the delivery review holds the result to. |  |
 
 ## roadmap.relationship
 
-Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "A sequence item" of `single-change-or-sequence` (`change.propose`), `owner-acceptance` (`change.complete`), `envelope-and-sequence` (`review.planning`), `review-delivery` (`review.delivery`) and `correction-reach` (`review.dispose`): the five cards that carried it at the base.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "A sequence item" of `single-change-or-sequence` (`change.propose`), `owner-acceptance` (`change.complete`), `envelope-and-sequence` (`review.planning`), `review-delivery` (`review.delivery`) and `correction-reach` (`review.dispose`): the five cards that carried it at the base. Some words are put back from before M1 (the `restored` rows).
 
 The five tests: (1) the change is an item of a sequence, which its origin entry and the fact `sequence.item-status` show when the action starts; (2) a standalone change never meets the rule, and the runs of the test task did not; (3) each line says to print the rule before the step's judgment; (4) each card says "a sequence item" itself, and `change.propose` keeps on its card that the meaning stays inside the item's result and scope; (5) no stop, record or exit is in the rule: the completion entry, the origin entry and the realized question stay on the cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.3 | rule · kept |  |  |
+| 1.1–2.1 | rule · kept |  |  |
+| 2.2 | rule · restored | Words put back from before M1: "or stability". | finding R2-11 of the independent reading (session 2) |
+| 3.1–6.4 | rule · kept |  |  |
+| 7.1 | rule · restored | Words put back from before M1: "in `change.complete`'s acceptance stop, read against the derived statuses". | finding R2-12 of the independent reading (session 2) |
+| 7.2–8.3 | rule · kept |  |  |
 
 ## roadmap.sequencing
 
@@ -206,11 +230,16 @@ Unchanged, and `pasted`: `what-sequence` of `idea.propose-sequence` cites it. `c
 
 ## research.sources-and-depth
 
-Unchanged.
+Unchanged but for words put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · kept | The judgment of how much research. |  |
+| 1.1 | rule · restored | Words put back from before M1: "the complexity, importance and scope of the objective". The judgment of how much research. | finding R2-13a of the independent reading (session 2) |
+| 1.2 | rule · kept | The judgment of how much research. |  |
+| 1.3 | rule · restored | Words put back from before M1: "with the other research and evidence rules … ambiguity … and whenever a claim, alternative or recommendation is developed or assessed". The judgment of how much research. | finding R2-13b of the independent reading (session 2) |
+| 2.1 | rule · kept | The judgment of how much research. |  |
+| 2.2 | rule · restored | Words put back from before M1: "or require an inventory". The judgment of how much research. | finding R2-14 of the independent reading (session 2) |
+| 3.1–5.1 | rule · kept | The judgment of how much research. |  |
 
 ## research.credible-choices
 
@@ -222,11 +251,13 @@ Unchanged.
 
 ## evidence.validate-relative-to-claim
 
-The paragraphs "Not applicable versus not verified" and "A skipped check never passes" are split off as the pasted rule `evidence.skipped-checks`.
+The paragraphs "Not applicable versus not verified" and "A skipped check never passes" are split off as the pasted rule `evidence.skipped-checks`. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · kept |  |  |
+| 1.1–3.1 | rule · kept |  |  |
+| 3.2 | rule · restored | Words put back from before M1: "When evidence cannot be shared, preserve the limitation rather than claim reproducibility.". | finding R2-15 of the independent reading (session 2) |
+| 4.1–5.1 | rule · kept |  |  |
 | 6.1–7.2 | rule (evidence.skipped-checks) · kept | They are for the verification of a plan, a delivery or a finding: its checks, and what counts as skipped. The research cards verify no such check. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.exploratory-vs-confirmatory
@@ -239,55 +270,78 @@ Unchanged. The template of `research` › report no longer names it, because the
 
 ## evidence.least-elaborate-method
 
-Three paragraphs are split off as the pasted rule `evidence.proof-work`.
+Three paragraphs are split off as the pasted rule `evidence.proof-work`. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–2.2 | rule · kept |  |  |
-| 3.1–5.4 | rule (evidence.proof-work) · kept | They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 3.1–3.2 | rule (evidence.proof-work) · kept | They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 4.1 | rule (evidence.proof-work) · restored | Words put back from before M1: "configuration". They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). | finding R2-16 of the independent reading (session 2) |
+| 4.2 | rule (evidence.proof-work) · kept | They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 5.1 | rule (evidence.proof-work) · restored | Words put back from before M1: "material proof-specific code or fixtures … substantial effort without new evidence". They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). | finding R2-17 of the independent reading (session 2) |
+| 5.2–5.4 | rule (evidence.proof-work) · kept | They are for the proof a plan proposes and an execution carries out: claims about agent behaviour, proof machinery, and a proof workstream. The research cards plan no proof of a delivery. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.reuse-truthfully
 
-One sentence and the paragraph "Broader evidence and acceptance evidence" are split off as the pasted rule `evidence.reuse-in-a-change`.
+One sentence and the paragraph "Broader evidence and acceptance evidence" are split off as the pasted rule `evidence.reuse-in-a-change`. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1 | rule · kept |  |  |
 | 1.2 | rule (evidence.reuse-in-a-change) · kept | Under the lead "Evidence from an earlier change". It is for a plan that reuses an earlier change's evidence. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 | 2.1–3.3 | rule · kept |  |  |
-| 4.1–4.4 | rule (evidence.reuse-in-a-change) · kept | It is for execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 4.1 | rule (evidence.reuse-in-a-change) · restored | Words put back from before M1: "with no evidence-lease system". It is for execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). | finding R2-18 of the independent reading (session 2) |
+| 4.2–4.4 | rule (evidence.reuse-in-a-change) · kept | It is for execution, the delivery review and acceptance. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## evidence.experiments
 
-Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "Spikes and experiments" of `research-needed` (`idea.research`) and by the line "An experiment" of `investigate` (`research.execute`), `write-plan` (`change.write`), `do-here` (`change.execute`), `do-task` (`execute.worker`), `research-settled` (`review.planning`) and `outcome-evidenced` (`review.delivery`): the seven cards that carried it at the base.
+Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by the line "Spikes and experiments" of `research-needed` (`idea.research`) and by the line "An experiment" of `investigate` (`research.execute`), `write-plan` (`change.write`), `do-here` (`change.execute`), `do-task` (`execute.worker`), `research-settled` (`review.planning`) and `outcome-evidenced` (`review.delivery`): the seven cards that carried it at the base. Some words are put back from before M1 (the `restored` rows).
 
 The five tests: (1) the agent is about to propose, plan, run or judge an experiment; (2) `evidence.least-elaborate-method`, "When an experiment is chosen", which the planning cards paste, puts an experiment last, and no run of the test task held one; (3) each line holds that act back until the gate is printed; (4) the same pasted paragraph says when an experiment may be chosen at all; (5) the stop for costly research stays in `plan-questions`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.4 | rule · kept |  |  |
+| 1.1–1.2 | rule · kept |  |  |
+| 1.3 | rule · restored | Words put back from before M1: "their practical value, avoided loss or uncertainty reduction … design, execution, infrastructure, scoring, diagnosis, review and upkeep … positive". | finding R2-19 of the independent reading (session 2) |
+| 2.1–3.2 | rule · kept |  |  |
+| 4.1 | rule · restored | Words put back from before M1: "and the cheapest checks that protect the conclusion, with no universal apparatus, fixed stages or maximum fault list". | finding R2-20 of the independent reading (session 2) |
+| 4.2–6.4 | rule · kept |  |  |
 
 ## review.rigor
 
-Three paragraphs are split off as the pasted rule `review.gate-scope`. Of the four built actions only `review-research` of `idea.research` cites the rule now.
+Three paragraphs are split off as the pasted rule `review.gate-scope`. Of the four built actions only `review-research` of `idea.research` cites the rule now. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.3 | rule · kept |  |  |
+| 1.1 | rule · restored | Words put back from before M1: "complexity … credible alternatives and direct provability". | finding R2-24a of the independent reading (session 2) |
+| 1.2 | rule · kept |  |  |
+| 1.3 | rule · restored | Words put back from before M1: "capability count … first-result identity or context independence". | finding R2-24b of the independent reading (session 2) |
+| 2.1–4.3 | rule · kept |  |  |
 | 5.1–5.2 | rule (review.gate-scope) · kept | It is for a review that the owner requested. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
-| 6.1–6.5 | rule · kept |  |  |
-| 7.1–8.2 | rule (review.gate-scope) · kept | They are for a review that has a baseline and a producer: a gate review, its reviewer, and the steps that verify returned work or dispose findings. The check of a research round has neither. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 6.1–6.2 | rule · kept |  |  |
+| 6.3 | rule · restored | Words put back from before M1: "Inspect redundancy, clarity and maintainability, compliance with standards and documentation, fidelity to the owner's intent without over-literal or over-broad substitution, and checkpoint, dependency and acceptance gaps.". | finding R2-25 of the independent reading (session 2) |
+| 6.4 | rule · kept |  |  |
+| 6.5 | rule · restored | Words put back from before M1: "and neither is necessary terminology that is understandable in context". | finding R2-26 of the independent reading (session 2) |
+| 7.1–7.2 | rule (review.gate-scope) · kept | They are for a review that has a baseline and a producer: a gate review, its reviewer, and the steps that verify returned work or dispose findings. The check of a research round has neither. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
+| 8.1 | rule (review.gate-scope) · restored | Words put back from before M1: "claims no hidden producer process". They are for a review that has a baseline and a producer: a gate review, its reviewer, and the steps that verify returned work or dispose findings. The check of a research round has neither. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). | finding R2-27 of the independent reading (session 2) |
+| 8.2 | rule (review.gate-scope) · kept | They are for a review that has a baseline and a producer: a gate review, its reviewer, and the steps that verify returned work or dispose findings. The check of a research round has neither. Only some of the actions that paste this rule use it, so it is a rule of its own that their steps cite (the model, "A card pastes a rule whole"). |  |
 
 ## owner.authority
 
-The paragraph "Exact overrides" is split off as the fetched rule `owner.overrides`; the rule keeps the line that names the situation and the sentence on what is not an override. Every other sentence is kept: it is the authority boundary of every approval.
+The paragraph "Exact overrides" is split off as the fetched rule `owner.overrides`; the rule keeps the line that names the situation and the sentence on what is not an override. Every other sentence is kept: it is the authority boundary of every approval. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.3 | rule · kept |  |  |
-| 7.1–7.6 | rule (owner.overrides) · kept | Moved whole. A waiver is a rare event that the agent sees in the owner's message; the line "Exact overrides" in this rule names it and the command. |  |
+| 1.1–3.4 | rule · kept |  |  |
+| 3.5 | rule · restored | Words put back from before M1: "or trusted evidence by itself". | finding R2-33 of the independent reading (session 2) |
+| 3.6–6.1 | rule · kept |  |  |
+| 6.2 | rule · restored | Words put back from before M1: "the required determination". | finding R2-34 of the independent reading (session 2) |
+| 6.3 | rule · kept |  |  |
+| 7.1–7.5 | rule (owner.overrides) · kept | Moved whole. A waiver is a rare event that the agent sees in the owner's message; the line "Exact overrides" in this rule names it and the command. |  |
+| 7.6 | rule (owner.overrides) · restored | Words put back from before M1: "system". Moved whole. A waiver is a rare event that the agent sees in the owner's message; the line "Exact overrides" in this rule names it and the command. | finding R2-35 of the independent reading (session 2) |
 | 7.7 | rule · kept | It says what is not an override, so it is needed to recognise the situation and stays. |  |
-| 8.1–14.3 | rule · kept |  |  |
+| 8.1 | rule · restored | Words put back from before M1: "rules or". | finding R2-36 of the independent reading (session 2) |
+| 8.2–14.3 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
@@ -295,11 +349,14 @@ The paragraph "Exact overrides" is split off as the fetched rule `owner.override
 
 ## owner.clear-communication
 
-Unchanged. The trial text left out sentence 1.2; it is put back as it stood at the base.
+Unchanged but for words put back from before M1 (the `restored` rows). The trial text left out sentence 1.2; it is put back as it stood at the base.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.2 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
+| 1.1 | rule · restored | Words put back from before M1: "and others in conversation, including brief messages". Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. | finding R2-38 of the independent reading (session 2) |
+| 1.2–2.4 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
+| 3.1 | rule · restored | Words put back from before M1: "first … substantial reasoning … an Explore conclusion or other consequential communication". Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. | finding R2-39 of the independent reading (session 2) |
+| 4.1–5.2 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
 
 ## work.delegation
 
@@ -312,11 +369,18 @@ The paragraph "One task, one worker" is split off as the pasted rule `work.task-
 
 ## docs.one-owner
 
-Unchanged, and `pasted`: steps of four later actions cite it. No step of the four built actions cites it now: `review-sequence` of `idea.propose-sequence` is gone, and item (e) of the list "A sound sequence" holds the one clause that step took from it (the "Structural changes" of that action).
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted`: steps of four later actions cite it. No step of the four built actions cites it now: `review-sequence` of `idea.propose-sequence` is gone, and item (e) of the list "A sound sequence" holds the one clause that step took from it (the "Structural changes" of that action).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–7.1 | rule · kept |  |  |
+| 1.1–2.2 | rule · kept |  |  |
+| 2.3 | rule · restored | Words put back from before M1: "understand, decide or … distinguishing maintainers, operators, users, decision owners and agents when their tasks differ". | finding R2-40 of the independent reading (session 2) |
+| 2.4–3.2 | rule · kept |  |  |
+| 4.1 | rule · restored | Words put back from before M1: "Before choosing a path:". | finding R2-41a of the independent reading (session 2) |
+| 4.2 | rule · restored | Words put back from before M1: "The project's documentation map gives default locations". | finding R2-41b of the independent reading (session 2) |
+| 4.3 | rule · kept |  |  |
+| 5.1 | rule · restored | Words put back from before M1: "and consequence … or self-contained … that is observable". | finding R2-42 of the independent reading (session 2) |
+| 6.1–7.1 | rule · kept |  |  |
 
 ## owner.overrides
 
@@ -425,19 +489,25 @@ Unchanged, and `pasted` as at the base: choosing the proof of a task is the ordi
 
 ## verification.proportionate-tests
 
-Unchanged, and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.2 | rule · kept |  |  |
+| 1.1–2.2 | rule · kept |  |  |
+| 3.1 | rule · restored | Words put back from before M1: "no universal tier, and no change to every group of tests". | finding R2-21 of the independent reading (session 2) |
+| 3.2–6.2 | rule · kept |  |  |
 
 ## verification.observable-completion
 
-Unchanged, and `pasted` as at the base. Six actions cite it, and each meets it on its ordinary path: planning the proof, giving evidence, judging it, and the owner's acceptance.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base. Six actions cite it, and each meets it on its ordinary path: planning the proof, giving evidence, judging it, and the owner's acceptance.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.4 | rule · kept |  |  |
+| 1.1–1.2 | rule · kept |  |  |
+| 2.1 | rule · restored | Words put back from before M1: "The early check records whether missing requirements, work ownership and the important interaction preserve the confirmed outcome.". | finding R2-22 of the independent reading (session 2) |
+| 2.2–3.1 | rule · kept |  |  |
+| 3.2 | rule · restored | Words put back from before M1: "no universal task count". | finding R2-23 of the independent reading (session 2) |
+| 4.1–6.4 | rule · kept |  |  |
 
 ## review.isolation
 
@@ -461,11 +531,15 @@ Unchanged, and `pasted` as at the base. A failed attempt is an event, but it is 
 
 ## docs.quality
 
-Unchanged, and `pasted` as at the base: the steps that cite it write or judge documents on their ordinary path.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: the steps that cite it write or judge documents on their ordinary path.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.2 | rule · kept |  |  |
+| 1.1–3.1 | rule · kept |  |  |
+| 3.2 | rule · restored | Words put back from before M1: "decision … failure … and optional detail". | finding R2-43a of the independent reading (session 2) |
+| 3.3 | rule · restored | Words put back from before M1: "Orient first". | finding R2-43b of the independent reading (session 2) |
+| 3.4 | rule · restored | Words put back from before M1: "responsibility, independently useful detail and cohesion". | finding R2-43c of the independent reading (session 2) |
+| 4.1–6.2 | rule · kept |  |  |
 
 ## build.coding
 
@@ -477,19 +551,31 @@ Unchanged, and `pasted` as at the base: the steps of `change.execute` and `execu
 
 ## sessions.cleanup
 
-Unchanged, and `pasted` as at the base: `change.complete` takes the inventory before its acceptance stop and cleans up after every integration. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: it is the owner's own wording (owner, 2026-11-16, roadmap item A6b: the three classes, word for word); it holds for "every route that integrates a branch into the default branch … whatever its target"; and the commands `branch-cleanup`, `checkpoint-publish` and `session` and the rule `routing.open-items-at-a-close` name it.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: `change.complete` takes the inventory before its acceptance stop and cleans up after every integration. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: it is the owner's own wording (owner, 2026-11-16, roadmap item A6b: the three classes, word for word); it holds for "every route that integrates a branch into the default branch … whatever its target"; and the commands `branch-cleanup`, `checkpoint-publish` and `session` and the rule `routing.open-items-at-a-close` name it.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–9.1 | rule · kept |  |  |
+| 1.1–3.2 | rule · kept |  |  |
+| 3.3 | rule · restored | Words put back from before M1: "the closing message reports both as kept". | finding R1-7 of the independent reading (session 1) |
+| 4.1–8.1 | rule · kept |  |  |
+| 8.2 | rule · restored | Words put back from before M1: "An item the owner does not answer stays, and is listed again at the next cleanup.". | finding R1-11 of the independent reading (session 1) |
+| 9.1 | rule · kept |  |  |
 
 ## review.correction-routing
 
-Unchanged, and `pasted` as at the base: `review.dispose` routes corrections on every run. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: other text names it by its id for sessions that have no card of `review.dispose`: the always-on rule `routing.feedback` ("No authority"), the pasted rule `recovery.bounded` and the command `ledger-query`. Its one-disposer sentence and local-finding clause are the owner's design of 2026-10-26.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: `review.dispose` routes corrections on every run. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: other text names it by its id for sessions that have no card of `review.dispose`: the always-on rule `routing.feedback` ("No authority"), the pasted rule `recovery.bounded` and the command `ledger-query`. Its one-disposer sentence and local-finding clause are the owner's design of 2026-10-26.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–16.2 | rule · kept |  |  |
+| 1.1 | rule · kept |  |  |
+| 1.2 | rule · restored | Words put back from before M1: "Only a within-plan correction with no new material consequence and complete current authority mutates directly, as the raising action's local correction.". | finding R2-32 of the independent reading (session 2) |
+| 1.3 | rule · restored | Words put back from before M1: "and so do comments and review requests; agent findings originate in the review that generated them". | finding R2-28 of the independent reading (session 2) |
+| 2.1 | rule · restored | Words put back from before M1: "In order:". | finding R2-29a of the independent reading (session 2) |
+| 2.2 | rule · restored | Words put back from before M1: "evidence, rationale, assumptions, constraints". | finding R2-29b of the independent reading (session 2) |
+| 2.3–6.1 | rule · kept |  |  |
+| 6.2 | rule · restored | Words put back from before M1: "A change-local correction corrects only the change's own surfaces and keeps its origin.". | finding R2-31 of the independent reading (session 2) |
+| 7.1 | rule · restored | Words put back from before M1: "when there is one". | finding R2-30 of the independent reading (session 2) |
+| 7.2–16.2 | rule · kept |  |  |
 
 ## recovery.mechanical-resolution
 

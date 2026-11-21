@@ -1,6 +1,7 @@
 // The table check (trace/README.md, "What the check verifies"). It reports no problem only when:
 //  1. Coverage: every sentence of every element in scope at the base is in exactly one row, and no row names a sentence that does not exist.
-//  2. Kept is word for word: a `kept` sentence is in the place its row names; a `restored` sentence holds every word of its base sentence, in order.
+//  2. Kept is word for word: a `kept` sentence is in the place its row names; a `restored` sentence holds every word of its base sentence, in order
+//     (in its rule or topic, or on the one card that this change moved it to).
 //  3. A reason and a trace: every row but a `kept` one has a reason; every removal, shortening, restoring and move into code or a template
 //     has a Trace, and every ledger row a Trace cites exists.
 //  4. A removal that rests on other text (`removed · repeats`) names a step, or a rule or topic, that exists now and reaches every session
@@ -84,7 +85,7 @@ export function run({kit = KIT, root = ROOT, through = null, groups = null} = {}
       summary.push(`${e.id} | ${r.units} | ${r.place}`);
       // 2. the place a kept, shortened or restored sentence is in
       if (dest) { const own = {card: 'action', rule: ['rule', 'topic'], fact: 'fact'}[dest], id = m[2] ?? ([].concat(own).includes(e.kind) ? e.id : null);
-        if (form === 'restored' && dest !== 'rule') bad(`${where}: only a rule or a topic is restored`);
+        if (form === 'restored' && !(dest === 'rule' || (dest === 'card' && e.kind !== 'action'))) bad(`${where}: only a sentence of a rule or a topic is restored, in a rule, a topic or the card it moved to`);
         if (!id) { bad(`${where}: "${r.place}" needs the ${dest} it names in brackets`); continue; }
         const t = nEl(id, [].concat(own)); if (!t) { bad(`${where}: no ${dest} ${id} in framework.md`); continue; }
         const text = dest === 'card' ? cardText(t.item) : plain(dest === 'fact' ? t.item.fields.Definition : t.item.fields.Statement);

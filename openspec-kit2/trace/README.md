@@ -106,6 +106,7 @@ A rule that did not exist before has a section with a head and no row.
 | `rule · kept` | In the same rule or topic, word for word. `rule (<id>) · kept` names another rule that now holds it |
 | `rule · shortened` | In the same rule or topic, reworded. `rule (<id>) · shortened` names another rule |
 | `rule · restored` | In the same rule or topic, with words put back from its original before item M1. The reason quotes them |
+| `card (<action>) · restored` | The same, for a sentence of a rule that this change moved to one card |
 | `fact · kept`, `fact · shortened` | In the fact's Definition |
 | `template` | A heading or a question in a record template, which the row names |
 | `code` | A built command does it or refuses it. The row names the command |

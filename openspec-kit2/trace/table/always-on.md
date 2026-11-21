@@ -4,7 +4,7 @@ One section for each preamble topic and for each rule with `Applies: always` at 
 
 ## follow-ups
 
-Sorted by example B. The topic stays in the static text. One paragraph is removed, because only the session that runs `change.execute` acts on it; parts of three paragraphs become the fetched rules `follow-ups.outside-governed` and `follow-ups.common-purpose` and join `sessions.another-repository`; and four lines name the fetched rules.
+Sorted by example B. The topic stays in the static text. One paragraph is removed, because only the session that runs `change.execute` acts on it; parts of three paragraphs become the fetched rules `follow-ups.outside-governed` and `follow-ups.common-purpose` and join `sessions.another-repository`; and four lines name the fetched rules. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -14,7 +14,8 @@ Sorted by example B. The topic stays in the static text. One paragraph is remove
 | 12.1–12.3 | removed · repeats | Only `change.execute` acts on it. Its step `plan-executable` says it: "at each task boundary" and "take the blocked route". | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
 | 13.1 | rule · kept |  |  |
 | 13.2–14.2 | rule (follow-ups.outside-governed) · kept | Moved whole. The line "Outside GOVERNED" names the situation and the command. |  |
-| 15.1–15.2 | rule · kept |  |  |
+| 15.1 | rule · kept |  |  |
+| 15.2 | rule · restored | Words put back from before M1: "When you notice the item". | finding R1-2 of the independent reading (session 1) |
 | 15.3 | removed · repeats | `sessions.another-repository`, "Remove sensitive detail first" and "A qualified checkout on this host". The line in this paragraph names that rule. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
 | 15.4 | rule (sessions.another-repository) · kept | Moved whole, under the lead "What the new session enters". |  |
 | 15.5 | removed · repeats | `sessions.another-repository`, "No qualified checkout". | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
@@ -115,19 +116,23 @@ Stays whole: the target is identified before any action starts.
 
 ## routing.entry-action
 
-Stays whole: it decides which action a session enters, so no card can hold it.
+Stays whole: it decides which action a session enters, so no card can hold it. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–10.2 | rule · kept |  |  |
+| 1.1–4.2 | rule · kept |  |  |
+| 5.1 | rule · restored | Words put back from before M1: "There is no entry without an action: standalone discussion is READ-ONLY.". | finding R1-10 of the independent reading (session 1) |
+| 5.2–10.2 | rule · kept |  |  |
 
 ## routing.feedback
 
-Stays whole: owner feedback can arrive at any message, in any session, and the rule says what the session may not do with it.
+Stays whole: owner feedback can arrive at any message, in any session, and the rule says what the session may not do with it. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–6.2 | rule · kept |  |  |
+| 1.1–2.3 | rule · kept |  |  |
+| 3.1 | rule · restored | Words put back from before M1: "`review.dispose` decides what the input touches". | finding R1-3 of the independent reading (session 1) |
+| 3.2–6.2 | rule · kept |  |  |
 
 ## routing.primary-idea-first
 
@@ -141,11 +146,13 @@ Stays in the static text: it applies while a request is being routed, before a c
 
 ## routing.focus
 
-Stays whole: the label and the check before acting hold in every session, at every message.
+Stays whole: the label and the check before acting hold in every session, at every message. Some words are put back from before M1 (the `restored` rows).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–9.3 | rule · kept |  |  |
+| 1.1–5.2 | rule · kept |  |  |
+| 5.3 | rule · restored | Words put back from before M1: "the label it replaces". | finding R1-4 of the independent reading (session 1) |
+| 5.4–9.3 | rule · kept |  |  |
 
 ## routing.progress
 

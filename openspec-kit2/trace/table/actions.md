@@ -207,6 +207,7 @@ Structural changes:
 | `write-meaning`, Ref | `target-creation-check` leaves | `worktree create`, which the step runs, runs that check itself and prints its result | item P (owner 2026-11-17, change `adopt-placement-decision`, design D1); placement model, question 1 |
 | Options, Stop, Ask, Mutates, Blocked if, Produces of the steps that stay; the routes | none |  |  |
 | `what-solution`, Ref | `planning.project-context` is added | The boundary on the project's own context was four sentences of the Definition of fact `project.context`, which the card printed. It is a pasted rule now, and each step that cites the fact cites it | owner, 2026-11-20 (a fact's definition says what its value means); design D5; example C |
+| Route `meaning written`, Information | The pointer for 'Other open items' names `routing.open-items-at-a-close` in place of `routing.close-with-a-trace` | The paragraph "Other open items" is in that rule since group G1. Nothing the route writes changes | the adoption, correction 3 and correction 5 |
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
