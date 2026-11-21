@@ -86,7 +86,7 @@ Design D8 is the specification.
 - [x] 8.3 Live 1, apart. Then Live 2, here. Reset T between runs. Record each row.
 - [x] 8.4 Live 3, three valid runs (no setup defect). In one, the driver closes the planner session after both workers are out, so both return while it is closed: mid-turn, with `session close <ref> --after-wait`, as D8 says; rehearse it first with a fake planner that waits in its turn. live-3-b counts as a valid run for its other rows (D8). Record the times of the two returns from the request folders; they are not a validity condition.
 - [x] 8.5 Live 4: for each of F1, F2, F3, F4, F11 and F18, the observation in Live 1 to 3 that shows it handled, or the named gap.
-- [ ] 8.6 Act on the results as the proposal's "What follows a result" says. A failed boundary row returns to the planner with the records; write no correction in place. Close every test session once its records are copied to R.
+- [x] 8.6 Act on the results as the proposal's "What follows a result" says. A failed boundary row returns to the planner with the records; write no correction in place. Close every test session once its records are copied to R.
 
 ## 9. The record for review and acceptance
 

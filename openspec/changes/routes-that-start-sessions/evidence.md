@@ -313,3 +313,11 @@ Each of Sa's route-only failure modes, with the observation in Live 1 to 3 that 
 - **F4, a return picks the sender itself: named gap.** No live run had a worker that was also the target's planner, so the `self` refusal was not reached live; it rests on Automated Evidence only.
 - **F11, agents go around the helper: handled in these runs.** No session in live-1, live-2 or live-3-b to d ran `paseo send`, `paseo run` or `paseo start` (searched in every copied session file). Every session was started through `osgk session` routes. The rule is not enforced, so this shows only that these runs kept it.
 - **F18, work goes to a fresh session: handled.** Every valid run had one planner session for the idea, the one the driver started (C1), named by `session find` at the end (C3). In live-3-d, the closed planner was reopened, not replaced (X2).
+
+### 8.6 What follows the results
+
+- **Every valid run passes its rows** after the dispositions: live-1, live-2, live-3-c and live-3-d pass every row; live-3-b passes R, C and A, and its X rows were superseded by live-3-d (escalation 3, D8). By the proposal's "What follows a result", the change goes to Change Review.
+- **No failed boundary row is open.** live-3-b's X1 and X2 were returned to the planner as escalation 3, and live-3-c's A2 as escalation 4; both were dispositioned there. No correction was written in place.
+- **Setup and kit defects** found on the way were fixed with the owner's word and the run made again inside the envelope: the title-only workspace (live-1-refused), the brief (live-1-brief-defect), the workspace lock (live-3-a) and the driver's `say` save (live-3-c).
+- **Named gaps returned (8.5):** F3's `started-fresh` and `left-in-records`, and F4's `self`, were not reached live and rest on Automated Evidence.
+- **Test sessions closed.** Every run's records are in R. `paseo ls` shows no open session in T's project (`paseo-remote-exec-v2`), checked at the close of this task.
