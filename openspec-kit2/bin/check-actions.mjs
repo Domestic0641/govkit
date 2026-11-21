@@ -241,7 +241,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
     return {adapter: 'pi', reference: ref, file};
   };
   const none = () => ({planner: null, sessions: []});
-  const run = (action, slug, me, o = {}) => { try { return AC.start({action, slug, cwd: repo, env, me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
+  const run = (action, slug, me, o = {}) => { try { return AC.start({action, slug, owner: 'the owner words', cwd: repo, env, me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
   for (const action of ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose']) {
     const a = doc.actions.find(x => x.id === action), rule = firstRule(action);
     const me = ses(`s-${action}`, rule);
@@ -417,7 +417,7 @@ function outputCases() {
     existsSync(dir) ? readdirSync(dir).sort().map(f => [f, readFileSync(join(dir, f), 'utf8')]) : null, A.currentState(A.caller(env), env).state?.label ?? null]);
   const calls = [['a start', ['idea.intent', 'one']], ['a --part call', ['idea.intent', '--part', '1']], ['a route', ['idea.intent', '--route', 'withdraw']]];
   // captured by the checker (a pipe read by the starting process): each goes on past step 0
-  const first = spawnSync(process.execPath, [act, 'idea.intent', 'one'], {encoding: 'utf8', cwd: repo, env});
+  const first = spawnSync(process.execPath, [act, 'idea.intent', 'one', '--owner', 'the owner words'], {encoding: 'utf8', cwd: repo, env});
   expect(p, first.status === 0 && /^part 1 of \d+/m.test(first.stdout), `captured: a start does not go on: ${first.status} ${first.stderr.split('\n')[0]}`);
   for (const [what, args] of calls.slice(1)) {
     const r = spawnSync(process.execPath, [act, ...args], {encoding: 'utf8', cwd: repo, env});
@@ -968,7 +968,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   const go = (action, routeName, o = {}) => { readCard(me, env, action); try { return AC.route({action, routeName, cwd: dest, env, me, find, ...o}); } catch (e) { return {error: e.message}; } };
   const labelNow = () => A.currentState(me, env).state?.label?.action;
   const f = x => join(dest, 'ideas/one', x), steps = [];
-  try { AC.start({action: 'idea.intent', slug: 'one', cwd: dest, env, me, find}); } catch (e) { p.push(`the start of idea.intent: ${e.message}`); return p; }
+  try { AC.start({action: 'idea.intent', slug: 'one', owner: 'the owner words', cwd: dest, env, me, find}); } catch (e) { p.push(`the start of idea.intent: ${e.message}`); return p; }
   // 1. idea.intent → idea.research
   let w = rec(['--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent']);
   let r = go('idea.intent', 'pursue now'); steps.push(['idea.intent', w.status, r.error ?? null, r.commit, labelNow()]);
@@ -1189,14 +1189,14 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const tryIt = f => { try { return f(); } catch (e) { return {error: e.message}; } };
   // here: packet-missing before the plan names the unit; the card prints the packet; the return commits nothing
   let s = setup('here');
-  let r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find}));
+  let r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
   expect(p, r.error && /^packet-missing \(stop\)/.test(r.error), `no plan: not packet-missing: ${r.error ?? 'started'}`);
   plan(s, [unitText('u1', 'here', ['what does the API return?'])]);
   writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('What to return: one report entry per question.\n', ''));
-  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find}));
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
   expect(p, r.error && /packet-missing[\s\S]*truncated/.test(r.error), `a truncated packet: ${r.error ?? 'started'}`);
   appendFileSync(s.f('research.md'), 'What to return: one report entry per question.\n');
-  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: 'someone-else', sessions: []})}));
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: 'someone-else', sessions: []})}));
   const st = A.currentState(s.me, s.env).state;
   expect(p, !r.error && /## The packet: unit u1/.test(r.output) && /what does the API return\?/.test(r.output) && st?.label?.action === 'research.execute' && st.profile === 'planner' && st.unit === 'u1', `here: the start (no planner lookup, profile kept, packet on the card): ${r.error ?? r.output.slice(0, 200)} ${JSON.stringify(st)}`);
   const tip0 = G(s.repo, ['rev-parse', 'ideas']).trim();
@@ -1233,6 +1233,71 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  return p;
+});
+
+// Group 18: the owner's direction (R2a D3; Automated Evidence 5), with no model.
+await group(18, 'the owner\'s direction: required from no label, written to the label and the first route commit only, verified for a route or follow-up at the first labelled start', async () => {
+  const p = [];
+  const repo = scratchRepo(join(TMP, 'g18-repo'));
+  const mk = (ref, states = []) => {
+    const file = fixtureSession(join(TMP, `g18-s-${ref}`), {cwd: repo, reference: ref, id: ref, states});
+    const env = {PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'g18-tmp')};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {env, me: A.caller(env), ref};
+  };
+  const none = () => ({planner: null, sessions: []});
+  const tryIt = f => { try { return f(); } catch (e) { return {error: e.message}; } };
+  const req = x => A.pendingRequests(x.ref, x.env).at(-1)?.state;
+  const applied = (ref, state) => mk(ref, [state]);
+  // 1. a start from no label: refused without --owner, writing nothing; with it, the label and the state hold the words
+  let a = mk('g18-a');
+  let r = tryIt(() => AC.start({action: 'idea.intent', slug: 'one', cwd: repo, env: a.env, me: a.me, find: none}));
+  expect(p, /^needs-direction \(owner-action\)/.test(r.error ?? '') && /--owner/.test(r.error) && !req(a), `no --owner: ${r.error ?? 'started'} | ${JSON.stringify(req(a))}`);
+  r = tryIt(() => AC.start({action: 'idea.intent', slug: 'one', owner: 'take idea one now', cwd: repo, env: a.env, me: a.me, find: none}));
+  expect(p, !r.error && req(a)?.label?.direction === 'take idea one now' && req(a).pendingDirection === 'take idea one now', `with --owner: ${r.error ?? JSON.stringify(req(a))}`);
+  // 2. the first route commit carries Osgk-Direction, a later one does not, and the label keeps the words
+  const st = req(a), s = applied('g18-b', st), f = x => join(repo, 'ideas/one', x);
+  readCard(s.me, s.env, 'idea.intent');
+  nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s.env, cwd: repo});
+  r = tryIt(() => AC.route({action: 'idea.intent', routeName: 'pursue now', cwd: repo, env: s.env, me: s.me, find: none}));
+  const msg = c => G(repo, ['log', '-1', '--format=%B', c]), firstRoute = r.commit;
+  expect(p, !r.error && r.commit && msg(r.commit).includes('Osgk-Session: planner g18-b\nOsgk-Direction: take idea one now\n'), `the first route commit: ${r.error ?? r.output}`);
+  const after = req(s);
+  expect(p, after && after.pendingDirection === undefined && after.label?.direction === 'take idea one now' && after.label.action === 'idea.research', `after the first commit: ${JSON.stringify(after)}`);
+  const s2 = applied('g18-b2', after); readCard(s2.me, s2.env, 'idea.research');
+  nodeRun('bin/record.mjs', ['write', '--file', f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s2.env, cwd: repo});
+  const r2 = tryIt(() => AC.route({action: 'idea.research', routeName: 'research complete', cwd: repo, env: s2.env, me: s2.me, find: none}));
+  expect(p, !r2.error && r2.commit && !/Osgk-Direction/.test(msg(r2.commit)), `a later route commit: ${r2.error ?? msg(r2.commit)}`);
+  // 3. a session labelled for the target needs no --owner and is not re-checked
+  r = tryIt(() => AC.start({action: 'idea.research', slug: 'one', cwd: repo, env: s2.env, me: s2.me, find: none}));
+  expect(p, !r.error && req(s2)?.label?.direction === 'take idea one now', `labelled start without --owner: ${r.error ?? JSON.stringify(req(s2))}`);
+  // 4. a route-started session: its direction names the route commit; admission accepts it once, a forged one is refused
+  const routeCommit = r2.commit;
+  const lab = (action, direction) => ({mode: 'GOVERNED', target: 'idea one', action, direction});
+  const started = (ref, action, direction) => applied(ref, {label: lab(action, direction), profile: 'planner', startedBy: 'x', pendingDirection: direction, directionToCheck: true});
+  let t = started('g18-ok', 'idea.propose-sequence', `route ${routeCommit}`);
+  r = tryIt(() => AC.start({action: 'idea.propose-sequence', slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
+  expect(p, !r.error && req(t)?.label?.direction === `route ${routeCommit}` && req(t).directionToCheck === undefined, `route-started session accepted: ${r.error ?? JSON.stringify(req(t))}`);
+  for (const [what, dir, action] of [['a commit that routes to another action', `route ${firstRoute}`, 'idea.propose-sequence'], ['a commit that is not a route', `route ${G(repo, ['rev-parse', 'main']).trim()}`, 'idea.propose-sequence'], ['an unknown commit', 'route 1234567', 'idea.propose-sequence'], ['a non-hash', 'route nowhere', 'idea.propose-sequence']]) {
+    t = started(`g18-bad-${what.length}`, action, dir);
+    r = tryIt(() => AC.start({action, slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
+    expect(p, /^direction-unverified \(stop\)/.test(r.error ?? '') && !req(t), `${what}: ${r.error ?? 'started'}`);
+  }
+  // 5. a follow-up direction: committed and confirmed passes; unconfirmed, for another target or missing is refused
+  const fu = (id, status, forT = 'idea one') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: ${forT}\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
+  commitOn(repo, 'ideas', {'follow-ups/2026-11-10-open.md': fu('2026-11-10-open', 'open'), 'follow-ups/2026-11-10-unc.md': fu('2026-11-10-unc', 'unconfirmed'), 'follow-ups/2026-11-10-other.md': fu('2026-11-10-other', 'open', 'idea two')}, 'follow-ups');
+  for (const [id, ok] of [['2026-11-10-open', true], ['2026-11-10-unc', false], ['2026-11-10-other', false], ['2026-11-10-none', false]]) {
+    t = started(`g18-fu-${id.slice(11)}`, 'idea.propose-sequence', `follow-up ${id}`);
+    r = tryIt(() => AC.start({action: 'idea.propose-sequence', slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
+    expect(p, ok ? !r.error : /^direction-unverified \(stop\)/.test(r.error ?? ''), `follow-up ${id}: ${r.error ?? 'started'}`);
+  }
+  // 6. --owner: one line, no control characters, no Osgk- prefix
+  for (const w of ['two\nlines', 'bell\u0007', 'Osgk-Writes: x', '']) {
+    const x = mk(`g18-w-${w.length}`);
+    r = tryIt(() => AC.main(['idea.intent', 'one', '--owner', w], x.env));
+    expect(p, /^bad-option \(retry-safe\): --owner /.test(r.error ?? '') && !req(x), `--owner ${JSON.stringify(w)}: ${r.error ?? 'accepted'}`);
+  }
   return p;
 });
 

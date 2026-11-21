@@ -16,7 +16,7 @@ const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'no
 export const START_USAGE = `${NAME} start --profile <profile> ( --target "<change <name> | idea <slug>>" --action <action id> | --title "<short title>" )
     [--model <provider/id> --thinking <level> --pair-source <plan|orchestration|owner>] [--tier <tier>] [--escalation-approval "<owner's words>"]
     [--approval "<owner's words>" | --covered-by "<owner act>"] [--place <path>] [--task-file <file> --task-by <owner|agent>]
-    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
+    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> | change <name>>"] [--repo <path>] [--json]
    or: ${START_USAGE}
    or: ${NAME} send <reference> ( --text-file <file> --by <owner|agent> | --target "<target>" --action <action id> ) [--wait] [--json]
@@ -249,7 +249,8 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   const adm = checkAdmission({env});
   if (adm.status === 'refused') add('host-memory', adm.reason === 'host-memory'
     ? `free memory ${adm.measured.memAvailableMib} MiB, pressure ${adm.measured.pressure}: not enough for one more session (${adm.failed.join(', ')}); close a session or wait` : `the admission settings cannot be read (${adm.detail})`);
-  const label = target ? {mode: 'GOVERNED', target, action: o.action} : null;
+  if (o.direction !== undefined && !(target && /^(route [0-9a-f]{7,40}|follow-up \S+)$/.test(o.direction))) add('bad-option', '--direction is "route <commit>" or "follow-up <id>", with --target (routes and follow-ups set it)');
+  const label = target ? {mode: 'GOVERNED', target, action: o.action, ...(o.direction !== undefined ? {direction: o.direction} : {})} : null;
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
     commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
     pair, pairSource, task, taskBy: o['task-by'], unit: o.unit});
@@ -280,7 +281,8 @@ export function startEffects({options: o, plan}, env = process.env) {
   const state = {label, profile: o.profile, startedBy: me.reference, pair: {...pair, source: plan.pairSource},
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
-    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {})};
+    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {}),
+    ...(o.direction !== undefined ? {pendingDirection: o.direction, directionToCheck: true} : {})};
   const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state)}, env);
   if (l.status === 'uncertain') return {result: 'uncertain', marker: l.marker, reference: l.reference ?? null, detail: l.detail, packet};
   const ref = l.reference;
@@ -379,7 +381,7 @@ export function deliverOrQueue(reference, delivery, env = process.env, c = clock
 }
 
 export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
-  const {o, bad} = opts(argv, ['--target', '--commit', '--text-file', '--by', '--approval', '--covered-by', '--action']);
+  const {o, bad} = opts(argv, ['--target', '--commit', '--text-file', '--by', '--approval', '--covered-by', '--action', '--direction']);
   if (o.target !== undefined && !/^(idea|change) [a-z0-9]+(-[a-z0-9]+)*$/.test(o.target)) bad.push(`bad-target (retry-safe): "${o.target}" is not "idea <slug>" or "change <name>"`);
   if (o['text-file'] !== undefined && !['owner', 'agent'].includes(o.by)) bad.push('missing-option (retry-safe): --text-file needs --by owner or --by agent');
   const me = caller(env);
@@ -463,7 +465,7 @@ function bringBack({o, f, me, repo, packet, env, cwd}) {
 }
 // pending: an Osgk-Context line stored with the fresh session for its first commit (D4 step 3; S §7).
 function fresh({o, action, packet, env, cwd, extra, note, pending = null}) {
-  const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
+  const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : []), ...(o.direction ? ['--direction', o.direction] : [])];
   const chk = startChecks(args, {env, cwd});
   if (chk.problems.length) return {result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)};
   chk.plan.packet = packet;

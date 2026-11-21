@@ -4,13 +4,13 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 1. Owner's direction (G3, D3)
 
-- [ ] 1.1 `bin/lib/label.mjs`: optional GOVERNED key `direction`; `parseLabel` accepts it, `labelText` prints it, `sessionName` ignores it.
-- [ ] 1.2 `bin/action.mjs` `start` and main: `--owner "<words>"`, required when the session has no label (`needs-direction (owner-action)` refusal text of D3); stores `direction` in the label and `pendingDirection` in the state.
-- [ ] 1.3 `bin/lib/route.mjs` `message`: `Osgk-Direction:` trailer; `route` passes and then drops `pendingDirection` after the first commit, as `pendingContext`.
-- [ ] 1.4 `bin/lib/action-admission.mjs` `admit`: verify `route <commit>` (`Osgk-To`/`Osgk-Target` or `Osgk-Destination`) and `follow-up <id>` directions at the first labelled start only (D3); `direction-unverified (stop)` on failure. Route-started sessions get their direction in the initial state.
-- [ ] 1.4a `--owner` validation: one line, no control characters, no `Osgk-` prefix (D3).
-- [ ] 1.4b F helper `admission`: state the limit that the words are recorded, not verified (D3, RF8).
-- [ ] 1.5 Checks for Automated Evidence 5 in `bin/check-actions.mjs` and `bin/check-session.mjs`.
+- [x] 1.1 `bin/lib/label.mjs`: optional GOVERNED key `direction`; `parseLabel` accepts it, `labelText` prints it, `sessionName` ignores it.
+- [x] 1.2 `bin/action.mjs` `start` and main: `--owner "<words>"`, required when the session has no label (`needs-direction (owner-action)` refusal text of D3); stores `direction` in the label and `pendingDirection` in the state.
+- [x] 1.3 `bin/lib/route.mjs` `message`: `Osgk-Direction:` trailer; `route` passes and then drops `pendingDirection` after the first commit, as `pendingContext`.
+- [x] 1.4 `bin/lib/action-admission.mjs` `admit`: verify `route <commit>` (`Osgk-To`/`Osgk-Target` or `Osgk-Destination`) and `follow-up <id>` directions at the first labelled start only (D3); `direction-unverified (stop)` on failure. Route-started sessions get their direction in the initial state.
+- [x] 1.4a `--owner` validation: one line, no control characters, no `Osgk-` prefix (D3).
+- [x] 1.4b F helper `admission`: state the limit that the words are recorded, not verified (D3, RF8).
+- [x] 1.5 Checks for Automated Evidence 5 in `bin/check-actions.mjs` and `bin/check-session.mjs`.
 
 ## 2. The trace check (D2)
 

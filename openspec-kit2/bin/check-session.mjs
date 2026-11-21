@@ -636,7 +636,7 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
   try {
     if (kind === 'action') {
       const AC = await imp('bin/action.mjs');
-      try { AC.start({action: 'idea.intent', slug, cwd: repo, env, me: {adapter: 'paseo', reference: env.PASEO_AGENT_ID, file: null}}); say({won: true}); }
+      try { AC.start({action: 'idea.intent', slug, owner: 'the owner words', cwd: repo, env, me: {adapter: 'paseo', reference: env.PASEO_AGENT_ID, file: null}}); say({won: true}); }
       catch (e) { say({won: false, code: (e.message.match(/^([a-z-]+) \\(/) ?? [])[1] ?? e.message.slice(0, 120)}); }
     } else if (kind === 'start') {
       const S = await imp('bin/session.mjs');
@@ -930,6 +930,30 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
     const m = A.marked(id, 'closing', e) ? readFileSync(join(d, 'closing'), 'utf8') : null;
     expect(p, r.result === 'started' && m === '' && !extra.some((v, i) => i % 2 && r.replaced?.includes(v)), `a ${extra.at(-2)} replace: ${r.result}${r.problems ? ` ${JSON.stringify(r.problems)}` : ''}, closing mark ${JSON.stringify(m)}, replaced ${r.replaced}`);
   }
+  return p;
+});
+
+// Group 19 (R2a D3; Automated Evidence 5): `session start --direction` takes "route <commit>" or "follow-up <id>" with --target,
+// refuses anything else with bad-option before it launches, and a started session carries the direction on its label.
+await group(19, 'session start --direction: a bad value is refused bad-option and starts nothing; a good one starts', async () => {
+  const p = [], root = join(TMP, 'g19'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  const run = (dir, extra = ['--target', 'idea one']) => { const r = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--profile', 'planner', ...extra, '--action', 'idea.intent', '--approval', 'go', '--direction', dir, '--json'], {env, cwd: repo, encoding: 'utf8'});
+    try { return JSON.parse(r.stdout); } catch { return {result: 'no-output', out: r.stdout.slice(0, 200), err: r.stderr.slice(0, 200)}; } };
+  const agents = () => Object.values(h.data().agents).filter(x => x.id !== 'boss').length;
+  for (const bad of ['route nowhere', 'follow-up', 'the owner said so', 'route abc']) {
+    const r = run(bad);
+    expect(p, r.result === 'refused' && (r.problems ?? []).some(x => x.code === 'bad-option') && agents() === 0, `--direction ${JSON.stringify(bad)}: ${r.result} ${(r.problems ?? []).map(x => x.code).join(',')}`);
+  }
+  let r = run('route 1234567', ['--title', 'a title']);
+  expect(p, r.result === 'refused' && (r.problems ?? []).some(x => x.code === 'bad-option') && agents() === 0, `--direction without --target: ${r.result}`);
+  r = run('route 1234567');
+  expect(p, r.result === 'started' && agents() === 1, `a good direction: ${r.result} ${(r.problems ?? []).map(x => x.code).join(',')}`);
   return p;
 });
 

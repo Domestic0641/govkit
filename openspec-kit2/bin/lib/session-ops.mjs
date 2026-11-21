@@ -57,7 +57,7 @@ export function claimPlanner(repo, target, fn, {env = process.env} = {}) {
 }
 
 // ---- start: the call (design D4) ----
-export const START_VALUED = ['--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
+export const START_VALUED = ['--direction', '--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
   '--escalation-approval', '--approval', '--covered-by', '--place', '--task-file', '--task-by', '--replaces', '--unit', '--reason',
   '--ceiling', '--from-follow-up', '--fresh-for'];
 export const START_FLAGS = ['--wait', '--json'];

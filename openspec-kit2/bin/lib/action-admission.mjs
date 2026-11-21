@@ -3,7 +3,8 @@
 // `kind` is `stop` or `owner-action`, and says the exact state and what would admit it. Names no harness.
 import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {git, readAt} from './git-store.mjs';
+import {git, readAt, revParse, isAncestor} from './git-store.mjs';
+import {readFollowUp} from './follow-ups.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
@@ -103,9 +104,37 @@ export function recordsRequire(action, slug, {idea, ledger}) {
   return null;
 }
 
+// ---- the owner's direction (R2a D3): checked at a session's first labelled start only, for a direction a route or a follow-up gave.
+// direction: `route <commit>` or `follow-up <id>`. The words of an owner's own direction are recorded, never verified here.
+const trailers = msg => Object.fromEntries(msg.split('\n').map(l => /^(Osgk-[A-Za-z]+): (.*)$/.exec(l)).filter(Boolean).map(m => [m[1], m[2].trim()]));
+export function directionCheck(repo, {direction, target, action}) {
+  const bad = why => refuse('direction-unverified', 'stop', `this session's direction "${direction}" does not support starting ${action} for ${target}: ${why}. Nothing was written.`);
+  const m = /^(route|follow-up) (\S+)$/.exec(String(direction ?? ''));
+  if (!m) return bad('it is neither "route <commit>" nor "follow-up <id>"');
+  const ideas = ideasRead(repo);
+  if (m[1] === 'follow-up') {
+    const text = ideas ? readAt(repo, ideas.ref, `follow-ups/${m[2]}.md`) : null;
+    if (text === null) return bad(`no committed follow-up ${m[2]} on the ideas branch`);
+    let f; try { f = readFollowUp(text, m[2]); } catch { return bad(`follow-up ${m[2]} cannot be read`); }
+    if (!['open', 'done'].includes(f.status)) return bad(`follow-up ${m[2]} is ${f.status || 'unreadable'}, not confirmed`);
+    if (f.for !== target && !(target.startsWith('idea ') && f.for.startsWith('new idea:'))) return bad(`follow-up ${m[2]} is for ${f.for}`);
+    return null;
+  }
+  if (!/^[0-9a-f]{7,40}$/.test(m[2])) return bad('the commit id is not a hash');
+  const sha = revParse(repo, m[2]);
+  if (!sha) return bad(`commit ${m[2]} does not exist`);
+  const refs = [ideas?.ref, target.startsWith('change ') ? `refs/heads/change/${target.slice(7)}` : null].filter(Boolean);
+  if (!refs.some(r => revParse(repo, r) && isAncestor(repo, sha, r))) return bad(`commit ${m[2]} is not on the ideas branch${target.startsWith('change ') ? ` or ${target.replace(' ', '/')}` : ''}`);
+  const t = trailers(git(repo, ['log', '-1', '--format=%B', sha]));
+  const routed = t['Osgk-To'] === action && t['Osgk-Target'] === target.replace(' ', '/');
+  const sent = t['Osgk-Destination'] === `${target} ${action}`;
+  if (!routed && !sent) return bad(`commit ${m[2]} does not route to ${action} for ${target} (its Osgk-To is ${t['Osgk-To'] ?? 'absent'}, Osgk-Target ${t['Osgk-Target'] ?? 'absent'}, Osgk-Destination ${t['Osgk-Destination'] ?? 'absent'})`);
+  return null;
+}
+
 // Admits a start or a route. opts: {cwd, action, slug, change, route, routes, context, worked, read}. `worked`: this session
 // has worked the target before. `read(repo, slug)` may be given by a check. Returns {ok: true, tip, place, context} or a refusal.
-export function admit({cwd = process.cwd(), action, slug, change = null, route = null, routes = null, contextField = 'same', worked = false, read = readIdea, leadsTo = null, used = () => false}) {
+export function admit({cwd = process.cwd(), action, slug, change = null, route = null, routes = null, contextField = 'same', worked = false, read = readIdea, leadsTo = null, used = () => false, direction = null}) {
   if (!ACTIONS.includes(action)) return refuse('not-built', 'stop', `${action} is not one of the actions built: ${ACTIONS.join(', ')}.`);
   if (route !== null && routes && !routes.includes(route)) return refuse('no-such-route', 'stop', `${action} has no route "${route}". Its routes: ${routes.map(r => `"${r}"`).join(', ')}.`);
   const place = placement(cwd);
@@ -119,6 +148,7 @@ export function admit({cwd = process.cwd(), action, slug, change = null, route =
   if (r) return r;
   const context = resolveContext(contextField, {...contextLedgers(place.primary, {slug, change}), 'idea-ledger': before.ledger}, {action, leadsTo, used});
   if (context !== 'same' && worked) return refuse('needs-fresh-session', 'stop', `${action} for idea ${slug} needs a ${context} session (its Context reads ${context}), and this session has already worked the target. Starting one is the session layer's.`);
+  if (direction) { const d = directionCheck(place.primary, {direction: direction.text, target: direction.target, action}); if (d) return d; }
   const after = read(place.primary, slug);
   if (after.tip !== before.tip) return refuse('changed', 'stop', `the ideas tip moved from ${before.tip ?? 'none'} to ${after.tip ?? 'none'} while admission read it. Run the command again.`);
   return {ok: true, tip: before.tip, place, context, records: before};

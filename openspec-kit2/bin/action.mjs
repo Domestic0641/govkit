@@ -12,7 +12,7 @@ import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
-import {labelText, sessionName} from './lib/label.mjs';
+import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup, placement} from './lib/action-admission.mjs';
@@ -30,7 +30,7 @@ import {readAt} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug>] [--full] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"]';
+const USAGE = 'usage: osgk <action> [<idea slug>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"]';
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -43,7 +43,7 @@ export function routesOf(a) {
 }
 
 // A start (D2). opts: {action, slug, full, cwd, env, me, find}. Returns {output, delivery, label, replaced}.
-export function start({action, slug, full = false, unit = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
+export function start({action, slug, full = false, unit = null, owner = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
@@ -51,9 +51,13 @@ export function start({action, slug, full = false, unit = null, cwd = process.cw
   // 2. the label check
   const lc = labelCheck(label, {action, target});
   if (!lc.ok) throw new Refusal(lc.message);
+  // 2a. the owner's direction (R2a D3): a start from no label needs the owner's words; a session labelled for the target keeps its own
+  const direction = label?.mode === 'GOVERNED' && label.target === target ? label.direction ?? null : label ? null : owner ?? state?.pendingDirection ?? null;
+  if (!label && !direction) throw new Refusal(`needs-direction (owner-action): this session has no label, so starting ${action} needs the owner's direction in their own words: --owner "<words>". Nothing was written.`);
   // 3. admission
   const worked = label?.mode === 'GOVERNED' && label.target === target;
-  const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find)});
+  const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find),
+    ...(state?.directionToCheck && direction ? {direction: {text: direction, target}} : {})});
   if (!ad.ok) throw new Refusal(ad.message);
   // research.execute (Sb D2): the unit's packet from the drafted plan entry in the primary checkout, never reconstructed
   const isPlannerAction = (String(a.fields.Profile ?? '').trim() || 'planner') === 'planner';
@@ -67,7 +71,7 @@ export function start({action, slug, full = false, unit = null, cwd = process.cw
   }
   // 4-5. the planner-session lookup and the label, under the target lock for a planner action (Sb D3): the lock is released
   // once the label's request and its harness copy are both written, which is what `find` reads (Sb task 1.2).
-  const next = {mode: 'GOVERNED', target, action}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
+  const next = {mode: 'GOVERNED', target, action, ...(direction ? {direction} : {})}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const name = sessionName(next, profile);
   const claim = () => {
     if (isPlannerAction) {   // Sb D2: an action whose Profile is not planner skips the planner lookup and the target lock
@@ -76,7 +80,7 @@ export function start({action, slug, full = false, unit = null, cwd = process.cw
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
-      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
+      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
   };
   let warning;
   try { ({warning} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
@@ -166,7 +170,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
-      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
+      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
       try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       approval = made1;
       out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
@@ -177,7 +181,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const researchLine = folded ? `research.execute ${folded.choice}` : null;
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: prep.files.flatMap(f => f.added), direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
@@ -187,7 +191,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     if (folded) { for (const f of folded.files) rmSync(join(repo, f), {force: true}); out.push(`folded into research.md and removed: ${folded.files.join(', ')}`); }
   }
   // the line stored for this session's first commit (Sb D4 step 3; S §7) is written now; the stored state drops it
-  if (state?.pendingContext && (made || made1)) { const {pendingContext, schema, reference, ...rest} = state; store(me, rest, {name: state.name ?? sessionName(label, state.profile ?? 'planner'), env}); }
+  if ((state?.pendingContext || state?.pendingDirection) && (made || made1)) { const {pendingContext, pendingDirection, schema, reference, ...rest} = state; store(me, rest, {name: state.name ?? sessionName(label, state.profile ?? 'planner'), env}); }
   if (noDisposition) out.push(noDisposition);
   if (others.length) out.push('other drafts, left where they are:', ...others);
   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
@@ -197,7 +201,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (plan.line && !made && !made1) out.push(`the reset line was not written: this route committed nothing (Osgk-Context: ${plan.line}).`);
   if (plan.kind === 'return') {
     // Kind 3: the work goes to the target's planner session, open or closed (D4), and this session's turn ends.
-    const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy], {env, cwd});
+    const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy, ...(made ? ['--direction', `route ${made}`] : [])], {env, cwd});
     // the return's own lookup found this session to be the planner: the work continues here (kind 1)
     if (rr.result !== 'self') {
     out.push(`route kind: return to the planner session ${plan.to} (${plan.toState}).`, `return: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`,
@@ -209,7 +213,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   }
   if (plan.kind === 'fresh') {
     // Kind 3, a reset: a fresh planner session in the target action (case 5, or an agent-judged reset).
-    const {r: sr} = launch.startRun(plan.args, {env, cwd});
+    const {r: sr} = launch.startRun([...plan.args, ...(made ? ['--direction', `route ${made}`] : [])], {env, cwd});
     if (sr.result !== 'started') {
       out.push(`route kind: fresh planner session (${plan.line}).`, `the fresh start was ${sr.result}: ${(sr.problems ?? []).map(x => `${x.code} (${recoveryOf(x.code)}): ${x.fix}`).join('; ') || sr.detail || ''}`,
         ...(sr.result === 'uncertain' ? [`check it with: osgk session read ${sr.reference ?? '<reference>'}; this session stays the planner session until that is settled.`] : []),
@@ -323,12 +327,18 @@ export function main(argv, env = process.env) {
   }
   const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;
   if (ui >= 0 && action !== 'research.execute') throw new Refusal(`--unit belongs to research.execute\n${USAGE}`, 2);
-  const left = ui >= 0 ? rest.filter((_, i) => i !== ui && i !== ui + 1) : rest;
+  const oi = rest.indexOf('--owner'), owner = oi >= 0 ? rest[oi + 1] ?? null : null;
+  if (oi >= 0) {   // R2a D3: one line, no control characters, no Osgk- prefix
+    const bad = ownerProblem(owner);
+    if (bad) throw new Refusal(`bad-option (retry-safe): --owner ${bad}. Nothing was written.`);
+  }
+  const drop = new Set([...(ui >= 0 ? [ui, ui + 1] : []), ...(oi >= 0 ? [oi, oi + 1] : [])]);
+  const left = rest.filter((_, i) => !drop.has(i));
   const unknown = left.find(x => x.startsWith('--') && x !== '--full');
   if (unknown) throw new Refusal(`unknown option "${unknown}"\n${USAGE}`, 2);
   const slugs = left.filter(x => !x.startsWith('--'));
   if (slugs.length !== 1) throw new Refusal(`${action} needs one idea slug\n${USAGE}`, 2);
-  return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, env}).output};
+  return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, owner, env}).output};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
