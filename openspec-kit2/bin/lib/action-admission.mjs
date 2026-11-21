@@ -43,20 +43,41 @@ export function placement(cwd) {
 }
 
 // ---- the action's Context (F's Context field; a contingency reads the latest review disposition's coverage)
-// fieldText: the action's Context field. ledgers: {'idea-ledger': text|null, 'change-ledger': text|null}. A missing entry reads `same` (schema §6a).
-export function resolveContext(fieldText, ledgers = {}) {
+// fieldText: the action's Context field. ledgers: {'idea-ledger': text|null, 'change-ledger': text|null}. A missing entry reads
+// `same` (schema §6a). opts (Sb D1 step 3): `action`, the action the Context belongs to: only a review disposition whose route
+// leads to it is read (the open item routed to it, S §6b); `leadsTo(route)`, the action a route of review.dispose leads to;
+// `used(key)`, whether a planner session of the target records `<ledger> #<n>` as `freshFor`: such an entry reads `same`.
+// Returns {context, entry: {ledger, n, coverage, authority, key} | null}.
+export function contextOf(fieldText, ledgers = {}, {action = null, leadsTo = null, used = () => false} = {}) {
   const t = String(fieldText ?? '').trim();
-  if (['same', 'fresh', 'fork'].includes(t)) return t;
-  if (t === 'either') return 'same';   // either (schema §6a): the step or route that hands the work on chooses here or apart. No command hands work on yet (roadmap items Sb, C5), so a built command reads it as same.
+  if (['same', 'fresh', 'fork'].includes(t)) return {context: t, entry: null};
+  if (t === 'either') return {context: 'same', entry: null};   // either (schema §6a): the step or route that hands the work on chooses here or apart. Sb built idea.research's hand-on, which runs research.execute through its own command; C5 builds execution's, so a built command still reads it as same.
   const m = t.match(/^by\s+(.+?)\s*›\s*review disposition\.coverage\s*→\s*(.+)$/);
-  if (!m) return 'same';
+  if (!m) return {context: 'same', entry: null};
   const map = Object.fromEntries(m[2].split('|').map(p => p.split(':').map(s => s.trim())).filter(p => p.length === 2));
   let latest = null;
   for (const id of [...m[1].matchAll(/`([^`]+)`/g)].map(x => x[1])) {
     const text = ledgers[id]; if (!text) continue;
-    for (const e of parseRecord(text).entries) if (get(e, 'kind') === 'review disposition' && (!latest || Number(numberOf(e)) > latest.n)) latest = {n: Number(numberOf(e)), coverage: get(e, 'coverage')};
+    for (const e of parseRecord(text).entries) {
+      if (get(e, 'kind') !== 'review disposition') continue;
+      if (action && leadsTo && leadsTo(String(get(e, 'route') ?? '').trim()) !== action) continue;
+      const n = Number(numberOf(e));
+      if (!latest || n > latest.n) latest = {ledger: id, n, coverage: get(e, 'coverage'), authority: get(e, 'authority') ?? null, key: `${id} #${n}`};
+    }
   }
-  return latest && map[latest.coverage] ? map[latest.coverage] : 'same';
+  if (!latest || !map[latest.coverage]) return {context: 'same', entry: latest};
+  const context = map[latest.coverage];
+  if (context === 'fresh' && used(latest.key)) return {context: 'same', entry: latest, usedUp: true};
+  return {context, entry: latest};
+}
+export const resolveContext = (fieldText, ledgers = {}, opts = {}) => contextOf(fieldText, ledgers, opts).context;
+// The ledgers a Context field names, each from its place (Sb D1 step 3): the idea ledger at the ideas tip, the change ledger
+// at the tip of change/<name>. A missing one is null.
+export function contextLedgers(repo, {slug, change = null}) {
+  const ideas = ideasRead(repo);
+  const tip = change ? git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${change}^{commit}`], {soft: true})?.trim() : null;
+  return {'idea-ledger': ideas && slug ? readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`) : null,
+    'change-ledger': tip ? readAt(repo, tip, `openspec/changes/${change}/ledger.md`) : null};
 }
 
 // ---- admission from the records (D3, second table)
@@ -84,7 +105,7 @@ export function recordsRequire(action, slug, {idea, ledger}) {
 
 // Admits a start or a route. opts: {cwd, action, slug, change, route, routes, context, worked, read}. `worked`: this session
 // has worked the target before. `read(repo, slug)` may be given by a check. Returns {ok: true, tip, place, context} or a refusal.
-export function admit({cwd = process.cwd(), action, slug, change = null, route = null, routes = null, contextField = 'same', worked = false, read = readIdea}) {
+export function admit({cwd = process.cwd(), action, slug, change = null, route = null, routes = null, contextField = 'same', worked = false, read = readIdea, leadsTo = null, used = () => false}) {
   if (!ACTIONS.includes(action)) return refuse('not-built', 'stop', `${action} is not one of the actions built: ${ACTIONS.join(', ')}.`);
   if (route !== null && routes && !routes.includes(route)) return refuse('no-such-route', 'stop', `${action} has no route "${route}". Its routes: ${routes.map(r => `"${r}"`).join(', ')}.`);
   const place = placement(cwd);
@@ -96,7 +117,7 @@ export function admit({cwd = process.cwd(), action, slug, change = null, route =
   const before = read(place.primary, slug);
   const r = recordsRequire(action, slug, before);
   if (r) return r;
-  const context = resolveContext(contextField, {'idea-ledger': before.ledger});
+  const context = resolveContext(contextField, {...contextLedgers(place.primary, {slug, change}), 'idea-ledger': before.ledger}, {action, leadsTo, used});
   if (context !== 'same' && worked) return refuse('needs-fresh-session', 'stop', `${action} for idea ${slug} needs a ${context} session (its Context reads ${context}), and this session has already worked the target. Starting one is the session layer's.`);
   const after = read(place.primary, slug);
   if (after.tip !== before.tip) return refuse('changed', 'stop', `the ideas tip moved from ${before.tip ?? 'none'} to ${after.tip ?? 'none'} while admission read it. Run the command again.`);

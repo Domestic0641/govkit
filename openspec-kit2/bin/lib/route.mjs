@@ -78,9 +78,10 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin'}) {
 }
 
 // Step 7: the message of schema §7.
-export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`}) {
+// context: the Osgk-Context line's value when the route settled a reset (Sb D1; S §7), else null.
+export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null}) {
   const head = `${action} → ${route.to}: ${decided.at(-1)?.answer ?? route.name}`;
-  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
+  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
   return `${head}\n\n${t.join('\n')}\n`;
 }
 

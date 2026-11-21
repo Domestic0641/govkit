@@ -1043,6 +1043,116 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   return p;
 });
 
+// Group 15: the Context a route and admission read (Sb D1 step 3): the disposition routed to the target, its ledger's
+// place, and `fresh` used up once a planner session records the entry.
+await group(15, 'the Context: the disposition routed to the target, the change ledger at the change\'s tip, fresh used up by freshFor', async () => {
+  const p = [], SO = await imp('bin/lib/session-ops.mjs'), AC2 = await imp('bin/action.mjs');
+  const leadsTo = r => SO.routeLeadsTo('review.dispose', r);
+  const disp = (n, route, coverage, authority = 'none needed') => `entry: ${n}\nkind: review disposition\nrecord: idea-ledger\naction: review.dispose\nroute: ${route}\nauthority: ${authority}\ncoverage: ${coverage}\n\nbody ${n}\n`;
+  const intentField = FW.load(K).actions.find(a => a.id === 'idea.intent').fields.Context;
+  const proposeField = FW.load(K).actions.find(a => a.id === 'change.propose').fields.Context;
+  const other = recordText(disp(1, 'revise objective', 'bounded'), disp(2, 'more research', 'effectively new'));
+  let c = AD.contextOf(intentField, {'idea-ledger': other}, {action: 'idea.intent', leadsTo});
+  expect(p, c.context === 'same' && c.entry?.n === 1, `a disposition routed to another action is read: ${JSON.stringify(c)}`);
+  const mine = recordText(disp(1, 'more research', 'bounded'), disp(2, 'revise objective', 'effectively new', 'owner: "replace plan-a"'), disp(3, 'more research', 'bounded'));
+  c = AD.contextOf(intentField, {'idea-ledger': mine}, {action: 'idea.intent', leadsTo});
+  expect(p, c.context === 'fresh' && c.entry?.key === 'idea-ledger #2' && /plan-a/.test(c.entry.authority), `the disposition routed to the target does not read fresh: ${JSON.stringify(c)}`);
+  const find = sessions => () => ({sessions});
+  c = AD.contextOf(intentField, {'idea-ledger': mine}, {action: 'idea.intent', leadsTo, used: AC2.freshUsed('idea one', find([{reference: 'p2', profile: 'planner', freshFor: 'idea-ledger #2', state: 'closed'}]))});
+  expect(p, c.context === 'same' && c.usedUp, `an entry a planner session records as freshFor still reads fresh: ${JSON.stringify(c)}`);
+  c = AD.contextOf(intentField, {'idea-ledger': mine}, {action: 'idea.intent', leadsTo, used: AC2.freshUsed('idea one', find([{reference: 'w', profile: 'worker', freshFor: 'idea-ledger #2'}]))});
+  expect(p, c.context === 'fresh', 'a worker\'s freshFor uses the entry up');
+  // change.propose reads the change ledger at the tip of change/<name>, not the checkout.
+  const repo = scratchRepo(join(TMP, 'g15-repo'));
+  G(repo, ['branch', 'change/add-x', 'main']);
+  commitOn(repo, 'change/add-x', {'openspec/changes/add-x/ledger.md': disp(4, 'revise meaning', 'effectively new').replace('idea-ledger', 'change-ledger')}, 'ledger');
+  const L = AD.contextLedgers(repo, {slug: 'one', change: 'add-x'});
+  c = AD.contextOf(proposeField, L, {action: 'change.propose', leadsTo});
+  expect(p, c.context === 'fresh' && c.entry?.key === 'change-ledger #4', `change.propose does not read the change ledger: ${JSON.stringify(c)}`);
+  expect(p, AD.contextOf(proposeField, AD.contextLedgers(repo, {slug: 'one'}), {action: 'change.propose', leadsTo}).context === 'same', 'no change named: not same');
+  // readSession returns freshFor and replaces from the stored state.
+  const sessDir = join(TMP, 'g15-sess'), file = fixtureSession(join(sessDir, 'p'), {cwd: repo, reference: 'fresh-1', id: 'f1', states: [{label: {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, profile: 'planner', freshFor: 'idea-ledger #2', replaces: 'old-1'}]});
+  const stub = stubPaseo(join(TMP, 'g15-paseo'), {'fresh-1': {id: 'fresh-1', status: 'idle', cwd: repo, labels: {'osgk-target': 'idea-one'}}});
+  const S = await imp('bin/session.mjs');
+  const rs = S.readSession('fresh-1', {reference: 'fresh-1', file}, {OSGK_PASEO_CLI: stub.bin, TMPDIR: join(TMP, 'g15-tmp'), PI_CODING_AGENT_SESSION_DIR: sessDir});
+  expect(p, rs.freshFor === 'idea-ledger #2' && rs.replaces === 'old-1', `readSession does not return freshFor and replaces: ${JSON.stringify(rs)}`);
+  return p;
+});
+
+// Group 16: the route kinds (Sb D1, D9; Automated Evidence 2) with no model: the launches are recorded, not run.
+await group(16, 'the route kinds: here, not-built, return, the effectively new path for both ledgers, owner words, a refused fresh start, --reset', async () => {
+  const p = [], SO = await imp('bin/lib/session-ops.mjs');
+  const setup = (n, action) => {
+    const repo = scratchRepo(join(TMP, `g16-repo-${n}`)), ref = `sess-16-${n}`;
+    const env = labelled(join(TMP, `g16-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action}, repo);
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const me = A.caller(env); readCard(me, env, action);
+    const out = {repo, env, me, f: x => join(repo, 'ideas/one', x)};
+    if (action !== 'idea.intent') {
+      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+      commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(out.f('idea.md'), 'utf8')}, 'records');
+    }
+    return out;
+  };
+  const decision = s => { nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+    const t = readFileSync(s.f('ledger.md'), 'utf8'); writeFileSync(s.f('ledger.md'), t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
+  const calls = [];
+  const launch = (startResult = 'started') => ({doReturn: (argv) => { calls.push(['return', argv]); return {result: 'delivered', reference: 'old-p'}; },
+    startRun: (argv) => { calls.push(['start', argv]); return {r: startResult === 'started' ? {result: 'started', reference: 'fresh-p', name: 'fresh'} : {result: 'refused', problems: [{code: 'overlap', fix: 'x'}]}}; }});
+  const go = (s, o) => { try { return AC.route({action: 'idea.propose-sequence', routeName: 'single change', cwd: s.repo, env: s.env, me: s.me, ...o}); } catch (e) { return {error: e.message}; } };
+  const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
+  const oldP = {reference: 'old-p', name: 'planner one', profile: 'planner', state: 'idle', label: {target: 'idea one'}};
+  // continue here: no planner session; the target action starts in this call
+  let s = setup('here', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  let r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch()});
+  expect(p, !r.error && r.exit === 0 && r.next && !calls.length && !/Osgk-Context/.test(msgOf(s, r.commit)), `continue here: ${r.error ?? r.output}`);
+  // return to another open planner session: committed, then session return, and the turn ends
+  s = setup('return', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  r = go(s, {find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch()});
+  expect(p, !r.error && r.exit === 0 && r.commit && calls.length === 1 && calls[0][0] === 'return' && calls[0][1].join(' ').includes('--target idea one --action change.propose') && /your turn ends/.test(r.output), `return: ${r.error ?? r.output}`);
+  // not-built: a re-route to an action that is not built commits and stops
+  const AC2 = AC, FWd = FW.load(K);
+  const nb = AC2.settleRoute({doc: FWd, action: 'change.propose', r: FWd.actions.find(a => a.id === 'change.propose').routes.find(x => x.name === 'route elsewhere'), slug: 'one', target: 'idea one', change: null, me: s.me, find: () => ({planner: null, sessions: []}), repo: s.repo});
+  expect(p, nb.kind === 'not-built', `not-built: ${JSON.stringify(nb)}`);
+  // the effectively new path, change ledger (D9): an entry routed to change.propose at the tip of change/alpha
+  const disp = (rec, route, authority) => `entry: 3\nkind: review disposition\nrecord: ${rec}\naction: review.dispose\nroute: ${route}\nauthority: ${authority}\ncoverage: effectively new\n\nbody\n`;
+  s = setup('fresh-change', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  G(s.repo, ['branch', 'change/alpha', 'main']);
+  commitOn(s.repo, 'change/alpha', {'openspec/changes/alpha/ledger.md': disp('change-ledger', 'revise meaning', 'owner: "start fresh and close planner one"')}, 'ledger');
+  let snap = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch(), ownerWords: 'yes, a fresh one'});
+  expect(p, r.error && /owner-words-needed/.test(r.error) && G(s.repo, ['rev-parse', 'ideas']).trim() === snap && !calls.length, `owner words that do not name the older session: ${r.error ?? r.output}`);
+  r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch()});
+  const a = calls[0]?.[1]?.join(' ') ?? '';
+  expect(p, !r.error && r.exit === 0 && msgOf(s, r.commit).includes('Osgk-Context: fresh, effectively new correction, review disposition 3\n') && calls.length === 1 && calls[0][0] === 'start'
+    && a.includes('--profile planner --target idea one --action change.propose --replaces old-p --fresh-for change-ledger #3 --approval owner: "start fresh and close planner one"'), `fresh, change ledger: ${r.error ?? r.output} | ${a}`);
+  // no second reset: the fresh session records the entry as freshFor, so the next route returns to it
+  calls.length = 0;
+  const fresh = {reference: 'fresh-p', profile: 'planner', state: 'idle', label: {target: 'idea one'}, freshFor: 'change-ledger #3'};
+  const again = AC2.settleRoute({doc: FWd, action: 'idea.propose-sequence', r: FWd.actions.find(x => x.id === 'idea.propose-sequence').routes.find(x => x.name === 'single change'), slug: 'one', target: 'idea one', change: 'alpha', me: s.me, find: () => ({planner: 'fresh-p', sessions: [fresh, {...oldP, state: 'closed'}]}), repo: s.repo});
+  expect(p, again.kind === 'return' && again.to === 'fresh-p', `a second route is reset again: ${JSON.stringify(again)}`);
+  // the fresh session's own start is admitted: it reads same
+  const ad = AD.contextOf(FWd.actions.find(x => x.id === 'change.propose').fields.Context, AD.contextLedgers(s.repo, {slug: 'one', change: 'alpha'}), {action: 'change.propose', leadsTo: x => SO.routeLeadsTo('review.dispose', x), used: k => k === 'change-ledger #3'});
+  expect(p, ad.context === 'same', `the fresh session's start does not read same: ${JSON.stringify(ad)}`);
+  // the fresh start refused after the commit: reported, nothing else started, the old session stays the planner
+  s = setup('fresh-refused', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  G(s.repo, ['branch', 'change/alpha', 'main']);
+  commitOn(s.repo, 'change/alpha', {'openspec/changes/alpha/ledger.md': disp('change-ledger', 'revise meaning', 'owner: "replace old-p"')}, 'ledger');
+  r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch('refused')});
+  expect(p, !r.error && r.exit === 1 && r.commit && calls.length === 1 && /old-p stays the planner session/.test(r.output), `a refused fresh start: ${r.error ?? r.output}`);
+  // the effectively new path, idea ledger (D9): review.dispose's revise objective, settled before any commit
+  s = setup('fresh-idea', 'idea.intent');
+  commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': disp('idea-ledger', 'revise objective', 'owner: "close planner one"')}, 'ledger');
+  const rd = FWd.actions.find(x => x.id === 'review.dispose');
+  const fi = AC2.settleRoute({doc: FWd, action: 'review.dispose', r: rd.routes.find(x => x.name === 'revise objective'), slug: 'one', target: 'idea one', change: null, me: s.me, find: () => ({planner: 'old-p', sessions: [oldP]}), repo: s.repo});
+  expect(p, fi.kind === 'fresh' && fi.line === 'fresh, effectively new correction, review disposition 3' && fi.args.join(' ').includes('--fresh-for idea-ledger #3'), `fresh, idea ledger: ${JSON.stringify(fi)}`);
+  // --reset fresh with its reason in the line
+  s = setup('reset', 'idea.propose-sequence'); decision(s); calls.length = 0;
+  r = go(s, {find: () => ({planner: null, sessions: []}), launch: launch(), reset: {to: 'fresh', reason: 'the context is full'}});
+  expect(p, !r.error && msgOf(s, r.commit).includes('Osgk-Context: fresh, the context is full\n') && calls[0]?.[0] === 'start' && calls[0][1].includes('--reason'), `--reset fresh: ${r.error ?? r.output}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

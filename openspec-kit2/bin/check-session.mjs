@@ -640,6 +640,29 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
       const S = await imp('bin/session.mjs');
       const r = S.doReturn(['--target', target, '--action', 'idea.intent', '--approval', 'race'], {env, cwd: repo});
       say(r.result === 'started-fresh' ? {won: true, ref: r.reference} : {won: false, code: r.result, to: r.reference ?? null, detail: r.reason ?? (r.problems ?? []).join('; ')});
+    } else if (kind === 'route' || kind === 'nested') {
+      // route: a route's hand-on as route() runs it (Sb D1): under the target lock, the lookup and the route kind, then the
+      // fresh planner start it makes, re-entering the lock it holds. review.dispose's revise objective with --reset fresh
+      // leads to idea.intent (no built route does). nested: the same, with the start run in a child process that inherits
+      // the token, so the re-entry crosses a process.
+      const AC = await imp('bin/action.mjs'), SO = await imp('bin/lib/session-ops.mjs'), FW = await imp('bin/lib/framework.mjs'), S = await imp('bin/session.mjs');
+      const doc = FW.load(kit), r0 = doc.actions.find(a => a.id === 'review.dispose').routes.find(x => x.name === 'revise objective');
+      const me = {adapter: 'paseo', reference: env.PASEO_AGENT_ID, file: null};
+      const out = SO.claimPlanner(repo, target, () => {
+        const plan = AC.settleRoute({doc, action: 'review.dispose', r: r0, slug, target, change: null, me, find: t => S.findSessions(t, repo, me, env), repo, reset: {to: 'fresh', reason: 'race'}, ownerWords: 'race'});
+        if (plan.kind !== 'fresh' || plan.replaces) {   // route() returns the work to the planner it found
+          const rr = S.doReturn(['--target', target, '--action', 'idea.intent', '--covered-by', 'race'], {env, cwd: repo});
+          return {won: false, code: rr.result, to: rr.reference ?? null};
+        }
+        if (kind === 'nested') {
+          const c = require('child_process').spawnSync(process.execPath, [require('path').join(kit, 'bin/session.mjs'), 'start', ...plan.args, '--json'], {cwd: repo, env: process.env, encoding: 'utf8'});
+          let j = null; try { j = JSON.parse(c.stdout); } catch {}
+          return j?.result === 'started' ? {won: true, ref: j.reference} : {won: false, code: j?.problems?.map(p => p.code).join(',') ?? ('exit ' + c.status + ' ' + (c.stderr || '').slice(0, 120))};
+        }
+        const {r} = S.startRun(plan.args, {env, cwd: repo});
+        return r.result === 'started' ? {won: true, ref: r.reference} : {won: false, code: r.problems?.map(p => p.code).join(',') ?? r.result, detail: (r.problems ?? []).map(p => p.fix).join('; ')};
+      }, {env});
+      say(out);
     } else {
       const R = await imp(kind.split(':')[0]);   // a claimant a later group adds: <module>:<export>
       say(await R[kind.split(':')[1]](repo, slug, env));
@@ -713,11 +736,12 @@ function bypassedKit(dir) {
     + '\nexport function withTargetLock(repo, target, fn, {env = process.env} = {}) { return fn(env); }\n');
   return dir;
 }
-export const CLAIMANT_PAIRS = [['action', 'action'], ['action', 'start'], ['action', 'return'], ['start', 'start'], ['start', 'return'], ['return', 'return']];
+export const CLAIMANT_PAIRS = [['action', 'action'], ['action', 'start'], ['action', 'return'], ['start', 'start'], ['start', 'return'], ['return', 'return'],
+  ['route', 'start'], ['route', 'return'], ['nested', 'start']];   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
 
-// Group 12: the 50-start check (Sb D3, Automated Evidence 3): 50 rounds for each of the six pairs of the three claimants, one
+// Group 12: the 50-start check (Sb D3, Automated Evidence 3): 50 rounds for each pair of CLAIMANT_PAIRS, one
 // winner each; a copy with the lock bypassed shows two winners in at least one round.
-await group(12, 'the 50-start check: six pairs of claimants, 50 rounds each, one winner a round, no lock left; bypassed, two winners', async () => {
+await group(12, 'the 50-start check: nine pairs of claimants (a route and a nested call among them), 50 rounds each, one winner a round, no lock left; bypassed, two winners', async () => {
   const root = join(TMP, 'g12'), repo = raceRepo(join(root, 'repo'));
   const rounds = Number(process.env.OSGK_RACE_ROUNDS) || 50;
   const r = await raceRounds({pairs: CLAIMANT_PAIRS, rounds, root: join(root, 'locked'), repo});
