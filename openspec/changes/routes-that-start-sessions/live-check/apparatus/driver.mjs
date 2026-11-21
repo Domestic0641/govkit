@@ -186,7 +186,7 @@ export async function say(name, key, {closeWhenWorkers = 0} = {}) {
   const f = join(dir, `msg-${key}.md`); writeFileSync(f, text + '\n');
   const r = osgk('session', 'send', run.planner, '--text-file', f, '--by', 'owner', '--json'); sendLog(dir, key, text, r);
   run.messages.push({key, t: now(), result: json(r.out)?.result ?? r.err.split('\n')[0]}); writeRun(dir, run);
-  const w = await watch(dir, run, key, {closeWhenWorkers}); writeRun(dir, readRun(dir));
+  const w = await watch(dir, run, key, {closeWhenWorkers}); writeRun(dir, run);
   console.log(`--- ${w}\n${reply(dir, readRun(dir), key)}`);
   return w;
 }
