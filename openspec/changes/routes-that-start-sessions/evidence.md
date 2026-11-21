@@ -436,3 +436,8 @@ Change Review (round 1 of a new count; `findings.md`, "Group 10 review") at deli
 - Ordinary `check-session` at the tip, with each line timestamped: exit 0, `0 problems`, 83 s in total. Group 12 ran from about 20 s to 71 s, so about 51 s, including the bypassed copy. Its line read "rounds: 5 for each of 9 pairs; bypassed copy, rounds with two winners: {start × start: 10, action × action: 9}". Load was about 6 on 4 CPUs.
 - `check-framework`, `check-actions`, `check-records`, `check-server`: exit 0. `trace.mjs check`, `rehearse.mjs`: `0 problems`. `validate routes-that-start-sessions --strict`: valid.
 - `check-interface`: 3 sequential runs (64 s, 76 s, 67 s) and 2 runs alongside a `check-session` run, all exit 0 with `0 problems`. The single exit 1 seen during Execute did not reproduce. That checker and what it tests are unchanged by group 10. **Limitation:** the cause of that one exit is unknown, because its output was not kept.
+
+## Human Acceptance
+
+- **Human Acceptance 1: passed.** On 2026-11-21 the owner answered "Approve and complete" to the question: "Do you accept Human Acceptance 1 and approve starting Change Complete?". Before answering, the owner was shown the summary at the head of this file, the gaps and what was not tested, and how to look at T's project list in Paseo. Limitation: the owner did not report what they saw in Paseo; the acceptance is their answer to that question.
+- **Completion:** the same answer approves Change Complete, at review checkpoint `e22da3108`.
