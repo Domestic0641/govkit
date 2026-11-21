@@ -662,3 +662,38 @@ Nothing else in either file changed. The script that set the limits is `g8/budge
 ### Task 12.3: the paths changed
 
 `git diff 46e1b8689..HEAD --name-only` lists only paths under `openspec-kit2/` and `openspec/changes/adopt-outcome-cards/` (Automated Evidence 7).
+
+## The independent reading
+
+### Task 13.1: the packets
+
+`node openspec-kit2/bin/trace.mjs reading` writes one packet for a session (`trace/lib/reading.mjs`). It reads the kit and the groups file and writes only the packet, into the folder given with `--out`. The packets are in R, folder `reading/`.
+
+| Packet | Session | Rows and items | Bytes | What it holds |
+|---|---|---|---|---|
+| `packet-m1-01-04.md` | 1 | 136 | 141,364 | Part M1, tables 01 to 04: every row `boundary · shorten` or `boundary · cut` |
+| `packet-m1-05-08.md` | 2 | 164 | 186,794 | Part M1, tables 05 to 08 |
+| `packet-m3-G1-G1.md` | 3 | 176, and 16 lines of free text | 397,249 | Group G1: 58 changed rows, 7 moved rows, 37 lines of "New text", 52 structural changes, 18 delivery kinds, 4 actions whole |
+| `packet-m3-G4-G8.md` | 4 | 179, and the same 16 lines | 333,134 | Groups G4 to G8: 27 changed rows, 56 lines of "New text", 84 structural changes, 3 delivery kinds, 9 actions whole |
+| `packet-m3-G2-G3.md` | 5 | 94, and the same 16 lines | 231,962 | Groups G2 and G3: 86 changed rows, 3 moved rows, 4 lines of "New text", 1 delivery kind |
+
+**Part M1 holds 300 rows,** 136 and 164, as the task expects. Each has the sentences before M1, M1's reason, and the whole Statement at the base, given once for each rule or topic.
+
+**Part M3 holds every row and item the protocol lists.** A count taken from the tables apart from the packets gives the same figures:
+
+| Kind | In the tables | In the three packets |
+|---|---|---|
+| Rows that are not `kept` (`removed · …`, `… · shortened`, `code`, `template`) | 171 | 58 + 86 + 27 = 171 |
+| Lines of "New text" | 97 | 37 + 4 + 56 = 97 |
+| Lines of "Structural changes" | 136 | 52 + 0 + 84 = 136 |
+| `kept` rows moved to a fetched rule, or from a rule, topic or fact to one card | — | 10 |
+| Rules whose `Applies` changed or that were split | — | 22 |
+| Actions whole | 13 | 4 + 0 + 9 = 13 |
+
+- **The text that a row names.** For each row the packet quotes the paragraph or the step line that holds the words the row quotes. Where a row quotes none, it gives the step, rule, fact, template or command whole: an action of the same packet under "The action whole", everything else at the end of the packet. A command named by a row is given with its Definition and whether it is built. For a row that goes to a fetched rule, the packet gives the line that names the rule at every place it stands. No row is left with "the row names no text now".
+- **The two free sections** of `trace/table/rules.md` ("Other text changed", "Other text changed with the pattern"; 16 lines) are in every packet of part M3.
+- **A new rule** is in the packet of the first group that places a sentence in it. `work.handed-on` holds only new text; its section head now says "written in group G4".
+
+**The packet of groups G1 to G3 was too large, and the fifth session is used for its second half.** Whole, it is 579,775 bytes, over the 400,000 of the protocol. Split by group, G1 alone is 397,249 bytes. Its second half, G2 and G3 (231,962 bytes), does not fit with session 4's packet (333,134 bytes), so it goes to the fifth session, as `reading.md`, "The size of a packet" and "The fifth session", use 1, say. The five sessions cover all packets, each under 400,000 bytes. **No session is left in reserve:** rows that a reader does not finish, or a second reading after corrections of more than thirty rows, return to the planner.
+
+The task given to each reader is `reading/task-<n>.md` in R. It states the read-only limits, the packet, the question for each kind of row and what to return, in the words of `reading.md`.

@@ -388,7 +388,7 @@ New rule, `pasted`. It holds sentences 1.3–1.6 of the Definition of fact `proj
 
 ## work.handed-on
 
-New rule, `pasted`. All of its text is new: the owner's pattern for work that is handed on (owner, 2026-11-20, `owner-direction.md`, "The next phase"; roadmap item M3; design D7; example D). No base sentence moved into it. Cited by `next-tasks` of `change.execute` and `execute-now-or-hold` of `review.planning`, the steps that choose where the work runs. `plan-questions` of `idea.research` cites it when roadmap item Sb builds the hand-on.
+New rule, `pasted`, written in group G4. All of its text is new: the owner's pattern for work that is handed on (owner, 2026-11-20, `owner-direction.md`, "The next phase"; roadmap item M3; design D7; example D). No base sentence moved into it. Cited by `next-tasks` of `change.execute` and `execute-now-or-hold` of `review.planning`, the steps that choose where the work runs. `plan-questions` of `idea.research` cites it when roadmap item Sb builds the hand-on.
 
 | New text | Why | Source |
 |---|---|---|

@@ -20,7 +20,7 @@ Run every command on this page from the repository root.
 | `reference/framework-before-m3.md` | `framework.md` whole, as it stood before item M3 |
 | `reference/templates-before-m3/` | Each record template that item M3 changed, as it stood before |
 | `reference/rules-before-m1.md` | The rules and topics before item M1 |
-| `bin/trace.mjs`, `trace/lib/` | The tool: `split`, `rows`, `original`, `check` and `owner` |
+| `bin/trace.mjs`, `trace/lib/` | The tool: `split`, `rows`, `original`, `check`, `owner` and `reading`. `reading` writes the packets of an independent reading (each row with its original and the text now that it names) into a folder outside the kit |
 
 The test that decides where a sentence lives is in [`docs/placement-model.md`](../docs/placement-model.md). This page does not repeat it.
 
