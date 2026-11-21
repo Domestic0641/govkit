@@ -21,7 +21,9 @@ Sorted by example B. The topic stays in the static text. One paragraph is remove
 | 15.5 | removed · repeats | `sessions.another-repository`, "No qualified checkout". | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D12) |
 | 16.1–17.1 | rule · kept |  |  |
 | 17.2–18.3 | rule (follow-ups.common-purpose) · kept | Moved whole. The line "Common purpose" names the situation and the command. |  |
-| 19.1–21.3 | rule · kept |  |  |
+| 19.1 | rule · shortened | The sentence is whole; its pointer follows the paragraph: "Cleanup" is in `routing.open-items-at-a-close` since group G1. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D11); finding R5-2 of the independent reading (session 5) |
+| 20.1 | rule · shortened | The sentence is whole; its pointer follows the paragraph: "The closing rule" is in `routing.open-items-at-a-close` since group G1. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D11); finding R5-2 of the independent reading (session 5) |
+| 21.1–21.3 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|

@@ -229,9 +229,9 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 
 **Common purpose.** When several ideas or changes share one larger purpose, recommend one idea with a sequence in their place, and name the cost: one trace table for each idea absorbed (`routing.close-with-a-trace`). Before you recommend it, print `./osgk rule follow-ups.common-purpose`.
 
-**Cleanup.** A follow-up whose destination will never be worked on is listed for the owner at three cleanup moments only (`routing.follow-up-outcomes`, "Cleanup").
+**Cleanup.** A follow-up whose destination will never be worked on is listed for the owner at three cleanup moments only (`routing.open-items-at-a-close`, "Cleanup").
 
-**Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.follow-up-outcomes`, "The closing rule").
+**Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.open-items-at-a-close`, "The closing rule").
 
 **In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper commits nothing: the action's route commits the file. A follow-up file left uncommitted is a finding of the next action, and the owner decides what to do with it.
 
@@ -428,6 +428,7 @@ worker
 
 **Procedure:**
 1. observe `investigate` · Answer each question in the packet, within its budget and stop condition.
+   - **Operational evidence.** Consult operational and governed-work evidence when it can support or contradict the claim.
    - **An experiment.** Run an experiment only when the plan passed it through the gate and readiness, and only within the packet's limits. Before you run one, print `./osgk rule evidence.experiments`.
    - Ref: rules `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`, `evidence.least-elaborate-method`
    - Produces: `research` › report
@@ -560,7 +561,7 @@ planner
      - **Duplicating needs a case.** Duplicating existing or upstream behaviour requires an evidenced gap, the rejected composition options, the smallest necessary duplicated surface, its maintenance and divergence risk, focused validation, a reconsideration trigger, and the owner's explicit approval in the plan. Create no competing implementation for convenience, customization or apparent control.
      - **In review.** Review compares the delivered result with the responsibility map and requires removal or an approved correction of unapproved overlap.
    - **Who does the work.** When the owner prescribes who does the work and with which model, or asks you to design that, print `./osgk rule sessions.orchestration` before you act on it.
-   - **Overlap of the solution.** Compare the files and state the solution may change with every active change's (`./osgk active-change-paths`), and with the ideas whose summaries name the same capabilities. Compare the proposed ideas (`./osgk follow-up list --new-idea`) with what the owner wants this change to do, and bring forward only those that align with it, connect to it or overlap it (`routing.follow-up-outcomes`, "Proposed ideas").
+   - **Overlap of the solution.** Compare the files and state the solution may change with every active change's (`./osgk active-change-paths`), and with the ideas whose summaries (fact `idea.summary`) name the same capabilities. Compare the proposed ideas (`./osgk follow-up list --new-idea`) with what the owner wants this change to do, and bring forward only those that align with it, connect to it or overlap it (`routing.follow-up-outcomes`, "Proposed ideas").
    - **The name.** Fix the target name: the change's name, as the change folder will carry it, naming the outcome. It is approved with the meaning.
    - **A sound solution.** Before the stop, check the solution against this list. Correct what falls short when the correction stays inside the approved objective, and raise the rest at the stop.
      - (a) It is justified by the objective and the research, with no material research gap.
@@ -571,7 +572,7 @@ planner
      - (f) It is one change, not several.
      - (g) The effect envelope is complete, with each sensitive effect named.
      - (h) The owner can read the proposal and the design without knowing the kit.
-   - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.outcome-fidelity`, `research.credible-choices`, `planning.protected-meaning`, `evidence.reuse-truthfully`, `planning.change-boundaries`, `routing.follow-up-outcomes`, `planning.project-context`; facts `project.spec-text`, `project.context`; helpers `openspec-show`, `follow-up`, `active-changes`, `active-change-paths`
+   - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.outcome-fidelity`, `research.credible-choices`, `planning.protected-meaning`, `evidence.reuse-truthfully`, `planning.change-boundaries`, `routing.follow-up-outcomes`, `planning.project-context`; facts `project.spec-text`, `project.context`, `idea.summary`; helpers `openspec-show`, `follow-up`, `active-changes`, `active-change-paths`
    - Produces: `change` › proposal; `change` › design
 2. judge `single-change-or-sequence` · Single change or sequence item?
    - **Several after all.** If developing the solution shows that the objective needs several sequenced changes, route to idea.propose-sequence ("several after all") instead of proposing one change; the sequence question is otherwise decided before this action and recorded in the ledger's sequencing decision.
@@ -602,10 +603,11 @@ planner
    - **Self-check.** End the design with a section `## Self-check`: what you checked against the list in `what-solution`, what is uncertain, and how the written proposal and design differ from what the owner approved. The route refuses the change while that section is empty.
    - **Records.** Nothing is written to the sequence entry: for a sequence item, the change ledger's origin entry is what makes the item underway. Write that entry here, in the worktree, and the idea's `became` disposition in the primary checkout: the route commits what this step wrote, fills in the commit of the disposition's `target`, and writes no entry itself. Start the disposition with `./osgk record-header --file ideas/<slug>/ledger.md --record idea-ledger --kind disposition --outcome became --target "change <name>"`, which writes its header with the `outcome` and `target` lines; the route refuses a disposition that lacks them.
    - **Frozen.** Both artifacts are frozen until a review routes a meaning correction back; a fidelity finding re-enters here without a new approval.
+   - **Re-entry.** On re-entry (a fidelity finding, or a correction from review.dispose) the branch and worktree are reused and the proposal and design are rewritten whole. A branch `change/<name>` with no commit of its own, left at the observed default commit by a first run that stopped before its route, is reused the same way, and drafts left uncommitted in its worktree are rewritten whole. The branch is this change's own when its change ledger's origin entry names this idea, or when it is that empty branch. Helper `target-creation-check` runs here only on a first run, before `worktree`, and treats this change's own branch as reuse, not a collision; a rerun after an interrupted first run still checks for every other collision. On re-entry it does not run: that is work on an existing target.
    - **Work in the worktree.** Once a change has its worktree, run every command that reads or writes the change inside that worktree, and name the change's files by their paths there. The change's records are written only there: no planning action writes the change on the default branch.
    - **Follow-ups.** Then settle the follow-ups as the owner answered at `approve-meaning`: run `osgk follow-up done <id>`, naming the new change and its commit, for each one the change's proposal and design take, whether it was for the idea or a proposed idea; the design names the id of each one, as a link. `point` or `drop` the others as answered.
    - **Where the idea's drafts go.** The idea's drafts (its `became` disposition and the follow-ups it settles) are written in the primary checkout, the idea's place, even when `osgk follow-up done` runs from the change's worktree; the route's command reads each draft from the checkout it was written in.
-   - Ref: helpers `worktree`, `follow-up`
+   - Ref: helpers `target-creation-check`, `worktree`, `follow-up`
    - Mutates: the change's branch and worktree, created or reused, and the change folder in it: proposal and design
    - Produces: `change` › proposal; `change` › design
    - Blocked if: a branch `archive/change/<name>` exists, or a branch `change/<name>` or a change folder of the approved name exists that is not this change's own
@@ -695,7 +697,7 @@ planner
    - **Discovery now.** Do the repository discovery the plan needs now, while writing it: leave no generic "explore the codebase" or "make a plan" task for execution, and keep any follow-up investigation task specific to one unresolved question.
    - **The specification result.** State the specification result the deltas will leave, compared with the accepted requirements and their complete scenarios, including any planned removal of duplicate scenarios; the plan is not asked to predict results that depend on implementation or runtime state.
    - **Nothing absent counts.** A missing artifact, a task without a proof or a done item no proof names is never counted as assessed: the plan is incomplete until it is written.
-   - **Material proof machinery.** When the plan proposes material proof machinery, write the account that `evidence.proof-work`, "Material proof machinery", lists, with the task's proof or in the tasks.
+   - **Material proof machinery.** When the plan proposes material proof machinery, write the gate's account with the task's proof or in the tasks: the decision-bearing claim and the selected method, the cheaper faithful alternatives considered, the proof-owned surfaces introduced, the prior evidence and assumptions actually invalidated, and the condition to stop or reframe the method.
    - **Wording.** Correct wording and organization only while the approved meaning stays unchanged.
    - **An experiment.** Before you plan an experiment, print the gate: `./osgk rule evidence.experiments`.
    - **On re-entry.** On re-entry, apply only the open items addressed here, carrying each accepted line's realization into the specs and tasks at equal or greater fidelity, adapting only current OpenSpec mechanics, the confirmed meaning, host results and the explicit divergences the disposition records, never silently redesigning accepted realization; reconcile every affected requirement, scenario, task, documentation, evidence, acceptance, dependency and risk surface so the whole plan stays coherent, and note everything now inconsistent, missing or contradictory; a plan that is already coherent is confirmed, not rewritten.
@@ -771,6 +773,7 @@ executor
 1. judge `are-the-tasks-done` · Are the tasks done and verified?
    - **What to read.** Read the plan at its commit (the specs, the tasks with their proofs, the drafted documents), the ledger (the evidence entries, the earlier review and disposition entries, the open items addressed here, the blocker on re-entry after one), `plan.progress` and `git.changes`. `./osgk chain-reader <target>` reads the plan and the ledger in one call, and `./osgk git-changes` gives the changed and untracked paths of the worktree.
    - **A first entry.** On a first entry the answer is no and every task is open.
+   - **Return to the planner session.** The route's command delivers the packet once and tells you the result. After a return, do not wait for a reply: your turn ends.
    - **On re-entry.** On re-entry, verify claimed completion, do not redo it: compare the ticks with the evidence entries and the Git history only far enough to establish the remaining tasks, settling a conflict between a tick and its evidence by focused inspection; an unticked task whose evidence shows it done goes to `verify-units` to be verified and ticked; a ticked task whose evidence does not support completion is finished and proved under its own task number with the discrepancy recorded, since a tick is never removed; work with a drafted evidence entry and no passing verification is verified, not redone.
    - **A revised plan.** With a revised plan, read from the revised tasks entry what stays (the ticked tasks, frozen) and what is reverted (the unwind and re-proof tasks change.write added) and record it in the evidence entry. When execution was stopped for that revision, only the stopped units' own uncommitted edits were discarded; the delivered work, the ticks and the evidence entries stand as the transition commit recorded them. Each stopped unit's drafted evidence entry is kept with the outcome it had, its Result saying the plan revision superseded it where the revision changed or removed its task, and is never verified, since its edits are gone; drafted work that survived the stop (a unit that returned before it) is verified only against an unchanged task.
    - **After a default update.** After the branch has taken a qualified default update, requalify only the meaning, scope, proof and authority the update affects.

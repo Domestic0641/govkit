@@ -254,7 +254,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
     if (action === 'change.propose') expect(p, rb.includes('--route "meaning written" --decided single-change-or-sequence=<single change | sequence item> --change <name>') && rb.includes('from the primary checkout or from the change\'s worktree'), 'change.propose: meaning written lacks --decided, --change or where it may run');
     // facts
     // Schema invariant 10: a slot for exactly the printed facts the action's steps cite, each filled, and no slot left empty on the card.
-    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'sequence.item-status']}[action];
+    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'idea.summary', 'sequence.item-status']}[action];
     const printed = [...new Set(a.steps.flatMap(s => s.ref?.facts ?? []))].filter(id => String(doc.facts.find(f => f.id === id)?.fields.Use).trim() === 'always');
     expect(p, JSON.stringify([...printed].sort()) === JSON.stringify([...want].sort()), `${action}: the printed facts its steps cite are ${printed.join(', ') || 'none'}, expected ${want.join(', ') || 'none'}`);
     expect(p, JSON.stringify(Object.keys(r.facts).sort()) === JSON.stringify([...printed].sort()), `${action}: the start filled ${Object.keys(r.facts).join(', ') || 'no slot'}, not exactly the printed facts ${printed.join(', ') || 'none'}`);

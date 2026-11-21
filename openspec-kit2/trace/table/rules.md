@@ -631,6 +631,7 @@ Text outside the Statements, Definitions of facts and steps that the tables cove
 | `schema/action-schema.md`, §10, closing note | One sentence says that the worked example keeps the earlier six-step shape and that three of its steps are no longer steps of `idea.intent` | G1 |
 | Step `owner-acceptance` of `change.complete` | Two pointers follow the paragraphs that moved: "At a stop" is the preamble topic `follow-ups`, "Asking"; "Follow-ups for a closing change" is in `routing.open-items-at-a-close` | G1 |
 | Step `ready-to-archive` of `change.complete`; record `idea-ledger` (Information) | The pointers to "At the close" and "Other open items" name `routing.open-items-at-a-close` | G1 |
+| Preamble topic `follow-ups`, "Cleanup" and "Before a close" | The two pointers name `routing.open-items-at-a-close`, which holds "Cleanup" and "The closing rule" since group G1 (finding R5-2 of the independent reading (session 5)). The rows are in `always-on.md` | G1, corrected after the reading |
 
 ## Other text changed with the pattern
 

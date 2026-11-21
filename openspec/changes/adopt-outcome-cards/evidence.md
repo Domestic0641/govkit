@@ -698,6 +698,154 @@ Nothing else in either file changed. The script that set the limits is `g8/budge
 
 The task given to each reader is `reading/task-<n>.md` in R. It states the read-only limits, the packet, the question for each kind of row and what to return, in the words of `reading.md`.
 
+### Tasks 13.2 and 13.3: the five reader sessions
+
+Each was started with `node .openspec-kit/bin/session-handoff.mjs start --work --role independent-reader --task-file <R>/reading/task-<n>.md --approval "Approve"`, on `claude-bridge/claude-opus-5-5` at high, read-only. Each reply is copied whole to [`evidence/reading/result-<n>.md`](evidence/reading/).
+
+| # | Paseo session | Packet | Rows read | Findings | Tokens |
+|---|---|---|---|---|---|
+| 1 | `ea2b58e2-a66d-4596-b1d4-b8d79275a5ee` | Part M1, tables 01 to 04 | 136 of 136 | 11 (the reply's opening line says nine; its list has eleven) | 2,665,883 |
+| 2 | `7d47ad42-406f-4c28-96ae-528433646a3f` | Part M1, tables 05 to 08 | 164 of 164 | 43 | 1,253,065 |
+| 3 | `8f05b4a5-6540-4846-a7be-2258616d2736` | Part M3, group G1 | 176 of 176, and the 16 free lines | 2 | 10,490,164 |
+| 4 | `9920815c-a506-47e7-8c10-720b92c6cf44` | Part M3, groups G4 to G8 | 179 of 179 | 3 | 13,971,824 |
+| 5 | `30dd6f03-b35a-47a6-9d0c-4c5a00119e5c` | Part M3, groups G2 and G3 | 94 of 94 | 3 | 4,969,848 |
+
+- **No reader left a row unjudged,** and none changed a file.
+- **Sessions 3, 4 and 5 ran while the branch moved** from `696746c19` to `e52682d50` (the apparatus commit and the first corrections of part M1). Their packets were built at `696746c19`. Reader 4 reported the move and checked its findings at both commits.
+- **The findings are numbered here** R<session>-<n>, in the order of each reply; where one finding of reader 2 named several sentences it has a letter for each.
+
+### Task 13.4: what was done with each finding
+
+The executor checked every finding against the original, the base and the text now, and restored the original words. It wrote no new wording, with the exceptions listed under "Joining words" below.
+
+**Part M1: 56 sentences restored, in commit `e52682d50`.** Each row is now `rule · restored` (one is `card (change.propose) · restored`), quotes the words put back and names the finding. The script is [`evidence/reading/restore.py`](evidence/reading/restore.py).
+
+| Finding | Base sentence | Where the sentence is now | Words put back from before M1 |
+|---|---|---|---|
+| R1-2 | `follow-ups` 15.2 | the same rule or topic | When you notice the item |
+| R1-3 | `routing.feedback` 3.1 | the same rule or topic | `review.dispose` decides what the input touches |
+| R1-4 | `routing.focus` 5.3 | the same rule or topic | the label it replaces |
+| R1-5 | `sessions.planner-session` 4.1 | the same rule or topic | a fresh session, or a branch of the planner session, takes the work over |
+| R1-6 | `sessions.context` 8.2 | the same rule or topic | in the route's commit, from what it settled or |
+| R1-7 | `sessions.cleanup` 3.3 | the same rule or topic | the closing message reports both as kept |
+| R1-10 | `routing.entry-action` 5.1 | the same rule or topic | There is no entry without an action: standalone discussion is READ-ONLY. |
+| R1-11 | `sessions.cleanup` 8.2 | the same rule or topic | An item the owner does not answer stays, and is listed again at the next cleanup. |
+| R2-1 | `planning.minimum-sufficiency` 4.1 | the same rule or topic | compatibility … state, recovery, environment coverage |
+| R2-2 | `planning.outcome-fidelity` 2.1 | planning.fidelity-in-delivery | or other terminal result |
+| R2-3 | `planning.outcome-fidelity` 5.6 | the same rule or topic | fixtures, validators, scorers, recovery, proof venues and evidence-only helpers … next usable state |
+| R2-4 | `planning.outcome-fidelity` 6.1 | the same rule or topic | setup, automation, migration, recovery, simplification or … and what they should be able to accomplish |
+| R2-5 | `planning.outcome-fidelity` 6.2 | the same rule or topic | Observable, derivable or restorable state never becomes a user input because manual transcription is possible. |
+| R2-6 | `planning.protected-meaning` 2.1 | the same rule or topic | state and … tools, packages, mechanisms … failure … rollback, operations |
+| R2-7 | `planning.protected-meaning` 4.1 | the same rule or topic | the governing objective; the owner of the write … the planning effects and mutation surfaces |
+| R2-8 | `planning.protected-meaning` 7.1 | the same rule or topic | Proportionately, with no universal template, vocabulary or readability score. |
+| R2-9 | `planning.change-boundaries` 4.1 | the same rule or topic | failure … or reconsideration points |
+| R2-10 | `planning.compose-existing` 2.1 | card change.propose | skills … artifacts |
+| R2-11 | `roadmap.relationship` 2.2 | the same rule or topic | or stability |
+| R2-12 | `roadmap.relationship` 7.1 | the same rule or topic | in `change.complete`'s acceptance stop, read against the derived statuses |
+| R2-13a | `research.sources-and-depth` 1.1 | the same rule or topic | the complexity, importance and scope of the objective |
+| R2-13b | `research.sources-and-depth` 1.3 | the same rule or topic | with the other research and evidence rules … ambiguity … and whenever a claim, alternative or recommendation is developed or assessed |
+| R2-14 | `research.sources-and-depth` 2.2 | the same rule or topic | or require an inventory |
+| R2-15 | `evidence.validate-relative-to-claim` 3.2 | the same rule or topic | When evidence cannot be shared, preserve the limitation rather than claim reproducibility. |
+| R2-16 | `evidence.least-elaborate-method` 4.1 | evidence.proof-work | configuration |
+| R2-17 | `evidence.least-elaborate-method` 5.1 | evidence.proof-work | material proof-specific code or fixtures … substantial effort without new evidence |
+| R2-18 | `evidence.reuse-truthfully` 4.1 | evidence.reuse-in-a-change | with no evidence-lease system |
+| R2-19 | `evidence.experiments` 1.3 | the same rule or topic | their practical value, avoided loss or uncertainty reduction … design, execution, infrastructure, scoring, diagnosis, review and upkeep … positive |
+| R2-20 | `evidence.experiments` 4.1 | the same rule or topic | and the cheapest checks that protect the conclusion, with no universal apparatus, fixed stages or maximum fault list |
+| R2-21 | `verification.proportionate-tests` 3.1 | the same rule or topic | no universal tier, and no change to every group of tests |
+| R2-22 | `verification.observable-completion` 2.1 | the same rule or topic | The early check records whether missing requirements, work ownership and the important interaction preserve the confirmed outcome. |
+| R2-23 | `verification.observable-completion` 3.2 | the same rule or topic | no universal task count |
+| R2-24a | `review.rigor` 1.1 | the same rule or topic | complexity … credible alternatives and direct provability |
+| R2-24b | `review.rigor` 1.3 | the same rule or topic | capability count … first-result identity or context independence |
+| R2-25 | `review.rigor` 6.3 | the same rule or topic | Inspect redundancy, clarity and maintainability, compliance with standards and documentation, fidelity to the owner's intent without over-literal or over-broad substitution, and checkpoint, dependency and acceptance gaps. |
+| R2-26 | `review.rigor` 6.5 | the same rule or topic | and neither is necessary terminology that is understandable in context |
+| R2-27 | `review.rigor` 8.1 | review.gate-scope | claims no hidden producer process |
+| R2-28 | `review.correction-routing` 1.3 | the same rule or topic | and so do comments and review requests; agent findings originate in the review that generated them |
+| R2-29a | `review.correction-routing` 2.1 | the same rule or topic | In order: |
+| R2-29b | `review.correction-routing` 2.2 | the same rule or topic | evidence, rationale, assumptions, constraints |
+| R2-30 | `review.correction-routing` 7.1 | the same rule or topic | when there is one |
+| R2-31 | `review.correction-routing` 6.2 | the same rule or topic | A change-local correction corrects only the change's own surfaces and keeps its origin. |
+| R2-32 | `review.correction-routing` 1.2 | the same rule or topic | Only a within-plan correction with no new material consequence and complete current authority mutates directly, as the raising action's local correction. |
+| R2-33 | `owner.authority` 3.5 | the same rule or topic | or trusted evidence by itself |
+| R2-34 | `owner.authority` 6.2 | the same rule or topic | the required determination |
+| R2-35 | `owner.authority` 7.6 | owner.overrides | system |
+| R2-36 | `owner.authority` 8.1 | the same rule or topic | rules or |
+| R2-38 | `owner.clear-communication` 1.1 | the same rule or topic | and others in conversation, including brief messages |
+| R2-39 | `owner.clear-communication` 3.1 | the same rule or topic | first … substantial reasoning … an Explore conclusion or other consequential communication |
+| R2-40 | `docs.one-owner` 2.3 | the same rule or topic | understand, decide or … distinguishing maintainers, operators, users, decision owners and agents when their tasks differ |
+| R2-41a | `docs.one-owner` 4.1 | the same rule or topic | Before choosing a path: |
+| R2-41b | `docs.one-owner` 4.2 | the same rule or topic | The project's documentation map gives default locations |
+| R2-42 | `docs.one-owner` 5.1 | the same rule or topic | and consequence … or self-contained … that is observable |
+| R2-43a | `docs.quality` 3.2 | the same rule or topic | decision … failure … and optional detail |
+| R2-43b | `docs.quality` 3.3 | the same rule or topic | Orient first |
+| R2-43c | `docs.quality` 3.4 | the same rule or topic | responsibility, independently useful detail and cohesion |
+
+**Part M1: findings with no restoring.**
+
+| Finding | What was found | What was done |
+|---|---|---|
+| R1-1, `follow-ups` 10.1–10.4 | The choice "fresh from the follow-up's note, or as a branch of this session" reached no card at the base | Nothing more: this change already settles it (example B). `sessions.from-a-follow-up` is `fetched`, the line "Start now" names it with its command, and its paragraph "Fresh, or a branch" holds the choice |
+| R1-2, second part ("nothing returns here") | The same, for `sessions.another-repository` | The same: the rule is `fetched`, named by "Another repository", and holds "Nothing returns here" |
+| R1-8, `routing.follow-up-outcomes` 4.7 | M1's reason named a paragraph that does not state the case of an idea that becomes a change | Nothing: the reader found the boundary held in two other places, and both hold now (`routing.open-items-at-a-close`, "This holds for every closing outcome", and "The close" on the card of `change.propose`). M1's table is a reference copy and is not edited |
+| R1-9, `sessions.another-repository` 1.2 | The topic it points to no longer said when to ask | Settled by R1-2: "When you notice the item" is back in the topic |
+| R2-37, `owner.authority` 13.1–13.3 | "a confirmed frame" became "a confirmed label" | **Not agreed, for the planner.** v2 has no frame: the session's confirmed state is its label (command `session-label`), and `framework.md` uses "frame" for nothing a session confirms. The word was renamed, not weakened. The text is left as it is |
+
+**Part M3: eight findings, settled in the commit that holds this section (`execute: adopt-outcome-cards the reading settled`).**
+
+| Finding | What was found | What was done |
+|---|---|---|
+| R3-1, `change.propose` `write-meaning` 5–7 (`code`) | The helper reuses the change's own branch only with `--idea <slug>`, which no text names | The three sentences are back on the card word for word (item "Re-entry"); the row is `card · kept`. **Restoring is not enough, so the rest returns to the planner:** see the open point below |
+| R3-2, `change.propose` `write-meaning` 8–9 (`code`) | `worktree create` runs `target-creation-check` on re-entry too | The two sentences are back on the card word for word, with helper `target-creation-check` in the step's Ref as at the base. The structural row that removed the helper is gone |
+| R4-1, `research.execute` `investigate` 1 | "consult operational and governed-work evidence when it can support or contradict the claim" was in no rule | The clause is on the card word for word, as the item "Operational evidence"; the row says so |
+| R4-2, `change.write` `write-plan` 7 | "and assumptions" was only on the card | The base sentence is back word for word; the row is `card · kept` |
+| R4-3, `change.execute`, `sessions.route-kinds` leaves | A session that does every task itself never reaches the line that fetches the rule, yet takes a return to the planner session | `are-the-tasks-done`, which pasted the rule at the base, holds the rule's two sentences on a return word for word, under the rule's own lead "Return to the planner session". Listed as new text of the card |
+| R5-1, `idea.summary` 1.2 | `what-solution` of `change.propose` compares idea summaries but neither named nor printed the fact | The step names the fact as the base step did, "(fact `idea.summary`)", and has it in its Ref, so the card prints it. `check-actions` expects it in the printed facts of `change.propose` (one line changed) |
+| R5-2, `follow-ups`, two pointers | "Cleanup" and "The closing rule" were pointed at in `routing.follow-up-outcomes`, where they no longer are | Both pointers name `routing.open-items-at-a-close`; rows 19.1 and 20.1 are `rule · shortened`; one line is added to "Other text changed" |
+| R5-3, `git.head` 1.2, `git.archive-location` 1.2 | The rows and heads said that steps cite the facts; none does. Nothing lost | The two heads and the two reasons are corrected in `trace/table/facts.md`. No text of the kit changes |
+
+Reader 3 also noted, outside its group, that `what-is-established` of `research.execute` no longer cites `owner.authority` and `sessions.owner-questions`. Reader 4 read that group with both structural rows and made no finding of it. Nothing was changed.
+
+**Joining words.** A restored sentence of part M1 holds every word of its base sentence in order, and the words put back are the original's. Where the original sentence was built differently from the base sentence, the words are joined by the fewest words that make the sentence read: for example "and so do" in `review.correction-routing` 1.3, "that is observable" for the original's "observable reason" in `docs.one-owner` 5.1, and "and neither is" in `review.rigor` 6.5. The quoted words in each row show what came from the original.
+
+**One reading of design D2 made exact,** the seventh: a sentence of a rule that this change moved to one card may be `card (<action>) · restored` (`check.mjs`, one line; `trace/README.md`, one row). It is used once, for `planning.compose-existing` 2.1 on the card of `change.propose`.
+
+**Open points for the planner from the reading.**
+
+1. **The `--idea` flag (R3-1).** With the sentences restored the card says what the base said. It still does not say that `worktree create` must be given `--idea <slug>` to know the change's own branch; without the flag a re-entry is refused as a collision. The base had the same gap. Naming the flag is new wording, which the protocol does not let the executor write. A line such as "The call is `./osgk worktree create <name> --idea <slug>`" in the item "Re-entry" would close it.
+2. **`target-creation-check` on re-entry (R3-2).** The card and the helper's Definition say that the check does not run on re-entry. `worktree create` runs it on every call. This was so at the base. The text is restored; the code is not changed.
+3. **R2-37** is not agreed (above).
+4. **No second reading.** The corrections changed the 56 restored rows and eleven more, more than thirty. The protocol gives a second reading of such rows to the fifth session, which was used for groups G2 and G3 (task 13.1). No reader session is left in the envelope, so the corrected rows have been read by no independent reader. The table check holds each restored sentence to every word of its base sentence, in order.
+
+**The gate, run again after the corrections.**
+
+- `node openspec-kit2/bin/trace.mjs check`: `0 problems`; 124 elements, 1,654 sentences. Placements: `card · kept` 301; `card · restored` 1; `card · shortened` 52; `code` 4; `fact · kept` 38; `fact · shortened` 12; `removed · held` 42; `removed · repeats` 53; `rule · kept` 1,076; `rule · restored` 55; `rule · shortened` 15; `template` 5.
+- The six checkers: each `0 problems`.
+- `render.mjs --sizes`: all sixteen lines `ok`.
+
+### Task 13.5: the limits after the corrections
+
+No card is over its limit, so no limit is set again. The limits of task 12.1 stand, and so do the two code lines for the static text. `docs/card-weight.md` shows the figures as measured now and says that the limits were set before the reading.
+
+| Item | At task 12 | Now | Limit |
+|---|---|---|---|
+| `idea.intent` | 35,932 | 36,438 | 40,000 |
+| `idea.research` | 23,580 | 24,307 | 26,000 |
+| `research.execute` | 10,890 | 11,323 | 12,000 |
+| `idea.propose-sequence` | 38,397 | 39,251 | 43,000 |
+| `change.propose` | 50,983 | 53,865 | 57,000 |
+| `change.write` | 68,705 | 70,994 | 76,000 |
+| `change.execute` | 68,009 | 69,388 | 75,000 |
+| `execute.worker` | 24,165 | 24,523 | 27,000 |
+| `change.complete` | 80,283 | 81,786 | 89,000 |
+| `review.planning` | 86,436 | 88,876 | 96,000 |
+| `review.delivery` | 69,767 | 71,603 | 77,000 |
+| `review.worker` | 18,251 | 18,794 | 21,000 |
+| `review.dispose` | 74,471 | 75,983 | 82,000 |
+| Static rule text | 36,296 | 36,474 | 40,000 |
+| Reference small change, designed | 438,506 | 445,589 | 483,000 |
+| Reference small change, in full | 593,168 | 606,895 | 653,000 |
+
+`review.worker` is now 297 bytes larger than at the base (18,497): its rules gained more restored words than its rewriting saved.
+
 ## The live check: the apparatus and the free checks
 
 ### Task 14.1: the apparatus

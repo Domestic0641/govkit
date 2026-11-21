@@ -118,10 +118,10 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 [`adoption/reading.md`](adoption/reading.md) is the protocol. Sessions 1 and 2 may run at any time after task group 1.
 
 - [x] 13.1 Write `trace.mjs reading`, which writes the packets into R. Check: the packet of part M1 holds 300 rows (136 for M1's tables 01 to 04, 164 for 05 to 08), each with its original and the text at the base; the packets of part M3 hold every row and item that `reading.md` lists for their groups, each with the text that the row names. Record the rows and bytes of each packet. A packet over 400 KB is split as `reading.md`, "The size of a packet", says; if the five sessions cannot cover the packets, return to the planner before any reader of part M3 starts.
-- [ ] 13.2 Run reader sessions 1 and 2 (part M1), each through `session-handoff.mjs start --work --role independent-reader`. Record each reader's list.
-- [ ] 13.3 Run reader sessions 3 and 4 (part M3), after task group 12. Record each reader's list.
-- [ ] 13.4 Settle each finding as `reading.md`, "What the executor does with a finding", says. Run the gate again. Record every finding, what was done and the commit; findings the executor does not agree with are listed for the planner. Use session 5 as `reading.md`, "The fifth session", says.
-- [ ] 13.5 If a correction took a card over its limit, set the limit again by the rule of 12.1 and record it. Commit.
+- [x] 13.2 Run reader sessions 1 and 2 (part M1), each through `session-handoff.mjs start --work --role independent-reader`. Record each reader's list.
+- [x] 13.3 Run reader sessions 3 and 4 (part M3), after task group 12. Record each reader's list.
+- [x] 13.4 Settle each finding as `reading.md`, "What the executor does with a finding", says. Run the gate again. Record every finding, what was done and the commit; findings the executor does not agree with are listed for the planner. Use session 5 as `reading.md`, "The fifth session", says.
+- [x] 13.5 If a correction took a card over its limit, set the limit again by the rule of 12.1 and record it. Commit.
 
 ## 14. The live check: the repeated run and the rare path
 

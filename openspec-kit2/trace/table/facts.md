@@ -4,12 +4,12 @@ One section for each fact. A row names sentences of the fact's Definition as it 
 
 ## idea.summary
 
-Use: `selective` at the base, `always` now: printed, because every run of `idea.intent` compares the objective with every idea's summary. Also cited by `objective-sound` of `review.planning`, whose command prints it when item C4 builds it.
+Use: `selective` at the base, `always` now: printed, because every run of `idea.intent` compares the objective with every idea's summary. Also cited by `what-solution` of `change.propose`, for the solution-layer comparison (finding R5-1 of the independent reading (session 5)), and by `objective-sound` of `review.planning`, whose command prints it when item C4 builds it.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1 | fact · shortened | "Every idea's current summary: the `summary` line of its latest intent entry, which says what the idea is for, what it touches and its state." | planning R1214 |
-| 1.2 | removed · held | The `Ref:` lines of the steps name where it is read, and each of those steps says what it compares. | planning R1214 |
+| 1.2 | removed · held | The `Ref:` lines of the three steps name where it is read (`develop-objective` of `idea.intent`, `what-solution` of `change.propose`, `objective-sound` of `review.planning`), and each of those steps names the fact and says what it compares. | planning R1214; finding R5-1 of the independent reading (session 5) |
 | 1.3 | removed · repeats | Step `develop-objective`, "Overlap, found up front": the comparison and the recommendation are the agent's. Step `objective-sound` of `review.planning` is a review step, whose judgment is its own. | planning R1214 |
 | 1.4 | code | The start command reads each idea's latest intent entry and fills the slot. Mark: `review.planning` (C4): its command prints the fact. | planning R1214 |
 
@@ -114,12 +114,12 @@ No step cites it. Read by command `session` for the packet, by `admission`, and 
 
 ## git.head
 
-Fetched. Cited by steps of `change.complete`, `review.planning` and `review.delivery`, which read a target at its commit.
+Fetched. No step cites it since groups G5 to G7: the steps that read a target at its commit say so in their text, and helpers `chain-reader` and `review-baseline` read the commit (finding R5-3 of the independent reading (session 5)).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1 | fact · shortened | "The commit the checkout is at (`HEAD`)." How the value is observed is the command's: the Definition of `session` says it, and the fact names the command in "Observed by". | change `weight-design-catalogue`, design D6 (row FN11 of `conversion/mechanics/facts-needed.md`) |
-| 1.2 | removed · held | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | change `weight-design-catalogue`, design D6 (row FN11 of `conversion/mechanics/facts-needed.md`) |
+| 1.2 | removed · held | A cross-reference, not what the value means. No step names the fact now: `read-plan`, `read-delivery` and `ready-to-archive` say "at the plan commit" and "at its commit" in their own text (the "Structural changes" of those actions). | change `weight-design-catalogue`, design D6 (row FN11 of `conversion/mechanics/facts-needed.md`) |
 
 ## git.default-branch
 
@@ -188,12 +188,12 @@ Fetched. Cited by steps of `change.complete`.
 
 ## git.archive-location
 
-Fetched. Cited by `archive-change` of `change.complete`; also read by `admission`.
+Fetched. No step cites it since group G7: `archive-change` says in its text that the change exists only at its archive location (finding R5-3 of the independent reading (session 5)); also read by `admission`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1 | fact · kept |  |  |
-| 1.2 | removed · held | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. What `admission` admits is in that command's Definition. | change `weight-design-catalogue`, design D6 (row FN48 of `conversion/mechanics/facts-needed.md`) |
+| 1.2 | removed · held | A cross-reference, not what the value means. No step names the fact now: `archive-change` of `change.complete` says where the change is in its own text (the "Structural changes" of that action). What `admission` admits is in that command's Definition. | change `weight-design-catalogue`, design D6 (row FN48 of `conversion/mechanics/facts-needed.md`) |
 
 ## ledger.target-admission
 
