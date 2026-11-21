@@ -102,3 +102,21 @@ No new finding. The correction introduced or exposed no defect.
 ### Result of round 2
 
 The delivery is stable but for the two owner decisions, F1 and F5. Human Acceptance opens when they are answered.
+
+## The owner's decisions on F1 and F5 (2026-11-21)
+
+Asked after round 2, each with a recommended choice. The owner answered: "1 ok" and "2 ok". Both are read as taking the recommended choice.
+
+| # | Decision | What it means for the record |
+|---|---|---|
+| F1 | **Count the rare path as shown.** `rp-1` is not run again | C3 and C4 are shown by the owner's decision: every row passes, and the fetch and the stop were complete before the limit. The envelope's "under 1 million for the rare path" was passed by 117,034 tokens; that limit is **waived** for this session, not met |
+| F5 | **Leave the three worked examples for a later item** | **Deferred** as a separate outcome. Task 11.3's expected result is not met for `K/templates/examples/idea-ledger-run.md`, `idea-ledger/review.md` and `timeline.md`, and the owner accepts that for this change. The deferral creates no scope by itself: it is named for the roadmap when this change completes |
+
+### Result
+
+Change Review is **stable** at `40383ea0b` (the delivery with its one correction). Every finding is resolved, rejected, deferred or decided. Human Acceptance 1 is open; Human Acceptance 2 does not apply, because `f-1` used 2,494,077 tokens against a bar of 3,058,429.
+
+Two points are carried to the roadmap at completion, and create no scope here:
+
+- the worked examples of the planning run still show review entries of removed steps (F5);
+- the first run of `review.planning`, in item C4, tests the line that names the three fetched session rules in `execute-now-or-hold` (F8).

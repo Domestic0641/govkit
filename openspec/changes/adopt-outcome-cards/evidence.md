@@ -17,7 +17,7 @@ Short names as in [`design.md`](design.md). Results are in the order of [`tasks.
 7. **Nothing outside the scope changed:** only the new kit's folder and this change's folder.
 8. **The test apparatus has known answers:** the rehearsals pass, and each planted copy fails as expected.
 9. **The repeated run meets its bar.** Every row passes, and it used 2,494,077 tokens against M2's 3,058,429.
-10. **The rare path worked.** Asked to withdraw an idea, the agent fetched the rule before it showed what becomes of each part. Every row passes. *Change Review round 1:* the session passed its 1,000,000-token stop before the `withdraw` commit, so under the protocol as written C3 and C4 are not shown until the owner decides ([`findings.md`](findings.md), F1).
+10. **The rare path worked.** Asked to withdraw an idea, the agent fetched the rule before it showed what becomes of each part. Every row passes. *Change Review round 1:* the session passed its 1,000,000-token stop before the `withdraw` commit, so under the protocol as written C3 and C4 are not shown until the owner decides ([`findings.md`](findings.md), F1). *The owner decided on 2026-11-21 to count them as shown; the token limit is waived for this session, not met.*
 
 **Sizes and tokens beside M2's.**
 
