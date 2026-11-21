@@ -34,3 +34,16 @@ The reviewer also made three minor observations: the recheck doesn't repeat the 
 | Minor observations | Noted; no correction. The library-caller case without argv gets one documenting comment in code with the F1 correction. | Nonblocking | Change Execute (comment only) |
 
 Stability: delivery is **not accepted**. Corrections route as above. Coverage of the returned delivery: `bounded`.
+
+## Change Review round 2
+
+- **Provenance:** automatic return from Change Execute (session bd8cd2f3). Delivery `68dae4314`, base `7d1c6a80f`. Worktree clean.
+- **Coverage / rigor:** `bounded` / Focused. Stage 1 context-integrated (no helper call).
+- **Stage 1:** read the diff for tasks 5.1–5.3 and the 5.4–5.5 evidence.
+  - F1 fixed: crashes after reading `job.json` go through `finish` with `manualHandoff`, `plannerId`, `startedAt`, `deadline` and the change-route fallback; the planner lock is still released by its `finally`. New crash test present.
+  - F2 and F3 fixed as the plan says.
+  - F4 closed: `./osgk-test --integration` exit 0 with ignored `node_modules` linked; lane 165.3 s over its 120 s budget, new tests about 0.33 s of it. The budget overrun is left for Change Complete's pre-integration check.
+  - Independently rerun here: `node --test tests/session-handoff.test.mjs` 156 pass, 0 fail; strict validation valid.
+  - Nonblocking: `startDeferredReturn`'s body was reindented with no logic change.
+- **Stage 2:** stable. No new findings. E1–E6 supported within tested conditions; limitations as recorded (change route and the real fallback rerun proved by unit tests only; E6 live on the work route).
+- **Human Acceptance:** none planned; not applicable.
