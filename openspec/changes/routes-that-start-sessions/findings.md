@@ -29,3 +29,27 @@ No finding changes the confirmed meaning, the effect envelope or the budget. No 
 ### Route
 
 One correction batch to a fresh Change Execute under "Yes approve all", returning here for round 2 (coverage `bounded`, Stage 1 in this session).
+
+## Round 2 (round 1 correction batch)
+
+- **Provenance:** automatic. Change Execute (session `7fd6523b`) returned through the helper's return route at `4ff36b095`, base of the batch `86c9f470b`; 15 paths, all under `openspec-kit2/` or this change's folder.
+- **Coverage:** `bounded` (a correction of review findings). **Rigor:** Focused. **Stage 1:** context-integrated, in this session. Round 2 of the count.
+- **Checks made in this session:** the batch's diff read in full for `session.mjs`, `action.mjs`, `research-units.mjs`, F, HA, S, the research plan template and `verify.mjs`. All seven checkers at the tip: check-framework ok; the other six and `trace.mjs check` `0 problems`. `render.mjs --sizes`: `idea.research` 29,666 of 33,000, so no limit changed.
+
+### Stage 1 and Stage 2
+
+| Item | Assessment | Disposition |
+|---|---|---|
+| RF1 | The close now carries a reason and check-session group 18 drives the real `startEffects`. But `K/bin/session.mjs:302` takes the words as `o.approval ?? o['covered-by'] ?? o.reason` and passes them as `--owner-words`. A `--covered-by` text ("route … of … for …", D1) and a reset's `--reason` (agent-judged, D1) are not owner words, so the closing mark and the close would record them as the owner's. Group 18 tests only `--approval` | **RN1, accepted. Implementation defect.** Pass `--owner-words` only from `--approval`; with no owner words the caller closes with none, and the fresh session's stored `reason` and `replaces` keep the trail. Add a group 18 case: a `--covered-by` replace and a `--reset fresh --reason` replace record no owner words. If D9 item 4's sentence in F ("with the start's owner words as the reason") then needs "when the start has them", make that wording change and trace it |
+| RF2 | `Where: <choice>, <reason>` is required by `packetOf` and the template; `fold` writes the reasons; S's example is kept; `verify.mjs` and check-actions expect the reason | Resolved |
+| RF3 | The "Apart" line restores D2's command with D1's covered-by; the card is within its limit | Resolved |
+| RF4 | HA L1 and L2 and F's `session start` entry now describe the folder workspace and the lock; design D2 and D3 were settled in round 1 | Resolved |
+| RF5 | A target-less return that falls back recomposes its packet for the target; the failed reopen's line is stored as `pendingContext`, written in the fresh session's first commit (either the change or the ideas commit) and then dropped; check-interface group 4 covers it | Resolved |
+| RF6 | Named in the summary's "Gaps returned" | Resolved |
+| RF7 | The summary states each run's kit build, that planners committed from their own wait, the unit defect, and the race proof's limit. The live records were not re-scored with the corrected `verify.mjs`, whose A4 and H2 now expect a reason the old builds did not write; that is recorded as a limitation, and it is right not to re-score | Resolved |
+
+One newly exposed defect (RN1); this is the round's one allowed batch.
+
+### Route
+
+RN1 to a fresh Change Execute under "Yes approve all", returning here for round 3 (coverage `bounded`, Stage 1 in this session). No live run.
