@@ -105,7 +105,20 @@ test('every allowlisted and designed failure has an explicit recovery row', asyn
   // A killed review-poll continues from saved state; a killed start is still never rerun.
   assert.match(timeout.fix, /killed `session-handoff\.mjs review-poll`: rerun the same `review-poll` command/);
   assert.match(timeout.fix, /never rerun `start`/);
+  // Without a known limit the static entry is the whole fix; with one, only a sentence is prefixed.
+  assert.doesNotMatch(timeout.fix, /time limit was/);
+  assert.equal(timeout.diagnostic.timeoutSeconds, undefined);
+  const limited = confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: false, completionPresent: false, nativeInterruption: 'timeout', timeoutSeconds: 120, timeoutSource: 'injected' });
+  assert.equal(limited.fix, 'The Bash time limit was 120 seconds (applied by the provider or another extension). ' + timeout.fix);
+  assert.equal(limited.diagnostic.timeoutSeconds, 120);
+  assert.equal(limited.diagnostic.timeoutSource, 'injected');
+  assert.match(confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: false, completionPresent: false, nativeInterruption: 'timeout', timeoutSeconds: 3, timeoutSource: 'call' }).fix, /^The Bash time limit was 3 seconds \(set by the call\)\. /);
+  assert.match(confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: false, completionPresent: false, nativeInterruption: 'timeout', timeoutSeconds: 3, timeoutSource: 'bogus' }).fix, /^The Bash time limit was 3 seconds \(source unknown\)\. /);
+  // The abort case is unchanged and never carries a limit.
   const abort = confirmationFailureDetails({ cause: 'native-interruption', attemptPresent: false, completionPresent: false });
+  const abortWithLimit = confirmationFailureDetails({ cause: 'native-interruption', attemptPresent: false, completionPresent: false, nativeInterruption: 'abort', timeoutSeconds: 3, timeoutSource: 'call' });
+  assert.equal(abortWithLimit.fix, abort.fix);
+  assert.equal(abortWithLimit.diagnostic.timeoutSeconds, undefined);
   assert.equal(abort.code, 'osgk-native-interruption');
   assert.match(abort.fix, /possibly by the owner/);
   assert.equal(confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: true }).code, 'osgk-confirmation-attempt-unresolved');
