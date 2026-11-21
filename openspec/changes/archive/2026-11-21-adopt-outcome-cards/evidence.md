@@ -1474,3 +1474,7 @@ Change Complete ran on `change/adopt-outcome-cards` from accepted checkpoint **A
 | `git diff --check` | clean |
 | Publication | Not performed: the owner's launch approval says "No push and no publication". Local-only route |
 | Roadmap reconciliation | Material input for Roadmap Develop: F5 (worked examples under `openspec-kit2/templates/examples` still show review entries of removed steps) and F8 (item C4's first run of review.planning tests the line naming the three fetched session rules) |
+
+### Pre-integration check at integration
+
+Integrated tree **I** = `e08c738a3f522bf7002f016bf9d5030649376bb7` (`git merge-tree --write-tree` of **T** `1d2c1af32` and the completion tip). `./osgk integration-check run --practice <saved rehearsal JSON>` on **T**'s declaration (digest `a614c071…`): **pre-integration check: reused from 1c6f966213b0fa1f158b6b4ce11e05200d602d66** (the practice tree), reason `only-evidence-differs`. This is a reuse of the practice pass, not a new run. The practice pass itself was `pass`.
