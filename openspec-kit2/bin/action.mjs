@@ -18,6 +18,7 @@ import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, labelCheck, admit, plannerLookup} from './lib/action-admission.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions} from './session.mjs';
+import {claimPlanner, TargetBusy} from './lib/session-ops.mjs';
 import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {approvalCommit} from './lib/chain.mjs';
@@ -51,14 +52,19 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const worked = label?.mode === 'GOVERNED' && label.target === target;
   const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked});
   if (!ad.ok) throw new Refusal(ad.message);
-  // 4. the planner-session lookup
-  const pl = plannerLookup(target, me.reference, find);
-  if (!pl.ok) throw new Refusal(pl.message);
-  // 5. the label
-  if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
+  // 4-5. the planner-session lookup and the label, under the target lock for a planner action (Sb D3): the lock is released
+  // once the label's request and its harness copy are both written, which is what `find` reads (Sb task 1.2).
   const next = {mode: 'GOVERNED', target, action}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const name = sessionName(next, profile);
-  const {warning} = store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name}, {name, env});
+  const claim = () => {
+    const pl = plannerLookup(target, me.reference, find);
+    if (!pl.ok) throw new Refusal(pl.message);
+    if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
+    return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {})}, {name, env});
+  };
+  let warning;
+  try { ({warning} = profile === 'planner' ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
+  catch (e) { if (e instanceof TargetBusy) throw new Refusal(e.message); throw e; }
   // 6. the helpers
   const repo = ad.place.primary, def = qualifiedDefault(repo), base = baseOf(repo, def.ref);
   const held = givenFromFile(me.file);

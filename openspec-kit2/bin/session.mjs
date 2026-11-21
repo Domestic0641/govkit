@@ -69,6 +69,9 @@ function trailerSessions(repo, target) {
   }
   return [...seen.values()];
 }
+// An open planner session of the target: running or idle, labelled for it, profile planner, and not marked closing.
+export const openPlanner = (s, target, env = process.env) => (s.state === 'running' || s.state === 'idle') && s.label?.target === target
+  && s.profile === 'planner' && !AD.marked(s.reference, 'closing', env);
 export function findSessions(target, repo = process.cwd(), me = caller(), env = process.env) {
   const fromCommits = trailerSessions(repo, target);
   const refs = new Set([...fromCommits.map(s => s.reference), ...hostByTarget(target, env)]);
@@ -77,7 +80,9 @@ export function findSessions(target, repo = process.cwd(), me = caller(), env = 
     const s = readSession(ref, me, env);
     return {...s, profile: s.profile ?? c?.profile ?? null, lastCommit: c?.lastCommit ?? null, actions: c?.actions ?? [], foundBy: c ? 'commits' : 'label copy'};
   });
-  const planners = sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.label?.target === target && s.profile === 'planner');
+  // A session marked closing counts as closed, and the caller's lookup ignores the session its stored state replaces (Sb D1).
+  const replaced = me?.reference ? (currentState(me, env).state?.replaces ?? null) : null;
+  const planners = sessions.filter(s => openPlanner(s, target, env) && s.reference !== replaced);
   return {target, sessions, planner: planners.length === 1 ? planners[0].reference : null,
     plannerNote: planners.length === 1 ? null : planners.length ? `more than one planner session: ${planners.map(s => s.reference).join(', ')}` : 'no planner session is open'};
 }
@@ -152,7 +157,7 @@ export function showOverview(v) {
 // ---- start (design D4) ----
 import {existsSync, readFileSync} from 'node:fs';
 import {resolve as resolvePath} from 'node:path';
-import {parseStart, correctedCall, recoveryOf, deriveRepo, placeFor, composePacket, launchDecision, stronger, PROFILES as ALL_PROFILES, actionIds, PAIR_SOURCES} from './lib/session-ops.mjs';
+import {claimPlanner, TargetBusy, parseStart, correctedCall, recoveryOf, deriveRepo, placeFor, composePacket, launchDecision, stronger, PROFILES as ALL_PROFILES, actionIds, PAIR_SOURCES} from './lib/session-ops.mjs';
 import {roleFor, resolvePair, TIERS} from './lib/model-roles.mjs';
 import {checkAdmission} from './lib/admission.mjs';
 import * as AD from './lib/session-adapter.mjs';
@@ -292,11 +297,22 @@ export function showStart(r, items) {
   return lines.join('\n');
 }
 
+// start's checks and effects. For --profile planner with a target, under the target lock (Sb D3), from the overlap check
+// through the stored state, so that two starts never both claim the target. {c, r}.
+export function startRun(argv, {env = process.env, cwd = process.cwd()} = {}) {
+  const once = () => { const c = startChecks(argv, {env, cwd}); return {c, r: c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c, env)}; };
+  const {options: o, items} = parseStart(argv);
+  const repo = o.profile === 'planner' && /^(change|idea) \S+$/.test(o.target ?? '') ? gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() : null;
+  if (!repo) return once();
+  try { return claimPlanner(repo, o.target, once, {env}); } catch (e) {
+    if (!(e instanceof TargetBusy)) throw e;
+    return {c: {items, options: o, plan: {}}, r: {result: 'refused', problems: [{code: 'target-busy', fix: e.message.replace(/^target-busy \(retry-safe\): /, '')}]}};
+  }
+}
 function startMain(argv) {
   const json = argv.includes('--json');
   if (argv.includes('--help')) { console.log(withContract(`usage: ${START_USAGE}`, 'session')); process.exit(0); }
-  const c = startChecks(argv);
-  const r = c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c);
+  const {c, r} = startRun(argv);
   if (r.result === 'started' && c.options.wait) r.wait = doWait([r.reference], {ceiling: c.options.ceiling ? Number(c.options.ceiling) : null});
   console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items) + (r.wait ? '\n' + Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`).join('\n') : ''));
   process.exit(r.result === 'started' ? 0 : 1);
@@ -356,10 +372,18 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
   const packet = composePacket('return', {from: me.reference, target: o.target, action: o.action, repo, branch: o.target ? (kind === 'change' ? `change/${name}` : 'ideas') : null,
     commitOfResult: commit, task: text, taskBy: o.by, note: o.target ? null : 'this is a return to the session that started the sender'});
   const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
+  if (!o.target) return returnTo({o, me, repo, packet, done, env, cwd, c});
+  // A return to a target's planner session takes the target lock from its lookup through its reopen or fresh start (Sb D3).
+  try { return claimPlanner(repo, o.target, () => returnTo({o, me, repo, packet, done, env, cwd, c}), {env}); } catch (e) {
+    if (!(e instanceof TargetBusy)) throw e;
+    return {result: 'refused', problems: [e.message], packet};
+  }
+}
+function returnTo({o, me, repo, packet, done, env, cwd, c}) {
   let dest;
   if (o.target) {
     const f = findSessions(o.target, repo, me, env);
-    const open = f.sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.label?.target === o.target && s.profile === 'planner');
+    const open = f.sessions.filter(s => openPlanner(s, o.target, env));
     if (open.length > 1) return done({result: 'left-in-records', reason: `more than one session claims ${o.target}: ${open.map(s => s.reference).join(', ')}`});
     if (!open.length) {
       if (me.reference && f.sessions.some(s => s.reference === me.reference && s.profile === 'planner')) return done({result: 'self'});

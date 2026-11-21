@@ -4,6 +4,8 @@
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
+import {withTargetLock, TargetBusy} from './target-lock.mjs';
+export {TargetBusy};
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 let catalogue = null;
@@ -36,6 +38,13 @@ export function stronger(named, rolePair) {
   return THINKING_ORDER.indexOf(named.thinking) > THINKING_ORDER.indexOf(rolePair.thinking);
 }
 
+// The one place that takes the target lock (Sb design D3). The three claimants (an action command's start, `session start
+// --profile planner`, and `session return`'s lookup through its fresh start) and the route command call it around their
+// lookup and their claim. Re-entrant: a call that already holds the lock goes on. Throws TargetBusy after the wait.
+export function claimPlanner(repo, target, fn, {env = process.env} = {}) {
+  return withTargetLock(repo, target, fn, {env});
+}
+
 // ---- start: the call (design D4) ----
 export const START_VALUED = ['--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
   '--escalation-approval', '--approval', '--covered-by', '--place', '--task-file', '--task-by', '--replaces', '--unit', '--reason',
@@ -47,7 +56,7 @@ const CLASS = {'unknown-option': 'form', 'bad-target': 'form', 'bad-profile': 'f
   'pair-unavailable': 'state', 'no-profile': 'state', 'launch-not-approved': 'approval', 'escalation-not-approved': 'approval',
   'launch-external': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
   'place-not-registered': 'state', 'place-ambiguous': 'state', 'no-caller-reference': 'state', 'host-memory': 'state',
-  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state'};
+  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form'};
 export const recoveryOf = code => RECOVERY[CLASS[code] ?? 'state'];
 
 // The distance between two option names (Levenshtein).
