@@ -321,3 +321,18 @@ Each of Sa's route-only failure modes, with the observation in Live 1 to 3 that 
 - **Setup and kit defects** found on the way were fixed with the owner's word and the run made again inside the envelope: the title-only workspace (live-1-refused), the brief (live-1-brief-defect), the workspace lock (live-3-a) and the driver's `say` save (live-3-c).
 - **Named gaps returned (8.5):** F3's `started-fresh` and `left-in-records`, and F4's `self`, were not reached live and rest on Automated Evidence.
 - **Test sessions closed.** Every run's records are in R. `paseo ls` shows no open session in T's project (`paseo-remote-exec-v2`), checked at the close of this task.
+
+## Run record (task 9.1)
+
+- **Tip.** Readiness ran at `7a56682c8`. The kit fixes made during group 8 each rebuilt T from K at the tip then; the last build, used for live-3-b to d, is described in "8.4 Live 3, run live-3-a". Delivery ends at `386ac88fb` plus the commit that closes group 9.
+- **T's commits** (`~/Dev/paseo-remote-exec-v2`, no remote): `f13a9fa` (import of paseo-remote-exec at `46aa3f71`), `3cb2452` (v1 removed), `2f364f0` (kit installed), `962d587` (settings, the recorded fixture; tree `141ec8b60ef907a4eea03bb6f7658b227b464b63`). T is reset to that fixture after the runs. Earlier fixtures are named in 8.1 to 8.4.
+- **Commands.** Build and check: `node K/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71… --dest T --replace`, `test-env record-fixture`, `test-env check --dest T`. Runs: `node live-check/apparatus/driver.mjs start|say|end <run>` (`say approve-intent --close-when-workers 2` for live-3-d), and `driver.mjs verify R/<run>`. No model: `node live-check/apparatus/rehearse.mjs`. The driver uses only `osgk session` start, send, read, find and close, and `paseo ls`, `inspect` and `logs`.
+- **Pair.** Asked for: `claude-bridge/claude-sonnet-5-5`, thinking `medium`, for the `planner`, `worker` and `live-check` roles. Observed in every copied session file of live-1, live-2 and live-3-b to d: provider `claude-bridge`, model `claude-sonnet-5-5`, thinking `medium`.
+- **Sessions used:** 16 of 20 (live-1-refused 1, live-1-brief-defect 1, live-1 3, live-2 1, live-3-a 1, live-3-b 3, live-3-c 3, live-3-d 3).
+- **Raw records.** R is `~/.cache/osgk-work/sb-live/`, one folder for each run (`live-1-refused`, `live-1-brief-defect`, `live-1`, `live-2`, `live-3-a` to `live-3-d`), each with `run.json`, `messages.jsonl`, `observations.jsonl`, `sessions/`, `after/` and `verify.json`.
+- **Limits.**
+  - The ones the owner accepted (proposal): the effectively new path is proven with no model only; the guard is a path check; the race is shown by the no-model check, not live.
+  - F3's `started-fresh` and `left-in-records`, and F4's `self`, were not reached live (8.5).
+  - A worker that ends without returning (F1's notice) was not reached live.
+  - live-3-c's records for the workers were copied after the run's end (`run.recovered`), and A2 was scored with the window that escalation 4 set.
+  - One model pair and one test project; each live form ran with one idea.
