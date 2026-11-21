@@ -78,3 +78,12 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 - **Correction:** ran `node .openspec-kit/bin/generate-agent-action-catalog.mjs`. Only four `sourceIdentity` hash lines changed (4 insertions, 4 deletions).
 - **Failing part rerun:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0. `node --test tests/governance-fact-catalog.test.mjs` → 4 pass, 0 fail.
 - **Not run:** the full declared check; Change Complete reruns it. Earlier Change Review and acceptance predate this regeneration, so a fresh Change Review follows.
+
+## Change Review round 2
+
+- **Provenance:** automatic return from Change Execute after Change Complete attempt 1 (owner approved the return: "Okay, approve"); correction `c963dc701`, prior accepted delivery `848072d00`.
+- **Coverage:** `bounded`; Stage 1 context-integrated.
+- **Checks:** the diff `848072d00..c963dc701` changes only four `sourceIdentity` lines in `.openspec-kit/docs/generated/governance-actions.html` and adds an `evidence.md` section; `generate-agent-action-catalog.mjs --check` exits 0; catalog, recovery and bash-interruption tests 14/14 pass; strict validation passed.
+- **Correction to round 1:** round 1 wrongly called the catalog drift pre-existing and unrelated. It came from this change's edit to `index.ts` and is now fixed.
+- **Acceptance:** the delivered behaviour is unchanged, so the earlier Human Acceptance (passed) still stands; completion approval ("Appprve and complete") carries forward.
+- **Result:** stable.
