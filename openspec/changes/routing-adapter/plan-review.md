@@ -7,3 +7,21 @@
 - **Readiness:** `openspec validate --strict` valid; `isPlanningComplete: true`; proposal, design, tasks done; specs skipped (`skip_specs: true`).
 - **Practice archive:** `passed`; no paths, no whitespace findings.
 - **Coverage / rigor:** `new` / Focused (new code on the shared start and route paths, owner-visible argument, paid live runs). Stage 1 isolated, read-only, review role under Model roles.
+- **Stage 1:** isolated, `pi-reviewer` on `claude-bridge/claude-opus-5-5` medium (requested = observed), session `19db47d6-a59a-4639-8f11-2214e2abd5eb`, post-check completed, reviewed `fb797940f`. Ten Review Findings (RF1–RF10).
+
+### Stage 2
+
+| Finding | Disposition | Correction (Change Update, bounded) |
+|---|---|---|
+| RF1 direction check vs route-elsewhere trailers; when checked | Accepted, plan defect | D1: route-elsewhere commit adds `Osgk-Destination: <target> <action>`; D3: admission accepts it, and checks a direction only at a session's first labelled start; later starts rest on the label. |
+| RF2 `settleRoute` returns `here` with no planner; lock order | Accepted, plan defect | D1: destination settled by a new `settleDestination` (return to open/closed planner, else explicit fresh start with its launch act); source lock released after the commit, then the destination's lock taken; never nested. |
+| RF3 no latest-admitted-action function; change destinations | Accepted, plan defect | D1/D4: no engine. The agent names the entry action (`--entry` / `--action`) as `routing.entry-action` says and states it to the owner; the started action's admission checks it. An unbuilt action stops `not-built` before anything starts. AE4 corrected. |
+| RF4 D4 vs the follow-up model | Accepted, plan defect | D4: `new idea: <name>` needs `--slug`; `unconfirmed` refused; committed follow-ups only; open or closed planner named via `find`; launch act `--covered-by "follow-up <id> taken now"` or `--approval`. |
+| RF5 to-be-closed follow-up note and settlement | Accepted, plan defect | D1: note's nine headings specified; second form requires the follow-up in "Other open items" and marks it done in the same commit; re-entry through `idea.intent`. |
+| RF6 rename vs workspace logic | Accepted, plan defect | D5: guards (unique title, no other agents); `workspaceOfFolder` falls back to a sole target-titled workspace on the folder; archive behaviour kept and stated as a risk. AE7 extended. |
+| RF7 unescaped owner words | Accepted, plan defect | D3: one line, no control characters, no `Osgk-` prefix; refused otherwise; check added. |
+| RF8 G3 overstated | Accepted, plan defect | Risks and F's `admission` text state the limit; Live 1 records whether `--owner` came from the owner's words. |
+| RF9 A3 has no proof | Accepted, plan defect | AE9: owner feedback on a built action is written as an open review line by the default `findings` route, which stops `not-built` at `review.dispose` (C6 builds it). |
+| RF10 small inaccuracies | Accepted | Why names `action-admission.mjs`; column is "Where it now lives". |
+
+- **Expected coverage of the return:** `bounded`. No protected meaning changes: outcome items 1–7, boundaries, envelope and acceptance are unchanged; the added `--entry`/`--action` keep "one call" and make the agent's existing duty under `routing.entry-action` explicit.

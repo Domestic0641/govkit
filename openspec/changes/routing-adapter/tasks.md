@@ -7,32 +7,35 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 - [ ] 1.1 `bin/lib/label.mjs`: optional GOVERNED key `direction`; `parseLabel` accepts it, `labelText` prints it, `sessionName` ignores it.
 - [ ] 1.2 `bin/action.mjs` `start` and main: `--owner "<words>"`, required when the session has no label (`needs-direction (owner-action)` refusal text of D3); stores `direction` in the label and `pendingDirection` in the state.
 - [ ] 1.3 `bin/lib/route.mjs` `message`: `Osgk-Direction:` trailer; `route` passes and then drops `pendingDirection` after the first commit, as `pendingContext`.
-- [ ] 1.4 `bin/lib/action-admission.mjs` `admit`: verify `route <commit>` and `follow-up <id>` directions (D3); `direction-unverified (stop)` on failure. Route-started sessions (`settleRoute`, `doReturn` fresh path) get `direction: route <commit>`.
+- [ ] 1.4 `bin/lib/action-admission.mjs` `admit`: verify `route <commit>` (`Osgk-To`/`Osgk-Target` or `Osgk-Destination`) and `follow-up <id>` directions at the first labelled start only (D3); `direction-unverified (stop)` on failure. Route-started sessions get their direction in the initial state.
+- [ ] 1.4a `--owner` validation: one line, no control characters, no `Osgk-` prefix (D3).
+- [ ] 1.4b F helper `admission`: state the limit that the words are recorded, not verified (D3, RF8).
 - [ ] 1.5 Checks for Automated Evidence 5 in `bin/check-actions.mjs` and `bin/check-session.mjs`.
 
 ## 2. The trace check (D2)
 
 - [ ] 2.1 New `bin/lib/trace-table.mjs` `traceGaps(entryText)` with the two accepted cell forms.
-- [ ] 2.2 `bin/action.mjs` `route`: call it for withdraw and route elsewhere's second form; `trace-incomplete (retry-safe)` refusal listing rows; nothing committed.
+- [ ] 2.2 `bin/action.mjs` `route`: call it for withdraw and route elsewhere's second form; `trace-incomplete (retry-safe)` refusal listing rows; nothing committed. The second form also requires the to-be-closed follow-up in "Other open items" (`open-items-incomplete`).
 - [ ] 2.3 Checks for Automated Evidence 3 in `bin/check-actions.mjs` (replacing group 14's "route elsewhere is never refused" only where the second form now checks the trace).
 
 ## 3. Route elsewhere reaches the target (D1)
 
-- [ ] 3.1 `bin/action.mjs` main and `route`: `--to` parsing, refusals (missing, wrong route, missing destination, self).
-- [ ] 3.2 First form: the to-be-closed follow-up via `addFollowUp`; destination entry action per D1; `settleRoute` to the destination under the target lock; packet with intent, research and commit; `not-built` stop for an unbuilt destination action.
-- [ ] 3.3 Second form: trace check, disposition commit, `closed: … absorbed by <to> @ <commit>`, no action entered.
+- [ ] 3.1 `bin/action.mjs` main and `route`: `--to` and `--entry` parsing, refusals (missing, wrong route, missing destination, self).
+- [ ] 3.2 First form: `Osgk-Destination` trailer; the to-be-closed follow-up via `addFollowUp` with D1's note; packet with intent, research and commit.
+- [ ] 3.2a New `settleDestination` (D1): source lock released after the commit, destination lock taken after; unbuilt entry → `not-built`, nothing started; open or closed planner → `doReturn`; none → `startRun` with the launch act; `direction: route <commit>`.
+- [ ] 3.3 Second form: trace and open-items checks, disposition commit marking the follow-up done, `closed: … absorbed by <to> @ <commit>`, no action entered.
 - [ ] 3.4 Replace `check-actions.mjs`'s `not-built … governance.routing` expectation (line ~631) and add Automated Evidence 2 for `idea.intent` and `change.propose`.
 
 ## 4. `--from-follow-up` (D4)
 
-- [ ] 4.1 `bin/session.mjs` `startChecks`/`startRun`: option parsing and exclusivity, destination mapping, `no-destination` refusal, existing-planner result, packet and first message, under `claimPlanner`.
+- [ ] 4.1 `bin/session.mjs` `startChecks`/`startRun`: option parsing and exclusivity, `--action` (default `idea.intent` for `new idea:`), `--slug` for a new idea, refusals (`not-committed`, `unconfirmed`, `not-built`), open-or-closed planner result via `find`, launch act, packet and first message, under `claimPlanner` (D4).
 - [ ] 4.2 `doBranch` with `--from-follow-up`.
 - [ ] 4.3 Remove the R2a refusal; update `check-session.mjs` group 13 and `check-interface.mjs` line ~166; add Automated Evidence 4 including the 5-round race case.
 
 ## 5. Entry table and rename (D5, D6)
 
 - [ ] 5.1 New `bin/lib/entry-table.mjs`; `bin/osgk.mjs` `usage()` prints it with built/not built; `check-interface.mjs` compares it with CA A2 (Automated Evidence 6).
-- [ ] 5.2 `bin/lib/session-adapter.mjs` `workspaceRename`; call from the label store per D5's conditions; failure is a printed note only.
+- [ ] 5.2 `bin/lib/session-adapter.mjs` `workspaceRename`; call from the label store per D5's conditions and guards; `workspaceOfFolder` fallback; failure or skip is a printed note only.
 - [ ] 5.3 Stub-Paseo checks for Automated Evidence 7 in `check-session.mjs`.
 
 ## 6. Text, trace rows and docs
@@ -40,6 +43,7 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 - [ ] 6.1 F: `routing.entry-action` (names `./osgk help`); helper `admission` (idea/change kinds, recorded direction); command `session` (`start`, `branch`, `--from-follow-up` built) and `session-label` (`direction`); `idea.intent` and `change.propose` route elsewhere (`--to`, two forms); `sessions.from-a-follow-up` and the "Two things are not built yet" paragraph (only the reviewer profile stays unbuilt).
 - [ ] 6.2 CA A2 (printed by `osgk help`) and A4 (`--to`, second form). HA L3 and the Paseo rename row (built).
 - [ ] 6.3 One row in `trace/table/` for each changed sentence of F; `node bin/trace.mjs check` passes.
+- [ ] 6.3a Check for Automated Evidence 9 (owner feedback through the default `findings` route) in `bin/check-actions.mjs`.
 - [ ] 6.4 All K checkers pass at this group's commit (Automated Evidence 1); Automated Evidence 8 scope diff recorded.
 
 ## 7. Live proof (D7)
