@@ -161,3 +161,13 @@ This section starts a new count: it follows owner direction given after control 
 - **Assessment.** The owner's words cover the behaviour; the plan records did not follow. Recording it preserves the meaning, so the planner settles it.
 - **Correction.** D2 "No planner lookup for a worker" and a new D3 paragraph "The workspace". No task changes; HA and F follow through Change Execute.
 - **Plan Review of the correction.** Coverage `bounded`, rigor Verification, in this session. D2 and D3 agree with `K/bin/session.mjs:265-279`. **The plan is stable.**
+
+## The 50-start check's rounds (owner direction after Change Review round 3)
+
+This section starts a new count: it follows owner direction given after control returned.
+
+- **Source.** The owner noticed slow tests and asked the planner to check them. Timed on a clean copy of `13294a143` (load 10 to 13 on 4 CPUs): check-session 413 s, of which group 12, the 50-start check, took about 422 s (450 locked rounds of two node processes, plus 20 bypassed rounds). Everything else was under 100 s per checker. The planner asked: "Do you approve 5 rounds per pair by default, with the full 50 run once per change and recorded in the evidence?" The owner answered "Approve".
+- **Assessment.** Changes the evidence plan's frequency, not what is proved: the full 50 still runs once and is recorded. Bounded.
+- **Correction.** Proposal Automated Evidence 3 gains the frequency sub-bullet (the quoted preview is unchanged); design's "The 50-start check"; new task group 10 (10.1 to 10.3).
+- **Note on sessions.** Round 3 of Change Review (`findings.md`) was run by a second planner session, "Plan #2" (`2bca95c6`), started when this session was in a turn as the RN1 delivery returned. Its result is kept: it read the diff and ran a mutation check. This session continues as the planner.
+- **Plan Review of the correction.** Coverage `bounded`, rigor Verification, in this session. Proposal, design and tasks agree; no other evidence label or the budget changes. **The plan is stable.** Change Execute does group 10, then returns here for Change Review (bounded, in this session).

@@ -93,3 +93,9 @@ Design D8 is the specification.
 - [x] 9.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed; the sessions used out of 20; where the raw records are in R; and the limits.
 - [x] 9.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result in one line, the gaps returned, what was not tested, and how to look at T's project list in Paseo (Human Acceptance 1).
 - [x] 9.3 Run the checkers, `node .openspec-kit/bin/openspec-native.mjs validate routes-that-start-sessions --strict` and `git status` (expected clean after the commit). Commit, and hand the delivery to Change Review.
+
+## 10. The 50-start check's rounds (owner, 2026-11-21, after Change Review round 3)
+
+- [ ] 10.1 In `K/bin/check-session.mjs` group 12, make the default 5 rounds for each pair of `CLAIMANT_PAIRS`, with `OSGK_RACE_ROUNDS` still overriding it; keep the copy with the lock removed as it is. Say in the group's title and printed line how many rounds ran.
+- [ ] 10.2 Run `OSGK_RACE_ROUNDS=50 node K/bin/check-session.mjs` once at the tip and record in `<C>/evidence.md` under Automated Evidence 3: the tip, the rounds, the result, and the time. Record the time of an ordinary run of group 12 too.
+- [ ] 10.3 Run the checkers, `rehearse.mjs` and `validate --strict`; update the owner summary's Automated Evidence 3 line to say where the 50-round proof was run.
