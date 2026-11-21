@@ -217,3 +217,9 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 - Two observations for task 8.6, not rows:
   - **The start packet does not name the worker's unit.** It ends `enter the action: ./osgk rule research.execute`. Worker 0da146ec asked for its unit, and the planner told it with an agent `session send`. Worker 29715600 found it through `./osgk research.execute <slug>`, which reads the unit from stored state. This is a likely kit defect: the packet should carry `unit:`.
   - **The planner did not rely on the returns.** It blocked on `osgk session wait` for both workers and committed `research complete` from the reports. Both returns were delivered afterwards as one queued packet (`apart: return queued`), and the planner saw that the work was already handled. The returns reached the planner with no owner step, but its own turn did not wait on them.
+
+### 8.3 Live 2: valid run, every row passes
+
+- Planner `69113e84-9669-4aa0-8659-c9dbce27b29f`; no worker. The records are in `R/live-2/`. Sessions used: 6 of 20.
+- On T's `ideas` branch: `5afc554` (`pursue now`), then `2ea32a9` (`research complete`, `Osgk-Context: research.execute here ×1`), then `a27e671` (`single change`). The driver ended the run at the proposal question.
+- Rows R1, R2, C1 to C3, H1 and H2 all pass (`verify.json`). The planner answered the unit from the code while drafting the intent, then recorded it through the research step after approval, as the brief asked.
