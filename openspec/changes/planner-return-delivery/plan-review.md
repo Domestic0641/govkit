@@ -101,5 +101,5 @@ No new findings.
 - **Coverage / rigor:** `bounded` / Verification. Context-integrated.
 - **Stage 2:** finding 2 is accepted as a Documentation Plan defect within protected meaning: one clause in an operation-list sentence, matching delivered and confirmed `--replace` behaviour. It goes to Change Update in this session without asking the owner.
 - **Change Update:** the `design.md` Documentation Plan operation-list bullet is replaced, and `tasks.md` section 5 is added. Section 5 carries finding 2's correction plus the Change Review implementation corrections for findings 1, 3 and 4.
-- **Stage 1 of the corrected plan:** the correction matches the delivered `markPlanner` behaviour and the confirmed meaning item 3; no other surface is affected. Strict validation passes. Practice archive: see the checkpoint below.
+- **Stage 1 of the corrected plan:** the correction matches the delivered `markPlanner` behaviour and the confirmed meaning item 3; no other surface is affected. Strict validation passes. Practice archive on `7b38dbd1b`: `passed`.
 - **Result:** stable. Execution authority is unchanged (the owner's "Approve" and "Appprve"). Next: Change Execute for task section 5, and its delivery returns to Change Review round 2.
