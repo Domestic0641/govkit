@@ -74,3 +74,23 @@ The correction is applied across all plan files:
 - **Entry:** automatic, from the Change Update of round 1.
 - **Coverage / rigor:** `bounded` / Focused, so Stage 1 runs context-integrated in this session. It is round 2 in the current count.
 - **Readiness:** see the checks below. The practice archive is rerun on the round 2 checkpoint.
+- **Practice archive** on `eff49d22f`: `passed`, no paths. Strict validation passes.
+
+### Stage 1 (context-integrated)
+
+Checked the correction against findings 1–8 and the owner's Q1 and Q2 decisions:
+
+- **Findings 1–8:** each has an owning design decision, spec scenario, task and evidence case.
+- **Superseded text:** none survives. "One wait only", "waiting again is out of scope" and the `/tmp` state are all gone, and the remaining "never a wait" mentions quote the sentence being replaced.
+- **Live check:** the E6 effects grow only to scratch sessions (a task sent to the scratch worker, which is then stopped and archived, and a second return send to the scratch planner). E6 now has a finite retry allowance and stop conditions.
+- **Requirements:** each is under 500 characters.
+
+No new findings.
+
+### Stage 2
+
+- **Result:** stable.
+- **Automated Evidence:** E1–E6 as planned. E6 is run by Change Execute.
+- **Human Acceptance:** none planned beyond Change Review.
+- **Execution authority:** the owner's "Approve" of the planning meaning (2026-11-21) and "Appprve" of the round 1 correction.
+- **Next:** launch Change Execute in a fresh session.
