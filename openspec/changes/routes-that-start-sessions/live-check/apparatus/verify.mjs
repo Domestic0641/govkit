@@ -35,7 +35,10 @@ export function verify(dir) {
   for (const o of obs) for (const s of o.sessions) latest.set(s.id, {...latest.get(s.id), ...s, labels: s.labels ?? latest.get(s.id)?.labels});
   const all = [...latest.values()], states = new Map(all.map(s => [s.id, sessionOf(dir, s.id)]));
   const profileOf = s => s.labels?.['osgk-profile'] ?? states.get(s.id)?.states.findLast(x => x.profile)?.profile ?? null;
-  const targetOf = s => s.labels?.['osgk-target'] ?? null;
+  // the harness's labels when it reports them; else the session's stored state (Paseo's inspect carries no labels)
+  const stateOf = s => states.get(s.id)?.states.findLast(x => x.profile) ?? null;
+  const targetOf = s => s.labels?.['osgk-target'] ?? (stateOf(s)?.label?.target ? stateOf(s).label.target.replace(' ', '-') : null);
+  const unitOf = s => stateOf(s)?.unit ?? s.name?.match(/unit (\S+)/)?.[1] ?? null;
   const planners = all.filter(s => profileOf(s) === 'planner');
   const workers = all.filter(s => profileOf(s) === 'worker' && targetOf(s) === target);
   // C: one planner session for the idea, the one the driver started, through the action command and session find
@@ -53,12 +56,13 @@ export function verify(dir) {
   const reports = (research.match(/^kind: report$/gm) ?? []).length;
   const unitsLeft = rcm[0] ? rcm[0].files.filter(f => f.startsWith(`ideas/${slug}/research/`)) : [];
   if (run.form === 'apart') {
-    row('A1 two research workers for the idea, each on its own unit', workers.length === 2 && new Set(workers.map(s => s.name?.match(/unit (\S+)/)?.[1] ?? s.id)).size === 2, `workers: ${workers.map(s => `${s.id} ${s.name}`).join('; ') || 'none'}`);
+    row('A1 two research workers for the idea, each on its own unit', workers.length === 2 && new Set(workers.map(unitOf).filter(Boolean)).size === 2, `workers: ${workers.map(s => `${s.id} unit ${unitOf(s)}`).join('; ') || 'none'}`);
     const firstWorker = Math.min(...workers.map(s => Date.parse(obs.find(o => o.sessions.some(x => x.id === s.id))?.t ?? '9999')));
     const sends = lines(dir, 'messages.jsonl'), after = sends.filter(m => Date.parse(m.t) > firstWorker && (!rcm.length || true));
     const rcAt = rcm.length ? Date.parse(obs.find(o => o.what && o.sessions)?.t ?? 0) : null;
     row('A2 no owner message was sent while the workers were out', workers.length && after.length === 0, `messages after the first worker: ${after.map(m => m.key).join(', ') || 'none'}`);
-    const returns = workers.map(w => states.get(w.id)?.calls.some(c => /osgk research\.execute --route ['"]?return/.test(c.cmd))).filter(Boolean).length;
+    // a worker returned when its return route printed `apart: return <delivered|queued|reopened|started-fresh>`
+    const returns = workers.filter(w => (states.get(w.id)?.results ?? []).some(r => /^apart: return (delivered|queued|reopened|started-fresh)\b/m.test(r.text))).length;
     const got = pl.user.filter(u => /^\[osgk session return\]/m.test(u.text)).length;
     row('A3 both workers returned and the planner received the returns', returns === 2 && got >= 1, `workers that ran the return route: ${returns}; return packets in the planner: ${got}`);
     row('A4 research complete commits both units\' reports and the Osgk-Context line', rcm.length === 1 && ctx === 'research.execute fresh ×2' && reports >= 2 && !unitsLeft.length,

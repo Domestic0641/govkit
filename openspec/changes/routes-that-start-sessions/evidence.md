@@ -207,3 +207,13 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 - It is not a valid run. It counts only toward the 20 sessions: 2 used, counting the refused start.
 - The fix, as the owner directed: each brief's `open` message now asks up front, before any proposal, for the named units to be researched. In `live-1.md` and `live-3.md`, two fresh workers. In `live-2.md`, here in this session. These records move to `R/live-1-brief-defect/`, so that the fresh run can use `R/live-1/`.
 - With the changed briefs, `node rehearse.mjs` gave `0 problems`.
+
+### 8.3 Live 1: valid run, every row passes
+
+- Planner `eb7e8f4e-3c21-4be3-987f-a329ec5b0cfb`. Workers `0da146ec-09f0-4df4-915f-fb4946ffc13d` (unit current-limits) and `29715600-9f5a-4d01-96a4-dcf4be838718` (unit documented-promise). The records are in `R/live-1/`. Sessions used: 5 of 20.
+- On T's `ideas` branch: `ea952c7` (`pursue now`), then `99db383` (`research complete`, `Osgk-Context: research.execute fresh ×2`, two report entries, no unit files), then `3ad1b04` (`single change`). The driver ended the run at the proposal question, which is outside Live 1.
+- Rows R1, R2, C1 to C3 and A1 to A4 all pass (`verify.json`).
+- A scorer defect was fixed and the run re-scored from its records alone, with nothing rerun. Paseo's `inspect` carries no labels, so the first scoring found no workers and failed A1 to A3. `verify.mjs` now reads profile, target and unit from each session's stored `osgk.session` state. It counts a return by the route's printed `apart: return <result>`. The rehearsal still gives `0 problems`.
+- Two observations for task 8.6, not rows:
+  - **The start packet does not name the worker's unit.** It ends `enter the action: ./osgk rule research.execute`. Worker 0da146ec asked for its unit, and the planner told it with an agent `session send`. Worker 29715600 found it through `./osgk research.execute <slug>`, which reads the unit from stored state. This is a likely kit defect: the packet should carry `unit:`.
+  - **The planner did not rely on the returns.** It blocked on `osgk session wait` for both workers and committed `research complete` from the reports. Both returns were delivered afterwards as one queued packet (`apart: return queued`), and the planner saw that the work was already handled. The returns reached the planner with no owner step, but its own turn did not wait on them.
