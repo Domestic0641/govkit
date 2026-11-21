@@ -102,3 +102,9 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 - **Links:** the only internal link (`evidence/live-timeout-check.md`) is relative within the change and resolves from the archive. No incoming links to the active path.
 - **Roadmap:** standalone change, no roadmap write and no strategic follow-up.
 - **Pre-integration check:** see attempt 2 pre-archive gate (tree `103fd901ca1898e03d3eee902406228beac9d65a`, pass). The integration step may report `reused` when the tree differs only in this archived evidence.
+
+## Change Complete attempt 2: pre-integration check at integration
+
+- **X (checked in rehearsal):** `103fd901ca1898e03d3eee902406228beac9d65a` (pass). **T:** `bd9ba52b47fe6d9a144a4a4a5ec2b0aec405deba`.
+- **I (integrated tree, before this note):** `7679aa9f46a24b4b4d19a2e667a37e3b9569e92f`, run through a throwaway two-parent commit.
+- **Result:** `pre-integration check: reused from 103fd901ca1898e03d3eee902406228beac9d65a`. Reason `only-evidence-differs`. This is reuse, not a fresh pass.
