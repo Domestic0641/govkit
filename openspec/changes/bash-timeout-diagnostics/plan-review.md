@@ -10,3 +10,10 @@
   - **Disposition:** accepted plan defect; bounded correction through same-session Change Update. The limit-and-source rule moved into a new ADDED requirement "A native Bash timeout report names its limit and source"; the original requirement is left unmodified. Meaning unchanged.
 - **Stage 1 findings (after correction):** none blocking. Outcome and plan match the confirmed meaning; out-of-scope items are kept out; the one material uncertainty (Pi's ordering of the stored message and `execute`) has a truthful "unknown" fallback and a Linux live check (task 3.2) that returns to planning if it fails. Description text is a machine-consumed tool schema, so an exact-meaning test is proportional. No Windows effects.
 - **Acceptance preview:** Automated Evidence: tasks 1.2, 2.3, 3.1. Human/live observation: task 3.2 recorded in `evidence.md`.
+
+## Round 2 (bounded return from Change Update)
+
+- **Baseline:** `update:` commit splitting the requirement; clean.
+- **Coverage / rigor:** `bounded`; Verification, context-integrated.
+- **Archive rehearsal:** `passed`. Strict validation passed.
+- **Result:** stable. No open findings.
