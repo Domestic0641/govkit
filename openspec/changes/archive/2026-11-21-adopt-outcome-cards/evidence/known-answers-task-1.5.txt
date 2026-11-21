@@ -1,0 +1,25 @@
+ok   the scratch tables without a defect
+       0 problems
+ok   check 1: a sentence with no row
+       PROBLEM demo.act: sentence look 3 has no row
+ok   check 2: a kept sentence whose words changed
+       PROBLEM demo.rule 1.1–1.2: sentence 1.1 is not word for word in the rule demo.rule: "**The boundary.** Never change the demo without a yes.…"
+ok   check 3: a removal with no Trace
+       PROBLEM demo.act look 2: "removed · repeats" needs a Trace
+ok   check 4: a repeat whose carrier reaches no card
+       PROBLEM demo.act look 2: removed as a repeat, but nothing it names reaches the card demo.act (named: demo.rare)
+ok   check 5: a code row on a command that is not built
+       PROBLEM demo.fact 1.2: a code row names no built command (named: demo-unbuilt)
+ok   check 6: a new sentence that is not listed
+       PROBLEM demo.rule: sentence 1.3 of the text now is no kept sentence, comes from no one row, and is not listed under "New text": "Always tell the auditor.…"
+ok   check 7: a stop that is gone and not listed
+       PROBLEM demo.act: `decide`, Stop changed is not listed under "Structural changes"
+ok   check 8: a fetched rule that a step lists in Ref
+       PROBLEM demo.rare: fetched, and the Ref of demo.act `look` lists it
+ok   check 9: a Definition over 300 bytes
+       PROBLEM demo.fact: the Definition is 375 bytes, over 300
+ok   check 10: a mark that names no item
+       PROBLEM demo.act look 1: the mark names the item "C9", not one of Sb, C4, C5, C6, after cutover
+ok   check 11: a reference copy with one byte changed
+       PROBLEM reference/framework-before-m3.md: its sha256 is 82af347f7a14…, and trace/README.md records c37cd38b0cd4…: the reference copy is changed
+12 of 12 known answers hold

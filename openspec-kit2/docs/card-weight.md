@@ -60,6 +60,10 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   standing line (schema §8b). The harness loads it once for a session.
 - **A card** carries each `pasted` rule its steps cite. The rule is shown in
   full the first time the session is given it, and in one line after that.
+- **The agent** fetches a `fetched` rule with `osgk rule <id>` when it sees
+  the situation that names the rule. A card shows nothing of it under its
+  rules: a line of a step, or of a rule the session holds, names the
+  situation and the command (schema §8b; `docs/placement-model.md`).
 - **A card arrives in parts** of at most 40,000 bytes, each run plainly; the
   design was chosen by W3's live comparison (schema §8b).
 - **A command** delivers a `linked` rule at the moment it applies. The
@@ -67,10 +71,11 @@ Schema §8b, "Rule delivery", is the full statement. In brief:
   "**Delivers.**". After W1 no rule is `linked`: every candidate failed
   schema §8b's test.
 
-Every card that cites a rule shows that rule's summary, the rule's
-`Summary` field (schema §8): in the always-on list, as the one line for a
+Every card that pastes a rule, or shows it in one line, shows that rule's
+summary, the rule's `Summary` field (schema §8): as the one line for a
 `pasted` rule given in full earlier in the session, and as the one line
-for a `linked` rule. The summary is one or two sentences for the agent,
+for a `linked` rule. A card does not repeat the always-on list: it says in
+one sentence that the always-on rules are in the instruction file. The summary is one or two sentences for the agent,
 at most 350 bytes, and the projection counts it in each one-line form.
 
 ## The reference small change
@@ -146,31 +151,34 @@ is larger.
 
 Each limit is the figure plus 10%, rounded up to the next whole
 kilobyte (1,000 bytes). The figures are those measured after change
-`slim-rules-and-static-text` (roadmap item M1). It is a growth limit, not
+`adopt-outcome-cards` (roadmap item M3). The limits were set from the
+figures before that change's independent reading; the corrections after the
+reading added up to 6% to a card and took none over its limit, so
+the limits stand and the figures shown are the ones measured after them. It is a growth limit, not
 a claim of parity with v1. Each card has its own limit, so a small card
 cannot grow to the size of the largest without anyone seeing it.
 
 | Limit | C1 | Measured | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,452 | 72,510 | 80,000 |
-| `idea.research` | 131,940 | 53,058 | 59,000 |
-| `research.execute` | 84,834 | 29,323 | 33,000 |
-| `idea.propose-sequence` | 131,359 | 63,647 | 71,000 |
-| `change.propose` | 164,986 | 86,264 | 95,000 |
-| `change.write` | 151,306 | 78,720 | 87,000 |
-| `change.execute` | 178,702 | 88,353 | 98,000 |
-| `execute.worker` | 105,127 | 33,741 | 38,000 |
-| `change.complete` | 192,978 | 93,505 | 103,000 |
-| `review.planning` | 210,928 | 107,456 | 119,000 |
-| `review.delivery` | 173,358 | 81,151 | 90,000 |
-| `review.worker` | 73,429 | 18,497 | 21,000 |
-| `review.dispose` | 164,760 | 90,491 | 100,000 |
-| Static rule text | — | 38,133 | 42,000 |
-| Reference small change, designed | 1,325,837 | 547,353 | 603,000 |
-| Reference small change, in full | 1,325,837 | 756,099 | 832,000 |
+| `idea.intent` | 148,452 | 36,438 | 40,000 |
+| `idea.research` | 131,940 | 24,307 | 26,000 |
+| `research.execute` | 84,834 | 11,323 | 12,000 |
+| `idea.propose-sequence` | 131,359 | 39,251 | 43,000 |
+| `change.propose` | 164,986 | 53,865 | 57,000 |
+| `change.write` | 151,306 | 70,994 | 76,000 |
+| `change.execute` | 178,702 | 69,388 | 75,000 |
+| `execute.worker` | 105,127 | 24,523 | 27,000 |
+| `change.complete` | 192,978 | 81,786 | 89,000 |
+| `review.planning` | 210,928 | 88,876 | 96,000 |
+| `review.delivery` | 173,358 | 71,603 | 77,000 |
+| `review.worker` | 73,429 | 18,794 | 21,000 |
+| `review.dispose` | 164,760 | 75,983 | 82,000 |
+| Static rule text | — | 36,474 | 40,000 |
+| Reference small change, designed | 1,325,837 | 445,589 | 483,000 |
+| Reference small change, in full | 1,325,837 | 606,895 | 653,000 |
 
 "Measured" is a card's full size, the static rule text's size, or the
-total, measured after item M1. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
+total, measured after item M3. "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.
 
 **The designed limit is confirmed (owner, 2026-11-18).** The limit for the
 reference small change, designed, assumes that a `pasted` rule is printed
@@ -208,6 +216,41 @@ of "The budget":
 The Statements alone fell from 46,893 to 37,277 bytes for the static
 items and from 166,586 to 116,503 bytes for the pasted rules. The rules and
 topics as they stood before M1 are in `reference/rules-before-m1.md`.
+
+## After M3
+
+Change `adopt-outcome-cards` (roadmap item M3) rewrote the thirteen
+actions as short opening lines and lists, sorted every rule, topic and
+fact by `docs/placement-model.md`, and made the rare parts rules that the
+agent fetches. In bytes, as built, with the limits of "The budget", which
+were set from the figures before the change's independent reading (the
+change's design, D11); the figures shown are those after its corrections:
+
+| Item | At the base | After M3 | Limit |
+|---|---|---|---|
+| `idea.intent` | 72,510 | 36,438 | 40,000 |
+| `idea.research` | 53,058 | 24,307 | 26,000 |
+| `research.execute` | 29,323 | 11,323 | 12,000 |
+| `idea.propose-sequence` | 63,647 | 39,251 | 43,000 |
+| `change.propose` | 86,264 | 53,865 | 57,000 |
+| `change.write` | 78,720 | 70,994 | 76,000 |
+| `change.execute` | 88,353 | 69,388 | 75,000 |
+| `execute.worker` | 33,741 | 24,523 | 27,000 |
+| `change.complete` | 93,505 | 81,786 | 89,000 |
+| `review.planning` | 107,456 | 88,876 | 96,000 |
+| `review.delivery` | 81,151 | 71,603 | 77,000 |
+| `review.worker` | 18,497 | 18,794 | 21,000 |
+| `review.dispose` | 90,491 | 75,983 | 82,000 |
+| Static rule text | 38,133 | 36,474 | 40,000 |
+| Reference small change, designed | 547,353 | 445,589 | 483,000 |
+| Reference small change, in full | 756,099 | 606,895 | 653,000 |
+
+"At the base" is the figure after item M1, at `main@46e1b8689`. The
+reference small change keeps its three sessions: the form in which one
+session runs the whole chain (`work.handed-on`) is not built, so it has no
+figure. A fetched rule is not counted in any figure: a session prints it
+only when its situation arises. The actions as they stood before M3 are
+in `reference/framework-before-m3.md`.
 
 ## How the budget changes
 

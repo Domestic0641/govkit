@@ -58,7 +58,13 @@ process.exit(2);
 }
 // ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
 const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
-const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
+// The trial: a route refuses an empty Self-check section, so a fixture that writes a record with `record.mjs write` also writes
+// the section's text, as the agent does after the helper.
+const SELF_CHECK = 'Checked: the list. Uncertain: none. Differs from the approval: no difference.';
+const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); } catch {} };
+const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
+  if (fill && script === 'bin/record.mjs' && args[0] === 'write' && r.status === 0 && args.includes('--file')) fillSelfCheck(args[args.indexOf('--file') + 1]);
+  return {status: r.status, out: r.stdout, err: r.stderr}; };
 const labelled = (dir, ref, label, cwd) => ({PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
 // The card's parts put in a fixture session's record as tool results, as a session that read them whole holds them (D10, a
 // route's card check). With no card file for the session, a small card for the action is made first.
@@ -115,6 +121,8 @@ await group(1, 'the label check and admission: each row of D3\'s two tables; a r
       r = L(label, {route});
       expect(p, !r.ok && r.code === 'label-elsewhere' && r.kind === 'owner-action' && /session-label clear/.test(r.message) && r.label === label, `${what}: a ${route ? 'route' : 'start'} is not refused label-elsewhere (owner-action) with the label`);
     }
+  // Context: either (schema §6a) is read as same until a command hands work on (roadmap items Sb, C5); fresh stays fresh.
+  expect(p, AD.resolveContext('either') === 'same' && AD.resolveContext('fresh') === 'fresh' && AD.resolveContext('same') === 'same', `Context either is not read as same: ${AD.resolveContext('either')}`);
   // The admission table, on a scratch repository.
   const repo = scratchRepo(join(TMP, 'g1-repo'), [
     {files: {'ideas/open/idea.md': recordText(entry(1, 'intent')), 'ideas/open/ledger.md': recordText(entry(1, 'review'))}},
@@ -245,12 +253,17 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
     expect(p, /^delivery: \d+ parts$/m.test(rb) && rb.includes('./osgk rule <id>'), `${action}: the run block lacks the delivery line or the rule line`);
     if (action === 'change.propose') expect(p, rb.includes('--route "meaning written" --decided single-change-or-sequence=<single change | sequence item> --change <name>') && rb.includes('from the primary checkout or from the change\'s worktree'), 'change.propose: meaning written lacks --decided, --change or where it may run');
     // facts
-    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'project.spec-text'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'sequence.item-status', 'project.spec-text']}[action];
+    // Schema invariant 10: a slot for exactly the printed facts the action's steps cite, each filled, and no slot left empty on the card.
+    const want = {'idea.intent': ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised'], 'idea.research': [], 'idea.propose-sequence': ['project.context'], 'change.propose': ['project.context', 'idea.summary', 'sequence.item-status']}[action];
+    const printed = [...new Set(a.steps.flatMap(s => s.ref?.facts ?? []))].filter(id => String(doc.facts.find(f => f.id === id)?.fields.Use).trim() === 'always');
+    expect(p, JSON.stringify([...printed].sort()) === JSON.stringify([...want].sort()), `${action}: the printed facts its steps cite are ${printed.join(', ') || 'none'}, expected ${want.join(', ') || 'none'}`);
+    expect(p, JSON.stringify(Object.keys(r.facts).sort()) === JSON.stringify([...printed].sort()), `${action}: the start filled ${Object.keys(r.facts).join(', ') || 'no slot'}, not exactly the printed facts ${printed.join(', ') || 'none'}`);
+    expect(p, !/<!-- slot: fact /.test(t), `${action}: the card has an empty fact slot`);
+    expect(p, printed.length ? t.includes('\n# Facts\n') : !t.includes('\n# Facts\n'), `${action}: the Facts section ${printed.length ? 'is missing' : 'is shown with no printed fact'}`);
     for (const f of want) expect(p, !t.includes(`<!-- slot: fact ${f} -->`) && typeof r.facts[f] === 'string' && t.includes(r.facts[f]), `${action}: fact slot ${f} is not filled`);
     if (want.includes('project.inventory')) expect(p, /specs: alpha/.test(r.facts['project.inventory']), `${action}: project.inventory does not list the specs`);
     if (want.includes('idea.summary')) expect(p, r.facts['idea.summary'].includes('- one: intent 1 summary, revised'), `${action}: idea.summary is not the latest intent's summary`);
     if (want.includes('sequence.item-status')) expect(p, /1\. first — not started/.test(r.facts['sequence.item-status']), `change.propose: sequence.item-status: ${r.facts['sequence.item-status']}`);
-    if (want.includes('project.spec-text')) expect(p, r.facts['project.spec-text'].includes('./osgk openspec-show <name>'), `${action}: project.spec-text is not the command`);
     // rules: the held one in one line, the others in full
     if (rule) expect(p, !t.includes(`## Rule \`${rule}\` · `) && new RegExp(`^- \\*\\*.*\\(\\\`${rule.replace('.', '\\.')}\\\`\\)`, 'm').test(t.slice(t.indexOf('## Rules given in full earlier'))), `${action}: the held rule ${rule} is not in one line`);
     const full = run(action, 'one', me, {full: true});
@@ -595,9 +608,9 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   const committed = G(s.repo, ['show', 'ideas:ideas/one/idea.md']);
   expect(p, committed.includes('route: left for now\n') && !committed.includes('route: pending') && readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') === committed, 'end: route: pending is not filled, or the draft differs from the commit');
   expect(p, G(s.repo, ['log', '--format=%H', 'ideas', '--']).trim().split('\n').length === 2 && G(s.repo, ['log', '--format=%H', 'main', '--']).trim().split('\n').length === 1, 'end: not exactly one commit on ideas');
-  // a route with no draft commits nothing
+  // a route with no draft commits nothing (the trial: not `withdraw`, which an idea with committed records cannot take without its disposition; cases 3.5 b to e)
   const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
-  r = route(s, 'withdraw');
+  r = route(s, 'left for now');
   expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output) && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `no draft: ${r.error ?? r.output}`);
   // next to a built action in the same context: pursue now, then the start of idea.research in the same call
   s = setup('next'); intent(s);
@@ -647,6 +660,84 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   // from the shell: --route with --decided parsing; outside a session
   const m = nodeRun('bin/action.mjs', ['idea.intent', '--route', 'left for now'], {cwd: s.repo});
   expect(p, m.status === 1 && /^no-session \(stop\)/.test(m.err), `outside a session: ${m.status} ${m.err}`);
+  return p;
+});
+
+// Group 14, the trial's commands (trial design D5, items 1 and 2; no model): a route refuses an empty Self-check section; `withdraw`
+// refuses an idea with committed records and no disposition entry, and prints the closing rule; `route elsewhere` is never refused.
+await group(14, 'the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere is never refused', async () => {
+  const p = [], RULE = '## Rule `routing.close-with-a-trace` · ', NOTE = 'no disposition was committed';
+  const setup = (n, action) => {
+    const repo = scratchRepo(join(TMP, `g14-repo-${n}`)), ref = `sess-14-${n}`;
+    const env = labelled(join(TMP, `g14-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action}, repo);
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const me = A.caller(env); readCard(me, env, action);
+    const out = {repo, env, me, f: x => join(repo, 'ideas/one', x)};
+    if (action !== 'idea.intent') {   // these actions are admitted once an intent entry is committed
+      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+      const files = {'ideas/one/idea.md': readFileSync(out.f('idea.md'), 'utf8')};
+      if (action === 'change.propose') {
+        nodeRun('bin/record.mjs', ['write', '--file', out.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+        files['ideas/one/ledger.md'] = readFileSync(out.f('ledger.md'), 'utf8');
+      }
+      commitOn(repo, 'ideas', files, 'records');
+    }
+    return out;
+  };
+  const empty = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, fill: false});
+  const filled = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+  const route = (s, action, name) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); } catch (e) { return {error: e.message}; } };
+  const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(s.repo, ['status', '--porcelain'])].join('\n--\n') + ['idea.md', 'ledger.md'].map(x => existsSync(s.f(x)) ? readFileSync(s.f(x), 'utf8') : '').join('\n--\n');
+  const intentArgs = s => ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent'];
+  const dispArgs = (s, outcome) => ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', `the idea is ${outcome}`, '--outcome', outcome, '--target', 'none'];
+  const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
+  const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
+  // (a) each of the three records with an empty Self-check section is refused, and the same route commits once the section has text
+  for (const [what, action, name, file, mk] of [
+    ['an intent entry', 'idea.intent', 'left for now', 'idea.md', s => empty(s, intentArgs(s))],
+    ['a sequence entry', 'idea.propose-sequence', 'sequence written', 'idea.md', s => empty(s, ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'sequence', '--summary', 'the sequence'])],
+    ['a sequencing decision', 'idea.propose-sequence', 'single change', 'ledger.md', s => empty(s, ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none'])],
+  ]) {
+    const s = setup(`a-${name.replace(/ /g, '-')}`, action), w = mk(s);
+    expect(p, w.status === 0, `(a) ${what}: the draft was not written: ${w.err.split('\n')[0]}`);
+    const before = snap(s), r = route(s, action, name);
+    expect(p, /^self-check-empty \(retry-safe\): ideas\/one\/[a-z.]+ entry \d+ \(idea[a-z-]* [a-z -]+\) has an empty "## Self-check" section\./.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(a) ${what}: not refused with self-check-empty: ${r.error ?? r.output}`);
+    expect(p, snap(s) === before, `(a) ${what}: the refusal changed a ref or a draft`);
+    fill(s.f(file));
+    const r2 = route(s, action, name);
+    expect(p, !r2.error && r2.commit && G(s.repo, ['rev-parse', 'ideas']).trim() === r2.commit, `(a) ${what}: the route did not commit once the section had text: ${r2.error ?? r2.output}`);
+  }
+  // (b) withdraw with committed records and no disposition entry prints the rule and commits nothing; with the entry drafted it commits
+  let s = setup('b', 'idea.intent'); filled(s, intentArgs(s));
+  let r = route(s, 'idea.intent', 'left for now');
+  expect(p, !r.error && r.commit, `(b) the intent was not committed first: ${r.error ?? r.output}`);
+  let before = snap(s); const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = route(s, 'idea.intent', 'withdraw');
+  expect(p, /^close-incomplete \(retry-safe\): idea one has committed records/.test(r.error ?? '') && (r.error ?? '').includes(`\n${RULE}Closing an idea: close with a trace\n`) && /\nClose an idea only when|\*\*What closing is\.\*\*/.test(r.error ?? '') && /Nothing was committed\./.test(r.error ?? ''), `(b) withdraw: not refused with close-incomplete and the rule: ${(r.error ?? r.output).slice(0, 200)}`);
+  expect(p, snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, '(b) the refusal changed a ref or a draft');
+  expect(p, filled(s, dispArgs(s, 'withdrawn')).status === 0, '(b) the disposition draft was not written');
+  r = route(s, 'idea.intent', 'withdraw');
+  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !(r.output ?? '').includes(NOTE), `(b) withdraw with the disposition drafted: ${r.error ?? r.output}`);
+  // the same for change.propose
+  s = setup('b-cp', 'change.propose');
+  r = route(s, 'change.propose', 'withdraw');
+  expect(p, /^close-incomplete \(retry-safe\)/.test(r.error ?? '') && (r.error ?? '').includes(RULE), `(b) change.propose withdraw: ${(r.error ?? r.output).slice(0, 200)}`);
+  // (c) withdraw with nothing committed goes on as at the base
+  s = setup('c', 'idea.intent'); r = route(s, 'idea.intent', 'withdraw');
+  expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output), `(c) withdraw with nothing committed: ${r.error ?? r.output}`);
+  s = setup('c-draft', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'withdraw');
+  expect(p, !r.error && r.commit && !/close-incomplete/.test(r.output) && !r.output.includes(NOTE), `(c) withdraw with only an uncommitted draft: ${r.error ?? r.output}`);
+  // (d) route elsewhere with committed records and no disposition entry is not refused: it commits as at the base and prints the line
+  s = setup('d', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
+  filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n') && r.output.includes(`\n${NOTE}: `) && /routing\.close-with-a-trace, "Primary first, then close"/.test(r.output), `(d) route elsewhere: ${r.error ?? r.output}`);
+  s = setup('d-none', 'idea.intent'); filled(s, intentArgs(s)); r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, !r.error && r.commit && !r.output.includes(NOTE), `(d) route elsewhere with nothing committed before: ${r.error ?? r.output}`);
+  // (e) route elsewhere with the disposition entry drafted commits it, with no added line
+  s = setup('e', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
+  expect(p, filled(s, dispArgs(s, 'absorbed')).status === 0, '(e) the disposition draft was not written');
+  r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !r.output.includes(NOTE), `(e) route elsewhere with the disposition drafted: ${r.error ?? r.output}`);
   return p;
 });
 
@@ -700,7 +791,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
   const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
     const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
-    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
+    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
     const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
     const d = rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha'], {env: s.env, cwd: s.repo});
     return {wt, ok: w.ok && o.status === 0 && d.status === 0, err: `${o.err}${d.err}`.split('\n')[0]};
@@ -740,7 +831,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const drafts = (s, wt) => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8'), existsSync(join(wt, 'openspec/changes/alpha/ledger.md')) ? readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8') : null, G(wt, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
   const origin = (s, wt) => rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
   const disposition = (s, target = ['--target', 'change alpha']) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo});
-  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n'); return w.path; };
+  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`); return w.path; };
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
   r = route(s);
@@ -758,6 +849,18 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   expect(p, CRM.test(r.error ?? '') && r.error.includes("the idea's became disposition") && drafts(s, wt) === b4, `a disposition with no target line: ${r.error ?? r.output}`);
   disposition(s); r = route(s);
   expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `the route once the disposition is written: ${r.error ?? r.output}`);
+  // the trial (D5, item 1): the design needs a Self-check section with text; nothing is committed on either branch until it has
+  s = setup('sce'); w = write(s);
+  const dsg = join(w.wt, 'openspec/changes/alpha/design.md'), good = readFileSync(dsg, 'utf8');
+  for (const [what, text] of [['an empty section', '# Design\n\n## Self-check\n\n## Other\ntext\n'], ['no section', '# Design\n'], ['no file', null]]) {
+    if (text === null) rmSync(dsg); else writeFileSync(dsg, text);
+    const a0 = G(s.repo, ['rev-parse', 'change/alpha']).trim(), i0 = G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim();
+    r = route(s);
+    expect(p, /^self-check-empty \(retry-safe\): openspec\/changes\/alpha\/design\.md in \S+ has an empty "## Self-check" section/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `design with ${what}: ${r.error ?? r.output}`);
+    expect(p, G(s.repo, ['rev-parse', 'change/alpha']).trim() === a0 && G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() === i0, `design with ${what}: a branch moved`);
+  }
+  writeFileSync(dsg, good); r = route(s);
+  expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `design with text: ${r.error ?? r.output}`);
   // refusals: no --change; no worktree; another change's files in the worktree; an origin entry for another change; another checkout
   s = setup('refuse');
   r = route(s, {change: null});
@@ -878,7 +981,7 @@ if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
   // 4. change.propose → change.write: the worktree, the change folder, the origin entry, the became disposition, the route
   const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest});
   const wt = join(dest, '.osgk-worktrees/alpha'), F = join(wt, 'openspec/changes/alpha');
-  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), '# Design\n');
+  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
   const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], wt);
   w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha']);
   r = go('change.propose', 'meaning written', {change: 'alpha', decided: {'single-change-or-sequence': 'single change'}});
@@ -922,7 +1025,7 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   expect(p, AB.check(af).ok, 'agents-block check fails on the file just written');
   writeFileSync(af, readFileSync(af, 'utf8').replace(want + '\n', '')); expect(p, !AB.check(af).ok, 'agents-block check passes with the line removed');
   const sizes = spawnSync(process.execPath, [join(K, 'bin/render.mjs'), '--sizes'], {encoding: 'utf8'});
-  expect(p, /static rule text \| \d+ \| 42000 \| ok/.test(sizes.stdout), `the static text is over its limit: ${(sizes.stdout.match(/static rule text.*/) ?? [''])[0]}`);
+  expect(p, /static rule text \| \d+ \| 40000 \| ok/.test(sizes.stdout), `the static text is over its limit: ${(sizes.stdout.match(/static rule text.*/) ?? [''])[0]}`);
   // -- AE 3 for `osgk rule`: cut ways print only the refusal and exit non-zero; run plainly it prints the rules in full
   const OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
   const q = a => `'${a.replace(/'/g, `'\\''`)}'`, osgk = join(K, 'bin/osgk.mjs'), out = join(TMP, 'g13-rule.txt');

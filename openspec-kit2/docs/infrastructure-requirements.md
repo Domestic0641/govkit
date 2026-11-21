@@ -416,9 +416,9 @@ Each needs governed work in the kit before it is adopted:
   at the checkpoint it executes. The `admission` helper reads the records;
   routing reads the same facts to propose an entry point. (proposed)
 - **Overlap is checked at two layers:** the objective at `idea.intent`'s
-  `review-objective` step, from every idea's summary (fact `idea.summary`)
+  `develop-objective` step, from every idea's summary (fact `idea.summary`)
   and the accepted specs; the solution at `change.propose`'s
-  `review-solution` step, from the proposed surface. Either may route the
+  `what-solution` step, from the proposed surface. Either may route the
   idea elsewhere before anything is written; the routing layer qualifies the
   target and writes the absorbed disposition. (decided)
 - **Overlap with sequenced work is the owner's to dispose** at the

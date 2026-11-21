@@ -41,7 +41,7 @@ per the proportional-review change's agent naming (3b/3c).
 ## Materialization
 The receiving action takes the packet as input; the runtime renders the
 agent-facing materialization of that action: its procedure, the facts it
-requested, the rules it references as schema §8b delivers them (a `pasted` rule in full the first time the session is given it, then in one line; a `linked` rule in one line), and the packet. This is what the existing
+requested, the rules it references as schema §8b delivers them (a `pasted` rule in full the first time the session is given it, then in one line; a `linked` rule in one line; a `fetched` rule not at all, since the agent prints it with `osgk rule <id>` when its situation arises), and the packet. This is what the existing
 runtime does today for `governance.confirm-frame`.
 
 ## Session metadata

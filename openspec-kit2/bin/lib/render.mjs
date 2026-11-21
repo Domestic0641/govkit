@@ -5,9 +5,8 @@
 // source are never rendered.
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {stepLines, recordLine, routeLines, rulesOf, factsOf, helpersOf, paragraphs, deliveredBy, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
+import {stepLines, recordLine, routeLines, rulesOf, factsOf, helpersOf, paragraphs, deliveredBy, BLOCKED_TARGET, FINDINGS_TARGET, HIDDEN_TOPICS} from './framework.mjs';   // HIDDEN_TOPICS: how-to-work is its own section; how-to-read-a-step is not on a card
 
-const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // the first is its own section; the second is not on a card
 const LISTED_HIDDEN = [...HIDDEN_TOPICS, 'open-items'];       // not in the always-on list; open-items has its slot and Summary under How to work this action; its Statement is in the instruction file
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 // A template as the agent sees it: the file without its comment lines (H6).
@@ -37,6 +36,9 @@ export const staticItems = doc => [...doc.topics.filter(t => !HIDDEN_TOPICS.incl
 // catalogue order. Each is a rule heading, a blank line and the Statement; nothing else.
 export const renderStatic = doc => staticItems(doc).map(x => `## Rule \`${x.id}\` · ${x.title}\n\n${x.fields.Statement}\n\n`).join('');
 
+// The one sentence that opens a card's Facts section (S §8b).
+export const FACTS_LEAD = 'The start of this action observed these values at the base that the run block names. Each fact says what its value means, then gives the value.';
+
 // options: given (ids of rules the session was given in full and still holds), full (ignore given), asBuilt (show every command as built).
 export function renderCard(doc, actionId, templatesDir, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
@@ -53,13 +55,17 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   if (how) out.push('# How to work this action', '', how.fields.Statement, '');
   if (open) out.push('## Open items', '', '<!-- slot: open items -->', '', open.fields.Summary, '', '(full rule: `open-items`, in the session\'s instruction file)', '');
 
-  out.push('# Always-on rules', '', 'Each of these is given in full in the session\'s instruction file, which was loaded when the session started.', '', ...onTopics.filter(t => t.id !== 'open-items').map(t => `- **${t.title}** (\`${t.id}\`): ${t.fields.Summary}`), ...onRules.map(r => `- **${r.title}** (\`${r.id}\`): ${r.fields.Summary}`), '');
+  // The trial (trial design D5, item 4): the always-on text is in the session's instruction file; the card names it once and lists nothing.
+  out.push('# Always-on rules', '', 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.', '');
 
   out.push('# Procedure', '', ...(a.steps ?? []).flatMap((s, i) => stepLines(s, i)), '');
 
   out.push('# Records and templates', '', ...(a.records ?? []).map(recordLine), '');
   const shownText = [];
-  for (const r of a.records ?? []) {
+  // Templates on a returning action's card (S §2): it has no Records, so the card shows the template of each entry its steps Produce.
+  const returning = a.routes.length === 1 && a.routes[0].kind === 'return';
+  const produced = returning ? (a.steps ?? []).flatMap(s => s.produces ?? []).filter((x, i, all) => all.findIndex(y => y.id === x.id && y.entry === x.entry) === i) : [];
+  for (const r of returning ? produced : a.records ?? []) {
     const e = doc.information.find(i => i.id === r.id)?.entries?.find(x => x.name === r.entry), t = String(e?.template ?? '').trim();
     if (!t) continue;
     out.push(`## Template: \`${r.id}\` › ${r.entry}`, '');
@@ -74,20 +80,19 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
   const shown = new Set(), cmdById = id => doc.commands.find(c => c.id === id);
   for (const r of a.routes) { const c = r.command && cmdById(r.command); if (c && !shown.has(c.id)) { shown.add(c.id); out.push(`## Command \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
 
-  const facts = factsOf(a).map(id => doc.facts.find(f => f.id === id)).filter(Boolean);
-  out.push('# Facts', '');
-  for (const f of facts) {
-    out.push(`## \`${f.id}\` · ${f.title}`, '', `**Definition:** ${f.fields.Definition}`, '', `**Use:** ${f.fields.Use}`, '');
-    const cmd = doc.commands.find(c => c.id === String(f.fields['Observed by']).trim());
-    if (cmd) { out.push(`**Helper \`${cmd.id}\`:** ${commandText(cmd, asBuilt)}`, ''); shown.add(cmd.id); }
-    out.push(`<!-- slot: fact ${f.id} -->`, '');
-  }
-  for (const id of helpersOf(a)) { const c = doc.commands.find(x => x.id === id); if (c && !shown.has(id)) { shown.add(id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); } }
+  // The Facts section (S §8b, "What a card shows of a fact"): only the printed facts, each with its Definition and its slot.
+  const facts = factsOf(a).map(id => doc.facts.find(f => f.id === id)).filter(f => f && String(f.fields.Use).trim() === 'always');
+  if (facts.length) out.push('# Facts', '', FACTS_LEAD, '');
+  for (const f of facts) out.push(`## \`${f.id}\` · ${f.title}`, '', String(f.fields.Definition).trim(), '', `<!-- slot: fact ${f.id} -->`, '');
+  const helpers = helpersOf(a).map(id => doc.commands.find(x => x.id === id)).filter(c => c && !shown.has(c.id));
+  if (helpers.length) out.push('# Helpers', '');
+  for (const c of helpers) { if (shown.has(c.id)) continue; shown.add(c.id); out.push(`## Helper \`${c.id}\` · ${c.title}`, '', commandText(c, asBuilt), ''); }
 
   const staticIds = new Set(staticItems(doc).map(x => x.id)), ids = [...new Set([...rulesOf(a), ...namedRules(doc, shownText.join('\n'))])].filter(id => !staticIds.has(id));
   const delivered = deliveredBy(doc), linkedLines = [], givenLines = [];
   out.push('# Rules in full', '');
   for (const id of ids) { const r = doc.rules.find(x => x.id === id); if (!r) continue;
+    if (appliesOf(r) === 'fetched') continue;   // never on a card, also when a template names it: the agent prints it with `osgk rule` (S §8b)
     if (appliesOf(r) === 'linked') linkedLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary} Delivered by command \`${(delivered.get(id) ?? ['?'])[0]}\`.`);
     else if (given.has(id)) givenLines.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`);
     else out.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }

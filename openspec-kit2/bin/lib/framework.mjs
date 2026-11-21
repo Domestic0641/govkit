@@ -58,7 +58,12 @@ export const STEP_PARTS = [
 export const ISOLATION = ['none', 'by review.isolation'];
 export const REVIEW_WORKER = 'review.worker';   // the isolated reviewer a Review with isolation delegates to
 export const REF_KINDS = ['rules', 'facts', 'helpers', 'steps'];
-export const CONTEXTS = ['same', 'fresh', 'fork'];
+export const CONTEXTS = ['same', 'fresh', 'fork', 'either'];   // either: the action does work that another action hands on, here or apart (schema §6a, owner 2026-11-20)
+export const INVOKED_CONTEXTS = ['fresh', 'either'];   // the Context of an action a delegate step invokes (invariant 7)
+export const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // preamble topics that are not in the static text: the first is its own section of a card, the second is on no card
+// The ids a text names in calls of `osgk rule` (a fetched rule is named this way, schema §8b): `osgk rule a.b c-d` gives ['a.b', 'c-d'].
+export const FACT_DEFINITION_LIMIT = 300;   // bytes of UTF-8 text (schema §8, invariant 19)
+export const ruleCalls = text => [...String(text ?? '').matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];
 export const TERMINAL = ['next', 're-route', 'end'];
 export const MODES = ['writes', 'sets', 'passes', 'drafts'];   // sets: a property value on one of the action's Records (schema §6)
@@ -68,7 +73,7 @@ export const CATEGORIES = ['artifact', 'record', 'payload'];
 // Kit source on facts, commands and profiles: the drafts carry it (frame for-owner T5); framework.md items may leave it out.
 // A rule's Summary is required, not optional: one or two sentences for the agent, at most 350 bytes (schema §8); check() reports an empty one.
 export const CATALOGUES = [
-  {key: 'rules', heading: 'Rules', fields: ['Status', 'Applies', 'Summary', 'Statement', 'Kit source'], applies: ['always', 'pasted', 'linked']},
+  {key: 'rules', heading: 'Rules', fields: ['Status', 'Applies', 'Summary', 'Statement', 'Kit source'], applies: ['always', 'pasted', 'fetched', 'linked']},
   {key: 'information', heading: 'Information', fields: ['Category', 'Status', 'Definition', 'Location', 'Write rules', 'Kit source']},   // plus Entries, after Write rules
   {key: 'facts', heading: 'Facts', fields: ['Status', 'Definition', 'Observed by', 'Use', 'Kit source'], optional: ['Kit source'], use: ['always', 'selective']},
   {key: 'commands', heading: 'Commands', fields: ['Kind', 'Status', 'Definition', 'Effects', 'Kit source'], optional: ['Kit source'], kinds: ['action', 'route', 'helper']},
@@ -138,7 +143,7 @@ export function parse(text) {
         if (sfield === 'ref') step.ref = parseRef(v); else if (sfield === 'produces' || sfield === 'against') step[sfield] = parseEntries(v); else if (sfield === 'of') step.of = [...v.matchAll(/`([^`]+)`/g)].map(x => x[1].trim()); else if (sfield === 'passes' || sfield === 'expects') step[sfield] = parseInfoList(v);
         else if (sfield === 'invokes') step.invokes = v.replace(/`/g, '').trim(); else step[sfield] = v; continue; }
       if (step && sfield && /^ {5}\S/.test(line) && typeof step[sfield] === 'string') { step[sfield] += '\n' + line.slice(5); continue; }
-      if (step && !sfield && /^ {3}\S/.test(line)) { step.text += '\n' + line.slice(3); continue; }
+      if (step && !sfield && /^ {3,}\S/.test(line)) { step.text += '\n' + line.slice(3); continue; }
       continue; }
     if (field === 'Records') {
       const r = line.match(/^- `([^`]+)`\s*›\s*([^—]+?)\s*(?:—\s*(.*))?$/);
@@ -239,6 +244,8 @@ export const deciding = s => s.type === 'judge' && String(s.options ?? '').trim(
 export const stops = a => (a.steps ?? []).filter(s => String(s.stop ?? '').trim()).map(s => ({label: s.label, stop: one(s.stop), ask: one(s.ask)}));
 export const rulesOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.rules ?? []))];
 export const factsOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.facts ?? []))];
+// The printed facts of an action: the facts its steps cite whose Use is `always` (schema §8, invariant 10).
+export const printedFacts = (doc, a) => factsOf(a).filter(id => String(doc.facts.find(f => f.id === id)?.fields.Use).trim() === 'always');
 export const helpersOf = a => [...new Set((a.steps ?? []).flatMap(s => s.ref?.helpers ?? []))];
 export const incoming = (doc, id) => doc.actions.flatMap(a => a.routes.filter(r => r.to === id).map(r => ({from: a.id, fromTitle: a.title, ...r})));
 // Everything a route commits: the action's records (terminal routes) plus its own writes.
@@ -274,7 +281,8 @@ export function check(doc) {
       else if (/-(and|or|but|the|a|an|of|in|on|to|for|with|is|are|be|does|do|can|this|that|each|it)$/.test(s.label)) out.push(`${a.id}: step label \`${s.label}\` ends on "${s.label.split('-').pop()}" and reads as cut off; name what the step settles`);
       if (!STEP_TYPES.includes(s.type)) out.push(`${a.id}: step \`${s.label}\` has type ${s.type}; one of ${STEP_TYPES.join(', ')}`);
       for (const [k, name, types] of STEP_PARTS) if (!types.includes(s.type) && (Array.isArray(s[k]) ? s[k].length : String(s[k] ?? '').trim()) && k !== 'ref') out.push(`${a.id}: step \`${s.label}\` (${s.type}) carries ${name}, which only ${types.join('/')} steps carry`);
-      for (const x of s.ref?.rules ?? []) { const r = doc.rules.find(c => c.id === x); if (!r) out.push(`${a.id}: step \`${s.label}\` cites rule \`${x}\`, which is not in the catalogue`); else if (String(r.fields.Applies).trim() === 'always') out.push(`${a.id}: step \`${s.label}\` cites \`${x}\`, which applies always and is cited by no step`); }
+      for (const x of s.ref?.rules ?? []) { const r = doc.rules.find(c => c.id === x); if (!r) out.push(`${a.id}: step \`${s.label}\` cites rule \`${x}\`, which is not in the catalogue`); else if (String(r.fields.Applies).trim() === 'always') out.push(`${a.id}: step \`${s.label}\` cites \`${x}\`, which applies always and is cited by no step`);
+        else if (String(r.fields.Applies).trim() === 'fetched') out.push(`${a.id}: step \`${s.label}\` cites \`${x}\`, which is fetched: no step lists a fetched rule in Ref; a line of the step names it with \`osgk rule ${x}\` (schema invariant 9)`); }
       for (const x of s.ref?.facts ?? []) if (!doc.facts.some(c => c.id === x)) out.push(`${a.id}: step \`${s.label}\` cites fact \`${x}\`, which is not in the catalogue`);
       for (const x of s.ref?.helpers ?? []) if (!doc.commands.some(c => c.id === x)) out.push(`${a.id}: step \`${s.label}\` cites helper \`${x}\`, which is not in the catalogue`);
       for (const x of s.ref?.steps ?? []) if (!byLabel[x]) out.push(`${a.id}: step \`${s.label}\` refers to step \`${x}\`, which is not one of its steps`);
@@ -294,7 +302,9 @@ export function check(doc) {
       }
       if (s.type === 'delegate') { const w = doc.actions.find(x => x.id === s.invokes);
         if (!w) out.push(`${a.id}: step \`${s.label}\` invokes \`${s.invokes || '?'}\`, which is not an action`);
-        else { const ret = w.routes.find(r => r.kind === 'return'); if (!ret) out.push(`${a.id}: step \`${s.label}\` invokes ${w.id}, which has no return route`);
+        else { const ret = w.routes.find(r => r.kind === 'return'), wc = String(w.fields.Context ?? '').trim();
+          if (CONTEXTS.includes(wc) && !INVOKED_CONTEXTS.includes(wc)) out.push(`${a.id}: step \`${s.label}\` invokes ${w.id}, whose Context is ${wc}; an action that a delegate step invokes has Context ${INVOKED_CONTEXTS.join(' or ')} (schema invariant 7)`);
+          if (!ret) out.push(`${a.id}: step \`${s.label}\` invokes ${w.id}, which has no return route`);
           else for (const e of s.expects ?? []) if (!ret.info.some(x => x.mode === 'drafts' && x.id === e.id)) out.push(`${a.id}: step \`${s.label}\` expects \`${e.id}\`, which ${w.id}'s return does not draft`); } }
     }
     for (const r of a.records ?? []) {
@@ -372,6 +382,20 @@ export function check(doc) {
   for (const c of CATALOGUES) for (const x of doc[c.key]) for (const t of strings(x, ['Kit source'])) { const m = t.match(PROVENANCE); if (m) { out.push(`${x.id}: carries a provenance note ("${t.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"); move it to Kit source or the working records`); break; } }
   for (const c of doc.facts) if (c.fields['Observed by'] && !doc.commands.some(x => x.id === c.fields['Observed by']) && !parseEntries('`' + c.fields['Observed by'].replace(/^`|`$/g, '') + '`').length && !/›/.test(c.fields['Observed by'])) out.push(`fact ${c.id}: observed by \`${c.fields['Observed by']}\`, which is neither a helper nor an entry property`);
   for (const r of doc.rules) if (!String(r.fields.Summary ?? '').trim()) out.push(`${r.id}: Summary is empty; every rule carries a Summary (schema §8)`);
+  // Invariant 18: a fetched rule is named in a call of `osgk rule` by text that reaches a session, and such a call names only rules and topics.
+  { const applies = r => String(r.fields.Applies).trim(), texts = [...doc.actions.flatMap(a => (a.steps ?? []).map(s => ({where: `${a.id}: step \`${s.label}\``, text: s.text}))),
+      ...doc.rules.filter(r => ['always', 'pasted'].includes(applies(r))).map(r => ({where: `rule ${r.id}`, text: r.fields.Statement})), ...(doc.topics ?? []).filter(t => !HIDDEN_TOPICS.includes(t.id)).map(t => ({where: `topic ${t.id}`, text: t.fields.Statement}))];
+    const named = new Set(texts.flatMap(t => ruleCalls(t.text)));
+    for (const r of doc.rules) if (applies(r) === 'fetched' && !named.has(r.id)) out.push(`${r.id}: Applies is fetched, but no step, no always or pasted rule and no topic of the static text names it in a call of \`osgk rule\` (schema invariant 18)`);
+    for (const t of [...texts, ...doc.rules.filter(r => applies(r) === 'fetched').map(r => ({where: `rule ${r.id}`, text: r.fields.Statement}))]) for (const id of ruleCalls(t.text)) if (!doc.rules.some(r => r.id === id) && !(doc.topics ?? []).some(x => x.id === id)) out.push(`${t.where} names \`${id}\` in a call of \`osgk rule\`, which is no rule and no topic of the catalogue (schema invariant 18)`); }
+  // Invariant 19: a step names each fact of its Ref in its own text, and a Definition is at most 300 bytes.
+  { const useOf = f => String(f.fields.Use).trim(), by = f => String(f.fields['Observed by'] ?? '').trim().replace(/^`|`$/g, '');
+    for (const f of doc.facts) { const n = Buffer.byteLength(String(f.fields.Definition ?? '').trim()); if (n > FACT_DEFINITION_LIMIT) out.push(`fact ${f.id}: the Definition is ${n} bytes, over ${FACT_DEFINITION_LIMIT} (schema invariant 19)`); }
+    for (const a of doc.actions) {
+      for (const s of a.steps ?? []) for (const id of s.ref?.facts ?? []) { const f = doc.facts.find(c => c.id === id); if (!f) continue;
+        const cmd = doc.commands.some(c => c.id === by(f)) ? by(f) : null, byId = String(s.text).includes('`' + id + '`');
+        const ok = useOf(f) === 'always' || !cmd ? byId : new RegExp(`osgk ${cmd.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(s.text);
+        if (!ok) out.push(`${a.id}: step \`${s.label}\` lists the fact \`${id}\` in Ref and does not name it in its text: ${useOf(f) === 'always' || !cmd ? 'write its id in backticks' : `give the call \`osgk ${cmd}\``} (schema invariant 19)`); } } }
   // A `linked` rule is delivered by one command (S §8b, design D5).
   const linked = doc.rules.filter(r => String(r.fields.Applies).trim() === 'linked');
   const delivers = deliveredBy(doc);

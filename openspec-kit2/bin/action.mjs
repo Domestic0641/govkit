@@ -9,7 +9,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {realpathSync, writeSync} from 'node:fs';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
-import {load} from './lib/framework.mjs';
+import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
 import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
@@ -64,7 +64,7 @@ export function start({action, slug, full = false, cwd = process.cwd(), env = pr
   const held = givenFromFile(me.file);
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
-  const facts = factSlots(repo, {action, slug, env, defaultRef: def.ref});
+  const facts = factSlots(repo, {printed: printedFacts(doc, a), slug, env, defaultRef: def.ref});
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
@@ -98,6 +98,20 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
+  // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
+  // in one line that no disposition was committed.
+  let noDisposition = null;
+  if (['idea.intent', 'change.propose'].includes(action) && ['withdraw', 'route elsewhere'].includes(r.name)) {
+    const ir = ideasRead(repo), records = ir && ['idea.md', 'ledger.md'].some(f => readAt(repo, ir.ref, `ideas/${slug}/${f}`) !== null);
+    if (records && !prep.files.some(f => f.added.includes('idea-ledger/disposition'))) {
+      if (r.name === 'route elsewhere') noDisposition = `no disposition was committed: this idea has committed records and this commit adds no idea-ledger › disposition entry. That is right only while the other target does not yet have the content (routing.close-with-a-trace, "Primary first, then close").`;
+      else {
+        const rule = doc.rules.find(x => x.id === 'routing.close-with-a-trace');
+        throw new Refusal([`close-incomplete (retry-safe): idea ${slug} has committed records, and withdrawing it needs its disposition entry (idea-ledger › disposition, outcome withdrawn) with the trace table. Draft the entry in ideas/${slug}/ledger.md, show the owner its trace table, and run the route again. Nothing was committed.`, '', `## Rule \`${rule.id}\` · ${rule.title}`, '', rule.fields.Statement].join('\n'));
+      }
+    }
+  }
   // D9: the change's worktree, its folder's drafts and an approval commit already made
   let wt = null, pc = null, approval = null;
   if (mw) {
@@ -135,6 +149,7 @@ export function route({action, routeName, decided = {}, change = null, cwd = pro
     made = c.commit;
     out.push(`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `files: ${prep.files.map(f => f.path).join(', ')}`);
   }
+  if (noDisposition) out.push(noDisposition);
   if (others.length) out.push('other drafts, left where they are:', ...others);
   out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
   // 8. what comes next

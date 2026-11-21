@@ -1,16 +1,20 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
 // examples, and the card renderer. Writes nothing in the repository (one failing example uses a temporary directory). Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf} from './lib/framework.mjs';
+import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf, printedFacts} from './lib/framework.mjs';
 import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
-import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText} from './lib/render.mjs';
+import {ACTIONS as BUILT_ACTIONS} from './lib/action-admission.mjs';
+import {OBSERVED} from './lib/action-start.mjs';
+import {run as traceCheck} from '../trace/lib/check.mjs';
+import {cases as traceKnownAnswers} from '../trace/lib/known-answers.mjs';
+import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText, FACTS_LEAD} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fi = process.argv.indexOf('--framework');
@@ -109,10 +113,24 @@ const examples = [
   [16, /has Isolation but no review step to isolate/, d => { act(d, 'research.execute').fields.Isolation = 'by review.isolation'; }],
   ['D8', /owner\.requests: Summary is empty/, d => { d.rules.find(r => r.id === 'owner.requests').fields.Summary = ' '; }],
   [17, /whose Kind is helper; a route command is Kind: route/, d => { act(d, 'change.write').routes[0].command = 'plan-readiness'; }],
+  // The new shape of roadmap item M3 (schema §8b, §6a): a fetched rule, and work handed on.
+  [7, /invokes research\.execute, whose Context is same; an action that a delegate step invokes has Context fresh or either/, d => { act(d, 'research.execute').fields.Context = 'same'; }],
+  [9, /cites `owner\.clear-communication`, which is fetched: no step lists a fetched rule in Ref/, d => { d.rules.find(r => r.id === 'owner.clear-communication').fields.Applies = 'fetched'; }],
+  [18, /sessions\.cleanup: Applies is fetched, but no step, no always or pasted rule and no topic of the static text names it/, d => { d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched'; for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); }],
+  [18, /idea\.intent: step `[a-z-]+` names `no\.such-rule` in a call of `osgk rule`, which is no rule and no topic/, d => { act(d, 'idea.intent').steps[0].text += '\n- **A rare path.** Print `./osgk rule no.such-rule` first.'; }],
+  // Facts printed or fetched (schema §8, invariants 10 and 19).
+  [19, /idea\.intent: step `develop-objective` lists the fact `idea\.summary` in Ref and does not name it in its text: write its id in backticks/, d => { const st = act(d, 'idea.intent').steps[0]; st.text = st.text.replaceAll('`idea.summary`', 'the summaries'); }],
+  [19, /idea\.intent: step `develop-objective` lists the fact `project\.spec-text` in Ref and does not name it in its text: give the call `osgk openspec-show`/, d => { const st = act(d, 'idea.intent').steps[0]; st.text = st.text.replaceAll('osgk openspec-show', 'the show command'); }],
+  [19, /fact project\.inventory: the Definition is 3\d\d bytes, over 300/, d => { const f = d.facts.find(f => f.id === 'project.inventory'); f.fields.Definition = f.fields.Definition.trim() + ' ' + 'x'.repeat(300 - Buffer.byteLength(f.fields.Definition.trim())); }],
 ];
 for (const [inv, expect, mutate] of examples) run(`invariant ${inv} is enforced: ${String(expect).slice(1, 48)}…`, () => {
   const d = clone(doc); mutate(d);
   return check(d).some(m => expect.test(m)) ? [] : ['check() did not report the mutation']; });
+// The accepting side of the same invariants: `either` is a context, and a fetched rule that a step names and no step cites is no problem.
+run('invariants 7, 9, 13 and 18 accept Context: either on an invoked action and a fetched rule that a step names', () => { const d = clone(doc);
+  act(d, 'research.execute').fields.Context = 'either'; d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched';
+  for (const a of d.actions) for (const st of a.steps) if (st.ref.rules.includes('sessions.cleanup')) { st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); st.text += '\n- **Closing sessions.** Print `./osgk rule sessions.cleanup` before you close one.'; }
+  return check(d).filter(m => /either|fetched|osgk rule/.test(m)); });
 // A route command on a Kind: route command is not a problem.
 run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
 
@@ -158,15 +176,15 @@ const outsideNotes = (() => { const d = parse(text); for (const a of d.actions) 
 const notesSentences = [...new Set(doc.actions.flatMap(a => sentences(String(a.fields.Notes ?? ''))))].filter(x => !outsideNotes.includes(x));
 perAction('no Notes text', (a, c) => { const flat = c.replace(/\s+/g, ' '); return notesSentences.filter(x => flat.includes(x)).map(x => `a sentence of an action's Notes is on the card: "${x.slice(0, 50)}…"`); });
 const isStatic = new Set(staticItems(doc).map(x => x.id));
-const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(cardOf(a.id)))])].filter(id => !isStatic.has(id) && doc.rules.some(r => r.id === id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked');
+const pastedOf = a => [...new Set([...rulesOf(a), ...namedRules(doc, cardFences(cardOf(a.id)))])].filter(id => !isStatic.has(id) && doc.rules.some(r => r.id === id) && !['linked', 'fetched'].includes(String(doc.rules.find(r => r.id === id).fields.Applies).trim()));
 function cardFences(c) { return [...c.matchAll(/^(`{4,})markdown\n([\s\S]*?)\n\1$/gm)].map(m => m[2]).join('\n'); }
 perAction('each cited pasted rule has its heading once, in full', (a, c) => pastedOf(a).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: heading is not there exactly once`));
 perAction('no Statement of a static item is on the card', (a, c) => staticItems(doc).filter(x => c.includes(x.fields.Statement)).map(x => `the Statement of static item ${x.id} is on the card`));
-perAction('every static item has its line in the always-on list, open-items under How to work this action', (a, c) => {
+perAction('the always-on section lists no item: no line of the list, and no static item\'s id', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
-  return staticItems(doc).filter(x => x.id !== 'open-items').filter(x => count(sec, `(\`${x.id}\`): ${x.fields.Summary}`) !== 1).map(x => `static item ${x.id}: its line (title, id, Summary) is not there exactly once`); });
+  return [...sec.split('\n').filter(l => /^- \*\*/.test(l)).map(l => `an item line is on the card: ${l.slice(0, 60)}`), ...staticItems(doc).filter(x => x.id !== 'open-items').filter(x => sec.includes(`(\`${x.id}\`)`)).map(x => `static item ${x.id} is named in the always-on section`)]; });
 perAction('each rule a rendered template names, and that is not static, has its heading once', (a, c) =>
-  namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && String(doc.rules.find(r => r.id === id).fields.Applies).trim() !== 'linked').filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
+  namedRules(doc, cardFences(c)).filter(id => !isStatic.has(id) && !['linked', 'fetched'].includes(String(doc.rules.find(r => r.id === id).fields.Applies).trim())).filter(id => count(c, `\n## Rule \`${id}\` · `) !== 1).map(id => `rule ${id}: named by a template, heading is not there exactly once`));
 perAction('--given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given', (a, c) => {
   const ids = pastedOf(a), p = [];
   if (!ids.length) return p;
@@ -182,6 +200,18 @@ run('render: --given refuses an id that is no rule, and ignores a rule the card 
   try { renderCard(doc, 'idea.intent', templatesDir, {given: ['no.such.rule']}); p.push('no error for an id that is no rule'); } catch (e) { if (!/no rule no\.such\.rule/.test(e.message)) p.push('wrong error: ' + e.message); }
   const other = doc.rules.find(r => String(r.fields.Applies).trim() === 'pasted' && !pastedOf(doc.actions.find(a => a.id === 'idea.intent')).includes(r.id));
   if (renderCard(doc, 'idea.intent', templatesDir, {given: [other.id]}) !== cardOf('idea.intent')) p.push('a given rule the card does not show changed the card');
+  return p; });
+run('render: a fetched rule is pasted on no card, also when a template names it', () => {
+  // review.isolation is named by a template that the idea.research card shows. In a copy it is made fetched and named by a line of a step.
+  const d = clone(doc), r = d.rules.find(r => r.id === 'review.isolation'), p = [];
+  if (!namedRules(doc, cardFences(cardOf('idea.research'))).includes('review.isolation')) return ['the example no longer holds: no template on the idea.research card names review.isolation'];
+  r.fields.Applies = 'fetched';
+  for (const a of d.actions) for (const st of a.steps) st.ref.rules = st.ref.rules.filter(x => x !== 'review.isolation');
+  act(d, 'idea.research').steps[0].text += '\n- **An isolated review.** Print `./osgk rule review.isolation` before you decide on one.';
+  const bad = check(d).filter(m => /review\.isolation/.test(m)); if (bad.length) p.push(`the copy is not sound: ${bad[0]}`);
+  for (const a of d.actions) { const card = renderCard(d, a.id, templatesDir);
+    if (card.includes(r.fields.Statement) || card.includes('\n## Rule `review.isolation` · ')) p.push(`${a.id}: the card holds the fetched rule`); }
+  if (!renderCard(d, 'idea.research', templatesDir).includes('`./osgk rule review.isolation`')) p.push('the line that names the rule is not on the idea.research card');
   return p; });
 run('render: a linked rule is one line under "Rules delivered by a command", naming the command', () => {
   const d = clone(doc), r = d.rules.find(r => r.id === 'planning.minimum-sufficiency'), c = d.commands.find(c => c.id === 'rule');
@@ -227,7 +257,7 @@ run('rule: prints a named rule or topic in full, refuses an unknown id, and with
   const none = rule(), def = doc.commands.find(c => c.id === 'rule').fields.Definition;
   if (none.status !== 2 || !/^usage:/.test(none.stdout) || none.stdout.includes('Not built yet') || !none.stdout.includes(def.split(/\n\s*\n/)[1].trim())) p.push('no id: usage and the Definition without the "Not built yet" paragraph are not printed');
   return p; });
-run('render: the idea.intent card shows review.isolation, named by a template', () => cardOf('idea.intent').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.intent card']);
+run('render: the idea.research card shows review.isolation, named by a template', () => cardOf('idea.research').includes('\n## Rule `review.isolation` · ') ? [] : ['review.isolation is not on the idea.research card']);
 const openItems = doc.topics.find(t => t.id === 'open-items');
 perAction('open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card', (a, c) => {
   const head = c.split('\n# Always-on rules')[0], p = [];
@@ -237,13 +267,40 @@ perAction('open items sit under How to work this action: the slot, the Summary a
   if (count(c, '\n## Rule `open-items` · ') !== 0 || c.includes(openItems.fields.Statement)) p.push('the open-items rule is on the card in full');
   if (/^- \*\*.*\(`open-items`\)/m.test(c)) p.push('open-items is in the always-on list');
   return p; });
-perAction('the always-on list opens with its lead-in and names each id once, after the title', (a, c) => {
+perAction('the always-on section is the heading and the one sentence, before the procedure', (a, c) => {
   const sec = c.split('\n# Always-on rules\n\n')[1]?.split('\n# Procedure')[0] ?? '';
-  const items = sec.split('\n').filter(l => l.startsWith('- ')), p = [];
-  if (!sec.startsWith('Each of these is given in full in the session\'s instruction file, which was loaded when the session started.\n\n')) p.push('the lead-in line is missing');
-  if (items.some(l => !/^- \*\*[^*]+\*\* \(`[^`]+`\): \S/.test(l))) p.push('a line is not `**<title>** (`<id>`): <text>`');
+  return sec === 'The always-on rules and topics are in the session\'s instruction file, which was loaded when the session started. They apply to every step.\n' ? [] : [`the section is not the one sentence: ${JSON.stringify(sec.slice(0, 120))}`]; });
+// Schema §8b, "What a card shows of a fact": a slot for each printed fact and for no fetched one; the Facts heading and its one sentence only
+// with a printed fact; no Definition label, no Use line; the helpers under their own heading.
+perAction('the run block slot, and a fact slot for exactly the printed facts', (a, c) => { const printed = printedFacts(doc, a), fetched = factsOf(a).filter(id => !printed.includes(id)), body = c.slice(0, c.indexOf('\n# Rules in full\n') < 0 ? c.length : c.indexOf('\n# Rules in full\n')), facts = body.includes('\n# Facts\n') ? body.slice(body.indexOf('\n# Facts\n')) : '';
+  return [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']),
+    ...printed.filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `printed fact ${id}: slot is not there exactly once`),
+    ...fetched.filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 0 || c.includes(`\n## \`${id}\` · `)).map(id => `fetched fact ${id}: the card shows it`),
+    ...(printed.length ? (count(c, `\n# Facts\n\n${FACTS_LEAD}\n`) === 1 ? [] : ['the Facts section does not open with its one sentence']) : (c.includes('\n# Facts\n') ? ['a Facts section with no printed fact'] : [])),
+    ...(/\*\*(Definition|Use):\*\*/.test(facts.split('\n# Helpers\n')[0]) ? ['the Facts section shows a Definition label or a Use line'] : []),
+    ...(/\n## Helper `/.test(facts.split('\n# Helpers\n')[0]) ? ['a helper is shown under Facts, not under Helpers'] : [])]; });
+// Schema invariant 10, last sentence: the start command of a built action can observe every fact it must print. That it fills a slot for
+// exactly those facts on a card is checked by check-actions, which runs the command.
+const unobserved = d => BUILT_ACTIONS.flatMap(id => printedFacts(d, d.actions.find(a => a.id === id)).filter(f => !OBSERVED.includes(f)).map(f => `${id}: the start command observes no value for the printed fact ${f}`));
+run('invariant 10: the start command of each built action observes every printed fact its steps cite', () => unobserved(doc));
+run('invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported', () => { const d = clone(doc);
+  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('plan.progress');
+  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact plan\.progress/.test(m)) ? [] : ['the planted fact was not reported']; });
+// Schema §2, "Templates on a returning action's card": the card of an action whose only route is a return shows the template of each entry its steps Produce.
+run('render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other', () => { const c = cardOf('research.execute'), p = [];
+  if (count(c, '\n## Template: `research` › report\n') !== 1) p.push('the report template is not shown exactly once');
+  const pasted = [...c.matchAll(/\n## Rule `([a-z.-]+)` · /g)].map(m => m[1]).sort(), want = ['evidence.exploratory-vs-confirmatory', 'evidence.least-elaborate-method', 'evidence.validate-relative-to-claim', 'research.sources-and-depth'];
+  if (JSON.stringify(pasted) !== JSON.stringify(want)) p.push(`the card pastes ${pasted.join(', ')}`);
   return p; });
-perAction('the run block slot and each fact slot are present', (a, c) => [...(count(c, '<!-- slot: run block -->') === 1 ? [] : ['run block slot is not there exactly once']), ...factsOf(a).filter(id => count(c, `<!-- slot: fact ${id} -->`) !== 1).map(id => `fact ${id}: slot is not there exactly once`)]);
+run('render: an action with Records shows the templates of its Records, not of every entry its steps Produce', () => { const d = clone(doc), a = d.actions.find(x => x.id === 'idea.intent');
+  a.steps[0].produces = [...(a.steps[0].produces ?? []), {id: 'idea', entry: 'sequence'}];
+  return renderCard(d, 'idea.intent', templatesDir).includes('## Template: `idea` › sequence') ? ['idea.intent shows the template of an entry that is not one of its Records'] : []; });
+run('render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section', () => { const d = clone(doc), p = [];
+  d.facts.find(f => f.id === 'project.context').fields.Use = 'selective';
+  const seq = renderCard(d, 'idea.propose-sequence', templatesDir), intent = renderCard(d, 'idea.intent', templatesDir);
+  if (seq.includes('\n# Facts\n') || seq.includes('<!-- slot: fact ')) p.push('idea.propose-sequence still has a Facts section or a slot');
+  if (intent.includes('<!-- slot: fact project.context -->') || !intent.includes('<!-- slot: fact project.inventory -->')) p.push('idea.intent: the slots do not follow Use');
+  return p; });
 perAction('each Template field shows as the entry says', (a, c) => a.records.flatMap(r => { const t = String(doc.information.find(i => i.id === r.id)?.entries.find(e => e.name === r.entry)?.template ?? '').trim(), head = `## Template: \`${r.id}\` › ${r.entry}`;
   if (!t) return c.includes(head) ? [`${r.id} › ${r.entry} has no Template but shows one`] : [];
   if (!c.includes(head)) return [`${r.id} › ${r.entry}: no template section`];
@@ -263,12 +320,13 @@ run('render: --json parses and carries the same action as parse()', () => {
 // ---- the card budget (design D4): the limits are CW's, found beside the framework file
 const cwPath = join(dirname(frameworkPath), 'docs', 'card-weight.md'), cwText = existsSync(cwPath) ? readFileSync(cwPath, 'utf8') : null;
 run('budget: every card, the static rule text and the reference small change are within the limits of card-weight.md', () => budgetProblems(doc, templatesDir, cwText));
-run('budget: a rule made 120,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
+run('budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits', () => {
   // The rule is planning.minimum-sufficiency, or if the reference planner session no longer cites it on two cards, the pasted rule most of its cards cite.
   const planner = readBudget(cwText).sessions[0]?.cards ?? [], cites = id => planner.filter(c => rulesOf(doc.actions.find(a => a.id === c) ?? {steps: []}).includes(id)).length;
   const pasted = doc.rules.filter(r => String(r.fields.Applies).trim() === 'pasted').map(r => r.id);
   const id = cites('planning.minimum-sufficiency') >= 2 ? 'planning.minimum-sufficiency' : pasted.sort((x, y) => cites(y) - cites(x))[0];
-  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(120000);
+  // the trial cards are smaller, so the rule is made longer by more than at the base (trial design D5, item 4: 120,000 bytes no longer reach the designed limit)
+  const d = clone(doc); d.rules.find(r => r.id === id).fields.Statement += '\n\n' + 'x'.repeat(200000);
   const out = budgetProblems(d, templatesDir, cwText), p = [];
   if (!out.some(m => /^idea\.intent: the card is \d+ bytes, over its limit/.test(m))) p.push('idea.intent is not named as over its limit');
   if (!out.some(m => /^the reference small change, designed, is \d+ bytes, over/.test(m))) p.push('the designed total is not named as over its limit');
@@ -301,23 +359,43 @@ run('adapters: a framework path whose docs/ lacks one adapter document reports i
     const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
     return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
   finally { rmSync(dir, {recursive: true, force: true}); } });
-// ---- the reference copy of the rules (change slim-rules-and-static-text, design D6)
-const refPath = join(dirname(frameworkPath), 'reference', 'rules-before-m1.md'), refText = existsSync(refPath) ? readFileSync(refPath, 'utf8') : null;
+// ---- the reference copies (change slim-rules-and-static-text, design D6; change adopt-outcome-cards, design D10)
+// rules-before-m1.md holds the rules and topics before item M1; framework-before-m3.md holds framework.md whole before item M3.
+// Neither reaches a session: no install list names reference/, trace/ or bin/trace.mjs.
+const REF_COPIES = [{file: 'rules-before-m1.md', mustBeNamed: true}, {file: 'framework-before-m3.md', mustBeNamed: false}];
+const readRef = file => { const p = join(dirname(frameworkPath), 'reference', file); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+const refTexts = Object.fromEntries(REF_COPIES.map(c => [c.file, readRef(c.file)])), refText = refTexts['rules-before-m1.md'];
 const manifests = ['install-manifest.txt', join('..', '.openspec-kit', 'distribution.txt')].map(n => join(dirname(frameworkPath), n)).filter(existsSync).map(p => [p, readFileSync(p, 'utf8')]);
-const referenceProblems = (d, ref, lists) => { const p = [];
-  if (ref == null) return ['reference/rules-before-m1.md is not beside the framework file'];
-  const named = [...d.topics, ...d.rules].filter(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'));
-  if (!named.length) p.push('no rule or topic names reference/rules-before-m1.md in its Kit source');
-  for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in the reference copy`);
-  for (const [name, body] of lists) if (body.split('\n').some(l => l.includes('reference/'))) p.push(`${name} has a line that names reference/`);
+const NOT_INSTALLED = ['reference/', 'trace/', 'bin/trace.mjs'];
+const referenceProblems = (d, refs, lists) => { const p = [];
+  for (const {file, mustBeNamed} of REF_COPIES) { const ref = refs[file];
+    if (ref == null) { p.push(`reference/${file} is not beside the framework file`); continue; }
+    const named = [...d.topics, ...d.rules, ...d.facts, ...d.actions].filter(x => `${x.fields['Kit source'] ?? ''}\n${x.fields.Notes ?? ''}`.includes(`reference/${file}`));
+    if (mustBeNamed && !named.length) p.push(`no rule or topic names reference/${file} in its Kit source`);
+    for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in reference/${file}`); }
+  for (const [name, body] of lists) for (const n of NOT_INSTALLED) if (body.split('\n').some(l => l.trim() === n || l.trim().startsWith(n) || l.includes(`/${n}`))) p.push(`${name} has a line that names ${n}`);
   return p; };
-run('reference copy: every item whose Kit source names it has a section, and no install list names reference/', () => referenceProblems(doc, refText, manifests));
-run('reference copy: a copy with one section removed, a missing copy and a manifest line "reference/" are each reported', () => {
+run('reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs', () => referenceProblems(doc, refTexts, manifests));
+run('reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported', () => {
   const p = [], id = [...doc.topics, ...doc.rules].find(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'))?.id;
   if (!id || refText == null) return ['no reference copy to damage'];
   const cut = refText.replace(new RegExp(`\n## ${id.replace(/[.]/g, '\\.')} · [\\s\\S]*?(?=\n## |$)`), '');
-  if (!referenceProblems(doc, cut, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
-  if (!referenceProblems(doc, null, manifests).some(m => /not beside the framework file/.test(m))) p.push('a missing reference copy is not reported');
-  if (!referenceProblems(doc, refText, [['install-manifest.txt', 'bin/osgk.mjs\nreference/\n']]).some(m => /names reference\//.test(m))) p.push('a manifest line "reference/" is not reported');
+  if (!referenceProblems(doc, {...refTexts, 'rules-before-m1.md': cut}, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
+  for (const {file} of REF_COPIES) if (!referenceProblems(doc, {...refTexts, [file]: null}, manifests).some(m => m === `reference/${file} is not beside the framework file`)) p.push(`a missing reference/${file} is not reported`);
+  { const d = clone(doc), a = d.actions[0]; a.fields.Notes += '\nThe original is in `reference/framework-before-m3.md`, section `## ' + a.id + '`.';
+    const m3 = refTexts['framework-before-m3.md']; if (m3 != null && !referenceProblems(d, {...refTexts, 'framework-before-m3.md': m3.replace(`\n## ${a.id} · `, '\n## gone.action · ')}, manifests).some(m => m.startsWith(`${a.id}: no section`))) p.push('an action whose Notes name the M3 copy, and whose section is gone from it, is not reported'); }
+  for (const n of ['reference/', 'trace/', 'bin/trace.mjs']) if (!referenceProblems(doc, refTexts, [['install-manifest.txt', `bin/osgk.mjs\n${n}\n`]]).some(m => m.includes(`names ${n}`))) p.push(`a manifest line "${n}" is not reported`);
   return p; });
+// ---- the placement tables (change adopt-outcome-cards, design D2): every sentence of the reference copy has one row in trace/table/,
+// and every row holds for framework.md. It reads this kit only: framework.md, reference/, trace/.
+const kitDir = dirname(frameworkPath);
+run('placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)', () => traceCheck({kit: kitDir}).problems);
+run('placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)', () => traceKnownAnswers().filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`));
+run('placement tables: a copy of framework.md in which one kept sentence is changed is reported', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-framework-')), a = 'Do not return control while useful work can proceed safely under existing authority.';
+  try { for (const n of ['reference', 'trace']) cpSync(join(kitDir, n), join(dir, n), {recursive: true});
+    const text = readFileSync(frameworkPath, 'utf8'); if (text.split(a).length !== 2) return ['the sentence to change is not in framework.md exactly once'];
+    writeFileSync(join(dir, 'framework.md'), text.replace(a, a.replace('safely ', '')));
+    return traceCheck({kit: dir}).problems.some(m => m.startsWith('owner.continue-or-stop') && m.includes('not word for word')) ? [] : ['the changed sentence of owner.continue-or-stop is not reported']; }
+  finally { rmSync(dir, {recursive: true, force: true}); } });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);
