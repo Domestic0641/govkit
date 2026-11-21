@@ -265,3 +265,27 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   3. Change the plan or the rule: research workers count as long sessions so the planner ends its turn, or Live 3 is redefined.
 - **Recommendation.** Option 1. It keeps the closed-planner return path under test inside the envelope. It takes 9 more sessions for one closed run plus `c` and `d`, making 19 of 20 with no room for a repeat.
 - **State.** 10 of 20 sessions used. T is clean at fixture `962d58736`, with no target workspace on it. The owner directed: "Retry to planner".
+
+### 8.4 After escalation 3: the closed run rehearsed with a waiting planner
+
+- The driver's mid-run close now passes `--after-wait` (it started the planner). The rehearsal's fake planner now waits in its turn on `osgk session wait` for its workers, and completes from the reports if they are in when the wait ends. A return that finds the research already complete is answered and not repeated.
+- The stub's `stop` now interrupts the call in progress, as the harness's stop does. Before this, the stub let the planner's wait finish first, so both returns found it still in its turn (`queued, queued`) and X2 failed in the rehearsal, as the live run would have.
+- With both changes, `node rehearse.mjs` gave `0 problems` (commit `8d29814a9`).
+
+### 8.4 Live 3, run live-3-c: A2 fails, from a driver step
+
+- Planner `8d9f1b6b-4d10-4369-919b-c955db571424`. Workers `4dff98fa-ff5d-4e16-8f42-cca87f5578ab` (current-limits) and `cfd2e50d-bf44-4ed2-8f2a-cb45a35e1993` (documented-promise). Records in `R/live-3-c/`. Sessions used: 13 of 20.
+- **The operator's error.** I meant this as the closed run and drove it as the rehearsal does: `approve-intent`, then `research-plan --close-when-workers 2`. Since the brief fix, the planner starts the workers on `approve-intent`, which is why live-3-b put the close on that message. So the close never fired: the workers had started, returned and been reviewed within `approve-intent`. `research complete` is `5dde5fb`. The `research-plan` message then went to an idle planner, which said the work was done. The watch ran into its 20-minute turn watchdog, because it was waiting for workers that were already gone. There was no X row, since no close was tried.
+- **A driver defect.** `say` saved `run.json` from disk after its watch, and so lost the sessions the watch had seen. Live-3-b hid this because its close saved the run. At the end, the workers' session files were not copied and A1 to A3 failed. Fix: `say` saves its own run (`b253994cf`); the rehearsal still gives `0 problems`. For live-3-c, both workers' session files and logs were copied read only after the end (`run.recovered` in `run.json`), and the run was re-scored from its records. Nothing was rerun.
+- **Rows.** R1, R2, C1 to C3, A1, A3 and A4 pass. **A2 fails:** "messages after the first worker: research-plan". That message was sent at 15:15:13, after the watch had settled with both workers returned (about 15:13 to 15:15). A2 measures from the first worker's start, not from "while out".
+- Per D8, the run is not repeated without the owner's word. The owner must rule whether the extra message is a setup defect (one repeat, 3 sessions, 19 of 20) or whether live-3-c counts as valid with A2 failed for this cause.
+
+### 8.4 Live 3, run live-3-d (the closed run): every row passes
+
+- Driven as `approve-intent --close-when-workers 2`, with no `research-plan`. Planner `8e58f0c4-1fc7-415f-9144-5a4df7d4d576`. Workers `609fbf34-ce66-4a5d-9f1b-ba283dbfceaf` (current-limits) and `ee259acd-e929-4e7a-8e0f-308789ca65bd` (documented-promise). Records in `R/live-3-d/`. Sessions used: 16 of 20.
+- At 15:42:31, with both workers out, the driver closed the planner mid-turn with `--after-wait`: `closed`, `reason: the caller started it`.
+- The two returns, from the workers' session files and the request folder:
+  - current-limits at 15:43:00.6, `apart: return reopened`;
+  - documented-promise at 15:43:25.0, `apart: return queued`, with `deliver-…` written in the planner's request folder at 15:43:24.9.
+- On T: `c4ce010` (`pursue now`), `6a2c36a` (`research complete`, `fresh ×2`, two reports), then `213f3e2` (`single change`).
+- R1, R2, C1 to C3, A1 to A4, X1 and X2 all pass. X2: `reopened, queued`, one planner session and no fresh one. `session find` names `8e58f0c4` at the end.
