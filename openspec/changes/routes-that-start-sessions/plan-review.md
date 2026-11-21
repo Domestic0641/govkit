@@ -114,3 +114,17 @@ Nothing else changes. Expected coverage of the return: `bounded`. This is the on
 - **Human Acceptance 1:** the owner reads the summary at the head of `evidence.md` and looks at T's project list in Paseo. Not inferred.
 
 **Execution authority:** the owner's "Yes approve all" confirmed Change Execute once Plan Review returns the plan stable (proposal, "What 'Yes approve all' covered").
+
+## Execute escalation 1: the `sessions.context` restore and the card limits
+
+This section starts a new count: it follows owner direction given after control returned.
+
+- **Source.** The executor (session `2d671277`) stopped at task 7.1 at checkpoint `e540abaa5`. Restoring `sessions.context` to the four steps of D7 takes `idea.research` to 29,411 bytes (limit 26,000) and `change.propose` to 57,599 (limit 57,000) in `K/docs/card-weight.md`. It offered A (fetch the rule on those two cards), B (paste it on all four and revise the two limits) or C. It asked the owner directly rather than the planner.
+- **Owner direction.** "The decision should be based on principles and not the arbitrary limit", then, after the planner's analysis, "B".
+- **Assessment.** Genuinely new blocker. Under the placement model the rule stays `pasted`: its fetch test fails on point 2, because "Resume is the default" applies at every route; seven other cards paste it at their route steps; the four steps lost it only because Sb was not built. `card-weight.md` calls the limits "a growth limit, not a claim of parity". So B is the principled placement, and A would place one rule two ways for one need.
+- **Disposition.** Accepted. Bounded correction of D7 and task 7.1: the restore on all four cards, and each limit it exceeds revised by the document's own method with the reason recorded. Owner direction covers the limit change. Route: Change Update in this session, then Plan Review, then a fresh Change Execute that resumes at task 7.1 from `e540abaa5`.
+
+### Plan Review of the correction
+
+- **Preflight.** Branch and worktree as before; base `bd9ba52b4` an ancestor; the only dirt is this correction (`design.md`, `tasks.md`, `plan-review.md`). Coverage `bounded`, rigor Verification, Stage 1 in this session. Round 1 of the new count.
+- **Stage 1 and 2.** D7 and task 7.1 say the same thing and name the same four steps; the method is the one `card-weight.md` already states; no other task or evidence label changes (Automated Evidence 1's checkers cover the limits). No item needs disposition. **The plan is stable.**
