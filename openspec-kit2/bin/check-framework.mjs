@@ -291,8 +291,8 @@ perAction('the run block slot, and a fact slot for exactly the printed facts', (
 const unobserved = d => BUILT_ACTIONS.flatMap(id => printedFacts(d, d.actions.find(a => a.id === id)).filter(f => !OBSERVED.includes(f)).map(f => `${id}: the start command observes no value for the printed fact ${f}`));
 run('invariant 10: the start command of each built action observes every printed fact its steps cite', () => unobserved(doc));
 run('invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported', () => { const d = clone(doc);
-  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('plan.progress');
-  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact plan\.progress/.test(m)) ? [] : ['the planted fact was not reported']; });
+  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('ledger.open-items');
+  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact ledger\.open-items/.test(m)) ? [] : ['the planted fact was not reported']; });
 // Schema §2, "Templates on a returning action's card": the card of an action whose only route is a return shows the template of each entry its steps Produce.
 run('render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other', () => { const c = cardOf('research.execute'), p = [];
   if (count(c, '\n## Template: `research` › report\n') !== 1) p.push('the report template is not shown exactly once');

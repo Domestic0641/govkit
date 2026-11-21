@@ -116,7 +116,7 @@ fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
 if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}
 if(a[0]==='--version'){console.log(d.version);process.exit(0)}
 if(a[0]==='list'){console.log(JSON.stringify(d.list));process.exit(0)}
-if(a[0]==='status'){const n=a[a.indexOf('--change')+1];const s=d.status[n]||(d.anyStatus?{changeName:n,schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{proposal:{outputPath:'proposal.md',existingOutputPaths:[]}}}:null);if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+if(a[0]==='status'){const n=a[a.indexOf('--change')+1];const s=d.status[n]||(d.anyStatus?{changeName:n,schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{proposal:{outputPath:'proposal.md',resolvedOutputPath:process.cwd()+'/openspec/changes/'+n+'/proposal.md',existingOutputPaths:[]}}}:null);if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
 if(a[0]==='instructions'){const n=a[a.indexOf('--change')+1];const s=d.apply[n];if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
 if(d.passthrough){const r=require('child_process').spawnSync(d.passthrough,a,{stdio:'inherit'});process.exit(r.status??1)}
 process.exit(2);
@@ -135,13 +135,13 @@ const INTENT = n => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: 
 const ORIGIN = (name, authority = 'Approve', planOnly = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: none\n\n## Planning only\n${planOnly}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
 const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
-function scratchChange(dir, {name = 'alpha', done = 2, tasks = TASKS_OK, specs = {}, authority, planOnly} = {}) {
+function scratchChange(dir, {name = 'alpha', done = 2, tasks = TASKS_OK, specs = {}, authority, planOnly, design = '# Design\n'} = {}) {
   const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done), 'ideas/one/ledger.md': BECAME(name)}}]);
   writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n/.osgk-worktrees/\n');
   const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
   mkdirSync(F, {recursive: true});
-  writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), '# Design\n'); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly));
+  writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), design); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly));
   G(wt, ['add', '.']); G(wt, ['commit', '-qm', `meaning written\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/${name}\n`]);
   const ap = G(wt, ['rev-parse', 'HEAD']).trim();
   writeFileSync(join(F, 'tasks.md'), tasks);
@@ -632,9 +632,9 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
   const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
-  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
   expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
-  expect(p, cw.status === 1 && /^not-built \(stop\): osgk change\.write is not built yet\./.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
+  expect(p, cw.status === 2 && /^change\.write needs one change name\n/.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
 });
 
@@ -842,6 +842,10 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
     return {repo, env, me};
   };
   const route = (s, o = {}) => { try { return AC.route({action: 'change.propose', routeName: 'meaning written', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), change: 'alpha', decided: {'single-change-or-sequence': 'single change'}, ...o}); } catch (e) { return {error: e.message}; } };
+  const back = s => {   // the session back in change.propose for idea one, with a card for it read whole
+    A.store(s.me, {label: {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, profile: 'planner'}, {env: s.env});
+    D.deliver({reference: s.me.reference, action: 'change.propose', make: line => `<!-- run block -->\nrun: change.propose\n${line}\n# Action: change.propose\n`, env: s.env}); readCard(s.me, s.env, 'change.propose');
+  };
   const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
   const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
     const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
@@ -856,7 +860,8 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   expect(p, w.ok, `the drafts were not written: ${w.err}`);
   let r = route(s);
   const ap = G(s.repo, ['rev-parse', 'change/alpha']).trim(), m1 = G(s.repo, ['log', '-1', '--format=%B', ap]);
-  expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.write is not built yet\. The route is committed\./.test(r.output) && r.approval === ap, `meaning written: ${r.error ?? r.output}`);
+  // C4 D1/D8: the route continues into change.write in this session: the label moves to the change
+  expect(p, !r.error && r.exit === 0 && /\nlabel now: mode: GOVERNED · target: change alpha · action: change\.write\n/.test(r.output) && /\nrun: change\.write · target change alpha\n/.test(r.output) && r.approval === ap, `meaning written: ${r.error ?? r.output}`);
   expect(p, m1.includes('Osgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Decided: single-change-or-sequence=single change\nOsgk-Decided: approve-meaning=approve and start now\nOsgk-To: change.write\nOsgk-Target: change/alpha\n') && m1.includes('Osgk-Writes: change-ledger/origin'), `commit 1's message: ${m1}`);
   const tree1 = G(s.repo, ['ls-tree', '-r', '--name-only', ap, 'openspec']).trim().split('\n');
   expect(p, tree1.join() === 'openspec/changes/alpha/design.md,openspec/changes/alpha/ledger.md,openspec/changes/alpha/proposal.md' && G(s.repo, ['show', `${ap}:openspec/changes/alpha/ledger.md`]).includes('route: meaning written\n'), `commit 1 holds: ${tree1.join()}`);
@@ -867,8 +872,8 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   // the approval commit read by chain-reader by its trailers (G17)
   const ch = CH.chainRead(s.repo, 'change alpha', {defaultRef: 'main'});
   expect(p, ch.change?.approval === ap && ch.change.proposal.changedSince === false, `chain-reader's approval commit: ${ch.change?.approval}`);
-  // a second run makes no second commit on change/alpha and nothing on ideas
-  r = route(s);
+  // a second run (the session back in change.propose) makes no second commit on change/alpha and nothing on ideas
+  back(s); r = route(s);
   expect(p, !r.error && G(s.repo, ['rev-parse', 'change/alpha']).trim() === ap && r.commit === null && /approval commit found/.test(r.output), `a second run: ${r.error ?? r.output}`);
   // from the worktree, with commit 2 refused the first time: commit 1 stands, and the second run makes only commit 2
   s = setup('wt'); w = write(s);
@@ -1050,9 +1055,9 @@ if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spe
   w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha']);
   r = go('change.propose', 'meaning written', {change: 'alpha', decided: {'single-change-or-sequence': 'single change'}});
   steps.push(['change.propose', wc.status + o.status + w.status, r.error ?? null, r.commit, labelNow()]);
-  const want = [['idea.intent', 'idea.research'], ['idea.research', 'idea.propose-sequence'], ['idea.propose-sequence', 'change.propose'], ['change.propose', 'change.propose']];
+  const want = [['idea.intent', 'idea.research'], ['idea.research', 'idea.propose-sequence'], ['idea.propose-sequence', 'change.propose'], ['change.propose', 'change.write']];   // C4: meaning written continues into change.write
   steps.forEach((st, i) => expect(p, st[1] === 0 && st[2] === null && st[3] && st[4] === want[i][1], `step ${i + 1} (${st[0]}): ${JSON.stringify(st)}`));
-  expect(p, /not-built \(stop\): osgk change\.write is not built yet/.test(r.output ?? ''), `the last route: ${r.error ?? r.output}`);
+  expect(p, /\nrun the next commands from [^\n]*\.osgk-worktrees\/alpha\n/.test(r.output ?? '') && /\nrun: change\.write · target change alpha\n/.test(r.output ?? ''), `the last route: ${r.error ?? r.output}`);
   // four transitions and five commits: four on ideas, one on change/alpha
   const onIdeas = G(dest, ['log', '--format=%B%x1e', 'refs/heads/ideas']).split('\x1e').map(x => x.trim()).filter(Boolean);
   const tos = onIdeas.map(m => m.match(/^Osgk-To: (.+)$/m)?.[1]).reverse();
@@ -1401,6 +1406,58 @@ await group(21, 'the archive rehearsal: a dropped scenario and a repeated name f
   expect(p, r.ok && r.deltas === 0 && r.note === 'no deltas', `skip_specs with no deltas: ${JSON.stringify(r)}`);
   expect(p, readdirSync(tmpdir()).filter(d => d.startsWith('osgk-rehearsal-')).length === tmpBefore, 'a temporary copy was left');
   expect(p, G(c.repo, ['status', '--porcelain']) === '' , 'the rehearsal wrote in the primary checkout');
+  return p;
+});
+
+// Group 22: change.write's start and route on a change target (C4 task 3.2, design D1): each refusal in D1's order, the label
+// move with both labels printed and the stored state kept, and a route under a change label that commits the change's drafts.
+await group(22, 'change.write: no-change, no-approval, preflight-failed, status-unreadable, wrong-checkout; the label moves; a change-label route commits the drafts', async () => {
+  const p = [], none = () => ({planner: null, sessions: []});
+  const session = (c, n, label = {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}) => {
+    const ref = `sess-22-${n}`, env = {...labelled(join(TMP, `g22-s-${n}`), ref, label, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {env, me: A.caller(env)};
+  };
+  const st = (c, s, o = {}) => { try { return AC.start({action: 'change.write', slug: c.name, cwd: c.wt, env: s.env, me: s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
+  const design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  // the label move: both labels printed; the profile and the stored state kept
+  let c = scratchChange(join(TMP, 'g22-ok'), {design}), s = session(c, 'ok');
+  A.store(s.me, {label: {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, profile: 'planner', startedBy: 'boss-1', freshFor: 'idea-ledger #4'}, {env: s.env});
+  let r = st(c, s), now = A.currentState(s.me, s.env).state;
+  expect(p, !r.error && /^label replaced: mode: GOVERNED · target: idea one · action: change\.propose\nlabel now: mode: GOVERNED · target: change alpha · action: change\.write\n/.test(r.output ?? ''), `the label move: ${r.error ?? r.output?.slice(0, 300)}`);
+  expect(p, now?.label?.target === 'change alpha' && now.label.action === 'change.write' && now.profile === 'planner' && now.startedBy === 'boss-1' && now.freshFor === 'idea-ledger #4', `the stored state: ${JSON.stringify(now)}`);
+  expect(p, G(c.repo, ['rev-parse', 'change/alpha']).trim() === c.ap, 'the start committed something (G4)');
+  // task 3.3: the run block (the chain at the tip, the artifact paths), the two facts, the open items; the list of what to read is gone
+  const card = A0 => readFileSync(join(A.requestDir(s.me.reference, s.env), D.newestCard(A.requestDir(s.me.reference, s.env))), 'utf8');
+  let k = card();
+  for (const [what, ok] of [['the chain', k.includes('\nthe chain at the tip of change/alpha:\nchain · change alpha') && k.includes(`  approval commit: ${c.ap.slice(0, 9)}`)],
+    ['the artifact paths', /\nartifact paths \(OpenSpec Status\):\n- proposal: proposal\.md \(1 present\)\n/.test(k)], ['plan.progress', /\nplan\.progress: 0 of 2 ticked; total 2, complete 0, remaining 2 \(openspec instructions apply\); [^\n]*\n- \[ \] 1\.1 Do it\./.test(k)],
+    ['project.context', k.includes('\n## `project.context` · Project context\n') && !k.includes('<!-- slot: fact project.context -->')], ['the open items', /\nfirst run: no plan of change alpha is committed\nlines \(1\):\n- uncommitted in the worktree: openspec\/changes\/alpha\/tasks\.md/.test(k)],
+    ['the list of what to read', !k.includes('**What to read.**') && k.includes('**What the command printed.**')]]) expect(p, ok, `the printed block, ${what}: ${JSON.stringify(k.slice(k.indexOf('# Facts'), k.indexOf('# Facts') + 1200))}`);
+  // a route under the change label commits the change's drafts on change/alpha, nothing on ideas
+  readCard(s.me, s.env, 'change.write');
+  const ideas0 = G(c.repo, ['rev-parse', 'ideas']).trim();
+  try { r = AC.route({action: 'change.write', routeName: 'plan written', cwd: c.wt, env: s.env, me: s.me, find: none}); } catch (e) { r = {error: e.message}; }
+  const tip = G(c.repo, ['rev-parse', 'change/alpha']).trim(), msg = G(c.repo, ['log', '-1', '--format=%B', tip]);
+  expect(p, !r.error && r.commit === tip && tip !== c.ap && /Osgk-From: change\.write\nOsgk-Route: plan written\n/.test(msg) && /Osgk-Target: change\/alpha\n/.test(msg)
+    && G(c.repo, ['ls-tree', '--name-only', tip, 'openspec/changes/alpha/']).includes('openspec/changes/alpha/tasks.md') && G(c.repo, ['rev-parse', 'ideas']).trim() === ideas0
+    && /not-built \(stop\): osgk review\.planning is not built yet\. The route is committed\./.test(r.output), `the change-label route: ${r.error ?? r.output}`);
+  // a proposal changed after the tasks: the open items name it
+  appendFileSync(join(c.F, 'proposal.md'), 'later\n'); G(c.wt, ['commit', '-qam', 'proposal later']);
+  r = st(c, s); k = card();
+  expect(p, !r.error && /\ndiffs \(1\):\n- proposal\.md is newer than the tasks: changed at [0-9a-f]{9}, tasks\.md last at [0-9a-f]{9}\n/.test(k) && /\nre-entry: /.test(k), `a proposal newer than the tasks: ${r.error ?? k.slice(0, 1500)}`);
+  // the refusals, in D1's order
+  const refused = (what, r, re) => expect(p, r.error && re.test(r.error), `${what}: ${r.error ?? r.output?.slice(0, 200)}`);
+  c = scratchChange(join(TMP, 'g22-nc')); s = session(c, 'nc', {mode: 'GOVERNED', target: 'change beta', action: 'change.write'});
+  refused('no-change', st(c, s, {slug: 'beta'}), /^no-change \(stop\): there is no branch change\/beta\./);
+  c = scratchChange(join(TMP, 'g22-na')); s = session(c, 'na'); G(c.wt, ['commit', '--amend', '-qm', 'plain']);
+  refused('no-approval', st(c, s), /^no-approval \(stop\): change\/alpha has no approval commit/);
+  c = scratchChange(join(TMP, 'g22-pf')); s = session(c, 'pf'); c.os.set({version: '1.13.0'});
+  refused('preflight-failed', st(c, s), /^preflight-failed \(stop\): openspec-preflight \(ordinary\) in .*1\.13\.0/);
+  c = scratchChange(join(TMP, 'g22-su')); s = session(c, 'su'); c.os.set({status: {alpha: {changeName: 'alpha', schemaName: 'spec-driven', isPlanningComplete: false, artifactPaths: {proposal: {outputPath: 'proposal.md', existingOutputPaths: []}}}}});
+  refused('status-unreadable', st(c, s), /^status-unreadable \(stop\): OpenSpec Status for alpha in .* does not resolve the artifact paths/);
+  c = scratchChange(join(TMP, 'g22-wc')); s = session(c, 'wc');
+  refused('wrong-checkout', st(c, s, {cwd: c.repo}), new RegExp(`^wrong-checkout \\(stop\\): this command runs in .*; change\\.write for change alpha runs in the change's worktree ${c.wt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.`));
   return p;
 });
 

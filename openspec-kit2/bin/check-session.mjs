@@ -312,8 +312,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['change.write']);
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.write is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
+  r = osgk(['review.planning']);   // C4 builds change.write; review.planning is built by its group 6
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk review.planning is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);

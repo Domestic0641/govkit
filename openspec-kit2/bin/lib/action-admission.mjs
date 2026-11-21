@@ -7,7 +7,9 @@ import {git, readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write'];
+// The actions whose target is a change (C4 D1): their command takes a change name, not an idea slug.
+export const CHANGE_ACTIONS = ['change.write'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 

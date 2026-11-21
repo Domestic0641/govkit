@@ -283,7 +283,7 @@ Element trace: `history/adopted-drafts/change.mapping.md`, section `change.write
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1–4 | card · kept | The Purpose is unchanged. |  |
-| read-approved-meaning 1 | card · shortened | The sentence is whole, under "What to read". It names the two printed facts where it reads them, `project.context` and `plan.progress`, and one sentence after it gives the two calls. Mark: `change.write` (C4): the start command prints the commits, the two facts and the open items, and the list of what to read leaves the step. | change R414 |
+| read-approved-meaning 1 | code | `osgk change.write <name>` prints what the item listed: the chain at the tip of `change/<name>` (`chain-reader`: the proposal and design at their approval commit, the intent, the specs, the tasks, the ledger), the schema's artifact paths, the facts `project.context` and `plan.progress` with each task's tick, and the open items, with a proposal or design newer than the tasks named. The list of what to read left the step; the step keeps "A correction" and "Only what the plan needs" (C4 design D1, D15). | change R414; design D1 of change `change-write-and-planning-review` |
 | read-approved-meaning 2–3 | card · kept |  |  |
 | plan-documentation 1–6 | card · kept | Each sentence is an item with a lead. The step is written to no outcome yet: no run of this action exists to show which of its method an agent does unprompted. |  |
 | write-plan 1–2 | card · kept |  |  |
@@ -298,7 +298,7 @@ Element trace: `history/adopted-drafts/change.mapping.md`, section `change.write
 | New text | Why | Source |
 |---|---|---|
 | `read-approved-meaning`: "Read what the plan is written from: the approved meaning and, on re-entry, the plan as it stands." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
-| `read-approved-meaning`: "`./osgk chain-reader <target>` reads the records in one call, each with the commit it was read at, and `./osgk openspec-show <name>` prints one spec." | The calls of the two helpers the step lists, which are built | design D5; the Definitions of `chain-reader` and `openspec-show` |
+| `read-approved-meaning`: "The run block, the open items and the facts `project.context` and `plan.progress` (each task with its tick) are what the plan is written from: read them in full before writing." | The step names the two facts its Ref lists, which the start command prints now that the list of what to read left the step | design D1, D15 of change `change-write-and-planning-review` |
 | `plan-documentation`: "Decide the documentation, and draft in full every document the decision names." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
 | `write-plan`: "Write the specs and the tasks under the project's own conventions and per-artifact rules, which the Facts section gives (`project.context`)." | The step names the fact it uses and says why | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 | `write-plan`: "Each task is a bounded unit, sized, ordered and grouped as `work.task-size` says." | The item names the rule that holds the cut clauses | owner 2026-11-09 (HANDOFF §c item 29: the task standard is stated once; review mapping H-K6, H-K7, H-K8) |
