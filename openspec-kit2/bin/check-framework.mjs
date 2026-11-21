@@ -7,7 +7,7 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {deepStrictEqual} from 'node:assert';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf, printedFacts} from './lib/framework.mjs';
+import {parse, serialize, parseContingent, check, newStep, factsOf, rulesOf, printedFacts, uncitedRules, ruleNamedBy} from './lib/framework.mjs';
 import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
 import {ACTIONS as BUILT_ACTIONS} from './lib/action-admission.mjs';
@@ -131,6 +131,13 @@ run('invariants 7, 9, 13 and 18 accept Context: either on an invoked action and 
   act(d, 'research.execute').fields.Context = 'either'; d.rules.find(r => r.id === 'sessions.cleanup').fields.Applies = 'fetched';
   for (const a of d.actions) for (const st of a.steps) if (st.ref.rules.includes('sessions.cleanup')) { st.ref.rules = st.ref.rules.filter(x => x !== 'sessions.cleanup'); st.text += '\n- **Closing sessions.** Print `./osgk rule sessions.cleanup` before you close one.'; }
   return check(d).filter(m => /either|fetched|osgk rule/.test(m)); });
+// Sb D6, decision 4: a fetched rule that a preamble topic names with its situation counts as cited; one named nowhere does not.
+run('a fetched rule named by a preamble topic with its situation is cited; a planted fetched rule named nowhere is reported', () => { const p = [];
+  const un = uncitedRules(doc);
+  for (const id of ['sessions.from-a-follow-up', 'sessions.another-repository']) if (un.includes(id) || !ruleNamedBy(doc, id).topics.some(t => t.startsWith('topic follow-ups ('))) p.push(`${id} is reported as cited by no action: ${JSON.stringify(ruleNamedBy(doc, id))}`);
+  const d = clone(doc); d.rules.push({...clone(d.rules.find(r => r.id === 'sessions.another-repository')), id: 'planted.nowhere'});
+  if (!uncitedRules(d).includes('planted.nowhere')) p.push('a planted fetched rule named nowhere is not reported');
+  return p; });
 // A route command on a Kind: route command is not a problem.
 run('invariant 17 accepts a Kind: route command', () => { const d = clone(doc); act(d, 'change.write').routes[0].command = 'integrate'; return check(d).filter(m => /names command/.test(m)); });
 

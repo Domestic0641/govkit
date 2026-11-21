@@ -1992,16 +1992,7 @@ Start, reach, read and close sessions only through `osgk session`, with the mode
 
 **The model.** A profile never fixes a model. The model and reasoning pair comes from the plan, from an agreed orchestration (`sessions.orchestration`) or from the owner's words, and from the role of the session's profile only when none of them names one. A launch from a route does not ask the owner about the model. A session outside a route takes a pair the owner names, or a role; ask once if the owner's choice is missing or unclear. A pair that is unavailable stops the launch and is never substituted. A stronger pair than the one named is an escalation, and needs the owner's approval under every setting.
 
-**Who approves which launch.** A launch rests on one owner act, and each act covers only the launches listed for it:
-
-| Owner act | Launches it covers |
-|---|---|
-| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
-| The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
-| An approved orchestration | every launch it names |
-| Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
-| A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
-| A yes to a stated launch, or an approved escalation | that launch |
+**Who approves which launch.** A launch rests on one owner act, and each act covers only the launches listed for it; `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers.
 
 A session outside any route needs the owner's request or yes, or a plan or an orchestration that names it. Entering an action, or approving a route into one, never covers such a session.
 
@@ -5139,7 +5130,7 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Two things are not built: `--from-follow-up`, an option of `start` and `branch`, and a session with the profile `reviewer`. Each call is refused, and an action that needs one stops and reports it; until the reviewer's session is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, as `reviewer-dispatch` says. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
+**Two things are not built yet:** `--from-follow-up`, an option of `start` and `branch`, and a session with the profile `reviewer`. Each call is refused, and an action that needs one stops and reports it; until the reviewer's session is built, run today's `.openspec-kit/bin/session-handoff.mjs start --kind plan|change` and its `review-poll`, as `reviewer-dispatch` says. `branch` returns `cannot-branch` wherever the adapter cannot copy a session's conversation, which is so for every adapter built so far.
 
 **What it is.** `osgk session` is the one way the kit starts, reaches, reads and closes agent sessions. It has eight operations: `start`, `branch`, `send`, `return`, `wait`, `read`, `find` and `close`. A session's label is read and written by command `session-label`. Route commands, delegate steps and the agent run it. Everything that depends on the harness is behind it, in an adapter. No operation, option or result names a harness.
 

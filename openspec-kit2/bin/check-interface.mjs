@@ -8,6 +8,7 @@ import {homedir, tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import * as SO from './lib/session-ops.mjs';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
@@ -201,7 +202,11 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   r = start([...ok, '--profile', 'executor', '--frob', 'x']);
   expect(p, g(primary, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').stdout.trim() === 'origin/main', 'origin/HEAD is not recorded from the remote');
   const lone = scratchRepo(join(dir, 'lone'), {remote: false});
-  expect(p, has(start(ok, {}, lone.primary), 'default-branch-unknown'), 'no remote is not refused');
+  const d6 = SO.deriveRepo((c, a) => { const x = g(c, ...a); return x.status === 0 ? x.stdout : null; }, lone.primary);
+  expect(p, d6.defaultBranch === 'main' && !has(start([...ok, '--frob', 'x'], {}, lone.primary), 'default-branch-unknown'), `no remote: the primary checkout's branch is not taken as the default (Sb D6): ${JSON.stringify(d6.defaultBranch)}`);
+  g(lone.primary, 'checkout', '-q', '--detach');
+  expect(p, has(start(ok, {}, lone.primary), 'default-branch-unknown'), 'no remote and a detached primary HEAD is not refused');
+  g(lone.primary, 'checkout', '-q', 'main');
   // The packet's fields.
   const pk = r.out.slice(r.out.indexOf('[osgk session start]')).split('\n');
   const tip = g(primary, 'rev-parse', 'change/add-x').stdout.trim();

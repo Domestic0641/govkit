@@ -103,7 +103,9 @@ function main() {
     const me = caller(), ref = rest[0] ?? me.reference;
     if (!ref) refuse('no-session (stop): no reference was given and the caller\'s own cannot be read; pass the session\'s reference');
     const s = readSession(ref, me);
-    console.log(json ? JSON.stringify(s, null, 2) : withContract(showSession(s), 'session'));
+    // The contract first and the fields last, so that `| tail` keeps the fields (Sb D6, decision 5).
+    const block = json ? null : contractBlock('session');
+    console.log(json ? JSON.stringify(s, null, 2) : [block, showSession(s)].filter(Boolean).join('\n\n'));
     return;
   }
   if (op === 'find') {
@@ -174,7 +176,7 @@ const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {}) {
   const {items, options: o, problems} = parseStart(argv);
   const add = (code, fix, correct) => problems.push({code, fix, ...(correct ? {correct} : {})});
-  if (o['from-follow-up'] !== undefined) add('not-built', '--from-follow-up starts a planner session for another target, which is not built yet (Sb); start with --target and --action', {remove: '--from-follow-up'});
+  if (o['from-follow-up'] !== undefined) add('not-built', '--from-follow-up starts a planner session for another target, which is not built yet (roadmap item R2a builds it); start with --target and --action', {remove: '--from-follow-up'});
   if (!o.profile) add('missing-option', 'pass --profile <profile>', {add: ['--profile', '<profile>']});
   else if (o.profile === 'reviewer') add('not-built', 'the profile reviewer needs read-only tools and the collection of its result, which are not built yet (C4)');
   else if (!ALL_PROFILES.includes(o.profile)) add('bad-profile', `"${o.profile}" is not a profile (${ALL_PROFILES.join(', ')})`);
@@ -233,7 +235,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   let where = {};
   if (d.problem) add(d.problem.code, d.problem.fix);
   else {
-    if (!d.defaultBranch) add('default-branch-unknown', 'origin/HEAD is not set and no remote advertises a default branch; give the repository a remote with a default branch');
+    if (!d.defaultBranch) add('default-branch-unknown', 'origin/HEAD is not set and the primary checkout has a detached HEAD; check out the default branch in the primary checkout, or give the repository a remote with a default branch');
     where = placeFor({profile: o.profile, target, place: o.place && resolvePath(cwd, o.place)}, d, gitRun, existsSync);
     for (const p of where.problems) add(p.code, p.fix);
   }

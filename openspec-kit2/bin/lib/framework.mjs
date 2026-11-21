@@ -64,6 +64,20 @@ export const HIDDEN_TOPICS = ['how-to-work', 'how-to-read-a-step'];   // preambl
 // The ids a text names in calls of `osgk rule` (a fetched rule is named this way, schema §8b): `osgk rule a.b c-d` gives ['a.b', 'c-d'].
 export const FACT_DEFINITION_LIMIT = 300;   // bytes of UTF-8 text (schema §8, invariant 19)
 export const ruleCalls = text => [...String(text ?? '').matchAll(/osgk rule((?: +[a-z][a-z-]*(?:\.[a-z-]+)?)+)/g)].flatMap(m => m[1].trim().split(/ +/));
+// Where a rule is named: the actions whose steps cite it, and, for a fetched rule, each preamble topic paragraph that names
+// it in a call of `osgk rule` with its situation (the paragraph's bold lead), as `topic <id> ("<lead>")` (Sb D6, decision 4).
+export function ruleNamedBy(doc, id) {
+  const r = doc.rules.find(x => x.id === id); if (!r) return {actions: [], topics: []};
+  const actions = doc.actions.filter(a => rulesOf(a).includes(id)).map(a => a.id), topics = [];
+  if (String(r.fields.Applies).trim() === 'fetched') for (const t of doc.topics ?? []) for (const para of String(t.fields.Statement ?? '').split(/\n\s*\n/)) {
+    const lead = /^\*\*([^*]+?)\.?\*\*/.exec(para.trim())?.[1];
+    if (lead && ruleCalls(para).includes(id)) topics.push(`topic ${t.id} ("${lead}")`);
+  }
+  return {actions, topics};
+}
+// The rules cited by no action and, when fetched, named by no preamble topic with its situation.
+export const uncitedRules = doc => doc.rules.filter(r => !['always'].includes(String(r.fields.Applies).trim())).map(r => r.id)
+  .filter(id => { const n = ruleNamedBy(doc, id); return !n.actions.length && !n.topics.length; });
 export const KINDS = ['next', 're-route', 'end', 'return', 'blocked'];
 export const TERMINAL = ['next', 're-route', 'end'];
 export const MODES = ['writes', 'sets', 'passes', 'drafts'];   // sets: a property value on one of the action's Records (schema §6)

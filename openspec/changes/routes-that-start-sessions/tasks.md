@@ -53,11 +53,11 @@ Design D2 is the specification.
 
 Design D6 and the `sessions.launches` row of D7 are the specification.
 
-- [ ] 5.1 `deriveRepo`: the default branch as `qualifiedDefault` takes it; `default-branch-unknown` only for a detached primary HEAD.
-- [ ] 5.2 `showSession`: the contract text first, the fields last.
-- [ ] 5.3 `session start`: a refused uncovered launch (`launch-not-approved`) prints the table of owner acts from `sessions.launches`; the rule keeps one sentence that points to the command. The `--from-follow-up` refusal names R2a.
-- [ ] 5.4 `check-framework`: a fetched rule that a preamble topic names with its situation counts as cited. Check: `sessions.from-a-follow-up` and `sessions.another-repository` are no longer reported as cited by no action; a planted fetched rule named nowhere is still reported.
-- [ ] 5.5 Add the cases for 5.1 to 5.3 to `check-session`, and the launch cases: each route launch passes D1's owner act, starts under `ask-on-escalation` and stops with `launch-not-approved` under `always-ask` (Automated Evidence 7). Run the checkers. Commit this group.
+- [x] 5.1 `deriveRepo`: the default branch as `qualifiedDefault` takes it; `default-branch-unknown` only for a detached primary HEAD.
+- [x] 5.2 `showSession`: the contract text first, the fields last.
+- [x] 5.3 `session start`: a refused uncovered launch (`launch-not-approved`) prints the table of owner acts from `sessions.launches`; the rule keeps one sentence that points to the command. The `--from-follow-up` refusal names R2a.
+- [x] 5.4 `check-framework`: a fetched rule that a preamble topic names with its situation counts as cited. Check: `sessions.from-a-follow-up` and `sessions.another-repository` are no longer reported as cited by no action; a planted fetched rule named nowhere is still reported.
+- [x] 5.5 Add the cases for 5.1 to 5.3 to `check-session`, and the launch cases: each route launch passes D1's owner act, starts under `ask-on-escalation` and stops with `launch-not-approved` under `always-ask` (Automated Evidence 7). Run the checkers. Commit this group.
 
 ## 6. The guard for test sessions
 

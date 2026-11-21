@@ -754,6 +754,45 @@ await group(12, 'the 50-start check: nine pairs of claimants (a route and a nest
   return p;
 });
 
+// Group 13: the smaller decisions (Sb D6) and the launch table (D7), with the launch decision for each route launch of D1.
+await group(13, 'the default branch, read\'s order, the table of owner acts, --from-follow-up, and the route launches under both settings', async () => {
+  const p = [], SO = await import(pathToFileURL(join(K, 'bin/lib/session-ops.mjs')).href);
+  const gitRun = (c, a) => { const r = spawnSync('git', ['-C', c, ...a], {encoding: 'utf8'}); return r.status === 0 ? r.stdout : null; };
+  // 5.1: no remote, so the primary checkout's branch; a detached primary HEAD gives none
+  const repo = scratchRepo(join(TMP, 'g13-repo'), []);
+  let d = SO.deriveRepo(gitRun, repo);
+  expect(p, d.defaultBranch === 'main', `no origin/HEAD: the default is not the primary checkout's branch: ${d.defaultBranch}`);
+  spawnSync('git', ['-C', repo, 'checkout', '-q', '--detach']);
+  d = SO.deriveRepo(gitRun, repo);
+  expect(p, d.defaultBranch === null, `a detached primary HEAD still gives a default: ${d.defaultBranch}`);
+  spawnSync('git', ['-C', repo, 'checkout', '-q', 'main']);
+  // 5.2: session read prints the contract first and the fields last
+  const sessDir = join(TMP, 'g13-sessions');
+  fixtureSession(join(sessDir, '--g13--'), {cwd: repo, reference: 'plan-r', id: 's-r', states: [{label: {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, profile: 'planner', startedBy: 'boss'}]});
+  const stub = stubPaseo(join(TMP, 'g13-paseo'), {'plan-r': {id: 'plan-r', name: 'r', status: 'running', cwd: repo}});
+  const r = node('bin/session.mjs', ['read', 'plan-r', '--repo', repo], {env: {OSGK_PASEO_CLI: stub.bin, PI_CODING_AGENT_SESSION_DIR: sessDir, TMPDIR: join(TMP, 'g13-tmp')}});
+  const lines = r.out.trimEnd().split('\n'), at = lines.findIndex(l => l.startsWith('reference: '));
+  expect(p, r.status === 0 && at > 0 && lines.slice(-12).some(l => l.startsWith('reference: plan-r')) && lines.slice(-12).some(l => l.startsWith('record: ')), `read: the fields are not last: ${lines.slice(0, 2).join(' | ')} … ${lines.slice(-2).join(' | ')}`);
+  // 5.3: an uncovered launch prints the table of owner acts; the --from-follow-up refusal names R2a
+  const un = SO.launchDecision('ask-on-escalation', {pairSource: 'role'});
+  expect(p, !un.start && un.code === 'launch-not-approved' && un.fix.includes('| Owner act | Launches it covers |') && un.fix.includes('| A yes to a stated launch, or an approved escalation | that launch |'), `an uncovered launch does not print the table: ${un.fix}`);
+  const f = node('bin/session.mjs', ['start', '--from-follow-up', 'x', '--profile', 'planner'], {env: {TMPDIR: join(TMP, 'g13-tmp')}});
+  expect(p, /--from-follow-up[^\n]*roadmap item R2a/.test(f.out + f.err), `--from-follow-up does not name R2a: ${(f.out + f.err).slice(0, 300)}`);
+  // Automated Evidence 7: each route launch passes D1's owner act; it starts under ask-on-escalation; a covered-by launch stops under always-ask
+  const launches = [
+    ['research worker', {coveredBy: 'idea.research entered for idea one, step delegate-research'}],
+    ['return\'s fresh start', {coveredBy: 'route return of research.execute for idea one'}],
+    ['a route\'s fresh planner session', {coveredBy: 'route correct plan of review.dispose for change two'}],
+    ['reset', {coveredBy: 'route correct plan of review.dispose for change two, reset: the context is spent'}],
+    ['effectively new correction', {approval: 'yes, start a new planner session for change two'}]];
+  for (const [what, call] of launches) {
+    const a = SO.launchDecision('ask-on-escalation', {pairSource: 'role', ...call}), b = SO.launchDecision('always-ask', {pairSource: 'role', ...call});
+    expect(p, a.start, `${what}: refused under ask-on-escalation: ${a.code}`);
+    expect(p, call.approval ? b.start : !b.start && b.code === 'launch-not-approved', `${what}: under always-ask: ${JSON.stringify(b)}`);
+  }
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

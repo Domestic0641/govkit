@@ -17,6 +17,17 @@ export const actionIds = () => doc().actions.map(a => a.id);
 // The launch decision (design D3's table). `call`: {approval, coveredBy, escalationApproval, tier, pairSource, stronger}.
 // Returns {start: true} or {start: false, code, fix}. `launch-external` returns the packet for the owner.
 export const THINKING_ORDER = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+// The owner acts and the launches each covers (moved from F's rule `sessions.launches`, Sb D7), printed when a launch that
+// none of them covers is refused.
+export const LAUNCH_ACTS = `A launch rests on one owner act, and each act covers only the launches listed for it:
+| Owner act | Launches it covers |
+|---|---|
+| The approved meaning of a change | a fresh planner session for the change, when a route needs one. A planner session that it would replace is closed only on the owner's yes that names it |
+| The approved meaning of a change, once its plan has passed review; or, after "plan only", the owner's word to start the plan | every launch the plan names: execution, its workers, its reviews and the returns to the planner session |
+| An approved orchestration | every launch it names |
+| Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
+| A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
+| A yes to a stated launch, or an approved escalation | that launch |`;
 export function launchDecision(setting, call) {
   const text = v => typeof v === 'string' && v.trim().length > 0;
   if (setting === 'always-external') return {start: false, code: 'launch-external', fix: 'the setting is always-external: give the owner the packet below to start the session'};
@@ -30,7 +41,7 @@ export function launchDecision(setting, call) {
     return {start: false, code: 'launch-not-approved', fix: 'the setting is always-ask: pass the owner\'s yes to this launch as --approval "<owner\'s words>"'};
   }
   if (setting === 'ask-on-escalation' && (text(call.approval) || text(call.coveredBy))) return {start: true};
-  return {start: false, code: 'launch-not-approved', fix: 'pass --approval "<owner\'s words>" or --covered-by "<owner act>"'};
+  return {start: false, code: 'launch-not-approved', fix: `pass --approval "<owner's words>" or --covered-by "<owner act>", naming one act of this table:\n${LAUNCH_ACTS}`};
 }
 // Whether a named pair is stronger than the role's: only judged for the same model, by its thinking level.
 export function stronger(named, rolePair) {
@@ -132,6 +143,11 @@ export function deriveRepo(gitRun, cwd) {
     if (gitRun(top, ['remote', 'set-head', 'origin', '--auto']) !== null) { head = gitRun(top, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim(); r.recorded = !!head; }
   }
   if (head) r.defaultBranch = head.replace(/^origin\//, '');
+  else {
+    // As qualifiedDefault takes it (Sb D6, decision 2): the branch the primary checkout has checked out; none for a detached HEAD.
+    const b = gitRun(r.primary, ['symbolic-ref', '--short', '-q', 'HEAD'])?.trim();
+    if (b) { r.defaultBranch = b; r.defaultFrom = 'primary checkout'; }
+  }
   return r;
 }
 // The place a session runs in (design D4, "The place"), and the branch and commit of the packet.

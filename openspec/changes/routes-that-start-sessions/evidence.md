@@ -113,3 +113,13 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - after the here form, the card check passes and the commit carries `here ×1`;
   - apart, two workers write at the same time, a follow-up is added, the return passes D1's covered-by, and the commit carries `fresh ×2` with each entry once, the follow-up committed and the unit files gone.
 - **4.6** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.
+
+## Group 5: the smaller decisions and the launch table (tasks 5.1–5.5)
+
+- **5.1** `deriveRepo` (`K/bin/lib/session-ops.mjs`) takes the default branch from `origin/HEAD` first, then from the branch the primary checkout has checked out. `default-branch-unknown` now comes only from a detached primary HEAD. Checked by check-interface group 2 (no remote: `main`; detached: refused) and check-session group 13.
+- **5.2** `session read` prints the contract block first and the fields last, so `| tail` keeps the fields. Checked by check-session group 13.
+- **5.3** `launchDecision`'s refusal of an uncovered launch prints `LAUNCH_ACTS`, the table moved out of F's `sessions.launches` (sentences 4.1–4.8, trace placement `code`). Sentence 3.1 of the rule points to the command. The `--from-follow-up` refusal names roadmap item R2a. Two supporting edits were needed:
+  - The first sentence of the `session` helper's Definition reads "**Two things are not built yet:**" in place of "**Not built yet.** Two things are not built:". Without this, the trace check treats the whole helper as unbuilt. The change is traced in `rules.md`.
+- **5.4** New `ruleNamedBy` and `uncitedRules` in `K/bin/lib/framework.mjs`. A fetched rule that a preamble topic paragraph names in an `osgk rule` call, with its bold situation lead, counts as cited. `trace.mjs split` now shows `sessions.from-a-follow-up` as cited by topic follow-ups ("Start now") and `sessions.another-repository` as cited by topic follow-ups ("Another repository"). A new check-framework case passes, and a planted fetched rule named nowhere is still reported.
+- **5.5** check-session group 13 covers 5.1–5.3. It also covers Automated Evidence 7: each D1 route launch act starts under `ask-on-escalation`; under `always-ask` each covered-by launch stops with `launch-not-approved`, and an `--approval` launch starts because it carries the owner's words. The actual arguments each route passes are checked in check-actions groups 16 and 17.
+- **Checkers:** framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.

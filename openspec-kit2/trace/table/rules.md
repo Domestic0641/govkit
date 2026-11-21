@@ -100,7 +100,9 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–2.6 | rule · kept |  |  |
-| 3.1–5.2 | rule · kept | Mark: `session` (Sb): `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers (command candidate 4 of item M1). |  |
+| 3.1 | rule · shortened | One clause is added: `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers. | change `routes-that-start-sessions`, design D7 |
+| 4.1–4.8 | code | Command `session-launch` (`osgk session start`) prints the table with its refusal `launch-not-approved` for a launch that no act covers (command candidate 4 of item M1). | change `routes-that-start-sessions`, design D7 |
+| 5.1–5.2 | rule · kept |  |  |
 | 6.1–15.2 | rule · kept |  |  |
 
 ## sessions.waiting
@@ -650,4 +652,5 @@ Text that has no table section and that the pattern for work handed on changes (
 | `idea.research`, Notes, "Session context", last sentence (Sb) | "until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form" becomes: here, this session runs the command and its route gives the label back; apart, fresh workers run it and return | change `routes-that-start-sessions`, design D2 and D7 |
 | `research.execute`, Notes, "Session context" (Sb) | The sentence on the form here names the command and says that the planner session keeps its profile and that the route `return` gives its label back to `idea.research` | The same |
 | `templates/research/plan.md`, leading comment and section "Questions" (Sb) | A unit of questions is a section `### Unit <name>` with its packet, its `Where: here` or `Where: fresh` line and its `What to return:` line, which `osgk research.execute` reads | The same |
+| Helper `session`, Definition, first sentence (Sb) | "**Not built yet.** Two things are not built:" becomes "**Two things are not built yet:**": the helper is built, and the sentence names the two parts that are not, so a `code` row may rest on it | change `routes-that-start-sessions`, design D7 |
 | Template `templates/change-ledger/review.md`, section "Isolation" | One question is added: whether the presiding session executed the delivery under review; if it did, the entry says that the review was not independent. The template as it stood is in `reference/templates-before-m3/change-ledger/review.md` | The same |
