@@ -109,9 +109,9 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 ## 12. The budgets are set again, and the whole holds
 
-- [ ] 12.1 Set the limits again in `K/docs/card-weight.md` by its rule (the figure plus 10%, rounded up to the next 1,000 bytes), and add the section "After M3" with each figure at the base and now (design D11). Check: `node K/bin/render.mjs --sizes` shows every line `ok` against the new limits (Automated Evidence 6).
-- [ ] 12.2 Run the six checkers and `trace.mjs check`. Expected: no failure and `0 problems` (Automated Evidence 3 and 4).
-- [ ] 12.3 Run `git diff 46e1b8689..HEAD --stat`. Expected: only paths under K and `<C>` (Automated Evidence 7). Commit.
+- [x] 12.1 Set the limits again in `K/docs/card-weight.md` by its rule (the figure plus 10%, rounded up to the next 1,000 bytes), and add the section "After M3" with each figure at the base and now (design D11). Check: `node K/bin/render.mjs --sizes` shows every line `ok` against the new limits (Automated Evidence 6).
+- [x] 12.2 Run the six checkers and `trace.mjs check`. Expected: no failure and `0 problems` (Automated Evidence 3 and 4).
+- [x] 12.3 Run `git diff 46e1b8689..HEAD --stat`. Expected: only paths under K and `<C>` (Automated Evidence 7). Commit.
 
 ## 13. The independent reading is done and its findings are settled
 

@@ -567,7 +567,7 @@ Sentences that named a removed step:
 | `change.propose` | "A2 (2026-11): `review-solution` gained Refs … and the later-item clause (R601c);" | "A2 (2026-11): Refs … and the later-item clause (R601c), now in the list "A sound solution" of `what-solution`;" |
 | `change.propose` | "`review-meaning` rests on decision row R1221." | "the design's Self-check section rests on decision row R1221." |
 
-The Notes of `idea.research` named neither `conduct-where`, and no Notes named `target-name`.
+No Notes named `conduct-where` or `target-name`.
 
 ### Task 11.3: the search for removed step names
 
@@ -617,3 +617,48 @@ Corrected in earlier groups: `docs/infrastructure-requirements.md` (G1), `docs/p
 - the planted case: a copy of `framework.md` in which one kept sentence of `owner.continue-or-stop` loses a word is reported as "not word for word".
 
 The second line is more than the task asks. The comment in `known-answers.mjs` already said `check-framework` runs it, and it did not.
+
+## Task group 12: the budgets are set again, and the whole holds
+
+### Task 12.1: the limits
+
+Each limit is the figure plus 10%, rounded up to the next 1,000 bytes (`docs/card-weight.md`, "The budget"; design D11). The table "The budget" has the new figures and limits, and the new section "After M3" has each figure at the base and now.
+
+| Item | At the base | After M3 | Change | New limit |
+|---|---|---|---|---|
+| `idea.intent` | 72,510 | 35,932 | −50.4% | 40,000 |
+| `idea.research` | 53,058 | 23,580 | −55.6% | 26,000 |
+| `research.execute` | 29,323 | 10,890 | −62.9% | 12,000 |
+| `idea.propose-sequence` | 63,647 | 38,397 | −39.7% | 43,000 |
+| `change.propose` | 86,264 | 50,983 | −40.9% | 57,000 |
+| `change.write` | 78,720 | 68,705 | −12.7% | 76,000 |
+| `change.execute` | 88,353 | 68,009 | −23.0% | 75,000 |
+| `execute.worker` | 33,741 | 24,165 | −28.4% | 27,000 |
+| `change.complete` | 93,505 | 80,283 | −14.1% | 89,000 |
+| `review.planning` | 107,456 | 86,436 | −19.6% | 96,000 |
+| `review.delivery` | 81,151 | 69,767 | −14.0% | 77,000 |
+| `review.worker` | 18,497 | 18,251 | −1.3% | 21,000 |
+| `review.dispose` | 90,491 | 74,471 | −17.7% | 82,000 |
+| Static rule text | 38,133 | 36,296 | −4.8% | 40,000 |
+| Reference small change, designed | 547,353 | 438,506 | −19.9% | 483,000 |
+| Reference small change, in full | 756,099 | 593,168 | −21.5% | 653,000 |
+
+`node openspec-kit2/bin/render.mjs --sizes` shows all sixteen lines `ok` against the new limits (Automated Evidence 6).
+
+**Two lines of code follow the new static limit.** The design expected no code change for the budget. Two places hold the static limit as a number of their own, and both had to follow it from 42,000 to 40,000:
+
+- `bin/agents-block.mjs`, the constant `LIMIT` ("CW's limit for the static text"), which `check-session` holds the block against;
+- `bin/check-actions.mjs`, the pattern that reads the static line of `render.mjs --sizes`.
+
+Nothing else in either file changed. The script that set the limits is `g8/budget.py` in R; it is run again if a later correction changes a size (task 13.5).
+
+### Task 12.2: the whole
+
+| Check | Result |
+|---|---|
+| The six checkers | `check-framework` no `FAIL`; `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` `0 problems` |
+| `node openspec-kit2/bin/trace.mjs check` | `0 problems` |
+
+### Task 12.3: the paths changed
+
+`git diff 46e1b8689..HEAD --name-only` lists only paths under `openspec-kit2/` and `openspec/changes/adopt-outcome-cards/` (Automated Evidence 7).
