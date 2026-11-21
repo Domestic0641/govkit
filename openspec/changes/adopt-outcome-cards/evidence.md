@@ -1426,3 +1426,21 @@ These changed after the readers' packets were built at `696746c19`. The presidin
 - The nine actions without commands were not read sentence by sentence against their originals in this round. That reading is the table check's and the independent readers'.
 - The reader sessions' token counts and the contents of the readers' packets were not checked again.
 - Human Acceptance 1 and 2 are not opened: the round is not stable.
+
+## The local correction after round 1 (F3 and F4)
+
+Applied in Change Execute on 2026-11-21, on `9414352fd`, exactly as [`findings.md`](findings.md), "The local correction (F3 and F4)", gives it. No other wording is new, and no paid session was run.
+
+- **The call forms, read before writing.** `openspec-kit2/bin/target-creation-check.mjs` takes `change <name> [--idea <slug>]`, and `openspec-kit2/bin/worktree.mjs` takes `create <name> [--idea <slug>]`. `osgk.mjs` names both helpers. In `bin/lib/change-place.mjs`, `worktreeCreate` calls `targetCreationCheck` on every call, and `ownBy` reads the idea. Both forms are as the finding states them.
+- **F3.** F, `change.propose`, step `write-meaning`: the item "The calls." is added directly after "Re-entry", word for word. `trace/table/actions.md` has one new line under "New text" of `change.propose`, and the reason of the row `write-meaning 5–9` no longer says "which no text names". The row's placement is unchanged.
+- **F4.** F, `routing.open-items-at-a-close`, "Closing an idea": the pointer to `routing.close-with-a-trace` is removed and the sentence is otherwise whole. The sentence is 5.2 of `routing.follow-up-outcomes`, which shared a `kept` row with twelve other sentences. That row now leaves 5.2 out, and a new row gives 5.2 the placement `rule (routing.open-items-at-a-close) · shortened`, in the form the table uses for a sentence that moved to that rule.
+
+| Check | Result |
+|---|---|
+| `node openspec-kit2/bin/trace.mjs check` | `0 problems`; 504 rows; `rule · kept` 1075, `rule · shortened` 16 |
+| `node openspec-kit2/trace/lib/known-answers.mjs` | `12 of 12 known answers hold` |
+| The six checkers (`check-framework`, `check-actions`, `check-interface`, `check-records`, `check-server`, `check-session`) | Exit 0 each. `check-framework`: every line `ok`. The other five: `0 problems` |
+| `node openspec-kit2/bin/render.mjs --sizes` | All sixteen lines `ok`; `change.propose` 54,161 of 57,000 |
+| `node .openspec-kit/bin/openspec-native.mjs validate adopt-outcome-cards --strict` | "Change 'adopt-outcome-cards' is valid" |
+
+**Kept and limits.** `f-1` and `rp-1` were not run again, as the finding says, so no session has read the new item. The new item and the shortened sentence have had no independent reading. F1 and F5 are with the owner and are untouched.
