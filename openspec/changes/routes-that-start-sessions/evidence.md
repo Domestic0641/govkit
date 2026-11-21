@@ -140,3 +140,20 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 
   check-session group 8 adds two plants, a copy without the guard and an edited guard, and `check` names each one. The existing install case still lists exactly five written paths, without the guard (Automated Evidence 6).
 - **6.4** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.
+
+## Group 7: text, trace and marks (tasks 7.1–7.4)
+
+- **7.1** F's text: `sessions.planner-session` "How a session becomes one" keeps the owner's case and points to the route command (`session-launch`); `session` gains `--fresh-for`, `return`'s `reopened` and `read`'s order; `--from-follow-up` names R2a (decision 4); `session-launch` says Sb built it (commit `e540abaa5`, traced in `rules.md`). The restore of D7 option B (owner, "B"; plan-review.md, Execute escalation 1):
+  - `sessions.context` added back to the Refs of `approve-and-pursue-now` (`idea.intent`), `research-needed` and `review-research` (`idea.research`), `single-change-or-sequence` and `approve-sequence` (`idea.propose-sequence`), and `single-change-or-sequence` and `approve-meaning` (`change.propose`).
+  - The four rows of `K/trace/table/actions.md` that said no reset could be named now say the rule is restored, with the reset named to the route command (`--reset fresh --reason`, placement `command`). Source: design D7.
+  - `K/docs/card-weight.md`, "The budget": `idea.research` is 29,411 bytes (limit 26,000 → 33,000) and `change.propose` is 57,599 bytes (limit 57,000 → 64,000), by the document's method (+10%, rounded up to the next 1,000). The reason is recorded there. `render.mjs --sizes` reports every item `ok`.
+  - Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems.
+- **7.2** Written in commit `e540abaa5` and checked here against the task:
+  - S: §6a "Built in two items" and §7's paragraph on `either` say Sb built the research hand-on, and that C5 builds the others.
+  - HA: the Paseo table's `send` and `return`; L5 names `.osgk-worktrees/<name>` (decision 3); L3 says the rename is not built and was returned to R2a; the guard paragraph states its limit.
+  - `K/docs/test-environment.md`: the guard row, and this change's Paseo approval (commands, scope and the 20-session budget on Sonnet 5.5 medium).
+  - `K/README.md`: rows for `pi/test-guard.js` and `bin/lib/research-units.mjs`.
+- **7.3** Marks closed: `node K/bin/trace.mjs owner` lists no Sb section under "Marked mechanics" (only C4, C5 and C6 remain), and `trace.mjs check` reports `0 problems`.
+  - **Facts from a session:** ten facts are observed by `session` or `session-label` (`git.branch`, `git.head`, `git.default-branch`, `git.same-repository`, `session.reference`, `session.target-sessions`, `session.planner`, `session.label`, `session.state`, `session.record`). None is cited by a built card (`idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose`, `research.execute`). Only `change.execute`, which is not built, cites `session.record`. Nothing returns to the planner.
+  - **For Change Complete's roadmap reconciliation:** design gap P10 (renaming a workspace the owner opened) was not built and is returned to roadmap item R2a (decision 6). One restore was made: `sessions.context` on four cards (7.1), with the `idea.research` and `change.propose` limits revised in `K/docs/card-weight.md`.
+- **7.4** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems, run after the 7.1 edits. `git diff --name-only bd9ba52b4..HEAD` names 32 paths, all under K or `<C>` (Automated Evidence 8).

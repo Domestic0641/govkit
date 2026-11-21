@@ -280,7 +280,7 @@ planner
    - **Follow-ups to confirm.** `follow-ups.raised` lists the follow-ups this idea raised, as the start saw them. Ask about those still `unconfirmed`, and any you added since, in one list with one question (always-on topic `follow-ups`, "Asking").
    - **Rare paths.** Three paths are rare: route the idea to an existing idea or target that it overlaps, withdraw it, or split the work with an item of another idea's sequence. When the owner weighs or chooses route elsewhere or withdraw for an idea that has committed records, or before you propose a split, print `./osgk rule routing.close-with-a-trace routing.open-items-at-a-close` and show the trace table at this stop, before the choice is final. The withdraw route refuses a close that lacks its disposition entry.
    - Options: approve and pursue now / approve and leave for now / revise / route elsewhere / withdraw
-   - Ref: rules `owner.authority`, `owner.clear-communication`; facts `follow-ups.raised`; steps `develop-objective`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`; facts `follow-ups.raised`; steps `develop-objective`
    - Stop: always
    - Ask: approve the intent entry as it would be written, including its open questions and which are deferred, or approve it and leave the idea at its intent for now, or route the idea to an existing target instead of writing; for an overlap with an item of another idea's sequence, withdraw this idea or split the work.; and answer the follow-ups listed. Recommend one.
 3. act `write-intent` · Write the intent entry exactly as approved; its Open questions name what research should settle and which the owner deferred.
@@ -356,7 +356,7 @@ planner
    - **A defect.** For a defect against an accepted spec, confirming the spec and the failure is usually the whole research.
    - **Spikes and experiments.** A spike or investigation the conversation suggested is a research question with its budget and stop condition; a proposed experiment first passes the experiment gate. Before you propose an experiment, print the gate: `./osgk rule evidence.experiments`.
    - Options: some now / none, the evidence resolves it / none now, questions deferred
-   - Ref: rules `research.sources-and-depth`
+   - Ref: rules `research.sources-and-depth`, `sessions.context`
    - Produces: `research` › plan
 2. judge `plan-questions` · For each question, first fix the decision it serves, its scope, the authority and evidence permitted, and which record will own the result; then choose the smallest course that resolves it, with a budget and a stop condition.
    - **Alternatives and experiments.** Credible alternatives are developed only where evidence can distinguish them; a controlled experiment is chosen only when cheaper methods cannot answer the decision and the gate admits it, and its gate record goes in the plan.
@@ -382,7 +382,7 @@ planner
    - **The objective in question.** A result that puts the objective itself in question is an open line whose reach is the objective, recorded with what the evidence showed: the default findings route takes it to review.dispose, which routes it to idea.intent (this action has no backward route).
    - Of: `delegate-research`
    - Against: `research` › plan; `research` › report; `idea` › intent
-   - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`
+   - Ref: rules `review.rigor`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `evidence.exploratory-vs-confirmatory`, `sessions.context`
    - Produces: `idea-ledger` › review
 
 **Records:**
@@ -474,7 +474,7 @@ planner
    - **One sufficient outcome.** A change is one sufficient outcome. An objective that needs several sequenced changes, with decisions that must stay durable across them, becomes a sequence here, before any solution is proposed; research or architecture inside one sufficient change does not by itself need a sequence.
    - **A single change.** A single change routes straight to change.propose, where the owner sees the decision; the route records the decision and its reason as a sequencing decision entry, which needs no approval, and the choice is not revisited there except through its "several after all" route. For a single change, write the sequencing decision entry and fill its Self-check section; the route refuses the entry while the section is empty.
    - Options: single change / sequence
-   - Ref: rules `planning.change-boundaries`, `planning.minimum-sufficiency`
+   - Ref: rules `planning.change-boundaries`, `planning.minimum-sufficiency`, `sessions.context`
 2. judge `what-sequence` · Develop the sequence with the owner, from the approved objective and the research: the minimum viable sequence of bounded candidate changes that reaches one owner-visible functional outcome for its audience.
    - **The project's context.** The Facts section holds the project's own context (`project.context`). Hold the sequence to its conventions and constraints.
    - **Verify.** Verify each item's result, the order and the real dependencies, the strategic boundaries, the important architecture, each item's primary real-use proof, the current evidence and the work already active.
@@ -493,7 +493,7 @@ planner
    - **What to present.** Present the whole conditional journey as the sequence entry would record it, so the objective, the sequencing rationale, the dependencies, the boundaries and each next usable state are easy to understand: each item with its result, scope, real-use scenario and dependencies; the simpler sequence considered and why this one is recommended; which item to start with.
    - **The pattern.** The stop follows the pattern of `planning.protected-meaning`.
    - Options: approve and start now / revise
-   - Ref: rules `owner.authority`, `owner.clear-communication`; steps `what-sequence`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `sessions.context`; steps `what-sequence`
    - Stop: always
    - Ask: approve the sequence entry as it would be written; choose the first item.; and answer the follow-ups listed. Recommend one.
 4. act `write-sequence` · Write the sequence entry exactly as approved, with the first item marked as the owner chose.
@@ -577,7 +577,7 @@ planner
    - **Several after all.** If developing the solution shows that the objective needs several sequenced changes, route to idea.propose-sequence ("several after all") instead of proposing one change; the sequence question is otherwise decided before this action and recorded in the ledger's sequencing decision.
    - **A sequence item.** For a sequence item: the meaning stays inside the item's result and scope and the sequence's boundaries, its real dependencies are met, read from the derived item statuses that the Facts section gives (`sequence.item-status`) (or the owner's planning-only authority names the unmet prerequisite and the later condition), and its open questions are settled. For a sequence item, first print `./osgk rule roadmap.relationship roadmap.sequencing`.
    - Options: single change / sequence item / several after all
-   - Ref: facts `sequence.item-status`; helpers `sequence-status`
+   - Ref: rules `sessions.context`; facts `sequence.item-status`; helpers `sequence-status`
 3. judge `approve-meaning` · Approve the meaning?
    - **What to present.** Present the solution as the proposal and design will record it, in prose and shaped around what the owner must decide. The stop follows the pattern of `planning.protected-meaning`. Include each of these:
      - concrete before-and-after meaning for each intended change;
@@ -593,7 +593,7 @@ planner
    - **The close.** Approving closes the idea, with the disposition became: the answers are recorded in its "Other open items", and the orphaned follow-ups (`./osgk follow-up list --orphaned`) are listed, each with a recommendation to drop it or to point it at a target that will take it.
    - **Rare paths.** Two paths are rare: the owner routes the idea to an existing target that the solution overlaps, or withdraws it because the objective or its solutions are unwise or unjustified. When the owner weighs or chooses either, or for an overlap with an item of another idea's sequence, print `./osgk rule routing.close-with-a-trace` and show its trace table at this stop, before the choice is final. The withdraw route refuses a close that lacks its disposition entry.
    - Options: approve and start now / revise / route elsewhere / withdraw
-   - Ref: rules `owner.authority`, `owner.clear-communication`, `routing.open-items-at-a-close`; steps `what-solution`
+   - Ref: rules `owner.authority`, `owner.clear-communication`, `routing.open-items-at-a-close`, `sessions.context`; steps `what-solution`
    - Stop: always
    - Ask: approve the proposal and design as they would be written, including the effect envelope, and the target name; or, before anything is written, route the idea to an existing target the solution overlaps, or withdraw it because the objective or its solutions are unwise or unjustified; for an overlap the solution review found, the owner's disposition of it.; and answer the follow-ups listed. Recommend one.
 4. act `write-meaning` · Once the owner has approved:
