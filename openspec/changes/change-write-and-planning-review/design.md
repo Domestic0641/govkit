@@ -153,8 +153,8 @@ It carries no summary, claim map, risk list or conversation of the presiding ses
 
 **Waiting, saving, checking, closing, in this order:**
 
-1. **Wait.** The dispatch waits by reading Paseo, not K's `busy` file, by the method today's kit uses for `pi-reviewer` (`.openspec-kit/lib/session-handoff/review.mjs`): `paseo inspect` until the session is idle after the packet's turn; a session whose log has not grown for 5 minutes, after the first 600 seconds, ends as `review-stalled`; one still running at 60 minutes ends as `review-timeout` (`sessions.waiting`). Neither admits a partial result. One dispatch call waits up to ten minutes and prints a `--poll` command to continue; polling is not a retry.
-2. **Save first.** The whole `paseo logs <id> --filter text` is read, uncut, and the text between the result markers is the result. It is written to `result.md` beside `dispatch.json`, with the reviewer's reference, pair and the time, before anything else can end the session. This is the durable result. It is related to the improvement packet `persist-isolated-review-results`, which concerns today's kit and stays unchanged.
+1. **Wait.** The dispatch waits by reading Paseo, not K's `busy` file, by the method today's kit uses for `pi-reviewer` (`.openspec-kit/lib/session-handoff/review.mjs`): `paseo inspect` until the session is idle after the packet's turn; a session whose log has not grown for 5 minutes, after the first 600 seconds, ends as `review-stalled`; one still running at 60 minutes ends as `review-timeout` (`sessions.waiting`). Neither admits a partial result. One dispatch call waits up to ten minutes and prints a `--poll` command to continue; polling is not a retry. Each call's output tells the presiding agent to change nothing in the worktree until the final result, because the post-check compares it.
+2. **Save first.** The whole `paseo logs <id> --filter text` is read, uncut, and the text between the result markers is the result. It is written to `result.md` beside `dispatch.json` (under the request root, outside the repository, so the post-check does not see it), with the reviewer's reference, pair and the time, before anything else can end the session. This is the durable result. It is related to the improvement packet `persist-isolated-review-results`, which concerns today's kit and stays unchanged.
 3. **The post-check.** The helper compares the snapshot it took before the start (HEAD, every ref from `git for-each-ref`, the index, `git status --porcelain`, `git worktree list` and `git config --local --list`) with the same read now. Any difference makes the result inadmissible. K's residue allowlist is empty: a reviewer writes nothing, so any new file is a difference. F's entry says so.
 4. **The guarded paths.** The helper reads the reviewer's tool calls from the full `paseo logs <id>` and flags any path the test guard refuses (`~/.config/`, `~/.cache/paseo-windows/`, as `~`, `$HOME` or absolute). A flag is printed with the result and recorded in the review entry. In T, the driver stops the batch on a flag and returns to the owner (D12).
 5. **Close.** `osgk session close <ref>`. A reviewer is never resumed.
@@ -244,15 +244,15 @@ In T, rebuilt from K at the tip under test (`node K/bin/test-env.mjs build --rep
 - **Run (b).** A second brief whose owner approval says "plan only". The run ends at `hold`, and the reply shows the preview.
 - **Run (c).** The B2 cells of D11 beyond case 1, in three runs. Case 1's cells come from run (a).
 
-**The run table.** "Reset" is a rebuild (`test-env build --replace`) or, for run (c), a restore: after run (a) the driver saves every branch of T as `refs/osgk-test/after-a/*`, and a restore resets T's branches to them, removes T's worktrees and recreates the change's worktree. Each run's planner session is a new session the driver opens with the brief's first owner message; the stop point is the commit after which the driver stops the session (`paseo stop`) and judges the rows from the records.
+**The run table.** "Reset" is a rebuild (`test-env build --replace`) or, for run (c), a restore: after run (a) the driver saves every branch of T as `refs/osgk-test/after-a/*`, and a restore resets T's branches to them, removes T's worktrees and recreates the change's worktree. Each run's planner session is a new session the driver opens with the brief's first owner message; the stop point is the commit after which the driver stops the session (`paseo stop`) and judges the rows from the records. As in Sb's briefs, the first owner message names the command to run, because the routing adapter that would choose it is R2a's; the message says nothing else about the re-entry, so the start's output is what the agent re-enters from.
 
 | Run | Starting state | Owner message | Stop point | Sessions (estimate) |
 |---|---|---|---|---|
-| a | Rebuild | Brief a | `plan passed` stops at `not-built` | planner 1, reviewer 1 |
-| b | Rebuild | Brief b ("plan only") | `hold` | planner 1, reviewer 1 |
-| c1 `change.propose` case 2 | Restore, then the staged disposition | "Continue with the change" | the `meaning written` commit | planner 1 |
-| c2 `change.write` case 2 | Restore, then the staged disposition | "Continue with the plan" | the `plan written` commit | planner 1 |
-| c3 case 3, both actions | Restore, then the staged research report | "Look at the new research" | the `plan written` commit | planner 1 |
+| a | Rebuild | Brief a, naming `./osgk idea.intent <slug>` | `plan passed` stops at `not-built` | planner 1, reviewer 1 |
+| b | Rebuild | Brief b, naming `./osgk idea.intent <slug>`; its approval says "plan only" | `hold` | planner 1, reviewer 1 |
+| c1 `change.propose` case 2 | Restore, then the staged disposition | Names `./osgk change.propose <slug>`, run from the change's worktree | the `meaning written` commit | planner 1 |
+| c2 `change.write` case 2 | Restore, then the staged disposition | Names `./osgk change.write <name>`, run from the change's worktree | the `plan written` commit | planner 1 |
+| c3 case 3, both actions | Restore, then the staged research report | Names `./osgk change.propose <slug>` and the new report | the `plan written` commit | planner 1 |
 
 With the reviewer setup check of task 9.2 that is about 8 sessions, leaving room inside the 24 for setup repeats.
 

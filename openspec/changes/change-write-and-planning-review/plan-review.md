@@ -56,3 +56,25 @@ Checks made in this session, not taken from the reviewer:
 7. **RF7.** D5's clean-worktree check allows one change: this action's drafted review entry in the change ledger. The reviewer may read it; before dispatch it holds only the first line, which the packet already carries.
 8. **RF8.** The envelope's test-session row and the proposal's "What the plan adds" name the limit: reviewer sessions run without the test guard and can read files outside the checkout, but have no shell, MCP or network tool. The dispatch reads the reviewer's tool calls from `paseo logs <id>` and flags any path the guard refuses; in T the driver stops the batch on a flag and returns to the owner. Task 5.3 and 9.x follow.
 9. **RF9.** D9 and D12 drop the F8 row. D10 and task 7.5 return F8's real test (the three rules printed before an execution launch) to C5 by name.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this planner session (Paseo agent `29568559`), on 2026-11-21.
+- **Placement:** branch `change/change-write-and-planning-review`, base `1d08bc0d9`, tip `b5b748d9e`, same worktree, clean.
+- **Complete-plan readiness: ready.** `isPlanningComplete: true`; `validate --strict` passes; 37 tasks.
+- **Practice archive:** `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (the Change Update return of round 1). **Rigor:** Focused. **Stage 1:** in this session; no reviewer.
+
+### Stage 1 and Stage 2
+
+Repeated only the checks the corrections invalidated: each of RF1 to RF9 against the corrected D1, D2, D5, D6, D9 to D15, the envelope, the proposal and tasks 1.1 to 9.4. Each finding's remedy is present and coherent with its neighbours. The re-entrant lock (Sb) covers `meaning written`'s in-process start of `change.write` under the lineage; the dispatch's snapshot is taken after the presiding agent drafts the first line, which D5 allows.
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| R2-1. D12's run table quotes owner messages that do not name a command; without the routing adapter (R2a) the agent cannot choose the action, and Sb's briefs name it | **Accepted.** Each run's first message names the command, and says nothing else about the re-entry | Bounded; D12 | Change Update |
+| R2-2. `result.md` sits under the request root; D6 did not say that this is outside the repository, which the empty allowlist depends on | **Accepted,** wording | Bounded; D6 | Change Update |
+| R2-3. Between `--poll` calls nothing told the presiding agent not to edit the worktree | **Accepted.** Each call's output says so | Bounded; D6 | Change Update |
+
+Expected coverage of the return: `bounded`.
