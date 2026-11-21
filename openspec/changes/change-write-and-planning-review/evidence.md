@@ -65,3 +65,33 @@ All six checkers and `trace.mjs check` report 0 problems. Result: ok.
 - with no `pi-reviewer` listed, the start refuses `reviewer-provider-missing` and no agent is added.
 
 The cases pass `--approval`. Under the test setting `always-ask`, `--covered-by` is refused `launch-not-approved` by the existing launch decision, which this task does not change. Result: ok.
+
+### 5.2 `reviewer-dispatch`: the decision, the guards, the packet and the snapshot (D6; Automated Evidence 5)
+
+`K/bin/reviewer-dispatch.mjs` (library `K/bin/lib/dispatch.mjs`) is named in `COMMANDS` and in `K/install-manifest.txt`. The manifest already lists `bin/lib/` as a whole.
+
+**Reading the review entry.** The drafted review entry is the newest entry of `review.planning` in the worktree's change ledger that `HEAD` does not hold. Its first line is the header's `coverage` and `rigor`, with the `reviewed commit:` and `baseline:` lines of its section "Coverage and rigor". This planner's choice gives the first line a structured form that can be read. F's entry will name it. The plan commit is the newest commit on `change/<name>` that has the trailer `Osgk-Route: plan written`.
+
+**The decision.** D6's three isolating reasons apply. Owner words asking for the review in context override every other reason. The helper refuses `isolation-undecidable (blocked)` in four cases: coverage is bounded and an isolating reason holds, the baseline is not the plan commit, the first line is unreadable, or no review entry is drafted. The model never decides isolation.
+
+**The guards.**
+- Coverage must be `new` or `effectively new`.
+- The round may not exceed 3. Rounds are counted from the review entries of `review.planning` made since the newest non-review entry that carries the owner's words.
+- While a dispatch is open for the same baseline, the helper refuses `reviewer-exists` and names that dispatch. `dispatch.json` is written atomically under `<request root>/dispatch-<name>/`.
+- A failed start is recorded as `failed` and does not count.
+
+**The packet.** It has D6's six parts in order: the `review.worker` card with the two result markers, the identity block, the review steps (each with its text and `Against`), coverage and rigor, `follow-up list --new-idea`, and the owner's feedback or "none was passed". It is written to the dispatch folder. The helper refuses `packet-incomplete` if any part is empty.
+
+**The snapshot and the start.** The snapshot records HEAD, `for-each-ref`, `ls-files --stage`, status, `worktree list` and `config --local`, and is stored in the dispatch record. The start is `session start --profile reviewer --target "change <name>" --action review.worker --task-file <packet> --task-by agent`, with `--covered-by` (D6's text), or with `--approval` when one is passed. The output says to change nothing in the worktree, and gives the `--poll` command that task 5.3 builds.
+
+**Proof.** `check-session` group 20 (start stubbed; group 19 runs the real reviewer start) shows:
+- **Isolated:** the first plan review at Focused, and a later review where the owner asked for isolation.
+- **In context:** a bounded Verification review, and a review where the owner asked for in context.
+- **`isolation-undecidable`:** each of its four causes.
+- **Round limit:** round 4 is refused `round-limit` and round 3 starts.
+- **`reviewer-exists`:** a second dispatch for the same open baseline is refused.
+- **Failed attempt:** a refused start is recorded `failed`, and the next dispatch starts.
+- **The packet:** its parts are exactly the six headings, and it opens with part 1 and ends with part 6. The same structured fields rebuild it byte for byte, so it holds nothing else.
+- **No repository write:** the primary checkout's status is unchanged.
+
+Result: ok.

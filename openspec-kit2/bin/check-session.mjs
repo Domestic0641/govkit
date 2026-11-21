@@ -995,6 +995,75 @@ await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prom
   return p;
 });
 
+// Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
+// stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan'} = {}) {
+  const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+  const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
+  mkdirSync(repo, {recursive: true}); dir = repo;
+  g('init', '-q', '-b', 'main'); writeFileSync(join(repo, 'README'), 'x\n'); g('add', '.'); g('commit', '-qm', 'base');
+  writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n'); g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
+  dir = wt; mkdirSync(F, {recursive: true});
+  const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
+  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
+  writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
+  const plan = g('rev-parse', 'HEAD').stdout.trim();
+  if (drafted) { const base = drafted.baseline ?? (at === 'plan' ? plan : 'f'.repeat(40));
+    writeFileSync(join(F, 'ledger.md'), head + '\n\n---\n\n' + entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'pending',
+      extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
+  return {repo, wt, F, plan, name};
+}
+await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only', async () => {
+  const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g20'), env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'}); mkdirSync(env.TMPDIR, {recursive: true});
+  const calls = [], ok = (args) => { calls.push(args); return {r: {result: 'started', reference: `rev-${calls.length}`, pair: 'claude-bridge/claude-opus-5-5 medium'}}; };
+  const run = (c, extra = [], start = ok) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start});
+  const PR = {kind: 'review', action: 'review.planning', extra: 'coverage: new\nrigor: Focused\n'};
+  // isolated: the first plan review at Focused
+  let c = dispatchRepo(join(root, 'iso')), r = run(c);
+  expect(p, r.result === 'started' && /^isolated: the first plan review of the change, at rigor Focused$/.test(r.lines[0]) && r.lines.includes(RDm.NO_CHANGE), `isolated: ${JSON.stringify(r)}`);
+  const args = calls.at(-1) ?? [], pf = args[args.indexOf('--task-file') + 1];
+  expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
+  const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
+  const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
+  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
+  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 6\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  // nothing but the structured fields: the same fields rebuild the same bytes
+  const again = DPm.buildPacket({repo: c.repo, name: c.name, d: DPm.decide({repo: c.repo, wt: c.wt, name: c.name})}).text;
+  expect(p, again === pk, 'the packet is not the six parts built from the structured fields');
+  // nothing outside the six parts: the text before part 1 is empty, and every line belongs to a part
+  expect(p, pk.startsWith('# 1. The review contract\n'), 'text before the first part');
+  // reviewer-exists for the same baseline, while the dispatch is open
+  r = run(c); expect(p, r.result === 'refused' && /^reviewer-exists \(stop\): dispatch rev-1 for baseline /.test(r.lines[0]), `a second dispatch: ${JSON.stringify(r)}`);
+  // a failed attempt is recorded and does not count
+  c = dispatchRepo(join(root, 'fail'), {name: 'beta'});
+  r = run(c, [], () => ({r: {result: 'refused', problems: [{code: 'reviewer-provider-missing', fix: 'no pi-reviewer'}]}}));
+  const fd = DPm.readDispatch('beta', env).dispatches;
+  expect(p, r.result === 'failed' && /^reviewer-provider-missing \(start-refused\)/.test(r.lines[0]) && fd.length === 1 && fd[0].state === 'failed', `a failed attempt: ${JSON.stringify(r)} ${JSON.stringify(fd)}`);
+  r = run(c); expect(p, r.result === 'started', `after a failed attempt: ${JSON.stringify(r)}`);
+  // in context: a later round at Verification, or the owner's words asking for it
+  c = dispatchRepo(join(root, 'ctx'), {name: 'gamma', committed: [PR], drafted: {coverage: 'bounded', rigor: 'Verification'}});
+  r = run(c); expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the six review steps here', `in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'ctx2'), {name: 'delta'});
+  r = run(c, ['--owner-request', 'Do the review in context, please.']); expect(p, r.result === 'in-context', `the owner asked for in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'own'), {name: 'own', committed: [PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate this review.']); expect(p, r.result === 'started' && /the owner asked: "Isolate this review\."/.test(r.lines[0]), `the owner asked for isolation: ${JSON.stringify(r)}`);
+  // isolation-undecidable: bounded with an isolating reason; a baseline that is not the plan commit; an unreadable first line
+  for (const [n, o, re] of [['bounded', {drafted: {coverage: 'bounded', rigor: 'Deep'}}, /coverage is bounded, and an isolating reason holds/], ['baseline', {at: 'other'}, /the baseline f{40} is not the plan commit/],
+    ['unreadable', {drafted: {coverage: 'new', rigor: 'Deep', unreadable: true}}, /cannot be read \(coverage new, rigor Deep, reviewed commit missing, baseline missing\)/], ['none', {drafted: null}, /no drafted review entry of review\.planning/]]) {
+    c = dispatchRepo(join(root, `u-${n}`), {name: `u-${n}`, ...o}); r = run(c);
+    expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): /.test(r.lines[0]) && re.test(r.lines[0]), `isolation-undecidable, ${n}: ${JSON.stringify(r)}`); }
+  // round four: three review entries of review.planning since the owner's last direction
+  c = dispatchRepo(join(root, 'r4'), {name: 'r4', committed: [PR, PR, PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate it.']);
+  expect(p, r.result === 'refused' && /^round-limit \(stop\): this would be round 4 /.test(r.lines[0]), `round four: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'r3'), {name: 'r3', committed: [PR, PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate it.']); expect(p, r.result === 'started' && /^round 3;/.test(r.lines[1]), `round three: ${JSON.stringify(r)}`);
+  // nothing written in the repository by the dispatch
+  expect(p, spawnSync('git', ['-C', c.repo, 'status', '--porcelain'], {encoding: 'utf8'}).stdout === '', 'the dispatch wrote in the primary checkout');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
