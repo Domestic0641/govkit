@@ -127,8 +127,8 @@ Design D6 is the specification; [`adoption/schema-changes.md`](adoption/schema-c
 
 [`live-check/README.md`](live-check/README.md) is the protocol. Set `M2_K` to K of this worktree and `W3_R` to R for every command of this group.
 
-- [ ] 14.1 Copy `<M2>/live-check/apparatus/` to `<C>/live-check/apparatus/` and record the sha256 of each file. Make the changes 1 to 6 of the protocol, "The pair, the environment and the apparatus": the hidden pattern, the run kind `rp-<n>`, and `verify-rare.mjs` with rows RP1 to RP6.
-- [ ] 14.2 Free checks, with no model: the rehearsal of the driver, and the rehearsal of the rare path with its two planted copies. Expected results are in the protocol (Automated Evidence 8). Record the sha256 of each apparatus file after the changes. Commit the apparatus.
+- [x] 14.1 Copy `<M2>/live-check/apparatus/` to `<C>/live-check/apparatus/` and record the sha256 of each file. Make the changes 1 to 6 of the protocol, "The pair, the environment and the apparatus": the hidden pattern, the run kind `rp-<n>`, and `verify-rare.mjs` with rows RP1 to RP6.
+- [x] 14.2 Free checks, with no model: the rehearsal of the driver, and the rehearsal of the rare path with its two planted copies. Expected results are in the protocol (Automated Evidence 8). Record the sha256 of each apparatus file after the changes. Commit the apparatus.
 - [ ] 14.3 Readiness. Rebuild T from K at the tip under test and run `check`; confirm that `paseo` lists T's project and workspace and that the pair resolves; check brief A against T (W3's `live-check.md`, section 3) and that the roadmap `operator-lifecycle` and `docs/operator-guide.md` exist in T for brief R; run the hidden grep. Record the tip, T's commits and tree id.
 - [ ] 14.4 Session 1: `node <C>/live-check/apparatus/driver.mjs setup setup-final`. Expected: every SETUP row passes. A setup defect is fixed, and its repeat counts against the six sessions.
 - [ ] 14.5 Session 2: the run `f-1` with brief A. Then `driver.mjs verify <R>/f-1` and `counts.mjs`. Record each row of the bar (Automated Evidence 9), and separately what the protocol lists as not part of the bar.

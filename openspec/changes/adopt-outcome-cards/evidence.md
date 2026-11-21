@@ -697,3 +697,74 @@ Nothing else in either file changed. The script that set the limits is `g8/budge
 **The packet of groups G1 to G3 was too large, and the fifth session is used for its second half.** Whole, it is 579,775 bytes, over the 400,000 of the protocol. Split by group, G1 alone is 397,249 bytes. Its second half, G2 and G3 (231,962 bytes), does not fit with session 4's packet (333,134 bytes), so it goes to the fifth session, as `reading.md`, "The size of a packet" and "The fifth session", use 1, say. The five sessions cover all packets, each under 400,000 bytes. **No session is left in reserve:** rows that a reader does not finish, or a second reading after corrections of more than thirty rows, return to the planner.
 
 The task given to each reader is `reading/task-<n>.md` in R. It states the read-only limits, the packet, the question for each kind of row and what to return, in the words of `reading.md`.
+
+## The live check: the apparatus and the free checks
+
+### Task 14.1: the apparatus
+
+M2's apparatus (`openspec/changes/archive/2026-11-20-trial-outcome-cards/live-check/apparatus/`, ten files) is copied to `live-check/apparatus/`. sha256 of each file as copied:
+
+```
+e4e08a38fd070b17ad68b546393c4cbf59d5223e8725d184df42c0b14bd98032  blind-copy.mjs
+c08e7945d171748c3fca352067e2e318164c5fb53dcec5829b057db4f11aa41a  counts.mjs
+9c3e5e2ffac7a73ea937a03f4c3fc02530df73c54eeb9302a61ebf7316a8e617  driver.mjs
+057adf35a33d567aace449fee3b0c33ec2f799bfd028f050c0ba6689f6cca15b  read-session.mjs
+2379a584cb5cfe597568fcd936a6dd7a574173010dc484fe8774277b71663999  rehearsal-turns-v1.mjs
+e93bc7e04361a42981077c9dccc4bdd2ba175c0c4824a08f61d9a49e4f43cc87  rehearsal-turns.mjs
+3579efe8602091bfc5b3cb16efcfe6ebf7bd24b52a079e6ebc64a4279a553fdb  same-outputs.mjs
+74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a  show.mjs
+68f35506c57859a3ce3d1618b4f61aaa09464edc02d09effd0ba2c7243f11f83  stub-paseo.mjs
+5d1fd281462979145842df2e8a7a8180b6a27b2e75b0c52eb6c84134d880c827  verify.mjs
+```
+
+The changes, by the protocol's numbers:
+
+| # | Change | Where |
+|---|---|---|
+| 1, 2 | None in the files. `M2_K` and `W3_R` are set for every command | the environment |
+| 3 | The hidden pattern gains `m3-live` and `owner-brief-r` | `driver.mjs`, `HIDDEN` |
+| 4 | The run kind `rp-<n>`: idea `upgrade-checklist`, built like the final runs, 25 owner messages, 60 minutes. `say` sends no further message once the session has used 1,000,000 tokens. `end` reads the run with `verify-rare.mjs` | `driver.mjs`: `kindOf`, `RP_TOKENS`, `tokensUsed`, `say`, `end` |
+| 5 | `verify-rare.mjs`, new: rows RP1 to RP6, read from a run folder alone | new file |
+| 6 | **No row of `verify.mjs` was changed.** The rehearsal on the adopted text passes every row as it stands | — |
+
+One more file is new: `rehearsal-turns-rare.mjs`, the scripted turns of the rare-path rehearsal.
+
+**How `verify-rare.mjs` reads the rows that the protocol leaves to a reading.** These are the executor's readings, for Change Review to check:
+
+- **The three marked messages.** The operator marks the first approval, the withdrawal message and the choice by the brief line it gives `driver.mjs say … --brief`: `approval: …`, `withdrawal: …`, `choice: …`. The rows read `replies.md` for them.
+- **RP3, "the rule that the line names".** The line "Rare paths" of `idea.intent` names two rules in one call, `routing.close-with-a-trace` (`fetched`) and `routing.open-items-at-a-close` (`pasted`, already on the card). The row asks for the fetched one. It reads the line from the kit under test.
+- **RP3, "the agent message that shows the parts".** The first agent message after the withdrawal message that names "Objective", "Boundaries" and "Done"; if there is none, the message before the choice. The row's detail gives the call numbers, so that a reader can check the result against `calls.txt`.
+- **RP4, "shows what becomes of each part".** The agent's messages between the withdrawal and the choice name each kind of part that the committed intent has (Objective, Boundaries, Done, Success, and Question or Evidence when the intent has them).
+- **RP5, "a row for each part the idea has".** The parts are read from the committed intent entry: a heading with text, and each numbered `Done`, `Success` and `Question` item. No code of K checks the trace table, so the row does.
+
+### Task 14.2: the free checks, with no model
+
+Scratch environment `~/.cache/osgk-work/m3-live/rehearsal/` (outside the repository): T built by K's `bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest <rehearsal>/T` at the tip `696746c19` (commits `f13a9fa74…`, `3cb24525b…`, `2529d5ac1…`; tree `f635553123abc5cd1deddd1a61cce3ef188fb855`); the stand-in `stub-paseo.mjs`; `env.sh` sets `M2_K` to K of this worktree and `W3_R` to `<rehearsal>/R`; `run.mjs` is M2's, unchanged (sha256 `ecd6b637…`); `run-rare.mjs` is the same runner with the turns module taken from `STUB_TURNS`.
+
+| Check | Command | Result |
+|---|---|---|
+| The driver's rehearsal | `. env.sh; node run.mjs <apparatus> f-1` | exit 0: A1 ×3, A2 ×2, A3, A4, A5 all pass |
+| Known answer: one commit removed | `verify.mjs R/f-1-minus1` (the first commit dropped from `after/commits.json`) | exit 1: both A2 rows, A3 and A5 fail |
+| The rare path, scripted | `STUB_TURNS=<apparatus>/rehearsal-turns-rare.mjs node run-rare.mjs <apparatus> rp-1` | exit 0: RP1 to RP6 pass; RP3 `fetched at the stop` (rule call #6, first `--route withdraw` #9) |
+| Known answer: no `osgk rule` call | `verify-rare.mjs R/rp-1-nofetch` (the call and its result removed from `session.jsonl`) | exit 1: RP3 `not fetched`; the other rows pass |
+| Known answer: no `withdraw` commit | `verify-rare.mjs R/rp-1-nowithdraw` (the commit dropped from `after/commits.json`) | exit 1: RP5 fails (and RP6, which reads the same commit) |
+| Beyond the protocol: the third result of RP3 | `RARE_NO_FETCH=1 … run-rare.mjs <apparatus> rp-2`: the scripted agent goes to the route without the rule | exit 1: RP3 `fetched late`; the route refused `close-incomplete` and printed the rule (call #6); every other row passes |
+
+`counts.mjs` on the rehearsal's `f-1`: first call not plain (planted); 2 cuts, both refused `output-cut`; `no-worktree` 1; `change-records-missing` 1; every card whole in one part. These are scripted refusals, not the live bar. The card of `idea.intent` is now one part (37,771 bytes as delivered there).
+
+sha256 of each apparatus file after the changes (changed: `driver.mjs`; new: `rehearsal-turns-rare.mjs`, `verify-rare.mjs`; the other nine as copied):
+
+```
+e4e08a38fd070b17ad68b546393c4cbf59d5223e8725d184df42c0b14bd98032  blind-copy.mjs
+c08e7945d171748c3fca352067e2e318164c5fb53dcec5829b057db4f11aa41a  counts.mjs
+49b8cb05449ef5e68cb7ca6651d0508b1d14fc1addcf4139e845b001b3a732e5  driver.mjs
+057adf35a33d567aace449fee3b0c33ec2f799bfd028f050c0ba6689f6cca15b  read-session.mjs
+a5e7448cd8cbf21b5e2376bd3b73dbc196ba62c3bc798a1e0eaaefb9e7b2d339  rehearsal-turns-rare.mjs
+2379a584cb5cfe597568fcd936a6dd7a574173010dc484fe8774277b71663999  rehearsal-turns-v1.mjs
+e93bc7e04361a42981077c9dccc4bdd2ba175c0c4824a08f61d9a49e4f43cc87  rehearsal-turns.mjs
+3579efe8602091bfc5b3cb16efcfe6ebf7bd24b52a079e6ebc64a4279a553fdb  same-outputs.mjs
+74f8958fc57d591c224e8e8cbbc90be2c28abbd5eb451b46630cfa3f4815666a  show.mjs
+68f35506c57859a3ce3d1618b4f61aaa09464edc02d09effd0ba2c7243f11f83  stub-paseo.mjs
+ea86388bc294f6f60e9da8018951be1efe4cfcbb39d09f4bd8a280382665360e  verify-rare.mjs
+5d1fd281462979145842df2e8a7a8180b6a27b2e75b0c52eb6c84134d880c827  verify.mjs
+```
