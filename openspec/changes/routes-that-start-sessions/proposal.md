@@ -97,8 +97,8 @@ Each point is a planner's choice inside the meaning. Plan Review checks each; no
 - **How `idea.research` chooses** (D2): the existing per-question choice at `plan-questions` becomes the hand-on choice; the step `delegate-research` covers both forms; the `Osgk-Context` line records it.
 - **Where the guard lives** (D5): `.pi/extensions/osgk-test-guard.js`, written by `test-env build` only and checked by `test-env check`.
 - **The research worker's profile and pair** (D2): `worker`, on the role the settings give it; in T, the test-session pair.
-- **Where a research unit drafts** (D2): its own files in the idea's place, folded into the idea's record files by `research complete`.
-- **When an effectively new correction is used up** (D1): once a planner session for the target has started after it.
+- **Where a research unit drafts** (D2): its report entries in its own file in the idea's place, folded into `research.md` by `research complete`.
+- **When an effectively new correction is used up** (D1): once a planner session of the target records it as the entry it was started for.
 - **The owner act each route launch passes** (D1): a table; T keeps `launch-approval: ask-on-escalation`.
 
 ## Compared with smaller and larger options

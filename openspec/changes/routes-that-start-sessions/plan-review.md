@@ -73,3 +73,23 @@ On 2026-11-21 the owner answered the question at the end of this round, "Do you 
 - Budget: at most 20 test sessions, all on `claude-bridge/claude-sonnet-5-5` medium.
 
 The correction packet goes to Change Update in this session. Expected coverage of the return: `bounded`.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return in this session, commit `9f7c0493a` (successor of the reviewed `4baf833ec` and the record `30d65cebd`), implementing RF1 to RF12. Changed paths: `proposal.md`, `design.md`, `tasks.md`, `plan-review.md`.
+- **Placement:** same branch and worktree, clean; base `bd9ba52b4` an ancestor.
+- **Readiness:** ready; `validate --strict` passes. **Practice archive:** `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (the corrections settle detail inside the confirmed meaning; RF7 records an owner approval). **Rigor:** Focused. **Stage 1:** context-integrated, in this session. Round 2 of the current count.
+
+### Stage 1 and Stage 2
+
+Each of RF1 to RF12 was checked in the corrected plan. Two defects that the corrections introduced, found against the code:
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| R2-1. RF1's "used up" test compares a planner session's start time with the entry's commit, but `findSessions` reports no start time (`session.mjs` `readSession`, `findSessions`: `lastCommit` only) | **Accepted.** The fresh session records the entry it was started for (`freshFor` in its stored state). An effectively new entry reads `fresh` only while no planner session of the target records it | Bounded; D1 step 3, D4 step 2, task 2.1, proposal | Change Update |
+| R2-2. RF4's unit files for follow-ups are not needed: `osgk follow-up add` writes one file per follow-up under the top-level `follow-ups/` (`git-store.mjs` `listDrafts`), so no two sessions share one | **Accepted.** Only report entries use unit files; follow-ups stay as they are | Bounded; D2, tasks 4.1, 4.3, proposal | Change Update |
+
+Nothing else changes. Expected coverage of the return: `bounded`. This is the one exposed defect batch the count allows.
