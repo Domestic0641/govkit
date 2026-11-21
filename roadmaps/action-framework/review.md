@@ -5,6 +5,96 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Combined items on the route to cutover (2026-11-21)
+
+- **Source:** the owner, in a roadmap session started from the planner
+  session of `adopt-outcome-cards` (item M3) with "Ok I'd like to start
+  roadmap development while completion is underway". Asked what to
+  develop, the owner said the `change.propose` idea can be recorded
+  "but I am not convinced it's needed", that findings F5 and F8 should
+  be added to other items as too small for their own, and "I want to
+  understand the next items and" the fastest "route to cutover".
+- **Owner confirmation, in order:**
+  1. The session listed the seven items left (Sb, C4, E, C5, C6, R2,
+     C7) and three ways to shorten the serial path: split R2, split E,
+     and start C7's preparation early. The owner answered: "Just I
+     prefer to combine or do these concurrently where possible."
+  2. The session previewed the sequence now in the roadmap, its three
+     risks, the simpler alternative (today's order with only the three
+     small records), the files, the review, the merge into main, and
+     the branches to release. The owner answered: "Approve".
+- **Changes in `roadmap.md`:**
+  1. "Current sequence" is dated 2026-11-21 and gains the re-cut, with
+     a table of the main line and what runs alongside it. The earlier
+     order sentence is kept as history.
+  2. Item E is merged: B2 into C4's outcome and proof, B5 into C5 as
+     its first step, with AD278. E's heading stays as a pointer. Each
+     experiment's question, pass and fail are carried over. A failure's
+     fix moves from "a bounded update before C5 or C6 starts" to a task
+     of the change that runs the experiment (B5), or that or a bounded
+     update before C6 (B2).
+  3. R2 is split into R2a (the routing adapter, the related-ideas rules,
+     a planner session from a follow-up; depends on C3b and Sb) and R2b
+     (the unbroken run and the orchestrated sequence; depends on R2a and
+     C6). R2a proves the entry table for the actions built when it runs,
+     and R2b proves the rest.
+  4. C7 gains its preparation during C5 and C6, and R2b's run as the v2
+     side of the comparison. Its dependencies name R2a and R2b, and no
+     longer E.
+  5. C4 gains the three worked examples (M3's finding F5) and one proof
+     line for finding F8, and a split boundary.
+  6. "After cutover, as further optimization" gains the undecided
+     `change.propose` idea.
+  7. Four references follow the new letters: item 44 (f), Sb's boundary,
+     C2's boundary and C3b's two mentions of R2.
+- **Different from the preview:** the preview did not say that R2a
+  proves the entry table only for the actions built when it runs. An
+  adapter built beside C4 to C6 cannot reach an action that does not
+  exist yet, so R2b carries the remaining entries. This follows from the
+  approved sequence and changes no approved meaning.
+- **Simpler sequence compared:** the order as it stood, with only the
+  three small records. It is seven changes on the main line instead of
+  six and leaves all of R2 until after C6. It avoids the larger C4 and
+  the merges R2a needs. The owner chose the combined sequence.
+- **Not changed:** the objective, the principles, the cutover line's
+  "needed before cutover" list, every Done item, Sb apart from one
+  letter, C6 apart from one dependency, and the outcome each experiment
+  and each part of R2 must show.
+- **Improvement packets:** scanned the ten active packets. None is used
+  or changed.
+- **Active changes:** none. `adopt-outcome-cards` was archived and
+  integrated as `780ec8195` before Authoring, and the owner confirmed it
+  was pushed.
+- **Branch inventory:** `branch-cleanup --sweep --dry-run` listed
+  `change/card-delivery-design`, `change/fix-temp-directory-leaks`,
+  `change/slim-rules-and-static-text` and `change/trial-outcome-cards`
+  as kept for want of an exact release; the owner released them, and
+  `roadmap/action-framework` once publication succeeds.
+  `change/adopt-outcome-cards` and `change/report-only-ci` (local and
+  remote tips differ) were not part of the release.
+
+- **Review:** automatic entry from Authoring, in this session; coverage
+  bounded, rigor Focused. Checked:
+  - the table of the main line matches the item headings and each
+    item's dependencies, and no dependency points at a later step;
+  - every part of the former E (both questions, passes, fails, the
+    compaction note, open items 29 and 35, AD278, the model roles and
+    "if one fails, the other's result stands") is in C4, C5 or E's
+    pointer;
+  - every outcome, boundary, input and proof line of the former R2 is
+    in R2a or R2b;
+  - the cutover line's needs are each still built by a named item;
+  - findings F5 and F8 agree with the archived change's `findings.md`;
+  - every quotation of the owner is in the session, corrected for
+    spelling only;
+  - every link in `roadmap.md` resolves, and the whitespace check is
+    clean;
+  - no other item changed.
+
+  No finding is open. Result: stable. Limits: C4 is larger and may
+  split at Change Initiate; a change that runs alongside the main line
+  must merge it at each integration; the combined sequence is untested.
+
 ## The last rewrite and the build-out (2026-11-20)
 
 - **Source:** the owner, at the planning of item M3. The owner had
