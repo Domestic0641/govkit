@@ -3048,6 +3048,31 @@ test('E2: the same planner found running again is waited for again, and the pack
   } finally { await rm(state, { recursive: true, force: true }); }
 });
 
+test('E2: a waiter that crashes after reading its job writes a complete result and applies the change-route fallback', async () => {
+  const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
+  try {
+    for (const kind of ['change', 'work']) {
+      const w = await world(() => ({ plan: planner({ Status: 'running' }) }), { waiter: { outcome: 'idle' } });
+      try {
+        const fallback = kind === 'change' ? { kind, argv: ['start', '--entry', 'osgk-plan-review'], cwd: w.workspace } : { kind };
+        const job = await queued(w, { recheck: changeCheck(w), state, fallback, packet: 'PKT-CRASH' });
+        const before = await result(job.resultFile);
+        let calls = 0; const runs = [];
+        // The clock fails once, inside the wait loop, after job.json has been read.
+        const now = () => { if (++calls === 1) throw Error('boom'); return Date.now(); };
+        const done = await runDeferredReturn(job.dir, { run: w.options.run, sleep: noSleep, now, runFallback: async spec => { runs.push(spec); return { status: 'launched' }; } });
+        assert.equal(done.status, 'planner-wait-failed', JSON.stringify(done)); assert.equal(done.reason, 'waiter-crashed'); assert.equal(done.diagnostic, 'boom');
+        assert.equal(done.manualHandoff, 'PKT-CRASH'); assert.equal(done.plannerId, 'plan'); assert.equal(done.startedAt, before.startedAt); assert.equal(done.deadline, before.deadline);
+        assert.equal(w.sends.length, 0);
+        assert.equal(runs.length, kind === 'change' ? 1 : 0);
+        if (kind === 'change') { assert.equal(runs[0].reason, 'planner-wait-failed'); assert.deepEqual(done.fallbackLaunch, { status: 'launched' }); }
+        assert.deepEqual(await result(job.resultFile), done);
+        assert(!existsSync(join(job.dir, 'packet.txt')) && !existsSync(join(job.dir, 'job.json')));
+      } finally { await w.clean(); }
+    }
+  } finally { await rm(state, { recursive: true, force: true }); }
+});
+
 test('E2: two waiters for one planner send one at a time, once each; a lock of a dead process is removed', async () => {
   const state = await mkdtemp(join(tmpdir(), 'osgk-state-'));
   try {

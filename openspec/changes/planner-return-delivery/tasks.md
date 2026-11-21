@@ -50,8 +50,8 @@
 
 ## 5. Change Review round 1 corrections
 
-- [ ] 5.1 Finding 1: make the crash handler in `deferred-return.mjs` write a complete result. It must include `manualHandoff` (read from `packet.txt` when it exists) and the original `plannerId`, `startedAt` and `deadline`. It must also apply the change-route fallback as for `planner-wait-failed` and remove `packet.txt` and `job.json`, as the normal finish does. Add a unit test that forces a crash after `job.json` is read. Add one code comment that a library caller without argv gets no fallback launch.
-- [ ] 5.2 Finding 2: edit the operation-list paragraph of `.openspec-kit/standards/harness-workspaces.md` as the Documentation Plan now says.
-- [ ] 5.3 Finding 3: name `packet.txt` beside `result.json` in the stale-`waiting` recovery sentence of "Queued delivery".
-- [ ] 5.4 Finding 4: rerun E5's full suite where `@earendil-works/pi-coding-agent` resolves, with no change to tracked files, and record the command and result. If failures remain, show they occur identically on `main` at the merge base, and record the new tests' contribution to the lane time. Untick 4.1 until this is recorded. Then rerun `node --test tests/session-handoff.test.mjs`, strict validation and the whitespace check.
-- [ ] 5.5 Record 5.1–5.4 in `evidence.md`, including the finding 5 lock-hold limit and its residual risk.
+- [x] 5.1 Finding 1: make the crash handler in `deferred-return.mjs` write a complete result. It must include `manualHandoff` (read from `packet.txt` when it exists) and the original `plannerId`, `startedAt` and `deadline`. It must also apply the change-route fallback as for `planner-wait-failed` and remove `packet.txt` and `job.json`, as the normal finish does. Add a unit test that forces a crash after `job.json` is read. Add one code comment that a library caller without argv gets no fallback launch.
+- [x] 5.2 Finding 2: edit the operation-list paragraph of `.openspec-kit/standards/harness-workspaces.md` as the Documentation Plan now says.
+- [x] 5.3 Finding 3: name `packet.txt` beside `result.json` in the stale-`waiting` recovery sentence of "Queued delivery".
+- [x] 5.4 Finding 4: rerun E5's full suite where `@earendil-works/pi-coding-agent` resolves, with no change to tracked files, and record the command and result. If failures remain, show they occur identically on `main` at the merge base, and record the new tests' contribution to the lane time. Untick 4.1 until this is recorded. Then rerun `node --test tests/session-handoff.test.mjs`, strict validation and the whitespace check.
+- [x] 5.5 Record 5.1–5.4 in `evidence.md`, including the finding 5 lock-hold limit and its residual risk.

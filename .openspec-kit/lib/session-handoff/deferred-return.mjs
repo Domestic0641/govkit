@@ -51,16 +51,16 @@ export async function startDeferredReturn({ plannerId, packet, recheck, fallback
   const dir = await mkdtemp(join(root, 'r-'));
   const resultFile = join(dir, 'result.json');
   try {
-    const seconds = timeoutSeconds ?? waitSeconds(env);
-    const deadline = now + seconds * 1000;
-    const executable = launcher?.executable ?? resolvePaseoLauncher({ env }).executable;
-    if (!executable) throw new Error('launcher-unavailable');
-    await writeFile(join(dir, 'packet.txt'), packet, { mode: 0o600 });
-    await writeFile(join(dir, 'job.json'), JSON.stringify({ plannerId, recheck, fallback, deadline, launcher: executable }), { mode: 0o600 });
-    await writeResult(dir, { status: 'waiting', plannerId, startedAt: new Date(now).toISOString(), deadline: new Date(deadline).toISOString() });
-    const child = spawn(process.execPath, [MODULE, dir], { detached: true, stdio: 'ignore', env });
-    child.unref();
-    return { resultFile, pid: child.pid };
+      const seconds = timeoutSeconds ?? waitSeconds(env);
+      const deadline = now + seconds * 1000;
+      const executable = launcher?.executable ?? resolvePaseoLauncher({ env }).executable;
+      if (!executable) throw new Error('launcher-unavailable');
+      await writeFile(join(dir, 'packet.txt'), packet, { mode: 0o600 });
+      await writeFile(join(dir, 'job.json'), JSON.stringify({ plannerId, recheck, fallback, deadline, launcher: executable }), { mode: 0o600 });
+      await writeResult(dir, { status: 'waiting', plannerId, startedAt: new Date(now).toISOString(), deadline: new Date(deadline).toISOString() });
+      const child = spawn(process.execPath, [MODULE, dir], { detached: true, stdio: 'ignore', env });
+      child.unref();
+      return { resultFile, pid: child.pid };
   } catch (error) {
     await rm(dir, { recursive: true, force: true });
     throw error;
@@ -90,8 +90,7 @@ async function takeLock(path, { now, deadline, sleep, retryMs }) {
 /** The waiter: wait for the planner to be idle, recheck under the planner lock, send once, write the outcome. */
 export async function runDeferredReturn(dir, { run, now = Date.now, sleep = sleepFor, env = process.env, lockRetryMs = LOCK_RETRY_MS, gitCommonDir, runFallback } = {}) {
   const job = JSON.parse(await readFile(join(dir, 'job.json'), 'utf8'));
-  const packet = await readFile(join(dir, 'packet.txt'), 'utf8');
-  const startedAt = JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')).startedAt;
+  let packet; let startedAt;
   const exec = run ?? ((args, timeout = 30_000) => execFileSync(job.launcher, args, { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
   const { plannerId, recheck, fallback, deadline } = job;
   const lockPath = join(dirname(dir), 'locks', `${plannerId}.lock`);
@@ -99,7 +98,7 @@ export async function runDeferredReturn(dir, { run, now = Date.now, sleep = slee
     : findLabelledAgents(exec, roleLabels(recheck.change, 'planner')));
 
   const finish = async (status, reason, details = {}) => {
-    const body = { status, reason, plannerId, startedAt, finishedAt: new Date(now()).toISOString(), ...details, ...(status === 'returned' ? {} : { manualHandoff: packet }) };
+    const body = { status, reason, plannerId, startedAt, finishedAt: new Date(now()).toISOString(), ...details, ...(status === 'returned' || packet === undefined ? {} : { manualHandoff: packet }) };
     await writeResult(dir, body);
     if (fallback?.kind === 'change' && ['planner-wait-timeout', 'planner-wait-failed', 'planner-recheck-failed'].includes(status)) {
       body.fallbackLaunch = await (runFallback ?? defaultFallback)({ fallback, reason: status, env });
@@ -110,6 +109,9 @@ export async function runDeferredReturn(dir, { run, now = Date.now, sleep = slee
     return body;
   };
 
+  try {
+  packet = await readFile(join(dir, 'packet.txt'), 'utf8');
+  startedAt = JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')).startedAt;
   for (;;) {
     const remaining = Math.ceil((deadline - now()) / 1000);
     if (remaining <= 0) return finish('planner-wait-timeout', 'planner-idle-deadline-reached');
@@ -147,6 +149,13 @@ export async function runDeferredReturn(dir, { run, now = Date.now, sleep = slee
     } finally { await rm(lockPath, { force: true }); }
     if (outcome) return finish(...outcome);
     await sleep(1000);
+  }
+  } catch (error) {
+    // A crash after the job is read still gets a complete result: the packet, the planner and times, and the change-route fallback.
+    // A library caller that passes no argv has `fallback: null`, so it gets no fallback launch.
+    packet ??= await readFile(join(dir, 'packet.txt'), 'utf8').catch(() => undefined);
+    startedAt ??= await readFile(join(dir, 'result.json'), 'utf8').then(text => JSON.parse(text).startedAt).catch(() => undefined);
+    return finish('planner-wait-failed', 'waiter-crashed', { diagnostic: String(error?.message ?? error).slice(0, 200), deadline: new Date(deadline).toISOString() });
   }
 }
 

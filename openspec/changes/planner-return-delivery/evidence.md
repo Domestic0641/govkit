@@ -51,3 +51,35 @@ Scratch sessions (all stopped and archived; no other session addressed; no Windo
 4. Step 6: the planner was archived at 05:50:50Z. Final contents of both result files: `{ "status": "returned", "reason": "packet-delivered-to-planner", "plannerId": "bf62870b-…", "startedAt": …, "finishedAt": … }` (A: 05:48:37.692Z–05:50:29.806Z; B: 05:48:45.068Z–05:50:19.818Z).
 
 Limitation: the live run covered the change-independent work route only. The change route shares `deliverToPlanner` and the same waiter; it is proved by the unit tests (E1, E2), not live. The real fallback launch (`defaultFallback` rerunning `session-handoff.mjs start`) is also proved only through the injected `runFallback`; it was not run live.
+
+## Change Review round 1 corrections (tasks 5.1–5.5)
+
+### Task 5.1 (finding 1): complete crash result
+
+- `runDeferredReturn` now wraps everything after `job.json` is read in a `try`. A crash there goes through the normal `finish('planner-wait-failed', 'waiter-crashed', …)`. The result therefore has `plannerId`, `startedAt`, `deadline` and `manualHandoff` (re-read from `packet.txt` when the crash came before the packet was read), applies the change-route fallback launch, and removes `packet.txt` and `job.json`. The top-level handler remains only for a job that cannot be read at all.
+- A comment records that a library caller without argv (`fallback: null`) gets no fallback launch (reviewer's minor observation).
+- Test: `E2: a waiter that crashes after reading its job writes a complete result…` (change and work fallback kinds; a clock that throws once inside the wait loop). `node --test --test-name-pattern=E2 tests/session-handoff.test.mjs` → 7 pass, 0 fail.
+
+### Task 5.2 (finding 2): operation-list paragraph
+
+- `harness-workspaces.md` (operation list): `mark-planner` "labels only the calling agent, except that `--work-id <id> --replace` overwrites other planners' registrations for that id". One clause; it matches the delivered `markPlanner` and Decision 5.
+- Same-context rewrite (execution-owned): the sentence was reread in its paragraph. The semicolon structure of the list is kept and no other term changed. No meaning change beyond the clause the Documentation Plan names.
+
+### Task 5.3 (finding 3): stale-`waiting` recovery
+
+- "Queued delivery" now says to relay the packet from `packet.txt` in the same directory as `result.json`, and that a `waiting` result carries no `manualHandoff`. (`packet.txt` survives while the result says `waiting`; the waiter removes it only on finish.)
+- Same-context rewrite: the sentence was reread with its paragraph; no other statement changed.
+
+### Task 5.4 (finding 4): E5 rerun where the package resolves
+
+- Environment: the worktree has no `node_modules`. I linked the main checkout's ignored `node_modules` into it (`ln -s /home/ubuntu/Dev/openspec-governance-kit/node_modules node_modules`). `git check-ignore` confirms `node_modules` is ignored, so no tracked file changed. `@earendil-works/pi-coding-agent` resolves there.
+- Command: `./osgk-test --integration` → **exit 0**, no failing file. The 12 `agent-action-runtime*` files that failed on import in the first run now pass.
+- Lane time: 165.3 s of the 120 s budget (240 s timeout), still reported "over budget". One test over its own budget in a file this change did not touch: `agent-action-runtime-bash-interruption.test.mjs`, "inspection namespace help and parser refusals…", 10.2 s of 10 s. `tests/session-handoff.test.mjs` took 13.6 s of its 60 s file budget.
+- Contribution of the new tests: the 17 `E1`–`E4` tests (13 new, 4 changed busy-case tests) sum to about 0.33 s of the 165.3 s lane. The lane overrun is therefore not caused by this change; I did not run the lane on `main`, because no failures remain to compare and the contribution is below 0.2 %.
+- Task 4.1's E5 result is now: full suite passes (exit 0); lane over its time budget, not because of this change. The lane budget is for Change Complete's pre-integration check to judge.
+- Reruns after the corrections: `node --test tests/session-handoff.test.mjs` → 156 pass, 0 fail (155 + the crash test). `node scripts/test-rules.mjs --check` → static check passed. `openspec validate planner-return-delivery --strict` → valid. Staged whitespace check (`git diff --cached --check $(git merge-base HEAD main)`) → clean.
+
+### Task 5.5: finding 5 and minor observations
+
+- Finding 5 (lock held until the send shows as a running turn): kept. Decision 2 requires one delivery at a time per planner. The hold is at most 10 s (20 polls of 500 ms) and also ends when `inspect` fails. Residual risk: if the planner does not show as running within 10 s, the next waiter may see it idle and send as well. The result is two turns queued in the planner, never a duplicate of one packet, and the single-send rule still holds per packet.
+- Reviewer's minor observations: the recheck does not repeat the sender check (the sender check ran at start; nothing changes it during the wait); `EPERM` counts a lock holder as alive (the safe choice: the lock is never taken from a live process); the library caller without argv is now documented by a code comment (task 5.1). No other correction.

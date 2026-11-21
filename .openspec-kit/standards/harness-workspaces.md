@@ -664,7 +664,8 @@ so the sender's final report must carry the result-file path.
 
 The next waiter removes final result directories older than seven days. If a
 result file still says `waiting` after its `deadline` (the host rebooted or the
-waiter was killed), read it and relay the packet by hand.
+waiter was killed), read it and relay the packet from `packet.txt` in the same
+directory by hand. A `waiting` result has no `manualHandoff`.
 
 When Plan Review Stage 2 expects a correction to be `effectively new`, it asks
 the owner (the protected-meaning approval serves when meaning changes), records
@@ -761,7 +762,8 @@ The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
 supports `start`, `close-source`, `mark-planner`, `return` and `profile`: review start waits,
 collects and ends; lifecycle start detaches; `close-source` stops and archives only
 a labelled executor or planner of this change, and never sends to the agent or
-deletes it; `mark-planner` labels only the calling agent; `return` sends to one work identity's planner. `manual` reports
+deletes it; `mark-planner` labels only the calling agent, except that `--work-id <id> --replace`
+overwrites other planners' registrations for that id; `return` sends to one work identity's planner. `manual` reports
 `manual-unsupported` for all three. Recovery adopts only a session created by this attempt.
 Other separate session operations are refused. Every unsuccessful start includes
 `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
