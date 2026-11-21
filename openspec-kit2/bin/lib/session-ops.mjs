@@ -5,6 +5,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
+import {lineageOf} from './action-admission.mjs';
 export {TargetBusy};
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -52,8 +53,8 @@ export function stronger(named, rolePair) {
 // The one place that takes the target lock (Sb design D3). The three claimants (an action command's start, `session start
 // --profile planner`, and `session return`'s lookup through its fresh start) and the route command call it around their
 // lookup and their claim. Re-entrant: a call that already holds the lock goes on. Throws TargetBusy after the wait.
-export function claimPlanner(repo, target, fn, {env = process.env} = {}) {
-  return withTargetLock(repo, target, fn, {env});
+export function claimPlanner(repo, target, fn, {env = process.env} = {}) {   // locks under the lineage's idea name (C4 D1)
+  return withTargetLock(repo, lineageOf(repo, target).key, fn, {env});
 }
 
 // ---- start: the call (design D4) ----

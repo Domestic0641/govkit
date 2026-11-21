@@ -29,3 +29,7 @@ Observation for the live proof: from Node, `openspec` on this host's path is ups
 ### 2.3 Group 2 checkers (Automated Evidence 1)
 
 All six checkers and `trace.mjs check` report 0 problems before the group commit.
+
+### 3.1 The lineage (D1; Automated Evidence 7)
+
+`lineageOf(repo, target)` in `K/bin/lib/action-admission.mjs`: a change's names are itself and the idea its origin entry (at the tip of `change/<name>`) names; an idea's are itself and every change whose origin names it; the key is the idea's name. `labelCheck` takes `lineage` and accepts a label for any of its names; `plannerLookup` looks up under `lineage.key`; `claimPlanner` locks under `lineageOf(...).key`. `findSessions` reads the sessions of every name of the lineage and returns `lineage`; `openPlanner` takes the names, so the return's lookup and the start's overlap check see the idea's planner session from a change target. Proof: `check-session` group 12 gains the pair `cstart × start` (a planner start for `change c-<slug>`, whose origin names `idea <slug>`, against a planner start for the idea): 5 rounds by default, and once with `OSGK_RACE_ROUNDS=50` (all ten pairs, 50 rounds each, 6m52s): one winner each round, no lock left; the bypassed copy still shows two winners. Raw output: R `race-50.txt`. The full `check-session` and `check-actions` still report 0 problems. Result: ok.

@@ -71,11 +71,13 @@ function trailerSessions(repo, target) {
   return [...seen.values()];
 }
 // An open planner session of the target: running or idle, labelled for it, profile planner, and not marked closing.
-export const openPlanner = (s, target, env = process.env) => (s.state === 'running' || s.state === 'idle') && s.label?.target === target
+export const openPlanner = (s, target, env = process.env, names = [target]) => (s.state === 'running' || s.state === 'idle') && (s.label?.target === target || names.includes(s.label?.target))
   && s.profile === 'planner' && !AD.marked(s.reference, 'closing', env);
 export function findSessions(target, repo = process.cwd(), me = caller(), env = process.env) {
-  const fromCommits = trailerSessions(repo, target);
-  const refs = new Set([...fromCommits.map(s => s.reference), ...hostByTarget(target, env)]);
+  // the lineage (C4 D1): a change and its idea are one target, so the sessions of each name are read
+  let names = [target]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, target).names; } catch {}
+  const fromCommits = names.flatMap(n => trailerSessions(repo, n));
+  const refs = new Set([...fromCommits.map(s => s.reference), ...names.flatMap(n => hostByTarget(n, env))]);
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
     const s = readSession(ref, me, env);
@@ -83,8 +85,8 @@ export function findSessions(target, repo = process.cwd(), me = caller(), env = 
   });
   // A session marked closing counts as closed, and the caller's lookup ignores the session its stored state replaces (Sb D1).
   const replaced = me?.reference ? (currentState(me, env).state?.replaces ?? null) : null;
-  const planners = sessions.filter(s => openPlanner(s, target, env) && s.reference !== replaced);
-  return {target, sessions, planner: planners.length === 1 ? planners[0].reference : null,
+  const planners = sessions.filter(s => openPlanner(s, target, env, names) && s.reference !== replaced);
+  return {target, lineage: names, sessions, planner: planners.length === 1 ? planners[0].reference : null,
     plannerNote: planners.length === 1 ? null : planners.length ? `more than one planner session: ${planners.map(s => s.reference).join(', ')}` : 'no planner session is open'};
 }
 
@@ -407,7 +409,7 @@ function returnTo({o, me, repo, packet, done, env, cwd, c, compose}) {
   let dest;
   if (o.target) {
     const f = findSessions(o.target, repo, me, env);
-    const open = f.sessions.filter(s => openPlanner(s, o.target, env));
+    const open = f.sessions.filter(s => openPlanner(s, o.target, env, f.lineage));
     if (open.length > 1) return done({result: 'left-in-records', reason: `more than one session claims ${o.target}: ${open.map(s => s.reference).join(', ')}`});
     if (!open.length) {
       if (me.reference && f.sessions.some(s => s.reference === me.reference && s.profile === 'planner')) return done({result: 'self'});

@@ -638,6 +638,10 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
       const AC = await imp('bin/action.mjs');
       try { AC.start({action: 'idea.intent', slug, cwd: repo, env, me: {adapter: 'paseo', reference: env.PASEO_AGENT_ID, file: null}}); say({won: true}); }
       catch (e) { say({won: false, code: (e.message.match(/^([a-z-]+) \\(/) ?? [])[1] ?? e.message.slice(0, 120)}); }
+    } else if (kind === 'cstart') {   // C4 D1: a planner start for the change whose origin names the idea (one lineage)
+      const S = await imp('bin/session.mjs');
+      const {r} = S.startRun(['--profile', 'planner', '--target', 'change c-' + slug, '--action', 'change.propose', '--approval', 'race'], {env, cwd: repo});
+      say(r.result === 'started' ? {won: true, ref: r.reference} : {won: false, code: r.problems?.map(p => p.code).join(',') ?? r.result});
     } else if (kind === 'start') {
       const S = await imp('bin/session.mjs');
       const {r} = S.startRun(['--profile', 'planner', '--target', target, '--action', 'idea.intent', '--approval', 'race'], {env, cwd: repo});
@@ -685,6 +689,7 @@ async function raceRound({kit, repo, root, pair, n, extra = {}}) {
   const base = {HOME: world, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, ...extra};
   for (const c of callers) { mkdirSync(A.requestDir(c, base), {recursive: true}); writeFileSync(join(A.requestDir(c, base), 'ready'), ''); }
+  if (pair.includes('cstart')) lineageBranch(repo, slug);
   const runner = join(root, 'claimant.cjs'); if (!existsSync(runner)) writeFileSync(runner, CLAIMANT);
   const outcomes = await Promise.all(pair.map((k, i) => new Promise(res => {
     const ch = spawn(process.execPath, [runner, kit, k, repo, slug], {env: cleanEnv({...base, PASEO_AGENT_ID: callers[i]}), cwd: repo});
@@ -693,9 +698,20 @@ async function raceRound({kit, repo, root, pair, n, extra = {}}) {
   })));
   const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
   const f = S.findSessions(`idea ${slug}`, repo, {reference: null}, base);
-  const planners = f.sessions.filter(x => S.openPlanner(x, `idea ${slug}`, base)).map(x => x.reference);
+  const planners = f.sessions.filter(x => S.openPlanner(x, `idea ${slug}`, base, f.lineage)).map(x => x.reference);
   const L = await import(pathToFileURL(join(K, 'bin/lib/target-lock.mjs')).href);
   return {outcomes, planners, lockLeft: existsSync(L.lockPath(repo, `idea ${slug}`, base))};
+}
+// C4 D1: change/c-<slug>, whose change ledger's origin entry names idea <slug>, made with plumbing (no checkout touched).
+function lineageBranch(repo, slug) {
+  const g = (args, input) => spawnSync('git', ['-C', repo, ...args], {encoding: 'utf8', input, env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})}).stdout.trim();
+  const blob = g(['hash-object', '-w', '--stdin'], `entry: 1\nkind: origin\nrecord: change-ledger\nchange: c-${slug}\nidea: ${slug}\n`);
+  const idx = join(repo, '.git', `idx-${slug}`), e = {GIT_INDEX_FILE: idx};
+  spawnSync('git', ['-C', repo, 'read-tree', 'main'], {env: cleanEnv(e)});
+  spawnSync('git', ['-C', repo, 'update-index', '--add', '--cacheinfo', `100644,${blob},openspec/changes/c-${slug}/ledger.md`], {env: cleanEnv(e)});
+  const tree = spawnSync('git', ['-C', repo, 'write-tree'], {env: cleanEnv(e), encoding: 'utf8'}).stdout.trim();
+  const c = g(['commit-tree', tree, '-p', 'main', '-m', 'origin']);
+  g(['update-ref', `refs/heads/change/c-${slug}`, c]); rmSync(idx, {force: true});
 }
 // A round passes when one claimant won, the other was refused with planner-session-open or overlap or delivered to the
 // winner, find names one planner session, and no lock is left.
@@ -743,13 +759,13 @@ function bypassedKit(dir) {
   return dir;
 }
 export const CLAIMANT_PAIRS = [['action', 'action'], ['action', 'start'], ['action', 'return'], ['start', 'start'], ['start', 'return'], ['return', 'return'],
-  ['route', 'start'], ['route', 'return'], ['nested', 'start']];   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
+  ['route', 'start'], ['route', 'return'], ['nested', 'start'], ['cstart', 'start']];   // C4 task 3.1: a change target against its idea's planner start   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
 
 // Group 12: the 50-start check (Sb D3, Automated Evidence 3): 5 rounds for each pair of CLAIMANT_PAIRS by default,
 // OSGK_RACE_ROUNDS=50 for the full proof run once per change; one winner each; a copy with the lock bypassed shows
 // two winners in at least one round.
 const RACE_ROUNDS = Number(process.env.OSGK_RACE_ROUNDS) || 5;
-await group(12, `the 50-start check: nine pairs of claimants (a route and a nested call among them), ${RACE_ROUNDS} rounds each, one winner a round, no lock left; bypassed, two winners`, async () => {
+await group(12, `the 50-start check: ten pairs of claimants (a route, a nested call and a change target against its idea among them), ${RACE_ROUNDS} rounds each, one winner a round, no lock left; bypassed, two winners`, async () => {
   const root = join(TMP, 'g12'), repo = raceRepo(join(root, 'repo'));
   const rounds = RACE_ROUNDS;
   const r = await raceRounds({pairs: CLAIMANT_PAIRS, rounds, root: join(root, 'locked'), repo});
