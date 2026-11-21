@@ -91,3 +91,12 @@ Limitation: the live run covered the change-independent work route only. The cha
 - integrationCheck: `pass`, checked tree `5ebd388ad47f870a4df90d12ba00886f5ac0d3fd`, T commit `270a93851…`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a` (T's declaration), run 232.4 s, exit 0.
 - Large tests: the change adds no test files; nothing to dispose of. Roadmap Status: standalone change; no-op.
 - Link to rewrite: `improvements/archive/2026-11-21-kit-work-return-across-worktrees/disposition.md` links the active change path; it moves to the archive path.
+
+## Change Complete: archive result
+
+- Real archive: `openspec-native.mjs archive planner-return-delivery --json --yes` → archived as `openspec/changes/archive/2026-11-21-planner-return-delivery`; specs updated (1 added, 3 modified, 0 removed, 0 renamed in `governed-work`), no warnings.
+- `--compare-synced` against the saved practice JSON → `passed`; no archive divergence.
+- Link rewrites: `improvements/archive/2026-11-21-kit-work-return-across-worktrees/disposition.md` line 6 now points to the archived `proposal.md`; the archived `proposal.md` line 46 gains one `../` for its deeper location. Both targets verified to exist.
+- Stale references left unchanged as the plan records: `roadmaps/action-framework-conversion/roadmap.md` line 738 (a later Roadmap Develop run owns it). No roadmap Status write (standalone).
+- Paseo workspace `wks_752e0dd86eaa1257` is retained.
+- Strategy reconciliation: no origin item; no material roadmap consequence beyond the D1 conflict already disclosed to the owner in the proposal (not recorded in the roadmap until a Roadmap Develop run takes it up).

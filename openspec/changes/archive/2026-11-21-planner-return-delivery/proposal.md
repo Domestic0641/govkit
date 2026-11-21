@@ -43,7 +43,7 @@ The causes are in `.openspec-kit/lib/session-handoff/paseo.mjs`:
   - no roadmap is written. The D1 conflict is not recorded in that roadmap
     until a Roadmap Develop run takes it up.
 - **Packet scan** (`improvements/`):
-  - [`bugs/kit-work-return-across-worktrees`](../../../improvements/archive/2026-11-21-kit-work-return-across-worktrees/improvement.md):
+  - [`bugs/kit-work-return-across-worktrees`](../../../../improvements/archive/2026-11-21-kit-work-return-across-worktrees/improvement.md):
     **fully used**. Its self-return problem is item 2 below. Archived as
     adopted in this checkpoint. Known stale references, left unchanged
     because this change writes no roadmap or other packet:
