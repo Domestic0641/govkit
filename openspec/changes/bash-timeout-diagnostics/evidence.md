@@ -59,3 +59,7 @@ Environment readiness: `npm ci --ignore-scripts` in this worktree (gitignored `n
 - **Outcome:** both confirmed outcomes are delivered. The descriptions drop the false claim and advise an explicit timeout. The timeout report names the limit and source, and the live check (`evidence/live-timeout-check.md`) shows `injected` at 120 s and `call` at 3 s under claude-bridge.
 - **Automated Evidence:** tasks 1.2, 2.3 pass; task 3.1 pass except the pre-existing catalog-drift test. **Live observation (3.2):** passed, from recorded excerpts; the raw JSON in `/tmp/btd-live/` was not re-inspected.
 - **Result:** stable; ready for Human Acceptance.
+
+## Human Acceptance
+
+- **Result:** passed. The owner accepted the delivery at `5e0cc40` and approved Change Complete ("Appprve and complete"). The minor review findings stay unfixed, as presented.
