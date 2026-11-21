@@ -438,7 +438,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
   pi.registerTool({
     name: "bash",
     label: "Bash",
-    description: "Execute bash commands through Pi's native bash tool.",
+    description: "Execute bash commands through Pi's native bash tool. Run calls one at a time: a call made while another is still running is refused.",
     parameters,
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       if (active) throw new Error("osgk-native-bash-overlap-unsupported. " + recoveryLine("osgk-native-bash-overlap-unsupported"));
