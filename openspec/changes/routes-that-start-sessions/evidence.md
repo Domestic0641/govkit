@@ -428,3 +428,11 @@ Owner-approved after Change Review round 3 ("Approve": 5 rounds per pair by defa
 - **10.2, full proof (Automated Evidence 3).** At tip `41080ed96`, `OSGK_RACE_ROUNDS=50 node openspec-kit2/bin/check-session.mjs` → `ok 12`, "50 rounds for each of 9 pairs", `0 problems`, exit 0; the bypassed copy showed two winners in 10 of 10 start × start and 9 of 10 action × action rounds. The whole checker took 6 min 17 s (load about 10 on 4 CPUs).
 - **10.2, ordinary run.** At the same tip with no override, `node openspec-kit2/bin/check-session.mjs` → `ok 12`, "5 rounds for each of 9 pairs", `0 problems`, in 1 min 23 s for the whole checker. So group 12 dropped from about 5 min to well under 1 min of that run; the group is not timed on its own.
 - **10.3, checks at the tip.** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-server` exit 0 with `0 problems`; `trace.mjs check`: `0 problems`; `rehearse.mjs`: `0 problems`; `validate routes-that-start-sessions --strict`: valid. `check-interface`: one run of four exited 1 under load, with its output not kept; the three runs after it each exited 0 with `0 problems`. Not explained; reported, not waived.
+
+## Change Review of group 10
+
+Change Review (round 1 of a new count; `findings.md`, "Group 10 review") at delivery tip `1073f66f3`, run in the planner session. Finding: no defect; stable.
+
+- Ordinary `check-session` at the tip, with each line timestamped: exit 0, `0 problems`, 83 s in total. Group 12 ran from about 20 s to 71 s, so about 51 s, including the bypassed copy. Its line read "rounds: 5 for each of 9 pairs; bypassed copy, rounds with two winners: {start × start: 10, action × action: 9}". Load was about 6 on 4 CPUs.
+- `check-framework`, `check-actions`, `check-records`, `check-server`: exit 0. `trace.mjs check`, `rehearse.mjs`: `0 problems`. `validate routes-that-start-sessions --strict`: valid.
+- `check-interface`: 3 sequential runs (64 s, 76 s, 67 s) and 2 runs alongside a `check-session` run, all exit 0 with `0 problems`. The single exit 1 seen during Execute did not reproduce. That checker and what it tests are unchanged by group 10. **Limitation:** the cause of that one exit is unknown, because its output was not kept.

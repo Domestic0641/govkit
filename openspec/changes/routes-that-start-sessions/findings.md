@@ -72,3 +72,25 @@ No new finding. No difference from the objective or the plan: the correction nar
 ### Result
 
 Stable. Delivery is ready for acceptance. Human Acceptance 1 is open for the owner.
+
+## Group 10 review (round 1 of a new count)
+
+This round starts a new count: it follows owner direction given after Change Review round 3 (the 50-start check's rounds, `plan-review.md`).
+
+- **Provenance:** automatic. Change Execute returned group 10 through the helper's return route at `1073f66f3` (10.1 at `41080ed96`), base of the batch `aac0199e4`. The batch touched `openspec-kit2/bin/check-session.mjs` and this change's `evidence.md` and `tasks.md`.
+- **Coverage:** `bounded` (a correction under an owner-approved plan update; it replaces nothing). **Rigor:** Verification. **Stage 1:** context-integrated, in this planner session. Round 1 of the new count.
+- **Checks made in this session:** read the batch's full diff. Group 12 takes `RACE_ROUNDS = Number(process.env.OSGK_RACE_ROUNDS) || 5`, and both the title and the `rounds:` line name the count. The bypassed copy is unchanged. `check-framework`, `check-actions`, `check-records`, `check-server` and `check-session` exit 0; the last four report `0 problems`. `trace.mjs check`, `rehearse.mjs`: `0 problems`. `validate --strict`: valid. `git diff --check` against the merge base: clean. `check-interface`: 3 runs one after another and 2 run alongside a `check-session` run all exit 0 with `0 problems`. The single exit 1 seen during Execute did not happen again.
+
+### Stage 1 and Stage 2
+
+| Item | Assessment | Disposition |
+|---|---|---|
+| 10.1 | Matches the task and the design's "The 50-start check": 5 rounds by default, `OSGK_RACE_ROUNDS` overrides, the count is named | Resolved |
+| 10.2 | The 50-round run at `41080ed96` is recorded with its tip, rounds, result and time. For the ordinary run, Execute recorded the whole checker's time rather than group 12's. This session timed group 12 itself: about 51 s of an 83 s `check-session` run (`evidence.md`, "Change Review of group 10") | Resolved; the time is added to the record |
+| 10.3 | The checks pass and the owner summary's line 3 names where the full proof ran (and corrects "six" pairs to nine). The single `check-interface` exit 1 is outside this batch, which does not change `check-interface` or anything it tests. It did not reproduce in 5 runs here, 2 of them under load. Execute kept it as an unexplained observation, not as a pass or a waiver | Nonblocking: an unexplained observation, kept as a limitation |
+
+No new finding. The batch matches the approved plan update and changes nothing else. `skip_specs` still holds. Earlier evidence still applies: the batch changes only how many rounds group 12 runs.
+
+### Result
+
+Stable. Delivery is ready for acceptance. Human Acceptance 1 is open for the owner.
