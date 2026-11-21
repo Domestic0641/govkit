@@ -60,3 +60,55 @@ test('native interruption distinguishes seconds timeout and abort before and aft
   else assert.equal(detail.semanticValidated,false);
  }
 });
+
+test('bash tool schema does not claim there is no default timeout',()=>{
+ const h=harness();
+ const text=[h.tool.description,h.tool.parameters.properties.timeout.description];
+ for(const description of text) {
+  assert.doesNotMatch(description,/no default timeout/i);
+  assert.match(description,/provider may apply a default/i);
+  assert.match(description,/explicit timeout for long-running commands/i);
+ }
+ assert.match(h.tool.description,/Run calls one at a time/);
+});
+
+test('native bash timeout report names its limit and source',async()=>{
+ const session=sharedPrelude(h=>h.call('establish',semantic('direct')));
+ const assistantCall=(h,id,args)=>h.manager.appendMessage({role:'assistant',content:[{type:'toolCall',id,name:'bash',arguments:args}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason:'toolUse',timestamp:Date.now()});
+ const cases=[
+  {name:'call',store:{command:'exec sleep 30',timeout:0.05},source:'call',words:/\(set by the call\)/},
+  {name:'injected',store:{command:'exec sleep 30'},source:'injected',words:/\(applied by the provider or another extension\)/},
+  {name:'unknown',store:null,source:'unknown',words:/\(source unknown\)/},
+ ];
+ for(const item of cases) {
+  const {h}=await session();
+  const id='timeout-source-'+item.name;
+  if(item.store)assistantCall(h,id,item.store);
+  let failure;
+  try{await h.tool.execute(id,{command:'exec sleep 30',timeout:0.05},undefined,undefined,h.ctx);}catch(error){failure=error;}
+  assert.ok(failure);
+  const details=failure.osgkNative;
+  assert.equal(details.code,'osgk-native-timeout');
+  assert.equal(details.diagnostic.nativeInterruption,'timeout');
+  assert.equal(details.diagnostic.timeoutSeconds,0.05);
+  assert.equal(details.diagnostic.timeoutSource,item.source);
+  assert.match(details.fix,/^The Bash time limit was 0\.05 seconds /);
+  assert.match(details.fix,item.words);
+  assert.match(details.fix,/Do not rerun it/);
+  assert.match(details.fix,/rerun the same `review-poll` command/);
+  assert.match(failure.message,/The Bash time limit was 0\.05 seconds/);
+ }
+});
+
+test('native bash abort report carries no timeout limit',async()=>{
+ const {h}=await sharedPrelude(h=>h.call('establish',semantic('direct')))();
+ const controller=new AbortController();controller.abort();
+ let failure;
+ try{await h.tool.execute('abort-no-limit',{command:'exec sleep 30',timeout:5},controller.signal,undefined,h.ctx);}catch(error){failure=error;}
+ assert.ok(failure);
+ const detail=failure.osgkNative.diagnostic;
+ assert.equal(detail.nativeInterruption,'abort');
+ assert.equal(detail.timeoutSeconds,undefined);
+ assert.equal(detail.timeoutSource,undefined);
+ assert.doesNotMatch(failure.osgkNative.fix,/time limit was/);
+});

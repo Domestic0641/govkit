@@ -87,8 +87,26 @@ export function confirmationFailureDetails(observed: any) {
   const details = {phase, cause, attemptPresent: tri(observed.attemptPresent), completionPresent: tri(observed.completionPresent), semanticValidated: tri(observed.semanticValidated), nativeInterruption: ["abort", "timeout", "none"].includes(observed.nativeInterruption) ? observed.nativeInterruption : "unknown", historyRecorded: tri(observed.historyRecorded), historyDurability: "unknown"};
   const beforeAttempt = (cause === "native-interruption" || cause === "native-timeout") && details.attemptPresent === false && details.completionPresent === false;
   const code = beforeAttempt ? (cause === "native-timeout" ? "osgk-native-timeout" : "osgk-native-interruption") : "osgk-confirmation-attempt-unresolved";
-  const {recovery, fix} = failureRecovery(code, cause);
+  const {recovery, fix: baseFix} = failureRecovery(code, cause);
+  // Name the limit and its source only for a timeout the caller measured; the
+  // static entry stays the fallback when no limit is known.
+  const sources: Record<string, string> = {call: "set by the call", injected: "applied by the provider or another extension", unknown: "source unknown"};
+  const limited = code === "osgk-native-timeout" && details.nativeInterruption === "timeout" && Number.isFinite(observed.timeoutSeconds);
+  const timeoutSource = limited && observed.timeoutSource in sources ? observed.timeoutSource : "unknown";
+  const fix = limited ? `The Bash time limit was ${observed.timeoutSeconds} seconds (${sources[timeoutSource]}). ` + baseFix : baseFix;
+  if (limited) Object.assign(details, {timeoutSeconds: observed.timeoutSeconds, timeoutSource});
   return {status: "error", code, diagnostic: details, knownOutcome: "These fields report only observed attempt/completion/result facts; unknown does not mean absent or unserved.", recovery, fix};
+}
+// Where an expired Bash limit came from: the stored assistant tool call keeps
+// the model's own arguments, while `execute` sees the copy a provider may have
+// extended. Anything not positively identified is "unknown".
+function timeoutSourceOf(ctx: any, toolCallId: string): "call" | "injected" | "unknown" {
+  try {
+    const stored = ctx.sessionManager.getBranch().flatMap((entry: any) => entry?.type === "message" && entry.message?.role === "assistant" && Array.isArray(entry.message.content) ? entry.message.content : [])
+      .filter((part: any) => part?.type === "toolCall" && part.id === toolCallId);
+    if (stored.length !== 1) return "unknown";
+    return typeof stored[0].arguments?.timeout === "number" ? "call" : "injected";
+  } catch { return "unknown"; }
 }
 const nativeCause = (interruption: string) => interruption === "timeout" ? "native-timeout" : interruption === "abort" ? "native-interruption" : null;
 function finiteVerifierCause(error: any, phase: string) {
@@ -434,11 +452,11 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
     awaitingOrdinaryInput = true;
     await prepareDelivery(ctx);
   });
-  const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number({description: "Timeout in seconds (optional, no default timeout)"}))});
+  const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number({description: "Timeout in seconds. Optional; a model provider may apply a default limit (for example 120 s under claude-bridge). Pass an explicit timeout for long-running commands."}))});
   pi.registerTool({
     name: "bash",
     label: "Bash",
-    description: "Execute bash commands through Pi's native bash tool. Run calls one at a time: a call made while another is still running is refused.",
+    description: "Execute bash commands through Pi's native bash tool. Run calls one at a time: a call made while another is still running is refused. A model provider may apply a default timeout, so pass an explicit timeout for long-running commands.",
     parameters,
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       if (active) throw new Error("osgk-native-bash-overlap-unsupported. " + recoveryLine("osgk-native-bash-overlap-unsupported"));
@@ -486,6 +504,10 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
         let verifiedNonServing = false;
         const diagnostic: any = {phase: "discovery", cause: "verification-unavailable", attemptPresent: "unknown", completionPresent: "unknown", semanticValidated: "unknown", historyRecorded: "unknown",
           nativeInterruption: signal?.aborted ? "abort" : nativeError && params.timeout !== undefined && String(nativeError.message).endsWith(`Command timed out after ${params.timeout} seconds`) ? "timeout" : nativeError ? "unknown" : "none"};
+        if (diagnostic.nativeInterruption === "timeout") {
+          diagnostic.timeoutSeconds = params.timeout;
+          diagnostic.timeoutSource = timeoutSourceOf(ctx, toolCallId);
+        }
         const unresolved = (cause: string) => {
           diagnostic.cause = cause;
           const details = confirmationFailureDetails(diagnostic);
