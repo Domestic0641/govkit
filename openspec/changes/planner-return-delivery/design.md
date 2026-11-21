@@ -226,7 +226,10 @@ Edit `.openspec-kit/standards/harness-workspaces.md` only:
     once it is next idle (`queued`); the planner must still end its turn and
     must not poll; a sender that gets `queued` includes the result-file path
     in its final report to the owner.
-- **Operation list** (the "The helper exposes ..." paragraph): no change.
+- **Operation list** (the "The helper exposes ..." paragraph): qualify
+  "`mark-planner` labels only the calling agent" with "except that
+  `--work-id <id> --replace` overwrites other planners' registrations for
+  that id" (Change Review round 1, finding 2).
 - **Code comments:** the `returnToWorkPlanner` docstring ("Never waits, polls
   or retries", `paseo.mjs` around line 530) becomes "The sender never waits,
   polls or retries; a busy planner's return is queued to one detached waiter."
