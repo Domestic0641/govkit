@@ -157,3 +157,15 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - **Facts from a session:** ten facts are observed by `session` or `session-label` (`git.branch`, `git.head`, `git.default-branch`, `git.same-repository`, `session.reference`, `session.target-sessions`, `session.planner`, `session.label`, `session.state`, `session.record`). None is cited by a built card (`idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose`, `research.execute`). Only `change.execute`, which is not built, cites `session.record`. Nothing returns to the planner.
   - **For Change Complete's roadmap reconciliation:** design gap P10 (renaming a workspace the owner opened) was not built and is returned to roadmap item R2a (decision 6). One restore was made: `sessions.context` on four cards (7.1), with the `idea.research` and `change.propose` limits revised in `K/docs/card-weight.md`.
 - **7.4** Checkers: framework, actions, records, session, interface, server and trace each exit 0 with 0 problems, run after the 7.1 edits. `git diff --name-only bd9ba52b4..HEAD` names 32 paths, all under K or `<C>` (Automated Evidence 8).
+
+## Execute escalation 2: T has no Paseo project (task 8.1)
+
+- **Blocker.** Task 8.1 needs `paseo` to list T's project. `paseo project ls --json` (9 projects) and `paseo workspace ls` list no project or workspace whose path is `~/Dev/remote-exec-sessions`. `test-env check --dest ~/Dev/remote-exec-sessions` fails "a Paseo project exists for it" and "a Paseo workspace exists for it". It also fails on rows that `build --replace` fixes inside the envelope: the stale installed kit, the missing guard, the agents block, the fixture's branches and worktree, and `.gitignore`.
+- **Why it stops here.** The effect envelope's Paseo row allows "No new project". `docs/test-environment.md` §3 step 2 (`paseo project create <T>`, `paseo workspace create …`) is not in the envelope's command list, so readiness work cannot supply it. No correction was attempted.
+- **Held:** 8.1 to 8.6 and 9.1 to 9.3. 8.2's driver needs T's project and workspace ids, and every later task needs a ready T. Groups 1 to 7 are complete at `0057ec271`.
+- **Options.**
+  - A: the owner approves `paseo project create ~/Dev/remote-exec-sessions` and one `paseo workspace create --isolation local` for it, added to the envelope. Then 8.1 runs `build --replace` and the change's settings commit as its readiness work.
+  - B: use T's existing Paseo project if it was archived and can be found. None was found by `paseo project ls`.
+  - C: run the live proof in another checkout that has a project, such as `~/Dev/paseo-remote-exec-v2` (`prj_0ceb69c011c14a1f`). This changes T and the envelope's target.
+- **Recommendation:** A. It is the documented one-time setup step, it keeps T and R as planned, and it adds no session to the budget.
+- **Also for the planner:** `build --replace` leaves the old fixture worktree folder `~/Dev/remote-exec-sessions-compress-command-output` outside T. The envelope does not name it. It should be removed (`git worktree remove`) before the rebuild, or kept and named.
