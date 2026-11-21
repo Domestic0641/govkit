@@ -459,3 +459,11 @@ Change Review (round 1 of a new count; `findings.md`, "Group 10 review") at deli
 - **Roadmap effect.** Only `roadmaps/action-framework/roadmap.md` item Sb: `Status: Proposed.` → `Done; [routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).`
 - **Strategy reconciliation input (step 8).** Carried gaps: design gap P10 (renaming a workspace the owner opened) already returned to item R2a; RF6 (a planner closed before its workers finish archives the target's workspace) returned to HA L6 / `branch-cleanup`; `started-fresh`, `left-in-records` and `self` not reached live (Automated Evidence only); one unexplained `check-interface` exit 1 (limitation). Their owner items already exist in the roadmap, and Sb's Done status changes no priority, sequence, dependency, boundary or objective. Judged not material: no separate Roadmap Develop entry.
 - **Workspace.** The Paseo workspace and worktree for this change are retained (human managed); no archive of it.
+
+## Change Complete: pre-integration record
+
+- **Checkpoints.** **A** `4b2457afd2c0ffe4360e3f5803c5f8e35a2fb746`; archive commit `046abf237`; **T** `65c1e8f48ec961c3568f8e7aa101aec40ac70977` (`origin/main`, unchanged since the practice archive). Spec paths touched by this change: none, so no spec combination to recheck.
+- **Pre-integration check:** reused from practice tree `833e6a619fa4e9be9cd37db53d6e7aa2a8ac2205` (**X**); integrated tree **I** `3856b01b45f500e1611bab173b55648f85b154a5`; reason `only-evidence-differs`; declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. Reused, not a fresh pass.
+- **Historical roadmap tree.** `git diff T I -- roadmaps improvements` shows exactly one difference: item Sb's Status line (Proposed → Done with the archive link). No other roadmap, improvement-packet or strategy path differs.
+- **Policy.** `github-repository-policy.mjs`: `direct-eligible`, merge commits compatible, no required pull request. Route: publishing (balanced).
+- **Large tests, specs, links:** as recorded above.
