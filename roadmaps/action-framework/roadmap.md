@@ -424,6 +424,45 @@ that runs alongside another edits the same `framework.md` and command
 files, so it merges the main line's result each time one of those
 changes is integrated.
 
+**Suggested models (owner, 2026-11-21).** The session's suggestions,
+which the owner asked to have recorded. They are judgments from this
+roadmap's text and are not measured. Model choice still follows the
+kit's model roles, and the owner names a pair when an item starts; this
+table sets no role and changes no configuration.
+
+| Item | Planner | Plan reviewer | Executor |
+|---|---|---|---|
+| Sb | Opus medium | Opus high | Opus low |
+| C4 | Opus medium | Opus medium | Sonnet medium |
+| R2a | Opus low | Opus medium | Sonnet medium |
+| C5 | Opus medium | Opus medium | Sonnet medium; Opus low for re-entry and interruption |
+| C6 | Opus medium | Opus high | Opus low |
+| R2b | Opus low | Opus medium | Sonnet medium |
+| C7 | Fable medium or Opus high | Opus high | Sonnet medium |
+
+- **Where high thinking is suggested, and why.** It is on the reviewer
+  more than the planner: a review is short, and its job is to find the
+  mistake in order or timing.
+  - Sb: the rule that a target never gets a second planner session is a
+    race between sessions, and 3 of 3 runs is a thin test for a timing
+    problem.
+  - C6: the guards, the archive, the link rewrites, the merge and the
+    branch removal must run in the right order, and a mistake there is
+    hard to undo.
+  - C7: the migration rule covers every kind of work in flight, and no
+    test runs before it takes effect.
+- **Where the model is part of the test.**
+  - B5, in C5: run on Sonnet medium first, as the host's default
+    executor, and its result is the verdict. One more run on a cheaper
+    model (Haiku or DeepSeek Flash) shows where the plan stops being
+    enough.
+  - R2b's orchestrated sequence: several models, for example Opus as
+    planner, Sonnet as executor and a cheaper model for one worker task.
+  - R2b's unbroken run: the host's defaults, because it is the v2 side
+    of C7's cost comparison.
+- **Delivery reviews:** the planner's model, one thinking level above
+  the level it planned with.
+
 Until 2026-11-21 the order of the remaining items was P, W1, W2, C2, C3a, C3b, Sa, W3, M1, M2, M3, Sb, C4, E, C5,
 C6, R2, C9, C7. W3 was added on 2026-11-19, after C3b's runs. C3 was split into C3a and C3b on 2026-11-18, and S into
 Sa and Sb on 2026-11-19. M1 and M2 were added on 2026-11-20, after W3's runs. Later on 2026-11-20, after M1, M2 became a trial of outcome cards and M3 was added. At M3's planning the same day, the owner made M3 the one last rewrite before the build-out; no item was added or removed, and the order did not change. Sa can run alongside C3b; W3 follows C3b, M1 follows W3, M2 follows M1, M3 follows M2, and Sb follows Sa, W3 and M3. C2 can

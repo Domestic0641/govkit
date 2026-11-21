@@ -95,6 +95,22 @@ episodes are in the [review history](review-history/README.md).
   split at Change Initiate; a change that runs alongside the main line
   must merge it at each integration; the combined sequence is untested.
 
+### Suggested models recorded (2026-11-21)
+
+- **Source:** the owner, after publication of the update above as
+  `d39be99af`. The owner asked "For each item can you suggest model
+  choices", then whether any work needs Fable or Opus high, and then
+  said: "Ok please record these and initiate the next item".
+- **Change in `roadmap.md`:** one paragraph, table and three notes under
+  "Current sequence", holding the session's last table and its reasons.
+  The text says the suggestions are unmeasured judgments and that model
+  choice still follows the kit's model roles.
+- **Not changed:** every item, the sequence, and all configuration.
+- **Review:** automatic entry from Authoring, in this session; coverage
+  bounded, rigor Verification. The table matches the last one shown to
+  the owner; the notes carry the reasons given in the session; the
+  whitespace check is clean. No finding is open. Result: stable.
+
 ## The last rewrite and the build-out (2026-11-20)
 
 - **Source:** the owner, at the planning of item M3. The owner had
