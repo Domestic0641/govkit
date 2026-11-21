@@ -67,3 +67,38 @@ Change Execute applies exactly this. It writes no other new wording.
 ### Result of round 1
 
 Not yet stable: one local correction is routed to Change Execute, and two owner decisions are open (F1 and F5). Human Acceptance is not opened in this round.
+
+## Round 2
+
+- **Reviewed checkpoint:** `change/adopt-outcome-cards@40383ea0b474f438bb0c94ac4a146c0b83d09ceb`, worktree clean, 70 of 70 tasks.
+- **Baseline:** round 1's record at `9414352fd`.
+- **Provenance:** automatic. Change Execute returned the correction to this planner session.
+- **Coverage:** `bounded`: the local correction of round 1 (F3 and F4) and nothing else.
+- **Rigor:** the changed surfaces and the proof that depends on them.
+- **Stage 1 mode:** context-integrated, in this session. No reviewer was started.
+- **No human input** came with this round. The owner has not yet answered F1 and F5.
+
+### What was checked
+
+- **The diff `9414352fd..40383ea0b`** holds four files: F (two edits), `trace/table/actions.md`, `trace/table/rules.md` and `evidence.md`. No code, schema, template or plan file changed.
+- **F3.** The item "The calls." stands directly after "Re-entry" in `write-meaning`, word for word as round 1 gave it. Both call forms match the usage lines of `K/bin/target-creation-check.mjs` and `K/bin/worktree.mjs`. The line under "New text" names this finding and the readers' findings.
+- **F4.** The pointer is gone and the sentence is otherwise whole. The executor gave the sentence a row of its own, `rule (routing.open-items-at-a-close) · shortened`, split from the `kept` row it shared. That is the table's form for a moved sentence and is inside the correction.
+- **The checks,** run again here: `trace.mjs check` `0 problems`; 12 of 12 known answers; the six checkers pass; all sixteen size lines `ok`, with `change.propose` at 54,161 of 57,000; strict validation passes.
+
+### Stage 2
+
+| # | Result |
+|---|---|
+| F3 | **Resolved** at `40383ea0b` |
+| F4 | **Resolved** at `40383ea0b` |
+| F1 | Still **pending owner decision** |
+| F5 | Still **pending owner decision** |
+
+No new finding. The correction introduced or exposed no defect.
+
+- **Evidence kept:** `f-1` and `rp-1` stand for the tip they ran on, `115f7e8fd`. Since then K has changed only by the two edits above. The new item states a call that `f-1`'s agent already made, and the pointer removed was followed in neither run, so neither run is repeated.
+- **Limit:** no session and no independent reader has read the two edits.
+
+### Result of round 2
+
+The delivery is stable but for the two owner decisions, F1 and F5. Human Acceptance opens when they are answered.
