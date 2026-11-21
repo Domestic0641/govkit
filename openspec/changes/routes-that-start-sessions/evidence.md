@@ -253,3 +253,15 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
 - Rows R1, R2, C1 to C3 and A1 to A4 pass. `research complete` is `73b64be`, with `fresh ×2` and two reports.
 - **X1 and X2 fail.** Both workers were out when the driver's close came, at 14:48:51. `session close` refused: `running (stop): … is in a turn`. The planner was in its turn on `osgk session wait` for both workers, as rule `sessions.waiting` directs for a short delegated session such as research. So it was never idle while the workers were out. Both returns were `queued` and delivered after the planner had already committed from the reports.
 - Per D8 the run is not repeated without the owner's word.
+
+### Execute escalation 3: Live 3's closed run is not reachable as planned
+
+- **Blocker.** In D8 and task 8.4, Live 3's closed run assumes the planner session sits idle while both workers are out, so the driver can close it. Rule `sessions.waiting` tells a planner to wait in its turn (`osgk session wait`) for a short delegated session such as research, and both live planners did so (Live 1, live-3-b). `session close` refuses a session in a turn (`running (stop)`). In live-3-b, X1 and X2 failed.
+- **Corrections and results.** None tried for the closed run. Earlier defects were fixed with owner approval: the title-only workspace, the unit in the packet, and the workspace lock (evidence 8.3 and 8.4). Rows R, C and A pass in Live 1, Live 2 and live-3-b.
+- **Best explanation.** The plan's closed run conflicts with the kit's own waiting rule. The planner behaved correctly, and the scenario was never possible as written.
+- **Options.**
+  1. The driver closes the waiting planner mid-turn with `session close --after-wait`, which it may use because it started the planner. This changes the driver only, and is rehearsed first.
+  2. Record the closed run as not reachable under `sessions.waiting`, as a task 8.6 finding, and run `live-3-c` and `live-3-d` as normal runs.
+  3. Change the plan or the rule: research workers count as long sessions so the planner ends its turn, or Live 3 is redefined.
+- **Recommendation.** Option 1. It keeps the closed-planner return path under test inside the envelope. It takes 9 more sessions for one closed run plus `c` and `d`, making 19 of 20 with no room for a repeat.
+- **State.** 10 of 20 sessions used. T is clean at fixture `962d58736`, with no target workspace on it. The owner directed: "Retry to planner".
