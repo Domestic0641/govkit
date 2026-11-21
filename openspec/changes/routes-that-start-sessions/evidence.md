@@ -302,3 +302,14 @@ Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after
   - live-3-d (the closed run): every row passes; A2 window 15:41:40 to 15:44:22, no message.
 - `node rehearse.mjs` still gives `0 problems`.
 - Live 3 has three valid runs: b, c and d. The returns' times for the closed run are recorded above (15:43:00.6 and 15:43:25.0).
+
+### 8.5 Live 4: the route-only failure modes
+
+Each of Sa's route-only failure modes, with the observation in Live 1 to 3 that shows it handled, or the named gap.
+
+- **F1, a worker ends its turn and tells nobody: handled.** In every apart run (live-1, live-3-b, c and d), both workers ran the return route and the planner received the return packets (row A3). No worker ended without returning, so the notice for a turn that ends without a return was not reached live.
+- **F2, a return finds the planner in a turn: handled.** In live-3-b both returns came back `queued` while the planner waited in its turn, and the planner received them (A3). In live-3-d, documented-promise returned `queued`, with `deliver-…` written in the planner's request folder at 15:43:24.9, and was delivered.
+- **F3, a return does not find the planner: handled for the closed planner.** In live-3-d the planner was closed while both workers were out. The first return found it from the target's label and reopened it (`reopened`), and no fresh one started (X2). **Named gap:** `started-fresh` (no planner open at all) and `left-in-records` (several sessions claim the target) were not reached live; they rest on Automated Evidence only.
+- **F4, a return picks the sender itself: named gap.** No live run had a worker that was also the target's planner, so the `self` refusal was not reached live; it rests on Automated Evidence only.
+- **F11, agents go around the helper: handled in these runs.** No session in live-1, live-2 or live-3-b to d ran `paseo send`, `paseo run` or `paseo start` (searched in every copied session file). Every session was started through `osgk session` routes. The rule is not enforced, so this shows only that these runs kept it.
+- **F18, work goes to a fresh session: handled.** Every valid run had one planner session for the idea, the one the driver started (C1), named by `session find` at the end (C3). In live-3-d, the closed planner was reopened, not replaced (X2).
