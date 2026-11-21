@@ -664,8 +664,9 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
 });
 
 // Group 14, the trial's commands (trial design D5, items 1 and 2; no model): a route refuses an empty Self-check section; `withdraw`
-// refuses an idea with committed records and no disposition entry, and prints the closing rule; `route elsewhere` is never refused.
-await group(14, 'the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere is never refused', async () => {
+// refuses an idea with committed records and no disposition entry, and prints the closing rule; `route elsewhere` without a disposition
+// is never refused; a disposition that closes the idea is refused until its trace table is filled (routing-adapter D2).
+await group(14, 'the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table', async () => {
   const p = [], RULE = '## Rule `routing.close-with-a-trace` · ', NOTE = 'no disposition was committed';
   const setup = (n, action) => {
     const repo = scratchRepo(join(TMP, `g14-repo-${n}`)), ref = `sess-14-${n}`;
@@ -692,6 +693,9 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   const dispArgs = (s, outcome) => ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', `the idea is ${outcome}`, '--outcome', outcome, '--target', 'none'];
   const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
   const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
+  // routing-adapter D2: the disposition's trace table and "Other open items", written as the agent writes them under the headings
+  const trace = (s, rows, items = 'none') => { const t = readFileSync(s.f('ledger.md'), 'utf8'), tab = ['| Part | Where it now lives |', '|---|---|', ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join('\n');
+    writeFileSync(s.f('ledger.md'), t.replace(/^## Trace\n/m, `## Trace\n${tab}\n`).replace(/^## Other open items\n/m, `## Other open items\n${items}\n`)); };
   // (a) each of the three records with an empty Self-check section is refused, and the same route commits once the section has text
   for (const [what, action, name, file, mk] of [
     ['an intent entry', 'idea.intent', 'left for now', 'idea.md', s => empty(s, intentArgs(s))],
@@ -716,6 +720,14 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   expect(p, /^close-incomplete \(retry-safe\): idea one has committed records/.test(r.error ?? '') && (r.error ?? '').includes(`\n${RULE}Closing an idea: close with a trace\n`) && /\nClose an idea only when|\*\*What closing is\.\*\*/.test(r.error ?? '') && /Nothing was committed\./.test(r.error ?? ''), `(b) withdraw: not refused with close-incomplete and the rule: ${(r.error ?? r.output).slice(0, 200)}`);
   expect(p, snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, '(b) the refusal changed a ref or a draft');
   expect(p, filled(s, dispArgs(s, 'withdrawn')).status === 0, '(b) the disposition draft was not written');
+  before = snap(s);
+  r = route(s, 'idea.intent', 'withdraw');
+  expect(p, /^trace-incomplete \(retry-safe\): .*\(no trace table\)/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with no trace table: ${r.error ?? r.output}`);
+  trace(s, [['Objective', ''], ['Boundaries', 'idea two @ abc12'], ['Done 1: x', 'idea two @ abc1234'], ['Question 1: y', '<target> @ <commit>, or "dropped, owner approved"']]);
+  r = route(s, 'idea.intent', 'withdraw');
+  expect(p, /^trace-incomplete \(retry-safe\): .* 3 row\(s\) .*: Objective; Boundaries; Question 1: y\./.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with three rows open: ${r.error ?? r.output}`);
+  trace(s, [], 'none'); const t0 = readFileSync(s.f('ledger.md'), 'utf8');
+  writeFileSync(s.f('ledger.md'), t0.replace(/\| Objective \|  \|\n\| Boundaries \| idea two @ abc12 \|\n/, '| Objective | Dropped, Owner approved |\n| Boundaries | change two-b @ ABC12345 |\n').replace(/\| Question 1: y \|[^\n]*\n/, '| Question 1: y | dropped, owner approved |\n'));
   r = route(s, 'idea.intent', 'withdraw');
   expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !(r.output ?? '').includes(NOTE), `(b) withdraw with the disposition drafted: ${r.error ?? r.output}`);
   // the same for change.propose
@@ -736,8 +748,24 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   // (e) route elsewhere with the disposition entry drafted commits it, with no added line
   s = setup('e', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
   expect(p, filled(s, dispArgs(s, 'absorbed')).status === 0, '(e) the disposition draft was not written');
+  trace(s, [['Objective', 'idea two @ abc1234'], ['Question 1: y', '']]);
+  before = snap(s);
+  r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, /^trace-incomplete \(retry-safe\): .* 1 row\(s\) .*: Question 1: y\./.test(r.error ?? '') && snap(s) === before, `(e) route elsewhere with an empty row: ${r.error ?? r.output}`);
+  writeFileSync(s.f('ledger.md'), readFileSync(s.f('ledger.md'), 'utf8').replace('| Question 1: y |  |', '| Question 1: y | idea two @ abc1234 |'));
   r = route(s, 'idea.intent', 'route elsewhere');
   expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !r.output.includes(NOTE), `(e) route elsewhere with the disposition drafted: ${r.error ?? r.output}`);
+  // (f) the second form needs the to-be-closed follow-up in "Other open items" (routing-adapter D2); another open follow-up does not count
+  const fuText = (id, summary) => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: route elsewhere\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${summary}\nfor: idea one\nstatus: open\nnote: \n\n## Primary target\nx\n`;
+  s = setup('f', 'idea.intent'); filled(s, intentArgs(s)); route(s, 'idea.intent', 'left for now');
+  commitOn(s.repo, 'ideas', {'follow-ups/2026-11-10-close.md': fuText('2026-11-10-close', 'to be closed: content routed to idea two'), 'follow-ups/2026-11-10-other.md': fuText('2026-11-10-other', 'something else')}, 'follow-ups');
+  filled(s, dispArgs(s, 'superseded')); trace(s, [['Objective', 'idea two @ abc1234']], '2026-11-10-other: dropped, "not needed"');
+  before = snap(s);
+  r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, /^open-items-incomplete \(retry-safe\): .*follow-up 2026-11-10-close\b/.test(r.error ?? '') && !/2026-11-10-other/.test((r.error ?? '').replace(/^.*?follow-up /, '')) && snap(s) === before, `(f) the to-be-closed follow-up not listed: ${r.error ?? r.output}`);
+  writeFileSync(s.f('ledger.md'), readFileSync(s.f('ledger.md'), 'utf8').replace('2026-11-10-other:', '2026-11-10-close: done, idea two @ abc1234\n2026-11-10-other:'));
+  r = route(s, 'idea.intent', 'route elsewhere');
+  expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition'), `(f) the follow-up listed: ${r.error ?? r.output}`);
   return p;
 });
 

@@ -31,3 +31,12 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
 ### 1.5 Checks for Automated Evidence 5
 - `check-actions.mjs` group 18: `needs-direction` without `--owner` (nothing written); label and state hold the words; the first route commit carries `Osgk-Direction`, a later one does not, the label keeps it; a labelled start needs no `--owner`; a route-started session is accepted once and a commit routing elsewhere, a non-route commit, an unknown commit or a non-hash is `direction-unverified (stop)`; follow-ups open pass, unconfirmed, for another target, or missing are refused; bad `--owner` values refused `bad-option`. Passes.
 - `check-session.mjs` group 19: `session start --direction` bad values and a missing `--target` are refused `bad-option` with no agent started; a good value starts. Passes.
+
+### 2.1 traceGaps
+- New `openspec-kit2/bin/lib/trace-table.mjs`: `traceGaps(entryText)` reads the rows under `## Trace`, skips the header and separator lines, and returns each row whose cell is not `<idea|change> <name> @ <7–40 hex>` or `dropped, owner approved` (trimmed, case-insensitive). Tried by hand: complete rows (either form, any case) pass; an empty cell, the template's placeholder text and a 5-digit hash are gaps; no section or no table gives one gap `(no trace table)`. The checks come with 2.3.
+
+### 2.2 `route` calls the trace check
+- `action.mjs` `route`, after the no-disposition note: for `withdraw` and for `route elsewhere` whose drafted disposition has outcome absorbed or superseded, `traceGaps` runs on the new disposition entry; gaps refuse `trace-incomplete (retry-safe)` naming the rows, nothing committed. For route elsewhere the open to-be-closed follow-ups of the idea (summary `to be closed:`) must each appear by id in "Other open items", else `open-items-incomplete (retry-safe)`. `lib/route.mjs` `prepare` gives each file the new entries (`entries`: kind, outcome, text).
+
+### 2.3 Checks for Automated Evidence 3
+- `check-actions.mjs` group 14 (b), (e) now expect `trace-incomplete` for no table, an empty, a partial and a placeholder row (refs and drafts unchanged), accept the two cell forms (any case, 8-digit hash), and commit once complete; new (f): the to-be-closed follow-up not listed → `open-items-incomplete` with another open follow-up listed not counting; listed → commits. Group 14 still holds "route elsewhere without a disposition is never refused" (d). Passes.

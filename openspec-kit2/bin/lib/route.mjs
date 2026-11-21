@@ -79,7 +79,8 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     const addedKeys = new Set(added.map(pieceKey));
     for (const e of rec.entries) if (addedKeys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
-    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+    const fresh = newEntries(after, before);
+    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: fresh.map(e => `${get(e, 'record')}/${get(e, 'kind')}`), entries: fresh.map(e => ({kind: `${get(e, 'record')}/${get(e, 'kind')}`, outcome: get(e, 'outcome') ?? null, text: serializeEntry(e)}))});
   }
   return {files, others, tip: ideas?.tip ?? null};
 }

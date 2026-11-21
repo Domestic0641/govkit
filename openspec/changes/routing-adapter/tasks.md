@@ -14,9 +14,9 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 2. The trace check (D2)
 
-- [ ] 2.1 New `bin/lib/trace-table.mjs` `traceGaps(entryText)` with the two accepted cell forms.
-- [ ] 2.2 `bin/action.mjs` `route`: call it for withdraw and route elsewhere's second form; `trace-incomplete (retry-safe)` refusal listing rows; nothing committed. The second form also requires the to-be-closed follow-up in "Other open items" (`open-items-incomplete`).
-- [ ] 2.3 Checks for Automated Evidence 3 in `bin/check-actions.mjs` (replacing group 14's "route elsewhere is never refused" only where the second form now checks the trace).
+- [x] 2.1 New `bin/lib/trace-table.mjs` `traceGaps(entryText)` with the two accepted cell forms.
+- [x] 2.2 `bin/action.mjs` `route`: call it for withdraw and route elsewhere's second form; `trace-incomplete (retry-safe)` refusal listing rows; nothing committed. The second form also requires the to-be-closed follow-up in "Other open items" (`open-items-incomplete`).
+- [x] 2.3 Checks for Automated Evidence 3 in `bin/check-actions.mjs` (replacing group 14's "route elsewhere is never refused" only where the second form now checks the trace).
 
 ## 3. Route elsewhere reaches the target (D1)
 

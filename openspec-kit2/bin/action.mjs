@@ -27,6 +27,9 @@ import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
 import {readAt} from './lib/git-store.mjs';
+import {traceGaps} from './lib/trace-table.mjs';
+import {listFollowUps} from './lib/follow-ups.mjs';
+import {sectionLines, body as bodyOf, parseRecord} from './lib/records.mjs';
 import {ideasRead} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -143,6 +146,21 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       else {
         const rule = doc.rules.find(x => x.id === 'routing.close-with-a-trace');
         throw new Refusal([`close-incomplete (retry-safe): idea ${slug} has committed records, and withdrawing it needs its disposition entry (idea-ledger › disposition, outcome withdrawn) with the trace table. Draft the entry in ideas/${slug}/ledger.md, show the owner its trace table, and run the route again. Nothing was committed.`, '', `## Rule \`${rule.id}\` · ${rule.title}`, '', rule.fields.Statement].join('\n'));
+      }
+    }
+  }
+  // routing-adapter D2: a disposition that closes the idea (withdrawn, or absorbed or superseded by route elsewhere) is committed
+  // only with its trace table filled, and an absorbing or superseding one with the to-be-closed follow-up in "Other open items".
+  if (['idea.intent', 'change.propose'].includes(action) && ['withdraw', 'route elsewhere'].includes(r.name)) {
+    const disp = prep.files.flatMap(f => f.entries ?? []).find(e => e.kind === 'idea-ledger/disposition' && (r.name === 'withdraw' || ['absorbed', 'superseded'].includes(e.outcome)));
+    if (disp) {
+      const gaps = traceGaps(disp.text);
+      if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or "dropped, owner approved" and run the route again. Nothing was committed.`);
+      if (r.name === 'route elsewhere') {
+        const open = listFollowUps({repo, filters: {for: `idea ${slug}`}}).filter(x => /^to be closed:/.test(x.summary));
+        const items = sectionLines(bodyOf(parseRecord(disp.text).entries[0]), 'Other open items').join('\n');
+        const missing = open.filter(x => !items.includes(x.id));
+        if (missing.length) throw new Refusal(`open-items-incomplete (retry-safe): the "Other open items" of idea ${slug}'s disposition does not list the to-be-closed follow-up ${missing.map(x => x.id).join(', ')}. List each by its id as done (what took it). Nothing was committed.`);
       }
     }
   }
