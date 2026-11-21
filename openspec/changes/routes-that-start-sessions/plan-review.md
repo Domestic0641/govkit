@@ -93,3 +93,24 @@ Each of RF1 to RF12 was checked in the corrected plan. Two defects that the corr
 | R2-2. RF4's unit files for follow-ups are not needed: `osgk follow-up add` writes one file per follow-up under the top-level `follow-ups/` (`git-store.mjs` `listDrafts`), so no two sessions share one | **Accepted.** Only report entries use unit files; follow-ups stay as they are | Bounded; D2, tasks 4.1, 4.3, proposal | Change Update |
 
 Nothing else changes. Expected coverage of the return: `bounded`. This is the one exposed defect batch the count allows.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return at `ad9d4ec7f`, implementing R2-1 and R2-2. Same branch and worktree, clean. Readiness ready; `validate --strict` passes; practice archive `passed`, no findings.
+- **Coverage:** `bounded`. **Rigor:** Verification. **Stage 1:** context-integrated, in this session. Round 3 of the current count.
+
+### Stage 1 and Stage 2
+
+- R2-1: D1 step 3, case 5 (`--fresh-for`), D4 step 2, task 2.1 and the proposal use the recorded `freshFor`; no text compares start times.
+- R2-2: D2, tasks 4.1 and 4.3 and the proposal use unit files for report entries only; follow-ups stay with `osgk follow-up add`.
+- No item needs disposition or correction. **The plan is stable.**
+
+### Acceptance preview
+
+- **Automated Evidence 1 to 8:** each has its check in the tasks (groups 1 to 7) and its result in `evidence.md`. AE2 now covers both ledgers, admission of the fresh session, no second reset and the refused fresh start; AE3 covers all six pairs and the route paths; AE5 covers the card check after the same-session form and two units writing at once; AE7 covers the owner act of each route launch.
+- **Live 1 to 4:** in T within the owner-approved effect envelope, including the Paseo commands approved at round 1. Live 3 needs 3 of 3 valid runs, one with two returns while the planner session is closed.
+- **Human Acceptance 1:** the owner reads the summary at the head of `evidence.md` and looks at T's project list in Paseo. Not inferred.
+
+**Execution authority:** the owner's "Yes approve all" confirmed Change Execute once Plan Review returns the plan stable (proposal, "What 'Yes approve all' covered").
