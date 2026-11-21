@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Escalations return to the change's planner
-When this change's labelled executor starts Plan Review without `--fresh-planner`, and exactly one non-archived, labelled planner of this change runs in this worktree under provider `pi`, the helper SHALL deliver the composed lifecycle packet to it and start no session. An idle planner SHALL receive it in one send, reported as `returned`. A busy planner SHALL receive it through one detached waiter, reported as `queued`. Otherwise the helper SHALL launch a fresh labelled planner and report the fallback reason. A failed send SHALL NOT be retried.
+When this change's labelled executor starts Plan Review without `--fresh-planner`, and exactly one non-archived, labelled `pi` planner of this change runs in this worktree, the helper SHALL deliver the composed lifecycle packet to it and start no session: in one send when idle (`returned`), or through one detached waiter when busy (`queued`). Otherwise it SHALL launch a fresh labelled planner and report the fallback reason. A failed send SHALL NOT be retried.
 
 #### Scenario: Return is checked like a launch
 - **WHEN** the helper considers a return
@@ -40,7 +40,7 @@ When this change's labelled executor starts Plan Review without `--fresh-planner
 - **THEN** the result is `ambiguous` with the manual packet and no second send or launch is attempted
 
 ### Requirement: Work identities label work sessions and their planner
-A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never `osgk-change`. Before launching one with a role other than `planner`, the helper SHALL ensure exactly one registered planner, labelling the caller `osgk-work-planner-<id>=yes` when none is registered, or start nothing. `mark-planner --work-id <id>` SHALL add that label to the calling agent in the current worktree only when no other live planner is registered for the id, unless `--replace` is given. It SHALL refuse `--work-id` on lifecycle, review and non-change starts.
+A work session started with `--work-id <id>` SHALL carry `osgk-work=<id>` and `osgk-role=<role>` (`--role`, or `worker`), never `osgk-change`. Before launching one with a role other than `planner`, the helper SHALL ensure exactly one registered planner, labelling the caller when none is registered, or start nothing. `mark-planner --work-id <id>` SHALL label the caller only when no other live planner is registered, unless `--replace` is given. Other starts SHALL refuse `--work-id`.
 
 #### Scenario: Labelled work session
 - **WHEN** the helper launches `start --work --work-id job-1 --role reviewer`
