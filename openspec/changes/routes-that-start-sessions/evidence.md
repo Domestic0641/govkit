@@ -1,5 +1,42 @@
 # Evidence: routes that start sessions (item Sb)
 
+## Summary for the owner
+
+The change lets an action's route start, find and bring back the sessions that do its work: one planner session per idea or change, research handed to fresh workers or done in the same session, and a return that reaches the planner even when it is busy or closed. Every planned check now passes.
+
+**Automated Evidence (no model)**
+
+- 1, K's checkers: all seven pass at the delivered tip. One stale case in `check-interface` group 2 was found and fixed at the end (see "Final checks").
+- 2, the route moves the work: here, not-built and the fresh-planner reset all behave as planned, for both ledgers.
+- 3, one winner in 50: 50 rounds for each of the six claimant pairs, always one winner; without the lock, two winners.
+- 4, a closed planner is brought back: `reopened`, a fresh one when none existed, and fresh after an approved reset.
+- 5, the research command: both forms commit the reports and the `Osgk-Context` line; two units writing together both land once.
+- 6, the guard refuses the private paths and the Windows tools, and `test-env check` fails without it.
+- 7, the smaller decisions: no-remote branch, field order, the owner-act table, the `--from-follow-up` refusal and launch approval.
+- 8, scope: the diff names only paths under K and this change's folder.
+
+**Live (real model, test project T)**
+
+- Live 1, research in two fresh workers: both returned to the planner with no manual step, and the route committed both reports.
+- Live 2, research in the same session: the same records and commit, with `here ×1`.
+- Live 3, never a second planner: one planner session in each of three valid runs (b, c and d). In live-3-d the planner was closed while both workers were out; the first return reopened it, the second was queued and delivered, and no fresh one started.
+- Live 4, the route-only failure modes: F1, F2, F11 and F18 shown handled; F3 shown for a closed planner.
+
+**Gaps returned**
+
+- F3's `started-fresh` and `left-in-records`, and F4's `self`, were not reached live; they rest on Automated Evidence 4.
+- live-3-b's closed run failed because planners wait in their turn (escalation 3); live-3-d passed after the driver closed mid-turn.
+- live-3-c's A2 was scored with the window the planner set in escalation 4.
+
+**Not tested**
+
+- The effectively new path live (planned for R2b); the race live; a worker that ends without returning; other model pairs.
+
+**How to look at T in Paseo (Human Acceptance 1)**
+
+- Open Paseo and the project `paseo-remote-exec-v2` (`~/Dev/paseo-remote-exec-v2`). Its archived sessions show, for each run, one planner session titled for the idea and, in the apart runs, the two research sessions it started. From a shell: `paseo ls -a -g | grep paseo-remote-exec-v2` lists 15 sessions, each titled `closed · <profile> · <action> · idea <slug>`.
+- The raw records of each run are in `~/.cache/osgk-work/sb-live/<run>/`.
+
 Execution base: `change/routes-that-start-sessions@6682b3fa6` (plan stable after Plan Review round 3). Baseline before delivery: every checker and `trace.mjs check` reported `0 problems`.
 
 ## Delivery record

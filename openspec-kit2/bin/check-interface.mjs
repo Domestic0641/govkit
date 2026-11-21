@@ -252,11 +252,17 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   stub.set({workspaces: [...d.workspaces, {...d.workspaces.find(w => w.name === 'idea new-thing'), workspaceId: 'wks_dup'}]});
   r = start(['--profile', 'worker', '--target', 'idea new-thing', '--action', 'idea.research', '--approval', 'y']);
   expect(p, has(r, 'place-ambiguous') && /wks_dup/.test(r.out), `two workspaces share a title: ${r.out.split('\n')[1]}`);
-  // A session with no target: the title, the task marked, no workspace named.
+  // A session with no target: the title, the task marked, in the folder's own workspace (the title-only fix, evidence 8.3).
+  // With none on the folder (a target's workspace there does not count), refused place-not-registered and nothing made.
   writeFileSync(join(dir, 'task.txt'), 'Count the files.\n');
-  r = start(['--profile', 'worker', '--title', 'count files', '--task-file', join(dir, 'task.txt'), '--task-by', 'owner', '--approval', 'y']);
+  const titledArgs = ['--profile', 'worker', '--title', 'count files', '--task-file', join(dir, 'task.txt'), '--task-by', 'owner', '--approval', 'y'];
+  const nAgents = Object.keys(stub.data().agents).length, nWs = stub.data().workspaces.length;
+  r = start(titledArgs);
+  expect(p, has(r, 'place-not-registered') && Object.keys(stub.data().agents).length === nAgents && stub.data().workspaces.length === nWs, `a titled session, no workspace on the folder: ${first(r)}`);
+  stub.set({workspaces: [...stub.data().workspaces, {workspaceId: 'wks_folder', project: 'primary', name: 'primary', isolation: 'local', cwd: primary}]});
+  r = start(titledArgs);
   const titled = Object.values(stub.data().agents).at(-1);
-  expect(p, r.status === 0 && titled.name === 'count files' && !titled.workspace && titled.sent[0].includes('task (written by the owner):\nCount the files.'), `a titled session: ${first(r)}`);
+  expect(p, r.status === 0 && titled.name === 'count files' && titled.workspace === 'wks_folder' && titled.sent[0].includes('task (written by the owner):\nCount the files.'), `a titled session: ${first(r)}`);
   return p;
 });
 

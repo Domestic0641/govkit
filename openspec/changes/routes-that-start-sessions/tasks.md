@@ -91,5 +91,5 @@ Design D8 is the specification.
 ## 9. The record for review and acceptance
 
 - [x] 9.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed; the sessions used out of 20; where the raw records are in R; and the limits.
-- [ ] 9.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result in one line, the gaps returned, what was not tested, and how to look at T's project list in Paseo (Human Acceptance 1).
+- [x] 9.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result in one line, the gaps returned, what was not tested, and how to look at T's project list in Paseo (Human Acceptance 1).
 - [ ] 9.3 Run the checkers, `node .openspec-kit/bin/openspec-native.mjs validate routes-that-start-sessions --strict` and `git status` (expected clean after the commit). Commit, and hand the delivery to Change Review.
