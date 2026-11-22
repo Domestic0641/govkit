@@ -167,3 +167,26 @@ Proof:
 - `check-session` group 5's not-built case now uses `review.delivery`.
 
 Result: ok.
+
+### 6.2 The routes `plan passed` and `hold` (D9)
+
+`BEFORE_COMMIT` gains `review.planning/plan passed` and `review.planning/hold`, both handled by `passOrHold` in `K/bin/lib/change-start.mjs`:
+- It refuses `lines-open (stop)` in three cases: there is no drafted `review.planning` review entry, a step of the seven after `read-plan` has no `### <step> · …` line, or a line's `**Result**` is open.
+- It reads the origin entry at the approval commit. It refuses `no-approval (stop)` when there is no approval commit or no origin entry.
+- It writes `Osgk-Authority: meaning approved at <commit>: "<authority>"; plan only: <line>`. The plan-only value is the template's `Planning-only exception:` line, or a `## Planning only` section. The approval lines are printed after the commit.
+
+The new `AFTER_COMMIT` table prints the acceptance preview from `tasks.md` at the route's commit. The preview gives each task's number, result, `Proof:`, `Level:` and `Isolated:`. It then lists the `Owner observes:` items with their done items, and the group shape.
+
+After the preview:
+- **`plan passed`** ends `not-built (stop): osgk change.execute is not built yet (C5)`.
+- **`hold`** ends "outcome: held until the owner starts it."
+
+`execute-now-or-hold`'s line naming the three rules is unchanged (F8, returned to C5).
+
+Proof: `check-actions` group 26 covers these cases:
+- `lines-open` for no entry, a missing step and an open line, with HEAD unchanged each time.
+- `plan passed`: the trailer, the approval lines, each preview section and not-built (C5).
+- `hold` with a plan-only line: the trailer names it, the preview is printed and the hold message appears.
+- `no-approval`.
+
+Result: ok.

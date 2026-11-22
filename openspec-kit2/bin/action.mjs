@@ -15,8 +15,9 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
+import {ledgerOf} from './lib/dispatch.mjs';
 import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
-import {admitChange, openItemsChange, planProgress, runBlockChange, admitReview, reviewCoverage} from './lib/change-start.mjs';
+import {admitChange, openItemsChange, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
@@ -160,6 +161,14 @@ export const BEFORE_COMMIT = {
     if (!r.ok) return {refusal: [`plan-not-ready (retry-safe): plan-readiness found ${r.lines.length} failure${r.lines.length === 1 ? '' : 's'}; go back to write-plan, fix each, and run the route again. Nothing was committed.`, ...r.lines.map(l => `- ${l}`)].join('\n')};
     return {trailer: readinessTrailer(r)};
   },
+  // C4 D9: lines-open, no-approval; the trailer Osgk-Authority
+  'review.planning/plan passed': o => passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+  'review.planning/hold': o => passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+};
+// What a route prints after its commit (C4 D9): the acceptance preview of `plan passed` and `hold`.
+export const AFTER_COMMIT = {
+  'review.planning/plan passed': ({repo, commit, name}) => acceptancePreview(repo, commit, name),
+  'review.planning/hold': ({repo, commit, name}) => acceptancePreview(repo, commit, name),
 };
 
 // A change target's route (C4 D1, "The route side"): the label is `change <name>`; the route commits the change folder's files
@@ -172,7 +181,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // C4 D2: the check before the commit
   const hook = beforeCommit !== undefined ? beforeCommit : BEFORE_COMMIT[`${action}/${r.name}`] ?? null;
-  const checked = hook ? hook({repo: place.primary, wt: ad.wt, name, files: pc.files, env}) : null;
+  const checked = hook ? hook({repo: place.primary, wt: ad.wt, name, files: pc.files, tip: ad.tip, env}) : null;
   if (checked?.refusal) throw new Refusal(checked.refusal);
   const go = () => {
     const plan = settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
@@ -184,8 +193,12 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
       out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
+    if (checked?.lines) out.push(...checked.lines);
+    const after = AFTER_COMMIT[`${action}/${r.name}`];
+    if (after && made) out.push(after({repo: place.primary, commit: made, name}));
+    if (plan.kind === 'end' && r.name === 'hold' && action === 'review.planning') { out.push('outcome: held until the owner starts it.'); return {output: out.join('\n'), exit: 0, commit: made}; }
     if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-    if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }
+    if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${r.to === 'change.execute' ? ' (C5)' : ''}. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }
     if (plan.kind === 'return') {
       const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy], {env, cwd});
       if (rr.result !== 'self') {

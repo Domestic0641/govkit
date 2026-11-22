@@ -1551,6 +1551,53 @@ await group(25, 'review.planning start: no-plan, no-readiness, plan-moved, dirty
   return p;
 });
 
+// Group 26: review.planning's routes plan passed and hold (C4 task 6.2, design D9): lines-open, no-approval, the trailer
+// Osgk-Authority, the acceptance preview; plan passed stops not-built naming C5; hold is held until the owner starts it.
+await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, not-built (C5) and held', async () => {
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
+  const setup = (n, o = {}) => {
+    const c = scratchChange(join(TMP, `g26-${n}`), {design, authority: 'Approve the meaning', planOnly: o.planOnly}), ref = `sess-26-${n}`;
+    const env = {...labelled(join(TMP, `g26-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const s = {env, me: A.caller(env)};
+    try { AC.start({action: 'change.write', slug: 'alpha', cwd: c.wt, env, me: s.me, find: none}); readCard(s.me, env, 'change.write');
+      AC.route({action: 'change.write', routeName: 'plan written', cwd: c.wt, env, me: s.me, find: none}); readCard(s.me, env, 'review.planning'); } catch (e) { p.push(`${n}: ${e.message}`); }
+    return {c, s, plan: G(c.repo, ['rev-parse', 'change/alpha']).trim()};
+  };
+  const draft = (x, results) => { const L = join(x.c.F, 'ledger.md'), was = readFileSync(L, 'utf8');
+    writeFileSync(L, `${was.trimEnd()}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: plan passed\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${x.plan}\nsummary: s\nsubject: specs and tasks\ncoverage: new\nrigor: Focused\nresult: pass\nexecution-approved: yes\nof: entries 1\n\n## Coverage and rigor\nreviewed commit: ${x.plan}\nbaseline: ${x.plan}\n\n## Lines\n${Object.entries(results).map(([s, r]) => `### ${s} · the plan\nof: entries 1\n- **Result**: ${r}\n`).join('\n')}\n## Limitations\nnone\n`); };
+  const all = (r = 'pass') => Object.fromEntries(STEPS.map(s => [s, r]));
+  const go = (x, route) => { try { return AC.route({action: 'review.planning', routeName: route, decided: {'execute-now-or-hold': route === 'hold' ? 'hold' : 'execute now'}, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none}); } catch (e) { return {error: e.message}; } };
+  const tip = x => G(x.c.repo, ['rev-parse', 'change/alpha']).trim();
+  // lines-open: no entry, a step missing, a line open; nothing committed
+  let x = setup('lo'); let r = go(x, 'plan passed');
+  expect(p, r.error && /^lines-open \(stop\): the change ledger .* has no drafted review\.planning review entry/.test(r.error) && tip(x) === x.plan, `no entry: ${r.error ?? r.output?.slice(0, 200)}`);
+  const some = all(); delete some['plan-faithful']; draft(x, some); r = go(x, 'plan passed');
+  expect(p, r.error && /^lines-open \(stop\): no line for plan-faithful\./.test(r.error) && tip(x) === x.plan, `a step missing: ${r.error ?? r.output?.slice(0, 200)}`);
+  draft(x, {...all(), 'done-items-reached': 'open, the proof misses done item 2'}); r = go(x, 'hold');
+  expect(p, r.error && /^lines-open \(stop\): open: done-items-reached\./.test(r.error) && tip(x) === x.plan, `a line open: ${r.error ?? r.output?.slice(0, 200)}`);
+  // plan passed: the trailer, the approval lines, the preview, not-built (C5)
+  x = setup('pp'); draft(x, all()); r = go(x, 'plan passed');
+  const ap = x.c.ap, msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && new RegExp(`\\nOsgk-Authority: meaning approved at ${ap}: "Approve the meaning"; plan only: none\\n`).test(msg), `the trailer: ${r.error ?? msg}`);
+  const o = r.output ?? '';
+  for (const [what, ok] of [['the approval lines', o.includes(`\napproval: meaning approved at ${ap} (origin entry 1)\nauthority: Approve the meaning\nplan only: none\n`)],
+    ['the preview tasks', /\nacceptance preview \(tasks\.md at [0-9a-f]{9}; it records nothing as acceptance\):\ntasks:\n- 1\.1 Do it · Proof: a check, done item 1 · Level: none · Isolated: none\n- 1\.2 Show it · Proof: the owner looks · Level: none · Isolated: none\n/.test(o)],
+    ['the owner items', o.includes('\nowner observes (1):\n- 1.2: done item 2 (done item 2)\n')], ['the group shape', o.includes('\ngroups (1):\n- 1. Result: 2 tasks\n')],
+    ['not-built (C5)', /\nnot-built \(stop\): osgk change\.execute is not built yet \(C5\)\. The route is committed\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
+  // hold, with the owner's "plan only": the trailer names it; held until the owner starts it
+  x = setup('hd', {planOnly: 'plan only, said 2026-11-21'}); draft(x, all()); r = go(x, 'hold');
+  const m2 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && /\nOsgk-Authority: meaning approved at [0-9a-f]{40}: "Approve the meaning"; plan only: plan only, said 2026-11-21\n/.test(m2) && /\nacceptance preview /.test(r.output) && /\noutcome: held until the owner starts it\.$/.test(r.output), `hold: ${r.error ?? r.output?.slice(-500)} ${m2}`);
+  // no-approval: the origin entry gone at the approval commit (a scratch change whose approval commit has no origin entry)
+  x = setup('na'); draft(x, all());
+  const CS = await import(pathToFileURL(join(K, 'bin/lib/change-start.mjs')).href), DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href);
+  const noOrigin = CS.passOrHold({repo: x.c.repo, wt: x.c.wt, name: 'nobranch', tip: x.plan, drafted: DPm.ledgerOf(x.c.wt, 'alpha').drafted});
+  expect(p, /^no-approval \(stop\): change\/nobranch has no approval commit/.test(noOrigin.refusal ?? ''), `no-approval: ${JSON.stringify(noOrigin)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
