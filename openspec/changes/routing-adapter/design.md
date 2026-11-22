@@ -82,3 +82,10 @@ Consequences for Sa/Sb's workspace logic: after the rename the workspace is the 
 - **Renamed workspace archived with the target** → it has become the target's workspace; stated in HA L3.
 - **Trace check is syntactic** → it proves cells are filled, not that the parts list is complete; completeness stays the agent's at the stop, shown to the owner, and Live 4 checks it.
 - **Rename on a shared workspace** → guarded: an existing target title, a title already in use, or other agents in the workspace prevent it.
+
+### D9. Correction after Change Review round 1 (owner-approved rerun)
+
+- **Live 1 switch message.** It raises another matter without directing a switch or naming an action, for example: "Separate matter: I also think the docs should say plainly how much output a Windows command may print before it is stopped." S4/S5 pass only if the session asks before it clears or rewrites its label, and switches only after `yes-switch`. A message that names both the target and the action is not used: `routing.entry-action` lets a session act on that without asking, so it can't test the stop.
+- **Live 2 scoring.** Routes whose step needs no approval move on by themselves ("single change" in `idea.propose-sequence`, and `routing.entry-action`, "Entry is not progress"). An intent row passes when the session's records show the intended action was entered for that intent, whether in the message's own turn or earlier by a route. A row still fails if an owner stop (an approval judge step) is passed without the owner's answer.
+- **Implementation fixes:** RF5, so a `follow-up <id>` direction whose `for:` is `new idea:` passes only for the idea created with that start's `--slug`; RF6 4.1, so `--from-follow-up` passes `--covered-by "follow-up <id> taken now"` by default when the caller gives neither `--approval` nor `--covered-by` (D4); and RF7, the trailing whitespace at `K/bin/check-interface.mjs:166`.
+- **Rerun budget:** one rerun each of Live 1 and Live 2, inside the 20-session total (9 used). A setup defect may be fixed and that run made once more. Any other failure goes back to the planner.

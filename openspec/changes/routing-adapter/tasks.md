@@ -56,3 +56,11 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 - [x] 8.1 Merge `main` after each C4/C5/C6 integration during delivery; rerun checkers; record each merge in `evidence.md`.
 - [x] 8.2 Human Acceptance summary at the head of `evidence.md`; hand off to Change Review.
+
+## 9. Correction after Change Review round 1 (D9)
+
+- [ ] 9.1 RF5: in `bin/lib/action-admission.mjs` `directionCheck`, a `new idea:` follow-up passes only for the target that start's `--slug` creates. Add the check in `check-actions.mjs` group 18.
+- [ ] 9.2 RF6: `--from-follow-up` passes the default launch act `--covered-by "follow-up <id> taken now"` when none is given (D4). Update `check-session.mjs` group 20 and F's `session` text.
+- [ ] 9.3 RF7: remove the trailing whitespace at `bin/check-interface.mjs:166`. `git diff --check $(git merge-base HEAD main)` must be clean.
+- [ ] 9.4 Rewrite the Live 1 `switch` message and S4/S5 scoring in `live-check/` per D9. Change Live 2's I-row scoring per D9. Rehearse both against stub-Paseo.
+- [ ] 9.5 Rerun Live 1 and Live 2 once each in T, with the C4 interlock. Record the results and the session count in `evidence.md`, and update the Human Acceptance summary.
