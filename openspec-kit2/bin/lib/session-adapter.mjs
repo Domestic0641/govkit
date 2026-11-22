@@ -245,13 +245,18 @@ function byMarker(marker, folder, env) {
   if (!Array.isArray(list)) return null;
   return list.filter(x => typeof x.name === 'string' && x.name.includes(`[${marker}]`) && (!x.cwd || real(x.cwd.replace(/^~(?=\/)/, homedir())) === real(folder)));
 }
+// The one variable a started session gets from its starter (C4 D3): Paseo's daemon starts sessions with its own environment,
+// whose `openspec` is not the pinned CLI. Nothing else is forwarded, so a test session's clean environment is kept.
+export function forwardEnv(env) {
+  return env.OSGK_OPENSPEC_CLI ? ['--env', `OSGK_OPENSPEC_CLI=${env.OSGK_OPENSPEC_CLI}`] : [];
+}
 // Launches on the holding prompt, at most twice. {status: 'launched', reference, adopted?} | {status: 'failed', detail} |
 // {status: 'uncertain', marker, reference?, detail}.
 // `prompt` replaces the holding prompt: a reviewer's first prompt is its packet (C4 D6), and nothing is delivered after.
 export function launch({workspace, place, title, pair, labels = [], marker = newMarker(), provider = PROVIDER, prompt = HOLD}, env = process.env) {
   const args = ['run', '--background', '--json', ...(workspace ? ['--workspace', workspace] : []), '--cwd', place,
     '--title', `${title} [${marker}]`, '--provider', provider, '--model', pair.model, '--thinking', pair.thinking,
-    ...labels.flatMap(l => ['--label', l]), prompt];
+    ...labels.flatMap(l => ['--label', l]), ...forwardEnv(env), prompt];
   let last = '';
   for (let n = 1; n <= 2; n++) {
     const r = paseo(args, env), started = r.ok ? json(r) : null;

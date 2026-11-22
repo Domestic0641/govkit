@@ -344,3 +344,9 @@ Observation for task 9.2: sessions that the Paseo daemon starts get the daemon's
 3. A host setting the owner approves: the daemon's environment gets `OSGK_OPENSPEC_CLI`, or `~/.local/bin/openspec` points at 1.14.1. This is outside the envelope and changes other projects' sessions.
 
 **Recommendation.** Option 1. It is the smallest change, it is scoped to sessions that the kit starts, and it keeps the preflight's meaning. It needs a Change Update to the design, the tasks and the session interface text in F.
+
+### 9.2 The pinned CLI for sessions (D3, Execute escalation 1)
+
+`launch` in `K/bin/lib/session-adapter.mjs` adds `forwardEnv(env)` to the `paseo run` arguments: `--env OSGK_OPENSPEC_CLI=<value>` when the caller has it set, and nothing otherwise. F's `session` entry (its Kit source paragraph) says so. The race harness in `check-session` now records each `--env` of a `run`.
+
+Proof: `check-session` group 19 has two new cases. A reviewer started with `OSGK_OPENSPEC_CLI` unset has no `--env`. An executor started with `OSGK_OPENSPEC_CLI=/opt/os/openspec` and another variable set gets exactly `["OSGK_OPENSPEC_CLI=/opt/os/openspec"]`. Without the fix the second case fails, because the recorded list is empty. check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. Result: ok.

@@ -609,7 +609,7 @@ else if(a[0]==='project'&&a[1]==='create'){const p={projectId:'prj_'+(d.projects
 else if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived));
 else if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 else if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
-else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null,prompt:a[a.length-1]};save();out({agentId:id,status:'running'})}
+else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null,prompt:a[a.length-1],env:all('--env')};save();out({agentId:id,status:'running'})}
 else if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x){code=1}else out({Id:x.id,Name:x.name,Provider:x.provider||'pi',Model:x.model||'m',Thinking:x.thinking||'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:x.parent||null})}
 else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status||'idle',cwd:x.cwd})))}
 else if(a[0]==='logs')out('');
@@ -985,9 +985,12 @@ await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prom
     const rd2 = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout;
     expect(p, /\nprofile: reviewer\n/.test(rd2) && /\nstarted by: boss\n/.test(rd2), `session read with an empty state entry: ${rd2}`);
   }
-  // every other profile keeps pi
-  r = start(env, 'executor', ['--task-file', packet, '--task-by', 'agent']);
+  // the pinned CLI (C4 D3): unset in the caller, no --env
+  expect(p, ag && Array.isArray(ag.env) && ag.env.length === 0, `--env with OSGK_OPENSPEC_CLI unset: ${JSON.stringify(ag?.env)}`);
+  // every other profile keeps pi; with OSGK_OPENSPEC_CLI set, exactly that variable is forwarded
+  r = start({...env, OSGK_OPENSPEC_CLI: '/opt/os/openspec', OTHER_VAR: 'x'}, 'executor', ['--task-file', packet, '--task-by', 'agent']);
   expect(p, r.result === 'started' && h.data().agents[r.reference]?.provider === 'pi', `an executor's provider: ${JSON.stringify(r).slice(0, 300)}`);
+  expect(p, JSON.stringify(h.data().agents[r.reference]?.env) === JSON.stringify(['OSGK_OPENSPEC_CLI=/opt/os/openspec']), `--env with OSGK_OPENSPEC_CLI set: ${JSON.stringify(h.data().agents[r.reference]?.env)}`);
   // a reviewer needs its packet
   r = start(env, 'reviewer');
   expect(p, r.result === 'refused' && r.problems.some(x => x.code === 'missing-option' && /--task-file <packet>/.test(x.fix)), `a reviewer with no packet: ${JSON.stringify(r).slice(0, 300)}`);
