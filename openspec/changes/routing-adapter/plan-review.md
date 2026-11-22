@@ -35,3 +35,10 @@
 - **Stage 2:** no item needs disposition. **Plan stable.**
 - **Acceptance preview:** Automated Evidence 1–9, Live 1–4 and Human Acceptance 1 each name an observable result and where it is recorded (`evidence.md`). Limits: live runs on the default low-cost test model; G3 records rather than verifies the owner's words; A3 and unbuilt actions are proven to their route and admission only.
 - **Execution authority:** the owner's "Approve" covered Change Execute once the plan is stable (proposal, "What 'Approve' covered"); no "plan only".
+
+## Round 3
+
+- **Entry provenance:** Change Update return after Change Review round 1. The owner's "Appprve" is recorded in `findings.md`.
+- **Coverage / rigor:** `bounded` / Verification; Stage 1 context-integrated.
+- **Stage 1:** D9 and group 9 match the approved correction. The Live 1 message no longer directs the switch. Live 2's scoring still fails a skipped owner stop. RF5, RF6 4.1 and RF7 each have a task and a check. The rerun stays inside the 20-session budget. The confirmed meaning, boundaries and acceptance are unchanged. No new defect found.
+- **Stage 2:** **Plan stable.** Execution authority: the owner's approval of the rerun covers Change Execute of group 9.
