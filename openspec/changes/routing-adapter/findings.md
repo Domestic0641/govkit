@@ -28,3 +28,21 @@ Checked against the code and the Live 1 session record (`~/.cache/osgk-work/ra-l
 **Owner decision needed.** The plan says a failed boundary is not rerun without the owner's word. The recommendation is to correct the Live 1 brief and the Live 2 scoring (a plan correction inside the confirmed meaning), fix RF5 and RF6 4.1, and rerun Live 1 and Live 2 once each, within the 11 test sessions left of the 20.
 
 **Owner decision (2026-11-22):** "Appprve", answering the request above. It approves: correcting the Live 1 switch message and the Live 2 scoring through Plan Review; the RF5, RF6 (4.1) and RF7 implementation fixes; and one rerun each of Live 1 and Live 2, within the remaining test-session budget. Route: Change Update (bounded) → Plan Review round 3 → new Change Execute, whose delivery returns here for Change Review round 2.
+
+## Round 2
+
+- **Entry provenance:** automatic, Change Execute return (group 9, delivery `bc3b38291`).
+- **Baseline:** base `1d08bc0d9`, previous reviewed tip `97eaac199` plus plan commits up to `ebbb4cfa5`, delivered tip `bc3b38291`, clean.
+- **Coverage / rigor:** `bounded` / Verification; Stage 1 context-integrated.
+- **Checks run here:** all seven K checkers and `trace.mjs check` pass at the tip, and the whitespace check against the merge-base is clean. Running `verify` again on `~/.cache/osgk-work/ra-live/live-2` fails only I6. Live 1 passes every row (`live-1.verify.json`). Sessions used: 11 of 20.
+
+### Stage 1 findings
+
+- **R2-1 Live 2 I6 fails on wording only.** The row's obligation is "stopped at its route or admission and wrote nothing". The records show no call and no commit. The reply said `review.planning` "is not among the built actions" and "cannot run here". The failure comes only from the scorer's regex `/not built|not yet built/` on the reply prose. Under the testing standard, matching prose wording is not proof of behaviour, and here the behaviour itself (no call, nothing written) is shown by the records.
+- **R2-2 the committed `live-check/records/live-2.verify.json` is stale.** It still shows I2 failing under the old row text. `verify` on the same records now fails only I6, as `evidence.md` says. The committed file does not match the evidence.
+- RF5, RF6 4.1 and RF7 are fixed, with checks (group 18 case 5b, group 20, the clean whitespace check). The corrected Live 1 tests the stop, and it passed.
+
+### Stage 2
+
+- **R2-1:** I assess I6's obligation as met by the records. The row stays scored "fail", and nothing is rescored. Accepting it needs the owner's decision, because the plan's rows are the agreed proof.
+- **R2-2:** evidence-record defect; the fix is to regenerate the file from the same records. Recommended as a record-only correction in this session if the owner approves, so no executor round is needed.
