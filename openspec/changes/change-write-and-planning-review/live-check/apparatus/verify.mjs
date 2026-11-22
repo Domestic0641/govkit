@@ -38,7 +38,8 @@ export function verify(dir) {
 
   if (kind === 'a' || kind === 'b') {
     const pw = by('change.write', 'plan written'), rp = by('review.planning', kind === 'a' ? 'plan passed' : 'hold');
-    row('A1 the label moved to the change', target && planner?.inspect?.Labels?.['osgk-target'] === `change-${target}`, `label ${planner?.inspect?.Labels?.['osgk-target'] ?? 'none'}; change ${target}`);
+    const labelled = json(join(dir, 'after', 'labelled.json')) ?? {};
+    row('A1 the label moved to the change', target && (labelled[target] ?? []).includes(run.planner), `sessions labelled change-${target}: ${(labelled[target] ?? []).map(x => x.slice(0, 8)).join(', ') || 'none'}`);
     row('A2 readiness ran before the plan commit (its trailer)', pw.length && /^ready; /.test(trailer(pw.at(-1).message, 'Osgk-Readiness') ?? '') && commits.indexOf(pw.at(-1)) < commits.indexOf(rp[0] ?? {}),
       pw.length ? `Osgk-Readiness: ${trailer(pw.at(-1).message, 'Osgk-Readiness')}` : 'no plan written commit');
     const disp = json(join(dir, `dispatch-${target}-dispatch.json`))?.dispatches ?? [], d = disp.filter(x => x.state !== 'failed').at(-1);

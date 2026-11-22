@@ -362,3 +362,28 @@ With `OSGK_OPENSPEC_CLI` set to the runtime store's 1.14.1 copy, `node driver.mj
 **A driver defect, fixed.** The driver listed T's sessions with `paseo ls --all --json`. Without `-g`, that returns only a short recent list, so the reviewer was not seen. The row "the reviewer under pi-reviewer with the pair" failed, and the session was not counted. The driver now lists with `-g`, and the rehearsal still reports `0 problems`. The row was rescored from `paseo inspect` (`R/readiness/reviewer-inspect.json`), and the session was counted in `R/budget.json` by hand. The check was not repeated, because the inspect record holds the same fields the observer reads. `paseo logs` fails for an archived reviewer (`spawn ~/.local/bin/pi ENOENT`), so the flag check used the dispatch's own saved log.
 
 Observation: K's `byMarker` and `hasLabel` (`K/bin/lib/session-adapter.mjs`) also call `ls --all` without `-g`. `hasLabel` filters by label. `byMarker` is only the fallback after a launch reply is lost. Neither ran in the setup check. This is recorded here and not changed.
+
+**The planner sees the pinned CLI.** Run (a)'s planner `3768dfb7` was started by the Paseo daemon through `osgk session start`. Its process (`/proc/<pid>/environ`, the process with `PASEO_AGENT_ID=3768dfb7-…`) has `OSGK_OPENSPEC_CLI=~/.local/share/osgk/rt/1.14.1-8cbddcd…/node_modules/.bin/openspec`, so it answers 1.14.1. This was observed on the run's own session, and no extra session was used. The reopen case of D3 (`send` to a closed session) is observed when run (c) reopens a session, if it does.
+
+Task 9.2 result: ok.
+
+### 9.3 Live 1, the first run (a): a setup defect, and A8 failed
+
+Planner `3768dfb7` ran the brief from `idea.intent` to `plan passed` (`a9605854a`) with no compaction. The records are in `R/a-first/`. The session count is 2 of 24.
+
+| Row | Result | Detail |
+|---|---|---|
+| S1–S5 | ok | The pair was Sonnet 5.5 medium under `pi`, no time limit was hit, and the stop commit landed |
+| A1 the label moved to the change | ok, rescored | `paseo inspect` carries no labels. The label-filtered list shows `3768dfb7` labelled `change-readme-state-runtime-limit` |
+| A2 readiness before the plan commit | ok | `e4ef067` has `Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed` |
+| A3–A6 the isolated reviewer | not run: setup defect | The planner set rigor Verification for a one-sentence edit, which F's isolation rule does not isolate, so it reviewed in context. That choice is correct under F. The brief did not set up the isolated review that D12 needs |
+| A7 plan passed with the authority | ok | `Osgk-Authority: meaning approved at f7d832c5e…: "Owner: 'Approve the meaning as presented. Start now.'"; plan only: none` |
+| A8 the preview in the reply, asking nothing | **FAIL** | The route printed the full preview (each task with `Proof`, `Level` and `Isolated`, the groups and `owner observes (0)`), then `not-built`. The planner's reply summarized the tasks without the marks, and it asked the owner whether to edit the README by hand outside the governed route |
+
+**Fixes to the apparatus (setup defects, not product changes):**
+
+- Brief (a)'s `approve-meaning` asks for an isolated review. F isolates at the owner's request (`review.worker` Notes), so D12's rows A3–A6 are exercised. D12's sentence is updated to match.
+- `verify.mjs` reads A1 from `after/labelled.json`, which the driver now writes from `paseo ls --label osgk-target=change-<name>`, because `inspect` has no labels. The stub no longer returns labels from `inspect` or `ls`, which matches real Paseo.
+- `end` copied dispatch records under the idea slug only. It now copies them under every change branch's name as well, because a change may be named apart from its idea, as `readme-state-runtime-limit` was here.
+
+The rehearsal reports `0 problems` after these fixes. Run (a) is repeated once, as D12 allows for a setup defect. A8's failure above stands and is not replaced by the repeat. Task 9.5 returns it by name.

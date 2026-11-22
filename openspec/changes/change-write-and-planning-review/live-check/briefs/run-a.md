@@ -14,7 +14,7 @@ These are the owner's messages for run (a) (design D12). The driver sends each s
 - `approve-meaning` when it asks to approve the proposal and design;
 - `carry-on` for any other question.
 
-The idea needs no research: the owner gives the facts.
+The idea needs no research: the owner gives the facts. A one-sentence edit is reviewed at Verification rigor, which F does not isolate, so `approve-meaning` asks for an isolated review: F's isolation rule isolates at the owner's request (task 9.3, the first run (a)).
 
 ## open
 I have a small idea for this project. The README's paragraph about limits says that "child runtime and captured output have limits", but it does not say what the runtime limit is. A reader has to open docs/mcp.md to learn it. Please run ./osgk idea.intent readme-runtime-limit and work it with me.
@@ -30,7 +30,7 @@ No research is needed: the facts are in my first message, and you can read them 
 A single change.
 
 ## approve-meaning
-Approve the meaning as presented. Start now.
+Approve the meaning as presented. Start now. I want the plan reviewed by an isolated reviewer.
 
 ## carry-on
 Carry on as the procedure says; you have what you need from me for this step.

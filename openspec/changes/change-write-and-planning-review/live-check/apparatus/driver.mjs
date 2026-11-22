@@ -240,6 +240,7 @@ function stopAll(dir, run, o, why) {
   writeRun(dir, run);
 }
 
+const changeNames = () => git('for-each-ref', '--format=%(refname:short)', 'refs/heads/change/').out.split('\n').filter(Boolean).map(b => b.replace(/^change\//, ''));
 // ---- snapshots
 export function snapshot(dir, name, run) {
   const s = join(dir, name); mkdirSync(s, {recursive: true});
@@ -257,6 +258,8 @@ export function snapshot(dir, name, run) {
       const f = join(rec, b.replace('/', '__'), p); mkdirSync(dirname(f), {recursive: true}); writeFileSync(f, git('show', `${b}:${p}`).out);
     }
   w('sessions.json', sessionsOf(run).map(x => ({...x, inspect: json(paseo('inspect', x.id, '--json').out)})));
+  // `paseo inspect` carries no labels: the sessions labelled for each change, from the label-filtered list
+  w('labelled.json', Object.fromEntries(changeNames().map(n => [n, (json(paseo('ls', '--all', '-g', '--json', '--label', `osgk-target=change-${n}`).out) ?? []).map(x => x.id)])));
   return s;
 }
 
@@ -354,7 +357,7 @@ export async function end(name) {
   }
   writeFileSync(join(dir, 'compaction.json'), JSON.stringify(compaction, null, 2) + '\n');
   // the reviewer dispatch records of the run's change, as reviewer-dispatch keeps them
-  for (const n of new Set((run.seen.length ? [run.slug] : []).concat(run.prepare?.worktree?.name ?? []))) {
+  for (const n of new Set((run.seen.length ? [run.slug] : []).concat(run.prepare?.worktree?.name ?? [], changeNames()))) {
     const d = DP.dispatchDir(n, env); if (existsSync(d)) for (const f of readdirSync(d)) copyFileSync(join(d, f), join(dir, `dispatch-${n}-${f}`));
   }
   run.closedAtEnd = closed; run.ended = now(); run.budget = budget().sessions.length; writeRun(dir, run);

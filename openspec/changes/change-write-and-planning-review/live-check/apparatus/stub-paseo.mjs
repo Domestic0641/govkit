@@ -168,11 +168,11 @@ if (c1 === 'send') {
   await waitIdle(id, 600000); out('done');
 }
 if (c1 === 'logs') { if (!m) process.exit(1); const f = join(dirOf(id), a.includes('--filter') ? 'text.txt' : 'full.txt'); process.stdout.write(existsSync(f) ? readFileSync(f, 'utf8') : ''); process.exit(0); }
-if (c1 === 'inspect') { if (!m) { console.error('not found'); process.exit(1); } out({Id: m.id, Name: m.name, Status: m.archived ? 'closed' : (idle(id) ? 'idle' : 'running'), Cwd: m.cwd, Provider: m.provider, Model: m.model, Thinking: m.thinking, ParentAgentId: null, Archived: m.archived, Labels: m.labels}); }
+if (c1 === 'inspect') { if (!m) { console.error('not found'); process.exit(1); } out({Id: m.id, Name: m.name, Status: m.archived ? 'closed' : (idle(id) ? 'idle' : 'running'), Cwd: m.cwd, Provider: m.provider, Model: m.model, Thinking: m.thinking, ParentAgentId: null, Archived: m.archived}); }
 if (c1 === 'ls') {
   const l = opt('--label'); let list = readdirSync(join(HOME, 'agents')).map(meta).filter(Boolean).filter(x => !x.archived || a.includes('--all'));
   if (l) { const [k, ...v] = l.split('='); list = list.filter(x => x.labels[k] === v.join('=')); }
-  out(list.map(x => ({id: x.id, name: x.name, status: x.archived ? 'closed' : (idle(x.id) ? 'idle' : 'running'), cwd: x.cwd, labels: x.labels, archived: x.archived})));
+  out(list.map(x => ({id: x.id, name: x.name, status: x.archived ? 'closed' : (idle(x.id) ? 'idle' : 'running'), cwd: x.cwd, archived: x.archived})));
 }
 if (c1 === 'agent' && c2 === 'update') {
   if (!m) process.exit(1);
