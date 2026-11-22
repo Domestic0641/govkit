@@ -103,3 +103,17 @@ Expected coverage of the return: `bounded`.
 **Execution authority:** the owner's "Approve" confirmed Change Execute once Plan Review returns the plan stable (proposal, "What 'Approve' covered"). The owner did not say "plan only".
 
 **Disclosed to the owner with the handoff:** reviewer sessions in T run without Sb's test guard (round 1, RF8); they can read files outside the checkout but cannot write, run commands or reach a host, and a guarded read is flagged and stops the batch.
+
+## Execute escalation 1: the pinned OpenSpec CLI in daemon-started sessions
+
+- **Entry:** automatic Execute escalation at `8eb8977ad` (task 9.2, before any counted session). Session count 0.
+- **Finding.** Paseo's daemon starts sessions with its own environment: `openspec` on its path is 1.8.0 and `OSGK_OPENSPEC_CLI` is unset. K's `session start` passes no environment, so every preflight in a live session would refuse. Confirmed here: `~/.local/bin/openspec --version` answers 1.8.0; `paseo run` accepts `--env <key=value>`; the runtime store holds 1.14.1.
+- **Disposition: accepted, Bounded; route Change Update in this session.** Option 1 of `evidence.md`: `session start` forwards exactly `OSGK_OPENSPEC_CLI` when set. It keeps D3's meaning (the pin and the lookup), stays inside K and the approved live envelope, and adds no effect: no host or Paseo setting changes. Options 2 (a store fallback, which changes D3's lookup) and 3 (a host setting, outside the envelope) are rejected.
+- **Corrected:** design "Context" and D3 ("How the pinned CLI reaches a session"); task 9.2 (the forward, its `check-session` cases, F's `session` entry, and a live check that a planner session sees 1.14.1). Task count unchanged.
+
+## Round 4
+
+- **Coverage:** `bounded`. **Rigor:** Verification. **Stage 1:** context-integrated, in this session.
+- The correction is coherent with D6: reviewer sessions run no commands and need no variable; the test guard and the clean environment are kept because only one variable is forwarded. Task 9.2's order (the forward and its commit before the rebuild) keeps the rebuild at a checked tip.
+- No item needs disposition or correction. **The plan is stable.** The acceptance preview of round 3 stands, with AE5's `check-session` cases now including the forward.
+- **Execution authority:** unchanged (the owner's "Approve", and "Continue" after the owner-directed return). Change Execute resumes at task 9.2.
