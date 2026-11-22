@@ -59,11 +59,12 @@ export function start({action, slug, target: given = null, full = false, unit = 
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
   const {state} = currentState(me, env), label = state?.label ?? null;
-  // 2. the label check
-  const lc = labelCheck(label, {action, target});
+  // 2. the label check: a label for the idea or for a change its origin entry names is one target (C4 D1, the lineage)
+  const lin = lineageOf(placement(cwd).primary ?? null, target);
+  const lc = labelCheck(label, {action, target, lineage: lin.names});
   if (!lc.ok) throw new Refusal(lc.message);
   // 3. admission
-  const worked = label?.mode === 'GOVERNED' && label.target === target;
+  const worked = label?.mode === 'GOVERNED' && lin.names.includes(label.target);
   const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find)});
   if (!ad.ok) throw new Refusal(ad.message);
   // research.execute (Sb D2): the unit's packet from the drafted plan entry in the primary checkout, never reconstructed
@@ -82,7 +83,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
   const name = sessionName(next, profile);
   const claim = () => {
     if (isPlannerAction) {   // Sb D2: an action whose Profile is not planner skips the planner lookup and the target lock
-      const pl = plannerLookup(target, me.reference, find);
+      const pl = plannerLookup(target, me.reference, find, {lineage: lin});
       if (!pl.ok) throw new Refusal(pl.message);
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');

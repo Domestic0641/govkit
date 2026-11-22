@@ -53,8 +53,19 @@ export function openItemsChange(repo, {action, name, wt, tip}) {
   const header = latest ? `re-entry: this action's latest change-ledger entry is ${numberOf(latest)} (${get(latest, 'kind')}), base ${short(get(latest, 'base'))}`
     : tasksAt ? `re-entry: tasks.md is committed on change/${name} at ${short(tasksAt)}` : `first run: no plan of change ${name} is committed`;
   const lines = [];
-  for (const e of entries.filter(e => get(e, 'kind') === 'review disposition' && routeLeadsTo('review.dispose', String(get(e, 'route') ?? '').trim()) === action))
-    lines.push(`routed: change ledger entry ${numberOf(e)} (review disposition, route ${get(e, 'route')}) · ${get(e, 'summary') ?? ''}`);
+  // each line of a review disposition entry whose route leads to the action, as an idea target's open items give them (D1):
+  // every accepted or narrowed line, so a line the action finds overtaken is pasted too
+  for (const e of entries.filter(e => get(e, 'kind') === 'review disposition' && routeLeadsTo('review.dispose', String(get(e, 'route') ?? '').trim()) === action)) {
+    const secs = [];
+    for (const l of body(e).split('\n')) { if (/^## /.test(l)) secs.push({h2: l}); else if (/^### /.test(l)) secs.push({h: l.slice(4), t: []}); else secs.at(-1)?.t?.push(l); }
+    let inLines = false;
+    for (const x of secs) {
+      if (x.h2) { inLines = x.h2 === '## Lines'; continue; }
+      if (!inLines) continue;
+      const t = x.t.join('\n'), disp = (t.match(/^- \*\*Disposition\*\*: ?(.*)$/m) ?? [])[1] ?? '', cr = (t.match(/^- \*\*Class and reach\*\*: ?(.*)$/m) ?? [])[1] ?? '';
+      if (/^(accepted|narrowed)\b/i.test(disp.trim())) lines.push(`routed line: ${x.h} (${cr.trim()}) from change ledger entry ${numberOf(e)} (review disposition, route ${get(e, 'route')})`);
+    }
+  }
   const st = (git(wt, ['status', '--porcelain=v1', '--untracked-files=all', '--', rel(name, '')], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const l of st) lines.push(`uncommitted in the worktree: ${l.slice(3)} (${l.slice(0, 2).trim() || 'changed'})`);
   const diffs = [];

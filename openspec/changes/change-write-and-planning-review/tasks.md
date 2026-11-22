@@ -77,8 +77,8 @@ Design D10, D11 (the example), D14 and D15 are the specification.
 
 Design D11 and D13 are the specification.
 
-- [ ] 8.1 Add to `check-actions` the six scenarios `B2 change.propose case 1–3` and `B2 change.write case 1–3` on scratch repositories, staging case 2's disposition entries from `K/templates/change-ledger/review-disposition.md` (with `source: staged by the C4 test driver`) and case 3's newer record. Each checks what the start pastes (the open items, `overtaken` included, and the newer record named) and that a route touching only the pasted surfaces leaves every other record byte-identical. Proof (Automated Evidence 6): the six pass; a copy that drops the newer-record check fails case 3 on `change.write`. Depends on: 6.3.
-- [ ] 8.2 Run the checkers. Commit this group.
+- [x] 8.1 Add to `check-actions` the six scenarios `B2 change.propose case 1–3` and `B2 change.write case 1–3` on scratch repositories, staging case 2's disposition entries from `K/templates/change-ledger/review-disposition.md` (with `source: staged by the C4 test driver`) and case 3's newer record. Each checks what the start pastes (the open items, `overtaken` included, and the newer record named) and that a route touching only the pasted surfaces leaves every other record byte-identical. Proof (Automated Evidence 6): the six pass; a copy that drops the newer-record check fails case 3 on `change.write`. Depends on: 6.3.
+- [x] 8.2 Run the checkers. Commit this group.
 
 ## 9. The live proof
 

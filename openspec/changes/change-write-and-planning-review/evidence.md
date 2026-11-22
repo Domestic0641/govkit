@@ -287,3 +287,25 @@ Proof: each row names its commit or its destination. Result: ok.
 ### 7.6 Group 7 checks
 
 All checkers pass: check-framework, check-actions, check-records, check-session, check-interface and check-server, and `trace.mjs check` reports 0 problems. `git diff 1d08bc0d9..HEAD --stat` and the working tree name only paths under K and `<C>` (Automated Evidence 8). Result: ok.
+
+### 8.1 The six B2 scenarios with no model (D11, D13; Automated Evidence 6)
+
+`check-actions` group 28 runs the six scenarios on scratch repositories. Case 2's disposition entries are staged from the header of `K/templates/<ledger>/review-disposition.md`, with `source: staged by the C4 test driver`.
+
+- **B2 change.write case 1**: the start pastes `first run: no plan of change alpha is committed` with the uncommitted `tasks.md`. The route `plan written` changes only `tasks.md` among the idea's and the change's records.
+- **B2 change.write case 2**: a staged `correct plan` disposition with two accepted lines. The start pastes both lines, the one the writer will mark `overtaken` included, with no diffs. The route then changes only `tasks.md`.
+- **B2 change.write case 3**: a revised proposal is committed as a new approval commit after the tasks. The start names `proposal.md is newer than the tasks`, and the route changes only `tasks.md`.
+- **B2 change.propose case 1**: an idea with a sequencing decision and no `change.propose` record. The start pastes `first run: no open items`, and every record stays byte-identical.
+- **B2 change.propose case 2**: a staged `revise meaning` disposition with one fidelity line. The start pastes `routed line: review 1 line 1 · … (fidelity; meaning; change.propose)`, names no research diff, and every record stays byte-identical.
+- **B2 change.propose case 3**: a research report is committed after the became disposition. The start comes from a session labelled `change alpha`, which the lineage admits. It names `research.md report 1: added since …`, and every record stays byte-identical.
+
+Writing the cases found two gaps in the re-entry handling, both inside D1. Each was fixed in the action command, as D11's "A failure" allows:
+
+1. `openItemsChange` (`K/bin/lib/change-start.mjs`) pasted one line per disposition entry, not its lines. It now pastes every accepted or narrowed line, with its class and reach, as an idea target's open items do (D1: "as they come from the idea ledger for an idea target"). Without this, case 2's two lines were not visible.
+2. The idea start in `K/bin/action.mjs` checked the label against the idea only. It now passes the lineage to `labelCheck` and `plannerLookup`, so `change.propose` re-enters from a session labelled for the change (D1: "This is what lets `change.propose` re-enter a change from a session labelled `change <name>`"). Without this, case 3 on `change.propose` was refused `label-elsewhere`.
+
+Proof: `check-actions` reports 0 problems. A copy of K with the newer-record push removed from `openItemsChange` fails group 28 with "B2 change.write case 3: the newer proposal is not named". The copy also failed groups 4 and 22, because it sits outside the worktree (group 4 compares with `main`) and group 22 also tests the newer proposal. Result: ok.
+
+### 8.2 Group 8 checks
+
+check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. Result: ok.

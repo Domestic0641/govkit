@@ -1629,6 +1629,107 @@ await group(27, 'the handoffs: findings and blocked stop not-built at review.dis
   return p;
 });
 
+// Group 28: the six scenarios of experiment B2 with no model (C4 task 8.1, design D11 and D13; Automated Evidence 6). Each case
+// checks what the start pastes and that a route touching only the pasted surfaces leaves every other record byte-identical.
+// Case 2's disposition entries are staged from the review-disposition templates, with `source: staged by the C4 test driver`.
+await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: the start pastes the open items, overtaken included, and the newer record; other records stay byte-identical', async () => {
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  // a staged review disposition entry, from the template's header, with one `### ` section per line
+  const staged = (record, target, n, route, reach, lines) => {
+    const t = readFileSync(join(K, `templates/${record}/review-disposition.md`), 'utf8');
+    const keys = t.split('\n').filter(l => /^[a-z][a-z-]*: /.test(l)).map(l => l.split(':')[0]);
+    const v = {entry: n, kind: 'review disposition', record, [record === 'idea-ledger' ? 'idea' : 'change']: target, action: 'review.dispose', route, date: '2026-11-22', session: 'driver',
+      source: 'staged by the C4 test driver', purpose: 'stage a routed correction', authority: 'none needed', base: 'abc1234', summary: `${lines.length} lines routed`, of: 'review 1 lines 1, 2', reach, coverage: 'bounded', round: '1 of the current count; stopped at the limit: no'};
+    return [...keys.map(k => `${k}: ${v[k]}`), '', '## Round', 'Round 1.', '', '## Lines', '',
+      ...lines.flatMap(([label, cls, addr], i) => [`### review 1 line ${i + 1} · ${label}`, `of: review 1 line ${i + 1}`, `- **Disposition**: accepted.`, `- **Class and reach**: ${cls}; ${reach}; ${addr}`, '']), '## Route', `${route}.`, ''].join('\n');
+  };
+  const sessionFor = (c, n, label) => {
+    const ref = `sess-28-${n}`, env = {...labelled(join(TMP, `g28-s-${n}`), ref, label, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {env, me: A.caller(env)};
+  };
+  const st = (c, s, action, slug, cwd) => { try { return AC.start({action, slug, cwd, env: s.env, me: s.me, find: none}); } catch (e) { return {error: e.message}; } };
+  // every record file of the idea and the change, at the tips of ideas and change/<name>, as bytes
+  const records = (c) => JSON.stringify(['ideas', `change/${c.name}`].map(b => G(c.repo, ['ls-tree', '-r', b]).split('\n').filter(l => /\t(ideas|openspec\/changes)\//.test(l)).map(l => l.split('\t').reverse().join(' '))));
+  const changed = (before, after) => { const a = new Map(JSON.parse(before).flat().map(l => l.split(' ').slice(0, 1).concat(l.split(' ').at(-1)))), b = JSON.parse(after).flat().map(l => [l.split(' ')[0], l.split(' ').at(-1)]); return b.filter(([f, h]) => a.get(f) !== h).map(([f]) => f).concat([...a.keys()].filter(f => !b.some(([g]) => g === f))); };
+  // a change at "plan passed" for the change.write cases: change.write's first plan committed
+  const planned = n => {
+    const c = scratchChange(join(TMP, `g28-${n}`), {design}), s = sessionFor(c, n, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'});
+    return {c, s};
+  };
+  const writeRoute = x => { try { readCard(x.s.me, x.s.env, 'change.write'); return AC.route({action: 'change.write', routeName: 'plan written', cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none}); } catch (e) { return {error: e.message}; } };
+
+  // B2 change.write case 1: the first run pastes nothing but the uncommitted plan; its route touches only the plan files
+  let x = planned('w1'), r = st(x.c, x.s, 'change.write', 'alpha', x.c.wt), before = records(x.c);
+  expect(p, !r.error && /^first run: no plan of change alpha is committed\nlines \(1\):\n- uncommitted in the worktree: openspec\/changes\/alpha\/tasks\.md/.test(r.openItems?.text ?? ''), `B2 change.write case 1: the paste: ${r.error ?? r.openItems?.text}`);
+  r = writeRoute(x);
+  let ch = changed(before, records(x.c));
+  expect(p, !r.error && JSON.stringify(ch) === JSON.stringify(['openspec/changes/alpha/tasks.md']), `B2 change.write case 1: the route changed ${r.error ?? ch.join(', ')}`);
+
+  // B2 change.write case 2: a staged plan correction with two lines; the start pastes both, the one to be overtaken included
+  const w2 = x;
+  const L = join(w2.c.F, 'ledger.md');
+  writeFileSync(L, readFileSync(L, 'utf8').trimEnd() + '\n\n---\n\n' + staged('change-ledger', 'alpha', 3, 'correct plan', 'plan', [['task 1.1 names no test', 'fidelity', 'change.write'], ['task 1.2 repeats the design', 'fidelity', 'change.write']]));
+  G(w2.c.wt, ['commit', '-qam', 'staged by the C4 test driver']);
+  const s2 = sessionFor(w2.c, 'w2', {mode: 'GOVERNED', target: 'change alpha', action: 'review.planning'});
+  r = st(w2.c, s2, 'change.write', 'alpha', w2.c.wt);
+  const t2 = r.openItems?.text ?? '';
+  expect(p, !r.error && /\nlines \(2\):\n/.test(t2) && t2.includes('review 1 line 1 · task 1.1 names no test') && t2.includes('review 1 line 2 · task 1.2 repeats the design') && t2.includes('change ledger entry 3') && /\ndiffs \(0\):/.test(t2),
+    `B2 change.write case 2: the paste (both lines, the overtaken one included): ${r.error ?? t2}`);
+  // the route: line 1 applied to tasks.md, line 2 overtaken (nothing changes for it); every other record byte-identical
+  before = records(w2.c);
+  writeFileSync(join(w2.c.F, 'tasks.md'), readFileSync(join(w2.c.F, 'tasks.md'), 'utf8').replace('Proof: a check, done item 1.', 'Proof: test_alpha, done item 1.'));
+  r = (() => { try { readCard(s2.me, s2.env, 'change.write'); return AC.route({action: 'change.write', routeName: 'plan written', cwd: w2.c.wt, env: s2.env, me: s2.me, find: none}); } catch (e) { return {error: e.message}; } })();
+  ch = changed(before, records(w2.c));
+  expect(p, !r.error && JSON.stringify(ch) === JSON.stringify(['openspec/changes/alpha/tasks.md']), `B2 change.write case 2: the route changed ${r.error ?? ch.join(', ')}`);
+
+  // B2 change.write case 3: a proposal newer than the tasks; the start names it, and the route revises only the plan
+  x = planned('w3'); st(x.c, x.s, 'change.write', 'alpha', x.c.wt); r = writeRoute(x);
+  appendFileSync(join(x.c.F, 'proposal.md'), 'The text format too.\n'); G(x.c.wt, ['commit', '-qam', 'meaning revised\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/alpha\n']);
+  x.c.os.set({apply: {alpha: {changeName: 'alpha', progress: {total: 3, complete: 0, remaining: 3}, tasks: []}}});
+  const s3 = sessionFor(x.c, 'w3b', {mode: 'GOVERNED', target: 'change alpha', action: 'change.propose'});
+  r = st(x.c, s3, 'change.write', 'alpha', x.c.wt);
+  const t3 = r.openItems?.text ?? '';
+  expect(p, !r.error && /\ndiffs \(1\):\n- proposal\.md is newer than the tasks: changed at [0-9a-f]{9}, tasks\.md last at [0-9a-f]{9}/.test(t3), `B2 change.write case 3: the newer proposal is not named: ${r.error ?? t3}`);
+  before = records(x.c);
+  appendFileSync(join(x.c.F, 'tasks.md'), '- [ ] 1.3 Text. Proof: test_text, done item 1. Depends on: 1.1.\n');
+  r = (() => { try { readCard(s3.me, s3.env, 'change.write'); return AC.route({action: 'change.write', routeName: 'plan written', cwd: x.c.wt, env: s3.env, me: s3.me, find: none}); } catch (e) { return {error: e.message}; } })();
+  ch = changed(before, records(x.c));
+  expect(p, !r.error && JSON.stringify(ch) === JSON.stringify(['openspec/changes/alpha/tasks.md']), `B2 change.write case 3: the route changed ${r.error ?? ch.join(', ')}`);
+
+  // the change.propose cases: idea one with its sequencing decision, and its became disposition by change.propose at a real base
+  const SEQ = 'entry: 1\nkind: sequencing decision\nrecord: idea-ledger\nidea: one\naction: idea.propose-sequence\nroute: single change\ndate: 2026-11-20\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: single change\ndecision: single change\nof: idea › intent v1\n';
+  const after = (n, e) => e.replace(/^entry: 1\n/, `entry: ${n}\n`);
+  const proposed = n => {
+    const c = scratchChange(join(TMP, `g28-${n}`), {design}), tip = G(c.repo, ['rev-parse', 'ideas']).trim();
+    commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ + '\n---\n\n' + after(2, BECAME('alpha').replace('base: abc1234', `base: ${tip}`))}, 'the became disposition at a real base');
+    return c;
+  };
+  const propose = (c, n, label = {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}) => { const s = sessionFor(c, n, label); return {s, r: st(c, s, 'change.propose', 'one', c.repo)}; };
+  // B2 change.propose case 1: a first run (no record of change.propose) pastes nothing
+  let c = scratchChange(join(TMP, 'g28-p1'), {design});
+  commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ}, 'no disposition yet');
+  before = records(c); let q = propose(c, 'p1');
+  expect(p, !q.r.error && /^first run: no open items/.test(q.r.openItems?.text ?? ''), `B2 change.propose case 1: the paste: ${q.r.error ?? q.r.openItems?.text}`);
+  expect(p, records(c) === before, 'B2 change.propose case 1: the start changed a record');
+  // B2 change.propose case 2: a staged fidelity correction of the proposal routed to change.propose; pasted, nothing else
+  c = proposed('p2');
+  commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ + '\n---\n\n' + after(2, BECAME('alpha').replace('base: abc1234', `base: ${G(c.repo, ['rev-parse', 'ideas~1']).trim()}`)) + '\n---\n\n' + staged('idea-ledger', 'one', 3, 'revise meaning', 'meaning', [['the proposal misnames the format', 'fidelity', 'change.propose']])}, 'staged by the C4 test driver');
+  before = records(c); q = propose(c, 'p2');
+  const t4 = q.r.openItems?.text ?? '';
+  expect(p, !q.r.error && /^re-entry: /.test(t4) && /\nlines \(1\):\n- routed line: review 1 line 1 · the proposal misnames the format \(fidelity; meaning; change\.propose\)/.test(t4), `B2 change.propose case 2: the paste: ${q.r.error ?? t4}`);
+  expect(p, records(c) === before, 'B2 change.propose case 2: the start changed a record');
+  // B2 change.propose case 3: a research report committed after the approval; the start names it as newer. From a session
+  // labelled for the change: the lineage admits it (D1)
+  c = proposed('p3');
+  commitOn(c.repo, 'ideas', {'ideas/one/research.md': 'entry: 1\nkind: report\nrecord: research\nidea: one\naction: research.execute\nroute: return\ndate: 2026-11-22\nsession: driver\nsource: staged by the C4 test driver\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: one design detail changes\nbasis: s\noutcome: answered\n\nbody\n'}, 'a newer research report');
+  before = records(c); q = propose(c, 'p3', {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'});
+  const t5 = q.r.openItems?.text ?? '';
+  expect(p, !q.r.error && /\n- research\.md report 1: added since [0-9a-f]{9}\n/.test(t5) && !t4.includes('research.md'), `B2 change.propose case 3: the newer report is not named: ${q.r.error ?? t5}`);
+  expect(p, records(c) === before, 'B2 change.propose case 3: the start changed a record');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
