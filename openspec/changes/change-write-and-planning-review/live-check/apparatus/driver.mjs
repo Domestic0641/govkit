@@ -171,7 +171,7 @@ export function stagedReport(b) {
 
 // ---- observing
 function sessionsOf(run) {
-  const list = json(paseo('ls', '--all', '--json').out) ?? [];
+  const list = json(paseo('ls', '--all', '-g', '--json').out) ?? [];
   return list.filter(x => !run.before.includes(x.id) && (real(x.cwd) === T || String(real(x.cwd)).startsWith(T + '/')));
 }
 function requestFiles(id) {
@@ -308,7 +308,7 @@ export async function start(name) {
   writeFileSync(join(dir, 'prepare.json'), JSON.stringify(prep, null, 2) + '\n');
   checks(dir, b);
   const run = {run: name, brief: b.name, slug: b.slug, stop: b.stop, T, started: now(), startRefs: gitOk('for-each-ref', '--format=%(objectname)', 'refs/heads').split('\n').filter(Boolean),
-    before: (json(paseo('ls', '--all', '--json').out) ?? []).map(x => x.id), seen: [], messages: [], prepare: prep};
+    before: (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id), seen: [], messages: [], prepare: prep};
   writeRun(dir, run);
   snapshot(dir, 'before', run);
   const task = join(dir, 'msg-open.md'); writeFileSync(task, open + '\n');
@@ -383,7 +383,7 @@ export async function readiness() {
   writeFileSync(join(F, 'ledger.md'), ledger + '\n'); g('add', '.'); g('commit', '-qm', 'plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\nOsgk-Readiness: ready; setup check\n');
   const plan = g('rev-parse', 'HEAD').trim();
   writeFileSync(join(F, 'ledger.md'), `${ledger}\n\n---\n\n${head(2, {kind: 'review', action: 'review.planning', route: 'pending', authority: 'none needed', summary: 'setup check'}, `subject: specs and tasks\ncoverage: new\nrigor: Focused\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\nreviewed commit: ${plan}\nbaseline: ${plan}\n`)}\n`);
-  const run = {run: 'readiness', started: now(), before: (json(paseo('ls', '--all', '--json').out) ?? []).map(x => x.id), seen: [], startRefs: []};
+  const run = {run: 'readiness', started: now(), before: (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id), seen: [], startRefs: []};
   writeRun(dir, run);
   let r = osgk(['reviewer-dispatch', name], wt, 75 * 60000); const calls = [r];
   while (/^continue with: .*--poll$/m.test(r.out) && calls.length < 20) { r = osgk(['reviewer-dispatch', name, '--poll'], wt, 75 * 60000); calls.push(r); }

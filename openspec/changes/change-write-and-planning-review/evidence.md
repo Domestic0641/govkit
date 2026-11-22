@@ -350,3 +350,15 @@ Observation for task 9.2: sessions that the Paseo daemon starts get the daemon's
 `launch` in `K/bin/lib/session-adapter.mjs` adds `forwardEnv(env)` to the `paseo run` arguments: `--env OSGK_OPENSPEC_CLI=<value>` when the caller has it set, and nothing otherwise. F's `session` entry (its Kit source paragraph) says so. The race harness in `check-session` now records each `--env` of a `run`.
 
 Proof: `check-session` group 19 has two new cases. A reviewer started with `OSGK_OPENSPEC_CLI` unset has no `--env`. An executor started with `OSGK_OPENSPEC_CLI=/opt/os/openspec` and another variable set gets exactly `["OSGK_OPENSPEC_CLI=/opt/os/openspec"]`. Without the fix the second case fails, because the recorded list is empty. check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. Result: ok.
+
+### 9.2 Readiness (D12)
+
+With `OSGK_OPENSPEC_CLI` set to the runtime store's 1.14.1 copy, `node driver.mjs readiness` rebuilt T at the tip `450fe9605` and ran the reviewer setup check on a fixed small change (`setup-check`). The raw records are in `R/readiness/`.
+
+- `paseo provider ls` lists `pi` and `pi-reviewer` as available, and `claude-bridge/claude-sonnet-5-5` resolves under both.
+- The reviewer `bcae51c7` ran under `pi-reviewer` on Sonnet 5.5 medium. `reviewer-dispatch` reported `isolated`, saved the whole result between the markers to `result.md` before the close (`close: closed`), and reported `post-check: the repository is unchanged`. There was no guarded-path flag: `flagPaths` on the saved log `dispatch-log-1.txt` returns none.
+- After the check, T was rebuilt. `test-env check --dest T` passes every line, the guard included. T has no remote, and the session count is 1 of 24 (the reviewer).
+
+**A driver defect, fixed.** The driver listed T's sessions with `paseo ls --all --json`. Without `-g`, that returns only a short recent list, so the reviewer was not seen. The row "the reviewer under pi-reviewer with the pair" failed, and the session was not counted. The driver now lists with `-g`, and the rehearsal still reports `0 problems`. The row was rescored from `paseo inspect` (`R/readiness/reviewer-inspect.json`), and the session was counted in `R/budget.json` by hand. The check was not repeated, because the inspect record holds the same fields the observer reads. `paseo logs` fails for an archived reviewer (`spawn ~/.local/bin/pi ENOENT`), so the flag check used the dispatch's own saved log.
+
+Observation: K's `byMarker` and `hasLabel` (`K/bin/lib/session-adapter.mjs`) also call `ls --all` without `-g`. `hasLabel` filters by label. `byMarker` is only the fallback after a launch reply is lost. Neither ran in the setup check. This is recorded here and not changed.
