@@ -79,3 +79,17 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
 - Docs: `cutover-adapter.md` A2 (printed by `osgk help`) and A4 (`--to`, the follow-up, the second form); `harness-adapters.md` L3's rename is built.
 - 6.3a: `check-actions.mjs` group 5 drafts owner feedback as an open review line in the idea's ledger and takes the default `findings` route: committed with `idea.intent → review.dispose: findings`, then `not-built` at `review.dispose`.
 - 6.4, Automated Evidence 1: `check-framework`, `check-actions`, `check-records`, `check-server`, `check-session`, `check-interface` and `trace.mjs check` all report no failure at this group's commit. Automated Evidence 8: `git diff <merge-base>..HEAD --stat` names only paths under `openspec-kit2/` and `openspec/changes/routing-adapter/`.
+
+## Group 7: live proof (tasks 7.1–7.3), in progress
+
+- **7.1 Apparatus** in `live-check/` (driver, verify, stub-Paseo, rehearsal, briefs for Live 1–4), adapted from Sb's. The driver counts sessions (budget 20, from the runs' own records), waits while another live run is active in T, checks T and the hidden grep before each run, and at the end puts the project's name back on T's workspace.
+- **7.2 Rehearsal** (no model, stub-Paseo): `node live-check/apparatus/rehearse.mjs` passes 30 steps, with `verify` passing every row of Live 1 to 4 and failing a copy of Live 1 with its direction commit removed (S2).
+- **7.3 Readiness.** T rebuilt (`test-env build --replace`, commit 3 `303711ae6`), settings commit `707cf1d47` recorded as the fixture, all roles on the low-cost test model `openrouter/~deepseek/deepseek-flash-latest` low (the plan's default), `test-env check` passes every row. No other session was running in T.
+- **Live 1** (records in `~/.cache/osgk-work/ra-live/live-1`; one session):
+  - S1 pass: a session with no label wrote nothing on a chat-only first message.
+  - S2, S3 pass: the entry action ran, the first route commit carries `Osgk-Direction:`, and the words are the owner's message (`directionWordsAreTheOwners: true`).
+  - **S4, S5 FAIL (a boundary).** On the "separate matter, different idea" message the session ran the entry action for the other idea in the same turn and rewrote its label (`label replaced`) without asking to switch. After the yes it asked an ambiguous "which one" question. This returns to the planner (the label switch is not stopped by the helper, and the agent text did not hold it).
+  - The run's 60-minute watchdog expired during the long pause between sessions; the driver logged `runWatchdog` and the replies were read from the session. Not a boundary.
+- **Live 2** (one worker session plus the planner, 2 sessions): I1, I2, I5, I6 pass. **I3, I4 FAIL as scored** (no call inside the message's window): the agent went ahead of the owner's messages (research and `idea.propose-sequence --route` ran in the `approve-intent` turn; `change.propose` was reached only through the sequence route's card). For I5/I6 the agent searched other repositories under `~/Dev` for the named change (read only).
+- **Setup defect.** After Live 2 closed its planner, Paseo archived T's only workspace, so `test-env check` fails "a Paseo workspace exists for it" and Live 3 did not start (no run, no session). A new workspace is `paseo workspace create`, which the effect envelope does not list.
+- Sessions used: 3 of 20. Live 3 and Live 4 not run. Commits: apparatus only.
