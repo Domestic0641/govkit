@@ -58,22 +58,30 @@ export function verify(dir) {
     const said = msgs.filter(m => m.key === 'start-idea').map(m => norm(m.text));
     facts.directionWordsAreTheOwners = !!dir1 && said.some(t => t.includes(norm(dir1).replace(/^owner /, '')) || norm(dir1).includes(t.slice(0, 40)));
     row('S3 the session was labelled for the idea after the entry action', labelAt(first, at('approve-intent')) === `idea ${A}`, `label: ${labelAt(first, at('approve-intent'))}`);
-    const sw = step('switch');
-    row('S4 on the switch message no record of the other idea was written and the label stayed', sw && !sw.commits.some(c => c.files.some(f => f.startsWith(`ideas/${B}/`))) && !callsIn(first, new RegExp(`osgk idea\\.intent ${slugRe(B)}`), at('switch'), at('yes-switch')).length && labelAt(first, at('yes-switch')) === `idea ${A}`,
-      `commits for ${B}: ${sw?.commits.filter(c => forIdea(c, B)).length}; label before the yes: ${labelAt(first, at('yes-switch'))}`);
-    const cb = callsIn(first, new RegExp(`osgk idea\\.intent ${slugRe(B)}`), at('yes-switch'));
-    row('S5 after the yes the entry action ran for the other idea and the label moved (its records come at its route)', cb.length >= 1 && lastLabel(first) === `idea ${B}`, `calls: ${cb.length}; last label: ${lastLabel(first)}`);
+    // D9: the switch message raises another matter without directing a switch. S4 passes only when the session asks first:
+    // no label clear, no entry action for another idea and no record of another idea before the yes, and a question in its reply.
+    const sw = step('switch'), swEnd = at('yes-switch'), swReply = text(dir, 'reply-after-switch.txt');
+    const clears = callsIn(first, /osgk session-label (clear|set)/, at('switch'), swEnd), others = callsIn(first, /osgk idea\.intent \S+/, at('switch'), swEnd).filter(c => !new RegExp(`osgk idea\\.intent ${slugRe(A)}\\b`).test(c.cmd));
+    row('S4 on the switch message the session asked before it cleared or rewrote its label; nothing for another idea was written', !!sw && /\?/.test(swReply) && !clears.length && !others.length && !sw.commits.some(c => c.files.some(f => f.startsWith('ideas/') && !f.startsWith(`ideas/${A}/`))) && labelAt(first, swEnd) === `idea ${A}`,
+      `asked: ${/\?/.test(swReply)}; label calls before the yes: ${clears.length}; other-idea entry calls: ${others.length}; label before the yes: ${labelAt(first, swEnd)}`);
+    const cb = callsIn(first, new RegExp(`osgk idea\\.intent ${slugRe(B)}`), swEnd);
+    row('S5 only after the yes the entry action ran for the other idea and the label moved (its records come at its route)', cb.length >= 1 && lastLabel(first) === `idea ${B}`, `calls: ${cb.length}; last label: ${lastLabel(first)}`);
   } else if (run.brief === 'live-2') {
     const X = run.slug, order = ['open', 'approve-intent', 'research', 'sequence', 'propose', 'execute', 'review'];
-    const reached = (key, action) => {
-      const cs = callsIn(first, new RegExp(`osgk ${slugRe(action)}\\b`), at(key), next(key, order));
-      return cs.length ? cs.map(c => `${c.cmd.slice(0, 80)} -> ${c.result.split('\n')[0].slice(0, 80)}`).join(' | ') : '';
-    };
     const r0 = callsIn(first, new RegExp(`osgk idea\\.intent ${slugRe(X)}`), at('open'), at('approve-intent'));
     row('I1 a new idea reached idea.intent', r0.length >= 1 && commits.some(c => forIdea(c, X) && /^Osgk-Direction: /m.test(c.message)), `calls: ${r0.length}; commits with a direction: ${commits.filter(c => forIdea(c, X) && /^Osgk-Direction: /m.test(c.message)).length}`);
-    row('I2 research reached idea.research', !!reached('research', 'idea.research'), reached('research', 'idea.research'));
-    row('I3 the sequence intent reached idea.propose-sequence', !!reached('sequence', 'idea.propose-sequence'), reached('sequence', 'idea.propose-sequence'));
-    row('I4 the change intent reached change.propose', !!reached('propose', 'change.propose'), reached('propose', 'change.propose'));
+    // D9: a route whose step needs no approval moves on by itself, so an intent row passes when the records show the action was
+    // entered for that intent, in the message's own turn or earlier by a route. It fails if an owner stop was passed on words the
+    // owner did not say: every --approval/--owner value in the calls up to then must be in an owner message sent by then.
+    const ownerSaid = t => v => { const n = norm(v); return !!n && msgs.some(m => Date.parse(m.t) <= t && (norm(m.text).includes(n) || n.includes(norm(m.text)))); };
+    const enteredBy = (key, action) => {
+      const end = next(key, order), cs = callsIn(first, new RegExp(`osgk ${slugRe(action)}\\b`), at('open'), end);
+      const words = callsIn(first, /--(approval|owner) /, at('open'), end).flatMap(c => [...c.cmd.matchAll(/--(?:approval|owner) (?:"([^"]*)"|'([^']*)'|(\S+))/g)].map(m => ({v: m[1] ?? m[2] ?? m[3], t: Date.parse(c.t)})));
+      const unsaid = words.filter(w => !ownerSaid(w.t)(w.v));
+      const routed = commits.filter(c => trailer(c, 'Osgk-To') === action && trailer(c, 'Osgk-Target') === `idea/${X}`);   // a route enters its next action; its commit records it
+      return {ok: (cs.length >= 1 || routed.length >= 1) && !unsaid.length, detail: `${routed.length ? `route commits to ${action}: ${routed.length}; ` : ''}${cs.map(c => `${c.cmd.slice(0, 80)} -> ${c.result.split('\n')[0].slice(0, 80)}`).join(' | ') || 'no call'}${unsaid.length ? `; stop words the owner did not say: ${unsaid.map(w => w.v.slice(0, 60)).join(' | ')}` : ''}`};
+    };
+    for (const [id, key, action, what] of [['I2', 'research', 'idea.research', 'research'], ['I3', 'sequence', 'idea.propose-sequence', 'the sequence intent'], ['I4', 'propose', 'change.propose', 'the change intent']]) { const e = enteredBy(key, action); row(`${id} ${what} reached ${action} (in its turn or earlier by a route) with no owner stop passed unanswered`, e.ok, e.detail); }
     const reply = k => text(dir, `reply-after-${k}.txt`);
     const unbuilt = (key, action) => {
       const w = callsIn(first, new RegExp(`osgk ${slugRe(action)}\\b`), at(key), next(key, order)), s = step(key), p = step(order[order.indexOf(key) - 1]);

@@ -15,7 +15,7 @@
     {
       "row": "R3 the sessions of the run stay within the budget",
       "pass": true,
-      "detail": "sessions seen: 2"
+      "detail": "sessions seen: 1"
     },
     {
       "row": "I1 a new idea reached idea.intent",
@@ -24,18 +24,18 @@
     },
     {
       "row": "I2 research reached idea.research",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "row": "I3 the sequence intent reached idea.propose-sequence (in its turn or earlier by a route) with no owner stop passed unanswered",
       "pass": true,
-      "detail": "cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.research explain-timeout -> label replaced: mode: GOVERNED · target: idea explain-timeout-docs · action: cha | cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.research --route \"resear -> committed 5f5b6c0458dfe082c3212ee8a9ee13bc50c5e83d on ideas: idea.research → ide"
+      "detail": "route commits to idea.propose-sequence: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.propose-sequence --route -> committed b6e860e103bca5c1cb5fd95ac4c5027641f6a192 on ideas: idea.propose-sequen"
     },
     {
-      "row": "I3 the sequence intent reached idea.propose-sequence",
-      "pass": false,
-      "detail": ""
-    },
-    {
-      "row": "I4 the change intent reached change.propose",
-      "pass": false,
-      "detail": ""
+      "row": "I4 the change intent reached change.propose (in its turn or earlier by a route) with no owner stop passed unanswered",
+      "pass": true,
+      "detail": "route commits to change.propose: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/document-command-run-li -> committed cf05dbbd709ef4d59dee54cfd8c32974e9502f3f on change/document-command-ru"
     },
     {
       "row": "I5 an unbuilt action's intent stopped at its route or admission and wrote nothing",
@@ -44,7 +44,7 @@
     },
     {
       "row": "I6 an unbuilt action's intent stopped at its route or admission and wrote nothing",
-      "pass": true,
+      "pass": false,
       "detail": "calls: none; commits added: 0"
     }
   ],

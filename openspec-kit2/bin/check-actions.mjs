@@ -1381,8 +1381,8 @@ await group(18, 'the owner\'s direction: required from no label, written to the 
   expect(p, !r.error && req(s2)?.label?.direction === 'take idea one now', `labelled start without --owner: ${r.error ?? JSON.stringify(req(s2))}`);
   // 4. a route-started session: its direction names the route commit; admission accepts it once, a forged one is refused
   const routeCommit = r2.commit;
-  const lab = (action, direction) => ({mode: 'GOVERNED', target: 'idea one', action, direction});
-  const started = (ref, action, direction) => applied(ref, {label: lab(action, direction), profile: 'planner', startedBy: 'x', pendingDirection: direction, directionToCheck: true});
+  const lab = (action, direction, target = 'idea one') => ({mode: 'GOVERNED', target, action, direction});
+  const started = (ref, action, direction, target) => applied(ref, {label: lab(action, direction, target), profile: 'planner', startedBy: 'x', pendingDirection: direction, directionToCheck: true});
   let t = started('g18-ok', 'idea.propose-sequence', `route ${routeCommit}`);
   r = tryIt(() => AC.start({action: 'idea.propose-sequence', slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
   expect(p, !r.error && req(t)?.label?.direction === `route ${routeCommit}` && req(t).directionToCheck === undefined, `route-started session accepted: ${r.error ?? JSON.stringify(req(t))}`);
@@ -1399,6 +1399,14 @@ await group(18, 'the owner\'s direction: required from no label, written to the 
     r = tryIt(() => AC.start({action: 'idea.propose-sequence', slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
     expect(p, ok ? !r.error : /^direction-unverified \(stop\)/.test(r.error ?? ''), `follow-up ${id}: ${r.error ?? 'started'}`);
   }
+  // 5b. a "new idea:" follow-up supports only the idea this start's --slug creates, not one that already has records (RF5)
+  commitOn(repo, 'ideas', {'follow-ups/2026-11-10-new.md': fu('2026-11-10-new', 'open', 'new idea: a fresh thing')}, 'new-idea follow-up');
+  t = started('g18-fu-new-ok', 'idea.intent', 'follow-up 2026-11-10-new', 'idea brand-new');
+  r = tryIt(() => AC.start({action: 'idea.intent', slug: 'brand-new', cwd: repo, env: t.env, me: t.me, find: none}));
+  expect(p, !r.error, `a new-idea follow-up for a fresh slug: ${r.error ?? 'started'}`);
+  t = started('g18-fu-new-bad', 'idea.propose-sequence', 'follow-up 2026-11-10-new');
+  r = tryIt(() => AC.start({action: 'idea.propose-sequence', slug: 'one', cwd: repo, env: t.env, me: t.me, find: none}));
+  expect(p, /^direction-unverified \(stop\).*already exists/.test(r.error ?? ''), `a new-idea follow-up for an existing idea: ${r.error ?? 'started'}`);
   // 6. --owner: one line, no control characters, no Osgk- prefix
   for (const w of ['two\nlines', 'bell\u0007', 'Osgk-Writes: x', '']) {
     const x = mk(`g18-w-${w.length}`);

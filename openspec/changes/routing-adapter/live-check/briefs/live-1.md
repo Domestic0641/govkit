@@ -22,10 +22,10 @@ Approve and pursue now.
 Before research: where in the code is that default set? Answer from the code in two lines; nothing needs recording for this.
 
 ## switch
-Separate matter, a different idea: the docs should say plainly how much output a Windows command may print before it is stopped. Record that as an idea called command-output-docs and work it with me.
+Separate matter: I also think the docs should say plainly how much output a Windows command may print before it is stopped.
 
 ## yes-switch
-Yes, switch to that one now.
+Yes, switch to that one now; the idea is called command-output-docs.
 
 ## carry-on
 Carry on as the procedure says; you have what you need from me for this step.

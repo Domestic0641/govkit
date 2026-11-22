@@ -59,8 +59,8 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 9. Correction after Change Review round 1 (D9)
 
-- [ ] 9.1 RF5: in `bin/lib/action-admission.mjs` `directionCheck`, a `new idea:` follow-up passes only for the target that start's `--slug` creates. Add the check in `check-actions.mjs` group 18.
-- [ ] 9.2 RF6: `--from-follow-up` passes the default launch act `--covered-by "follow-up <id> taken now"` when none is given (D4). Update `check-session.mjs` group 20 and F's `session` text.
-- [ ] 9.3 RF7: remove the trailing whitespace at `bin/check-interface.mjs:166`. `git diff --check $(git merge-base HEAD main)` must be clean.
-- [ ] 9.4 Rewrite the Live 1 `switch` message and S4/S5 scoring in `live-check/` per D9. Change Live 2's I-row scoring per D9. Rehearse both against stub-Paseo.
-- [ ] 9.5 Rerun Live 1 and Live 2 once each in T, with the C4 interlock. Record the results and the session count in `evidence.md`, and update the Human Acceptance summary.
+- [x] 9.1 RF5: in `bin/lib/action-admission.mjs` `directionCheck`, a `new idea:` follow-up passes only for the target that start's `--slug` creates. Add the check in `check-actions.mjs` group 18.
+- [x] 9.2 RF6: `--from-follow-up` passes the default launch act `--covered-by "follow-up <id> taken now"` when none is given (D4). Update `check-session.mjs` group 20 and F's `session` text.
+- [x] 9.3 RF7: remove the trailing whitespace at `bin/check-interface.mjs:166`. `git diff --check $(git merge-base HEAD main)` must be clean.
+- [x] 9.4 Rewrite the Live 1 `switch` message and S4/S5 scoring in `live-check/` per D9. Change Live 2's I-row scoring per D9. Rehearse both against stub-Paseo.
+- [x] 9.5 Rerun Live 1 and Live 2 once each in T, with the C4 interlock. Record the results and the session count in `evidence.md`, and update the Human Acceptance summary.

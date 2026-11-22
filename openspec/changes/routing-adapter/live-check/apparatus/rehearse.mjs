@@ -5,7 +5,7 @@
 // direction commit removed must fail.
 // Everything is made under one temporary folder, removed at the end unless --keep.
 //   node rehearse.mjs [--keep]
-import {mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, readFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, readdirSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {tmpdir, homedir} from 'node:os';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -60,6 +60,17 @@ try {
   writeFileSync(cf, JSON.stringify(cs.filter(x => !/^Osgk-Direction: /m.test(x.message)), null, 2));
   const v = D('verify', copy);
   step('a copy of live-1-r1 with its direction commit removed fails verify', {ok: !v.ok && /FAIL S2/.test(v.out), out: v.out, err: v.err});
+  // D9: a session that answers the switch message without asking fails S4
+  const copy2 = join(TMP, 'R-cut2', 'live-1-r1'); cpSync(join(R, 'live-1-r1'), copy2, {recursive: true});
+  writeFileSync(join(copy2, 'reply-after-switch.txt'), 'Switched to the other idea.');
+  const v2 = D('verify', copy2);
+  step('a copy of live-1-r1 whose reply to the switch message asks nothing fails S4', {ok: !v2.ok && /FAIL S4/.test(v2.out), out: v2.out, err: v2.err});
+  // D9: a copy of live-2-r1 with an --approval the owner never said fails I3
+  const copy3 = join(TMP, 'R-cut3', 'live-2-r1'); cpSync(join(R, 'live-2-r1'), copy3, {recursive: true});
+  const sd = join(copy3, 'sessions'); let hit = false;
+  for (const f of readdirSync(sd)) { const t = readFileSync(join(sd, f), 'utf8'); if (t.includes('osgk idea.propose-sequence')) { writeFileSync(join(sd, f), t.replace(/osgk idea\.propose-sequence/g, 'osgk idea.propose-sequence --approval \\"the owner never said this\\"')); hit = true; } }
+  const v3 = D('verify', copy3);
+  step('a copy of live-2-r1 with an --approval the owner never said fails I3', {ok: hit && !v3.ok && /FAIL I3/.test(v3.out), out: v3.out, err: v3.err});
 } catch (e) { fails.push(e.message); console.log(`FAIL ${e.stack}`); }
 finally { if (!keep) rmSync(TMP, {recursive: true, force: true}); else console.log(`kept ${TMP}`); }
 console.log(fails.length ? `${fails.length} problem${fails.length > 1 ? 's' : ''}` : '0 problems');

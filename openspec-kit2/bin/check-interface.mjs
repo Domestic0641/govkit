@@ -163,7 +163,7 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
     ['missing-option', ['--profile', 'executor', '--target', 'change add-x', '--approval', 'y']],
     ['pair-unavailable', [...ok, '--model', 'claude-bridge/nope', '--thinking', 'low', '--pair-source', 'plan']],
     ['launch-not-approved', ok.slice(0, 6)], ['escalation-not-approved', [...ok, '--tier', 'first-line']],
-    ['not-built', [...ok.slice(2), '--profile', 'reviewer']], 
+    ['not-built', [...ok.slice(2), '--profile', 'reviewer']],
     ['place-not-registered', [...ok, '--place', tmp]], ['place-missing', [...ok, '--place', join(dir, 'nowhere')]],
     ['no-caller-reference', ok, {PASEO_AGENT_ID: ''}], ['host-memory', ok, {OSGK_SESSION_RESERVE_MIB: '999999999'}],
   ];

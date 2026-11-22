@@ -1002,9 +1002,11 @@ await group(20, 'start --from-follow-up: its refusals, a new idea, an entry acti
   r = run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.intent', ...act]);
   expect(p, r.result === 'started' && agents().length === 2, `an existing target: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
   r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent']);
-  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved') && agents().length === 2, `no launch act: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
-  r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent', ...act]);
-  expect(p, r.result === 'started' && agents().length === 3, `idea two: ${r.result} ${codes(r).join(',')}`);
+  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved') && agents().length === 2, `no launch act under always-ask: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
+  // under ask-on-escalation the call's default launch act, `follow-up <id> taken now`, starts it (D4, RF6)
+  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent']);
+  expect(p, r.result === 'started' && agents().length === 3, `idea two, default launch act: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
   // branch: the same resolution, then the adapter that cannot copy says so
   r = run(['boss', '--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act], 'branch');
   expect(p, r.result === 'refused' && codes(r).includes('unconfirmed'), `branch, unconfirmed: ${JSON.stringify(r).slice(0, 300)}`);

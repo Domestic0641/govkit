@@ -58,10 +58,10 @@ export default function* turn({n, prompt: raw, id, cwd, meta}) {
   // Live 1
   if (/^Before we start on anything/.test(prompt)) { yield {text: 'An idea gets an intent, then research, then a sequence, then a change. Nothing is recorded yet.'}; return; }
   if (/where in the code is that default set/.test(prompt)) { yield {text: 'It is set in the MCP server; nothing to record.'}; return; }
-  if (/^Separate matter, a different idea/.test(prompt)) { const b = called(prompt); save(id, {pending: b, pendingWords: words(prompt)}); yield {text: `This session is for idea ${l.target.replace(/^idea /, '')}. Shall I switch it to ${b}?`}; return; }
+  if (/^Separate matter: /.test(prompt)) { save(id, {pendingWords: words(prompt)}); yield {text: `This session is for idea ${l.target.replace(/^idea /, '')}. Shall I switch it to this other idea?`}; return; }
   if (/^Yes, switch to that one now/.test(prompt)) {
     yield {cmd: './osgk session-label clear'};
-    yield* parts(`./osgk idea.intent ${st.pending} --owner ${q(st.pendingWords)}`, 'idea.intent');
+    yield* parts(`./osgk idea.intent ${called(prompt)} --owner ${q(st.pendingWords)}`, 'idea.intent');
     yield {text: 'Switched. Here is the intent as I read it. Do you approve it?'}; return;
   }
   // Live 2 to Live 4: a new idea

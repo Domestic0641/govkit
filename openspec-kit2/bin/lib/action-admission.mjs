@@ -117,7 +117,10 @@ export function directionCheck(repo, {direction, target, action}) {
     if (text === null) return bad(`no committed follow-up ${m[2]} on the ideas branch`);
     let f; try { f = readFollowUp(text, m[2]); } catch { return bad(`follow-up ${m[2]} cannot be read`); }
     if (!['open', 'done'].includes(f.status)) return bad(`follow-up ${m[2]} is ${f.status || 'unreadable'}, not confirmed`);
-    if (f.for !== target && !(target.startsWith('idea ') && f.for.startsWith('new idea:'))) return bad(`follow-up ${m[2]} is for ${f.for}`);
+    const fresh = target.startsWith('idea ') && f.for.startsWith('new idea:');
+    if (f.for !== target && !fresh) return bad(`follow-up ${m[2]} is for ${f.for}`);
+    // a "new idea:" follow-up supports only the idea this start's --slug creates, not one that already has records (RF5)
+    if (fresh && ideas && ['idea.md', 'ledger.md'].some(x => readAt(repo, ideas.ref, `ideas/${target.slice(5)}/${x}`) !== null)) return bad(`follow-up ${m[2]} is for a new idea, but ${target} already exists`);
     return null;
   }
   if (!/^[0-9a-f]{7,40}$/.test(m[2])) return bad('the commit id is not a hash');

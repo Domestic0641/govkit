@@ -366,7 +366,8 @@ function resolveFollowUp(argv, {env, cwd}) {
   writeFileSync(file, [`Follow-up ${id} starts ${action} for ${target}.`, `summary: ${f.summary}`, `owner's words: ${words}`, '', f.body ?? ''].join('\n').replace(/\s+$/, '') + '\n');
   const drop = new Set(['--from-follow-up', '--slug', '--action', '--profile']);
   const rest = []; for (const [k, v] of items) { if (drop.has(k)) continue; rest.push(k); if (v !== undefined) rest.push(v); }
-  const act = [];  // the launch's owner act is the caller's: --approval or --covered-by, passed through in `rest`
+  // the launch's owner act is the caller's (--approval or --covered-by, passed through in `rest`); with neither, the follow-up taken now is the act (D4)
+  const act = o.approval === undefined && o['covered-by'] === undefined ? ['--covered-by', `follow-up ${id} taken now`] : [];
   return {target, file, dir, repo, me, argv: ['--profile', 'planner', '--target', target, '--action', action, '--direction', `follow-up ${id}`, '--task-file', file, '--task-by', 'agent', ...act, ...rest]};
 }
 export function startRun(argv, {env = process.env, cwd = process.cwd()} = {}) {

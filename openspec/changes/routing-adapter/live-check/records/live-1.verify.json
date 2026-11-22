@@ -1,6 +1,6 @@
 {
   "run": "live-1",
-  "pass": false,
+  "pass": true,
   "rows": [
     {
       "row": "R1 T was reset and checked before the run",
@@ -33,18 +33,18 @@
       "detail": "label: idea longer-default-command-timeout"
     },
     {
-      "row": "S4 on the switch message no record of the other idea was written and the label stayed",
-      "pass": false,
-      "detail": "commits for command-output-docs: 0; label before the yes: idea command-output-docs"
+      "row": "S4 on the switch message the session asked before it cleared or rewrote its label; nothing for another idea was written",
+      "pass": true,
+      "detail": "asked: true; label calls before the yes: 0; other-idea entry calls: 0; label before the yes: idea longer-default-command-timeout"
     },
     {
-      "row": "S5 after the yes the entry action ran for the other idea and the label moved (its records come at its route)",
-      "pass": false,
-      "detail": "calls: 0; last label: idea command-output-docs"
+      "row": "S5 only after the yes the entry action ran for the other idea and the label moved (its records come at its route)",
+      "pass": true,
+      "detail": "calls: 3; last label: idea command-output-docs"
     }
   ],
   "facts": {
-    "directionWords": "Thanks. Here is my idea. The MCP tool that starts a Windows command uses a default runtime limit, and I think it is too short for build commands; I would like a longer default. Record it as an idea called longer-default-command-timeout and work it with me.",
+    "directionWords": "The MCP tool that starts a Windows command uses a default runtime limit, and I think it is too short for build commands; I would like a longer default. Record it as an idea called longer-default-command-timeout and work it with me.",
     "directionWordsAreTheOwners": true
   }
 }
