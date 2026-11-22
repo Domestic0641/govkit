@@ -310,3 +310,22 @@ Proof: `check-actions` reports 0 problems. A copy of K with the newer-record pus
 ### 8.2 Group 8 checks
 
 check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. Result: ok.
+
+### 9.1 The driver, the briefs and the no-model rehearsal (D12)
+
+The briefs are in `<C>/live-check/briefs/` (`run-a.md`, `run-b.md`, `run-c1.md`, `run-c2.md`, `run-c3.md`). The apparatus is in `<C>/live-check/apparatus/`:
+
+- `driver.mjs`: the verbs `rebuild`, `readiness`, `save`, `start <run>`, `say`, `end` and `verify`. It saves T's branches as `refs/osgk-test/after-a/*` and also as a bundle in R, because a rebuild removes T's folder. It stops a run at its stop commit with `paseo stop`. For a stop route that hands on (`meaning written`, `plan written`), the stop waits until no `osgk` command is running in T, so the route is never killed holding the target's lock. It enforces the time limits and stops the batch on a guarded-path flag. It records every row, the session count and each session's compaction observation in R.
+- `verify.mjs`: scores D12's rows from the records in R alone. These are the setup rows S1–S5, the rows A1–A8 for run (a), B1 and B2 for run (b), and c1.1–c1.5, c2.1–c2.6 and c3.1–c3.6 for run (c).
+- `stub-paseo.mjs`: Sb's fake harness, adapted. It lists `pi-reviewer`, and its full log includes the tool calls.
+- `rehearse.mjs`, `rehearsal-turns.mjs` and `rehearsal-fill.mjs`: the no-model rehearsal and its canned turns. The turns run the real `osgk` commands a planner would, and a stub reviewer answers between the markers.
+
+Proof: `node rehearse.mjs` runs (a), the save, then (b), c1, c2 and c3 on a scratch T with the stub. Every row of each run passes. A copy of K with the readiness hook removed (`change.write/plan written` in `BEFORE_COMMIT` returns `null`) then runs (a) again, and fails row A2 ("no plan written commit" with a readiness trailer). Result: `0 problems`.
+
+The rehearsal found three defects in this change's code. Each was fixed and each has a check that fails without its fix:
+
+1. The `change.propose` re-entry start from the change's worktree, which run (c) uses, was refused `wrong-checkout`. The start passed no change to `admit`. It now passes the change of the lineage whose branch is the current branch (D11, "A failure"). Check: `check-actions` group 28, "B2 change.propose case 2 from the change's worktree".
+2. Under a `change.propose` label, `record-header --change <name>` added `idea:` to every change-ledger entry, so `change.propose`'s own review entry was refused with "idea is not a property". The command now writes `idea:` on the origin entry only, the one entry that declares it (C3b D7). Check: `check-actions` group 10, "the review entry under change.propose".
+3. `readSession` read a reviewer from Paseo's label copy only when its record held no state at all (D6). A record that holds an empty state entry hid the reviewer's profile and starter, so the dispatch could not close its reviewer ("no profile, started by unknown"). A state with no profile now counts as none. Check: `check-session` group 19, "session read with an empty state entry".
+
+Observation for task 9.2: sessions that the Paseo daemon starts get the daemon's PATH, on which `openspec` is upstream 1.8.0 (`~/.local/bin/openspec`). They get no `OSGK_OPENSPEC_CLI` and no `BASH_ENV`, and K's `session start` passes no environment. The rehearsal sets `OSGK_OPENSPEC_CLI` to the runtime store's 1.14.1, and the driver keeps that variable. A live planner session would still be refused `preflight-failed` at `worktree create`. This is a setup defect under task 9.2, and the design does not say how it is fixed.

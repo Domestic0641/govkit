@@ -34,7 +34,7 @@ export function readSession(reference, me = caller(), env = process.env) {
   const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place, env));
   let state = self ? currentState(me, env).state : currentState({reference, file}, env).state;
   // C4 D6: a reviewer stores nothing; its profile, target and action are Paseo's label copy and its name, and it says so
-  const reviewer = !state && h.state !== 'missing' && AD.hasLabel(reference, 'osgk-profile', 'reviewer', env) ? reviewerOf(reference, me, env) : null;
+  const reviewer = !state?.profile && h.state !== 'missing' && AD.hasLabel(reference, 'osgk-profile', 'reviewer', env) ? reviewerOf(reference, me, env) : null;
   if (reviewer) state = reviewer;
   return {
     reference, state: h.state, label: state?.label ?? null, profile: state?.profile ?? null,

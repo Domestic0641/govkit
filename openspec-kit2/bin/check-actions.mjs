@@ -974,6 +974,12 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/record.mjs', ['write', ...origin.map(x => x === ledger ? ledgerW : x)], {env: envP, cwd: wt});
   const o = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8') : '';
   expect(p, r.status === 0 && o.includes('change: c\n') && o.includes('idea: one\n') && o.includes('action: change.propose\n') && o.includes('session: sess-10p\n') && o.includes('route: pending\n'), `the origin entry under change.propose: ${r.err.split('\n')[0]} ${o.split('\n').slice(0, 8).join(' | ')}`);
+  // change.propose's own review entry (its self-check) in the change ledger: --change is taken and no idea is written, since only
+  // the origin entry declares it (C4 task 9.1: the rehearsal's re-entry of change.propose was refused "idea is not a property")
+  r = nodeRun('bin/record.mjs', ['write', '--file', ledgerW, '--record', 'change-ledger', '--kind', 'review', '--change', 'c', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the self-check',
+    '--subject', 'proposal and design', '--coverage', 'bounded', '--rigor', 'Verification', '--result', 'pass', '--execution-approved', 'held', '--of', 'entries 1', '--json'], {env: envP, cwd: wt});
+  const rv = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8').split(/^entry: /m).at(-1) : '';
+  expect(p, r.status === 0 && /^kind: review$/m.test(rv) && rv.includes('change: c\n') && !/^idea: /m.test(rv) && rv.includes('action: change.propose\n'), `the review entry under change.propose: ${r.status} ${r.err.split('\n')[0]} ${rv.split('\n').slice(0, 6).join(' | ')}`);
   // the approval commit, read by chain-reader by its trailers (G17): unknown before, the trailer commit after
   G(wt, ['add', '-A']); G(wt, ['commit', '-q', '-m', 'origin, no trailers']);
   let cr = nodeRun('bin/chain-reader.mjs', ['change c', '--repo', repo, '--default', 'main', '--json'], {cwd: repo});
@@ -1722,6 +1728,11 @@ await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: th
   const t4 = q.r.openItems?.text ?? '';
   expect(p, !q.r.error && /^re-entry: /.test(t4) && /\nlines \(1\):\n- routed line: review 1 line 1 · the proposal misnames the format \(fidelity; meaning; change\.propose\) from change alpha's change-ledger entry 2/.test(t4), `B2 change.propose case 2: the paste: ${q.r.error ?? t4}`);
   expect(p, records(c) === before, 'B2 change.propose case 2: the start changed a record');
+  // the same start from the change's worktree, as run (c) of the live proof makes it: admitted there, the same paste (C4 task 9.1:
+  // the rehearsal's start there was refused wrong-checkout); from another change's branch it is still refused
+  const s2w = sessionFor(c, 'p2w', {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}), qw = st(c, s2w, 'change.propose', 'one', c.wt);
+  expect(p, !qw.error && (qw.openItems?.text ?? '') === t4, `B2 change.propose case 2 from the change's worktree: ${qw.error ?? qw.openItems?.text}`);
+  expect(p, records(c) === before, 'B2 change.propose case 2 from the change\'s worktree: the start changed a record');
   // B2 change.propose case 3: a research report committed after the approval; the start names it as newer. From a session
   // labelled for the change: the lineage admits it (D1)
   c = proposed('p3');

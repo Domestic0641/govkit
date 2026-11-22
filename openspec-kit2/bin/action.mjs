@@ -65,7 +65,9 @@ export function start({action, slug, target: given = null, full = false, unit = 
   if (!lc.ok) throw new Refusal(lc.message);
   // 3. admission
   const worked = label?.mode === 'GOVERNED' && lin.names.includes(label.target);
-  const ad = admit({cwd, action, slug, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find)});
+  // C4 D11: a re-entry of change.propose from the worktree of a change the idea's lineage names is admitted there
+  const branch = placement(cwd).branch, here = action === 'change.propose' ? lin.names.find(n => n.startsWith('change ') && branch === `change/${n.slice(7)}`)?.slice(7) ?? null : null;
+  const ad = admit({cwd, action, slug, change: here, contextField: a.fields.Context, worked, leadsTo: r => routeLeadsTo('review.dispose', r), used: freshUsed(target, find)});
   if (!ad.ok) throw new Refusal(ad.message);
   // research.execute (Sb D2): the unit's packet from the drafted plan entry in the primary checkout, never reconstructed
   const isPlannerAction = (String(a.fields.Profile ?? '').trim() || 'planner') === 'planner';

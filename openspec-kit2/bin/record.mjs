@@ -28,7 +28,7 @@ export function headerFromLabel(flags, {me = caller(), cwd = process.cwd()} = {}
   if (originChange) {
     const branch = git(cwd, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (branch !== `change/${flags.change}`) throw new Error(`wrong-checkout (stop): --change ${flags.change} writes the change ledger's entry inside that change's worktree (branch change/${flags.change}); this checkout is on ${branch ?? 'no branch'}`);
-    if (kind === 'idea') flags.idea = name;   // the origin entry names the idea as a property
+    if (kind === 'idea' && flags.kind === 'origin') flags.idea = name;   // the origin entry names the idea as a property; no other entry declares it
   } else flags[kind] = name;
   flags.action = label.action;
   flags.session = me.reference;

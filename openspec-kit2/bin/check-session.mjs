@@ -977,6 +977,14 @@ await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prom
   expect(p, ag?.labels?.['osgk-profile'] === 'reviewer' && ag.labels['osgk-target'] === 'change-alpha' && ag.labels['osgk-started-by'] === 'boss', `the label copy: ${JSON.stringify(ag?.labels)}`);
   const rd = r.reference ? spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout : '';
   expect(p, /\nprofile: reviewer\n/.test(rd) && /target: change alpha/.test(rd) && /action: review\.worker/.test(rd) && /\nstarted by: boss\n/.test(rd) && /\nrecord: none: a reviewer keeps no record; .*Paseo's label copy/.test(rd), `session read: ${rd}`);
+  // a reviewer whose record holds only an empty state entry (no label, no profile), as a harness's store may write at start, is
+  // still read from Paseo's copy (C4 task 9.1: the rehearsal's dispatch could not close its reviewer, read as "no profile")
+  if (r.reference) {
+    const d = join(sess, 'g19-rv'); mkdirSync(d, {recursive: true});
+    writeFileSync(join(d, `x_${r.reference}.jsonl`), [{type: 'session', version: 3, id: 'rv', cwd: ag.cwd}, {type: 'custom', customType: A.ENTRY_TYPE, data: {schema: 'osgk-session/v1', reference: r.reference, label: null, profile: null, startedBy: null}, id: 'rv1', parentId: null}].map(e => JSON.stringify(e)).join('\n') + '\n');
+    const rd2 = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout;
+    expect(p, /\nprofile: reviewer\n/.test(rd2) && /\nstarted by: boss\n/.test(rd2), `session read with an empty state entry: ${rd2}`);
+  }
   // every other profile keeps pi
   r = start(env, 'executor', ['--task-file', packet, '--task-by', 'agent']);
   expect(p, r.result === 'started' && h.data().agents[r.reference]?.provider === 'pi', `an executor's provider: ${JSON.stringify(r).slice(0, 300)}`);
