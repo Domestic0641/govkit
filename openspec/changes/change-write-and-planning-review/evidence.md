@@ -209,3 +209,20 @@ Result: ok.
 ### 6.4 Group 6 checkers
 
 All six checkers and `trace.mjs check` report 0 problems. Result: ok.
+
+### Owner-directed return to the planner (after group 6)
+
+On 2026-11-22 the owner directed "Return to planner." while execution was incomplete. That direction overrides Execute's rule to continue while safe authorized work remains. The return is recorded here as waived, not passed.
+
+**State at the return.**
+- Groups 1–6 are complete: 20 of 37 tasks.
+- The checkpoint is `34a7d490a`. All six checkers and `trace.mjs check` report 0 problems there.
+- There is no blocker. The remaining work is safe and in scope.
+
+**Remaining tasks.**
+- Group 7: tasks 7.1–7.6. These cover the framework text for the built actions and commands (D15 traces), S, HA, TE and README, the examples, `correction-run.md`, the D10 gap results, and the path check.
+- Group 8: tasks 8.1–8.2, the B2 scenarios with no model.
+- Group 9: tasks 9.1–9.5, the live checks in T. Task 9.2 needs `OSGK_OPENSPEC_CLI` set to the runtime-store 1.14.1.
+- Group 10: tasks 10.1–10.3, the run record, the owner summary and the final validation.
+
+**Recommendation.** Resume `osgk-change-execute` at task 7.1 from `34a7d490a`. The plan does not change.
