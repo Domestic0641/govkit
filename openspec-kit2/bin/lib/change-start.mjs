@@ -4,7 +4,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {git, readAt, revParse} from './git-store.mjs';
-import {parseRecord, get, numberOf} from './records.mjs';
+import {parseRecord, get, numberOf, serializeEntry} from './records.mjs';
 import {approvalCommit, chainRead, renderChain, readTasks} from './chain.mjs';
 import {worktreeVerify, worktreePlace} from './change-place.mjs';
 import {preflight} from '../openspec-preflight.mjs';
@@ -79,15 +79,57 @@ export function planProgress(wt, name, env = process.env) {
 }
 
 // The run block (D1 "What the card gets").
-export function runBlockChange({action, name, label, replaced, reference, date, base, primary, wt, status, routes, deliveryLine, defaultRef = null}) {
-  let chain; try { chain = renderChain(chainRead(primary, `change ${name}`, defaultRef ? {defaultRef} : {})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
+export function runBlockChange({action, name, label, replaced, reference, date, base, primary, wt, status, routes, deliveryLine, defaultRef = null, review = null}) {
+  let chain; try { chain = renderChain(chainRead(primary, `change ${name}`, {...(defaultRef ? {defaultRef} : {}), ...(review ? {at: review.plan} : {})})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
   const lines = ['<!-- run block -->', `run: ${action} · target change ${name}`,
     `label: mode: ${label.mode} · target: ${label.target} · action: ${label.action}${replaced ? ` (replaced: ${replaced})` : ''}`,
     `header values (record-header writes them): session ${reference} · date ${date} · base ${base}`,
-    `worktree: ${wt} · run the next commands from there`, 'the chain at the tip of change/' + name + ':', chain,
+    `worktree: ${wt} · run the next commands from there`, ...(review ? [`plan commit: ${review.plan}`, `readiness (the plan commit's trailer): Osgk-Readiness: ${review.readiness}`, ...(review.coverage ? [review.coverage] : [])] : []),
+    review ? `the chain at the plan commit ${short(review.plan)}:` : 'the chain at the tip of change/' + name + ':', chain,
     'artifact paths (OpenSpec Status):', ...Object.entries(status.artifactPaths ?? {}).map(([k, a]) => `- ${k}: ${a.outputPath ?? a.resolvedOutputPath}${(a.existingOutputPaths ?? []).length ? ` (${a.existingOutputPaths.length} present)` : ' (none yet)'}`),
     `drafts, in the worktree: openspec/changes/${name}/ (drafted documents under drafts/)`, 'routes:'];
   for (const r of routes) lines.push(`- ${r.name} (${r.kind} → ${r.to}): ./osgk ${action} --route "${r.name}"`);
   lines.push(deliveryLine, 'print a rule again: ./osgk rule <id>');
   return lines.join('\n');
+}
+
+// ---- review.planning (C4 D5)
+// The plan commit: the newest commit on change/<name> with the trailers `Osgk-From: change.write` and `Osgk-Route: plan written`.
+export function planCommitOf(repo, name) {
+  const out = git(repo, ['log', '--format=%H%x00%B%x01', `refs/heads/change/${name}`], {soft: true}) ?? '';
+  for (const c of out.split('\x01')) {
+    const [h, msg = ''] = c.trim().split('\0');
+    if (h && /^Osgk-Route: plan written$/m.test(msg) && /^Osgk-From: change\.write$/m.test(msg)) return {commit: h, readiness: (/^Osgk-Readiness: (.+)$/m.exec(msg) ?? [])[1] ?? null};
+  }
+  return null;
+}
+// D5's admission, after admitChange: no-plan, no-readiness, plan-moved, dirty-worktree (this action's drafted review entry allowed).
+export function admitReview({repo, wt, name, tip}) {
+  const pc = planCommitOf(repo, name), ledgerFile = rel(name, 'ledger.md');
+  if (!pc) return refuse('no-plan', 'stop', `change/${name} has no plan commit (a commit with the trailers Osgk-From: change.write and Osgk-Route: plan written). review.planning reviews a written plan: run change.write and its route "plan written". Nothing was written.`);
+  if (!pc.readiness) return refuse('no-readiness', 'stop', `the plan commit ${short(pc.commit)} carries no Osgk-Readiness trailer, so plan-readiness did not pass it. Run change.write's route "plan written" again. Nothing was written.`);
+  const after = (git(repo, ['diff', '--name-only', pc.commit, tip], {soft: true}) ?? '').split('\n').filter(Boolean).filter(f => f !== ledgerFile);
+  if (after.length) return refuse('plan-moved', 'stop', `commits after the plan commit ${short(pc.commit)} change ${after.join(', ')}; only the change ledger may change after it. The plan under review must be the plan commit's: route the change back through change.write. Nothing was written.`);
+  const dirty = (git(wt, ['status', '--porcelain=v1', '--untracked-files=all'], {soft: true}) ?? '').split('\n').filter(Boolean);
+  const bad = dirty.filter(l => l.slice(3) !== ledgerFile || !draftedReviewOnly(wt, tip, name));
+  if (bad.length) return refuse('dirty-worktree', 'stop', `the worktree ${wt} has uncommitted changes (${bad.map(l => l.slice(3)).join(', ')}). The reviewer reads the files on disk, so they must be the plan commit's; the only change allowed is this action's drafted review entry in the change ledger. Commit or remove the rest. Nothing was written.`);
+  return {ok: true, plan: pc.commit, readiness: pc.readiness};
+}
+// True when the ledger on disk is the committed one plus entries that are review.planning review entries only.
+function draftedReviewOnly(wt, tip, name) {
+  try {
+    const was = parseRecord(readAt(wt, tip, rel(name, 'ledger.md')) ?? '').entries, now = parseRecord(readFileSync(join(wt, rel(name, 'ledger.md')), 'utf8')).entries;
+    const ser = e => serializeEntry(e).trimEnd(), seen = new Map(was.map(e => [numberOf(e), ser(e)]));
+    if (was.some(e => !now.some(x => numberOf(x) === numberOf(e) && ser(x) === seen.get(numberOf(e))))) return false;
+    return now.filter(e => !seen.has(numberOf(e))).every(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning');
+  } catch { return false; }
+}
+// The fact review.coverage: the earlier review and disposition entries with their numbers, and the coverage the last disposition
+// set (`new` with no disposition).
+export function reviewCoverage(repo, tip, name) {
+  let entries = []; try { entries = parseRecord(readAt(repo, tip, rel(name, 'ledger.md')) ?? '').entries; } catch { /* none */ }
+  const rows = entries.filter(e => ['review', 'review disposition'].includes(get(e, 'kind')));
+  const last = rows.filter(e => get(e, 'kind') === 'review disposition').at(-1);
+  return [`review.coverage: ${last ? `${String(get(last, 'coverage') ?? '').trim() || 'none recorded'} (set by review disposition entry ${numberOf(last)})` : 'new (no review disposition entry)'}`,
+    `earlier review and disposition entries (${rows.length}):`, ...rows.map(e => `- ${numberOf(e)} · ${get(e, 'kind')} · ${get(e, 'action') ?? ''} · ${String(get(e, 'summary') ?? '').trim()}`)].join('\n');
 }

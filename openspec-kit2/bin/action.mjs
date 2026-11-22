@@ -16,7 +16,7 @@ import {labelText, sessionName} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
-import {admitChange, openItemsChange, planProgress, runBlockChange} from './lib/change-start.mjs';
+import {admitChange, openItemsChange, planProgress, runBlockChange, admitReview, reviewCoverage} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
@@ -119,6 +119,8 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   if (!lc.ok) throw new Refusal(lc.message);
   const ad = admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message);
+  const rv = action === 'review.planning' ? admitReview({repo: place.primary, wt: ad.wt, name, tip: ad.tip}) : null;   // C4 D5
+  if (rv && !rv.ok) throw new Refusal(rv.message);
   const next = {mode: 'GOVERNED', target, action}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const sname = sessionName(next, profile);
   const claim = () => {
@@ -136,11 +138,12 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItemsChange(repo, {action, name, wt: ad.wt, tip: ad.tip});
   const printed = printedFacts(doc, a);
-  const facts = {...factSlots(ad.wt, {printed: printed.filter(f => f !== 'plan.progress'), slug: lin.idea, env, defaultRef: def.ref}),   // the project's context read where the change's openspec/ is
-    ...(printed.includes('plan.progress') ? {'plan.progress': planProgress(ad.wt, name, env)} : {})};
+  const facts = {...factSlots(ad.wt, {printed: printed.filter(f => !['plan.progress', 'review.coverage'].includes(f)), slug: lin.idea, env, defaultRef: def.ref}),   // the project's context read where the change's openspec/ is
+    ...(printed.includes('plan.progress') ? {'plan.progress': planProgress(ad.wt, name, env)} : {}),
+    ...(printed.includes('review.coverage') ? {'review.coverage': reviewCoverage(repo, ad.tip, name)} : {})};
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
-  const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref}));
+  const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv && {...rv, coverage: reviewCoverage(repo, ad.tip, name)}}));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};

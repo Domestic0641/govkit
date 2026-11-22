@@ -141,3 +141,29 @@ Result: ok.
 ### 5.5 Group 5 checkers
 
 All six checkers and `trace.mjs check` report 0 problems. The harness-name scans were run against two new files. `reviewer-dispatch.mjs` was added to the scanned lists of `check-interface` and `check-session` (`bin/lib/dispatch.mjs` is scanned with `bin/lib/`). The adapter now holds its harness specifics: `providerMissing`, `GUARDED_PATHS` and `hostLog`. `check-interface` group 2's reviewer case, which expected `not-built`, now expects `missing-option` and `reviewer-provider-missing`. `check-actions` group 8 now expects `review.worker` in `osgk help`. Result: ok.
+
+### 6.1 `osgk review.planning <name>` (D5)
+
+`review.planning` is added to `ACTIONS`, `CHANGE_ACTIONS` and `osgk`'s action list. `admitReview` in `K/bin/lib/change-start.mjs` runs after `admitChange` and checks, in order:
+- `no-plan`: there is no commit with `Osgk-From: change.write` and `Osgk-Route: plan written`.
+- `no-readiness`: the plan commit has no `Osgk-Readiness` trailer.
+- `plan-moved`: a commit after the plan commit touches anything but the change ledger.
+- `dirty-worktree`: the worktree has an uncommitted change other than new `review.planning` review entries appended to the change ledger. Committed entries must be unchanged.
+
+The run block prints the plan commit, its readiness trailer and `review.coverage` (the coverage the last disposition set, or `new`, with the earlier review and disposition entries). It also prints the chain at the plan commit (`chainRead --at`). `idea.summary` fills its fact slot.
+
+`review.coverage`'s Use is `selective`, so the fact is printed in the run block, not as a fact slot.
+
+Changes to F, traced in the same commit:
+- `read-plan`'s "What to read" became "What the command printed". The trace row `read-plan 1` is now `code`, and its new-text row replaces the chain-reader call row.
+- Sentence 4 became "A readiness result". Sentence 5 now names `reviewer-dispatch`. Rows `read-plan 3` (kept) and `read-plan 4–5` (shortened) record this.
+- `idea.summary 1.4` no longer carries a mark.
+
+`trace.mjs owner` lists no C4 marks.
+
+Proof:
+- `check-actions` group 25 covers each refusal, the admitted ledger-only commit, the printed block and the label move. A second start with a drafted review entry is admitted, and an edited committed entry is refused.
+- Group 22 now expects `plan written` to continue into `review.planning`.
+- `check-session` group 5's not-built case now uses `review.delivery`.
+
+Result: ok.

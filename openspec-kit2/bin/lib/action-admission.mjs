@@ -7,11 +7,11 @@ import {git, readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.worker'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker'];
 // Actions whose card renders and whose route is checked, but which no command runs: reviewer-dispatch works them (C4 D7).
 export const DISPATCHED = {'review.worker': 'reviewer-dispatch'};
 // The actions whose target is a change (C4 D1): their command takes a change name, not an idea slug.
-export const CHANGE_ACTIONS = ['change.write'];
+export const CHANGE_ACTIONS = ['change.write', 'review.planning'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 
