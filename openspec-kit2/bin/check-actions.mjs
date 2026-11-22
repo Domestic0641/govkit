@@ -1712,12 +1712,15 @@ await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: th
   before = records(c); let q = propose(c, 'p1');
   expect(p, !q.r.error && /^first run: no open items/.test(q.r.openItems?.text ?? ''), `B2 change.propose case 1: the paste: ${q.r.error ?? q.r.openItems?.text}`);
   expect(p, records(c) === before, 'B2 change.propose case 1: the start changed a record');
-  // B2 change.propose case 2: a staged fidelity correction of the proposal routed to change.propose; pasted, nothing else
+  // B2 change.propose case 2: a staged fidelity correction of the proposal, in the change ledger (D11), routed to
+  // change.propose; the idea's start pastes it through the lineage, and nothing else
   c = proposed('p2');
-  commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ + '\n---\n\n' + after(2, BECAME('alpha').replace('base: abc1234', `base: ${G(c.repo, ['rev-parse', 'ideas~1']).trim()}`)) + '\n---\n\n' + staged('idea-ledger', 'one', 3, 'revise meaning', 'meaning', [['the proposal misnames the format', 'fidelity', 'change.propose']])}, 'staged by the C4 test driver');
+  const L2 = join(c.F, 'ledger.md');
+  writeFileSync(L2, readFileSync(L2, 'utf8').trimEnd() + '\n\n---\n\n' + staged('change-ledger', 'alpha', 2, 'revise meaning', 'meaning', [['the proposal misnames the format', 'fidelity', 'change.propose']]).replace('date: 2026-11-22', 'date: 2026-11-23'));
+  G(c.wt, ['commit', '-qam', 'staged by the C4 test driver']);
   before = records(c); q = propose(c, 'p2');
   const t4 = q.r.openItems?.text ?? '';
-  expect(p, !q.r.error && /^re-entry: /.test(t4) && /\nlines \(1\):\n- routed line: review 1 line 1 · the proposal misnames the format \(fidelity; meaning; change\.propose\)/.test(t4), `B2 change.propose case 2: the paste: ${q.r.error ?? t4}`);
+  expect(p, !q.r.error && /^re-entry: /.test(t4) && /\nlines \(1\):\n- routed line: review 1 line 1 · the proposal misnames the format \(fidelity; meaning; change\.propose\) from change alpha's change-ledger entry 2/.test(t4), `B2 change.propose case 2: the paste: ${q.r.error ?? t4}`);
   expect(p, records(c) === before, 'B2 change.propose case 2: the start changed a record');
   // B2 change.propose case 3: a research report committed after the approval; the start names it as newer. From a session
   // labelled for the change: the lineage admits it (D1)

@@ -296,13 +296,14 @@ All checkers pass: check-framework, check-actions, check-records, check-session,
 - **B2 change.write case 2**: a staged `correct plan` disposition with two accepted lines. The start pastes both lines, the one the writer will mark `overtaken` included, with no diffs. The route then changes only `tasks.md`.
 - **B2 change.write case 3**: a revised proposal is committed as a new approval commit after the tasks. The start names `proposal.md is newer than the tasks`, and the route changes only `tasks.md`.
 - **B2 change.propose case 1**: an idea with a sequencing decision and no `change.propose` record. The start pastes `first run: no open items`, and every record stays byte-identical.
-- **B2 change.propose case 2**: a staged `revise meaning` disposition with one fidelity line. The start pastes `routed line: review 1 line 1 · … (fidelity; meaning; change.propose)`, names no research diff, and every record stays byte-identical.
+- **B2 change.propose case 2**: a staged `revise meaning` disposition with one fidelity line, in the change ledger. The start pastes `routed line: review 1 line 1 · … (fidelity; meaning; change.propose)`, names no research diff, and every record stays byte-identical.
 - **B2 change.propose case 3**: a research report is committed after the became disposition. The start comes from a session labelled `change alpha`, which the lineage admits. It names `research.md report 1: added since …`, and every record stays byte-identical.
 
-Writing the cases found two gaps in the re-entry handling, both inside D1. Each was fixed in the action command, as D11's "A failure" allows:
+Writing the cases found three gaps in the re-entry handling, both inside D1. Each was fixed in the action command, as D11's "A failure" allows:
 
 1. `openItemsChange` (`K/bin/lib/change-start.mjs`) pasted one line per disposition entry, not its lines. It now pastes every accepted or narrowed line, with its class and reach, as an idea target's open items do (D1: "as they come from the idea ledger for an idea target"). Without this, case 2's two lines were not visible.
 2. The idea start in `K/bin/action.mjs` checked the label against the idea only. It now passes the lineage to `labelCheck` and `plannerLookup`, so `change.propose` re-enters from a session labelled for the change (D1: "This is what lets `change.propose` re-enter a change from a session labelled `change <name>`"). Without this, case 3 on `change.propose` was refused `label-elsewhere`.
+3. (Found while writing task 9.1's run c1.) The idea start's open items read the idea ledger only, so a correction that D11 stages in the change ledger, routed to `change.propose`, was not pasted. `openItems` (`K/bin/lib/action-start.mjs`) now also pastes the lines routed to the action from the change ledger of each change in the lineage. Case 2 on `change.propose` stages its entry in the change ledger, as D11 says, and checks the paste names `change alpha's change-ledger entry 2`.
 
 Proof: `check-actions` reports 0 problems. A copy of K with the newer-record push removed from `openItemsChange` fails group 28 with "B2 change.write case 3: the newer proposal is not named". The copy also failed groups 4 and 22, because it sits outside the worktree (group 4 compares with `main`) and group 22 also tests the newer proposal. Result: ok.
 
