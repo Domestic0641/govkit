@@ -190,3 +190,22 @@ Proof: `check-actions` group 26 covers these cases:
 - `no-approval`.
 
 Result: ok.
+
+### 6.3 The handoffs of D8
+
+Each row of D8's table and its proof:
+
+| Row | Proof |
+|---|---|
+| `meaning written` → `change.write` (continue here, the label moves, "run the next commands from <worktree>") | `check-actions` group 9, the whole pass |
+| `plan written` → `review.planning` (continue here) | `check-actions` group 22: the label moves to `review.planning`, and its run block is printed |
+| The review steps → `review.worker` | `check-session` groups 20 and 21 |
+| `plan passed` and `hold` | `check-actions` group 26 |
+| `findings` and `blocked` → `review.dispose` | `check-actions` group 27. Each of `review.planning findings`, `review.planning blocked` and `change.write blocked` is committed with its trailers, then ends `not-built (stop): osgk review.dispose is not built yet` |
+| A planner session elsewhere for the lineage | `check-actions` group 27. `plan written` takes the return route to `other-p` with `--action review.planning`. Nothing starts here, and the label stays `change.write` |
+
+Result: ok.
+
+### 6.4 Group 6 checkers
+
+All six checkers and `trace.mjs check` report 0 problems. Result: ok.

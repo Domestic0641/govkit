@@ -1598,6 +1598,37 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   return p;
 });
 
+// Group 27: the handoffs of D8 (C4 task 6.3), one case per row not proved elsewhere: findings and blocked are committed and
+// stop not-built at review.dispose; a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
+// meaning written → change.write (group 9's whole pass, the "run the next commands from" line), plan written → review.planning
+// (group 22), the review steps → review.worker (check-session groups 20 and 21), plan passed and hold (group 26).
+await group(27, 'the handoffs: findings and blocked stop not-built at review.dispose; a planner elsewhere takes the return route', async () => {
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  const setup = (n, written = true) => {
+    const c = scratchChange(join(TMP, `g27-${n}`), {design}), ref = `sess-27-${n}`;
+    const env = {...labelled(join(TMP, `g27-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    const s = {env, me: A.caller(env)};
+    try { AC.start({action: 'change.write', slug: 'alpha', cwd: c.wt, env, me: s.me, find: none}); readCard(s.me, env, 'change.write');
+      if (written) { AC.route({action: 'change.write', routeName: 'plan written', cwd: c.wt, env, me: s.me, find: none}); readCard(s.me, env, 'review.planning'); } } catch (e) { p.push(`${n}: ${e.message}`); }
+    return {c, s};
+  };
+  const go = (x, action, route, o = {}) => { try { return AC.route({action, routeName: route, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
+  const L = x => { const f = join(x.c.F, 'ledger.md'); appendFileSync(f, '\n'); };
+  for (const [what, action, route, written] of [['review.planning findings', 'review.planning', 'findings', true], ['review.planning blocked', 'review.planning', 'blocked', true], ['change.write blocked', 'change.write', 'blocked', false]]) {
+    const x = setup(what.replace(/\W+/g, '-'), written); L(x); const r = go(x, action, route);
+    const msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && /\nnot-built \(stop\): osgk review\.dispose is not built yet\. The route is committed\.$/.test(r.output ?? ''), `${what}: ${r.error ?? r.output?.slice(-300)}`);
+  }
+  // a planner session elsewhere for the lineage: plan written takes the return route; review.planning does not start here
+  const x = setup('ret', false), calls = [];
+  const other = {reference: 'other-p', name: 'planner alpha', profile: 'planner', state: 'idle', label: {target: 'change alpha'}};
+  const r = go(x, 'change.write', 'plan written', {find: () => ({planner: 'other-p', sessions: [other]}), launch: {doReturn: a => { calls.push(a); return {result: 'delivered', reference: 'other-p'}; }, startRun: () => ({r: {}})}});
+  expect(p, r.commit && /\nroute kind: return to the planner session other-p /.test(r.output ?? '') && /your turn ends: review\.planning for change alpha continues in that session/.test(r.output ?? '') && !r.next
+    && calls.length === 1 && calls[0].includes('review.planning') && A.currentState(x.s.me, x.s.env).state?.label?.action === 'change.write', `the return route: ${r.error ?? r.output?.slice(-500)} ${JSON.stringify(calls)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
