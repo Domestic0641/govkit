@@ -206,7 +206,7 @@ Results go into `evidence.md` in this folder, in the order of [`tasks.md`](tasks
 - **Automated Evidence 3: readiness and the rehearsal.** A dropped scenario and a repeated scenario name fail; `skip_specs` with no deltas passes; a malformed file under `drafts/` changes nothing (open item 33); the proposal or design edited after approval fails.
 - **Automated Evidence 4: `review.planning` and its routes.** Admission refusals (no plan commit, plan moved, dirty worktree); `plan passed` and `hold` refused with lines open; the authority trailer; the preview's content; every handoff of D8.
 - **Automated Evidence 5: the dispatch.** Each isolation outcome (isolated, in context, undecidable); the round and one-reviewer guards; the order save, post-check, close; the result collected whole and only between the markers; a stalled log ends `review-stalled`; a moved repository gives an inadmissible result; no result, missing markers, a blank or an oversized result give a technical failure; a flagged result prints the decision; a guarded path is flagged; the reviewer profile starts under `pi-reviewer`.
-- **Automated Evidence 6: the B2 scenarios.** The six no-model scenarios of D11, one per cell.
+- **Automated Evidence 6: the B2 scenarios.** The six no-model scenarios of D11, one per cell, and the corrections of design D16: the re-entry refusals `lines-unresolved` and `plan-edited`, the routes' `plan-moved`, the relay instruction after `not-built` and `hold`, the `Planning only:` line, and K's session lists with `-g`.
 - **Automated Evidence 7: the lineage holds one planner session.** The 50-start group of `check-session`, run with a change target whose idea already has a planner session.
 - **Automated Evidence 8: nothing outside the scope changed.** `git diff <base>..<tip> --stat` names only paths under K and this change's folder; `trace.mjs owner` lists nothing under C4.
 
@@ -227,6 +227,7 @@ In T, reset between runs, on the test-session pair, with at most 24 short test s
 
 ### Human Acceptance
 
+- **Corrections after the first live runs (design D16):** six defects the first runs found are fixed in K and checked with no model; runs (a), (b), c1, c2 and c3 are run again with the owner's word, in the same 24-session budget. The first results stay recorded beside the second.
 - **Human Acceptance 1:** the owner reads a short summary at the head of `evidence.md` and looks at T's session list in Paseo, which shows the planner sessions and the reviewer sessions they started, each closed.
 
 Completion then needs the owner's approval, as the lifecycle sets it.

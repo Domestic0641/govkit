@@ -117,3 +117,29 @@ Expected coverage of the return: `bounded`.
 - The correction is coherent with D6: reviewer sessions run no commands and need no variable; the test guard and the clean environment are kept because only one variable is forwarded. Task 9.2's order (the forward and its commit before the rebuild) keeps the rebuild at a checked tip.
 - No item needs disposition or correction. **The plan is stable.** The acceptance preview of round 3 stands, with AE5's `check-session` cases now including the forward.
 - **Execution authority:** unchanged (the owner's "Approve", and "Continue" after the owner-directed return). Change Execute resumes at task 9.2.
+
+## Execute escalation 2: the live proof's failed rows
+
+- **Entry:** automatic Execute escalation at `c19c38229` (task 9.5). Tasks 37/37 ticked; 8 of 24 sessions used. Read: the evidence summary, 9.3, 9.4 and the 9.5 table; the routes in `K/bin/action.mjs` (`BEFORE_COMMIT`, `AFTER_COMMIT`), the origin template, F's `change.propose` re-entry and Routes, D11's pass criteria, Execute's D12 edit, and the owner-confirmed preview (run (a) "isolated review at Focused depth").
+
+| Ref | Disposition | Class | Route |
+|---|---|---|---|
+| RF-A8, RF-B2 | **Accepted.** The route's output ends with an instruction to relay the preview as printed and end with no question (D16.1) | Bounded; D9 | Change Update; rerun (a), (b) |
+| RF-B1 | **Accepted.** The template's line does not carry the owner's "plan only" that F says it holds; the template and reader are fixed (D16.2) | Bounded; D9 | Change Update; rerun (b) |
+| RF-c1 | **Accepted in part.** The missing resolution is enforced (`lines-unresolved`, D16.3). The design rewrite is allowed by F's re-entry rule and stays a live judgment row | Bounded; D11 | Change Update; rerun c1 |
+| RF-c2 | **Accepted as a failure, not waived.** D11's pass needs each line resolved, including `overtaken`; "applied by confirmation" of a moot line is the wrong resolution. The command cannot judge mootness, so only the form is enforced and the judgment is rerun | Bounded; D11 | Change Update; rerun c2 |
+| RF-c3 | **Accepted.** `meaning written` refuses plan files (`plan-edited`, D16.4) | Bounded; D11 | Change Update; rerun c3 |
+| RF-L1 | **Execute's D12 edit reverted.** The owner-confirmed preview says Focused; the plan cannot lower it. A larger brief (a) reaches Focused (D16.7) | Bounded; D12 | Change Update; rerun (a) |
+| OB-1 | **Accepted.** `plan-moved` at both routes (D16.5) | Bounded; D9 | Change Update |
+| OB-3 | **Accepted.** `-g` in K's session lists (D16.6) | Bounded; D6 | Change Update |
+| OB-2 | Returned to C5 and C6 by name (D10) | Out of C4 | Change Complete's roadmap reconciliation |
+| OB-4 | Stays open, as D3 says | None | None |
+
+- **Corrected:** design D10 and D16 (new), D12 (revert); proposal AE6 and the reruns; tasks group 11 (11.1 to 11.6).
+- **Owner decision required:** the reruns of task 11.6 (runs a, b, c1, c2, c3, about 7 sessions, which brings the total to about 15 of 24). The effect envelope says a failed row is not rerun without the owner's word.
+
+## Round 5
+
+- **Coverage:** `bounded`. **Rigor:** Focused (new refusals in three routes). **Stage 1:** context-integrated, in this session.
+- D16.3 and D16.4 refuse only on re-entry and only paths outside `change.propose`'s surface; first runs (case 1, which passed) are unaffected, and 11.2 proves it. D16.4's allowed paths match F's re-entry rule (proposal and design rewritten whole). D16.5 matches D5's admission rule, so `plan passed` and `hold` cannot carry a plan edit. D16.1 adds output only; the card is unchanged. D16.7 restores the owner-confirmed wording rather than editing Live 1.
+- No item needs disposition or correction. **The plan is stable**, with task 11.6 waiting on the owner's word.

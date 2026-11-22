@@ -96,6 +96,15 @@ Design D11 and D12 are the specification. Every test session uses the live-check
 - [x] 10.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result, and what to look at in T's Paseo session list (Human Acceptance 1). Proof: read against the proposal's Evidence and Acceptance Plan. Depends on: 10.1.
 - [x] 10.3 Run the checkers and `node .openspec-kit/bin/openspec-native.mjs validate change-write-and-planning-review --strict`; confirm the scope diff again. Commit. Proof: all pass, recorded. Depends on: 10.2.
 
+## 11. Corrections after the live proof (Execute escalation 2, design D16)
+
+- [ ] 11.1 D16 items 1, 2 and 5: the relay instruction in `AFTER_COMMIT` for `plan passed` (after `not-built`) and `hold`; the origin template's `Planning only:` line and `passOrHold` reading it (old form included); `plan-moved` at both routes. F's `review.planning` Notes and `change.propose` Routes follow. Proof: `check-actions` cases: the instruction's text after each route; the hold trailer naming the owner's "plan only" from the new line and from the old; a route commit changing `tasks.md` refused with nothing written. Depends on: none.
+- [ ] 11.2 D16 items 3 and 4: `lines-unresolved` at `meaning written` and `plan written` on re-entry, and `plan-edited` at `meaning written`. Update group 8's B2 scenarios so case 2 and case 3 include each refusal. Proof: `check-actions` cases: a re-entry with one unresolved pasted line refused, each resolution admitted; `meaning written` changing `tasks.md` or `specs/` refused; first runs unaffected. Depends on: none.
+- [ ] 11.3 D16 item 6: `-g` in `hasLabel` and `byMarker`. Proof: `check-session` cases with the fake harness show `-g` in both calls. Depends on: none.
+- [ ] 11.4 D16 item 7: revert Execute's D12 edit in the driver and brief (a), and write the new brief (a), an idea F rates Focused with no research hand-on. Proof: the no-model rehearsal passes every row, and the readiness mutant still fails its row. Depends on: 11.1, 11.2.
+- [ ] 11.5 Run the checkers and `trace.mjs check`. Commit the group. Proof: 0 problems; recorded in `evidence.md`. Depends on: 11.1–11.4.
+- [ ] 11.6 With the owner's word for the reruns (recorded in `evidence.md`): rebuild T and repeat task 9.2's readiness without a new reviewer setup session; then run (a), run (b) and runs c1, c2 and c3 again, as D12 says. Record the second results beside the first and update the summary, the run record (10.1) and the owner summary (10.2). A failed row is returned by name again, not rerun. Then repeat task 10.3. Proof: the rows in `evidence.md`, the session count within 24. Depends on: 11.5.
+
 ## Documentation
 
 Each documentation action of [`design.md`](design.md)'s Documentation Plan is a task above: F in 3.3, 4.1, 6.1, 6.2 and 7.1; S, HA, TE, `K/README.md` and `card-weight.md` in 7.2; the tasks template in 2.1; the examples in 7.3 and 7.4. No draft is applied from `drafts/`; each edit is bounded by its decision.

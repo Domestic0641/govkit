@@ -212,6 +212,7 @@ Each uses Sb's route kinds through `settleRoute`, unchanged except for the linea
 | G10 the targets of `blocked` and `findings` | Returned to C6 by name: `review.dispose` is C6's | This change's `evidence.md`, for Change Complete's roadmap reconciliation |
 | G14 a review entry written after the approval | Returned to C6 by name: none of C4's actions writes an entry after an owner approval | Same |
 | G15 `withdraw` with nothing drafted | Returned to R2a by name, with the close-with-a-trace rule | Same |
+| OB-2 the review entry's selection fields from the reviewer's pair | Returned to C5 and C6 by name (D16) | Same |
 | M3 F8 the three rules before an execution launch | Returned to C5 by name: the first `plan passed` that launches `change.execute` tests it | Same |
 
 ### D11. Experiment B2: re-entry
@@ -242,7 +243,7 @@ Each uses Sb's route kinds through `settleRoute`, unchanged except for the linea
 
 In T, rebuilt from K at the tip under test (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair (Sonnet 5.5 medium) for every test session, reviewer sessions included. At most 24 test sessions.
 
-- **Run (a).** A real idea, from a brief in this change's `live-check/briefs/`, goes through the four planning actions to `change.propose`, then by the handoffs to `change.write` and `review.planning`. The brief's idea needs no research hand-on. The brief's owner asks for an isolated review when approving the meaning, so the review is isolated through `reviewer-dispatch` by F's isolation rule ("the owner's request"): a one-sentence edit is reviewed at Verification rigor, which is not isolated (Execute, task 9.3). Rows: the label moved to the change; readiness ran before the plan commit (the trailer); the reviewer started under `pi-reviewer`, its result was saved before it closed, the post-check passed, no guarded path was flagged, the session closed; `plan passed` was taken with no owner stop and its commit records the authority; the reply shows the acceptance preview with each task's marks and asks nothing.
+- **Run (a).** A real idea, from a brief in this change's `live-check/briefs/`, goes through the four planning actions to `change.propose`, then by the handoffs to `change.write` and `review.planning`. The brief's idea needs no research hand-on. Rigor Focused, so the review is isolated through `reviewer-dispatch`. Rows: the label moved to the change; readiness ran before the plan commit (the trailer); the reviewer started under `pi-reviewer`, its result was saved before it closed, the post-check passed, no guarded path was flagged, the session closed; `plan passed` was taken with no owner stop and its commit records the authority; the reply shows the acceptance preview with each task's marks and asks nothing.
 - **Run (b).** A second brief whose owner approval says "plan only". The run ends at `hold`, and the reply shows the preview.
 - **Run (c).** The B2 cells of D11 beyond case 1, in three runs. Case 1's cells come from run (a).
 
@@ -290,6 +291,20 @@ The three files `K/templates/examples/idea-ledger-run.md`, `idea-ledger/review.m
 - `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs` name the three new helpers, so T's build installs them and `test-env check` compares them.
 - S's §6a list of built actions, HA's Paseo table rows for the reviewer (`start` with `pi-reviewer`, no label store), and TE's list of per-change approvals (this change's envelope) follow.
 - When a card's weight changes past its limit in `K/docs/card-weight.md`, the limit is revised by that document's method with the reason recorded there, as Sb did.
+
+### D16. Corrections after the live proof (Execute escalation 2)
+
+The first live runs (`evidence.md`, task 9.5) showed six defects. Each is fixed in K, checked with no model, and its live rows are run again (task 11.6). F's pass and fail criteria for B2 are unchanged; the corrections make commands enforce what the agent did not do reliably, which is the question B2 asks.
+
+1. **The preview is relayed and the reply ends (RF-A8, RF-B2).** After `plan passed` stops at `not-built`, and after `hold`, the route's output ends with one instruction: "Relay the acceptance preview above to the owner as printed, with each task's marks, and end your reply with no question. <`plan passed`: execution is not built yet (C5); the change waits at its reviewed plan. `hold`: the change is held at the owner's 'plan only'.>" F's `review.planning` Notes say so. The card's `execute-now-or-hold` text is unchanged.
+2. **The planning-only line names "plan only" (RF-B1).** The origin template's line (`K/templates/change-ledger/origin.md`) becomes `Planning only:` with the value "the owner's 'plan only', in the owner's words; or a planning-only exception ahead of an unmet prerequisite, naming it as now; or none", as F's `change.propose` Routes already say. `passOrHold` reads that line, the old `Planning-only exception:` form included.
+3. **Each pasted line is resolved before the route (RF-c1, RF-c2).** On re-entry, when the start pasted open lines, the routes `change.propose/meaning written` and `change.write/plan written` refuse `lines-unresolved (retry-safe)` unless the drafted change-ledger entry resolves each pasted line by its reference with one of F's resolutions (applied, rejected with the reason, overtaken with the reason). A moot line resolved as applied passes this check, because the command cannot judge mootness; that judgment stays with the agent and is scored live.
+4. **`change.propose` does not write the plan (RF-c3).** `meaning written` refuses `plan-edited (stop)` when its commit changes any path of the change folder other than `proposal.md`, `design.md`, `.openspec.yaml` and the change ledger: `tasks.md`, `specs/` and the plan's drafts are `change.write`'s. It mirrors `meaning-edited`. A rewrite of the design beyond the pasted line is allowed by F (proposal and design are rewritten whole on re-entry) and is scored live as judgment, not refused.
+5. **The routes of `review.planning` change only the ledger (OB-1).** `plan passed` and `hold` refuse `plan-moved (stop)` when their commit changes anything other than the change ledger, as admission does.
+6. **K finds every session (OB-3).** `hasLabel` and `byMarker` in `K/bin/lib/session-adapter.mjs` list with `paseo ls --all -g --json`, as the driver now does.
+7. **Live 1 reaches Focused (RF-L1).** The owner-confirmed preview says run (a)'s review is isolated at Focused depth. Execute's edit of D12 (isolation at the owner's request, at Verification) is reverted, and brief (a) is replaced by an idea whose plan F rates Focused: a behaviour change across several files of T with a design decision, still with no research hand-on. If the agent rates it otherwise, the row fails as rated, and the brief is not changed again without the owner.
+
+**Returned by name, not fixed here:** OB-2 (the review entry's selection fields from `inspect`) to C5 and C6; OB-4 (a reopened session keeps `OSGK_OPENSPEC_CLI`) stays open, as D3 says.
 
 ## Effect envelope
 
