@@ -46,3 +46,7 @@ Checked against the code and the Live 1 session record (`~/.cache/osgk-work/ra-l
 
 - **R2-1:** I assess I6's obligation as met by the records. The row stays scored "fail", and nothing is rescored. Accepting it needs the owner's decision, because the plan's rows are the agreed proof.
 - **R2-2:** evidence-record defect; the fix is to regenerate the file from the same records. Recommended as a record-only correction in this session if the owner approves, so no executor round is needed.
+
+**Owner decision (2026-11-22):** "Approve", answering both questions. I6 is accepted as met by the records (no call, nothing written); it stays scored "fail" and is recorded as owner-accepted, not passed. `live-2.verify.json` was regenerated from the same records; only I6 fails.
+
+**Round 2 outcome:** no open findings. Ready for Human Acceptance (summary at the head of `evidence.md`), then Change Complete.

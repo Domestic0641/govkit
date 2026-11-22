@@ -23,9 +23,9 @@
       "detail": "calls: 2; commits with a direction: 1"
     },
     {
-      "row": "I2 research reached idea.research",
-      "pass": false,
-      "detail": ""
+      "row": "I2 research reached idea.research (in its turn or earlier by a route) with no owner stop passed unanswered",
+      "pass": true,
+      "detail": "route commits to idea.research: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.research --route \"resear -> committed b43e4ca485ae20bc334ef7e9052649831c3335be on ideas: idea.research → ide"
     },
     {
       "row": "I3 the sequence intent reached idea.propose-sequence (in its turn or earlier by a route) with no owner stop passed unanswered",
