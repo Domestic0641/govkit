@@ -242,6 +242,11 @@ export async function end(name) {
   // the kit renames T's owner-opened workspace to the target's title; the run puts the project's name back (workspace rename)
   const wl = json(paseo('workspace', 'ls', '--json').out) ?? [];
   run.workspaceReset = wl.filter(w => (real(w.cwd) === T) && /^(idea|change) \S+/.test(w.name ?? '')).map(w => ({id: w.workspaceId, from: w.name, result: paseo('workspace', 'rename', w.workspaceId, w.project).out.trim()}));
+  // closing the last session archives the workspace; the owner-approved `workspace create --isolation local` puts it back
+  if (!(json(paseo('workspace', 'ls', '--json').out) ?? []).some(w => real(w.cwd) === T)) {
+    const pr = (json(paseo('project', 'ls', '--json').out) ?? []).find(x => real(x.path) === T);
+    if (pr) run.workspaceCreated = json(paseo('workspace', 'create', '--isolation', 'local', '--path', T, '--project', pr.projectId, '--title', pr.name, '--json').out);
+  }
   run.closedAtEnd = closed; run.ended = now(); writeRun(dir, run);
   const {verify} = await import('./verify.mjs'), v = verify(dir);
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');

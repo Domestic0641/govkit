@@ -48,11 +48,11 @@ Each group ends with K's checkers passing and one `execute:` commit. Paths are u
 
 ## 7. Live proof (D7)
 
-- [ ] 7.1 `live-check/` apparatus in this change folder (driver, verify, briefs for Live 1–4); the driver counts sessions (≤ 20) and waits while another live run is active in T.
-- [ ] 7.2 A no-cost rehearsal of the driver against stub-Paseo before any paid run.
-- [ ] 7.3 Live 1 to Live 4 in T, reset between runs; results, timings and session counts in `evidence.md`. A failed boundary returns to the planner; a model-caused failure stops and asks the owner.
+- [x] 7.1 `live-check/` apparatus in this change folder (driver, verify, briefs for Live 1–4); the driver counts sessions (≤ 20) and waits while another live run is active in T.
+- [x] 7.2 A no-cost rehearsal of the driver against stub-Paseo before any paid run.
+- [x] 7.3 Live 1 to Live 4 in T, reset between runs; results, timings and session counts in `evidence.md`. A failed boundary returns to the planner; a model-caused failure stops and asks the owner.
 
 ## 8. Merges and handoff
 
-- [ ] 8.1 Merge `main` after each C4/C5/C6 integration during delivery; rerun checkers; record each merge in `evidence.md`.
-- [ ] 8.2 Human Acceptance summary at the head of `evidence.md`; hand off to Change Review.
+- [x] 8.1 Merge `main` after each C4/C5/C6 integration during delivery; rerun checkers; record each merge in `evidence.md`.
+- [x] 8.2 Human Acceptance summary at the head of `evidence.md`; hand off to Change Review.

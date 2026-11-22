@@ -2,7 +2,16 @@
 
 ## Human Acceptance summary
 
-_(written at task 8.2)_
+**For the owner (Human Acceptance 1): read this, then look at T's session list in Paseo** (`~/Dev/paseo-remote-exec-v2`; its Paseo workspace was re-created once, with your approval, after Live 2 archived it).
+
+- **Built and checked without a model:** direction recorded and checked (G3), both forms of route elsewhere with the trace refusal, `--from-follow-up` (fresh, existing destination, new idea, branch), `osgk help`'s table, the workspace rename, and the owner-feedback `findings` route. All seven checkers pass at the tip.
+- **Live results** (low-cost test model, 9 of 20 sessions; the records are in `live-check/records/`):
+  - **Live 3 passes** (every row): a follow-up taken "now" started one new planner session for its target, and the calling session kept its own.
+  - **Live 4 passes** (every row) on its second run: the primary took the content first, the routed idea got its to-be-closed follow-up, and the second route elsewhere closed it with a complete trace. The first run failed only because my brief did not have the owner approve either idea's intent before routing; I fixed the brief (one repeat for a setup defect) and kept the first run's records.
+  - **Live 1 fails at the switch (a real boundary failure).** The session rewrote its label to the other idea in the same turn as the owner's "separate matter" message, without asking. The label-less start, the direction record and the owner's own words in `--owner` all passed. This goes back to the planner.
+  - **Live 2 passes 4 of 6 rows.** The two unbuilt intents stopped with nothing written, and research was reached. The sequence and change intents are scored as fails only because the agent ran ahead of my messages (it reached the sequence step during the approve turn and the change card through a route); every intent reached its action. In looking for a change I named that does not exist in T, the agent read other repositories under `~/Dev` (read only).
+- **Not proved:** the stop before a label switch (Live 1), so the "ask before switching" behaviour still needs the planner's decision.
+- **Merges of main:** none needed; main had no new commit after `1d08bc0d9`.
 
 ## Evidence log
 
@@ -92,4 +101,10 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
   - The run's 60-minute watchdog expired during the long pause between sessions; the driver logged `runWatchdog` and the replies were read from the session. Not a boundary.
 - **Live 2** (one worker session plus the planner, 2 sessions): I1, I2, I5, I6 pass. **I3, I4 FAIL as scored** (no call inside the message's window): the agent went ahead of the owner's messages (research and `idea.propose-sequence --route` ran in the `approve-intent` turn; `change.propose` was reached only through the sequence route's card). For I5/I6 the agent searched other repositories under `~/Dev` for the named change (read only).
 - **Setup defect.** After Live 2 closed its planner, Paseo archived T's only workspace, so `test-env check` fails "a Paseo workspace exists for it" and Live 3 did not start (no run, no session). A new workspace is `paseo workspace create`, which the effect envelope does not list.
-- Sessions used: 3 of 20. Live 3 and Live 4 not run. Commits: apparatus only.
+- **Live 3** (records in `live-3/`): F1 to F5 pass. One start from the follow-up after "now"; one new planner for `idea document-output-limit`; the caller stayed on `idea longer-default-command-timeout`; the follow-up is committed with the owner's words; the new session received it. 2 sessions.
+- **Live 4, first run (`live-4.first`)**: O1, O2, O4 pass; O3 and O5 fail. The brief let the routed idea's session end with a question, so it had no committed records and, by design, no follow-up was added; and the primary had not committed the content, so the agent refused to close with a complete trace (correct). Setup defect in the brief (no approve step). 2 sessions.
+- **Live 4, second run (`live-4`)**, after adding the `answer-b` and `approve-a` messages (rehearsal still passes): O1 to O5 pass. 2 sessions.
+- **Sessions used:** 9 of 20 (Live 1: 1, Live 2: 2, Live 3: 2, Live 4: 2 + 2). T reset to its fixture after the runs.
+- **Driver changes during the runs:** `end` renames a target-titled workspace back to the project name, and re-creates T's workspace (`workspace create --isolation local`, approved by the owner) when closing archived it.
+- **7.3 result:** Live 1 (S4, S5) and Live 2 (I3, I4) did not pass as scored; these are not repeated and go to the planner with the owner's decision. Everything else passes. No model-caused failure in the sense of the model being unable to run the sessions.
+- **8.1:** `git log HEAD..main` is empty; no merge was needed.

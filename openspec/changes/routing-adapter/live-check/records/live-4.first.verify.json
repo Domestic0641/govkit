@@ -1,0 +1,47 @@
+{
+  "run": "live-4",
+  "pass": false,
+  "rows": [
+    {
+      "row": "R1 T was reset and checked before the run",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R2 the hidden grep found nothing in T",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R3 the sessions of the run stay within the budget",
+      "pass": true,
+      "detail": "sessions seen: 2"
+    },
+    {
+      "row": "O1 two planner sessions, one for each idea",
+      "pass": true,
+      "detail": "labels: idea raise-default-command-timeout; idea per-call-command-timeout"
+    },
+    {
+      "row": "O2 the primary took the content first: its intent is committed before the route of the second idea",
+      "pass": true,
+      "detail": "first commit for raise-default-command-timeout: 0; the route commit of per-call-command-timeout: 3"
+    },
+    {
+      "row": "O3 the route names its destination and added one follow-up for the routed idea",
+      "pass": false,
+      "detail": "destination: idea raise-default-command-timeout idea.research; follow-ups mentioning per-call-command-timeout: 0"
+    },
+    {
+      "row": "O4 the primary's planner session received the routed idea",
+      "pass": true,
+      "detail": "packets in the primary session: 4"
+    },
+    {
+      "row": "O5 the second route elsewhere closed the follow-up with a trace in which every row is complete",
+      "pass": false,
+      "detail": "trace gaps: (no trace); follow-up statuses: "
+    }
+  ],
+  "facts": {}
+}

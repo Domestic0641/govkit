@@ -108,6 +108,7 @@ export default function* turn({n, prompt: raw, id, cwd, meta}) {
     yield {text: 'Started its own planner session; I stay on this idea.'}; return;
   }
   // Live 4: route elsewhere
+  if (/^Write it as per-call choice only/.test(prompt) || /^The routed idea is now part of your intent/.test(prompt)) { yield {text: 'Understood.'}; return; }
   if (/^This second idea overlaps the first one, ([a-z0-9-]+)/.test(prompt)) {
     const a = prompt.match(/overlaps the first one, ([a-z0-9-]+)/)[1];
     yield* parts(`./osgk idea.intent ${slug} --owner ${q(words(prompt))}`, 'idea.intent');

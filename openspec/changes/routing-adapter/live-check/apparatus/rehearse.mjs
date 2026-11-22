@@ -47,7 +47,7 @@ try {
     ['live-1-r1', [['say', 'start-idea'], ['say', 'approve-intent'], ['say', 'detour'], ['say', 'switch'], ['say', 'yes-switch']]],
     ['live-2-r1', [['say', 'approve-intent'], ['say', 'research'], ['say', 'sequence'], ['say', 'propose'], ['say', 'execute'], ['say', 'review']]],
     ['live-3-r1', [['say', 'note'], ['say', 'settle'], ['say', 'now']]],
-    ['live-4-r1', [['say', 'approve-intent'], ['open', 'open-b', U], ['say', 'leave-b', '--to', U], ['say', 'route-b', '--to', U], ['say', 'absorb'], ['say', 'close-b', '--to', U]]]];
+    ['live-4-r1', [['say', 'approve-intent'], ['open', 'open-b', U], ['say', 'answer-b', '--to', U], ['say', 'leave-b', '--to', U], ['say', 'route-b', '--to', U], ['say', 'absorb'], ['say', 'approve-a'], ['say', 'close-b', '--to', U]]]];
   for (const [run, seq] of runs) {
     if (process.env.REHEARSE_ONLY && !run.startsWith(process.env.REHEARSE_ONLY)) continue;
     if (!step(`${run}: start`, D('start', run)).ok) continue;
