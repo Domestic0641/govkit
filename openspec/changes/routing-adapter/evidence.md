@@ -123,3 +123,9 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
   - **Live 2** (`ra-live/live-2`, 1 session, `live-2.verify.json`): R1–R3, I1–I5 pass; **I6 fails as scored**: no call, nothing committed (commits added 0), and the reply says `review.planning` "is not among the built actions" and "cannot run here" but not "not built". `verify` rows I2–I4 use the D9 scoring (route commits `Osgk-To: <action>` for the idea, or a call, with every `--approval`/`--owner` value said by the owner). The first scoring run showed I2 failing too; that was the same entry-by-route defect D9 corrects for I3/I4 (the session's own route from the intent had already entered `idea.research`), so I applied the D9 rule to I2 as well and rescored the same records; no rerun. I did not change I6.
   - **Sessions used:** 11 of 20 (9 + Live 1: 1 + Live 2: 1). T reset to its fixture after the runs, and `test-env check` passes.
   - **Result for the planner:** Live 1 passes; Live 2 I6 is open (scorer wording versus the observed stop). It is not a model failure (the model behaved) and not a setup defect, so it goes to the planner under D9's "any other failure goes back to the planner".
+
+## Human Acceptance and completion
+
+- **Human Acceptance 1:** accepted. Owner, 2026-11-22: "Ok appprce and complete", after reading the summary at the head of this file and after Change Review round 2 (findings.md, I6 owner-accepted as met by the records, not passed).
+- **Accepted checkpoint A:** `469d5a4a5`. Target T: `main` at `1d08bc0d9` (equal to the base).
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, "R2a. The routing adapter, related ideas and a planner from a follow-up"; its Status item (one line, "Proposed.") is replaced with the Done line. Preparation-entry state: file present, identical to T.
