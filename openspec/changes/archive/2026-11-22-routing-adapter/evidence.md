@@ -129,3 +129,5 @@ Paths are under `openspec-kit2/` (K). Baseline at 247f0911a: `check-framework`, 
 - **Human Acceptance 1:** accepted. Owner, 2026-11-22: "Ok appprce and complete", after reading the summary at the head of this file and after Change Review round 2 (findings.md, I6 owner-accepted as met by the records, not passed).
 - **Accepted checkpoint A:** `469d5a4a5`. Target T: `main` at `1d08bc0d9` (equal to the base).
 - **Origin item:** `roadmaps/action-framework/roadmap.md`, "R2a. The routing adapter, related ideas and a planner from a follow-up"; its Status item (one line, "Proposed.") is replaced with the Done line. Preparation-entry state: file present, identical to T.
+- **Practice archive:** passed against T `1d08bc0d9` with the roadmap file; pre-integration check `pass`, checked tree `38cfc4dbef2f347fb776385e8afa13ea72014e1b`. Saved at `/tmp/ra-rehearsal.json` (outside the repository).
+- **Archive:** `openspec/changes/archive/2026-11-22-routing-adapter`, `specsUpdated: false` (`skip_specs`). `--compare-synced` passed. Every relative link in the archived folder resolves; no incoming links to the active path. No unplanned large tests.
