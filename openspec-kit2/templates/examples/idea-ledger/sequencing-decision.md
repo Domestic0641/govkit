@@ -1,8 +1,8 @@
-# 5 · sequencing decision · idea.propose-sequence / single change
+# 2 · sequencing decision · idea.propose-sequence / single change
 
 <!-- Example (templates sitting, 2026-10-26; renumbered 2026-10-27): written on the second pass through idea.propose-sequence for the idea export-footnotes, after the owner returned and the intent was rewritten to what remained once another change had delivered item 2. -->
 
-entry: 5
+entry: 2
 kind: sequencing decision
 record: idea-ledger
 idea: export-footnotes

@@ -143,6 +143,15 @@ to an archived planner session, to reopen it), `wait`, `inspect`, `logs`,
 and workspaces that the driver or the kit creates in T's Paseo project, for
 at most 20 test sessions on Sonnet 5.5 medium.
 
+The approval for `change-write-and-planning-review` (its `design.md`,
+"Effect envelope") allowed the same Paseo commands as
+`routes-that-start-sessions`, plus starting reviewer sessions under the
+provider `pi-reviewer` (through `osgk session` and `reviewer-dispatch`), and
+`paseo stop` by the driver at a run's stop point, only on agents and
+workspaces that the driver or the kit creates in T's Paseo project, for at
+most 24 test sessions on Sonnet 5.5 medium, reviewer sessions included. A
+guarded-path flag on a reviewer session stops the batch.
+
 That change is a worked example: its `live-check.md` is the protocol,
 and its `live-check/apparatus/driver.mjs` is the driver. Once it is
 archived, find its folder under `openspec/changes/archive/` by the

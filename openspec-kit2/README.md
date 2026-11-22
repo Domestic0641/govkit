@@ -51,14 +51,17 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/action.mjs` | Runs the four planning actions (`osgk <action>`): admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write` and `review.planning`; admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/openspec-preflight.mjs` | Checks the pinned OpenSpec version, bootstrap or for an existing change, and writes nothing (helper `openspec-preflight`). `bin/lib/openspec.mjs` holds the pinned version and the CLI wrappers. |
+| `bin/plan-readiness.mjs` | Checks that a plan is complete and rehearses its archive in a temporary copy (helper `plan-readiness`; library `bin/lib/readiness.mjs`). |
+| `bin/reviewer-dispatch.mjs` | Decides isolation, starts one read-only reviewer under `pi-reviewer`, saves its result, post-checks the repository and closes the session (helper `reviewer-dispatch`; library `bin/lib/dispatch.mjs`). |
 | `bin/active-changes.mjs` | Lists the active changes with their files at each branch's tip (helper `active-changes`). |
 | `bin/active-change-paths.mjs` | Lists the paths each active change changes or may change, and those that given paths share with them (helper `active-change-paths`). |
 | `bin/openspec-show.mjs` | Runs `openspec show <name> --json` and adds the CLI's version (helper `openspec-show`). |
 | `bin/project-context.mjs` | Prints the project's inventory: OpenSpec's lists, the active changes, the default branch and the publication policy (helper `project-context`). |
 | `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
-| `bin/check-actions.mjs` | Checks the action commands and the six helpers without a model or a Paseo daemon. |
+| `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 

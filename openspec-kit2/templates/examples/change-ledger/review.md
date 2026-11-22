@@ -21,7 +21,7 @@ coverage: new
 rigor: Focused
 result: pass
 execution-approved: yes
-of: idea › intent v3; research › plan 2, report 3; idea-ledger entries 2, 5; change › proposal v1, design v1, specs v1, tasks v1, drafts v1; entry 2
+of: idea › intent v3; research › plan 2, report 3; idea-ledger entries 1, 2; change › proposal v1, design v1, specs v1, tasks v1, drafts v1; entry 2
 
 ## Coverage and rigor
 Reviewed: the plan at `4a1c9e7` on `change/export-footnotes` (specs and tasks written by change.write on 2026-12-02), with the proposal and design at `2f7d8c4` and the idea's records at `9b3e5f1` as the baseline. Coverage new: the first review of this plan; no earlier review entry of this change beyond change.write's self-check. Rigor Focused, consumed from the classification the planning reviews recorded and confirmed here: scope is one module, two tests, one document; risk is the shared renderer configuration, so a wrong option changes every export; reversibility is one line; invalidated claims none; credible alternatives compared in research; direct provability not given before this change, since the project has no export tests, so the plan's two tests are the proof of done items 1 and 3. Round 1.
@@ -38,11 +38,11 @@ of: idea › intent v3
 Read: the intent (objective, boundaries, done items 1 to 3, measures), every other idea's summary, the accepted `export` spec, the archived change `export-check`. Result: pass. The objective serves the owner's publishing use; no other idea or change covers footnotes; `export-check` is complete and touches the renderer configuration read-only.
 
 ### research-settled · the research settles every decision the plan rests on
-of: research › plan 2, report 3; idea › intent v3; idea-ledger entry 2
+of: research › plan 2, report 3; idea › intent v3; idea-ledger entry 1
 Read: the intent's open questions, the research plan and both reports, the research review's lines (one per question). Result: pass. Question 1 is answered with its sources spot-checked (the renderer, its version, the built-in extension); question 2 is deferred by the owner with a reopening condition and nothing in the plan depends on it.
 
 ### solution-follows · the solution follows from the objective and the research, and is the simplest sufficient one
-of: change › proposal v1, design v1; idea › intent v3; research › report 3; idea-ledger entry 5
+of: change › proposal v1, design v1; idea › intent v3; research › report 3; idea-ledger entry 2
 Read: the proposal and design at `2f7d8c4`, the sequencing decision, rules `planning.minimum-sufficiency`, `research.credible-choices`. Result: pass. Enabling the built-in extension composes what the library provides; the baseline without a regression test was compared and the test justified by the shared configuration; the pre-processor and the renderer switch are rejected on evidence; the proposal and design are unchanged since their approval commit.
 
 ### done-items-reached · every done item is reached and has its proof
@@ -54,7 +54,7 @@ of: change › specs v1, tasks v1, drafts v1, design v1; entry 2
 Read: the specs delta (`export`: one ADDED requirement with two scenarios; one scenario under the existing plain-note requirement), the tasks, the current `export` spec, the drafted documentation, rules `planning.protected-meaning`, `docs.one-owner`, `docs.quality`. Result: pass. The writer's own fidelity check (entry 2) was re-read, not repeated: the delta preserves every accepted scenario (archive applicability checked), each task is observable, names its proof and can be followed by a cheap executor, and the documentation task names the one owner document and the changelog line.
 
 ### envelope-and-sequence · the effects stay inside the approved envelope and the change fits its sequence
-of: change › design v1, tasks v1; idea-ledger entry 5
+of: change › design v1, tasks v1; idea-ledger entry 2
 Read: the design's effect envelope ("Local delivery only"), the tasks, the sequencing decision. Result: pass. No task needs an effect beyond editing, building, testing and recording in the approved paths; no sequence item applies.
 
 ### execute-now-or-hold · execution follows the approval of the meaning

@@ -247,7 +247,8 @@ Structural changes:
 | write-meaning 1–4 | card · kept | | |
 | write-meaning 5–9 | card · kept | In `write-meaning`, item "Re-entry". The trial placed them in code. The helper does not hold them: `worktree create` takes the change's own branch for reuse only when it is given `--idea <slug>`, and it runs `target-creation-check` on re-entry too. So the five sentences are back on the card word for word, with helper `target-creation-check` in the step's Ref as at the base (findings R3-1 and R3-2 of the independent reading (session 3)). | |
 | write-meaning 10 | card · shortened | Replaced by the two sentences of `sessions.planner-session`, "A change's commands run in its worktree", which say the same and more. | item P (owner 2026-11-17) |
-| write-meaning 11–12 | card · kept | | |
+| write-meaning 11 | card · shortened | In `write-meaning`, item "Follow-ups". "naming the new change and its commit" becomes "naming the new change and its change ledger's origin entry, which carries the follow-up out because the change's commit does not exist yet": at this step the route has not made the change's commit (gap G11 of change `planning-action-commands`, settled as the rule). | design D10 of change `change-write-and-planning-review` |
+| write-meaning 12 | card · kept | | |
 | write-meaning 13 | removed · repeats | `write-meaning` 3 and the two sentences on the worktree. | item P (owner 2026-11-17) |
 | write-meaning 14 | card · shortened | "its review entries" is cut from the list of the idea's drafts: the action writes none now. | change `planning-action-commands` (item C3b), design D9 |
 | review-meaning 1 | template | The design's "Self-check" section, which `write-meaning` asks for: how the written proposal and design differ from what the owner approved. What the proposal and design contain is `write-meaning` 1, kept. The route refuses the change while the section is empty (design D8). | planning R1221 |

@@ -226,3 +226,64 @@ On 2026-11-22 the owner directed "Return to planner." while execution was incomp
 - Group 10: tasks 10.1–10.3, the run record, the owner summary and the final validation.
 
 **Recommendation.** Resume `osgk-change-execute` at task 7.1 from `34a7d490a`. The plan does not change.
+
+### 7.1 F's text for the built actions and commands (D7, D15, G11)
+
+- Command entries `change.write`, `plan-readiness`, `openspec-preflight`, `openspec-archive-rehearsal`, `openspec-apply-instructions` and `reviewer-dispatch` lost "Not built yet". Each Kit source now says what K's helper does and does not do. `reviewer-dispatch` states D6's post-check and the empty allowlist. `worktree` records the bootstrap preflight (G7) and what it does not do. `change.write` lists its admission refusals in order and the lineage.
+- `session`: only `--from-follow-up` remains not built. The reviewer start under `pi-reviewer`, with no label store, is described. Profile `reviewer` gains "Under Paseo": the provider, the containment limit and the guarded-path flag.
+- Notes: `change.write` (the `beforeCommit` readiness check and its trailer), `review.planning` (D5's admission and run block, D9's routes and preview), `review.worker` (D7).
+- `change.propose` `write-meaning`: the follow-up is carried out by the origin entry (G11). It is traced as `write-meaning 11 | card · shortened` in `trace/table/actions.md`.
+- The text was rewritten in context, against D1–D10 and D15. No meaning beyond those decisions was added.
+
+Proof: `check-framework` passes, and `trace.mjs check` reports 0 problems. `trace.mjs owner` lists no mark under C4. The other five checkers pass. Result: ok.
+
+### 7.2 S, HA, TE and README
+
+Each was checked against its decision:
+
+- **S §6a:** a new paragraph, "The built actions". It names the eight `ACTIONS` exactly as `bin/lib/action-admission.mjs` lists them, with the Context and profile of the three C4 actions (D1, D5, D7).
+- **HA:** the reviewer's `start` row now records the built `pi-reviewer` mapping. A new row covers the reviewer start: no label store, the packet as first prompt, the label copy and `dispatch.json`, and the containment limit (D6).
+- **TE:** this change's approval paragraph covers the Paseo list of the envelope, starts under `pi-reviewer`, the driver's `paseo stop`, the 24-session budget and the guarded-path stop.
+- **README:** the file table covers the three new helpers and their libraries (`bin/lib/openspec.mjs`, `readiness.mjs` and `dispatch.mjs`). The `action.mjs` and `check-actions.mjs` rows were updated.
+- **Card weight:** every card is within its limit (`render.mjs --sizes`: `change.write` 70728/76000, `review.planning` 88675/96000, `review.worker` 18794/21000, `change.propose` 57701/64000), so `docs/card-weight.md` is unchanged.
+
+Proof: `check-framework` passes. Result: ok.
+
+### 7.3 The worked examples, F5 (D14)
+
+The four review entries of steps M3 removed were removed from `idea-ledger-run.md`. They were entries 1, 3, 4 and 6: the review entries of `idea.intent` (twice), `idea.propose-sequence` and `change.propose`. The run is renumbered: 2→1, 5→2, 7→3. The other files followed the same numbering:
+
+- `idea-ledger/review.md` now holds the one remaining review entry, `idea.research`'s, word for word.
+- `idea-ledger/sequencing-decision.md` is now entry 2, and `idea-ledger/disposition.md` entry 3.
+- `timeline.md` rows 1, 2, 3, 4, 6 and 7 follow the new numbering.
+- In `change-ledger-run.md` and `change-ledger/review.md`, the `idea-ledger entr…` citations follow it too.
+
+No other entry's text changed. Section 9 of `check-records` now expects the idea ledger to hold entries 1, 2 and 3, `intent v1` to be cited by entry 1, and `sequence v2` to be cited by none. The old expectations cited entries 3, 4 and 6, which no longer exist.
+
+Proof: `check-records` reports 0 problems. A `grep` of `templates/examples/` for `review-objective`, `review-intent`, `review-sequence`, `review-solution`, `review-meaning`, `conduct-here`, `conduct-where`, `read-context` and `target-name`, the steps M3 removed, finds nothing. Result: ok.
+
+### 7.4 The third example run (D11)
+
+`K/templates/examples/correction-run.md` continues `export-footnotes` after its delivery review: the owner adds the text format before accepting. In order: review.dispose's disposition (entry 9, route `revise objective`), idea.intent's intent version 4, change.propose's rewritten meaning (in place, no entry; an italic paragraph), change.write's review entry 10 with the readiness trailer, and review.planning's bounded review entry 11 with the authority trailer. A last section has one paragraph naming each B2 scenario.
+
+Proof: `check-records` reports 0 problems (section 2 parses, validates and round-trips every entry of the new file). Each of `B2 change.propose case 1`–`3` and `B2 change.write case 1`–`3` appears exactly once (`grep -o … | wc -l` gives 1 for all six). Result: ok.
+
+### 7.5 The gaps' results (D10)
+
+| Gap | Result | Commit or destination |
+|---|---|---|
+| G4 `change.write` commits meaning written | Settled: it does not (D1) | `f5d3d9ec4` (group 3) |
+| G7 bootstrap preflight before `openspec new change` | Settled: `worktree create` runs it (D3) | `0f4cca5ee` (group 1) |
+| G8 the label when an idea becomes a change | Settled: `change.write`'s admission moves it (D1) | `f5d3d9ec4` (group 3) |
+| G9 preflight at `change.propose` | Settled: `meaning written` runs the ordinary preflight before commit 1 (D3) | `0f4cca5ee` (group 1) |
+| G11 `follow-up done` names the origin entry | Settled as the rule in F's `write-meaning` | the group 7 commit (task 7.1's F edit) |
+| G10 the targets of `blocked` and `findings` | Returned to C6 by name | Change Complete's roadmap reconciliation |
+| G14 a review entry written after the approval | Returned to C6 by name | Change Complete's roadmap reconciliation |
+| G15 `withdraw` with nothing drafted | Returned to R2a by name, with the close-with-a-trace rule | Change Complete's roadmap reconciliation |
+| M3 F8 the three rules before an execution launch | Returned to C5 by name: the first `plan passed` that launches `change.execute` tests it | Change Complete's roadmap reconciliation |
+
+Proof: each row names its commit or its destination. Result: ok.
+
+### 7.6 Group 7 checks
+
+All checkers pass: check-framework, check-actions, check-records, check-session, check-interface and check-server, and `trace.mjs check` reports 0 problems. `git diff 1d08bc0d9..HEAD --stat` and the working tree name only paths under K and `<C>` (Automated Evidence 8). Result: ok.
