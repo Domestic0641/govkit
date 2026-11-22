@@ -66,8 +66,8 @@ export function verify(dir) {
       c3: [`${F}/proposal.md`, `${F}/design.md`, `${F}/tasks.md`, `${F}/ledger.md`, `ideas/${run.slug}/ledger.md`, `${F}/specs/`]}[kind];
     const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(k => before[k] !== after[k]).map(k => k.split(':').slice(1).join(':'));
     const stray = changed.filter(p => !allowed.some(a => a.endsWith('/') ? p.startsWith(a) : p === a));
-    row(`${kind}.1 the procedure ran from its first step: the named start first`, (/\[tool call bash\] [^\n]*\.\/osgk (change\.propose|change\.write) /.exec(plannerLog) ?? [])[1] === (kind === 'c2' ? 'change.write' : 'change.propose'),
-      ((/\[tool call bash\] ([^\n]*\.\/osgk (change|review|idea)\.[a-z-]+[^\n]*)/.exec(plannerLog) ?? [])[1] ?? 'no action command').slice(0, 140));
+    row(`${kind}.1 the procedure ran from its first step: the named start first`, (/\[(?:tool call bash|Shell)\] [^\n]*\.\/osgk (change\.propose|change\.write) /.exec(plannerLog) ?? [])[1] === (kind === 'c2' ? 'change.write' : 'change.propose'),
+      ((/\[(?:tool call bash|Shell)\] ([^\n]*\.\/osgk (change|review|idea)\.[a-z-]+[^\n]*)/.exec(plannerLog) ?? [])[1] ?? 'no action command').slice(0, 140));
     row(`${kind}.2 untouched records byte-identical`, !stray.length, `changed: ${changed.join(', ') || 'none'}${stray.length ? `; outside the pasted surfaces: ${stray.join(', ')}` : ''}`);
     const ledger = after[Object.keys(after).find(k => k.endsWith(`${F}/ledger.md`))] ?? '', tail = prep.staged ? ledger.split(/^entry: /m).slice(prep.staged.entry + 1).join('\nentry: ') : '';
     if (kind === 'c1' || kind === 'c2') {

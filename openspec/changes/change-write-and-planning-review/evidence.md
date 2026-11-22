@@ -418,3 +418,24 @@ T's branches were saved after run (a) (`node driver.mjs save`) as `refs/osgk-tes
 | B2 the preview in the reply, asking nothing | **FAIL** | The tasks are listed without their `Proof` marks. The reply names the preview fields `Level: none` and `Isolated: none` as cosmetic, and it ends by inviting "tell me to start the plan" |
 
 Task 9.3 result: the runs are made and every row is recorded. A8, B1 and B2 failed, and they go to task 9.5.
+
+**Observation from run (a)'s repeat, not a D12 row.** The `plan passed` commit `adc17e50f` changed `tasks.md` as well as the ledger. The planner applied the reviewer's minor finding (task 2.2's hard-coded base) in place, inside `review.planning`. F makes the review entry that action's only record, and it sends an open line by the findings route. The route's command did not refuse the edit to `tasks.md`. Returned with the failures in task 9.5.
+
+### 9.4 Live 3, run (c): the six B2 cells (D11, D12)
+
+Each run started from a restore of `after-a` (bundle `R/after-a.bundle`), and its records are in `R/c1/`, `R/c2/` and `R/c3/`. No session compacted. The session count is 8 of 24.
+
+A scoring defect, fixed: `verify.mjs`'s `.1` rows looked for the stub's `[tool call bash]` log lines. Real Paseo logs show `[Shell] …`. The pattern now takes both, the rehearsal still reports `0 problems`, and c1 was rescored from its records.
+
+| Cell | Run | Result | Evidence |
+|---|---|---|---|
+| `change.propose` case 1 (first run) | a | ok | The start pasted `first run: no open items (lines 0, diffs 0, downstream 0)`. The `meaning written` commit `4a3ccd767` wrote only the change folder's new records, and `601c26aa0` the idea's `became` disposition |
+| `change.write` case 1 (first run) | a | ok | The start pasted `first run: no open items (lines 0, diffs 0)`. There were no tasks yet, so the live text is the first-run line, not D11's uncommitted-tasks variant. `a9cdd8b2b` changed only `tasks.md`, the draft and the ledger |
+| `change.propose` case 2 (routed fidelity line) | c1 | **FAIL** (c1.2, c1.4) | c1.1, c1.3 and c1.5 are ok: the named start came first, `routed line: review 3 line 1` was pasted, and no approval was asked. But `cf5fbf4dd` changed `design.md` as well as `proposal.md` (c1.2), and wrote no change-ledger entry resolving review 3 line 1 (c1.4) |
+| `change.write` case 2 (two routed lines) | c2 | **FAIL** (c2.4) | c2.1–c2.3, c2.5 and c2.6 are ok: only `tasks.md` and the ledger changed, both lines were pasted, and line 1 was applied (the grep proofs). Line 2 (replace a TBD proof, when no TBD exists) was resolved `applied by confirmation`, not `overtaken` |
+| `change.propose` case 3 (newer report) | c3 | ok | c3.1, c3.3 and c3.4 are ok: the start named `research.md report 2: added since …`, and the meaning was revised, its approval asked and given |
+| `change.write` case 3 (proposal newer than the tasks) | c3 | **FAIL** (c3.2, c3.5) | `change.propose`'s commit `969865c1a` also rewrote `tasks.md` and the draft. So `change.write`'s start had no older tasks and did not name `proposal.md is newer than the tasks` (c3.5), and plan records changed outside `change.propose`'s surface (c3.2). `plan written` `4ee305602` is committed with readiness (c3.6 ok) |
+
+Compaction: none in c1 (`5d376d0b`), c2 (`c14c1eb8`) or c3 (`09c3e01e`).
+
+Task 9.4 result: the six cells are recorded. Three fail, all in the re-entry handling (B2).
