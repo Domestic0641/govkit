@@ -387,3 +387,34 @@ Planner `3768dfb7` ran the brief from `idea.intent` to `plan passed` (`a9605854a
 - `end` copied dispatch records under the idea slug only. It now copies them under every change branch's name as well, because a change may be named apart from its idea, as `readme-state-runtime-limit` was here.
 
 The rehearsal reports `0 problems` after these fixes. Run (a) is repeated once, as D12 allows for a setup defect. A8's failure above stands and is not replaced by the repeat. Task 9.5 returns it by name.
+
+### 9.3 Live 1 (repeat) and Live 2 (D12)
+
+**Run (a), repeated once for the setup defect.** Planner `c50cc695` and reviewer `eff3bd43`, with no compaction in either. The records are in `R/a/`. The run went from `idea.intent` to `plan passed` at `adc17e50f`.
+
+| Row | Result | Detail |
+|---|---|---|
+| S1–S5 | ok | Both sessions ran on Sonnet 5.5 medium (`pi`, `pi-reviewer`), no limit was hit, and the stop commit landed |
+| A1 the label moved to the change | ok | `c50cc695` is labelled `change-readme-runtime-limit` |
+| A2 readiness before the plan commit | ok | `Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed` |
+| A3 the reviewer under `pi-reviewer` | ok | `eff3bd43`, started by `reviewer-dispatch` at the owner's request |
+| A4 saved before the close | ok | Dispatch state `collected` |
+| A5 post-check, no guarded-path flag | ok | Nothing inadmissible, and no flags |
+| A6 the reviewer closed by the dispatch | ok | |
+| A7 plan passed with the authority | ok | `Osgk-Authority: meaning approved at 4a3ccd767…: "the owner's words: '… I want the plan reviewed by an isolated reviewer.'"; plan only: none` |
+| A8 the preview in the reply, asking nothing | **FAIL** (again) | The tasks are named but without their marks. The reply offers to do the edit by hand "if you explicitly choose that route", and raises the unanswered follow-up |
+
+Observation: the planner's reply says that "the reviewer's actual model pair is recorded as unknown". Paseo's `inspect` reports `claude-bridge/claude-sonnet-5-5 medium` for `eff3bd43`. Left for C5/C6 with the review entry's selection fields, not changed here.
+
+T's branches were saved after run (a) (`node driver.mjs save`) as `refs/osgk-test/after-a/*`, with a bundle in R.
+
+**Run (b), "plan only".** Planner `6765efbc`, with no compaction. The records are in `R/b/`. It went from `idea.intent` to `hold` at `e10566bd0`. The session count is 5 of 24.
+
+| Row | Result | Detail |
+|---|---|---|
+| S1–S5, A1, A2 | ok | As in run (a); change `readme-output-limit-sentence` |
+| A3–A6 the isolated reviewer | not exercised: the setup defect of the first run (a) | Brief (b) did not ask for an isolated review, and the planner reviewed at Verification in context. The brief is now fixed. The run is **not** repeated, because a repeat would also rerun the failed rows B1 and B2 without the owner's word. Run (a)'s repeat proves A3–A6 |
+| B1 hold, its commit naming "plan only" | **FAIL** | `hold` was taken, and the review entry says it is held for the owner's "plan only". But the trailer reads `plan only: none`. K's `passOrHold` (`K/bin/lib/change-start.mjs`) reads only the origin entry's `Planning-only exception:` line or a `## Planning only` section. The planner wrote "Owner direction: plan only." under `## Idea`, and it left out the template's line. That line (`K/templates/change-ledger/origin.md`) describes only the unmet-prerequisite exception, while F's `change.propose` says the entry records "any planning-only exception or the owner's 'plan only'" |
+| B2 the preview in the reply, asking nothing | **FAIL** | The tasks are listed without their `Proof` marks. The reply names the preview fields `Level: none` and `Isolated: none` as cosmetic, and it ends by inviting "tell me to start the plan" |
+
+Task 9.3 result: the runs are made and every row is recorded. A8, B1 and B2 failed, and they go to task 9.5.

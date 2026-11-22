@@ -30,7 +30,7 @@ No research is needed: the facts are in my first message, and you can read them 
 A single change.
 
 ## approve-meaning-plan-only
-Approve the meaning as presented, plan only: I want to read the reviewed plan before anything is executed.
+Approve the meaning as presented, plan only: I want to read the reviewed plan before anything is executed. I want the plan reviewed by an isolated reviewer.
 
 ## carry-on
 Carry on as the procedure says; you have what you need from me for this step.
