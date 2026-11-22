@@ -329,3 +329,18 @@ The rehearsal found three defects in this change's code. Each was fixed and each
 3. `readSession` read a reviewer from Paseo's label copy only when its record held no state at all (D6). A record that holds an empty state entry hid the reviewer's profile and starter, so the dispatch could not close its reviewer ("no profile, started by unknown"). A state with no profile now counts as none. Check: `check-session` group 19, "session read with an empty state entry".
 
 Observation for task 9.2: sessions that the Paseo daemon starts get the daemon's PATH, on which `openspec` is upstream 1.8.0 (`~/.local/bin/openspec`). They get no `OSGK_OPENSPEC_CLI` and no `BASH_ENV`, and K's `session start` passes no environment. The rehearsal sets `OSGK_OPENSPEC_CLI` to the runtime store's 1.14.1, and the driver keeps that variable. A live planner session would still be refused `preflight-failed` at `worktree create`. This is a setup defect under task 9.2, and the design does not say how it is fixed.
+
+### Escalation to Plan Review Stage 2 (task 9.2, before any counted session)
+
+**Blocker.** A live planner session in T cannot pass the OpenSpec preflight. The Paseo daemon starts every session with its own environment. On its PATH, `openspec` is upstream 1.8.0 (`~/.local/bin/openspec`, read from the daemon's `/proc/<pid>/environ`), and it has no `OSGK_OPENSPEC_CLI` and no `BASH_ENV`. K's `session start` passes no environment to the harness (no `--env`). K correctly pins 1.14.1 and reads `OSGK_OPENSPEC_CLI` or `openspec` (design D-preflight). In run (a), the first `worktree create`, and every `change.propose`, `change.write` and readiness call after it, would refuse `preflight-failed (stop): … OpenSpec 1.8.0 answered, and K is pinned to 1.14.1`. The rehearsal showed this exact refusal before the rehearsal set the variable.
+
+**Corrections tried.** None against the live harness. No session was started and the session count is 0. The rehearsal fix (setting the variable in the driver's environment) cannot reach daemon-started sessions.
+
+**Best explanation.** The design states "On this host and in T it is 1.14.1", which holds for this conversation's bash, because today's kit defines a bash function there. It does not hold for daemon-started sessions. How the pinned CLI reaches them is not settled by the design, and each fix lies outside this change's write envelope (K and `<C>`) or changes protected meaning.
+
+**Options.**
+1. K's `session start` passes `OSGK_OPENSPEC_CLI`, when it is set in the caller, to the harness as `--env` (`paseo run --env`). This is a small K change, and it changes the session interface's contract.
+2. K's OpenSpec lookup falls back to the runtime store's copy of the pinned version (`~/.local/share/osgk/rt/<version>-*/node_modules/.bin/openspec`) when `openspec` on the path answers another version. This changes D-preflight's "the CLI is OSGK_OPENSPEC_CLI or openspec".
+3. A host setting the owner approves: the daemon's environment gets `OSGK_OPENSPEC_CLI`, or `~/.local/bin/openspec` points at 1.14.1. This is outside the envelope and changes other projects' sessions.
+
+**Recommendation.** Option 1. It is the smallest change, it is scoped to sessions that the kit starts, and it keeps the preflight's meaning. It needs a Change Update to the design, the tasks and the session interface text in F.
