@@ -79,16 +79,17 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     const addedKeys = new Set(added.map(pieceKey));
     for (const e of rec.entries) if (addedKeys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
-    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+    const fresh = newEntries(after, before);
+    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: fresh.map(e => `${get(e, 'record')}/${get(e, 'kind')}`), entries: fresh.map(e => ({kind: `${get(e, 'record')}/${get(e, 'kind')}`, outcome: get(e, 'outcome') ?? null, text: serializeEntry(e)}))});
   }
   return {files, others, tip: ideas?.tip ?? null};
 }
 
 // Step 7: the message of schema §7.
 // context: the Osgk-Context line's value when the route settled a reset (Sb D1; S §7), else null.
-export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null}) {
+export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null, direction = null, destination = null}) {
   const head = `${action} → ${route.to}: ${decided.at(-1)?.answer ?? route.name}`;
-  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
+  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...(direction ? [`Osgk-Direction: ${direction}`] : []), ...(destination ? [`Osgk-Destination: ${destination}`] : []), ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
   return `${head}\n\n${t.join('\n')}\n`;
 }
 
