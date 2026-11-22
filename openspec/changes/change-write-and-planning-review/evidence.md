@@ -1,5 +1,20 @@
 # Evidence: change-write-and-planning-review (item C4)
 
+## Summary for the owner
+
+**Built and checked without a model (Automated Evidence 1–8): all pass.** `change.write`, `plan-readiness`, `review.planning` with `hold` and `plan passed`, `reviewer-dispatch`, the reviewer session under `pi-reviewer`, and the six B2 scenarios all have no-model checks. K's six checkers and `trace.mjs check` pass at the tip, and the scope diff names only K and this change's folder (task 10.3).
+
+**Live runs in T: 8 of the 24 allowed sessions, all Sonnet 5.5 medium.** No guarded-path flag was raised and no time limit was hit.
+
+- **The reviewer path works.** In the setup check and in run (a), a reviewer started under `pi-reviewer` and its whole result was saved before it closed. The post-check passed, no guarded path was flagged, and the dispatch closed the session.
+- **Live 1 (run a): partly passes.** The label moved to the change, readiness ran before the plan commit, and `plan passed` recorded the owner's approval with no owner stop. **Fails:** the planner did not relay the acceptance preview and asked the owner a question (A8), in both runs. The review was isolated because the brief asked for it, at Verification rigor, not Focused as Live 1 says (RF-L1).
+- **Live 2 (run b): fails.** `hold` was taken, but its commit says `plan only: none` (B1), and the reply again dropped the preview (B2).
+- **Live 3 (run c): three of six cells pass.** Both first runs pass, and so does `change.propose` with a newer research report. **Fail:** a routed correction to `change.propose` edited the design and recorded no resolution (c1); a moot line was marked "applied by confirmation", not "overtaken" (c2); `change.propose` rewrote the tasks, so `change.write` had nothing newer to detect (c3).
+
+Nothing was rerun. Every failure is returned by name to the planner (task 9.5's table), who decides on Change Update or a roadmap update.
+
+**What to look at (Human Acceptance 1):** T's session list in Paseo, project `paseo-remote-exec-v2`. It shows the eight sessions of these runs: planners `3768dfb7`, `c50cc695`, `6765efbc`, `5d376d0b`, `c14c1eb8` and `09c3e01e`, and reviewers `bcae51c7` and `eff3bd43` (the reviewer named `reviewer · review.worker · change readme-runtime-limit`). Each is closed. The raw records are in `~/.cache/osgk-work/c4-live/`.
+
 Results in the order of [`tasks.md`](tasks.md), each under the Automated Evidence or Live item of [`proposal.md`](proposal.md) it serves. Independent review and Human Acceptance are pending.
 
 ## Delivery record
@@ -439,3 +454,49 @@ A scoring defect, fixed: `verify.mjs`'s `.1` rows looked for the stub's `[tool c
 Compaction: none in c1 (`5d376d0b`), c2 (`c14c1eb8`) or c3 (`09c3e01e`).
 
 Task 9.4 result: the six cells are recorded. Three fail, all in the re-entry handling (B2).
+
+### 9.5 Acting on the results: every failure returned by name
+
+No failed row was repeated. Each one returns to the planner (Plan Review Stage 2) with its cause and a candidate fix. The planner decides whether a fix belongs in this change, through Change Update, or in a roadmap update.
+
+| Ref | Failure | Kind | Cause | Candidate fix (the planner decides) |
+|---|---|---|---|---|
+| RF-A8 | A8: the reply drops the preview's marks and asks the owner (runs a ×2) | Boundary row, run (a) | The route prints the full preview. After `not-built`, the planner summarizes it and offers manual execution | The route's output or the card tells the agent to relay the preview as printed and to end without a question. Otherwise this goes to C5 with `change.execute` |
+| RF-B2 | B2: the same in run (b) after `hold` | Boundary row, run (b) | As RF-A8, and the reply ends with an invitation to start | As RF-A8 |
+| RF-B1 | B1: the hold trailer says `plan only: none` although the owner said "plan only" | Boundary row, run (b) | `passOrHold` reads only `Planning-only exception:` or `## Planning only`. The origin template's line covers only the unmet-prerequisite exception, so the planner wrote "Owner direction: plan only." elsewhere | The template's line also names the owner's "plan only" (F's `change.propose` already says this), or the reader also takes the authority's words. A K fix inside D9 |
+| RF-c1 | c1.2, c1.4: `change.propose` re-entry changed `design.md` beyond the routed line, and wrote no entry resolving review 3 line 1 | B2 | The agent's handling. The `meaning written` route accepted a commit with no resolution of the pasted line | The route refuses re-entry without a review entry resolving each pasted line, as `lines-open` does. That is the re-entry handling, so Change Update |
+| RF-c2 | c2.4: the moot line resolved `applied by confirmation`, not `overtaken` | B2 | Wording of the resolution. The intent (no stale correction applied) was met | Either accept it as a pass by meaning, or make the route's check name the allowed resolutions. The planner judges |
+| RF-c3 | c3.2, c3.5: `change.propose` re-entry rewrote `tasks.md` and the draft, so `change.write` saw no older tasks | B2 | `meaning written` does not refuse plan files in its commit | The route refuses `tasks.md`, `drafts/` and `specs/` changes on re-entry (a mirror of `meaning-edited`). That is the re-entry handling, so Change Update |
+| RF-L1 | Live 1's "isolated review at Focused rigor" is not met as worded. The repeat run (a)'s review was isolated at the owner's request, at Verification rigor | Plan text and setup | A one-sentence idea is Verification under F, so no brief of this size reaches Focused. To exercise the dispatch, Execute changed brief (a) and D12's sentence (task 9.3). The proposal was not edited, and the change departs from its Live 1 wording | The planner accepts the owner's-request trigger as proving Live 1's obligation (rows A3–A6 pass), or asks for a larger idea, or a Change Update of Live 1's wording. Execute's D12 edit is to be confirmed or reverted |
+| OB-1 | `review.planning`'s `plan passed` commit changed `tasks.md` (run a repeat) | Observation | The route checks lines and authority only, and does not check a plan edit at route time | The route refuses a change outside the ledger (`plan-moved` at the route) |
+| OB-2 | The planner reports the reviewer's actual pair as unknown | Observation | `inspect` reports the pair, but the review entry's selection fields are not filled from it | C5/C6, with the review entry's selection fields |
+| OB-3 | K's `byMarker` and `hasLabel` list without `-g` | Observation | As in task 9.2's readiness | Out of the live rows. Planner's call |
+| OB-4 | D3's reopen case (`send` to a closed session keeps `OSGK_OPENSPEC_CLI`) | Not observed | No run reopened a closed session | It stays open, as D3 says |
+
+Task 9.5 result: every failure (and RF-L1) is returned by name. None was fixed or rerun.
+
+### 10.1 The run record
+
+- **Tip under test:** K at `450fe9605`. Later commits changed only `<C>`: the apparatus, the briefs and these records. T was built from `~/Dev/paseo-remote-exec` at `46aa3f71c` with `node K/bin/test-env.mjs build --replace`, by `driver.mjs rebuild` and `start`, with `OSGK_OPENSPEC_CLI` set to the runtime store's 1.14.1.
+- **Commands:** `node <C>/live-check/apparatus/driver.mjs readiness | start <run> | say <run> <key> | save | end <run> | verify <dir>`. The run (a) repeat reused `R/a/`, and the first run (a) was moved to `R/a-first/`.
+- **Asked for and observed:** every session asked for `claude-bridge/claude-sonnet-5-5` `medium` (role planner, tier default, from T's `.osgk/model-roles.yaml`). Paseo reported the same for all 8:
+
+| Run | Session | Provider | Pair observed | Stop commit |
+|---|---|---|---|---|
+| readiness | `bcae51c7` reviewer | pi-reviewer | sonnet-5-5 medium | (setup check, no commit) |
+| a (first) | `3768dfb7` planner | pi | sonnet-5-5 medium | `a9605854a` plan passed |
+| a | `c50cc695` planner | pi | sonnet-5-5 medium | `adc17e50f` plan passed |
+| a | `eff3bd43` reviewer | pi-reviewer | sonnet-5-5 medium | (dispatch) |
+| b | `6765efbc` planner | pi | sonnet-5-5 medium | `e10566bd0` hold |
+| c1 | `5d376d0b` planner | pi | sonnet-5-5 medium | `cf5fbf4dd` meaning written |
+| c2 | `c14c1eb8` planner | pi | sonnet-5-5 medium | `940d82ee6` plan written |
+| c3 | `09c3e01e` planner | pi | sonnet-5-5 medium | `969865c1a`, `4ee305602` plan written |
+
+- **Session count:** 8 of 24 (`R/budget.json`). No guarded-path flag was raised and no time limit was hit. Every session was closed at the run's end.
+- **Raw records:** `R` = `~/.cache/osgk-work/c4-live/`. It holds `readiness/`, `a-first/`, `a/`, `b/`, `c1/`, `c2/`, `c3/` (each with `run.json`, `verify.json`, snapshots, session copies and dispatch records) and `after-a.bundle`. None of it is committed.
+
+Task 10.1 result: ok.
+
+### 10.3 The final checks
+
+At the tip: check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. `trace.mjs owner` lists nothing under C4. `node .openspec-kit/bin/openspec-native.mjs validate change-write-and-planning-review --strict` reports the change valid (`skip_specs`, zero deltas). `git diff 1d08bc0d9..HEAD --name-only` names only paths under `openspec-kit2/` and this change's folder (Automated Evidence 8). Result: ok.
