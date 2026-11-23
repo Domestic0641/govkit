@@ -92,3 +92,33 @@ Recorded on 2026-11-23 by the planner session (`c7081bec`), at the return from t
 - No change to D3, D4 or D6. Plan meaning is unchanged, so no Change Update is needed.
 - Group 3 applies, because of the Sonnet run's scoring fail: tighten `change.write` against a task proof that contradicts the material the task copies, then repeat the Sonnet run once.
 - Execution resumes at task 2.4's tick.
+
+## Round 3: Execute escalation 1 (task 3.2)
+
+### Preflight
+
+- **Entry:** automatic return from Change Execute (session `7b2f46c2`) to this planner session, at `c1e246d2e`, clean. Escalation in `evidence.md` section 3.2.
+- **Blocker:** the repeat planning run `a-r2` (5 of 30) stopped before `plan passed`. K's `plan-readiness` check 1 refused a no-delta plan because the Sonnet planner did not set `skip_specs: true`. Run `a-l2`'s planner had set it, from upstream OpenSpec's instructions. K never names `skip_specs` to a planner, and check 1's message does not say how a no-delta change passes.
+- **Count:** a genuinely new blocker, not a recurrence of RF1 to RF10 or the B5 decision. Correction cycle 1 of 2. Round count: a new count for the escalation.
+- **Safety:** not a safety escalation.
+
+### Stage 2 disposition
+
+**Cause:** a kit gap. A correct no-delta design can pass readiness only when the planner already knows an upstream marker that K never names. This is a defect in the `change.write` / `review.planning` path that C5 builds on, and B5's repeat cannot be scored until a plan passes.
+
+| Option (executor's) | Disposition | Reason |
+|---|---|---|
+| 1. Another planning run as a setup variance | Rejected | It repeats the same approach. Success would depend on the planner happening to know the marker, which is not a credible correction (recovery standard). |
+| 2. Fix K first, then repeat | **Accepted** | It removes the cause: F's `change.write` names the marker, and check 1's refusal says how a no-delta plan passes. A credible chance of working for any planner. |
+| 3. Add an owner answer to brief a | Rejected | It needs invented owner words, and it would hide the kit gap rather than fix it. |
+| 4. Waive the scored repeat | Rejected | It narrows proof, and option 2 makes that unnecessary. |
+
+**Class:** a correction within protected meaning. The outcome, acceptance and the B5 proof obligation are unchanged. The writes are in K, inside the effect envelope. The repeat uses one more session (6 of 30), inside the budget. Group 3's "limited to the causes named" is widened only by this one gap, which stops the scored repeat itself. No owner question is needed (skill, "Change Execute escalations only").
+
+**Route:** Change Update in this session. Coverage: `bounded`. Changed: task 3.2 (the fix before the repeat) and D1, "After a fail", one clause. Nothing else changes.
+
+**Minimum sufficiency:** one F sentence, one message line and one checker case. No new work beyond what makes the repeat scoreable.
+
+### Round 3 review (context-integrated, bounded)
+
+The corrected task 3.2 and D1 clause name the fix, its trace and its proof, and keep the repeat and D1's scoring as before. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 3.2.
