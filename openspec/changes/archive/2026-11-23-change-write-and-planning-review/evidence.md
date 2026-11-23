@@ -688,3 +688,8 @@ check-framework, check-actions, check-records, check-session, check-interface an
 - **Links:** every Markdown link in the archived change points to a file in the same folder and is unchanged; no other file in the repository links to the old active path. No link rewrite was needed. The Done Status link for C4 in `roadmaps/action-framework/roadmap.md` resolves to this archive folder.
 - **Capabilities:** none synchronized, migrated or retired.
 - **Waived or not applicable:** none waived. The pre-integration check at the integrated tree is recorded at integration (see §18 if present).
+
+## 18. Change Complete: pre-integration check at the integrated tree (2026-11-23)
+
+- **Qualification:** **A** = `396afab12f678f90ce37a8dc8fc9c99fb9dc3722`; **T** = `main` = `origin/main` = `f0da21316b41424634fb99468b72b2f02bb99636`, an ancestor of **C**; so the integrated tree **I** is **C**'s tree, `db17d9cdb0d75600b6dc2d3714739c81ebfa056b` (the completion commit `35052019e`, before this section). Step 5's checked tree **X** = `5b3409778f072737fbf4f7e83073f12debdb0f7f`. Planning base **B** = `1d08bc0d9bedeff5f79e59b8d7fd71edd28e9d9f`.
+- **Result:** `./osgk integration-check run --ref <throwaway two-parent commit of I> --practice /tmp/osgk-c4/rehearsal-saved.json`: `pre-integration check: reused from 5b3409778f072737fbf4f7e83073f12debdb0f7f`, reason `only-evidence-differs`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, command `node scripts/pre-integration-check.mjs`. This is a reuse, not a fresh pass: **I** differs from **X** only in this change's archived `evidence.md` and the roadmap Done edit already inside **X**.
