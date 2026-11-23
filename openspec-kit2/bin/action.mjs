@@ -21,7 +21,7 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, reviewedPlanRefusal, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
@@ -188,7 +188,7 @@ export const BEFORE_COMMIT = {
     return {trailer: readinessTrailer(r)};
   },
   // C4 D9: lines-open, no-approval; the trailer Osgk-Authority
-  'review.planning/plan passed': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+  'review.planning/plan passed': o => { const drafted = ledgerOf(o.wt, o.name).drafted; return planOnlyLedger(o) ?? reviewedPlanRefusal({...o, drafted}) ?? passOrHold({...o, drafted}); },
   'review.planning/hold': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
   // C5 D8: review.delivery's routes commit the change ledger only; the delivery under review is the delivery commit's
   'review.delivery/delivery passed': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),

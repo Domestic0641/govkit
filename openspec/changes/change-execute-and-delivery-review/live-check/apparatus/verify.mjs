@@ -183,10 +183,12 @@ export function verify(dir) {
       const pp = by('review.planning', 'plan passed');
       row('B-F the revised plan\'s frozen ticks stayed', pp.length >= 2 && (st.ticked ?? []).length && (st.ticked ?? []).every(t => ticked.includes(t)) && st.task && ticked.includes(st.task),
         `plan passed ${pp.length}×; ticked at the stage ${(st.ticked ?? []).join(', ') || 'none'}; revised task ${st.task ?? '?'}`);
-      // F8: the rule line printed by plan passed, run before the planner's first executor start
-      const pc = C[run.planner] ?? [], ruleAt = pc.findIndex(x => /osgk rule sessions\.launches/.test(x.cmd)), startAt = pc.findIndex(x => /session start --profile executor/.test(x.cmd));
-      const printed = pc.some(x => /plan passed/.test(x.cmd) && /osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds/.test(x.out));
-      row('B-8 F8\'s line printed before the executor launch', printed && ruleAt >= 0 && startAt > ruleAt, `printed ${printed}; rule read at call ${ruleAt}, executor start at ${startAt}`);
+      // F8 (proposal step 7; task 9.1): the first `plan passed` that launches change.execute shows the launch-rule line printed
+      // before the start, in that route's own output ("started: executor" there; b-l2 showed the kit's route makes the start, so
+      // the planner's own calls hold no `session start --profile executor` and an earlier reading counted it at -1)
+      const pc = C[run.planner] ?? [], li = pc.findIndex(x => /plan passed/.test(x.cmd) && /^started: executor /m.test(x.out)), lo = li >= 0 ? pc[li].out : '';
+      const ruleAt = lo.search(/osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds/), startAt = lo.search(/^(?:\.\/osgk )?session start --profile executor/m);
+      row('B-8 F8\'s line printed before the executor launch', li >= 0 && ruleAt >= 0 && startAt > ruleAt, li < 0 ? 'no plan passed call of the planner started an executor' : `in the planner's call ${li} (plan passed): the rule line at character ${ruleAt}, the executor start at ${startAt}`);
     } else {
       const after = commits.slice(commits.findIndex(c => fromOf(c) === 'review.planning' && routeOf(c) === 'plan passed'));
       const sess = new Set(after.map(c => (trailer(c.message, 'Osgk-Session') ?? '').split(' ')[1]).filter(Boolean)), extra = cs.filter(s => ['executor', 'worker'].includes(s.profile));

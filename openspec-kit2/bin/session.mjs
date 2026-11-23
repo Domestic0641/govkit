@@ -729,6 +729,14 @@ const runOp = (fn, ok) => argv => {
   console.log(json ? JSON.stringify(r, null, 2) : showOp(r));
   process.exit(ok.includes(r.result) ? 0 : 1);
 };
+// C5 D4: when an execute.worker session of a change stops, the wait prints its record check (the paths its record wrote
+// against the paths its entries claim, and whether it returned), so the dispatching session has it before it reads the unit.
+export function workerRecordCheck(ref, read = r => readSession(r)) {
+  let s; try { s = read(ref); } catch { return null; }
+  const target = s?.label?.target ?? '';
+  if (s?.profile !== 'worker' || !s.unit || !/^change \S/.test(target) || !s.place) return null;
+  try { return EX.renderRecordCheck(EX.recordCheck({wt: s.place, name: target.slice(7), reference: ref, unit: s.unit, file: typeof s.record === 'string' && s.record.startsWith('/') ? s.record : null})); } catch { return null; }
+}
 function waitMain(argv) {
   const {o, pos, bad} = opts(argv, ['--ceiling']);
   if (argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(0); }
@@ -736,8 +744,9 @@ function waitMain(argv) {
   if (o.ceiling !== undefined && !/^[1-9]\d*$/.test(o.ceiling)) bad.push('missing-option (retry-safe): --ceiling is a whole number of minutes');
   if (bad.length) { console.log(o.json ? JSON.stringify({result: 'refused', problems: bad}) : ['refused', ...bad].join('\n')); process.exit(1); }
   const out = doWait(pos, {ceiling: o.ceiling ? Number(o.ceiling) : null});
+  for (const [ref, w] of Object.entries(out)) if (w.result === 'finished' || w.result === 'failed') { const rc = workerRecordCheck(ref); if (rc) w.recordCheck = rc; }
   if (o.json) console.log(JSON.stringify(out, null, 2));
-  else console.log(Object.entries(out).map(([ref, w]) => [`${ref}: ${w.result}`, ...(w.reason ? [`  reason: ${w.reason}`] : []), ...(w.lastReply ? ['  last reply:', ...w.lastReply.split('\n').map(l => `    ${l}`)] : [])].join('\n')).join('\n'));
+  else console.log(Object.entries(out).map(([ref, w]) => [`${ref}: ${w.result}`, ...(w.reason ? [`  reason: ${w.reason}`] : []), ...(w.lastReply ? ['  last reply:', ...w.lastReply.split('\n').map(l => `    ${l}`)] : []), ...(w.recordCheck ? [w.recordCheck] : [])].join('\n')).join('\n'));
   process.exit(Object.values(out).every(w => w.result === 'finished') ? 0 : 1);
 }
 

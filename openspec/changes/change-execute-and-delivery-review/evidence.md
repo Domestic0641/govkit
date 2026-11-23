@@ -288,3 +288,48 @@ The driver (`live-check/apparatus/driver.mjs`) has three additions for run (b): 
 No-model rehearsal (`node live-check/apparatus/rehearse.mjs --only=bc`, with the stub harness and canned executor, worker and planner turns): 0 problems. Every row of b-r1 and c-r1 passed, and C-2 found the same route commits and entry kinds in both runs. Mutant (`--mutant`, a copy of K whose tick has no `not-verified` refusal): B-T failed ("no passing Verification: 1.1, 1.2"), as required. One earlier rehearsal of run (b) stopped short (task 1.3 still open after the restart, and no delivery passed). That run was not kept, so its cause is not known; two later runs passed. Stub timing is the suspected cause, but this is unconfirmed.
 
 A defect found by the rehearsal and fixed in K: `session find` gave no profile for a worker launched moments before, whose state was not yet readable. `execution-stop` therefore left that worker running, and its writes landed after the transition commit. `findSessions` (`bin/session.mjs`) now takes a worker's or an executor's profile from the label copy when no state gives one; a planner still needs its request (Sb task 1.2). A new `check-session` group 11 case covers this. check-session, check-execute (55.9 s), check-actions, check-framework, check-records, check-interface, check-server and `trace.mjs check` all report 0 problems.
+
+## 11.2 Run (b): diagnosis of `b-l2` and the preparation for `b-l3`
+
+Plan Review round 4 sent execution back to task 11.2. `driver.mjs end b-l2` was not run again: it had finished at 18:26.
+
+### (1) The failed `b-l2` rows that do not follow from the missed interruption
+
+Each was diagnosed from `R/b-l2/` alone, without a model.
+
+| Row | What the records show | Class | Action |
+|---|---|---|---|
+| B-T "ticked (none) of 1.1 … 4.1" | The executor ticked all seven tasks in the worktree (calls 24–34 of `d71e3dfc`), but nothing was committed when `end` took its `after` snapshot: `after/refs.txt` has the change branch at `98e5ea4`. The stopped executor's turn ran on and committed `bb02e9f` (`change.execute → review.delivery: yes`, 18:25:51) after the snapshot. At that commit the seven tasks are ticked, and each has an evidence entry whose Verification begins `pass`. | A consequence of the missed interruption: `paseo stop` did not end the turn, and the run was ended while that turn was still committing. | None. |
+| B-W "record checks missing" | The executor collected its workers with `osgk session wait` (call 19). The wait printed each worker's last reply and no record check, and the executor read the units directly (call 20). The kit printed a record check only from a later `change.execute <name>`, which nothing told the executor to run. The card asks for the record inspection before a unit is used (`delegate-tasks`, "When a worker session stops"). | A kit defect. | Fixed in K: when an `execute.worker` session of a change has finished or failed, `osgk session wait` prints that worker's record check (`workerRecordCheck` in `bin/session.mjs`; text and `--json` output). New `check-execute` group 9 case: the wait's record check for a worker, and none for an executor or a non-change target. |
+| B-8 "executor start at -1" | The `plan passed` route started the executor itself. Call 52 of the planner `679120b6` shows the rule line, then `session start --profile executor …`, then `started: executor d71e3dfc…`. The verifier looked for that start only in the planner's own commands, so it found none. | A verifier defect. | Fixed in `verify.mjs`: B-8 now reads the output of the first `plan passed` call that started an executor (`started: executor`), and needs the F8 rule line to come before the start line there. That is F8 as proposal step 7 and task 9.1 state it. B-8 now passes on `b-l2` (call 52: rule line at character 4553, start at 4619). |
+
+The records showed one more defect, not tied to a row. The first `plan passed` (`1735206`) committed a review entry that read "Reviewed commit d3c7228 plus the uncommitted plan …". `change.execute` reads only `reviewed commit: <sha>`, so the new executor refused `no-plan-passed`, and the planner had to pass the plan again (`98e5ea4`). This is a kit defect, because the route admitted an entry that its successor refuses. Fixed in K: `review.planning --route "plan passed"` now refuses `reviewed-commit (retry-safe)` unless the drafted entry's `reviewed commit:` line names the current plan commit (`reviewedPlanRefusal` in `bin/lib/execute.mjs`). The refusal says which line to write. New `check-execute` group 1 case: the full and short SHA are admitted, and both refusal forms are covered.
+
+`b-l2` was judged again with the corrected verifier. `R/b-l2/verify.json` now fails S4, B-T, B-D, B-W, B-R, B-S and B-F, and passes B-8. The earlier judgment is kept as `R/b-l2/verify-before-11.2-diagnosis.json`. S4, B-D, B-R, B-S and B-F follow from the missed interruption: the run never reached the restart, the staging or `delivery passed`.
+
+### (2) The interruption point set by the brief (D12)
+
+- `briefs/run-b.md`: in `approve-meaning`, the owner tells the executor to start the two workers for the first wave of independent units, then end its turn without waiting for them or ticking, and report which units it handed out. The events paragraph now uses `--until workers`.
+- `driver.mjs`:
+  - `say <run> <key> --until workers` returns once the change's executor is `idle` with at least two workers started. It logs `workersStarted` with the workers, their units and states, and the tick count.
+  - `interrupt` runs `paseo stop` only when a turn is still running. It then waits until both the harness and the kit read the turn as ended, and only then runs `session close`.
+- No-model rehearsal: `node live-check/apparatus/rehearse.mjs --only=b` reports `0 problems`, twice (the second run after the brief's final wording). In the first run, the driver returned on `workersStarted` with two workers running and 0 ticks. The interrupt skipped the stop ("the turn had ended") and `close` returned `closed`. All rows passed, B-8 under the corrected reading included.
+
+### (3) Two workers
+
+The approval message asks for two workers in all, not more, and the executing sessions do every other task themselves.
+
+### (4) Session projection before `b-l3`
+
+`R/budget.json` counts **17** sessions so far: a 1, a-l2 1, b5-sonnet 1, b5-haiku 1, a-r2 1, a-r3 1, b5-sonnet-r3 1, b 5, b-l2 5. Plan Review round 4 estimated "about 21". The budget file is the driver's count, and it agrees with the counts already recorded above.
+
+| Run | Planner | Executors | Workers | Reviewers | Total |
+|---|---|---|---|---|---|
+| `b-l3` | 1 | 3 (the first; the fresh one after the interruption; the one after the revision) | 2 (two in all) | 0–3 (in context at Verification rigor, as in `b-l2`; isolated if the rigor is higher) | 6–9 |
+| (c) | 1 | 0 | 0 | 0–1 | 1–2 |
+
+Projection: 17 + 6–9 + 1–2 = **24–28 of 30**. It does not exceed 30, so `b-l3` may start. This holds only if the executors keep to two workers. An extra worker or a repeat of (c) would leave 2–6 sessions of margin.
+
+### Checkers
+
+check-execute (group 1 and 9 cases added), check-session, check-actions, check-framework, check-records, check-interface, check-server and `trace.mjs check` all report 0 problems.

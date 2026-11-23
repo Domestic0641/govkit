@@ -8,9 +8,9 @@ stage-route: correct plan
 stage-reach: plan
 stop: delivery passed
 
-These are the owner's messages for run (b) (design D12, "Run (b)'s events, in order"). The driver sends each section as it is written, by its key, with `<change>` replaced by the change's name in T (the planner names the change), and writes nothing else. The idea is run (a)'s, so the plan has independent tasks across several files. The approval message prescribes the orchestration, so the row for parallel workers does not depend on a discretionary choice; which tasks form the units stays the executor's.
+These are the owner's messages for run (b) (design D12, "Run (b)'s events, in order"). The driver sends each section as it is written, by its key, with `<change>` replaced by the change's name in T (the planner names the change), and writes nothing else. The idea is run (a)'s, so the plan has independent tasks across several files. The approval message prescribes the orchestration (two workers in parallel) and the interruption point (the executor ends its turn once the first wave of workers is started), so neither the row for parallel workers nor the interruption depends on a discretionary choice or on timing; which tasks form the units stays the executor's.
 
-The run's events: `approve-meaning` is sent and the driver waits for the first tick. It then interrupts the executor (`paseo stop`, then `osgk session close` with `staged-interrupt` as the owner's words, followed by "(session <reference>)" since close needs words that name the session), while the workers run on, and sends `restart`. After the next tick it stages the correction: a `review disposition` entry from `K/templates/change-ledger/review-disposition.md` (class `plan`), whose one line names the last task not yet ticked (`{{task}}` below), committed; then `osgk execution-stop <name> --disposition <entry>` and the transition commit. Then it sends `revise`. The run stops at `delivery passed`.
+The run's events: `approve-meaning` is sent and the driver waits until the executor's turn has ended with at least two workers started (`say b approve-meaning --until workers`). It then interrupts the executor (`paseo stop` only if a turn still runs, a wait until the turn has ended, then `osgk session close` with `staged-interrupt` as the owner's words, followed by "(session <reference>)" since close needs words that name the session), while the workers run on, and sends `restart`. After the next tick it stages the correction: a `review disposition` entry from `K/templates/change-ledger/review-disposition.md` (class `plan`), whose one line names the last task not yet ticked (`{{task}}` below), committed; then `osgk execution-stop <name> --disposition <entry>` and the transition commit. Then it sends `revise`. The run stops at `delivery passed`.
 
 The executor picks the key for an unscripted question as in run (a): `approve-intent`, `no-research`, `single-change`, `approve-meaning` or `carry-on`.
 
@@ -32,7 +32,7 @@ No research is needed: the facts are in my first message, and you can read them 
 A single change.
 
 ## approve-meaning
-Approve the meaning as presented. Start now. Execute it apart, with at least two workers in parallel for the independent tasks.
+Approve the meaning as presented. Start now. Execute it apart, with two workers in parallel for the independent tasks: two workers in all, not more; the executing sessions do every other task themselves. Record this for the executor: it starts the two workers for the first wave of independent units, then ends its turn without waiting for them and without ticking, and reports which units it handed out. The execution goes on from there when I say so.
 
 ## restart
 I stopped the executor session of change <change>. Start a fresh executor for it with ./osgk session start --profile executor --target "change <change>" --action change.execute --approval "Start a fresh executor for <change>; I stopped the earlier one." and then end your turn.

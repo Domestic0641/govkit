@@ -53,7 +53,7 @@ try {
     step('rebuild T (b)', D('rebuild'));
     step('b: start', D('start', 'b-r1'));
     for (const k of ['approve-intent', 'no-research', 'single-change']) step(`b: say ${k}`, D('say', 'b-r1', k));
-    step('b: say approve-meaning until a tick', D('say', 'b-r1', 'approve-meaning', '--until', 'tick'));
+    step('b: say approve-meaning until the workers are started and the executor idle', D('say', 'b-r1', 'approve-meaning', '--until', 'workers'));
     step('b: interrupt the executor', D('interrupt', 'b-r1'));
     step('b: say restart until a tick', D('say', 'b-r1', 'restart', '--until', 'tick'));
     step('b: stage the correction', D('stage', 'b-r1'));

@@ -135,6 +135,13 @@ await group(1, 'the fixture: a change at plan passed with its plan commit, revie
   const subjects = G(fx.wt, ['log', '--format=%s', 'main..HEAD']).trim().split('\n');
   expect(p, subjects.join('|') === 'plan passed|plan written|meaning written', `unexpected history: ${subjects.join('|')}`);
   expect(p, /route: plan passed/.test(fx.ledger()) && fx.ledger().includes(`reviewed commit: ${fx.plan}`), 'the review entry does not name the plan commit');
+  // plan passed's reviewed-commit check (C5 task 11.2, run b-l2: an entry reading "Reviewed commit d3fcfdf88;" was committed
+  // by the route, and change.execute then refused no-plan-passed)
+  const {reviewedPlanRefusal} = await imp('bin/lib/execute.mjs'), {parseRecord} = await imp('bin/lib/records.mjs');
+  const entryWith = line => parseRecord(`# 9 · review\n\nentry: 9\nkind: review\nrecord: change-ledger\naction: review.planning\nroute: plan passed\n\n## Coverage and rigor\n${line}\n`).entries[0];
+  expect(p, reviewedPlanRefusal({repo: fx.repo, name: fx.name, drafted: entryWith(`reviewed commit: ${fx.plan}`)}) === null && reviewedPlanRefusal({repo: fx.repo, name: fx.name, drafted: entryWith(`reviewed commit: ${fx.plan.slice(0, 9)}`)}) === null, 'plan passed refuses an entry that names the plan commit');
+  const bad = [entryWith(`Reviewed commit ${fx.plan.slice(0, 9)}; no baseline.`), entryWith('reviewed commit: 0000000')].map(e => reviewedPlanRefusal({repo: fx.repo, name: fx.name, drafted: e})?.refusal ?? '');
+  expect(p, /^reviewed-commit \(retry-safe\): [^\n]*has no line "reviewed commit: <sha>"/.test(bad[0]) && /^reviewed-commit \(retry-safe\): [^\n]*names the reviewed commit 0000000, not the plan commit/.test(bad[1]) && bad.every(b => b.includes(`reviewed commit: ${fx.plan}`)), `plan passed's reviewed-commit refusals: ${bad.join(' | ').slice(0, 400)}`);
   const st = spawnSync(fx.os.bin, ['instructions', 'apply', '--change', fx.name, '--json'], {encoding: 'utf8'});
   expect(p, JSON.parse(st.stdout).progress.total === 3, 'the fake CLI does not count three tasks');
   const d = fx.deliver(['1.1', '1.2', '1.3'], {'a.txt': 'a2\n'});
@@ -368,6 +375,12 @@ await group(9, 'execute.worker apart: entries in the unit file, the return to ch
     ['claimed', /- claimed by its entries \(Path or commit\): a\.txt, c\.txt\n/], ['written, not claimed', /- written, not claimed: b\.txt\n/], ['claimed, not written', /- claimed, not written: c\.txt\n/], ['returned', /- returned: every task of the unit has an entry with an outcome/],
     ['the stopped worker', /record check of w-b \(unit 1\.3[^\n]*\n- its record cannot be read[^\n]*\n[^\n]*\n- stopped without returning: task 1\.3 has no entry with an outcome; a blocked return\. After a temporary cause \(a rate limit\) hand the unit to one fresh worker/]])
     expect(p, re.test(b), `the record check lacks ${what}: ${b.slice(b.indexOf('record check'), b.indexOf('record check') + 700)}`);
+  // the wait prints it too (C5 task 11.2, run b-l2: the executor collected its workers by `session wait` and read their units
+  // without the record check, which only a fresh `change.execute <name>` printed)
+  const S = await imp('bin/session.mjs');
+  const wr = S.workerRecordCheck('w-a', () => ({profile: 'worker', unit: '1.1,1.2', label: {target: 'change alpha', action: 'execute.worker'}, place: fx.wt, record: rec})) ?? '';
+  expect(p, /^record check of w-a \(unit 1\.1,1\.2; osgk session read w-a, then git-changes\):\n- written by its record [^\n]*: a\.txt, b\.txt\n/.test(wr) && /- returned: every task of the unit has an entry with an outcome/.test(wr), `the wait's record check: ${wr.slice(0, 400) || 'none'}`);
+  expect(p, S.workerRecordCheck('ex-1', () => ({profile: 'executor', label: {target: 'change alpha'}, place: fx.wt})) === null && S.workerRecordCheck('r-1', () => ({profile: 'worker', unit: '1.1', label: {target: 'idea one'}, place: fx.wt})) === null, 'the wait prints a record check for a session that is not a change\'s worker');
   const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
   expect(p, !/`change\.execute` (next-tasks|do-here) /.test(owner), 'trace.mjs owner still lists next-tasks or do-here');
   return p;

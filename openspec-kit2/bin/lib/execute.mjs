@@ -25,6 +25,17 @@ export function planPassed(repo, name, tip) {
   const plans = rc.filter(c => c.from === 'change.write' && c.route === 'plan written').map(c => c.commit);
   return {plan, entry, passedAll, plans};
 }
+// review.planning's `plan passed` route (C5 task 11.2, run b-l2): the drafted entry's "reviewed commit:" line
+// must name the current plan commit in the form planPassed reads, or change.execute later refuses no-plan-passed after the
+// route has committed and started the executor. null when it does, or when there is no drafted entry or plan commit to read.
+export function reviewedPlanRefusal({repo, name, drafted}) {
+  if (!drafted) return null;
+  const plan = routeCommits(repo, name).filter(c => c.from === 'change.write' && c.route === 'plan written').at(-1)?.commit ?? null;
+  if (!plan) return null;
+  const r = reviewedOf(drafted);
+  if (same(repo, r, plan)) return null;
+  return {refusal: `reviewed-commit (retry-safe): the drafted review entry's section "Coverage and rigor" ${r ? `names the reviewed commit ${short(r)}, not the plan commit ${short(plan)}` : 'has no line "reviewed commit: <sha>"'}; change.execute admits only a plan passed entry whose line reads "reviewed commit: ${plan}". Write that line and run the route again. Nothing was committed.`};
+}
 const unticked = t => String(t ?? '').replace(/^(\s*- \[)[xX](\] )/gm, '$1 $2');
 // The plan's files that changed after the plan commit, at the tip and in the worktree: tasks.md's checkboxes excepted.
 export function planMovedPaths(repo, wt, name, plan, tip) {
