@@ -95,7 +95,7 @@ export function reentryReading({repo, wt, name, plan = null, plans = []}) {
 }
 function groupsOf(text) {
   const gs = [];
-  for (const l of String(text).split('\n')) { const h = /^## (?:\d+\.\s*)?(.*)$/.exec(l); if (h) { gs.push({title: h[1], ids: []}); continue; } const m = /^\s*- \[[ xX]\] (\d+(?:\.\d+)*)/.exec(l); if (m && gs.length) gs.at(-1).ids.push(m[1]); }
+  for (const l of String(text).split('\n')) { const h = /^## (?:\d+\.\s*)?(.*)$/.exec(l); if (h) { gs.push({title: h[1], ids: []}); continue; } const m = /^\s*- \[[ xX]\] (\d+(?:\.\d+)*|D\.\d+)/.exec(l); if (m && gs.length) gs.at(-1).ids.push(m[1]); }
   return gs;
 }
 // The commit that ticked a task: the oldest commit whose tasks.md shows it ticked.

@@ -21,7 +21,7 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, reviewedPlanRefusal, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
@@ -231,6 +231,13 @@ export function tasksDoneCheck(wt, name) {
   if (!tests) return `no-tests-entry (retry-safe): the change ledger has no drafted entry of the tests run before the commit (kind evidence, task: none). With the delivery staged, run the tests that cover what was changed and record each command and its result in that entry, then take the route again. Nothing was committed.`;
   return null;
 }
+// Execute escalation 4: blocked needs a drafted blocker entry (kind evidence, outcome blocked or partly done) not in HEAD,
+// in the change ledger or a unit file.
+export function blockedCheck(wt, name) {
+  const F = `openspec/changes/${name}`, atHead = f => { const t = git(wt, ['cat-file', 'blob', `HEAD:${F}/${f}`], {soft: true}) ?? ''; try { return new Set(parseRecord(t).entries.map(e => numOf(e))); } catch { return new Set(); } };
+  const old = {}, ds = draftedEntries(wt, name).filter(d => /^(blocked|partly done)$/.test(d.outcome) && !(old[d.where] ??= atHead(d.where)).has(d.number));
+  return ds.length ? null : `no-blocker-entry (retry-safe): the change ledger and the unit files have no drafted blocker entry (kind evidence, task: <number>, outcome: blocked or partly done) that names the blocked task and its cause. Draft it, then take the route again. Nothing was committed.`;
+}
 export function isolatedPlanReview(wt, name) {
   let es = []; try { es = parseRecord(readFileSync(join(wt, `openspec/changes/${name}/ledger.md`), 'utf8')).entries; } catch { return null; }
   const e = es.filter(x => getH(x, 'kind') === 'review' && getH(x, 'action') === 'review.planning').at(-1);
@@ -252,6 +259,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   const exec = action === 'change.execute';
   if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name); if (td) throw new Refusal(td); }
+  if (exec && r.name === 'blocked') { const bc = blockedCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   const folded = exec ? applyFold(ad.wt, name) : null;   // C5 D3: the unit files fold into the change ledger in the route's commit
   let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // C4 D2: the check before the commit

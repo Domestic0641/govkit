@@ -2,6 +2,7 @@
 // built) change.execute, execute.worker, execution-stop, review.delivery and their routes. Needs no model, no Paseo daemon and
 // no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI), and every file is made in a temporary folder removed at the end.
 // Runs alone in under 60 seconds. Usage: node bin/check-execute.mjs [<group number>…]   Exit 1 on any problem.
+import {readTasks} from './lib/chain.mjs';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -519,6 +520,13 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   r = go(fx, s, 'change.execute', 'tasks done', elsewhere);
   const ra = calls.at(-1) ?? [];
   expect(p, r.commit && ra.includes('--direction') && ra[ra.indexOf('--direction') + 1] === `route ${r.commit}` && ra[ra.indexOf('--action') + 1] === 'review.delivery' && /your turn ends/.test(r.output), `tasks done apart: ${r.error ?? r.output} ${JSON.stringify(ra)}`);
+  // Execute escalation 4: readTasks reads D.n documentation tasks
+  { const ts = readTasks('- [ ] 1.1 a\n- [x] D.1 doc\n- [ ] D.12. doc two\n'); expect(p, ts.map(t => `${t.id}:${t.done}`).join(' ') === '1.1:false D.1:true D.12:false', `readTasks D.n: ${JSON.stringify(ts)}`); }
+  // blocked: refused without a drafted blocker entry (an entry already in HEAD does not count), nothing committed
+  fx = scratchExecution(); s = ready(fx, 'planner'); calls.length = 0; head = G(fx.wt, ['rev-parse', 'HEAD']);
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {outcome: 'done', action: 'change.execute', route: 'pending'}));
+  r = go(fx, s, 'change.execute', 'blocked');
+  expect(p, /^no-blocker-entry \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head && !calls.length, `blocked without a blocker entry: ${r.error ?? r.output}`);
   // blocked: here stops not-built (C6); apart returns, then stops
   fx = scratchExecution(); s = ready(fx, 'planner'); calls.length = 0;
   appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {outcome: 'blocked', action: 'change.execute', route: 'pending'}));
