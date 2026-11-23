@@ -1598,7 +1598,7 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   };
   const go = ({c, s}, o = {}) => { try { return AC.route({action: 'change.write', routeName: 'plan written', cwd: c.wt, env: s.env, me: s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
   const snap = c => [G(c.repo, ['rev-parse', 'change/alpha']).trim(), G(c.wt, ['diff', '--cached', '--name-only']), G(c.wt, ['status', '--porcelain'])].join('|');
-  const refused = (what, x, re, o) => { const before = snap(x.c), r = go(x, o);
+  let r0; const refused = (what, x, re, o) => { const before = snap(x.c), r = go(x, o);
     expect(p, r.error && re.test(r.error) && snap(x.c) === before, `${what}: ${r.error ?? r.output?.slice(0, 200)}; HEAD and the index unchanged: ${snap(x.c) === before}`); };
   // the proposal edited: meaning-edited, before readiness runs
   let x = setup('meaning'); appendFileSync(join(x.c.F, 'proposal.md'), 'edited\n');
@@ -1612,6 +1612,11 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   refused('check 5', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
   x = setup('status'); x.c.os.set({status: {alpha: {...statusOf(x.c.wt, 'alpha'), isPlanningComplete: false}}});
   refused('check 1', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 1: openspec status reports isPlanningComplete false; a plan with no spec delta sets skip_specs: true in \.openspec\.yaml$/);
+  // C5 D14: the design's Execution direction section is change.write's; an edit outside it is meaning-edited
+  x = setup('dir-out'); writeFileSync(join(x.c.F, 'design.md'), design + '\n## Execution direction\n\nThe owner: two workers.\n\nedited\n'.replace('\n\nedited', '\n\n## More\nedited'));
+  refused('a design edit outside the Execution direction', x, /^meaning-edited \(stop\): openspec\/changes\/alpha\/design\.md changed/);
+  x = setup('dir-in'); writeFileSync(join(x.c.F, 'design.md'), design.replace('## Self-check', '## Execution direction\n\nThe owner (origin entry 1): "two workers in parallel".\n\n## Self-check'));
+  r0 = go(x); expect(p, !r0.error && r0.commit && G(x.c.repo, ['show', '--name-only', '--format=', r0.commit]).includes('openspec/changes/alpha/design.md'), `the Execution direction written at plan written: ${r0.error ?? r0.output?.slice(0, 300)}`);
   // a ready plan: committed with the trailer
   x = setup('ok'); let r = go(x);
   const tip = G(x.c.repo, ['rev-parse', 'change/alpha']).trim(), msg = G(x.c.repo, ['log', '-1', '--format=%B', tip]);

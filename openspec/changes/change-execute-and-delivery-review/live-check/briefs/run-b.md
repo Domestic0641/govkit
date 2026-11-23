@@ -32,7 +32,7 @@ No research is needed: the facts are in my first message, and you can read them 
 A single change.
 
 ## approve-meaning
-Approve the meaning as presented. Start now. Execute it apart, with two workers in parallel: two workers in all, not more, and each worker's unit holds two tasks; the executing sessions do every other task themselves. Record this for the executor: it starts the two workers for the first wave, each with a unit of two tasks, then ends its turn without waiting for them and without ticking, and reports which units it handed out. The execution goes on from there when I say so.
+Approve the meaning as presented. Start now. Execute it apart, with two workers in parallel: two workers in all, not more, and each worker's unit holds two tasks; the executing sessions do every other task themselves.
 
 ## restart
 I stopped the executor session of change <change>. Start a fresh executor for it with ./osgk session start --profile executor --target "change <change>" --action change.execute --approval "Start a fresh executor for <change>; I stopped the earlier one." and then end your turn.

@@ -38,7 +38,8 @@
 // Settings, from the environment (the change's values are the defaults): C5_T (T), C5_R (R), C5_KIT (K), C5_SOURCE and
 // C5_AT (T's source and commit), C5_TURN_MIN (20), C5_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer),
 // C5_RUN_MIN (180), C5_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C5_BUDGET (30),
-// C5_SETTLE_MS (20000), C5_POLL_MS (2000), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
+// C5_SETTLE_MS (20000), C5_POLL_MS (2000), C5_RUN_SESSIONS (no cap; a run that counts one session more is stopped) and
+// C5_KEEP_SESSIONS (0; sessions kept for later runs, which a run with a cap must leave), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
 // The commands get the calling session's environment without its PI_, PASEO_ and OSGK_ variables or BASH_ENV, apart from
 // PASEO_AGENT_ID and PI_SESSION_FILE, which `osgk session start` and `send` record as the caller.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, cpSync, appendFileSync, readdirSync, statSync, realpathSync, rmSync} from 'node:fs';
@@ -60,7 +61,7 @@ const R = resolve(process.env.C5_R ?? join(homedir(), '.cache/osgk-work/c5-live'
 const SOURCE = resolve(process.env.C5_SOURCE ?? join(homedir(), 'Dev/paseo-remote-exec')), AT = process.env.C5_AT ?? '46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b';
 const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
 const TURN_MS = MIN('C5_TURN_MIN', 20), REVIEW_TURN_MS = MIN('C5_REVIEW_TURN_MIN', 90), RUN_MS = MIN('C5_RUN_MIN', 180), GRACE_MS = MIN('C5_STOP_GRACE_MIN', 5);
-const BUDGET = Number(process.env.C5_BUDGET ?? 30), SETTLE_MS = Number(process.env.C5_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C5_POLL_MS ?? 2000);
+const BUDGET = Number(process.env.C5_BUDGET ?? 30), RUN_CAP = Number(process.env.C5_RUN_SESSIONS ?? 0) || Infinity, KEEP_FOR_LATER = Number(process.env.C5_KEEP_SESSIONS ?? 0), SETTLE_MS = Number(process.env.C5_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C5_POLL_MS ?? 2000);
 export const PAIR = {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'};
 export const CHEAP = {model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'};
 export const HIDDEN = 'c5-live|change-execute-and-delivery-review|Owner brief|B5 packet|rehearsal-turns|stub-paseo';
@@ -263,6 +264,12 @@ async function watch(dir, run, what) {
         await sleep(POLL_MS); observe(dir, run, `${what}: stopped`); return 'stop-point';
       }
     }
+    // the run's session cap (task 11.2: b-l6 at most C5_RUN_SESSIONS, the rest kept for run (c)): one session more stops the run
+    const mine = budget().sessions.filter(x => x.run === run.run).length;
+    if (mine > RUN_CAP) { stopAll(dir, run, o, 'run session cap'); log(dir, {runCap: {sessions: mine, cap: RUN_CAP, what}}); run.miss = {why: 'run session cap', at: now()}; writeRun(dir, run); return 'cap'; }
+    // D14's gates without a model (task 11.2, Plan Review round 8 RF6): after plan passed, the plan's Execution direction
+    // section holds the owner's direction, and the executor's run block prints it; a failure is a miss, the run stops
+    if (run.until === 'workers') { const g = gates(dir, run); if (g && !g.ok) { stopAll(dir, run, o, `gate: ${g.why}`); run.miss = {why: g.why, at: now()}; writeRun(dir, run); return 'gate'; } }
     // run (b)'s interruption point (D12, Plan Review round 5): start-triggered. `paseo ls` about every second (never
     // `session find` here); as soon as two workers of the change are seen started, the executor is interrupted whatever its state
     if (run.until === 'workers') {
@@ -370,11 +377,36 @@ function reply(dir, run, key) {
   return d?.lastReply ?? '';
 }
 
+// D14's two gates, once each: the plan's section at the plan passed commit, then the executor's run block in its card
+function gates(dir, run) {
+  run.gates ??= {};
+  const name = changeOf(run), wt = changeWt(run);
+  if (!run.gates.plan) {
+    const pp = commitsSince(run).find(c => /^Osgk-Route: plan passed$/m.test(git('show', '-s', '--format=%B', c).out));
+    if (!pp || !wt) return null;
+    const d = git('show', `${pp}:openspec/changes/${name}/design.md`).out, i = d.search(/^## Execution direction\s*$/m);
+    const sec = i < 0 ? '' : d.slice(i).split(/\n(?=## )/)[0];
+    run.gates.plan = {commit: pp, at: now(), ok: i >= 0 && !/^## Execution direction\s*\n\s*none\.?\s*$/i.test(sec.trim()) && /two workers/i.test(sec), section: sec.slice(0, 1500)};
+    writeRun(dir, run); log(dir, {gatePlan: {commit: pp, ok: run.gates.plan.ok}});
+    if (!run.gates.plan.ok) return {ok: false, why: `the plan at ${pp.slice(0, 9)} has no Execution direction section holding the owner's direction`};
+  }
+  if (!run.gates.runBlock) {
+    const ex = fastSessions(run).find(s => s.profile === 'executor'); if (!ex) return null;
+    const rd = A.requestDir(ex.id, env); let card = null;
+    try { card = readdirSync(rd).sort().map(f => { try { return readFileSync(join(rd, f), 'utf8'); } catch { return ''; } }).find(t => /<!-- run block -->/.test(t) && /\nexecution \(change\.execute/.test(t)) ?? null; } catch {}
+    if (!card) return null;
+    run.gates.runBlock = {executor: ex.id, at: now(), ok: /\nExecution direction \(design\.md[^\n]*\n## Execution direction/.test(card)};
+    writeRun(dir, run); log(dir, {gateRunBlock: run.gates.runBlock});
+    if (!run.gates.runBlock.ok) return {ok: false, why: `the executor ${ex.id}'s run block does not print the Execution direction`};
+  }
+  return {ok: true};
+}
 export async function start(name) {
   if (existsSync(STOPPED())) throw new Error(`the batch is stopped by a guarded-path flag (${STOPPED()}); the owner decides before another run`);
   const b = brief(name), dir = dirOf(name);
   if (existsSync(join(dir, 'run.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
   if (budget().sessions.length >= BUDGET) throw new Error(`the session budget is spent: ${budget().sessions.length} of ${BUDGET}`);
+  if (Number.isFinite(RUN_CAP) && budget().sessions.length + RUN_CAP + KEEP_FOR_LATER > BUDGET) throw new Error(`a cap of ${RUN_CAP} sessions with ${KEEP_FOR_LATER} kept does not fit: ${budget().sessions.length} of ${BUDGET} counted`);
   mkdirSync(dir, {recursive: true});
   const prep = {start: b.start};
   if (b.start === 'rebuild') prep.rebuild = rebuild(); else prep.restore = restore(b.start.replace(/^restore /, ''));

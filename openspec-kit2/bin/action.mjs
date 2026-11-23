@@ -36,6 +36,7 @@ import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
 import {readAt, git} from './lib/git-store.mjs';
+import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
@@ -179,8 +180,11 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
 // written). Generic, so that later routes may name their own; only `plan written` has one.
 export const BEFORE_COMMIT = {
   'change.write/plan written': ({repo, wt, name, files, tip, env}) => {
-    const frozen = files.filter(f => [`openspec/changes/${name}/proposal.md`, `openspec/changes/${name}/design.md`].includes(f.path)).map(f => f.path);
-    if (frozen.length) return {refusal: `meaning-edited (stop): ${frozen.join(' and ')} changed in the worktree since the approval commit. The proposal and design are frozen: what undermines them leaves through the meaning check (meaning-still-holds), not through an edit here. Nothing was committed.`};
+    // the design's Execution direction section is change.write's (C5 design D14); the rest of the design and the proposal are frozen
+    const apc = approvalCommit(repo, name, `refs/heads/change/${name}`), dp = `openspec/changes/${name}/design.md`;
+    const directionOnly = f => f.path === dp && apc && sameButDirection(existsSync(join(wt, dp)) ? readFileSync(join(wt, dp), 'utf8') : null, readAt(repo, apc, dp));
+    const frozen = files.filter(f => [`openspec/changes/${name}/proposal.md`, dp].includes(f.path) && !directionOnly(f)).map(f => f.path);
+    if (frozen.length) return {refusal: `meaning-edited (stop): ${frozen.join(' and ')} changed in the worktree since the approval commit. The proposal and design are frozen, but for the design's Execution direction section: what undermines them leaves through the meaning check (meaning-still-holds), not through an edit here. Nothing was committed.`};
     const lu = linesUnresolved({wt, name, pasted: openItemsChange(repo, {action: 'change.write', name, wt, tip}).lines});
     if (lu) return {refusal: lu};
     const r = readiness({repo, wt, name, env});
