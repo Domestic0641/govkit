@@ -383,14 +383,14 @@ export async function packet(wt, name, planCommit) {
   const v = {name, worktree: wt, 'plan-commit': planCommit, paths: paths.map(p => `- \`${p}\``).join('\n'), 'task-count': String(count), card: card.trim()};
   return body.replace(/\{\{([a-z-]+)\}\}/g, (m, k) => v[k] ?? m);
 }
-export async function b5(name, which) {
+export async function b5(name, which, from = 'b5-plan') {
   if (existsSync(STOPPED())) throw new Error(`the batch is stopped by a guarded-path flag (${STOPPED()}); the owner decides before another run`);
   const pair = {sonnet: PAIR, haiku: CHEAP}[which]; if (!pair) throw new Error('b5 <run> <sonnet|haiku>');
   const dir = dirOf(name);
   if (existsSync(join(dir, 'run.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
   if (budget().sessions.length >= BUDGET) throw new Error(`the session budget is spent: ${budget().sessions.length} of ${BUDGET}`);
   mkdirSync(dir, {recursive: true});
-  const saved = restore('b5-plan'), w = changeWorktree('b5-plan'), prep = {start: 'restore b5-plan', restore: saved, worktree: w};
+  const saved = restore(from), w = changeWorktree(from), prep = {start: `restore ${from}`, restore: saved, worktree: w};
   writeFileSync(join(dir, 'prepare.json'), JSON.stringify(prep, null, 2) + '\n');
   checks(dir, {start: 'restore'});
   // D1's command names no target, so the worktree must be a harness workspace already; a restore recreates the folder, so
@@ -488,12 +488,12 @@ export async function readiness() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [verb, x, y] = process.argv.slice(2);
+  const [verb, x, y, z] = process.argv.slice(2);
   try {
     if (verb === 'rebuild') console.log(JSON.stringify(rebuild()));
     else if (verb === 'save') console.log(JSON.stringify(save(x ?? 'b5-plan'), null, 2));
     else if (verb === 'restore') console.log(JSON.stringify(restore(x ?? 'b5-plan'), null, 2));
-    else if (verb === 'b5' && x && y) await b5(x, y);
+    else if (verb === 'b5' && x && y) await b5(x, y, z);
     else if (verb === 'readiness') { const o = await readiness(); process.exit(o.pass ? 0 : 1); }
     else if (verb === 'start' && x) await start(x);
     else if (verb === 'say' && x && y) await say(x, y);

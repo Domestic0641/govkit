@@ -116,3 +116,31 @@ Otherwise Haiku matched the Sonnet run task for task, with no stall and no quest
 - **F, `change.write` › `write-plan` › "Proofs":** one sentence was added: "When a task copies or applies material the plan holds (a draft, a quoted text, a list of values), check that the material as written passes the task's proof, and correct whichever of the two is wrong before the plan is written." It is traced as a "New text" row in `K/trace/table/actions.md` (`change.write`).
 - **`K/templates/change/tasks.md`:** the D.1 proof guidance gains "the draft as written passes this proof".
 - **Checkers:** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` all passed. Before the row was fixed, `trace.mjs check` flagged the first form of the row ("names no step"); the row was corrected to that format.
+
+## 3.2 The repeated Sonnet run: blocked at planning (escalated)
+
+**Driver change.** `driver.mjs b5 <run> <pair> [<saved>]` now takes the saved plan's name, and the default is still `b5-plan`, so the repeat can run from its own save. The rehearsal still reports `0 problems`.
+
+**Run `a-r2` (the repeat's planning).** `driver.mjs start a-r2` rebuilt T from K at `5bffbfd02`, which is tightened K, and opened planner `0d83034b` on `claude-bridge/claude-sonnet-5-5` medium. The messages sent were `open`, `approve-intent`, `approve-meaning` and `carry-on`. Records are in `R/a-r2/`, and the session is closed. Budget: 5 of 30.
+
+- The planner wrote the proposal and design (`09ceafa`). The design says no spec delta: every accepted contract is preserved. It then wrote `tasks.md` (1.1 to 1.4) and `drafts/contract-admission.md`.
+- `plan written` was refused by K's `plan-readiness` check 1: "openspec status reports isPlanningComplete false". The planner took the blocked route instead (`87388d6`, `change.write → review.dispose: blocked`). `review.dispose` is `not-built`, so the run stopped there.
+- The planner put two options to the owner: write a delta, which reopens the meaning, or keep no delta and report the gate as a kit defect. It recommended the delta. It asked again after `carry-on` and chose nothing. The brief has no owner answer for that question.
+- Verify (`R/a-r2/verify.json`): S1 to S3, S5, A1 and A9 pass. S4 and A2 to A8 fail because there is no `plan passed` commit and no review.
+
+**Why it failed.** The failure is the planner's, not the tightening's. In run `a-l2` the planner reached the same no-delta design and set `skip_specs: true` in `.openspec.yaml`. Its session record shows it found that instruction in upstream OpenSpec's artifact instructions, and with it check 1 passes. This planner did not set it. K itself never names `skip_specs` to a planner: its only mention is in `check-actions`. Check 1's message does not say how a no-delta change passes.
+
+**Partial observation of the tightening (not a score).** In `87388d6`, `drafts/contract-admission.md` has no `\"`. Task 1.3 applies it as a section replacement, and no proof requires text the draft lacks. This is one plan, written but not reviewed, and no executor ran it.
+
+**Recovery.** One attempt was made: `carry-on`, as the brief's protocol directs for an unmatched question. Its result is above. No correction is left inside the plan:
+- Rerunning the planning would repeat the approach already tried, and it costs a session.
+- Fixing K's readiness message, or telling `change.write` about `skip_specs`, is outside group 3's limit. That limit covers only the causes 2.2's scoring named.
+- Answering the planner's question as the owner would invent owner words that the brief does not hold.
+
+**Escalated to Plan Review Stage 2.** The options:
+1. **Allow one more planning run** of brief a (session 6 of 30), treated as a setup variance, as D12 allows a repeat for run (b). The kit gap is recorded for later work. *Recommended:* cheapest, and the earlier planner passed this same step.
+2. **Change Update to fix K first:** check 1 names `skip_specs` for a no-delta design, or `change.write`'s "The specification impact" says to set it. Then repeat the run.
+3. **Add an owner answer to brief a** for this question. This changes the brief's owner words, so it needs the owner.
+4. **Accept 3.2 as unscored.** The owner would waive the repeat and rely on the partial observation. That narrows proof, so it needs the owner.
+
+Tasks 3.2 and 3.3 are not ticked, and nothing in groups 4 to 12 depends on anything but 2.4 and 3.2. Task 4.1 depends on 3.2, and so do 4.2 to 9.3 through it. Task 9.4 depends only on 2.4, but its group commit (9.5) needs the groups before it. So no safe independent work remains.
