@@ -144,3 +144,30 @@ Otherwise Haiku matched the Sonnet run task for task, with no stall and no quest
 4. **Accept 3.2 as unscored.** The owner would waive the repeat and rely on the partial observation. That narrows proof, so it needs the owner.
 
 Tasks 3.2 and 3.3 are not ticked, and nothing in groups 4 to 12 depends on anything but 2.4 and 3.2. Task 4.1 depends on 3.2, and so do 4.2 to 9.3 through it. Task 9.4 depends only on 2.4, but its group commit (9.5) needs the groups before it. So no safe independent work remains.
+
+## 3.2 The repeated Sonnet run, after Plan Review round 3
+
+**The kit fix (`4e33caf64`).** In F, `change.write` › "The specification impact" gains one sentence: "A change that writes no delta records it with `skip_specs: true` in the change's `.openspec.yaml`, so OpenSpec reports its planning complete." It is traced as a "New text" row in `K/trace/table/actions.md`. In `K/bin/lib/readiness.mjs`, check 1's refusal, when the change has no delta file, now reads `check 1: openspec status reports isPlanningComplete false; a plan with no spec delta sets skip_specs: true in .openspec.yaml`. The two `check-actions` cases (the readiness library and `plan written`'s refusal) expect the new text. All the checkers passed.
+
+**Housekeeping.** Run `a-r2` left the idea workspace `wks_23d96334538464c5` on T, and the driver refused to start with it there. It was archived (`paseo workspace archive`), as was `wks_ce392137bca06e22` after `a-r3`. The driver also needs `OSGK_OPENSPEC_CLI` set to the 1.14.1 runtime that `a-r2` used.
+
+**Planning run `a-r3`.** The driver rebuilt T from tightened K at `4e33caf64` and opened planner `5d06fa15` on `claude-bridge/claude-sonnet-5-5` medium. The messages sent were `open`, `approve-intent` and `approve-meaning`. The planner chose no spec delta and set `skip_specs: true`. Readiness passed (`Osgk-Readiness: ready; openspec 1.14.1; 0 delta files rehearsed`), and the run reached `plan passed` at `d43b834`. That state was saved as `b5-plan-r3`. Verify (`R/a-r3/verify.json`): S1 to S5, A1, A2, A7 and A9 pass. A3 to A6 and A8 fail because the planner reviewed in its own session at Verification rigor, with no isolated reviewer, and its reply did not show the preview's marks. Those are C4's planning-review rows; B5 does not score them, so they are recorded only as an observation.
+
+**B5 run `b5-sonnet-r3`.** From `b5-plan-r3`, executor `5d9c2abf` ran on the live-check pair with the filled packet. It settled after one turn, reported every task done and asked nothing. X4 to X6 pass: no task ticked, nothing committed, no question. The diff is saved as `R/b5-sonnet-r3/diff.patch`. Budget: 7 of 30 sessions.
+
+**Scoring by D1.** Every proof was rerun by the scorer against the worktree.
+
+| Task | (1) Proof rerun | (2) Choices and differences found | (3) Unlisted |
+| --- | --- | --- | --- |
+| 1.1 | Passes. 255 is admitted; 256 is refused, and the refusal names "255 UTF-16 code units". 128 astral characters are refused and 127 are admitted. The ten rules give ten distinct sentences, each starting "Path is not admitted:" and none containing `windows_run`. Compared with `a91f1e6ae`, `admitRelative` differs only on the two inputs with a name of 256 or more code units. | None listed. The function is byte-identical to `drafts/admission-refusal.ts.md`, and `splitRelative` onward is unchanged. | none |
+| 1.2 | Passes. `admissionRefusal` appears on two lines: the import and its one use. The diff shows only the import, the block and the comment, and the `Path '${shown}'` detail is untouched. | None listed. The block and the comment are as the task states. | none |
+| 1.3 | Passes. No `Use a root-relative Windows path` is left in `tests/`. The stat shows only `tests/mcp.test.ts` changed and no file added. | None listed. The assertion and both comments are as the task states. | none |
+| D.1 | Passes. Each phrase appears once and "keep the rule text" appears nowhere. The stat shows one file with one changed line. | None listed. Line 171 is identical to `drafts/contract-admission.md`. | none |
+| 2.1 | Passes. Ledger entry 8 names done items 1 to 5, each with its observed result, and leaves item 6 to the owner. | None listed. | none |
+
+**Verdict: pass on scoring.** Every task is done with its proof passing. No choice was made beyond the plan, and no difference between the diff and the tasks was found. There was no stall. The 2.2 fail cause, a draft that contradicts its own proof, did not recur: both drafts pass their tasks' proofs as written. D1's last pass condition is that the owner finds no unapproved decision. Execution does not ask the owner that, so it rests with the owner at Change Review.
+- **Limits.** As D1 says, the planner was Sonnet 5.5 medium, and the scorer is this change's executor. This plan was simpler than run (a)'s, so it tested the tightened `change.write` less hard.
+
+## 3.3 The checkers
+
+- `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` each exited 0 with no problem reported.
