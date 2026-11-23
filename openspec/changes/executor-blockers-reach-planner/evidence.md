@@ -41,3 +41,9 @@
 - **Setup deviation (RF2):** the hiding rule was not fully met because `tests/session-handoff.test.mjs` (expected-behaviour text) was in the scratch tree. The excerpt shows no read of it. The 30-minute watchdog is not evidenced; the run ended on its own in about 50 s. The Plan Review start was refused by the helper's placement check (`project-missing`), not by the stubbed launcher, so the launcher-refusal path was not exercised. The PASS stands on its stated criterion, the tool call. No rerun was made, because you set exactly one run.
 - **Automated evidence:** recorded results for `node --test` (160 pass), `./osgk-test` (exit 0) and strict validation are accepted from the Execute record. Stage 1 did not rerun them. Strict validation was rerun at this review checkpoint.
 - **Human Acceptance (C1 with the setup deviation):** passed. The owner answered "complete" (2026-11-23) to the question asking them to accept the delivery, including C1 with the recorded setup deviation, and to approve Change Complete. The waivers (C4, C5, P3, extra runs, pre-fix recreation) remain waived.
+
+## Change Complete
+
+- **A** = `243f733d349a9268a7e68ba7a48c495b36dd1a0a`; **T** = `0fc86ce0a49fda0377a1fa8f557b6459f062fd12` (origin/main; disjoint from this change's paths). Standalone change: no origin roadmap item, Done status edit is a no-op. No large tests were added, so none were disposed of.
+- **Practice archive:** `passed`, no whitespace findings. Saved rehearsal JSON (outside the repository): `/tmp/ebrp/rehearsal.json`.
+- **integrationCheck:** status `pass`, checked tree `48c14eae2517ea3a5de1b5cc1a53dee479d59f36`, target commit `0fc86ce0a49fda0377a1fa8f557b6459f062fd12`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0.
