@@ -1,9 +1,9 @@
 // change.execute (C5 design D2, D3): its admission after admitChange, the re-entry reading, the run block's execution part and
 // the tick. Reads only, except `tick`, which ticks one checkbox in the worktree's tasks.md and commits nothing. Node built-ins only.
-import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, readAt} from './git-store.mjs';
-import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, serializeRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
 import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -124,7 +124,7 @@ export function tick({wt, name, task, profile, env = process.env}) {
 // The run block's execution part (D2; the marks are-the-tasks-done 1–11 and next-tasks 1–5 moved here): the chain at the tip
 // (the ledger), plan.progress, git-changes, the follow-ups for the change (new or named), the re-entry reading, the tasks'
 // notes, and the change's executor and worker sessions with the record check due before a unit's tasks are read.
-export function executionBlock({repo, wt, name, tip, plan, plans = [], env = process.env, sessions = () => [], defaultRef = null}) {
+export function executionBlock({repo, wt, name, tip, plan, plans = [], env = process.env, sessions = () => [], defaultRef = null, recordOf = () => null}) {
   const out = [`execution (change.execute, D2): plan commit ${short(plan)}${plans.length > 1 ? ` · revised: ${plans.length} plan commits, the revision at ${short(plans.at(-1))}` : ''}`];
   let chain; try { chain = renderChain(chainRead(repo, `change ${name}`, defaultRef ? {defaultRef} : {})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`the chain at the tip ${short(tip)} (the ledger's evidence, review and disposition entries):`, chain);
@@ -139,5 +139,107 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   let ss = []; try { ss = sessions().filter(s => ['executor', 'worker'].includes(s.profile)); } catch (e) { out.push(`sessions could not be read: ${e.message.split('\n')[0]}`); }
   out.push(`executor and worker sessions of change ${name} (osgk session find "change ${name}"): ${ss.length ? '' : 'none'}`,
     ...ss.map(s => `- ${s.reference} · ${s.profile}${s.unit ? ` · unit ${s.unit}` : ''} · ${s.state}${s.profile !== 'worker' ? '' : s.state === 'running' ? ' · wait for it (osgk session wait), then the record check, before its unit is read; do not hand its unit out again' : s.state === 'closed' || s.state === 'missing' ? ' · closed: read its unit from its unit file only' : ' · collect it: the record check, then read its unit; do not hand its unit out again'}`));
+  for (const s of ss.filter(s => s.profile === 'worker' && s.state !== 'running' && s.unit)) out.push(renderRecordCheck(recordCheck({wt, name, reference: s.reference, unit: s.unit, file: s.file ?? recordOf(s.reference)})));
   return out.join('\n');
+}
+
+// ---- execute.worker (D4): the unit, its packet from structured fields only, its unit file, and the return's check.
+// A unit is one task or a small group, named by its task numbers: "1.1" or "1.1,1.2".
+export const unitIds = u => String(u ?? '').split(',').map(x => x.trim()).filter(Boolean);
+export const unitFileOf = (name, u) => rel(name, `units/${unitIds(u).join('+')}.md`);
+const sectionOf = (text, re) => { const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^#{2,3} /.test(l) && re.test(l)); if (i < 0) return null;
+  const lv = /^(#+)/.exec(ls[i])[1].length, j = ls.findIndex((l, k) => k > i && new RegExp(`^#{1,${lv}} `).test(l)); return ls.slice(i, j < 0 ? undefined : j).join('\n').trim(); };
+// The unit's tasks from the worktree's tasks.md: refusals no-unit, no-such-task, already-ticked.
+export function unitTasks(wt, name, u) {
+  const ids = unitIds(u);
+  if (!ids.length) return refuse('no-unit', 'retry-safe', `execute.worker needs --unit <task>[,<task>…], the task numbers of the unit. Nothing was written.`);
+  const ts = readTasks(existsSync(join(wt, rel(name, 'tasks.md'))) ? readFileSync(join(wt, rel(name, 'tasks.md')), 'utf8') : '');
+  const missing = ids.filter(i => !ts.some(t => t.id === i));
+  if (missing.length) return refuse('no-such-task', 'retry-safe', `tasks.md of change ${name} has no task ${missing.join(', ')}. Nothing was written.`);
+  const ticked = ids.filter(i => ts.find(t => t.id === i).done);
+  if (ticked.length) return refuse('already-ticked', 'stop', `task ${ticked.join(', ')} is ticked already; a unit holds open tasks only. Nothing was written.`);
+  return {ok: true, ids, tasks: ids.map(i => ts.find(t => t.id === i))};
+}
+// The packet (D4): each task's text and proof, the drafts it applies (the change's drafts/ paths its text names), and the
+// design's effect envelope and recovery terms. No text outside these fields.
+export function unitPacket(wt, name, u) {
+  const ut = unitTasks(wt, name, u);
+  if (!ut.ok) return ut;
+  const design = existsSync(join(wt, rel(name, 'design.md'))) ? readFileSync(join(wt, rel(name, 'design.md')), 'utf8') : '';
+  const fields = ut.tasks.map((t, k) => {
+    const drafts = [...new Set([...t.text.matchAll(/\bdrafts\/[\w./-]*\w/g)].map(m => m[0]))].map(p => ({path: rel(name, p), text: existsSync(join(wt, rel(name, p))) ? readFileSync(join(wt, rel(name, p)), 'utf8') : null}));
+    return {id: t.id, n: k + 1, m: ut.tasks.length, text: t.text, proof: taskFields(t.text).proof, drafts};
+  });
+  const envelope = sectionOf(design, /effect envelope|envelope/i), recovery = sectionOf(design, /recovery/i);
+  return {ok: true, ids: ut.ids, fields, envelope, recovery, file: unitFileOf(name, u)};
+}
+export function renderPacket(pk, {name, here}) {
+  const file = here ? rel(name, 'ledger.md') : pk.file, out = [`## The packet: unit ${pk.ids.join(',')}`, '',
+    `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${file}: \`./osgk record-header --file ${file} --record change-ledger --kind evidence\` for each, with \`task: <number>\`. Then: \`./osgk execute.worker --route return\`.`];
+  for (const f of pk.fields) {
+    out.push('', `### Task ${f.id} (${f.n}/${f.m})`, '', `task: ${f.text}`, `proof: ${f.proof ?? 'not given'}`);
+    for (const d of f.drafts) out.push('', `draft ${d.path}:`, d.text === null ? '(missing: the packet is broken; return the task blocked)' : d.text.trimEnd());
+  }
+  out.push('', 'effect envelope (design.md):', pk.envelope ?? 'none', '', 'recovery terms (design.md):', pk.recovery ?? 'none');
+  return out.join('\n');
+}
+// The return's check (D4): each task of the unit has a drafted entry with an outcome, in the ledger (here) or the unit file (apart).
+export function unitReturn(wt, name, u, {here}) {
+  const ids = unitIds(u), where = here ? 'ledger.md' : `units/${ids.join('+')}.md`;
+  const ds = draftedEntries(wt, name).filter(d => d.where === where);
+  const missing = ids.filter(i => !ds.some(d => d.task === i && /^(done|partly done|blocked)$/.test(d.outcome)));
+  if (missing.length) return refuse('reports-missing', 'retry-safe', `task ${missing.join(', ')} of unit ${ids.join(',')} has no drafted evidence entry with an outcome (done, partly done, or blocked) in ${rel(name, where)}. Draft it, then run the route again. Nothing was written.`);
+  return {ok: true, entries: ids.map(i => ds.filter(d => d.task === i).at(-1)), where};
+}
+
+// ---- the record check (D4): when a worker session stops, the paths its record shows it wrote against the paths its entries
+// claim (their "Path or commit" sections, in its unit file). A worker that stopped with a task of its unit lacking an entry
+// with an outcome stopped without returning: a blocked return.
+export function recordWrites(file) {
+  const out = new Set(); let text = ''; try { text = readFileSync(file, 'utf8'); } catch { return null; }
+  for (const l of text.split('\n')) { let e; try { e = JSON.parse(l); } catch { continue; }
+    for (const c of (Array.isArray(e?.message?.content) ? e.message.content : [])) if (c?.type === 'toolCall' && ['write', 'edit'].includes(c.name) && typeof c.arguments?.path === 'string') out.add(c.arguments.path); }
+  return [...out];
+}
+const relTo = (wt, p) => p.startsWith(wt + '/') ? p.slice(wt.length + 1) : p;
+export function recordCheck({wt, name, reference, unit, file}) {
+  const where = `units/${unitIds(unit).join('+')}.md`, ds = draftedEntries(wt, name).filter(d => d.where === where);
+  const claimed = new Set(), mine = rel(name, where);
+  let es = []; try { es = parseRecord(readFileSync(join(wt, mine), 'utf8')).entries; } catch { /* none */ }
+  for (const e of es.filter(e => get(e, 'kind') === 'evidence')) for (const l of sectionLines(body(e), 'Path or commit')) for (const m of l.matchAll(/[\w.-]+(?:\/[\w.-]+)+|[\w-]+\.[a-z]{1,5}\b/g)) if (m[0] !== 'none') claimed.add(m[0]);
+  const w = file && existsSync(file) ? recordWrites(file) : null, written = w ? w.map(p => relTo(wt, p)).filter(p => p !== mine) : null;
+  const missing = unitIds(unit).filter(i => !ds.some(d => d.task === i && /^(done|partly done|blocked)$/.test(d.outcome)));
+  return {reference, unit, file: w ? file : null, written, claimed: [...claimed], unclaimed: written ? written.filter(p => !claimed.has(p)) : null,
+    unwritten: written ? [...claimed].filter(p => !written.includes(p) && !/^[0-9a-f]{7,40}$/.test(p)) : null, stoppedWithoutReturn: missing};
+}
+export function renderRecordCheck(r) {
+  return [`record check of ${r.reference} (unit ${r.unit}; osgk session read ${r.reference}, then git-changes):`,
+    r.written ? `- written by its record (write and edit calls; shell writes are not shown): ${r.written.join(', ') || 'none'}` : '- its record cannot be read: read the unit file and git-changes only',
+    `- claimed by its entries (Path or commit): ${r.claimed.join(', ') || 'none'}`,
+    ...(r.written ? [`- written, not claimed: ${r.unclaimed.join(', ') || 'none'}`, `- claimed, not written: ${r.unwritten.join(', ') || 'none'}`] : []),
+    r.stoppedWithoutReturn.length ? `- stopped without returning: task ${r.stoppedWithoutReturn.join(', ')} has no entry with an outcome; a blocked return. After a temporary cause (a rate limit) hand the unit to one fresh worker; take the blocked route only if that fails` : '- returned: every task of the unit has an entry with an outcome'].join('\n');
+}
+
+// ---- the fold (D4): every unit file into the change ledger, units in task order and entries in file order, numbered on from
+// the ledger's last entry. foldUnits computes it (nothing written); applyFold writes the ledger and removes the unit files, for
+// the route that commits them (`tasks done`, `execution-stop`).
+const taskKey = f => f.replace(/\.md$/, '').split('+')[0].split('.').map(Number);
+const byTask = (a, b) => { const x = taskKey(a), y = taskKey(b); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? -1) !== (y[i] ?? -1)) return (x[i] ?? -1) - (y[i] ?? -1); return 0; };
+export function foldUnits(wt, name) {
+  const dir = join(wt, rel(name, 'units')), present = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).sort(byTask) : [];
+  if (!present.length) return null;
+  const path = join(wt, rel(name, 'ledger.md')), rec = parseRecord(existsSync(path) ? readFileSync(path, 'utf8') : '');
+  let n = Math.max(0, ...rec.entries.map(e => Number(numberOf(e)) || 0)), added = 0;
+  for (const f of present) for (const e of parseRecord(readFileSync(join(dir, f), 'utf8')).entries) {
+    const k = e.header.find(h => h.key === 'entry'); k.value = String(++n); delete k.raw; added++;
+    rec.pieces.push(e); rec.entries.push(e);
+  }
+  return {text: serializeRecord(rec), files: present.map(f => rel(name, `units/${f}`)), added};
+}
+export function applyFold(wt, name) {
+  const f = foldUnits(wt, name);
+  if (!f) return null;
+  writeFileSync(join(wt, rel(name, 'ledger.md')), f.text);
+  for (const x of f.files) rmSync(join(wt, x), {force: true});
+  return f;
 }

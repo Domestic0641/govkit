@@ -207,3 +207,21 @@ Proof (Automated Evidence 6), `check-execute`:
 ## 5.4 The checkers
 
 All seven checkers and `trace.mjs check` exited 0 with no problem. Tests that used `change.execute` as the example of an action not built now use `change.complete`; the help listings include `change.execute`. `check-execute` ran in 17 s.
+
+## 6.1 execute.worker here
+
+`osgk execute.worker <name> --unit <tasks>` is in `ACTIONS` and `CHANGE_ACTIONS`; its start uses change.execute's admission, then `unitPacket` (refusals no-unit, no-such-task, already-ticked). `check-execute` group 8 passes: the start block holds the packet (each task's text and proof, numbered N/M, the envelope) and the `record-header --file …/ledger.md` command; the stored state keeps the unit and the profile; the route `return` refuses `reports-missing` naming the missing task, then returns with each task's outcome, the label back in change.execute and nothing committed.
+
+## 6.2 Apart, the record check, next-tasks and do-here
+
+- `check-session` group 25 passes with the fake harness: two worker starts for units 1.1 and 1.2 both start; `1.3,1.1` refuses `overlap` (a shared task); the delivered packet holds the unit, the task text, its proof, the draft it names, the envelope and recovery sections, the unit file and the entry line, and no other design text or task; with no named pair the pair is the `worker` role's default (`claude-bridge/claude-sonnet-5-5 medium`, from role worker); `--pair-source plan` refuses `bad-option`; an unknown task refuses `no-such-task`.
+- `check-execute` group 9 passes: a worker's entries go to `units/1.1+1.2.md`; its return refuses `reports-missing`, then hands back to change.execute through `session return`; change.execute's run block prints the record check (written by the record: a.txt, b.txt; claimed: a.txt, c.txt; written not claimed: b.txt; claimed not written: c.txt) and reports a closed worker with no entry as stopped without returning, a blocked return.
+- F: `next-tasks`'s Statement is D3's starting position; "The packet" names the commands; `do-here` hands on to `execute.worker` here. The trace rows are split (next-tasks 1 shortened, 3 code; do-here 1 code) with three New text rows; `trace.mjs owner` lists only `review.delivery` read-delivery under C5.
+
+## 6.3 The fold
+
+`check-execute` group 10 passes: `units/1.2+1.3.md` and `units/1.10.md` fold in task order (1.2, 1.3, 1.8) numbered on from the ledger's last entry, the earlier text unchanged, the unit files removed, and the result validates with `validateRecord` against the records catalogue. `tasks done` and `execution-stop` call `applyFold` when they are built (groups 7 and 8).
+
+## 6.4 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem (check-actions rerun in full after its help-listing pattern gained `execute.worker`). `check-execute` ran in 19 s.

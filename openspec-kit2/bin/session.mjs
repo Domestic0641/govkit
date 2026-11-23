@@ -183,6 +183,7 @@ import {checkAdmission} from './lib/admission.mjs';
 import * as AD from './lib/session-adapter.mjs';
 import {sessionName} from './lib/label.mjs';
 import {withTargetLock} from './lib/target-lock.mjs';
+import * as EX from './lib/execute.mjs';
 
 const gitRun = (dir, args) => git(dir, args, {soft: true});
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -228,6 +229,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   else if (o.model) {
     pair = {model: o.model, thinking: o.thinking};
     if (!o['pair-source']) add('missing-option', 'a named pair needs --pair-source plan, orchestration or owner', {add: ['--pair-source', '<plan|orchestration|owner>']});
+    else if (o.action === 'execute.worker' && !['owner', 'orchestration'].includes(o['pair-source'])) add('bad-option', `a worker's pair comes from the owner's words or an agreed orchestration (--pair-source owner|orchestration), not ${o['pair-source']}; the plan names no level. With neither, name no pair: the worker role's default is used`);
     else pairSource = o['pair-source'];
   } else if (rolePair) {
     if (!rolePair.ok) add('no-profile', `${rolePair.detail}; set the role in a settings layer, or name a pair (--model, --thinking, --pair-source)`);
@@ -259,7 +261,8 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   // The overlap check, among the target's sessions as `find` lists them.
   if (target && o.profile && me.reference && !d.problem) {
     const open = findSessions(target, d.repo, me, env).sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.reference !== o.replaces);
-    const same = open.filter(s => s.profile === o.profile && (o.profile === 'planner' || s.label?.action === o.action) && (o.unit === undefined || s.unit === o.unit));
+    const ids = u => String(u ?? '').split(',').map(x => x.trim()).filter(Boolean), shares = (a, b) => o.action === 'execute.worker' ? ids(a).some(x => ids(b).includes(x)) : a === b;   // C5 D4: workers overlap on a shared task
+    const same = open.filter(s => s.profile === o.profile && (o.profile === 'planner' || s.label?.action === o.action) && (o.unit === undefined || shares(s.unit, o.unit)));
     for (const s of same) add('overlap', `session ${s.reference} (${s.name ?? 'no name'}, ${s.state}) already has ${target}${o.profile === 'planner' ? '' : `, ${o.action}`} and profile ${o.profile}; pass --unit <name> for a second unit, --replaces ${s.reference}, or use that session`);
   }
   const adm = checkAdmission({env});
@@ -267,9 +270,15 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     ? `free memory ${adm.measured.memAvailableMib} MiB, pressure ${adm.measured.pressure}: not enough for one more session (${adm.failed.join(', ')}); close a session or wait` : `the admission settings cannot be read (${adm.detail})`);
   if (o.direction !== undefined && !(target && /^(route [0-9a-f]{7,40}|follow-up \S+)$/.test(o.direction))) add('bad-option', '--direction is "route <commit>" or "follow-up <id>", with --target (routes and follow-ups set it)');
   const label = target ? {mode: 'GOVERNED', target, action: o.action, ...(o.direction !== undefined ? {direction: o.direction} : {})} : null;
+  // C5 D4: an execute.worker start composes the unit's packet from the plan's structured fields only, read in the worktree
+  let unitPacketText = null;
+  if (o.action === 'execute.worker' && target?.startsWith('change ')) {
+    if (!o.unit) add('missing-option', 'execute.worker needs --unit <task>[,<task>…]', {add: ['--unit', '<tasks>']});
+    else if (where.place) { const pk = EX.unitPacket(where.place, target.slice(7), o.unit); if (!pk.ok) add(pk.code, pk.message.replace(/^[^:]*: /, '')); else unitPacketText = EX.renderPacket(pk, {name: target.slice(7), here: false}); }
+  }
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
     commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
-    pair, pairSource, task, taskBy: o['task-by'], unit: o.unit});
+    pair, pairSource, task, taskBy: o['task-by'], unit: o.unit, unitPacket: unitPacketText});
   return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet,
     name: label ? sessionName(label, o.profile) : o.title?.trim().slice(0, 120)}};
 }

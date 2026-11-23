@@ -317,6 +317,81 @@ await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-t
   return p;
 });
 
+// Group 8: execute.worker here (task 6.1): the packet, record-header commands; return refuses reports-missing, then returns.
+const EX = {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'};
+const startWorker = (fx, s, unit, o = {}) => { try { return AC.start({action: 'execute.worker', slug: fx.name, unit, cwd: fx.wt, env: s.env, me: s.me, find: o.find ?? none}); } catch (e) { return {error: e.message}; } };
+const ret = (fx, s, o = {}) => { try { return AC.route({action: 'execute.worker', routeName: 'return', cwd: fx.wt, env: s.env, me: s.me, find: o.find ?? none, launch: o.launch}); } catch (e) { return {error: e.message}; } };
+await group(8, 'execute.worker here: the start block with the packet and record-header commands; return refuses reports-missing, returns a complete unit, commits nothing', async () => {
+  const p = [], fx = scratchExecution({tasks: SIX}), s = session(fx, {label: EX, profile: 'executor'});
+  let r = startWorker(fx, s, '1.1,1.7');
+  const k = r.error ? '' : cardOf(s);
+  expect(p, !r.error, `start: ${r.error}`);
+  for (const [what, re] of [['the packet heading', /## The packet: unit 1\.1,1\.7/], ['the record-header command', /\.\/osgk record-header --file openspec\/changes\/alpha\/ledger\.md --record change-ledger --kind evidence/], ['task 1.1 (1/2)', /### Task 1\.1 \(1\/2\)\n\ntask: Task 1\.1\. Proof: node -e 1\./], ['the proof', /proof: node -e 1/], ['task 1.7 (2/2)', /### Task 1\.7 \(2\/2\)/], ['the envelope', /effect envelope \(design\.md\):/]])
+    expect(p, re.test(k), `the start block lacks ${what}`);
+  const st = A.currentState(s.me, s.env).state;
+  expect(p, st?.label?.action === 'execute.worker' && st?.unit === '1.1,1.7' && st?.profile === 'executor', `the state: ${JSON.stringify(st)}`);
+  expect(p, /^no-such-task/.test(startWorker(fx, session(fx, {label: EX, profile: 'executor'}), '4.4').error ?? ''), 'an unknown task is admitted');
+  const head = G(fx.wt, ['rev-parse', 'HEAD']);
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {verification: ''}));
+  r = ret(fx, s);
+  expect(p, /^reports-missing \(retry-safe\): task 1\.7 of unit 1\.1,1\.7/.test(r.error ?? ''), `reports-missing: ${r.error ?? r.output}`);
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.7', {outcome: 'blocked', verification: ''}));
+  r = ret(fx, s);
+  expect(p, !r.error && /unit 1\.1,1\.7, 1\.1 done \(entry \d+\), 1\.7 blocked/.test(r.output) && /here: the label is back in change\.execute/.test(r.output), `the return: ${r.error ?? r.output?.slice(0, 300)}`);
+  expect(p, A.currentState(s.me, s.env).state?.label?.action === 'change.execute' && G(fx.wt, ['rev-parse', 'HEAD']) === head, 'the label is not back, or something was committed');
+  return p;
+});
+
+// Group 9: execute.worker apart (task 6.2): the unit file, the return to change.execute, the record check and a worker stopped
+// without returning.
+await group(9, 'execute.worker apart: entries in the unit file, the return to change.execute; the record check\'s lines; a worker stopped without returning is blocked', async () => {
+  const p = [], fx = scratchExecution({tasks: SIX});
+  const w = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'execute.worker'}, profile: 'worker'});
+  let r = startWorker(fx, w, '1.1,1.2'); const k = r.error ? '' : cardOf(w);
+  expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\+1\.2\.md --record change-ledger --kind evidence/.test(k), `the worker's start: ${r.error ?? 'no unit-file command'}`);
+  const U = join(fx.F, 'units', '1.1+1.2.md'); mkdirSync(join(fx.F, 'units'), {recursive: true});
+  const claim = (task, path) => fx.evidence(task, {verification: ''}).replace('## Path or commit\nnone', `## Path or commit\n${path}`);
+  writeFileSync(U, claim('1.1', 'a.txt').replace(/^\n---\n\n/, ''));
+  const calls = [], launch = {doReturn: (argv) => { calls.push(argv); return {result: 'delivered', reference: 'exec-1'}; }};
+  r = ret(fx, w, {launch});
+  expect(p, /^reports-missing .*units\/1\.1\+1\.2\.md/.test(r.error ?? '') && !calls.length, `apart, reports-missing: ${r.error ?? r.output}`);
+  appendFileSync(U, claim('1.2', 'c.txt'));
+  r = ret(fx, w, {launch});
+  expect(p, !r.error && /apart: return delivered exec-1/.test(r.output) && calls[0]?.includes('change.execute'), `apart, the return: ${r.error ?? r.output}`);
+  // the record check: the worker's record wrote a.txt and b.txt; its entries claim a.txt and c.txt
+  const rec = join(TMP, 'worker-record.jsonl');
+  writeFileSync(rec, [{type: 'message', message: {role: 'assistant', content: [{type: 'toolCall', name: 'write', arguments: {path: join(fx.wt, 'a.txt')}}, {type: 'toolCall', name: 'edit', arguments: {path: join(fx.wt, 'b.txt')}}, {type: 'toolCall', name: 'write', arguments: {path: join(fx.wt, 'openspec/changes/alpha/units/1.1+1.2.md')}}]}}].map(x => JSON.stringify(x)).join('\n') + '\n');
+  const ex = session(fx, {label: EX, profile: 'executor'});
+  const ws = [{reference: 'w-a', profile: 'worker', unit: '1.1,1.2', state: 'idle', file: rec}, {reference: 'w-b', profile: 'worker', unit: '1.3', state: 'closed'}];
+  r = startExec(fx, ex, {find: () => ({planner: null, sessions: ws})}); const b = r.error ? '' : runBlockOf(ex);
+  for (const [what, re] of [['the heading', /record check of w-a \(unit 1\.1,1\.2; osgk session read w-a, then git-changes\):/], ['written', /- written by its record \(write and edit calls; shell writes are not shown\): a\.txt, b\.txt\n/],
+    ['claimed', /- claimed by its entries \(Path or commit\): a\.txt, c\.txt\n/], ['written, not claimed', /- written, not claimed: b\.txt\n/], ['claimed, not written', /- claimed, not written: c\.txt\n/], ['returned', /- returned: every task of the unit has an entry with an outcome/],
+    ['the stopped worker', /record check of w-b \(unit 1\.3[^\n]*\n- its record cannot be read[^\n]*\n[^\n]*\n- stopped without returning: task 1\.3 has no entry with an outcome; a blocked return\. After a temporary cause \(a rate limit\) hand the unit to one fresh worker/]])
+    expect(p, re.test(b), `the record check lacks ${what}: ${b.slice(b.indexOf('record check'), b.indexOf('record check') + 700)}`);
+  const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
+  expect(p, !/`change\.execute` (next-tasks|do-here) /.test(owner), 'trace.mjs owner still lists next-tasks or do-here');
+  return p;
+});
+
+// Group 10: the fold (task 6.3): two unit files folded in task order, numbered on, removed; the result parses and validates.
+await group(10, 'the fold: two unit files into the change ledger in task order, numbered on from the ledger, removed; check-records parses the result', async () => {
+  const p = [], fx = scratchExecution({tasks: SIX}), R = await imp('bin/lib/records.mjs'), X = await imp('bin/lib/execute.mjs');
+  const L = join(fx.F, 'ledger.md'), before = readFileSync(L, 'utf8'), last = Math.max(...[...before.matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1])));
+  mkdirSync(join(fx.F, 'units'), {recursive: true});
+  const one = (t, n) => fx.evidence(t, {verification: ''}).replace(/^\n---\n\n/, '').replace(/^entry: \d+$/m, `entry: ${n}`);
+  writeFileSync(join(fx.F, 'units', '1.10.md'), one('1.8', 1));
+  writeFileSync(join(fx.F, 'units', '1.2+1.3.md'), one('1.2', 1) + '\n---\n\n' + one('1.3', 2));
+  const f = X.applyFold(fx.wt, 'alpha'), after = readFileSync(L, 'utf8'), es = R.parseRecord(after).entries;
+  const tail = es.slice(-3).map(e => [R.numberOf(e), R.get(e, 'task')].join(':'));
+  expect(p, f?.added === 3 && JSON.stringify(tail) === JSON.stringify([`${last + 1}:1.2`, `${last + 2}:1.3`, `${last + 3}:1.8`]), `the fold's order and numbers: ${JSON.stringify(tail)}`);
+  expect(p, after.startsWith(before.trimEnd()), 'the earlier entries changed');
+  expect(p, !existsSync(join(fx.F, 'units', '1.2+1.3.md')) && !existsSync(join(fx.F, 'units', '1.10.md')), 'the unit files were not removed');
+  const errs = R.validateRecord(R.parseRecord(after), R.catalogue());
+  expect(p, !errs.length, `the folded ledger does not validate: ${JSON.stringify(errs).slice(0, 300)}`);
+  expect(p, X.foldUnits(fx.wt, 'alpha') === null, 'a second fold found unit files');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

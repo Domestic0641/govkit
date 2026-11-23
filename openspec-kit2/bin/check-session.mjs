@@ -1331,6 +1331,46 @@ await group(24, 'the workspace rename: first write, the idea-to-change follow, e
   return p;
 });
 
+// Group 25 (C5 task 6.2, design D3, D4): execute.worker apart. Two parallel worker starts for different units are admitted;
+// the same task twice refuses overlap; the packet holds the unit's structured fields only; with no named pair the worker
+// role's default is used; a pair from the plan is refused.
+await group(25, 'execute.worker apart: two parallel units, overlap on a shared task, the packet\'s fields only, the worker role\'s default pair, no pair from the plan', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g25'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n'); }
+  const F = join(wt, 'openspec/changes/alpha'); mkdirSync(join(F, 'drafts'), {recursive: true});
+  writeFileSync(join(F, 'tasks.md'), '# Tasks\n\n## 1. Work\n\n- [ ] 1.1 Apply drafts/guide.md to docs. Proof: node -e 1. Independent: yes.\n- [ ] 1.2 Change b. Proof: node -e 2. Independent: yes.\n- [ ] 1.3 Change c. Proof: node -e 3.\n');
+  writeFileSync(join(F, 'drafts/guide.md'), '# Guide\nDRAFT BODY\n');
+  writeFileSync(join(F, 'design.md'), '# Design\n\n## Effect envelope\n\nWrites in the worktree only.\n\n## Recovery\n\nRetry once.\n\n## Other\n\nNOT IN THE PACKET\n');
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'executor', cwd: wt, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  A.store({adapter: 'pi', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'}, profile: 'executor'}, {name: 'executor', env});
+  const start = (unit, extra = []) => S.startRun(['--profile', 'worker', '--target', 'change alpha', '--action', 'execute.worker', '--unit', unit,
+    '--covered-by', 'change.execute entered for change alpha, step delegate-tasks', ...extra], {env, cwd: wt}).r;
+  const a = start('1.1'), b = start('1.2');
+  expect(p, a.result === 'started' && b.result === 'started', `two parallel starts: ${a.result} ${JSON.stringify(a.problems ?? '')} · ${b.result} ${JSON.stringify(b.problems ?? '')}`);
+  const roles = (() => { try { return h.data().agents[a.reference]; } catch { return null; } })();
+  const sent = roles?.sent?.[0] ?? '';
+  for (const [what, ok] of [['the unit', /\nunit: 1\.1\n/.test(sent)], ['the task text', /\ntask: Apply drafts\/guide\.md to docs\. Proof: node -e 1\. Independent: yes\.\n/.test(sent)], ['the proof', /\nproof: node -e 1\n/.test(sent)],
+    ['the draft', /draft openspec\/changes\/alpha\/drafts\/guide\.md:\n# Guide\nDRAFT BODY/.test(sent)], ['the envelope', /Writes in the worktree only\./.test(sent)], ['the recovery terms', /Retry once\./.test(sent)],
+    ['no other design text', !/NOT IN THE PACKET/.test(sent)], ['no other task', !/Change b/.test(sent)], ['the unit file', /units\/1\.1\.md/.test(sent)], ['the entry line', /enter the action: \.\/osgk execute\.worker alpha --unit 1\.1$/.test(sent)]])
+    expect(p, ok, `the packet: ${what}: ${sent.slice(0, 600)}`);
+  expect(p, a.pair === 'claude-bridge/claude-sonnet-5-5 medium' && /\npair: claude-bridge\/claude-sonnet-5-5 medium \(from role worker, tier default\)\n/.test(sent), `the worker role's default pair: ${a.pair}`);
+  const c = start('1.3,1.1');
+  expect(p, c.result === 'refused' && c.problems.some(x => x.code === 'overlap'), `a shared task: ${c.result} ${JSON.stringify(c.problems ?? '')}`);
+  const d = start('1.3', ['--model', 'm', '--thinking', 'high', '--pair-source', 'plan']);
+  expect(p, d.result === 'refused' && d.problems.some(x => x.code === 'bad-option' && /owner's words or an agreed orchestration/.test(x.fix)), `a pair from the plan: ${d.result} ${JSON.stringify(d.problems ?? '')}`);
+  const e = start('4.4');
+  expect(p, e.result === 'refused' && e.problems.some(x => x.code === 'no-such-task'), `an unknown task: ${e.result} ${JSON.stringify(e.problems ?? '')}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

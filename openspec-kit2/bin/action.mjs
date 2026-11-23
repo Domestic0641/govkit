@@ -21,9 +21,9 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, executionBlock, tick} from './lib/execute.mjs';
+import {admitExecute, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, rel as relOf} from './lib/execute.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
-import {findSessions, doReturn, startRun} from './session.mjs';
+import {findSessions, doReturn, startRun, readSession} from './session.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
@@ -60,7 +60,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
   // C4 D1: the target is `idea <slug>` or `change <name>`; an action of CHANGE_ACTIONS takes a change
   if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const tg = given ?? (CHANGE_ACTIONS.includes(action) ? `change ${slug}` : `idea ${slug}`);
-  if (tg.startsWith('change ')) return startChange({action, name: tg.slice(7), full, cwd, env, me, find});
+  if (tg.startsWith('change ')) return startChange({action, name: tg.slice(7), full, unit, cwd, env, me, find});
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `idea ${slug}`;
@@ -123,7 +123,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
 
 // A change target's start (C4 D1): the lineage's label check, D1's admission, the lookup and the label under the lineage's
 // lock, then the card with the change's run block, open items and facts. Commits nothing (G4).
-export function startChange({action, name, full = false, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
+export function startChange({action, name, full = false, unit = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `change ${name}`;
   const place = placement(cwd);
@@ -131,8 +131,12 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   const {state} = currentState(me, env), label = state?.label ?? null, lin = lineageOf(place.primary, target);
   const lc = labelCheck(label, {action, target, lineage: lin.names});
   if (!lc.ok) throw new Refusal(lc.message);
-  const ad = admitChange({place, action, name, env, after: action === 'change.execute' ? o => admitExecute({...o, name}) : null});
+  // C5 D4: execute.worker's unit comes from --unit or the stored state; its packet from the worktree's plan, never reconstructed
+  if (action === 'execute.worker') { unit = unit ?? state?.unit ?? null; if (!unit) throw new Refusal(unitTasks(null, name, '').message); }
+  const ad = admitChange({place, action, name, env, after: ['change.execute', 'execute.worker'].includes(action) ? o => admitExecute({...o, name}) : null});
   if (!ad.ok) throw new Refusal(ad.message);
+  const pk = action === 'execute.worker' ? unitPacket(ad.wt, name, unit) : null;
+  if (pk && !pk.ok) throw new Refusal(pk.message);
   const rv = action === 'review.planning' ? admitReview({repo: place.primary, wt: ad.wt, name, tip: ad.tip}) : null;   // C4 D5
   if (rv && !rv.ok) throw new Refusal(rv.message);
   const next = {mode: 'GOVERNED', target, action, ...(label?.direction ? {direction: label.direction} : {})}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
@@ -144,7 +148,7 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     const {label: _l, name: _n, ...kept} = state ?? {};   // the profile and the stored state stay (G8)
-    return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname}, {name: sname, env});
+    return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname, ...(pk ? {unit: pk.ids.join(',')} : {})}, {name: sname, env});
   };
   let warning;
   try { ({warning} = profile === 'planner' ? claimPlanner(place.primary, target, claim, {env}) : claim()); }
@@ -160,7 +164,7 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref}) : null}));
+    execution: action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -253,6 +257,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
 export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
+  if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), routes = routesOf(a);
   const {state} = currentState(me, env), label = state?.label ?? null;
@@ -566,6 +571,34 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
   return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
 }
 
+// execute.worker's route `return` (C5 D4): each task of the unit has a drafted evidence entry with an outcome; nothing is
+// committed. Here (the executor's own session): the entries are in ledger.md and the label goes back to change.execute, whose
+// card is reissued. Apart (a worker session): the entries are in the unit file, and `session return` hands back to change.execute.
+export function workerReturn({routeName, cwd, env, me, find, launch}) {
+  if (routeName !== 'return') throw new Refusal(`no-such-route (stop): execute.worker has one route, "return". Nothing was written.`);
+  if (!me.reference) throw new Refusal('no-session (stop): a route runs inside the session that started the action.');
+  const {state} = currentState(me, env), label = state?.label ?? null;
+  const lc = labelCheck(label, {action: 'execute.worker', target: label?.target ?? '', route: true});
+  if (!lc.ok) throw new Refusal(lc.message);
+  if (!/^change \S+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): execute.worker works for a change, not ${label.target}. Nothing was written.`);
+  const name = label.target.slice(7), unit = state?.unit ?? null, here = (state?.profile ?? 'planner') !== 'worker';
+  if (!unit) throw new Refusal(`no-unit (stop): this session's stored state names no unit; start the action with ./osgk execute.worker ${name} --unit <tasks>. Nothing was written.`);
+  let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, name).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
+  const r = unitReturn(wt, name, unit, {here});
+  if (!r.ok) throw new Refusal(r.message);
+  const out = [`execute.worker return: unit ${unit}, ${r.entries.map(e => `${e.task} ${e.outcome} (entry ${e.number})`).join(', ')} in ${relOf(name, r.where)}; nothing committed (change.execute verifies and ticks; its route tasks done commits them).`];
+  if (here) {
+    const s2 = startChange({action: 'change.execute', name, cwd, env, me, find});
+    out.push('here: the label is back in change.execute; go on at verify-units.', s2.output);
+    return {output: out.join('\n'), exit: 0, commit: null, next: s2};
+  }
+  const rr = launch.doReturn(['--action', 'change.execute', '--covered-by', `route return of execute.worker for ${label.target}`], {env, cwd});
+  const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
+  out.push(`apart: return ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`, ...(rr.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code}: ${x.fix}`),
+    ok ? 'your turn ends: change.execute runs the record check and verifies the unit.' : 'the entries are drafted and were not handed on: settle the return above.');
+  return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
+}
+
 // Routes into a built action whose hand-on is not built yet (C5 task 9.1 wires `plan passed`).
 const NOT_WIRED = new Set(['review.planning/plan passed']);
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
@@ -645,7 +678,7 @@ export function main(argv, env = process.env) {
     return {out: r.output, exit: r.exit};
   }
   const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;
-  if (ui >= 0 && action !== 'research.execute') throw new Refusal(`--unit belongs to research.execute\n${USAGE}`, 2);
+  if (ui >= 0 && !['research.execute', 'execute.worker'].includes(action)) throw new Refusal(`--unit belongs to research.execute and execute.worker\n${USAGE}`, 2);
   const oi = rest.indexOf('--owner'), owner = oi >= 0 ? rest[oi + 1] ?? null : null;
   if (oi >= 0) {   // R2a D3: one line, no control characters, no Osgk- prefix
     const bad = ownerProblem(owner);

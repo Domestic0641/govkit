@@ -69,7 +69,7 @@ const CLASS = {'unknown-option': 'form', 'bad-target': 'form', 'bad-profile': 'f
   'launch-external': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
   'place-not-registered': 'state', 'place-ambiguous': 'state', 'no-caller-reference': 'state', 'host-memory': 'state',
   'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form',
-  'bad-option': 'form', 'not-committed': 'form', 'no-such-follow-up': 'form', unconfirmed: 'approval', 'not-open': 'state'};
+  'bad-option': 'form', 'not-committed': 'form', 'no-such-follow-up': 'form', unconfirmed: 'approval', 'not-open': 'state', 'no-such-task': 'form', 'already-ticked': 'state', 'no-unit': 'form'};
 export const recoveryOf = code => RECOVERY[CLASS[code] ?? 'state'];
 
 // The distance between two option names (Levenshtein).
@@ -210,6 +210,7 @@ export function composePacket(kind, f) {
   if (f.note) lines.push(f.note);
   if (f.task) lines.push(`task (written by the ${f.taskBy === 'owner' ? 'owner' : 'agent'}):`, f.task.trimEnd());
   else if (f.action && f.unit && /^idea \S+$/.test(f.target ?? '')) lines.push(`enter the action: ./osgk ${f.action} ${f.target.split(' ')[1]} --unit ${f.unit}`);
+  else if (f.action && f.unit && /^change \S+$/.test(f.target ?? '')) lines.push(...(f.unitPacket ? ['', f.unitPacket, ''] : []), `enter the action: ./osgk ${f.action} ${f.target.slice(7)} --unit ${f.unit}`);
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }
