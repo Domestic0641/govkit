@@ -1680,7 +1680,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
   const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
   const setup = (n, o = {}) => {
-    const c = scratchChange(join(TMP, `g26-${n}`), {design, authority: 'Approve the meaning', planOnly: o.planOnly, planForm: o.planForm}), ref = `sess-26-${n}`;
+    const c = scratchChange(join(TMP, `g26-${n}`), {design: o.design ?? design, authority: 'Approve the meaning', planOnly: o.planOnly, planForm: o.planForm}), ref = `sess-26-${n}`;
     const env = {...labelled(join(TMP, `g26-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
     const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
     const s = {env, me: A.caller(env)};
@@ -1692,7 +1692,8 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
     writeFileSync(L, `${was.trimEnd()}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: plan passed\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${x.plan}\nsummary: s\nsubject: specs and tasks\ncoverage: new\nrigor: Focused\nresult: pass\nexecution-approved: yes\nof: entries 1\n\n## Coverage and rigor\nreviewed commit: ${x.plan}\nbaseline: ${x.plan}\n\n## Lines\n${Object.entries(results).map(([s, r]) => `### ${s} · the plan\nof: entries 1\n- **Result**: ${r}\n`).join('\n')}\n## Limitations\nnone\n`); };
   const all = (r = 'pass') => Object.fromEntries(STEPS.map(s => [s, r]));
   const go = (x, route) => { try { return AC.route({action: 'review.planning', routeName: route, decided: {'execute-now-or-hold': route === 'hold' ? 'hold' : 'execute now'}, where: route === 'plan passed' ? 'apart' : null, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none,
-    launch: {doReturn: () => ({result: 'refused', problems: ['unused']}), startRun: () => ({r: {result: 'started', reference: 'exec-26', pair: 'claude-bridge/claude-sonnet-5-5 medium'}})}}); } catch (e) { return {error: e.message}; } };
+    launch: {doReturn: () => ({result: 'refused', problems: ['unused']}), startRun: args => { starts.push(args); return {r: {result: 'started', reference: 'exec-26', pair: 'claude-bridge/claude-sonnet-5-5 medium'}}; }}}); } catch (e) { return {error: e.message}; } };
+  const starts = [];
   const tip = x => G(x.c.repo, ['rev-parse', 'change/alpha']).trim();
   // lines-open: no entry, a step missing, a line open; nothing committed
   let x = setup('lo'); let r = go(x, 'plan passed');
@@ -1710,6 +1711,15 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
     ['the preview tasks', /\nacceptance preview \(tasks\.md at [0-9a-f]{9}; it records nothing as acceptance\):\ntasks:\n- 1\.1 Do it · Proof: a check, done item 1\n- 1\.2 Show it · Proof: the owner looks\n/.test(o)],
     ['the owner items', o.includes('\nowner observes (1):\n- 1.2: done item 2 (done item 2)\n')], ['the group shape', o.includes('\ngroups (1):\n- 1. Result: 2 tasks\n')],
     ['apart: the launch rule line, the executor start, then the relay instruction last (C5 D9; D16 item 1)', /\n\.\/osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds\nsession start --profile executor --target "change alpha" --action change\.execute --covered-by "plan passed at [0-9a-f]{40}"\nstarted: executor exec-26 [^\n]*\nyour turn ends: [^\n]*\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. Execution runs in the executor session started above\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
+  // C5 D14: with no Execution direction the executor starts on the role's default (no named pair); a line of the section naming
+  // the executor's pair starts it on that pair with --pair-source plan
+  const named = a => [a[a.indexOf('--model') + 1], a[a.indexOf('--thinking') + 1], a[a.indexOf('--pair-source') + 1]].join(' ');
+  expect(p, starts.length === 1 && !starts[0].includes('--model') && !starts[0].includes('--pair-source'), `plan passed with no Execution direction names a pair: ${JSON.stringify(starts)}`);
+  x = setup('pd', {design: `# Design\n\n## Execution direction\n\nThe owner (origin entry 1): "execute apart, two workers in parallel". executor: claude-bridge/claude-opus-5-5 low.\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
+  expect(p, r.commit && starts.length === 2 && named(starts[1]) === 'claude-bridge/claude-opus-5-5 low plan' && /session start [^\n]*--model claude-bridge\/claude-opus-5-5 --thinking low --pair-source plan/.test(r.output ?? ''), `plan passed with an executor pair in the Execution direction: ${r.error ?? JSON.stringify(starts.at(-1))}`);
+  // C5 D14: the design template has the Execution direction section, reading "none" by default
+  const dt = readFileSync(join(K, 'templates/change/design.md'), 'utf8');
+  expect(p, /^## Execution direction$/m.test(dt) && /\n\nnone\n$/.test(dt), 'templates/change/design.md lacks the Execution direction section or its "none"');
   // hold, with the owner's "plan only": the trailer names it; held until the owner starts it
   x = setup('hd', {planOnly: 'plan only, said 2026-11-21'}); draft(x, all()); r = go(x, 'hold');
   const m2 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';

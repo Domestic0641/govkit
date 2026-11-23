@@ -12,6 +12,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-execute-'));
+// The scratch repositories need no automatic maintenance: git's gc and maintenance after each commit only cost time here.
+Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
 const started = Date.now();
 let failures = 0, cases = 0;
 async function group(n, name, fn) {
@@ -61,7 +63,7 @@ const trailers = (from, route, name, extra = []) => `${route}\n\nOsgk-From: ${fr
 const statusOf = (wt, name) => ({changeName: name, schemaName: 'spec-driven', isPlanningComplete: true,
   artifactPaths: Object.fromEntries([['proposal', 'proposal.md'], ['design', 'design.md'], ['tasks', 'tasks.md']].map(([k, f]) => { const abs = join(wt, 'openspec/changes', name, f); return [k, {outputPath: f, resolvedOutputPath: abs, existingOutputPaths: [abs]}]; }))});
 let fixtures = 0;
-function scratchExecution({name = 'alpha', tasks = TASKS} = {}) {
+function scratchExecution({name = 'alpha', tasks = TASKS, design = '# Design\n\n## Self-check\nChecked the design against the proposal.\n'} = {}) {
   const dir = join(TMP, `fx-${++fixtures}`), repo = join(dir, 'repo');
   mkdirSync(repo, {recursive: true});
   G(repo, ['init', '-q', '-b', 'main']); writeFileSync(join(repo, 'README.md'), 'scratch\n'); writeFileSync(join(repo, 'a.txt'), 'a\n'); writeFileSync(join(repo, 'b.txt'), 'b\n');
@@ -76,7 +78,7 @@ function scratchExecution({name = 'alpha', tasks = TASKS} = {}) {
   };
   const ledger = () => readFileSync(join(F, 'ledger.md'), 'utf8');
   let entries = 1;
-  const ap = commit({[rel('proposal.md')]: '## Why\nBecause.\n', [rel('design.md')]: '# Design\n\n## Self-check\nChecked the design against the proposal.\n', [rel('ledger.md')]: ORIGIN(name)}, trailers('change.propose', 'meaning written', name));
+  const ap = commit({[rel('proposal.md')]: '## Why\nBecause.\n', [rel('design.md')]: design, [rel('ledger.md')]: ORIGIN(name)}, trailers('change.propose', 'meaning written', name));
   const plan = commit({[rel('tasks.md')]: tasks}, trailers('change.write', 'plan written', name, ['Osgk-Readiness: pass']));
   const passed = commit({[rel('ledger.md')]: ledger() + REVIEW(name, ++entries, 'review.planning', 'plan passed', plan, 'execution-approved: yes\n')}, trailers('review.planning', 'plan passed', name));
   const os = fakeOpenspec(join(dir, 'os'));
@@ -546,6 +548,23 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
     r = go(fx, sr, 'review.delivery', route);
     expect(p, r.commit && new RegExp(`not-built \\(stop\\): osgk ${to.replace('.', '\\.')} is not built yet \\(C6\\)\\. The route is committed\\.`).test(r.output) && new RegExp(`\\nOsgk-From: review\\.delivery\\nOsgk-Route: ${route}\\n`).test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`);
   }
+  return p;
+});
+
+// Group 14: the plan's Execution direction (task 10.3, design D14): printed in the run block in full, or "none"; carried in a unit's packet.
+await group(14, 'the Execution direction: the run block prints the section in full, or "Execution direction: none"; a unit packet carries it', async () => {
+  const p = [], EXL = await imp('bin/lib/execute.mjs');
+  const block = fx => EXL.executionBlock({repo: fx.repo, wt: fx.wt, name: fx.name, tip: G(fx.wt, ['rev-parse', 'HEAD']).trim(), plan: fx.plan, plans: [fx.plan], env: fx.env});
+  let fx = scratchExecution(), b = block(fx);
+  expect(p, /\nExecution direction: none\n/.test(b), `with no section: ${b.slice(0, 300)}`);
+  writeFileSync(join(fx.F, 'design.md'), '# Design\n\n## Execution direction\n\nnone\n\n## Self-check\nok\n');
+  expect(p, /\nExecution direction: none\n/.test(block(fx)), 'a section reading none is printed as a direction');
+  const DIR = '## Execution direction\n\nThe owner (origin entry 1): "execute apart, with two workers in parallel, two in all, each unit two tasks".\nexecutor: claude-bridge/claude-opus-5-5 low.';
+  writeFileSync(join(fx.F, 'design.md'), `# Design\n\n${DIR}\n\n## Self-check\nok\n`); b = block(fx);
+  expect(p, b.includes(`Execution direction (design.md; the owner's, it binds: follow it, ./osgk rule sessions.orchestration):\n${DIR}\n`) && !/Self-check/.test(b), `the section in full: ${b.slice(0, 600)}`);
+  const pk = EXL.unitPacket(fx.wt, fx.name, '1.1,1.2'), k = pk.ok ? EXL.renderPacket(pk, {name: fx.name, here: false}) : '';
+  expect(p, pk.direction === DIR && k.endsWith(`execution direction (design.md):\n${DIR}`), `the packet: ${k.slice(-400)}`);
+  expect(p, JSON.stringify(EXL.directionPair(DIR)) === '{"model":"claude-bridge/claude-opus-5-5","thinking":"low"}' && EXL.directionPair('The owner: two workers.') === null, 'directionPair');
   return p;
 });
 

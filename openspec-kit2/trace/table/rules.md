@@ -128,7 +128,13 @@ The five tests: (1) the owner prescribes who does the work and with which model,
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.1 | rule · kept |  |  |
+| 1.1–5.1 | rule · kept |  |  |
+| 5.2 | rule · shortened | Limit 2 now names the plan's Execution direction section for a change, and the revision route for one given after the plan passed; for a target with no plan the entry the current action commits, as before | design D14 of change `change-execute-and-delivery-review`; owner, 2026-11-23 ("why can't the planner just convey the direction in the plan itself?", approved) |
+| 5.3–8.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "2. The agreed orchestration is recorded with the target. For a change it is in the plan's design, in its Execution direction section; one given after the plan passed changes the plan through the revision route (`change.write`). Otherwise, for a target with no plan, it is in the entry that the current action commits, with the owner's words. Nothing else stores it." | Limit 2 reworded to match the plan's Execution direction section (Plan Review round 8, RF7) | design D14 of change `change-execute-and-delivery-review` |
 
 ## planning.explore-stance
 

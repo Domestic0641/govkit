@@ -21,7 +21,7 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
@@ -282,7 +282,8 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     if (after && made) out.push(after({repo: place.primary, commit: made, name}));
     const relay = made ? (where ? RELAY_WHERE[where] : RELAY_LAST[`${action}/${r.name}`]) : null;
     if (plan.kind === 'apart' && made) {   // C5 D9 and F8: the launch rule's line before the start
-      const args = ['--profile', 'executor', '--target', target, '--action', 'change.execute', '--covered-by', `plan passed at ${made}`];
+      const dp = directionPair(executionDirection(ad.wt, name));   // D14: the pair the plan's Execution direction names, else the role default
+      const args = ['--profile', 'executor', '--target', target, '--action', 'change.execute', '--covered-by', `plan passed at ${made}`, ...(dp ? ['--model', dp.model, '--thinking', dp.thinking, '--pair-source', 'plan'] : [])];
       out.push('./osgk rule sessions.launches sessions.waiting sessions.route-kinds', `session start ${args.map(x => /\s/.test(x) ? `"${x}"` : x).join(' ')}`);
       const {r: sr} = launch.startRun(args, {env, cwd: ad.wt});
       const ok = sr.result === 'started';

@@ -135,10 +135,24 @@ export function tick({wt, name, task, profile, env = process.env}) {
 // The run block's execution part (D2; the marks are-the-tasks-done 1–11 and next-tasks 1–5 moved here): the chain at the tip
 // (the ledger), plan.progress, git-changes, the follow-ups for the change (new or named), the re-entry reading, the tasks'
 // notes, and the change's executor and worker sessions with the record check due before a unit's tasks are read.
+const sectionOf = (text, re) => { const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^#{2,3} /.test(l) && re.test(l)); if (i < 0) return null;
+  const lv = /^(#+)/.exec(ls[i])[1].length, j = ls.findIndex((l, k) => k > i && new RegExp(`^#{1,${lv}} `).test(l)); return ls.slice(i, j < 0 ? undefined : j).join('\n').trim(); };
+// The plan's Execution direction (D14): design.md's section in full, or null when it is missing or reads "none".
+export const executionDirection = (wt, name) => { const f = join(wt, rel(name, 'design.md')), t = existsSync(f) ? sectionOf(readFileSync(f, 'utf8'), /^#{2,3} execution direction\s*$/i) : null;
+  return t && !/^#{2,3} [^\n]*\n\s*none\.?\s*$/i.test(t) ? t : null; };
+// The executor's pair the Execution direction names (D14): a line naming the executor with a provider/model and a level.
+export function directionPair(text) {
+  for (const l of String(text ?? '').split('\n')) { if (!/\bexecutor\b/i.test(l)) continue;
+    const m = /([\w.-]+\/[\w.-]+)/.exec(l), t = /\b(minimal|low|medium|high|xhigh|max)\b/i.exec(l.replace(m?.[1] ?? '', ''));
+    if (m && t) return {model: m[1], thinking: t[1].toLowerCase()}; }
+  return null;
+}
 export function executionBlock({repo, wt, name, tip, plan, plans = [], env = process.env, sessions = () => [], defaultRef = null, recordOf = () => null}) {
   const out = [`execution (change.execute, D2): plan commit ${short(plan)}${plans.length > 1 ? ` · revised: ${plans.length} plan commits, the revision at ${short(plans.at(-1))}` : ''}`];
   let chain; try { chain = renderChain(chainRead(repo, `change ${name}`, defaultRef ? {defaultRef} : {})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`the chain at the tip ${short(tip)} (the ledger's evidence, review and disposition entries):`, chain);
+  const dir = executionDirection(wt, name);
+  out.push(dir ? `Execution direction (design.md; the owner's, it binds: follow it, ./osgk rule sessions.orchestration):\n${dir}` : 'Execution direction: none');
   out.push(planProgress(wt, name, env));
   let ch; try { ch = renderChanges(gitChanges(wt)); } catch (e) { ch = `git-changes could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`git-changes: ${ch}`);
@@ -158,8 +172,6 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
 // A unit is one task or a small group, named by its task numbers: "1.1" or "1.1,1.2".
 export const unitIds = u => String(u ?? '').split(',').map(x => x.trim()).filter(Boolean);
 export const unitFileOf = (name, u) => rel(name, `units/${unitIds(u).join('+')}.md`);
-const sectionOf = (text, re) => { const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^#{2,3} /.test(l) && re.test(l)); if (i < 0) return null;
-  const lv = /^(#+)/.exec(ls[i])[1].length, j = ls.findIndex((l, k) => k > i && new RegExp(`^#{1,${lv}} `).test(l)); return ls.slice(i, j < 0 ? undefined : j).join('\n').trim(); };
 // The unit's tasks from the worktree's tasks.md: refusals no-unit, no-such-task, already-ticked.
 export function unitTasks(wt, name, u) {
   const ids = unitIds(u);
@@ -182,7 +194,7 @@ export function unitPacket(wt, name, u) {
     return {id: t.id, n: k + 1, m: ut.tasks.length, text: t.text, proof: taskFields(t.text).proof, drafts};
   });
   const envelope = sectionOf(design, /effect envelope|envelope/i), recovery = sectionOf(design, /recovery/i);
-  return {ok: true, ids: ut.ids, fields, envelope, recovery, file: unitFileOf(name, u)};
+  return {ok: true, ids: ut.ids, fields, envelope, recovery, direction: executionDirection(wt, name), file: unitFileOf(name, u)};
 }
 export function renderPacket(pk, {name, here}) {
   const file = here ? rel(name, 'ledger.md') : pk.file, out = [`## The packet: unit ${pk.ids.join(',')}`, '',
@@ -191,7 +203,7 @@ export function renderPacket(pk, {name, here}) {
     out.push('', `### Task ${f.id} (${f.n}/${f.m})`, '', `task: ${f.text}`, `proof: ${f.proof ?? 'not given'}`);
     for (const d of f.drafts) out.push('', `draft ${d.path}:`, d.text === null ? '(missing: the packet is broken; return the task blocked)' : d.text.trimEnd());
   }
-  out.push('', 'effect envelope (design.md):', pk.envelope ?? 'none', '', 'recovery terms (design.md):', pk.recovery ?? 'none');
+  out.push('', 'effect envelope (design.md):', pk.envelope ?? 'none', '', 'recovery terms (design.md):', pk.recovery ?? 'none', '', 'execution direction (design.md):', pk.direction ?? 'none');
   return out.join('\n');
 }
 // The return's check (D4): each task of the unit has a drafted entry with an outcome, in the ledger (here) or the unit file (apart).
