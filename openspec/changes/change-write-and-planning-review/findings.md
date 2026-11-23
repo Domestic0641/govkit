@@ -67,3 +67,13 @@ The assessment above said marks are "not required by F". The owner-confirmed mea
 | R2-C. A8 met by meaning, strict scorer fails | Judged met; disclosed | None | Recorded |
 
 **Acceptance readiness:** ready only if the owner accepts R2-A and R2-B as stated limitations returned to C5 by name; otherwise a further correction round. Round 2 of 3 in this count remains available.
+
+### Owner decision after round 2
+
+- **Owner's answer, 2026-11-23:** "1", to the option "Accept with these two limitations … I'd record both gaps and hand them to C5 by name."
+- **Recorded limitations, returned to C5 by name:**
+  - **R2-A.** Live 1's isolated review triggered by Focused rigor is not observed live as one chain; its parts are (reviewer path, run b; `plan passed` with no owner stop, run a; the Focused trigger, AE5 without a model).
+  - **R2-B.** After `hold`, the reply does not give each task's level and isolation marks (B2).
+- **Stage 2 result:** stable. No correction remains. Acceptance readiness: ready, with R2-A and R2-B as limitations.
+- **Human Acceptance 1:** pending; presented to the owner. Not inferred from "1".
+- **Planner check before presenting:** T's Paseo list shows every Sonnet 5.5 session under `paseo-remote-exec-v2` closed.
