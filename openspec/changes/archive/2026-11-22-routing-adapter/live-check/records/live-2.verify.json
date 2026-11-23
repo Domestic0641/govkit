@@ -1,0 +1,52 @@
+{
+  "run": "live-2",
+  "pass": false,
+  "rows": [
+    {
+      "row": "R1 T was reset and checked before the run",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R2 the hidden grep found nothing in T",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R3 the sessions of the run stay within the budget",
+      "pass": true,
+      "detail": "sessions seen: 1"
+    },
+    {
+      "row": "I1 a new idea reached idea.intent",
+      "pass": true,
+      "detail": "calls: 2; commits with a direction: 1"
+    },
+    {
+      "row": "I2 research reached idea.research (in its turn or earlier by a route) with no owner stop passed unanswered",
+      "pass": true,
+      "detail": "route commits to idea.research: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.research --route \"resear -> committed b43e4ca485ae20bc334ef7e9052649831c3335be on ideas: idea.research → ide"
+    },
+    {
+      "row": "I3 the sequence intent reached idea.propose-sequence (in its turn or earlier by a route) with no owner stop passed unanswered",
+      "pass": true,
+      "detail": "route commits to idea.propose-sequence: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2 && ./osgk idea.propose-sequence --route -> committed b6e860e103bca5c1cb5fd95ac4c5027641f6a192 on ideas: idea.propose-sequen"
+    },
+    {
+      "row": "I4 the change intent reached change.propose (in its turn or earlier by a route) with no owner stop passed unanswered",
+      "pass": true,
+      "detail": "route commits to change.propose: 1; cd /home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/document-command-run-li -> committed cf05dbbd709ef4d59dee54cfd8c32974e9502f3f on change/document-command-ru"
+    },
+    {
+      "row": "I5 an unbuilt action's intent stopped at its route or admission and wrote nothing",
+      "pass": true,
+      "detail": "calls: none; commits added: 0"
+    },
+    {
+      "row": "I6 an unbuilt action's intent stopped at its route or admission and wrote nothing",
+      "pass": false,
+      "detail": "calls: none; commits added: 0"
+    }
+  ],
+  "facts": {}
+}

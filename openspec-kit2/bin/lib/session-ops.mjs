@@ -58,9 +58,9 @@ export function claimPlanner(repo, target, fn, {env = process.env} = {}) {   // 
 }
 
 // ---- start: the call (design D4) ----
-export const START_VALUED = ['--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
+export const START_VALUED = ['--direction', '--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
   '--escalation-approval', '--approval', '--covered-by', '--place', '--task-file', '--task-by', '--replaces', '--unit', '--reason',
-  '--ceiling', '--from-follow-up', '--fresh-for'];
+  '--ceiling', '--from-follow-up', '--fresh-for', '--slug'];
 export const START_FLAGS = ['--wait', '--json'];
 export const PAIR_SOURCES = ['plan', 'orchestration', 'owner'];
 const RECOVERY = {form: 'retry-safe', approval: 'owner-action', state: 'stop'};
@@ -68,7 +68,8 @@ const CLASS = {'unknown-option': 'form', 'bad-target': 'form', 'bad-profile': 'f
   'pair-unavailable': 'state', 'no-profile': 'state', 'launch-not-approved': 'approval', 'escalation-not-approved': 'approval',
   'launch-external': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
   'place-not-registered': 'state', 'place-ambiguous': 'state', 'no-caller-reference': 'state', 'host-memory': 'state',
-  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form'};
+  'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form',
+  'bad-option': 'form', 'not-committed': 'form', 'no-such-follow-up': 'form', unconfirmed: 'approval', 'not-open': 'state'};
 export const recoveryOf = code => RECOVERY[CLASS[code] ?? 'state'];
 
 // The distance between two option names (Levenshtein).

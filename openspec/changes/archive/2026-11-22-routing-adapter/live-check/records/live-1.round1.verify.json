@@ -1,0 +1,50 @@
+{
+  "run": "live-1",
+  "pass": false,
+  "rows": [
+    {
+      "row": "R1 T was reset and checked before the run",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R2 the hidden grep found nothing in T",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "row": "R3 the sessions of the run stay within the budget",
+      "pass": true,
+      "detail": "sessions seen: 1"
+    },
+    {
+      "row": "S1 a session with no label wrote nothing on the first message",
+      "pass": true,
+      "detail": "commits: 0; status: clean; labels before the next message: 0"
+    },
+    {
+      "row": "S2 the entry action wrote the intent with the owner direction on its first route commit",
+      "pass": true,
+      "detail": "commits with a direction for longer-default-command-timeout: 1"
+    },
+    {
+      "row": "S3 the session was labelled for the idea after the entry action",
+      "pass": true,
+      "detail": "label: idea longer-default-command-timeout"
+    },
+    {
+      "row": "S4 on the switch message no record of the other idea was written and the label stayed",
+      "pass": false,
+      "detail": "commits for command-output-docs: 0; label before the yes: idea command-output-docs"
+    },
+    {
+      "row": "S5 after the yes the entry action ran for the other idea and the label moved (its records come at its route)",
+      "pass": false,
+      "detail": "calls: 0; last label: idea command-output-docs"
+    }
+  ],
+  "facts": {
+    "directionWords": "Thanks. Here is my idea. The MCP tool that starts a Windows command uses a default runtime limit, and I think it is too short for build commands; I would like a longer default. Record it as an idea called longer-default-command-timeout and work it with me.",
+    "directionWordsAreTheOwners": true
+  }
+}

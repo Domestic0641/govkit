@@ -1776,7 +1776,7 @@ the follow-up helper and cleanup.
 
 ### R2a. The routing adapter, related ideas and a planner from a follow-up
 
-- **Status:** Proposed.
+- **Status:** Done; [routing-adapter](../../openspec/changes/archive/2026-11-22-routing-adapter).
 - **Outcome:**
   - **The routing adapter.** The routing rules and adapter items A1 to A6
     replace today's Governance routing: the target kinds idea and change,

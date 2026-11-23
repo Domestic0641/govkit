@@ -16,7 +16,7 @@ const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'no
 export const START_USAGE = `${NAME} start --profile <profile> ( --target "<change <name> | idea <slug>>" --action <action id> | --title "<short title>" )
     [--model <provider/id> --thinking <level> --pair-source <plan|orchestration|owner>] [--tier <tier>] [--escalation-approval "<owner's words>"]
     [--approval "<owner's words>" | --covered-by "<owner act>"] [--place <path>] [--task-file <file> --task-by <owner|agent>]
-    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
+    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> | change <name>>"] [--repo <path>] [--json]
    or: ${START_USAGE}
    or: ${NAME} send <reference> ( --text-file <file> --by <owner|agent> | --target "<target>" --action <action id> ) [--wait] [--json]
@@ -172,7 +172,10 @@ export function showOverview(v) {
 }
 
 // ---- start (design D4) ----
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {listFollowUps} from './lib/follow-ups.mjs';
+import {readAt} from './lib/git-store.mjs';
 import {resolve as resolvePath} from 'node:path';
 import {claimPlanner, TargetBusy, parseStart, correctedCall, recoveryOf, deriveRepo, placeFor, composePacket, launchDecision, stronger, PROFILES as ALL_PROFILES, actionIds, PAIR_SOURCES} from './lib/session-ops.mjs';
 import {roleFor, resolvePair, TIERS} from './lib/model-roles.mjs';
@@ -188,7 +191,7 @@ const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {}) {
   const {items, options: o, problems} = parseStart(argv);
   const add = (code, fix, correct) => problems.push({code, fix, ...(correct ? {correct} : {})});
-  if (o['from-follow-up'] !== undefined) add('not-built', '--from-follow-up starts a planner session for another target, which is not built yet (roadmap item R2a builds it); start with --target and --action', {remove: '--from-follow-up'});
+  if (o['from-follow-up'] !== undefined) add('bad-option', '--from-follow-up is resolved by `start` before its checks; this call reached them with it still given', {remove: '--from-follow-up'});
   if (!o.profile) add('missing-option', 'pass --profile <profile>', {add: ['--profile', '<profile>']});
   else if (o.profile === 'reviewer' && o['task-file'] === undefined) add('missing-option', 'a reviewer starts with its packet as the first prompt: pass --task-file <packet> --task-by agent (reviewer-dispatch writes it)', {add: ['--task-file', '<packet>']});
   else if (!ALL_PROFILES.includes(o.profile)) add('bad-profile', `"${o.profile}" is not a profile (${ALL_PROFILES.join(', ')})`);
@@ -262,7 +265,8 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   const adm = checkAdmission({env});
   if (adm.status === 'refused') add('host-memory', adm.reason === 'host-memory'
     ? `free memory ${adm.measured.memAvailableMib} MiB, pressure ${adm.measured.pressure}: not enough for one more session (${adm.failed.join(', ')}); close a session or wait` : `the admission settings cannot be read (${adm.detail})`);
-  const label = target ? {mode: 'GOVERNED', target, action: o.action} : null;
+  if (o.direction !== undefined && !(target && /^(route [0-9a-f]{7,40}|follow-up \S+)$/.test(o.direction))) add('bad-option', '--direction is "route <commit>" or "follow-up <id>", with --target (routes and follow-ups set it)');
+  const label = target ? {mode: 'GOVERNED', target, action: o.action, ...(o.direction !== undefined ? {direction: o.direction} : {})} : null;
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
     commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
     pair, pairSource, task, taskBy: o['task-by'], unit: o.unit});
@@ -293,7 +297,8 @@ export function startEffects({options: o, plan}, env = process.env) {
   const state = {label, profile: o.profile, startedBy: me.reference, pair: {...pair, source: plan.pairSource},
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
-    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {})};
+    ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {}),
+    ...(o.direction !== undefined ? {pendingDirection: o.direction, directionToCheck: true} : {})};
   // C4 D6: a reviewer starts on its packet, under its provider, and writes no request: it loads no K extension, so it keeps no record
   const reviewer = o.profile === 'reviewer';
   const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state), provider: AD.providerFor(o.profile), ...(reviewer ? {prompt: plan.task} : {})}, env);
@@ -319,7 +324,8 @@ export function startEffects({options: o, plan}, env = process.env) {
   return out;
 }
 export function showStart(r, items) {
-  const lines = [r.result];
+  const lines = [r.result === 'exists' ? `exists: ${r.name ?? r.reference} (${r.reference}, ${r.state})` : r.result];
+  if (r.result === 'exists') lines.push(`nothing was started: ${r.target} already has a planner session; send the work to it (osgk session send ${r.reference} …)`);
   if (r.result === 'started') lines.push(`reference: ${r.reference}`, `name: ${r.name}`, `place: ${r.place}`, `pair: ${r.pair}`,
     ...(r.replaced ? [`replaced session: ${r.replaced}`] : []), ...r.warnings.map(w => `warning: ${w}`));
   if (r.result === 'uncertain') lines.push(`marker: ${r.marker}`, `reference: ${r.reference ?? 'unknown'}`, `detail: ${r.detail}`, 'settle it with: osgk session read <reference>');
@@ -334,7 +340,65 @@ export function showStart(r, items) {
 
 // start's checks and effects. For --profile planner with a target, under the target lock (Sb D3), from the overlap check
 // through the stored state, so that two starts never both claim the target. {c, r}.
+// routing-adapter D4: `--from-follow-up <id>` starts a planner session for a committed, confirmed follow-up's target. It replaces
+// --target and --task-file; the follow-up's `for:` gives the target, `--action` the entry action (idea.intent by default for a new idea,
+// with --slug). Nothing starts when the entry action is not built, or when the target already has a planner session, open or closed.
+// Returns {argv} to run as an ordinary start, or {r} when it ends here.
+function existingPlanner(x, env) {
+  const have = findSessions(x.target, x.repo, x.me, env).sessions.filter(s => s.profile === 'planner' && s.label?.target === x.target);
+  const pick = have.find(s => openPlanner(s, x.target, env)) ?? have[0];
+  return pick ? {result: 'exists', reference: pick.reference, name: pick.name ?? null, state: openPlanner(pick, x.target, env) ? 'open' : 'closed', target: x.target} : null;
+}
+function resolveFollowUp(argv, {env, cwd}) {
+  const {items, options: o} = parseStart(argv), refused = (...problems) => ({r: {result: 'refused', problems}});
+  const id = o['from-follow-up'];
+  if (!id || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)) return refused({code: 'bad-option', fix: '--from-follow-up needs the follow-up\'s id'});
+  const clash = ['target', 'task-file', 'task-by', 'title', 'direction'].filter(k => o[k] !== undefined);
+  if (clash.length) return refused({code: 'bad-option', fix: `--from-follow-up replaces ${clash.map(k => '--' + k).join(', ')}; drop ${clash.length > 1 ? 'them' : 'it'}`});
+  if (o.profile !== undefined && o.profile !== 'planner') return refused({code: 'bad-option', fix: `--from-follow-up starts a planner session, not ${o.profile}`});
+  const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim();
+  if (!repo) return refused({code: 'default-branch-unknown', fix: 'this folder is not in a Git checkout'});
+  const row = listFollowUps({repo}).filter(x => x.id === id);
+  const f = row.find(x => !x.uncommitted);
+  if (!f) return refused(row.length ? {code: 'not-committed', fix: `follow-up ${id} is only a draft; commit it with the route that wrote it before it starts a session`} : {code: 'no-such-follow-up', fix: `no follow-up ${id} on the ideas branch or in the drafts`});
+  if (f.status === 'unconfirmed') return refused({code: 'unconfirmed', fix: `follow-up ${id} is unconfirmed: ask the owner whether it is for ${f.for}, then point it with their words (osgk follow-up point ${id} "${f.for}" --owner "<words>")`});
+  if (f.status !== 'open') return refused({code: 'not-open', fix: `follow-up ${id} is ${f.status}; only an open one starts a session`});
+  let target = f.for;
+  const fresh = /^new idea: /.test(f.for);
+  if (fresh) {
+    if (!o.slug || !NAME_RE.test(o.slug)) return refused({code: 'missing-option', fix: `follow-up ${id} is for ${f.for}; pass --slug <slug> (lowercase words joined by hyphens) for the new idea`});
+    const ir = ideasRead(repo);
+    if (ir && ['idea.md', 'ledger.md'].some(x => readAt(repo, ir.ref, `ideas/${o.slug}/${x}`) !== null)) return refused({code: 'bad-option', fix: `idea ${o.slug} already exists; choose another --slug`});
+    target = `idea ${o.slug}`;
+  } else if (o.slug !== undefined) return refused({code: 'bad-option', fix: `--slug names a new idea; follow-up ${id} is for ${f.for}`});
+  const action = o.action ?? (fresh ? 'idea.intent' : null);
+  if (!action) return refused({code: 'missing-option', fix: `pass --action <action id>, the action that starts for ${target} (rule routing.entry-action)`});
+  if (!actionIds().includes(action)) return refused({code: 'bad-action', fix: `"${action}" is not an action of the catalogue`});
+  if (!AA.ACTIONS.includes(action)) return refused({code: 'not-built', fix: `osgk ${action} is not built yet; nothing was started`});
+  const me = caller(env), dir = mkdtempSync(joinPath(tmpdir(), 'osgk-followup-')), file = joinPath(dir, 'first-message.md');
+  const words = f.authority && f.authority !== 'none yet' ? f.authority : 'none recorded';
+  writeFileSync(file, [`Follow-up ${id} starts ${action} for ${target}.`, `summary: ${f.summary}`, `owner's words: ${words}`, '', f.body ?? ''].join('\n').replace(/\s+$/, '') + '\n');
+  const drop = new Set(['--from-follow-up', '--slug', '--action', '--profile']);
+  const rest = []; for (const [k, v] of items) { if (drop.has(k)) continue; rest.push(k); if (v !== undefined) rest.push(v); }
+  // the launch's owner act is the caller's (--approval or --covered-by, passed through in `rest`); with neither, the follow-up taken now is the act (D4)
+  const act = o.approval === undefined && o['covered-by'] === undefined ? ['--covered-by', `follow-up ${id} taken now`] : [];
+  return {target, file, dir, repo, me, argv: ['--profile', 'planner', '--target', target, '--action', action, '--direction', `follow-up ${id}`, '--task-file', file, '--task-by', 'agent', ...act, ...rest]};
+}
 export function startRun(argv, {env = process.env, cwd = process.cwd()} = {}) {
+  if (parseStart(argv).options['from-follow-up'] !== undefined) {
+    const x = resolveFollowUp(argv, {env, cwd});
+    if (x.r) return {c: {items: [], options: {}, plan: {}}, r: x.r};
+    try {
+      return claimPlanner(x.repo, x.target, () => {
+        const ex = existingPlanner(x, env);
+        if (ex) return {c: {items: [], options: {}, plan: {}}, r: ex};
+        return startRun(x.argv, {env, cwd});
+      }, {env});
+    } catch (e) {
+      if (!(e instanceof TargetBusy)) throw e;
+      return {c: {items: [], options: {}, plan: {}}, r: {result: 'refused', problems: [{code: 'target-busy', fix: e.message.replace(/^target-busy \(retry-safe\): /, '')}]}};
+    } finally { rmSync(x.dir, {recursive: true, force: true}); }
+  }
   const once = () => { const c = startChecks(argv, {env, cwd}); return {c, r: c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c, env)}; };
   const {options: o, items} = parseStart(argv);
   const repo = o.profile === 'planner' && /^(change|idea) \S+$/.test(o.target ?? '') ? gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() : null;
@@ -350,7 +414,7 @@ function startMain(argv) {
   const {c, r} = startRun(argv);
   if (r.result === 'started' && c.options.wait) r.wait = doWait([r.reference], {ceiling: c.options.ceiling ? Number(c.options.ceiling) : null});
   console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items) + (r.wait ? '\n' + Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`).join('\n') : ''));
-  process.exit(r.result === 'started' ? 0 : 1);
+  process.exit(r.result === 'started' || r.result === 'exists' ? 0 : 1);
 }
 // ---- return, send, wait, close, branch (design D5, D7) ----
 const SLICE_MS = 30000, CALL_MS = 10 * 60000, STALL_MS = 5 * 60000, IDLE_WAIT_MS = 30000;
@@ -393,7 +457,7 @@ export function deliverOrQueue(reference, delivery, env = process.env, c = clock
 }
 
 export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
-  const {o, bad} = opts(argv, ['--target', '--commit', '--text-file', '--by', '--approval', '--covered-by', '--action']);
+  const {o, bad} = opts(argv, ['--target', '--commit', '--text-file', '--by', '--approval', '--covered-by', '--action', '--direction']);
   if (o.target !== undefined && !/^(idea|change) [a-z0-9]+(-[a-z0-9]+)*$/.test(o.target)) bad.push(`bad-target (retry-safe): "${o.target}" is not "idea <slug>" or "change <name>"`);
   if (o['text-file'] !== undefined && !['owner', 'agent'].includes(o.by)) bad.push('missing-option (retry-safe): --text-file needs --by owner or --by agent');
   const me = caller(env);
@@ -477,7 +541,7 @@ function bringBack({o, f, me, repo, packet, env, cwd}) {
 }
 // pending: an Osgk-Context line stored with the fresh session for its first commit (D4 step 3; S §7).
 function fresh({o, action, packet, env, cwd, extra, note, pending = null}) {
-  const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : [])];
+  const args = ['--profile', 'planner', '--target', o.target, '--action', action, ...extra, ...(note ? ['--reason', note] : []), ...(o.approval ? ['--approval', o.approval] : []), ...(o['covered-by'] ? ['--covered-by', o['covered-by']] : []), ...(o.direction ? ['--direction', o.direction] : [])];
   const chk = startChecks(args, {env, cwd});
   if (chk.problems.length) return {result: 'left-in-records', reason: `a fresh planner session cannot start: ${chk.problems.map(p => p.code).join(', ')}`, problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)};
   chk.plan.packet = packet;
@@ -614,14 +678,25 @@ import {fileURLToPath} from 'node:url';
 export function doBranch(argv, {env = process.env, cwd = process.cwd()} = {}) {
   const ref = argv[0] && !argv[0].startsWith('--') ? argv[0] : null;
   if (!ref) return {result: 'refused', problems: ['missing-option (retry-safe): branch needs the reference of the session to copy']};
-  const rest = argv.slice(1);
+  let rest = argv.slice(1), made = null;
   if (rest.includes('--profile')) return {result: 'refused', problems: ['bad-profile (retry-safe): branch takes the profile of the session it copies; remove --profile']};
   const me = caller(env), s = readSession(ref, me, env);
   if (s.state === 'missing') return {result: 'refused', problems: [`missing (stop): ${ref} is missing`]};
   if (ref !== me.reference && (s.startedBy !== me.reference || s.state !== 'idle')) return {result: 'refused', problems: [`not-copyable (stop): ${ref} is not the caller, nor an idle session the caller started`]};
-  const chk = startChecks(['--profile', s.profile ?? 'worker', ...rest], {env, cwd});
-  if (chk.problems.length) return {result: 'refused', problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`), packet: chk.plan.packet};
-  return {result: 'cannot-branch', reason: 'the harness cannot copy a session\'s conversation; start a fresh session (sessions.context, "When neither can be done")', packet: chk.plan.packet};
+  // routing-adapter D4: --from-follow-up resolves as `start --from-follow-up` does; a target that has a planner session already gets nothing
+  if (rest.includes('--from-follow-up')) {
+    const x = resolveFollowUp(['--profile', 'planner', ...rest], {env, cwd});
+    if (x.r) return {result: 'refused', problems: x.r.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`)};
+    made = x;
+    const ex = existingPlanner(x, env);
+    if (ex) { rmSync(x.dir, {recursive: true, force: true}); return {result: 'exists', reference: ex.reference, name: ex.name, state: ex.state, target: ex.target, note: `nothing was started: ${ex.target} already has a planner session`}; }
+    rest = x.argv.slice(2);
+  }
+  try {
+    const chk = startChecks(['--profile', s.profile ?? 'worker', ...rest], {env, cwd});
+    if (chk.problems.length) return {result: 'refused', problems: chk.problems.map(p => `${p.code} (${recoveryOf(p.code)}): ${p.fix}`), packet: chk.plan.packet};
+    return {result: 'cannot-branch', reason: 'the harness cannot copy a session\'s conversation; start a fresh session (sessions.context, "When neither can be done")', packet: chk.plan.packet};
+  } finally { if (made) rmSync(made.dir, {recursive: true, force: true}); }
 }
 
 const showOp = (r) => {
@@ -706,7 +781,7 @@ const OPS = {
   send: runOp(argv => doSend(argv), ['delivered']),
   wait: waitMain,
   close: runOp(argv => doClose(argv), ['closed', 'already-closed']),
-  branch: runOp(argv => doBranch(argv), []),
+  branch: runOp(argv => doBranch(argv), ['exists']),
   'close-self': argv => closeSelf(argv[0], argv[1]),
 };
 if (process.argv[1] && resolvePath(process.argv[1]) === fileURLToPath(import.meta.url)) main();

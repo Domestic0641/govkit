@@ -164,7 +164,6 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
     ['pair-unavailable', [...ok, '--model', 'claude-bridge/nope', '--thinking', 'low', '--pair-source', 'plan']],
     ['launch-not-approved', ok.slice(0, 6)], ['escalation-not-approved', [...ok, '--tier', 'first-line']],
     ['missing-option', [...ok.slice(2), '--profile', 'reviewer']], ['reviewer-provider-missing', [...ok.slice(2), '--profile', 'reviewer']],   // C4 D6: built; this stub lists no pi-reviewer
-    ['not-built', [...ok, '--from-follow-up', 'f1']],
     ['place-not-registered', [...ok, '--place', tmp]], ['place-missing', [...ok, '--place', join(dir, 'nowhere')]],
     ['no-caller-reference', ok, {PASEO_AGENT_ID: ''}], ['host-memory', ok, {OSGK_SESSION_RESERVE_MIB: '999999999'}],
   ];
@@ -172,6 +171,8 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
     const r = start(args, extra);
     expect(p, r.status === 1 && r.out.startsWith('refused\n') && has(r, code) && /packet \(for the owner/.test(r.out), `${code}: ${r.status} ${r.out.split('\n').slice(0, 3).join(' | ')}`);
   }
+  const ff = start([...ok, '--from-follow-up', 'f1']);
+  expect(p, ff.status === 1 && has(ff, 'bad-option'), `--from-follow-up with --target: ${ff.status} ${first(ff)}`);
   expect(p, !stub.calls().some(c => ['run', 'send', 'workspace'].includes(c[0]) && c[1] !== 'ls'), 'a refused call made an effect');
   // no-profile: a role with no usable tier, from the project layer; launch-external; adapter-not-built.
   mkdirSync(join(wt, '.osgk'), {recursive: true});
@@ -820,6 +821,25 @@ await group(9, 'no harness name: F outside its Kit source, the checked scripts, 
   const planted = F.slice(0, at) + F.slice(at).replace('\n\n', '\n\nStart it with paseo run.\n\n');
   expect(p, harnessInF(planted).some(h => h.startsWith('context-rules: ')) && !harnessInF(F).some(h => h.startsWith('context-rules: ')), 'a harness name planted in context-rules is not found and named');
   expect(p, OUTPUTS.length > 50 || only.length, `only ${OUTPUTS.length} operation outputs were seen`);
+  return p;
+});
+
+// Group 11 (routing-adapter D6; Automated Evidence 6): the entry table `osgk help` prints is cutover-adapter A2's table.
+await group(11, 'osgk help prints the entry table of A2, each action marked built or not built', async () => {
+  const p = [], doc = readFileSync(join(K, 'docs/cutover-adapter.md'), 'utf8');
+  const a2 = doc.slice(doc.indexOf('## A2'), doc.indexOf('## A3'));
+  const rows = a2.split('\n').filter(l => /^\| .*\| `[a-z.-]+` \|/.test(l)).map(l => l.split('|').slice(1, 4).map(c => c.trim().replace(/`/g, '')));
+  const ET = await import(pathToFileURL(join(K, 'bin/lib/entry-table.mjs')).href);
+  expect(p, rows.length === 8 && JSON.stringify(rows) === JSON.stringify(ET.ENTRY_ROWS), `the table in A2 differs from entry-table.mjs: ${JSON.stringify(rows).slice(0, 200)}`);
+  const notOwner = [...a2.matchAll(/Not entered on owner direction[^:]*:([^\n]*)/g)][0]?.[1] ?? '';
+  expect(p, JSON.stringify([...notOwner.matchAll(/`([a-z.-]+)`/g)].map(m => m[1]).slice(0, 5)) === JSON.stringify(ET.NOT_OWNER_ENTRIES), `A2's "Not entered" list differs: ${notOwner.slice(0, 160)}`);
+  const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'help'], {encoding: 'utf8'});
+  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'review.planning'];
+  for (const [, , action] of ET.ENTRY_ROWS) {
+    const line = r.stdout.slice(r.stdout.indexOf('Owner intent')).split('\n').find(l => l.startsWith(`  ${action} `));
+    expect(p, !!line && line.includes(built.includes(action) ? ' built ' : 'not built'), `help marks ${action} wrongly: ${line}`);
+  }
+  expect(p, r.stdout.includes('Not entered on owner direction: ' + ET.NOT_OWNER_ENTRIES.join(', ')), 'help lacks the "Not entered" line');
   return p;
 });
 

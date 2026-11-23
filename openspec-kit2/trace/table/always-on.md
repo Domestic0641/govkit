@@ -126,6 +126,10 @@ Stays whole: it decides which action a session enters, so no card can hold it. S
 | 5.1 | rule · restored | Words put back from before M1: "There is no entry without an action: standalone discussion is READ-ONLY.". | finding R1-10 of the independent reading (session 1) |
 | 5.2–10.2 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "Run `./osgk help` for the table of owner intent and entry action, with each action marked built or not built." | A session reads the table of owner intent and entry action where it enters an action, and `osgk help` prints it | change `routing-adapter` (roadmap item R2a), design D6 |
+
 ## routing.feedback
 
 Stays whole: owner feedback can arrive at any message, in any session, and the rule says what the session may not do with it. Some words are put back from before M1 (the `restored` rows).

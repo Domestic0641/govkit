@@ -436,7 +436,15 @@ Applies: `pasted` at the base, `fetched` now. Whole rule, now `fetched`. Named b
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.2 | rule · kept |  |  |
+| 1.1 | rule · kept |  |  |
+| 1.2 | rule · shortened | The call now names `--action` and `--slug`, which the call needs for a follow-up for an existing target and for a new idea. | change `routing-adapter` (roadmap item R2a), design D4 |
+| 1.3–4.2 | rule · kept |  |  |
+| 5.1 | rule · shortened | The call now returns `exists` when the destination has a planner session; the sentence names that result. | change `routing-adapter` (roadmap item R2a), design D4 |
+| 5.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "--action <action id>` (with `--slug <slug>` for a follow-up for a new idea)" | The call needs the entry action for an existing target and the slug for a new idea | change `routing-adapter` (roadmap item R2a), design D4 |
 
 ## sessions.another-repository
 

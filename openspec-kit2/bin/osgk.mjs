@@ -32,10 +32,11 @@ export const COMMANDS = {
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };
+import {entryTable} from './lib/entry-table.mjs';
 export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker'];
 const ACTION_WHAT = {'review.planning': 'review a written plan, before execution', 'review.worker': 'refused by hand: worked only in a reviewer session that reviewer-dispatch starts', 'idea.intent': 'write or revise an idea\'s intent', 'idea.research': 'research an idea', 'idea.propose-sequence': 'propose one change or a sequence of changes', 'change.propose': 'propose a change\'s meaning and create its branch and worktree', 'research.execute': 'answer one unit of a research plan (--unit <name>), here or in a worker', 'change.write': 'write or revise a change\'s plan (osgk change.write <change name>, from its worktree)'};
 export const usage = () => ['usage: osgk <command> <arguments>', '', 'Actions (run inside an agent session: osgk <action> <idea slug or change name>, then --part <n> and --route "<name>"):',
-  ...ACTION_IDS.map(a => `  ${a.padEnd(22)} ${ACTION_WHAT[a]}`), '', 'Commands:', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(22)} ${what}`)].join('\n');
+  ...ACTION_IDS.map(a => `  ${a.padEnd(22)} ${ACTION_WHAT[a]}`), '', 'Commands:', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(22)} ${what}`), '', entryTable(ACTION_IDS)].join('\n');
 // Commands F catalogues that are run by the action commands and never by an agent.
 const INTERNAL = {admission: 'admission is not an agent command: the action commands run it themselves at each start and route (osgk <action> <idea slug>).'};
 

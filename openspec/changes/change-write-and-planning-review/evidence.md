@@ -644,3 +644,20 @@ check-framework, check-actions, check-records, check-session, check-interface an
   3. **Route to Change Execute** to merge **T** into the change branch and resolve, then Change Review (and Update if the plan needs it), then return to Change Complete.
 - **Recommendation: choice 3.** Choices 1 and 2 each discard accepted work and are available only when accepted meaning is unaffected, which it is not here.
 - **Not done:** the real archive, the Done Status edit for roadmap item C4, any link rewrite, integration and cleanup.
+
+## 14. Change Execute: main merged into the change branch (2026-11-23)
+
+- **Entry:** osgk-change-execute, launched by the owner's choice 3 from section 13. Base: change tip `801b4beeb`. Merged: `main` = `f0da21316` (R2a, `routing-adapter`, archived). The rest of `main` merged with no conflict.
+- **How each conflicting path was resolved.** Both sides were kept in every case:
+  - `bin/action.mjs`: `USAGE` lists both sets of options: this change's `<change name>`, and R2a's `--owner` and `--to … --entry`. `start` accepts both `target` and `owner`. Admission uses the lineage (C4 D1, D11) and also R2a's direction check. `route` accepts both `to`/`entry` and `beforeCommit`. `main` passes `owner`. Two more edits outside the conflict hunks keep R2a's direction across the lineage. First, a label for any target in the idea's lineage keeps its `direction` (before, only a label for the idea itself did). Second, `startChange` carries the label's `direction` over to the change label.
+  - `bin/osgk.mjs`: this change's `ACTION_IDS` and `ACTION_WHAT`, with R2a's `entryTable` added to `help`. `review.planning` is now listed as built.
+  - `bin/session.mjs`: R2a's `pendingDirection`/`directionToCheck` state, and this change's reviewer launch (provider `pi-reviewer`, packet as the first prompt).
+  - `framework.md`: the session Definition's "not built" sentence now says that neither `--from-follow-up` (built by R2a) nor the reviewer profile (built here) is still unbuilt.
+  - `bin/check-interface.mjs`: this change's reviewer rows. The `--from-follow-up` `not-built` row is dropped because R2a built that option.
+  - `bin/check-actions.mjs`, `bin/check-session.mjs`: every group from both sides is kept. This change's group numbers do not change, so the group references in this file and in `tasks.md` still hold. R2a's groups were renumbered, and so were their scratch-folder names, which would otherwise collide: check-actions 18 → 29, and check-session 19, 20, 21 → 22, 23, 24.
+- **Test corrections the merge made necessary.** These preserve each test's obligation:
+  - R2a's tests used `change.write` as an example of an entry action that is not built: check-actions groups 5 and 16, and check-session group 23. This change builds `change.write`, so these tests now use `change.execute`, which is still not built.
+  - check-interface group 11 lists `review.planning` among the built actions.
+  - check-actions group 29 has the renamed session reference `g29-b` in the trailer it expects.
+- **Tests.** Before the merge, `node bin/check-actions.mjs`, `check-session.mjs` and `check-interface.mjs` each reported `0 problems` at `801b4beeb` and at `f0da21316`. On the merge result, each of these reported `0 problems`, as did `check-records.mjs` and `check-server.mjs`, and `check-framework.mjs` exited 0. `openspec validate change-write-and-planning-review --strict` passed.
+- **Limitation for Change Review.** After this merge, R2a's `route elsewhere --entry` accepts `change.write` and `review.planning`, the actions this change builds, with an `idea` target. It would start a planner session in an action that takes a change. Neither change's plan settles this pairing, and the merge adds no refusal for it. Change Review should decide whether that refusal belongs in this change or in a later one.

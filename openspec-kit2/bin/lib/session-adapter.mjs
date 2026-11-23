@@ -161,10 +161,41 @@ export function hostLastReply(id, file = null, env = process.env) {
 
 // Stores a state. For the caller (`self: true`) the session must be ready; for another session the request waits for its
 // next event. Both copy the name and the label keys to Paseo under the Paseo adapter. Returns {request, warning}.
-export function store({reference, adapter}, state, {name, env = process.env} = {}) {
+export function store({reference, adapter}, state, {name, env = process.env, ...rest} = {}) {
   const request = leaveRequest(reference, {state: {schema: SCHEMA, ...state, reference}, ...(name ? {name} : {})}, env);
-  const warning = adapter === 'paseo' ? hostCopy(reference, state, name, env) : null;
+  let warning = adapter === 'paseo' ? hostCopy(reference, state, name, env) : null;
+  // routing-adapter D5: `prev` (the label before this write, or null) is given by a caller that may move the session to its target's workspace
+  if (adapter === 'paseo' && 'prev' in rest) { const note = workspaceRename(reference, state, rest.prev, env); if (note) warning = [warning, note].filter(Boolean).join('\n'); }
   return {request, warning};
+}
+const TARGET_TITLE = /^(idea|change) \S+( · worktree)?$/;
+// `paseo workspace rename <id> <title>` (routing-adapter D5). Called by `store` when the label is GOVERNED and either (a) this is
+// the label's first write and the session's workspace is not already titled for a target, or (b) a planner's target moves from
+// `idea <slug>` to `change <name>`. Guards: exactly one workspace holds the session's folder; no other workspace has the title;
+// no other session is in the workspace. Returns null (nothing to do, or done: "workspace renamed: …") or a printed note;
+// a skip or a failure never fails the call.
+export function workspaceRename(reference, state, prev, env = process.env) {
+  const label = state?.label, target = label?.target;
+  if (label?.mode !== 'GOVERNED' || !/^(idea|change) \S+$/.test(target ?? '')) return null;
+  const first = !prev, follow = prev?.target?.startsWith('idea ') && target.startsWith('change ') && state.profile === 'planner';
+  if (!first && !follow) return null;
+  const me = json(paseo(['inspect', reference, '--json'], env));
+  if (!me?.Cwd) return 'rename-skipped: the session\'s folder cannot be read';
+  const folder = real(String(me.Cwd).replace(/^~(?=\/)/, homedir()));
+  const list = json(paseo(['workspace', 'ls', '--json'], env));
+  if (!Array.isArray(list)) return 'rename-skipped: the workspace list cannot be read';
+  const here = list.filter(w => real(String(w.cwd ?? '').replace(/^~(?=\/)/, homedir())) === folder);
+  if (here.length !== 1) return `rename-skipped: ${here.length ? `${here.length} workspaces are on ${folder}` : `no workspace is on ${folder}`}`;
+  const ws = here[0];
+  if (ws.name === target) return null;
+  if (first && TARGET_TITLE.test(ws.name ?? '')) return null;
+  if (list.some(w => w.workspaceId !== ws.workspaceId && w.project === ws.project && w.name === target)) return `rename-skipped: another workspace is already titled "${target}"`;
+  const agents = json(paseo(['ls', '--json'], env));
+  if (!Array.isArray(agents)) return 'rename-skipped: the session list cannot be read';
+  const others = agents.filter(a => a.id !== reference && real(String(a.cwd ?? '').replace(/^~(?=\/)/, homedir())) === folder);
+  if (others.length) return `rename-skipped: ${others.length} other session${others.length > 1 ? 's are' : ' is'} in the workspace`;
+  const r = paseo(['workspace', 'rename', ws.workspaceId, target], env);
+  return r.ok ? `workspace renamed: ${ws.name} → ${target}` : `rename-failed: ${r.err.split('\n')[0] || 'paseo failed'}`;
 }
 // Stores the first or a later state of another session, by its reference (S's `start`; the live check's starting label).
 export const storeFor = (reference, state, opts = {}) => store({reference, adapter: (opts.env ?? process.env).OSGK_ADAPTER ?? 'paseo'}, state, opts);
@@ -237,7 +268,11 @@ export function workspaceOfFolder(folder, env = process.env) {
   // a target's own workspaces (titled `idea <slug>`, `change <name>`, or `… · worktree`) are on the same folder; they are not the folder's
   const m = list.filter(w => real(w.cwd) === real(folder) && !/^(idea|change) \S+/.test(w.name ?? ''));
   if (m.length > 1) return {ok: false, code: 'workspace-ambiguous', detail: `${m.length} workspaces are on ${folder}: ${m.map(w => w.workspaceId).join(', ')}`};
-  if (!m.length) return {ok: false, code: 'workspace-missing', detail: `no harness workspace is on ${folder}; register the folder with the harness first`};
+  if (!m.length) {   // routing-adapter D5: a workspace renamed to its target's title is the folder's own when it is the only one
+    const t = list.filter(w => real(w.cwd) === real(folder) && TARGET_TITLE.test(w.name ?? ''));
+    if (t.length === 1) return {ok: true, id: t[0].workspaceId};
+    return {ok: false, code: 'workspace-missing', detail: `no harness workspace is on ${folder}; register the folder with the harness first`};
+  }
   return {ok: true, id: m[0].workspaceId};
 }
 // Sessions whose title carries the marker, in the folder. null when the list cannot be read.
