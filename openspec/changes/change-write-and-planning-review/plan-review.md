@@ -143,3 +143,14 @@ Expected coverage of the return: `bounded`.
 - **Coverage:** `bounded`. **Rigor:** Focused (new refusals in three routes). **Stage 1:** context-integrated, in this session.
 - D16.3 and D16.4 refuse only on re-entry and only paths outside `change.propose`'s surface; first runs (case 1, which passed) are unaffected, and 11.2 proves it. D16.4's allowed paths match F's re-entry rule (proposal and design rewritten whole). D16.5 matches D5's admission rule, so `plan passed` and `hold` cannot carry a plan edit. D16.1 adds output only; the card is unchanged. D16.7 restores the owner-confirmed wording rather than editing Live 1.
 - No item needs disposition or correction. **The plan is stable**, with task 11.6 waiting on the owner's word.
+
+## Owner decision: the reruns of task 11.6
+
+- **Question asked (this planner session, Paseo agent `29568559`, after round 5):** "may the executor rerun runs a, b, c1, c2 and c3 after the corrections? That's about 7 test sessions, bringing the total to about 15 of the 24 you approved."
+- **Owner's answer, 2026-11-23:** "Yes".
+- **Covers:** task 11.6 as written: readiness without a new reviewer setup session, then runs a, b, c1, c2 and c3 once each, inside the 24-session envelope. A failed row is returned by name, not rerun.
+
+## Execute escalation 3: the owner's word not on record
+
+- **Entry:** automatic Execute escalation at `9339823db`; tasks 11.1–11.5 done at `8f419300b`; 8 of 24 sessions.
+- **Disposition:** the word was given but recorded only in this session; the decision above is now its record. No plan change. Execute resumes at task 11.6.
