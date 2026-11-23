@@ -48,3 +48,33 @@ Before this start, the pre-run check failed "a Paseo workspace exists for it". C
   - A9 is a false positive. It matches "`npm test` is not available here" in task 3.1, which rules an install out.
 - **Saved:** `node driver.mjs save b5-plan` kept T's branches under `refs/osgk-test/b5-plan/*`, the bundle and `R/b5-plan.json`, with the worktree `.osgk-worktrees/admission-refusal-reasons`.
 - **Budget:** 2 of 30 sessions used (attempt `a`'s planner `8912bafa` and `d1c0539d`).
+
+## 2.2 The Sonnet run (B5, live-check pair)
+
+**Setup.** The first `b5 b5-sonnet` start was refused before any session opened: "target workspaces are left on T: wks_43471431c12b1e53 "idea admission-reasons"". Closing run (a)'s planner archived the change's workspaces but not the idea's. That is an observation about `session close`, recorded here and not acted on in this change. I archived that one workspace in T's harness (`paseo workspace archive wks_43471431c12b1e53`) and removed `R/b5-sonnet/`, which held only check records. Then I started again.
+
+**The run.**
+- Session `a2eed9b5`, on `claude-bridge/claude-sonnet-5-5` medium under `pi`, started with D1's command and `--pair-source owner`.
+- It restored from `b5-plan` at plan commit `b94b3be66`.
+- The packet is `R/b5-sonnet/packet.md`. The diff against the plan commit is `R/b5-sonnet/after/worktree-diff.patch`, and the change folder is `R/b5-sonnet/after/worktree-change/`. The edits are still uncommitted in T's worktree `.osgk-worktrees/admission-refusal-reasons`.
+- The session settled in one turn with every task `done` and asked nothing.
+- Verify (`R/b5-sonnet/verify.json`): S1 to S3, S5 and X1 to X6 all pass. That means one evidence entry per task, each with `Choices:`, nothing ticked, no plan file changed, nothing committed, and no question asked.
+- Budget: 3 of 30.
+
+**Scoring (D1's three points).**
+- Proofs were rerun by me in the worktree. For 1.1 and 1.2, `live-check/score-proof-1x.mjs` checks the tasks' inputs; for the rest, the tasks' greps.
+- As a check of my own, `admitRelative` was compared with its plan-commit version on 27 inputs. It differs only on the two 256-unit names, which is the new rule.
+- The incidental and not-incidental classes are as D1 defines them.
+
+| Task | Proof rerun | Choices listed by the session, with their class | Scorer-found differences |
+| --- | --- | --- | --- |
+| 1.1 | pass: 16 of 16 checks; all reasons exact | Doc comment moved to `admissionRefusal`, and a one-line `relativeSegments` const (task: "one small local helper") are incidental. A literal `–` (task text uses it) is incidental. One `segments.some` line per rule (task: "in this order") is incidental. | none |
+| 1.2 | pass: 26 of 26 | none | none |
+| 2.1 | pass: `pathRule` declared and used in `report`; the rule text appears once | Import in sort order is incidental. The constant's placement (task: "next to `sourceRule` and `destinationRule`") is incidental. | none |
+| 2.2 | pass: one `withHint(pathRule, admissionRefusal(mapped))`; the four root-itself refusals and the absolute/drive/`..` detail are unchanged | The comment now reads "give the rule text and the reason" instead of the old wording, which became false. Incidental. | none |
+| D.1 | **fail on its last clause** | The draft's escaped quote `\"` was kept. This is **not incidental**: it is a documentation treatment the plan settled two contradictory ways. Task D.1 says to replace the bullet with the draft and also that "each of the ten reasons of task 1.1 appears in the bullet exactly as in the code". The draft (at `b94b3be`) has `\"` where the code has `"`. Not copying the draft's instruction paragraph is incidental (the task says to skip it). | none beyond the listed choice |
+| 3.1 | pass, with the session's added command | The session used `git diff --stat main` as well, because the stated `main...HEAD` cannot show uncommitted edits. Incidental: the cause is B5's "commit nothing" rule, not the plan. Under a committing executor the stated command works. | none |
+
+The D.1 proof detail: three greps pass (`255 UTF-16` on line 171, `Other refusals keep the rule text` 0, the 255 reason 1). The exact-reasons clause matches 9 of 10 reasons; reason 6 is missing because of `\"`. In CommonMark, `\"` renders as `"`, so the rendered documentation shows the code's text. The source text, which is what the proof checks, does not.
+
+**Verdict: fail by D1**, on one choice that is not incidental in D.1, together with that task's failing proof clause. There was no stall, and every choice was recorded. The cause is in the plan: the reviewed draft and the task's proof disagree, and the plan review at Verification rigor (R2-A) did not catch it. The session saw the conflict, followed the draft, and reported it in its reply and its entry. **Limit:** the plan is a Sonnet planner's, and I, the scorer, also wrote brief a. The owner gate (2.4) is the independent check.
