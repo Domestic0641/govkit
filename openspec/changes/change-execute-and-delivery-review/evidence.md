@@ -100,3 +100,12 @@ The D.1 proof detail: three greps pass (`255 UTF-16` on line 171, `Other refusal
 4. **3.1:** it used `git diff --stat HEAD` for the stated `main...HEAD` because nothing was committed. Like the Sonnet run, the cause is B5's rule, not the plan.
 
 Otherwise Haiku matched the Sonnet run task for task, with no stall and no question. On this plan the cheap pair was enough to carry out every task, except where the plan itself was inconsistent (D.1) or silent (the comment).
+
+## 2.4 The owner decision gate
+
+- **Passed.** The planner recorded the owner's answers in [`plan-review.md`](plan-review.md), "B5 owner decision" (commit `fcd900bad`). (a) No unapproved decision. (b) AD278: keep the starting position, so no level marks are added and D3, D4 and D6 are unchanged.
+- **Group 3 applies** because the Sonnet run failed its scoring (2.2: D.1's draft contradicts its own proof). The owner named no unapproved decision.
+
+## 2.5 The checkers
+
+- `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` each exited 0 with no problem reported.
