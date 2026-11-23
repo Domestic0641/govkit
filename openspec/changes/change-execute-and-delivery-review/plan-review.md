@@ -166,3 +166,32 @@ The other failed `b-l2` rows (B-T, B-W "record checks missing", B-8 "executor st
 ### Round 4 review (context-integrated, bounded)
 
 The corrected D12 paragraph and task 11.2 name the interruption point, the driver's wait, the diagnosis before spending, the worker count and the budget stop. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 11.2.
+
+## Round 5: Execute escalation 3 (task 11.2)
+
+### Preflight
+
+- **Entry:** automatic return through the helper from Change Execute (`e67ebe53`) at `3c6ad76e9`, clean. Evidence is in `evidence.md`, the "11.2" sections.
+- **Blocker:** a **recurrence** of escalation 2's blocker (run (b)'s interruption). The correction was cycle 1. This is **cycle 2 of 2**: a further miss goes to the owner.
+- **Cycle 1's result:** the diagnosis and fixes held. B-W was a kit defect, fixed. B-8 was a verifier defect, fixed. A further kit defect was found and fixed: `plan passed` now refuses a review entry whose reviewed commit `change.execute` cannot read. In `b-l3` the executor followed the brief and ended its turn after starting exactly two workers. But a worker's return packet woke it within about a minute. The driver's idle check uses `session find`, which takes about 30 s per call, so it missed that window.
+- **Budget:** 21 of 30.
+
+### Stage 2 disposition
+
+**Stated cause:** the trigger was an idle window that the worker returns themselves close, and the driver polled too slowly to see it.
+
+| Option (executor's) | Disposition | Reason |
+|---|---|---|
+| (a) fast `paseo inspect` watch, two-task units | **Accepted, strengthened** | The trigger becomes the two workers being seen started, not the executor being idle. The driver stops the executor whatever its state, waits for idle, then closes it. A later return finds the executor closed. With about 1 s polling and two-task units, the window is wide. This is a new correction with a credible chance, not a retry. |
+| (b) hold worker returns | Rejected | It needs a kit or harness change that the change's design does not include, and it would test a path real use never takes. |
+| (c) a scripted equivalent for B-R, B-S, B-F | Rejected for now | It narrows proof, which needs the owner. It stays the fallback if `b-l4` misses. |
+
+**The open question:** does an inspection with `session read` count as B-W's record check? **Yes**, when it runs together with `git-changes` before the executor acts on the result, or when `session wait` prints the comparison. That is D4's own wording. The verifier is to accept either.
+
+**Class:** a test-method correction that proves the same obligation, within protected meaning. Route: Change Update in this session. Coverage: `bounded`. Changed: D12 (two paragraphs) and task 11.2.
+
+**Budget:** projected 21 + about 6 (`b-l4` with in-context reviews) + 1–2 (run c) = 28–29 of 30. The executor stops and returns if its projection goes over 30. A larger budget is the owner's to grant.
+
+### Round 5 review (context-integrated, bounded)
+
+D12 and task 11.2 name the trigger, the polling, the unit size, the B-W rule, the rehearsal case, the budget stop and the owner route on a miss. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 11.2.
