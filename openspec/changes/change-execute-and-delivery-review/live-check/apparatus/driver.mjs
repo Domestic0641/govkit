@@ -23,7 +23,7 @@
 //                                               on the live-check or the cheap pair in the change's worktree, watch it settle
 //   node driver.mjs end <run>                   the `after` snapshot, the session files, close the run's sessions, verify.json
 //   node driver.mjs verify <run folder>         verify.json from the records alone; exit 1 when a row fails
-// <run> is a, b5-sonnet or b5-haiku, or any of these with a suffix -r<n> for a rehearsal.
+// <run> is a, b5-sonnet or b5-haiku, or any of these with a suffix -r<n> for a rehearsal or -l<n> for a live retry.
 // Settings, from the environment (the change's values are the defaults): C5_T (T), C5_R (R), C5_KIT (K), C5_SOURCE and
 // C5_AT (T's source and commit), C5_TURN_MIN (20), C5_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer),
 // C5_RUN_MIN (180), C5_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C5_BUDGET (30),
@@ -71,7 +71,7 @@ const WHO = ['-c', 'user.name=kit', '-c', 'user.email=kit@localhost'];
 
 // ---- the brief: front lines `key: value`, then `## <key>` sections (lower-case keys only, so a staged report keeps its headings)
 export function brief(run) {
-  const name = run.replace(/-r\d+$/, '');
+  const name = run.replace(/-[rl]\d+$/, '');
   const text = readFileSync(join(C, 'live-check', 'briefs', `run-${name}.md`), 'utf8');
   const front = Object.fromEntries([...text.split(/^## /m)[0].matchAll(/^([a-z][a-z-]*): (.+)$/gm)].map(m => [m[1], m[2].trim()]));
   const messages = {};
@@ -279,7 +279,15 @@ export function snapshot(dir, name, run) {
   return s;
 }
 
+// Daemon-started sessions get OpenSpec only through OSGK_OPENSPEC_CLI, which `session start` passes on (C4's fix); without
+// it they find upstream 1.8.0 and every preflight refuses (C5 run a, the first live attempt). So no run starts without it.
+function pinnedCli() {
+  const c = env.OSGK_OPENSPEC_CLI, v = c ? sh(c, ['--version']).out.trim() : '';
+  if (v !== '1.14.1') throw new Error(`OSGK_OPENSPEC_CLI must answer 1.14.1 (${c ? `${c} answered ${v || 'nothing'}` : 'it is unset'}); no session started`);
+  return {cli: c, version: v};
+}
 function checks(dir, b) {
+  writeFileSync(join(dir, 'openspec-cli.json'), JSON.stringify(pinnedCli()) + '\n');
   const check = TE.check(T, {env}), lines = check.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`);
   writeFileSync(join(dir, 'check.txt'), lines.join('\n') + '\n');
   // a restore leaves the saved branches and the change's worktree, which the check of a fresh build refuses

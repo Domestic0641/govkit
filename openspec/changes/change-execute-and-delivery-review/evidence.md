@@ -28,3 +28,7 @@ Written during execution. Each result goes under its task number (see [`tasks.md
 - `node openspec-kit2/bin/check-<name>.mjs` run for `framework`, `records`, `actions`, `interface`, `session` and `server`: each exited 0. The last five each reported `0 problems`; `check-framework` ended on its last ok row.
 - `openspec validate change-execute-and-delivery-review`: valid.
 - Group 1 is committed below.
+
+## 2.1 Run (a): attempts
+
+**Attempt `a` (spent: a setup fault, not a model result).** I ran the driver without `OSGK_OPENSPEC_CLI`. So the planner `be4d…`, started by the daemon through `osgk session start`, found upstream OpenSpec 1.8.0. It was refused `preflight-failed` at `worktree create` for `windows-path-refusal-reasons`, and it asked the owner how to continue. C4's evidence (task 9.2) already recorded this need. Readiness 1.2 did not check it, which was my omission. The run was ended (`R/a/`); verify fails at S4 and A1–A9 because no plan was written. One session of the budget's 30 was spent. Fix: the driver now refuses to start any run unless `OSGK_OPENSPEC_CLI` answers `1.14.1`, and it records the CLI in `R/<run>/openspec-cli.json`. A live retry takes the suffix `-l<n>` with the same brief. The rehearsal still reports `0 problems`. Readiness item added: `OSGK_OPENSPEC_CLI=~/.local/share/osgk/rt/1.14.1-8cbddcd…/node_modules/.bin/openspec --version` answers `1.14.1`.
