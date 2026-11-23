@@ -82,3 +82,30 @@ The assessment above said marks are "not required by F". The owner-confirmed mea
 
 - **Human Acceptance 1: passed.** Source: the owner's "Approve and complete", 2026-11-23, answering "does Human Acceptance 1 pass, and may Change Complete start?" after the observation was presented (the summary at the head of `evidence.md`; T's Paseo session list for `paseo-remote-exec-v2`, all closed). Limitations: R2-A and R2-B, accepted above and returned to C5 by name.
 - **Change Review result:** reviewed delivery at `98e985375` is accepted with those limitations. Change Complete is approved by the same answer.
+
+## Round 3: the merge of main (R2a) into the change
+
+### Preflight
+
+- **Entry:** automatic, the Change Execute correction for Change Complete's judged stop (`evidence.md` §13, owner's choice 3), returned to this planner at `3348fb342`, 2026-11-23. Provenance: `automatic`.
+- **Placement:** branch `change/change-write-and-planning-review`, clean; `3348fb342` merges `main` `f0da21316` into `801b4beeb`.
+- **Count:** the owner's choice 3 starts a new count; round 1 of it. **Coverage:** `bounded`. **Rigor:** Focused (admission and owner-direction code). **Stage 1:** context-integrated.
+- **Scope:** the conflict resolutions and the two edits outside the hunks (`evidence.md` §14), and the proof that depends on them.
+
+### Stage 1 and Stage 2
+
+- **Checks run here at `3348fb342`:** the six K checkers exit 0 (`0 problems` where printed), `trace.mjs check` 0 problems.
+- **Resolutions:** each conflict keeps both sides as §14 says; the renumbered R2a groups and the tests moved from `change.write` to `change.execute` keep their obligations (an unbuilt entry action).
+- **The two direction edits (`bin/action.mjs`):** (1) a label for any target in the lineage keeps its `direction` (`lin.names.includes(label.target)`); (2) `startChange` carries the label's `direction` to the change label. Both follow C4 D1 (the lineage is one target) and R2a D3 (a labelled session keeps its own direction). **No test covers either**: `check-actions` has no case of a direction across the idea-to-change lineage.
+- **The `route elsewhere --entry change.write|review.planning` with an idea target:** `start` maps an idea slug for a change action to `change <slug>` (`bin/action.mjs:60`) and `startChange` refuses when no such change exists, so the started planner is refused with nothing written: one wasted session, no wrong record.
+
+### Dispositions
+
+| Item | Assessment | Class | Route |
+|---|---|---|---|
+| CR3-1. The two direction edits have no test | A merge-introduced behaviour that carries the owner's direction; it needs proof before integration | Implementation (proof) | Change Execute |
+| CR3-2. `route elsewhere --entry` to a change action with an idea target | Not refused at the route; the started session is refused at its start. Neither plan settles the pairing; a refusal changes R2a's accepted route | Not in this change | Returned by name to C5, whose `change.execute` is a third change action under the same route |
+
+**CR3-1 correction for Change Execute (exact):** add `check-actions` cases, in a new group after this change's last group, that (a) a session labelled for `idea <slug>` with a recorded `direction` keeps it when it starts a change action for the change that idea's origin names, and the check of R2a D3 still applies; (b) after `startChange` the change label carries the same `direction`; (c) a label with a direction for an unrelated target still yields none. Preserve every other group and number. Proof: the case fails on a copy without edit (1) or (2), and all six checkers exit 0. Record in `evidence.md` §15; change no other path. Then return to this planner for Change Review, and after it, to Change Complete.
+
+**CR3-2 is recorded for Change Complete's roadmap reconciliation** with the other items returned to C5.
