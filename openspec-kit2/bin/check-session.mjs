@@ -256,11 +256,13 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
-  // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g)
+  // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g); C5: hostByTarget and hostName too, so `find` from
+  // the primary checkout lists a change's executor and workers, which run in its worktree
   {
     const before = stub.calls().length, e2 = {...env, PATH: process.env.PATH};
     A.hasLabel('plan-a', 'osgk-target', 'idea one', e2);
     A.launch({place, title: 't', pair: {model: 'm', thinking: 'low'}, marker: 'mk'}, e2);
+    A.hostByTarget('idea one', e2); A.hostName('plan-a', e2);   // C5: find's label copy and the name, for a change's worktree sessions too
     const ls = stub.calls().slice(before).filter(c => c[0] === 'ls');
     expect(p, ls.length >= 2 && ls.some(c => c.includes('--label')) && ls.some(c => !c.includes('--label')) && ls.every(c => c.includes('-g') && c.includes('--all')), `the session lists without -g: ${JSON.stringify(ls)}`);
   }

@@ -139,11 +139,11 @@ export function hostSession(id, env = process.env) {
     place: d.Cwd ?? null, pair: d.Model ? `${d.Provider}/${d.Model} ${d.Thinking ?? ''}`.trim() : null, parent: d.ParentAgentId ?? null};
 }
 export function hostName(id, env = process.env) {
-  const list = json(paseo(['ls', '--all', '--json'], env)) ?? [];
+  const list = json(paseo(['ls', '--all', '-g', '--json'], env)) ?? [];
   return list.find(x => x.id === id)?.name ?? null;
 }
 export function hostByTarget(target, env = process.env) {
-  return (json(paseo(['ls', '--all', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
+  return (json(paseo(['ls', '--all', '-g', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
 }
 // The last reply: the text of the last assistant message after the last owner message, read from the session's record
 // (Paseo's logs mix in the agent's thinking, SETUP-OK attempt 1). Paseo's text log only when the record cannot be read.

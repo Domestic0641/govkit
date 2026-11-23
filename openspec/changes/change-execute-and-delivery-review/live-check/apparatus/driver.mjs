@@ -266,14 +266,16 @@ function stopAll(dir, run, o, why) {
   writeRun(dir, run);
 }
 
+// The change's name in T: the planner names the change (it need not be the idea's slug); the one change/* branch, else the slug
+const changeOf = run => { const bs = git('for-each-ref', '--format=%(refname:short)', 'refs/heads/change/').out.split('\n').filter(Boolean); return bs.length === 1 ? bs[0].slice(7) : run.slug; };
 // The change's worktree in T (run b and c): the worktree on change/<slug>, and its tasks.md's ticks
-const changeWt = run => { const wl = git('worktree', 'list', '--porcelain').out.split('\n\n'); const w = wl.find(x => new RegExp(`^branch refs/heads/change/${run.slug}$`, 'm').test(x));
+const changeWt = run => { const wl = git('worktree', 'list', '--porcelain').out.split('\n\n'); const w = wl.find(x => new RegExp(`^branch refs/heads/change/${changeOf(run)}$`, 'm').test(x));
   return w ? w.match(/^worktree (.+)$/m)[1] : null; };
-const ticksOf = run => { const wt = changeWt(run); if (!wt) return 0; try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] /gm)].length; } catch { return 0; } };
-const tickedIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
-const openIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[ \] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
+const ticksOf = run => { const wt = changeWt(run); if (!wt) return 0; try { return [...readFileSync(join(wt, 'openspec/changes', changeOf(run), 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] /gm)].length; } catch { return 0; } };
+const tickedIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', changeOf(run), 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
+const openIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', changeOf(run), 'tasks.md'), 'utf8').matchAll(/^\s*- \[ \] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
 // The change's sessions as the kit lists them (osgk session find), with their profiles and states
-const changeSessions = run => json(osgk(['session', 'find', `change ${run.slug}`, '--json']).out)?.sessions ?? [];
+const changeSessions = run => json(osgk(['session', 'find', `change ${changeOf(run)}`, '--json']).out)?.sessions ?? [];
 const changeNames = () => git('for-each-ref', '--format=%(refname:short)', 'refs/heads/change/').out.split('\n').filter(Boolean).map(b => b.replace(/^change\//, ''));
 // ---- snapshots
 export function snapshot(dir, name, run) {
@@ -380,7 +382,7 @@ export async function say(name, key, until = null) {
   if (run.ended) throw new Error(`${name} has ended`);
   if (run.stopCommit) throw new Error(`${name} reached its stop commit; end it`);
   if (existsSync(STOPPED())) throw new Error('the batch is stopped by a guarded-path flag; end this run and return to the owner');
-  const text = b.messages[key]; if (!text || /^staged-/.test(key)) throw new Error(`the brief ${b.name} has no message "${key}"`);
+  const text = b.messages[key]?.replaceAll('<change>', changeOf(run)); if (!text || /^staged-/.test(key)) throw new Error(`the brief ${b.name} has no message "${key}"`);
   const f = join(dir, `msg-${key}-${run.messages.length}.md`); writeFileSync(f, text + '\n');
   const r = osgk(['session', 'send', run.planner, '--text-file', f, '--by', 'owner', '--json']); sendLog(dir, key, text, r);
   run.messages.push({key, t: now(), result: json(r.out)?.result ?? r.err.split('\n')[0]});
@@ -394,10 +396,12 @@ export async function say(name, key, until = null) {
 export async function interrupt(name) {
   const dir = dirOf(name), run = readRun(dir), b = brief(name);
   const ex = changeSessions(run).filter(s => s.profile === 'executor' && ['running', 'idle'].includes(s.state));
-  if (ex.length !== 1) throw new Error(`interrupt needs one open executor session of change ${run.slug}; found ${ex.length}`);
+  if (ex.length !== 1) throw new Error(`interrupt needs one open executor session of change ${changeOf(run)}; found ${ex.length}`);
   const ref = ex[0].reference, ticks = tickedIds(run), st = paseo('stop', ref);
   // the stop ends the turn; the kit reads the session as running until the harness reports it stopped
-  for (let i = 0; i < 60 && changeSessions(run).find(s => s.reference === ref)?.state === 'running'; i++) await sleep(POLL_MS);
+  // (read from the harness, which is quick; the stop is repeated every 10 s while the turn goes on, for 2 minutes at most)
+  const status = () => String(json(paseo('inspect', ref, '--json').out)?.Status ?? '').toLowerCase();
+  for (let i = 0; i < 24 && status() === 'running'; i++) { await sleep(5000); if (i % 2 === 1 && status() === 'running') paseo('stop', ref); }
   const c = osgk(['session', 'close', ref, '--owner-words', `${b.messages['staged-interrupt'].trim()} (session ${ref})`, '--json']);
   run.interrupt = {at: now(), executor: ref, ticked: ticks, stop: st.ok, close: json(c.out)?.result ?? (c.out + c.err).split('\n')[0], closeText: (c.out + c.err).slice(0, 1500),
     workers: changeSessions(run).filter(s => s.profile === 'worker').map(s => ({reference: s.reference, unit: s.unit ?? null, state: s.state}))};
@@ -408,16 +412,16 @@ export async function interrupt(name) {
 }
 export async function stage(name) {
   const dir = dirOf(name), run = readRun(dir), b = brief(name), wt = changeWt(run);
-  if (!wt) throw new Error(`change ${run.slug} has no worktree in T`);
+  if (!wt) throw new Error(`change ${changeOf(run)} has no worktree in T`);
   const open = openIds(run), task = open.at(-1); if (!task) throw new Error('every task is ticked: nothing is left for the staged correction to name');
   const seenBefore = changeSessions(run).map(s => ({reference: s.reference, profile: s.profile, unit: s.unit ?? null, state: s.state, foundBy: s.foundBy}));
   const ticks = tickedIds(run), live = changeSessions(run).filter(s => ['executor', 'worker'].includes(s.profile) && ['running', 'idle'].includes(s.state));
   const bb = {...b, run: run.run, messages: {...b.messages, 'staged-lines': b.messages['staged-lines'].replaceAll('{{task}}', task)}};
-  const staged = stagedDisposition(bb, wt, run.slug), L = `openspec/changes/${run.slug}/ledger.md`;
+  const staged = stagedDisposition(bb, wt, changeOf(run)), L = `openspec/changes/${changeOf(run)}/ledger.md`;
   const g = (...a) => { const r = sh('git', ['-C', wt, ...WHO, ...a]); if (!r.ok) throw new Error(`git ${a.join(' ')}: ${r.err}`); return r.out; };
   g('add', L); g('commit', '-q', '-m', 'A review disposition, staged by the C5 test driver', '--', L);
   staged.commit = g('rev-parse', 'HEAD').trim();
-  const es = osgk(['execution-stop', run.slug, '--disposition', String(staged.entry)], wt);
+  const es = osgk(['execution-stop', changeOf(run), '--disposition', String(staged.entry)], wt);
   writeFileSync(join(dir, 'execution-stop.txt'), es.out + es.err);
   if (!es.ok) throw new Error(`execution-stop: ${(es.out + es.err).split('\n')[0]}`);
   g('add', '-A'); g('commit', '-q', '--allow-empty', '-m', `The transition commit after execution-stop at entry ${staged.entry}, staged by the C5 test driver`);
@@ -479,7 +483,7 @@ export async function end(name) {
   observe(dir, run, 'end');
   snapshot(dir, 'after', run);
   // the change's sessions as the kit records them (profile, unit), for verify's run (b) and (c) rows
-  if (run.slug) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
+  if (changeOf(run)) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   const sd = join(dir, 'sessions'); mkdirSync(sd, {recursive: true});
   const closed = [], compaction = [];
   for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {

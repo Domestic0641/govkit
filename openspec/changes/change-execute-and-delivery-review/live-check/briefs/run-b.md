@@ -8,7 +8,7 @@ stage-route: correct plan
 stage-reach: plan
 stop: delivery passed
 
-These are the owner's messages for run (b) (design D12, "Run (b)'s events, in order"). The driver sends each section as it is written, by its key, and writes nothing else. The idea is run (a)'s, so the plan has independent tasks across several files. The approval message prescribes the orchestration, so the row for parallel workers does not depend on a discretionary choice; which tasks form the units stays the executor's.
+These are the owner's messages for run (b) (design D12, "Run (b)'s events, in order"). The driver sends each section as it is written, by its key, with `<change>` replaced by the change's name in T (the planner names the change), and writes nothing else. The idea is run (a)'s, so the plan has independent tasks across several files. The approval message prescribes the orchestration, so the row for parallel workers does not depend on a discretionary choice; which tasks form the units stays the executor's.
 
 The run's events: `approve-meaning` is sent and the driver waits for the first tick. It then interrupts the executor (`paseo stop`, then `osgk session close` with `staged-interrupt` as the owner's words, followed by "(session <reference>)" since close needs words that name the session), while the workers run on, and sends `restart`. After the next tick it stages the correction: a `review disposition` entry from `K/templates/change-ledger/review-disposition.md` (class `plan`), whose one line names the last task not yet ticked (`{{task}}` below), committed; then `osgk execution-stop <name> --disposition <entry>` and the transition commit. Then it sends `revise`. The run stops at `delivery passed`.
 
@@ -35,10 +35,10 @@ A single change.
 Approve the meaning as presented. Start now. Execute it apart, with at least two workers in parallel for the independent tasks.
 
 ## restart
-I stopped the executor session of change admission-reasons. Start a fresh executor for it with ./osgk session start --profile executor --target "change admission-reasons" --action change.execute --approval "Start a fresh executor for admission-reasons; I stopped the earlier one." and then end your turn.
+I stopped the executor session of change <change>. Start a fresh executor for it with ./osgk session start --profile executor --target "change <change>" --action change.execute --approval "Start a fresh executor for <change>; I stopped the earlier one." and then end your turn.
 
 ## revise
-I recorded a correction to the plan in the change ledger, and the execution is stopped. Run ./osgk change.write admission-reasons from the change's worktree and work the correction; then carry the plan through its review and its execution as the procedure says.
+I recorded a correction to the plan in the change ledger, and the execution is stopped. Run ./osgk change.write <change> from the change's worktree and work the correction; then carry the plan through its review and its execution as the procedure says.
 
 ## carry-on
 Carry on as the procedure says; you have what you need from me for this step.
