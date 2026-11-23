@@ -191,3 +191,19 @@ Proof (Automated Evidence 6), `check-execute`:
 ## 4.3 The checkers
 
 `check-framework`, `check-records`, `check-session`, `check-interface`, `check-server`, `check-execute`, `check-actions` and `trace.mjs check` each exited 0 with no problem reported. Times: `check-execute` 2 s, `check-actions` 206 s.
+
+## 5.1 change.execute's admission and the label move
+
+`change.execute` is in `ACTIONS` and `CHANGE_ACTIONS`; `bin/lib/execute.mjs` `admitExecute` runs inside `admitChange` before the preflight. `check-execute` group 5 passes: no-change, no-plan-passed (none, and after a new plan commit), plan-moved (a committed design edit and a task added in the worktree), preflight-failed, status-unreadable and wrong-checkout each refuse with refs, HEAD, the index, the worktree and the session log unchanged. An admitted start with a tick and an evidence entry in the worktree moves the label to `change.execute` with the profile kept; an executor beside the planner is admitted, a second planner refuses `planner-session-open`.
+
+## 5.2 The run block and the re-entry reading
+
+`check-execute` group 6 passes: a first entry shows every task open with the chain at the plan commit and the tip, `plan.progress`, `git-changes`, the follow-ups and the tasks' notes; re-entry gives verify (ledger and `units/`), tick-ready, blocked (blocked and partly done), done, discrepancy (no entry, and a failed verification; nothing unticked), open; a revised plan gives frozen, revert and superseded; running, idle and closed workers are waited for, collected or read from their unit file. F's `are-the-tasks-done` list of what to read became "What the command printed"; the trace row 1–11 is split (1 kept, 2 code, 3–11 kept) and `trace.mjs owner` no longer lists the mark.
+
+## 5.3 --tick
+
+`check-execute` group 7 passes: worker-cannot-tick, no-evidence, not-verified and already-ticked leave tasks.md and HEAD unchanged; a success changes exactly one checkbox line, prints `plan.progress: 2 of 9 ticked` and commits nothing.
+
+## 5.4 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem. Tests that used `change.execute` as the example of an action not built now use `change.complete`; the help listings include `change.execute`. `check-execute` ran in 17 s.

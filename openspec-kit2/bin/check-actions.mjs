@@ -632,7 +632,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
   const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
-  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n  review\.planning .*\n  review\.worker .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n  review\.planning .*\n  review\.worker .*\n  change\.execute .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
   expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
   expect(p, cw.status === 2 && /^change\.write needs one change name\n/.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
@@ -681,8 +681,8 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   expect(p, G(s.repo, ['rev-parse', 'ideas']).trim() === nrTip && (r.error || r.commit === null), `a second run of the route commits: ${r.error ?? r.output}`);
   // re-route to an action not built
   s = setup('reroute'); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
-  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.execute'});
-  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.execute is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.complete'});
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.complete is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
   // blocked (a preamble route) to review.dispose, not built
   s = setup('blocked'); intent(s);
   r = route(s, 'blocked');
@@ -1291,9 +1291,9 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     expect(p, /^bad-option .*belong to the route "route elsewhere"/.test(r.error ?? '') && tip() === t0, `${action}: --to on another route: ${r.error ?? r.output}`);
     // an entry action that is not built: committed, with the trailer and the follow-up, and nothing started
     calls.length = 0;
-    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.execute', launch: launch()});
+    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.complete', launch: launch()});
     let fid = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1], m = r.commit ? msgOf(s, r.commit) : '';
-    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.execute is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.execute\n')
+    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.complete is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.complete\n')
       && fid && m.includes(`follow-ups/${fid}`) && /^to be closed: content routed to idea two$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]).match(/^summary: .*$/m)?.[0].replace('summary: ', '') ?? ''), `${action} not built: ${r.error ?? r.output} | ${m}`);
     const fu = fid ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
     expect(p, /^for: idea one$/m.test(fu) && /^status: unconfirmed$/m.test(fu) && /^## Primary target\nidea two\n/m.test(fu) && /ideas\/one\/idea\.md/.test(fu) && /\nroute elsewhere/.test(fu.split('\n## ')[0]) === false || /^route: route elsewhere$/m.test(fu), `${action}: the follow-up: ${fu.slice(0, 400)}`);

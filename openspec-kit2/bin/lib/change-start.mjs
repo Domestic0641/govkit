@@ -19,7 +19,7 @@ export const CHANGE_NAME = /^[a-z0-9][a-z0-9.-]*$/;
 // Admission (D1), in order: no-change, no-approval, preflight-failed, status-unreadable, wrong-checkout. place: the caller's
 // placement. Returns {ok: true, wt, tip, approval, status} or a refusal. A worktree that does not exist is wrong-checkout at
 // once, since the preflight and OpenSpec Status run in it.
-export function admitChange({place, action, name, env = process.env}) {
+export function admitChange({place, action, name, env = process.env, after = null}) {
   if (!CHANGE_NAME.test(name ?? '')) return refuse('invalid-name', 'stop', `"${name ?? ''}" is not a change name.`);
   const repo = place.primary, tip = revParse(repo, `refs/heads/change/${name}`);
   const ledger = tip ? readAt(repo, tip, rel(name, 'ledger.md')) : null;
@@ -31,13 +31,15 @@ export function admitChange({place, action, name, env = process.env}) {
   let wt; try { wt = worktreeVerify(repo, name); } catch (e) {
     return refuse('wrong-checkout', 'stop', `${e.message}. ${action} runs in the change's worktree ${worktreePlace(repo, name)}: make it with ./osgk worktree create ${name}, then run the command from there. Nothing was written.`);
   }
+  const more = after ? after({repo, wt: wt.path, tip}) : null;   // C5 D2: change.execute's no-plan-passed and plan-moved
+  if (more && !more.ok) return more;
   const pf = preflight({repo: wt.path, change: name, env});
   if (!pf.ok) return refuse('preflight-failed', 'stop', `openspec-preflight (ordinary) in ${wt.path}: ${pf.failure}. Nothing was written.`);
   const st = O.status(name, {cwd: wt.path, env});
   const unresolved = st.ok ? Object.entries(st.data?.artifactPaths ?? {}).filter(([, a]) => !a?.resolvedOutputPath).map(([k]) => k) : [];
   if (!st.ok || !st.data?.artifactPaths || unresolved.length) return refuse('status-unreadable', 'stop', `OpenSpec Status for ${name} in ${wt.path} does not resolve the artifact paths: ${st.failure ?? (unresolved.length ? `no resolved path for ${unresolved.join(', ')}` : 'no artifactPaths in its result')}. Nothing was written.`);
   if (resolve(place.top ?? '') !== resolve(wt.path)) return refuse('wrong-checkout', 'stop', `this command runs in ${place.top ?? 'no checkout'} (branch ${place.branch ?? 'detached'}); ${action} for change ${name} runs in the change's worktree ${wt.path}. Run it from there. Nothing was written.`, {worktree: wt.path});
-  return {ok: true, wt: wt.path, tip, approval: ap, status: st.data, origin};
+  return {ok: true, wt: wt.path, tip, approval: ap, status: st.data, origin, ...(more ? {more} : {})};
 }
 
 // The last commit on change/<name> that changed one of the change's files, or null.
@@ -107,7 +109,7 @@ export function planProgress(wt, name, env = process.env) {
 }
 
 // The run block (D1 "What the card gets").
-export function runBlockChange({action, name, label, replaced, reference, date, base, primary, wt, status, routes, deliveryLine, defaultRef = null, review = null}) {
+export function runBlockChange({action, name, label, replaced, reference, date, base, primary, wt, status, routes, deliveryLine, defaultRef = null, review = null, execution = null}) {
   let chain; try { chain = renderChain(chainRead(primary, `change ${name}`, {...(defaultRef ? {defaultRef} : {}), ...(review ? {at: review.plan} : {})})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
   const lines = ['<!-- run block -->', `run: ${action} · target change ${name}`,
     `label: mode: ${label.mode} · target: ${label.target} · action: ${label.action}${replaced ? ` (replaced: ${replaced})` : ''}`,
@@ -115,7 +117,7 @@ export function runBlockChange({action, name, label, replaced, reference, date, 
     `worktree: ${wt} · run the next commands from there`, ...(review ? [`plan commit: ${review.plan}`, `readiness (the plan commit's trailer): Osgk-Readiness: ${review.readiness}`, ...(review.coverage ? [review.coverage] : [])] : []),
     review ? `the chain at the plan commit ${short(review.plan)}:` : 'the chain at the tip of change/' + name + ':', chain,
     'artifact paths (OpenSpec Status):', ...Object.entries(status.artifactPaths ?? {}).map(([k, a]) => `- ${k}: ${a.outputPath ?? a.resolvedOutputPath}${(a.existingOutputPaths ?? []).length ? ` (${a.existingOutputPaths.length} present)` : ' (none yet)'}`),
-    `drafts, in the worktree: openspec/changes/${name}/ (drafted documents under drafts/)`, 'routes:'];
+    `drafts, in the worktree: openspec/changes/${name}/ (drafted documents under drafts/)`, ...(execution ? [execution] : []), 'routes:'];
   for (const r of routes) lines.push(`- ${r.name} (${r.kind} → ${r.to}): ./osgk ${action} --route "${r.name}"`);
   lines.push(deliveryLine, 'print a rule again: ./osgk rule <id>');
   return lines.join('\n');

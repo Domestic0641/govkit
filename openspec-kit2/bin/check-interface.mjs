@@ -834,7 +834,7 @@ await group(11, 'osgk help prints the entry table of A2, each action marked buil
   const notOwner = [...a2.matchAll(/Not entered on owner direction[^:]*:([^\n]*)/g)][0]?.[1] ?? '';
   expect(p, JSON.stringify([...notOwner.matchAll(/`([a-z.-]+)`/g)].map(m => m[1]).slice(0, 5)) === JSON.stringify(ET.NOT_OWNER_ENTRIES), `A2's "Not entered" list differs: ${notOwner.slice(0, 160)}`);
   const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'help'], {encoding: 'utf8'});
-  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'review.planning'];
+  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'review.planning', 'change.execute'];
   for (const [, , action] of ET.ENTRY_ROWS) {
     const line = r.stdout.slice(r.stdout.indexOf('Owner intent')).split('\n').find(l => l.startsWith(`  ${action} `));
     expect(p, !!line && line.includes(built.includes(action) ? ' built ' : 'not built'), `help marks ${action} wrongly: ${line}`);

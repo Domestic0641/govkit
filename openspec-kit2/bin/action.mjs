@@ -18,8 +18,10 @@ import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ledgerOf} from './lib/dispatch.mjs';
 import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
+import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
+import {admitExecute, executionBlock, tick} from './lib/execute.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
@@ -129,15 +131,17 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
   const {state} = currentState(me, env), label = state?.label ?? null, lin = lineageOf(place.primary, target);
   const lc = labelCheck(label, {action, target, lineage: lin.names});
   if (!lc.ok) throw new Refusal(lc.message);
-  const ad = admitChange({place, action, name, env});
+  const ad = admitChange({place, action, name, env, after: action === 'change.execute' ? o => admitExecute({...o, name}) : null});
   if (!ad.ok) throw new Refusal(ad.message);
   const rv = action === 'review.planning' ? admitReview({repo: place.primary, wt: ad.wt, name, tip: ad.tip}) : null;   // C4 D5
   if (rv && !rv.ok) throw new Refusal(rv.message);
   const next = {mode: 'GOVERNED', target, action, ...(label?.direction ? {direction: label.direction} : {})}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const sname = sessionName(next, profile);
   const claim = () => {
-    const pl = plannerLookup(target, me.reference, find, {lineage: lin});
-    if (!pl.ok) throw new Refusal(pl.message);
+    if (profile === 'planner') {   // C5 D2: an executor or worker session runs beside the open planner session
+      const pl = plannerLookup(target, me.reference, find, {lineage: lin});
+      if (!pl.ok) throw new Refusal(pl.message);
+    }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     const {label: _l, name: _n, ...kept} = state ?? {};   // the profile and the stored state stay (G8)
     return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname}, {name: sname, env});
@@ -155,7 +159,8 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
     ...(printed.includes('review.coverage') ? {'review.coverage': reviewCoverage(repo, ad.tip, name)} : {})};
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
-  const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv && {...rv, coverage: reviewCoverage(repo, ad.tip, name)}}));
+  const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
+    execution: action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref}) : null}));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -561,11 +566,13 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
   return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
 }
 
+// Routes into a built action whose hand-on is not built yet (C5 task 9.1 wires `plan passed`).
+const NOT_WIRED = new Set(['review.planning/plan passed']);
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
 // owner-words-needed when an effectively new correction's words do not name the older planner session. Writes nothing.
 export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null}) {
   if (r.kind === 'end') return {kind: 'end'};
-  if (!ACTIONS.includes(r.to)) return {kind: 'not-built'};
+  if (!ACTIONS.includes(r.to) || NOT_WIRED.has(`${action}/${r.name}`)) return {kind: 'not-built'};
   const b = doc.actions.find(x => x.id === r.to), f = find(target);
   const ctx = contextOf(b.fields.Context, contextLedgers(repo, {slug, change}), {action: r.to, leadsTo: x => routeLeadsTo('review.dispose', x),
     used: key => f.sessions.some(s => s.profile === 'planner' && s.freshFor === key)});
@@ -588,6 +595,20 @@ export function settleRoute({doc, action, r, slug, target, change, me, find, rep
   return {kind: 'return', to: older.reference, toState: f.planner ? 'open' : 'closed', coveredBy: via};
 }
 
+// C5 D2: `osgk change.execute <name> --tick <task>`, the supervisor's only tick path. Commits nothing.
+export function tickCommand({action, rest, ti, env = process.env, cwd = process.cwd(), me = caller(env)}) {
+  if (action !== 'change.execute') throw new Refusal(`--tick belongs to change.execute\n${USAGE}`, 2);
+  const task = rest[ti + 1], names = rest.filter((x, i) => i !== ti && i !== ti + 1);
+  if (!task || task.startsWith('--') || names.length !== 1 || names[0].startsWith('--')) throw new Refusal(`usage: osgk change.execute <change name> --tick <task>`, 2);
+  const state = me.reference ? currentState(me, env).state : null, profile = state?.profile ?? null, label = state?.label ?? null;
+  if (profile === 'worker') { const r = tick({profile}); throw new Refusal(r.message); }
+  if (!label || label.target !== `change ${names[0]}` || label.action !== 'change.execute') throw new Refusal(`label-elsewhere (owner-action): a tick is made by the session in change.execute for change ${names[0]}; this session is ${label ? `in ${label.action} for ${label.target}` : 'not labelled'}. Nothing was written.`);
+  let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, names[0]).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
+  const r = tick({wt, name: names[0], task, profile, env});
+  if (!r.ok) throw new Refusal(r.message);
+  return {out: r.output};
+}
+
 export function main(argv, env = process.env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
@@ -601,6 +622,8 @@ export function main(argv, env = process.env) {
     if (!me.reference) throw new Refusal('no-session (stop): a card\'s parts belong to the session that made it; run this inside that session.');
     try { return {out: partOf(me.reference, n, action, env)}; } catch (e) { throw new Refusal(`no-part (stop): ${e.message}`); }
   }
+  const ti = rest.indexOf('--tick');
+  if (ti >= 0) return tickCommand({action, rest, ti, env});
   const ri = rest.indexOf('--route');
   if (ri >= 0) {
     const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null;

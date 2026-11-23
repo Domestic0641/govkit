@@ -1231,7 +1231,7 @@ await group(23, 'start --from-follow-up: its refusals, a new idea, an entry acti
   refusedWith('unconfirmed', run(['--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act]), 'unconfirmed');
   refusedWith('no --action for an existing target', run(['--from-follow-up', '2026-11-10-open', ...act]), 'missing-option');
   refusedWith('an unknown action', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.nope', ...act]), 'bad-action');
-  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.execute', ...act]), 'not-built');
+  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.complete', ...act]), 'not-built');
   refusedWith('a new idea without --slug', run(['--from-follow-up', '2026-11-10-new', ...act]), 'missing-option');
   refusedWith('--slug on an existing target', run(['--from-follow-up', '2026-11-10-open', '--slug', 'x', '--action', 'idea.intent', ...act]), 'bad-option');
   let r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);

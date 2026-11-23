@@ -2,7 +2,7 @@
 // built) change.execute, execute.worker, execution-stop, review.delivery and their routes. Needs no model, no Paseo daemon and
 // no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI), and every file is made in a temporary folder removed at the end.
 // Runs alone in under 60 seconds. Usage: node bin/check-execute.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -98,6 +98,35 @@ function scratchExecution({name = 'alpha', tasks = TASKS} = {}) {
   return fx;
 }
 
+// ---- the stand-in session (check-actions' forms): a fixture session file with a stored state, and its request folder made ready
+const A = await imp('bin/lib/session-adapter.mjs'), D = await imp('bin/lib/delivery.mjs'), AC = await imp('bin/action.mjs');
+function fixtureSession(dir, {cwd, reference, states = []}) {
+  mkdirSync(dir, {recursive: true});
+  const lines = [{type: 'session', version: 3, id: reference, timestamp: '2026-11-23T00:00:00.000Z', cwd}];
+  let parent = null, n = 0;
+  const add = e => { const i = `e${++n}`; lines.push({...e, id: i, parentId: parent}); parent = i; };
+  add({type: 'message', message: {role: 'user', content: 'hello'}});
+  for (const st of states) add({type: 'custom', customType: 'osgk.session', data: {schema: 'osgk-session/v1', reference, ...st}});
+  const file = join(dir, `2026-11-23T00-00-00-000Z_${reference}.jsonl`);
+  writeFileSync(file, lines.map(l => JSON.stringify(l)).join('\n') + '\n');
+  return file;
+}
+let sessionsMade = 0;
+// A session in `fx`'s worktree with the label `label` and the profile `profile`: {env, me}.
+function session(fx, {label = {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'review.planning'}, profile = 'planner'} = {}) {
+  const ref = `sess-x-${++sessionsMade}`, dir = join(TMP, `sessions-${sessionsMade}`);
+  const env = {OSGK_OPENSPEC_CLI: fx.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd: fx.wt, reference: ref, states: label ? [{label, profile}] : []}), TMPDIR: join(TMP, 'labelled-tmp')};
+  const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+  return {env, me: A.caller(env)};
+}
+const none = () => ({planner: null, sessions: []});
+const startExec = (fx, s, o = {}) => { try { return AC.start({action: 'change.execute', slug: fx.name, cwd: o.cwd ?? fx.wt, env: s.env, me: s.me, find: o.find ?? none}); } catch (e) { return {error: e.message}; } };
+const cardOf = s => { const dir = A.requestDir(s.me.reference, s.env); return readFileSync(join(dir, D.newestCard(dir)), 'utf8'); };
+const runBlockOf = s => { const k = cardOf(s), i = k.indexOf('<!-- run block -->'); return k.slice(i, k.indexOf('\nroutes:', i)); };
+// What a refusal must leave unchanged: refs, HEAD, the index and worktree, and the session's request folder (its log).
+const unchanged = (fx, s) => JSON.stringify([G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(fx.wt, ['rev-parse', 'HEAD']), G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']), G(fx.wt, ['ls-files', '-s']),
+  s ? readdirSync(A.requestDir(s.me.reference, s.env)).sort() : null, s ? readFileSync(s.env.PI_SESSION_FILE, 'utf8') : null]);
+
 // Group 1: the fixture builder itself.
 await group(1, 'the fixture: a change at plan passed with its plan commit, review entry and a fake OpenSpec CLI', async () => {
   const p = [], fx = scratchExecution();
@@ -175,6 +204,116 @@ await group(4, 'review-baseline: a mid-run plan revision keeps the earliest plan
   G(none.wt, ['reset', '-q', '--hard', 'HEAD~1']);
   const np = baseline(none);
   expect(p, np.status === 1 && /^no-plan-passed \(stop\)/.test(np.error), `no plan passed: ${JSON.stringify(np)}`);
+  return p;
+});
+
+// Group 5: change.execute's admission in D2's order, and the label move (task 5.1).
+await group(5, 'change.execute admission: no-change, no-plan-passed, plan-moved, preflight-failed, status-unreadable, wrong-checkout; the label moves, profile kept; nothing written on refusal', async () => {
+  const p = [];
+  const refused = (what, fx, s, re, o) => { const before = unchanged(fx, s), r = startExec(fx, s, o);
+    expect(p, r.error && re.test(r.error), `${what}: ${r.error ?? r.output?.slice(0, 160)}`); expect(p, before === unchanged(fx, s), `${what}: the refusal changed a ref, HEAD, the index, the worktree or the session log`); };
+  let fx = scratchExecution(), s = session(fx, {label: null});
+  refused('no-change', {...fx, name: 'other'}, s, /^no-change \(stop\): there is no branch change\/other/);
+  fx = scratchExecution(); G(fx.wt, ['reset', '-q', '--hard', 'HEAD~1']); s = session(fx);
+  refused('no-plan-passed', fx, s, /^no-plan-passed \(stop\): no review\.planning entry with route "plan passed" reviewed the current plan commit/);
+  fx = scratchExecution(); fx.commit({[fx.rel('tasks.md')]: TASKS.replace('Change a.', 'Change a twice.')}, trailers('change.write', 'plan written', fx.name, ['Osgk-Readiness: pass'])); s = session(fx);
+  refused('no-plan-passed after a new plan commit', fx, s, /^no-plan-passed \(stop\)/);
+  fx = scratchExecution(); fx.commit({[fx.rel('design.md')]: '# Design\nmoved\n'}, 'design edited'); s = session(fx);
+  refused('plan-moved (committed design)', fx, s, /^plan-moved \(stop\): openspec\/changes\/alpha\/design\.md changed after the plan commit/);
+  fx = scratchExecution(); writeFileSync(join(fx.F, 'tasks.md'), TASKS + '- [ ] 1.4 Sneaked in. Proof: none.\n'); s = session(fx);
+  refused('plan-moved (a task added in the worktree)', fx, s, /^plan-moved \(stop\): openspec\/changes\/alpha\/tasks\.md/);
+  fx = scratchExecution(); fx.os.set({version: '1.0.0'}); s = session(fx);
+  refused('preflight-failed', fx, s, /^preflight-failed \(stop\)/);
+  fx = scratchExecution(); fx.os.set({status: {alpha: {changeName: 'alpha', schemaName: 'spec-driven', isPlanningComplete: true, artifactPaths: {tasks: {outputPath: 'tasks.md'}}}}}); s = session(fx);
+  refused('status-unreadable', fx, s, /^status-unreadable \(stop\)/);
+  fx = scratchExecution(); s = session(fx);
+  refused('wrong-checkout', fx, s, /^wrong-checkout \(stop\): this command runs in .* change\.execute for change alpha runs in the change's worktree/, {cwd: fx.repo});
+  // admitted: ticks and records after the plan commit are allowed; the label moves to change.execute with the profile kept
+  fx = scratchExecution(); s = session(fx, {profile: 'planner'});
+  writeFileSync(join(fx.F, 'tasks.md'), TASKS.replace('- [ ] 1.1', '- [x] 1.1')); appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1'));
+  let r = startExec(fx, s);
+  expect(p, !r.error, `admitted with a tick and an entry in the worktree: ${r.error}`);
+  const st = A.currentState(s.me, s.env).state;
+  expect(p, st?.label?.action === 'change.execute' && st?.label?.target === 'change alpha' && st?.profile === 'planner', `the label did not move with the profile kept: ${JSON.stringify(st?.label)} ${st?.profile}`);
+  // an executor session beside an open planner session is admitted; a planner session elsewhere refuses a planner
+  fx = scratchExecution(); s = session(fx, {profile: 'executor'});
+  r = startExec(fx, s, {find: () => ({planner: 'sess-planner', sessions: []})});
+  expect(p, !r.error && A.currentState(s.me, s.env).state?.profile === 'executor', `an executor beside the planner: ${r.error}`);
+  s = session(fx, {profile: 'planner'});
+  r = startExec(fx, s, {find: () => ({planner: 'sess-planner', sessions: []})});
+  expect(p, /^planner-session-open/.test(r.error ?? ''), `a second planner session: ${r.error ?? 'admitted'}`);
+  return p;
+});
+
+// Group 6: the run block and the re-entry reading (task 5.2, Automated Evidence 2).
+const SIX = '# Tasks\n\n## 1. Work\n\n' + ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8'].map(i => `- [ ] ${i} Task ${i}. Proof: node -e 1. Depends on: none. Independent: yes.\n`).join('') + '- [ ] 1.9 Task 1.9. Proof: node -e 1. Depends on: 1.1. Isolated: yes.\n';
+const stateOf = (block, id) => (new RegExp(`^- ${id.replace('.', '\\.')} (\\S+):`, 'm').exec(block) ?? [])[1] ?? null;
+await group(6, 'the run block: the re-entry reading for each state; the tasks\' notes; the chain, plan.progress, git-changes and follow-ups; the change\'s workers waited for or collected', async () => {
+  const p = [];
+  let fx = scratchExecution({tasks: SIX}), s = session(fx);
+  let r = startExec(fx, s), b = r.error ? '' : runBlockOf(s);
+  expect(p, !r.error, `a first entry: ${r.error}`);
+  expect(p, /re-entry reading \(9 tasks; open 9\):/.test(b), `a first entry has every task open: ${b.slice(b.indexOf('re-entry'), b.indexOf('re-entry') + 120)}`);
+  for (const [what, re] of [['the chain at the plan commit', new RegExp(`the chain at the plan commit ${fx.plan.slice(0, 9)}:`)], ['the chain at the tip', /the chain at the tip [0-9a-f]{9} \(the ledger's/], ['plan.progress', /plan\.progress: 0 of 9 ticked; total 9, complete 0/],
+    ['git-changes', /git-changes: changed and untracked paths: none/], ['follow-ups', /follow-ups for change alpha \(osgk follow-up list --for "change alpha"\): none open/],
+    ['the tasks\' notes', /- 1\.9 · Depends on: 1\.1 · Independent: not given · Isolated: yes/], ['the sessions', /executor and worker sessions of change alpha .*: none/]])
+    expect(p, re.test(b), `the run block lacks ${what}`);
+  // each state at re-entry
+  fx = scratchExecution({tasks: SIX});
+  const E = (task, o) => fx.evidence(task, o);
+  let t = SIX.replace('- [ ] 1.5', '- [x] 1.5').replace('- [ ] 1.6', '- [x] 1.6').replace('- [ ] 1.7', '- [x] 1.7');
+  fx.commit({[fx.rel('tasks.md')]: t, [fx.rel('ledger.md')]: fx.ledger() + E('1.5') + E('1.7', {verification: 'failed: the proof did not run'})}, 'ticks');
+  appendFileSync(join(fx.F, 'ledger.md'), E('1.1', {verification: ''}) + E('1.3') + E('1.4', {outcome: 'blocked', verification: ''}) + E('1.8', {outcome: 'partly done', verification: ''}));
+  mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', '1.2.md'), E('1.2', {verification: ''}).replace(/^\n---\n\n/, ''));
+  s = session(fx); const before = readFileSync(join(fx.F, 'tasks.md'), 'utf8');
+  r = startExec(fx, s); b = r.error ? '' : runBlockOf(s);
+  expect(p, !r.error, `re-entry: ${r.error}`);
+  for (const [id, want] of [['1.1', 'verify'], ['1.2', 'verify'], ['1.3', 'tick-ready'], ['1.4', 'blocked'], ['1.8', 'blocked'], ['1.5', 'done'], ['1.6', 'discrepancy'], ['1.7', 'discrepancy'], ['1.9', 'open']])
+    expect(p, stateOf(b, id) === want, `task ${id}: ${stateOf(b, id)}, not ${want}`);
+  expect(p, /- 1\.2 verify: entry \d+ \(units\/1\.2\.md\)/.test(b), 'a unit file\'s drafted entry is not read');
+  expect(p, /- 1\.4 blocked: .*plan-executable, not to verify-units/.test(b), 'blocked does not go to plan-executable');
+  expect(p, /- 1\.6 discrepancy: .*never untick/.test(b) && readFileSync(join(fx.F, 'tasks.md'), 'utf8') === before, 'a discrepancy was unticked or not named');
+  expect(p, /git-changes: changed and untracked paths \(2\):/.test(b), `git-changes does not list the drafts: ${(/git-changes: [^\n]*/.exec(b) ?? [''])[0]}`);
+  // a revised plan: frozen, revert, superseded
+  fx = scratchExecution({tasks: SIX});
+  fx.commit({[fx.rel('tasks.md')]: SIX.replace('- [ ] 1.1', '- [x] 1.1'), [fx.rel('ledger.md')]: fx.ledger() + E('1.1') + E('1.2', {verification: ''}).replace('## Result\npassed', '## Result\nsuperseded by the plan revision at entry 9')}, 'tick 1.1; 1.2 stopped');
+  fx.revise(SIX.replace('- [ ] 1.1', '- [x] 1.1') + '\n## 2. Unwind 1.2\n\n- [ ] 2.1 Unwind the stopped edit. Proof: node -e 1. Depends on: none.\n');
+  s = session(fx); r = startExec(fx, s); b = r.error ? '' : runBlockOf(s);
+  expect(p, !r.error, `revised: ${r.error}`);
+  for (const [id, want] of [['1.1', 'frozen'], ['2.1', 'revert'], ['1.2', 'superseded'], ['1.3', 'open']]) expect(p, stateOf(b, id) === want, `revised, task ${id}: ${stateOf(b, id)}, not ${want}`);
+  expect(p, /revised: 2 plan commits/.test(b), 'the revision is not named');
+  // the change's worker sessions (the fake harness's find): a running one waited for, an idle one collected, a closed one read from its file
+  fx = scratchExecution({tasks: SIX}); s = session(fx);
+  const ws = [{reference: 'w-run', profile: 'worker', unit: '1.1', state: 'running'}, {reference: 'w-idle', profile: 'worker', unit: '1.2,1.3', state: 'idle'}, {reference: 'w-closed', profile: 'worker', unit: '1.4', state: 'closed'}, {reference: 'p', profile: 'planner', state: 'idle'}];
+  r = startExec(fx, s, {find: () => ({planner: null, sessions: ws})}); b = r.error ? '' : runBlockOf(s);
+  expect(p, /- w-run · worker · unit 1\.1 · running · wait for it \(osgk session wait\), then the record check, before its unit is read; do not hand its unit out again/.test(b), 'the running worker is not waited for');
+  expect(p, /- w-idle · worker · unit 1\.2,1\.3 · idle · collect it: the record check, then read its unit; do not hand its unit out again/.test(b), 'the idle worker is not collected');
+  expect(p, /- w-closed · worker · unit 1\.4 · closed · closed: read its unit from its unit file only/.test(b) && !/- p · planner/.test(b), 'the closed worker or the planner is shown wrongly');
+  // the marks
+  const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
+  expect(p, !/`change\.execute` are-the-tasks-done 1–11/.test(owner), 'trace.mjs owner still lists are-the-tasks-done 1–11');
+  return p;
+});
+
+// Group 7: --tick (task 5.3, Automated Evidence 3).
+await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-ticked leave tasks.md unchanged; a success ticks one box, prints the counts, commits nothing', async () => {
+  const p = [], fx = scratchExecution({tasks: SIX});
+  const ex = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'}, profile: 'executor'});
+  const wk = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'execute.worker'}, profile: 'worker'});
+  const T = join(fx.F, 'tasks.md');
+  const run = (s, task) => { const cwd = process.cwd(); process.chdir(fx.wt); try { return AC.tickCommand({action: 'change.execute', rest: ['alpha', '--tick', task], ti: 1, env: s.env, me: s.me, cwd: fx.wt}); } catch (e) { return {error: e.message}; } finally { process.chdir(cwd); } };
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.2', {verification: ''}) + fx.evidence('1.3'));
+  writeFileSync(T, readFileSync(T, 'utf8').replace('- [ ] 1.4', '- [x] 1.4'));
+  for (const [what, s, task, re] of [['worker-cannot-tick', wk, '1.3', /^worker-cannot-tick \(stop\)/], ['no-evidence', ex, '1.1', /^no-evidence \(retry-safe\)/], ['not-verified', ex, '1.2', /^not-verified \(retry-safe\)/], ['already-ticked', ex, '1.4', /^already-ticked \(stop\)/]]) {
+    const before = readFileSync(T, 'utf8'), head = G(fx.wt, ['rev-parse', 'HEAD']), r = run(s, task);
+    expect(p, r.error && re.test(r.error), `${what}: ${r.error ?? r.out}`);
+    expect(p, readFileSync(T, 'utf8') === before && G(fx.wt, ['rev-parse', 'HEAD']) === head, `${what}: tasks.md or HEAD changed`);
+  }
+  const before = readFileSync(T, 'utf8'), head = G(fx.wt, ['rev-parse', 'HEAD']), r = run(ex, '1.3'), after = readFileSync(T, 'utf8');
+  expect(p, !r.error && /ticked 1\.3 .*nothing committed/.test(r.out) && /plan\.progress: 2 of 9 ticked/.test(r.out), `the tick: ${r.error ?? r.out}`);
+  const diff = before.split('\n').filter((l, i) => l !== after.split('\n')[i]);
+  expect(p, diff.length === 1 && diff[0].startsWith('- [ ] 1.3') && after.includes('- [x] 1.3'), `the tick changed other lines: ${diff.join(' | ')}`);
+  expect(p, G(fx.wt, ['rev-parse', 'HEAD']) === head, 'the tick committed');
   return p;
 });
 
