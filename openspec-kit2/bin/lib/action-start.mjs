@@ -7,7 +7,7 @@ import {ideasRead, ideaSlugs, sequenceStatus} from './state.mjs';
 import {ledgerQuery} from './ledger.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
 import {projectContext, renderContext, qualifiedDefault} from './project.mjs';
-import {ACTIONS} from './action-admission.mjs';
+import {ACTIONS, lineageOf} from './action-admission.mjs';
 
 export const RECORD_FILES = ['idea.md', 'research.md', 'ledger.md'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -54,6 +54,14 @@ export function openItems(repo, {action, slug, defaultRef}) {
       for (const r of q.routed ?? []) lines.push(`routed line: ${r.line} (${r.classAndReach}) from ${r.disposition?.ledger ?? 'the ledger'} entry ${r.disposition?.number ?? '?'}`);
       for (const b of q.blockers ?? []) lines.push(`blocker: entry ${b.number} · ${b.header?.summary ?? ''}`);
     } catch (e) { lines.push(`open-items could not be read: ${e.message.split('\n')[0]}`); }
+  }
+  // the lineage (C4 D1): a change the idea became is the same target, so a line its change ledger routes to this action is
+  // an open item here too (a correction of the proposal routed to change.propose, D11 case 2)
+  for (const t of lineageOf(repo, target).names.filter(x => x.startsWith('change '))) {
+    try {
+      const q = ledgerQuery(repo, 'open-items', {target: t, action, defaultRef});
+      for (const r of (q.routed ?? []).filter(r => r.disposition?.ledger === 'change-ledger')) lines.push(`routed line: ${r.line} (${r.classAndReach}) from ${t}'s change-ledger entry ${r.disposition.number}`);
+    } catch (e) { lines.push(`open-items of ${t} could not be read: ${e.message.split('\n')[0]}`); }
   }
   for (const f of listFollowUps({repo, filters: {for: target}, opts: {defaultRef}})) lines.push(`open follow-up: ${f.id}${f.uncommitted ? ` [uncommitted in ${f.checkout}]` : ''} · ${f.summary}`);
   for (const d of listDrafts({repo}).drafts.filter(d => d.kind === 'idea' && d.path.startsWith(`ideas/${slug}/`))) lines.push(`uncommitted draft: ${d.path} in ${d.checkout} (${d.committed}) — a finding of this action`);
@@ -117,7 +125,7 @@ export function factSlots(repo, {printed, slug, env = process.env, defaultRef}) 
   return out;
 }
 // The facts the start command can observe.
-export const OBSERVED = ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'sequence.item-status'];
+export const OBSERVED = ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'sequence.item-status', 'plan.progress', 'review.coverage'];   // plan.progress, review.coverage: a change target's start fills them (lib/change-start.mjs)
 // Fills the card's slots. A slot the start has no value for keeps its comment line.
 export function fillSlots(card, {openItemsText, facts}) {
   // A function replacer: `$` sequences in project or record text are printed as they are.

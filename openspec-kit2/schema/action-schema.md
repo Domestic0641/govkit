@@ -385,6 +385,8 @@ stated once in the preamble; an action states only its value or contingency.
 
 **Built in two items.** Roadmap item Sb built the hand-on from `idea.research` to `research.execute` in both forms: here, the planner session runs `osgk research.execute <slug> --unit <name>` and its route `return` gives the label back; apart, workers start with `--unit <name>` and return. Item C5 builds those of execution, its tasks and the delivery review. Until C5 builds a hand-on in the same context, the calling action keeps the step in which it does the work itself.
 
+**The built actions.** The action commands (`ACTIONS` in `bin/lib/action-admission.mjs`) are `idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose` and `research.execute`, and, from item C4, `change.write`, `review.planning` and `review.worker`. `change.write` and `review.planning` have `Context: same` and run in the target's planner session, from the change's worktree; a change and the idea its origin entry names are one target for that session. `review.worker` has `Context: fresh` and the profile `reviewer`: it runs no command, because its session has no shell, and `reviewer-dispatch` starts it and takes its `return` route.
+
 A missing entry behind a `Context:` contingency reads `same` (owner,
 2026-10-27): on a first run no earlier action has written it, and there is no
 earlier judgment to be fresh from. The mapping therefore lists only the values

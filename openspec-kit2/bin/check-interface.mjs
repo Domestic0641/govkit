@@ -163,7 +163,7 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
     ['missing-option', ['--profile', 'executor', '--target', 'change add-x', '--approval', 'y']],
     ['pair-unavailable', [...ok, '--model', 'claude-bridge/nope', '--thinking', 'low', '--pair-source', 'plan']],
     ['launch-not-approved', ok.slice(0, 6)], ['escalation-not-approved', [...ok, '--tier', 'first-line']],
-    ['not-built', [...ok.slice(2), '--profile', 'reviewer']],
+    ['missing-option', [...ok.slice(2), '--profile', 'reviewer']], ['reviewer-provider-missing', [...ok.slice(2), '--profile', 'reviewer']],   // C4 D6: built; this stub lists no pi-reviewer
     ['place-not-registered', [...ok, '--place', tmp]], ['place-missing', [...ok, '--place', join(dir, 'nowhere')]],
     ['no-caller-reference', ok, {PASEO_AGENT_ID: ''}], ['host-memory', ok, {OSGK_SESSION_RESERVE_MIB: '999999999'}],
   ];
@@ -801,7 +801,7 @@ export function harnessInF(text) {
   }
   return hits;
 }
-export const CHECKED = () => ['osgk.mjs', 'session.mjs', 'session-label.mjs', 'model-roles.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs'].map(f => `bin/${f}`)
+export const CHECKED = () => ['osgk.mjs', 'session.mjs', 'session-label.mjs', 'model-roles.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs', 'reviewer-dispatch.mjs'].map(f => `bin/${f}`)
   .concat(readdirSync(join(K, 'bin/lib')).filter(f => f.endsWith('.mjs') && f !== 'session-adapter.mjs' && !/^adapter-.+\.mjs$/.test(f)).map(f => `bin/lib/${f}`));
 await group(9, 'no harness name: F outside its Kit source, the checked scripts, and every operation\'s output', async () => {
   const p = [];
@@ -834,7 +834,7 @@ await group(11, 'osgk help prints the entry table of A2, each action marked buil
   const notOwner = [...a2.matchAll(/Not entered on owner direction[^:]*:([^\n]*)/g)][0]?.[1] ?? '';
   expect(p, JSON.stringify([...notOwner.matchAll(/`([a-z.-]+)`/g)].map(m => m[1]).slice(0, 5)) === JSON.stringify(ET.NOT_OWNER_ENTRIES), `A2's "Not entered" list differs: ${notOwner.slice(0, 160)}`);
   const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'help'], {encoding: 'utf8'});
-  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
+  const built = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'review.planning'];
   for (const [, , action] of ET.ENTRY_ROWS) {
     const line = r.stdout.slice(r.stdout.indexOf('Owner intent')).split('\n').find(l => l.startsWith(`  ${action} `));
     expect(p, !!line && line.includes(built.includes(action) ? ' built ' : 'not built'), `help marks ${action} wrongly: ${line}`);

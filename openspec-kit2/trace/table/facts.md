@@ -11,7 +11,7 @@ Use: `selective` at the base, `always` now: printed, because every run of `idea.
 | 1.1 | fact · shortened | "Every idea's current summary: the `summary` line of its latest intent entry, which says what the idea is for, what it touches and its state." | planning R1214 |
 | 1.2 | removed · held | The `Ref:` lines of the three steps name where it is read (`develop-objective` of `idea.intent`, `what-solution` of `change.propose`, `objective-sound` of `review.planning`), and each of those steps names the fact and says what it compares. | planning R1214; finding R5-1 of the independent reading (session 5) |
 | 1.3 | removed · repeats | Step `develop-objective`, "Overlap, found up front": the comparison and the recommendation are the agent's. Step `objective-sound` of `review.planning` is a review step, whose judgment is its own. | planning R1214 |
-| 1.4 | code | The start command reads each idea's latest intent entry and fills the slot. Mark: `review.planning` (C4): its command prints the fact. | planning R1214 |
+| 1.4 | code | The start command reads each idea's latest intent entry and fills the slot; `osgk review.planning <name>` prints it too (C4 design D5). | planning R1214 |
 
 ## project.inventory
 

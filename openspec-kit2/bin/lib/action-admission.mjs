@@ -8,15 +8,43 @@ import {readFollowUp} from './follow-ups.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker'];
+// Actions whose card renders and whose route is checked, but which no command runs: reviewer-dispatch works them (C4 D7).
+export const DISPATCHED = {'review.worker': 'reviewer-dispatch'};
+// The actions whose target is a change (C4 D1): their command takes a change name, not an idea slug.
+export const CHANGE_ACTIONS = ['change.write', 'review.planning'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 
+// ---- the lineage (C4 design D1): a change and the idea its change-ledger origin entry names are one target for the label
+// check, the planner-session lookup and the target lock. Returns {names: [the target, then the others], key: the idea's
+// name when there is one (the lock and the lookup's name), idea, change}. An idea's lineage holds every change whose origin
+// entry, at the tip of change/<name>, names it. Reads; never throws on a missing branch or record.
+const originIdea = (repo, name) => {
+  const tip = git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}^{commit}`], {soft: true})?.trim();
+  const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) : null;
+  const o = text ? parseRecord(text).entries.find(e => get(e, 'kind') === 'origin') : null;
+  const idea = o ? String(get(o, 'idea') ?? '').trim() : '';
+  return SLUG.test(idea) ? idea : null;
+};
+export function lineageOf(repo, target) {
+  const t = String(target ?? ''), m = t.match(/^(idea|change) (\S+)$/);
+  if (!m || !repo) return {names: [t], key: t, idea: null, change: null};
+  try {
+    if (m[1] === 'change') {
+      const idea = originIdea(repo, m[2]);
+      return {names: idea ? [t, `idea ${idea}`] : [t], key: idea ? `idea ${idea}` : t, idea, change: m[2]};
+    }
+    const changes = (git(repo, ['for-each-ref', '--format=%(refname:lstrip=3)', 'refs/heads/change/'], {soft: true}) ?? '').split('\n').filter(Boolean).filter(n => originIdea(repo, n) === m[2]);
+    return {names: [t, ...changes.map(n => `change ${n}`)], key: t, idea: m[2], change: null};
+  } catch { return {names: [t], key: t, idea: m[1] === 'idea' ? m[2] : null, change: m[1] === 'change' ? m[2] : null}; }
+}
+
 // ---- the label check (D3, first table)
 // label: the session's label or null. Returns {ok: true, rewrite} or a refusal. A refusal writes nothing.
-export function labelCheck(label, {action, target, route = false}) {
+export function labelCheck(label, {action, target, route = false, lineage = [target]}) {   // lineage: the names a label may hold for this target (C4 D1)
   if (!label) return route ? refuse('no-label', 'stop', `this session has no label, so it is not in ${action}. Start the action first: ./osgk ${action} <idea slug>. Nothing was written.`) : {ok: true, rewrite: false};
-  if (label.mode === 'GOVERNED' && label.target === target) {
+  if (label.mode === 'GOVERNED' && (label.target === target || lineage.includes(label.target))) {
     if (!route) return {ok: true, rewrite: label.action !== action};
     if (label.action === action) return {ok: true, rewrite: false};
     return refuse('label-elsewhere', 'owner-action', `this session is in ${label.action} for ${target}, not in ${action}. Start ${action} first. Nothing was written.`, {label});
@@ -159,8 +187,8 @@ export function admit({cwd = process.cwd(), action, slug, change = null, route =
 
 // ---- the planner-session lookup (D3): after admission, before the label is written
 // find(target): C3a's `find` result {planner, sessions}. me: the calling session's reference.
-export function plannerLookup(target, me, find) {
-  const f = find(target);
+export function plannerLookup(target, me, find, {lineage = null} = {}) {   // lineage (C4 D1): look up under the idea's name
+  const f = find(lineage?.key ?? target);
   if (!f.planner || f.planner === me) return {ok: true, planner: f.planner ?? null, self: f.planner === me};
   return refuse('planner-session-open', 'owner-action', `${target} has an open planner session, ${f.planner}. Continue the work there, or close it after the owner's yes and run the command again.`, {planner: f.planner});
 }

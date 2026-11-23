@@ -113,9 +113,13 @@ export function paseo(args, env = process.env) {
 }
 export const labelPairs = state => {
   const l = state?.label ?? {};
-  return [['osgk-mode', l.mode], ['osgk-target', l.target], ['osgk-action', l.action], ['osgk-profile', state?.profile]]
+  return [['osgk-mode', l.mode], ['osgk-target', l.target], ['osgk-action', l.action], ['osgk-profile', state?.profile],
+    ...(state?.profile === 'reviewer' && state.startedBy ? [['osgk-started-by', state.startedBy]] : [])]   // a reviewer keeps no record (C4 D6)
     .map(([k, v]) => `${k}=${labelValue(v)}`);
 };
+// Is this session one of Paseo's sessions with the label? (Paseo's lists filter by a label and do not print labels;
+// `-g` lists every project's sessions, C4 D16 item 6.)
+export const hasLabel = (id, key, value, env = process.env) => (json(paseo(['ls', '--all', '-g', '--json', '--label', `${key}=${labelValue(value)}`], env)) ?? []).some(x => x.id === id);
 // A Paseo label value: no spaces or commas (`idea one` is written `idea-one`); find asks in the same form.
 export const labelValue = v => String(v ?? '').trim().replace(/[\s,]+/g, '-');
 // Copies the name and the label keys to Paseo. Returns null, or one line saying the copy failed (the copy is never the record).
@@ -206,11 +210,20 @@ export const ADAPTERS = ['paseo', 'pi'];
 // The live inventory (v1's validatePair): is the pair's model listed, with that thinking option, by the provider the
 // sessions run under? Exact ids only; never an alias or a substitute. {ok, reason?, detail?}.
 export const PROVIDER = 'pi';
-export function inventoryHas({model, thinking}, env = process.env) {
+// The provider each profile runs under (C4 D6): one table. A reviewer runs under Paseo's `pi-reviewer`, where no K extension
+// loads, so it writes none of K's files; every other profile keeps `pi`.
+export const PROFILE_PROVIDERS = {reviewer: 'pi-reviewer'};
+export const providerFor = profile => PROFILE_PROVIDERS[profile] ?? PROVIDER;
+export const providerMissing = provider => `the harness lists no available provider ${provider}; a reviewer runs only under it, and no configuration is changed`;
+// The paths the test guard refuses (C4 D6 step 4), relative to the home folder.
+export const GUARDED_PATHS = ['.config/', '.cache/paseo-windows/'];
+// A session's log: its text (the assistant's words) or the full log with its tool calls. '' when it cannot be read.
+export const hostLog = (id, {full = false} = {}, env = process.env) => paseo(['logs', id, ...(full ? [] : ['--filter', 'text'])], env).out;
+export function inventoryHas({model, thinking}, env = process.env, provider = PROVIDER) {
   const ls = paseo(['provider', 'ls', '--json'], env), providers = json(ls);
   if (!Array.isArray(providers)) return {ok: false, reason: 'inventory-unreadable', detail: ls.err.split('\n')[0] || 'no provider list'};
-  if (!providers.some(p => p.provider === PROVIDER && p.status === 'available')) return {ok: false, reason: 'provider-unavailable'};
-  const ms = paseo(['provider', 'models', PROVIDER, '--json'], env), models = json(ms);
+  if (!providers.some(p => p.provider === provider && p.status === 'available')) return {ok: false, reason: 'provider-unavailable', provider};
+  const ms = paseo(['provider', 'models', provider, '--json'], env), models = json(ms);
   if (!Array.isArray(models)) return {ok: false, reason: 'inventory-unreadable', detail: ms.err.split('\n')[0] || 'no model list'};
   const found = models.find(m => m.id === model);
   if (!found) return {ok: false, reason: 'model-unavailable'};
@@ -264,16 +277,22 @@ export function workspaceOfFolder(folder, env = process.env) {
 }
 // Sessions whose title carries the marker, in the folder. null when the list cannot be read.
 function byMarker(marker, folder, env) {
-  const list = json(paseo(['ls', '--all', '--json'], env));
+  const list = json(paseo(['ls', '--all', '-g', '--json'], env));
   if (!Array.isArray(list)) return null;
   return list.filter(x => typeof x.name === 'string' && x.name.includes(`[${marker}]`) && (!x.cwd || real(x.cwd.replace(/^~(?=\/)/, homedir())) === real(folder)));
 }
+// The one variable a started session gets from its starter (C4 D3): Paseo's daemon starts sessions with its own environment,
+// whose `openspec` is not the pinned CLI. Nothing else is forwarded, so a test session's clean environment is kept.
+export function forwardEnv(env) {
+  return env.OSGK_OPENSPEC_CLI ? ['--env', `OSGK_OPENSPEC_CLI=${env.OSGK_OPENSPEC_CLI}`] : [];
+}
 // Launches on the holding prompt, at most twice. {status: 'launched', reference, adopted?} | {status: 'failed', detail} |
 // {status: 'uncertain', marker, reference?, detail}.
-export function launch({workspace, place, title, pair, labels = [], marker = newMarker()}, env = process.env) {
+// `prompt` replaces the holding prompt: a reviewer's first prompt is its packet (C4 D6), and nothing is delivered after.
+export function launch({workspace, place, title, pair, labels = [], marker = newMarker(), provider = PROVIDER, prompt = HOLD}, env = process.env) {
   const args = ['run', '--background', '--json', ...(workspace ? ['--workspace', workspace] : []), '--cwd', place,
-    '--title', `${title} [${marker}]`, '--provider', PROVIDER, '--model', pair.model, '--thinking', pair.thinking,
-    ...labels.flatMap(l => ['--label', l]), HOLD];
+    '--title', `${title} [${marker}]`, '--provider', provider, '--model', pair.model, '--thinking', pair.thinking,
+    ...labels.flatMap(l => ['--label', l]), ...forwardEnv(env), prompt];
   let last = '';
   for (let n = 1; n <= 2; n++) {
     const r = paseo(args, env), started = r.ok ? json(r) : null;
@@ -287,12 +306,13 @@ export function launch({workspace, place, title, pair, labels = [], marker = new
   return {status: 'uncertain', marker, detail: `two attempts failed (${last}) and no session carries the marker`, attempts: 2};
 }
 // The check after the launch: the session exists in the intended place, with the provider and the pair. {ok, detail}.
-export function verify(reference, {place, pair}, env = process.env) {
+// `profile` decides the provider accepted: `pi-reviewer` for the reviewer only (providerFor).
+export function verify(reference, {place, pair, profile = null}, env = process.env) {
   const r = paseo(['inspect', reference, '--json'], env), d = r.ok ? json(r) : null;
   if (!d) return {ok: false, detail: 'the session cannot be inspected'};
   const bad = [];
   if (real(d.Cwd ?? '') !== real(place)) bad.push(`folder ${d.Cwd} is not ${place}`);
-  if (d.Provider !== PROVIDER) bad.push(`provider ${d.Provider}`);
+  if (d.Provider !== providerFor(profile)) bad.push(`provider ${d.Provider}`);
   if (d.Model !== pair.model || d.Thinking !== pair.thinking) bad.push(`pair ${d.Model} ${d.Thinking} is not ${pair.model} ${pair.thinking}`);
   if (d.Archived) bad.push('archived');
   return {ok: !bad.length, detail: bad.join('; ')};

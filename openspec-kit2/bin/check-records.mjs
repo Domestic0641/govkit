@@ -450,8 +450,10 @@ section(9, 'grouped view: every row of D8\'s table holds for the examples; the o
   eq('entry 7 is cited by entry 8', nums(e(cl, 7).citedBy), '8');
   eq('entry 8 is cited by entry 9', nums(e(cl, 8).citedBy), '9');
   eq('change › tasks v1 is cited by entries 2, 3 and 8', nums(cl.external.find(x => x.text === 'change › tasks v1')?.citedBy ?? []), '2,3,8');
-  eq('idea › intent v3 is cited by entries 4 and 6', nums(e(art, 3).citedBy), '4,6');
-  eq('idea › sequence v2 is cited by entries 3 and 4', nums(e(art, 2).citedBy), '3,4');
+  // after F5 (C4 design D14) the idea ledger is entries 1 (the research review), 2 (sequencing decision) and 3 (disposition)
+  eq('idea ledger entries', nums(ledger.entries.map(x => ({entry: x.number}))), '1,2,3');
+  eq('idea › intent v1 is cited by entry 1', nums(e(art, 1).citedBy), '1');
+  eq('idea › sequence v2 is cited by no entry', nums(e(art, 2).citedBy), '');
   eq('intent v3 supersedes intent v1', [e(art, 3).supersedes, e(art, 1).supersededBy], [['intent v1'], ['intent v3']]);
   // the examples are not corrected by this check: every row held as D8 wrote it
   // review lines, the entry itself, and entries cited from another file

@@ -1,8 +1,8 @@
-# 7 · disposition · change.propose / meaning written
+# 3 · disposition · change.propose / meaning written
 
 <!-- Example (templates sitting, 2026-10-26; rewritten 2026-10-27 under the owner's decision that there is no parked state): the became disposition of the idea export-footnotes, written by change.propose's "meaning written" route in the same transition that created the change folder. The earlier example was a parked disposition, an outcome that no longer exists. -->
 
-entry: 7
+entry: 3
 kind: disposition
 record: idea-ledger
 idea: export-footnotes

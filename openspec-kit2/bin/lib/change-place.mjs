@@ -162,8 +162,11 @@ export function worktreeCreate(repo, name, {base, idea = null, remote = 'origin'
   const v = worktreeVerify(repo, name);
   return {ok: true, check, created: true, reusedBranch: !!branchTip, base: start, excluded, ...v};
 }
-export const renderCreate = r => !r.ok ? renderCheck(r.check) + '\nNo branch or worktree was made.' : [
+// pf: the bootstrap preflight's result in the worktree (change C4, design D3, gap G7). Only a ready preflight prints the call that
+// makes the change folder; a failed or missing one prints the failure instead.
+export const renderCreate = (r, pf) => !r.ok ? renderCheck(r.check) + '\nNo branch or worktree was made.' : [
   `worktree ${r.created ? 'created' : 'reused'}: ${r.path} · ${r.branch} · tip ${r.tip.slice(0, 9)}${r.base ? ` (made at ${r.base.slice(0, 9)})` : r.created ? ' (the existing branch, checked out)' : ''}`,
   ...(r.excluded ? [`added /${WT_DIR}/ to .git/info/exclude`] : []),
   `target-creation-check: ${r.check.result}${r.check.reuse.length ? ` (${r.check.reuse.join('; ')})` : ''}`,
-  `next, inside the worktree: cd ${r.path} && openspec new change ${r.branch.slice('change/'.length)}`].join('\n');
+  ...(pf?.ok ? [`openspec-preflight (bootstrap): ready · openspec ${pf.version}`, `next, inside the worktree: cd ${r.path} && openspec new change ${r.branch.slice('change/'.length)}`]
+    : [`preflight-failed (stop): openspec-preflight (bootstrap): ${pf?.failure ?? 'not run'}`, 'The change folder is not to be made until the preflight passes; fix the cause and run worktree create again (it reuses the worktree).'])].join('\n');

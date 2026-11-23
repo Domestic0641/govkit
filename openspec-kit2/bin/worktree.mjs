@@ -7,6 +7,7 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import * as CP from './lib/change-place.mjs';
+import {preflight} from './openspec-preflight.mjs';
 
 const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json]';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
@@ -26,7 +27,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
   try {
     const [verb, name] = o.pos;
     if (o.pos.length !== 2 || !['create', 'verify', 'path'].includes(verb)) { console.error(usage); process.exit(2); }
-    if (verb === 'create') { const r = CP.worktreeCreate(o.repo, name, {base: o.base, idea: o.idea ?? null, remote: o.remote}); out(r, CP.renderCreate(r), r.ok); }
+    if (verb === 'create') {
+      const r = CP.worktreeCreate(o.repo, name, {base: o.base, idea: o.idea ?? null, remote: o.remote});
+      const pf = r.ok ? preflight({repo: r.path, change: name, bootstrap: true}) : null;   // G7: before the line that makes the change folder
+      out(pf ? {...r, preflight: pf} : r, CP.renderCreate(r, pf), r.ok && pf.ok);
+    }
     const v = CP.worktreeVerify(o.repo, name);
     if (verb === 'path') { console.log(json ? JSON.stringify({path: v.path}) : v.path); process.exit(0); }
     out(v, `worktree verified: ${v.path} · ${v.branch} · tip ${v.tip.slice(0, 9)}`);

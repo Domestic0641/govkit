@@ -1,0 +1,155 @@
+// reviewer-dispatch's library (change change-write-and-planning-review, design D6, D7): the isolation decision, the guards
+// before a start, the packet built from structured fields only, the snapshot the post-check compares, and dispatch.json.
+// Node built-ins only. Refusals are Errors whose message is `<code> (<class>): <text>`.
+import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync} from 'node:fs';
+import {join, dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {load} from './framework.mjs';
+import {renderCard} from './render.mjs';
+import {listFollowUps, renderList} from './follow-ups.mjs';
+import {requestRoot, GUARDED_PATHS} from './session-adapter.mjs';
+
+const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const BEGIN = '<<<OSGK REVIEW RESULT BEGIN>>>', END = '<<<OSGK REVIEW RESULT END>>>';
+export const ROUND_LIMIT = 3, RIGORS = ['Verification', 'Focused', 'Deep', 'Adversarial'], COVERAGES = ['new', 'bounded', 'effectively new', 'unbounded'];
+const ISOLATING_RIGOR = ['Focused', 'Deep', 'Adversarial'], IN_CONTEXT = /\bin context\b|\bhere\b|\bnot isolat|\bno isolat|\bwithout isolat/i;
+export class Refusal extends Error {}
+const refuse = (code, cls, text) => new Refusal(`${code} (${cls}): ${text}`);
+const git = (dir, args, soft = false) => { const r = spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8'}); if (r.status !== 0 && !soft) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`); return r.status === 0 ? r.stdout : null; };
+const ledgerPath = name => `openspec/changes/${name}/ledger.md`;
+const isNone = v => !v || /^none\b/i.test(String(v).trim());
+
+// The change ledger: the committed entries (HEAD) and the drafted review entry of review.planning (in the worktree, route pending).
+export function ledgerOf(wt, name) {
+  const committed = parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${ledgerPath(name)}`], true) ?? '').entries;
+  let now; try { now = parseRecord(readFileSync(join(wt, ledgerPath(name)), 'utf8')).entries; } catch { now = []; }
+  const seen = new Set(committed.map(numberOf));
+  const drafted = now.filter(e => !seen.has(numberOf(e)) && get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning');
+  return {committed, drafted: drafted.at(-1) ?? null};
+}
+// The drafted first line: coverage and rigor from the header, the reviewed commit and the baseline from the section
+// "Coverage and rigor" (`reviewed commit: <sha>`, `baseline: <sha>`). null fields when unreadable.
+export function firstLine(entry) {
+  if (!entry) return null;
+  const sec = sectionLines(body(entry), 'Coverage and rigor').join('\n');
+  const sha = k => (new RegExp(`^${k}:\\s*([0-9a-f]{7,40})\\b`, 'mi').exec(sec) ?? [])[1] ?? null;
+  return {entry: numberOf(entry), coverage: get(entry, 'coverage')?.trim() ?? null, rigor: get(entry, 'rigor')?.trim() ?? null, reviewed: sha('reviewed commit'), baseline: sha('baseline')};
+}
+// The plan commit: the newest commit on change/<name> made by the route `plan written`.
+export function planCommit(repo, name) {
+  const out = git(repo, ['log', '--format=%H%x00%B%x01', `refs/heads/change/${name}`], true) ?? '';
+  for (const c of out.split('\x01')) { const [h, msg] = c.trim().split('\0'); if (h && /^Osgk-Route: plan written$/m.test(msg ?? '')) return h; }
+  return null;
+}
+const sameCommit = (repo, a, b) => { const r = x => git(repo, ['rev-parse', '--verify', '--quiet', `${x}^{commit}`], true)?.trim(); return !!a && !!b && r(a) === r(b); };
+
+// The decision (review.isolation): {isolate, reasons, first} or a Refusal isolation-undecidable. The model never decides it.
+export function decide({repo, wt, name, ownerRequest = null}) {
+  const {committed, drafted} = ledgerOf(wt, name), f = firstLine(drafted);
+  const undecidable = why => refuse('isolation-undecidable', 'blocked', `${why}. The isolation cannot be decided, so the review does not start (fail closed): correct the drafted review entry's first line and run reviewer-dispatch again.`);
+  if (!f) throw undecidable(`no drafted review entry of review.planning is in ${ledgerPath(name)} in ${wt}`);
+  if (!COVERAGES.includes(f.coverage) || !RIGORS.includes(f.rigor) || !f.reviewed || !f.baseline) throw undecidable(`the first line of entry ${f.entry} cannot be read (coverage ${f.coverage ?? 'missing'}, rigor ${f.rigor ?? 'missing'}, reviewed commit ${f.reviewed ?? 'missing'}, baseline ${f.baseline ?? 'missing'})`);
+  const plan = planCommit(repo, name);
+  if (!plan || !sameCommit(repo, f.baseline, plan)) throw undecidable(`the baseline ${f.baseline} is not the plan commit ${plan ? plan.slice(0, 9) : '(none: no plan written commit on change/' + name + ')'}`);
+  const reasons = [];
+  if (!committed.some(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning') && ISOLATING_RIGOR.includes(f.rigor)) reasons.push(`the first plan review of the change, at rigor ${f.rigor}`);
+  const disp = committed.filter(e => get(e, 'kind') === 'review disposition').at(-1);
+  if (disp && get(disp, 'coverage')?.trim() === 'effectively new' && f.coverage === 'effectively new' && !isNone(get(disp, 'authority'))) reasons.push(`the latest disposition (entry ${numberOf(disp)}) classed the correction effectively new, approved: ${get(disp, 'authority')}`);
+  // the owner's words: they isolate, unless they ask for the review in context, which then wins over every other reason
+  const inContext = ownerRequest !== null && IN_CONTEXT.test(ownerRequest);
+  if (ownerRequest !== null && !inContext) reasons.push(`the owner asked: "${ownerRequest}"`);
+  const isolate = reasons.length > 0 && !inContext;
+  if (isolate && f.coverage === 'bounded') throw undecidable(`coverage is bounded, and an isolating reason holds (${reasons.join('; ')})`);
+  return {isolate, reasons: isolate ? reasons : [], first: f, plan, committed};
+}
+
+// dispatch.json, under the request root of the change. {dispatches: [{baseline, reference, round, state, …}]}
+export const dispatchDir = (name, env = process.env) => join(requestRoot(env), `dispatch-${name}`);
+export const dispatchFile = (name, env) => join(dispatchDir(name, env), 'dispatch.json');
+export function readDispatch(name, env) { try { return JSON.parse(readFileSync(dispatchFile(name, env), 'utf8')); } catch { return {dispatches: []}; } }
+export function writeDispatch(name, data, env) {
+  const f = dispatchFile(name, env); mkdirSync(dirname(f), {recursive: true, mode: 0o700});
+  writeFileSync(f + '.tmp', JSON.stringify(data, null, 2) + '\n', {mode: 0o600}); renameSync(f + '.tmp', f);
+}
+// The round: this review's place in the count, from the change ledger's review entries of review.planning since the newest
+// entry that carries the owner's words (owner direction starts a new count at 1).
+export function roundOf(committed) {
+  const at = committed.findLastIndex(e => get(e, 'kind') !== 'review' && !isNone(get(e, 'authority')) && get(e, 'action') !== 'review.planning');
+  return committed.slice(at + 1).filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning').length + 1;
+}
+// The guards before a start (D6). Throws a Refusal; returns the round.
+export function guards({name, d, env}) {
+  if (!['new', 'effectively new'].includes(d.first.coverage)) throw refuse('coverage-not-isolable', 'blocked', `coverage is ${d.first.coverage}; an isolated reviewer starts only at new or effectively new coverage`);
+  const round = roundOf(d.committed);
+  if (round > ROUND_LIMIT) throw refuse('round-limit', 'stop', `this would be round ${round} of plan review since the owner's last direction, and the limit is ${ROUND_LIMIT}; ask the owner`);
+  const open = readDispatch(name, env).dispatches.find(x => x.state === 'open' && x.baseline === d.first.baseline);
+  if (open) throw refuse('reviewer-exists', 'stop', `dispatch ${open.reference} for baseline ${open.baseline.slice(0, 9)} is open (started ${open.started}); continue it with: osgk reviewer-dispatch ${name} --poll`);
+  return round;
+}
+
+// The packet, from structured fields only, in D6's six parts. Throws packet-incomplete when a part is empty.
+export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), followUps = null}) {
+  const card = renderCard(doc, 'review.worker', join(KIT, 'templates'), {}).replace(/<!-- slot: [^>]*-->\n?/g, '').trim();
+  const a = doc.actions.find(x => x.id === 'review.planning');
+  const steps = a.steps.filter(s => s.type === 'review' || s.type === 'judge').filter(s => s.label !== 'execute-now-or-hold');
+  const fu = followUps ?? (() => { try { const l = listFollowUps({repo, filters: {newIdea: true}}); return l.length ? renderList(l) : 'none: no aligned proposed idea is recorded'; } catch (e) { return `the list cannot be read: ${e.message.split('\n')[0]}`; } })();
+  const parts = [
+    ['The review contract', `${card}\n\nWrite your result between these two lines, and nothing else between them:\n${BEGIN}\n${END}\nThe result is numbered lines, one per review step and one per finding, each naming its step.`],
+    ['The review', [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`].join('\n')],
+    ['The review steps', steps.map((s, i) => `${i + 1}. ${s.label}: ${s.text}\n   Against: ${(s.against ?? []).map(x => `${x.id} › ${x.entry}`).join(', ') || 'none named'}`).join('\n\n')],
+    ['Coverage and rigor', `coverage: ${d.first.coverage}\nrigor: ${d.first.rigor}`],
+    ['Aligned proposed ideas', fu],
+    ['Owner feedback', feedback === null ? 'none was passed' : feedback],
+  ];
+  const empty = parts.filter(([, t]) => !String(t ?? '').trim()).map(([h]) => h);
+  if (empty.length || steps.length === 0) throw refuse('packet-incomplete', 'stop', `the packet has no ${empty.length ? empty.join(', ') : 'review steps'}; no reviewer is started without each part`);
+  return {text: parts.map(([h, t], i) => `# ${i + 1}. ${h}\n\n${t}`).join('\n\n') + '\n', parts: parts.map(([h]) => h), steps: steps.map(s => s.label)};
+}
+
+// The snapshot the post-check compares (D6 step 3): HEAD, every ref, the index, status, the worktree list and local config.
+export function snapshot(wt) {
+  const r = args => git(wt, args, true) ?? '<unreadable>';
+  return {head: r(['rev-parse', 'HEAD']).trim(), refs: r(['for-each-ref', '--format=%(refname) %(objectname)']), index: r(['ls-files', '--stage']),
+    status: r(['status', '--porcelain=v1', '--untracked-files=all']), worktrees: r(['worktree', 'list', '--porcelain']), config: r(['config', '--local', '--list'])};
+}
+export const snapshotDiff = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]);
+
+// ---- Waiting, saving, checking, closing (D6 steps 1 to 6) ----
+export const LIMITS = env => ({
+  call: Number(env.OSGK_DISPATCH_CALL_MS) || 10 * 60000,      // one dispatch call waits up to ten minutes
+  grace: Number(env.OSGK_DISPATCH_GRACE_MS) || 600000,       // the stall rule applies after the first 600 seconds
+  stall: Number(env.OSGK_DISPATCH_STALL_MS) || 5 * 60000,     // a log that has not grown for 5 minutes
+  timeout: Number(env.OSGK_DISPATCH_TIMEOUT_MS) || 60 * 60000, // still running at 60 minutes
+  step: Number(env.OSGK_DISPATCH_STEP_MS) || 5000,
+});
+export const MAX_RESULT = 60000;
+export const CONTAINMENT = 'Containment limit: the reviewer is read-only by Paseo\'s provider configuration (pi-reviewer) plus the post-check, not a sandbox. The post-check cannot see writes outside the repository. The test guard does not load in a reviewer session: its tools (read, grep, find, ls) cannot write, run commands or reach a network or another host, but they can read files outside the checkout; the guarded-path flag detects such a read after the fact and does not prevent it.';
+// The paths the test guard refuses, as `~`, `$HOME` or absolute.
+export const guardedPaths = home => [
+  ...GUARDED_PATHS.flatMap(p => [`~/${p}`, `$HOME/${p}`, `\${HOME}/${p}`, ...(home ? [`${home.replace(/\/$/, '')}/${p}`] : [])])];
+export function flagPaths(log, home) {
+  const hits = new Set();
+  for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);
+  return [...hits];
+}
+// The result: the text between the newest pair of markers. {ok, text} or {ok: false, code, detail}.
+export function extract(log) {
+  const s = String(log ?? '');
+  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s text log is empty'};
+  const b = s.lastIndexOf(BEGIN), e = b < 0 ? -1 : s.indexOf(END, b + BEGIN.length);
+  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the log has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
+  const text = s.slice(b + BEGIN.length, e).replace(/^\n/, '').replace(/\n$/, '');
+  if (!text.trim()) return {ok: false, code: 'result-blank', detail: 'the text between the markers is blank'};
+  if (text.length > MAX_RESULT) return {ok: false, code: 'result-oversized', detail: `${text.length} characters, over ${MAX_RESULT}`};
+  return {ok: true, text};
+}
+// The format: numbered lines, each naming a step; every step has a line.
+export function validate(text, steps) {
+  const lines = text.split('\n').filter(l => /^\s*\d+[.)]\s/.test(l)), problems = [];
+  for (const l of lines) if (!steps.some(s => l.includes(s))) problems.push(`a line names no step: ${l.trim().slice(0, 120)}`);
+  for (const s of steps) if (!lines.some(l => l.includes(s))) problems.push(`no line for the step ${s}`);
+  if (!lines.length) problems.push('no numbered line');
+  return problems;
+}

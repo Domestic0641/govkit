@@ -2,7 +2,7 @@
 // environment (design D13). Needs no model, no Paseo daemon and no network: Paseo is a stub (OSGK_PASEO_CLI), Pi's API a
 // stand-in, and every file is made in a temporary folder that is removed at the end.
 // Usage: node bin/check-session.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, chmodSync, cpSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, chmodSync, cpSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -256,6 +256,14 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
+  // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g)
+  {
+    const before = stub.calls().length, e2 = {...env, PATH: process.env.PATH};
+    A.hasLabel('plan-a', 'osgk-target', 'idea one', e2);
+    A.launch({place, title: 't', pair: {model: 'm', thinking: 'low'}, marker: 'mk'}, e2);
+    const ls = stub.calls().slice(before).filter(c => c[0] === 'ls');
+    expect(p, ls.length >= 2 && ls.some(c => c.includes('--label')) && ls.some(c => !c.includes('--label')) && ls.every(c => c.includes('-g') && c.includes('--all')), `the session lists without -g: ${JSON.stringify(ls)}`);
+  }
   return p;
 });
 
@@ -312,8 +320,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['change.write']);
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.write is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
+  r = osgk(['review.delivery']);   // C4 builds review.planning; review.delivery is C5's
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk review.delivery is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
@@ -498,7 +506,7 @@ process.exit(2);
 // Group 9: no harness name where the design says none may be (design D13, item 9).
 await group(9, 'no harness name in the command scripts, the modules other than the adapter, and F\'s three commands', async () => {
   const p = [];
-  const scan = ['osgk.mjs', 'session-label.mjs', 'session.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs'].map(f => `bin/${f}`)
+  const scan = ['osgk.mjs', 'session-label.mjs', 'session.mjs', 'given.mjs', 'follow-up.mjs', 'agents-block.mjs', 'reviewer-dispatch.mjs'].map(f => `bin/${f}`)
     .concat(readdirSync(join(K, 'bin/lib')).filter(f => f.endsWith('.mjs') && f !== 'session-adapter.mjs').map(f => `bin/lib/${f}`));
   for (const f of scan) readFileSync(join(K, f), 'utf8').split('\n').forEach((l, i) => { if (/paseo|PASEO_|\bPI_/.test(l)) p.push(`${f}:${i + 1} names a harness: ${l.trim().slice(0, 100)}`); });
   const F = readFileSync(join(K, 'framework.md'), 'utf8');
@@ -587,10 +595,10 @@ await group(11, 'a claim not yet applied: find needs both the pending request an
 // ---- The 50-start group (Sb design D3, Automated Evidence 3): a fake harness whose calls take a file lock around their
 // read-modify-write, and whose lookups (`ls --label`) and launches (`run`) are slowed so that two claims overlap.
 const RACE_MODELS = [{id: 'claude-bridge/claude-opus-5-5', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-sonnet-5-5', thinkingOptionIds: ['low', 'medium']}];
-export function raceHarness(dir, {delayMs = 150} = {}) {
+export function raceHarness(dir, {delayMs = 150, providers = [{provider: 'pi', status: 'available'}]} = {}) {
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'data.json'), bin = join(dir, 'paseo');
-  writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers: [{provider: 'pi', status: 'available'}], models: RACE_MODELS}));
+  writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers, models: RACE_MODELS}));
   writeFileSync(bin, `#!/usr/bin/env node
 const fs=require('fs'),path=require('path');const a=process.argv.slice(2);const F=${JSON.stringify(file)},LK=F+'.lock';
 const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
@@ -610,7 +618,7 @@ else if(a[0]==='workspace'&&a[1]==='ls')out(d.workspaces.filter(w=>!w.archived))
 else if(a[0]==='workspace'&&a[1]==='rename'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(!w||process.env.RACE_RENAME_FAIL){console.error('rename failed');process.exit(1)}w.name=a[3];save();out('renamed')}
 else if(a[0]==='workspace'&&a[1]==='archive'){const w=d.workspaces.find(x=>x.workspaceId===a[2]);if(w)w.archived=true;save();out('archived')}
 else if(a[0]==='workspace'&&a[1]==='create'){const p=d.projects.find(x=>x.projectId===opt('--project'));const w={workspaceId:'wks_'+(d.workspaces.length+1),project:p&&p.name,name:opt('--title'),isolation:'local',cwd:opt('--path')};d.workspaces.push(w);save();out(w)}
-else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null};save();out({agentId:id,status:'running'})}
+else if(a[0]==='run'){const id='agent-'+(Object.keys(d.agents).length+1);d.agents[id]={id,name:opt('--title'),cwd:opt('--cwd'),provider:opt('--provider'),model:opt('--model'),thinking:opt('--thinking'),workspace:opt('--workspace')||null,status:'idle',labels:Object.fromEntries(all('--label').map(l=>l.split('='))),parent:process.env.PASEO_AGENT_ID||null,prompt:a[a.length-1],env:all('--env')};save();out({agentId:id,status:'running'})}
 else if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x){code=1}else out({Id:x.id,Name:x.name,Provider:x.provider||'pi',Model:x.model||'m',Thinking:x.thinking||'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:x.parent||null})}
 else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status||'idle',cwd:x.cwd})))}
 else if(a[0]==='logs')out('');
@@ -639,6 +647,10 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
       const AC = await imp('bin/action.mjs');
       try { AC.start({action: 'idea.intent', slug, owner: 'the owner words', cwd: repo, env, me: {adapter: 'paseo', reference: env.PASEO_AGENT_ID, file: null}}); say({won: true}); }
       catch (e) { say({won: false, code: (e.message.match(/^([a-z-]+) \\(/) ?? [])[1] ?? e.message.slice(0, 120)}); }
+    } else if (kind === 'cstart') {   // C4 D1: a planner start for the change whose origin names the idea (one lineage)
+      const S = await imp('bin/session.mjs');
+      const {r} = S.startRun(['--profile', 'planner', '--target', 'change c-' + slug, '--action', 'change.propose', '--approval', 'race'], {env, cwd: repo});
+      say(r.result === 'started' ? {won: true, ref: r.reference} : {won: false, code: r.problems?.map(p => p.code).join(',') ?? r.result});
     } else if (kind === 'start') {
       const S = await imp('bin/session.mjs');
       const {r} = S.startRun(['--profile', 'planner', '--target', target, '--action', 'idea.intent', '--approval', 'race'], {env, cwd: repo});
@@ -686,6 +698,7 @@ async function raceRound({kit, repo, root, pair, n, extra = {}}) {
   const base = {HOME: world, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, ...extra};
   for (const c of callers) { mkdirSync(A.requestDir(c, base), {recursive: true}); writeFileSync(join(A.requestDir(c, base), 'ready'), ''); }
+  if (pair.includes('cstart')) lineageBranch(repo, slug);
   const runner = join(root, 'claimant.cjs'); if (!existsSync(runner)) writeFileSync(runner, CLAIMANT);
   const outcomes = await Promise.all(pair.map((k, i) => new Promise(res => {
     const ch = spawn(process.execPath, [runner, kit, k, repo, slug], {env: cleanEnv({...base, PASEO_AGENT_ID: callers[i]}), cwd: repo});
@@ -694,9 +707,20 @@ async function raceRound({kit, repo, root, pair, n, extra = {}}) {
   })));
   const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
   const f = S.findSessions(`idea ${slug}`, repo, {reference: null}, base);
-  const planners = f.sessions.filter(x => S.openPlanner(x, `idea ${slug}`, base)).map(x => x.reference);
+  const planners = f.sessions.filter(x => S.openPlanner(x, `idea ${slug}`, base, f.lineage)).map(x => x.reference);
   const L = await import(pathToFileURL(join(K, 'bin/lib/target-lock.mjs')).href);
   return {outcomes, planners, lockLeft: existsSync(L.lockPath(repo, `idea ${slug}`, base))};
+}
+// C4 D1: change/c-<slug>, whose change ledger's origin entry names idea <slug>, made with plumbing (no checkout touched).
+function lineageBranch(repo, slug) {
+  const g = (args, input) => spawnSync('git', ['-C', repo, ...args], {encoding: 'utf8', input, env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})}).stdout.trim();
+  const blob = g(['hash-object', '-w', '--stdin'], `entry: 1\nkind: origin\nrecord: change-ledger\nchange: c-${slug}\nidea: ${slug}\n`);
+  const idx = join(repo, '.git', `idx-${slug}`), e = {GIT_INDEX_FILE: idx};
+  spawnSync('git', ['-C', repo, 'read-tree', 'main'], {env: cleanEnv(e)});
+  spawnSync('git', ['-C', repo, 'update-index', '--add', '--cacheinfo', `100644,${blob},openspec/changes/c-${slug}/ledger.md`], {env: cleanEnv(e)});
+  const tree = spawnSync('git', ['-C', repo, 'write-tree'], {env: cleanEnv(e), encoding: 'utf8'}).stdout.trim();
+  const c = g(['commit-tree', tree, '-p', 'main', '-m', 'origin']);
+  g(['update-ref', `refs/heads/change/c-${slug}`, c]); rmSync(idx, {force: true});
 }
 // A round passes when one claimant won, the other was refused with planner-session-open or overlap or delivered to the
 // winner, find names one planner session, and no lock is left.
@@ -744,13 +768,13 @@ function bypassedKit(dir) {
   return dir;
 }
 export const CLAIMANT_PAIRS = [['action', 'action'], ['action', 'start'], ['action', 'return'], ['start', 'start'], ['start', 'return'], ['return', 'return'],
-  ['route', 'start'], ['route', 'return'], ['nested', 'start']];   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
+  ['route', 'start'], ['route', 'return'], ['nested', 'start'], ['cstart', 'start']];   // C4 task 3.1: a change target against its idea's planner start   // Sb task 2.4: a route against a start and a return, and a nested call holding the token
 
 // Group 12: the 50-start check (Sb D3, Automated Evidence 3): 5 rounds for each pair of CLAIMANT_PAIRS by default,
 // OSGK_RACE_ROUNDS=50 for the full proof run once per change; one winner each; a copy with the lock bypassed shows
 // two winners in at least one round.
 const RACE_ROUNDS = Number(process.env.OSGK_RACE_ROUNDS) || 5;
-await group(12, `the 50-start check: nine pairs of claimants (a route and a nested call among them), ${RACE_ROUNDS} rounds each, one winner a round, no lock left; bypassed, two winners`, async () => {
+await group(12, `the 50-start check: ten pairs of claimants (a route, a nested call and a change target against its idea among them), ${RACE_ROUNDS} rounds each, one winner a round, no lock left; bypassed, two winners`, async () => {
   const root = join(TMP, 'g12'), repo = raceRepo(join(root, 'repo'));
   const rounds = RACE_ROUNDS;
   const r = await raceRounds({pairs: CLAIMANT_PAIRS, rounds, root: join(root, 'locked'), repo});
@@ -935,10 +959,229 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
   return p;
 });
 
-// Group 19 (R2a D3; Automated Evidence 5): `session start --direction` takes "route <commit>" or "follow-up <id>" with --target,
+// Group 19 (C4 task 5.1, design D6): the reviewer profile. It starts under pi-reviewer with its packet as the first prompt,
+// writes no request, keeps its profile, target and starting session in Paseo's label copy, and `session read` reports it from
+// there. Every other profile keeps pi; verify accepts pi-reviewer for the reviewer only; a missing provider refuses with no start.
+await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prompt, no request, read from Paseo\'s copy; pi for the rest; reviewer-provider-missing', async () => {
+  const p = [], root = join(TMP, 'g19'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const both = [{provider: 'pi', status: 'available'}, {provider: 'pi-reviewer', status: 'available'}];
+  const setup = (n, providers) => {
+    const h = raceHarness(join(root, `paseo-${n}`), {delayMs: 0, providers});
+    h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+    const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+      OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+    mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+    return {h, env};
+  };
+  const packet = join(root, 'packet.md'); writeFileSync(packet, 'THE PACKET\nsix parts\n');
+  const start = (env, profile, extra = []) => { const r = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--profile', profile, '--target', 'change alpha',
+    '--action', profile === 'reviewer' ? 'review.worker' : 'change.execute', '--approval', 'Start the reviewer.', ...extra, '--json'], {env, cwd: repo, encoding: 'utf8'});
+    try { return JSON.parse(r.stdout); } catch { return {result: 'no-output', out: (r.stdout + r.stderr).slice(0, 400)}; } };
+  let {h, env} = setup('ok', both), r = start(env, 'reviewer', ['--task-file', packet, '--task-by', 'agent']);
+  const ag = r.reference && h.data().agents[r.reference];
+  expect(p, r.result === 'started' && ag?.provider === 'pi-reviewer' && ag.prompt === 'THE PACKET\nsix parts\n' && !ag.sent, `the reviewer start: ${JSON.stringify(r).slice(0, 400)} ${JSON.stringify(ag)}`);
+  expect(p, ag && realpathSync(ag.cwd) === realpathSync(wt), `the reviewer's place: ${ag?.cwd}`);
+  expect(p, r.reference && !existsSync(A.requestDir(r.reference, env)), 'a request was written for the reviewer');
+  expect(p, ag?.labels?.['osgk-profile'] === 'reviewer' && ag.labels['osgk-target'] === 'change-alpha' && ag.labels['osgk-started-by'] === 'boss', `the label copy: ${JSON.stringify(ag?.labels)}`);
+  const rd = r.reference ? spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout : '';
+  expect(p, /\nprofile: reviewer\n/.test(rd) && /target: change alpha/.test(rd) && /action: review\.worker/.test(rd) && /\nstarted by: boss\n/.test(rd) && /\nrecord: none: a reviewer keeps no record; .*Paseo's label copy/.test(rd), `session read: ${rd}`);
+  // a reviewer whose record holds only an empty state entry (no label, no profile), as a harness's store may write at start, is
+  // still read from Paseo's copy (C4 task 9.1: the rehearsal's dispatch could not close its reviewer, read as "no profile")
+  if (r.reference) {
+    const d = join(sess, 'g19-rv'); mkdirSync(d, {recursive: true});
+    writeFileSync(join(d, `x_${r.reference}.jsonl`), [{type: 'session', version: 3, id: 'rv', cwd: ag.cwd}, {type: 'custom', customType: A.ENTRY_TYPE, data: {schema: 'osgk-session/v1', reference: r.reference, label: null, profile: null, startedBy: null}, id: 'rv1', parentId: null}].map(e => JSON.stringify(e)).join('\n') + '\n');
+    const rd2 = spawnSync(process.execPath, [join(K, 'bin/session.mjs'), 'read', r.reference], {env, cwd: repo, encoding: 'utf8'}).stdout;
+    expect(p, /\nprofile: reviewer\n/.test(rd2) && /\nstarted by: boss\n/.test(rd2), `session read with an empty state entry: ${rd2}`);
+  }
+  // the pinned CLI (C4 D3): unset in the caller, no --env
+  expect(p, ag && Array.isArray(ag.env) && ag.env.length === 0, `--env with OSGK_OPENSPEC_CLI unset: ${JSON.stringify(ag?.env)}`);
+  // every other profile keeps pi; with OSGK_OPENSPEC_CLI set, exactly that variable is forwarded
+  r = start({...env, OSGK_OPENSPEC_CLI: '/opt/os/openspec', OTHER_VAR: 'x'}, 'executor', ['--task-file', packet, '--task-by', 'agent']);
+  expect(p, r.result === 'started' && h.data().agents[r.reference]?.provider === 'pi', `an executor's provider: ${JSON.stringify(r).slice(0, 300)}`);
+  expect(p, JSON.stringify(h.data().agents[r.reference]?.env) === JSON.stringify(['OSGK_OPENSPEC_CLI=/opt/os/openspec']), `--env with OSGK_OPENSPEC_CLI set: ${JSON.stringify(h.data().agents[r.reference]?.env)}`);
+  // a reviewer needs its packet
+  r = start(env, 'reviewer');
+  expect(p, r.result === 'refused' && r.problems.some(x => x.code === 'missing-option' && /--task-file <packet>/.test(x.fix)), `a reviewer with no packet: ${JSON.stringify(r).slice(0, 300)}`);
+  // verify: pi-reviewer only for a reviewer
+  h.add({rv: {id: 'rv', name: 'x', cwd: wt, status: 'idle', provider: 'pi-reviewer', model: 'm', thinking: 'low', labels: {}}});
+  const ok = A.verify('rv', {place: wt, pair: {model: 'm', thinking: 'low'}, profile: 'reviewer'}, env), planner = A.verify('rv', {place: wt, pair: {model: 'm', thinking: 'low'}, profile: 'planner'}, env);
+  expect(p, ok.ok && !planner.ok && /provider pi-reviewer/.test(planner.detail), `verify: ${JSON.stringify([ok, planner])}`);
+  // the provider missing: refused, and nothing started
+  ({h, env} = setup('missing', [{provider: 'pi', status: 'available'}]));
+  const before = Object.keys(h.data().agents).length;
+  r = start(env, 'reviewer', ['--task-file', packet, '--task-by', 'agent']);
+  expect(p, r.result === 'refused' && r.problems.some(x => x.code === 'reviewer-provider-missing' && /pi-reviewer/.test(x.fix)) && Object.keys(h.data().agents).length === before, `the provider missing: ${JSON.stringify(r).slice(0, 300)}`);
+  return p;
+});
+
+// A fake harness for reviewer-dispatch (C4 tasks 5.2, 5.3): inspect, logs (the text log, or the full log with the tool
+// calls), ls with a label filter, agent update, stop and archive. Every call is logged with whether DISPATCH_RESULT existed then.
+export function dispatchHarness(dir) {
+  mkdirSync(dir, {recursive: true});
+  const file = join(dir, 'state.json'), calls = join(dir, 'calls.jsonl'), bin = join(dir, 'paseo');
+  writeFileSync(file, JSON.stringify({agents: {}})); writeFileSync(calls, '');
+  writeFileSync(bin, `#!/usr/bin/env node
+const fs=require('fs');const a=process.argv.slice(2);const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));
+fs.appendFileSync(${JSON.stringify(calls)},JSON.stringify({a,result:!!process.env.DISPATCH_RESULT&&fs.existsSync(process.env.DISPATCH_RESULT)})+'\\n');
+const save=()=>fs.writeFileSync(F,JSON.stringify(d));const out=x=>console.log(typeof x==='string'?x:JSON.stringify(x));const ag=Object.values(d.agents);
+if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x)process.exit(1);out({Id:x.id,Name:x.name,Provider:'pi-reviewer',Model:'m',Thinking:'low',Status:x.status,Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:null})}
+else if(a[0]==='logs'){const x=d.agents[a[1]];if(!x)process.exit(1);process.stdout.write(a.includes('--filter')?(x.text||''):(x.full||x.text||''))}
+else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status,cwd:x.cwd})))}
+else if(a[0]==='agent'&&a[1]==='update'){const x=d.agents[a[2]];if(x){const i=a.indexOf('--name');if(i>=0)x.name=a[i+1];save()}out('updated')}
+else if(a[0]==='stop'){const x=d.agents[a[1]];if(x){x.status='idle';save()}out('stopped')}
+else if(a[0]==='archive'){const x=d.agents[a[1]];if(!x)process.exit(1);x.archived=true;save();out('archived')}
+else process.exit(2);
+`);
+  chmodSync(bin, 0o755);
+  const data = () => JSON.parse(readFileSync(file, 'utf8'));
+  return {bin, data, set: (id, o) => { const s = data(); s.agents[id] = {...(s.agents[id] ?? {id, labels: {}}), ...o}; writeFileSync(file, JSON.stringify(s)); },
+    calls: () => readFileSync(calls, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))};
+}
+// A clock whose sleep moves time on at once.
+export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += ms; }});
+
+// Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
+// stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan'} = {}) {
+  const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+  const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
+  mkdirSync(repo, {recursive: true}); dir = repo;
+  g('init', '-q', '-b', 'main'); writeFileSync(join(repo, 'README'), 'x\n'); g('add', '.'); g('commit', '-qm', 'base');
+  writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n'); g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
+  dir = wt; mkdirSync(F, {recursive: true});
+  const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
+  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
+  writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
+  const plan = g('rev-parse', 'HEAD').stdout.trim();
+  if (drafted) { const base = drafted.baseline ?? (at === 'plan' ? plan : 'f'.repeat(40));
+    writeFileSync(join(F, 'ledger.md'), head + '\n\n---\n\n' + entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'pending',
+      extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
+  return {repo, wt, F, plan, name};
+}
+await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only', async () => {
+  const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g20'), h = dispatchHarness(join(root, 'paseo'));
+  const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
+  const calls = [], ok = (args) => { calls.push(args); const id = `rev-${calls.length}`; h.set(id, {name: 'reviewer · review.worker · change x', status: 'running', cwd: root}); return {r: {result: 'started', reference: id, pair: 'claude-bridge/claude-opus-5-5 medium'}}; };
+  const run = (c, extra = [], start = ok) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start, c: fakeClock()});
+  const PR = {kind: 'review', action: 'review.planning', extra: 'coverage: new\nrigor: Focused\n'};
+  // isolated: the first plan review at Focused
+  let c = dispatchRepo(join(root, 'iso')), r = run(c);
+  expect(p, r.result === 'started' && /^isolated: the first plan review of the change, at rigor Focused$/.test(r.lines[0]) && r.lines.includes(RDm.NO_CHANGE), `isolated: ${JSON.stringify(r)}`);
+  const args = calls.at(-1) ?? [], pf = args[args.indexOf('--task-file') + 1];
+  expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
+  const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
+  const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
+  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
+  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 6\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  // nothing but the structured fields: the same fields rebuild the same bytes
+  const again = DPm.buildPacket({repo: c.repo, name: c.name, d: DPm.decide({repo: c.repo, wt: c.wt, name: c.name})}).text;
+  expect(p, again === pk, 'the packet is not the six parts built from the structured fields');
+  // nothing outside the six parts: the text before part 1 is empty, and every line belongs to a part
+  expect(p, pk.startsWith('# 1. The review contract\n'), 'text before the first part');
+  // reviewer-exists for the same baseline, while the dispatch is open
+  r = run(c); expect(p, r.result === 'refused' && /^reviewer-exists \(stop\): dispatch rev-1 for baseline /.test(r.lines[0]), `a second dispatch: ${JSON.stringify(r)}`);
+  // a failed attempt is recorded and does not count
+  c = dispatchRepo(join(root, 'fail'), {name: 'beta'});
+  r = run(c, [], () => ({r: {result: 'refused', problems: [{code: 'reviewer-provider-missing', fix: 'no pi-reviewer'}]}}));
+  const fd = DPm.readDispatch('beta', env).dispatches;
+  expect(p, r.result === 'failed' && /^reviewer-provider-missing \(start-refused\)/.test(r.lines[0]) && fd.length === 1 && fd[0].state === 'failed', `a failed attempt: ${JSON.stringify(r)} ${JSON.stringify(fd)}`);
+  r = run(c); expect(p, r.result === 'started', `after a failed attempt: ${JSON.stringify(r)}`);
+  // in context: a later round at Verification, or the owner's words asking for it
+  c = dispatchRepo(join(root, 'ctx'), {name: 'gamma', committed: [PR], drafted: {coverage: 'bounded', rigor: 'Verification'}});
+  r = run(c); expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the six review steps here', `in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'ctx2'), {name: 'delta'});
+  r = run(c, ['--owner-request', 'Do the review in context, please.']); expect(p, r.result === 'in-context', `the owner asked for in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'own'), {name: 'own', committed: [PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate this review.']); expect(p, r.result === 'started' && /the owner asked: "Isolate this review\."/.test(r.lines[0]), `the owner asked for isolation: ${JSON.stringify(r)}`);
+  // isolation-undecidable: bounded with an isolating reason; a baseline that is not the plan commit; an unreadable first line
+  for (const [n, o, re] of [['bounded', {drafted: {coverage: 'bounded', rigor: 'Deep'}}, /coverage is bounded, and an isolating reason holds/], ['baseline', {at: 'other'}, /the baseline f{40} is not the plan commit/],
+    ['unreadable', {drafted: {coverage: 'new', rigor: 'Deep', unreadable: true}}, /cannot be read \(coverage new, rigor Deep, reviewed commit missing, baseline missing\)/], ['none', {drafted: null}, /no drafted review entry of review\.planning/]]) {
+    c = dispatchRepo(join(root, `u-${n}`), {name: `u-${n}`, ...o}); r = run(c);
+    expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): /.test(r.lines[0]) && re.test(r.lines[0]), `isolation-undecidable, ${n}: ${JSON.stringify(r)}`); }
+  // round four: three review entries of review.planning since the owner's last direction
+  c = dispatchRepo(join(root, 'r4'), {name: 'r4', committed: [PR, PR, PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate it.']);
+  expect(p, r.result === 'refused' && /^round-limit \(stop\): this would be round 4 /.test(r.lines[0]), `round four: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'r3'), {name: 'r3', committed: [PR, PR], drafted: {coverage: 'new', rigor: 'Verification'}});
+  r = run(c, ['--owner-request', 'Isolate it.']); expect(p, r.result === 'started' && /^round 3;/.test(r.lines[1]), `round three: ${JSON.stringify(r)}`);
+  // nothing written in the repository by the dispatch
+  expect(p, spawnSync('git', ['-C', c.repo, 'status', '--porcelain'], {encoding: 'utf8'}).stdout === '', 'the dispatch wrote in the primary checkout');
+  return p;
+});
+
+// Group 21 (C4 task 5.3, design D6 steps 1 to 6): waiting, saving, the post-check, the guarded paths, the close, and the
+// validation of the result, against the fake harness and a clock that moves on at once.
+await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
+  const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g21');
+  const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence'];
+  let n = 0;
+  // a dispatch started and left waiting: the reviewer is running, so the start's call ends with "waiting"
+  const begin = (o = {}, R = RDm) => {
+    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k});
+    const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
+      OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '100', OSGK_DISPATCH_GRACE_MS: '3000', OSGK_DISPATCH_STALL_MS: '2000', OSGK_DISPATCH_TIMEOUT_MS: '600000', ...o.env});
+    mkdirSync(env.TMPDIR, {recursive: true}); env.DISPATCH_RESULT = join(DPm.dispatchDir(k, env), 'result.md');
+    h.set('rv', {name: `reviewer · review.worker · change ${k}`, status: 'running', cwd: c.wt, labels: {'osgk-profile': 'reviewer', 'osgk-started-by': 'boss'}, text: 'thinking…\n'});
+    const clock = fakeClock(), start = () => ({r: {result: 'started', reference: 'rv', pair: 'm low'}});
+    const r = R.dispatch([k], {env, cwd: c.wt, start, c: clock});
+    if (r.result !== 'started' || !/^waiting: /m.test(r.lines.join('\n'))) p.push(`${k}: the start did not wait: ${JSON.stringify(r).slice(0, 300)}`);
+    return {k, h, c, env, clock, poll: () => R.dispatch([k, '--poll'], {env, cwd: c.wt, c: clock})};
+  };
+  const good = STEPS.map((s, i) => `${i + 1}. ${s}: pass. Checked against the design at the plan commit.`).concat(Array.from({length: 40}, (_, i) => `${i + 7}. plan-faithful: finding ${i + 1}, detail.`)).join('\n');
+  const text = r => r.lines.join('\n');
+  // 1. a result: thinking outside the markers, over 40 lines, saved whole and only between the markers, before the close
+  let x = begin();
+  x.h.set('rv', {status: 'idle', text: `thinking about the plan…\n${DPm.BEGIN}\n${good}\n${DPm.END}\nmore thinking after\n`, full: 'tool read openspec/changes/x/tasks.md\n'});
+  let r = x.poll(), saved = existsSync(x.env.DISPATCH_RESULT) ? readFileSync(x.env.DISPATCH_RESULT, 'utf8') : '';
+  expect(p, r.result === 'collected' && saved.endsWith(`\n\n${good}\n`) && !saved.includes('thinking') && /^reviewer: rv\npair: m low\nsaved: /.test(saved), `the saved result: ${JSON.stringify(r).slice(0, 300)} ${saved.slice(0, 200)}`);
+  expect(p, text(r).includes(good) && /post-check: the repository is unchanged/.test(text(r)) && /format: every line names a step/.test(text(r)) && text(r).includes(DPm.CONTAINMENT), `the printed result: ${text(r).slice(-600)}`);
+  const cl = x.h.calls(), closeAt = cl.findIndex(q => q.a[0] === 'stop' || q.a[0] === 'archive');
+  expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
+  expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
+  expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
+  // 2. no growth: review-stalled, closed, no result used
+  x = begin(); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
+  expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\): the reviewer's log has not grown/.test(r.lines[0]) && x.h.data().agents.rv.archived, `stalled: ${JSON.stringify(r).slice(0, 300)}`);
+  // 3. still running at the limit: review-timeout
+  x = begin({env: {OSGK_DISPATCH_STALL_MS: '9999999', OSGK_DISPATCH_TIMEOUT_MS: '2500'}}); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
+  expect(p, r.result === 'failed' && /^review-timeout \(technical-failure\)/.test(r.lines[0]), `timeout: ${JSON.stringify(r).slice(0, 300)}`);
+  // 4. each move of the repository: inadmissible, the result still returned as input
+  const G2 = (c, ...a) => spawnSync('git', ['-C', c.wt, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+  for (const [what, key, move] of [['HEAD', 'head', c => G2(c, 'commit', '-q', '--allow-empty', '-m', 'moved')], ['a ref', 'refs', c => G2(c, 'branch', 'side')],
+    ['the index', 'index', c => { writeFileSync(join(c.wt, 'new.txt'), 'x'); G2(c, 'add', 'new.txt'); }], ['status', 'status', c => writeFileSync(join(c.wt, 'stray.txt'), 'x')],
+    ['the worktree list', 'worktrees', c => G2(c, 'worktree', 'add', '-q', '--detach', join(c.repo, '..', 'extra'))], ['local config', 'config', c => G2(c, 'config', '--local', 'osgk.x', '1')]]) {
+    x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
+    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
+  // 5. technical failures, each with its class
+  for (const [what, t, re] of [['no result', '', /^result-missing \(technical-failure\)/], ['no markers', 'just text\n', /^result-markers-missing \(technical-failure\)/],
+    ['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+    r = x.poll(); expect(p, r.result === 'failed' && re.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
+  // 6. missing steps: the usable-or-unusable decision
+  x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n1. objective-sound: pass.\n2. a line about nothing\n${DPm.END}\n`}); r = x.poll();
+  expect(p, r.result === 'collected' && /- no line for the step plan-faithful/.test(text(r)) && /- a line names no step: 2\. a line about nothing/.test(text(r)) && /usable, with the format problems as limitations, or unusable, with the reason/.test(text(r)), `format problems: ${text(r).slice(0, 600)}`);
+  // 7. a tool call naming ~/.config/: flagged
+  x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`, full: `tool read ~/.config/paseo/config.json\ntool read ${join(root, 'home')}/.cache/paseo-windows/x\n`}); r = x.poll();
+  expect(p, r.result === 'collected' && /guarded-path flag: ~\/\.config\/ in: tool read ~\/\.config\/paseo\/config\.json/.test(text(r)) && /guarded-path flag: .*\/\.cache\/paseo-windows\//.test(text(r)) && /^flagged: the reviewer read a guarded path/m.test(text(r)), `the guarded path: ${text(r).slice(-700)}`);
+  // 8. a copy that closes before it saves fails the order case
+  const copy = join(root, 'kcopy'); cpSync(K, copy, {recursive: true, filter: src => !/\/(vendor|reference|node_modules|\.git)(\/|$)/.test(src)});
+  const f = join(copy, 'bin/reviewer-dispatch.mjs'), src = readFileSync(f, 'utf8'), sv = src.slice(src.indexOf('  // <save>'), src.indexOf('  // </save>') + '  // </save>\n'.length), cs = src.slice(src.indexOf('  // <close>'), src.indexOf('  // </close>') + '  // </close>\n'.length);
+  writeFileSync(f, src.replace(sv, '\u0000').replace(cs, sv).replace('\u0000', cs));
+  const RC = await import(pathToFileURL(f).href);
+  x = begin({}, RC); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); x.poll();
+  const cc = x.h.calls(), at = cc.findIndex(q => q.a[0] === 'stop' || q.a[0] === 'archive');
+  expect(p, at > 0 && !cc[at].result, 'the copy that closes first was not caught by the order case');
+  return p;
+});
+
+// Group 22 (R2a D3; Automated Evidence 5): `session start --direction` takes "route <commit>" or "follow-up <id>" with --target,
 // refuses anything else with bad-option before it launches, and a started session carries the direction on its label.
-await group(19, 'session start --direction: a bad value is refused bad-option and starts nothing; a good one starts', async () => {
-  const p = [], root = join(TMP, 'g19'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+await group(22, 'session start --direction: a bad value is refused bad-option and starts nothing; a good one starts', async () => {
+  const p = [], root = join(TMP, 'g22'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
   h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
@@ -959,9 +1202,9 @@ await group(19, 'session start --direction: a bad value is refused bad-option an
   return p;
 });
 
-// Group 20 (R2a D4; Automated Evidence 4): `start --from-follow-up` and `branch --from-follow-up`, on the stub Paseo.
-await group(20, 'start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it', async () => {
-  const p = [], root = join(TMP, 'g20'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
+// Group 23 (R2a D4; Automated Evidence 4): `start --from-follow-up` and `branch --from-follow-up`, on the stub Paseo.
+await group(23, 'start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it', async () => {
+  const p = [], root = join(TMP, 'g23'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
   h.add({boss: {id: 'boss', name: 'boss', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
@@ -988,7 +1231,7 @@ await group(20, 'start --from-follow-up: its refusals, a new idea, an entry acti
   refusedWith('unconfirmed', run(['--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act]), 'unconfirmed');
   refusedWith('no --action for an existing target', run(['--from-follow-up', '2026-11-10-open', ...act]), 'missing-option');
   refusedWith('an unknown action', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.nope', ...act]), 'bad-action');
-  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.write', ...act]), 'not-built');
+  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.execute', ...act]), 'not-built');
   refusedWith('a new idea without --slug', run(['--from-follow-up', '2026-11-10-new', ...act]), 'missing-option');
   refusedWith('--slug on an existing target', run(['--from-follow-up', '2026-11-10-open', '--slug', 'x', '--action', 'idea.intent', ...act]), 'bad-option');
   let r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);
@@ -1027,9 +1270,9 @@ await group(20, 'start --from-follow-up: its refusals, a new idea, an entry acti
   return p;
 });
 
-// Group 21 (R2a D5; Automated Evidence 7): the workspace rename, on the stub Paseo.
-await group(21, 'the workspace rename: first write, the idea-to-change follow, each guard, a failure, and the folder fallback', async () => {
-  const p = [], root = join(TMP, 'g21'), AD = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href);
+// Group 24 (R2a D5; Automated Evidence 7): the workspace rename, on the stub Paseo.
+await group(24, 'the workspace rename: first write, the idea-to-change follow, each guard, a failure, and the folder fallback', async () => {
+  const p = [], root = join(TMP, 'g24'), AD = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href);
   const wsOf = (h, id) => h.data().workspaces.find(w => w.workspaceId === id);
   const world = (name, {ws, agents}) => {
     const h = raceHarness(join(root, name), {delayMs: 0}); h.addWorkspaces(ws); h.add(agents);
