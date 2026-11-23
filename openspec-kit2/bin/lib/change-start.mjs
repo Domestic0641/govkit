@@ -194,7 +194,8 @@ const field = (t, k) => { const m = new RegExp(`\\b${k}:\\s*([^.;]*(?:\\.[0-9][^
 export function acceptancePreview(repo, commit, name) {
   const text = readAt(repo, commit, rel(name, 'tasks.md')) ?? '', ts = readTasks(text);
   const out = [`acceptance preview (tasks.md at ${short(commit)}; it records nothing as acceptance):`, 'tasks:'];
-  for (const t of ts) out.push(`- ${t.id} ${t.text.split(/\. (?=Proof:|Depends on:|Level:|Isolated:|Owner observes:)/)[0].replace(/\.$/, '')} · Proof: ${field(t.text, 'Proof') ?? 'none'} · Level: ${field(t.text, 'Level') ?? 'none'} · Isolated: ${field(t.text, 'Isolated') ?? 'none'}`);
+  // C5 D6: the proof and the Independent: and Isolated: notes where given; a Level: line, where a plan still has one, as written
+  for (const t of ts) out.push(`- ${t.id} ${t.text.split(/\. (?=Proof:|Depends on:|Independent:|Level:|Isolated:|Owner observes:)/)[0].replace(/\.$/, '')} · Proof: ${field(t.text, 'Proof') ?? 'none'}${['Independent', 'Isolated', 'Level'].map(k => field(t.text, k) === null ? '' : ` · ${k}: ${field(t.text, k)}`).join('')}`);
   const owner = ts.filter(t => /Owner observes:/.test(t.text));
   out.push(`owner observes (${owner.length}):`, ...owner.map(t => { const o = field(t.text, 'Owner observes'); return `- ${t.id}: ${o} (done item ${(/\bdone item (\d+)/.exec(o ?? '') ?? [])[1] ?? 'not named'})`; }));
   const groups = [...text.matchAll(/^## (\d+)\. (.*)$/gm)].map(m => ({n: m[1], title: m[2], count: ts.filter(t => t.id.split('.')[0] === m[1]).length}));

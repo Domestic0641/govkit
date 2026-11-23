@@ -252,3 +252,23 @@ All seven checkers and `trace.mjs check` exited 0 with no problem. `check-execut
 ## 8.3 The checkers
 
 All seven checkers and `trace.mjs check` exited 0 with no problem (check-session, check-interface and check-actions after updating their "not built" example to `change.complete` and their help lists). `check-execute` ran in 38 s.
+
+## 9.1 plan passed with --where
+
+`--where` is required on `plan passed` (`missing-option`) and refused on any other route (`bad-option`); `here` is refused `simple-change-only` unless the plan's review entry's Isolation section's first line says in context or none (an absent section counts as isolated, failing closed). `check-actions` group 26 passes: apart prints `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`, then the `session start --profile executor --target "change alpha" --action change.execute --covered-by "plan passed at <commit>"` line, then the fake start's result and the relay line last; `here` is refused after an isolated review with nothing committed and admitted after an in-context one, continuing to the change.execute card with the relay line before it. The `(C5)` suffix and `NOT_WIRED` entry are gone.
+
+## 9.2 The routes and handoffs
+
+`check-execute` group 13 passes. `tasks done` refuses `tasks-open` and `no-tests-entry` with HEAD unchanged; with every task ticked and the tests entry (`task: none`) drafted it folds the unit files, commits the delivered code with the records (`Osgk-From: change.execute`, `Osgk-Route: tasks done`), leaves a clean worktree and, here, continues to the review.delivery card; apart (an executor, the planner elsewhere) it returns with `--action review.delivery --direction route <commit>`. Blocked here stops `not-built (C6)` at review.dispose without a return; apart returns with the direction, then stops. review.delivery's `delivery passed` (to change.complete), findings and blocked each commit with their trailers and stop `not-built (C6)`. `execute.worker` `return` stays proved by groups 8 and 9.
+
+## 9.3 CR3-2
+
+`check-actions` group 5 passes: `route elsewhere --to "idea two" --entry <action>` for change.write, review.planning and change.execute refuses `entry-target-mismatch (retry-safe)`, the ideas tip is unchanged and the fake launch saw no call; a change target (`--to "change two" --entry change.write`) is not refused by it. Group 16's setup now uses `change.complete` as its not-built entry.
+
+## 9.4 The tasks template and the preview
+
+`templates/change/tasks.md` drops `Level:`; `Isolated:` is marked optional. The preview prints `Proof:` with `Independent:`, `Isolated:` and, where a plan still has one, `Level:` as written, and no `Level: none`; `check-actions` group 26 checks both. F's sentences naming the plan's level (change.execute and execute.worker Session context, review.planning Notes, `session`'s two pair paragraphs) now state D3's pair rule; the relay line names the tasks' independence notes. Traced as Field rows in `trace/table/actions.md` (change.execute, execute.worker, review.planning).
+
+## 9.5 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem (check-actions after moving group 16's setup entry). `check-execute` ran in 53 s, under the 60 s limit but close to it.

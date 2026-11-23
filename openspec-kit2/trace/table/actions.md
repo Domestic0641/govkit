@@ -316,6 +316,7 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.plann
 
 | Field | Change | Why | Source |
 |---|---|---|---|
+| Notes | the acceptance preview's fields and `plan passed`'s `--where` | The preview shows `Proof:` with the `Independent:` and `Isolated:` notes where given, and no `Level: none`; the relay line names the tasks' independence notes (C4 D17.2 revised). `plan passed` takes `--where here` or `--where apart`: apart prints the launch rule line and starts the executor, here is refused `simple-change-only` after an isolated plan review | design D6, D9 of change `change-execute-and-delivery-review` |
 | `read-plan`, `objective-sound`, `research-settled`, `solution-follows`, `done-items-reached`, `plan-faithful`, `envelope-and-sequence`, Ref | `review.gate-scope` is added | Split in group G1 from `review.rigor`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
 | `objective-sound`, `solution-follows`, `plan-faithful`, Ref | `planning.sufficiency-after-approval` is added | Split in group G1 from `planning.minimum-sufficiency`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
 | `objective-sound`, `research-settled`, `solution-follows`, `plan-faithful`, Ref | `planning.explore-in-review` is added | Split in group G1 from `planning.explore-stance`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
@@ -390,6 +391,8 @@ Element trace: `history/adopted-drafts/execute.mapping.md`, section `change.exec
 
 | Field | Change | Why | Source |
 |---|---|---|---|
+| Session context | "the level the plan names" and "the plan names another level" become the pair rule | The plan names no level: the executor's pair comes from the owner's words or an agreed orchestration, otherwise the `executor` role's default through `model-roles`. The same rule replaces the level in `session`'s pair paragraphs for the executor and `execute.worker` | design D3, D6 of change `change-execute-and-delivery-review` |
+| Notes | the routes' handoffs | `tasks done` folds the unit files, needs every task ticked and the drafted entry of the tests run before the commit (`tasks-open`, `no-tests-entry`), commits the delivered work with the records, and continues here or returns to the planner with `--direction route <commit>`; blocked returns from an executor, then stops at `review.dispose` (C6) | design D9 of change `change-execute-and-delivery-review` |
 | Context | `same` becomes `either` | The pattern: `review.planning` chooses where the execution runs. Here, in the planner's session, only for a simple change; apart for any other. The profile stays `executor` | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1); schema §6a; design D7 |
 | `are-the-tasks-done`, Ref | `evidence.reuse-in-a-change` is added | Split in group G1 from `evidence.reuse-truthfully`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
 | `are-the-tasks-done`, Ref | `git-changes` is added | The step gives the call that observes the fetched fact `git.changes`, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
@@ -442,6 +445,7 @@ Element trace: `history/adopted-drafts/execute.mapping.md`, section `execute.wor
 
 | Field | Change | Why | Source |
 |---|---|---|---|
+| Session context | "moves to another level" becomes the pair rule | A fresh worker is started when the owner's words or an agreed orchestration name another pair for the unit; the plan names no level | design D3, D6 of change `change-execute-and-delivery-review` |
 | Context | `fresh` becomes `either` | The pattern: `change.execute` chooses where each unit runs | owner 2026-11-20 (`owner-direction.md`, "The next phase": one pattern for work that is handed on); schema §6a; example D, "The other pairs" |
 | `is-each-task-done`, Ref | `evidence.skipped-checks` is added | Split in group G1 from `evidence.validate-relative-to-claim`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
 | `do-task`, Ref | `evidence.live-behaviour-check` leaves | The rule is `fetched`. The step's line "A live check" names it and the command | design D3 |

@@ -103,7 +103,8 @@ export function commit({repo, files, msg, remote = 'origin', beforeUpdate}) {
 // ---- change.propose's route `meaning written` (design D9): commit 1 on change/<name> in its worktree, then commit 2 on ideas.
 // The change folder's uncommitted files in the worktree, checked and filled in memory. Refuses when the worktree holds another
 // change's files. Returns {files: [{path, abs, original, after, added}], dirty}.
-export function prepareChange({wt, name, label, routeName}) {
+// all (C5 D9: change.execute's routes): the delivered work outside the change folder is committed with it.
+export function prepareChange({wt, name, label, routeName, all = false}) {
   const st = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3));
   const folder = `openspec/changes/${name}/`, cat = catalogue();
   const foreign = st.filter(p => p.startsWith('openspec/changes/') && !p.startsWith(folder));
@@ -120,23 +121,26 @@ export function prepareChange({wt, name, label, routeName}) {
     if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${path}: ${errs[0]}. Nothing was committed.`);
     const before = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true});
     const added = newEntries(text, before), keys = new Set(added.map(pieceKey));
-    for (const e of added) if (get(e, 'action') !== label.action || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
+    const mine = a => a === label.action || (label.action === 'change.execute' && a === 'execute.worker');   // C5 D3: folded unit entries
+    for (const e of added) if (!mine(get(e, 'action')) || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
     for (const e of rec.entries) if (keys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
     files.push({path, abs, original: text, after, added: newEntries(after, before).map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
   }
+  if (all) for (const path of st.filter(p => !p.startsWith(folder) && !p.startsWith('openspec/changes/'))) files.push({path, abs: join(wt, path), deleted: true, work: true, added: []});
   return {files};
 }
 // Commit 1: stages only the change folder in the worktree and commits it there. Any failure puts the files back.
-export function commitChange({wt, name, files, msg}) {
+export function commitChange({wt, name, files, msg, all = false}) {
+  const spec = all ? ['.'] : [`openspec/changes/${name}/`];
   for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.after);
   try {
-    git(wt, ['add', '-A', '--', `openspec/changes/${name}/`]);
-    git(wt, ['commit', '-q', '-m', msg, '--', `openspec/changes/${name}/`]);
+    git(wt, ['add', '-A', '--', ...spec]);
+    git(wt, ['commit', '-q', '-m', msg, '--', ...spec]);
     return git(wt, ['rev-parse', 'HEAD']).trim();
   } catch (e) {
     for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.original);
-    git(wt, ['reset', '-q', '--', `openspec/changes/${name}/`], {soft: true});
+    git(wt, ['reset', '-q', '--', ...spec], {soft: true});
     throw refuse('commit-failed', 'stop', `the commit on change/${name} failed: ${e.message.split('\n')[0]}. Nothing was committed.`);
   }
 }

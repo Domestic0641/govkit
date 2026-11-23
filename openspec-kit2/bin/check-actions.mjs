@@ -682,7 +682,17 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   // re-route to an action not built
   s = setup('reroute'); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
   r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.complete'});
-  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.complete is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  // C5 D10 (CR3-2): an entry action that works on a change, with an idea target, is refused; nothing committed, no session started
+  for (const entry of ['change.write', 'review.planning', 'change.execute']) {
+    s = setup(`cr32-${entry}`); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
+    const t0 = G(s.repo, ['rev-parse', 'ideas']).trim(), started = [];
+    r = route(s, 'route elsewhere', {to: 'idea two', entry, launch: {doReturn: () => { started.push('return'); return {result: 'refused', problems: []}; }, startRun: () => { started.push('start'); return {r: {result: 'refused', problems: []}}; }}});
+    expect(p, new RegExp(`^entry-target-mismatch \\(retry-safe\\): --entry ${entry.replace('.', '\\.')} works on a change, and --to names idea two\\. Name the change target it needs`).test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === t0 && !started.length, `CR3-2, ${entry}: ${r.error ?? r.output}`);
+  }
+  s = setup('cr32-change'); intent(s);
+  r = route(s, 'route elsewhere', {to: 'change two', entry: 'change.write'});
+  expect(p, !/^entry-target-mismatch/.test(r.error ?? ''), `CR3-2, a change target is refused: ${r.error}`);
   // blocked (a preamble route) to review.dispose, not built
   s = setup('blocked'); intent(s);
   r = route(s, 'blocked');
@@ -1293,7 +1303,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     calls.length = 0;
     r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.complete', launch: launch()});
     let fid = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1], m = r.commit ? msgOf(s, r.commit) : '';
-    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.complete is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.complete\n')
+    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.complete\n')
       && fid && m.includes(`follow-ups/${fid}`) && /^to be closed: content routed to idea two$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]).match(/^summary: .*$/m)?.[0].replace('summary: ', '') ?? ''), `${action} not built: ${r.error ?? r.output} | ${m}`);
     const fu = fid ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
     expect(p, /^for: idea one$/m.test(fu) && /^status: unconfirmed$/m.test(fu) && /^## Primary target\nidea two\n/m.test(fu) && /ideas\/one\/idea\.md/.test(fu) && /\nroute elsewhere/.test(fu.split('\n## ')[0]) === false || /^route: route elsewhere$/m.test(fu), `${action}: the follow-up: ${fu.slice(0, 400)}`);
@@ -1318,7 +1328,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   // the second form: the closing disposition with its trace table, the to-be-closed follow-up marked done in the same commit, no action entered
   {
     s = setup('second', 'idea.intent'); two(s); intent(s); go2(s, 'idea.intent', 'left for now', none); calls.length = 0;
-    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'change.write'});   // the first form leaves the follow-up
+    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'change.complete'});   // the first form leaves the follow-up (an entry not built; CR3-2 refuses a change action for an idea)
     const fid = r.output.match(/to-be-closed follow-up: (\S+)/)?.[1];
     expect(p, fid, `the second form's setup: ${r.error ?? r.output}`);
     commitOn(s.repo, 'ideas', {}, 'noop');
@@ -1665,8 +1675,8 @@ await group(25, 'review.planning start: no-plan, no-readiness, plan-moved, dirty
 });
 
 // Group 26: review.planning's routes plan passed and hold (C4 task 6.2, design D9): lines-open, no-approval, the trailer
-// Osgk-Authority, the acceptance preview; plan passed stops not-built naming C5; hold is held until the owner starts it.
-await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, not-built (C5) and held', async () => {
+// Osgk-Authority, the acceptance preview; plan passed apart starts the executor (C5 D9); hold is held until the owner starts it.
+await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, apart starts the executor, and held', async () => {
   const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
   const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
   const setup = (n, o = {}) => {
@@ -1681,7 +1691,8 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   const draft = (x, results) => { const L = join(x.c.F, 'ledger.md'), was = readFileSync(L, 'utf8');
     writeFileSync(L, `${was.trimEnd()}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: plan passed\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${x.plan}\nsummary: s\nsubject: specs and tasks\ncoverage: new\nrigor: Focused\nresult: pass\nexecution-approved: yes\nof: entries 1\n\n## Coverage and rigor\nreviewed commit: ${x.plan}\nbaseline: ${x.plan}\n\n## Lines\n${Object.entries(results).map(([s, r]) => `### ${s} · the plan\nof: entries 1\n- **Result**: ${r}\n`).join('\n')}\n## Limitations\nnone\n`); };
   const all = (r = 'pass') => Object.fromEntries(STEPS.map(s => [s, r]));
-  const go = (x, route) => { try { return AC.route({action: 'review.planning', routeName: route, decided: {'execute-now-or-hold': route === 'hold' ? 'hold' : 'execute now'}, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none}); } catch (e) { return {error: e.message}; } };
+  const go = (x, route) => { try { return AC.route({action: 'review.planning', routeName: route, decided: {'execute-now-or-hold': route === 'hold' ? 'hold' : 'execute now'}, where: route === 'plan passed' ? 'apart' : null, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none,
+    launch: {doReturn: () => ({result: 'refused', problems: ['unused']}), startRun: () => ({r: {result: 'started', reference: 'exec-26', pair: 'claude-bridge/claude-sonnet-5-5 medium'}})}}); } catch (e) { return {error: e.message}; } };
   const tip = x => G(x.c.repo, ['rev-parse', 'change/alpha']).trim();
   // lines-open: no entry, a step missing, a line open; nothing committed
   let x = setup('lo'); let r = go(x, 'plan passed');
@@ -1696,13 +1707,13 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   expect(p, r.commit && new RegExp(`\\nOsgk-Authority: meaning approved at ${ap}: "Approve the meaning"; plan only: none\\n`).test(msg), `the trailer: ${r.error ?? msg}`);
   const o = r.output ?? '';
   for (const [what, ok] of [['the approval lines', o.includes(`\napproval: meaning approved at ${ap} (origin entry 1)\nauthority: Approve the meaning\nplan only: none\n`)],
-    ['the preview tasks', /\nacceptance preview \(tasks\.md at [0-9a-f]{9}; it records nothing as acceptance\):\ntasks:\n- 1\.1 Do it · Proof: a check, done item 1 · Level: none · Isolated: none\n- 1\.2 Show it · Proof: the owner looks · Level: none · Isolated: none\n/.test(o)],
+    ['the preview tasks', /\nacceptance preview \(tasks\.md at [0-9a-f]{9}; it records nothing as acceptance\):\ntasks:\n- 1\.1 Do it · Proof: a check, done item 1\n- 1\.2 Show it · Proof: the owner looks\n/.test(o)],
     ['the owner items', o.includes('\nowner observes (1):\n- 1.2: done item 2 (done item 2)\n')], ['the group shape', o.includes('\ngroups (1):\n- 1. Result: 2 tasks\n')],
-    ['not-built (C5), then the relay instruction last (D16 item 1)', /\nnot-built \(stop\): osgk change\.execute is not built yet \(C5\)\. The route is committed\.\nRelay the acceptance preview above to the owner as printed, with each task's marks, and end your reply with no question\. Execution is not built yet \(C5\); the change waits at its reviewed plan\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
+    ['apart: the launch rule line, the executor start, then the relay instruction last (C5 D9; D16 item 1)', /\n\.\/osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds\nsession start --profile executor --target "change alpha" --action change\.execute --covered-by "plan passed at [0-9a-f]{40}"\nstarted: executor exec-26 [^\n]*\nyour turn ends: [^\n]*\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. Execution runs in the executor session started above\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
   // hold, with the owner's "plan only": the trailer names it; held until the owner starts it
   x = setup('hd', {planOnly: 'plan only, said 2026-11-21'}); draft(x, all()); r = go(x, 'hold');
   const m2 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
-  expect(p, r.commit && /\nOsgk-Authority: meaning approved at [0-9a-f]{40}: "Approve the meaning"; plan only: plan only, said 2026-11-21\n/.test(m2) && /\nacceptance preview /.test(r.output) && /\noutcome: held until the owner starts it\.\nRelay the acceptance preview above to the owner as printed, with each task's marks, and end your reply with no question\. The change is held at the owner's 'plan only'\.$/.test(r.output), `hold: ${r.error ?? r.output?.slice(-500)} ${m2}`);
+  expect(p, r.commit && /\nOsgk-Authority: meaning approved at [0-9a-f]{40}: "Approve the meaning"; plan only: plan only, said 2026-11-21\n/.test(m2) && /\nacceptance preview /.test(r.output) && /\noutcome: held until the owner starts it\.\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. The change is held at the owner's 'plan only'\.$/.test(r.output), `hold: ${r.error ?? r.output?.slice(-500)} ${m2}`);
   // D16 item 2: the template's `Planning only:` line, and its old form `Planning-only exception:`
   for (const form of ['line', 'old']) {
     x = setup(`hd-${form}`, {planOnly: `the owner's "plan only" (${form})`, planForm: form}); draft(x, all()); r = go(x, 'hold');
@@ -1714,10 +1725,25 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
     x = setup(`pm-${route.replace(' ', '')}`); draft(x, all()); writeFileSync(join(x.c.F, 'tasks.md'), readFileSync(join(x.c.F, 'tasks.md'), 'utf8') + '\n- [ ] 1.3 More.\n'); r = go(x, route);
     expect(p, r.error && /^plan-moved \(stop\): this route would commit openspec\/changes\/alpha\/tasks\.md; a route of review\.planning changes only the change ledger\./.test(r.error) && tip(x) === x.plan, `${route}, plan-moved: ${r.error ?? r.output?.slice(0, 300)}`);
   }
+  // C5 D9: --where is required on plan passed and refused on hold; here is refused after an isolated review, admitted after one in context
+  const wh = (x, route, where) => { try { return AC.route({action: 'review.planning', routeName: route, decided: {'execute-now-or-hold': route === 'hold' ? 'hold' : 'execute now'}, where, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none}); } catch (e) { return {error: e.message}; } };
+  x = setup('wh'); draft(x, all());
+  r = wh(x, 'plan passed', null); expect(p, /^missing-option \(retry-safe\): the route "plan passed" needs --where here or --where apart/.test(r.error ?? '') && tip(x) === x.plan, `no --where: ${r.error ?? r.output?.slice(0, 200)}`);
+  r = wh(x, 'hold', 'apart'); expect(p, /^bad-option \(retry-safe\): --where belongs to review\.planning's route "plan passed"/.test(r.error ?? '') && tip(x) === x.plan, `--where on hold: ${r.error ?? r.output?.slice(0, 200)}`);
+  appendFileSync(join(x.c.F, 'ledger.md'), '\n## Isolation\nisolated: reviewer rev-1 (claude-bridge/claude-opus-5-5 high)\n');
+  r = wh(x, 'plan passed', 'here'); expect(p, /^simple-change-only \(retry-safe\): .*entry 2, Isolation: isolated: reviewer rev-1/.test(r.error ?? '') && tip(x) === x.plan, `here after an isolated review: ${r.error ?? r.output?.slice(0, 200)}`);
+  x = setup('wh2'); draft(x, all()); appendFileSync(join(x.c.F, 'ledger.md'), '\n## Isolation\nin context: no isolating reason held (review.isolation)\n');
+  r = wh(x, 'plan passed', 'here');
+  expect(p, r.commit && r.next && /change\.execute/.test(r.next.output ?? '') && /\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes; then carry out change\.execute below in this session\.\n/.test(r.output ?? ''), `here after an in-context review: ${r.error ?? r.output?.slice(-600)}`);
   // no-approval: the origin entry gone at the approval commit (a scratch change whose approval commit has no origin entry)
   x = setup('na'); draft(x, all());
   const CS = await import(pathToFileURL(join(K, 'bin/lib/change-start.mjs')).href), DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href);
   const noOrigin = CS.passOrHold({repo: x.c.repo, wt: x.c.wt, name: 'nobranch', tip: x.plan, drafted: DPm.ledgerOf(x.c.wt, 'alpha').drafted});
+  // C5 D6: the preview shows Independent: and Isolated: notes where given and no Level: none; a plan with a Level: line still reads
+  writeFileSync(join(x.c.F, 'tasks.md'), '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none. Independent: yes. Isolated: yes.\n- [ ] 1.2 Show it. Proof: the owner looks. Level: lower.\n');
+  G(x.c.wt, ['add', '-A']); G(x.c.wt, ['commit', '-qm', 'notes']);
+  const pv = CS.acceptancePreview(x.c.repo, G(x.c.wt, ['rev-parse', 'HEAD']).trim(), 'alpha');
+  expect(p, pv.includes('\n- 1.1 Do it · Proof: a check, done item 1 · Independent: yes · Isolated: yes\n- 1.2 Show it · Proof: the owner looks · Level: lower\n') && !/Level: none/.test(pv), `the preview's notes: ${pv}`);
   expect(p, /^no-approval \(stop\): change\/nobranch has no approval commit/.test(noOrigin.refusal ?? ''), `no-approval: ${JSON.stringify(noOrigin)}`);
   return p;
 });
@@ -1742,7 +1768,7 @@ await group(27, 'the handoffs: findings and blocked stop not-built at review.dis
   for (const [what, action, route, written] of [['review.planning findings', 'review.planning', 'findings', true], ['review.planning blocked', 'review.planning', 'blocked', true], ['change.write blocked', 'change.write', 'blocked', false]]) {
     const x = setup(what.replace(/\W+/g, '-'), written); L(x); const r = go(x, action, route);
     const msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
-    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && /\nnot-built \(stop\): osgk review\.dispose is not built yet\. The route is committed\.$/.test(r.output ?? ''), `${what}: ${r.error ?? r.output?.slice(-300)}`);
+    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && /\nnot-built \(stop\): osgk review\.dispose is not built yet \(C6\)\. The route is committed\.$/.test(r.output ?? ''), `${what}: ${r.error ?? r.output?.slice(-300)}`);
   }
   // a planner session elsewhere for the lineage: plan written takes the return route; review.planning does not start here
   const x = setup('ret', false), calls = [];

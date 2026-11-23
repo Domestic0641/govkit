@@ -21,7 +21,8 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, rel as relOf} from './lib/execute.mjs';
+import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
@@ -37,11 +38,11 @@ import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-u
 import {readAt, git} from './lib/git-store.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
-import {sectionLines, body as bodyOf, parseRecord} from './lib/records.mjs';
+import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>]';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart]';
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -189,7 +190,15 @@ export const BEFORE_COMMIT = {
   // C4 D9: lines-open, no-approval; the trailer Osgk-Authority
   'review.planning/plan passed': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
   'review.planning/hold': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+  // C5 D8: review.delivery's routes commit the change ledger only; the delivery under review is the delivery commit's
+  'review.delivery/delivery passed': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
+  'review.delivery/findings': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
+  'review.delivery/blocked': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
 };
+function ledgerOnly({name, files}, action, under) {
+  const other = files.map(f => f.path).filter(f => f !== `openspec/changes/${name}/ledger.md`);
+  return other.length ? {refusal: `delivery-moved (stop): this route would commit ${other.join(', ')}; a route of ${action} changes only the change ledger. The delivery under review is ${under}. Nothing was committed.`} : null;
+}
 // C4 D16 item 5: the routes of review.planning commit the change ledger only, as admission allows.
 function planOnlyLedger({name, files}) {
   const other = files.map(f => f.path).filter(f => f !== `openspec/changes/${name}/ledger.md`);
@@ -201,7 +210,34 @@ export const AFTER_COMMIT = {
   'review.planning/hold': ({repo, commit, name}) => acceptancePreview(repo, commit, name),
 };
 // The last line of the route's output (C4 D16 item 1): the preview is relayed and the reply ends.
-const RELAY = 'Relay the acceptance preview above to the owner as printed, with each task\'s marks, and end your reply with no question.';
+const RELAY = 'Relay the acceptance preview above to the owner as printed, with the tasks\' independence notes, and end your reply with no question.';
+// C5 D9: plan passed's relay line by where execution runs.
+export const RELAY_WHERE = {
+  apart: `${RELAY} Execution runs in the executor session started above.`,
+  here: 'Relay the acceptance preview above to the owner as printed, with the tasks\' independence notes; then carry out change.execute below in this session.',
+};
+// C5 D9: a review entry records an isolated review unless its Isolation section's first line says in context or none. Returns
+// the line that records it, or null. The drafted review.planning entry is read, else the newest committed one.
+// C5 D9: tasks done needs every task ticked and a drafted entry of the tests run before the commit (kind evidence, task none).
+export function tasksDoneCheck(wt, name) {
+  const F = join(wt, `openspec/changes/${name}`);
+  let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
+  const open = readTasks(t).filter(x => !x.done).map(x => x.id);
+  if (open.length) return `tasks-open (retry-safe): task${open.length === 1 ? '' : 's'} ${open.join(', ')} ${open.length === 1 ? 'is' : 'are'} not ticked. tasks done is taken when every task is verified and ticked (osgk change.execute ${name} --tick <task>); otherwise take blocked. Nothing was committed.`;
+  const was = git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/ledger.md`], {soft: true}) ?? '';
+  let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
+  const old = new Set(parseRecord(was).entries.map(e => numOf(e)));
+  const tests = now.some(e => !old.has(numOf(e)) && getH(e, 'kind') === 'evidence' && /^none\b/i.test(String(getH(e, 'task') ?? '').trim()));
+  if (!tests) return `no-tests-entry (retry-safe): the change ledger has no drafted entry of the tests run before the commit (kind evidence, task: none). With the delivery staged, run the tests that cover what was changed and record each command and its result in that entry, then take the route again. Nothing was committed.`;
+  return null;
+}
+export function isolatedPlanReview(wt, name) {
+  let es = []; try { es = parseRecord(readFileSync(join(wt, `openspec/changes/${name}/ledger.md`), 'utf8')).entries; } catch { return null; }
+  const e = es.filter(x => getH(x, 'kind') === 'review' && getH(x, 'action') === 'review.planning').at(-1);
+  if (!e) return null;
+  const first = sectionLines(bodyOf(e), 'Isolation').map(l => l.trim()).find(Boolean) ?? '';
+  return /^(in context|none|not isolated)\b/i.test(first) ? null : `entry ${numOf(e)}, Isolation: ${first || '(empty)'}`;
+}
 export const RELAY_LAST = {
   'review.planning/plan passed': `${RELAY} Execution is not built yet (C5); the change waits at its reviewed plan.`,
   'review.planning/hold': `${RELAY} The change is held at the owner's 'plan only'.`,
@@ -209,35 +245,57 @@ export const RELAY_LAST = {
 
 // A change target's route (C4 D1, "The route side"): the label is `change <name>`; the route commits the change folder's files
 // in the worktree on change/<name> and nothing on ideas.
-function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit}) {
+function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where = null}) {
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const ad = admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
-  let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  const exec = action === 'change.execute';
+  if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name); if (td) throw new Refusal(td); }
+  const folded = exec ? applyFold(ad.wt, name) : null;   // C5 D3: the unit files fold into the change ledger in the route's commit
+  let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // C4 D2: the check before the commit
   const hook = beforeCommit !== undefined ? beforeCommit : BEFORE_COMMIT[`${action}/${r.name}`] ?? null;
   const checked = hook ? hook({repo: place.primary, wt: ad.wt, name, files: pc.files, tip: ad.tip, env}) : null;
   if (checked?.refusal) throw new Refusal(checked.refusal);
+  if (where === 'here') { const iso = isolatedPlanReview(ad.wt, name); if (iso) throw new Refusal(`simple-change-only (retry-safe): --where here runs execution in this planner session, which only a simple change may do (work.handed-on, "A simple change in one session"), and the plan's review entry records an isolated review (${iso}). Take --where apart. Nothing was committed.`); }
   const go = () => {
-    const plan = settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
+    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
     const out = []; let made = null;
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
       const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
-      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
-      out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
+      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
     if (checked?.lines) out.push(...checked.lines);
     const after = AFTER_COMMIT[`${action}/${r.name}`];
     if (after && made) out.push(after({repo: place.primary, commit: made, name}));
-    const relay = made ? RELAY_LAST[`${action}/${r.name}`] : null;
+    const relay = made ? (where ? RELAY_WHERE[where] : RELAY_LAST[`${action}/${r.name}`]) : null;
+    if (plan.kind === 'apart' && made) {   // C5 D9 and F8: the launch rule's line before the start
+      const args = ['--profile', 'executor', '--target', target, '--action', 'change.execute', '--covered-by', `plan passed at ${made}`];
+      out.push('./osgk rule sessions.launches sessions.waiting sessions.route-kinds', `session start ${args.map(x => /\s/.test(x) ? `"${x}"` : x).join(' ')}`);
+      const {r: sr} = launch.startRun(args, {env, cwd: ad.wt});
+      const ok = sr.result === 'started';
+      out.push(ok ? `started: executor ${sr.reference}${sr.pair ? ` (${sr.pair})` : ''}` : `start: ${sr.result}${sr.problems ? `: ${sr.problems.map(x => `${x.code}: ${x.fix}`).join('; ')}` : sr.detail ? `: ${sr.detail}` : ''}`,
+        ok ? 'your turn ends: change.execute continues in the executor session, which returns tasks done to this session.' : 'the route is committed, and the executor was not started: settle the start above before anything else.', relay);
+      return {output: out.join('\n'), exit: ok ? 0 : 1, commit: made, started: sr};
+    }
     if (plan.kind === 'end' && r.name === 'hold' && action === 'review.planning') { out.push('outcome: held until the owner starts it.', ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 0, commit: made}; }
     if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-    if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${r.to === 'change.execute' ? ' (C5)' : ''}. The route is committed.`, ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 1, commit: made}; }
+    if (plan.kind === 'not-built') {
+      const item = ['review.dispose', 'change.complete'].includes(r.to) ? ' (C6)' : '';
+      // C5 D9: an executor's blocked route returns to the planner session, which then stops at review.dispose
+      if (exec && state?.profile === 'executor' && made) {
+        const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', `route ${r.name} of ${action} for ${target}`, '--direction', `route ${made}`], {env, cwd});
+        out.push(`return: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.problems ? `: ${rr.problems.join('; ')}` : ''}`, `not-built (stop): osgk ${r.to} is not built yet${item}. The route is committed and returned to the planner session, which stops there; your turn ends.`);
+        return {output: out.join('\n'), exit: 1, commit: made, returned: rr};
+      }
+      out.push(`not-built (stop): osgk ${r.to} is not built yet${item}. The route is committed.`, ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 1, commit: made};
+    }
     if (plan.kind === 'return') {
-      const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy], {env, cwd});
+      const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy, ...(exec && made ? ['--direction', `route ${made}`] : [])], {env, cwd});
       if (rr.result !== 'self') {
         const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
         out.push(`route kind: return to the planner session ${plan.to} (${plan.toState}).`, `return: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}`, ok ? `your turn ends: ${r.to} for ${target} continues in that session. Do not start it here.` : 'the route is committed, and the work was not handed on: settle the return above before anything else.');
@@ -250,6 +308,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
       out.push(`${e.message} The route is committed; start ${r.to} once the refusal is cleared.`);
       return {output: out.join('\n'), exit: e.exit, commit: made};
     }
+    if (plan.kind === 'here' && where && relay) out.push(relay);
     out.push(s2.output);
     return {output: out.join('\n'), exit: 0, commit: made, next: s2};
   };
@@ -258,7 +317,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -275,13 +334,19 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (to !== null && !/^(idea|change) [a-z0-9][a-z0-9.-]*$/.test(to)) throw new Refusal(`bad-option (retry-safe): --to is "idea <slug>" or "change <name>", not "${to}". Nothing was committed.`);
   if (to === label.target) throw new Refusal(`bad-option (retry-safe): --to names the idea being routed, ${to}. Name the target that takes its content. Nothing was committed.`);
   if (entry !== null && !doc.actions.some(x => x.id === entry)) throw new Refusal(`bad-option (retry-safe): --entry names no action: "${entry}". Nothing was committed.`);
+  // C5 D10 (CR3-2): an entry action that works on a change needs a change target
+  if (entry !== null && to !== null && to.startsWith('idea ') && ['change.write', 'review.planning', 'change.execute'].includes(entry)) throw new Refusal(`entry-target-mismatch (retry-safe): --entry ${entry} works on a change, and --to names ${to}. Name the change target it needs: --to "change <name>". Nothing was committed.`);
+  // C5 D9: --where belongs to review.planning's plan passed, and is required there
+  const pp = action === 'review.planning' && r.name === 'plan passed';
+  if (where !== null && !pp) throw new Refusal(`bad-option (retry-safe): --where belongs to review.planning's route "plan passed", not ${action}'s "${r.name}". Nothing was committed.`);
+  if (pp && !['here', 'apart'].includes(where ?? '')) throw new Refusal(`missing-option (retry-safe): the route "plan passed" needs --where here or --where apart${where ? `, not "${where}"` : ''}: here executes in this session (a simple change only), apart starts an executor session. Nothing was committed.`);
   // 1a. the card (D10, "A route waits for the whole card")
   const cc = cardCheck({reference: me.reference, action, slug, entries: recordEntries(me.file), place: me.file ?? undefined, env});
   if (!cc.ok) throw new Refusal(cc.message);
   if (isChange) {
     if (change !== null && change !== slug) throw new Refusal(`bad-option (retry-safe): this session's label is for change ${slug}; --change ${change} names another. Nothing was committed.`);
     let dec; try { dec = decide(r, decided); } catch (e) { throw new Refusal(e.message); }
-    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit});
+    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where});
   }
   const mw = action === 'change.propose' && r.name === 'meaning written';
   if (mw && !/^[a-z0-9][a-z0-9.-]*$/.test(change ?? '')) throw new Refusal(`needs-change (retry-safe): the route "meaning written" needs --change <name>, the change the owner approved. Nothing was committed.`);
@@ -453,7 +518,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     return {commit: made, followUp, ...settleDestination({to, entry, slug, action, commit: made, ownerWords, me, find, launch, env, cwd, repo, out})};
   }
   if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-  if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
+  if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${['review.dispose', 'change.complete'].includes(r.to) ? ' (C6)' : ''}. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
   if (plan.line && !made && !made1) out.push(`the reset line was not written: this route committed nothing (Osgk-Context: ${plan.line}).`);
   if (plan.kind === 'return') {
     // Kind 3: the work goes to the target's planner session, open or closed (D4), and this session's turn ends.
@@ -508,7 +573,7 @@ function changeExists(repo, name) {
 // none, a fresh planner session starts in the entry action. Both carry the packet and the direction `route <commit>`.
 export function settleDestination({to, entry, slug, action, commit, ownerWords, me, find, launch, env, cwd, repo, out}) {
   if (!ACTIONS.includes(entry)) {
-    out.push(`not-built (stop): osgk ${entry} is not built yet. The route is committed.`);
+    out.push(`not-built (stop): osgk ${entry} is not built yet${['review.dispose', 'change.complete'].includes(entry) ? ' (C6)' : ''}. The route is committed.`);
     return {output: out.join('\n'), exit: 1};
   }
   const words = String(ownerWords ?? '').replace(/\s+/g, ' ').trim(), by = `route elsewhere of ${action} for idea ${slug}`;
@@ -603,7 +668,7 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
 }
 
 // Routes into a built action whose hand-on is not built yet (C5 task 9.1 wires `plan passed`).
-const NOT_WIRED = new Set(['review.planning/plan passed']);
+const NOT_WIRED = new Set();
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
 // owner-words-needed when an effectively new correction's words do not name the older planner session. Writes nothing.
 export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null}) {
@@ -662,7 +727,7 @@ export function main(argv, env = process.env) {
   if (ti >= 0) return tickCommand({action, rest, ti, env});
   const ri = rest.indexOf('--route');
   if (ri >= 0) {
-    const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null;
+    const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null, where = null;
     for (let i = 0; i < rest.length; i++) {
       const x = rest[i], v = rest[i + 1];
       if (x === '--route') { name = v; i++; }
@@ -671,13 +736,14 @@ export function main(argv, env = process.env) {
       else if (x === '--approval') { ownerWords = v; i++; }
       else if (x === '--to') { to = v ?? null; i++; }
       else if (x === '--entry') { entry = v ?? null; i++; }
+      else if (x === '--where') { where = v ?? ''; i++; }
       else if (x === '--reset') { reset = {...(reset ?? {}), to: v}; i++; }
       else if (x === '--reason') { reset = {...(reset ?? {}), reason: v}; i++; }
       else throw new Refusal(`unexpected argument "${x}"\n${USAGE}`, 2);
     }
     if (!name) throw new Refusal(`--route needs a route name\n${USAGE}`, 2);
     if (reset && !reset.to) throw new Refusal(`--reason goes with --reset fresh\n${USAGE}`, 2);
-    const r = route({action, routeName: name, decided, change, ownerWords, reset, to, entry, env});
+    const r = route({action, routeName: name, decided, change, ownerWords, reset, to, entry, where, env});
     return {out: r.output, exit: r.exit};
   }
   const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;

@@ -75,7 +75,7 @@ function scratchExecution({name = 'alpha', tasks = TASKS} = {}) {
   };
   const ledger = () => readFileSync(join(F, 'ledger.md'), 'utf8');
   let entries = 1;
-  const ap = commit({[rel('proposal.md')]: '## Why\nBecause.\n', [rel('design.md')]: '# Design\n', [rel('ledger.md')]: ORIGIN(name)}, trailers('change.propose', 'meaning written', name));
+  const ap = commit({[rel('proposal.md')]: '## Why\nBecause.\n', [rel('design.md')]: '# Design\n\n## Self-check\nChecked the design against the proposal.\n', [rel('ledger.md')]: ORIGIN(name)}, trailers('change.propose', 'meaning written', name));
   const plan = commit({[rel('tasks.md')]: tasks}, trailers('change.write', 'plan written', name, ['Osgk-Readiness: pass']));
   const passed = commit({[rel('ledger.md')]: ledger() + REVIEW(name, ++entries, 'review.planning', 'plan passed', plan, 'execution-approved: yes\n')}, trailers('review.planning', 'plan passed', name));
   const os = fakeOpenspec(join(dir, 'os'));
@@ -465,6 +465,66 @@ await group(12, 'review.delivery: no-delivery, tasks-open, delivery-moved, dirty
   r = startRev(fx, s); b = r.error ? '' : runBlockOf(s);
   expect(p, !r.error && new RegExp(`was made by: planner ${s.me.reference}`).test(b) && /this review is not independent \(review\.isolation, In the same context as the work\)/.test(b), `the here block: ${r.error ?? b}`);
   void del; void del3;
+  return p;
+});
+
+// Group 13: the routes of change.execute and review.delivery (task 9.2, design D9), with a fake launch.
+function toolResult(file, text) {
+  const lines = readFileSync(file, 'utf8').trimEnd().split('\n'), last = JSON.parse(lines.at(-1)), id = `tr${lines.length}`;
+  appendFileSync(file, JSON.stringify({type: 'message', id, parentId: last.id ?? null, message: {role: 'toolResult', content: [{type: 'text', text}]}}) + '\n');
+}
+function readAll(s, action) {
+  const dir = A.requestDir(s.me.reference, s.env), m = D.splitBodies(readFileSync(join(dir, D.newestCard(dir)), 'utf8')).length;
+  for (let n = 1; n <= m; n++) toolResult(s.me.file ?? s.env.PI_SESSION_FILE, D.partOf(s.me.reference, n, action, s.env));
+}
+await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here continues to review.delivery; apart returns with the direction), blocked here and apart stop not-built (C6), delivery passed, findings and blocked stop not-built (C6)', async () => {
+  const p = [], calls = [];
+  const launch = {doReturn: (args) => { calls.push(args); return {result: 'delivered', reference: 'plan-1'}; }, startRun: () => ({r: {result: 'refused', problems: []}})};
+  const ids = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
+  const go = (fx, s, action, routeName, find = none) => { try { return AC.route({action, routeName, cwd: fx.wt, env: s.env, me: s.me, find, launch}); } catch (e) { return {error: e.message}; } };
+  const ready = (fx, profile) => { const s = session(fx, {label: EX, profile}); const r = startExec(fx, s); if (r.error) p.push(`start: ${r.error}`); else readAll(s, 'change.execute'); return s; };
+  const tickAll = fx => { let t = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); for (const id of ids(fx)) t = t.replace(`- [ ] ${id} `, `- [x] ${id} `); writeFileSync(join(fx.F, 'tasks.md'), t); };
+  const msg = (fx, c) => G(fx.wt, ['log', '-1', '--format=%B', c]);
+  // tasks done, here (the planner): tasks-open, then no-tests-entry, then the commit with the code, the fold and review.delivery's card
+  let fx = scratchExecution(), s = ready(fx, 'planner'), head = G(fx.wt, ['rev-parse', 'HEAD']);
+  writeFileSync(join(fx.wt, 'a.txt'), 'delivered\n');
+  let r = go(fx, s, 'change.execute', 'tasks done');
+  expect(p, /^tasks-open \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks-open: ${r.error ?? r.output}`);
+  tickAll(fx); r = go(fx, s, 'change.execute', 'tasks done');
+  expect(p, /^no-tests-entry \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `no-tests-entry: ${r.error ?? r.output}`);
+  mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', '1.1.md'), fx.evidence('1.1').replace(/^\n---\n\n/, ''));
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+  r = go(fx, s, 'change.execute', 'tasks done');
+  let m = r.commit ? msg(fx, r.commit) : '';
+  expect(p, r.commit && /\nOsgk-From: change\.execute\nOsgk-Route: tasks done\n/.test(m) && G(fx.wt, ['show', '--name-only', '--format=', r.commit]).includes('a.txt'), `tasks done here, the commit: ${r.error ?? m}`);
+  expect(p, r.commit && !existsSync(join(fx.F, 'units', '1.1.md')) && /^task: 1\.1$/m.test(G(fx.wt, ['show', `${r.commit}:${fx.rel('ledger.md')}`])) && /folded: 1 unit entry/.test(r.output), `the fold: ${r.output}`);
+  expect(p, r.next && /review\.delivery/.test(r.next.output ?? '') && !calls.length, `here continues to review.delivery: ${(r.output ?? '').slice(-400)}`);
+  expect(p, G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']).trim() === '', 'the worktree is not clean after tasks done');
+  // tasks done, apart (an executor; the planner session elsewhere): the return carries --direction route <commit>
+  fx = scratchExecution(); s = ready(fx, 'executor'); tickAll(fx); appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+  const elsewhere = () => ({planner: 'plan-1', sessions: [{reference: 'plan-1', profile: 'planner', state: 'idle', label: {target: 'change alpha'}}]});
+  r = go(fx, s, 'change.execute', 'tasks done', elsewhere);
+  const ra = calls.at(-1) ?? [];
+  expect(p, r.commit && ra.includes('--direction') && ra[ra.indexOf('--direction') + 1] === `route ${r.commit}` && ra[ra.indexOf('--action') + 1] === 'review.delivery' && /your turn ends/.test(r.output), `tasks done apart: ${r.error ?? r.output} ${JSON.stringify(ra)}`);
+  // blocked: here stops not-built (C6); apart returns, then stops
+  fx = scratchExecution(); s = ready(fx, 'planner'); calls.length = 0;
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {outcome: 'blocked', action: 'change.execute', route: 'pending'}));
+  r = go(fx, s, 'change.execute', 'blocked');
+  expect(p, r.commit && /not-built \(stop\): osgk review\.dispose is not built yet \(C6\)\. The route is committed\./.test(r.output) && !calls.length, `blocked here: ${r.error ?? r.output}`);
+  fx = scratchExecution(); s = ready(fx, 'executor');
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {outcome: 'blocked', action: 'change.execute', route: 'pending'}));
+  r = go(fx, s, 'change.execute', 'blocked', elsewhere);
+  const rb = calls.at(-1) ?? [];
+  expect(p, r.commit && rb[rb.indexOf('--direction') + 1] === `route ${r.commit}` && /returned to the planner session, which stops there/.test(r.output), `blocked apart: ${r.error ?? r.output}`);
+  // review.delivery: delivery passed, findings and blocked stop not-built (C6); a code change in the route commit is refused
+  for (const [route, to] of [['delivery passed', 'change.complete'], ['findings', 'review.dispose'], ['blocked', 'review.dispose']]) {
+    fx = scratchExecution(); fx.deliver(ids(fx));
+    const sr = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.delivery'}});
+    let st; try { st = AC.start({action: 'review.delivery', slug: fx.name, cwd: fx.wt, env: sr.env, me: sr.me, find: none}); readAll(sr, 'review.delivery'); } catch (e) { p.push(`review.delivery start: ${e.message}`); continue; }
+    appendFileSync(join(fx.F, 'ledger.md'), REVIEW(fx.name, 98, 'review.delivery', 'pending', G(fx.wt, ['rev-parse', 'HEAD']).trim()));
+    r = go(fx, sr, 'review.delivery', route);
+    expect(p, r.commit && new RegExp(`not-built \\(stop\\): osgk ${to.replace('.', '\\.')} is not built yet \\(C6\\)\\. The route is committed\\.`).test(r.output) && new RegExp(`\\nOsgk-From: review\\.delivery\\nOsgk-Route: ${route}\\n`).test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`);
+  }
   return p;
 });
 
