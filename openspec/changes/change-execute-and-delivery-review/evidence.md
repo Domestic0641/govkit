@@ -272,3 +272,11 @@ All seven checkers and `trace.mjs check` exited 0 with no problem (check-session
 ## 9.5 The checkers
 
 All seven checkers and `trace.mjs check` exited 0 with no problem (check-actions after moving group 16's setup entry). `check-execute` ran in 53 s, under the 60 s limit but close to it.
+
+## 10.1 The text and the trace
+
+F's `execute.worker` Session context no longer says `do-here` is the same-context form "until roadmap item C5 builds the hand-on"; it names `./osgk execute.worker <name> --unit <tasks>` in the executor's session (trace: `trace/table/rules.md`, the `execute.worker` Session context row). `K/README.md`: the file table lists `bin/lib/execute.mjs`, `bin/lib/review-delivery.mjs`, `execution-stop`, `git-changes`, `review-baseline` and `check-execute`; the command list is `osgk help`'s current output; the Actions section names the built actions; the stale "not built yet" list now names only `review.dispose` and `change.complete` (C6). `trace.mjs check` passes; `trace.mjs owner` lists no mark for `change.execute`, `execute.worker` or `review.delivery` (the remaining marks are C6's).
+
+## 10.2 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem; `check-execute` ran in 52.6 s.

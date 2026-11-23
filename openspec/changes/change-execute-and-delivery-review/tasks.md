@@ -93,8 +93,8 @@ Design D6, D9 and D10 are the specification.
 
 Design D13 and the Documentation Plan are the specification.
 
-- [ ] 10.1 Bring F's four cards, `session`'s worker and executor notes and `K/README.md`'s command list in line with groups 4 to 9, and correct `K/README.md`'s stale "not built yet" list (about line 279); every changed sentence traced. Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists none of the marks. Depends on: 9.4.
-- [ ] 10.2 Run the checkers. Commit this group.
+- [x] 10.1 Bring F's four cards, `session`'s worker and executor notes and `K/README.md`'s command list in line with groups 4 to 9, and correct `K/README.md`'s stale "not built yet" list (about line 279); every changed sentence traced. Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists none of the marks. Depends on: 9.4.
+- [x] 10.2 Run the checkers. Commit this group.
 
 ## 11. The live proof (Live 2 and Live 3)
 

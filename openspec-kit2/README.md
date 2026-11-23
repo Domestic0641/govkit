@@ -51,7 +51,13 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write` and `review.planning`; admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick`), `execute.worker` and `review.delivery`; admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/lib/execute.mjs` | `change.execute`'s admission, run block and re-entry reading, the tick, and `execute.worker`'s unit packet, unit files, record check and fold. |
+| `bin/lib/review-delivery.mjs` | `review.delivery`'s admission and the run block's delivery part. |
+| `bin/execution-stop.mjs` | Stops a live execution of a change for a correction: closes its executor and worker sessions, discards the stopped units' own uncommitted edits and records the stop on the disposition entry (helper `execution-stop`; library `bin/lib/execution-stop.mjs`). |
+| `bin/git-changes.mjs` | Prints the worktree's changed and untracked paths (helper `git-changes`; library `bin/lib/git-changes.mjs`). |
+| `bin/review-baseline.mjs` | Prints a change's review baseline, its delivery commit and the paths changed between them (helper `review-baseline`). |
+| `bin/check-execute.mjs` | Checks execution and delivery review (the helpers above, `change.execute`, `execute.worker`, `execution-stop`, `review.delivery` and their routes) without a model or a Paseo daemon, in under 60 seconds. |
 | `bin/openspec-preflight.mjs` | Checks the pinned OpenSpec version, bootstrap or for an existing change, and writes nothing (helper `openspec-preflight`). `bin/lib/openspec.mjs` holds the pinned version and the CLI wrappers. |
 | `bin/plan-readiness.mjs` | Checks that a plan is complete and rehearses its archive in a temporary copy (helper `plan-readiness`; library `bin/lib/readiness.mjs`). |
 | `bin/reviewer-dispatch.mjs` | Decides isolation, starts one read-only reviewer under `pi-reviewer`, saves its result, post-checks the repository and closes the session (helper `reviewer-dispatch`; library `bin/lib/dispatch.mjs`). |
@@ -179,11 +185,18 @@ wrapper at the project's root, and `osgk help` prints:
 ```
 usage: osgk <command> <arguments>
 
-Actions (run inside an agent session: osgk <action> <idea slug>, then --part <n> and --route "<name>"):
+Actions (run inside an agent session: osgk <action> <idea slug or change name>, then --part <n> and --route "<name>"):
   idea.intent            write or revise an idea's intent
   idea.research          research an idea
   idea.propose-sequence  propose one change or a sequence of changes
   change.propose         propose a change's meaning and create its branch and worktree
+  research.execute       answer one unit of a research plan (--unit <name>), here or in a worker
+  change.write           write or revise a change's plan (osgk change.write <change name>, from its worktree)
+  review.planning        review a written plan, before execution
+  review.worker          refused by hand: worked only in a reviewer session that reviewer-dispatch starts
+  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task
+  execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
+  review.delivery        review a complete delivery against its baseline, from the change's worktree
 
 Commands:
   session-label          show, set or clear the session's label
@@ -201,8 +214,25 @@ Commands:
   openspec-show          openspec show <name> --json, with the CLI version
   target-creation-check  check that no target has a new change's name
   worktree               create, verify or print a change's worktree
+  plan-readiness         whether a change's plan is ready for review, with each failing check
+  reviewer-dispatch      decide isolation and start, wait on and collect an isolated plan reviewer
+  git-changes            the changed and untracked paths of the worktree, with their status
+  execution-stop         stop a live execution of a change for a correction: close its sessions, discard the stopped units' own edits, record the stop
+  review-baseline        a change's review baseline, its delivery commit and the paths changed between them
+  openspec-preflight     check the OpenSpec CLI against the pinned version and read a change's state
   project-context        the project inventory and context
   agents-block           write or check the static rule block of AGENTS.md (install)
+
+Owner intent → entry action:
+  idea.intent            built      new or existing idea: Record or develop an objective: a new idea, defect, enhancement or strategy, or a return to one
+  idea.research          built      existing idea: Research an idea's open questions
+  idea.propose-sequence  built      existing idea: Develop or revise a sequence: priorities, order, dependencies
+  change.propose         built      existing idea: Propose the solution for one change, standalone or a sequence item
+  review.planning        built      existing change: Review a complete plan
+  change.execute         built      existing change: Execute or resume a reviewed plan
+  review.delivery        built      existing change: Review a completed delivery
+  change.complete        not built  existing change: Accept and archive
+  Not entered on owner direction: change.write, review.dispose, research.execute, execute.worker, review.worker
 ```
 
 The label of the calling session:
@@ -245,14 +275,17 @@ reset.
 ```
 node bin/check-session.mjs                                      # every check; exit 1 on any problem
 node bin/check-actions.mjs                                      # the action commands and helpers; exit 1 on any problem
+node bin/check-execute.mjs                                      # execution and delivery review; exit 1 on any problem
 ```
 
 
 ## Actions
 
-`osgk` runs four planning actions of [`framework.md`](framework.md):
-`idea.intent`, `idea.research`, `idea.propose-sequence` and `change.propose`.
-Each is run inside an agent session with a label, in three forms:
+`osgk` runs the built actions of [`framework.md`](framework.md): the planning
+actions `idea.intent`, `idea.research`, `idea.propose-sequence`,
+`research.execute` and `change.propose`; `change.write` and `review.planning`;
+and execution and its review, `change.execute`, `execute.worker` and
+`review.delivery`. `osgk help` lists them. Each is run inside an agent session with a label, in three forms:
 
 ```
 osgk <action> [<idea slug>]                     start the action, or enter it again
@@ -276,8 +309,8 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   (retry-safe)` and does nothing else; `osgk rule` refuses a cut call too, and
   prints no rule text ([schema §8b](schema/action-schema.md)).
 
-Routes to an action that is not built yet (`change.write`,
-`governance.routing`, `review.dispose`) are committed, and the command then
+Routes to an action that is not built yet (`review.dispose` and
+`change.complete`, roadmap item C6) are committed, and the command then
 stops with `not-built (stop)`.
 
 ## Where the rest went
