@@ -5,6 +5,53 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C4 completion reconciliation (2026-11-23)
+
+- **Source:** Change Complete for
+  [change-write-and-planning-review](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/)
+  (item C4), integrated as `a52fe3328` on `main`. Its reconciliation
+  packet named three items returned to C5: R2-A and R2-B (limitations
+  the owner accepted at Change Review) and CR3-2 (from Change Review
+  round 3). The owner approved the Roadmap Develop launch with "Sure
+  start roadmap develop. Using opus 5.5 medium".
+- **Owner confirmation:** the session previewed one "Returned from C4"
+  entry in item C5 that says how C5 settles each item, the simpler
+  alternative, the two files, the review, publication to `main`, removal
+  of the roadmap branch, and seven leftover branches to release. The
+  owner answered: "I approve all".
+- **Change in `roadmap.md`:** item C5 gains "Returned from C4
+  (2026-11-23)":
+  1. R2-A: the review of B5's plan is the live attempt at the Focused
+     isolated-review chain; if the rating is below Focused, the gap stays
+     a named limitation for R2b's unbroken run.
+  2. R2-B: settled together with C5's starting position on task marks;
+     either the reply's text is fixed, or the preview's requirement for
+     marks is revised to match.
+  3. CR3-2: C5's plan decides whether `route elsewhere --entry` refuses a
+     change action (`change.write`, `review.planning`, `change.execute`)
+     with an idea target, with a test; a refusal changes R2a's route and
+     is approved in C5's plan.
+- **Simpler alternative compared:** recording the three items only here
+  and leaving C5's text unchanged. It writes less, but `roadmap.md` is
+  the canonical strategy, so C5's planner could miss them. Not chosen.
+- **Not changed:** the objective, the principles, the cutover line, the
+  sequence (C5, C6, R2b, C7, with C7's preparation during C5 and C6), the
+  suggested models, every Done item, and the boundaries of C5, R2b and
+  C7. C4's Done status was set by Change Complete.
+- **Improvement packets:** scanned all active packets. None is used.
+  `guard-bulk-rewrite-commands`, `live-check-design-lessons`,
+  `area-based-test-selection` and `optimize-harness-context-compaction`
+  match on shared words only and are unrelated to the three items. No
+  packet changes.
+- **Review:** automatic entry from this Authoring at `ce0fa11b6`;
+  coverage `bounded`; Verification rigor; context-integrated.
+  - **Checked:** each of the three entries against C4's `findings.md`
+    (round 2 dispositions and owner answer; round 3, CR3-2) and
+    `evidence.md` §14 and §16; the C5 entry sits after the starting
+    position it refers to; the findings link resolves; the sequence,
+    dependencies and every other item are unchanged.
+  - **Result:** no finding. Stable at `ce0fa11b6`.
+
 ## Combined items on the route to cutover (2026-11-21)
 
 - **Source:** the owner, in a roadmap session started from the planner
