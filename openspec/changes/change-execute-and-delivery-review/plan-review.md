@@ -195,3 +195,31 @@ The corrected D12 paragraph and task 11.2 name the interruption point, the drive
 ### Round 5 review (context-integrated, bounded)
 
 D12 and task 11.2 name the trigger, the polling, the unit size, the B-W rule, the rehearsal case, the budget stop and the owner route on a miss. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 11.2.
+
+## Round 6: Execute escalation 4 (task 11.2), owner decision
+
+### Preflight
+
+- **Entry:** automatic return through the helper from Change Execute at `ebc0a3687`, clean. Evidence is in `evidence.md`, "Run `b-l4`".
+- **Blocker:** run (b)'s interruption, missed in `b-l4`. Correction cycles 1 and 2 are used, so the decision went to the owner. The cause is a kit defect, not the interruption method. `readTasks` (`K/bin/lib/chain.mjs`) accepts only numeric ids, but the tasks template numbers documentation tasks `D.n`. So `session start --unit D.1,D.2` was refused with `no-such-task` and only one worker started. The executor also took the blocked route without a blocker entry. The start-triggered driver is proven by rehearsal, but it has not yet been exercised live.
+- **Budget:** 24 of 30 used. One more run (b) needs about 6 sessions and run (c) needs 1–2, so the total of 31–32 would exceed the envelope.
+
+### Owner decision
+
+The planner offered two options:
+1. raise the cap to 34 and allow one more live run (b);
+2. keep 30 and prove the interruption rows with a scripted stand-in (weaker proof).
+
+**The owner's words:** "1". Given on 2026-11-23 in the planner session.
+
+### Stage 2 disposition
+
+- **Protected-meaning correction, owner-confirmed:** the effect envelope's session cap rises from 30 to 34. Updated in the proposal (envelope and Live proof), design (effect envelope, risks) and tasks (rules, 11.2, 12.1). The driver runs with `C5_BUDGET=34`.
+- **Within-meaning corrections:** fix `readTasks` for `D.n` ids, and make the blocked route require a drafted blocker entry, each with a `check-execute` case. Both are kit defects found by the live proof (task 11.4). Then one run `b-l5`.
+- **Minimum sufficiency:** the outcome, acceptance and the rest of the envelope are unchanged. Four sessions are added, and only for the live proof the owner chose to keep.
+- **On a miss:** return to the planner, which takes it to the owner with the scripted alternative.
+- **Route:** Change Update in this session. Coverage: `bounded`.
+
+### Round 6 review (context-integrated, bounded)
+
+Every place that stated the 30-session cap now states 34 with its source, and task 11.2 names the two fixes, the run and the miss route. `validate --strict` passes. **Result: stable.** The owner's confirmation also confirms execution. Execution resumes at task 11.2.

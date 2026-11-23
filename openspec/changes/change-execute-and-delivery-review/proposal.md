@@ -47,7 +47,7 @@ The owner confirmed the meaning below on 2026-11-23 in Pi session `01a206ec-9f69
 
 - The meaning above, the name `change-execute-and-delivery-review`, one change, and the model pairs (planner Opus 5.5 medium, plan reviewer Fable 5.2 low, executor Opus 5.5 low; [`model-roles.yaml`](model-roles.yaml); the reading of "Reviewer" is below). Test sessions use Sonnet 5.5 medium, with one B5 run on Haiku 5.5.
 - Change Execute once Plan Review returns the plan stable. The owner did not say "plan only".
-- The effect envelope in [`design.md`](design.md): test sessions in T only, at most 30; no push before completion; no Windows host; no writes to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
+- The effect envelope in [`design.md`](design.md): test sessions in T only, at most 34 (raised from 30 by the owner on 2026-11-23, Plan Review round 6); no push before completion; no Windows host; no writes to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
 
 ### What the plan adds to the confirmed meaning
 
@@ -116,7 +116,7 @@ The checkers (`check-framework`, `check-actions`, `check-records`, `check-sessio
 
 ### Live proof
 
-In T, rebuilt from K at the tip under test and reset between runs, at most 30 test sessions in all (design D12).
+In T, rebuilt from K at the tip under test and reset between runs, at most 34 test sessions in all (raised from 30 by the owner on 2026-11-23, Plan Review round 6) (design D12).
 
 - **Live 1 (B5).** Run (a): a real change planned and reviewed in T (R2-A's attempt), then executed from the worker's text by Sonnet 5.5 medium, then once by Haiku 5.5 from the same plan. Judged by B5's pass and fail; brought to the owner with AD278.
 - **Live 2.** Run (b): a real change executes apart with at least two workers in parallel, is interrupted, takes a staged plan correction mid-run through `execution-stop`, resumes and passes a delivery review with evidence for each done item.

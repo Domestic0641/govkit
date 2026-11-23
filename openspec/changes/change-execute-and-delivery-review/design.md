@@ -182,7 +182,7 @@ Every sentence of F that leaves a card or changes is traced in the same commit i
 |---|---|---|---|---|
 | VPS | Edit, build and test under `openspec-kit2/` and `<C>`; commits on `change/change-execute-and-delivery-review` | Delivery | These paths only | Any other path |
 | VPS | Rebuild, reset and restore T (`test-env build --replace`, git in T, `refs/osgk-test/*`), and commit the staged correction's records in T (D12) | Live proof | T only; T has no remote | T gains a remote |
-| VPS | Start, send to, stop and close Paseo sessions in T's workspaces (planner, executor, worker, reviewer; `paseo ls`, `inspect`, `logs`, `stop`) on the live-check and cheap pairs | Live proof | At most 30 sessions; D12's time limits | Budget reached; guarded-path flag |
+| VPS | Start, send to, stop and close Paseo sessions in T's workspaces (planner, executor, worker, reviewer; `paseo ls`, `inspect`, `logs`, `stop`) on the live-check and cheap pairs | Live proof | At most 34 sessions (raised from 30 by the owner on 2026-11-23, Plan Review round 6); D12's time limits | Budget reached; guarded-path flag |
 | VPS | Write run records under R | Live proof | R only; no transcript committed | — |
 
 Not granted: push or any remote write before completion; any Windows host; writes to `~/.pi/agent/`, `~/.config/osgk/`, Paseo's configuration or today's kit; installs; network beyond the model calls of the sessions.
@@ -219,7 +219,7 @@ No draft is applied from elsewhere; each edit is bounded by its decision.
 - **Attribution of edits in `execution-stop`.** Shell-written paths are not attributed and so not discarded; they are committed with the transition and listed for the revised plan.
 - **Same-session `execution-stop`** is not built or proven here (D5); C6.
 - **B5's rating** may again fall below Focused; R2-A stays a limitation (accepted).
-- **Session budget.** Run (b) is the largest; the estimate is about 20 of 30.
+- **Session budget.** Run (b) is the largest; the estimate was about 20 of 30; after four runs of (b) the owner raised the cap to 34.
 - **Fable low as plan reviewer** may miss an ordering mistake; raise its thinking if so (C4's note).
 
 ## Migration Plan
