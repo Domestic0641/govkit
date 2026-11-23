@@ -47,3 +47,7 @@
 - **A** = `243f733d349a9268a7e68ba7a48c495b36dd1a0a`; **T** = `0fc86ce0a49fda0377a1fa8f557b6459f062fd12` (origin/main; disjoint from this change's paths). Standalone change: no origin roadmap item, Done status edit is a no-op. No large tests were added, so none were disposed of.
 - **Practice archive:** `passed`, no whitespace findings. Saved rehearsal JSON (outside the repository): `/tmp/ebrp/rehearsal.json`.
 - **integrationCheck:** status `pass`, checked tree `48c14eae2517ea3a5de1b5cc1a53dee479d59f36`, target commit `0fc86ce0a49fda0377a1fa8f557b6459f062fd12`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0.
+- **Real archive:** `openspec-native archive --json --yes` → archived as `2026-11-23-executor-blockers-reach-planner`; specs updated: 2 modified (`change-execution`, `governed-work`), 0 added/removed/renamed; no warnings.
+- **Comparison:** `--compare-synced /tmp/ebrp/rehearsal.json` → `passed`, no divergence.
+- **Links:** the change's three internal links (`evidence/c1-*.txt`) are relative within the change and unchanged; no incoming links to the active path. Fragment/external links unchanged.
+- The Paseo workspace and worktree are retained.

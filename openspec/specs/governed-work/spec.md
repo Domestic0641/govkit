@@ -7453,11 +7453,11 @@ The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<
 - **THEN** that agent is not counted, and the helper proceeds as for a missing planner
 
 #### Scenario: Planner is gone and approval is given
-- **WHEN** no live registered planner for the identity exists and `--approval` is given
+- **WHEN** no live registered planner for the identity exists and `--approval` is given, and the caller is not this change's labelled executor
 - **THEN** the helper starts one fresh work session labelled `osgk-work=<id>` and `osgk-role=planner` through `--role planner`, whose packet is the return packet with one line naming the fallback, and reports `plannerFallback: planner-not-found`
 
 #### Scenario: Planner is gone without approval
-- **WHEN** no live registered planner exists and no `--approval` is given
+- **WHEN** no live registered planner exists and no `--approval` is given, and the caller is not this change's labelled executor
 - **THEN** the helper starts no session and returns `fallback`, `planner-not-found` and `manualHandoff`
 
 #### Scenario: Planner exists but cannot take the packet
@@ -7475,6 +7475,14 @@ The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<
 #### Scenario: Change route unchanged
 - **WHEN** this change's labelled executor starts Plan Review or Change Review
 - **THEN** the change return route keeps its exact-worktree check and never considers work-labelled sessions; its queued delivery and failure launch follow its own requirement
+
+#### Scenario: A change executor returns and no work planner exists
+- **WHEN** the caller is this change's labelled executor, it runs `return --work-id`, and the planner lookup finds no live registered planner for the identity
+- **THEN** the helper refuses with `return-from-change-executor`, with or without `--approval`; it starts no session, sends nothing and returns no manual packet, and its fix names `start --entry osgk-plan-review` for a blocker and `start --entry osgk-change-review` for a delivery; exits before the lookup (`always-external`, an unavailable launcher, invalid input) keep their own results
+
+#### Scenario: A change executor returns to an existing work planner
+- **WHEN** the caller is this change's labelled executor and exactly one live registered planner for the identity exists
+- **THEN** the helper delivers the return as for any other caller
 
 ### Requirement: A queued return is delivered once by a detached waiter
 For a queued return the helper SHALL start one detached process and return without waiting. The process SHALL wait for the planner to be idle, up to 24 hours by default, and SHALL send each packet at most once. Before sending, it SHALL hold the planner's delivery lock and check that exactly one planner is found, with the same id, provider `pi`, the change route's worktree and idle status. It SHALL write every outcome to the reported result file.

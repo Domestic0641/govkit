@@ -1328,6 +1328,10 @@ When recovery stops, or a fix would go outside the plan or its envelope, executi
 - **WHEN** the session-handoff helper can neither return to the planner nor start a Plan Review session
 - **THEN** execution returns the complete manual packet with the reason
 
+#### Scenario: Plan or owner wording directs a decision to the owner
+- **WHEN** a plan, task or design tells the executor to stop for, ask or return to the owner, or the owner tells the executor to return to the planner, and a decision, waiver or option choice is needed
+- **THEN** execution starts Plan Review through `start --entry osgk-plan-review`, never `return --work-id` and never a direct question to the owner; it may list an owner-run step that the plan names for the owner, but the decision goes to Plan Review
+
 ### Requirement: Only the envelope grants effects beyond local delivery
 A plan without an effect envelope SHALL grant local delivery only. A passed
 check, a confirmed frame or plan prose outside the envelope SHALL NOT be a
