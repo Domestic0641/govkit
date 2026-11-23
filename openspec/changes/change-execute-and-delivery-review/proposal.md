@@ -38,7 +38,7 @@ The owner confirmed the meaning below on 2026-11-23 in Pi session `01a206ec-9f69
 
 **Decisions (the recommended answers, approved):**
 
-1. **Who decides delegation: the starting position, tested.** The agent that hands work on decides whether and when to delegate. The planner notes only which tasks are independent of one another. The per-task executor-level marks are dropped, and the acceptance preview's requirement for them is revised; that settles R2-B without fixing the reply's text. If B5 or the live runs show the planner's marks were needed, the executor returns it to the owner rather than deciding.
+1. **Who decides delegation: the starting position, tested.** The agent that hands work on decides whether and when to delegate. The planner notes only which tasks are independent of one another, unless the owner gives execution direction (design D14). The per-task executor-level marks are dropped, and the acceptance preview's requirement for them is revised; that settles R2-B without fixing the reply's text. If B5 or the live runs show the planner's marks were needed, the executor returns it to the owner rather than deciding.
 2. **The mid-run plan correction is staged.** `review.dispose` isn't built until C6. As in C4, the test driver writes a disposition entry from the template, and the correction triggers `execution-stop`. The record says the correction was staged.
 3. **The scenarios go into K's no-model checks and examples, not into accepted OpenSpec specs**, as C4 did, so `skip_specs: true`.
 4. **New checks go in their own test script** (`K/bin/check-execute.mjs`) rather than growing `check-actions` (215 s), so they can run alone. This doesn't fix the slow tests; that stays with the separate Improvement Capture.
@@ -57,9 +57,13 @@ Each is a realization of the confirmed meaning, for Plan Review to check:
 - **B5's owner judgment is an owner decision gate in execution.** "The owner finds no unapproved decision" needs the owner. After B5's runs, execution returns to the planner, who brings the result and AD278 to the owner and records the answers in `plan-review.md` (design D1, task 2.4). Nothing after B5 runs before the answers. It is an owner decision, not Human Acceptance.
 - **Executor and worker models.** With the level marks dropped, the plan names no model. The executor's and workers' pairs come from the owner's words or an agreed orchestration when either names one, otherwise from their role's default (design D3). The executor does not choose a model on its own judgment.
 - **The reading of "Reviewer fable low".** It is applied to the isolated Stage 1 plan reviewer (`plan-reviewer` role), as C4's overlay read the owner's identical wording. The isolated Stage 1 change reviewer stays on the planner pair (Opus 5.5 medium). The owner may say otherwise at any handoff; the overlay is the one place to change.
-- **The owner's execution direction is carried in the plan** (Plan Review round 7, owner-approved). Direction on who does the work, how, with which model, and under what constraints goes into the design's Execution direction section and onto the affected tasks. `review.planning` checks it is there, and `change.execute` treats it as binding (design D14).
 - **The two helpers `git-changes` and `review-baseline`** are built, because F names them as the calls of `change.execute` and `review.delivery` and both are "Not built yet".
 - **Routes into C6's actions stop.** `delivery passed` → `change.complete`, and the findings and blocked routes → `review.dispose`, stop with `not-built` and the route committed, as `plan passed` did in C4. A blocked route from an executor apart returns first to the planner session, which then stops.
+
+## Owner-approved corrections during execution
+
+- **The owner's execution direction is carried in the plan** (a protected-meaning correction the owner approved in Plan Review round 7, refined in round 8). Direction on who does the work, how, with which model, and under what constraints goes into the design's Execution direction section and onto the affected tasks. `review.planning` checks it is there, and `change.execute` treats it as binding (design D14).
+- **The session cap is 34**, raised from 30 by the owner (Plan Review round 6).
 
 ## Compared with smaller and larger options
 
@@ -88,6 +92,8 @@ None as accepted OpenSpec specs (decision 3). The behaviour is specified by [`de
 None. No accepted spec under `openspec/specs/` changes; today's kit (`.openspec-kit/`, `.agents/skills/osgk-*`) is unchanged.
 
 ## Boundaries and non-goals
+
+- **The scripted stand-in.** If the final live run `b-l6` misses, the interruption rows (B-R, B-S, B-F) are proven by the scripted stand-in (design D12), labelled "scripted, not live". The owner approved this in Plan Review round 7.
 
 - Delivery only: no `change.complete`, no `review.dispose`, no archive or cleanup through K (C6).
 - No change to today's kit, the roadmap, the register, the improvement packets or any accepted spec. AD278 is brought to the owner; the owner's answer is recorded here and goes to the roadmap only through Change Complete's reconciliation.

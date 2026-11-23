@@ -258,3 +258,41 @@ The owner's words, in order:
 - **Routed beyond C5:** the same principle for C6's actions and research workers, plus R2b's live proof. This needs a roadmap note through `osgk-roadmap-develop`, not part of this change.
 - **Minimum sufficiency:** no new record type. The change is a design section, one review check, one card sentence, one run-block line and their cases.
 - **Coverage:** `bounded`, with an **owner-requested isolated Stage 1**. Execution resumes only after that review returns stable.
+
+## Round 8: the owner-requested isolated review of round 7
+
+### Preflight
+
+- **Isolated Stage 1:** owner-requested ("use fable low for independent review…"). Started through `session-handoff.mjs start --kind plan --coverage effectively-new --round 7 --owner-decision <round 7 record> --baseline 1d440b41e --feedback-file <owner's questions>`. A first start without `--owner-decision` was refused with `review-round-limit`; nothing ran.
+- **The reviewer:** session `9c2bfdfd`. Requested and observed: `pi-reviewer`, `claude-bridge/claude-fable-5-2`, `low`. Post-check `completed`.
+- **Questions given** (the owner's): is D14 the best, simplest and most likely to succeed; will `b-l6` produce the interruption; are there gaps in delivery; are there defects in the round 7 correction.
+
+### Stage 1 result
+
+Twelve Review Findings and a Limitations section. The reviewer ran no commands. It read the records of `b-l3`, `b-l4` and `b-l5` and the current plan.
+
+### Stage 2 dispositions
+
+Checked here: D12 still said "At most 30" and "after the first tick". Neither `design.md` nor `proposal.md` defined the stand-in. Brief b's `approve-meaning` holds the hold sentences. `sectionOf` and `unitPacket` exist in `execute.mjs`. All twelve findings are **accepted** as corrections within the owner-approved D14 and the approved budget and stand-in.
+
+| Finding | Correction |
+|---|---|
+| RF1 cause misstated | D14's cause paragraph rewritten from the `b-l3`, `b-l4` and `b-l5` records |
+| RF2 reuse existing carriers | Run block prints the section's text; `unitPacket` carries it; `Isolated:` for worker-bound tasks. Mechanical tick refusal held, owner's if `b-l6` deviates |
+| RF3 hold sentences bind later executors | Removed from brief b's requirement; D12 says why |
+| RF4 post-interruption race | Driver refuses to stage with no unticked task; a miss anywhere in `b-l6` is a `b-l6` miss |
+| RF5 no budget margin | `b-l6` at most 6 sessions, 2 kept for run (c) |
+| RF6 cheap gate | No-model check of the plan's section and the run block after `plan passed` |
+| RF7 delivery gaps | `review.planning` check defined as judgment, with the self-check note; executor pair at the `plan passed` handoff; limit 2 reworded; "Who does the work" replaced |
+| RF8 D12 stale | Cap, events and trigger paragraphs brought up to date |
+| RF9 stand-in undefined | Defined in D12; named in the proposal's boundaries |
+| RF10 surfaces and docs | Agent-behaviour table and Documentation Plan updated; roadmap note as task 12.3 |
+| RF11 meaning wording | Decision 1 clause added; D14 moved to "Owner-approved corrections during execution" |
+| RF12 task 11.2 | D14 build split into tasks 10.3 and 10.4; 11.2 rewritten short, with history pointed to the records |
+
+- **Coverage:** `bounded`. The corrections refine the owner-approved D14 and test method and add no new meaning. The cap stays 34; the stand-in is as approved.
+- **Minimum sufficiency:** the reviewer's reuses make D14 smaller (no per-task copying). Nothing is added beyond the findings.
+
+### Round 8 review (context-integrated, bounded)
+
+The corrected D12, D14, proposal and tasks 10.3, 10.4, 11.2 and 12.3 were read against each finding. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 10.3.

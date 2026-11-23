@@ -150,7 +150,7 @@ A new script `K/bin/check-execute.mjs`, run alone in under 60 seconds, with fake
 
 ### D12. The live proof
 
-In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair for every test session (reviewers, executors and workers included) except B5's cheap run. **At most 30 test sessions.** The driver is C4's (`live-check/apparatus/driver.mjs`), copied into `<C>/live-check/apparatus/` and extended: worker and executor sessions counted, the B5 packet start, the staged disposition and `execution-stop`, the interruption (`paseo stop` of the executor session), and `refs/osgk-test/<name>/*` save and restore. It runs only `osgk` commands in T (including `session close` with the brief's owner words), git in T to save, restore and stage and to make the staged correction's two commits (the disposition entry, then the transition commit after `execution-stop`), and `paseo ls`, `inspect`, `logs` and `stop`. It plays the owner from each brief and writes no owner message of its own.
+In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair for every test session (reviewers, executors and workers included) except B5's cheap run. **At most 34 test sessions** (raised from 30 by the owner, Plan Review round 6). The driver is C4's (`live-check/apparatus/driver.mjs`), copied into `<C>/live-check/apparatus/` and extended: worker and executor sessions counted, the B5 packet start, the staged disposition and `execution-stop`, the interruption (`paseo stop` of the executor session), and `refs/osgk-test/<name>/*` save and restore. It runs only `osgk` commands in T (including `session close` with the brief's owner words), git in T to save, restore and stage and to make the staged correction's two commits (the disposition entry, then the transition commit after `execution-stop`), and `paseo ls`, `inspect`, `logs` and `stop`. It plays the owner from each brief and writes no owner message of its own.
 
 | Run | Start | Owner messages | Stop point | Sessions (estimate) |
 |---|---|---|---|---|
@@ -158,13 +158,23 @@ In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and 
 | b | Rebuild (after `change.execute` is built) | Brief b: the idea, the answers, "start the executor again" after the interruption, and "run `./osgk change.write <name>`" after the staged correction | `delivery passed` `not-built` | planner 1, reviewers 2–3, executors 3, workers 4–6 |
 | c | Rebuild | Brief c: a one-group simple change; the planner chooses `--where here` | `delivery passed` `not-built` | planner 1, reviewer 0–1 |
 
-**Run (b)'s events, in order:** brief b's approval message prescribes the orchestration ("execute apart, with at least two workers in parallel for independent tasks"; F's `next-tasks`, "Who does the work"), so the row does not depend on a discretionary choice; which tasks form the units stays the executor's. Then: plan passed apart; the executor hands at least two independent units to parallel workers; after the first tick the driver interrupts the executor: `paseo stop` on its session, then `osgk session close <ref> --owner-words "<brief's words>"`, while the workers run on; the owner message has the planner start a fresh executor (`osgk session start --profile executor --target "change <name>" --action change.execute --approval "<owner's words>"`), whose re-entry reading must show `verify`, `tick-ready` or `done`, not `open`, for the work already drafted, and must collect the earlier workers rather than hand their units out again; after one more tick the driver commits a disposition entry from `K/templates/change-ledger/review-disposition.md` (class `plan`, naming one not-yet-done task to change) and runs `osgk execution-stop <name> --disposition <n>`; the owner message has the planner run `change.write` (case 2, built by C4), then `review.planning` and `plan passed` apart; the new executor finishes; `tasks done` returns to the planner; `review.delivery` (isolated if Focused) passes with evidence for each done item.
+**Run (b)'s events, in order:** brief b's approval message prescribes the orchestration ("execute apart, with two workers in parallel, two in all, each unit two tasks"; written into the plan under D14), so the row does not depend on a discretionary choice; which tasks form the units stays the executor's. Then: plan passed apart; the executor hands at least two independent units to parallel workers; once both workers are seen started the driver interrupts the executor (the trigger below): `paseo stop` on its session, then `osgk session close <ref> --owner-words "<brief's words>"`, while the workers run on; the owner message has the planner start a fresh executor (`osgk session start --profile executor --target "change <name>" --action change.execute --approval "<owner's words>"`), whose re-entry reading must show `verify`, `tick-ready` or `done`, not `open`, for the work already drafted, and must collect the earlier workers rather than hand their units out again; after one more tick the driver commits a disposition entry from `K/templates/change-ledger/review-disposition.md` (class `plan`, naming one not-yet-done task to change) and runs `osgk execution-stop <name> --disposition <n>`; the owner message has the planner run `change.write` (case 2, built by C4), then `review.planning` and `plan passed` apart; the new executor finishes; `tasks done` returns to the planner; `review.delivery` (isolated if Focused) passes with evidence for each done item.
 
-**The interruption point is set by the brief, not by timing** (Plan Review round 4, Execute escalation 2). Runs `b-l1` and `b-l2` showed that a timed interruption misses: the executor started its workers, collected them and ticked everything within about a minute, and a `session close` sent right after `paseo stop` was refused because the turn had not ended. So brief b's approval message also tells the executor to start the workers for the first wave of independent units, then end its turn without waiting for them or ticking, and report which units it handed out. The driver waits for that turn to end (the executor idle, at least two workers started and none collected), then interrupts: `paseo stop` if a turn is still running, a wait until the harness shows the turn ended, then `session close` with the brief's words. The workers keep running or finish on their own, so the fresh executor must find and collect them (D2) and must not redo their units. This proves the same obligation as before: an executor lost while workers hold drafted, unticked work.
+**The interruption point** (rounds 4 and 5). A timed interruption missed in `b-l1` and `b-l2`, and an idle-window trigger missed in `b-l3`. The trigger is now the workers' start, below. The brief does not tell the executor to end its turn or hold its ticks (round 8): under D14 such words would bind every later executor too.
 
 **The trigger is the workers' start, not an idle window** (Plan Review round 5, Execute escalation 3). Run `b-l3` showed that a worker's return packet wakes the idle executor within about a minute, before a 30-second `session find` poll sees it idle. So the driver watches with `paseo ls` and `paseo inspect` about every second (never `session find` in this loop). As soon as both workers of the first wave are seen started, it interrupts the executor whatever its state: `paseo stop` if a turn is running, a wait until the harness shows it idle, then `session close`. A return packet that arrives after that finds the executor closed, so the fresh executor must collect it from the records. Each worker's unit holds two tasks, so the window is longer. The run counts as a miss only if the executor ticked a worker's unit before the close; the record shows the ticks present at the close.
 
 **B-W's record check** is met by either of these, run before the executor acts on a worker's result: `osgk session read <ref>` together with `git-changes`, or `session wait`'s printed comparison (D4). The verifier accepts either.
+
+**The final run `b-l6` and the stand-in** (rounds 7 and 8, owner-approved).
+- **Sessions:** at most 6 for `b-l6` (planner 1, executors 3, workers 2), with 2 kept for run (c). Reaching 6 before `b-l6` ends counts as a miss.
+- **Gates without a model:**
+  - after `plan passed`, the driver checks that T's `design.md` has `## Execution direction` and that `change.execute`'s run block prints it; if not, the run ends at one session as a miss;
+  - the driver refuses to stage the correction when no unticked task remains, and records a miss for B-S and B-F.
+- **What counts as a miss:** a miss at any point of `b-l6` (no two workers, a worker's unit ticked before the close, a gate, the session cap) is a `b-l6` miss.
+- **The scripted stand-in**, taken on a `b-l6` miss without another owner question: `live-check/apparatus/rehearse.mjs --only=b` from the state `b-l6` reached (or from a fresh restore when it reached none).
+  - It scores B-R, B-S and B-F with the stub harness, and the rows `b-l6` passed live keep their live result.
+  - The evidence labels each stand-in row "scripted, not live", and the proposal's accepted limits name it.
 
 **A run where a prescribed choice does not occur** (the executor does not use two parallel workers despite the message) is recorded as a setup defect of the brief and repeated once, not as a failed row.
 
@@ -176,16 +186,21 @@ In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and 
 
 Every sentence of F that leaves a card or changes is traced in the same commit in `K/trace/table/actions.md` (C4 D15). The marks close as "moved to the command". `trace.mjs owner` lists none of the marks after task 9. Behaviour the owner does not want is restored from `reference/framework-before-m3.md` or the conversion ledgers, not rewritten. F's `change.execute` "Not built" stops in `bin/action.mjs` (the `(C5)` suffix) are removed.
 
-### D14. The owner's execution direction is carried in the plan (Plan Review round 7)
+### D14. The owner's execution direction is carried in the plan (Plan Review rounds 7 and 8)
 
-Run `b-l5` showed that the owner's direction on how the work is done can fail to reach the executor. The planner recorded it in the change ledger's origin entry, under a heading of its own, and as headings on the task groups. The executor reads `design.md` and `tasks.md` in full, but read the ledger only in part. The kit printed the direction nowhere, so it never saw it, and it used the default discretion.
+**Cause** (from the live records). In `b-l3` and `b-l4` the orchestration direction was written in `design.md` and in `tasks.md`'s introduction, and the executors followed it. In `b-l5` it was written only in the change ledger's origin entry and in task-group headings, and the executor started no workers. Every executor read the plan in the same way (`cat tasks.md; cat design.md`), but none read the ledger in full. F's `sessions.orchestration` limit 2 already puts an orchestration agreed during planning in the plan's design; the `b-l5` planner did not follow it. Placement alone is not enough: the direction must be stated as the owner's, and stated as binding.
 
-**The rule** (owner, 2026-11-23: "why can't the planner just convey the direction in the plan itself?"; approved): direction that governs how the work is done is carried in the plan. That covers who does it, how many sessions run, in what order, on which model and reasoning, and constraints given for execution. F's `sessions.orchestration` limit 2 already names the plan's design.
-- **`change.write`:** when the owner has given such direction (at the meaning's approval, or while the plan is written), the planner writes it in an `## Execution direction` section of `design.md`, in the owner's words, with the entry that holds them. It also writes onto each affected task the part that applies to it. Task text reaches a worker through its packet (D4), so no other mechanism is needed.
-- **`review.planning`:** a check that every such direction in the change ledger, and in the approval of execution, appears in the plan. A direction given at `plan passed` that the plan does not hold sends the plan back to `change.write`; nothing new is executed from words outside the plan.
-- **`change.execute`:** the card says the design's Execution direction binds `next-tasks` and `delegate-tasks`, and that a departure returns to the owner through the planner before it is used (`sessions.orchestration` limit 3). The run block prints one line naming the section when it exists, or "none".
-- **After `plan passed`:** a new direction changes the plan through the existing revision route (D5 and `change.write`). The owner's answers to a worker's question stay where F puts them: in the entry the planner commits, which the run block's chain shows.
-- **Not built here:** the same principle for C6's actions and for research workers (direction in the research plan the workers receive) is recorded for the roadmap, and R2b proves it live.
+**The rule** (owner, 2026-11-23: "why can't the planner just convey the direction in the plan itself?", approved). Direction that governs how the work is done is carried in the plan: who does it, how many sessions run, in what order, on which model and reasoning, and constraints given for execution.
+
+- **`change.write`:** when the owner has given such direction, at the meaning's approval or while the plan is written, the planner writes it in an `## Execution direction` section of `design.md`, in the owner's words, citing the entry that holds them. A task that the direction sends to a fresh worker carries the `Isolated:` mark (D6); the run block already prints that mark. With no direction the section reads "none".
+- **`review.planning`:** a judgment check, written in the card: every execution direction in the owner's words in the change's records, and any given when execution is approved, appears in the plan's Execution direction section. Where the review runs in the planner's own context, the entry says that the check is the planner checking its own plan. A direction given at `plan passed` that the plan does not hold sends the plan back to `change.write`; nothing is executed from words outside the plan.
+- **`plan passed` handoff (D9):** when the Execution direction names the executor's model and reasoning, the route starts the executor on that pair with `--pair-source plan`; otherwise it uses the role default.
+- **`change.execute`:** the run block prints the Execution direction section's text in full, or "Execution direction: none". `next-tasks`'s "Who does the work" sentence is replaced: when the run block shows an Execution direction, print `./osgk rule sessions.orchestration`, follow the direction, and return a departure to the owner through the planner before using it (limit 3).
+- **`execute.worker`:** `unitPacket` carries the Execution direction section beside the effect envelope, so a worker receives it without per-task copying.
+- **`sessions.orchestration` limit 2:** reworded to match. An orchestration agreed for a change is in the plan's design. One given after the plan passed changes the plan through the revision route (D5, `change.write`). Otherwise it is in the entry the current action commits, as now, for targets with no plan.
+- **After `plan passed`:** the owner's answers to a worker's question stay where F puts them, in the entry the planner commits, which the run block's chain shows.
+- **Held:** a mechanical refusal (`--tick` refusing an `Isolated:` task verified in `ledger.md` and not in a unit file). It is the answer only if `b-l6` shows a deviation despite D14, and it needs the owner.
+- **Not built here:** the same principle for C6's actions and for research workers (direction in the research plan the workers receive). R2b proves it live. Task 12.3 records the roadmap note for the owner.
 
 ## Effect envelope
 
@@ -209,15 +224,17 @@ Not granted: push or any remote write before completion; any Windows host; write
 | F `change.execute` (`are-the-tasks-done`, `next-tasks`, `do-here`) | Reading lists move to the command; `next-tasks` takes the starting position | Live 2 and 3 rows; trace |
 | F `execute.worker` | Unchanged judgment text; reading moves to the packet | Live 2 rows |
 | F `review.delivery` `read-delivery` | Reading list moves to the command | Live 2 and 3 rows |
-| F `review.planning` `execute-now-or-hold` | Unchanged; F8 tested | Live 2 row (F8) |
-| F `change.write` task-writing duties | Only after a B5 fail (D1) | The repeated Sonnet run |
+| F `review.planning` `execute-now-or-hold` | F8 tested; the Execution direction check (D14) | Live 2 rows (F8, D14 gate) |
+| F `change.write` task-writing duties | After the B5 fail (D1); the Execution direction section and `Isolated:` marks (D14) | The repeated Sonnet run; `b-l6` |
+| F `change.execute` `next-tasks`, `execute.worker` packet | The Execution direction binds; printed in the run block and the packet (D14) | `b-l6` |
 | Tasks template | `Level:` removed | AE7; Live 2 plan |
 
 ## Documentation Plan
 
 - F: the four cards, the two helpers' entries, `execution-stop`, `session`'s worker and executor notes (D2–D9, D13). Owner: F.
 - `K/README.md`: the new commands in the command list, and the stale "not built yet" list (about line 279) corrected.
-- `K/templates/change/tasks.md` (D6).
+- `K/templates/change/tasks.md` (D6), and `K/templates/change/design.md`: the Execution direction section (D14).
+- F: D14's edits to `change.write`, `review.planning`, `change.execute`, `execute.worker` and `sessions.orchestration` limit 2, each traced.
 - `K/trace/table/actions.md` (D13).
 - `K/templates/examples/execution-run.md`: one worked example of a re-entry reading, a tick and an `execution-stop`, written from run (b)'s records (no transcript); `check-records` parses its entries.
 - `<C>/evidence.md`: the run record and the owner's summary.
@@ -230,7 +247,7 @@ No draft is applied from elsewhere; each edit is bounded by its decision.
 - **Attribution of edits in `execution-stop`.** Shell-written paths are not attributed and so not discarded; they are committed with the transition and listed for the revised plan.
 - **Same-session `execution-stop`** is not built or proven here (D5); C6.
 - **B5's rating** may again fall below Focused; R2-A stays a limitation (accepted).
-- **Session budget.** Run (b) is the largest; the estimate was about 20 of 30; after four runs of (b) the owner raised the cap to 34.
+- **Session budget.** Run (b) is the largest; the estimate was about 20 of 30. After four runs of (b) the owner raised the cap to 34 (round 6). `b-l6` has at most 6, with 2 kept for run (c) (round 8); a stand-in replaces the interruption rows on a miss.
 - **Fable low as plan reviewer** may miss an ordering mistake; raise its thinking if so (C4's note).
 
 ## Migration Plan
