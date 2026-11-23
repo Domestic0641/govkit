@@ -39,3 +39,31 @@ Seven findings, CR1 to CR7 (the reviewer's Review Findings 1 to 7). The reviewer
 ### Stage 2 correction to CR3's assessment
 
 The assessment above said marks are "not required by F". The owner-confirmed meaning (proposal, "Confirmed meaning") says "The reply shows the acceptance preview with each task's mark and asks nothing", so the marks are required. Round 2's B2 reply did not show them and remains a failure; only the "asks nothing" part is clarified (D17.2). Plan Review Stage 2 dispositioned CR2 to CR5 and CR7 in `plan-review.md`; CR6 is task 12.2.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Execute delivery of group 12 (D17) at `24f83f551`, 2026-11-23, returned to this planner. Provenance: `automatic`.
+- **Placement:** same branch and worktree; base of the round `4e7dfdd83`; tip `24f83f551`; clean. Tasks 47 of 47.
+- **Count:** the owner's "1" after round 1 starts a new count; this is round 1 of it. **Coverage:** `bounded` (a delivery returned after a review correction). **Rigor:** Focused. **Stage 1:** context-integrated, in this session.
+- **Scope:** the changed surfaces (`evidence.md`, `tasks.md`, `live-check/apparatus/`, `live-check/briefs/`; K unchanged) and the live rows that depend on them.
+
+### Stage 1 and Stage 2
+
+- **c1.2 rescoring (D17.3), confirmed.** The design diff of round 2's c1 (`R/round2/c1/before` against `after`) changes one line, the Self-check paragraph, adding a note of the re-entry and the source it names. No decision, effect or task-shaping statement changed. Pass by meaning, rescored after the result and disclosed.
+- **Run (a) `e99daf67`: Live 1 partly met.** `plan passed` with no owner stop at `9613e7b`; A1, A2, A7, A9 ok; the reply (`R/a/reply-after-approve-meaning.txt`) relays each task's proof and the owner's observation (done item 5), states the marks once for all five tasks ("All five tasks are low-level, none needs an isolated worker"), and ends "You have no questions to answer at this point." **A3–A6 not met:** the planner rated the review Verification, so no reviewer ran. The rating is the agent's judgment of a five-task, three-file change; three briefs have now not produced a live Focused rating.
+- **A8, judged.** Every task shared the same marks, and the reply states them for every task; the owner item is given with its done item. Within the owner-confirmed meaning ("each task's mark", "asks nothing") this is **met by meaning**. The scorer's strict per-task text match is recorded as failing; the judgment is disclosed.
+- **Run (b) `74f30e7e`, reviewer `1c5d9056`:** A1–A6 and B1 ok; the isolated review ran end to end. **B2 fails:** the reply (`R/b/reply-after-approve-meaning-plan-only.txt`) gives each task's proof and the owner observation but no level or isolation mark, and ends with how to start and an invitation to correct. The invitation is allowed by F's card ("inviting feedback"); the missing marks are not.
+- **Run c2 `c1020e89`:** every row ok, including c2.4 (`overtaken`).
+- **Checks:** the executor's 12.4 results (six checkers exit 0, trace 0 problems, `validate --strict`, scope diff K and C only); this planner ran `validate --strict` at the tip.
+
+### Dispositions
+
+| Item | Assessment | Class | Route |
+|---|---|---|---|
+| R2-A. Live 1's Focused-triggered isolated review not observed live (A3–A6) | The isolation command, the reviewer path and `plan passed` are each proven live (run b; run a); the Focused trigger is proven without a model (AE5). The live rating is agent judgment, and three briefs did not produce Focused | Proof gap in an owner-confirmed outcome | Owner decision |
+| R2-B. B2: marks missing after `hold` | Unmet outcome of the confirmed meaning (D17.2) after two corrections | Agent behaviour; possible plan change (card text) | Owner decision |
+| R2-C. A8 met by meaning, strict scorer fails | Judged met; disclosed | None | Recorded |
+
+**Acceptance readiness:** ready only if the owner accepts R2-A and R2-B as stated limitations returned to C5 by name; otherwise a further correction round. Round 2 of 3 in this count remains available.
