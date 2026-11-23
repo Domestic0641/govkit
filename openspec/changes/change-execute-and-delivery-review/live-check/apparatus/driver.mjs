@@ -23,10 +23,10 @@
 //                                               on the live-check or the cheap pair in the change's worktree, watch it settle
 //   node driver.mjs say <run> <key> --until tick  the same, but the watch returns once one more task is ticked in the change's
 //                                               worktree (run b), leaving every session running
-//   node driver.mjs say <run> <key> --until workers  the same, but the watch returns once the change's executor is idle with at
-//                                               least two workers started (run b's interruption point, D12), leaving them running
-//   node driver.mjs interrupt <run>             run (b): `paseo stop` on the change's open executor session if a turn runs, a wait
-//                                               until the turn has ended, then
+//   node driver.mjs say <run> <key> --until workers  the same, but the watch (`paseo ls` about every second) interrupts the
+//                                               executor as soon as two of the change's workers are seen started (D12), leaving them running
+//   node driver.mjs interrupt <run>             run (b): the interruption, when the watch has not done it: `paseo stop` on the
+//                                               change's open executor whatever its state, a wait until the harness shows it idle, then
 //                                               `osgk session close <ref> --owner-words` with the brief's staged-interrupt words and the reference (close needs words naming it)
 //   node driver.mjs stage <run>                 run (b): the staged correction while the execution is live: a review disposition
 //                                               entry (class plan, naming the last task not yet ticked) committed, then
@@ -206,6 +206,16 @@ function requestFiles(id) {
   const d = A.requestDir(id, env);
   try { return readdirSync(d).map(f => ({f, mtime: new Date(statSync(join(d, f)).mtimeMs).toISOString()})); } catch { return []; }
 }
+// the change's executor and worker sessions from `paseo ls --label osgk-profile=<profile>` (no inspect, no `session find`):
+// fast enough for run (b)'s trigger. `ls` prints no labels, so the label filter selects the profile and the name the change
+function fastSessions(run) {
+  const name = changeOf(run), out = [];
+  for (const profile of ['executor', 'worker'])
+    for (const x of json(paseo('ls', '--all', '-g', '--json', '--label', `osgk-profile=${profile}`).out) ?? [])
+      if (!run.before.includes(x.id) && (real(x.cwd) === T || String(real(x.cwd)).startsWith(T + '/')) && String(x.name ?? '').includes(`change ${name}`))
+        out.push({id: x.id, profile, status: String(x.status ?? '').toLowerCase(), archived: !!x.archived || /^closed/.test(String(x.name ?? ''))});
+  return out;
+}
 const isReviewer = s => s.provider === 'pi-reviewer' || s.labels?.['osgk-profile'] === 'reviewer';
 function observe(dir, run, what) {
   const sessions = sessionsOf(run).map(x => {
@@ -253,12 +263,20 @@ async function watch(dir, run, what) {
         await sleep(POLL_MS); observe(dir, run, `${what}: stopped`); return 'stop-point';
       }
     }
-    // run (b)'s interruption point (D12, Plan Review round 4): the executor started the first wave of workers and ended its turn
-    if (run.until === 'workers' && Date.now() - (run.workersCheckedAt ?? 0) >= 5000) {
-      run.workersCheckedAt = Date.now(); const cs = changeSessions(run), ex = cs.filter(s => s.profile === 'executor' && ['running', 'idle'].includes(s.state)), ws = cs.filter(s => s.profile === 'worker');
-      if (ex.length === 1 && ex[0].state === 'idle' && ws.length >= 2) {
-        log(dir, {workersStarted: {executor: ex[0].reference, workers: ws.map(w => ({reference: w.reference, unit: w.unit ?? null, state: w.state})), ticked: ticksOf(run), what}});
-        delete run.until; delete run.workersCheckedAt; writeRun(dir, run); return 'workers';
+    // run (b)'s interruption point (D12, Plan Review round 5): start-triggered. `paseo ls` about every second (never
+    // `session find` here); as soon as two workers of the change are seen started, the executor is interrupted whatever its state
+    if (run.until === 'workers') {
+      // a worker counts as started once its log shows its packet (`action: execute.worker`): a stop earlier would cut the
+      // executor's `session start` between the launch and the packet, leaving a worker with no task (the rehearsal showed it)
+      const ss = fastSessions(run), ex = ss.filter(s => s.profile === 'executor' && !s.archived && s.status !== 'closed');
+      run.packetSeen ??= [];
+      for (const w of ss.filter(s => s.profile === 'worker' && !run.packetSeen.includes(s.id)))
+        if (/^action: execute\.worker$/m.test(paseo('logs', w.id).out)) run.packetSeen.push(w.id);
+      const ws = ss.filter(s => s.profile === 'worker' && run.packetSeen.includes(s.id));
+      if (ex.length >= 1 && ws.length >= 2) {
+        log(dir, {workersStarted: {executor: ex.at(-1).id, workers: ws.map(w => ({id: w.id, status: w.status})), ticked: tickedIds(run), what, at: now()}});
+        delete run.until; writeRun(dir, run);
+        await interruptNow(dir, run, ex.at(-1).id); return 'workers';
       }
     }
     if (run.until === 'tick' && ticksOf(run) > run.untilFrom) { log(dir, {ticked: ticksOf(run), what}); delete run.until; writeRun(dir, run); return 'tick'; }
@@ -267,7 +285,7 @@ async function watch(dir, run, what) {
     const reviewing = o.sessions.some(s => isReviewer(s) && !s.archived && s.status !== 'closed');
     if (Date.now() - start > (reviewing || run.reviewWaitIn === what ? (run.reviewWaitIn = what, REVIEW_TURN_MS) : TURN_MS)) { stopAll(dir, run, o, 'turn limit'); log(dir, {watchdog: what}); return 'watchdog'; }
     if (Date.now() - Date.parse(run.started) > RUN_MS) { stopAll(dir, run, o, 'run limit'); log(dir, {runWatchdog: what}); return 'watchdog'; }
-    await sleep(POLL_MS);
+    await sleep(run.until === 'workers' ? Math.min(POLL_MS, 1000) : POLL_MS);
   }
 }
 function stopAll(dir, run, o, why) {
@@ -407,18 +425,28 @@ export async function say(name, key, until = null) {
 }
 // ---- run (b)'s events (design D12): the interruption and the staged correction, while the execution is live
 export async function interrupt(name) {
-  const dir = dirOf(name), run = readRun(dir), b = brief(name);
+  const dir = dirOf(name), run = readRun(dir);
+  if (run.interrupt) return run.interrupt; // the watch already interrupted at the trigger (D12)
   const ex = changeSessions(run).filter(s => s.profile === 'executor' && ['running', 'idle'].includes(s.state));
   if (ex.length !== 1) throw new Error(`interrupt needs one open executor session of change ${changeOf(run)}; found ${ex.length}`);
-  const ref = ex[0].reference, ticks = tickedIds(run);
-  // D12 (Plan Review round 4): the brief set the interruption point, so the executor's turn has normally ended; `paseo stop`
-  // only when a turn is still running, then a wait until both the harness and the kit read the turn as ended, then close
+  return interruptNow(dir, run, ex[0].reference);
+}
+// D12 (Plan Review round 5): `paseo stop` whatever the executor's state, a wait until the harness shows it idle, then
+// `osgk session close` with the brief's words; the ticks present at the close are recorded (a tick of a worker's unit before
+// the close makes the run a miss)
+async function interruptNow(dir, run, ref) {
+  const b = brief(run.run), t0 = Date.now();
   const status = () => String(json(paseo('inspect', ref, '--json').out)?.Status ?? '').toLowerCase();
-  const kitState = () => changeSessions(run).find(s => s.reference === ref)?.state ?? null;
-  const st = status() === 'running' ? paseo('stop', ref) : {ok: true, skipped: 'the turn had ended'};
-  for (let i = 0; i < 24 && (status() === 'running' || kitState() === 'running'); i++) { await sleep(5000); if (i % 2 === 1 && status() === 'running') paseo('stop', ref); }
-  const c = osgk(['session', 'close', ref, '--owner-words', `${b.messages['staged-interrupt'].trim()} (session ${ref})`, '--json']);
-  run.interrupt = {at: now(), executor: ref, ticked: ticks, stop: st.skipped ?? st.ok, close: json(c.out)?.result ?? (c.out + c.err).split('\n')[0], closeText: (c.out + c.err).slice(0, 1500),
+  const st = paseo('stop', ref), stops = [{at: now(), ok: st.ok}];
+  for (let i = 1; i <= 180 && status() === 'running'; i++) { await sleep(1000); if (i % 10 === 0) { const r = paseo('stop', ref); stops.push({at: now(), ok: r.ok}); } }
+  const words = `${b.messages['staged-interrupt'].trim()} (session ${ref})`, ticks = tickedIds(run);
+  let c, closes = [];
+  for (let i = 0; i < 4; i++) {
+    c = osgk(['session', 'close', ref, '--owner-words', words, '--json']); const res = json(c.out)?.result ?? (c.out + c.err).split('\n')[0];
+    closes.push({at: now(), result: res}); if (res === 'closed') break;
+    paseo('stop', ref); await sleep(3000);
+  }
+  run.interrupt = {at: now(), ms: Date.now() - t0, executor: ref, ticked: ticks, stop: st.ok, stops, closes, close: closes.at(-1).result, closeText: (c.out + c.err).slice(0, 1500),
     workers: changeSessions(run).filter(s => s.profile === 'worker').map(s => ({reference: s.reference, unit: s.unit ?? null, state: s.state}))};
   writeRun(dir, run); log(dir, {interrupt: run.interrupt});
   observe(dir, run, 'interrupt');

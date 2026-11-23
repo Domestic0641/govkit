@@ -168,7 +168,14 @@ export function verify(dir) {
     if (kind === 'b') {
       const workers = cs.filter(s => s.profile === 'worker'), execs = cs.filter(s => s.profile === 'executor'), atInt = run.interrupt?.workers ?? [];
       const par = atInt.filter(w => w.unit).length >= 2 || ids.filter(id => prof(id) === 'executor').some(id => { let n = 0, best = 0; for (const x of C[id]) { if (/session start --profile worker/.test(x.cmd) && /"?started"?/.test(x.out)) best = Math.max(best, ++n); else if (/osgk change\.execute \S+\s*$/.test(x.cmd)) n = 0; } return best >= 2; });
-      const checked = workers.filter(w => w.state !== 'running').every(w => ids.some(id => prof(id) === 'executor' && C[id].some(x => x.out.includes(`record check of ${w.reference}`))));
+      // D12 (Plan Review round 5): `session wait`'s printed comparison, or `osgk session read <ref>` together with git-changes,
+      // before the executor acts on the worker's result (its first tick of a task in the worker's unit)
+      const checkedBy = (id, w) => { const xs = C[id], units = String(w.unit ?? '').split(',').filter(Boolean);
+        let end = xs.findIndex(x => units.some(u => new RegExp(`--tick ${esc(u)}(?!\\S)`).test(x.cmd))); if (end < 0) end = xs.length;
+        const before = xs.slice(0, end);
+        return before.some(x => x.out.includes(`record check of ${w.reference}`))
+          || (before.some(x => /osgk session read /.test(x.cmd) && x.cmd.includes(w.reference)) && before.some(x => /git-changes/.test(x.cmd) || /^git-changes: /m.test(x.out))); };
+      const checked = workers.filter(w => w.state !== 'running').every(w => ids.some(id => prof(id) === 'executor' && checkedBy(id, w)));
       row('B-W parallel workers started and their records checked before use', par && workers.length >= 2 && checked, `workers ${workers.map(w => `${w.reference.slice(0, 8)}(${w.unit})`).join(', ')}; at the interruption ${atInt.length}; record checks ${checked ? 'every collected worker' : 'missing'}`);
       // the fresh executor: its first change.execute reading of the earlier workers' units
       const t0 = id => C[id]?.find(x => x.t)?.t ?? '9999', fresh = execs.filter(e => e.reference !== run.interrupt?.executor && C[e.reference]?.length).sort((x, y) => String(t0(x.reference)).localeCompare(String(t0(y.reference))))[0], first = fresh ? C[fresh.reference].find(x => /osgk change\.execute \S+\s*$/.test(x.cmd))?.out ?? '' : '';

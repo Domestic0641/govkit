@@ -69,6 +69,7 @@ async function turn(id, prompt) {
   applyRequests(m);
   add(m, msg('user', [{type: 'text', text: prompt}]));
   appendFileSync(join(dirOf(id), 'log.txt'), `> ${prompt.split('\n')[0]}\n`);
+  appendFileSync(join(dirOf(id), 'full.txt'), `[User] ${prompt}\n`); // as `paseo logs` shows each message the session receives
   const bin = join(HOME, 'bin'); mkdirSync(bin, {recursive: true});
   writeFileSync(join(bin, 'paseo'), `#!/bin/sh\nexec "${process.execPath}" "${SELF}" "$@"\n`, {mode: 0o755});
   const env = {...process.env, PASEO_AGENT_ID: id, PI_SESSION_FILE: m.file, PATH: `${bin}:${process.env.PATH}`};
