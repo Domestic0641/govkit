@@ -109,3 +109,10 @@ Otherwise Haiku matched the Sonnet run task for task, with no stall and no quest
 ## 2.5 The checkers
 
 - `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` each exited 0 with no problem reported.
+
+## 3.1 `change.write` tightened
+
+- **The cause it answers:** the only cause named was 2.2's scoring fail: task D.1's proof required the code's exact text, but the draft the task applied had `\"` in its place. The owner named no unapproved decision. Haiku's stale-comment gap (2.3, item 2) did not affect the Sonnet verdict, so it is not answered here.
+- **F, `change.write` › `write-plan` › "Proofs":** one sentence was added: "When a task copies or applies material the plan holds (a draft, a quoted text, a list of values), check that the material as written passes the task's proof, and correct whichever of the two is wrong before the plan is written." It is traced as a "New text" row in `K/trace/table/actions.md` (`change.write`).
+- **`K/templates/change/tasks.md`:** the D.1 proof guidance gains "the draft as written passes this proof".
+- **Checkers:** `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` all passed. Before the row was fixed, `trace.mjs check` flagged the first form of the row ("names no step"); the row was corrected to that format.

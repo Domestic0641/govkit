@@ -34,7 +34,7 @@ Design D1 is the specification. B5 runs before any of groups 4 to 9 is built.
 
 Design D1, "After a fail", is the specification. Group 3 applies when 2.2's verdict is fail or the owner named an unapproved decision at the gate. Otherwise tick 3.1 and 3.2 with the Result "not applicable: B5 passed" and go on.
 
-- [ ] 3.1 Tighten F's `change.write` step that writes the tasks, and the guidance in `K/templates/change/tasks.md`, limited to the causes 2.2's scoring or the owner's answer names; trace each sentence. A cause outside those duties returns to the planner for a roadmap update and stops execution. Proof: each changed sentence maps to a named cause; the checkers pass. Depends on: 2.4.
+- [x] 3.1 Tighten F's `change.write` step that writes the tasks, and the guidance in `K/templates/change/tasks.md`, limited to the causes 2.2's scoring or the owner's answer names; trace each sentence. A cause outside those duties returns to the planner for a roadmap update and stops execution. Proof: each changed sentence maps to a named cause; the checkers pass. Depends on: 2.4.
 - [ ] 3.2 Repeat the Sonnet run once: restore T to its state before planning, rebuild with the tightened K, plan with the same brief, run the B5 packet on the live-check pair, score by D1. Proof: the table and verdict in `<C>/evidence.md`; a second fail returns to the planner. Depends on: 3.1.
 - [ ] 3.3 Run the checkers. Commit this group.
 

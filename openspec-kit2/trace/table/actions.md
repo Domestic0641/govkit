@@ -307,6 +307,7 @@ Element trace: `history/adopted-drafts/change.mapping.md`, section `change.write
 | `write-plan`: "Before you plan a live behaviour check, print `./osgk rule evidence.live-behaviour-check`." | The line that names the fetched rule | design D3 |
 | `write-plan`: "`plan.progress` shows which tasks are ticked." | The step names the fact it uses and says why | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 | `write-plan`: "Work to this list; `review-plan-fidelity` checks the plan against it." | One list for the artifact: its author works to the list that the self-check checks | placement model, "One list for each artifact" |
+| `write-plan`: "When a task copies or applies material the plan holds (a draft, a quoted text, a list of values), check that the material as written passes the task's proof, and correct whichever of the two is wrong before the plan is written." | In experiment B5 a task's proof required the code's exact text, but the draft the task applied had `\"` in its place. Both executors followed the draft, and the proof failed | design D1 ("After a fail") of change `change-execute-and-delivery-review`; its evidence 2.2 and `plan-review.md`, "B5 owner decision" |
 
 ## review.planning
 
