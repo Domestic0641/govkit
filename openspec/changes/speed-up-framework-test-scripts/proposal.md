@@ -18,13 +18,16 @@ packet's [evidence](../../../improvements/archive/2026-11-23-speed-up-framework-
 
 ## What Changes
 
-1. **Cheaper slow groups (the priority).** Profile every group first. Then
-   rework `check-session` 21, `check-records` 8, `check-interface` 7,
-   `check-actions` 7, 14 and 16, and any other group over 15 s in the profile:
+1. **Cheaper slow groups (the priority).** Profile every group first and
+   record the measured cause of each slow one. Then rework `check-session` 21,
+   `check-records` 8, `check-interface` 7, `check-actions` 7, 14 and 16, and
+   any other group over 15 s in the profile, choosing for each group the
+   technique that removes its recorded cause:
    - build fixture repositories, worktrees and stub Paseo setups once per
-     group, then copy or reset them for each case;
+     group and give each case a correct fresh copy;
    - replace real waits and `sleep` polling with the existing `fakeClock` or
-     short `OSGK_*_MS` limits;
+     short `OSGK_*_MS` limits, adding an injection point where a wait is
+     hard-coded;
    - call functions in the same process where a case does not need to prove
      the separate command's behaviour.
    No group may prove less than before.
@@ -34,8 +37,8 @@ packet's [evidence](../../../improvements/archive/2026-11-23-speed-up-framework-
 3. **The affected-checkers rule.** After each task group, run only the
    checkers for the area that changed; run the full set before the delivery
    handoff and after the merge with `main`. Written once in `K/README.md`
-   (checkers section) and `K/docs/test-environment.md`, so future plans (C6,
-   R2b, C7) can point to it. C5's plan is not edited.
+   (checkers section); `K/docs/test-environment.md` uses the runner and links
+   to it, so future plans (C6, R2b, C7) can point to it. C5's plan is not edited.
 
 ## Capabilities
 

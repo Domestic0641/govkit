@@ -33,17 +33,33 @@ Before any rework, after rebasing onto `main` with C5 merged, run every
 checker with per-group timing (the runner of D5 is built first for this
 reason) and record the table in `evidence.md`. The rework set is the six named
 groups plus every other group over 15 s in that profile, including any
-`check-execute` group. For `check-records` 8 and the `check-actions` groups,
-whose causes are not yet known, record the cause found (process starts, git
-fixtures, timers or computation) beside the timing before changing them.
-Alternative rejected: rework only the named groups. The profile may show C5
-moved the cost elsewhere.
+`check-execute` group. Groups are identified by name and re-resolved to their
+numbers after the rebase, since C5 may renumber them. For every selected group
+record the measured cause (process starts and how many, git fixture builds,
+real waits and where they come from, or computation) beside its timing before
+changing it; the rework of each group targets that recorded cause, not a fixed
+technique. Plan Review round 1 found, for example, that `check-session` 21
+already runs on `fakeClock` (its cost is likely the ~16 repository, worktree
+and stub builds and a stub `node` process per poll step), and that
+`check-interface` 7's `sleep 0.25` loops wait on a detached `closeSelf`
+process whose 2 s polling is hard-coded in `session.mjs`. Take the best of two
+runs for each timing and note the host load. Alternative rejected: rework
+only the named groups. The profile may show C5 moved the cost elsewhere.
 
 ### D2. The claim inventory proves nothing is lost
 
 Before editing a group, record its inventory in `evidence.md`: the group
-number and name, each case label or message passed to `expect`/problem pushes,
-and the count of assertion sites. After the rework the inventory must match
+number and name, each case label or failure message, and the count of
+assertion sites. Assertion sites are every form the checker uses to record a
+problem: `expect(...)` and direct `problems.push`/`p.push` in
+`check-actions`, `check-session` and `check-interface`, and `eq(...)`,
+`refused(...)` and direct pushes in `check-records`; the executor lists any
+other helper form found in a reworked group. Every process-to-function move
+(D4) is listed in `evidence.md` with the case and the reason its claim
+concerns the logic, not the command. When any `check-interface` group is
+reworked, the inventory also records `check-interface` group 9's captured
+`OUTPUTS` count and the set of captured commands before and after; the set
+must not shrink, since group 9 checks every output the other groups capture. After the rework the inventory must match
 item for item; a renamed message is listed as a rename with its old and new
 text. The executor reviews the group's diff and confirms no assertion is
 removed or weakened (no condition loosened, no case dropped, no subprocess
@@ -54,11 +70,20 @@ see D4). The inventory is a one-off record, not a durable test.
 
 Where a group builds the same git repository, worktree, copy of K or stub
 Paseo for each case, build one template per group in its temporary folder and
-give each case a fresh copy (`cpSync` with `recursive`) or a reset
-(`git reset --hard` plus `git clean -fdx` on the template's commit). Cases
-that mutate shared state (stub `agents.json`, call logs) get their own copy of
-those files. Fixtures are never shared across groups, so a subset run still
-works and group order stays irrelevant.
+give each case its own fresh copy; never reset a shared fixture with
+`git reset`/`git clean`, which does not undo ref, branch, config, index or
+worktree-list changes. Linked worktrees need care, because a copied
+worktree's `.git` file points at the template by absolute path. Copy only the
+main repository (`cpSync` recursive, or `git clone --local`) and add the
+worktree per case with `git worktree add`, or run `git worktree repair` in the
+copy; then confirm the case's worktree resolves inside its own copy. Per-case
+names that key state (for example group 21's change name `c<n>` and branch
+`change/<k>`) are either kept per case on the copy or created per case after
+the copy. Cases that mutate shared stub state (`agents.json`, call logs) get
+their own copy of those files. Fixtures are never shared across groups, so a
+subset run still works. Group order matters only where a group reads what
+others captured (`check-interface` group 9, see D2); the runner always runs a
+checker's groups in its own order.
 
 ### D4. Time without waiting
 
@@ -66,8 +91,10 @@ Replace real waits and `sleep 0.25` polling with the existing `fakeClock`
 passed through the code's existing clock parameter (`c`), or, where the case
 runs a separate process, with short `OSGK_*_MS` limits that keep the same
 ordering (for example grace < stall < timeout stays true). Where production
-code has no clock or limit injection point for a wait, add only the injection
-point, defaulting to today's value; do not change behaviour. Call the exported
+code has no clock or limit injection point for a wait (for example the 2 s
+polling in `session.mjs` that `check-interface` 7 waits on), add only the
+injection point (an `OSGK_*_MS` variable or clock parameter), defaulting to
+today's value; do not change behaviour. Call the exported
 function in-process only when the case's claim is about the logic, not about
 the command's argv, exit code, stdout or environment handling; keep at least
 one subprocess case per command that a group already covers through a
@@ -76,8 +103,9 @@ subprocess.
 ### D5. The runner `K/bin/check-all.mjs`
 
 - `node K/bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>]`. With no
-  argument it runs every `K/bin/check-*.mjs` it finds (so `check-execute` is
-  included automatically) plus `trace.mjs check`. `<checker>` is the short
+  argument it runs every `K/bin/check-*.mjs` it finds except itself
+  (`check-all.mjs` is excluded explicitly), so `check-execute` is included
+  automatically, plus `trace.mjs check`. `<checker>` is the short
   name (`actions`, `records`, `trace`, …).
 - It translates groups to each script's own syntax (positional numbers;
   `--section=<n>` for `check-records`) and refuses a group list for a checker
@@ -87,17 +115,24 @@ subprocess.
   line prefixed with the checker and suffixed with the elapsed seconds since
   the previous result line of that checker. A summary lists each checker's
   time, total wall time, and every failing group.
-- Exit 0 only when every checker exits 0; otherwise 1.
+- For every requested group it confirms that the checker printed that
+  group's result line; a missing line (a mistyped or removed group, which the
+  checkers silently skip) is reported and counted as a failure. A
+  non-numeric group is refused before anything starts.
+- Exit 0 only when every checker exits 0 and every requested group reported;
+  otherwise 1.
 - No change to the checkers' own output format is required.
 
 ### D6. The affected-checkers rule
 
-Text, added once to `K/README.md` beside the checker list and once to
-`K/docs/test-environment.md` (a short section on the no-model checkers, which
-links to the README rule rather than repeating it):
+Text, added once to `K/README.md` beside the checker list.
+`K/docs/test-environment.md` §4 step 1, which today lists only four of the
+checkers, is replaced by `node bin/check-all.mjs` and a link to the README
+rule, so the document has one checker instruction:
 
 > After each task group, run `node K/bin/check-all.mjs` with only the
-> checkers (or groups) that cover the files the group changed. Run the full
+> checkers (or groups) that cover the files the group changed; the bin
+> table above says what each checker covers. Run the full
 > set, `node K/bin/check-all.mjs` with no arguments, before the delivery
 > handoff and again after the merge with `main`. A plan names the affected
 > checkers per task group, or points to this rule.
@@ -123,9 +158,10 @@ keeps proving the same claims (D2), so no accepted behaviour changes.
 | Claim | Proof | Where |
 | --- | --- | --- |
 | Full parallel run under 2 min, no failures | `time node K/bin/check-all.mjs` at the end, on this host, output saved | `evidence.md` |
-| Before timings | the D1 profile, same host, after the C5 rebase | `evidence.md` |
-| Each reworked group proves the same claims | D2 inventories before and after, matched, plus diff review notes | `evidence.md` |
-| Runner reports failure | run it once with a checker forced to fail (a temporary env or a deliberately bad group argument) and record exit 1 and the FAIL line | `evidence.md` |
+| Before timings | the D1 profile, same host, after the C5 rebase, best of two runs, host load noted | `evidence.md` |
+| Each reworked group proves the same claims | D2 inventories before and after, matched, the list of process-to-function moves, group 9's captured-output set, plus diff review notes | `evidence.md` |
+| Runner reports failure | run it once with a temporarily forced failing case (reverted before commit) and record exit 1 and the FAIL line; run `check-all actions:999` and record exit 1 for the missing group | `evidence.md` |
+| Runner does not start itself | a full run's summary lists no `check-all` entry | `evidence.md` |
 | Group translation | `check-all records:8 actions:7` runs only those groups | `evidence.md` |
 | Production behaviour unchanged | any added injection point defaults to today's value; the existing checkers pass | diff + full run |
 
@@ -143,15 +179,15 @@ other instruction surface changes.
 
 - `K/README.md`: add `check-all.mjs` to the bin table and the D6 rule beside
   the checker commands (task 5.1).
-- `K/docs/test-environment.md`: a short section on the no-model checkers that
-  points to the rule (task 5.2).
+- `K/docs/test-environment.md`: replace §4 step 1's checker list with
+  `node bin/check-all.mjs` and a link to the README rule (task 5.2).
 - No root, `.openspec-kit/` or `docs/` change.
 
 ## Risks / Trade-offs
 
 - **A cheaper case proves less.** Mitigated by D2 and D4's subprocess rule.
-- **Shared fixture state leaks between cases.** D3 copies per case and keeps
-  fixtures per group.
+- **Shared fixture state leaks between cases.** D3 gives each case a fresh
+  copy with its worktree resolved inside it, and keeps fixtures per group.
 - **Parallel runs contend on CPU or temp space,** making timer-based cases
   flaky. D4 removes real timers; `--jobs` allows limiting.
 - **The 2-minute target is not reached.** Report the measured figure and the
