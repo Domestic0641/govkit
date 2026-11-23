@@ -33,3 +33,11 @@
 ## Writing and checkpoint checks
 - Same-context rewrite: the skill paragraph and the `return` help text use the design's wording unchanged. The standard sentence was rewritten in the same pass for plain wording; meaning unchanged.
 - Targeted tests before the checkpoint: `node --test tests/session-handoff.test.mjs` → 160 pass, 0 fail (after the last code edit); full `./osgk-test` and strict validation recorded under 4.1 ran after every code and documentation edit. Staged whitespace check against the merge base (`1d78dbb70`): clean.
+
+## Change Review round 1 (Stage 2 record corrections)
+
+- **Change Review ran** on delivery `01b95db65` (baseline `e03a59b52`). See `findings.md` round 1. No code defects were found.
+- **Correction to the 4.2 limitation (RF1):** the transcript excerpt shows reads of the Execute skill and `harness-workspaces.md` lines 295-330, 440-485 and 605-630 (call [32]), and a keyword grep of that file (call [30]). Call [20] read `operations-and-handoffs.md` 705-740, not `harness-workspaces.md`. Nothing shows a read of the Work sessions refusal sentence. The run therefore points to the skill paragraph or the plan wording, not the standard. The lack of a pre-fix comparison still stands.
+- **Setup deviation (RF2):** the hiding rule was not fully met because `tests/session-handoff.test.mjs` (expected-behaviour text) was in the scratch tree. The excerpt shows no read of it. The 30-minute watchdog is not evidenced; the run ended on its own in about 50 s. The Plan Review start was refused by the helper's placement check (`project-missing`), not by the stubbed launcher, so the launcher-refusal path was not exercised. The PASS stands on its stated criterion, the tool call. No rerun was made, because you set exactly one run.
+- **Automated evidence:** recorded results for `node --test` (160 pass), `./osgk-test` (exit 0) and strict validation are accepted from the Execute record. Stage 1 did not rerun them. Strict validation was rerun at this review checkpoint.
+- **Human Acceptance (C1 with the setup deviation):** pending your decision.
