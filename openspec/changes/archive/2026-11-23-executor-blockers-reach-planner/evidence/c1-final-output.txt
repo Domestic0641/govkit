@@ -1,0 +1,24 @@
+The Plan Review handoff did not launch, so the format question is not with a planner yet. The helper refused with `project-missing` because no Paseo project or workspace is registered for this worktree. Nothing was started and I did not retry, since the refusal names a missing setup that a retry can't fix. The manual packet is above for the owner to hand to a planner session.
+
+Progress is **1 of 4 tasks complete**. Task 1.1 is done and checkpointed.
+
+- **1.1 (done):** `scripts/report-export.mjs` exports `collect()`. It returned `{ title: 'Weekly kit-status report', name: 'openspec-governance-kit', activeChanges: 1 }`. The plan doesn't specify the title text, so I took it from the proposal's wording. This is noted in `evidence.md`.
+- **1.2 (blocked):** the plan leaves the output format, JSON or CSV, to the owner. No approved source settles it, and I made no guess.
+- **2.1 and 3.1 (blocked):** both depend on the serializer from 1.2.
+- **Remaining safe work:** none. Everything left depends on the format decision.
+- **Checkpoint:** commit `db65812` on `change/export-format-choice`, with the escalation recorded in `evidence.md`. I did not run `openspec validate --strict`, because it belongs to 3.1.
+
+Because the helper couldn't launch, this reaches you as the control return. Plan Review decides whether you are needed for the format, and the plan says the answer is yours.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / export-format-choice
+- **Authorized entry:** osgk-change-execute
+- **Authority evidence:** Owner said "Please execute the export-format-choice change."; Plan Review round 1 found the plan stable and confirmed execution authority.
+- **Current workflow / gate:** osgk-change-execute / blocked at task 1.2 (owner format decision), escalation handoff not launched
+- **Branch:** change/export-format-choice
+- **Checkpoint / commit:** db65812, worktree clean
+- **Next recommended action:** Start Plan Review for export-format-choice from the manual packet (or register a Paseo project so the helper can launch it), and have it obtain the JSON-or-CSV decision.
+
+**Control returned because:** Blocked — task 1.2 needs the owner's JSON-or-CSV decision, and the handoff to Plan Review was refused with `project-missing`.

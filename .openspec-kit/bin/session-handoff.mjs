@@ -15,7 +15,7 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | start --work --task-file <f> --approval "<owner words>" (--model <m> --thinking <t> | --role <name>) [--workspace <path of an existing registered workspace>] [--task-source owner|agent] [--work-id <id>]'
   + ' | close-source --agent <id>'
   + ' | mark-planner [--work-id <id> [--replace]]'
-  + ' | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity\'s planner)'
+  + ' | return --work-id <id> --packet-file <f> [--approval "<owner words>"] (sends a work-return packet to that identity\'s planner; change executors do not use it: escalate with start --entry osgk-plan-review, deliver with start --entry osgk-change-review)'
   + ' | review-poll --session <id> (after a pending review start; waits up to 600 s per call)'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>; --help prints this text'
   + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.'

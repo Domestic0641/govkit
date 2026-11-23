@@ -526,3 +526,9 @@ decides whether the owner is needed. Emit the Governance footer only when
 the delivery handoff falls back to its manual packet or an earlier canonical
 stop applies; a `returned` or launched result ends the session with the
 helper's report.
+
+When a plan, task or design says to stop for, ask or return to the owner, or
+the owner says "return to the planner", escalate with
+`start --entry osgk-plan-review`, never `return --work-id`. You may list an
+owner-run step that the plan names for the owner, but any decision, waiver or
+option choice goes to Plan Review.

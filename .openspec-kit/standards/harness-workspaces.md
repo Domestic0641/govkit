@@ -720,11 +720,15 @@ repository (same Git common directory) as the returning session, and an agent
 with both styles once. The planner may run in any worktree of that repository;
 a planner in another repository is not found. The helper then delivers through
 the change route's planner checks (exactly one, `pi`), `launch-approval`
-rules and single send, and queued delivery when the planner is busy. The change route keeps its exact-worktree check. Only
-`planner-not-found` with `--approval` starts one fresh
-`planner` session (`plannerFallback: planner-not-found`); every other reason
-starts nothing and returns `manualHandoff`, so a return never starts a planner
-while one is found. The only planner being the sender is `planner-is-sender`. Concurrent approved returns are not serialized: two that
+rules and single send, and queued delivery when the planner is busy. The change route keeps its exact-worktree check. Except for
+this change's labelled executor, only `planner-not-found` with `--approval`
+starts one fresh `planner` session (`plannerFallback: planner-not-found`);
+every other reason starts nothing and returns `manualHandoff`, so a return
+never starts a planner while one is found. When the caller is the change's
+labelled executor, `planner-not-found` is refused
+(`return-from-change-executor`) with or without `--approval`, with no manual
+packet; the fix points to `start --entry osgk-plan-review` and
+`start --entry osgk-change-review`. The only planner being the sender is `planner-is-sender`. Concurrent approved returns are not serialized: two that
 both find no planner can each start one. Consumer contract: the planner, including a change executor that launched the
 work, must end its turn after launching work and wait for the return without
 polling. A busy planner gets the return once it is next idle (`queued`). A
