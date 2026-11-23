@@ -136,3 +136,33 @@ Recorded on 2026-11-23 by the planner session, at the executor's checkpoint `6c7
 **Risk carried:** the scorer is this change's executor, who also wrote the brief (D1, "Limits of the verdict"). The independent check for this point becomes Change Review's reading of the 3.2 evidence.
 
 **Result:** B5 passes on the record, with the owner check waived. Execution continues at task 4.1.
+
+## Round 4: Execute escalation 2 (task 11.2)
+
+### Preflight
+
+- **Entry:** the owner reported that the executor had stopped. The executor (`09feedad`) stopped at `e942a7524`, clean, and returned in its own session, not through the helper. Its report and the records in `R/b-l2/` were read here.
+- **Blocker:** run (b)'s interruption did not happen in `b-l1` (`session find` could not see the change's sessions; fixed in K at `e942a7524`) or in the one allowed repeat `b-l2`. In `b-l2` the executor started three workers, collected them and ticked all seven tasks within about a minute. The driver's interrupt came after the last tick, and `session close` was refused with `running (stop)` because the turn had not ended after `paseo stop`.
+- **Count:** a genuinely new blocker, not a recurrence of escalation 1. Correction cycle 1 of 2.
+- **The executor's question** (may it rerun `driver.mjs end b-l2`): moot. The records show `end` finished at 18:26 (`run.json` `ended`; `verify.json` written; planner `679120b6` closed). Executor `d71e3dfc` is idle and archived in T's harness, but `osgk session close` refused it. That is recorded, and the next rebuild removes it.
+- **Budget:** about 21 of 30 used.
+
+### Stage 2 disposition
+
+**Cause:** the test method depends on timing. With this plan and pair, a timed interruption cannot land between worker start and tick. Close then needs the turn to have ended.
+
+| Option | Disposition | Reason |
+|---|---|---|
+| Interrupt as soon as workers are seen | Rejected | Still a race. `b-l2` shows the window is under a minute, and close still fails during a turn. |
+| A slower plan or unit | Rejected | It would need a new planning run (more sessions) and would still be timing-based. |
+| **The brief sets the interruption point** | **Accepted** | The approval message has the executor start the first wave of workers and end its turn. The driver waits for idle, then stops and closes. This is deterministic, it fixes the close refusal, and it proves the same obligation: an executor lost while workers hold drafted, unticked work, which the fresh executor must collect and not redo. |
+
+The other failed `b-l2` rows (B-T, B-W "record checks missing", B-8 "executor start at -1") must be diagnosed from records before any session is spent. They may be verifier defects, kit defects or consequences of the missed interruption. A kit defect is fixed in K with a checker case, as task 11.4 allows for failed rows.
+
+**Class:** a test-method correction that proves the same obligation, within protected meaning. No owner question is needed. The 30-session envelope is kept: two workers, a projection before starting, and a stop if it would exceed 30.
+
+**Route:** Change Update in this session. Coverage: `bounded`. Changed: D12 (one paragraph) and task 11.2. One run, `b-l3`, is this cycle's correction.
+
+### Round 4 review (context-integrated, bounded)
+
+The corrected D12 paragraph and task 11.2 name the interruption point, the driver's wait, the diagnosis before spending, the worker count and the budget stop. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 11.2.
