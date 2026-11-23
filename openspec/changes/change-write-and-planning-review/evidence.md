@@ -631,3 +631,16 @@ Task 12.3 result: the reruns are made and recorded, and the failed rows are retu
 ### 12.4 The final checks
 
 check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `node K/bin/trace.mjs check` reports 0 problems. `node .openspec-kit/bin/openspec-native.mjs validate change-write-and-planning-review --strict` reports the change valid (`skip_specs`, zero deltas). `git diff 1d08bc0d9 --name-only` names only paths under `openspec-kit2/` and this change's folder. Group 12 changed only this change's folder: `live-check/` (the apparatus and the briefs), `evidence.md` and `tasks.md`. The targeted test for the apparatus change is the no-model rehearsal (task 12.1: `0 problems`), run on the final apparatus. Result: ok.
+
+## 13. Change Complete: judged stop before archive (2026-11-23)
+
+- **Entry:** osgk-change-complete, launched by the owner's "Approve and complete" (Human Acceptance 1 passed; see `findings.md`). Accepted checkpoint **A** = `876d94b0f6505c17a784261dd287f6032c6c73cb`. Target **T** = `main` = `origin/main` = `f0da21316b41424634fb99468b72b2f02bb99636` (22 commits past the merge base `1d08bc0d9`, including the archived `routing-adapter` change, R2a). Branch clean at **A**.
+- **Practice archive (step 5):** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change change-write-and-planning-review --target-ref f0da21316 --run-integration-check --json` returned `status: merge-conflict`, `mechanical: false`. No roadmap file was prepared; no archive, sync, link or roadmap effect was made. The change stays active.
+- **Conflicting paths, each classed `judgment`:** `openspec-kit2/bin/action.mjs`, `openspec-kit2/bin/check-actions.mjs`, `openspec-kit2/bin/check-interface.mjs`, `openspec-kit2/bin/check-session.mjs`, `openspec-kit2/bin/osgk.mjs`, `openspec-kit2/bin/session.mjs`, `openspec-kit2/framework.md`. None is `whitespace` or `generated`.
+- **Judgment:** protected meaning is affected. Both sides changed the same action-framework commands, session code and `framework.md`: R2a's routing adapter on **T**, and this change's `change.write`, `review.planning`, reviewer dispatch and re-entry handling. A correct merge decides how the two designs combine, and the reviewed and live-proven behaviour of this change depends on that result. This is a serious resolution, not a mechanical one.
+- **Choices (conflicting paths above):**
+  1. Keep **T**'s version of the named paths. This would drop this change's delivered edits to them.
+  2. Keep the change's version. This would drop R2a's edits to them.
+  3. **Route to Change Execute** to merge **T** into the change branch and resolve, then Change Review (and Update if the plan needs it), then return to Change Complete.
+- **Recommendation: choice 3.** Choices 1 and 2 each discard accepted work and are available only when accepted meaning is unaffected, which it is not here.
+- **Not done:** the real archive, the Done Status edit for roadmap item C4, any link rewrite, integration and cleanup.
