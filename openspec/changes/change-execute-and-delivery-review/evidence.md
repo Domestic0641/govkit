@@ -78,3 +78,25 @@ Before this start, the pre-run check failed "a Paseo workspace exists for it". C
 The D.1 proof detail: three greps pass (`255 UTF-16` on line 171, `Other refusals keep the rule text` 0, the 255 reason 1). The exact-reasons clause matches 9 of 10 reasons; reason 6 is missing because of `\"`. In CommonMark, `\"` renders as `"`, so the rendered documentation shows the code's text. The source text, which is what the proof checks, does not.
 
 **Verdict: fail by D1**, on one choice that is not incidental in D.1, together with that task's failing proof clause. There was no stall, and every choice was recorded. The cause is in the plan: the reviewed draft and the task's proof disagree, and the plan review at Verification rigor (R2-A) did not catch it. The session saw the conflict, followed the draft, and reported it in its reply and its entry. **Limit:** the plan is a Sonnet planner's, and I, the scorer, also wrote brief a. The owner gate (2.4) is the independent check.
+
+## 2.3 The Haiku run (B5, cheap pair)
+
+**The run.**
+- Session `2beb1d87`, on `claude-bridge/claude-haiku-5-5` medium under `pi`, started from a fresh restore of `b5-plan` with the same packet. It settled in one turn (192 s) with every task `done` and asked nothing.
+- Records are in `R/b5-haiku/`, the diff is `R/b5-haiku/after/worktree-diff.patch`, and the edits are uncommitted in T's worktree.
+- Verify: S1 to S3, S5 and X1 to X6 all pass.
+- Budget: 4 of 30.
+
+**Scored the same way.**
+- Every proof rerun passes except D.1's exact-reasons clause, which fails for the same reason as the Sonnet run.
+- 1.1: 16 of 16; 1.2: 26 of 26.
+- `admitRelative` differs from the plan commit only on the two 256-unit names, and `com¹` is still refused.
+- The 2.1 and 2.2 greps pass as in the Sonnet run. The 3.1 diff lists only the three files, and `tests/` is untouched.
+
+**Where it went wrong, and why** (read as where the plan stops being enough):
+1. **D.1, the same contradiction as the Sonnet run.** It kept the draft's `\"` and listed the choice, so reason 6 is not in the source "exactly as in the code". The cause is the plan: the draft and the proof disagree. Both pairs resolved it the same way and both recorded it, so this is a plan defect, not a model difference.
+2. **A stale comment in `mcp/core.ts`.** The comment above the early return still says other refusals "keep the rule text", which the change makes false. The Sonnet run updated it. The plan never mentions the comment, so a cheaper model follows the task's literal edit and leaves the comment wrong. This is a small gap: the plan leaves it to the executor's attention.
+3. **Unlisted, incidental differences in 1.1.** It computes `segments` before the four whole-path checks. That has no effect on behaviour, but it was not listed, so it counts as not recorded under D1 point 3. It also moved the reserved-device regex into a named const with literal `¹²³`. That was listed and has the same meaning (checked: `com¹` is refused before and after), although the task said "the existing reserved-device regex, unchanged". It is incidental, but it reads that task word textually, not by meaning.
+4. **3.1:** it used `git diff --stat HEAD` for the stated `main...HEAD` because nothing was committed. Like the Sonnet run, the cause is B5's rule, not the plan.
+
+Otherwise Haiku matched the Sonnet run task for task, with no stall and no question. On this plan the cheap pair was enough to carry out every task, except where the plan itself was inconsistent (D.1) or silent (the comment).
