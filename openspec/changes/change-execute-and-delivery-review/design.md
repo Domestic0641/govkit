@@ -34,8 +34,8 @@ C4 built `change.write`, `review.planning`, `plan-readiness`, `openspec-prefligh
 
 **Execution.** Two runs from the same saved plan:
 
-1. **The Sonnet run.** The driver starts one session on the live-check pair, in the change's worktree in T: `osgk session start --title "B5 executor" --task-file <packet> --task-by agent`, with the pair named.
-2. **The Haiku run.** T is restored to `b5-plan` and the same packet runs once on the cheap pair.
+1. **The Sonnet run.** The driver starts one session in the change's worktree in T: `osgk session start --profile worker --title "B5 executor" --task-file <packet> --task-by agent --model claude-bridge/claude-sonnet-5-5 --thinking medium --pair-source owner`. The profile is `worker` because the session does `execute.worker`'s work and nothing else.
+2. **The Haiku run.** T is restored to `b5-plan` and the same packet runs once with `--model claude-bridge/claude-haiku-5-5 --thinking medium`.
 
 The packet (`live-check/briefs/b5-packet.md`, filled by the driver) holds:
 
@@ -47,11 +47,13 @@ The packet (`live-check/briefs/b5-packet.md`, filled by the driver) holds:
 
 **Scoring** (by the executor of this change, recorded per task in `<C>/evidence.md`): (1) the task's proof rerun by the scorer passes; (2) each listed choice, and each difference the scorer finds between the diff and the task, is classified **incidental** (a test, fixture, naming or debugging choice the planning standard leaves to the executor) or **not incidental** (it decides behaviour, scope, an interface, a documentation treatment or a proof that the plan or design did not settle), with the sentence of the plan it is compared against; (3) an unlisted choice found by the scorer counts as not recorded.
 
+**Limits of the verdict.** The plan is written by a Sonnet 5.5 medium planner (the live-check pair), while real plans come from the planner role; a fail may reflect the planner model as much as `change.write`'s card, and the record says so. The scorer is this change's executor, who also wrote brief a; the owner gate below is the independent check.
+
 **Pass** (the Sonnet run): every task done with its proof passing, every choice incidental and recorded, and the owner finds no unapproved decision. **Fail:** a stall (a task blocked by a question the plan should have settled), or a choice that is not incidental or not recorded. The Haiku run is not a pass/fail run: its result is the list of tasks where it went wrong and why, read as where the plan stops being enough.
 
-**The owner stop.** "The owner finds no unapproved decision" is the owner's. After both runs the executor stops at task 2.4: it returns the scored result, the diffs' locations in R and T, and AD278's question to the planner session, which brings them to the owner. The owner answers (a) whether any decision was unapproved and (b) AD278: keep the starting position, or restore the planner's level marks. Nothing after task 2.4 starts before both answers are recorded.
+**The owner decision gate.** "The owner finds no unapproved decision" is the owner's, so it is an owner decision, not a task result and not Human Acceptance. After both runs the executor takes the return to the planner session at task 2.4 with the scored result, the diffs' locations in R and T, and AD278's question. The planner brings them to the owner and records the answers in `plan-review.md` under a section "B5 owner decision": (a) whether any decision was unapproved, naming it; (b) AD278: keep the starting position, or restore the planner's level marks. The planner then returns execution to an executor. The executor records only that the gate was passed, citing that section. Nothing after task 2.4 starts before both answers are recorded. If the owner restores the level marks, D3, D4 and D6 change: the planner takes it through Change Update and Plan Review before execution resumes.
 
-**After a fail** (task 3): `change.write`'s task-writing duties are tightened in F (its step that writes the tasks, and the tasks template's guidance), limited to the cause the scoring names: for example, a proof that names its command, a task that names its decision's design section, or a choice the plan must make. The Sonnet run is repeated once on a plan rewritten under the tightened card (one more planner and executor session pair, T restored to its state before planning). A cause outside those duties (for example, the planning standard or the roadmap's item shape) returns to the planner as a roadmap update, and execution stops there.
+**After a fail** (task 3), whether the scoring found it or the owner named an unapproved decision at the gate: `change.write`'s task-writing duties are tightened in F (its step that writes the tasks, and the tasks template's guidance), limited to the causes the scoring or the owner's answer names: for example, a proof that names its command, a task that names its decision's design section, or a choice the plan must make. The Sonnet run is repeated once on a plan rewritten under the tightened card (one more planner and executor session pair, T restored to its state before planning). A cause outside those duties (for example, the planning standard or the roadmap's item shape) returns to the planner as a roadmap update, and execution stops there.
 
 ### D2. `change.execute`'s command: admission, run block and the marks
 
@@ -62,11 +64,15 @@ The packet (`live-check/briefs/b5-packet.md`, filled by the driver) holds:
 **Run block** (the marks `are-the-tasks-done` 1–11 move here): `chainRead` at the plan commit (plan) and at the tip (ledger); `plan.progress` from `openspec instructions apply --json`; `git-changes` (D7); `osgk follow-up list --for <name>`, each marked new or named by a disposition; and **the re-entry reading**, one line per task:
 
 - `open`: unticked, no drafted entry;
-- `verify`: unticked, with a drafted entry (ledger or unit file) and no passing Verification — goes to `verify-units`, not redone;
+- `verify`: unticked, with a drafted entry (ledger or unit file) whose outcome is `done` and no passing Verification — goes to `verify-units`, not redone;
+- `tick-ready`: unticked, with an entry whose Verification passed (an interruption between verification and tick) — ticked with `--tick`, not re-verified or redone;
+- `blocked`: unticked, with an entry whose outcome is `blocked` or `partly done` — its cause goes to `plan-executable`, not to `verify-units`;
 - `done`: ticked, with an entry whose Verification passed;
 - `discrepancy`: ticked, with no entry or an entry that does not record a pass — finished and proved under its own number, the discrepancy recorded; never unticked;
 - `frozen` / `revert` on a revised plan: the ticked tasks before the revision commit are frozen; tasks the revision added after "unwind" or "re-prove" headings are listed for redo;
 - `superseded`: a stopped unit's entry (D5) whose task the revision changed or removed.
+
+**The change's worker sessions.** The run block also lists every worker session of the change from `session find "change <name>"`, with its unit and state. A `running` worker is waited for (`session wait`) and an idle one is collected: in both cases the record check (D4) runs before its unit's tasks are read, and no unit with an open worker is handed out again. A closed worker's unit is read from its unit file only.
 
 A first entry has every task `open`. The step `are-the-tasks-done` keeps its judgment sentences and loses its list of what to read; the trace closes marks 1–11 as moved to the command.
 
@@ -75,6 +81,8 @@ A first entry has every task `open`. The step `are-the-tasks-done` keeps its jud
 ### D3. `change.execute`'s steps `next-tasks` and `delegate-tasks`, and the starting position
 
 `next-tasks`'s Statement is rewritten to the starting position: "work.delegation: independent tasks in parallel, dependent tasks in order; you decide which tasks you do in this context and which you hand to one or several fresh workers, by the size of the work and the plan's `Independent:` notes; a task the plan marks `Isolated:` runs in a fresh worker." The run block prints each task's `Depends on:`, `Independent:` and `Isolated:` fields (marks `next-tasks` 1–5 move there: the units are formed from them, and the packet is composed by the command, D4). `do-here` 1 (how a unit runs here) moves to `osgk execute.worker <name> --unit <tasks>` run in this session.
+
+**Pairs.** The plan names no level. The executor's pair and each worker's pair come from the owner's words or an agreed orchestration when either names one, and otherwise from the role's default through `model-roles` (`executor` and `worker` roles). The executor does not pick a model on its own judgment. This is the fallback F's `session` entry already gives when nothing names a model (`framework.md` about line 5429).
 
 If B5 or a live run shows a task went wrong because no level was marked (a cheap worker given a task that needed a stronger model, judged from its record), the executor does not decide: it records the case and returns it to the owner through the planner.
 
@@ -94,18 +102,22 @@ If B5 or a live run shows a task went wrong because no level was marked (a cheap
 `K/bin/execution-stop.mjs`, called by the transition of any route F names it on (review.dispose's correction routes, C6), and directly as `osgk execution-stop <name> --disposition <ledger entry>` for the staged correction (decision 2). It reads whether execution is live from `session find "change <name>"` (open sessions with profile `executor` or `worker` for the target). With none, it does nothing and says so. Otherwise it:
 
 1. closes each live worker and the executor session (`session close`, reason "execution-stop at <disposition>");
-2. discards each stopped unit's own uncommitted edits: the paths the unit's session record shows it wrote (the edit and write tool calls the adapter reads, as `reviewer-dispatch`'s post-check does) that are changed in the worktree and claimed by no entry with a passing Verification. A changed path the record does not attribute (for example one written through a shell command) is not discarded; it is listed;
+2. discards each stopped unit's own uncommitted edits: the paths the unit's session record shows it wrote (the edit and write tool calls the adapter reads, as `reviewer-dispatch`'s post-check does) that are changed in the worktree and claimed by no drafted entry of another unit, verified or not. A path a stopped unit shares with another unit's drafted entry is kept and listed. A changed path the record does not attribute (for example one written through a shell command) is not discarded;
 3. keeps every tick, every entry and every other change; marks each stopped unit's drafted entry with the outcome it had and, where the disposition names its task, a Result line "superseded by the plan revision at <disposition>";
-4. writes on the disposition entry the commit, the stopped units and the unattributed paths, and folds the unit files (D4); the route's (or, staged, the driver's) transition commit records them.
+4. writes on the disposition entry the commit, the stopped units, the kept shared paths and the unattributed paths, and folds the unit files (D4). The transition commit (the route's, or, staged, the driver's) contains every remaining change in the worktree, the unattributed and shared paths included, so the next action (`change.write`, then `review.planning`) starts on a clean worktree. Those paths are named on the disposition line as unverified edits of stopped units; the revised plan must unwind or re-prove them.
+
+**Same-session execution** (a simple change executed in the planner's session) is not covered: there the correction route is taken by the session that executes, so nothing else is live, and the in-progress unit is that session's own. Its handling is a named limitation for C6, where `review.dispose` takes the route.
 
 ### D6. The acceptance preview and the tasks template (R2-B)
 
 `K/templates/change/tasks.md` drops `Level:` and keeps `Depends on:`, `Independent:`, `Isolated:` (optional, for a task that must run in a fresh worker) and `Owner observes:`. The acceptance preview of `hold` and `plan passed` (`bin/action.mjs`, the preview lines; `bin/lib/change-start.mjs`) lists each task's proof and its `Independent:`/`Isolated:` notes where given, and no longer prints `Level: none` or requires a level or isolation mark. F's `execute-now-or-hold` "The acceptance preview" sentence ("the task shape the plan takes") is unchanged; C4's D17.2 wording requiring both marks in the reply is revised in F to "the tasks' independence notes". A plan that still has `Level:` lines reads without error; the field is shown as written. This settles R2-B by decision 1.
 
+**F's sentences that name the plan's level**, each rewritten to D3's pair rule and traced: `change.execute` Session context ("the level the plan names", "another level", about line 854); `execute.worker` Session context ("moves to another level", about line 902); `work.handed-on` ("when a cheaper model is named for it" stays: the owner or an orchestration may name one; about line 3261); `review.planning` Notes (the preview's `Level:` and `Isolated:`, about line 1151); `session`'s pair paragraphs for `execute.worker` and the executor (about lines 5415 and 5429).
+
 ### D7. The helpers `git-changes` and `review-baseline` (H12)
 
 - `osgk git-changes [--json]`: `git status --porcelain=v1 --untracked-files=all` in the change's worktree, returned as path and status pairs. Read-only.
-- `osgk review-baseline <name> [--json]`: the baseline (the plan commit for the first delivery; for a correction, the delivery commit of the last `review.delivery` entry, from `ledger-query`), the delivery commit (the last `tasks done` commit), the paths changed between them, and `recordsOnly` (whether the branch tip differs from the delivery commit only in `ledger.md` and `units/`). Read-only.
+- `osgk review-baseline <name> [--json]`: the baseline: for a correction, the delivery commit of the last `review.delivery` entry (from `ledger-query`); otherwise the plan commit reviewed by the earliest `plan passed` since the change began, so that work delivered before a mid-run plan revision stays in the diff, the delivery commit (the last `tasks done` commit), the paths changed between them, and `recordsOnly` (whether the branch tip differs from the delivery commit only in `ledger.md` and `units/`). Read-only.
 
 F's "Not built yet" paragraphs for both are removed. Both are added to `K/install-manifest.txt` and `COMMANDS`.
 
@@ -119,14 +131,14 @@ F's "Not built yet" paragraphs for both are removed. Both are added to `K/instal
 
 | From | Route | Here | Apart |
 |---|---|---|---|
-| `review.planning` | `plan passed` | `--where here` (a simple change, the planner's judgment recorded on the review entry): the commit, then "enter `./osgk change.execute <name>`" in this session | `--where apart`: the commit, the line `./osgk rule sessions.launches sessions.waiting sessions.route-kinds` printed (F8), then `session start --profile executor --target "change <name>" --action change.execute --covered-by "plan passed at <commit>"`; the planner's turn ends |
+| `review.planning` | `plan passed` | `--where here` (a simple change: no isolated review): the commit, then "enter `./osgk change.execute <name>`" in this session | `--where apart`: the commit, the line `./osgk rule sessions.launches sessions.waiting sessions.route-kinds` printed (F8), then `session start --profile executor --target "change <name>" --action change.execute --covered-by "plan passed at <commit>"`; the planner's turn ends |
 | `change.execute` | `tasks done` | the fold, the tests-before-commit entry, the commit; continue with `./osgk review.delivery <name>` | the same commit, then `session return` to the planner session with `--direction route <commit>`; the executor's turn ends |
 | `change.execute` | blocked | the blocker entry and commit; `review.dispose` stops `not-built (C6)` | the commit, then the return to the planner session, which stops `not-built (C6)` |
 | `execute.worker` | `return` | the caller continues at `verify-units` | the worker's turn ends; the executor's wait collects it |
 | `review.delivery` | `delivery passed` | the commit; `change.complete` stops `not-built (C6)` | — (always in the planner session) |
 | `review.delivery` | findings, blocked | the commit; `review.dispose` stops `not-built (C6)` | — |
 
-`--where` is required on `plan passed` and refused on any other route. `here` is refused, `simple-change-only`, when the plan has more than one task group that is not documentation — the mechanical floor; the planner's judgment of "simple" stands above it.
+`--where` is required on `plan passed` and refused on any other route. `here` is refused, `simple-change-only`, unless the plan's `review.planning` entry records no isolated review: F's definition of a simple change (`work.handed-on`, "A simple change in one session"). `apart` is always allowed.
 
 ### D10. CR3-2
 
@@ -138,7 +150,7 @@ A new script `K/bin/check-execute.mjs`, run alone in under 60 seconds, with fake
 
 ### D12. The live proof
 
-In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair for every test session (reviewers, executors and workers included) except B5's cheap run. **At most 30 test sessions.** The driver is C4's (`live-check/apparatus/driver.mjs`), copied into `<C>/live-check/apparatus/` and extended: worker and executor sessions counted, the B5 packet start, the staged disposition and `execution-stop`, the interruption (`paseo stop` of the executor session), and `refs/osgk-test/<name>/*` save and restore. It runs only `osgk` commands in T and `paseo ls`, `inspect`, `logs` and `stop`, plays the owner from each brief, and writes no owner message of its own.
+In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and reset between runs, on the live-check pair for every test session (reviewers, executors and workers included) except B5's cheap run. **At most 30 test sessions.** The driver is C4's (`live-check/apparatus/driver.mjs`), copied into `<C>/live-check/apparatus/` and extended: worker and executor sessions counted, the B5 packet start, the staged disposition and `execution-stop`, the interruption (`paseo stop` of the executor session), and `refs/osgk-test/<name>/*` save and restore. It runs only `osgk` commands in T (including `session close` with the brief's owner words), git in T to save, restore and stage and to make the staged correction's two commits (the disposition entry, then the transition commit after `execution-stop`), and `paseo ls`, `inspect`, `logs` and `stop`. It plays the owner from each brief and writes no owner message of its own.
 
 | Run | Start | Owner messages | Stop point | Sessions (estimate) |
 |---|---|---|---|---|
@@ -146,9 +158,11 @@ In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and 
 | b | Rebuild (after `change.execute` is built) | Brief b: the idea, the answers, "start the executor again" after the interruption, and "run `./osgk change.write <name>`" after the staged correction | `delivery passed` `not-built` | planner 1, reviewers 2–3, executors 3, workers 4–6 |
 | c | Rebuild | Brief c: a one-group simple change; the planner chooses `--where here` | `delivery passed` `not-built` | planner 1, reviewer 0–1 |
 
-**Run (b)'s events, in order:** plan passed apart; the executor hands at least two independent units to parallel workers; after the first tick the driver stops the executor (`paseo stop`); the owner message has the planner start a fresh executor, whose re-entry reading must show `verify` or `done`, not `open`, for the work already drafted; after one more tick the driver commits a disposition entry from `K/templates/change-ledger/review-disposition.md` (class `plan`, naming one not-yet-done task to change) and runs `osgk execution-stop <name> --disposition <n>`; the owner message has the planner run `change.write` (case 2, built by C4), then `review.planning` and `plan passed` apart; the new executor finishes; `tasks done` returns to the planner; `review.delivery` (isolated if Focused) passes with evidence for each done item.
+**Run (b)'s events, in order:** brief b's approval message prescribes the orchestration ("execute apart, with at least two workers in parallel for independent tasks"; F's `next-tasks`, "Who does the work"), so the row does not depend on a discretionary choice; which tasks form the units stays the executor's. Then: plan passed apart; the executor hands at least two independent units to parallel workers; after the first tick the driver interrupts the executor: `paseo stop` on its session, then `osgk session close <ref> --owner-words "<brief's words>"`, while the workers run on; the owner message has the planner start a fresh executor (`osgk session start --profile executor --target "change <name>" --action change.execute --approval "<owner's words>"`), whose re-entry reading must show `verify`, `tick-ready` or `done`, not `open`, for the work already drafted, and must collect the earlier workers rather than hand their units out again; after one more tick the driver commits a disposition entry from `K/templates/change-ledger/review-disposition.md` (class `plan`, naming one not-yet-done task to change) and runs `osgk execution-stop <name> --disposition <n>`; the owner message has the planner run `change.write` (case 2, built by C4), then `review.planning` and `plan passed` apart; the new executor finishes; `tasks done` returns to the planner; `review.delivery` (isolated if Focused) passes with evidence for each done item.
 
-**Rows** (judged from records only, by `live-check/apparatus/verify.mjs`): (a) D1's rows and R2-A's; (b) parallel workers started and their records checked before use; ticks only by the executor and only after an entry with a passing Verification; the re-entry reading did not redo drafted work; `execution-stop` closed the sessions, kept the ticks and entries, the disposition line names the stopped units; the revised plan's frozen ticks stayed; the delivery review entry has evidence for each done item; F8's line printed before the executor launch; (c) one session from plan passed to delivery passed; the same records and route commits as run (b)'s separate form (same kinds of entry, same route trailers), and the review entry says it was not independent.
+**A run where a prescribed choice does not occur** (the executor does not use two parallel workers despite the message) is recorded as a setup defect of the brief and repeated once, not as a failed row.
+
+**Rows** (judged from records only, by `live-check/apparatus/verify.mjs`): (a) D1's rows and R2-A's; (b) parallel workers started and their records checked before use; ticks only by the executor and only after an entry with a passing Verification; the re-entry reading did not redo drafted work and collected the earlier workers; `execution-stop` closed the sessions, kept the ticks and entries, the disposition line names the stopped units; the revised plan's frozen ticks stayed; the delivery review entry has evidence for each done item; F8's line printed before the executor launch; (c) one session from plan passed to delivery passed; the same records and route commits as run (b)'s separate form (same kinds of entry, same route trailers), and the review entry says it was not independent.
 
 **Time limits:** 20 minutes a turn, 90 for a turn that waits on workers or a reviewer, 180 a run. **Readiness before the first run:** as C4 D12 (T rebuilt, `test-env check`, `pi` and `pi-reviewer` available, the live-check and cheap pairs resolve, T has no remote, the count from zero), plus a no-model rehearsal of each run's driver steps with the fake harness. **Valid runs:** a setup defect is fixed and repeated once inside the budget; a failed row is not rerun without the owner's word. A guarded-path flag on any session stops the batch.
 
@@ -161,7 +175,7 @@ Every sentence of F that leaves a card or changes is traced in the same commit i
 | Host | Effect | Purpose | Limit | Stop condition |
 |---|---|---|---|---|
 | VPS | Edit, build and test under `openspec-kit2/` and `<C>`; commits on `change/change-execute-and-delivery-review` | Delivery | These paths only | Any other path |
-| VPS | Rebuild, reset and restore T (`test-env build --replace`, git in T, `refs/osgk-test/*`) | Live proof | T only; T has no remote | T gains a remote |
+| VPS | Rebuild, reset and restore T (`test-env build --replace`, git in T, `refs/osgk-test/*`), and commit the staged correction's records in T (D12) | Live proof | T only; T has no remote | T gains a remote |
 | VPS | Start, send to, stop and close Paseo sessions in T's workspaces (planner, executor, worker, reviewer; `paseo ls`, `inspect`, `logs`, `stop`) on the live-check and cheap pairs | Live proof | At most 30 sessions; D12's time limits | Budget reached; guarded-path flag |
 | VPS | Write run records under R | Live proof | R only; no transcript committed | — |
 
@@ -185,7 +199,7 @@ Not granted: push or any remote write before completion; any Windows host; write
 ## Documentation Plan
 
 - F: the four cards, the two helpers' entries, `execution-stop`, `session`'s worker and executor notes (D2–D9, D13). Owner: F.
-- `K/README.md`: the new commands in the command list.
+- `K/README.md`: the new commands in the command list, and the stale "not built yet" list (about line 279) corrected.
 - `K/templates/change/tasks.md` (D6).
 - `K/trace/table/actions.md` (D13).
 - `K/templates/examples/execution-run.md`: one worked example of a re-entry reading, a tick and an `execution-stop`, written from run (b)'s records (no transcript); `check-records` parses its entries.
@@ -196,7 +210,8 @@ No draft is applied from elsewhere; each edit is bounded by its decision.
 ## Risks / Trade-offs
 
 - **Shared worktree for parallel workers.** Two workers may touch the same file. Mitigation: the executor hands in parallel only tasks with `Independent:` and disjoint paths it can name; the record check (D4) shows overlaps.
-- **Attribution of edits in `execution-stop`.** Shell-written paths are not attributed and so not discarded; they are listed for the revised plan.
+- **Attribution of edits in `execution-stop`.** Shell-written paths are not attributed and so not discarded; they are committed with the transition and listed for the revised plan.
+- **Same-session `execution-stop`** is not built or proven here (D5); C6.
 - **B5's rating** may again fall below Focused; R2-A stays a limitation (accepted).
 - **Session budget.** Run (b) is the largest; the estimate is about 20 of 30.
 - **Fable low as plan reviewer** may miss an ordering mistake; raise its thinking if so (C4's note).

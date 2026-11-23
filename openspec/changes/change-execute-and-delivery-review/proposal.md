@@ -45,7 +45,7 @@ The owner confirmed the meaning below on 2026-11-23 in Pi session `01a206ec-9f69
 
 ### What confirming covered
 
-- The meaning above, the name `change-execute-and-delivery-review`, one change, and the model pairs (planner Opus 5.5 medium, plan reviewer Fable 5.2 low, executor Opus 5.5 low; [`model-roles.yaml`](model-roles.yaml)). Test sessions use Sonnet 5.5 medium, with one B5 run on Haiku 5.5.
+- The meaning above, the name `change-execute-and-delivery-review`, one change, and the model pairs (planner Opus 5.5 medium, plan reviewer Fable 5.2 low, executor Opus 5.5 low; [`model-roles.yaml`](model-roles.yaml); the reading of "Reviewer" is below). Test sessions use Sonnet 5.5 medium, with one B5 run on Haiku 5.5.
 - Change Execute once Plan Review returns the plan stable. The owner did not say "plan only".
 - The effect envelope in [`design.md`](design.md): test sessions in T only, at most 30; no push before completion; no Windows host; no writes to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration.
 
@@ -54,7 +54,9 @@ The owner confirmed the meaning below on 2026-11-23 in Pi session `01a206ec-9f69
 Each is a realization of the confirmed meaning, for Plan Review to check:
 
 - **The Isolated mark.** Decision 1 names the level marks. The plan also stops requiring the `Isolated:` mark in the acceptance preview, because R2-B concerns both marks and decision 1 is to settle R2-B "without fixing the reply's text". `Isolated:` stays an optional plan mark that `next-tasks` honours (design D6).
-- **B5's owner judgment is a stop in execution.** "The owner finds no unapproved decision" needs the owner. Execution stops after B5's runs and brings the result and AD278 to the owner (design D1, task 2.4). Nothing after B5 runs before the owner's answer.
+- **B5's owner judgment is an owner decision gate in execution.** "The owner finds no unapproved decision" needs the owner. After B5's runs, execution returns to the planner, who brings the result and AD278 to the owner and records the answers in `plan-review.md` (design D1, task 2.4). Nothing after B5 runs before the answers. It is an owner decision, not Human Acceptance.
+- **Executor and worker models.** With the level marks dropped, the plan names no model. The executor's and workers' pairs come from the owner's words or an agreed orchestration when either names one, otherwise from their role's default (design D3). The executor does not choose a model on its own judgment.
+- **The reading of "Reviewer fable low".** It is applied to the isolated Stage 1 plan reviewer (`plan-reviewer` role), as C4's overlay read the owner's identical wording. The isolated Stage 1 change reviewer stays on the planner pair (Opus 5.5 medium). The owner may say otherwise at any handoff; the overlay is the one place to change.
 - **The two helpers `git-changes` and `review-baseline`** are built, because F names them as the calls of `change.execute` and `review.delivery` and both are "Not built yet".
 - **Routes into C6's actions stop.** `delivery passed` → `change.complete`, and the findings and blocked routes → `review.dispose`, stop with `not-built` and the route committed, as `plan passed` did in C4. A blocked route from an executor apart returns first to the planner session, which then stops.
 
@@ -128,7 +130,10 @@ In T, rebuilt from K at the tip under test and reset between runs, at most 30 te
 ### Human Acceptance
 
 1. The owner reads the summary at the head of `evidence.md` and looks at T's session list in Paseo (planner, executor, worker and reviewer sessions, all closed).
-2. The owner's B5 judgment (no unapproved decision) and answer on AD278, given at the B5 stop.
+
+### Owner decision during execution
+
+- **The B5 gate** (design D1): the owner's judgment that no decision was unapproved, and the answer on AD278. The planner asks and records it in `plan-review.md`; execution does not.
 
 ### Limits the owner accepted
 

@@ -6,7 +6,8 @@
 # - planner: this planner session, and the presiding session of Plan Review and
 #   Change Review. Opus 5.5 medium. The isolated Stage 1 change reviewer stays with
 #   the planner role, as in C4's overlay: the owner's "Reviewer" is read as the plan
-#   reviewer, the role C4's identical wording named (proposal, "Models").
+#   reviewer, the role C4's identical wording named (proposal, "What the plan
+#   adds to the confirmed meaning").
 # - plan-reviewer: the isolated Stage 1 plan reviewer. Fable 5.2 low. If a review
 #   misses an ordering mistake, consider raising its thinking (C4's note, kept).
 # - executor: Change Execute. Opus 5.5 low.

@@ -1,0 +1,74 @@
+# Plan Review: change-execute-and-delivery-review
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent `c7081bec`), on 2026-11-23.
+- **Placement:** branch `change/change-execute-and-delivery-review`, base `1d78dbb70` (local `main`), tip `ab1f5e27c`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/change-execute-and-delivery-review`, clean.
+- **Complete-plan readiness: ready.** `openspec status`: proposal, design and tasks done; specs skipped (`skip_specs: true`); `isPlanningComplete: true`; `validate --strict` passes. One Evidence and Acceptance Plan (proposal: Automated Evidence 1–7, Live 1–3, Human Acceptance 1–2), one Documentation Plan (design). No delta; no accepted spec describes K. Task ledger: 12 groups.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change change-execute-and-delivery-review --target-ref main`: `passed`, no paths, no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Focused. The change adds paid live sessions (up to 30), closes sessions, and discards uncommitted edits in `execution-stop`. K is not normative and is installed only in T, so a mistake is easy to reverse.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`. Pair from the change's `plan-reviewer` role: requested and observed `claude-bridge/claude-fable-5-2`, `low`; `paseo-session: contained (pi-reviewer)`, session `418c765e`. Post-check `completed`; it cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash. The helper's printed result was truncated in this session; the whole result was read from `paseo logs 418c765e… --filter text` between the markers.
+
+### Stage 1 result
+
+Ten Review Findings (RF1 to RF10) and a Limitations section. The reviewer agreed with the one-change shape, the removed options and the `skip_specs` reasoning. It ran no commands; its Limitations name the claims it took from file content (the commits, the marks, A4b), the owner's words, T and Paseo.
+
+### Stage 2 dispositions
+
+Checks made in this session, not taken from the reviewer: `framework.md:3265` defines a simple change as one `review.isolation` gives no isolated review (RF5); `framework.md:5415`, `5429`, `854`, `902`, `1151` still name the plan's level (RF6); `change-start.mjs` `planCommitOf` takes the newest `plan written` commit (RF1); `session.mjs` requires `--profile` and names a pair with `--model`, `--thinking`, `--pair-source plan|orchestration|owner` (RF9); `K/README.md:279` still says `change.write` is not built.
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| RF1. `review-baseline` after a mid-run revision | **Accepted.** First-delivery baseline is the plan commit of the earliest `plan passed` since the last delivery review (or ever) | Bounded; D7, task 4.2, AE6 | Change Update |
+| RF2. Interruption and restart unspecified | **Accepted.** Interruption is `paseo stop` then `osgk session close` with the brief's owner words; the restart is an owner-approved `session start --profile executor`; the run block lists and collects the change's worker sessions | Bounded; D2, D4, D12, tasks 5.2, 11.1 | Change Update |
+| RF3. `execution-stop` gaps | **Accepted.** Discard spared by any drafted entry; unattributed paths committed with the transition and listed for the revised plan; the driver may commit staged records; same-session execution named a limitation for C6 | Bounded; D5, D12, task 7.1 | Change Update |
+| RF4. Live 2 depends on discretionary choices | **Accepted.** Brief (b)'s owner message prescribes "execute apart, with at least two parallel workers" (`next-tasks`, "Who does the work"); the units remain the executor's choice | Bounded; D12, task 11.1 | Change Update |
+| RF5. "Simple change" floor departs from F | **Accepted.** `here` is refused unless the plan's review entry records no isolated review — F's definition, restored | Bounded (restoration); D9, task 9.1 | Change Update |
+| RF6. Dropped level marks leave model selection undecided | **Accepted.** Executor and worker pairs come from the owner's words or an agreed orchestration, otherwise their role's default; the plan names none. The F sentences are listed in D6 | Bounded; D3, D4, D6, D13, tasks 6.2, 9.4, 10.1 | Change Update |
+| RF7. Owner gate labelled Human Acceptance | **Accepted.** Reclassified as an owner decision gate reached through the planner, who records the answer in this file; group 3 also follows the owner's finding | Bounded; proposal, D1, tasks 2.4, 3.x | Change Update |
+| RF8. Re-entry states not exhaustive | **Accepted.** States `tick-ready` and `blocked` added | Bounded; D2, task 5.2, AE2 | Change Update |
+| RF9. B5's start command and limits | **Accepted.** Full command; the Sonnet planner and the scorer's closeness named as limits of the verdict | Bounded; D1, task 1.1 | Change Update |
+| RF10. Overlay's reading of "Reviewer" undisclosed | **Accepted.** Disclosed in the proposal; dangling reference fixed. The reading follows C4's identical wording and is shown to the owner at the handoff | Bounded; proposal, `model-roles.yaml` | Change Update |
+| Documentation (minor). `K/README.md:279` | **Accepted.** Added to task 10.1 | Bounded | Change Update |
+
+**Coverage of the correction:** `bounded`. None replaces the result or its framing; RF5 restores adopted text; RF6 states the fallback F already gives when no level is named. **Minimum sufficiency:** unchanged; nothing is added beyond what the findings name, and no work is removed.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, from Change Update in this session after Round 1's Stage 2.
+- **Placement:** same branch and worktree; base `1d78dbb70`; the reviewed plan `ab1f5e27c` is preserved; the correction is uncommitted in the worktree with this record.
+- **Readiness:** `validate --strict` passes; `isPlanningComplete: true`; `skip_specs` still holds (no accepted behaviour contract changes).
+- **Round count:** 2 of 3 in the current count. **Coverage:** `bounded` (as Stage 2 expected; no correction replaced the result or its framing). **Rigor:** Focused. **Stage 1:** context-integrated in this session (a bounded automatic round).
+
+### Stage 1 and Stage 2
+
+Each correction was read against its finding:
+
+- RF1: D7 and task 4.2 define the first-delivery baseline as the earliest `plan passed`'s plan commit, with a case for a mid-run revision.
+- RF2: D12 names the interruption (`paseo stop`, then `session close` with the brief's owner words) and the restart command; D2 lists and collects the change's worker sessions; task 5.2 has the case.
+- RF3: D5 spares paths claimed by any other unit's drafted entry, commits unattributed and shared paths with the transition and lists them, leaves the worktree clean; D12 lets the driver make the staged commits; same-session execution is a named C6 limitation.
+- RF4: brief (b) prescribes the orchestration; a run where it does not occur is a setup defect, repeated once.
+- RF5: `here` follows F's definition (no isolated review).
+- RF6: D3 "Pairs" gives the pair rule; D6 lists the F sentences; tasks 6.2 and 9.4 carry them.
+- RF7: the B5 gate is an owner decision recorded by the planner here; Human Acceptance is item 1 only; group 3 also follows an owner-named decision.
+- RF8: `tick-ready` and `blocked` states with cases.
+- RF9: the full B5 command; the verdict's limits stated.
+- RF10: the reading of "Reviewer" is disclosed; the overlay's reference fixed.
+- Documentation: `K/README.md`'s stale list is in task 10.1.
+
+No new defect found. **Result: stable.**
+
+### Acceptance preview
+
+- **Proved automatically during execution:** Automated Evidence 1–7 (CR3-2's refusal; re-entry verifies rather than redoes; ticks only after proof; `execution-stop` keeps ticks and evidence; the routes and F8; the two helpers; the preview without level marks), each by `check-execute` or `check-actions` cases; the checkers at every group's commit.
+- **Proved live in T (up to 30 sessions):** Live 1 (B5, with R2-A's attempt), Live 2 (execute apart with parallel workers, interruption, staged correction, delivery review with evidence per done item), Live 3 (a simple change in one session).
+- **The owner decides during execution:** the B5 gate (no unapproved decision; AD278), asked by the planner.
+- **The owner observes at acceptance:** Human Acceptance 1, the summary and T's Paseo session list. Necessary because the live sessions' shape is judged by the owner, not only by the records.
+- **Named limits:** the staged correction (no `review.dispose`); R2-A if the rating stays below Focused; same-session `execution-stop` (C6).
+- **Task shape:** 12 groups; B5 and its owner gate first; the build in groups 4–10; the live proof in 11; the record in 12.
+
+**Execution authority:** the owner's confirmation of the meaning (proposal, "What confirming covered") covers Change Execute of this stable plan; the owner did not say "plan only".
