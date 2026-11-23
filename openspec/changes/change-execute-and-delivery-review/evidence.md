@@ -392,3 +392,35 @@ T was rebuilt at `0593ee5f2`. Planner `48866561` went from `approve-intent` stra
 - (c) The scripted equivalent for B-R, B-S and B-F that round 5 kept as the fallback.
 
 The new trigger itself is proven only by the rehearsal, not live.
+
+### Task 11.2 after Plan Review round 6 (Execute escalation 4, the owner's choice 1)
+
+**Kit fixes** (`e8d3e99fe`):
+
+- `readTasks` in `K/bin/lib/chain.mjs` now reads `D.n` documentation task ids, and so does `groupsOf` in `K/bin/lib/execute.mjs`. Units, `session start --unit` and `--tick` all read tasks through these.
+- `change.execute --route blocked` now refuses with `no-blocker-entry (retry-safe)` unless there is a drafted blocker entry. That means a kind evidence entry with outcome `blocked` or `partly done`, not already in HEAD, in the change ledger or a unit file. The check is `blockedCheck` in `K/bin/action.mjs`.
+- `check-execute` group 13 has two new cases: `readTasks` reads `1.1`, `D.1` (ticked) and `D.12.`, and `blocked` without a blocker entry is refused with nothing committed. Each case was confirmed by a mutation: with the old regex and the check disabled, group 13 reports 2 problems.
+- The checkers report 0 problems: check-execute (13 groups), check-actions, check-records, check-session and check-interface. check-framework passed.
+
+### Run `b-l5`: a miss, because the executor started no workers
+
+T was rebuilt at `e8d3e99fe`, with `C5_BUDGET=34` and `OSGK_OPENSPEC_CLI` set to the runtime store's 1.14.1. Planner `8235c2c2` received `open`, `approve-intent` and then `approve-meaning --until workers`. The plan review was in context. `plan passed` (`87c21cf`) started executor `79cf1a53`, and B-8 passes.
+
+**What happened:**
+
+- The approval message's orchestration direction was recorded word for word in the change ledger's origin entry (T's `ledger.md`, line 32).
+- The planner's tasks.md named the two worker units: group 1 `paths-rules` (1.1, 1.2) and group 2 `core-docs` (2.1, 2.2), each marked "worker unit n of 2; fresh worker". All task ids were numeric, so this run did not exercise the `D.n` fix.
+- The executor started no worker. It did all six tasks itself, ticked them, and took `tasks done` (`cb58559`) back to the planner. In its own words: "I did the work in this session instead of handing it to workers. It was small and sequential."
+- The planner caught the deviation and asked the owner whether to accept, hold or redo.
+- The trigger never fired, so no interruption happened. The blocked route was not taken.
+
+**Ended:** `driver.mjs end b-l5` took the records and closed the run's sessions. `verify.json`:
+
+- Pass: S1, S2, S3, S5, B-T and B-8.
+- Fail: S4, B-D, B-W (no workers), B-R, B-S and B-F. Every failure follows from the executor not starting workers.
+
+**Sessions:** `b-l5` used 2 (planner and executor). `R/budget.json` counts **26 of 34**. Its stored `limit` field still reads 30; the cap of 34 came in through `C5_BUDGET`.
+
+**Stopped here:** per task 11.2 and round 6, a `b-l5` miss goes back to the planner, which takes it to the owner with the scripted alternative. Run (c) was not started.
+
+This time the cause was not the kit or the driver. The executor used its own discretion against an owner direction that was recorded in the ledger and in the plan's unit headings. For the planner to weigh: the scripted equivalent; or a kit rule under which an owner-recorded orchestration direction binds `change.execute`, so that a unit the plan names for a worker cannot be ticked without that worker's return.
