@@ -54,7 +54,7 @@ export function resolutionOf(tail, {ref, label}) {
 }
 
 export function verify(dir) {
-  const run = json(join(dir, 'run.json')) ?? {}, prep = json(join(dir, 'prepare.json')) ?? run.prepare ?? {}, kind = String(run.run ?? '').replace(/-r\d+$/, '');
+  const run = json(join(dir, 'run.json')) ?? {}, prep = json(join(dir, 'prepare.json')) ?? run.prepare ?? {}, kind = String(run.run ?? '').replace(/-[rl]\d+$/, '');
   const commits = json(join(dir, 'after/commits.json')) ?? [], messages = text(join(dir, 'messages.jsonl')).split('\n').filter(Boolean).map(l => JSON.parse(l));
   const sessions = json(join(dir, 'after/sessions.json')) ?? [], rows = [], row = (r, pass, detail = '') => rows.push({row: r, pass: !!pass, detail});
   // a session's log with the text of its tool results from its record, since Paseo's log may leave the output out

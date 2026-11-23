@@ -103,6 +103,15 @@ session-adapter: paseo
 launch-approval: ask-on-escalation
 roles:
 ${['planner', 'plan-reviewer', 'worker', 'executor', 'live-check'].map(r => `  ${r}:\n    default:\n      model: ${PAIR.model}\n      thinking: ${PAIR.thinking}\n`).join('')}`;
+// T's own harness workspace, which test-env check requires: closing a run's planner may archive it with the target's (C5
+// run a, first attempt), so a rebuild or restore registers one through the kit's adapter when none is on T
+function primaryWorkspace() {
+  if (A.workspaceOfFolder(T, env).ok) return {kept: true};
+  const project = A.projectFor(T, env); if (!project.ok) throw new Error(`no harness project for T: ${project.detail}`);
+  const ws = A.workspaceFor({project, folder: T, title: 'paseo-remote-exec-v2'}, env);
+  if (!ws.ok) throw new Error(`T cannot be registered as a workspace: ${ws.detail}`);
+  return ws;
+}
 export function rebuild() {
   const b = TE.build({source: SOURCE, at: AT, dest: T, replace: existsSync(T), kit: K});
   mkdirSync(join(T, '.osgk'), {recursive: true}); writeFileSync(join(T, '.osgk/model-roles.yaml'), ROLES());
@@ -110,7 +119,7 @@ export function rebuild() {
   const date = gitOk('show', '-s', '--format=%cI', 'HEAD').trim(), e2 = {...env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date};
   gitOk('add', '.osgk/model-roles.yaml'); const c = sh('git', ['-C', T, ...WHO, 'commit', '-q', '-m', 'Set the session settings for this checkout'], {env: e2}); if (!c.ok) throw new Error(c.err);
   const f = TE.recordFixture(T);
-  return {built: b.commits, fixture: f.commit};
+  return {built: b.commits, fixture: f.commit, workspace: primaryWorkspace()};
 }
 // After run (a): every branch of T saved under refs/osgk-test/<name>/ (b5-plan for B5), and each worktree's path and branch.
 // Only after a run (a) whose last change commit is `plan passed`. Otherwise any earlier save of that name is withdrawn, so no
@@ -151,6 +160,7 @@ export function restore(name = 'b5-plan') {
     gitOk('branch', '-f', b, sha);
   }
   for (const w of saved.worktrees) gitOk('worktree', 'add', '-q', w.path, w.branch);
+  saved.workspace = primaryWorkspace();
   return saved;
 }
 const changeWorktree = (name = 'b5-plan') => { const w = savedOf(name)?.worktrees.find(x => x.branch.startsWith('change/'));
