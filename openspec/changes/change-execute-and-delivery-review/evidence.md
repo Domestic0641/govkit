@@ -22,3 +22,9 @@ Written during execution. Each result goes under its task number (see [`tasks.md
 - **The pairs resolve:** `paseo provider models pi` lists `claude-bridge/claude-sonnet-5-5` and `claude-bridge/claude-haiku-5-5`, and each offers `medium`.
 - **No remote:** `git remote -v` in T prints nothing.
 - **Session count at zero:** R has no `budget.json`, so no session has been counted.
+
+## 1.3 The checkers
+
+- `node openspec-kit2/bin/check-<name>.mjs` run for `framework`, `records`, `actions`, `interface`, `session` and `server`: each exited 0. The last five each reported `0 problems`; `check-framework` ended on its last ok row.
+- `openspec validate change-execute-and-delivery-review`: valid.
+- Group 1 is committed below.
