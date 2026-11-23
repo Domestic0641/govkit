@@ -306,6 +306,17 @@ The first live runs (`evidence.md`, task 9.5) showed six defects. Each is fixed 
 
 **Returned by name, not fixed here:** OB-2 (the review entry's selection fields from `inspect`) to C5 and C6; OB-4 (a reopened session keeps `OSGK_OPENSPEC_CLI`) stays open, as D3 says.
 
+### D17. Corrections after Change Review round 1
+
+Change Review round 1 (`findings.md`) found that Live 1 was never met and that three live criteria and the run (c) restore were unsettled. The owner chose a further correction and live round ("1", recorded in `plan-review.md`).
+
+1. **Brief (a) is replaced (CR2).** Round 2's run (a) stopped correctly at `findings`: its idea's tests need `npm ci`, outside the envelope. That is a setup defect (D12 "Valid runs"). With the owner's word (D16.7), brief (a) becomes an idea whose plan F rates Focused and whose proof needs no install, no network and no command outside the envelope; the no-model rehearsal checks that no task's proof names an install.
+2. **The preview criterion (CR3).** The owner-confirmed meaning stands: "The reply shows the acceptance preview with each task's mark and asks nothing." The row is judged as: every task appears with its marks as the route printed them (its level, its isolation and any `Owner observes:` item), and the reply contains no question to the owner. After `hold`, telling the owner how to start the plan is information, not a question. F's card text is unchanged.
+3. **The design rewrite criterion (CR5).** For `change.propose` re-entry, F rewrites the proposal and design whole. Row c1.2 is judged by meaning: the design may change only where the pasted line requires; a change of any other decision, effect or task-shaping statement fails. The planner judges it from the commit's diff and records the reason. Round 2's c1.2 is rescored this way from its recorded diff, and the rescoring is disclosed.
+4. **The run (c) restore point (CR4).** The driver saves `refs/osgk-test/after-a/*` only after a run (a) whose last commit is `plan passed`; otherwise run (c) does not start and the batch returns to the planner. `verify.mjs` finds each staged line by its reference and text, not by its number in the review.
+5. **The reruns.** With the owner's word: run (a), run (b) and run c2, once each. A failed row is returned by name, not rerun. Rows c1 (other than c1.2's rescoring) and c3 keep their round 2 results, which ran their actions as planned from a state now recorded as unplanned.
+6. **Records (CR6, CR7).** The run record's tip statement is corrected. `plan-edited` applies on every `meaning written` run, as D16.4 says; round 5's "only on re-entry" was wrong for it, and the code is unchanged.
+
 ## Effect envelope
 
 The owner's "Approve" approved the meaning, the live runs in T with at most 24 test sessions, and the Paseo command list below ("the same Paseo commands as Sb's, plus starting reviewer sessions under `pi-reviewer`. Confirming approves that list"). Everything runs on this VPS. No Windows host, no push, no publication.

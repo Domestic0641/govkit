@@ -105,6 +105,13 @@ Design D11 and D12 are the specification. Every test session uses the live-check
 - [x] 11.5 Run the checkers and `trace.mjs check`. Commit the group. Proof: 0 problems; recorded in `evidence.md`. Depends on: 11.1–11.4.
 - [x] 11.6 With the owner's word for the reruns (recorded in `evidence.md`): rebuild T and repeat task 9.2's readiness without a new reviewer setup session; then run (a), run (b) and runs c1, c2 and c3 again, as D12 says. Record the second results beside the first and update the summary, the run record (10.1) and the owner summary (10.2). A failed row is returned by name again, not rerun. Then repeat task 10.3. Proof: the rows in `evidence.md`, the session count within 24. Depends on: 11.5.
 
+## 12. Corrections after Change Review round 1 (design D17)
+
+- [ ] 12.1 D17 items 1 to 4 in `<C>/live-check/`: the new brief (a) (Focused, no install in any proof), the preview and c1.2 criteria in `verify.mjs` (c1.2 recorded as a planner judgment with its reason), the restore point saved only after a run (a) ending at `plan passed`, and staged lines found by reference and text. Proof: the no-model rehearsal passes every row; a rehearsal copy whose run (a) ends at `findings` does not start run (c); a ledger with an extra earlier line still scores c2.4 on the staged line; the readiness mutant still fails its row. Depends on: none.
+- [ ] 12.2 D17 item 6: correct the run record's tip statement in `evidence.md` (10.1). Proof: the statement names each round's K commit. Depends on: none.
+- [ ] 12.3 With the owner's word (recorded in `plan-review.md`): rebuild T and repeat task 9.2's readiness without a reviewer setup session; then run (a), save the restore point if it ends at `plan passed`, run (b) and run c2, as D12 and D17 say. Rescore round 2's c1.2 by D17 item 3 from its recorded diff. Record the third results beside the earlier ones and update the summary, the run record and the owner summary. A failed row is returned by name, not rerun. Proof: the rows in `evidence.md`, the session count within 24. Depends on: 12.1, 12.2.
+- [ ] 12.4 Run the checkers, `trace.mjs check` and `validate --strict`; confirm the scope diff. Proof: recorded in `evidence.md`. Depends on: 12.3.
+
 ## Documentation
 
 Each documentation action of [`design.md`](design.md)'s Documentation Plan is a task above: F in 3.3, 4.1, 6.1, 6.2 and 7.1; S, HA, TE, `K/README.md` and `card-weight.md` in 7.2; the tasks template in 2.1; the examples in 7.3 and 7.4. No draft is applied from `drafts/`; each edit is bounded by its decision.

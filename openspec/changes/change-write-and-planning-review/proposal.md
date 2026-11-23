@@ -228,6 +228,7 @@ In T, reset between runs, on the test-session pair, with at most 24 short test s
 ### Human Acceptance
 
 - **Corrections after the first live runs (design D16):** six defects the first runs found are fixed in K and checked with no model; runs (a), (b), c1, c2 and c3 are run again with the owner's word, in the same 24-session budget. The first results stay recorded beside the second.
+- **Corrections after Change Review round 1 (design D17):** brief (a) replaced with the owner's word; the preview and design-rewrite criteria stated as the owner-confirmed meaning and F say; a valid run (c) restore point; runs (a), (b) and c2 again, with the owner's word, within the 24 sessions.
 - **Human Acceptance 1:** the owner reads a short summary at the head of `evidence.md` and looks at T's session list in Paseo, which shows the planner sessions and the reviewer sessions they started, each closed.
 
 Completion then needs the owner's approval, as the lifecycle sets it.

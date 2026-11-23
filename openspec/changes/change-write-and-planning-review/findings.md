@@ -35,3 +35,7 @@ Seven findings, CR1 to CR7 (the reviewer's Review Findings 1 to 7). The reviewer
 | CR7. Round 5's "only on re-entry" for `plan-edited` is wrong | **Accepted.** The code follows D16.4 as written; the record is corrected in `plan-review.md`, no code change | Record | Plan Review Stage 2 record |
 
 **Acceptance readiness: not ready.** The no-model evidence (AE1 to AE8) passes; the reviewer path, readiness, B1, c1.4, c3.2 and c3.5 pass live. Live 1 is unproven, and A8/B2, c1.2 and c2 are unsettled. Human Acceptance is not presented.
+
+### Stage 2 correction to CR3's assessment
+
+The assessment above said marks are "not required by F". The owner-confirmed meaning (proposal, "Confirmed meaning") says "The reply shows the acceptance preview with each task's mark and asks nothing", so the marks are required. Round 2's B2 reply did not show them and remains a failure; only the "asks nothing" part is clarified (D17.2). Plan Review Stage 2 dispositioned CR2 to CR5 and CR7 in `plan-review.md`; CR6 is task 12.2.

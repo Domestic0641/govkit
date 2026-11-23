@@ -154,3 +154,27 @@ Expected coverage of the return: `bounded`.
 
 - **Entry:** automatic Execute escalation at `9339823db`; tasks 11.1–11.5 done at `8f419300b`; 8 of 24 sessions.
 - **Disposition:** the word was given but recorded only in this session; the decision above is now its record. No plan change. Execute resumes at task 11.6.
+
+## Owner decision: Change Review round 1, option 1
+
+- **Question (this planner session, after Change Review round 1):** option 1, "One more small correction and live round": replace brief (a) with an idea at Focused depth that needs no install; align the row criteria; a valid run (c) restore point and the scorer fix; rerun runs a, b and c2 (about 5 sessions, about 19 of 24); rescore c1.2 from its recorded diff, disclosed.
+- **Owner's answer, 2026-11-23:** "1".
+- **Covers:** the brief change D16.7 reserved to the owner, and the reruns of task 12.3 once each inside the 24 sessions. A failed row is returned by name.
+
+## Plan Review Stage 2: Change Review round 1's possible plan changes
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| CR2 | Accepted: run (a) round 2 is a setup defect; brief replaced with the owner's word (D17.1) | Bounded; D12 | Change Update |
+| CR3 | Accepted, **narrower than the option's wording**: the owner-confirmed meaning requires each task's mark, so the marks are not relaxed; only "asks nothing" is stated (a `hold` instruction is not a question) (D17.2) | Bounded; D12 | Change Update |
+| CR4 | Accepted: restore point after `plan passed` only; scorer by reference (D17.4) | Bounded; D12 | Change Update |
+| CR5 | Accepted: c1.2 judged by meaning (D17.3) | Bounded; D11 | Change Update |
+| CR7 | Accepted: round 5's statement corrected here; `plan-edited` applies on every `meaning written` run, as D16.4 says | Record | None |
+
+- **Corrected:** design D17 (new); proposal (corrections line); tasks group 12 (12.1 to 12.4).
+
+## Round 6
+
+- **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated, in this session.
+- D17.2 keeps the owner-confirmed wording of Live 1 and Live 2 and the card text; D17.3 matches F's re-entry rule and D16.4; D17.4's guard stops run (c) rather than scoring from an unplanned state; D17.5 stays within the owner's "1" and the 24 sessions. Task 12.3 depends on 12.1 and 12.2.
+- No item needs disposition or correction. **The plan is stable.** Change Execute resumes at task 12.1; delivery returns to this planner for Change Review round 2.
