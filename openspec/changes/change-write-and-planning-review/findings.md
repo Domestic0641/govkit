@@ -77,3 +77,8 @@ The assessment above said marks are "not required by F". The owner-confirmed mea
 - **Stage 2 result:** stable. No correction remains. Acceptance readiness: ready, with R2-A and R2-B as limitations.
 - **Human Acceptance 1:** pending; presented to the owner. Not inferred from "1".
 - **Planner check before presenting:** T's Paseo list shows every Sonnet 5.5 session under `paseo-remote-exec-v2` closed.
+
+### Human Acceptance
+
+- **Human Acceptance 1: passed.** Source: the owner's "Approve and complete", 2026-11-23, answering "does Human Acceptance 1 pass, and may Change Complete start?" after the observation was presented (the summary at the head of `evidence.md`; T's Paseo session list for `paseo-remote-exec-v2`, all closed). Limitations: R2-A and R2-B, accepted above and returned to C5 by name.
+- **Change Review result:** reviewed delivery at `98e985375` is accepted with those limitations. Change Complete is approved by the same answer.
