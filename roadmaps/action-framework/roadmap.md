@@ -1561,7 +1561,7 @@ command candidates is the write check named here.
 
 ### C4. `change.write` and `review.planning` with the acceptance preview
 
-- **Status:** Proposed.
+- **Status:** Done; [change-write-and-planning-review](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/).
 - **Outcome:**
   - The `change.write` command and route, with `plan-readiness` before the
     commit.

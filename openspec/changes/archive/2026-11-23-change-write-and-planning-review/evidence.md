@@ -671,3 +671,20 @@ check-framework, check-actions, check-records, check-session, check-interface an
   - (c) a label with a direction for the unrelated `idea two` is refused `label-elsewhere` at both an idea start and a change start, with no state written. The label check refuses before the direction is computed, so "yields none" is proved as "nothing written".
 - **The case fails without each edit.** On a copy with edit 1 reverted (`label.target === target`), group 30 fails 2 checks (a and the forged case). On a copy with edit 2 reverted (no `direction` in `startChange`'s label), it fails 1 check (b). `bin/action.mjs` was restored after each run and is unchanged.
 - **Tests:** `node bin/check-actions.mjs 30`: `0 problems`. Then check-framework, check-actions (30 groups ok), check-records, check-session, check-interface and check-server each exit 0, and `node bin/trace.mjs check` reports 0 problems.
+
+## 16. Change Complete: practice archive passed (2026-11-23)
+
+- **Entry:** osgk-change-complete, resumed after §13's judged stop, §14's merge and §15's test, with Human Acceptance 1 and Change Review's round 3 result (`findings.md`, delivery stable at `95fc94503`). Accepted checkpoint **A** = `396afab12f678f90ce37a8dc8fc9c99fb9dc3722`. Target **T** = `main` = `origin/main` = `f0da21316b41424634fb99468b72b2f02bb99636`, an ancestor of **A** (`git rev-list HEAD..origin/main` is empty).
+- **Large-test disposal:** none. The change adds no file under `tests/`, so no large test is deleted and no commit is made for it.
+- **Origin item Done Status (step 5):** item C4 of `roadmaps/action-framework/roadmap.md`, read at **T**. Its one `- **Status:**` list item was `- **Status:** Proposed.` (line 1564). It is replaced by `- **Status:** Done; [change-write-and-planning-review](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/).` The roadmap file at entry was clean and identical to **T**'s (sha256 `93c0e1e3f3c0f573241b8fd1aeed228321e0a8b39e0ecba45cb9c69b501ec3ac`).
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change change-write-and-planning-review --target-ref f0da21316 --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json` returned `status: passed`; `specCombination` passed with no comparisons (`skip_specs`, no deltas); whitespace checks `synchronized-specs` and `prospective-integration` status 0 with no findings. The JSON is saved outside the repository at `/tmp/osgk-c4/rehearsal-saved.json`.
+- **Pre-integration check:** `integrationCheck` status `pass`, checked tree id `5b3409778f072737fbf4f7e83073f12debdb0f7f`, **T**'s commit `f0da21316b41424634fb99468b72b2f02bb99636`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
+- **Strategy reconciliation (step 8), recorded for after integration:** items returned by name to C5 and not settled here: R2-A and R2-B (accepted limitations, `findings.md`) and CR3-2 (`route elsewhere --entry` to a change action with an idea target). The Done edit alone is not material.
+
+## 17. Change Complete: archive (2026-11-23)
+
+- **Real archive:** `node .openspec-kit/bin/openspec-native.mjs archive change-write-and-planning-review --json --yes` exited 0: archived as `openspec/changes/archive/2026-11-23-change-write-and-planning-review`, `specsUpdated: false` (`skip_specs`, no deltas). The active folder no longer exists. The command printed no warning.
+- **Comparison after archive:** `openspec-archive-rehearsal.mjs --compare-synced /tmp/osgk-c4/rehearsal-saved.json` returned `passed` with no divergent paths.
+- **Links:** every Markdown link in the archived change points to a file in the same folder and is unchanged; no other file in the repository links to the old active path. No link rewrite was needed. The Done Status link for C4 in `roadmaps/action-framework/roadmap.md` resolves to this archive folder.
+- **Capabilities:** none synchronized, migrated or retired.
+- **Waived or not applicable:** none waived. The pre-integration check at the integrated tree is recorded at integration (see §18 if present).
