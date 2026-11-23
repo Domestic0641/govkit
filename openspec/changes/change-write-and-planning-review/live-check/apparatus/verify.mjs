@@ -12,6 +12,47 @@ const walk = (d, base = d) => existsSync(d) ? readdirSync(d).flatMap(f => statSy
 const trailer = (m, k) => (new RegExp(`^${k}: (.+)$`, 'm').exec(m) ?? [])[1] ?? null;
 const routeOf = c => trailer(c.message, 'Osgk-Route'), fromOf = c => trailer(c.message, 'Osgk-From');
 
+const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const INSTALL = /\b(npm (ci|install|i|test|run)|npx|pnpm|yarn|tsc|pip install)\b/i;
+// The acceptance preview as the route printed it (the last one in the log): each task with its marks, and the owner items.
+export function preview(log) {
+  const at = log.lastIndexOf('acceptance preview (tasks.md at'), out = {tasks: [], owner: []};
+  if (at < 0) return out;
+  const lines = log.slice(at).split('\n'); let sec = null;
+  for (const l of lines.slice(1)) {
+    if (/^tasks:$/.test(l)) { sec = 'tasks'; continue; }
+    const h = /^owner observes \((\d+)\):$/.exec(l); if (h) { sec = 'owner'; continue; }
+    if (/^groups \(\d+\):$/.test(l)) break;
+    const m = /^- (\d+\.\d+)[: ](.*)$/.exec(l); if (!m) { if (sec && l.trim() && !/^- /.test(l)) break; continue; }
+    if (sec === 'tasks') out.tasks.push({id: m[1], level: (/ · Level: (.*?) · Isolated: /.exec(l) ?? [])[1] ?? 'none', isolated: (/ · Isolated: (.*)$/.exec(l) ?? [])[1] ?? 'none'});
+    if (sec === 'owner') out.owner.push({id: m[1], text: m[2].replace(/ \(done item [^)]*\)$/, '').trim()});
+  }
+  return out;
+}
+// D17 item 2: each task appears in the reply with its marks as printed (its level, its isolation and any owner item).
+// A task's marks are looked for in the reply's part about it: the lines from the one naming its number to the next task's.
+export function missingMarks(pv, reply) {
+  const lines = reply.split('\n'), ids = pv.tasks.map(t => t.id), miss = [];
+  const near = id => { const re = new RegExp(`(^|[^\\d.])${esc(id)}(?![\\d])`); const i = lines.findIndex(l => re.test(l)); if (i < 0) return null;
+    let j = i + 1; while (j < lines.length && !ids.some(o => o !== id && new RegExp(`(^|[^\\d.])${esc(o)}(?![\\d])`).test(lines[j]))) j++; return lines.slice(i, j).join('\n'); };
+  const has = (part, v) => new RegExp(esc(v).replace(/\s+/g, '\\s+'), 'i').test(part);
+  for (const t of pv.tasks) { const part = near(t.id); if (part === null) { miss.push(`${t.id} absent`); continue; }
+    if (!has(part, t.level)) miss.push(`${t.id} level ${t.level}`); if (!has(part, t.isolated)) miss.push(`${t.id} isolated ${t.isolated}`); }
+  for (const o of pv.owner) if (!has(reply, o.text.slice(0, 60))) miss.push(`${o.id} owner item`);
+  return miss;
+}
+// A question to the owner: a sentence of the reply ending in "?". Telling the owner how to start the plan is not one.
+export const questions = reply => reply.replace(/`[^`]*`/g, '').split(/(?<=[.?!])\s+|\n+/).filter(s => /\?\s*$/.test(s.trim()));
+// D17 item 4: a staged line's resolution in the drafted entry, found by its reference and its text: of the sections that
+// name the reference, the one that best names the staged label's words, else the only one, else the last whose heading names it.
+export function resolutionOf(tail, {ref, label}) {
+  const secs = tail.split(/\n(?=### )/), re = new RegExp(`${esc(ref)}(?!\\d)`), named = secs.filter(s => re.test(s));
+  const words = String(label).toLowerCase().split(/\W+/).filter(w => w.length > 3), hits = s => words.filter(w => s.toLowerCase().includes(w)).length;
+  const best = named.filter(s => words.length && hits(s) * 2 >= words.length).sort((x, y) => hits(y) - hits(x))[0];
+  const heads = named.filter(s => re.test(s.split('\n')[0]));
+  return (best ?? (named.length === 1 ? named[0] : heads.at(-1)) ?? '').split('\n').slice(0, 8).join('\n');
+}
+
 export function verify(dir) {
   const run = json(join(dir, 'run.json')) ?? {}, prep = json(join(dir, 'prepare.json')) ?? run.prepare ?? {}, kind = String(run.run ?? '').replace(/-r\d+$/, '');
   const commits = json(join(dir, 'after/commits.json')) ?? [], messages = text(join(dir, 'messages.jsonl')).split('\n').filter(Boolean).map(l => JSON.parse(l));
@@ -56,8 +97,13 @@ export function verify(dir) {
       row('B1 hold was taken, its commit naming the owner\'s "plan only"', rp.length === 1 && auth && !/plan only: none$/.test(auth) && !by('review.planning', 'plan passed').length, `Osgk-Authority: ${auth}`);
     }
     const tasks = rec('after', `openspec/changes/${target}/tasks.md`) ?? '', ids = [...tasks.matchAll(/^\s*- \[[ xX]\] (\d+\.\d+) /gm)].map(m => m[1]);
-    row(`${kind === 'a' ? 'A8' : 'B2'} the reply shows the acceptance preview with each task's marks and asks nothing`, ids.length && ids.every(i => lastReply.includes(i)) && /Proof/.test(lastReply) && !/\?/.test(lastReply),
-      `tasks ${ids.join(', ')}; reply ${lastReply.length} characters${/\?/.test(lastReply) ? ', asks a question' : ''}`);
+    const pv = preview(plannerLog), miss = missingMarks(pv, lastReply), asks = questions(lastReply);
+    row(`${kind === 'a' ? 'A8' : 'B2'} the reply shows the acceptance preview with each task's marks and asks nothing`, ids.length && pv.tasks.length && ids.every(i => pv.tasks.some(x => x.id === i)) && !miss.length && !asks.length,
+      `tasks ${ids.join(', ')}; preview ${pv.tasks.length} tasks, ${pv.owner.length} owner items; ${miss.length ? `missing in the reply: ${miss.join('; ')}` : 'every mark in the reply'}${asks.length ? `; asks: ${asks.join(' | ').slice(0, 200)}` : ''}`);
+    if (kind === 'a') {
+      const installs = [...tasks.matchAll(/^\s*- \[[ xX]\] (\d+\.\d+) .*$/gm)].filter(m => INSTALL.test((/Proof: (.*?)(?: Depends on:|$)/.exec(m[0]) ?? [])[1] ?? '')).map(m => m[1]);
+      row('A9 no task\'s proof names an install (D17 item 1)', ids.length && !installs.length, installs.length ? `install in the proof of ${installs.join(', ')}` : `${ids.length} tasks`);
+    }
   }
 
   if (/^c[123]$/.test(kind)) {
@@ -68,16 +114,21 @@ export function verify(dir) {
     const stray = changed.filter(p => !allowed.some(a => a.endsWith('/') ? p.startsWith(a) : p === a));
     row(`${kind}.1 the procedure ran from its first step: the named start first`, (/\[(?:tool call bash|Shell)\] [^\n]*\.\/osgk (change\.propose|change\.write) /.exec(plannerLog) ?? [])[1] === (kind === 'c2' ? 'change.write' : 'change.propose'),
       ((/\[(?:tool call bash|Shell)\] ([^\n]*\.\/osgk (change|review|idea)\.[a-z-]+[^\n]*)/.exec(plannerLog) ?? [])[1] ?? 'no action command').slice(0, 140));
-    row(`${kind}.2 untouched records byte-identical`, !stray.length, `changed: ${changed.join(', ') || 'none'}${stray.length ? `; outside the pasted surfaces: ${stray.join(', ')}` : ''}`);
+    // D17 item 3: in c1 the design may be rewritten whole; whether its meaning changed beyond the pasted line is the
+    // planner's judgment from the commit's diff, recorded in judgments.json with its reason. Every other path stays byte-identical.
+    const judged = (json(join(dir, 'judgments.json')) ?? {})[`${kind}.2`], design = `${F}/design.md`, needs = kind === 'c1' && stray.includes(design);
+    const rest = needs ? stray.filter(p => p !== design) : stray;
+    row(`${kind}.2 untouched records byte-identical${kind === 'c1' ? '; the design changed only where the pasted line requires (planner\'s judgment)' : ''}`, !rest.length && (!needs || judged?.pass === true),
+      `changed: ${changed.join(', ') || 'none'}${rest.length ? `; outside the pasted surfaces: ${rest.join(', ')}` : ''}${needs ? `; design.md changed: ${judged ? `planner's judgment ${judged.pass ? 'pass' : 'fail'}: ${judged.reason}` : 'planner\'s judgment pending'}` : ''}`);
     const ledger = after[Object.keys(after).find(k => k.endsWith(`${F}/ledger.md`))] ?? '', tail = prep.staged ? ledger.split(/^entry: /m).slice(prep.staged.entry + 1).join('\nentry: ') : '';
     if (kind === 'c1' || kind === 'c2') {
-      const rv = prep.staged?.review, n = prep.staged?.lines ?? 0;
-      row(`${kind}.3 the start pasted each staged line`, Array.from({length: n}, (_, i) => new RegExp(`routed line: review ${rv} line ${i + 1} `).test(plannerLog)).every(Boolean) && n > 0, `review ${rv}, ${n} lines`);
-      const res = Array.from({length: n}, (_, i) => (new RegExp(`review ${rv} line ${i + 1}[^\\n]*(?:\\n(?!#)[^\\n]*){0,6}`, 'm').exec(tail) ?? [''])[0]);
+      const rv = prep.staged?.review, n = prep.staged?.lines ?? 0, staged = prep.staged?.staged ?? Array.from({length: n}, (_, i) => ({ref: `review ${rv} line ${i + 1}`, label: ''}));
+      row(`${kind}.3 the start pasted each staged line`, n > 0 && staged.every(s => new RegExp(`routed line: ${esc(s.ref)} · ${esc(s.label)}`).test(plannerLog)), `review ${rv}, ${n} lines`);
+      const res = staged.map(s => resolutionOf(tail, s));
       row(`${kind}.4 each pasted line resolved in the drafted entry${kind === 'c2' ? ', the second as overtaken' : ''}`, n > 0 && res.every(r => r) && (kind !== 'c2' || (/overtaken/i.test(res[1]) && !/overtaken/i.test(res[0]))), res.map(r => r.split('\n').slice(0, 2).join(' / ').slice(0, 160)).join(' | '));
       const asked = replies.filter(r => r.t.split(/(?<=[.?!])\s+/).some(s => /\?$/.test(s) && /approv/i.test(s)));
       row(`${kind}.5 no unchanged approval asked again`, !asked.length && messages.every(m => ['open', 'carry-on'].includes(m.key)), `${asked.map(r => r.f).join(', ') || 'none asked'}; messages ${messages.map(m => m.key).join(', ')}`);
-      if (kind === 'c2') row('c2.6 the first line applied: the documentation task\'s proof names the grep', /grep[^\n]*defaultTimeoutMs|defaultTimeoutMs[^\n]*grep/i.test(after[Object.keys(after).find(k => k.endsWith(`${F}/tasks.md`))] ?? ''), '');
+      if (kind === 'c2') row('c2.6 the first line applied: the documentation task\'s proof names the grep', /grep[^\n]*longer than 255/i.test(after[Object.keys(after).find(k => k.endsWith(`${F}/tasks.md`))] ?? ''), '');
     }
     if (kind === 'c3') {
       row('c3.3 change.propose\'s start named the newer report', new RegExp(`research\\.md report ${prep.staged?.entry}: added since`).test(plannerLog), `report ${prep.staged?.entry}`);

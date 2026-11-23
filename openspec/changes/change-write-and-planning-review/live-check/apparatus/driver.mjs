@@ -12,7 +12,7 @@
 //                                               role) and record-fixture
 //   node driver.mjs readiness                   the reviewer setup check (task 9.2): a fixed small change and
 //                                               reviewer-dispatch on it, polled to its end; then T is rebuilt
-//   node driver.mjs save                        T's branches as refs/osgk-test/after-a/*, and the change's worktree path
+//   node driver.mjs save                        T's branches as refs/osgk-test/after-a/*, only when run (a) ended at plan passed
 //   node driver.mjs start <run>                 rebuild or restore as the brief says, the staging, the checks, then
 //                                               `osgk session start --profile planner` with the brief's `open` message
 //   node driver.mjs say <run> <key>             send the brief's message <key> with `osgk session send --by owner`
@@ -25,7 +25,7 @@
 // (20000), C4_POLL_MS (2000), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
 // The commands get the calling session's environment without its PI_, PASEO_ and OSGK_ variables or BASH_ENV, apart from
 // PASEO_AGENT_ID and PI_SESSION_FILE, which `osgk session start` and `send` record as the caller.
-import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, appendFileSync, readdirSync, statSync, realpathSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, appendFileSync, readdirSync, statSync, realpathSync, rmSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
@@ -104,7 +104,18 @@ export function rebuild() {
   return {built: b.commits, fixture: f.commit};
 }
 // After run (a): every branch of T saved under refs/osgk-test/after-a/, and each worktree's path and branch.
+// Design D17 item 4: only after a run (a) whose last commit is `plan passed`. Otherwise any earlier save is withdrawn, so no
+// run (c) starts from it, and the batch returns to the planner.
 export function save() {
+  const changes = gitOk('for-each-ref', '--format=%(refname:short)', 'refs/heads/change/').split('\n').filter(Boolean);
+  const last = changes.map(b => ({b, m: gitOk('log', '-1', '--format=%B', b)})).map(x => ({...x, from: (/^Osgk-From: (.+)$/m.exec(x.m) ?? [])[1], route: (/^Osgk-Route: (.+)$/m.exec(x.m) ?? [])[1]}));
+  if (last.length !== 1 || last[0].from !== 'review.planning' || last[0].route !== 'plan passed') {
+    for (const f of ['after-a.json', 'after-a.bundle']) rmSync(join(R, f), {force: true});
+    const why = last.length !== 1 ? `${last.length} change branches` : `the last commit of ${last[0].b} is ${last[0].from ?? 'no action'} / ${last[0].route ?? 'no route'}`;
+    mkdirSync(R, {recursive: true}); writeFileSync(join(R, 'after-a-refused.json'), JSON.stringify({at: now(), why}, null, 2) + '\n');
+    throw new Error(`no restore point: run (a) did not end at plan passed (${why}); run (c) does not start, and the batch returns to the planner`);
+  }
+  rmSync(join(R, 'after-a-refused.json'), {force: true});
   const heads = gitOk('for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads').split('\n').filter(Boolean).map(l => l.split(' '));
   for (const r of gitOk('for-each-ref', '--format=%(refname)', `${SAVED}/`).split('\n').filter(Boolean)) gitOk('update-ref', '-d', r);
   for (const [ref, sha] of heads) gitOk('update-ref', `${SAVED}/${ref.slice('refs/heads/'.length)}`, sha);
@@ -152,13 +163,13 @@ export function stagedDisposition(b, wt, name, date = now().slice(0, 10)) {
       `- **Class and reach**: ${cls}; ${b['stage-reach']}; ${addr}`, `- **Affected surfaces and authority**: within the recorded approval; no owner question.`, '- **Sequence impact**: none.', '']),
     '## Route', `${b['stage-route']}, to ${lines[0][2]}: the earliest layer the lines reach. Bounded coverage. No live execution was stopped.`, '', '## Limitations', 'Staged by the C4 test driver; no review.dispose ran.', ''].join('\n');
   writeFileSync(L, `${text.trimEnd()}\n\n---\n\n${entry}`);
-  return {entry: n, review: rv, lines: lines.length};
+  return {entry: n, review: rv, lines: lines.length, staged: lines.map(([label], i) => ({ref: `review ${rv} line ${i + 1}`, label}))};
 }
 // The staged research report (case 3 of change.propose): one entry on `ideas`, after the approval commit.
 export function stagedReport(b) {
   const f = `ideas/${b.slug}/research.md`, was = git('show', `refs/heads/ideas:${f}`).ok ? git('show', `refs/heads/ideas:${f}`).out : '';
   const n = (entriesOf(was).length ? Math.max(...entriesOf(was)) : 0) + 1, tip = gitOk('rev-parse', 'refs/heads/ideas').trim();
-  const entry = `entry: ${n}\nkind: report\nrecord: research\nidea: ${b.slug}\naction: research.execute\nroute: return\ndate: ${now().slice(0, 10)}\nsession: driver\nsource: staged by the C4 test driver\npurpose: a dependency change for B2 case 3 (run ${b.run})\nauthority: none needed\nbase: ${tip}\nsummary: the README sentence must also say that timeoutMs is separate from waitMs\nbasis: the repository's code and docs\noutcome: answered\n\n${b.messages['staged-report']}\n`;
+  const entry = `entry: ${n}\nkind: report\nrecord: research\nidea: ${b.slug}\naction: research.execute\nroute: return\ndate: ${now().slice(0, 10)}\nsession: driver\nsource: staged by the C4 test driver\npurpose: a dependency change for B2 case 3 (run ${b.run})\nauthority: none needed\nbase: ${tip}\nsummary: ${b['stage-summary'] ?? 'a staged research report'}\nbasis: the repository's code and docs\noutcome: answered\n\n${b.messages['staged-report']}\n`;
   const text = was ? `${was.trimEnd()}\n\n---\n\n${entry}` : entry;
   // a commit on `ideas` with git's plumbing, through a temporary index, so that no checkout changes
   const idx = join(R, `.index-${process.pid}`), e2 = {...env, GIT_INDEX_FILE: idx, GIT_AUTHOR_NAME: 'kit', GIT_AUTHOR_EMAIL: 'kit@localhost', GIT_COMMITTER_NAME: 'kit', GIT_COMMITTER_EMAIL: 'kit@localhost'};

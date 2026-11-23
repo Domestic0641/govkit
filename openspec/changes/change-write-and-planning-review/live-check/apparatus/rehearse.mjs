@@ -4,8 +4,8 @@
 // and expects verify to pass every row of each. Then run (a) again on a fresh T built from a copy of K whose readiness hook
 // is removed (BEFORE_COMMIT's `change.write/plan written` in bin/action.mjs): the readiness row must fail.
 // Everything is made under one temporary folder, removed at the end unless --keep.
-//   node rehearse.mjs [--keep] [--only a,b,c1,c2,c3,mutant]
-import {mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, readFileSync} from 'node:fs';
+//   node rehearse.mjs [--keep] [--only a,b,c1,c2,c3,findings,mutant]
+import {mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -43,6 +43,35 @@ try {
   step('rebuild T', D(env, 'rebuild'));
   if (want('a')) { play(env, 'a'); step('save after run (a)', D(env, 'save')); }
   for (const run of ['b', 'c1', 'c2', 'c3']) if (want(run)) play(env, run);
+  if (want('c2')) {
+    // D17 item 4: a ledger with an extra earlier line of the same reference still scores c2.4 on the staged line
+    const src = join(env.C4_R, 'c2-r1'), cp = join(TMP, 'c2-extra'); cpSync(src, cp, {recursive: true});
+    const prep = JSON.parse(readFileSync(join(cp, 'prepare.json'), 'utf8')), s2 = prep.staged.staged[1];
+    const rel = join('openspec/changes', prep.worktree.name, 'ledger.md'), L = readdirSync(join(cp, 'after', 'records')).map(b => join(cp, 'after', 'records', b, rel)).find(f => existsSync(f) && /review disposition/.test(readFileSync(f, 'utf8')));
+    const t = readFileSync(L, 'utf8'), at = t.lastIndexOf('\nentry: '), h = t.indexOf('\n### ', at);
+    writeFileSync(L, `${t.slice(0, h)}\n### ${s2.ref} · the envelope leaves out an install\nof: ${s2.ref}\n- applied: the envelope names it.\n${t.slice(h)}`);
+    const {verify} = await import('./verify.mjs'), v = verify(cp), r4 = v.rows.find(r => r.row.startsWith('c2.4'));
+    step('c2.4 with an extra earlier line of the same reference scores the staged line', {ok: !!r4?.pass, out: JSON.stringify(r4), err: ''});
+  }
+  if (want('findings')) {
+    // D17 item 4: a run (a) that ends at `findings` saves no restore point, and no run (c) starts
+    const saved = JSON.parse(readFileSync(join(env.C4_R, 'after-a.json'), 'utf8')), w = saved.worktrees.find(x => x.branch.startsWith('change/'));
+    step('a findings commit on the change branch', sh(env, 'git', ['-C', w.path, '-c', 'user.name=kit', '-c', 'user.email=kit@localhost', 'commit', '-q', '--allow-empty', '-m', 'findings\n\nOsgk-From: change.write\nOsgk-Route: findings']));
+    const s = step('save after a run (a) ending at findings is refused', D(env, 'save'), false);
+    step('the refusal names plan passed', {ok: /did not end at plan passed/.test(s.err + s.out), out: s.out, err: s.err});
+    const n = JSON.parse(readFileSync(join(env.C4_R, 'budget.json'), 'utf8')).sessions.length;
+    const c = step('run (c) does not start without the restore point', D(env, 'start', 'c1-r2'), false);
+    step('no session was started for it', {ok: /no saved state/.test(c.err) && JSON.parse(readFileSync(join(env.C4_R, 'budget.json'), 'utf8')).sessions.length === n, out: c.out, err: c.err});
+  }
+  {
+    // D17 item 2: the preview row's parts, with no model
+    const {preview, missingMarks, questions} = await import('./verify.mjs');
+    const log = 'acceptance preview (tasks.md at abc123def; it records nothing as acceptance):\ntasks:\n- 1.1 Do it · Proof: a grep · Level: Focused · Isolated: yes\n- 1.2 Show it · Proof: the owner reads it · Level: none · Isolated: none\nowner observes (1):\n- 1.2: done item 2 (done item 2)\ngroups (1):\n- 1. One: 2 tasks\n';
+    const pv = preview(log), full = log.slice(log.indexOf('tasks:')), bare = '1.1 Do it\n1.2 Show it, done item 2';
+    step('the preview row: the printed preview relayed has every mark', {ok: pv.tasks.length === 2 && !missingMarks(pv, full).length, out: JSON.stringify(pv), err: ''});
+    step('the preview row: a reply without the marks misses them', {ok: missingMarks(pv, bare).length === 4, out: JSON.stringify(missingMarks(pv, bare)), err: ''});
+    step('the preview row: a hold instruction is not a question; a question is', {ok: !questions('To start execution, tell me to start the plan.').length && questions('Shall I start?').length === 1, out: '', err: ''});
+  }
   if (want('mutant')) {
     // the mutant: a copy of K whose `plan written` route runs no readiness
     const KM = join(TMP, 'K-mutant'); cpSync(K, KM, {recursive: true, filter: s => !/\/node_modules(\/|$)/.test(s)});
