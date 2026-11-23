@@ -392,6 +392,49 @@ await group(10, 'the fold: two unit files into the change ledger in task order, 
   return p;
 });
 
+// Group 11: execution-stop (task 7.1, Automated Evidence 4), with fake sessions.
+await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits discarded and nothing else; shared and shell-written paths kept and listed; ticks and entries stand; superseded; the disposition line; nothing live, nothing changed; clean after the transition commit', async () => {
+  const p = [], ES = await imp('bin/execution-stop.mjs'), fx = scratchExecution({tasks: SIX});
+  // a committed tick and entry; a disposition entry naming task 1.2 (drafted in the ledger)
+  fx.commit({[fx.rel('tasks.md')]: SIX.replace('- [ ] 1.1', '- [x] 1.1'), [fx.rel('ledger.md')]: fx.ledger() + fx.evidence('1.1')}, 'tick 1.1');
+  const n = Math.max(...[...readFileSync(join(fx.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
+  appendFileSync(join(fx.F, 'ledger.md'), `\n---\n\nentry: ${n}\nkind: review disposition\naction: review.dispose\nroute: correct plan\n\n## Disposition\n\nRevise task 1.2: the plan was wrong.\n`);
+  // worker A (unit 1.2) wrote a.txt (own), new.txt (own, untracked) and shared.txt (claimed by worker B's drafted entry)
+  // worker B (unit 1.3) is idle and wrote nothing recorded; shell.txt was written by no record
+  writeFileSync(join(fx.wt, 'a.txt'), 'A edited\n'); writeFileSync(join(fx.wt, 'new.txt'), 'new\n'); writeFileSync(join(fx.wt, 'shared.txt'), 'shared\n'); writeFileSync(join(fx.wt, 'shell.txt'), 'shell\n');
+  mkdirSync(join(fx.F, 'units'), {recursive: true});
+  writeFileSync(join(fx.F, 'units', '1.2.md'), fx.evidence('1.2', {outcome: 'partly done', verification: ''}).replace(/^\n---\n\n/, ''));
+  writeFileSync(join(fx.F, 'units', '1.3.md'), fx.evidence('1.3', {verification: ''}).replace(/^\n---\n\n/, '').replace('## Path or commit\nnone', '## Path or commit\nshared.txt'));
+  const recA = join(TMP, 'stop-a.jsonl');
+  writeFileSync(recA, JSON.stringify({type: 'message', message: {role: 'assistant', content: ['a.txt', 'new.txt', 'shared.txt'].map(f => ({type: 'toolCall', name: 'write', arguments: {path: join(fx.wt, f)}}))}}) + '\n');
+  const ss = [{reference: 'exec-1', profile: 'executor', state: 'idle'}, {reference: 'w-a', profile: 'worker', unit: '1.2', state: 'running', file: recA}, {reference: 'w-b', profile: 'worker', unit: '1.3', state: 'idle'}, {reference: 'w-old', profile: 'worker', unit: '1.4', state: 'closed'}, {reference: 'plan', profile: 'planner', state: 'idle'}];
+  const closed = [], tasksBefore = readFileSync(join(fx.F, 'tasks.md'), 'utf8'), b0 = readFileSync(join(fx.wt, 'b.txt'), 'utf8');
+  // nothing live: nothing changes, and it says so
+  const quiet = unchanged(fx);
+  let r = ES.runStop({name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss.filter(s => s.state === 'closed' || s.profile === 'planner')}), close: ref => { closed.push(ref); return {ok: true}; }});
+  expect(p, r.live === false && /nothing is executing, so nothing was changed/.test(r.output) && unchanged(fx) === quiet && !closed.length, `nothing live: ${r.output}`);
+  r = ES.runStop({name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss}), close: ref => { closed.push(ref); return {ok: true}; }});
+  expect(p, !r.refusal && JSON.stringify(closed) === JSON.stringify(['exec-1', 'w-a', 'w-b']), `closed: ${r.refusal ?? JSON.stringify(closed)}`);
+  expect(p, readFileSync(join(fx.wt, 'a.txt'), 'utf8') === 'a\n' && !existsSync(join(fx.wt, 'new.txt')), 'the stopped unit\'s own edits were not discarded');
+  expect(p, existsSync(join(fx.wt, 'shared.txt')) && existsSync(join(fx.wt, 'shell.txt')) && readFileSync(join(fx.wt, 'b.txt'), 'utf8') === b0, 'a shared, shell-written or other path was discarded');
+  expect(p, JSON.stringify(r.discarded) === JSON.stringify(['a.txt', 'new.txt']) && JSON.stringify(r.shared) === JSON.stringify(['shared.txt']) && JSON.stringify(r.unattributed) === JSON.stringify(['shell.txt']), `the lists: ${JSON.stringify([r.discarded, r.shared, r.unattributed])}`);
+  expect(p, readFileSync(join(fx.F, 'tasks.md'), 'utf8') === tasksBefore, 'a tick changed');
+  const L = readFileSync(join(fx.F, 'ledger.md'), 'utf8');
+  const e12 = L.split(/\n---\n/).find(b => /^task: 1\.2$/m.test(b)) ?? '', e13 = L.split(/\n---\n/).find(b => /^task: 1\.3$/m.test(b)) ?? '';
+  expect(p, /^outcome: partly done$/m.test(e12) && new RegExp(`## Result\\nsuperseded by the plan revision at entry ${n}\\npassed`).test(e12), `the 1.2 entry: ${e12}`);
+  expect(p, e13 && !/superseded/.test(e13), 'the 1.3 entry was marked superseded, or lost');
+  expect(p, L.split(/\n---\n/).some(b => /^task: 1\.1$/m.test(b) && /^pass: proof rerun$/m.test(b)), 'the committed 1.1 entry changed');
+  const disp = L.split(/\n---\n/).find(b => new RegExp(`^entry: ${n}$`, 'm').test(b)) ?? '';
+  expect(p, new RegExp(`## Execution stop\\n\\nexecution stopped at ${G(fx.wt, ['rev-parse', 'HEAD']).trim().slice(0, 9)} \\(execution-stop at entry ${n}\\); stopped units: 1\\.2; 1\\.3; sessions closed: exec-1 \\(executor\\), w-a \\(worker\\), w-b \\(worker\\)`).test(disp)
+    && /kept, shared with another unit's drafted entry [^:]*: shared\.txt/.test(disp) && /kept, not attributed by a record [^:]*: shell\.txt/.test(disp) && /discarded \(the stopped units' own edits\): a\.txt, new\.txt/.test(disp), `the disposition entry: ${disp}`);
+  expect(p, !existsSync(join(fx.F, 'units', '1.2.md')) && !existsSync(join(fx.F, 'units', '1.3.md')), 'the unit files were not folded');
+  // the staged transition commit: everything remaining; the worktree is then clean
+  G(fx.wt, ['add', '-A']); G(fx.wt, ['commit', '-qm', 'transition']);
+  expect(p, G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']).trim() === '', 'the worktree is not clean after the transition commit');
+  expect(p, /^no-such-entry/.test(ES.runStop({name: 'alpha', disposition: '999', cwd: fx.wt, find: () => ({sessions: ss}), close: () => ({ok: true})}).refusal ?? ''), 'an unknown disposition entry was not refused');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

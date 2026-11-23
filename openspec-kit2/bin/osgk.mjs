@@ -29,6 +29,7 @@ export const COMMANDS = {
   'plan-readiness': ['plan-readiness.mjs', [], 'whether a change\'s plan is ready for review, with each failing check'],
   'reviewer-dispatch': ['reviewer-dispatch.mjs', [], 'decide isolation and start, wait on and collect an isolated plan reviewer'],
   'git-changes': ['git-changes.mjs', [], 'the changed and untracked paths of the worktree, with their status'],
+  'execution-stop': ['execution-stop.mjs', [], 'stop a live execution of a change for a correction: close its sessions, discard the stopped units\' own edits, record the stop'],
   'review-baseline': ['review-baseline.mjs', [], 'a change\'s review baseline, its delivery commit and the paths changed between them'],
   'openspec-preflight': ['openspec-preflight.mjs', [], 'check the OpenSpec CLI against the pinned version and read a change\'s state'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],

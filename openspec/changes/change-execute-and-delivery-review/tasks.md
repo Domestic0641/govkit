@@ -68,8 +68,8 @@ Design D3 and D4 are the specification.
 
 Design D5 is the specification.
 
-- [ ] 7.1 Write `K/bin/execution-stop.mjs` (library in `K/bin/lib/`) with D5's four steps and the direct form `--disposition <entry>`; add it to the manifest and `COMMANDS`; remove F's "Not built yet" paragraph. Proof (Automated Evidence 4): `check-execute` cases with the fake harness: live executor and worker sessions closed; a stopped unit's attributed uncommitted edits discarded and nothing else; a path shared with another unit's drafted but unverified entry kept and listed; an unattributed shell-written path kept and listed; ticks and entries unchanged; the stopped unit's entry marked superseded where the disposition names its task; the disposition line names the stopped units and the commit; with no live session, nothing changes and it says so; after the staged transition commit the worktree is clean. Depends on: 6.3.
-- [ ] 7.2 Run the checkers. Commit this group.
+- [x] 7.1 Write `K/bin/execution-stop.mjs` (library in `K/bin/lib/`) with D5's four steps and the direct form `--disposition <entry>`; add it to the manifest and `COMMANDS`; remove F's "Not built yet" paragraph. Proof (Automated Evidence 4): `check-execute` cases with the fake harness: live executor and worker sessions closed; a stopped unit's attributed uncommitted edits discarded and nothing else; a path shared with another unit's drafted but unverified entry kept and listed; an unattributed shell-written path kept and listed; ticks and entries unchanged; the stopped unit's entry marked superseded where the disposition names its task; the disposition line names the stopped units and the commit; with no live session, nothing changes and it says so; after the staged transition commit the worktree is clean. Depends on: 6.3.
+- [x] 7.2 Run the checkers. Commit this group.
 
 ## 8. `review.delivery` and its isolation
 

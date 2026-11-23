@@ -4605,8 +4605,6 @@ route
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, an action that needs it cannot go on: stop and report it.
-
 **On a correction that reaches the plan or earlier.** Named by `review.dispose`'s routes revise objective, more research, revise sequence, revise meaning and correct plan. When the change is being executed as the route is taken, the transition stops the live execution before the target action's command runs: it ends the executor's worker sessions and leaves the delivered work and its evidence entries as they stand; a ticked task is never undone here, since the revised plan adds the tasks that unwind delivered work.
 
 **What it keeps.** It discards only the stopped units' own uncommitted edits, which are gone with their sessions; the delivered work, the ticks and the evidence entries, the stopped units' drafted entries included, stay as they stand, and the ordinary transition commit records them, each stopped unit's entry with the outcome it had and, where the revision changed or removed its task, a Result saying the plan revision superseded it; the disposition line names the stopped units. It reads whether the execution is live from the change's worker sessions, through `session` `find`. It has no effect when nothing is executing. The commit is the ordinary transition commit; this command adds only the stop.
@@ -4615,7 +4613,7 @@ draft
 Ends the worker sessions of a live execution of the change; discards the stopped units' own uncommitted edits and nothing else, keeps the delivered work, the ticks and the evidence entries as they stand for the transition commit, and records on the review disposition entry that execution was stopped, at which commit and which units were stopped; nothing when no execution is live.
 
 **Kit source:**
-`conversion/review/catalogue-additions.md` `command:execution-stop`; `conversion/review/distillation.md` G30 (R735d, R72a, R732); STATUS decision log 2026-10-26 (night), route commands on any route (first use named by the owner); `framework.md` `review.dispose` Notes; HANDOFF §c item 30.
+`conversion/review/catalogue-additions.md` `command:execution-stop`; `conversion/review/distillation.md` G30 (R735d, R72a, R732); STATUS decision log 2026-10-26 (night), route commands on any route (first use named by the owner); `framework.md` `review.dispose` Notes; HANDOFF §c item 30. Built by change `change-execute-and-delivery-review` (roadmap `action-framework`, item C5, design D5) as `openspec-kit2/bin/execution-stop.mjs` with its library `openspec-kit2/bin/lib/execution-stop.mjs`, which removed the "Not built yet" paragraph. It discards only the paths a stopped unit's record shows it wrote (write and edit calls) that no other unit's drafted entry claims; a path written through a shell command is kept and named on the disposition entry, and the transition commit records it. The executor's own in-progress unit in the planner's session (same-session execution) is not covered: C6's `review.dispose` takes that route.
 
 ## experiment-runs · Experiment runs
 

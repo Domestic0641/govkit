@@ -225,3 +225,18 @@ All seven checkers and `trace.mjs check` exited 0 with no problem. Tests that us
 ## 6.4 The checkers
 
 All seven checkers and `trace.mjs check` exited 0 with no problem (check-actions rerun in full after its help-listing pattern gained `execute.worker`). `check-execute` ran in 19 s.
+
+## 7.1 execution-stop
+
+`openspec-kit2/bin/execution-stop.mjs` (direct form `--disposition <entry>`) with its library `bin/lib/execution-stop.mjs`; in the manifest and `COMMANDS`; F's "Not built yet" paragraph removed and the build noted under Kit source. `check-execute` group 11 passes with fake sessions:
+
+- nothing live (only a closed worker and the planner): nothing changes (refs, HEAD, index, worktree) and the output says so; no session is closed;
+- live: the executor and both open workers are closed, the closed and planner sessions are not;
+- the stopped unit's own edits (a tracked `a.txt` restored, an untracked `new.txt` removed) are discarded and nothing else: `shared.txt`, which another unit's drafted entry claims, and `shell.txt`, which no record attributes, are kept and listed, and `b.txt` is untouched;
+- the committed tick and entry stand; the stopped unit 1.2's entry keeps `outcome: partly done` and gains "superseded by the plan revision at entry N" because the disposition names task 1.2; unit 1.3's entry is not marked;
+- the disposition entry gains "## Execution stop" naming the commit, the stopped units, the sessions closed, the discarded, shared and unattributed paths; the unit files are folded;
+- after the staged transition commit the worktree is clean; an unknown disposition entry refuses `no-such-entry`.
+
+## 7.2 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem. `check-execute` ran in 34 s.
