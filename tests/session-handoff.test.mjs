@@ -2945,6 +2945,72 @@ test('E1: a busy planner queues the return on the change route: one waiter, no s
   assert.equal(handoffResult('paseo', 'queued', 'r', 'p').manualHandoff, undefined);
 });
 
+const EXECUTOR_ROUTES = ['start --entry osgk-plan-review', 'start --entry osgk-change-review'];
+const asExecutor = (w, more = {}) => returnOptions(w, { env: { PASEO_AGENT_ID: 'exec' }, change: 'x', ...more });
+
+test('C2: a change executor with no work planner is refused with no packet, launch or send, with or without approval', async () => {
+  const profiles = await profilesFrom({ ...profileBase, roles: { planner: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } });
+  for (const approved of [false, true]) {
+    const w = await world({ exec: executor() });
+    try {
+      const result = await returnToWorkPlanner(asExecutor(w, { profiles, ...(approved ? { approval: { ownerWords: 'yes' } } : {}) }));
+      const label = `approved=${approved} ${JSON.stringify(result)}`;
+      assert.equal(result.status, 'refused', label); assert.equal(result.reason, 'return-from-change-executor', label);
+      assert.equal(result.manualHandoff, '', label); assert(!JSON.stringify(result).includes('Result: blocked on X.'), label);
+      assert(!w.calls.some(args => args[0] === 'run'), label); assert.equal(w.sends.length, 0, label);
+      assert.equal(result.problems[0].code, 'return-from-change-executor');
+      for (const route of EXECUTOR_ROUTES) assert(result.problems[0].fix.includes(route), label);
+    } finally { await w.clean(); }
+  }
+});
+
+test('P1: a change executor still returns to a found work planner (idle sends, busy queues)', async () => {
+  const idle = await world({ exec: executor(), wp: workPlanner() });
+  try {
+    const result = await returnToWorkPlanner(asExecutor(idle));
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(idle.sends.length, 1);
+  } finally { await idle.clean(); }
+  const busy = await world({ exec: executor(), wp: workPlanner({ Status: 'running' }) });
+  try {
+    const result = await returnToWorkPlanner(asExecutor(busy, { defer: busy.options.defer }));
+    assert.equal(result.status, 'queued', JSON.stringify(result)); assert.equal(busy.sends.length, 0);
+  } finally { await busy.clean(); }
+});
+
+test('P2: a caller that is not this change\'s executor keeps the planner-not-found fallback', async () => {
+  const profiles = await profilesFrom({ ...profileBase, roles: { planner: { workflows: [], default: { model: 'provider/model', thinking: 'high' } } } });
+  const cases = [
+    ['a non-executor', { worker: {} }, { env: { PASEO_AGENT_ID: 'worker' }, change: 'x' }],
+    ['no PASEO_AGENT_ID', { exec: executor() }, { env: {}, change: 'x' }],
+    ['no change', { exec: executor() }, { env: { PASEO_AGENT_ID: 'exec' } }],
+    ['another change\'s executor', { exec: executor({ labels: ['osgk-change=y', 'osgk-role=executor'] }) }, { env: { PASEO_AGENT_ID: 'exec' }, change: 'x' }],
+    ['a planner', { exec: planner() }, { env: { PASEO_AGENT_ID: 'exec' }, change: 'x' }],
+  ];
+  for (const [name, seed, more] of cases) {
+    for (const approved of [false, true]) {
+      const w = await world(seed);
+      try {
+        const result = await returnToWorkPlanner(returnOptions(w, { profiles, ...more, ...(approved ? { approval: { ownerWords: 'yes' } } : {}) }));
+        const label = `${name} approved=${approved} ${JSON.stringify(result)}`;
+        if (approved) { assert.equal(result.status, 'launched', label); assert.equal(result.plannerFallback, 'planner-not-found', label); }
+        else { assert.equal(result.status, 'fallback', label); assert.equal(result.reason, 'planner-not-found', label); assert(result.manualHandoff, label); }
+      } finally { await w.clean(); }
+    }
+  }
+  const failed = await world({ exec: executor() });
+  try {
+    const result = await returnToWorkPlanner(asExecutor(failed, { run: async args => { if (args[0] === 'inspect') throw Error('inspect failed'); return failed.options.run(args); } }));
+    assert.equal(result.status, 'fallback'); assert.equal(result.reason, 'planner-not-found');
+  } finally { await failed.clean(); }
+});
+
+test('C3: the return help text names both executor routes', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const { usage } = await main(['--help']);
+  assert(usage.includes('change executors do not use it'));
+  for (const route of EXECUTOR_ROUTES) assert(usage.includes(route), route);
+});
+
 test('E1: a busy work planner queues the return with the result file and the manual packet', async () => {
   const w = await world({ worker: {}, a: workPlanner({ Status: 'running' }) });
   try {

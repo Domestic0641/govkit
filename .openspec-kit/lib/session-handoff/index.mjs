@@ -1,6 +1,6 @@
 const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach', 'close-source', 'mark-planner', 'return', 'review-poll']);
 
-/** Every unsuccessful operation preserves the caller's complete fallback packet. */
+/** Every unsuccessful operation preserves the caller's complete fallback packet, except a change executor's refused `return` (`return-from-change-executor`), which passes an empty packet so no owner fallback exists. */
 export function handoffResult(implementation, status, reason, packet, details = {}) {
   return {
     ...details,

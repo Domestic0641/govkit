@@ -568,6 +568,13 @@ export function composeWorkReturnPacket({ workId, approval, setting, cwd, agent,
   return parts.join('\n\n');
 }
 
+/** True only for this change's live labelled executor; a missing change or agent id, an inspect failure or any other role is not one. */
+async function callerIsChangeExecutor(run, env, change, repository) {
+  if (!change || !env.PASEO_AGENT_ID) return false;
+  try { return await closableRole(JSON.parse(await run(['inspect', env.PASEO_AGENT_ID, '--json'])), change, repository, run) === 'executor'; }
+  catch { return false; }
+}
+
 /** Return a packet to the work identity's planner; only a missing planner with owner approval starts a fresh one. The sender never waits, polls or retries; a busy planner's return is queued to one detached waiter. */
 export async function returnToWorkPlanner(options) {
   const { workId, repository, approval, packetText, platform = process.platform, env = process.env } = options;
@@ -592,6 +599,11 @@ export async function returnToWorkPlanner(options) {
   if (!outcome.fallback) {
     const { status, reason, ...details } = outcome;
     return status === 'queued' ? { ...result(status, reason, details), manualHandoff: packet } : result(status, reason, details);
+  }
+  if (outcome.fallback === 'planner-not-found' && await callerIsChangeExecutor(run, env, options.change, repository)) {
+    // A change executor never returns to the owner or a fresh work planner: no packet text is returned.
+    const fix = 'Change executors do not use `return`. For a blocker or decision, run `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review`; for a finished delivery, run `start --entry osgk-change-review`.';
+    return handoffResult('paseo', 'refused', 'return-from-change-executor', '', { ...base('refused', 'return-from-change-executor'), problems: [{ field: '--work-id', code: 'return-from-change-executor', fix }] });
   }
   if (outcome.fallback !== 'planner-not-found' || !approval?.ownerWords) return result('fallback', outcome.fallback);
   const fresh = `${packet}\n\nNo planner could take this return (planner-not-found); you are a fresh planner for work ${workId}.`;
