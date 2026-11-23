@@ -539,3 +539,11 @@ At the tip: check-framework, check-actions, check-records, check-session, check-
 ### 11.5 Group 11 checks
 
 At the group's tip, each of check-framework, check-actions, check-records, check-session, check-interface and check-server exits 0, and `trace.mjs check` reports 0 problems. Strict OpenSpec validation of the change passes. Result: ok.
+
+### 11.6 Blocked: the owner's word for the reruns (Execute escalation 3)
+
+- **Blocker:** task 11.6 needs the owner's word for the reruns, recorded here. The effect envelope says a failed row is not rerun without it. Plan Review's Execute escalation 2 lists this as "Owner decision required". This session's launch approval covers the handoff only, and no record holds the word.
+- **Done:** tasks 11.1–11.5 are complete at `8f419300b`. Every checker reports 0 problems, and the no-model rehearsal reports 0 problems with brief (a) at Focused. T has not been rebuilt, and no live session has run: the count is still 8 of 24.
+- **Corrections attempted:** none. Finding a missing authority is not a defect that a retry can fix.
+- **Options:** (1) the owner gives the word for task 11.6's reruns: readiness without a new reviewer setup session, then runs a, b, c1, c2 and c3, about 7 sessions, bringing the count to about 15 of 24. Execute then resumes at 11.6. (2) The owner declines, and the planner decides how C4 proceeds without the second live results.
+- **Recommendation:** option 1. The corrections have passed their no-model checks, and the reruns are the only proof of the live rows that D16 targets.
