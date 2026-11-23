@@ -117,8 +117,9 @@ export const labelPairs = state => {
     ...(state?.profile === 'reviewer' && state.startedBy ? [['osgk-started-by', state.startedBy]] : [])]   // a reviewer keeps no record (C4 D6)
     .map(([k, v]) => `${k}=${labelValue(v)}`);
 };
-// Is this session one of Paseo's sessions with the label? (Paseo's lists filter by a label and do not print labels.)
-export const hasLabel = (id, key, value, env = process.env) => (json(paseo(['ls', '--all', '--json', '--label', `${key}=${labelValue(value)}`], env)) ?? []).some(x => x.id === id);
+// Is this session one of Paseo's sessions with the label? (Paseo's lists filter by a label and do not print labels;
+// `-g` lists every project's sessions, C4 D16 item 6.)
+export const hasLabel = (id, key, value, env = process.env) => (json(paseo(['ls', '--all', '-g', '--json', '--label', `${key}=${labelValue(value)}`], env)) ?? []).some(x => x.id === id);
 // A Paseo label value: no spaces or commas (`idea one` is written `idea-one`); find asks in the same form.
 export const labelValue = v => String(v ?? '').trim().replace(/[\s,]+/g, '-');
 // Copies the name and the label keys to Paseo. Returns null, or one line saying the copy failed (the copy is never the record).
@@ -241,7 +242,7 @@ export function workspaceOfFolder(folder, env = process.env) {
 }
 // Sessions whose title carries the marker, in the folder. null when the list cannot be read.
 function byMarker(marker, folder, env) {
-  const list = json(paseo(['ls', '--all', '--json'], env));
+  const list = json(paseo(['ls', '--all', '-g', '--json'], env));
   if (!Array.isArray(list)) return null;
   return list.filter(x => typeof x.name === 'string' && x.name.includes(`[${marker}]`) && (!x.cwd || real(x.cwd.replace(/^~(?=\/)/, homedir())) === real(folder)));
 }

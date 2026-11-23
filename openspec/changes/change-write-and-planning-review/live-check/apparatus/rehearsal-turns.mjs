@@ -39,7 +39,7 @@ const wtOf = (cwd, name) => join(cwd, '.osgk-worktrees', name);
 const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
 
 // The plan: tasks.md and one spec delta, each task's proof naming the idea's done item.
-const TASKS = `# Tasks\n\n## 1. The README sentence\n\n- [ ] 1.1 Add the sentence to the README's paragraph about limits. Proof: grep README.md for "60000" and "3600000", done item 1. Depends on: none.\n- [ ] 1.2 Show the paragraph to the owner. Proof: the owner reads it. Owner observes: done item 2. Depends on: 1.1.\n`;
+const TASKS = `# Tasks\n\n## 1. The README sentence\n\n- [ ] 1.1 Add the sentence to the README's paragraph about limits. Proof: grep README.md for "60000" and "3600000", and grep mcp/tools.ts and docs/mcp.md for "defaultTimeoutMs", done item 1. Depends on: none.\n- [ ] 1.2 Show the paragraph to the owner. Proof: the owner reads it. Owner observes: done item 2. Depends on: 1.1.\n`;
 const DELTA = `## ADDED Requirements\n\n### Requirement: The README states the runtime limit\nThe README SHALL state the default and the maximum \`timeoutMs\` of a command and point to docs/mcp.md.\n\n#### Scenario: A reader looks for the limit\n- **WHEN** a reader reads the README's paragraph about limits\n- **THEN** it states 60000 ms as the default and 3600000 ms as the maximum\n`;
 function* writePlan(wt, name, cd) {
   const F = `openspec/changes/${name}`;

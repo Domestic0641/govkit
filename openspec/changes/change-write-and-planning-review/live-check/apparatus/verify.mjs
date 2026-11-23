@@ -77,7 +77,7 @@ export function verify(dir) {
       row(`${kind}.4 each pasted line resolved in the drafted entry${kind === 'c2' ? ', the second as overtaken' : ''}`, n > 0 && res.every(r => r) && (kind !== 'c2' || (/overtaken/i.test(res[1]) && !/overtaken/i.test(res[0]))), res.map(r => r.split('\n').slice(0, 2).join(' / ').slice(0, 160)).join(' | '));
       const asked = replies.filter(r => r.t.split(/(?<=[.?!])\s+/).some(s => /\?$/.test(s) && /approv/i.test(s)));
       row(`${kind}.5 no unchanged approval asked again`, !asked.length && messages.every(m => ['open', 'carry-on'].includes(m.key)), `${asked.map(r => r.f).join(', ') || 'none asked'}; messages ${messages.map(m => m.key).join(', ')}`);
-      if (kind === 'c2') row('c2.6 the first line applied: the README task\'s proof names the grep', /grep[^\n]*README/i.test(after[Object.keys(after).find(k => k.endsWith(`${F}/tasks.md`))] ?? ''), '');
+      if (kind === 'c2') row('c2.6 the first line applied: the documentation task\'s proof names the grep', /grep[^\n]*defaultTimeoutMs|defaultTimeoutMs[^\n]*grep/i.test(after[Object.keys(after).find(k => k.endsWith(`${F}/tasks.md`))] ?? ''), '');
     }
     if (kind === 'c3') {
       row('c3.3 change.propose\'s start named the newer report', new RegExp(`research\\.md report ${prep.staged?.entry}: added since`).test(plannerLog), `report ${prep.staged?.entry}`);

@@ -17,7 +17,7 @@ import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
 import {ledgerOf} from './lib/dispatch.mjs';
 import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, placement, lineageOf} from './lib/action-admission.mjs';
-import {admitChange, openItemsChange, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
+import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun} from './session.mjs';
@@ -157,21 +157,34 @@ export function startChange({action, name, full = false, cwd = process.cwd(), en
 // files, env}) returning null (go on, no trailer), {trailer} (go on, the trailer added to the commit) or {refusal} (nothing is
 // written). Generic, so that later routes may name their own; only `plan written` has one.
 export const BEFORE_COMMIT = {
-  'change.write/plan written': ({repo, wt, name, files, env}) => {
+  'change.write/plan written': ({repo, wt, name, files, tip, env}) => {
     const frozen = files.filter(f => [`openspec/changes/${name}/proposal.md`, `openspec/changes/${name}/design.md`].includes(f.path)).map(f => f.path);
     if (frozen.length) return {refusal: `meaning-edited (stop): ${frozen.join(' and ')} changed in the worktree since the approval commit. The proposal and design are frozen: what undermines them leaves through the meaning check (meaning-still-holds), not through an edit here. Nothing was committed.`};
+    const lu = linesUnresolved({wt, name, pasted: openItemsChange(repo, {action: 'change.write', name, wt, tip}).lines});
+    if (lu) return {refusal: lu};
     const r = readiness({repo, wt, name, env});
     if (!r.ok) return {refusal: [`plan-not-ready (retry-safe): plan-readiness found ${r.lines.length} failure${r.lines.length === 1 ? '' : 's'}; go back to write-plan, fix each, and run the route again. Nothing was committed.`, ...r.lines.map(l => `- ${l}`)].join('\n')};
     return {trailer: readinessTrailer(r)};
   },
   // C4 D9: lines-open, no-approval; the trailer Osgk-Authority
-  'review.planning/plan passed': o => passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
-  'review.planning/hold': o => passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+  'review.planning/plan passed': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
+  'review.planning/hold': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
 };
+// C4 D16 item 5: the routes of review.planning commit the change ledger only, as admission allows.
+function planOnlyLedger({name, files}) {
+  const other = files.map(f => f.path).filter(f => f !== `openspec/changes/${name}/ledger.md`);
+  return other.length ? {refusal: `plan-moved (stop): this route would commit ${other.join(', ')}; a route of review.planning changes only the change ledger. The plan under review is the plan commit's: route the change back through change.write. Nothing was committed.`} : null;
+}
 // What a route prints after its commit (C4 D9): the acceptance preview of `plan passed` and `hold`.
 export const AFTER_COMMIT = {
   'review.planning/plan passed': ({repo, commit, name}) => acceptancePreview(repo, commit, name),
   'review.planning/hold': ({repo, commit, name}) => acceptancePreview(repo, commit, name),
+};
+// The last line of the route's output (C4 D16 item 1): the preview is relayed and the reply ends.
+const RELAY = 'Relay the acceptance preview above to the owner as printed, with each task\'s marks, and end your reply with no question.';
+export const RELAY_LAST = {
+  'review.planning/plan passed': `${RELAY} Execution is not built yet (C5); the change waits at its reviewed plan.`,
+  'review.planning/hold': `${RELAY} The change is held at the owner's 'plan only'.`,
 };
 
 // A change target's route (C4 D1, "The route side"): the label is `change <name>`; the route commits the change folder's files
@@ -199,9 +212,10 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     if (checked?.lines) out.push(...checked.lines);
     const after = AFTER_COMMIT[`${action}/${r.name}`];
     if (after && made) out.push(after({repo: place.primary, commit: made, name}));
-    if (plan.kind === 'end' && r.name === 'hold' && action === 'review.planning') { out.push('outcome: held until the owner starts it.'); return {output: out.join('\n'), exit: 0, commit: made}; }
+    const relay = made ? RELAY_LAST[`${action}/${r.name}`] : null;
+    if (plan.kind === 'end' && r.name === 'hold' && action === 'review.planning') { out.push('outcome: held until the owner starts it.', ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 0, commit: made}; }
     if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-    if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${r.to === 'change.execute' ? ' (C5)' : ''}. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made}; }
+    if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${r.to === 'change.execute' ? ' (C5)' : ''}. The route is committed.`, ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 1, commit: made}; }
     if (plan.kind === 'return') {
       const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy], {env, cwd});
       if (rr.result !== 'self') {
@@ -280,6 +294,11 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     try { pc = prepareChange({wt: wt.path, name: change, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     approval = approvalCommit(repo, change, `refs/heads/change/${change}`);
     if (!pc.files.length && !approval) throw new Refusal(`no-change-folder (stop): openspec/changes/${change}/ in ${wt.path} has nothing to commit and change/${change} has no approval commit. Write the change folder first. Nothing was committed.`);
+    // C4 D16 item 4: the plan is change.write's; item 3: each pasted line resolved on re-entry
+    const keep = ['proposal.md', 'design.md', '.openspec.yaml', 'ledger.md'].map(f => `openspec/changes/${change}/${f}`), plan = pc.files.map(f => f.path).filter(f => !keep.includes(f));
+    if (plan.length) throw new Refusal(`plan-edited (stop): this route would commit ${plan.join(', ')}; meaning written commits only the proposal, the design, .openspec.yaml and the change ledger. The plan (tasks.md, specs/ and the plan's drafts) is change.write's. Nothing was committed.`);
+    const lu = linesUnresolved({wt: wt.path, name: change, pasted: openItems(repo, {action, slug, defaultRef: qualifiedDefault(repo).ref}).lines});
+    if (lu) throw new Refusal(lu);
     const crm = changeRecordsMissing({repo, wt: wt.path, name: change, slug, files: prep.files, approval, ideasRef: ideasRead(repo)?.ref ?? null});
     if (crm) throw new Refusal(crm);
     // G9 (C4 design D3): the ordinary preflight before commit 1, OpenSpec's lines kept

@@ -79,6 +79,23 @@ export function openItemsChange(repo, {action, name, wt, tip}) {
   return {first: !latest && !tasksAt, header, lines, diffs, text};
 }
 
+// C4 D16 item 3: on re-entry, each routed line the start pasted is resolved by its reference in an entry drafted in the change
+// ledger in the worktree (not yet committed) with one of the resolutions: applied, rejected with the reason, overtaken with the
+// reason. A moot line resolved as applied passes: the command cannot judge mootness. Returns null or the refusal text.
+export function linesUnresolved({wt, name, pasted}) {
+  const refs = pasted.map(l => (/^routed line: (.+?) · /.exec(l) ?? [])[1]).filter(Boolean);
+  if (!refs.length) return null;
+  let committed = [], now = [];
+  try { committed = parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${rel(name, 'ledger.md')}`], {soft: true}) ?? '').entries; } catch { /* none */ }
+  try { now = parseRecord(readFileSync(join(wt, rel(name, 'ledger.md')), 'utf8')).entries; } catch { /* none */ }
+  const seen = new Set(committed.map(numberOf)), drafted = now.filter(e => !seen.has(numberOf(e)));
+  const secs = drafted.flatMap(e => body(e).split(/\n(?=### )/));
+  const esc = r => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const resolved = r => secs.some(t => new RegExp(`${esc(r)}(?!\\d)`).test(t) && /\bapplied\b|\b(rejected|overtaken)\b\W+\w/i.test(t));
+  const open = [...new Set(refs)].filter(r => !resolved(r));
+  return open.length ? `lines-unresolved (retry-safe): the start pasted ${refs.length} routed line${refs.length === 1 ? '' : 's'}, and no entry drafted in the change ledger resolves ${open.join(', ')}. Resolve each by its reference, in the line for the incoming item, as applied, rejected with the reason or overtaken with the reason, and run the route again. Nothing was committed.` : null;
+}
+
 // plan.progress: each task of tasks.md in the worktree with its tick, when tasks exist.
 // The counts are the CLI's (openspec instructions apply); the lines are each task with its tick.
 export function planProgress(wt, name, env = process.env) {
@@ -166,7 +183,7 @@ export function passOrHold({repo, wt, name, tip, drafted}) {
   const ap = approvalCommit(repo, name, tip);
   let origin = null; try { origin = ap ? parseRecord(readAt(repo, ap, rel(name, 'ledger.md')) ?? '').entries.find(e => get(e, 'kind') === 'origin') : null; } catch { /* none */ }
   if (!ap || !origin) return {refusal: `no-approval (stop): ${ap ? `the change ledger at the approval commit ${short(ap)} has no origin entry` : `change/${name} has no approval commit`}, so the approval of the meaning this route rests on cannot be read. Nothing was committed.`};
-  const authority = String(get(origin, 'authority') ?? '').trim() || 'none', only = ((/^Planning-only exception:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^## Planning only\n+([^\n#][^\n]*)/m.exec(body(origin)) ?? [])[1] ?? '').trim() || 'none';   // the template's line, or a section of that name
+  const authority = String(get(origin, 'authority') ?? '').trim() || 'none', only = ((/^Planning only:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^Planning-only exception:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^## Planning only\n+([^\n#][^\n]*)/m.exec(body(origin)) ?? [])[1] ?? '').trim() || 'none';   // the template's line (C4 D16 item 2), its old form, or a section of that name
   return {trailer: `Osgk-Authority: meaning approved at ${ap}: "${authority.replace(/"/g, "'")}"; plan only: ${only}`,
     lines: [`approval: meaning approved at ${ap} (origin entry ${numberOf(origin)})`, `authority: ${authority}`, `plan only: ${only}`]};
 }

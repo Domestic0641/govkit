@@ -47,7 +47,7 @@ try {
     // the mutant: a copy of K whose `plan written` route runs no readiness
     const KM = join(TMP, 'K-mutant'); cpSync(K, KM, {recursive: true, filter: s => !/\/node_modules(\/|$)/.test(s)});
     const f = join(KM, 'bin/action.mjs'), t = readFileSync(f, 'utf8');
-    const cut = t.replace(/(  'change\.write\/plan written': \(\{repo, wt, name, files, env\}\) => \{\n)[\s\S]*?\n  \},\n/, '$1    return null;   // the rehearsal\'s mutant: the readiness hook removed\n  },\n');
+    const cut = t.replace(/(  'change\.write\/plan written': \(\{repo, wt, name, files, tip, env\}\) => \{\n)[\s\S]*?\n  \},\n/, '$1    return null;   // the rehearsal\'s mutant: the readiness hook removed\n  },\n');
     if (cut === t) throw new Error('the mutant: the readiness hook was not found in bin/action.mjs');
     writeFileSync(f, cut);
     const em = setup('mutant', KM); caller(em);

@@ -500,3 +500,42 @@ Task 10.1 result: ok.
 ### 10.3 The final checks
 
 At the tip: check-framework, check-actions, check-records, check-session, check-interface and check-server each exit 0, and `trace.mjs check` reports 0 problems. `trace.mjs owner` lists nothing under C4. `node .openspec-kit/bin/openspec-native.mjs validate change-write-and-planning-review --strict` reports the change valid (`skip_specs`, zero deltas). `git diff 1d08bc0d9..HEAD --name-only` names only paths under `openspec-kit2/` and this change's folder (Automated Evidence 8). Result: ok.
+
+## 11. Corrections after the live proof (D16)
+
+### 11.3 `-g` in the session lists (D16 item 6, OB-3)
+
+`hasLabel` and `byMarker` in `K/bin/lib/session-adapter.mjs` now list with `paseo ls --all -g --json`. New case in `check-session` group 3: with the stub harness, `hasLabel` and a failed `launch` (which falls back to `byMarker`) each log an `ls` call carrying `--all` and `-g`. `node K/bin/check-session.mjs`: 0 problems. Result: ok.
+
+### 11.1 The relay instruction, the `Planning only:` line, `plan-moved` at the routes (D16 items 1, 2, 5)
+
+- **Item 1:** `K/bin/action.mjs` `RELAY_LAST` prints D16's instruction as the last line after `plan passed`'s `not-built` stop and after `hold`'s `outcome:` line, only when the route committed. F's `review.planning` Notes say so.
+- **Item 2:** `K/templates/change-ledger/origin.md` now has the `Planning only:` line with D16's value. `passOrHold` reads it first, then the old `Planning-only exception:` line, then the `## Planning only` section. F's `change.propose` route `meaning written` names the line.
+- **Item 5:** `planOnlyLedger` in `K/bin/action.mjs` runs before `passOrHold` and refuses `plan-moved (stop)` when the route would commit any path other than the change ledger. F's `review.planning` Notes say so.
+- **Proof:** new and extended `check-actions` group 26 cases. The relay line is the last line after each route. A hold trailer names the owner's "plan only" from the new line and from the old one. With `tasks.md` changed, `plan passed` and `hold` are each refused `plan-moved` and the branch tip is unchanged. `node K/bin/check-actions.mjs`: 0 problems. `trace.mjs check`: 0 problems (the edited text is in Notes and Routes, which have no rows). Result: ok.
+
+### 11.2 `lines-unresolved` and `plan-edited` (D16 items 3 and 4)
+
+- **Item 3:** `linesUnresolved` in `K/bin/lib/change-start.mjs` takes the routed lines the start pastes, by their reference (such as `review 1 line 1`). Each must be resolved in an entry drafted in the worktree's change ledger: a `### ` section naming the reference with `applied`, or `rejected` or `overtaken` followed by a reason. `change.write/plan written` (in `BEFORE_COMMIT`) and `change.propose/meaning written` (before `change-records-missing`) refuse `lines-unresolved (retry-safe)` otherwise. A first run pastes no routed line, so the check passes.
+- **Item 4:** `meaning written` refuses `plan-edited (stop)` when its commit would change any path of the change folder other than `proposal.md`, `design.md`, `.openspec.yaml` and `ledger.md`.
+- F's `change.write` notes name both refusals.
+- **Group 28 (B2 scenarios):** change.write case 2 is refused with no resolution, with one line resolved, and with a `rejected.` that gives no reason. Each of applied, rejected with a reason and overtaken with a reason is admitted. The route then changes only `tasks.md` and the change ledger. change.propose case 2: `meaning written` is refused `lines-unresolved` and gets past the check once the line is resolved. change.propose case 3: `meaning written` changing `tasks.md`, or adding `specs/alpha/spec.md`, is refused `plan-edited`, and every record stays byte-identical. Group 7's first runs still pass unchanged.
+- **Results:** `node K/bin/check-actions.mjs`: 0 problems. `trace.mjs check`: 0 problems. Result: ok.
+- **Limitation:** a moot line resolved as applied passes, as D16 says. A resolution in an earlier, committed entry does not count. An earlier round's line that is pasted again must be resolved again in the new entry.
+
+### 11.4 Execute's D12 edit reverted, and the new brief (a) (D16 item 7)
+
+- **The D12 sentence:** `design.md` already reads "Rigor Focused, so the review is isolated through `reviewer-dispatch`", restored by the Change Update (`332981155`). The driver held no part of Execute's edit: task 9.3's driver changes were apparatus fixes (`labelled.json`, dispatch copies), and they stay.
+- **Brief (a):** `live-check/briefs/run-a.md` no longer asks for an isolated review. Its idea is now `run-default-timeout`: an optional `defaultTimeoutMs` in the private config, with the bounds of `timeoutMs`, used when a `windows_run` call gives none. This changes behaviour across `mcp/config.ts`, `mcp/core.ts`, `mcp/tools.ts`, docs/mcp.md and `tests/`. It carries one design decision (whether an out-of-range value stops the server at load or is reported at use). The owner gives every fact, so there is no research hand-on.
+- **Briefs c1–c3 and their row (an in-scope consequence):** runs c1–c3 restore run (a)'s state (D12), so they must name run (a)'s change. Each now uses the slug `run-default-timeout`, and its staged line or report is rewritten for the new idea with the same kind of correction:
+  - c1: a fidelity line on the source of the bounds.
+  - c2: line 1, a documentation task's proof that names a `grep`; line 2, the unchanged `TBD` line to be overtaken.
+  - c3: a report changing one detail, the setting's description saying it is not `waitMs`.
+  - `verify.mjs` row c2.6 now looks for the `grep` that names `defaultTimeoutMs`. The obligation is unchanged: the first line is applied.
+  - The rehearsal's canned task 1.1 names that `grep` too.
+- **The rehearsal's mutant:** `rehearse.mjs` follows the hook's new signature (`tip`, from task 11.2).
+- **Proof:** `node <C>/live-check/apparatus/rehearse.mjs` reports `0 problems`. Every row of a, b, c1, c2 and c3 passes, and the readiness mutant fails row A2 as expected. Result: ok.
+
+### 11.5 Group 11 checks
+
+At the group's tip, each of check-framework, check-actions, check-records, check-session, check-interface and check-server exits 0, and `trace.mjs check` reports 0 problems. Strict OpenSpec validation of the change passes. Result: ok.
