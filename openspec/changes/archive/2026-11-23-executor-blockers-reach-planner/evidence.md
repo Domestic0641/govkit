@@ -51,3 +51,5 @@
 - **Comparison:** `--compare-synced /tmp/ebrp/rehearsal.json` → `passed`, no divergence.
 - **Links:** the change's three internal links (`evidence/c1-*.txt`) are relative within the change and unchanged; no incoming links to the active path. Fragment/external links unchanged.
 - The Paseo workspace and worktree are retained.
+- **Pre-integration check (step 11):** reused from practice tree `48c14eae2517ea3a5de1b5cc1a53dee479d59f36` (X); integrated tree I = `160feb80ca53d72880858cb03b669558981f934a` (before this evidence append), T = `0fc86ce0a49fda0377a1fa8f557b6459f062fd12`; reason `only-evidence-differs`; declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`. Recorded as reused, not passed.
+- Route: publishing (policy balanced), via `./osgk integrate`.
