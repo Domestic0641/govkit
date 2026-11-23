@@ -360,3 +360,35 @@ The driver polls `session find` every 5 s, and one call took about 30 s here (th
 **Sessions:** `b-l3` used 4 (planner, executor, two workers). `R/budget.json` now counts **21 of 30**.
 
 **Stopped here, by task 11.2:** `b-l3` was this escalation's one correction, and it did not produce the prescribed interruption. Per task 11.4, no further run is started without the planner. For the planner to weigh: let the driver hold the workers' returns (for example, interrupt as soon as the executor's turn ends and before any worker returns, with a longer unit); or have the interruption follow from a recorded state rather than an idle window; or accept a scripted equivalent (the fresh executor's re-entry reading over drafted, unticked unit files).
+
+### Task 11.2 after Plan Review round 5 (Execute escalation 3, cycle 2 of 2)
+
+**Driver** (`0593ee5f2`): the `--until workers` watch now polls with `paseo ls --label osgk-profile=<profile>` about every second and never calls `session find`. `paseo ls` prints no labels, so the label filter picks the profile and the session name picks the change. A worker counts as started once `paseo logs` shows its packet (`action: execute.worker`). The first rehearsal showed why this is needed: a stop that lands while the executor's `session start` is between the launch and the packet leaves a worker with no task. As soon as two workers are started, the watch interrupts the executor whatever its state: `paseo stop`, a wait (about every second) until the harness shows it idle, then `session close` with the brief's words, retried up to three times after another stop. The ticks present at the close are recorded. `interrupt <run>` returns the recorded interruption when the watch has already done it.
+
+**Brief b:** each worker's unit holds two tasks, and the driver's trigger is the workers' start.
+
+**Verifier B-W:** for each collected worker, the row accepts either `session wait`'s printed comparison (`record check of <ref>`), or `osgk session read <ref>` together with git-changes (a `git-changes` command or the `git-changes:` line of `change.execute`), as long as both come before the executor's first tick of a task in that worker's unit. A re-judgement of `b-l3`'s records with the new rule gives B-W **pass** ("record checks every collected worker"). The verify.json kept in R is the original one.
+
+**Rehearsal** (`rehearse.mjs --only=b`): **0 problems**, every row passes. The trigger fired at 2 workers with nothing ticked. The executor was stopped and closed in 0.8 s. Both workers' `return` routes landed after the close (close at 19:52:28.1; returns at 19:52:29.5 and 19:52:35.9). The fresh executor's re-entry reading collected both (1.1 verify, 1.2 verify; handed again: none). This is the case where a return packet lands after the close.
+
+**Projection before `b-l4`:** 21 + 6 (planner, executor, two workers, fresh executor, executor after the revision; reviews in context) + 1–2 for run (c) = **28–29 of 30**. It does not exceed 30.
+
+### Run `b-l4`: a miss, because only one worker could be started
+
+T was rebuilt at `0593ee5f2`. Planner `48866561` went from `approve-intent` straight to the meaning after `no-research`, so `single-change` was not needed. `approve-meaning --until workers` followed. The plan review was in context, and `plan passed` started executor `4ca74236`. B-8 passes.
+
+**What happened:** the planner's tasks.md put unit A in group 1 (1.1, 1.2) and unit B in the template's Documentation group (`D.1`, `D.2`), with 2.x for the executing sessions. The executor started worker `9f50444b` with `--unit 1.1,1.2`. It then ran `session start … --unit D.1,D.2`, which refused with `no-such-task`. It did 2.1 and 2.2 itself and ticked 1.1, 1.2, 2.1 and 2.2. Its reasoning was that D8 kept it from doing D.1 and D.2 itself, so it took `change.execute --route blocked` **without a blocker entry**, as its own log says. Only one worker was ever started, so the trigger never fired and no interruption happened.
+
+**Cause (diagnosed without a model, a kit defect):** `readTasks` in `K/bin/lib/chain.mjs` accepts only numeric ids (`/(\d+(?:\.\d+)*)/`). But the kit's own tasks template (`K/templates/change/tasks.md`, "## Documentation") numbers documentation tasks `D.1`, `D.2`, …. So `execute.worker --unit` and `session start --unit` refuse any documentation task (`unitTasks`, `no-such-task`), and `--tick D.1` would refuse as well. The executor's `blocked` route was also committed with no blocker entry in the ledger. That is a second finding, for the planner: the route does not require the entry.
+
+**Ended:** the driver's watch was stopped, the run's three sessions were stopped with `paseo stop`, and `driver.mjs end b-l4` took the records and closed them. `verify.json`: pass S1, S2, S3, S5, B-8. Fail S4, B-T (2.3, D.1 and D.2 unticked), B-D, B-W (one worker of this run; the row's worker list also picks up three earlier sessions that `session find` matched by the change name), B-R, B-S and B-F. All the failures follow from the run stopping before the interruption.
+
+**Sessions:** `b-l4` used 3 (planner, executor, one worker). `R/budget.json` counts **24 of 30**.
+
+**Stopped here:** this was cycle 2 of 2 for the interruption blocker, and `b-l4` missed. Per Plan Review round 5 and task 11.2, the miss goes back to the planner, which takes it to the owner. No further run is started. The options are the planner's and the owner's to weigh:
+
+- (a) Fix the kit's task ids so documentation tasks `D.n` are tasks for `readTasks`, units and ticks, with a checker case. This is a real kit defect, found by this run. Then allow one more `b-l4`-shaped run within the 6 sessions left.
+- (b) Have brief b ask for numeric task ids only, which avoids the defect but leaves it in the kit.
+- (c) The scripted equivalent for B-R, B-S and B-F that round 5 kept as the fallback.
+
+The new trigger itself is proven only by the rehearsal, not live.
