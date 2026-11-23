@@ -72,3 +72,23 @@ No new defect found. **Result: stable.**
 - **Task shape:** 12 groups; B5 and its owner gate first; the build in groups 4–10; the live proof in 11; the record in 12.
 
 **Execution authority:** the owner's confirmation of the meaning (proposal, "What confirming covered") covers Change Execute of this stable plan; the owner did not say "plan only".
+
+## B5 owner decision
+
+Recorded on 2026-11-23 by the planner session (`c7081bec`), at the return from task 2.4 (executor checkpoint `a323f41ec`; results in `evidence.md` sections 2.2 and 2.3).
+
+**The owner's words:**
+- "The idea is that sonnet would the the executor And on some cases haiku could the be fresh cotct delegated worker , haiku does not replace sonnet ."
+- "I want to develop a framework for the agent to assess work units across any action to select appropriate model (model and reasoning level). Since this doesn't happen yet, and isn't designed , shoukd it be deferred to post cutover ? And we go with sonnet as the executor for now ? I want a set of criteria the agent can use to assess the stakes, ambiguity , complexity, and scale of an idea or chnage to determine both model and reasoning level from a preset list of profiles and escalation pathways ."
+- "Confirm", given to the planner's proposed answers below.
+
+**(a) Unapproved decisions:** none. The `\"` choice in task D.1 was forced by the plan's own contradiction and both runs recorded it. The scoring fail still stands.
+
+**(b) AD278:** keep the starting position. The planner marks no per-task levels. The executor is Sonnet, the worker role's default (Sonnet 5.5 medium). Workers also use the role default; Haiku is used only when the owner or an agreed orchestration names it. The Haiku B5 run tested a setup the owner does not intend (Haiku replacing the executor). Its result is kept as early evidence for later model-selection work: Haiku finished every task of a small, fully settled plan, and its misses were plan gaps.
+
+**Deferred:** the framework for choosing a model and reasoning level by assessing a work unit's stakes, ambiguity, complexity and scale against preset profiles and escalation pathways. It goes after cutover, proposed as an extension of item 5 ("Escalation ladder and inbox") of the roadmap `owner-configured-models-toward-automated-lifecycle-handoffs`. That item's boundary "No automatic difficulty detection" would have to be lifted. The roadmap edit is separate work through `osgk-roadmap-develop` and is not part of this change.
+
+**Consequences for execution:**
+- No change to D3, D4 or D6. Plan meaning is unchanged, so no Change Update is needed.
+- Group 3 applies, because of the Sonnet run's scoring fail: tighten `change.write` against a task proof that contradicts the material the task copies, then repeat the Sonnet run once.
+- Execution resumes at task 2.4's tick.
