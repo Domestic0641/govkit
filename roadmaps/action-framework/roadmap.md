@@ -1698,6 +1698,32 @@ command candidates is the write check named here.
   the level of executor it needs and the executor follows the marks.
   The change's plan tests it or returns it to the owner. B5's verdict on
   the cheap executor bears on it.
+- **Returned from C4 (2026-11-23).** C4's
+  [findings](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/findings.md)
+  returned three items to C5 by name. C5's plan settles each one, or
+  returns it to the design as a named gap:
+  - **R2-A. The isolated plan review was not seen live as one chain.**
+    Its parts are proven separately: the reviewer path, `plan passed`
+    with no owner stop, and the Focused trigger (with no model). No live
+    run went from a Focused rating through the isolated reviewer to
+    `plan passed`, because the planner rated the plan Verification. The
+    review of the plan that B5 runs on is the live attempt. If the
+    planner rates it below Focused again, the gap stays a named
+    limitation for R2b's unbroken run; C5 spends no extra runs forcing
+    the rating.
+  - **R2-B. After `hold`, the reply does not give each task's level and
+    isolation marks.** This is settled together with the starting
+    position above. If the level marks stay, the reply's text is fixed
+    and proven. If the owner adopts the starting position, the
+    acceptance preview's requirement for marks is revised to match.
+  - **CR3-2. `route elsewhere --entry` accepts a change action with an
+    idea target.** The route accepts `change.write` or `review.planning`
+    with an idea target; the session it starts then refuses at its
+    start, so one session is wasted and no wrong record is written.
+    `change.execute` is a third such action. C5's plan decides whether
+    the route refuses this pairing for all three change actions, with a
+    test. A refusal changes the route R2a built, so it is approved in
+    C5's plan.
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
   - executes;
