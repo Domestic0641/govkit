@@ -1965,6 +1965,44 @@ await group(29, 'the owner\'s direction: required from no label, written to the 
   return p;
 });
 
+// Group 30: the owner's direction across the idea-to-change lineage (C4 Change Review round 3, CR3-1; the merge of R2a D3 with
+// C4 D1). A label for any target of the lineage keeps its direction at a start of the other target's action, and the R2a D3
+// check of a route-started direction still applies; a label for an unrelated target yields no direction and writes nothing.
+await group(30, 'the direction across the lineage: kept from a change label at an idea start, carried to the change label at a change start, none from an unrelated target', async () => {
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Self-check\n${SELF_CHECK}\n`;
+  const SEQ = 'entry: 1\nkind: sequencing decision\nrecord: idea-ledger\nidea: one\naction: idea.propose-sequence\nroute: single change\ndate: 2026-11-20\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: single change\ndecision: single change\nof: idea › intent v1\n';
+  const c = scratchChange(join(TMP, 'g30'), {design}), tip = G(c.repo, ['rev-parse', 'ideas']).trim();
+  commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ + '\n---\n\n' + BECAME('alpha').replace(/^entry: 1\n/, 'entry: 2\n').replace('base: abc1234', `base: ${tip}`)}, 'the became disposition at a real base');
+  const mk = (n, state) => {
+    const ref = `sess-30-${n}`, file = fixtureSession(join(TMP, `g30-s-${n}`), {cwd: c.wt, reference: ref, id: ref, states: [state]});
+    const env = {OSGK_OPENSPEC_CLI: c.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'g30-tmp')};
+    const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
+    return {env, me: A.caller(env), ref};
+  };
+  const req = x => A.pendingRequests(x.ref, x.env).at(-1)?.state;
+  const st = (x, action, slug, cwd) => { try { return AC.start({action, slug, cwd, env: x.env, me: x.me, find: none}); } catch (e) { return {error: e.message}; } };
+  const lab = (target, action, direction) => ({mode: 'GOVERNED', target, action, ...(direction ? {direction} : {})});
+  // (a) edit 1: a session labelled for change alpha, with a direction, starts change.propose for idea one: the idea label keeps it
+  let x = mk('a', {label: lab('change alpha', 'change.write', 'the owner: write alpha'), profile: 'planner'});
+  let r = st(x, 'change.propose', 'one', c.repo);
+  expect(p, !r.error && req(x)?.label?.target === 'idea one' && req(x).label.direction === 'the owner: write alpha', `a change label's direction at an idea start: ${r.error ?? JSON.stringify(req(x))}`);
+  // (a) the R2a D3 check still applies across the lineage: a route-started direction naming no route commit is refused
+  x = mk('a-forged', {label: lab('change alpha', 'change.write', 'route 1234567'), profile: 'planner', startedBy: 'x', pendingDirection: 'route 1234567', directionToCheck: true});
+  r = st(x, 'change.propose', 'one', c.repo);
+  expect(p, /^direction-unverified \(stop\)/.test(r.error ?? '') && !req(x), `a forged direction across the lineage: ${r.error ?? JSON.stringify(req(x))}`);
+  // (b) edit 2: a session labelled for idea one, with a direction, starts change.write for change alpha: the change label carries it
+  x = mk('b', {label: lab('idea one', 'change.propose', 'the owner: take idea one'), profile: 'planner'});
+  r = st(x, 'change.write', 'alpha', c.wt);
+  expect(p, !r.error && req(x)?.label?.target === 'change alpha' && req(x).label.direction === 'the owner: take idea one', `an idea label's direction at a change start: ${r.error ?? JSON.stringify(req(x))}`);
+  // (c) a label with a direction for an unrelated target: refused label-elsewhere at either start, no direction written
+  for (const [what, action, slug, cwd] of [['an idea start', 'change.propose', 'one', c.repo], ['a change start', 'change.write', 'alpha', c.wt]]) {
+    x = mk(`c-${action}`, {label: lab('idea two', 'idea.intent', 'the owner: idea two only'), profile: 'planner'});
+    r = st(x, action, slug, cwd);
+    expect(p, /^label-elsewhere \(owner-action\)/.test(r.error ?? '') && !req(x), `an unrelated target's direction at ${what}: ${r.error ?? JSON.stringify(req(x))}`);
+  }
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

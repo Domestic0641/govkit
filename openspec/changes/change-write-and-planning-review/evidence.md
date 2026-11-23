@@ -661,3 +661,13 @@ check-framework, check-actions, check-records, check-session, check-interface an
   - check-actions group 29 has the renamed session reference `g29-b` in the trailer it expects.
 - **Tests.** Before the merge, `node bin/check-actions.mjs`, `check-session.mjs` and `check-interface.mjs` each reported `0 problems` at `801b4beeb` and at `f0da21316`. On the merge result, each of these reported `0 problems`, as did `check-records.mjs` and `check-server.mjs`, and `check-framework.mjs` exited 0. `openspec validate change-write-and-planning-review --strict` passed.
 - **Limitation for Change Review.** After this merge, R2a's `route elsewhere --entry` accepts `change.write` and `review.planning`, the actions this change builds, with an `idea` target. It would start a planner session in an action that takes a change. Neither change's plan settles this pairing, and the merge adds no refusal for it. Change Review should decide whether that refusal belongs in this change or in a later one.
+
+## 15. Change Execute: CR3-1, a test for the two direction edits (2026-11-23)
+
+- **Entry:** osgk-change-execute, the planner's CR3-1 correction (`findings.md`, round 3), launched at `c3cc16575`. Changed path: `openspec-kit2/bin/check-actions.mjs` only, plus this record.
+- **New group 30** (after group 29; no other group or number changed), with no model:
+  - (a) a session labelled `change alpha` with a direction starts `change.propose` for `idea one`; the idea label keeps the direction (edit 1). The same label with a route-started direction `route 1234567` and `directionToCheck` is refused `direction-unverified` with nothing written, so R2a D3's check still applies across the lineage.
+  - (b) a session labelled `idea one` with a direction starts `change.write` for `change alpha`; the change label carries the direction (edit 2).
+  - (c) a label with a direction for the unrelated `idea two` is refused `label-elsewhere` at both an idea start and a change start, with no state written. The label check refuses before the direction is computed, so "yields none" is proved as "nothing written".
+- **The case fails without each edit.** On a copy with edit 1 reverted (`label.target === target`), group 30 fails 2 checks (a and the forged case). On a copy with edit 2 reverted (no `direction` in `startChange`'s label), it fails 1 check (b). `bin/action.mjs` was restored after each run and is unchanged.
+- **Tests:** `node bin/check-actions.mjs 30`: `0 problems`. Then check-framework, check-actions (30 groups ok), check-records, check-session, check-interface and check-server each exit 0, and `node bin/trace.mjs check` reports 0 problems.
