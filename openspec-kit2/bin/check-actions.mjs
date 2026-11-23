@@ -1470,7 +1470,7 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   const one = (what, r, re) => expect(p, !r.ok && r.lines.length === 1 && re.test(r.lines[0]), `${what}: ${JSON.stringify(r.lines)}`);
   // 1. status
   c.os.set({status: {alpha: {...statusOf(c.wt, 'alpha'), isPlanningComplete: false}}});
-  one('check 1, planning incomplete', run(c), /^check 1: openspec status reports isPlanningComplete false$/);
+  one('check 1, planning incomplete', run(c), /^check 1: openspec status reports isPlanningComplete false; a plan with no spec delta sets skip_specs: true in \.openspec\.yaml$/);
   c.os.set({status: {alpha: statusOf(c.wt, 'alpha')}}); rmSync(join(c.F, 'design.md'));
   r = run(c); expect(p, !r.ok && r.lines.some(l => /^check 1: the artifact design .* does not exist$/.test(l)) && r.lines.some(l => /^check 2: design\.md differs/.test(l)), `check 1, a missing artifact: ${JSON.stringify(r.lines)}`);
   // 2. proposal edited after the approval
@@ -1601,7 +1601,7 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   x = setup('ledger'); x.c.os.set({apply: {alpha: {progress: {total: 3}}}});
   refused('check 5', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
   x = setup('status'); x.c.os.set({status: {alpha: {...statusOf(x.c.wt, 'alpha'), isPlanningComplete: false}}});
-  refused('check 1', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 1: openspec status reports isPlanningComplete false$/);
+  refused('check 1', x, /^plan-not-ready \(retry-safe\): [^\n]*\n- check 1: openspec status reports isPlanningComplete false; a plan with no spec delta sets skip_specs: true in \.openspec\.yaml$/);
   // a ready plan: committed with the trailer
   x = setup('ok'); let r = go(x);
   const tip = G(x.c.repo, ['rev-parse', 'change/alpha']).trim(), msg = G(x.c.repo, ['log', '-1', '--format=%B', tip]);

@@ -99,7 +99,7 @@ export function readiness({repo, wt, name, env = process.env}) {
   const st = O.status(name, {cwd: wt, env});
   if (!st.ok) lines.push(`check 1: ${st.failure}`);
   else {
-    if (!st.data.isPlanningComplete) lines.push(`check 1: openspec status reports isPlanningComplete false`);
+    if (!st.data.isPlanningComplete) lines.push(`check 1: openspec status reports isPlanningComplete false${deltaFiles(join(folder, 'specs')).length ? '' : '; a plan with no spec delta sets skip_specs: true in .openspec.yaml'}`);
     for (const [k, a] of Object.entries(st.data.artifactPaths ?? {})) {
       for (const p of a.existingOutputPaths ?? []) if (!existsSync(p)) lines.push(`check 1: the artifact ${k} path ${p} does not exist`);
       if (!/[*?]/.test(a.outputPath ?? '') && a.resolvedOutputPath && !existsSync(a.resolvedOutputPath)) lines.push(`check 1: the artifact ${k} (${a.outputPath}) does not exist`);
