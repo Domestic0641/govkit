@@ -176,6 +176,17 @@ In T, rebuilt from K at the tip (`node K/bin/test-env.mjs build --replace`) and 
 
 Every sentence of F that leaves a card or changes is traced in the same commit in `K/trace/table/actions.md` (C4 D15). The marks close as "moved to the command". `trace.mjs owner` lists none of the marks after task 9. Behaviour the owner does not want is restored from `reference/framework-before-m3.md` or the conversion ledgers, not rewritten. F's `change.execute` "Not built" stops in `bin/action.mjs` (the `(C5)` suffix) are removed.
 
+### D14. The owner's execution direction is carried in the plan (Plan Review round 7)
+
+Run `b-l5` showed that the owner's direction on how the work is done can fail to reach the executor. The planner recorded it in the change ledger's origin entry, under a heading of its own, and as headings on the task groups. The executor reads `design.md` and `tasks.md` in full, but read the ledger only in part. The kit printed the direction nowhere, so it never saw it, and it used the default discretion.
+
+**The rule** (owner, 2026-11-23: "why can't the planner just convey the direction in the plan itself?"; approved): direction that governs how the work is done is carried in the plan. That covers who does it, how many sessions run, in what order, on which model and reasoning, and constraints given for execution. F's `sessions.orchestration` limit 2 already names the plan's design.
+- **`change.write`:** when the owner has given such direction (at the meaning's approval, or while the plan is written), the planner writes it in an `## Execution direction` section of `design.md`, in the owner's words, with the entry that holds them. It also writes onto each affected task the part that applies to it. Task text reaches a worker through its packet (D4), so no other mechanism is needed.
+- **`review.planning`:** a check that every such direction in the change ledger, and in the approval of execution, appears in the plan. A direction given at `plan passed` that the plan does not hold sends the plan back to `change.write`; nothing new is executed from words outside the plan.
+- **`change.execute`:** the card says the design's Execution direction binds `next-tasks` and `delegate-tasks`, and that a departure returns to the owner through the planner before it is used (`sessions.orchestration` limit 3). The run block prints one line naming the section when it exists, or "none".
+- **After `plan passed`:** a new direction changes the plan through the existing revision route (D5 and `change.write`). The owner's answers to a worker's question stay where F puts them: in the entry the planner commits, which the run block's chain shows.
+- **Not built here:** the same principle for C6's actions and for research workers (direction in the research plan the workers receive) is recorded for the roadmap, and R2b proves it live.
+
 ## Effect envelope
 
 | Host | Effect | Purpose | Limit | Stop condition |

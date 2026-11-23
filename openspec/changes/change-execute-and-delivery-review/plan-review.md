@@ -223,3 +223,38 @@ The planner offered two options:
 ### Round 6 review (context-integrated, bounded)
 
 Every place that stated the 30-session cap now states 34 with its source, and task 11.2 names the two fixes, the run and the miss route. `validate --strict` passes. **Result: stable.** The owner's confirmation also confirms execution. Execution resumes at task 11.2.
+
+## Round 7: Execute escalation 5 (task 11.2), owner decision and correction
+
+### Preflight
+
+- **Entry:** automatic return through the helper from Change Execute at `f0eb58e0d`, clean. Evidence is in `evidence.md`, "Run `b-l5`".
+- **Blocker:** run `b-l5` missed. The kit fixes landed (`e8d3e99fe`): `D.n` ids, and the blocked route needing a blocker entry. But the executor started no workers and did all six tasks itself.
+- **Read from the executor's record (`R/b-l5/sessions/79cf1a53…jsonl`):** the owner's orchestration words were in T's change ledger, origin entry, under a heading the planner made ("Owner direction for execution", line 32). The executor read `tasks.md` and `design.md` in full, but only lines 1–25 and the tail of the ledger. The run block did not print the direction. The card's "Who does the work" step is conditional on a prescription the executor never saw, so `sessions.orchestration` was not printed. The executor applied the default discretion. The kit has no defined place for the direction and no path delivering it.
+- **Budget:** 26 of 34.
+
+### Owner decision
+
+The owner's words, in order:
+- "Is the issue here at the executor action card tels the agent to delegate as it sees fit… and this test is trying to force a certain behaviour?"
+- "was the orchestration rule not delviered to or read by the agent?"
+- "the orchestration rule is read by the planner. the planner has to record the owner's directoin in the plan. the executor reads the task ledger where the direction mustb e present to be picked up. what happened ?"
+- "any direction to be passed throug the executor should either be in the packet fed to the exetor by the planner (less deisred) or in the task ledger., either in full, or as a linked entry. does this type fo sneario apply to any other task level or execution level direction?"
+- "that sounds right. but it will need to be implemented consistently across any action where this pattern can repeat. what can be implemented in this change adn what needs to be implemented in another change ? and regardless will need an independent review."
+- "simpler idea: why can't the planner just convey the direction in the plan itself?"
+- "approve . use fable low for independent review. able should be asked to review the evidnece from teh live tests + the proposed solution and consider the best, simplest and most likely to succeed solutionto achieve the required behaviour."
+
+**What was approved:**
+- Execution direction is carried in the plan (D14).
+- One final live run `b-l6`. A miss takes the scripted stand-in without another owner question.
+- Run (c) live.
+- The budget stays at 34.
+- An isolated plan review on Fable 5.2 low, asked to weigh the live evidence and the proposed solution and to name the best, simplest and most likely to succeed way to get the required behaviour.
+
+### Stage 2 disposition
+
+- **Protected-meaning correction, owner-confirmed:** D14, a proposal bullet and task 11.2's addition.
+- **Rejected for simplicity (owner):** a separate ledger direction record delivered by every packet composer.
+- **Routed beyond C5:** the same principle for C6's actions and research workers, plus R2b's live proof. This needs a roadmap note through `osgk-roadmap-develop`, not part of this change.
+- **Minimum sufficiency:** no new record type. The change is a design section, one review check, one card sentence, one run-block line and their cases.
+- **Coverage:** `bounded`, with an **owner-requested isolated Stage 1**. Execution resumes only after that review returns stable.
