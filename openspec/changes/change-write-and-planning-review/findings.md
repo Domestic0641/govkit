@@ -109,3 +109,10 @@ The assessment above said marks are "not required by F". The owner-confirmed mea
 **CR3-1 correction for Change Execute (exact):** add `check-actions` cases, in a new group after this change's last group, that (a) a session labelled for `idea <slug>` with a recorded `direction` keeps it when it starts a change action for the change that idea's origin names, and the check of R2a D3 still applies; (b) after `startChange` the change label carries the same `direction`; (c) a label with a direction for an unrelated target still yields none. Preserve every other group and number. Proof: the case fails on a copy without edit (1) or (2), and all six checkers exit 0. Record in `evidence.md` §15; change no other path. Then return to this planner for Change Review, and after it, to Change Complete.
 
 **CR3-2 is recorded for Change Complete's roadmap reconciliation** with the other items returned to C5.
+
+### Round 3, second pass: the CR3-1 correction
+
+- **Entry:** automatic, the Execute delivery at `95fc94503` (on `c3cc16575`); clean. **Coverage:** `bounded`; round 2 of this count; context-integrated.
+- **Diff:** only `openspec-kit2/bin/check-actions.mjs` (new group 30) and `evidence.md` §15; `bin/action.mjs` unchanged.
+- **Checks run here:** the six checkers exit 0, `trace.mjs check` 0 problems. Mutant: on a copy with edit (1) reverted, group 30 fails (2 checks), confirming the executor's report.
+- **Result:** CR3-1 resolved; no new item. CR3-2 stays returned to C5. **Delivery stable at `95fc94503`.** The accepted outcome and Human Acceptance 1 are unaffected: the merge and the tests change no delivered behaviour of this change. Return to Change Complete.
