@@ -333,3 +333,30 @@ Projection: 17 + 6–9 + 1–2 = **24–28 of 30**. It does not exceed 30, so `b
 ### Checkers
 
 check-execute (group 1 and 9 cases added), check-session, check-actions, check-framework, check-records, check-interface, check-server and `trace.mjs check` all report 0 problems.
+
+### Run `b-l3` (this escalation's one correction): the interruption missed again
+
+T was rebuilt from K at `32110f488`. Planner `387fd487` was opened with `open`. After `approve-intent` it moved straight to the meaning, so `no-research` and `single-change` were not needed. `approve-meaning --until workers` followed. The planner recorded the brief's orchestration in the design, and `plan passed` (`3e1ac84`) started executor `55d4daeb`. B-8 passes: the rule line comes before the start, in the planner's call 58.
+
+**What happened** (executor `55d4daeb`'s record):
+
+- 19:27:20–19:27:56: the executor started exactly two workers, `f648d773` (unit 1.1) and `fa111b4a` (unit 2.1).
+- About 19:28: it **ended its turn as the brief asked**, reporting "Nothing is ticked, and I did no other task."
+- Both one-task workers finished within about a minute. Their `return` routes were delivered to the now-idle executor, which began a new turn at 19:28:39.
+- In that turn it ran `session read` on both workers, did tasks 1.2, 2.2 and 3.1 itself and ticked 1.1, 1.2, 2.2 and 3.1.
+
+The driver polls `session find` every 5 s, and one call took about 30 s here (the executor's own call 13). It never saw the executor idle with both workers started, so the interruption did not happen.
+
+**Why the brief-set point still races:** a worker's return wakes an idle executor (the kit delivers the `return` packet to it). The executor's idle window therefore lasts only until the first worker returns: about 40 s here, with one-task units. Ending the turn fixes the close refusal but not the race.
+
+**Stopped and ended:** the driver's `say` was ended, the executor was stopped with `paseo stop` (idle within 5 s), and `driver.mjs end b-l3` took the records, closed the run's sessions (none left in `paseo ls`) and wrote `verify.json`:
+
+- Pass: S1, S2, S3, S5 and B-8.
+- Fail: S4, B-T, B-D, B-W, B-R, B-S and B-F.
+  - B-T fails because the four ticks were in the worktree and not committed when the executor was stopped. That follows from stopping the run.
+  - B-R, B-S, B-F and B-D fail because no interruption occurred.
+  - B-W fails with "record checks missing": the executor inspected each worker with `osgk session read` (the card's `session.record` step) and never ran `session wait`, so the kit's printed record check did not appear. Whether `session read` before use satisfies the row is a verifier question that I have left to the planner, not decided here.
+
+**Sessions:** `b-l3` used 4 (planner, executor, two workers). `R/budget.json` now counts **21 of 30**.
+
+**Stopped here, by task 11.2:** `b-l3` was this escalation's one correction, and it did not produce the prescribed interruption. Per task 11.4, no further run is started without the planner. For the planner to weigh: let the driver hold the workers' returns (for example, interrupt as soon as the executor's turn ends and before any worker returns, with a longer unit); or have the interruption follow from a recorded state rather than an idle window; or accept a scripted equivalent (the fresh executor's re-entry reading over drafted, unticked unit files).
