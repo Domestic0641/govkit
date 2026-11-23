@@ -122,3 +122,17 @@ Recorded on 2026-11-23 by the planner session (`c7081bec`), at the return from t
 ### Round 3 review (context-integrated, bounded)
 
 The corrected task 3.2 and D1 clause name the fix, its trace and its proof, and keep the repeat and D1's scoring as before. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 3.2.
+
+## B5 repeat: owner check (task 3.2)
+
+Recorded on 2026-11-23 by the planner session, at the executor's checkpoint `6c771990d`.
+
+**The owner's words:** "i dont even know what the paramters of the test was. i just need to know that the requirements are proven"
+
+**Disposition:** D1's last pass condition, that the owner personally finds no unapproved decision, is **waived** by the owner, not passed. The owner relies on the recorded proof instead:
+- every task's proof was rerun and passes;
+- the executor listed no choice beyond the plan, and the scorer found no difference between the diff and the tasks (`evidence.md` 3.2; diff at `R/b5-sonnet-r3/diff.patch`).
+
+**Risk carried:** the scorer is this change's executor, who also wrote the brief (D1, "Limits of the verdict"). The independent check for this point becomes Change Review's reading of the 3.2 evidence.
+
+**Result:** B5 passes on the record, with the owner check waived. Execution continues at task 4.1.
