@@ -13,3 +13,12 @@ Written during execution. Each result goes under its task number (see [`tasks.md
   - C4's run (c) staging and turns were dropped.
 - **Path:** `live-check/apparatus/` (driver, verify, rehearse, rehearsal-turns, stub-paseo), `live-check/briefs/run-a.md`, `live-check/briefs/b5-packet.md`.
 - **Limitation:** the rehearsal uses canned turns and no model, so it proves the apparatus but not how a model behaves.
+
+## 1.2 Readiness
+
+- **T rebuilt from K at the tip** (e5c7ebfba): `node live-check/apparatus/driver.mjs rebuild`, fixture commit `3b9faa767` ("Set the session settings for this checkout").
+- **`test-env check --dest ~/Dev/paseo-remote-exec-v2`:** every row ok, 0 FAIL, exit 0. This includes "the guard for test sessions is installed", the settings (launch approval ask-on-escalation, adapter paseo), Pi trust, no other branch or worktree, and the Paseo project and workspace.
+- **`paseo provider ls`:** `pi` and `pi-reviewer` are both available and enabled.
+- **The pairs resolve:** `paseo provider models pi` lists `claude-bridge/claude-sonnet-5-5` and `claude-bridge/claude-haiku-5-5`, and each offers `medium`.
+- **No remote:** `git remote -v` in T prints nothing.
+- **Session count at zero:** R has no `budget.json`, so no session has been counted.
