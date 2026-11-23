@@ -54,14 +54,19 @@ The owner confirmed this outcome and scope with "Approve." on 2026-11-23.
 change's planner through `start --entry osgk-plan-review`. This holds when the
 plan says to stop for, ask or return to the owner, and when the owner says
 "return to planner". If an executor calls `return --work-id` and no work
-planner exists, the helper refuses, names the right command, and gives the
-executor no owner packet to fall back on.
+planner exists (the lookup reports `planner-not-found`), the helper refuses,
+names the right command, and gives the executor no owner packet to fall back
+on. Exits that happen before the lookup (`launch-approval: always-external`,
+`launcher-unavailable`, an invalid `--work-id`) keep their current behaviour.
+In those cases only the skill paragraph and the help text apply, as in the
+`catalogue-document-intake` incident, which had no work id.
 
 **Baselines:** a skill sentence on its own would not stop the wrong command,
 because agents follow `--help` and the helper's result. A helper change on its
 own would not stop direct owner asks, which are the larger failure. Both are
 needed. Planning guidance, an Initiate or Plan Review lint for plan wording, and
-any routing redesign are deferred to the action-framework cutover.
+any routing redesign are deferred to the action-framework cutover. No roadmap
+item or improvement packet tracks that deferral yet (Plan Review round 1, A9).
 
 Confirmation approves these planning writes and the effect envelope below, and,
 once Plan Review returns the plan stable, Change Execute.
@@ -71,7 +76,7 @@ once Plan Review returns the plan stable, Change Execute.
 - `.openspec-kit/lib/session-handoff/paseo.mjs`, `returnToWorkPlanner`: on
   `planner-not-found`, when the caller is this change's labelled executor, the
   helper refuses with reason `return-from-change-executor`, with or without
-  `--approval`. The refusal's fix names `start --entry osgk-plan-review` for a
+  `--approval`, and returns no manual packet. The refusal's fix names `start --entry osgk-plan-review` for a
   blocker and `start --entry osgk-change-review` for a delivery.
 - `.openspec-kit/bin/session-handoff.mjs`: the `return` USAGE text says change
   executors do not use it and names the two start routes.
@@ -106,3 +111,5 @@ None.
   refuse. No push, release, roadmap write or Windows-host action.
 - Not included: cutting a kit release and upgrading dagster-etl. These are
   separate operations after Change Complete and will be asked for separately.
+- The `index.mjs` comment on `handoffResult` records the one exception to its
+  "complete fallback packet" rule.

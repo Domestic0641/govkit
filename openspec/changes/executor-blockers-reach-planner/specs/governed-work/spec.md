@@ -48,8 +48,8 @@ The helper SHALL provide `return --work-id <id> --packet-file <f> [--approval "<
 - **THEN** the change return route keeps its exact-worktree check and never considers work-labelled sessions; its queued delivery and failure launch follow its own requirement
 
 #### Scenario: A change executor returns and no work planner exists
-- **WHEN** the caller is this change's labelled executor, it runs `return --work-id`, and no live registered planner for the identity exists
-- **THEN** the helper refuses with `return-from-change-executor`, with or without `--approval`; it starts no session, sends nothing and returns no manual packet, and its fix names `start --entry osgk-plan-review` for a blocker and `start --entry osgk-change-review` for a delivery
+- **WHEN** the caller is this change's labelled executor, it runs `return --work-id`, and the planner lookup finds no live registered planner for the identity
+- **THEN** the helper refuses with `return-from-change-executor`, with or without `--approval`; it starts no session, sends nothing and returns no manual packet, and its fix names `start --entry osgk-plan-review` for a blocker and `start --entry osgk-change-review` for a delivery; exits before the lookup (`always-external`, an unavailable launcher, invalid input) keep their own results
 
 #### Scenario: A change executor returns to an existing work planner
 - **WHEN** the caller is this change's labelled executor and exactly one live registered planner for the identity exists
