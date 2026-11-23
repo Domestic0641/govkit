@@ -103,7 +103,7 @@ Design D11 and D12 are the specification. Every test session uses the live-check
 - [x] 11.3 D16 item 6: `-g` in `hasLabel` and `byMarker`. Proof: `check-session` cases with the fake harness show `-g` in both calls. Depends on: none.
 - [x] 11.4 D16 item 7: revert Execute's D12 edit in the driver and brief (a), and write the new brief (a), an idea F rates Focused with no research hand-on. Proof: the no-model rehearsal passes every row, and the readiness mutant still fails its row. Depends on: 11.1, 11.2.
 - [x] 11.5 Run the checkers and `trace.mjs check`. Commit the group. Proof: 0 problems; recorded in `evidence.md`. Depends on: 11.1–11.4.
-- [ ] 11.6 With the owner's word for the reruns (recorded in `evidence.md`): rebuild T and repeat task 9.2's readiness without a new reviewer setup session; then run (a), run (b) and runs c1, c2 and c3 again, as D12 says. Record the second results beside the first and update the summary, the run record (10.1) and the owner summary (10.2). A failed row is returned by name again, not rerun. Then repeat task 10.3. Proof: the rows in `evidence.md`, the session count within 24. Depends on: 11.5.
+- [x] 11.6 With the owner's word for the reruns (recorded in `evidence.md`): rebuild T and repeat task 9.2's readiness without a new reviewer setup session; then run (a), run (b) and runs c1, c2 and c3 again, as D12 says. Record the second results beside the first and update the summary, the run record (10.1) and the owner summary (10.2). A failed row is returned by name again, not rerun. Then repeat task 10.3. Proof: the rows in `evidence.md`, the session count within 24. Depends on: 11.5.
 
 ## Documentation
 
