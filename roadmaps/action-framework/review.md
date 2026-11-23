@@ -43,8 +43,14 @@ episodes are in the [review history](review-history/README.md).
   `area-based-test-selection` and `optimize-harness-context-compaction`
   match on shared words only and are unrelated to the three items. No
   packet changes.
-- **Review:** automatic entry from this Authoring; coverage `bounded`;
-  Verification rigor; context-integrated.
+- **Review:** automatic entry from this Authoring at `ce0fa11b6`;
+  coverage `bounded`; Verification rigor; context-integrated.
+  - **Checked:** each of the three entries against C4's `findings.md`
+    (round 2 dispositions and owner answer; round 3, CR3-2) and
+    `evidence.md` §14 and §16; the C5 entry sits after the starting
+    position it refers to; the findings link resolves; the sequence,
+    dependencies and every other item are unchanged.
+  - **Result:** no finding. Stable at `ce0fa11b6`.
 
 ## Combined items on the route to cutover (2026-11-21)
 
