@@ -240,3 +240,15 @@ All seven checkers and `trace.mjs check` exited 0 with no problem (check-actions
 ## 7.2 The checkers
 
 All seven checkers and `trace.mjs check` exited 0 with no problem. `check-execute` ran in 34 s.
+
+## 8.1 review.delivery: admission and run block
+
+`osgk review.delivery <name>` (`openspec-kit2/bin/lib/review-delivery.mjs`, wired in `action.mjs`; in `ACTIONS`, `CHANGE_ACTIONS` and help). `check-execute` group 12 passes: `no-delivery`, `tasks-open`, `delivery-moved` and `dirty-worktree` each refuse with refs, HEAD, index, worktree and the session's folder unchanged; a drafted `review.delivery` entry is admitted. The apart block prints the review baseline (first delivery, the plan commit), the chain at the delivery commit, `plan.progress`, `git-changes`, `review.coverage`, the intent's done items and "made by: no Osgk-Session trailer", with no not-independent line; the here block (the tasks done commit carries `Osgk-Session: planner <this session>`) prints the not-independent line. F's `read-delivery` item 1 now names what the command printed; the trace row was split (1 code, 2–5 kept) and `trace.mjs owner` no longer lists marks read-delivery 1–5.
+
+## 8.2 reviewer-dispatch for review.delivery
+
+`bin/lib/dispatch.mjs` reads the drafted entry's action (`review.planning` or `review.delivery`); for a delivery it checks the baseline against `review-baseline` and the reviewed commit against the delivery commit, counts the first review and the round per action, and builds the packet with the steps `review-delivery`, `documents-match-plan`, `outcome-evidenced`, the delivery commit, the `git diff <baseline> <delivery>` call and the paths changed. `check-session` group 26 passes (isolated at Focused, in context at Verification, `isolation-undecidable` for a reviewed commit that is not the delivery commit); group 20's `review.planning` cases still pass.
+
+## 8.3 The checkers
+
+All seven checkers and `trace.mjs check` exited 0 with no problem (check-session, check-interface and check-actions after updating their "not built" example to `change.complete` and their help lists). `check-execute` ran in 38 s.

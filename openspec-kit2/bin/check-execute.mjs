@@ -435,6 +435,39 @@ await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits di
   return p;
 });
 
+// Group 12: review.delivery's admission and run block (task 8.1, design D8).
+await group(12, 'review.delivery: no-delivery, tasks-open, delivery-moved, dirty-worktree refused with nothing changed; a drafted review entry admitted; the run block for an apart and a here delivery', async () => {
+  const p = [], RV = {mode: 'GOVERNED', target: 'change alpha', action: 'review.delivery'};
+  const startRev = (fx, s) => { try { return AC.start({action: 'review.delivery', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: none}); } catch (e) { return {error: e.message}; } };
+  const refused = (fx, code, why) => { const s = session(fx, {label: RV}), u = unchanged(fx, s), r = startRev(fx, s); expect(p, new RegExp(`^${code} \\(stop\\)`).test(r.error ?? '') && unchanged(fx, s) === u, `${why}: ${r.error ?? 'admitted'}`); };
+  let fx = scratchExecution();
+  refused(fx, 'no-delivery', 'no tasks done commit');
+  // tasks-open: a tasks done commit with a task unticked
+  fx.deliver(['1.1']); refused(fx, 'tasks-open', 'an unticked task at the delivery commit');
+  // a full delivery (apart: no session trailer), then a code change after it
+  fx = scratchExecution(); const ids = [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
+  const del = fx.deliver(ids, {'a.txt': 'delivered\n'});
+  fx.commit({'b.txt': 'moved\n'}, 'later'); refused(fx, 'delivery-moved', 'a code change after the delivery commit');
+  fx = scratchExecution(); const del2 = fx.deliver(ids, {'a.txt': 'delivered\n'});
+  writeFileSync(join(fx.wt, 'b.txt'), 'dirty\n'); refused(fx, 'dirty-worktree', 'an uncommitted code change');
+  G(fx.wt, ['checkout', '--', 'b.txt']);
+  // a drafted review.delivery entry is allowed; the run block (apart)
+  appendFileSync(join(fx.F, 'ledger.md'), REVIEW(fx.name, 99, 'review.delivery', 'pending', del2).replace(/^\n?---\n\n/, '\n---\n\n'));
+  let s = session(fx, {label: RV}), r = startRev(fx, s);
+  expect(p, !r.error, `a drafted review entry was refused: ${r.error}`);
+  let b = r.error ? '' : runBlockOf(s);
+  expect(p, new RegExp(`review baseline \\(first delivery\\): ${fx.plan}`).test(b) && b.includes(`the chain at the delivery commit ${del2.slice(0, 9)}:`) && /git-changes: changed and untracked paths/.test(b)
+    && /review\.coverage: new/.test(b) && /the intent's done items/.test(b) && /was made by: no Osgk-Session trailer/.test(b) && !/not independent/.test(b) && /a\.txt/.test(b), `the apart block: ${b}`);
+  // here: the tasks done commit carries this session's reference
+  fx = scratchExecution(); s = session(fx, {label: RV});
+  let t = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); for (const id of ids) t = t.replace(`- [ ] ${id} `, `- [x] ${id} `);
+  const del3 = fx.commit({'a.txt': 'here\n', [fx.rel('tasks.md')]: t}, trailers('change.execute', 'tasks done', fx.name, [`Osgk-Session: planner ${s.me.reference}`])); fx.sync();
+  r = startRev(fx, s); b = r.error ? '' : runBlockOf(s);
+  expect(p, !r.error && new RegExp(`was made by: planner ${s.me.reference}`).test(b) && /this review is not independent \(review\.isolation, In the same context as the work\)/.test(b), `the here block: ${r.error ?? b}`);
+  void del; void del3;
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

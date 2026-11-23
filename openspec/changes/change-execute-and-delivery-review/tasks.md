@@ -75,9 +75,9 @@ Design D5 is the specification.
 
 Design D8 is the specification.
 
-- [ ] 8.1 `osgk review.delivery <name>`: D8's admission and run block, including the not-independent line when the same session made the `tasks done` commit. Remove `read-delivery`'s list of what to read from F and close marks 1–5. Proof: `check-execute` refusal cases, the printed block for an apart and a here delivery; `trace.mjs owner` no longer lists the marks. Depends on: 4.2.
-- [ ] 8.2 Generalize `reviewer-dispatch` to `review.delivery` (criteria `review-delivery`, `documents-match-plan`, `outcome-evidenced`; the diff from the baseline at the delivery commit). Proof: `check-session`'s dispatch group gains a `review.delivery` case (isolated and in context); the `review.planning` cases still pass. Depends on: 8.1.
-- [ ] 8.3 Run the checkers. Commit this group.
+- [x] 8.1 `osgk review.delivery <name>`: D8's admission and run block, including the not-independent line when the same session made the `tasks done` commit. Remove `read-delivery`'s list of what to read from F and close marks 1–5. Proof: `check-execute` refusal cases, the printed block for an apart and a here delivery; `trace.mjs owner` no longer lists the marks. Depends on: 4.2.
+- [x] 8.2 Generalize `reviewer-dispatch` to `review.delivery` (criteria `review-delivery`, `documents-match-plan`, `outcome-evidenced`; the diff from the baseline at the delivery commit). Proof: `check-session`'s dispatch group gains a `review.delivery` case (isolated and in context); the `review.planning` cases still pass. Depends on: 8.1.
+- [x] 8.3 Run the checkers. Commit this group.
 
 ## 9. The routes, the handoffs, CR3-2 and the acceptance preview
 

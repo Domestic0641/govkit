@@ -1,4 +1,5 @@
-// osgk reviewer-dispatch <name> (change change-write-and-planning-review, design D6, D7). Run by review.planning's presiding
+// osgk reviewer-dispatch <name> (change change-write-and-planning-review, design D6, D7; generalized to review.delivery by change
+// change-execute-and-delivery-review, design D8). Run by review.planning's or review.delivery's presiding
 // agent after it has drafted the review entry's first line. It decides isolation (review.isolation) from the records; when the
 // review is isolated it checks the guards, builds the packet from structured fields only, snapshots the repository and starts
 // one reviewer session (`session start --profile reviewer`) with the packet as its first prompt.
@@ -46,7 +47,7 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     const primary = placement(o.repo ? resolve(cwd, o.repo) : cwd).primary, wt = worktreeVerify(primary, name).path;
     if (o.poll) return follow({name, wt, env, c, close});
     const d = DP.decide({repo: primary, wt, name, ownerRequest: o['owner-request'] ?? null});
-    if (!d.isolate) return {result: 'in-context', lines: ['in context: run the six review steps here', `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
+    if (!d.isolate) return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
     const round = DP.guards({name, d, env});
     const feedback = o['feedback-file'] !== undefined ? readFileSync(resolve(cwd, o['feedback-file']), 'utf8') : null;
     const pk = DP.buildPacket({repo: primary, name, d, feedback});
@@ -55,7 +56,7 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     writeFileSync(packetFile, pk.text, {mode: 0o600});
     const snap = DP.snapshot(wt);
     const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent',
-      ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
+      ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', d.action === 'review.delivery' ? `review.delivery entered for change ${name}, step read-delivery (review.isolation)` : `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
     const {r} = start(args, {env, cwd: wt});
     const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, round, reasons: d.reasons, packet: packetFile, snapshot: snap,
       started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: AD.caller(env).reference ?? null, profile: 'reviewer', target: `change ${name}`};
@@ -122,7 +123,7 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
   const problems = DP.validate(x.text, rec.steps ?? []);
   const lines = [`result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
-    moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the six review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
+    moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
     ...flagLines, ...flagDecision, closeLine];
   // 6. the worker's route, taken on its behalf (C4 D7): review.worker's `return`, checked against F

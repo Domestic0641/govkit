@@ -488,7 +488,8 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.deliv
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1–3 | card · kept | The Purpose is unchanged. |  |
-| read-delivery 1–5 | card · kept | Each is an item with a lead. Mark: `review.delivery` (C5): the start command reads the delivery against the baseline and prints it, and the list of what to read leaves the step. |  |
+| read-delivery 1 | code | `osgk review.delivery <name>` reads the delivery against the baseline and prints it: `review-baseline`, the chain at the delivery commit, `plan.progress`, `git-changes`, the earlier review and disposition entries with `review.coverage`, the intent's done items, and the not-independent line when this session made the tasks done commit. The list of what to read leaves the step; the item now names what the command printed. | design D8 of change `change-execute-and-delivery-review` |
+| read-delivery 2–5 | card · kept | Each is an item with a lead. |  |
 | review-delivery 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: the items (a) to (i), under a new opening line. | review R100, R151a, R154a, R155a, R155c, R155d, R175a, R318, R394a, R394b, R395 |
 | review-delivery 2–4 | card · kept | 2 is item (j); 3 and 4 are the item "Follow-ups for the change". |  |
 | documents-match-plan 1 | card · shortened | The sentence is whole, word for word but for the capital and the full stop of each item: an opening line and the items (a) to (d). | review R149g, R150b, R298, R309, R325, R326 |

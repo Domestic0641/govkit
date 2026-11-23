@@ -24,6 +24,7 @@ import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {admitExecute, executionBlock, tick, unitTasks, unitPacket, renderPacket, unitReturn, rel as relOf} from './lib/execute.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
+import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
@@ -139,6 +140,8 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   if (pk && !pk.ok) throw new Refusal(pk.message);
   const rv = action === 'review.planning' ? admitReview({repo: place.primary, wt: ad.wt, name, tip: ad.tip}) : null;   // C4 D5
   if (rv && !rv.ok) throw new Refusal(rv.message);
+  const dv = action === 'review.delivery' ? admitDelivery({repo: place.primary, wt: ad.wt, name, tip: ad.tip}) : null;   // C5 D8
+  if (dv && !dv.ok) throw new Refusal(dv.message);
   const next = {mode: 'GOVERNED', target, action, ...(label?.direction ? {direction: label.direction} : {})}, profile = state?.profile ?? (String(a.fields.Profile ?? '').trim() || 'planner');
   const sname = sessionName(next, profile);
   const claim = () => {
@@ -164,7 +167,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
+    execution: dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};

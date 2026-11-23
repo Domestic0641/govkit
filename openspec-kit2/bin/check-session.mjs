@@ -320,8 +320,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['review.delivery']);   // C4 builds review.planning; review.delivery is C5's
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk review.delivery is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
+  r = osgk(['change.complete']);   // C5 builds review.delivery; change.complete is a later item's
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.complete is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
@@ -1044,7 +1044,7 @@ export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += 
 
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
-export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan'} = {}) {
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false} = {}) {
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   mkdirSync(repo, {recursive: true}); dir = repo;
@@ -1055,6 +1055,16 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
   const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
   writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
   const plan = g('rev-parse', 'HEAD').stdout.trim();
+  if (delivery) {   // C5 D8: plan passed, then a tasks done commit, then the drafted review.delivery entry
+    const rv = entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'plan passed', extra: `coverage: new\nrigor: Focused\n\n## Coverage and rigor\nreviewed commit: ${plan}\nbaseline: ${plan}\n`});
+    const passed = head + '\n\n---\n\n' + rv;
+    writeFileSync(join(F, 'ledger.md'), passed + '\n'); g('add', '.'); g('commit', '-qm', `plan passed\n\nOsgk-From: review.planning\nOsgk-Route: plan passed\n`);
+    writeFileSync(join(wt, 'code.txt'), 'delivered\n'); writeFileSync(join(F, 'tasks.md'), '- [x] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `tasks done\n\nOsgk-From: change.execute\nOsgk-Route: tasks done\n`);
+    const del = g('rev-parse', 'HEAD').stdout.trim();
+    writeFileSync(join(F, 'ledger.md'), passed + '\n\n---\n\n' + entry(committed.length + 3, {kind: 'review', action: 'review.delivery', route: 'pending',
+      extra: `subject: delivery\ncoverage: ${delivery.coverage ?? 'new'}\nrigor: ${delivery.rigor ?? 'Focused'}\nresult: open\nof: entry 1\n\n## Coverage and rigor\nreviewed commit: ${delivery.reviewed ?? del}\nbaseline: ${plan}\n`}) + '\n');
+    return {repo, wt, F, plan, delivery: del, name};
+  }
   if (drafted) { const base = drafted.baseline ?? (at === 'plan' ? plan : 'f'.repeat(40));
     writeFileSync(join(F, 'ledger.md'), head + '\n\n---\n\n' + entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'pending',
       extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
@@ -1368,6 +1378,29 @@ await group(25, 'execute.worker apart: two parallel units, overlap on a shared t
   expect(p, d.result === 'refused' && d.problems.some(x => x.code === 'bad-option' && /owner's words or an agreed orchestration/.test(x.fix)), `a pair from the plan: ${d.result} ${JSON.stringify(d.problems ?? '')}`);
   const e = start('4.4');
   expect(p, e.result === 'refused' && e.problems.some(x => x.code === 'no-such-task'), `an unknown task: ${e.result} ${JSON.stringify(e.problems ?? '')}`);
+  return p;
+});
+
+// Group 26 (C5 task 8.2, design D8): reviewer-dispatch for review.delivery: isolated (the first delivery review at Focused) with
+// its three criteria and the diff from the baseline at the delivery commit; in context at Verification; a reviewed commit that is
+// not the delivery commit is undecidable.
+await group(26, 'reviewer-dispatch for review.delivery: isolated with the three delivery criteria and the diff at the delivery commit; in context; reviewed commit not the delivery commit', async () => {
+  const p = [], RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g26'), h = dispatchHarness(join(root, 'paseo'));
+  const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
+  const calls = [], ok = (args) => { calls.push(args); const id = `rev-${calls.length}`; h.set(id, {name: 'reviewer · review.worker · change x', status: 'running', cwd: root}); return {r: {result: 'started', reference: id, pair: 'claude-bridge/claude-opus-5-5 high'}}; };
+  const run = (c, extra = []) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start: ok, c: fakeClock()});
+  let c = dispatchRepo(join(root, 'iso'), {delivery: {}}), r = run(c);
+  expect(p, r.result === 'started' && /^isolated: the first delivery review of the change, at rigor Focused$/.test(r.lines[0]), `isolated: ${JSON.stringify(r).slice(0, 600)}`);
+  const args = calls.at(-1) ?? [], pk = readFileSync(args[args.indexOf('--task-file') + 1], 'utf8');
+  expect(p, args.includes('review.delivery entered for change alpha, step read-delivery (review.isolation)'), `covered-by: ${args.join(' ')}`);
+  const steps = [...pk.matchAll(/^(\d+)\. ([a-z-]+): /gm)].map(m => m[2]);
+  expect(p, JSON.stringify(steps) === JSON.stringify(['review-delivery', 'documents-match-plan', 'outcome-evidenced']), `the steps: ${JSON.stringify(steps)}`);
+  expect(p, pk.includes('review kind: delivery') && pk.includes(`delivery commit: ${c.delivery}`) && pk.includes(`git diff ${c.plan} ${c.delivery}`) && /- code\.txt/.test(pk), `the review part: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 3.'))}`);
+  c = dispatchRepo(join(root, 'ctx'), {name: 'beta', delivery: {rigor: 'Verification'}}); r = run(c);
+  expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);
+  expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): the reviewed commit e{40} is not the delivery commit/.test(r.lines[0]), `undecidable: ${JSON.stringify(r)}`);
   return p;
 });
 
