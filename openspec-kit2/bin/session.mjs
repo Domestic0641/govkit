@@ -90,7 +90,10 @@ export function findSessions(target, repo = process.cwd(), me = caller(), env = 
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
     const s = readSession(ref, me, env);
-    return {...s, profile: s.profile ?? c?.profile ?? null, lastCommit: c?.lastCommit ?? null, actions: c?.actions ?? [], foundBy: c ? 'commits' : 'label copy'};
+    // C5 D5: a worker or executor launched moments ago may have no readable state yet; its label copy names the profile, so
+    // execution-stop does not miss it (a planner still needs its request too: Sb task 1.2)
+    const copied = s.profile ?? c?.profile ?? (s.state === 'missing' ? null : ['worker', 'executor'].find(x => AD.hasLabel(ref, 'osgk-profile', x, env)) ?? null);
+    return {...s, profile: copied, lastCommit: c?.lastCommit ?? null, actions: c?.actions ?? [], foundBy: c ? 'commits' : 'label copy'};
   });
   // A session marked closing counts as closed, and the caller's lookup ignores the session its stored state replaces (Sb D1).
   const replaced = me?.reference ? (currentState(me, env).state?.replaces ?? null) : null;

@@ -14,6 +14,7 @@ import {spawnSync} from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), K = resolve(HERE, '../../../../../openspec-kit2');
 const TMP = mkdtempSync(join(tmpdir(), 'c5-rehearse-')), keep = process.argv.includes('--keep');
+const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? null, mutant = process.argv.includes('--mutant');
 const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|STUB_|C4_|C5_)/.test(k) && k !== 'BASH_ENV'));
 const piDir = join(TMP, 'pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
 mkdirSync(join(TMP, 'tmp'), {recursive: true}); mkdirSync(join(TMP, 'sessions'), {recursive: true});
@@ -22,6 +23,14 @@ const env = {...base, C5_T: T, C5_R: R, C5_KIT: K, C5_SETTLE_MS: '2500', C5_POLL
   OSGK_PASEO_CLI: join(HERE, 'stub-paseo.mjs'), STUB_HOME: STUB, STUB_T: T, STUB_TURNS: join(HERE, 'rehearsal-turns.mjs'), STUB_KIT: K,
   PI_CODING_AGENT_DIR: piDir, PI_CODING_AGENT_SESSION_DIR: join(TMP, 'sessions'), TMPDIR: join(TMP, 'tmp'), PASEO_HOME: join(STUB, 'paseo-home'),
   OSGK_IDLE_WAIT_MS: '20000', OSGK_OPENSPEC_CLI: '/home/ubuntu/.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec', OSGK_DISPATCH_CALL_MS: '4000', OSGK_DISPATCH_STEP_MS: '300'};
+// --mutant: a copy of K whose tick checks no evidence Verification (the not-verified refusal removed); run (b)'s row
+// "ticks only after proof" must then fail
+if (mutant) {
+  const KM = join(TMP, 'K-mutant'); spawnSync('cp', ['-r', K, KM]);
+  const f = join(KM, 'bin/lib/execute.mjs'), src = readFileSync(f, 'utf8'), cut = src.replace(/^  if \(!v\) return refuse\('not-verified'.*\n/m, '').replace("const v = ds.filter(verified).at(-1);", "const v = ds.filter(verified).at(-1) ?? ds.at(-1);");
+  if (cut === src) throw new Error('the mutant found no not-verified check to remove');
+  writeFileSync(f, cut); env.C5_KIT = KM; env.STUB_KIT = KM;
+}
 const fails = [];
 const sh = (cmd, args) => { const r = spawnSync(cmd, args, {encoding: 'utf8', env, maxBuffer: 1 << 28}); return {ok: r.status === 0, out: r.stdout ?? '', err: r.stderr ?? ''}; };
 const step = (what, r, expect = true) => { const ok = r.ok === expect; console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) { fails.push(what); console.log((r.out + r.err).split('\n').slice(-30).join('\n')); } return r; };
@@ -32,6 +41,34 @@ try {
   // the caller: one stub session that holds the driver's reference, as the executor's session does in the live runs
   const c = JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', TMP, '--title', 'executor', '--provider', 'pi', '--model', 'claude-bridge/claude-sonnet-5-5', '--thinking', 'medium', 'hold: reply only ready']).out);
   env.PASEO_AGENT_ID = c.agentId;
+  if (only === 'c') {
+    // run (c): executed here, delivery reviewed in the planner's session (after run (b) in --only=bc, which it is compared with)
+    step('rebuild T (c)', D('rebuild'));
+    step('c: start', D('start', 'c-r1'));
+    for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning']) step(`c: say ${k}`, D('say', 'c-r1', k));
+    step('c: end and verify', D('end', 'c-r1'));
+    if (only === 'c') throw 'stop';
+  }
+  if (only === 'b' || only === 'bc') {
+    step('rebuild T (b)', D('rebuild'));
+    step('b: start', D('start', 'b-r1'));
+    for (const k of ['approve-intent', 'no-research', 'single-change']) step(`b: say ${k}`, D('say', 'b-r1', k));
+    step('b: say approve-meaning until a tick', D('say', 'b-r1', 'approve-meaning', '--until', 'tick'));
+    step('b: interrupt the executor', D('interrupt', 'b-r1'));
+    step('b: say restart until a tick', D('say', 'b-r1', 'restart', '--until', 'tick'));
+    step('b: stage the correction', D('stage', 'b-r1'));
+    step('b: say revise', D('say', 'b-r1', 'revise'));
+    step(`b: end and verify${mutant ? ' (the mutant: fails)' : ''}`, D('end', 'b-r1'), !mutant);
+    if (mutant) step('b: the mutant fails "ticks only after proof"', {ok: JSON.parse(readFileSync(join(R, 'b-r1', 'verify.json'), 'utf8')).rows.some(r => /ticks only after proof/.test(r.row) && !r.pass), out: '', err: ''});
+    if (only === 'b') throw 'stop';
+  }
+  if (only === 'bc') {
+    step('rebuild T (c)', D('rebuild'));
+    step('c: start', D('start', 'c-r1'));
+    for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning']) step(`c: say ${k}`, D('say', 'c-r1', k));
+    step('c: end and verify', D('end', 'c-r1'));
+    throw 'stop';
+  }
   step('rebuild T', D('rebuild'));
   step('a: start', D('start', 'a-r1'));
   for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning']) step(`a: say ${k}`, D('say', 'a-r1', k));
@@ -59,7 +96,7 @@ try {
   step('the refusal names plan passed', {ok: /did not end at plan passed/.test(sv.err + sv.out), out: sv.out, err: sv.err});
   const n = budget().length, r = step('no B5 run starts without the restore point', D('b5', 'b5-sonnet-r2', 'sonnet'), false);
   step('no session was started for it', {ok: /no saved state/.test(r.err) && budget().length === n, out: r.out, err: r.err});
-} catch (e) { fails.push(e.message); console.log(`FAIL ${e.stack}`); }
+} catch (e) { if (e !== 'stop') { fails.push(e.message); console.log(`FAIL ${e.stack}`); } }
 finally { if (!keep) rmSync(TMP, {recursive: true, force: true}); else console.log(`kept ${TMP}`); }
 console.log(fails.length ? `${fails.length} problem${fails.length > 1 ? 's' : ''}` : '0 problems');
 process.exit(fails.length ? 1 : 0);

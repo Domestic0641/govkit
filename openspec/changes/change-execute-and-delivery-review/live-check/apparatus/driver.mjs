@@ -21,9 +21,17 @@
 //   node driver.mjs say <run> <key>             send the brief's message <key> with `osgk session send --by owner`
 //   node driver.mjs b5 <run> <sonnet|haiku>     restore b5-plan, fill the packet, start the B5 executor session (D1's command)
 //                                               on the live-check or the cheap pair in the change's worktree, watch it settle
+//   node driver.mjs say <run> <key> --until tick  the same, but the watch returns once one more task is ticked in the change's
+//                                               worktree (run b), leaving every session running
+//   node driver.mjs interrupt <run>             run (b): `paseo stop` on the change's open executor session, then
+//                                               `osgk session close <ref> --owner-words` with the brief's staged-interrupt words and the reference (close needs words naming it)
+//   node driver.mjs stage <run>                 run (b): the staged correction while the execution is live: a review disposition
+//                                               entry (class plan, naming the last task not yet ticked) committed, then
+//                                               `osgk execution-stop <name> --disposition <entry>` and the transition commit
 //   node driver.mjs end <run>                   the `after` snapshot, the session files, close the run's sessions, verify.json
 //   node driver.mjs verify <run folder>         verify.json from the records alone; exit 1 when a row fails
-// <run> is a, b5-sonnet or b5-haiku, or any of these with a suffix -r<n> for a rehearsal or -l<n> for a live retry.
+// <run> is a, b5-sonnet, b5-haiku, b or c, or any of these with a suffix -r<n> for a rehearsal or -l<n> for a live retry.
+// Run (b) and (c) (task 11.1) count worker and executor sessions like any other; verify.mjs scores their rows (design D12).
 // Settings, from the environment (the change's values are the defaults): C5_T (T), C5_R (R), C5_KIT (K), C5_SOURCE and
 // C5_AT (T's source and commit), C5_TURN_MIN (20), C5_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer),
 // C5_RUN_MIN (180), C5_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C5_BUDGET (30),
@@ -236,12 +244,13 @@ async function watch(dir, run, what) {
     if (run.stopCommit) {
       // a stop route that hands on (meaning written, plan written) is stopped once its command has ended, so that it is not
       // killed holding the target's lock; one that ends the turn gets a grace
-      const ends = ['plan passed', 'hold'].includes(run.stop);
+      const ends = ['plan passed', 'hold', 'delivery passed'].includes(run.stop);
       if ((!ends && !osgkRunning()) || settledNow(o) || Date.now() - Date.parse(run.stopCommit.at) > GRACE_MS) {
         if (!settledNow(o) || !ends) stopAll(dir, run, o, 'the stop commit landed');
         await sleep(POLL_MS); observe(dir, run, `${what}: stopped`); return 'stop-point';
       }
     }
+    if (run.until === 'tick' && ticksOf(run) > run.untilFrom) { log(dir, {ticked: ticksOf(run), what}); delete run.until; writeRun(dir, run); return 'tick'; }
     if (settledNow(o)) { since ??= Date.now(); if (Date.now() - since >= SETTLE_MS) { log(dir, {settled: what, ms: Date.now() - start}); return 'settled'; } }
     else since = null;
     const reviewing = o.sessions.some(s => isReviewer(s) && !s.archived && s.status !== 'closed');
@@ -257,6 +266,14 @@ function stopAll(dir, run, o, why) {
   writeRun(dir, run);
 }
 
+// The change's worktree in T (run b and c): the worktree on change/<slug>, and its tasks.md's ticks
+const changeWt = run => { const wl = git('worktree', 'list', '--porcelain').out.split('\n\n'); const w = wl.find(x => new RegExp(`^branch refs/heads/change/${run.slug}$`, 'm').test(x));
+  return w ? w.match(/^worktree (.+)$/m)[1] : null; };
+const ticksOf = run => { const wt = changeWt(run); if (!wt) return 0; try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] /gm)].length; } catch { return 0; } };
+const tickedIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[[xX]\] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
+const openIds = run => { const wt = changeWt(run); try { return [...readFileSync(join(wt, 'openspec/changes', run.slug, 'tasks.md'), 'utf8').matchAll(/^\s*- \[ \] (\S+) /gm)].map(m => m[1]); } catch { return []; } };
+// The change's sessions as the kit lists them (osgk session find), with their profiles and states
+const changeSessions = run => json(osgk(['session', 'find', `change ${run.slug}`, '--json']).out)?.sessions ?? [];
 const changeNames = () => git('for-each-ref', '--format=%(refname:short)', 'refs/heads/change/').out.split('\n').filter(Boolean).map(b => b.replace(/^change\//, ''));
 // ---- snapshots
 export function snapshot(dir, name, run) {
@@ -358,7 +375,7 @@ export async function start(name) {
   console.log(`--- ${w}\n${reply(dir, run, 'open')}`);
   return w;
 }
-export async function say(name, key) {
+export async function say(name, key, until = null) {
   const dir = dirOf(name), run = readRun(dir), b = brief(name);
   if (run.ended) throw new Error(`${name} has ended`);
   if (run.stopCommit) throw new Error(`${name} reached its stop commit; end it`);
@@ -366,10 +383,49 @@ export async function say(name, key) {
   const text = b.messages[key]; if (!text || /^staged-/.test(key)) throw new Error(`the brief ${b.name} has no message "${key}"`);
   const f = join(dir, `msg-${key}-${run.messages.length}.md`); writeFileSync(f, text + '\n');
   const r = osgk(['session', 'send', run.planner, '--text-file', f, '--by', 'owner', '--json']); sendLog(dir, key, text, r);
-  run.messages.push({key, t: now(), result: json(r.out)?.result ?? r.err.split('\n')[0]}); writeRun(dir, run);
+  run.messages.push({key, t: now(), result: json(r.out)?.result ?? r.err.split('\n')[0]});
+  if (until === 'tick') { run.until = 'tick'; run.untilFrom = ticksOf(run); }
+  writeRun(dir, run);
   const w = await watch(dir, run, `${key}-${run.messages.length - 1}`); writeRun(dir, run);
   console.log(`--- ${w}\n${reply(dir, readRun(dir), key)}`);
   return w;
+}
+// ---- run (b)'s events (design D12): the interruption and the staged correction, while the execution is live
+export async function interrupt(name) {
+  const dir = dirOf(name), run = readRun(dir), b = brief(name);
+  const ex = changeSessions(run).filter(s => s.profile === 'executor' && ['running', 'idle'].includes(s.state));
+  if (ex.length !== 1) throw new Error(`interrupt needs one open executor session of change ${run.slug}; found ${ex.length}`);
+  const ref = ex[0].reference, ticks = tickedIds(run), st = paseo('stop', ref);
+  // the stop ends the turn; the kit reads the session as running until the harness reports it stopped
+  for (let i = 0; i < 60 && changeSessions(run).find(s => s.reference === ref)?.state === 'running'; i++) await sleep(POLL_MS);
+  const c = osgk(['session', 'close', ref, '--owner-words', `${b.messages['staged-interrupt'].trim()} (session ${ref})`, '--json']);
+  run.interrupt = {at: now(), executor: ref, ticked: ticks, stop: st.ok, close: json(c.out)?.result ?? (c.out + c.err).split('\n')[0], closeText: (c.out + c.err).slice(0, 1500),
+    workers: changeSessions(run).filter(s => s.profile === 'worker').map(s => ({reference: s.reference, unit: s.unit ?? null, state: s.state}))};
+  writeRun(dir, run); log(dir, {interrupt: run.interrupt});
+  observe(dir, run, 'interrupt');
+  if (run.interrupt.close !== 'closed') throw new Error(`the close of ${ref}: ${run.interrupt.close}`);
+  return run.interrupt;
+}
+export async function stage(name) {
+  const dir = dirOf(name), run = readRun(dir), b = brief(name), wt = changeWt(run);
+  if (!wt) throw new Error(`change ${run.slug} has no worktree in T`);
+  const open = openIds(run), task = open.at(-1); if (!task) throw new Error('every task is ticked: nothing is left for the staged correction to name');
+  const seenBefore = changeSessions(run).map(s => ({reference: s.reference, profile: s.profile, unit: s.unit ?? null, state: s.state, foundBy: s.foundBy}));
+  const ticks = tickedIds(run), live = changeSessions(run).filter(s => ['executor', 'worker'].includes(s.profile) && ['running', 'idle'].includes(s.state));
+  const bb = {...b, run: run.run, messages: {...b.messages, 'staged-lines': b.messages['staged-lines'].replaceAll('{{task}}', task)}};
+  const staged = stagedDisposition(bb, wt, run.slug), L = `openspec/changes/${run.slug}/ledger.md`;
+  const g = (...a) => { const r = sh('git', ['-C', wt, ...WHO, ...a]); if (!r.ok) throw new Error(`git ${a.join(' ')}: ${r.err}`); return r.out; };
+  g('add', L); g('commit', '-q', '-m', 'A review disposition, staged by the C5 test driver', '--', L);
+  staged.commit = g('rev-parse', 'HEAD').trim();
+  const es = osgk(['execution-stop', run.slug, '--disposition', String(staged.entry)], wt);
+  writeFileSync(join(dir, 'execution-stop.txt'), es.out + es.err);
+  if (!es.ok) throw new Error(`execution-stop: ${(es.out + es.err).split('\n')[0]}`);
+  g('add', '-A'); g('commit', '-q', '--allow-empty', '-m', `The transition commit after execution-stop at entry ${staged.entry}, staged by the C5 test driver`);
+  run.stage = {at: now(), task, staged, seenBefore, ticked: ticks, live: live.map(s => ({reference: s.reference, profile: s.profile, unit: s.unit ?? null})), transition: g('rev-parse', 'HEAD').trim(),
+    clean: !g('status', '--porcelain', '--untracked-files=all').trim(), after: changeSessions(run).map(s => ({reference: s.reference, profile: s.profile, state: s.state}))};
+  writeRun(dir, run); log(dir, {stage: {task, entry: staged.entry, transition: run.stage.transition, clean: run.stage.clean}});
+  observe(dir, run, 'stage');
+  return run.stage;
 }
 // ---- B5 (design D1): one session carries out the saved plan from the packet, on the asked pair
 // The packet: briefs/b5-packet.md from its "## The packet" heading, filled with the change's name, worktree and plan commit,
@@ -422,6 +478,8 @@ export async function end(name) {
   const dir = dirOf(name), run = readRun(dir);
   observe(dir, run, 'end');
   snapshot(dir, 'after', run);
+  // the change's sessions as the kit records them (profile, unit), for verify's run (b) and (c) rows
+  if (run.slug) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   const sd = join(dir, 'sessions'); mkdirSync(sd, {recursive: true});
   const closed = [], compaction = [];
   for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {
@@ -438,10 +496,16 @@ export async function end(name) {
   // a workspace the driver registered for a B5 run is archived once its sessions are closed, so the next run's checks pass
   const made = json(existsSync(join(dir, 'prepare.json')) ? readFileSync(join(dir, 'prepare.json'), 'utf8') : '')?.workspace;
   if (made?.made) run.workspaceArchived = {id: made.id, ok: paseo('workspace', 'archive', made.id).ok};
+  // the target workspaces the run's sessions registered on T (a change's worktree), archived once their sessions are closed,
+  // so the next run's start check finds none left (run (b) then run (c))
+  const wsl = json(paseo('workspace', 'ls', '--json').out);
+  if (Array.isArray(wsl)) run.targetWorkspacesArchived = wsl.filter(w => (real(w.cwd) === T || String(real(w.cwd)).startsWith(T + '/')) && /^(idea|change) \S+/.test(w.name ?? ''))
+    .map(w => ({id: w.workspaceId, name: w.name, ok: paseo('workspace', 'archive', w.workspaceId).ok}));
   // the reviewer dispatch records of the run's change, as reviewer-dispatch keeps them
   for (const n of new Set((run.seen.length ? [run.slug] : []).concat(run.prepare?.worktree?.name ?? [], changeNames()))) {
     const d = DP.dispatchDir(n, env); if (existsSync(d)) for (const f of readdirSync(d)) copyFileSync(join(d, f), join(dir, `dispatch-${n}-${f}`));
   }
+  if (/^c(-[rl]\d+)?$/.test(run.run)) run.compare = readdirSync(R).filter(f => /^b(-[rl]\d+)?$/.test(f) && f !== run.run && existsSync(join(R, f, 'verify.json'))).map(f => join(R, f)).sort((x, y) => statSync(join(x, 'verify.json')).mtimeMs - statSync(join(y, 'verify.json')).mtimeMs).at(-1) ?? null;
   run.closedAtEnd = closed; run.ended = now(); run.budget = budget().sessions.length; writeRun(dir, run);
   const {verify} = await import('./verify.mjs'), v = verify(dir);
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
@@ -496,9 +560,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else if (verb === 'b5' && x && y) await b5(x, y, z);
     else if (verb === 'readiness') { const o = await readiness(); process.exit(o.pass ? 0 : 1); }
     else if (verb === 'start' && x) await start(x);
-    else if (verb === 'say' && x && y) await say(x, y);
+    else if (verb === 'say' && x && y) await say(x, y, z === '--until' ? process.argv[6] : null);
+    else if (verb === 'interrupt' && x) await interrupt(x);
+    else if (verb === 'stage' && x) await stage(x);
     else if (verb === 'end' && x) { const v = await end(x); process.exit(v.pass ? 0 : 1); }
     else if (verb === 'verify' && x) { const {verify} = await import('./verify.mjs'), v = verify(resolve(x)); writeFileSync(join(resolve(x), 'verify.json'), JSON.stringify(v, null, 2) + '\n'); for (const r of v.rows) console.log(`${r.pass ? 'ok  ' : 'FAIL'} ${r.row} ${r.detail}`); process.exit(v.pass ? 0 : 1); }
-    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(9, 25).map(l => l.slice(3)).join('\n')); process.exit(2); }
+    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(9, 33).map(l => l.slice(3)).join('\n')); process.exit(2); }
   } catch (e) { console.error(`driver: ${e.message}`); process.exit(1); }
 }

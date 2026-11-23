@@ -589,6 +589,10 @@ await group(11, 'a claim not yet applied: find needs both the pending request an
   expect(p, world(copy, true) === 'ses-1', 'the request and the copy: find does not name the planner');
   expect(p, world(bare, true) === null, 'the request alone: find names the planner (the copy is not needed)');
   expect(p, world(copy, false) === null, 'the copy alone: find names the planner (the request is not needed)');
+  // C5 D5: a worker with no readable state yet is found by its label copy's profile, so execution-stop closes it
+  const wstub = stubPaseo(join(TMP, 'g11-paseo-w'), {'wk-1': {id: 'wk-1', status: 'running', cwd: repo, labels: {'osgk-target': 'change-two', 'osgk-profile': 'worker'}}});
+  const wf = S.findSessions('change two', repo, {reference: null}, {TMPDIR: join(tmp, 'w'), PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: wstub.bin});
+  expect(p, wf.sessions.find(x => x.reference === 'wk-1')?.profile === 'worker' && wf.planner === null, `a just-launched worker: ${JSON.stringify(wf.sessions)}`);
   return p;
 });
 

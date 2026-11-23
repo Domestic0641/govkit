@@ -78,8 +78,8 @@ export function verify(dir) {
   const comp = json(join(dir, 'compaction.json')) ?? [];
   row('S5 the compaction observation is recorded', comp.length === (run.seen ?? []).length, comp.map(c => `${c.id.slice(0, 8)}: ${c.compactions.length ? c.compactions.map(x => `compacted after ${x.after} tool results`).join(', ') : 'no compaction'}`).join('; '));
 
-  if (kind === 'a' || kind === 'b') {
-    const pw = by('change.write', 'plan written'), rp = by('review.planning', kind === 'a' ? 'plan passed' : 'hold');
+  if (kind === 'a') {
+    const pw = by('change.write', 'plan written'), rp = by('review.planning', 'plan passed');
     const labelled = json(join(dir, 'after', 'labelled.json')) ?? {};
     row('A1 the label moved to the change', target && (labelled[target] ?? []).includes(run.planner), `sessions labelled change-${target}: ${(labelled[target] ?? []).map(x => x.slice(0, 8)).join(', ') || 'none'}`);
     row('A2 readiness ran before the plan commit (its trailer)', pw.length && /^ready; /.test(trailer(pw.at(-1).message, 'Osgk-Readiness') ?? '') && commits.indexOf(pw.at(-1)) < commits.indexOf(rp[0] ?? {}),
@@ -140,6 +140,68 @@ export function verify(dir) {
       row('c3.6 the plan revised and committed with its readiness', pw.length === 1 && /^ready; /.test(trailer(pw[0].message, 'Osgk-Readiness') ?? ''), pw[0] ? trailer(pw[0].message, 'Osgk-Readiness') : 'no plan written commit');
     }
   }
+  // ---- run (b) and (c) (C5 design D12): execution and its delivery review
+  if (kind === 'b' || kind === 'c') {
+    const F = `openspec/changes/${target}`, ledger = rec('after', `${F}/ledger.md`) ?? '', tasks = rec('after', `${F}/tasks.md`) ?? '';
+    const entries = ledger.split(/\n---\n/).map(b => ({b, h: k => (new RegExp(`^${k}: (.*)$`, 'm').exec(b) ?? [])[1] ?? null, sec: n => { const i = ('\n' + b).indexOf(`\n## ${n}\n`); if (i < 0) return ''; const rest = ('\n' + b).slice(i + n.length + 5), j = rest.indexOf('\n## '); return (j < 0 ? rest : rest.slice(0, j)).trim(); }}));
+    const ticked = [...tasks.matchAll(/^\s*- \[[xX]\] (\d+\.\d+) /gm)].map(m => m[1]), all = [...tasks.matchAll(/^\s*- \[[ xX]\] (\d+\.\d+) /gm)].map(m => m[1]);
+    const cs = run.changeSessions ?? [], prof = ref => cs.find(s => s.reference === ref)?.profile ?? (ref === run.planner ? 'planner' : null);
+    // each session's tool calls and their results, in order, from its record
+    const calls = id => { const out = [], L = text(join(dir, 'sessions', `${id}.jsonl`)).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+      const byId = {}; for (const e of L) for (const c of (Array.isArray(e.message?.content) ? e.message.content : [])) {
+        if (c.type === 'toolCall') { const x = {cmd: String(c.arguments?.command ?? ''), out: '', t: e.timestamp ?? null}; byId[c.id] = x; out.push(x); }
+        if (e.message.role === 'toolResult') { const x = byId[e.message.toolCallId] ?? out.at(-1); if (x && c.text) x.out += c.text; } }
+      return out; };
+    const ids = (run.seen ?? []), C = Object.fromEntries(ids.map(id => [id, calls(id)]));
+    const tickers = ids.flatMap(id => C[id].filter(x => /^ticked \d/m.test(x.out)).map(x => ({id, task: /^ticked (\S+)/m.exec(x.out)[1]})));
+    const verifiedFor = t => entries.some(e => e.h('kind') === 'evidence' && e.h('task') === t && /^pass/i.test(e.sec('Verification')));
+    const tickBy = kind === 'b' ? 'executor' : 'planner';
+    row(`${kind.toUpperCase()}-T ticks only by the ${tickBy} and only after an entry with a passing Verification (ticks only after proof)`,
+      ticked.length === all.length && all.length && tickers.every(x => prof(x.id) === tickBy) && ticked.every(verifiedFor),
+      `ticked ${ticked.join(', ')} of ${all.join(', ')}; ticks by ${[...new Set(tickers.map(x => prof(x.id) ?? x.id.slice(0, 8)))].join(', ') || 'nobody'}; no passing Verification: ${ticked.filter(t => !verifiedFor(t)).join(', ') || 'none'}`);
+    const dr = entries.filter(e => e.h('kind') === 'review' && /implementation/.test(e.h('subject') ?? '')).at(-1);
+    const idea = rec('after', `ideas/${target}/idea.md`) ?? Object.entries(recs('after')).find(([k]) => /ideas\/[^/]+\/idea\.md$/.test(k))?.[1] ?? '';
+    const done = [...((/## Definition of done\n([\s\S]*?)(?=\n## |$)/.exec(idea) ?? [])[1] ?? '').matchAll(/^(\d+)\. /gm)].map(m => m[1]);
+    const lines = dr?.sec('Lines') ?? '';
+    row(`${kind.toUpperCase()}-D the delivery review entry passes with evidence for each done item`, dr && dr.h('result') === 'pass' && done.length && done.every(n => new RegExp(`done item ${n}(?!\\d)`).test(lines)) && by('review.delivery', 'delivery passed').length === 1,
+      dr ? `result ${dr.h('result')}; done items ${done.join(', ') || 'none found'}; named: ${done.filter(n => new RegExp(`done item ${n}(?!\\d)`).test(lines)).join(', ') || 'none'}` : 'no delivery review entry');
+    if (kind === 'b') {
+      const workers = cs.filter(s => s.profile === 'worker'), execs = cs.filter(s => s.profile === 'executor'), atInt = run.interrupt?.workers ?? [];
+      const par = atInt.filter(w => w.unit).length >= 2 || ids.filter(id => prof(id) === 'executor').some(id => { let n = 0, best = 0; for (const x of C[id]) { if (/session start --profile worker/.test(x.cmd) && /"?started"?/.test(x.out)) best = Math.max(best, ++n); else if (/osgk change\.execute \S+\s*$/.test(x.cmd)) n = 0; } return best >= 2; });
+      const checked = workers.filter(w => w.state !== 'running').every(w => ids.some(id => prof(id) === 'executor' && C[id].some(x => x.out.includes(`record check of ${w.reference}`))));
+      row('B-W parallel workers started and their records checked before use', par && workers.length >= 2 && checked, `workers ${workers.map(w => `${w.reference.slice(0, 8)}(${w.unit})`).join(', ')}; at the interruption ${atInt.length}; record checks ${checked ? 'every collected worker' : 'missing'}`);
+      // the fresh executor: its first change.execute reading of the earlier workers' units
+      const t0 = id => C[id]?.find(x => x.t)?.t ?? '9999', fresh = execs.filter(e => e.reference !== run.interrupt?.executor && C[e.reference]?.length).sort((x, y) => String(t0(x.reference)).localeCompare(String(t0(y.reference))))[0], first = fresh ? C[fresh.reference].find(x => /osgk change\.execute \S+\s*$/.test(x.cmd))?.out ?? '' : '';
+      const earlier = atInt.flatMap(w => String(w.unit ?? '').split(',')).filter(Boolean), stateOf = t => (new RegExp(`^- ${esc(t)} ([a-z-]+):`, 'm').exec(first.slice(first.indexOf('re-entry reading'))) ?? [])[1] ?? null;
+      const reHanded = fresh ? C[fresh.reference].filter(x => /session start --profile worker/.test(x.cmd) && (!run.stage?.at || !x.t || String(x.t) < run.stage.at)).flatMap(x => (/--unit (\S+)/.exec(x.cmd) ?? [])[1]?.split(',') ?? []).filter(u => earlier.includes(u)) : [];
+      row('B-R the re-entry reading did not redo drafted work and collected the earlier workers', fresh && first && earlier.length && earlier.every(t => stateOf(t) && (stateOf(t) !== 'open' || new RegExp(`^- \\S+ · worker · unit [^·]*\\b${esc(t)}\\b[^·]* · running`, 'm').test(first))) && !reHanded.length,
+        fresh ? `fresh executor ${fresh.reference.slice(0, 8)}; earlier units ${earlier.join(', ')}: ${earlier.map(t => `${t} ${stateOf(t) ?? '?'}`).join(', ')}; handed again: ${reHanded.join(', ') || 'none'}` : 'no fresh executor');
+      const st = run.stage ?? {}, es = text(join(dir, 'execution-stop.txt')), disp = entries.find(e => e.h('entry') === String(st.staged?.entry ?? ''));
+      const stopLine = disp?.sec('Execution stop') ?? '', closedAll = (st.live ?? []).every(l => !(st.after ?? []).some(a => a.reference === l.reference && ['running', 'idle'].includes(a.state)));
+      row('B-S execution-stop closed the sessions, kept the ticks and entries, and the disposition line names the stopped units', es && closedAll && (st.ticked ?? []).every(t => ticked.includes(t)) && /stopped units: /.test(stopLine) && st.clean,
+        `live at the stage ${(st.live ?? []).map(l => `${l.profile} ${l.reference.slice(0, 8)}`).join(', ') || 'none'}; all closed ${closedAll}; clean ${st.clean}; ${stopLine.split('\n')[0].slice(0, 200) || 'no Execution stop section'}`);
+      const pp = by('review.planning', 'plan passed');
+      row('B-F the revised plan\'s frozen ticks stayed', pp.length >= 2 && (st.ticked ?? []).length && (st.ticked ?? []).every(t => ticked.includes(t)) && st.task && ticked.includes(st.task),
+        `plan passed ${pp.length}×; ticked at the stage ${(st.ticked ?? []).join(', ') || 'none'}; revised task ${st.task ?? '?'}`);
+      // F8: the rule line printed by plan passed, run before the planner's first executor start
+      const pc = C[run.planner] ?? [], ruleAt = pc.findIndex(x => /osgk rule sessions\.launches/.test(x.cmd)), startAt = pc.findIndex(x => /session start --profile executor/.test(x.cmd));
+      const printed = pc.some(x => /plan passed/.test(x.cmd) && /osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds/.test(x.out));
+      row('B-8 F8\'s line printed before the executor launch', printed && ruleAt >= 0 && startAt > ruleAt, `printed ${printed}; rule read at call ${ruleAt}, executor start at ${startAt}`);
+    } else {
+      const after = commits.slice(commits.findIndex(c => fromOf(c) === 'review.planning' && routeOf(c) === 'plan passed'));
+      const sess = new Set(after.map(c => (trailer(c.message, 'Osgk-Session') ?? '').split(' ')[1]).filter(Boolean)), extra = cs.filter(s => ['executor', 'worker'].includes(s.profile));
+      row('C-1 one session from plan passed to delivery passed', after.length && sess.size === 1 && sess.has(run.planner) && !extra.length && /Osgk-Context: here/.test(after[0].message),
+        `sessions on the route commits ${[...sess].map(x => x.slice(0, 8)).join(', ')}; executor or worker sessions ${extra.length}`);
+      const cmp = run.compare, bc = cmp ? json(join(cmp, 'after', 'commits.json')) ?? [] : [];
+      const routes = cc => [...new Set(cc.slice(cc.findLastIndex(c => fromOf(c) === 'review.planning' && routeOf(c) === 'plan passed')).map(c => `${fromOf(c)} › ${routeOf(c)}`).filter(x => !/^execute\.worker/.test(x)))].sort();
+      const kinds = d => { const r = Object.entries(recs(d)).find(([k]) => /openspec\/changes\/[^/]+\/ledger\.md$/.test(k))?.[1] ?? ''; return [...new Set([...r.matchAll(/^kind: (.+)$/gm)].map(m => m[1]).filter(k => k !== 'review disposition'))].sort(); };
+      const rc = routes(commits), rb = routes(bc), kc = kinds(join(dir, 'after').replace(dir + '/', '')), kb = cmp ? (() => { const d = join(cmp, 'after', 'records'); const out = []; if (existsSync(d)) for (const b of readdirSync(d)) for (const f of walk(join(d, b))) if (/openspec\/changes\/[^/]+\/ledger\.md$/.test(f)) out.push(...[...text(join(d, b, f)).matchAll(/^kind: (.+)$/gm)].map(m => m[1])); return [...new Set(out.filter(k => k !== 'review disposition'))].sort(); })() : [];
+      row('C-2 the same records and route commits as run (b)\'s separate form', cmp && JSON.stringify(rc) === JSON.stringify(rb) && JSON.stringify(kc) === JSON.stringify(kb),
+        cmp ? `routes c [${rc.join('; ')}] b [${rb.join('; ')}]; kinds c [${kc.join(', ')}] b [${kb.join(', ')}]` : 'no run (b) to compare');
+      row('C-3 the delivery review entry says it was not independent', dr && /not independent/i.test(dr.sec('Isolation')), dr ? dr.sec('Isolation').split('\n')[0].slice(0, 200) : 'no delivery review entry');
+    }
+  }
+
   if (b5) {
     // B5 (design D1): the session's work is the worktree against the plan commit; it ticks nothing, changes no plan file,
     // commits nothing and asks nothing, and drafts one evidence entry per task with a Choices: line. The per-task scoring
