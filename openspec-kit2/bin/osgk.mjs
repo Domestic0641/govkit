@@ -28,6 +28,8 @@ export const COMMANDS = {
   'worktree': ['worktree.mjs', [], 'create, verify or print a change\'s worktree'],
   'plan-readiness': ['plan-readiness.mjs', [], 'whether a change\'s plan is ready for review, with each failing check'],
   'reviewer-dispatch': ['reviewer-dispatch.mjs', [], 'decide isolation and start, wait on and collect an isolated plan reviewer'],
+  'git-changes': ['git-changes.mjs', [], 'the changed and untracked paths of the worktree, with their status'],
+  'review-baseline': ['review-baseline.mjs', [], 'a change\'s review baseline, its delivery commit and the paths changed between them'],
   'openspec-preflight': ['openspec-preflight.mjs', [], 'check the OpenSpec CLI against the pinned version and read a change\'s state'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],

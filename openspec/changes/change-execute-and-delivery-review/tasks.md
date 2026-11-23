@@ -42,9 +42,9 @@ Design D1, "After a fail", is the specification. Group 3 applies when 2.2's verd
 
 Design D7 and D11 are the specification.
 
-- [ ] 4.1 Write `K/bin/check-execute.mjs` with a fixture builder (a scratch repository with a change, its ledger and a fake OpenSpec CLI) and the helper cases below; it runs alone in under 60 seconds. Proof: it runs and reports its cases. Depends on: 2.4, and 3.2 when group 3 applies.
-- [ ] 4.2 Write `K/bin/git-changes.mjs` and `K/bin/review-baseline.mjs` (libraries in `K/bin/lib/`) as D7 says; add both to `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs`; remove F's "Not built yet" paragraphs for both. Proof (Automated Evidence 6): `check-execute` cases: porcelain paths with statuses; the plan commit of the earliest `plan passed` as baseline for a first delivery, including one after a mid-run plan revision with work delivered before it; the last reviewed delivery commit for a correction; the changed paths; `recordsOnly` true when only `ledger.md` or `units/` changed and false otherwise; nothing written. Depends on: 4.1.
-- [ ] 4.3 Run the checkers. Commit this group.
+- [x] 4.1 Write `K/bin/check-execute.mjs` with a fixture builder (a scratch repository with a change, its ledger and a fake OpenSpec CLI) and the helper cases below; it runs alone in under 60 seconds. Proof: it runs and reports its cases. Depends on: 2.4, and 3.2 when group 3 applies.
+- [x] 4.2 Write `K/bin/git-changes.mjs` and `K/bin/review-baseline.mjs` (libraries in `K/bin/lib/`) as D7 says; add both to `K/install-manifest.txt` and `COMMANDS` in `K/bin/osgk.mjs`; remove F's "Not built yet" paragraphs for both. Proof (Automated Evidence 6): `check-execute` cases: porcelain paths with statuses; the plan commit of the earliest `plan passed` as baseline for a first delivery, including one after a mid-run plan revision with work delivered before it; the last reviewed delivery commit for a correction; the changed paths; `recordsOnly` true when only `ledger.md` or `units/` changed and false otherwise; nothing written. Depends on: 4.1.
+- [x] 4.3 Run the checkers. Commit this group.
 
 ## 5. `change.execute`'s command and the tick
 

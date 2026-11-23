@@ -4688,15 +4688,13 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run `git status --porcelain=v1 --untracked-files=all` in the change's worktree, the call it wraps.
-
 Called from a step: `review.delivery`'s `read-delivery` and `change.complete`'s cleanliness checks. Observes `git.changes`: runs `git status --porcelain=v1 --untracked-files=all` in the change's worktree and returns the changed and untracked paths with their status, fresh at each call.
 
 **Effects:**
 Read-only; none.
 
 **Kit source:**
-`conversion/frame/distillation.md` G32 (R337; R393 for the runtime that observes it today); `conversion/frame/catalogue-additions.md` `command:git-changes`, declared in pass 4b under the owner's decision of 2026-10-26 (T4).
+`conversion/frame/distillation.md` G32 (R337; R393 for the runtime that observes it today); `conversion/frame/catalogue-additions.md` `command:git-changes`, declared in pass 4b under the owner's decision of 2026-10-26 (T4). Built by change `change-execute-and-delivery-review` (roadmap `action-framework`, item C5) as `openspec-kit2/bin/git-changes.mjs`, which removed the "Not built yet" paragraph.
 
 ## github-repository-policy · GitHub repository policy
 
@@ -5044,8 +5042,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, read the review baseline from the change's ledger (the plan commit, or the last reviewed delivery commit for a correction) and the diff from it with Git.
-
 **What it is for.** `osgk review-baseline <change>` returns a change's review baseline and the Git facts for it. `review.delivery` calls it at `read-delivery`, before it reads the delivery against the baseline.
 
 **What it reads and returns.** The baseline: the plan commit, or, for a correction, the last reviewed delivery commit, found from the change's ledger (`ledger-query`). The delivery commit, the paths changed between the two, and whether the branch differs from the delivery commit only in records.
@@ -5054,7 +5050,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H12 (`docs/rule-mechanics.md`, "Future helper candidates"; "Review preflight facts"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M85, FN26)". The rows of `homes.md` that use it: M85, FN26.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H12 (`docs/rule-mechanics.md`, "Future helper candidates"; "Review preflight facts"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M85, FN26)". The rows of `homes.md` that use it: M85, FN26. Built by change `change-execute-and-delivery-review` (roadmap `action-framework`, item C5) as `openspec-kit2/bin/review-baseline.mjs`, which removed the "Not built yet" paragraph. For a first delivery the baseline is the plan commit the earliest `plan passed` reviewed, so work delivered before a mid-run plan revision stays in the diff (its design D7).
 
 ## reviewer-dispatch · Reviewer dispatch
 

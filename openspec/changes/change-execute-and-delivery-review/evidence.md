@@ -171,3 +171,23 @@ Tasks 3.2 and 3.3 are not ticked, and nothing in groups 4 to 12 depends on anyth
 ## 3.3 The checkers
 
 - `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server` and `trace.mjs check` each exited 0 with no problem reported.
+
+## 4.1 `check-execute`
+
+The B5 gate is passed: the owner waived the personal "no unapproved decision" check and relies on the recorded proof (`plan-review.md`, "B5 repeat: owner check"). Group 3 applied and is done (3.2).
+
+`K/bin/check-execute.mjs` has a fixture builder, `scratchExecution`. It makes a scratch repository with `change/<name>` in its worktree, carried to `plan passed`: the approval commit, the plan commit with its readiness trailer, and the plan-passed commit whose `review.planning` entry names the plan commit. A fake OpenSpec CLI answers `status` and `instructions apply` from tasks.md. Its helpers make a `tasks done` delivery, a plan revision and a `review.delivery` entry. Case group 1 checks the fixture itself. Run alone, the script reports each case group and its time: 4 groups, 0 problems, 2.4 s.
+
+## 4.2 `git-changes` and `review-baseline`
+
+Both are built as D7 says: `K/bin/git-changes.mjs` and `K/bin/review-baseline.mjs`, with the library `K/bin/lib/git-changes.mjs`. Both are in `K/install-manifest.txt` and `COMMANDS`. F's two "Not built yet" paragraphs are removed, and each Kit source says which change built it.
+
+Proof (Automated Evidence 6), `check-execute`:
+
+- group 2: porcelain paths with their statuses (modified, deleted, and each untracked file listed by itself); a clean worktree lists nothing; nothing is written;
+- group 3: for a first delivery, the baseline is the plan commit and the paths are those changed up to the delivery commit; `recordsOnly` is true at the delivery commit and after changes to only `ledger.md` and `units/`, and false after a code file changes; HEAD, refs and the worktree are unchanged; `no-change` is refused;
+- group 4: after a mid-run plan revision, the baseline stays the plan commit of the earliest `plan passed`, and work delivered before the revision stays in the diff; for a correction, the baseline is the delivery commit the last `review.delivery` entry reviewed; with no `plan passed`, `no-plan-passed` is refused.
+
+## 4.3 The checkers
+
+`check-framework`, `check-records`, `check-session`, `check-interface`, `check-server`, `check-execute`, `check-actions` and `trace.mjs check` each exited 0 with no problem reported. Times: `check-execute` 2 s, `check-actions` 206 s.
