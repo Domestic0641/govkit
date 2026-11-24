@@ -9,6 +9,11 @@ import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
+// C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
+{ const {testActionSection} = await import('./lib/framework.mjs'); const d = mkdtempSync(join(tmpdir(), 'osgk-test-action-')), f = join(d, 'actions.md');
+  writeFileSync(f, testActionSection(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'framework.md'), 'utf8'))); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
+  process.on('exit', () => rmSync(d, {recursive: true, force: true})); }
+
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-actions-'));
@@ -681,8 +686,8 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   expect(p, G(s.repo, ['rev-parse', 'ideas']).trim() === nrTip && (r.error || r.commit === null), `a second run of the route commits: ${r.error ?? r.output}`);
   // re-route to an action not built
   s = setup('reroute'); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
-  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.complete'});
-  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'test.not-built'});
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk test\.not-built is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
   // C5 D10 (CR3-2): an entry action that works on a change, with an idea target, is refused; nothing committed, no session started
   for (const entry of ['change.write', 'review.planning', 'change.execute']) {
     s = setup(`cr32-${entry}`); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
@@ -1328,9 +1333,9 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     expect(p, /^bad-option .*belong to the route "route elsewhere"/.test(r.error ?? '') && tip() === t0, `${action}: --to on another route: ${r.error ?? r.output}`);
     // an entry action that is not built: committed, with the trailer and the follow-up, and nothing started
     calls.length = 0;
-    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.complete', launch: launch()});
+    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'test.not-built', launch: launch()});
     let fid = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1], m = r.commit ? msgOf(s, r.commit) : '';
-    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.complete\n')
+    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk test\.not-built is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two test.not-built\n')
       && fid && m.includes(`follow-ups/${fid}`) && /^to be closed: content routed to idea two$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]).match(/^summary: .*$/m)?.[0].replace('summary: ', '') ?? ''), `${action} not built: ${r.error ?? r.output} | ${m}`);
     const fu = fid ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
     expect(p, /^for: idea one$/m.test(fu) && /^status: unconfirmed$/m.test(fu) && /^## Primary target\nidea two\n/m.test(fu) && /ideas\/one\/idea\.md/.test(fu) && /\nroute elsewhere/.test(fu.split('\n## ')[0]) === false || /^route: route elsewhere$/m.test(fu), `${action}: the follow-up: ${fu.slice(0, 400)}`);
@@ -1355,7 +1360,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   // the second form: the closing disposition with its trace table, the to-be-closed follow-up marked done in the same commit, no action entered
   {
     s = setup('second', 'idea.intent'); two(s); intent(s); go2(s, 'idea.intent', 'left for now', none); calls.length = 0;
-    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'change.complete'});   // the first form leaves the follow-up (an entry not built; CR3-2 refuses a change action for an idea)
+    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'test.not-built'});   // the first form leaves the follow-up (an entry not built; CR3-2 refuses a change action for an idea)
     const fid = r.output.match(/to-be-closed follow-up: (\S+)/)?.[1];
     expect(p, fid, `the second form's setup: ${r.error ?? r.output}`);
     commitOn(s.repo, 'ideas', {}, 'noop');

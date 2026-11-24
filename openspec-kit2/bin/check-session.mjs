@@ -8,6 +8,11 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync, spawn} from 'node:child_process';
 
+// C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
+{ const {testActionSection} = await import('./lib/framework.mjs'); const d = mkdtempSync(join(tmpdir(), 'osgk-test-action-')), f = join(d, 'actions.md');
+  writeFileSync(f, testActionSection(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'framework.md'), 'utf8'))); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
+  process.on('exit', () => rmSync(d, {recursive: true, force: true})); }
+
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-session-'));
@@ -60,7 +65,7 @@ console.error('stub: unknown call');process.exit(2);
   return {bin, log, data, calls: () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [], agents: () => JSON.parse(readFileSync(data, 'utf8'))};
 }
 // The checker's own environment without the calling session's variables (a session's PI_, PASEO_ and OSGK_ never reach a test).
-export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k) || k === 'OSGK_TEST_FRAMEWORK_APPEND')), ...env});
 export function node(script, args, {env = {}, cwd = TMP, input} = {}) {
   const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, input, env: cleanEnv(env)});
   return {status: r.status, out: r.stdout, err: r.stderr};
@@ -322,8 +327,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['change.complete']);   // C5 builds review.delivery; change.complete is a later item's
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.complete is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
+  r = osgk(['test.not-built']);   // C6 D7: the test-only action id, appended to the framework document
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk test.not-built is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
@@ -1247,7 +1252,7 @@ await group(23, 'start --from-follow-up: its refusals, a new idea, an entry acti
   refusedWith('unconfirmed', run(['--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act]), 'unconfirmed');
   refusedWith('no --action for an existing target', run(['--from-follow-up', '2026-11-10-open', ...act]), 'missing-option');
   refusedWith('an unknown action', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.nope', ...act]), 'bad-action');
-  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.complete', ...act]), 'not-built');
+  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'test.not-built', ...act]), 'not-built');
   refusedWith('a new idea without --slug', run(['--from-follow-up', '2026-11-10-new', ...act]), 'missing-option');
   refusedWith('--slug on an existing target', run(['--from-follow-up', '2026-11-10-open', '--slug', 'x', '--action', 'idea.intent', ...act]), 'bad-option');
   let r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);

@@ -573,8 +573,10 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
     fx = scratchExecution(); fx.deliver(ids(fx));
     const sr = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.delivery'}});
     let st; try { st = AC.start({action: 'review.delivery', slug: fx.name, cwd: fx.wt, env: sr.env, me: sr.me, find: none}); readAll(sr, 'review.delivery'); } catch (e) { p.push(`review.delivery start: ${e.message}`); continue; }
-    appendFileSync(join(fx.F, 'ledger.md'), REVIEW(fx.name, 98, 'review.delivery', 'pending', G(fx.wt, ['rev-parse', 'HEAD']).trim()));
+    appendFileSync(join(fx.F, 'ledger.md'), REVIEW(fx.name, 98, 'review.delivery', route === 'delivery passed' ? route : 'pending', G(fx.wt, ['rev-parse', 'HEAD']).trim()));
     r = go(fx, sr, 'review.delivery', route);
+    // C6 D7: delivery passed continues to change.complete in the planner session (task 5.1); review.dispose is task 8.1's
+    if (to === 'change.complete') { expect(p, r.commit && /run: change\.complete · target change alpha/.test(r.output) && !/not-built/.test(r.output) && /\nOsgk-From: review\.delivery\nOsgk-Route: delivery passed\n/.test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`); continue; }
     expect(p, r.commit && new RegExp(`not-built \\(stop\\): osgk ${to.replace('.', '\\.')} is not built yet \\(C6\\)\\. The route is committed\\.`).test(r.output) && new RegExp(`\\nOsgk-From: review\\.delivery\\nOsgk-Route: ${route}\\n`).test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`);
   }
   return p;

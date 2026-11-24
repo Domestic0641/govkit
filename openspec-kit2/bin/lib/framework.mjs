@@ -426,5 +426,14 @@ export const deliveredBy = doc => { const m = new Map();
   for (const c of doc.commands) for (const p of paragraphs(c.fields.Definition)) if (p.startsWith('**Delivers.**'))
     for (const [, id] of p.matchAll(/`([^`]+)`/g)) if (doc.rules.some(r => r.id === id)) m.set(id, [...new Set([...(m.get(id) ?? []), c.id])]);
   return m; };
-export const load = root => parse(readFileSync(join(root, 'framework.md'), 'utf8'));
+// A checker may append test-only actions to the document it loads (C6 design D7): OSGK_TEST_FRAMEWORK_APPEND names a file of
+// action sections, appended after the actions part. Only the checkers set it; no command does.
+export const load = root => { let t = readFileSync(join(root, 'framework.md'), 'utf8'); const x = process.env.OSGK_TEST_FRAMEWORK_APPEND; if (x) t = appendActions(t, readFileSync(x, 'utf8')); return parse(t); };
+// The test-only action: a copy of idea.intent's section with the id `test.not-built`, outside ACTIONS.
+export const TEST_NOT_BUILT = 'test.not-built';
+export function testActionSection(text) {
+  const i = text.indexOf('\n## idea.intent · '), j = text.indexOf('\n## ', i + 5);
+  return text.slice(i, j).replace('## idea.intent · ', `## ${TEST_NOT_BUILT} · `);
+}
+function appendActions(text, extra) { const i = text.indexOf('\n## idea.intent · '); return text.slice(0, i) + extra + text.slice(i); }
 export const exists = root => existsSync(join(root, 'framework.md'));

@@ -3,7 +3,7 @@
 // C5 returns, as each is built. Needs no model, no Paseo daemon and no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI),
 // the harness is a fake Paseo (OSGK_PASEO_CLI), and every repository is made in a temporary folder removed at the end.
 // Usage: node bin/check-complete.mjs [--only=<group>[,<group>…]]   (a group by number or name). Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -547,6 +547,64 @@ await group(8, 'link-inventory', async () => {
   S.clear(fx.repo, 'links', 'links'); writeFileSync(join(fx.repo, A, 'proposal.md'), out);
   v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
   expect(p, v.status === 0 && /recomputed from HEAD/.test(v.out), `--archived with no saved inventory: ${v.status} ${v.out}`);
+  return p;
+});
+
+// ---- 9. change.complete: admission in D1's order, the archived-change admission, and the start (reads only, D1's list).
+await group(9, 'change.complete admission and start', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), real = realOpenspec();
+  if (!M) { pending.push('change.complete: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
+  const hd = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
+  const ORIGIN = nm => `# Change ledger · change ${nm}\n\n---\n\n${hd(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', nm)}\n## Planning only\nnone\n`;
+  const EVID = (nm, n) => `\n---\n\n${hd(n, 'evidence', 'execute.worker', 'return', 'task: 1.1\noutcome: done\n').replace('NAME', nm)}\n## Claim\ntask 1.1\n`;
+  const PASSED = (nm, n, reviewed, route = 'delivery passed') => `\n---\n\n${hd(n, 'review', 'review.delivery', route, 'result: pass\nof: 2\n').replace('NAME', nm)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
+  const tr = (from, route, nm) => `${route}\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\nOsgk-Target: change/${nm}\n`;
+  // A change carried to `delivery passed`: the delivery commit (tasks done), then the review entry.
+  const build = (nm, {review = true, route} = {}) => {
+    const fx = specFixture(nm), C = `openspec/changes/${nm}`, L = join(fx.wt, C, 'ledger.md');
+    writeFileSync(L, ORIGIN(nm) + EVID(nm, 2));
+    fx.delivery = fx.commit(fx.wt, {'b.txt': 'b\n'}, tr('change.execute', 'tasks done', nm));
+    if (review) { appendFileSync(L, PASSED(nm, 3, fx.delivery, route)); fx.tip = fx.commit(fx.wt, {}, tr('review.delivery', route ?? 'delivery passed', nm)); }
+    fx.place = {primary: fx.repo, top: fx.wt, branch: `change/${nm}`};
+    return fx;
+  };
+  const admit = (fx, o = {}) => M.admitComplete({place: fx.place, name: fx.name, env, ...o});
+  // each refusal, in order, and that it writes nothing
+  let fx = build('cc-ok'), snap = snapshot(fx.repo), a = admit(fx);
+  expect(p, a.ok && a.delivery === fx.delivery && a.review.number === 3 && !a.archived && snapshot(fx.repo) === snap, `admitted: ${JSON.stringify(a).slice(0, 300)}`);
+  a = M.admitComplete({place: fx.place, name: 'nope', env});
+  expect(p, a.code === 'no-change' && /no branch change\/nope/.test(a.message), `no-change: ${a.message}`);
+  fx = build('cc-nodp', {review: false}); a = admit(fx);
+  expect(p, a.code === 'no-delivery-passed', `no-delivery-passed: ${a.message}`);
+  fx = build('cc-find', {route: 'findings'}); a = admit(fx);
+  expect(p, a.code === 'no-delivery-passed', `a findings review is no delivery passed: ${a.message}`);
+  fx = build('cc-moved'); fx.commit(fx.wt, {'c.txt': 'c\n'}); a = admit(fx);
+  expect(p, a.code === 'delivery-moved' && /c\.txt/.test(a.message), `delivery-moved: ${a.message}`);
+  fx = build('cc-recs'); fx.commit(fx.wt, {[`openspec/changes/cc-recs/units/u.md`]: 'u\n'}); a = admit(fx);
+  expect(p, a.ok, `a records-only commit after the review admits: ${a.message}`);
+  fx = build('cc-pf'); a = M.admitComplete({place: fx.place, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: '/nonexistent/openspec'})});
+  expect(p, a.code === 'preflight-failed', `preflight-failed: ${a.message}`);
+  fx = build('cc-wc'); a = M.admitComplete({place: {primary: fx.repo, top: fx.repo, branch: 'main'}, name: fx.name, env});
+  expect(p, a.code === 'wrong-checkout' && a.message.includes(fx.wt), `wrong-checkout: ${a.message}`);
+  // the archived-change admission: only the archive folder, the specs it touched and the records changed after the review
+  fx = build('cc-arch');
+  const A = 'openspec/changes/archive/2026-11-24-cc-arch';
+  mkdirSync(join(fx.wt, 'openspec/changes/archive'), {recursive: true}); G(fx.wt, ['mv', 'openspec/changes/cc-arch', A]);
+  writeFileSync(join(fx.wt, 'openspec/specs/alpha/spec.md'), SPEC.replace('SHALL work.', 'SHALL work better.')); fx.commit(fx.wt, {}, 'archive');
+  a = admit(fx);
+  expect(p, a.ok && a.archived && a.folder === A, `the archived change: ${a.message ?? JSON.stringify(a).slice(0, 200)}`);
+  fx.commit(fx.wt, {'d.txt': 'd\n'}); a = admit(fx);
+  expect(p, a.code === 'delivery-moved' && /d\.txt/.test(a.message) && /own earlier effects/.test(a.message), `an archived change with another path: ${a.message}`);
+  // the start's block: reads only, every item of D1's list
+  fx = build('cc-start'); a = admit(fx); snap = snapshot(fx.repo);
+  const b = M.completeBlock({repo: fx.repo, wt: fx.wt, name: fx.name, ad: a, defaultRef: 'main', env});
+  for (const [what, re] of [['the delivery review', /^delivery review: change ledger entry 3 \(review\.delivery, route delivery passed\)/m], ['evidence per item', /^- entry 2 \(evidence, task 1\.1\)/m],
+    ['done items', /^the intent's done items/m], ['success measures', /^the intent's success measures/m], ['ledger-query acceptance', /^ledger-query acceptance:\n(?!default branch unknown)/m], ['the policy', /^project-context \(the publication policy/m],
+    ['--origin', /osgk follow-up list --origin "change cc-start"\), recommendation:/], ['--for', /osgk follow-up list --for "change cc-start"\), recommendation:/], ['--orphaned', /osgk follow-up list --orphaned\), recommendation:/], ['the cleanup list', /^cleanup list: not yet built$/m]])
+    expect(p, re.test(b), `the start prints ${what}: ${b.slice(0, 1500)}`);
+  expect(p, snapshot(fx.repo) === snap, 'the start wrote something');
   return p;
 });
 
