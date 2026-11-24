@@ -21,12 +21,12 @@ export function load(repo, name, kind) {
   try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; }
 }
 // Saves `value` (written to a temporary file, then renamed, so a reader sees the old or the new file whole). The practice
-// result is kept only when it passed: a failing result removes the earlier one, so the store holds the last passing
+// result is kept only when it passed (the rehearsal passed and its gate passed or found no declared check): a failing result removes the earlier one, so the store holds the last passing
 // result only. Returns the path, or null when nothing is kept.
 export function save(repo, name, kind, value) {
   const p = storePath(repo, name, kind);
   mkdirSync(storeDir(repo, name), {recursive: true});
-  if (kind === 'practice' && value?.integrationCheck?.status !== 'pass') { rmSync(p, {force: true}); return null; }
+  if (kind === 'practice' && !(['pass', 'none-declared'].includes(value?.integrationCheck?.status) && (value.status === undefined || value.status === 'passed'))) { rmSync(p, {force: true}); return null; }
   const tmp = `${p}.${process.pid}.tmp`;
   writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n');
   renameSync(tmp, p);

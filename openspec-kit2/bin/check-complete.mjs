@@ -3,7 +3,7 @@
 // C5 returns, as each is built. Needs no model, no Paseo daemon and no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI),
 // the harness is a fake Paseo (OSGK_PASEO_CLI), and every repository is made in a temporary folder removed at the end.
 // Usage: node bin/check-complete.mjs [--only=<group>[,<group>…]]   (a group by number or name). Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -367,6 +367,95 @@ await group(5, 'integration-check', async () => {
   S.save(fx.repo, 'ic', 'practice', good);
   const saved = nodeRun('bin/integration-check.mjs', ['--tree', ledgerOnly, '--default', def, '--name', 'ic', '--repo', fx.repo, '--json']);
   expect(p, JSON.parse(saved.out).status === 'reused', `the saved practice result: ${saved.out.slice(0, 200)}`);
+  return p;
+});
+
+// ---- 6. the archive rehearsal (design D2, D3): the carried v1 cases on K fixtures, the gate, the store and spec restoration.
+// It runs the pinned OpenSpec 1.14.1 from the runtime store, because what is rehearsed is OpenSpec's archive.
+const realOpenspec = () => {
+  const store = join(process.env.XDG_DATA_HOME || join(process.env.HOME, '.local/share'), 'osgk', 'rt');
+  const gen = existsSync(store) ? readdirSync(store).find(d => d.startsWith('1.14.1-')) : null;
+  const real = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
+  return real && existsSync(real) ? real : null;
+};
+const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here, at enough length to pass validation.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
+const DELTA = (extra = '') => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.${extra}\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n`;
+function specFixture(name, {delta = DELTA(), decl} = {}) {
+  const fx = scratch({name, files: {'openspec/specs/alpha/spec.md': SPEC, 'openspec/config.yaml': 'schema: spec-driven\n', ...(decl ? {'.osgk/integration-check.yaml': decl} : {})}});
+  const C = `openspec/changes/${name}`;
+  fx.tip = fx.commit(fx.wt, {[`${C}/proposal.md`]: '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n',
+    [`${C}/tasks.md`]: '- [x] 1.1 Done. Proof: here.\n', [`${C}/ledger.md`]: '# ledger\n', [`${C}/specs/alpha/spec.md`]: delta});
+  fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  return fx;
+}
+await group(6, 'archive rehearsal', async () => {
+  const p = [], RH = await kmod('bin/lib/rehearsal.mjs'), S = await kmod('bin/lib/practice-store.mjs'), real = realOpenspec();
+  if (!RH) { pending.push('rehearsal: not built yet'); return p; }
+  if (!real) return [`OpenSpec 1.14.1 is not in the runtime store; the rehearsal needs the pinned CLI`];
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
+  const reh = (fx, o = {}) => RH.rehearse({repo: fx.wt, name: fx.name, defaultCommit: fx.def, env, ...o});
+  const tmpCount = () => readdirSync(tmpdir()).filter(d => /^osgk-(archive-rehearsal|integration-check|spec-restoration|archive-from-ref)-/.test(d)).length, tmp0 = tmpCount();
+  // A clean practice archive passes and changes no spec, change, ref, index or file; no declared check runs without the gate.
+  let fx = specFixture('clean'); const snap = snapshot(fx.repo);
+  let r = await reh(fx);
+  expect(p, r.status === 'passed' && r.specCombination?.status === 'passed' && r.integrationCheck === undefined && /^[a-f0-9]{64}$/.test(r.syncedSpecs?.['openspec/specs/alpha/spec.md'] ?? '') && /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-clean$/.test(r.archivePath), `a clean practice archive: ${JSON.stringify({s: r.status, d: r.detail, c: r.specCombination})}`);
+  expect(p, snapshot(fx.repo) === snap, 'the rehearsal changed a checkout or a ref');
+  // A mixed-ending change artifact is archive-blocked with its path and the fix, before the practice archive.
+  fx = specFixture('mixed', {delta: DELTA().replace('\n\n#### Scenario: One', '\r\n\r\n#### Scenario: One')});
+  r = await reh(fx, {gate: true});
+  expect(p, r.status === 'archive-blocked' && r.paths[0] === 'openspec/changes/mixed/specs/alpha/spec.md' && r.detail?.reason === 'mixed-line-endings' && !r.integrationCheck, `mixed line endings: ${JSON.stringify(r)}`);
+  // The tree whitespace check names the spec path and Git's line diagnostic.
+  fx = specFixture('space', {delta: DELTA(' ')});
+  r = await reh(fx);
+  expect(p, r.status === 'whitespace-failed' && r.paths.includes('openspec/specs/alpha/spec.md') && r.whitespace.findings.some(f => f.message === 'trailing whitespace.' && f.hint?.kind === 'completion-correctable'), `trailing whitespace: ${JSON.stringify({s: r.status, paths: r.paths, f: r.whitespace?.findings})}`);
+  // A conflict with the default is reported with its class; nothing is resolved.
+  fx = specFixture('clash'); fx.commit(fx.wt, {'a.txt': 'change side\n'}); fx.commit(fx.repo, {'a.txt': 'default side\n'}, 'clash'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx);
+  expect(p, r.status === 'merge-conflict' && JSON.stringify(r.resolution) === JSON.stringify([{path: 'a.txt', class: 'judgment'}]) && r.mechanical === false, `a merge conflict: ${JSON.stringify(r)}`);
+  // A preserved-evidence claim refuses: captured-evidence files are not a K concept.
+  r = await reh(specFixture('claim'), {preservedEvidence: ['openspec/changes/claim/evidence/out.txt']});
+  expect(p, r.status === 'setup-failed' && /^preserved-evidence-unsupported/.test(r.detail), `a preserved-evidence claim: ${JSON.stringify(r)}`);
+  // The gate, with the default ahead: the checked tree is the merged tree; the practice result is saved, then reused.
+  fx = specFixture('gate', {decl: 'version: 1\ncommand: [node, -e, "process.exit(require(\'fs\').existsSync(\'m.txt\') ? 0 : 5)"]\ntimeout: 30\n'});
+  fx.commit(fx.repo, {'m.txt': 'default moved\n'}, 'default moves'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx, {gate: true, save: true});
+  const listed = r.integrationCheck ? listing(fx.repo, r.integrationCheck.treeId) : [];
+  expect(p, r.status === 'passed' && r.integrationCheck?.status === 'pass' && r.integrationCheck.targetCommit === fx.def && listed.some(x => x.path === 'm.txt') && listed.some(x => x.path.startsWith(`${r.archivePath}/`)) && !listed.some(x => x.path.startsWith('openspec/changes/gate/')), `the gate on the merged tree: ${JSON.stringify({s: r.status, ic: r.integrationCheck && {...r.integrationCheck, checkedTree: undefined, record: undefined}})}`);
+  const saved = S.load(fx.wt, 'gate', 'practice');
+  expect(p, saved?.integrationCheck?.status === 'pass' && saved.ledger === 'openspec/changes/gate/ledger.md' && r.saved === S.storePath(fx.wt, 'gate', 'practice'), `the saved practice result: ${JSON.stringify(saved && {s: saved.status, l: saved.ledger})}`);
+  const I = await kmod('bin/lib/integration-check.mjs');
+  const withLedger = treeWith(fx.repo, r.integrationCheck.treeId.length ? G(fx.repo, ['commit-tree', r.integrationCheck.treeId, '-m', 'x'], {}).trim() : 'HEAD', {[`${r.archivePath}/ledger.md`]: '# ledger\n\ncompletion entry\n'});
+  const reused = await I.runCheck({repo: fx.wt, tree: withLedger, defaultCommit: fx.def, practice: saved});
+  expect(p, reused.status === 'reused' && reused.reason === 'only-ledger-differs', `the saved result reused when only the archived ledger differs: ${JSON.stringify({s: reused.status, r: reused.reason, u: reused.reuse})}`);
+  // A failing declared check leaves the change unarchived, reports the exit code and clears the store.
+  fx.commit(fx.repo, {'m.txt': null}, 'default drops m'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx, {gate: true, save: true});
+  expect(p, r.status === 'integration-check-failed' && r.detail?.integrationCheck?.exitCode === 5 && r.saved === null && S.load(fx.wt, 'gate', 'practice') === null && existsSync(join(fx.wt, 'openspec/changes/gate/proposal.md')), `a failing gate: ${JSON.stringify({s: r.status, e: r.detail?.integrationCheck?.exitCode, saved: r.saved})}`);
+  // After a real archive: the comparison with the saved result passes; a divergence is restored from the pre-archive source.
+  fx = specFixture('restore'); r = await reh(fx, {gate: true, save: true});
+  const pre = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+  const arch = spawnSync(process.execPath, [real, 'archive', 'restore', '--yes'], {cwd: fx.wt, encoding: 'utf8', env});
+  const practice = S.load(fx.wt, 'restore', 'practice');
+  expect(p, arch.status === 0 && RH.compareSynced(fx.wt, practice).status === 'passed', `the comparison after a faithful archive: ${arch.stderr} ${JSON.stringify(RH.compareSynced(fx.wt, practice))}`);
+  const specPath = join(fx.wt, 'openspec/specs/alpha/spec.md'), good = readFileSync(specPath);
+  writeFileSync(specPath, good.toString().replace('work better', 'work differently')); writeFileSync(join(fx.wt, 'openspec/specs/alpha/extra.md'), 'unexpected\n');
+  const div = RH.compareSynced(fx.wt, practice);
+  expect(p, div.status === 'archive-divergence' && JSON.stringify(div.paths) === JSON.stringify(['openspec/specs/alpha/extra.md', 'openspec/specs/alpha/spec.md']) && div.detail.every(d => d.expected !== d.actual), `a divergence: ${JSON.stringify(div)}`);
+  const rs = RH.restoreSpecs(fx.wt, {change: 'restore', sourceRef: pre, practice, env});
+  expect(p, rs.status === 'restored' && rs.comparisons.regenerated === 'passed' && rs.comparisons.saved === 'passed' && readFileSync(specPath).equals(good) && !existsSync(join(fx.wt, 'openspec/specs/alpha/extra.md')), `the restoration: ${JSON.stringify(rs)}`);
+  expect(p, G(fx.wt, ['status', '--porcelain', '--', 'openspec/specs']).trim() === '' || /spec\.md/.test(G(fx.wt, ['status', '--porcelain', '--', 'openspec/specs'])), 'the restoration touched a path outside openspec/specs');
+  // A restoration that cannot regenerate the specs is a blocked stop, and changes nothing.
+  writeFileSync(specPath, 'diverged\n');
+  const bad = RH.restoreSpecs(fx.wt, {change: 'restore', sourceRef: fx.def, practice, env});
+  expect(p, bad.status === 'restoration-failed' && /could not be regenerated/.test(bad.reason) && readFileSync(specPath, 'utf8') === 'diverged\n', `a failed restoration: ${JSON.stringify(bad)}`);
+  // The command: --compare-synced reads the store; --restore stops blocked when it cannot restore.
+  const cmp = nodeRun('bin/openspec-archive-rehearsal.mjs', ['restore', '--compare-synced', '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: real}});
+  expect(p, cmp.status === 1 && /^archive comparison: archive-divergence$/m.test(cmp.out) && /openspec\/specs\/alpha\/spec\.md: expected [0-9a-f]{64}, actual [0-9a-f]{64}/.test(cmp.out), `--compare-synced: ${cmp.status} ${cmp.out}`);
+  const rcli = nodeRun('bin/openspec-archive-rehearsal.mjs', ['restore', '--restore', '--source-ref', pre, '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: real}});
+  expect(p, rcli.status === 0 && /^spec restoration: restored$/m.test(rcli.out) && readFileSync(specPath).equals(good), `--restore: ${rcli.status} ${rcli.out}`);
+  const none = nodeRun('bin/openspec-archive-rehearsal.mjs', ['nosuch', '--compare-synced', '--repo', fx.wt]);
+  expect(p, none.status === 1 && /^no-practice-result \(stop\)/.test(none.err), `no saved result: ${none.err}`);
+  expect(p, tmpCount() === tmp0, 'a temporary copy or checkout was left');
   return p;
 });
 

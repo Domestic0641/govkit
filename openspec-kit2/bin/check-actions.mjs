@@ -1496,7 +1496,16 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the li
 });
 
 // Group 20: plan-readiness checks 1 to 5 (C4 task 2.1, design D4).
-const RD = await imp('bin/lib/readiness.mjs');
+const RD = await (async () => {
+  const m = await imp('bin/lib/readiness.mjs'), out = process.env.OSGK_READINESS_BASELINE;
+  if (!out) return m;
+  // C6 task 3.1: record every readiness and rehearsal result, with temporary paths and object ids normalized, so that a later
+  // port of the rehearsal can be compared byte for byte.
+  mkdirSync(out, {recursive: true}); let n = 0;
+  const norm = v => JSON.stringify(v, null, 2).replace(/\/tmp\/[^"\s:]*?(?=[\/"\s:])/g, '<tmp>').replace(/\b[0-9a-f]{40}\b/g, '<oid>').replace(/\b[0-9a-f]{7,12}\b/g, '<short>');
+  const wrap = f => (...a) => { const r = f(...a); writeFileSync(join(out, `${String(++n).padStart(3, '0')}-${f.name}.json`), norm(r) + '\n'); return r; };
+  return {...m, readiness: wrap(m.readiness), rehearse: wrap(m.rehearse)};
+})();
 await group(20, 'plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready', async () => {
   const p = [];
   const run = (c, env = {}) => RD.readiness({repo: c.repo, wt: c.wt, name: c.name, env: cleanEnv({OSGK_OPENSPEC_CLI: c.os.bin, ...env})});

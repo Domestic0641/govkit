@@ -28,5 +28,6 @@ bin/review-baseline.mjs
 bin/execution-stop.mjs
 bin/integrate-paths.mjs
 bin/integration-check.mjs
+bin/openspec-archive-rehearsal.mjs
 config/
 bin/model-roles.mjs

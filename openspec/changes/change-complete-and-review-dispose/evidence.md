@@ -50,3 +50,48 @@ Written at task 14.2.
 
 - `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`, `check-complete` (5 groups, 13.9 s): 0 problems.
 - `check-execute`: 14 case groups, 0 problems; its own 60-second bound failed again (65.5 s; load average fell from 4.7 during the run). This group changes no file `check-execute` loads. This is still treated as host contention; it is open for the planner if it persists at the next checkpoint.
+
+## 3.1 The `plan-readiness` baseline
+
+- **How:** `check-actions` gained an opt-in recorder. With `OSGK_READINESS_BASELINE=<dir>`, it writes each `readiness()` and `rehearse()` result of groups 20 and 21 (every readiness fixture) as normalized JSON (temporary paths → `<tmp>`, object ids → `<oid>`/`<short>`). Without the variable, nothing changes: `check-actions 20 21` reports 0 problems either way.
+- **Command:** `OSGK_READINESS_BASELINE=… node K/bin/check-actions.mjs 20 21`, run twice; `diff -r` found no difference (deterministic). It wrote 17 results, saved to `R/readiness-baseline/`.
+- **Digests (sha256):**
+
+```
+306645d162a7abac71c3144b068f44bddc9a089f56c4bf8ed6a6fc63d5f8e01f  001-readiness.json
+7be3cd5476e6f28afa2cdc98ce3f68fcc116ed6005b6eafa5e179e9d75ac9b71  002-readiness.json
+4ed218a43fb5b2969ba800b7a1288ef71e292e22d973993320ac7e0a8b107bdc  003-readiness.json
+b4214a72aca680783c2e4331d0ccbe116eb0b5475ebe9b9fa0c6a207b0b84b76  004-readiness.json
+40cb46c74099e3e27fecd73cfc09bd58d272cea6d3da0a5468abafc1abae5bea  005-readiness.json
+40cb46c74099e3e27fecd73cfc09bd58d272cea6d3da0a5468abafc1abae5bea  006-readiness.json
+306645d162a7abac71c3144b068f44bddc9a089f56c4bf8ed6a6fc63d5f8e01f  007-readiness.json
+306645d162a7abac71c3144b068f44bddc9a089f56c4bf8ed6a6fc63d5f8e01f  008-readiness.json
+40cb46c74099e3e27fecd73cfc09bd58d272cea6d3da0a5468abafc1abae5bea  009-readiness.json
+35ed5ab432f8c35c5e0f6d6f474365e42ba8d0b54f131d27d6e3ad7325086a8d  010-readiness.json
+e8a8df07e54b9e6454b0333d6a58cbae8530e091eb68deb48af2f8d64de80f40  011-readiness.json
+33136e643639281e6bd1468fc053ed01e9f0d3e57dadf6e2b1295b878b37a3fd  012-readiness.json
+1824cc32ab902240706bc602141a0a215c73eaadca1b719f11d29a06a5349d3c  013-rehearse.json
+2a7fc107e7fa823612c10ddd73212cf3f745cfd2112298987ed48396cc34a7f4  014-rehearse.json
+edf660c396f6881d727176c1dfbf5deea436ed201902b799b21d3c00be2f2ae4  015-rehearse.json
+edf660c396f6881d727176c1dfbf5deea436ed201902b799b21d3c00be2f2ae4  016-rehearse.json
+ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.json
+```
+
+## 3.2 The archive rehearsal
+
+- **Built:** `K/bin/lib/rehearsal.mjs` (port of v1's `openspec-archive-rehearsal.mjs` without `--roadmap-file`; every OpenSpec call goes through `openspec.mjs`'s `run`) and its command `K/bin/openspec-archive-rehearsal.mjs`, with four modes: practice archive, `--compare-synced`, `--restore`, `--source-ref --write-specs`. The readiness subset is in the same library as `rehearseSubset`, moved verbatim (3.3 points readiness at it). Added to `COMMANDS` and `install-manifest.txt`.
+- **Adaptations:** the gate builds its tree with `integratedTree` (no commit any ref names) and calls K's `runCheck`. A passing gated result is saved to the practice store with `ledger: openspec/changes/<name>/ledger.md`; a failing one clears the store. `classifyConflict` classes the ledger as judgment. A preserved-evidence claim refuses `preserved-evidence-unsupported`. v1's quarantined object directory is dropped: Git objects go to the real store unreferenced, as D3's builder does, and the index is a temporary file. The store now keeps a practice result when the rehearsal passed and its gate passed or found no declared check (`none-declared`), so a project without a check still has its synchronized-spec digests for `archive-change`.
+- **Spec restoration:** `restoreSpecs` regenerates the specs from the pre-archive source (`rehearseFromRef`), then replaces each divergent path, restores a missing one, and removes an unexpected one only when the regenerated set lacks it. Both comparisons must pass; otherwise the result is `restoration-failed` (a blocked stop in the command's output).
+- **F:** the Kit source's "What it does not do … (roadmap items C5 and C6)" sentence is replaced by the built-by sentence for the full port. `trace.mjs check` and `check-framework`: 0 problems.
+- **Command:** `node K/bin/check-complete.mjs --only=6` → `ok 6. archive rehearsal` (13.8 s, pinned OpenSpec 1.14.1). Cases, carried and new:
+  - a clean practice archive passes and leaves every checkout and ref unchanged, with no declared check run without the gate;
+  - a mixed-ending artifact is `archive-blocked` with its path and the fix, and the gate does not run;
+  - trailing whitespace is `whitespace-failed` with the spec path and Git's diagnostic, and is hinted `completion-correctable`;
+  - a merge conflict is reported with its class (`judgment`);
+  - a preserved-evidence claim refuses;
+  - with the default ahead, the gate checks the merged tree (it holds the default's file and the archived folder, and not the active folder), the result is saved, and `integration-check` reuses it when only the archived ledger differs;
+  - a failing declared check is `integration-check-failed` with exit 5, the store is cleared, and the change is not archived;
+  - after a real archive, `compareSynced` passes; a changed spec and an unexpected file are a divergence; restoration from the pre-archive commit restores both, and both comparisons pass;
+  - **failed restoration:** regenerating from a source without the change is `restoration-failed` and changes nothing;
+  - the command's `--compare-synced` and `--restore` work, and with no saved result it stops `no-practice-result (stop)`;
+  - no temporary copy or checkout is left behind.

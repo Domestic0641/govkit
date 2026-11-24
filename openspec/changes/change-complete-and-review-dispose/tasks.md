@@ -53,8 +53,8 @@ D2 and D3 are the specification.
 
 D2 and D3 are the specification.
 
-- [ ] 3.1 Before porting, record `plan-readiness`'s output on every `check-actions` readiness fixture, so that the later comparison has a baseline. Proof: the outputs are saved in R and their digests are in the evidence entry. Depends on: 2.2.
-- [ ] 3.2 Port `openspec-archive-rehearsal` into `K/bin/lib/rehearsal.mjs`, with its command, without `--roadmap-file` and through K's `openspec.mjs` runner. The saved result says "ledger". It saves to the practice store. Its gate calls `integration-check` on the default merged with the change. Include spec restoration (`recovery.spec-restoration`). F's entry has no "Not built yet" paragraph: edit its Definition and Kit source where they say what K's helper does not do ("C5 and C6"), traced. Proof: the carried rehearsal cases pass (Automated Evidence 2), and so do a restoration case and a failed-restoration stop. Depends on: 3.1.
+- [x] 3.1 Before porting, record `plan-readiness`'s output on every `check-actions` readiness fixture, so that the later comparison has a baseline. Proof: the outputs are saved in R and their digests are in the evidence entry. Depends on: 2.2.
+- [x] 3.2 Port `openspec-archive-rehearsal` into `K/bin/lib/rehearsal.mjs`, with its command, without `--roadmap-file` and through K's `openspec.mjs` runner. The saved result says "ledger". It saves to the practice store. Its gate calls `integration-check` on the default merged with the change. Include spec restoration (`recovery.spec-restoration`). F's entry has no "Not built yet" paragraph: edit its Definition and Kit source where they say what K's helper does not do ("C5 and C6"), traced. Proof: the carried rehearsal cases pass (Automated Evidence 2), and so do a restoration case and a failed-restoration stop. Depends on: 3.1.
 - [ ] 3.3 Point `K/bin/lib/readiness.mjs` at the new library, so that one rehearsal implementation remains. Proof: `plan-readiness`'s outputs are byte-identical to 3.1's, and the captured-evidence refusal case still refuses. Depends on: 3.2.
 - [ ] 3.4 Run the checkers. Commit this group.
 
