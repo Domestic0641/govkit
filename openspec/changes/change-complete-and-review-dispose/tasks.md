@@ -192,16 +192,16 @@ The live-check pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low (owner
 
 - [x] 13.1 Run (d) after a rebuild, then the scan. Proof: each row D-1 to D-6 in `<C>/evidence.md` with commits and session references, labelled live; the scan's table with a cause and a disposition for every hit; the session count. Depends on: 12.4.
 - [x] 13.2 Run (f) on (d)'s end state, with no rebuild, then the scan. Proof: rows F-1 to F-3 and the scan table, as in 13.1. Depends on: 13.1.
-- [ ] 13.3 Run (e) after a rebuild, then the scan. Proof: rows E-1 to E-5 and the scan table, as in 13.1. Depends on: 13.2.
-- [ ] 13.4 Act on the results:
+- [x] 13.3 Run (e) after a rebuild, then the scan. Proof: rows E-1 to E-5 and the scan table, as in 13.1. Depends on: 13.2.
+- [x] 13.4 Act on the results:
   - a setup defect is fixed and repeated once inside the budget;
   - a command failure caused by K is fixed with a no-model case, and the affected run is repeated once inside the budget, or returned to the planner if the budget does not allow it;
   - any other failed row returns to the planner by name, unrepeated;
   - if row D-1 shows that the planner did not choose `here`, the starting position returns to the owner through the planner (D8).
 
   Proof: every failure is fixed with its new run recorded, or returned by name; no hit is left without a cause and a disposition. Depends on: 13.3.
-- [ ] 13.5 Write `K/templates/examples/` worked examples of a completion entry and a disposition entry from run (d)'s records, with no transcript. Proof: `check-records` parses every entry. Depends on: 13.4.
-- [ ] 13.6 Run the checkers. Commit this group.
+- [x] 13.5 Write `K/templates/examples/` worked examples of a completion entry and a disposition entry from run (d)'s records, with no transcript. Proof: `check-records` parses every entry. Depends on: 13.4.
+- [x] 13.6 Run the checkers. Commit this group.
 
 ## 14. The record for review and acceptance
 

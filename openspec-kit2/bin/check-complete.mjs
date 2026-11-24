@@ -689,7 +689,7 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   // record-completion drafts the entry's facts; a rerun drafts no second entry
   r = await step(fx, 'record-completion');
   const L = readFileSync(join(fx.wt, arch, 'ledger.md'), 'utf8');
-  expect(p, r.ok && /drafted completion entry 4 in .*\(route pending\)/.test(r.output) && /^kind: completion$/m.test(L) && L.includes(`Delivery commit accepted: ${fx.delivery}`) && /^## Pre-integration check\nBefore the archive: pre-integration check: pass on tree [0-9a-f]{40}/m.test(L) && /follow-ups: none unconfirmed or open\./.test(r.output), `record-completion: ${r.message ?? r.output}\n${L.slice(-1500)}`);
+  expect(p, r.ok && /drafted completion entry 4 in .*\(route pending\)/.test(r.output) && /\n---\n\n# 4 · completion · change\.complete \/ pending\n\nentry: 4\nkind: completion$/m.test(L) && /^authority: <the owner's yes at owner-acceptance>$/m.test(L) && L.includes(`Delivery commit accepted: ${fx.delivery}`) && /^## Pre-integration check\nBefore the archive: pre-integration check: pass on tree [0-9a-f]{40}/m.test(L) && /follow-ups: none unconfirmed or open\./.test(r.output), `record-completion: ${r.message ?? r.output}\n${L.slice(-1500)}`);
   s1 = wtState(fx); r = await step(fx, 'record-completion');
   expect(p, r.ok && /already in .*not drafted again/.test(r.output) && wtState(fx) === s1, `record-completion rerun: ${r.message ?? r.output}`);
   // the blocked route after the archive: an unrelated dirty path refuses scope (stop); the action's own effects commit

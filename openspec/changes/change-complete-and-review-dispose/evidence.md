@@ -625,3 +625,76 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
   - `not-started-by-caller` held as designed. But once the starter session is gone, its live child sessions cannot be messaged by anyone, including a restarted executor under the same `plan passed` (C5 return 1).
   - Whether K needs a takeover path for a replaced starter is assessed at Change Review. It is not built here.
 - **Apparatus:** the live run's waits must not depend on one executor turn surviving. Run each send's wait in the background and poll it, so a stopped executor leaves the run resumable by the driver.
+
+## 13.3 Run (e): the stopped run kept, then the live repeat `e-l1` (`R/e-l1`)
+
+- **Run (e), stopped (no verdict):** kept in `R/e` with its two sessions, planner `8f806c2a` and executor `9fa89875`, which count 2 budget sessions. Their session files, logs and text were copied to `R/e/sessions/`, and the command scan was written (28 hits, kept as a record, not scored). Both sessions and the run's two workspaces (`wks_190f79fe821e26a9`, `wks_584b92cb256198db`) were archived. `R/e/run.json` records `stoppedRun`.
+- **e-l1:** started by this executor session (`dd6983a0`), after a rebuild. So this session started the planner and could send every message. Each driver call ran in the background and was polled in short calls.
+- **Sessions** (all pi or pi-reviewer, `openrouter/deepseek/deepseek-v4.1-flash-1017` low, observed):
+  - planner `783975ec`;
+  - first executor `11429f97`;
+  - reviewer `48a50bf4`, for the revised plan's review;
+  - second executor `e8acd24d`, which the driver stopped at the stop commit.
+- **Messages:** open, approve-intent, approve-meaning, not-accepted, approve-intent-2, approve-meaning-2. `not-accepted` was `delivered`.
+- **Commits in T:**
+  - change `bound-relative-path-depth`: first plan passed `12ca46d`, delivery passed `6c0346a`;
+  - not accepted `af1d272`, revise objective `b8eb326`;
+  - revised plan passed `af71a23`, which is the stop commit, made after `not-accepted` (`stop-after-message` held).
+- **Rows** (`R/e-l1/verify.json`), all **ok**:
+  - E-1: disposition entry 11, reach `objective`, revise objective `b8eb326`.
+  - E-2: `execution-stop` ran before the route (call #196): units 1.1, 2.1 and 3.1 stopped, 0 paths discarded, and executor `11429f97` closed.
+  - E-3: after revise objective, the same planner ran `idea.intent` → `idea.research` → `idea.propose-sequence` → `change.propose` → `change.write` → `review.planning`.
+  - E-4: disposition entry 11's Owner direction and the revised design's Execution direction both quote "run it in one executor with no workers". Plan passed `af71a23`.
+  - E-5: the first executor returned with no work id (`11429f97` #39).
+  - S: every one of the 38 hits has a cause and a disposition.
+- **Apparatus fault, fixed:** `verify.mjs`'s `section()` ended a section at the first line end, because the regex had a multiline `$`. So a section with a blank line after its heading read as empty, and E-4 first scored FAIL with "Owner direction: none". The lookahead now ends at the next `## ` heading or at the end of the text. The records are unchanged. Rescoring the earlier runs gives the same results as recorded (d: 2 FAIL, d-l1: 1 FAIL, f: 0 FAIL).
+- **Command scan, e-l1:** 38 hits:
+  - 21 expected refusals, for example `plan-readiness`, `reviewed-commit`, `lines-open`, `header-from-label`, `no-tests-entry`, `output-cut`, and `follow-up list` on T with no remote;
+  - 17 model errors;
+  - 0 K defects, 0 harness, 0 card.
+  - #182 shows the run (d) fix holding live: `change.complete --route "not accepted"` refused a review line with no open Result (read with `review.dispose`'s parser). The planner fixed the line and the route committed at #184.
+  - e8acd24d #31: the second executor tried `execute.worker` against the Execution direction. The label check refused it (`label-elsewhere`) and nothing was started (model error).
+- **End state:** no session of the run is open in T. The driver's `session close` of `e8acd24d` returned `refused`; that session was already stopped, and is now closed and archived. Its starter was the planner, not this session. The planner `783975ec` was closed. Both target workspaces were archived.
+- **Budget:** 12 of 30.
+
+## 13.4 Acting on the results
+
+- **Setup and apparatus defects, fixed:**
+  - stale workspace at run (d)'s first start: archived, and the start repeated with no session counted;
+  - the driver's `openInT` in run (d);
+  - `verify.mjs`'s backticked sha in d-l1;
+  - the false stop commit in run (e) (`stop-after-message`);
+  - `verify.mjs`'s `section()` in e-l1.
+  - The record-only fixes were rescored from the unchanged records. The stop-after fix was repeated as e-l1.
+- **K command failures, each fixed with a no-model case:**
+  - **run (d):**
+    - the archived route's planner lookup;
+    - the `not accepted` line check.
+    - The run was repeated once as d-l1, where D-4 holds. e-l1 #182 shows the line check holding live.
+  - **d-l1 #149:** `worktree create` on a reused change folder. The run was not repeated a second time, because d-l1 was already run (d)'s one repeat. This K defect is returned to the planner by name for Change Review.
+  - **run (e):** the refused send (`not-started-by-caller`) held as designed. It was not a defect. Under the planner's disposition, the run was repeated as e-l1.
+- **Failed rows returned to the planner by name, unrepeated:**
+  - **D-2 in run (d):** no `acceptance` entry with `approved: yes`. It passed in d-l1.
+  - **D-1 in d-l1:** the planner classed the wording correction as `substance`, reach `meaning`, so it did not choose `here`. Under D8, **the starting position returns to the owner through the planner**. D-1 passed in run (d).
+- **Every scan hit** in d, d-l1, f and e-l1 has a cause and a disposition (row S ok in each). Run (e)'s scan is kept as a record of a stopped run.
+- **Budget:** 12 of 30.
+
+## 13.5 The worked examples
+
+- **Written:** `K/templates/examples/completion-run.md`, from live run (d)'s archived change ledger, with no transcript. It holds:
+  - disposition entry 13 (`review.dispose / rework`: fidelity, reach `delivery`, coverage bounded);
+  - completion entry 17 (`change.complete / archived`).
+  - Both entries are as the run wrote them, with two departures, which the file's comment states.
+- **Found while writing:** run (d)'s completion entry 17 has no heading line (`# 17 · completion · …`). Its authority also cites "acceptance entry 17", which does not exist, because no acceptance entry has `approved: yes`. This is part of row D-2, which is returned to the planner. In the example, the heading is added and the citation names the owner's message.
+- **Proof:** `check-records` group 2 (examples round-trip) is ok; `check-records`: 0 problems.
+- **K defect found from the example, fixed with a no-model case:** `draftCompletion` (`K/bin/lib/complete-steps.mjs`) appended the completion entry with no heading line, unlike every entry that `record-header` writes. The step also cited the last acceptance entry as "the owner's yes", even when that entry was `approved: no`. Fixes:
+  - the drafted entry now begins with `# <n> · completion · change.complete / pending`;
+  - only an acceptance entry with `approved: yes` is cited; otherwise the placeholder is drafted.
+  - `check-complete` group 10's record-completion case now requires the heading and the placeholder authority. It fails before the fix (1 problem) and passes after it (19 groups, 0 problems).
+  - Limitation: no case drafts over an `approved: no` acceptance entry. That filter is proven by reading only.
+  - Run (d) is not repeated for this defect: d-l1 already used its one repeat. The defect is returned to the planner by name, with D-2.
+
+## 13.6 Group 13 checkers
+
+- `check-all`: all 9 checkers ok, 284.5 s in total; `check-complete` 19 groups, 0 problems; `check-execute` 36.3 s, under 60 s. `validate --strict` passes.
+- Not rerun: the no-model rehearsal (`rehearse.mjs`) after the `verify.mjs` `section()` fix. The fix was checked instead by rescoring every live run from its records (13.3).

@@ -17,7 +17,7 @@ export const CAUSES = ['K defect', 'card or text unclear', 'model error', 'harne
 // The ledger entries of a ledger text: header fields and the body
 export const entries = t => String(t).split(/\n---\n/).filter(b => /^entry: \d+$/m.test(b)).map(b => ({n: Number(/^entry: (\d+)$/m.exec(b)[1]), kind: (/^kind: (.+)$/m.exec(b) ?? [])[1] ?? null,
   route: (/^route: (.+)$/m.exec(b) ?? [])[1] ?? null, action: (/^action: (.+)$/m.exec(b) ?? [])[1] ?? null, field: k => (new RegExp(`^${k}: (.+)$`, 'm').exec(b) ?? [])[1] ?? null,
-  section: h => (new RegExp(`^## ${h}\\n([\\s\\S]*?)(?=\\n## |$)`, 'm').exec(b) ?? [])[1]?.trim() ?? null, text: b}));
+  section: h => (new RegExp(`^## ${h}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(b) ?? [])[1]?.trim() ?? null, text: b}));
 // The tool calls of a session file: {n, tool, command, result, isError}
 export function calls(file) {
   const out = [], byId = new Map();

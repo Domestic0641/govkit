@@ -246,7 +246,7 @@ export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, ac
   if (drafted) return {existing: true, number: numberOf(drafted), path: lp};
   const p = cr.practice, c = cr.checked, rec = c.record, n = Math.max(0, ...es.map(e => Number(numberOf(e)) || 0)) + 1, ic = p.integrationCheck;
   const check = r => r.status === 'none-declared' ? 'pre-integration check: none declared' : r.status === 'reused' ? `pre-integration check: reused from ${r.reusedFrom}, on the integrated tree ${c.integratedTree} (${r.reason})` : `pre-integration check: ${r.status} on tree ${r.treeId}${r.runs?.length ? ` (${r.runs.map(x => `${x.declarationFrom ?? '?'} declaration: ${x.status}`).join('; ')})` : ''}${r.reuse ? `; reuse not applied: ${r.reuse.reason}` : ''}`;
-  const entry = [`entry: ${n}`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: pending', `date: ${new Date().toISOString().slice(0, 10)}`, `session: ${session ?? 'unknown'}`,
+  const entry = [`# ${n} · completion · change.complete / pending`, '', `entry: ${n}`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: pending', `date: ${new Date().toISOString().slice(0, 10)}`, `session: ${session ?? 'unknown'}`,
     `source: the step outputs of change.complete for change ${name}`, 'purpose: Record completion before the archived route\'s commit', `authority: ${acceptance ?? '<the owner\'s yes at owner-acceptance>'}`, `base: ${revParse(wt, 'HEAD')}`,
     `summary: change ${name} archived at ${archiveState(wt, name).archived}; ${check(rec)}`, 'pending: <the success measures recorded pending, by number, or none>', '',
     '## Binding and checkpoints', `Repository ${repo}; change ${name}; branch change/${name}; tip at entry ${ad.tip}. Delivery commit accepted: ${ad.delivery} (review.delivery entry ${ad.review.number}). Default tip read for the practice archive: ${p.defaultCommit}; for the last pre-integration check: ${c.defaultCommit}.`, '',
@@ -263,7 +263,7 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
   const cr = checkedRecord(wt, name);
   if (!cr.ok) return stepOrder('record-completion', 'links-and-integration-check', `a check record for the tree as it stands: ${cr.why}`);
   const lp = ledgerPath(wt, name);
-  let acc = null; try { acc = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries.filter(e => get(e, 'kind') === 'acceptance').at(-1) ?? null; } catch { /* none */ }
+  let acc = null; try { acc = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries.filter(e => get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes').at(-1) ?? null; } catch { /* none */ }
   const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
   const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
     'the agent adds: the success measures (confirmed or pending), the pending line, the corrections and the policy mode.'];
