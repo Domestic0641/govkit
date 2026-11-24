@@ -42,6 +42,10 @@ for (let i = 0; i < argv.length; i++) {
 }
 const selected = wanted.length ? wanted : checkers.map(c => ({...c, groups: null}));
 
+// --jitless keeps the checker's own memory small (about 130 MB against 210 MB), and every git or node it spawns forks from that
+// image: measured 30% less wall time for check-actions and check-execute 5 (the processes they spawn are not affected). It is
+// left off where it measured no gain (the CPU-bound groups) and where the checker needs WebAssembly (check-server uses fetch).
+const JITLESS = new Set(['actions', 'execute']);
 function run(c) {
   const args = [...c.args];
   if (c.groups) for (const g of c.groups) { const f = SUBSET[c.name] ?? (n => String(n)); args.push(f(g)); }
@@ -49,7 +53,7 @@ function run(c) {
     const start = Date.now();
     let last = start, buf = '';
     const lines = []; // {text, secs} — secs is set on a result line: time since the previous result line
-    const p = spawn(process.execPath, args, {stdio: ['ignore', 'pipe', 'pipe'], cwd: dirname(bin)});
+    const p = spawn(process.execPath, [...(JITLESS.has(c.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: dirname(bin)});
     const take = chunk => {
       buf += chunk;
       let nl;
