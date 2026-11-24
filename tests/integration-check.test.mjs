@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { parseRunArgs, runIntegrationCheckCli } from '../.openspec-kit/bin/integration-check.mjs';
@@ -375,8 +375,8 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
   try {
     put(dir, '.osgk/integration-check.yaml', declaration(['node', 'scripts/check.mjs']));
     put(dir, 'scripts/check.mjs', [
-      "import {execFileSync} from 'node:child_process';",
-      "import {mkdtempSync, readFileSync, rmSync} from 'node:fs';",
+      "import {execFileSync, spawnSync} from 'node:child_process';",
+      "import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';",
       "import {tmpdir} from 'node:os';",
       "import {join} from 'node:path';",
       "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();",
@@ -392,10 +392,38 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
       "} finally { rmSync(clone, {recursive: true, force: true}); }",
       "const marker = process.env.OSGK_AE3_MARKER;",
       "if (marker !== undefined && marker !== 'caller') process.exit(15);",
+      // Private-repository run only: the plain linked-worktree path shares the real hooks and settings.
+      "if (process.env.OSGK_AE3_PRIVATE === '1') {",
+      "  const out = (cwd, ...args) => execFileSync('git', args, {cwd, encoding: 'utf8'}).trim();",
+      "  if (process.env.GIT_OBJECT_DIRECTORY !== undefined || process.env.GIT_ALTERNATE_OBJECT_DIRECTORIES !== undefined) process.exit(21);",
+      "  writeFileSync(process.env.OSGK_AE3_CWDFILE, process.cwd());",
+      "  const nested = mkdtempSync(join(tmpdir(), 'osgk-ae3-nested-'));",
+      "  const shallow = mkdtempSync(join(tmpdir(), 'osgk-ae3-shallow-'));",
+      "  try {",
+      "    out(nested, 'init', '-q');",
+      "    for (const name of ['one', 'two']) { writeFileSync(join(nested, name), name); out(nested, 'add', '-A'); out(nested, 'commit', '-qm', name); }",
+      "    out(shallow, 'clone', '-q', '--depth', '1', `file://${nested}`, join(shallow, 'clone'));",
+      "  } catch { process.exit(22); } finally { rmSync(nested, {recursive: true, force: true}); rmSync(shallow, {recursive: true, force: true}); }",
+      "  if (out('.', 'remote', 'get-url', 'origin') !== process.env.OSGK_AE3_ORIGIN) process.exit(23);",
+      "  if (out('.', 'symbolic-ref', 'refs/remotes/origin/HEAD') !== 'refs/remotes/origin/main') process.exit(24);",
+      "  if (existsSync(join(out('.', 'rev-parse', '--absolute-git-dir'), 'hooks', 'pre-push'))) process.exit(25);",
+      "  if (spawnSync('git', ['config', '--local', '--get', 'core.autocrlf']).status !== 1) process.exit(26);",
+      "}",
     ].join('\n') + '\n');
     put(dir, 'src/file.txt', 'base\n');
     const base = commit(dir, 'base');
     const baseTree = git(dir, 'rev-parse', `${base}^{tree}`);
+    // The real repository carries what the private repository must mirror
+    // (remote, symbolic ref) and what it must not (hook, unrelated setting).
+    const origin = 'https://example.invalid/origin.git';
+    git(dir, 'remote', 'add', 'origin', origin);
+    git(dir, 'update-ref', 'refs/remotes/origin/main', base);
+    git(dir, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+    git(dir, 'config', 'core.autocrlf', 'input');
+    mkdirSync(join(dir, '.git/hooks'), { recursive: true });
+    writeFileSync(join(dir, '.git/hooks/pre-push'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+    const realState = () => ({ refs: git(dir, 'for-each-ref'), objects: git(dir, 'count-objects', '-v'), worktrees: git(dir, 'worktree', 'list') });
+    const before = realState();
     const objects = join(storeRoot, 'objects');
     mkdirSync(objects);
     const realObjects = git(dir, 'rev-parse', '--git-path', 'objects');
@@ -414,7 +442,9 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
     // The merged tree exists nowhere in the real object store.
     assert.throws(() => git(dir, 'rev-parse', '--verify', `${mergedTree}^{tree}`));
 
-    const mergedEnv = { ...process.env, OSGK_AE3_HEAD: base, OSGK_AE3_TREE: mergedTree, OSGK_AE3_MERGED: '1' };
+    const cwdFile = join(storeRoot, 'cwd');
+    const mergedEnv = { ...process.env, OSGK_AE3_HEAD: base, OSGK_AE3_TREE: mergedTree, OSGK_AE3_MERGED: '1',
+      OSGK_AE3_PRIVATE: '1', OSGK_AE3_ORIGIN: origin, OSGK_AE3_CWDFILE: cwdFile };
     const record = await runCheck({ root: dir, ref: base, tree: mergedTree, env: mergedEnv, storeEnv });
     assert.equal(record.status, 'pass', JSON.stringify(record));
     assert.equal(record.treeId, mergedTree);
@@ -422,6 +452,11 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
     assert.equal(record.declarationFrom, undefined);
     assert.equal(record.declarationDigest, digestDeclaration(Buffer.from(declaration(['node', 'scripts/check.mjs']))));
     assert.equal(git(dir, 'worktree', 'list').split('\n').filter(Boolean).length, 1);
+    // The real repository is untouched and the private repository is gone.
+    assert.deepEqual(realState(), before);
+    const checkedAt = readFileSync(cwdFile, 'utf8');
+    assert.match(checkedAt, /osgk-integration-check-/u);
+    assert.equal(existsSync(checkedAt), false);
     const worktreeMetadata = () => { try { return readdirSync(join(dir, '.git/worktrees')); } catch (error) { return error.code === 'ENOENT' ? [] : (() => { throw error; })(); } };
     assert.deepEqual(worktreeMetadata(), []);
 

@@ -9,7 +9,9 @@
 // - In place, the checkout must have no unstaged or untracked, non-ignored
 //   change; the reported tree id is the index tree (`git write-tree`).
 // - With `--ref`, the command runs in a temporary detached worktree outside the
-//   repository, and the worktree is removed in a `finally`.
+//   repository, and the worktree is removed in a `finally`. When the caller also
+//   supplies a temporary object store, the command runs in a private temporary
+//   repository instead, with no object-store variables in its environment.
 // - Only exit 0 within the timeout is `pass`. Everything else is not. Host-lock
 //   waits that the command reports through `OSGK_LOCK_WAIT_FILE` extend the
 //   timeout; running past it is `timed-out`.
@@ -17,9 +19,9 @@
 import {createHash, randomUUID} from 'node:crypto';
 import {spawn, spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
-import {rm} from 'node:fs/promises';
+import {mkdir, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {delimiter, join} from 'node:path';
 import {parseReadableYaml} from './agent-action-runtime/yaml.mjs';
 import {splitLines} from './line-endings.mjs';
 
@@ -253,8 +255,53 @@ async function prepareWorktree(root, options = {}) {
   }};
 }
 
+// Private repository for a tree that exists only in a temporary object store.
+// The objects are reached through the repository's own `objects/info/alternates`
+// (the temporary store, then the real object directory), so the declared
+// command's environment needs no object-store variables. Refs are mirrored
+// through Git, so any ref backend works. Only `remote.*`, `url.*` and
+// `lfs.storage` are carried over, and the empty template installs no hooks.
+// Real-repository reads use `store.options`; every call on the private repository
+// uses the plain caller environment. Nothing is written to the real repository.
+async function preparePrivateRepository({root, store, ref, treeId, env}) {
+  const directory = join(tmpdir(), `osgk-integration-check-${randomUUID()}`);
+  const result = {directory, remove: () => rm(directory, {recursive: true, force: true})};
+  try {
+    const real = (args) => gitOrThrow(root, args, store.options);
+    const privately = (args, extra = {}) => gitOrThrow(directory, args, {env, ...extra});
+    const format = real(['rev-parse', '--show-object-format']).trim();
+    const commonDirectory = real(['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+    gitOrThrow(tmpdir(), ['init', '-q', '--template=', `--object-format=${format}`, directory], {env});
+    const objects = [store.entries.GIT_OBJECT_DIRECTORY, ...(store.entries.GIT_ALTERNATE_OBJECT_DIRECTORIES ?? '').split(delimiter), join(commonDirectory, 'objects')]
+      .filter((path, index, all) => path && all.indexOf(path) === index);
+    await mkdir(join(directory, '.git', 'objects', 'info'), {recursive: true});
+    await writeFile(join(directory, '.git', 'objects', 'info', 'alternates'), `${objects.join('\n')}\n`);
+
+    const refs = real(['for-each-ref', '--format=%(objectname) %(refname) %(symref)']).split('\n').filter(Boolean)
+      .map((line) => line.split(' '));
+    const plain = refs.filter(([, , target]) => !target);
+    if (plain.length > 0) privately(['update-ref', '--stdin'], {input: plain.map(([oid, name]) => `create ${name} ${oid}\n`).join('')});
+    for (const [, name, target] of refs.filter(([, , target]) => target)) privately(['symbolic-ref', name, target]);
+
+    const settings = git(root, ['config', '-z', '--get-regexp', '^(remote|url)\\.'], store.options);
+    if (settings.error) throw settings.error;
+    for (const entry of (settings.stdout ?? '').split('\0').filter(Boolean)) {
+      const newline = entry.indexOf('\n');
+      privately(['config', '--add', newline < 0 ? entry : entry.slice(0, newline), newline < 0 ? '' : entry.slice(newline + 1)]);
+    }
+    privately(['config', 'lfs.storage', join(commonDirectory, 'lfs')]);
+
+    privately(['update-ref', '--no-deref', 'HEAD', ref]);
+    privately(['read-tree', '--reset', '-u', treeId]);
+    return result;
+  } catch (error) {
+    await result.remove();
+    throw error;
+  }
+}
+
 // A temporary object store may supply only object-directory variables. An index
-// file would let a caller silently redirect the checked worktree's own index.
+// file would let a caller silently redirect the checked tree's own index.
 const STORE_ENV_KEYS = ['GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES'];
 
 function storeOptions(storeEnv) {
@@ -265,8 +312,9 @@ function storeOptions(storeEnv) {
     if (!STORE_ENV_KEYS.includes(key)) throw new Error(`store-env-unsupported:${key}`);
   }
   const filtered = Object.fromEntries(entries);
-  // Git calls need the full environment plus the store entries; the declared
-  // command receives only the filtered store entries over the caller's `env`.
+  // Git calls on the real repository need the full environment plus the store
+  // entries. The declared command does not receive them: it runs in a private
+  // repository that reaches the store through its own alternates.
   return {entries: filtered, options: {env: {...process.env, ...filtered}}};
 }
 
@@ -360,14 +408,16 @@ export function decideReuse({root, ref, practice, options = {}}) {
  * `root` is the repository checkout. `ref` names a commit to check in an
  * isolated worktree; `declarationFrom` reads the declaration from another
  * commit and runs it in the `ref` tree. `tree` optionally names a merged tree
- * to place on top of `ref`: the worktree's `HEAD` stays `ref` while its index
- * and files hold `tree`, so a check that clones the worktree still resolves
- * `HEAD`. `tree` requires `ref`. The command runs in the checked tree.
+ * to place on top of `ref`: `HEAD` stays `ref` while the index and files hold
+ * `tree`, so a check that clones the checked tree still resolves `HEAD`. `tree`
+ * requires `ref`. The command runs in the checked tree.
  * `storeEnv` names a temporary object store (object-directory variables only)
- * holding objects that exist nowhere else; the worktree creation, the tree
- * placement, the declaration read and the command all run through it, and the
- * checked worktree keeps its own index. The caller owns that store and its
- * removal. `practice` (a saved practice-archive JSON path or its parsed value;
+ * holding objects that exist nowhere else. The ref resolution and declaration
+ * read use it, and the checked tree is a private temporary repository (see
+ * `preparePrivateRepository`) that reaches the store through its own
+ * alternates. The declared command gets the caller's `env` with no store
+ * entries, and nothing is written to the real repository. The caller owns the
+ * store and its removal. `practice` (a saved practice-archive JSON path or its parsed value;
  * requires `ref`, not `tree`) lets a matching practice pass stand for the
  * checked tree: see `decideReuse`.
  */
@@ -376,7 +426,6 @@ export async function runCheck({root, ref, declarationFrom, tree, practice, env 
   if (practice !== undefined && (ref === undefined || tree !== undefined)) throw new Error('practice-requires-ref');
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
   const store = storeOptions(storeEnv);
-  const commandEnv = store.entries ? {...env, ...store.entries} : env;
   let worktree;
   try {
     if (ref !== undefined) {
@@ -401,13 +450,17 @@ export async function runCheck({root, ref, declarationFrom, tree, practice, env 
         }
         fields.reuse = {applied: false, reason: decision.reason};
       }
-      worktree = await prepareWorktree(root, store.options);
-      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);
-      // Place the merged tree on top of `ref` without moving `HEAD`: the index
-      // and working files hold `tree`, so `git write-tree` reproduces it and a
-      // `--local` clone of the worktree materializes the real `HEAD`.
-      if (tree !== undefined) gitOrThrow(worktree.directory, ['read-tree', '--reset', '-u', treeId], store.options);
-      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds, readWait});
+      if (store.entries) {
+        worktree = await preparePrivateRepository({root, store, ref: resolvedRef, treeId, env});
+      } else {
+        worktree = await prepareWorktree(root, store.options);
+        gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);
+        // Place the merged tree on top of `ref` without moving `HEAD`: the index
+        // and working files hold `tree`, so `git write-tree` reproduces it and a
+        // `--local` clone of the worktree materializes the real `HEAD`.
+        if (tree !== undefined) gitOrThrow(worktree.directory, ['read-tree', '--reset', '-u', treeId], store.options);
+      }
+      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env, timeoutSeconds: parsed.declaration.timeoutSeconds, readWait});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }
 
