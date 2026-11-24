@@ -52,3 +52,19 @@ it serves the confirmed purpose ("remote URLs work") and is disclosed in the
 handoff. The comment edit and wording delta were anticipated by the confirmed
 "reconcile change-completion" item. Corrected through Change Update in this
 session; coverage `bounded`.
+
+## Round 2
+
+- Entry: automatic return from Change Update (`4e4c933d4`); coverage
+  `bounded`; rigor Focused; Stage 1 context-integrated in the presiding
+  session. Count: round 2.
+- Preflight: `isPlanningComplete: true`; strict validation passes; practice
+  archive on `4e4c933d4`: `passed`.
+- Stage 1: PR1-2 to PR1-5 are reflected in the proposal, both spec deltas,
+  design Decisions 1-4, the Evidence and Acceptance Plan, the Documentation
+  Plan, the spec reconciliation and tasks 1.1, 1.2, 2.1, 3.1 and 4.1. A
+  throwaway git 2.43 run confirmed the corrected steps: `init --template=`
+  with matching object format creates no hooks directory; `update-ref --stdin`
+  and `symbolic-ref` mirror `origin/HEAD`; `config -z --get-regexp` copies the
+  remote URL and leaves `core.autocrlf` behind. No new findings.
+- Stage 2: plan stable for Change Execute.
