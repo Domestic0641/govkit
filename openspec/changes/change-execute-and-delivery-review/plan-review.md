@@ -322,3 +322,10 @@ The corrected D12, D14, proposal and tasks 10.3, 10.4, 11.2 and 12.3 were read a
   - The helper gap (a change's executor cannot `return`) is recorded for delivery review as a follow-up.
   - The usability faults from `b-l6`'s failed tool calls wait for the owner's answer: the change name taken from the label, the missing-tests message, `rule <action>`, and `record-header`'s label.
 - **Coverage:** `bounded`. In context, the corrected D14 and task 11.3 were read against the records. `validate --strict` passes. **Stable.**
+
+## Round 10: the owner adds four usability fixes
+
+- **Source:** the owner watched `b-l6` and saw "tons of failed tool calls … mostly filaed attempts to update ledgers and use osgk commanse tc". Of 113 calls, 22 failed. About half were guards working as intended, and twelve came from four usability faults. Planner's report and recommendation are in the conversation of the planner session `c7081bec`.
+- **Owner decision:** "yes add them for sure." This approves all four fixes in this change, including `record-header`'s label mismatch, which the planner had offered to route to C6.
+- **Disposition:** task 11.7, with its checkers in 11.8. They come after the live runs, so no run sees a changed kit. No new meaning: each fix makes an existing command accept what its contract already implies, or print a better refusal.
+- **Coverage:** `bounded`, in context. `validate --strict` passes. **Stable.**
