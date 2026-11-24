@@ -1469,6 +1469,21 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  // C6 D9 return 4: the plan's Execution direction reaches every unit's packet, in full; with no section, the packet says none
+  const RU = await import(pathToFileURL(join(K, 'bin/lib/research-units.mjs')).href);
+  s = setup('direction'); plan(s, [unitText('u1', 'fresh', ['q one?']), unitText('u2', 'fresh', ['q two?'])]);
+  writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('## Execution direction\n', '## Execution direction\nThe owner: "one worker per unit, on claude-bridge/claude-haiku-5-5 low" (entry 1).\n'));
+  const pks = ['u1', 'u2'].map(u => RU.packetOf(s.repo, 'one', u));
+  expect(p, pks.every(k => k.ok && /\n\nExecution direction \(the research plan's, for every unit\):\nThe owner: "one worker per unit, on claude-bridge\/claude-haiku-5-5 low" \(entry 1\)\.$/.test(k.unit.packet)), `the direction in each packet: ${JSON.stringify(pks.map(k => k.ok ? k.unit.packet.slice(-200) : k.why))}`);
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u2', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, !r.error && /## The packet: unit u2[\s\S]*Execution direction \(the research plan's, for every unit\):\nThe owner: "one worker per unit/.test(r.output), `the direction on the card: ${r.error ?? r.output.slice(-400)}`);
+  // an empty section reads none; a plan written before the template had the section says it has none
+  s = setup('no-direction'); plan(s, [unitText('u1', 'fresh', ['q one?'])]);
+  let pk0 = RU.packetOf(s.repo, 'one', 'u1');
+  expect(p, pk0.ok && /Execution direction \(the research plan's, for every unit\):\nnone$/.test(pk0.unit.packet), `an empty section: ${pk0.ok ? pk0.unit.packet.slice(-200) : pk0.why}`);
+  writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('## Execution direction\n', ''));
+  pk0 = RU.packetOf(s.repo, 'one', 'u1');
+  expect(p, pk0.ok && /Execution direction \(the research plan's, for every unit\):\nnone \(the plan entry has no "## Execution direction" section\)$/.test(pk0.unit.packet), `no section: ${pk0.ok ? pk0.unit.packet.slice(-200) : pk0.why}`);
   return p;
 });
 
@@ -1831,7 +1846,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
 });
 
 // Group 27: the handoffs of D8 (C4 task 6.3), one case per row not proved elsewhere: findings and blocked are committed and
-// stop not-built at review.dispose; a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
+// continue to review.dispose here (C6 D7); a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
 // meaning written → change.write (group 9's whole pass, the "run the next commands from" line), plan written → review.planning
 // (group 22), the review steps → review.worker (check-session groups 20 and 21), plan passed and hold (group 26).
 await group(27, 'the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route', async () => {

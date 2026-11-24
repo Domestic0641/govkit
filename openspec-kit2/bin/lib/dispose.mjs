@@ -157,3 +157,15 @@ export const ledgerFile = (wt, name) => join(wt, `openspec/changes/${name}/ledge
 export const committedLedger = (wt, name) => git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/ledger.md`], {soft: true}) ?? '';
 export const readFileOr = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
 export {readAt};
+
+// C6 D9 return 3: change.write's start prints the latest disposition entry's "## Owner direction" section, so that the
+// execution direction given during a correction is carried, in the owner's words, into the design's Execution direction.
+export function ownerDirectionBlock(wt, name) {
+  const f = join(wt, 'openspec/changes', name, 'ledger.md');
+  const es = existsSync(f) ? parseRecord(readFileSync(f, 'utf8')).entries.filter(e => get(e, 'kind') === 'review disposition') : [];
+  const last = es.at(-1);
+  if (!last) return 'owner direction from the latest disposition entry: none (no disposition entry)';
+  const text = sectionLines(body(last), 'Owner direction').join('\n').trim() || 'none';
+  return [`owner direction from the latest disposition entry (change ledger entry ${numberOf(last)}, route ${get(last, 'route') ?? 'none'}):`, text,
+    ...(text === 'none' ? [] : [`carry it, in the owner's words and citing change ledger entry ${numberOf(last)}, into design.md's "## Execution direction" section (write-plan).`])].join('\n');
+}

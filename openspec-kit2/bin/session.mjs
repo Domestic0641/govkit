@@ -16,7 +16,7 @@ const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'no
 export const START_USAGE = `${NAME} start --profile <profile> ( --target "<change <name> | idea <slug>>" --action <action id> | --title "<short title>" )
     [--model <provider/id> --thinking <level> --pair-source <plan|orchestration|owner>] [--tier <tier>] [--escalation-approval "<owner's words>"]
     [--approval "<owner's words>" | --covered-by "<owner act>"] [--place <path>] [--task-file <file> --task-by <owner|agent>]
-    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
+    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--restart-reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> | change <name>>"] [--repo <path>] [--json]
    or: ${START_USAGE}
    or: ${NAME} send <reference> ( --text-file <file> --by <owner|agent> | --target "<target>" --action <action id> ) [--wait] [--json]
@@ -41,6 +41,7 @@ export function readSession(reference, me = caller(), env = process.env) {
     name: h.state === 'missing' ? null : hostName(reference, env), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null, ...(state?.unit !== undefined ? {unit: state.unit} : {}),
     ...(state?.freshFor ? {freshFor: state.freshFor} : {}), ...(state?.replaces ? {replaces: state.replaces} : {}),
+    ...(state?.coveredBy ? {coveredBy: state.coveredBy} : {}), ...(state?.restartReason ? {restartReason: state.restartReason} : {}),
     lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null,
     record: reviewer ? REVIEWER_RECORD : file && (self || state) ? file : NO_RECORD,
   };
@@ -262,11 +263,24 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     for (const p of where.problems) add(p.code, p.fix);
   }
   // The overlap check, among the target's sessions as `find` lists them.
+  let restart = null;
   if (target && o.profile && me.reference && !d.problem) {
-    const open = findSessions(target, d.repo, me, env).sessions.filter(s => (s.state === 'running' || s.state === 'idle') && s.reference !== o.replaces);
+    const found = findSessions(target, d.repo, me, env).sessions;
+    // C6 D9 return 1: an executor start is checked by the restart rule below, not by overlap
+    const restarting = o.profile === 'executor' && o.action === 'change.execute' && target.startsWith('change ');
+    const open = found.filter(s => (s.state === 'running' || s.state === 'idle') && s.reference !== o.replaces && !(restarting && s.profile === 'executor'));
     const ids = u => String(u ?? '').split(',').map(x => x.trim()).filter(Boolean), shares = (a, b) => o.action === 'execute.worker' ? ids(a).some(x => ids(b).includes(x)) : a === b;   // C5 D4: workers overlap on a shared task
     const same = open.filter(s => s.profile === o.profile && (o.profile === 'planner' || s.label?.action === o.action) && (o.unit === undefined || shares(s.unit, o.unit)));
     for (const s of same) add('overlap', `session ${s.reference} (${s.name ?? 'no name'}, ${s.state}) already has ${target}${o.profile === 'planner' ? '' : `, ${o.action}`} and profile ${o.profile}; pass --unit <name> for a second unit, --replaces ${s.reference}, or use that session`);
+    // C6 D9 return 1: several executor starts under one plan passed. Refused while another executor of the change is in a turn;
+    // a second or later start under the same --covered-by needs --restart-reason; an open idle or stopped executor is closed first.
+    if (restarting) {
+      const execs = found.filter(s => s.profile === 'executor' && s.label?.action === 'change.execute' && !['missing', 'closed'].includes(s.state));
+      for (const s of execs.filter(s => s.state === 'running')) add('executor-in-turn', `executor ${s.reference} (${s.name ?? 'no name'}) of ${target} is in a turn; wait until its turn ends (osgk session wait ${s.reference}), then start again`);
+      const earlier = found.filter(s => s.profile === 'executor' && s.state !== 'missing' && o['covered-by'] !== undefined && s.coveredBy === o['covered-by']);
+      if (earlier.length && !String(o['restart-reason'] ?? '').trim()) add('restart-reason-needed', `${earlier.length === 1 ? 'an executor was' : `${earlier.length} executors were`} already started under "${o['covered-by']}" (${earlier.map(s => s.reference).join(', ')}); a restart needs --restart-reason "<text>", which is recorded and closes the earlier executor`, {add: ['--restart-reason', '"<text>"']});
+      restart = {close: execs.filter(s => s.state !== 'running').map(s => s.reference), earlier: earlier.length};
+    }
   }
   const adm = checkAdmission({env});
   if (adm.status === 'refused') add('host-memory', adm.reason === 'host-memory'
@@ -282,7 +296,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
     commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
     pair, pairSource, task, taskBy: o['task-by'], unit: o.unit, unitPacket: unitPacketText});
-  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet,
+  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet, restart,
     name: label ? sessionName(label, o.profile) : o.title?.trim().slice(0, 120)}};
 }
 
@@ -310,7 +324,16 @@ export function startEffects({options: o, plan}, env = process.env) {
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
     ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {}),
-    ...(o.direction !== undefined ? {pendingDirection: o.direction, directionToCheck: true} : {})};
+    ...(o.direction !== undefined ? {pendingDirection: o.direction, directionToCheck: true} : {}),
+    ...(plan.restart && o['covered-by'] !== undefined ? {coveredBy: o['covered-by']} : {}), ...(plan.restart && o['restart-reason'] !== undefined ? {restartReason: o['restart-reason']} : {})};
+  // C6 D9 return 1: the change's open idle or stopped executor is closed first, so only one executor runs at a time
+  const closedFirst = [];
+  for (const ref of plan.restart?.close ?? []) {
+    const why = `replaced by a restart: ${o['restart-reason'] ?? `a new executor start (${o['covered-by'] ?? 'no covered-by'})`}`;
+    AD.mark(ref, 'closing', why, env);
+    const c = closeOne(ref, readSession(ref, me, env), env);
+    closedFirst.push(`${ref} ${c.result}${c.result === 'closed' ? ` (${why})` : `: ${c.reason}`}`);
+  }
   // C4 D6: a reviewer starts on its packet, under its provider, and writes no request: it loads no K extension, so it keeps no record
   const reviewer = o.profile === 'reviewer';
   const l = AD.launch({workspace, place: where.place, title: name, pair, labels: AD.labelPairs(state), provider: AD.providerFor(o.profile), ...(reviewer ? {prompt: plan.task} : {})}, env);
@@ -325,7 +348,8 @@ export function startEffects({options: o, plan}, env = process.env) {
   }
   const sent = reviewer ? {ok: true} : AD.deliver(ref, packet, env);
   if (!sent.ok) return {result: 'uncertain', reference: ref, marker: l.marker, detail: `the session started, but the packet's delivery ${sent.unknown ? 'has an unknown outcome' : `failed: ${sent.detail}`}`, packet};
-  const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings};
+  const out = {result: 'started', reference: ref, name, place: where.place, pair: `${pair.model} ${pair.thinking}`, workspace, warnings,
+    ...(closedFirst.length ? {closedFirst} : {}), ...(state.restartReason !== undefined ? {restartReason: state.restartReason} : {})};
   // Sb D1: replacing the caller marks it closing only now that the fresh session started, and closes it when its turn ends
   // (the detached close of `session close` with no reference). A refused or uncertain start returned above, with no mark.
   // The close's reason is the start's owner words, which come only from --approval. A --covered-by text or a reset's
@@ -339,7 +363,8 @@ export function showStart(r, items) {
   const lines = [r.result === 'exists' ? `exists: ${r.name ?? r.reference} (${r.reference}, ${r.state})` : r.result];
   if (r.result === 'exists') lines.push(`nothing was started: ${r.target} already has a planner session; send the work to it (osgk session send ${r.reference} …)`);
   if (r.result === 'started') lines.push(`reference: ${r.reference}`, `name: ${r.name}`, `place: ${r.place}`, `pair: ${r.pair}`,
-    ...(r.replaced ? [`replaced session: ${r.replaced}`] : []), ...r.warnings.map(w => `warning: ${w}`));
+    ...(r.replaced ? [`replaced session: ${r.replaced}`] : []), ...(r.closedFirst ?? []).map(c => `closed earlier executor: ${c}`),
+    ...(r.restartReason !== undefined ? [`restart reason: ${r.restartReason}`] : []), ...r.warnings.map(w => `warning: ${w}`));
   if (r.result === 'uncertain') lines.push(`marker: ${r.marker}`, `reference: ${r.reference ?? 'unknown'}`, `detail: ${r.detail}`, 'settle it with: osgk session read <reference>');
   if (r.result === 'refused') {
     for (const p of r.problems) lines.push(`${p.code} (${recoveryOf(p.code)}): ${p.fix}`);

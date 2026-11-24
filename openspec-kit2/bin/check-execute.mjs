@@ -212,6 +212,11 @@ await group(6, 'the run block: the re-entry reading for each state; the tasks\' 
   expect(p, /- w-run · worker · unit 1\.1 · running · wait for it \(osgk session wait\), then the record check, before its unit is read; do not hand its unit out again/.test(b), 'the running worker is not waited for');
   expect(p, /- w-idle · worker · unit 1\.2,1\.3 · idle · collect it: the record check, then read its unit; do not hand its unit out again/.test(b), 'the idle worker is not collected');
   expect(p, /- w-closed · worker · unit 1\.4 · closed · closed: read its unit from its unit file only/.test(b) && !/- p · planner/.test(b), 'the closed worker or the planner is shown wrongly');
+  // C6 D9 return 1: each executor restart is printed with its reason
+  r = startExec(fx, s, {find: () => ({planner: null, sessions: [{reference: 'x-old', profile: 'executor', state: 'closed', coveredBy: 'plan passed at abc1234'}, {reference: 'x-new', profile: 'executor', state: 'running', coveredBy: 'plan passed at abc1234', restartReason: 'the first executor ran out of context'}]})}); b = r.error ? '' : runBlockOf(s);
+  expect(p, /- x-new · executor · running · restart: the first executor ran out of context/.test(b) && /executor restarts under a plan passed: \n- x-new restarted: the first executor ran out of context \(plan passed at abc1234\)/.test(b), `the restarts: ${r.error ?? b.slice(b.indexOf('executor and worker'), b.indexOf('executor and worker') + 500)}`);
+  r = startExec(fx, s, {find: () => ({planner: null, sessions: ws})}); b = r.error ? '' : runBlockOf(s);
+  expect(p, /executor restarts under a plan passed: none/.test(b), 'no restarts is not said');
   // the marks
   const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
   expect(p, !/`change\.execute` are-the-tasks-done 1–11/.test(owner), 'trace.mjs owner still lists are-the-tasks-done 1–11');
@@ -477,7 +482,7 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   r = go(fx, s, 'change.execute', 'blocked', elsewhere);
   const rb = calls.at(-1) ?? [];
   expect(p, r.commit && rb[rb.indexOf('--direction') + 1] === `route ${r.commit}` && /your turn ends: review\.dispose for change alpha continues in that session/.test(r.output), `blocked apart: ${r.error ?? r.output}`);
-  // review.delivery: delivery passed, findings and blocked stop not-built (C6); a code change in the route commit is refused
+  // review.delivery (C6 D7): delivery passed continues to change.complete, findings and blocked to review.dispose; a code change in the route commit is refused
   for (const [route, to] of [['delivery passed', 'change.complete'], ['findings', 'review.dispose'], ['blocked', 'review.dispose']]) {
     fx = scratchExecution(); fx.deliver(ids(fx));
     const sr = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.delivery'}});

@@ -110,6 +110,10 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | 5.1–5.2 | rule · kept |  |  |
 | 6.1–15.2 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "A change's executor may be started again under the same `plan passed` only with `--restart-reason "<text>"`, which the start records and the run block prints; the start is refused while the earlier executor is in a turn, and otherwise closes it first, so one executor runs at a time." | Several executor starts under one `plan passed` (C5 return 1); `osgk session start` refuses `restart-reason-needed` and `executor-in-turn` | owner-approved C5 return 1; design D9 of change `change-complete-and-review-dispose` |
+
 ## sessions.waiting
 
 Applies: `pasted` at the base, `fetched` now. Whole rule, unchanged. Named by `delegate-research` of `idea.research` ("Before the first launch"), `delegate-tasks` of `change.execute` ("Before the first launch"), `execute-now-or-hold` of `review.planning` and `correction-reach` of `review.dispose` ("Before a launch"): the four cards that carried it at the base. The always-on rule `sessions.planner`, "At each owner message", tells a planner session what to do while another session works on its target, so nothing needed to recognise that moment is fetched.

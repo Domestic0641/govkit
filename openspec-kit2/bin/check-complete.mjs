@@ -1119,6 +1119,20 @@ await group(16, 'D8: a delivery wording fix from rework --where here through cha
   return p;
 });
 
+// ---- 18. C5 return 3 (task 9.4, design D9; Automated Evidence 8, third item): change.write's start, after `correct plan`, prints
+// the latest disposition entry's Owner direction, and says where to carry it; with none, it says none.
+await group(18, 'change.write\'s start prints the latest disposition\'s Owner direction', async () => {
+  const p = [];
+  let x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'});
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?## Owner direction\n)none\n/, '$1The owner: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low" (message 2026-11-24 11:00).\n'));
+  let r = dgo(x, 'correct plan'), card = r.next ? DF.cardOf(x.s) : '';
+  expect(p, r.commit && r.next?.label?.action === 'change.write' && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nThe owner: "run the tasks with two workers on claude-bridge\/claude-sonnet-5-5 low" \(message 2026-11-24 11:00\)\.\ncarry it, in the owner's words and citing change ledger entry 7, into design\.md's "## Execution direction" section \(write-plan\)\./.test(card),
+    `the Owner direction: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 400)}`);
+  x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); r = dgo(x, 'correct plan'); card = r.next ? DF.cardOf(x.s) : '';
+  expect(p, r.commit && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nnone\n/.test(card) && !/carry it, in the owner's words/.test(card), `none: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 300)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

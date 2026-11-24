@@ -20,6 +20,7 @@ export function planUnits(primary, slug) {
   if (!plan) return [];
   const lines = plan.rest, units = [];
   let u = null;
+  const direction = executionDirectionOf(lines);
   for (const l of lines) {
     const m = l.match(/^### Unit (\S+)\s*$/);
     if (m) { u = {name: m[1], lines: []}; units.push(u); continue; }
@@ -29,9 +30,18 @@ export function planUnits(primary, slug) {
   return units.map(x => {
     const packet = x.lines.join('\n').trim();
     const w = packet.match(/^Where: (here|fresh)(?:, *(\S.*?))?\s*$/m) ?? [];
-    return {name: x.name, packet, where: w[1] ?? null, reason: w[2] ?? null,
+    return {name: x.name, packet, where: w[1] ?? null, reason: w[2] ?? null, direction,
       questions: x.lines.filter(l => /^- \[[ x]\] \S/.test(l)).map(l => l.replace(/^- \[[ x]\] /, ''))};
   });
+}
+
+// C6 D9 return 4: the plan entry's "## Execution direction" section, which every unit's packet carries; null when the plan has none.
+function executionDirectionOf(lines) {
+  const i = lines.findIndex(l => /^## Execution direction\s*$/i.test(l));
+  if (i < 0) return null;
+  const out = [];
+  for (let k = i + 1; k < lines.length && !/^## /.test(lines[k]); k++) out.push(lines[k]);
+  return out.join('\n').trim() || 'none';
 }
 
 // The unit's packet, or a refusal text (packet-missing): no plan, no such unit, no question, no `Where:` line or no reason on it, or a section
@@ -47,7 +57,9 @@ export function packetOf(primary, slug, unit) {
   if (!u.where) return {ok: false, why: `unit "${unit}" has no "Where: here, <reason>" or "Where: fresh, <reason>" line`};
   if (!u.reason) return {ok: false, why: `unit "${unit}"'s Where: line gives no reason ("Where: ${u.where}, <reason>")`};
   if (!/^What to return: \S/m.test(u.packet)) return {ok: false, why: `unit "${unit}" has no "What to return:" line, so its packet is truncated`};
-  return {ok: true, unit: u};
+  // C6 D9 return 4: the packet carries the plan's Execution direction, in full, or says there is none
+  const direction = u.direction ?? 'none (the plan entry has no "## Execution direction" section)';
+  return {ok: true, unit: {...u, packet: `${u.packet}\n\nExecution direction (the research plan's, for every unit):\n${direction}`}};
 }
 
 // The unit's drafted report entries and whether each question has one with its outcome. {ok, reports, why}

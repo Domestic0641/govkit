@@ -1392,6 +1392,81 @@ await group(25, 'execute.worker apart: two parallel units, overlap on a shared t
   return p;
 });
 
+// Group 27 (C6 task 9.2, design D9 return 1): several executor starts under one plan passed. The first starts; a second under the
+// same --covered-by needs --restart-reason; it is refused while the earlier executor is in a turn; with the reason it closes the
+// earlier idle executor first, records the reason, and reads it back.
+await group(27, 'executor restarts under one plan passed: restart-reason-needed, executor-in-turn, the earlier executor closed with the reason, the reason recorded', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g27'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n'); }
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0}), data = join(root, 'paseo', 'data.json');
+  h.add({boss: {id: 'boss', name: 'planner', cwd: wt, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  A.store({adapter: 'pi', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.planning'}, profile: 'planner'}, {name: 'planner', env});
+  const COVER = 'plan passed at abc1234';
+  const start = (extra = []) => S.startRun(['--profile', 'executor', '--target', 'change alpha', '--action', 'change.execute', '--covered-by', COVER, ...extra], {env, cwd: wt}).r;
+  const status = (ref, st) => { const d = JSON.parse(readFileSync(data, 'utf8')); d.agents[ref].status = st; writeFileSync(data, JSON.stringify(d)); };
+  const codes = r => (r.problems ?? []).map(x => x.code);
+  const a = start();
+  expect(p, a.result === 'started' && !a.closedFirst, `the first start: ${a.result} ${JSON.stringify(a.problems ?? '')}`);
+  if (a.result !== 'started') return p;
+  const ra = S.readSession(a.reference, {reference: 'boss'}, env);
+  expect(p, ra.coveredBy === COVER && ra.restartReason === undefined, `the first start's record: ${JSON.stringify(ra).slice(0, 300)}`);
+  // a second start without a reason: restart-reason-needed, retry-safe, nothing started
+  const before = Object.keys(h.data().agents).length;
+  let b = start();
+  expect(p, b.result === 'refused' && codes(b).includes('restart-reason-needed') && !codes(b).includes('overlap') && Object.keys(h.data().agents).length === before, `no reason: ${b.result} ${JSON.stringify(b.problems ?? '')}`);
+  // the earlier executor in a turn: executor-in-turn, even with a reason
+  status(a.reference, 'running'); b = start(['--restart-reason', 'the first ran out of context']);
+  expect(p, b.result === 'refused' && codes(b).includes('executor-in-turn') && Object.keys(h.data().agents).length === before, `in a turn: ${b.result} ${JSON.stringify(b.problems ?? '')}`);
+  // idle again: the restart closes the earlier executor first, with the reason, and records the reason
+  status(a.reference, 'idle'); b = start(['--restart-reason', 'the first ran out of context']);
+  const closed = h.data().agents[a.reference];
+  expect(p, b.result === 'started' && (b.closedFirst ?? []).some(c => c.startsWith(`${a.reference} closed (replaced by a restart: the first ran out of context)`)) && closed?.archived, `the restart: ${b.result} ${JSON.stringify(b.problems ?? b.closedFirst ?? '')} archived=${closed?.archived}`);
+  if (b.result === 'started') {
+    const rb = S.readSession(b.reference, {reference: 'boss'}, env);
+    expect(p, rb.coveredBy === COVER && rb.restartReason === 'the first ran out of context', `the restart's record: ${JSON.stringify(rb).slice(0, 300)}`);
+    expect(p, /closed earlier executor: \S+ closed \(replaced by a restart: the first ran out of context\)/.test(S.showStart(b, [])) , 'the start does not show the closed executor');
+  }
+  return p;
+});
+
+// Group 28 (C6 task 9.3, design D9 return 2): an executor's `return` and its blocked route reach the planner session with no
+// work id. `session return` has no work-id option (an unknown one is refused); the planner is found by the target alone.
+await group(28, 'an executor\'s return and its blocked route reach the planner with no work id', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g28'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({plan: {id: 'plan', name: 'planner', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'planner'}},
+    ex: {id: 'ex', name: 'executor', cwd: wt, status: 'running', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'executor'}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'ex'});
+  for (const ref of ['plan', 'ex']) { mkdirSync(A.requestDir(ref, env), {recursive: true}); writeFileSync(join(A.requestDir(ref, env), 'ready'), ''); }
+  A.store({adapter: 'pi', reference: 'plan'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.planning'}, profile: 'planner'}, {name: 'planner', env});
+  A.store({adapter: 'pi', reference: 'ex'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'}, profile: 'executor', startedBy: 'plan'}, {name: 'executor', env});
+  const tip = spawnSync('git', ['-C', wt, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).stdout.trim();
+  const sent = () => (h.data().agents.plan?.sent ?? []).length;
+  // a work-id option does not exist: refused as unknown, nothing delivered
+  let r = S.doReturn(['--target', 'change alpha', '--work', 'w-1'], {env, cwd: wt});
+  expect(p, r.result === 'refused' && sent() === 0, `a work id is accepted: ${JSON.stringify(r).slice(0, 300)}`);
+  expect(p, !/--work\b/.test(S.USAGE ?? readFileSync(join(K, 'bin/session.mjs'), 'utf8').match(/const USAGE = `[\s\S]*?`;/)[0]), 'the usage names a work-id option');
+  // the executor's plain return: delivered to the planner, by the target only
+  r = S.doReturn(['--target', 'change alpha'], {env, cwd: wt});
+  expect(p, r.result === 'delivered' && r.reference === 'plan' && sent() === 1, `the return: ${JSON.stringify(r).slice(0, 300)}`);
+  // the blocked route's return, as change.execute's route builds it apart: the action, the covered-by and the direction, no work id
+  h.add({plan: {...h.data().agents.plan, status: 'idle'}});
+  r = S.doReturn(['--target', 'change alpha', '--action', 'review.dispose', '--covered-by', 'route blocked of change.execute for change alpha', '--direction', `route ${tip}`], {env, cwd: wt});
+  const last = (h.data().agents.plan?.sent ?? []).at(-1) ?? '';
+  expect(p, r.result === 'delivered' && r.reference === 'plan' && /review\.dispose/.test(last) && !/work id|work-id/i.test(last), `the blocked route's return: ${JSON.stringify(r).slice(0, 300)} ${last.slice(0, 300)}`);
+  return p;
+});
+
 // Group 26 (C5 task 8.2, design D8): reviewer-dispatch for review.delivery: isolated (the first delivery review at Focused) with
 // its three criteria and the diff from the baseline at the delivery commit; in context at Verification; a reviewed commit that is
 // not the delivery commit is undecidable.

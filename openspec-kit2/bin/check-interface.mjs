@@ -258,19 +258,30 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   expect(p, st?.name === 'executor · change.execute · change add-x' && st.state.profile === 'executor' && st.state.startedBy === 'caller-1' && st.state.label.action === 'change.execute'
     && st.state.pair.model === 'claude-bridge/claude-sonnet-5-5' && st.state.pair.source === 'role worker, tier default' && st.state.unit === 'u1' && st.state.reason === 'fresh context' && st.state.ceiling === 30, `the stored state: ${JSON.stringify(st)}`);
   // The overlap check: an open session with the same target, action and profile, and no unit; --unit lets a second one start.
-  fixtureSession(sess, {cwd: wt, reference: 'agent-1', state: {label: {mode: 'GOVERNED', target: 'change add-x', action: 'change.execute'}, profile: 'executor', unit: 'u1'}});
-  stub.set({agents: {...stub.data().agents, 'agent-1': {...stub.data().agents['agent-1'], status: 'idle'}}});
-  r = start([...ok, '--unit', 'u1']);
-  expect(p, has(r, 'overlap') && /agent-1/.test(r.out), `overlap: ${r.out.split('\n')[1]}`);
-  r = start([...ok, '--unit', 'u2']);
+  // A worker's unit is a task of the plan, so the plan's tasks are written in the worktree (C6 D9: an executor follows the restart rule below).
+  mkdirSync(join(wt, 'openspec/changes/add-x'), {recursive: true});
+  writeFileSync(join(wt, 'openspec/changes/add-x/tasks.md'), '# Tasks\n\n## 1. Work\n\n- [ ] 1.1 A. Proof: node -e 1.\n- [ ] 1.2 B. Proof: node -e 1.\n- [ ] 1.3 C. Proof: node -e 1.\n');
+  const wk = ['--profile', 'worker', '--target', 'change add-x', '--action', 'execute.worker', '--approval', 'go ahead'];
+  r = start([...wk, '--unit', '1.1']);
+  const w1 = (/^reference: (\S+)$/m.exec(r.out) ?? [])[1];
+  expect(p, r.status === 0 && w1, `a worker start: ${r.status} ${first(r)}`);
+  fixtureSession(sess, {cwd: wt, reference: w1, state: {label: {mode: 'GOVERNED', target: 'change add-x', action: 'execute.worker'}, profile: 'worker', unit: '1.1'}});
+  stub.set({agents: {...stub.data().agents, [w1]: {...stub.data().agents[w1], status: 'idle'}}});
+  r = start([...wk, '--unit', '1.1']);
+  expect(p, has(r, 'overlap') && new RegExp(w1).test(r.out), `overlap: ${r.out.split('\n')[1]}`);
+  r = start([...wk, '--unit', '1.2']);
   expect(p, r.status === 0 && stub.data().workspaces.length === 1, `a second unit, in the workspace found: ${r.status} ${first(r)}`);
   // --replaces closes the replaced session once the new one has started.
-  r = start([...ok, '--unit', 'u3', '--replaces', 'agent-1']);
-  expect(p, r.status === 0 && /replaced session: closed/.test(r.out) && stub.data().agents['agent-1'].archived, `--replaces: ${r.out}`);
+  r = start([...wk, '--unit', '1.1', '--replaces', w1]);
+  expect(p, r.status === 0 && /replaced session: closed/.test(r.out) && stub.data().agents[w1].archived, `--replaces: ${r.out}`);
+  // C6 D9 return 1: a second executor start closes the open idle executor first (agent-1, made above), so one runs at a time
+  stub.set({agents: {...stub.data().agents, 'agent-1': {...stub.data().agents['agent-1'], status: 'idle'}}});
+  r = start([...ok, '--unit', 'u2']);
+  expect(p, r.status === 0 && /closed earlier executor: agent-1 closed \(replaced by a restart: /.test(r.out) && stub.data().agents['agent-1'].archived, `a second executor: ${r.out}`);
   // A failed place check: the session is stopped and closed, nothing is delivered.
   stub.set({cwdOverride: primary});
   const n0 = stub.calls().length;
-  r = start([...ok, '--unit', 'u4']);
+  r = start([...wk, '--unit', '1.3']);   // a worker: the executor started above is in a turn (C6 D9)
   const after = stub.calls().slice(n0).map(c => c[0]), newest = Object.keys(stub.data().agents).at(-1);
   expect(p, r.status === 1 && has(r, 'place-mismatch') && stub.data().agents[newest].archived && !after.includes('send') && after.slice(after.lastIndexOf('inspect')).filter(c => !['inspect'].includes(c)).join(',') === 'stop,archive',
     `a failed place check: ${first(r)} ${after.join(',')}`);

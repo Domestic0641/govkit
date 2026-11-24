@@ -153,12 +153,12 @@ D6 and D8 are the specification.
 
 D7 and D9 are the specification.
 
-- [ ] 9.1 Remove the three `(C6)` stops (D7); any not-built assertion still left uses the test-only action id from 5.1. Proof: Automated Evidence 7; `grep -rn "(C6)" K/bin` is empty. Depends on: 8.3.
-- [ ] 9.2 Return 1: the executor restart under one `plan passed` (`--restart-reason`, `restart-reason-needed`, `executor-in-turn`, the closing of the earlier executor, the run block's restart lines). Add one traced sentence each to F's `plan passed` and `sessions.launches`. Proof: Automated Evidence 8, first item. Depends on: 9.1.
-- [ ] 9.3 Return 2: a `check-session` case shows that an executor's `return` and its blocked route reach the planner with no work id. Proof: Automated Evidence 8, second item. Depends on: 9.1.
-- [ ] 9.4 Return 3: `change.write`'s start prints the latest disposition's Owner direction. Change F's `write-plan` and `review.planning` (j), traced. Proof: Automated Evidence 8, third item. Depends on: 9.1.
-- [ ] 9.5 Return 4: add `## Execution direction` to `K/templates/research/plan.md`; make `packetOf` carry it; change F's `idea.research` text, traced. Proof: Automated Evidence 8, fourth item. Depends on: 9.1.
-- [ ] 9.6 Run the checkers. Commit this group.
+- [x] 9.1 Remove the three `(C6)` stops (D7); any not-built assertion still left uses the test-only action id from 5.1. Proof: Automated Evidence 7; `grep -rn "(C6)" K/bin` is empty. Depends on: 8.3.
+- [x] 9.2 Return 1: the executor restart under one `plan passed` (`--restart-reason`, `restart-reason-needed`, `executor-in-turn`, the closing of the earlier executor, the run block's restart lines). Add one traced sentence each to F's `plan passed` and `sessions.launches`. Proof: Automated Evidence 8, first item. Depends on: 9.1.
+- [x] 9.3 Return 2: a `check-session` case shows that an executor's `return` and its blocked route reach the planner with no work id. Proof: Automated Evidence 8, second item. Depends on: 9.1.
+- [x] 9.4 Return 3: `change.write`'s start prints the latest disposition's Owner direction. Change F's `write-plan` and `review.planning` (j), traced. Proof: Automated Evidence 8, third item. Depends on: 9.1.
+- [x] 9.5 Return 4: add `## Execution direction` to `K/templates/research/plan.md`; make `packetOf` carry it; change F's `idea.research` text, traced. Proof: Automated Evidence 8, fourth item. Depends on: 9.1.
+- [x] 9.6 Run the checkers. Commit this group.
 
 ## 10. The publishing path, the policy and the withdrawn-change branch
 

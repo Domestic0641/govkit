@@ -381,3 +381,53 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 - **`check-all.mjs`:** all nine checkers passed, total 326.0 s on 4 cores.
   - `check-execute`: 14 groups, 0 problems, **35.3 s** inside `check-all.mjs`. That is a paired difference of −29.1 s against 64.4 s at `ed7dfaa22`, and it is back inside group 7's 35–38 s. Its 60 s limit is unchanged.
   - `check-complete`: 17 groups, 0 problems, 290.7 s. Groups 15–17 took 19.8 s, 13.2 s and 0.4–10 s in the earlier runs. `check-complete` has no time limit.
+
+## 9.1 The `(C6)` stops removed
+
+- **Built:** the three `(C6)` suffixes in `K/bin/action.mjs` are gone. These are the route's `not-built` stop, the executor's `not-built` return and `settleDestination`'s stop. The generic `not-built (stop)` stays for actions F declares but K does not build. Every not-built assertion uses the test-only action id `test.not-built` from 5.1. Two stale checker comments were corrected: `check-actions` group 27 and `check-execute` group 13.
+- **Automated Evidence 7:** `check-actions` groups 5, 16 and 27 are ok: findings and blocked continue to `review.dispose` here. `check-execute` group 13 is ok: blocked apart returns to the planner, and `delivery passed`, findings and blocked from `review.delivery` hand on. Neither shows `not-built` output.
+- **`grep -rn "(C6)" K/bin`:** empty.
+
+## 9.2 Return 1: executor restarts under one `plan passed`
+
+- **Built** (`K/bin/session.mjs`, `K/bin/lib/session-ops.mjs`, `K/bin/lib/execute.mjs`):
+  - An executor start for `change.execute` is no longer checked by `overlap`. It is checked by the restart rule:
+    - `executor-in-turn (retry-safe)` while another executor of the change is running;
+    - `restart-reason-needed (retry-safe)` when an earlier executor was started under the same `--covered-by` and `--restart-reason` is missing.
+  - An admitted start first closes each open idle or stopped executor of the change, with the reason "replaced by a restart: <reason>". The output prints `closed earlier executor: …`.
+  - The stored state keeps `coveredBy` and `restartReason`, and `session read` returns them.
+  - `change.execute`'s run block prints each executor's restart reason, then a line `executor restarts under a plan passed:` listing each restart, or `none`.
+  - The usage line names `--restart-reason`.
+- **F:** one sentence was added to `sessions.launches` ("No second session for the same work") and one to `review.planning`'s `execute-now-or-hold` ("Where execution runs"). Each is traced under "New text" in `K/trace/table/rules.md` and `actions.md`. `trace.mjs check`: 0 problems. `check-framework`: no FAIL.
+- **Automated Evidence 8, first item:**
+  - `check-session` group 27 is ok. It shows the first start recorded with `coveredBy`, and a second start without a reason refused `restart-reason-needed` with nothing started. With the earlier executor running, the start is refused `executor-in-turn`. Idle again, the start closes it (archived) with the reason, and records the reason.
+  - `check-execute` group 6 is ok: it shows the run block's restart lines and the `none` line.
+  - The refusal after a new plan commit is C5's `no-plan-passed` and `plan-moved` (`check-execute` group 5, unchanged).
+
+## 9.3 Return 2: an executor's return with no work id
+
+- **Automated Evidence 8, second item:** `check-session` group 28 is ok. It uses a fake harness with an idle planner and a running executor of change alpha, with the executor as the caller.
+  - `session return --work w-1` is refused as an unknown option, and nothing is delivered. The usage names no work-id option.
+  - `session return --target "change alpha"` is delivered to the planner, found by the target alone.
+  - The blocked route's return, with the arguments `change.execute`'s route builds apart (`--action review.dispose --covered-by "route blocked of change.execute for change alpha" --direction route <tip>`), is delivered to the planner. The packet names `review.dispose` and carries no work id.
+- **No code change:** K already had no work-id option. The v1 workaround stays a known limitation of today's kit, as D9 says. Live (e) shows the return.
+
+## 9.4 Return 3: the Owner direction at `change.write`'s start
+
+- **Built:** `ownerDirectionBlock` (`K/bin/lib/dispose.mjs`) is printed in `change.write`'s run block (`K/bin/action.mjs`). It reads the latest `review disposition` entry of the change ledger in the worktree and prints its `## Owner direction` section with the entry's number and route. Unless the section is `none`, it adds the line telling the writer to carry the direction, in the owner's words and citing the entry, into `design.md`'s `## Execution direction` (`write-plan`). With no disposition entry it says so.
+- **F:** `write-plan`'s "The execution direction" gains one sentence. `review.planning`'s `plan-faithful` (j) now names "the Owner direction sections of the disposition entries" among the sources. Both are traced in `K/trace/table/actions.md`: a new "New text" row for `change.write`, and the (j) row's quote and source updated. `trace.mjs check`: 0 problems. `check-framework`: no FAIL.
+- **Automated Evidence 8, third item:** `check-complete` group 18 is ok. After `correct plan` with an Owner direction, `change.write`'s card prints the direction with entry 7 and the carry line. With `none`, it prints `none` and no carry line. Live (e) shows that the direction lands in the revised plan.
+
+## 9.5 Return 4: the research plan's Execution direction
+
+- **Built:**
+  - `K/templates/research/plan.md` gains `## Execution direction` before `## Questions`. `record.mjs write` now makes that empty section in a new plan entry.
+  - `planUnits` (`K/bin/lib/research-units.mjs`) reads the plan entry's section. `packetOf` appends it to every unit's packet, under "Execution direction (the research plan's, for every unit):". An empty section reads `none`. A plan written without the section says it has none.
+  - `research.execute`'s card, here or in a worker apart, prints the packet and so carries the direction.
+- **F:** `idea.research`'s `plan-questions` gains the item "The execution direction": write it as `change.write` writes a design's. The item is traced under "New text" in `K/trace/table/actions.md`. `trace.mjs check`: 0 problems.
+- **Automated Evidence 8, fourth item:** `check-actions` group 17 is ok. A two-unit plan with a direction gives both packets the direction in full, and `research.execute`'s card for u2 prints it. An empty section gives `none`. A plan with no section says so. The live proof is R2b's.
+
+## 9.6 Group 9 checkers
+
+- `check-interface` group 2 was updated for the executor restart rule (9.2). Its overlap, second-unit and `--replaces` cases now use worker starts with plan tasks as units. A new case shows that a second executor start closes the idle earlier executor. The failed place check now uses a worker start, because the executor started just before it is in a turn.
+- `check-all`: all 9 checkers ok, 363.6 s in total; `check-execute` 40.6 s (under 60 s).

@@ -29,7 +29,7 @@ import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
 import {archivedRoute, notAcceptedCheck} from './lib/complete-route.mjs';
-import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr} from './lib/dispose.mjs';
+import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
 import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
@@ -182,7 +182,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
+    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -364,14 +364,13 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     if (plan.kind === 'end' && r.name === 'hold' && action === 'review.planning') { out.push('outcome: held until the owner starts it.', ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 0, commit: made}; }
     if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
     if (plan.kind === 'not-built') {
-      const item = ['review.dispose', 'change.complete'].includes(r.to) ? ' (C6)' : '';
-      // C5 D9: an executor's blocked route returns to the planner session, which then stops at review.dispose
+      // C5 D9: an executor's blocked route to an action not built returns to the planner session, which then stops there
       if (exec && state?.profile === 'executor' && made) {
         const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', `route ${r.name} of ${action} for ${target}`, '--direction', `route ${made}`], {env, cwd});
-        out.push(`return: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.problems ? `: ${rr.problems.join('; ')}` : ''}`, `not-built (stop): osgk ${r.to} is not built yet${item}. The route is committed and returned to the planner session, which stops there; your turn ends.`);
+        out.push(`return: ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.problems ? `: ${rr.problems.join('; ')}` : ''}`, `not-built (stop): osgk ${r.to} is not built yet. The route is committed and returned to the planner session, which stops there; your turn ends.`);
         return {output: out.join('\n'), exit: 1, commit: made, returned: rr};
       }
-      out.push(`not-built (stop): osgk ${r.to} is not built yet${item}. The route is committed.`, ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 1, commit: made};
+      out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`, ...(relay ? [relay] : [])); return {output: out.join('\n'), exit: 1, commit: made};
     }
     if (plan.kind === 'return') {
       const rr = launch.doReturn(['--target', target, '--action', r.to, '--covered-by', plan.coveredBy, ...(exec && made ? ['--direction', `route ${made}`] : [])], {env, cwd});
@@ -608,7 +607,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     return {commit: made, followUp, ...settleDestination({to, entry, slug, action, commit: made, ownerWords, me, find, launch, env, cwd, repo, out})};
   }
   if (plan.kind === 'end') { out.push(`outcome: ${r.to}.`); return {output: out.join('\n'), exit: 0, commit: made}; }
-  if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet${['review.dispose', 'change.complete'].includes(r.to) ? ' (C6)' : ''}. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
+  if (plan.kind === 'not-built') { out.push(`not-built (stop): osgk ${r.to} is not built yet. The route is committed.`); return {output: out.join('\n'), exit: 1, commit: made, approval}; }
   if (plan.line && !made && !made1) out.push(`the reset line was not written: this route committed nothing (Osgk-Context: ${plan.line}).`);
   if (plan.kind === 'return') {
     // Kind 3: the work goes to the target's planner session, open or closed (D4), and this session's turn ends.
@@ -663,7 +662,7 @@ function changeExists(repo, name) {
 // none, a fresh planner session starts in the entry action. Both carry the packet and the direction `route <commit>`.
 export function settleDestination({to, entry, slug, action, commit, ownerWords, me, find, launch, env, cwd, repo, out}) {
   if (!ACTIONS.includes(entry)) {
-    out.push(`not-built (stop): osgk ${entry} is not built yet${['review.dispose', 'change.complete'].includes(entry) ? ' (C6)' : ''}. The route is committed.`);
+    out.push(`not-built (stop): osgk ${entry} is not built yet. The route is committed.`);
     return {output: out.join('\n'), exit: 1};
   }
   const words = String(ownerWords ?? '').replace(/\s+/g, ' ').trim(), by = `route elsewhere of ${action} for idea ${slug}`;
