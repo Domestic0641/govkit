@@ -96,7 +96,7 @@ Inventory of assertion sites per group before any rework: `evidence/inventory-be
 | actions 23 | 11 | p.push 1, expect 4, refused 6 | a774a691fd | 1696 git, 86 openspec starts |
 | execute 6 | 16 | expect 16 | c42c22bd0a | 932 git, 24 openspec starts |
 
-Solo time and spawn counts for each group are in the profile table above. Process spawns dominate every group (`spawnSync` is 85-99% of each CPU profile except session 12); a spawn costs about 2.8 ms from a small parent and 12 ms or more from a 200 MB parent.
+Per-group times and spawn counts are in the profile table above; they come from each group run on its own with little else running, not from a time "alone" in the `check-execute` sense (see Task 8.3). Process spawns dominate every group (`spawnSync` is 85-99% of each CPU profile except session 12); a spawn costs about 2.8 ms from a small parent and 12 ms or more from a 200 MB parent.
 
 `check-interface` group 9 before the rework: `evidence/group9-before.txt`: 106 captured operation outputs from 16 commands (`bin/model-roles.mjs` with no args, `--frob`, `--help`, `--profile`; `bin/osgk.mjs model-roles` and `session`; `bin/session.mjs` with no args, branch, close, find, frob, read, return, send, start, wait). The rework must keep these.
 
@@ -177,3 +177,12 @@ Solo time and spawn counts for each group are in the profile table above. Proces
 - **Mistyped group:** `check-all framework execute:99` still reports "group 99 of execute printed no result line" and exits 1.
 - **Line check:** all `execute` lines (189–203 of `after-d8.txt`) come after the last line of any other checker (188).
 - **Targeted tests before the `execute:` commit:** the full `node bin/check-all.mjs` above (covers the changed runner and every checker), and the `execute:99` refusal run. `openspec validate --strict` passes.
+
+## Review round 1 corrections (RF1, RF3, RF4, RF5, RF6)
+
+- **RF1, task 7.1:** no merge with `main` happened after task 1.1 (the only merge on the branch is `e9539a5b6`, task 1.1), so there was nothing to rerun; 7.1 was ticked on that basis. `main` has since moved; Change Complete merges and checks it.
+- **RF3:** `check-execute.mjs` restarts itself once under `--jitless --no-expose-wasm` when run without those flags. This is an implementation detail beyond the plan, inside the envelope: runtime flags only, no assertion changed. Its "alone under 60 s" proof (Task 8.3, 9.1) relies on it. The README row for `check-execute` now says so.
+- **RF4:** `check-all` runs `actions` and `execute` with the same flags, which D5 did not list. A disclosed D5 deviation: no assertion changed, but a failure that only shows with JIT or Wasm enabled would not show in `check-all`. The README `check-all` row now says so.
+- **RF5, limitation (Task 9.1):** the D8 proof is a single passing run on a quiet host (load 0.7). That satisfies 9.1, but the 305 s → 224 s comparison mixes the change with different host load, so it is not a clean measure of D8 alone.
+- **RF6:** the "solo time" wording in Task 2.2 now says what it measures (each group alone on a lightly loaded host). RF2 was corrected in `design.md` by the planner.
+- **Checks:** `node openspec-kit2/bin/check-all.mjs framework`: ok, no failures (2.2 s); `openspec validate speed-up-framework-test-scripts --strict`: valid.
