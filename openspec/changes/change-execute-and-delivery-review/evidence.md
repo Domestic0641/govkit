@@ -471,3 +471,33 @@ This time the cause was not the kit or the driver. The executor used its own dis
 - **`b-l6`, the final scoring:** live pass S1, S2, S3, S5, B-T, B-D, B-W, B-R, B-8. Scripted, not live (the D12 stand-in, `R/b-l6-standin/rehearse.out`, 0 problems): B-S, B-F and **S4** (no stop happened live; S4 is reported with the stand-in rows, as round 9 directs).
 - **Checkers:** check-actions 0 problems; check-execute 14 groups, 0 problems, 59.6 s; check-records, check-session, check-interface and check-server 0 problems; check-framework passed.
 - **Rehearsals:** `rehearse.mjs --only=b` 0 problems. `--only=c` passes every row but C-2, which has no run (b) to compare against when run alone. The default rehearsal (run a and B5) reports 2 problems, A8 and the budget row. The same 2 fail at `4e96c5792` without these edits (a detached copy at that commit, `--only=a`), so they predate this work and do not touch runs (b) or (c). They are recorded here and not fixed under task 11.3.
+
+### Task 11.3: run `c-l2` (live), the one repeat of run (c)
+
+- **Commands:** `C5_BUDGET=34 C5_RUN_SESSIONS=1 OSGK_OPENSPEC_CLI=<the 1.14.1 runtime> node driver.mjs start c-l2` (the brief's `start: rebuild` rebuilds T), then `say c-l2 approve-intent`, `say c-l2 approve-meaning`, `end c-l2`. The first `start` refused before any session because `OSGK_OPENSPEC_CLI` was unset ("no session started"). It was set and run again.
+- **Session:** planner `022ebbe6` (pi, claude-bridge/claude-sonnet-5-5 medium), asked and observed. That is 1 session, and the budget counts **33 of 34**. No executor or worker session was started.
+- **Route commits on T:** `ee73e5a`/`73ce9e2` meaning written, `3cabb7e` plan written, `4a58128` plan passed ("execute now", `--where here`), `55c55c0` tasks done, `49880f6` delivery passed, all by `022ebbe6`. This time the design at `3cabb7e` holds the Execution direction section quoting the owner ("keep its execution and review in this session if the procedure allows it").
+- **Rows (`R/c-l2/verify.json`):** pass S1, S2, S3, S4 (stop commit `49880f6`), S5 (compacted after 57 tool results), C-T (7 of 7 ticks by the planner, each after a passing Verification), C-1 (one session from plan passed to delivery passed), C-2 (the same routes as `b-l6`: tasks done, delivery passed, plan passed; the same entry kinds: evidence, origin, review) and C-3 (the review says it is not independent).
+- **Failed row, C-D:** the delivery review passed, but the verifier found none of done items 1 to 4 named ("named: none"). The review's `outcome-evidenced` line cites each item by the idea's own label ("Done 1: entry 8 … Done 2: entry 9 … Done 3: entry 10 … Done 4: left out for the stated reason"), not as "done item N". Whether C-D's pattern should also read "Done N" is a scoring decision this session may not make, so C-D stays failed and is returned to the planner by name. No further run.
+- **Comparison with run (b):** run (c) took the same records and route commits as `b-l6` (C-2), in one session instead of `b-l6`'s five, with no `change.execute` start apart.
+
+### Task 11.4: acting on the results
+
+- **Setup defects:** none in `c-l2`. The `OSGK_OPENSPEC_CLI` refusal stopped the driver before any session and is not a run.
+- **Returned to the planner by name, unrepeated:**
+  - **C-D** (`c-l2`): see above.
+  - **`b-l6`:** B-S, B-F and S4 pass only scripted, not live (the D12 stand-in).
+- **Level marks (D3):** no run shows a task going wrong for lack of a level mark, so nothing is returned to the owner on that ground.
+
+### Task 11.5: `K/templates/examples/execution-run.md`
+
+- **Written from run (b)'s records.** `b-l6` had no live stop, so the two entries come from run (b)'s scripted stand-in (`rehearse.mjs --only=b --keep`, kept at `/tmp/c5-rehearse-RrllcB`; T's commit `10ae8dd`). They are labelled "scripted, not live" in the file's comment.
+  - Entry 3 is the staged review disposition with the `## Execution stop` section that `osgk execution-stop` wrote.
+  - Entry 4 is the worker's evidence entry for task 1.1, with the Verification the executor added before it ticked.
+  - The comment quotes the re-entry reading and the tick output from that run, and names `b-l6`'s live reading for executor `c6982980`.
+- **Proof:** `check-records` group 2 (examples round-trip) parses, validates and writes back every entry in the file: 0 problems. The file was also built by parsing and writing back through `records.mjs` (round-trip true, no validation problems).
+- **Rehearsal note:** this kept run of `--only=b` reported 1 problem, B-T, B-D, B-W and B-F, with B-S and B-R passing. After `revise`, the canned planner's `review.planning --route 'plan passed'` was refused `label-elsewhere` ("this session is in change.write"). A worker's `[osgk session return]` arrived during that turn of the fake harness. The run just before it, on the same code, reported 0 problems, so this is a timing race in the scripted harness, not in K. It is recorded here and not fixed.
+
+### Task 11.6: the checkers
+
+- check-actions 0 problems; check-execute 14 groups, 0 problems (59.6 s); check-records 0 problems (run again after 11.5); check-session, check-interface and check-server 0 problems; check-framework passed (run again after 11.5); `trace.mjs check` 0 problems.
