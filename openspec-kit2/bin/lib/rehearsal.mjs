@@ -23,7 +23,7 @@ import * as Store from './practice-store.mjs';
 const folderOf = (wt, name) => join(wt, 'openspec', 'changes', name);
 
 // ---- plan-readiness's check 6 (C4 design D4), unchanged
-const deltaFiles = dir => { const out = []; const walk = d => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.md')) out.push(p); } }; if (existsSync(dir)) walk(dir); return out; };
+export const deltaFiles = dir => { const out = []; const walk = d => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.md')) out.push(p); } }; if (existsSync(dir)) walk(dir); return out; };
 // The requirements of a spec or a delta section: [{name, scenarios: [names]}].
 function requirements(text) {
   const out = []; let cur = null;

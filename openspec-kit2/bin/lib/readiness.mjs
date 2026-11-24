@@ -1,15 +1,15 @@
 // plan-readiness (change change-write-and-planning-review, design D4): whether a change's plan in its worktree is ready for
 // review. Each failing check adds one exact line; any line means not ready. Reads the worktree's files, the approval commit
-// (approvalCommit) and the idea's records on `ideas`. Writes nothing in the repository; the archive rehearsal (check 6) works
+// (approvalCommit) and the idea's records on `ideas`. Writes nothing in the repository; the archive rehearsal (check 6, from rehearsal.mjs) works
 // in a temporary copy under the system's temporary folder and removes it. Node built-ins only.
-import {existsSync, readFileSync, mkdtempSync, cpSync, rmSync, readdirSync, statSync} from 'node:fs';
-import {join, relative, sep} from 'node:path';
-import {tmpdir} from 'node:os';
+import {existsSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {approvalCommit} from './chain.mjs';
 import * as O from './openspec.mjs';
+import {rehearseSubset, deltaFiles} from './rehearsal.mjs';
 import {sameButDirection, hasDirectionSection} from './execution-direction.mjs';
 
 const folderOf = (wt, name) => join(wt, 'openspec', 'changes', name);
@@ -35,61 +35,8 @@ export function doneItems(repo, name, ledgerText) {
   return {idea, items};
 }
 
-// ---- check 6: the archive rehearsal
-const deltaFiles = dir => { const out = []; const walk = d => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.md')) out.push(p); } }; if (existsSync(dir)) walk(dir); return out; };
-// The requirements of a spec or a delta section: [{name, scenarios: [names]}].
-function requirements(text) {
-  const out = []; let cur = null;
-  for (const l of String(text).split('\n')) {
-    const r = l.match(/^### Requirement:\s*(.+?)\s*$/), s = l.match(/^#### Scenario:\s*(.+?)\s*$/);
-    if (r) out.push(cur = {name: r[1], scenarios: []});
-    else if (s && cur) cur.scenarios.push(s[1]);
-    else if (/^## /.test(l)) cur = null;
-  }
-  return out;
-}
-const section = (text, op) => { const m = String(text).split(/^(?=## )/m).find(p => new RegExp(`^## ${op} Requirements`).test(p)); return m ?? ''; };
-const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
-// Runs the rehearsal. Returns {ok, deltas, lines: [failure…], note}.
-export function rehearse({wt, name, env = process.env}) {
-  const folder = folderOf(wt, name), deltas = deltaFiles(join(folder, 'specs'));
-  if (!deltas.length) return {ok: true, deltas: 0, lines: [], note: 'no deltas'};
-  const lines = [];
-  let tmp = null;
-  try {
-    tmp = mkdtempSync(join(tmpdir(), 'osgk-rehearsal-'));
-    // the copy: the accepted specs and this change, its drafts/ left out (open item 33)
-    const src = join(wt, 'openspec'), dst = join(tmp, 'openspec');
-    if (existsSync(join(src, 'specs'))) cpSync(join(src, 'specs'), join(dst, 'specs'), {recursive: true});
-    if (existsSync(join(src, 'config.yaml'))) cpSync(join(src, 'config.yaml'), join(dst, 'config.yaml'));
-    if (existsSync(join(src, 'schemas'))) cpSync(join(src, 'schemas'), join(dst, 'schemas'), {recursive: true});
-    const drafts = join(folder, 'drafts');
-    cpSync(folder, join(dst, 'changes', name), {recursive: true, filter: p => p !== drafts && !p.startsWith(drafts + sep)});
-    // the scenario comparison, for each MODIFIED requirement, before the archive changes the copy
-    for (const f of deltas) {
-      const cap = relative(join(folder, 'specs'), f).split(sep)[0], accepted = join(dst, 'specs', cap, 'spec.md');
-      const was = existsSync(accepted) ? requirements(readFileSync(accepted, 'utf8')) : [];
-      for (const r of requirements(section(readFileSync(f, 'utf8'), 'MODIFIED'))) {
-        const prior = was.find(x => x.name === r.name);
-        for (const d of dupes(r.scenarios)) lines.push(`rehearsal: ${cap} MODIFIED "${r.name}" repeats the scenario name "${d}"`);
-        if (prior) for (const s of prior.scenarios.filter(s => !r.scenarios.includes(s))) lines.push(`rehearsal: ${cap} MODIFIED "${r.name}" drops the accepted scenario "${s}" with no REMOVED operation`);
-      }
-    }
-    const v = O.run(['validate', name, '--type', 'change', '--strict'], {cwd: tmp, env});
-    if (!v.ok) lines.push(`rehearsal: ${v.call} failed:\n${(v.stdout + v.stderr).trimEnd()}`);
-    else {
-      const a = O.run(['archive', name, '--yes'], {cwd: tmp, env});
-      if (!a.ok) lines.push(`rehearsal: ${a.call} failed:\n${(a.stdout + a.stderr).trimEnd()}`);
-      else for (const f of deltas) {
-        const cap = relative(join(folder, 'specs'), f).split(sep)[0], p = join(dst, 'specs', cap, 'spec.md');
-        if (!existsSync(p)) { lines.push(`rehearsal: after the archive, specs/${cap}/spec.md does not exist`); continue; }
-        for (const r of requirements(readFileSync(p, 'utf8'))) for (const d of dupes(r.scenarios)) lines.push(`rehearsal: after the archive, ${cap} "${r.name}" repeats the scenario name "${d}"`);
-      }
-    }
-  } catch (e) { lines.push(`rehearsal: could not be set up: ${e.message.split('\n')[0]}`); }
-  finally { if (tmp) rmSync(tmp, {recursive: true, force: true}); }
-  return {ok: !lines.length, deltas: deltas.length, lines: [...new Set(lines)], tmp};
-}
+// ---- check 6: the archive rehearsal, the readiness subset of the one rehearsal library (C6 design D2)
+export const rehearse = opts => rehearseSubset(opts);
 
 // ---- the whole check. opts: {repo (the primary checkout), wt (the change's worktree), name, env}
 export function readiness({repo, wt, name, env = process.env}) {

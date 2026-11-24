@@ -95,3 +95,14 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - **failed restoration:** regenerating from a source without the change is `restoration-failed` and changes nothing;
   - the command's `--compare-synced` and `--restore` work, and with no saved result it stops `no-practice-result (stop)`;
   - no temporary copy or checkout is left behind.
+
+## 3.3 readiness on the one rehearsal library
+
+- **Change:** `K/bin/lib/readiness.mjs` no longer holds a rehearsal. Its `rehearse` is `rehearseSubset` from `rehearsal.mjs`, and `deltaFiles` is imported from there too. Its unused imports were removed.
+- **Byte identity:** `OSGK_READINESS_BASELINE=/tmp/c6w/rb-new node K/bin/check-actions.mjs 20 21` → 0 problems. `diff -r R/readiness-baseline /tmp/c6w/rb-new` finds no difference across all 17 results, so the digests are those recorded in 3.1.
+- **Captured-evidence refusal:** `check-complete --only=6` → ok; the preserved-evidence claim still refuses `preserved-evidence-unsupported`.
+
+## 3.4 Checkers, group 3
+
+- `check-framework`, `check-actions` (the whole set, including the readiness and `plan written` groups), `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`: 0 problems. `check-complete`: 6 groups, 0 problems, 43.8 s.
+- `check-execute`: 14 case groups, 0 problems. Its own 60-second bound failed (78.2 s). To separate this from the change, the same checker was run at the plan-review base `45a358469` in a temporary detached worktree, under the same load (average 6 to 9): 85.3 s, the same failure. The overrun is in the base, not in this delivery. **Open for the planner:** `check-execute`'s 60-second bound fails on this host under concurrent load. This change does not alter the bound.
