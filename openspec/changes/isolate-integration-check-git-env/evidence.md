@@ -50,3 +50,10 @@
 
 - `node --import ./tests/support/git-isolation.mjs --test tests/openspec-archive-rehearsal.test.mjs`: 4 pass, 0 fail.
 - `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change isolate-integration-check-git-env --target-ref main --run-integration-check --json` on `dda39c2eb` (tasks 5.1 and 5.2 committed): `status: passed`, `integrationCheck.status: pass`, 2 m 40 s wall. The Kit's own declared check ran in the private repository. Suite mode as in 4.1 (full); `./osgk-test` not needed.
+
+## Completion: practice archive and pre-integration check
+
+- Accepted checkpoint A = `bce43ebe01674402004e87a5eb23145b48b30aa0`; target T = `aa3ed0a89dc1e1cbb2d3a3305aaa2487d3610e36` (`main`, equal to the planning base). Standalone change: origin-item Done Status edit is a no-op. No large tests were added: nothing to dispose of.
+- `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change isolate-integration-check-git-env --target-ref aa3ed0a89 --run-integration-check --json`: `passed`. Whitespace checks (synchronized specs, prospective integration) had no findings. `specCombination` passed: `openspec/specs/change-completion/spec.md` `b576e57c…da872` and `openspec/specs/project-integration-check/spec.md` `78e10716…01697` match their expected digests.
+- `integrationCheck`: status `pass`, checked tree id `6675dc9e37036ab40b18b8e5ec5e362dd9017aea`, T commit `aa3ed0a89`, declaration from T (digest `a614c071…fb74a`), `node scripts/pre-integration-check.mjs` exit 0 in 148.5 s. Change-branch declaration identical to T's.
+- Saved rehearsal JSON (outside the repository): `/tmp/osgk-complete-iicge/rehearsal.saved.json`.
