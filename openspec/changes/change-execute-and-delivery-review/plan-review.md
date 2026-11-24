@@ -296,3 +296,29 @@ Checked here: D12 still said "At most 30" and "after the first tick". Neither `d
 ### Round 8 review (context-integrated, bounded)
 
 The corrected D12, D14, proposal and tasks 10.3, 10.4, 11.2 and 12.3 were read against each finding. `validate --strict` passes. No new defect. **Result: stable.** Execution resumes at task 10.3.
+
+## Round 9: Execute escalation 6 (task 11.3, run (c))
+
+### Preflight
+
+- **Entry:** the executor (`6c1ff3d9`) stopped blocked at `faf656ba5`, clean. It reported in its own session, not through the helper. `return` needs a work id, and a change's executor has none, so the launch note's instruction could not be followed. The owner pointed the planner to it ("check the executor. its lbocked").
+- **Done and checked:** D14 is built and checked (`ff9b902fb`). Run `b-l6` reached the interruption live: two workers started, and the fresh executor collected their work (B-R passed live). The executor finished before the correction could be staged, so B-S and B-F take the scripted stand-in, as approved in advance (0 problems).
+- **Two rows failed in `b-l6`:**
+  - S4: no stop happened live. It belongs with the stand-in rows.
+  - B-D: the review named the done items as a range ("done items 1-6"), and the verifier's pattern takes only single items. That is a verifier defect.
+- **Run (c), 1 session (32 of 34):**
+  - The T planner (Sonnet 5.5 medium) was shown `change.write`'s Execution direction step, but wrote no section.
+  - Its own plan review, check (j), correctly found that the owner's "keep its execution and review in this session if the procedure allows it" was not in the plan.
+  - The way back to the plan is `review.dispose`, which belongs to C6, so the change is held there. That stop is the agreed behaviour of a route into C6.
+
+### Stage 2 disposition (cycle 1 of 2 for this blocker; no owner question)
+
+- **A correction within D14**, which already says "With no direction the section reads 'none'":
+  - `plan-readiness` refuses a `design.md` that has no `## Execution direction` section.
+  - A missing section then stops the writer before review, instead of after it.
+- **A verifier correction:** B-D accepts a named range. `b-l6` is rescored from its records, with the change disclosed. S4 is reported with the stand-in rows.
+- **One repeat of run (c),** at most 1 session (33 of 34). A miss is a failed row returned by name.
+- **Routed:**
+  - The helper gap (a change's executor cannot `return`) is recorded for delivery review as a follow-up.
+  - The usability faults from `b-l6`'s failed tool calls wait for the owner's answer: the change name taken from the label, the missing-tests message, `rule <action>`, and `record-header`'s label.
+- **Coverage:** `bounded`. In context, the corrected D14 and task 11.3 were read against the records. `validate --strict` passes. **Stable.**
