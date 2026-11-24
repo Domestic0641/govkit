@@ -13,16 +13,27 @@ import {ideasRead} from './lib/state.mjs';
 
 // C3b design D7: in a session with a GOVERNED label the header's target, action, session, base and date come from the label, the
 // reference, Git and the clock, and an option the label supplies is refused. Under a change.propose label, --change <name> is
-// accepted for an entry of the change ledger inside that change's worktree. `route` is `pending` when not given. Outside a
-// session, or under a label that is not GOVERNED, the options work as before (route pending when not given).
+// accepted for an entry of the change ledger inside that change's worktree; so it is in a planner session under any other label
+// naming an idea, for a change that idea became (task 11.7 (d)). `route` is `pending` when not given. Outside a session, or
+// under a label that is not GOVERNED, the options work as before (route pending when not given).
 const SUPPLIED = ['idea', 'change', 'action', 'session', 'base', 'date'];
 export function headerFromLabel(flags, {me = caller(), cwd = process.cwd()} = {}) {
   flags.route ??= 'pending';
   if (!me.reference) return flags;
-  const label = currentState(me).state?.label;
+  const st = currentState(me).state, label = st?.label;
   if (label?.mode !== 'GOVERNED') return flags;
   const [kind, name] = label.target.split(' ');
-  const originChange = label.action === 'change.propose' && flags.record === 'change-ledger' && flags.change !== undefined;
+  // Task 11.7 (d): in a planner session under a label naming an idea, an entry of the change ledger of a change that idea became takes the change from
+  // --change or the file's path (openspec/changes/<name>/ledger.md); the change's origin entry must name the idea.
+  const pathChange = /(?:^|\/)openspec\/changes\/([^/]+)\/ledger\.md$/.exec(String(flags.file ?? ''))?.[1];
+  const ideaPlanner = kind === 'idea' && label.action !== 'change.propose' && st?.profile === 'planner';
+  if (ideaPlanner && flags.record === 'change-ledger') {
+    flags.change ??= pathChange;
+    let origin = null; try { origin = parseRecord(readFileSync(flags.file, 'utf8')).entries.find(e => e.header.some(h => h.key === 'kind' && h.value === 'origin')); } catch { /* no file */ }
+    const from = origin?.header.find(h => h.key === 'idea')?.value;
+    if (!flags.change || from !== name) throw new Error(`not-this-idea (retry-safe): this session's label names idea ${name}; an entry of a change ledger under it needs --change <name> or a file openspec/changes/<name>/ledger.md whose origin entry names idea ${name}${flags.change ? ` (change ${flags.change}'s origin names ${from ?? 'no idea'})` : ''}`);
+  }
+  const originChange = flags.record === 'change-ledger' && flags.change !== undefined && (label.action === 'change.propose' || ideaPlanner);
   const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange));
   if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
   if (originChange) {
