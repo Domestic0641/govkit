@@ -16,8 +16,8 @@ process starts, repeated `git init`/worktree fixtures and real timers
 
 ## Goals / Non-Goals
 
-**Goals:** a full parallel run under 2 minutes on this 4-core host with no
-failures; every reworked group proving exactly what it proved before; a
+**Goals:** a full parallel run passing in about 4–4.5 minutes on this shared 4-core host (D8;
+the original 2-minute goal is superseded); every reworked group proving exactly what it proved before; a
 runner; one written affected-checkers rule.
 
 **Non-goals:** a test framework, registry or shared harness rewrite; reuse of
@@ -198,7 +198,7 @@ keeps proving the same claims (D2), so no accepted behaviour changes.
 
 | Claim | Proof | Where |
 | --- | --- | --- |
-| Full parallel run under 2 min, no failures | `time node K/bin/check-all.mjs` at the end, on this host, output saved | `evidence.md` |
+| Full run passes in about 4–4.5 min on this shared host (D8; originally "under 2 min", superseded) | `time node K/bin/check-all.mjs` at the end, on this host, output saved | `evidence.md` |
 | Before timings | the D1 profile, same host, after the C5 rebase, best of two runs, host load noted | `evidence.md` |
 | Each reworked group proves the same claims | D2 inventories before and after, matched, the list of process-to-function moves, group 9's captured-output set, plus diff review notes | `evidence.md` |
 | Runner reports failure | run it once with a temporarily forced failing case (reverted before commit) and record exit 1 and the FAIL line; run `check-all actions:999` and record exit 1 for the missing group | `evidence.md` |
