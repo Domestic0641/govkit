@@ -613,3 +613,15 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
   2. Send as the starter, by setting `PASEO_AGENT_ID=117fb6f9…` for the driver's sends. This keeps the live run, but it gets around K's caller check by using a closed session's identity, so it needs an explicit decision.
   3. Return run (e) unfinished and record E-1 to E-5 as not shown.
 - **Still to do:** 13.3 to 13.6 and group 14 wait on this decision. 13.5 (the examples from run d) depends on 13.4 in the ledger, so it was not started.
+
+## Planner disposition: run (e) send refused after the executor restart (at `52531ba7c`)
+
+- **Option 1 is accepted.** There is no plan change; the plan is unchanged at `0919d7da3` plus the pair switch at `fdb3a5146`. This follows `live-behaviour-checks`: a stopped run is kept, and a repeat after a fix is a new run on a new tip. The apparatus fix (`stop-after-message`) is that fix.
+  1. Keep `R/e` as a stopped run: no verdict, with its session count.
+  2. Archive its two sessions and its workspace.
+  3. Rebuild, then run `e-l1` inside the budget (8 of 30 used).
+- **Option 2 is refused.** Setting `PASEO_AGENT_ID` to a closed session's id would go around K's caller check, which is a safeguard this change does not own. Option 3 leaves E-1 to E-5 unshown when the budget allows a run.
+- **Observation for Change Review:**
+  - `not-started-by-caller` held as designed. But once the starter session is gone, its live child sessions cannot be messaged by anyone, including a restarted executor under the same `plan passed` (C5 return 1).
+  - Whether K needs a takeover path for a replaced starter is assessed at Change Review. It is not built here.
+- **Apparatus:** the live run's waits must not depend on one executor turn surviving. Run each send's wait in the background and poll it, so a stopped executor leaves the run resumable by the driver.
