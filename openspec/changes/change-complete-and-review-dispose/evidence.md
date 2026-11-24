@@ -526,3 +526,18 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 ## 12.4 Group 12 checkers
 
 - `check-all`: all 9 checkers ok, 456.4 s in total; `check-execute` 41.7 s, under 60 s.
+
+## Owner switch of the live-check pair during run (d) (Plan Review, at `fdb3a5146`)
+
+- **Owner direction:** "please switch all the next live sessions to deepseek/deepseek flash 4.1", and then, given the choice between stopping run (d) and letting it finish, "i want to use this now".
+- **Stopped:**
+  - the executor `0dbe0429`;
+  - run (d)'s test session `b18b0854` in T (on `openrouter/~deepseek/deepseek-flash-latest`, at `change.execute` / `execute.worker`, change `refuse-long-windows-names`).
+  - Both were interrupted with `paseo stop` and are idle.
+  - The run folder `R/d` and T's change branch and worktree stay as they were, as a stopped run: no verdict, one budget session.
+- **Change Update** (`fdb3a5146`): the live-check pair is now `openrouter/deepseek/deepseek-v4.1-flash-1017` low in `model-roles.yaml`, the proposal (confirmation 5), design (definitions, Execution direction), tasks (group 13 note) and the apparatus (`driver.mjs`, `rehearse.mjs`, `stub-paseo.mjs`). Both `pi` and `pi-reviewer` list the model with thinking `low`.
+- **Plan Review (bounded, Verification, in this session):** the diff changes only the pair and its record. No other planned behaviour, proof or bound changes. `validate --strict` passes. **Stable.**
+- **Resume:**
+  1. Move `R/d` aside as `R/d-stopped-1`. Rebuild T for (d), which removes the stopped run's change worktree and branch and writes T's settings with the new pair.
+  2. Repeat the readiness pair check on the new pair.
+  3. Then run 13.1 (d), 13.2 (f) and 13.3 (e) on the new pair.
