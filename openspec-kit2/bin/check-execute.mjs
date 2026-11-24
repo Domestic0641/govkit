@@ -2,6 +2,14 @@
 // built) change.execute, execute.worker, execution-stop, review.delivery and their routes. Needs no model, no Paseo daemon and
 // no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI), and every file is made in a temporary folder removed at the end.
 // Runs alone in under 60 seconds. Usage: node bin/check-execute.mjs [<group number>…]   Exit 1 on any problem.
+// The checker forks a `git` or `node` for most cases, and a fork costs more the larger this process is: run plainly it is about 190 MB
+// and every case costs half again as much as in the 130 MB a `--jitless --no-expose-wasm` run takes (the way `check-all` starts it).
+// So that the 60 s limit below holds when it is run alone, the plain command starts itself that way once; nothing it checks changes.
+import {spawnSync as respawn} from 'node:child_process';
+if (!process.execArgv.includes('--jitless')) {
+  const r = respawn(process.execPath, ['--jitless', '--no-expose-wasm', ...process.argv.slice(1)], {stdio: 'inherit'});
+  process.exit(r.status ?? 1);
+}
 import {readTasks} from './lib/chain.mjs';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
@@ -431,6 +439,10 @@ await group(10, 'the fold: two unit files into the change ledger in task order, 
 // Group 11: execution-stop (task 7.1, Automated Evidence 4), with fake sessions.
 await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits discarded and nothing else; shared and shell-written paths kept and listed; ticks and entries stand; superseded; the disposition line; nothing live, nothing changed; clean after the transition commit', async () => {
   const p = [], ES = await imp('bin/execution-stop.mjs'), fx = scratchExecution({tasks: SIX});
+  // A session of the list with no record file is looked up through Paseo; the check names a stand-in that finds nothing (exit 1,
+  // as `paseo inspect` of an unknown session), so no check call reaches the real Paseo CLI, which cost about 1.7 s a call.
+  const noPaseo = join(TMP, 'no-paseo'); writeFileSync(noPaseo, '#!/bin/sh\nexit 1\n'); chmodSync(noPaseo, 0o755);
+  const penv = {...process.env, OSGK_PASEO_CLI: noPaseo};
   // a committed tick and entry; a disposition entry naming task 1.2 (drafted in the ledger)
   fx.commit({[fx.rel('tasks.md')]: SIX.replace('- [ ] 1.1', '- [x] 1.1'), [fx.rel('ledger.md')]: fx.ledger() + fx.evidence('1.1')}, 'tick 1.1');
   const n = Math.max(...[...readFileSync(join(fx.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
@@ -447,9 +459,9 @@ await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits di
   const closed = [], tasksBefore = readFileSync(join(fx.F, 'tasks.md'), 'utf8'), b0 = readFileSync(join(fx.wt, 'b.txt'), 'utf8');
   // nothing live: nothing changes, and it says so
   const quiet = unchanged(fx);
-  let r = ES.runStop({name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss.filter(s => s.state === 'closed' || s.profile === 'planner')}), close: ref => { closed.push(ref); return {ok: true}; }});
+  let r = ES.runStop({env: penv, name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss.filter(s => s.state === 'closed' || s.profile === 'planner')}), close: ref => { closed.push(ref); return {ok: true}; }});
   expect(p, r.live === false && /nothing is executing, so nothing was changed/.test(r.output) && unchanged(fx) === quiet && !closed.length, `nothing live: ${r.output}`);
-  r = ES.runStop({name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss}), close: ref => { closed.push(ref); return {ok: true}; }});
+  r = ES.runStop({env: penv, name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss}), close: ref => { closed.push(ref); return {ok: true}; }});
   expect(p, !r.refusal && JSON.stringify(closed) === JSON.stringify(['exec-1', 'w-a', 'w-b']), `closed: ${r.refusal ?? JSON.stringify(closed)}`);
   expect(p, readFileSync(join(fx.wt, 'a.txt'), 'utf8') === 'a\n' && !existsSync(join(fx.wt, 'new.txt')), 'the stopped unit\'s own edits were not discarded');
   expect(p, existsSync(join(fx.wt, 'shared.txt')) && existsSync(join(fx.wt, 'shell.txt')) && readFileSync(join(fx.wt, 'b.txt'), 'utf8') === b0, 'a shared, shell-written or other path was discarded');
@@ -467,13 +479,13 @@ await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits di
   // the staged transition commit: everything remaining; the worktree is then clean
   G(fx.wt, ['add', '-A']); G(fx.wt, ['commit', '-qm', 'transition']);
   expect(p, G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']).trim() === '', 'the worktree is not clean after the transition commit');
-  expect(p, /^no-such-entry/.test(ES.runStop({name: 'alpha', disposition: '999', cwd: fx.wt, find: () => ({sessions: ss}), close: () => ({ok: true})}).refusal ?? ''), 'an unknown disposition entry was not refused');
+  expect(p, /^no-such-entry/.test(ES.runStop({env: penv, name: 'alpha', disposition: '999', cwd: fx.wt, find: () => ({sessions: ss}), close: () => ({ok: true})}).refusal ?? ''), 'an unknown disposition entry was not refused');
   // Change Review round 1 (RF5): a worker the executor starts between the first look and the executor's close is found by the
   // next look and closed too; the executor is closed first
   const fy = fx, m = Math.max(...[...readFileSync(join(fy.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(x => Number(x[1]))) + 1;
   appendFileSync(join(fy.F, 'ledger.md'), `\n---\n\nentry: ${m}\nkind: review disposition\naction: review.dispose\nroute: correct plan\n\n## Disposition\n\nRevise task 1.2.\n`);
   let looks = 0; const late = [], ex1 = {reference: 'exec-2', profile: 'executor', state: 'running'}, wl = {reference: 'w-late', profile: 'worker', unit: '1.2', state: 'running'};
-  r = ES.runStop({name: 'alpha', disposition: String(m), cwd: fy.wt, find: () => ({sessions: ++looks === 1 ? [ex1] : [ex1, wl]}), close: ref => { late.push(ref); return {ok: true}; }});
+  r = ES.runStop({env: penv, name: 'alpha', disposition: String(m), cwd: fy.wt, find: () => ({sessions: ++looks === 1 ? [ex1] : [ex1, wl]}), close: ref => { late.push(ref); return {ok: true}; }});
   expect(p, !r.refusal && JSON.stringify(late) === JSON.stringify(['exec-2', 'w-late']) && looks === 3 && /stopped units: 1\.2; sessions closed: exec-2 \(executor\), w-late \(worker\)/.test(readFileSync(join(fy.F, 'ledger.md'), 'utf8')), `a worker started during the stop: ${r.refusal ?? JSON.stringify(late)} looks ${looks} ${readFileSync(join(fy.F, 'ledger.md'), 'utf8').split('\n').find(l => /stopped units/.test(l)) ?? 'no stop line'}`);
   return p;
 });

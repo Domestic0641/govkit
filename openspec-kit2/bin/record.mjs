@@ -2,7 +2,8 @@
 // and commits and publishes records without a checkout. Node built-ins only.
 // Usage: node bin/record.mjs <write|read> … [--json]   (see `node bin/record.mjs help`)
 // Exit codes: 0 success; 1 a record or Git step was refused or failed (one line on stderr names the cause); 2 unknown command or option.
-import {readFileSync} from 'node:fs';
+import {readFileSync, realpathSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
 import {buildView, renderView} from './lib/view.mjs';
@@ -17,10 +18,10 @@ import {ideasRead} from './lib/state.mjs';
 // naming an idea, for a change that idea became (task 11.7 (d)). `route` is `pending` when not given. Outside a session, or
 // under a label that is not GOVERNED, the options work as before (route pending when not given).
 const SUPPLIED = ['idea', 'change', 'action', 'session', 'base', 'date'];
-export function headerFromLabel(flags, {me = caller(), cwd = process.cwd()} = {}) {
+export function headerFromLabel(flags, {env = process.env, me = caller(env), cwd = process.cwd()} = {}) {
   flags.route ??= 'pending';
   if (!me.reference) return flags;
-  const st = currentState(me).state, label = st?.label;
+  const st = currentState(me, env).state, label = st?.label;
   if (label?.mode !== 'GOVERNED') return flags;
   const [kind, name] = label.target.split(' ');
   // Task 11.7 (d): in a planner session under a label naming an idea, an entry of the change ledger of a change that idea became takes the change from
@@ -102,9 +103,9 @@ const commands = {
     const r = commitFiles({repo: flags.repo ?? process.cwd(), branch: flags.branch, paths: rest, message: readFileSync(flags['message-file'], 'utf8'), remote: flags.remote ?? 'origin'});
     return flags.json ? JSON.stringify(r) : r.unchanged ? `${flags.branch}: nothing to commit (${r.commit})` : `${flags.branch}: committed ${r.commit} (attempt ${r.attempts})`;
   },
-  write(argv) {
+  write(argv, ctx = {}) {
     const {flags} = parseArgs(argv);
-    headerFromLabel(flags);
+    headerFromLabel(flags, ctx);
     const need = k => { if (!flags[k]) throw new Error(`--${k} is missing`); return flags[k]; };
     const file = need('file'), record = need('record'), kind = need('kind');
     // --idea / --change name the target; for an entry that declares `idea` as a property (the change origin), only its own target key is the target
@@ -127,17 +128,25 @@ const commands = {
   },
 };
 
-const [cmd, ...args] = process.argv.slice(2);
-// `write` is the one record.mjs command that is an F command (record-header); it prints that contract at use. With --json nothing more.
-const isWrite = cmd === 'write' || !cmd || cmd === 'help' || cmd === '--help', json = args.includes('--json');
-// Through the entry point (`osgk record-header`) only the write line is shown, named as the command.
-const SHOWN = process.env.OSGK_COMMAND ? 'usage:\n' + asCommand(USAGE.split('\n').find(l => l.includes('record.mjs write')), 'node bin/record.mjs write') : USAGE;
-const usage = isWrite ? withContract(SHOWN, 'record-header') : SHOWN;
-if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
-if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${USAGE}`); process.exit(2); }
-try { const out = commands[cmd](args); console.log(cmd === 'write' && !json ? withContract(out, 'record-header') : out); }
-catch (e) {
-  const contract = cmd === 'write' && !json ? contractBlock('record-header') : '';
-  console.error(e.code === 2 ? `${e.message}\n${cmd === 'write' ? usage : USAGE}` : e.message.split('\n')[0] + (e.message.includes('\n') ? '\n' + e.message.split('\n').slice(1).join('\n') : '') + (contract ? `\n${contract}` : ''));
-  process.exit(e.code === 2 ? 2 : 1);
+// Runs one command and returns what the script prints: {status, stdout, stderr}. The script itself prints it and exits with the
+// status; a check may call it in-process with the session's env and working directory.
+export function run(cmd, args, ctx = {}) {
+  const env = ctx.env ?? process.env;
+  // `write` is the one record.mjs command that is an F command (record-header); it prints that contract at use. With --json nothing more.
+  const isWrite = cmd === 'write' || !cmd || cmd === 'help' || cmd === '--help', json = args.includes('--json');
+  // Through the entry point (`osgk record-header`) only the write line is shown, named as the command.
+  const SHOWN = env.OSGK_COMMAND ? 'usage:\n' + asCommand(USAGE.split('\n').find(l => l.includes('record.mjs write')), 'node bin/record.mjs write', env) : USAGE;
+  const usage = isWrite ? withContract(SHOWN, 'record-header') : SHOWN;
+  if (!cmd || cmd === 'help' || cmd === '--help') return {status: cmd ? 0 : 2, stdout: usage + '\n', stderr: ''};
+  if (!commands[cmd]) return {status: 2, stdout: '', stderr: `unknown command "${cmd}"\n${USAGE}\n`};
+  try { const out = commands[cmd](args, ctx); return {status: 0, stdout: (cmd === 'write' && !json ? withContract(out, 'record-header') : out) + '\n', stderr: ''}; }
+  catch (e) {
+    const contract = cmd === 'write' && !json ? contractBlock('record-header') : '';
+    return {status: e.code === 2 ? 2 : 1, stdout: '', stderr: (e.code === 2 ? `${e.message}\n${cmd === 'write' ? usage : USAGE}` : e.message.split('\n')[0] + (e.message.includes('\n') ? '\n' + e.message.split('\n').slice(1).join('\n') : '') + (contract ? `\n${contract}` : '')) + '\n'};
+  }
+}
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+  const [cmd, ...args] = process.argv.slice(2), r = run(cmd, args);
+  process.stdout.write(r.stdout); process.stderr.write(r.stderr);
+  process.exit(r.status);
 }

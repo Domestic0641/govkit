@@ -8,6 +8,7 @@ import {homedir, tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {format} from 'node:util';
 import * as SO from './lib/session-ops.mjs';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,8 +16,10 @@ const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-interface-'));
 let failures = 0;
 const OUTPUTS = [];   // the output of every operation the groups ran, for group 9
+let currentGroup = 0;
 async function group(n, name, fn) {
   if (only.length && !only.includes(n)) return;
+  currentGroup = n; procSeen.clear();
   let problems;
   try { problems = (await fn()) ?? []; } catch (e) { problems = [`threw: ${e.stack?.split('\n').slice(0, 3).join(' | ') ?? e.message}`]; }
   failures += problems.length;
@@ -75,8 +78,33 @@ process.stderr.write('stub: unknown call '+a.join(' ')+'\\n');process.exit(2);
     calls: () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : []};
 }
 export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|XDG_CONFIG_HOME$)/.test(k))), ...env});
-export function node(script, args, {env = {}, cwd = TMP} = {}) {
-  const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
+// D7: the groups below call `bin/session.mjs`'s `main` in this process for a case whose claim is the operation's decision, packet or
+// effects; the first call of each operation in a group still runs as a process (argv, exit code, stdout and stderr as a command).
+// The call gets the same env, working directory and arguments; exit and console output are captured, and each is restored after.
+const procSeen = new Set(), CONVERT = new Set([2, 4, 7]);
+const inProcFor = args => CONVERT.has(currentGroup) && (procSeen.has(args[0]) || !procSeen.add(args[0]));
+class ExitCalled extends Error {}
+const SESSION_MAIN = (await imp('bin/session.mjs')).main;
+function runMainInProc(script, args, env, cwd) {
+  const was = {argv: process.argv, cwd: process.cwd(), env: {...process.env}, log: console.log, error: console.error, exit: process.exit};
+  const out = [], err = []; let status = 0;
+  process.argv = [process.execPath, join(K, script), ...args];
+  for (const k of Object.keys(process.env)) delete process.env[k];
+  Object.assign(process.env, env); process.chdir(cwd);
+  console.log = (...a) => out.push(format(...a) + '\n'); console.error = (...a) => err.push(format(...a) + '\n');
+  process.exit = c => { status = c ?? 0; throw new ExitCalled(); };
+  try { SESSION_MAIN(); }
+  catch (e) { if (!(e instanceof ExitCalled)) { err.push((e.stack ?? String(e)) + '\n'); status = 1; } }
+  finally {
+    process.argv = was.argv; process.chdir(was.cwd); console.log = was.log; console.error = was.error; process.exit = was.exit;
+    for (const k of Object.keys(process.env)) delete process.env[k];
+    Object.assign(process.env, was.env);
+  }
+  return {status, stdout: out.join(''), stderr: err.join('')};
+}
+export function node(script, args, {env = {}, cwd = TMP, inProc = false} = {}) {
+  const r = inProc && script === 'bin/session.mjs' ? runMainInProc(script, args, cleanEnv(env), cwd)
+    : spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
   if (/^bin\/(session|model-roles|osgk)\.mjs$/.test(script)) OUTPUTS.push({call: `${script} ${args.join(' ')}`, text: `${r.stdout ?? ''}\n${r.stderr ?? ''}`});
   return {status: r.status, out: r.stdout, err: r.stderr};
 }
@@ -153,7 +181,7 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   const stub = stubPaseo(join(dir, 'paseo'));
   const env = {HOME: home, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: stub.bin, PASEO_AGENT_ID: 'caller-1',
     OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0', OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '5000'};
-  const start = (args, extra = {}, cwd = primary) => node('bin/session.mjs', ['start', ...args], {env: {...env, ...extra}, cwd});
+  const start = (args, extra = {}, cwd = primary) => node('bin/session.mjs', ['start', ...args], {env: {...env, ...extra}, cwd, inProc: inProcFor(['start'])});
   const ok = ['--profile', 'executor', '--target', 'change add-x', '--action', 'change.execute', '--approval', 'go ahead'];
   // Each code, from its own case.
   const cases = [
@@ -314,7 +342,7 @@ function world(name) {
       writeFileSync(join(fdir, `x_${id}.jsonl`), lines.map(l => JSON.stringify(l)).join('\n') + '\n');
     }
   };
-  const op = (who, args, cwd = repo.wt, extra = {}) => node('bin/session.mjs', args, {env: {...env, PASEO_AGENT_ID: who, ...extra}, cwd});
+  const op = (who, args, cwd = repo.wt, extra = {}) => node('bin/session.mjs', args, {env: {...env, PASEO_AGENT_ID: who, ...extra}, cwd, inProc: inProcFor(args)});
   return {dir, repo, tmp, sess, stub, env, agent, op};
 }
 const planner = t => ({label: {mode: 'GOVERNED', target: t, action: 'review.delivery'}, profile: 'planner', startedBy: null});

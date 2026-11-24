@@ -57,7 +57,7 @@ read-only.
 | `bin/execution-stop.mjs` | Stops a live execution of a change for a correction: closes its executor and worker sessions, discards the stopped units' own uncommitted edits and records the stop on the disposition entry (helper `execution-stop`; library `bin/lib/execution-stop.mjs`). |
 | `bin/git-changes.mjs` | Prints the worktree's changed and untracked paths (helper `git-changes`; library `bin/lib/git-changes.mjs`). |
 | `bin/review-baseline.mjs` | Prints a change's review baseline, its delivery commit and the paths changed between them (helper `review-baseline`). |
-| `bin/check-execute.mjs` | Checks execution and delivery review (the helpers above, `change.execute`, `execute.worker`, `execution-stop`, `review.delivery` and their routes) without a model or a Paseo daemon, in under 60 seconds. |
+| `bin/check-execute.mjs` | Checks execution and delivery review (the helpers above, `change.execute`, `execute.worker`, `execution-stop`, `review.delivery` and their routes) without a model or a Paseo daemon, in under 60 seconds. Run without `--jitless`, it restarts itself once with `--jitless --no-expose-wasm` (runtime flags only; its "alone in under 60 seconds" limit relies on this), so a failure that appears only with JIT or Wasm enabled would not show here. |
 | `bin/openspec-preflight.mjs` | Checks the pinned OpenSpec version, bootstrap or for an existing change, and writes nothing (helper `openspec-preflight`). `bin/lib/openspec.mjs` holds the pinned version and the CLI wrappers. |
 | `bin/plan-readiness.mjs` | Checks that a plan is complete and rehearses its archive in a temporary copy (helper `plan-readiness`; library `bin/lib/readiness.mjs`). |
 | `bin/reviewer-dispatch.mjs` | Decides isolation, starts one read-only reviewer under `pi-reviewer`, saves its result, post-checks the repository and closes the session (helper `reviewer-dispatch`; library `bin/lib/dispatch.mjs`). |
@@ -69,6 +69,7 @@ read-only.
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
 | `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
+| `bin/check-all.mjs` | Runs the checkers in parallel (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n]`; every `check-*.mjs` found except itself, plus `trace.mjs check`), starts `check-execute` alone after the others have finished when it is in a run with them (its own limit is "alone"), runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a requested group that printed no result line. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -277,6 +278,8 @@ node bin/check-session.mjs                                      # every check; e
 node bin/check-actions.mjs                                      # the action commands and helpers; exit 1 on any problem
 node bin/check-execute.mjs                                      # execution and delivery review; exit 1 on any problem
 ```
+
+**Which checkers to run.** After each task group, run `node bin/check-all.mjs` with only the checkers (or groups) that cover the files the group changed; the bin table above says what each checker covers (for example `node bin/check-all.mjs records session:21`). Run the full set, `node bin/check-all.mjs` with no arguments, before the delivery handoff and again after the merge with `main`. A plan names the affected checkers per task group, or points to this rule.
 
 
 ## Actions

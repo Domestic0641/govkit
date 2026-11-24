@@ -102,7 +102,7 @@ export function findSessions(target, repo = process.cwd(), me = caller(), env = 
     plannerNote: planners.length === 1 ? null : planners.length ? `more than one planner session: ${planners.map(s => s.reference).join(', ')}` : 'no planner session is open'};
 }
 
-function main() {
+export function main() {
   const argv = process.argv.slice(2), json = argv.includes('--json');
   const ri = argv.indexOf('--repo'), repo = ri >= 0 ? argv[ri + 1] : process.cwd();
   const pos = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--repo');
