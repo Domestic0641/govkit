@@ -251,7 +251,7 @@ This is the starting position, untested before (owner, 2026-11-20). A line that 
 5. `delivery passed`;
 6. `change.complete`.
 
-**What `rework` executes.** The unit is the accepted lines, not a task. `change.execute`'s start pastes them as open items addressed to it (F `review.dispose`, Notes; `openItemsChange`). The tasks stay ticked. `are-the-tasks-done` counts the delivery done only when each open item has an evidence entry naming the disposition line it resolves (`task: none`, `line: <disposition n line m>`), with its Verification. `review.delivery` then reviews from the new baseline. A no-model case runs the whole chain, from `rework --where here` to `change.complete`'s start, in one fake planner session.
+**What `rework` executes.** The unit is the accepted lines, not a task. `change.execute`'s start pastes them as open items addressed to it (F `review.dispose`, Notes; `openItemsChange`). The tasks stay ticked. `are-the-tasks-done` counts the delivery done only when each open item has an evidence entry, later than the disposition, whose `source` names the disposition entry and line it resolves and whose `task` is the task whose delivered output the line concerns, with its Verification. `review.delivery` then reviews from the new baseline. A no-model case runs the whole chain, from `rework --where here` to `change.complete`'s start, in one fake planner session.
 
 `--where here` is allowed for `rework` whenever the corrected plan had `execution-approved: yes`. The choice is the planner's judgment, guided by one added sentence in `correction-reach`: "a fidelity correction of the delivery that stays inside the approved meaning, such as a wording change, is made here, with no hand-over." The live row (d) checks that the planner chose `here` and that no session was started for the correction. If the planner does not choose it, the row fails, and the starting position returns to the owner through the planner (roadmap C6: "tests it or returns it to the owner").
 
@@ -284,7 +284,7 @@ Every sentence of F that leaves a card or changes is traced in the same commit i
 A new script `K/bin/check-complete.mjs`, run alone, with K's fake CLI, Sb's fake harness and temporary Git repositories. It holds the cases of Automated Evidence 1–8 ([`proposal.md`](proposal.md)). Each mutation case checks that HEAD, the index, every ref and the session log are unchanged on refusal.
 
 - **Retention:** the carried cases protect machine-consumed interfaces: refusal codes, result records, the route commits and the store format. Ordinary prose is not checked by exact text.
-- **The other checkers:** they keep passing. `check-actions` and `check-execute` gain only the cases of behaviour changed here (the handoffs, the restart and the direction).
+- **The other checkers:** they keep passing. The cases D7 lists are replaced in the group that breaks them. Otherwise `check-actions`, `check-session` and `check-execute` gain only the cases of behaviour changed here (the handoffs, the restart and the direction).
 - **Timing:** no bound is set. The script reports its duration, and the groups can be run alone with `--only=<group>`.
 - **The speed-up overlap.** When `speed-up-framework-test-scripts` integrates into `main` during execution, the executor merges `main` (never rebases) and runs the checkers through its runner. Before then, the existing scripts are used.
 

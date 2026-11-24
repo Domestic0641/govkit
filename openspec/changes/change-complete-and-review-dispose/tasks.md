@@ -140,7 +140,7 @@ D6 and D8 are the specification.
   - `rework --where here|apart` with `no-execution-approval`;
   - `resume` to the raising action.
 
-  Build `rework`'s execution as D8 says: `change.execute` pastes the lines as open items, and `are-the-tasks-done` needs an evidence entry naming each line. Add D8's sentence to `correction-reach`, traced. Proof:
+  Build `rework`'s execution as D8 says: `change.execute` pastes the lines as open items, and `are-the-tasks-done` needs, for each line, a later evidence entry whose `source` names it. Add D8's sentence to `correction-reach`, traced. Proof:
   - Automated Evidence 6;
   - round cases: a new count after owner feedback, the third unattended round, the same finding returning, and `--continue`;
   - the no-model chain from `rework --where here` to `change.complete`'s start;
