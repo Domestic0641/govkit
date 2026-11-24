@@ -23,9 +23,9 @@ const NEW_COUNT = /^new count: *(review request|feedback|approved correction|rej
 const OWNER_KINDS = ['review request', 'feedback', 'approved correction', 'rejected correction', 'answer', 'acceptance'];
 
 // The lines of a review entry: `### ` sections under `## Lines`, numbered from 1 in order.
-const linesOf = b => { const out = []; for (const l of sectionLines(b, 'Lines')) if (/^### /.test(l)) out.push({heading: l.slice(4), text: []}); else if (out.length) out.at(-1).text.push(l); return out; };
+export const linesOf = b => { const out = []; for (const l of sectionLines(b, 'Lines')) if (/^### /.test(l)) out.push({heading: l.slice(4), text: []}); else if (out.length) out.at(-1).text.push(l); return out; };
 const fieldOf = (l, name) => (l.text.join('\n').match(new RegExp(`^- \\*\\*${name}\\*\\*: ?(.*)$`, 'm')) ?? [])[1]?.trim() ?? null;
-const isOpen = l => /^`?open`?\b/i.test(fieldOf(l, 'Result') ?? '');
+export const isOpen = l => /^`?open`?\b/i.test(fieldOf(l, 'Result') ?? '');
 // What a disposition's `of` names: `review 3 lines 2, 4; blocker 5; entry 7; follow-up <id>`. A review named without lines is whole.
 export function parseOf(text) {
   const reviews = new Map(), entries = new Set(), followUps = new Set();

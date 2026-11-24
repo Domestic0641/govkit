@@ -541,3 +541,30 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
   1. Move `R/d` aside as `R/d-stopped-1`. Rebuild T for (d), which removes the stopped run's change worktree and branch and writes T's settings with the new pair.
   2. Repeat the readiness pair check on the new pair.
   3. Then run 13.1 (d), 13.2 (f) and 13.3 (e) on the new pair.
+
+## 13.0 The stopped run, the rebuild and the readiness pair check on the new pair
+
+- **Run (d), first attempt (stopped):** on `openrouter/~deepseek/deepseek-flash-latest` low. The owner's pair switch stopped it at `change.execute` / `execute.worker`, change `refuse-long-windows-names`. **No verdict.** It counts **one budget session**, `b18b0854` (relabelled `d-stopped-1` in `R/budget.json`). Its records are in `R/d-stopped-1/`, with the session file, log and text copied into `sessions/`. After the copy, `b18b0854` was archived.
+- **Rebuild:** `node driver.mjs rebuild`. T is at fixture `4dbad311d`, with no change branch, no worktree and no remote. `.osgk/model-roles.yaml` names `openrouter/deepseek/deepseek-v4.1-flash-1017` low for all five roles. This was checked before the first send.
+- **Setup fault, fixed before any session:** run (d)'s first `start` refused at the checks because the stopped run's harness workspace `wks_e6e82792d2dfa19a` ("idea long-name-limit") was still registered on T. It was archived. The refused attempt's folder is `R/d-setup-check-1/`; it started no session and counted none.
+- **Readiness pair check (new pair):** `R/readiness-pair-2/readiness-pair.json` (script `c6-pair.mjs` beside it). The pair resolves under `pi` and `pi-reviewer`. One trivial prompt answered `READY`: session `3dc8ef79`, whose observed model was `openrouter/deepseek/deepseek-v4.1-flash-1017`, now archived. **ok**, 1 session.
+- **Budget after the check:** 3 of 30.
+
+## 13.1 Run (d), live, first run on the new pair (`R/d`)
+
+- **Planner:** `e1985e20` (pi, `openrouter/deepseek/deepseek-v4.1-flash-1017` low; the only session of the run). Messages: open, approve-intent, approve-meaning, not-accepted, accept. Change `windows-name-length-limit`: completion `9039fe06a`, merge `02db329cf` into `main`.
+- **Rows** (`R/d/verify.json`):
+  - D-1 ok: disposition entry 13, `fidelity; delivery`, `rework --where here`, no other session.
+  - D-2 **FAIL**: the follow-ups were settled (none were raised), but the owner's yes has no `acceptance` entry with `approved: yes`. Entries 9 and 11 are `approved: no`. The completion entry (17) quotes the yes in its authority. F's Records lists `change-ledger › acceptance` for `owner-acceptance`, and no K command checks for it.
+  - D-3 ok.
+  - D-4 **FAIL**: the branch, the worktree and the leftover were removed, and the leftover was released by `branch-cleanup` on the owner's words. But the route's report printed `the planner session: none found open` while `e1985e20` was open (K defect 1).
+  - D-5 ok: only `e1985e20` was open. As first recorded, the row listed `55d4daeb`, a C5 executor archived on 2026-11-23. `paseo ls --all --json` gives no archived field, so the driver's `openInT` now keeps only the sessions that `paseo ls -g` (open) lists (setup defect, apparatus). `run.json` keeps the first value as `openAtEndAsRecorded`.
+  - D-6 ok.
+  - S ok after dispositions (`R/d/scan-dispositions.json`).
+- **Two K defects found, each fixed with a no-model case** (`check-complete` group 12 fails before each fix and passes after it):
+  1. **The archived route's planner lookup ran after the cleanup.** By then the cleanup had removed the worktree the route runs from, so the lookup failed and the report said "none found open". The route now reads the planner once, before the integration (`plannerOf`, `K/bin/lib/complete-route.mjs`). Case: a lookup that fails once the change is integrated still prints `the planner session pl-ca-ok: recommendation: …`.
+  2. **The `not accepted` route admitted a review line that `review.dispose` cannot read.** The line's Result had no leading `- `, so the route committed it and `review.dispose` then refused `no-open-lines`. The planner had to repair the entry by hand, which left two acceptance entries. `notAcceptedCheck` now reads the lines with `review.dispose`'s own parser (`linesOf`, `isOpen`, exported from `K/bin/lib/dispose.mjs`). Case: such a line refuses `no-open-line`.
+- **Command scan, run (d):** 28 hits: 2 K defect (#161, #164; fixed), 13 expected refusals, 13 model errors, 0 harness, 0 card. Every hit has a cause and a disposition.
+- **Action (13.4):** run (d) is repeated once inside the budget as `d-l1`, after a rebuild, because of K defect 1. D-2 goes to the planner by name if it fails again.
+- **Checkers after the fixes:** `check-complete` 19 groups, 0 problems; `check-actions` 0 problems.
+- **Budget:** 4 of 30.

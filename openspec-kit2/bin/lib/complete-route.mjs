@@ -13,6 +13,7 @@ import {archiveState, checkedRecord, ledgerPath, prepareArchivedBlocked} from '.
 import {message, commitChange, prepare, commit} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
+import {linesOf, isOpen} from './dispose.mjs';
 import {qualifiedDefault} from './project.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 
@@ -75,12 +76,15 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
   const wt = ad.wt, def = qualifiedDefault(repo);
-  const plannerOf = () => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } };
+  // The planner is read before the integration: cleanup may remove the worktree the route runs in, and the lookup reads
+  // the change's commits and labels from that place (a removed place found no planner: run (d) of the live proof).
+  const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});
   if (fu.raised.length || fu.open.length) return refuse('follow-up-open', 'stop', `${[...fu.raised.map(x => `${x.id} (unconfirmed, raised by the change)`), ...fu.open.map(x => `${x.id} (open, for the change)`)].join(', ')}: a follow-up that is unconfirmed or open appeared after ready-to-archive, or was not answered. Do not take the archived route: take the blocked route (./osgk change.complete --route blocked), which commits the archived state as it is; the missing answer is an owner question at owner-acceptance on re-entry (recovery.archived-change). Nothing was committed.`);
   const go = () => {
+    plannerOf();
     // 2. the re-run after the completion commit: no second commit
     const tip = revParse(wt, 'HEAD'), drafted = draftedCompletion(wt, name);
     if (isCompletionCommit(repo, tip, name) && !drafted) {
@@ -125,8 +129,10 @@ export function notAcceptedCheck({repo, wt, name}) {
   const fresh = es.filter(e => !old.has(`${numberOf(e)}`) && get(e, 'action') === 'change.complete');
   const rev = fresh.filter(e => get(e, 'kind') === 'review').at(-1), acc = fresh.find(e => get(e, 'kind') === 'acceptance');
   const lines = rev ? sectionLines(body(rev), 'Lines').join('\n') : '';
-  const open = rev && readLines(body(rev)).length && /\*\*Result\*\*:\s*`?open`?/.test(lines);
+  // the line is read as review.dispose reads it (its `- **Result**:` field), so a line this route admits is one review.dispose
+  // finds open (run (d) of the live proof: a Result without the leading "- " passed here and review.dispose saw no open line)
+  const open = rev && linesOf(body(rev)).some(isOpen);
   const fu = followUpsOpen(repo, name).open.filter(x => !lines.includes(x.id));
-  if (!acc || !open || fu.length) return {refusal: `no-open-line (retry-safe): the not accepted route commits the acceptance entry and a review entry with an open line naming what was not accepted${fu.length ? ` and the id of each follow-up answered "not accepted" (${fu.map(x => x.id).join(', ')} not named)` : ''}; ${!acc ? 'no drafted acceptance entry' : !rev ? 'no drafted review entry' : !open ? `review entry ${numberOf(rev)} has no line whose Result is open` : `review entry ${numberOf(rev)} does not name every one`}. Draft it, then take the route again. Nothing was committed.`};
+  if (!acc || !open || fu.length) return {refusal: `no-open-line (retry-safe): the not accepted route commits the acceptance entry and a review entry with an open line naming what was not accepted${fu.length ? ` and the id of each follow-up answered "not accepted" (${fu.map(x => x.id).join(', ')} not named)` : ''}; ${!acc ? 'no drafted acceptance entry' : !rev ? 'no drafted review entry' : !open ? `review entry ${numberOf(rev)} has no line whose Result is open (a line's field "- **Result**: open", as review.dispose reads it)` : `review entry ${numberOf(rev)} does not name every one`}. Draft it, then take the route again. Nothing was committed.`};
   return null;
 }

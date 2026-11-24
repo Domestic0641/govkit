@@ -166,8 +166,11 @@ function osgkRunning() {
   return false;
 }
 // Every session open in T (any run), from the harness list: the end-state check (D12)
+// `ls --all --json` gives no archived field (an archived session can show as idle: run (d), live), so an open session is one the
+// list without --all also shows
 function openInT() {
-  return (json(paseo('ls', '--all', '-g', '--json').out) ?? []).filter(x => inT(x)).map(x => ({id: x.id, name: x.name ?? null, status: String(x.status ?? '').toLowerCase(), archived: !!x.archived}))
+  const open = new Set((json(paseo('ls', '-g', '--json').out) ?? []).map(x => x.id));
+  return (json(paseo('ls', '--all', '-g', '--json').out) ?? []).filter(x => inT(x) && open.has(x.id)).map(x => ({id: x.id, name: x.name ?? null, status: String(x.status ?? '').toLowerCase(), archived: !!x.archived}))
     .filter(x => !x.archived && x.status !== 'closed' && !/^closed/.test(x.name ?? ''));
 }
 async function watch(dir, run, what) {

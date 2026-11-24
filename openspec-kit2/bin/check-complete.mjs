@@ -821,7 +821,7 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
   const s = await completeSession(fx, real);
   AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
-  const go = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  const go = (name, find = () => ({planner: null, sessions: []})) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
   // not accepted with no drafted review entry: no-open-line, nothing committed
   let head = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r = go('not accepted');
   expect(p, /no-open-line \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `not accepted without an open line: ${r.error ?? r.output}`);
@@ -862,14 +862,16 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   r = go('archived');
   expect(p, /^follow-up-moved \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === made, `follow-up-moved re-run: ${r.error ?? r.output}`);
   rmSync(join(fx.wt, FP)); a = answer(); expect(p, a.status === 0, `follow-up done again: ${a.err}`);
-  // the re-run: no second commit; the answer onto ideas, then integrate
-  r = go('archived');
+  // the re-run: no second commit; the answer onto ideas, then integrate. The planner lookup fails once the change is
+  // integrated (as from a worktree the cleanup removed): the route reads the planner before the integration
+  const plannerFind = () => { if (Gsoft(fx.repo, ['merge-base', '--is-ancestor', `refs/heads/change/${fx.name}`, 'main']) !== null) throw new Error('the place is gone'); return {planner: 'pl-ca-ok', sessions: []}; };
+  r = go('archived', plannerFind);
   const msg = made ? G(fx.wt, ['log', '-1', '--format=%B', made]) : '';
   expect(p, !r.commit && /no second commit/.test(r.output ?? '') && /^status: done$/m.test(G(fx.repo, ['show', `ideas:${FP}`])) && /ideas: committed/.test(r.output ?? ''), `the answer on ideas after the re-run: ${r.error ?? r.output}`);
   r = {...r, commit: made};
   expect(p, r.commit && r.exit === 0 && /\nOsgk-From: change\.complete\nOsgk-Route: archived\n/.test(msg) && /Osgk-Target: change\/ca-ok/.test(msg) && r.integrate?.status === 'integrated' && Gsoft(fx.repo, ['merge-base', '--is-ancestor', r.commit, 'main']) !== null && G(fx.wt, ['status', '--porcelain', '--', '.', ':(exclude)follow-ups']).trim() === '', `archived: ${r.error ?? r.output}`);
   // cleanup after the integration: the change's worktree is the completing session's place, so it is kept with D5's line
-  expect(p, /- change\/ca-ok at [0-9a-f]{9} · worktree .*: kept, kept: this session runs in it; close it, then answer `remove worktree / .test(r.output ?? '') && existsSync(fx.wt) && /^sessions closed: none$/m.test(r.output ?? '') && /^the planner session: none found open$/m.test(r.output ?? '') && /^cleanup list \(osgk cleanup list --for ca-ok\):$/m.test(r.output ?? ''), `cleanup in the route's report: ${r.output}`);
+  expect(p, /- change\/ca-ok at [0-9a-f]{9} · worktree .*: kept, kept: this session runs in it; close it, then answer `remove worktree / .test(r.output ?? '') && existsSync(fx.wt) && /^sessions closed: none$/m.test(r.output ?? '') && /^the planner session pl-ca-ok: recommendation: close it once this cleanup has reported/m.test(r.output ?? '') && /^cleanup list \(osgk cleanup list --for ca-ok\):$/m.test(r.output ?? ''), `cleanup in the route's report: ${r.output}`);
   // a re-run makes no second commit
   const tip = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r2 = go('archived');
   expect(p, !r2.commit && /no second commit/.test(r2.output ?? '') && /already-integrated/.test(r2.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip, `archived re-run: ${r2.error ?? r2.output}`);
@@ -883,6 +885,9 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const headN = G(fn.wt, ['rev-parse', 'HEAD']).trim(), withAcc = readFileSync(NL, 'utf8');
   appendFileSync(NL, reviewN('pass')); r = goN('not accepted');
   expect(p, /^no-open-line \(retry-safe\): .*has no line whose Result is open/.test(r.error ?? '') && G(fn.wt, ['rev-parse', 'HEAD']).trim() === headN, `not accepted with no open line: ${r.error ?? r.output}`);
+  // a Result line without the leading "- ": review.dispose would see no open line, so the route refuses it (run (d), live)
+  writeFileSync(NL, withAcc + reviewN('open: b.txt is wrong.').replace('- **Result**: open', '**Result**: open')); r = goN('not accepted');
+  expect(p, /^no-open-line \(retry-safe\): .*has no line whose Result is open/.test(r.error ?? '') && G(fn.wt, ['rev-parse', 'HEAD']).trim() === headN, `not accepted with a Result line review.dispose cannot read: ${r.error ?? r.output}`);
   writeFileSync(NL, withAcc + reviewN('`open`: b.txt is wrong; remedy: fix it.')); r = goN('not accepted');
   const nm = r.commit ? G(fn.wt, ['log', '-1', '--format=%B', r.commit]) : '';
   expect(p, r.commit && /\nOsgk-From: change\.complete\nOsgk-Route: not accepted\n/.test(nm) && /review\.dispose/.test(r.output ?? ''), `not accepted: ${r.error ?? r.output}`);
