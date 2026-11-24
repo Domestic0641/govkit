@@ -205,9 +205,9 @@ The live-check pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low (owner
 
 ## 14. The record for review and acceptance
 
-- [ ] 14.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed for every session; the session count against 30; the command-scan totals per run; and where R holds the raw records. Proof: each Live row has its session references and commits. Depends on: 13.4.
-- [ ] 14.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words. It gives each Automated Evidence and Live result, the command-failure table with its dispositions, the limits the owner accepted (the publishing path is not live, and whether the withdrawn-change branch was built), and what to look at in T's Paseo session list (Human Acceptance 1). Proof: read against the proposal's Evidence and Acceptance Plan. Depends on: 14.1.
-- [ ] 14.3 Run the checkers and `node .openspec-kit/bin/openspec-native.mjs validate change-complete-and-review-dispose --strict`. Confirm that the diff from the base touches only K and `<C>`. Commit. Proof: all pass, recorded. Depends on: 14.2.
+- [x] 14.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed for every session; the session count against 30; the command-scan totals per run; and where R holds the raw records. Proof: each Live row has its session references and commits. Depends on: 13.4.
+- [x] 14.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words. It gives each Automated Evidence and Live result, the command-failure table with its dispositions, the limits the owner accepted (the publishing path is not live, and whether the withdrawn-change branch was built), and what to look at in T's Paseo session list (Human Acceptance 1). Proof: read against the proposal's Evidence and Acceptance Plan. Depends on: 14.1.
+- [x] 14.3 Run the checkers and `node .openspec-kit/bin/openspec-native.mjs validate change-complete-and-review-dispose --strict`. Confirm that the diff from the base touches only K and `<C>`. Commit. Proof: all pass, recorded. Depends on: 14.2.
 
 ## Documentation
 

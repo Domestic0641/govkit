@@ -4,7 +4,63 @@ Written during execution. Each result goes under its task number (see [`tasks.md
 
 ## Summary for the owner
 
-Written at task 14.2.
+This change builds `change.complete` (archive, local integration and cleanup), `osgk cleanup list` and `review.dispose`. It also fixes the four C5 returns. Everything is in K (`openspec-kit2/`) and this change folder.
+
+### Automated Evidence
+
+All nine checkers pass at the last group's commit: `check-all` 284.5 s, with `check-execute` at 36.3 s, under its 60 s limit (13.6).
+
+1. **The three v1 behaviours F rules out:** each case fails against the v1 stand-in and passes on K (1.1, 6.1).
+2. **The helpers:** `integration-check`, the archive rehearsal, `openspec-archive`, `link-inventory`, `integrate`, `branch-cleanup` and the publication policy each pass their carried and new cases (2.1 to 4.2, 6.1, 7.1, 10.1). The withdrawn-change branch was built (10.2).
+3. **The steps:** each step reruns safely. The archive refuses a second time. The links step refuses before a passing comparison and refuses a changed inventory. `record-completion` drafts the entry (5.2). From 13.5 on, the drafted entry has its heading line and cites only an acceptance entry with `approved: yes`.
+4. **The `archived` route:** its refusals, commits and cleanup pass (6.2, 7.2).
+5. **`osgk cleanup list`:** read-only, with the four kinds of leftover (7.3).
+6. **`review.dispose`:** the start, the seven routes, `execution-stop`, `--where` and the round count all pass (8.1, 8.2; groups 15 to 17 of `check-complete`).
+7. **The handoffs:** no `not-built (C6)` output remains (9.1).
+8. **The C5 returns:** all four pass without a model (9.2 to 9.5).
+
+### Live results
+
+There were 12 sessions of the 30 allowed. Every session used the pair it asked for: the earlier DeepSeek pair for the first two, then `openrouter/deepseek/deepseek-v4.1-flash-1017` low after your switch (14.1).
+
+- **Run (d), end to end:** run twice, as (d) and its repeat d-l1.
+  - Archive, local integration, cleanup of the branch, the worktree and the released leftover, and "only the planner open" all held.
+  - **Two rows failed once each, and are returned to the planner by name:**
+    - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. So the starting position of design D8, "a small wording fix is made in the planner's own session", is **not shown**, and it **returns to you** for a decision. In run (d) it was fixed in place.
+    - **D-2, in run (d).** Your acceptance yes was not written as an acceptance entry with `approved: yes`, and no K command checks for one. It passed in d-l1.
+- **Run (f), the list on request:** all rows ok. `osgk cleanup list` listed d-l1's planner, and one answer closed it.
+- **Run (e), a correction that reaches the objective:** the first attempt stopped. A restarted executor could not message the planner that its predecessor had started. The repeat, e-l1, passed every row:
+  - `review.dispose` routed to `idea.intent` after `execution-stop`;
+  - the same planner went back through intent, proposal, plan and plan review;
+  - your direction "one executor with no workers" landed in both the disposition and the revised plan's Execution direction.
+
+### Command failures
+
+Every failed command in every run has a cause and a disposition (row S ok in each run; 14.1 has the totals).
+
+| Run | Hits | K defect | Card or text | Expected refusal | Model error |
+| --- | --- | --- | --- | --- | --- |
+| d | 28 | 2, fixed with no-model cases, and the run repeated | 1 | 13 | 12 |
+| d-l1 | 31 | 1 (`worktree create` on a reused change folder), fixed with a no-model case, not repeated | 2, text clarified | 17 | 11 |
+| f | 2 | 0 | 0 | 1 | 1 |
+| e-l1 | 38 | 0 | 0 | 21 | 17 |
+
+These are also returned to the planner by name:
+
+- the d-l1 `worktree create` fix and the completion-entry heading fix (13.5) are proven without a model only;
+- the gap in 10.1: `integrate`'s publishing path does not delete the remote `change/<name>` branch, and `branch-cleanup`'s published mode is not built;
+- the observation in 14.1: once a starter session is gone, nobody can message or close the sessions it started.
+
+### Limits you accepted
+
+- The publishing path and the GitHub policy were not run live (C7). They pass without a model (10.1).
+- Return 4 is proven without a model only.
+- The withdrawn-change branch **was built** in C6 (10.2). It did not move to C7.
+- Until cutover, today's helper still needs the workaround for an executor's return.
+
+### What to look at (Human Acceptance 1)
+
+In Paseo, T is `~/Dev/paseo-remote-exec-v2`. After run (f), no session of the completed change `refuse-overlong-windows-names` was open. At the end of e-l1, no session of T's runs is open. The run sessions are archived, and the raw records are in `~/.cache/osgk-work/c6-live/`.
 
 ## 1.1 `check-complete` and the failing-first cases
 
@@ -698,3 +754,54 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 
 - `check-all`: all 9 checkers ok, 284.5 s in total; `check-complete` 19 groups, 0 problems; `check-execute` 36.3 s, under 60 s. `validate --strict` passes.
 - Not rerun: the no-model rehearsal (`rehearse.mjs`) after the `verify.mjs` `section()` fix. The fix was checked instead by rescoring every live run from its records (13.3).
+
+## 14.1 The run record
+
+- **Tip:** each live run used K from this branch's working tree at the time.
+  - Run (d), d-l1 and (f) ran between `7c47e08f3` and `1a70d3fb9`, with the fixes 13.1 records.
+  - Run (e) ran at `1a70d3fb9` plus the `stop-after-message` fix (`52531ba7c`).
+  - e-l1 ran at `5c4fd5c73`, with no K change during the run.
+- **T:** `~/Dev/paseo-remote-exec-v2`, rebuilt by `driver.mjs rebuild` before each rebuild run. T has no remote throughout.
+
+| Run | T fixture | Messages | Key T commits | Verdict |
+| --- | --- | --- | --- | --- |
+| d-stopped-1 | earlier pair | open | none | stopped by the owner's pair switch; no verdict |
+| d | `4dbad311d` | open, approve-intent, approve-meaning, not-accepted, accept | completion `9039fe06a`, merge `02db329cf` | D-2 and D-4 FAIL (D-4 fixed in d-l1) |
+| d-l1 | `649c33ca4` | as (d), plus carry-on | completion `bcdbc132f`, merge `1123aafa5` | D-1 FAIL; the rest ok |
+| f | after d-l1 | open, close-planner | none (a close only) | all ok |
+| e | `3d2b00372` | open, approve-intent, approve-intent-2, approve-meaning, not-accepted (refused) | plan passed `b3ac5e5`, delivery passed `05c3b78` | stopped: the send was refused (`not-started-by-caller`); no verdict |
+| e-l1 | `3d2b00372` | open, approve-intent, approve-meaning, not-accepted, approve-intent-2, approve-meaning-2 | plan passed `12ca46d`, delivery passed `6c0346a`, not accepted `af1d272`, revise objective `b8eb326`, revised plan passed `af71a23` (stop) | all ok |
+
+- **Commands** (from `live-check/apparatus/`):
+  - `node driver.mjs rebuild | start <run> | say <run> <key> | end <run> | verify <dir>`;
+  - `node command-scan.mjs <dir>`.
+  - Each run's `messages.jsonl` holds every send and its result.
+- **Pair:** every session asked for `pi` (or `pi-reviewer` for the reviewer) with the live-check pair at thinking `low`, and the observed model matched:
+  - the first readiness check `0d591166` and `d-stopped-1` (`b18b0854`) used the earlier pair, `openrouter/~deepseek/deepseek-flash-latest`;
+  - every later session used `openrouter/deepseek/deepseek-v4.1-flash-1017`. These are readiness-2 `3dc8ef79`; d `e1985e20`; d-l1 `69a9b43c`; f `c00da119`; e `8f806c2a` and `9fa89875`; e-l1 `783975ec`, `11429f97`, `48a50bf4` (pi-reviewer) and `e8acd24d`.
+  - `R/budget.json` holds each session's provider, model and thinking, as observed by the driver.
+- **Session count:** 12 of 30.
+- **Command-scan totals:**
+
+| Run | Hits | Expected refusal | Model error | K defect | Card or text | Harness |
+| --- | --- | --- | --- | --- | --- | --- |
+| d | 28 | 13 | 12 | 2 (fixed) | 1 | 0 |
+| d-l1 | 31 | 17 | 11 | 1 (fixed) | 2 (clarified) | 0 |
+| f | 2 | 1 | 1 | 0 | 0 | 0 |
+| e (stopped) | 28 | not scored | not scored | | | |
+| e-l1 | 38 | 21 | 17 | 0 | 0 | 0 |
+
+- **Raw records:** `~/.cache/osgk-work/c6-live/<run>/` (R). Each run folder holds:
+  - `run.json`, `messages.jsonl`, the `reply-after-*.txt` files and `driver.log`;
+  - `before/` and `after/`, with T's records and refs;
+  - `sessions/`, with each session's file, log and text;
+  - `command-scan.json`, `scan-dispositions.json` and `verify.json`.
+  - `R/budget.json` holds the session count.
+- **Observation: a starter's sessions after the starter is gone.** `osgk session send` and `session close` admit only the session that started the target (`not-started-by-caller`). Once a starter session is closed, nobody can message its live child sessions, including a restarted executor working under the same `plan passed`. Run (e) stopped on exactly this. e-l1 avoided it only because this one executor session started the planner and stayed alive through every send. The driver's `close` of e-l1's second executor `e8acd24d`, which the planner had started, returned `refused`. The run record keeps only that result, not the reason. The session had been stopped, and is now closed and archived. Whether K needs a takeover path for a replaced starter is for Change Review. It is not built here.
+
+## 14.3 Final checks
+
+- `check-all`: all 9 checkers ok, 299.7 s in total; `check-complete` 19 groups, 0 problems; `check-execute` 36.4 s, under 60 s.
+- `node .openspec-kit/bin/openspec-native.mjs validate change-complete-and-review-dispose --strict`: valid.
+- `git diff --name-only $(git merge-base HEAD main) HEAD`, plus the working tree: every path is under `openspec-kit2/` (K) or `openspec/changes/change-complete-and-review-dispose/` (C).
+- Staged whitespace check against the merge base: clean.
