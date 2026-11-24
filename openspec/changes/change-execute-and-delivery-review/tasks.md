@@ -113,10 +113,10 @@ Design D12 is the specification.
 
 ## 12. The record for review and acceptance
 
-- [ ] 12.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed for every session; the session count against 34; where R holds the raw records. Proof: each Live row has its session references and commits. Depends on: 11.4.
-- [ ] 12.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result, B5's verdict and the owner's recorded B5 decision (citing `plan-review.md`), R2-A's outcome, and what to look at in T's Paseo session list (Human Acceptance 1). Proof: read against the proposal's Evidence and Acceptance Plan. Depends on: 12.1.
-- [ ] 12.3 Write in `<C>/evidence.md`, for the owner, the roadmap note D14 names: the same principle for C6's actions and research workers, and R2b's live proof. Its owner is a later `osgk-roadmap-develop` run, not this change. Proof: the note, and the next action named in the summary.
-- [ ] 12.4 Run the checkers and `node .openspec-kit/bin/openspec-native.mjs validate change-execute-and-delivery-review --strict`; confirm the diff from the base touches only K and `<C>`. Commit. Proof: all pass, recorded. Depends on: 12.2.
+- [x] 12.1 Write the run record in `<C>/evidence.md`: the tip; T's commits; the commands; the pair asked for and observed for every session; the session count against 34; where R holds the raw records. Proof: each Live row has its session references and commits. Depends on: 11.4.
+- [x] 12.2 Write the summary for the owner at the head of `<C>/evidence.md`, in plain words: each Automated Evidence and Live result, B5's verdict and the owner's recorded B5 decision (citing `plan-review.md`), R2-A's outcome, and what to look at in T's Paseo session list (Human Acceptance 1). Proof: read against the proposal's Evidence and Acceptance Plan. Depends on: 12.1.
+- [x] 12.3 Write in `<C>/evidence.md`, for the owner, the roadmap note D14 names: the same principle for C6's actions and research workers, and R2b's live proof. Its owner is a later `osgk-roadmap-develop` run, not this change. Proof: the note, and the next action named in the summary.
+- [x] 12.4 Run the checkers and `node .openspec-kit/bin/openspec-native.mjs validate change-execute-and-delivery-review --strict`; confirm the diff from the base touches only K and `<C>`. Commit. Proof: all pass, recorded. Depends on: 12.2.
 
 ## Documentation
 

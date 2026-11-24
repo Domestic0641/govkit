@@ -2,6 +2,37 @@
 
 Written during execution. Each result goes under its task number (see [`tasks.md`](tasks.md)) and, where it proves one, the Automated Evidence or Live item of [`proposal.md`](proposal.md).
 
+## Summary for the owner
+
+**What was built.** K now has `change.execute` with its run block, the re-entry reading and `--tick`. It also has `execute.worker` (here and apart, the record check and the fold), `execution-stop`, `review.delivery` and the new routes, along with the Execution direction that D14 carries in the plan. `plan-readiness` now refuses a design that has no Execution direction section.
+
+**Automated Evidence 1–7: pass.** CR3-2, re-entry verifies without redoing, ticks only after proof, `execution-stop`, the routes, the helpers and the acceptance preview each have their checker cases (sections 4 to 10). All checkers report 0 problems at the last commit (12.4).
+
+**Live 1 (B5): passed on the record, with your check waived.**
+- The first Sonnet run failed by D1 on a contradiction in the plan. The Haiku run finished every task, and its misses were gaps in the plan.
+- After the `change.write` fix, the repeated Sonnet run passed (3.2).
+- Your B5 decision is recorded in `plan-review.md` ("B5 owner decision"): no unapproved decision, and on AD278 keep the starting position (Sonnet executes, no level marks). On the repeat you waived your own check of unapproved decisions and relied on the recorded proof ("B5 repeat: owner check").
+- **R2-A** is a named limitation: the planner rated run (a)'s plan Verification, below Focused, so no isolated review ran (2.1).
+
+**Live 2, run (b), final run `b-l6`.**
+- Passed live: two parallel workers started, and the executor was interrupted. A fresh executor collected the workers' drafted work without redoing it. Every tick came after proof, and the delivery review passed with evidence for each done item. That covers rows S1–S3, S5, B-T, B-D, B-W, B-R and B-8.
+- **Not live:** the staged correction mid-run. The fresh executor finished before the correction could be staged, so `execution-stop` and the revised plan's frozen ticks (B-S, B-F) and S4 rest on the scripted stand-in ("scripted, not live").
+- B-D first failed on the wording "done items 1-6" (a range). The verifier was corrected and `b-l6` was rescored from its records, as disclosed in 11.3.
+- Runs `b` to `b-l5` missed, for reasons recorded in 11.2.
+
+**Live 3, run (c), repeat `c-l2`.**
+- One planner session planned, executed and reviewed the change in its own session. It made the same route commits and entry kinds as run (b) (rows S1–S5, C-T, C-1, C-2 and C-3 pass).
+- **C-D failed and is returned to the planner by name.** The delivery review cites each done item by the idea's own label ("Done 1 … Done 4") rather than "done item N", so the verifier found none.
+- The first run (c) had written no Execution direction section, and `plan-readiness` now refuses such a design.
+
+**Also delivered:** four usability fixes you asked for (11.7) and the execution-run example (11.5).
+
+**Sessions:** 33 of 34 used (12.1).
+
+**What to look at (Human Acceptance 1):** this summary, then T's session list in Paseo (`~/Dev/paseo-remote-exec-v2`). You should see the planner, executor, worker and reviewer sessions of each run, all closed. The table in 12.1 lists them by run.
+
+**Next:** the delivery review, which decides on C-D and the stand-in rows. The roadmap notes in 12.3 are later `osgk-roadmap-develop` work.
+
 ## 1.1 The apparatus, the packet and brief a
 
 - **Claim:** C4's `live-check/apparatus/` is copied to `live-check/apparatus/` and adapted, as task 1.1 asks. The settings use the prefix `C5_`; R is `~/.cache/osgk-work/c5-live`; the budget is 30; the time limits are D12's (a turn 20 min, a turn that waits on workers or a reviewer 90 min, a run 180 min). `save` and `restore` take a name and keep T's branches under `refs/osgk-test/<name>/*`, with a bundle and a list in R. The cheap pair (Haiku 5.5 medium) has been added. `driver.mjs b5 <run> <sonnet|haiku>` restores `b5-plan`, fills `briefs/b5-packet.md` and starts the session with D1's command: `osgk session start --profile worker --title … --task-file … --task-by agent --model … --thinking … --pair-source owner`, plus `--approval` with the owner's words and `--place` set to the change's worktree. `briefs/run-a.md` has been written to D1's subject criteria. Its subject is the admission-reasons idea for T's `mcp/paths.ts`, `mcp/core.ts` and `docs/contract.md`: one design decision, and proofs that need only plain `node` or grep, with no install or network.
@@ -520,3 +551,44 @@ They were made after runs `c-l2` and `b-l6`, so no live run saw them.
 ### Task 11.8: the checkers
 
 - check-actions 0 problems; check-execute 14 groups, 0 problems, 58.3 s; check-records, check-session, check-interface and check-server 0 problems; check-framework passed; `trace.mjs check` 0 problems.
+
+## 12.1 The run record
+
+- **Kit tip under test:** each live run rebuilt T from K's working tree at the change's commit of the time (the `rebuild` row of `R/<run>/prepare.json`). The final runs used these commits: `b-l6` at `0052d38e2` (the 11.2 setup), and `c-l2` at `7c61681a4` (the 11.3 setup, after Plan Review round 9). Delivery ends at the commit that carries this record. Tasks 11.7 and 11.8 changed K after the last live run, so no live run saw them.
+- **T:** `~/Dev/paseo-remote-exec-v2`, with no remote. It was rebuilt by `driver.mjs rebuild` or by a run's `start` (`test-env build --replace`, the settings commit and the record fixture), or restored from `refs/osgk-test/b5-plan*` for B5. The route commits of each run are listed in that run's section above (2.1–2.3, 3.2, 11.2 and 11.3), and in `R/<run>/after/commits.json`.
+- **Commands:** `node live-check/apparatus/driver.mjs start <run>`, `say <run> <key>` (with `--until workers` or `--until tick` for run b), `interrupt`, `stage`, `end <run>` and `verify <R/run>`. For B5 the command was `b5 <run> <sonnet|haiku>`. The settings were `OSGK_OPENSPEC_CLI` set to the 1.14.1 runtime and `C5_BUDGET=34`. `b-l6` also ran with `C5_RUN_SESSIONS=6 C5_KEEP_SESSIONS=2`, and `c-l2` with `C5_RUN_SESSIONS=1`.
+- **R:** `~/.cache/osgk-work/c5-live/`. Each run's folder holds `run.json`, `prepare.json`, `messages.jsonl`, the replies, `before/` and `after/` (commits and records at each branch tip), `sessions/` (the full and text log of each session), `compaction.json` and `verify.json`. `budget.json` counts every session. The stand-in output is `b-l6-standin/rehearse.out`, and the B5 bundles are `b5-plan*.bundle`.
+- **Sessions: 33 of 34.** Every session was asked for, and observed on, `pi` with `claude-bridge/claude-sonnet-5-5` `medium`, except `b5-haiku` (`2beb1d87`), which was asked for and observed on `claude-bridge/claude-haiku-5-5` `medium`. Row S2 of each run's `verify.json` checks the observed pair.
+
+| Run | Sessions (profile) | Result |
+| --- | --- | --- |
+| a, a-l2, a-r2, a-r3 | `8912bafa`, `d1c0539d`, `0d83034b`, `5d06fa15` (planner) | Live 1 planning (2.1, 3.2); R2-A a named limitation |
+| b5-sonnet, b5-haiku, b5-sonnet-r3 | `a2eed9b5`, `2beb1d87`, `5d9c2abf` (B5 executor) | every verify row passes; B5 verdict in 2.2, 2.3, 3.2 |
+| b | `ed9901ae` planner; `339c0547` executor; `6d5a745c`, `749014be`, `86b05346` workers | miss (11.2) |
+| b-l2 | `679120b6`; `d71e3dfc`; `8c3af042`, `afb75075`, `2cd7d7a7` | miss |
+| b-l3 | `387fd487`; `55d4daeb`; `f648d773`, `fa111b4a` | miss |
+| b-l4 | `48866561`; `4ca74236`; `9f50444b` | miss (one worker) |
+| b-l5 | `8235c2c2`; `79cf1a53` | miss (no workers) |
+| b-l6 | `4839f3f6` planner; `ddb44679`, `c6982980` executors; `3b299f9c`, `5c7d2e2d` workers | live pass but B-S, B-F, S4 (stand-in, scripted) |
+| c | `f5b1fa50` (planner) | held at `review.dispose` (no Execution direction) |
+| c-l2 | `022ebbe6` (planner) | every row passes but C-D |
+
+## 12.3 Roadmap note for the owner (D14)
+
+D14 carries the owner's execution direction in the plan, so every executor that reads the plan follows it. This change builds that for `change.execute` and its workers only. The same principle is still to be built in two places:
+
+- **C6's actions** (`review.dispose` and the routes back into planning). A direction given during a correction must reach the revised plan in the same way.
+- **Research workers.** A direction must be written into the research plan that the workers receive.
+
+R2b is to prove it live. The owner of this note is a later `osgk-roadmap-develop` run on the action-framework conversion roadmap, not this change. A second item comes from the B5 owner decision (`plan-review.md`): the deferred framework for choosing a model and reasoning level, proposed as an extension of item 5 of `owner-configured-models-toward-automated-lifecycle-handoffs`. It goes through the same `osgk-roadmap-develop` path. **Next action:** the owner decides when to run `osgk-roadmap-develop` for these notes.
+
+### Follow-ups recorded for delivery review
+
+- The helper gap from Plan Review round 9: a change's executor has no work id, so it cannot use the helper's `return` route, and it returns through `start --entry osgk-plan-review` or `osgk-change-review` instead.
+- The rehearsal harness's timing race in the run (b) revision path (11.5), and run (a)'s A8 and budget rows in the default rehearsal (11.3). Both predate round 9.
+
+## 12.4 The checkers and validation
+
+- check-actions 0 problems; check-execute 14 groups, 0 problems, 59.1 s; check-records, check-session, check-interface, check-server and check-framework 0 problems; `trace.mjs check` 0 problems.
+- `node .openspec-kit/bin/openspec-native.mjs validate change-execute-and-delivery-review --strict`: valid.
+- Every changed file since the merge base is under `openspec-kit2/` or this change's folder.
