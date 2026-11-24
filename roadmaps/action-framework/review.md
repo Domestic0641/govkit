@@ -56,6 +56,19 @@ episodes are in the [review history](review-history/README.md).
   `title-close-and-resume-job-workers` and
   `optimize-harness-context-compaction` match on shared words only. No
   packet changes.
+- **Review:** automatic entry from this Authoring at `ffa34bf96`;
+  coverage `bounded`; Verification rigor; context-integrated.
+  - **Checked:** each entry against C5's `evidence.md` (summary, 12.3,
+    13.2), `findings.md` (RF4, RF11, round 2, Human Acceptance) and
+    `plan-review.md` ("B5 owner decision"); the active change
+    `speed-up-framework-test-scripts` names `check-execute` in its
+    proposal; every new link resolves; the C5 and C6 entries sit before
+    their items' boundaries; the sequence and every other item are
+    unchanged.
+  - **Finding R1:** "Completion" still ended the roadmap at C7, while
+    the roadmap now holds a post-cutover item. Corrected within the
+    owner's direction: completion also needs that item done.
+  - **Result:** stable after R1's correction.
 
 ## C4 completion reconciliation (2026-11-23)
 

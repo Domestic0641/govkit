@@ -2019,6 +2019,7 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when C7 is accepted. It grants no implementation,
+The roadmap is complete when C7 is accepted and the post-cutover item
+for choosing the model and reasoning level is done. It grants no implementation,
 planning or publication authority. Each item starts only through Change
 Initiate.
