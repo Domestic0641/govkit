@@ -28,3 +28,27 @@
   surface; no permission or security change.
 - Stage 1: isolated read-only reviewer, owner-selected model
   `claude-bridge/claude-opus-5-5`, thinking `medium`.
+
+### Stage 1 result
+
+Isolated reviewer session `c29236de-7721-4416-989a-589a0a84bdd0`
+(`claude-bridge/claude-opus-5-5`, medium), at `ae55456ef`, read-only,
+post-check completed. Four findings; usable.
+
+### Stage 2
+
+| Label | Stage 1 finding | Check | Disposition |
+| --- | --- | --- | --- |
+| PR1-2 | Review Finding 1: skipping symbolic refs breaks the Kit's own declared check | Confirmed: this checkout has `refs/remotes/origin/HEAD -> refs/remotes/origin/main`; `scripts/pre-integration-check.mjs:42` and `scripts/test-rules.mjs:164` need it | Accept. Mirror symbolic refs; spec scenario and tests name `origin/HEAD`; task 4.1 runs the Kit's own declared check through the practice archive |
+| PR1-3 | Review Finding 2: hand-written `packed-refs` and plain `git init` depend on user settings | Accepted on known Git behaviour | Accept. `--template=`, matching `--object-format`, refs through `update-ref --stdin` and `symbolic-ref` |
+| PR1-4 | Review Finding 3: including the whole real config is unexamined; LFS regresses | Accepted; `core.worktree` through an include would redirect the work tree | Accept. Copy only `remote.*` and `url.*`, set `lfs.storage`; record what is not carried over in design and docs |
+| PR1-5 | Review Finding 4: stale reproduction paragraph, rehearsal comment and "detached worktree" wording | Confirmed at docs line 205 and rehearsal lines 449-452 | Accept. Docs replace the paragraph; comment-only rehearsal edit; wording-only `change-completion` delta |
+
+Meaning check: all four refine how the confirmed outcome is realized (the
+command sees no store variables; Git calls on the checked tree still find
+objects, refs and remotes; the real repository is unchanged). Replacing the
+whole-config include with a narrow copy narrows the realization the owner saw;
+it serves the confirmed purpose ("remote URLs work") and is disclosed in the
+handoff. The comment edit and wording delta were anticipated by the confirmed
+"reconcile change-completion" item. Corrected through Change Update in this
+session; coverage `bounded`.

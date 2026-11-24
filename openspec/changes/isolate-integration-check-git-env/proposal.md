@@ -78,12 +78,20 @@ Baselines and removed work:
   temporary objects through the repository's own alternates rather than the
   environment.
 
+Plan Review round 1 refined the realization within this meaning (PR1-2 to
+PR1-5, `plan-review.md`): symbolic refs are mirrored, refs are written through
+Git, only `remote.*`/`url.*` settings and `lfs.storage` are carried over
+instead of including the whole config, and the stale reproduction paragraph,
+rehearsal comment and `change-completion` wording are updated.
+
 ## What Changes
 
 - `runCheck` with `storeEnv` builds a private temporary repository whose
   `objects/info/alternates` lists the temporary store, then the real object
-  directory; whose refs mirror the real repository's; and whose config
-  includes the real repository's config. `HEAD` is detached at `ref` and the
+  directory; whose refs, including symbolic refs such as `origin/HEAD`, mirror
+  the real repository's; and which copies the real repository's `remote.*` and
+  `url.*` settings and points `lfs.storage` at the real LFS store. It has no
+  hooks. `HEAD` is detached at `ref` and the
   index and files hold `tree`. The declared command runs there with the
   caller's `env`, unchanged.
 - The requirement gains: the command's environment carries no object-store
@@ -101,12 +109,15 @@ None.
 
 - `project-integration-check`: requirement "The helper can check a tree that
   exists only in a temporary object store".
+- `change-completion`: requirement "The declared check runs on the
+  prospective merged tree before the real archive", wording only.
 
 ## Impact
 
 - `.openspec-kit/lib/integration-check.mjs` (`runCheck` and its worktree
   helper).
 - `.openspec-kit/docs/pre-integration-check.md`.
+- `.openspec-kit/bin/openspec-archive-rehearsal.mjs`: comment only.
 - `tests/integration-check.test.mjs`, `tests/openspec-archive-rehearsal.test.mjs`.
 - Consuming projects: workarounds that scrub `GIT_*` keep working; they are no
   longer needed for this cause.
@@ -114,6 +125,7 @@ None.
 ## Out of scope
 
 - The plain `--ref` and in-place paths.
-- `openspec-archive-rehearsal.mjs` itself, which keeps passing `storeEnv`.
+- `openspec-archive-rehearsal.mjs` behaviour; it keeps passing `storeEnv`
+  (only its comment changes).
 - Kit test isolation helpers and consuming-project workarounds.
 - Roadmap or inventory updates.

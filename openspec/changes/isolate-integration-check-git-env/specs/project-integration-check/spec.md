@@ -9,7 +9,7 @@ The check library SHALL accept a `tree` id with a real `ref` commit and a tempor
 
 #### Scenario: Private repository reaches objects, refs and config
 - **WHEN** the library builds the private repository
-- **THEN** its own object alternates list the temporary store and the real object store, it mirrors the real repository's refs, it reads the real repository's config, and its own index and files hold `tree`
+- **THEN** it uses the real repository's object format, its own object alternates list the temporary store and the real object store, it mirrors the real repository's refs including symbolic refs such as `refs/remotes/origin/HEAD`, it copies the real repository's `remote.*` and `url.*` settings, and its own index and files hold `tree`
 
 #### Scenario: Command environment carries no object-store variables
 - **WHEN** the library runs the command for a tree in a temporary object store
