@@ -1,0 +1,58 @@
+# Findings: change-complete-and-review-dispose
+
+## Change Review round 1
+
+### Preflight
+
+- **Entry:** automatic, Execute #9's delivery handoff (ask-on-escalation) to this planner session.
+- **Delivery:** `0193b88ec`. All 51 tasks are done, `validate --strict` passes and the worktree is clean. The baseline is `45a358469`, the stable Plan Review. The merge `6d6459779` (main at `a1818d280`) is out of scope.
+- **Count:** round 1 of a new count. **Coverage:** `new`, the first complete delivery. **Rigor:** Focused.
+- **Stage 1:** isolated, on the change reviewer role (the planner's pair, Opus 5.5 medium, `pi-reviewer`), session `4a4e36c6`. The helper's post-check completed and the return validated.
+- **Stage 1 limitations, as the reviewer stated them:**
+  - it had no shell, so it ran no checker and diffed no commits;
+  - it did not read R;
+  - it read only parts of `check-complete`, `action.mjs` and `session.mjs`;
+  - it did not inspect the ports of `rehearsal`, `link-inventory`, `publish`, `branch-cleanup` or `integration-check`.
+
+### Stage 1 result (summary)
+
+Most of the delivery conforms. The conforming parts are:
+- the helpers, both actions, the D7 handoffs and the C5 returns;
+- the store location;
+- the round count (RF5);
+- the shrink criterion (RF7);
+- the replaced checker cases;
+- E-1 to E-5 and F-1 to F-3, with the stopped runs kept.
+
+Six returned items (FI1 to FI6) and nine review findings (RF1 to RF9) follow.
+
+### Stage 2 dispositions
+
+The planner checked these claims against the code:
+- `complete-route.mjs` reads no acceptance entry before the `archived` route;
+- `integrate.mjs:138` always passes `localOnly: true`;
+- `branch-cleanup.mjs:91` throws for published mode;
+- `complete-steps.mjs` merges with `-X ours`;
+- `action.mjs:259` uses `src.includes(ln)`.
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| FI1 D-1 class vs reach | **Owner decision.** D8's sentence keys the starting position on class `fidelity`. F defines fidelity against what was approved, so a wording change the owner asks for classes as substance. The plan sentence is the defect, not the run. Recommendation: keep D8's starting position and reword it to key on reach (delivery reach, no protected meaning changed), with the D-1 scorer aligned. Record d = pass and d-l1 = fail as the live result, with no new run. d-l1's `carry-on` re-approval of the meaning is recorded as a limitation | Plan (D8), owner-reserved | Owner, then Change Update |
+| FI2 no `approved: yes` check | **Accepted.** F says acceptance is never inferred. The `archived` route must refuse `no-acceptance (retry-safe)` unless an acceptance entry with `approved: yes` names the admitted delivery commit and comes after the latest `not accepted`. `draftCompletion` uses the same filter. Add a no-model case | Plan (D1, AE4), bounded; enforces an existing F rule | Change Update, then Execute |
+| FI3 `approved: no` filter has no case | **Accepted.** Add a group 10 case, as task 13.4 requires | Implementation | Execute |
+| FI4 publishing-path cleanup | **Owner decision.** D4 defines cleanup only on the local-only path, and the publishing path has none (a plan gap). F still describes remote deletion and "publishes it first" for a withdrawn change. Recommendation: the withdrawn path refuses while a remote `change/<name>` exists; F's Definition and Effects mark published mode as not built; published-mode cleanup moves to C7 | Plan (D4, D5), owner-reserved scope move | Owner, then Change Update |
+| FI5 starter observation | **Accepted.** Correct 14.1: only `send` is limited to the starter, `close` and `return` have fallbacks, and the block came from the apparatus. Record the refused close of `e8acd24d` as unexplained | Record | Execute |
+| FI6 rehearsal not rerun | **Accepted.** Rerun `rehearse.mjs` (no model) on the final apparatus | Proof | Execute |
+| RF1 AE4 refusals compare HEAD only | **Accepted.** Wrap each refusal in `snapshot()`, plus a session-log comparison | Implementation | Execute |
+| RF2 AE6 four of seven routes | **Accepted.** Add cases for `more research`, `revise sequence`, `revise meaning`, `rework --where apart` and round 4's `--continue` | Implementation | Execute |
+| RF3 scan table missing from evidence | **Accepted.** Commit one row per hit (session, call, the command's first line, cause, disposition), fix the run (d) counts, and state that run (e)'s hits are undisposed as a stopped run | Record | Execute |
+| RF4 D-2 follow-ups not live; summary overstates | **Accepted.** State both in the summary. Recommendation to the owner: no live follow-up run; rely on the no-model `ideas` commit cases | Record; owner informed | Execute |
+| RF5 default update with `-X ours` | **Accepted as built, with a case.** The planner disposes the choice: the update applies only when every conflict is whitespace-only, and the change's side wins. Add a no-model case, including one where a path has a non-whitespace conflict, so the update is refused | Implementation | Execute |
+| RF6 `became` reopen rule added in 12.1 | **Accepted.** It is needed for D6's same-session continuation, but it is new rule text. Add it to D6 and the Documentation Plan, traced | Plan (D6), bounded | Change Update |
+| RF7 step cards miss step commands | **Accepted.** Within 11.1: name each `--step` command; say that `record-completion` drafts the entry and the Pre-integration line stays as written; correct `ready-to-archive`'s store sentence. Traced | Implementation | Execute |
+| RF8 test hook unrestricted | **Accepted.** Accept only sections whose ids start `test.`, and refuse anything else | Implementation | Execute |
+| RF9 substring match | **Accepted.** Match the line as a whole token | Implementation | Execute |
+
+**Coverage of the corrections:** `bounded`. No correction replaces the result or its framing.
+
+**Status:** not acceptance ready. FI1 and FI4 wait for the owner. After the owner's answers, the order is: Change Update (FI1, FI2, FI4, RF6), then Plan Review, then a new Execute for every implementation and record item, then Change Review round 2 in this session.
