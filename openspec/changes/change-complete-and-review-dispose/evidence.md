@@ -431,3 +431,45 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 
 - `check-interface` group 2 was updated for the executor restart rule (9.2). Its overlap, second-unit and `--replaces` cases now use worker starts with plan tasks as units. A new case shows that a second executor start closes the idle earlier executor. The failed place check now uses a worker start, because the executor started just before it is in a turn.
 - `check-all`: all 9 checkers ok, 363.6 s in total; `check-execute` 40.6 s (under 60 s).
+
+## 10.1 The policy, checkpoint-publish and integrate's publishing path
+
+- **Built:**
+  - `K/bin/lib/github-repository-policy.mjs` and `K/bin/github-repository-policy.mjs` are ported almost verbatim from v1. The port is synchronous because the `gh` reader uses `spawnSync`. `OSGK_GH` names the `gh` executable.
+  - `K/bin/lib/publish.mjs` holds:
+    - `publicationPolicy`, `remoteTip` (read through `ls-remote`), `repositoryOf` and `githubPolicy`;
+    - v1's `guardedPush`: a command-local pre-push hook binds git's advertised old OID;
+    - `checkpointPublish`: publishing only, through `publishBranch`, then a read-back.
+  - `K/bin/checkpoint-publish.mjs` refuses `--receive` as deferred.
+  - `integrate` (`K/bin/lib/integrate.mjs`), in publishing mode:
+    - reads the default from the remote and fetches it;
+    - requires `direct-eligible` before any effect;
+    - runs the same guards;
+    - then `publishMerge` builds the merge outside every checkout, re-reads the policy, rechecks the remote tip, pushes with the guard, reads the ref back, fetches and verifies;
+    - the local default follows under the holder rule, or the result says why it did not.
+  - Both commands are in `COMMANDS` and `install-manifest.txt`.
+- **F:** the two "Not built yet" paragraphs (`checkpoint-publish`, `github-repository-policy`) are removed. Each Kit source gains its built-by sentence. `integrate`'s sentence now says how the publishing route is proven. `check-records` now requires `checkpoint-publish`'s built-by sentence and no "Not built yet" paragraph (D7). `check-framework`: no FAIL. `trace.mjs check`: 0 problems.
+- **Proof:** `check-complete` group 19 is ok:
+  - the policy's four routes through the stubbed `gh`;
+  - published, with parents remote default then completion, the remote read back and the local default followed;
+  - a `pull-request` policy stops with nothing merged or pushed;
+  - a push that reports failure but whose read-back shows the merge is `verified`;
+  - a push the remote rejects is `not-published`, with the remote unchanged;
+  - the old-tip guard refuses a push from a wrong old tip;
+  - `checkpoint-publish`: `published` with the read-back (library and command), `not-published: no remote`, and a `manual` policy that pushes nothing.
+  - Group 11's former `publishing-not-built` case now expects `error (stop)` for an unreachable remote, with nothing merged.
+- **Gap for the planner:** in the publishing path, `integrate` runs the cleanup local-only. The remote `change/<name>` branch is not deleted. `branch-cleanup`'s published mode (the remote copy) still refuses, and its message no longer says that 10.1 builds it. Task 10.1 does not name that mode, but `branch-cleanup`'s Kit source says that "the remote copy and the published local default come with the publishing route". This is reported for Change Review rather than built.
+
+## 10.2 The withdrawn-change branch of `branch-cleanup`
+
+- **Built in C6, not returned:** `cleanupBranches` (`K/bin/lib/branch-cleanup.mjs`) handles one case: an unmerged `change/<name>` on the owner's release, whose change exists at its archive location on the default (`withdrawnOf`). It runs the worktree guard and creates `archive/change/<name>` at the observed tip, from no prior value. If that branch already exists at the same tip, it is reused. It then verifies the branch and rechecks the removal boundary. Only then does it remove the worktree and delete `change/<name>` with its observed tip, which is a forced delete of an unmerged branch.
+- **Kept, with the reason:** the change is not archived on the default; `archive/change/<name>` exists at another tip; the branch could not be created or verified; or the facts changed. Without the owner's release, the branch is listed and never removed. In local-only mode nothing is published. The published mode still refuses, as in 10.1.
+- **Proof:** `check-complete` group 13 is ok with four new cases:
+  - withdrawn and archived: removed, with the archive branch at the tip and the worktree gone;
+  - not archived: kept;
+  - no release: kept, with no archive branch;
+  - an archive branch at another tip: kept.
+
+## 10.3 Group 10 checkers
+
+- `check-all`: all 9 checkers ok, 361.5 s in total; `check-execute` 40.4 s.

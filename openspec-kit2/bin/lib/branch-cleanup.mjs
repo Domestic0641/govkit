@@ -4,7 +4,7 @@
 // remote copy and the published local default are task 10.1's (the publishing route). Node built-ins only.
 import {existsSync, realpathSync} from 'node:fs';
 import {resolve, sep, join} from 'node:path';
-import {git, listDrafts} from './git-store.mjs';
+import {git, listDrafts, listAt} from './git-store.mjs';
 import {findSessions, doClose} from '../session.mjs';
 
 export const SCHEMA = 'osgk-branch-cleanup/v2';
@@ -69,6 +69,14 @@ function worktreeGuard({primary, tree, trees, protectedPaths, drafts, sessions, 
   return null;
 }
 
+// A withdrawn change (D5): the branch is change/<name> and the default holds the change at its archive location
+// (openspec/changes/archive/<date>-<name>/). Returns that folder, or null.
+function withdrawnOf(primary, branch, target) {
+  const m = /^change\/([a-z0-9][a-z0-9.-]*)$/.exec(branch);
+  if (!m) return null;
+  const dirs = [...new Set(listAt(primary, target, 'openspec/changes/archive').map(p => p.split('/').slice(0, 4).join('/')))].filter(d => /^\d{4}-\d{2}-\d{2}-/.test(d.split('/')[3] ?? '') && d.split('/')[3].slice(11) === m[1]);
+  return dirs.length === 1 ? dirs[0] : null;
+}
 // opts: {repo, localOnly, defaultBranch, integrationTip, operation: {branch} | null, ownerWords, eligiblePrefixes, dryRun,
 // protectedPaths (the completing session's place), me (its reference), sessions}. Returns the result object.
 export function cleanupBranches(o) {
@@ -77,7 +85,7 @@ export function cleanupBranches(o) {
     const top = git(o.repo, ['rev-parse', '--show-toplevel']).trim(), all = worktrees(top), primary = real(all[0].path);
     const startup = (() => { try { return real(git(process.cwd(), ['rev-parse', '--show-toplevel']).trim()); } catch { return null; } })();
     const protectedPaths = [...(o.protectedPaths ?? []).map(real), ...(startup && startup !== primary ? [startup] : [])];
-    if (!o.localOnly && !o.dryRun) throw new Error('publishing-not-built (stop): branch-cleanup\'s published mode (the remote copy and the local default) is built by task 10.1; run with --local-only, or --dry-run for the inventory');
+    if (!o.localOnly && !o.dryRun) throw new Error('publishing-not-built (stop): branch-cleanup\'s published mode (the remote copy and the local default) is not built: integrate\'s publishing path runs the cleanup local-only (C6 task 10.1); run with --local-only, or --dry-run for the inventory');
     const def = o.defaultBranch ?? git(primary, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (!def || git(primary, ['check-ref-format', `refs/heads/${def}`], {soft: true}) === null) throw new Error('usage (retry-safe): no qualified default branch');
     const target = git(primary, ['rev-parse', `refs/heads/${def}`]).trim();
@@ -92,7 +100,35 @@ export function cleanupBranches(o) {
       const c = {branch, tip, worktree: held[0]?.path ?? null, merged: tip ? contains(primary, tip, target) : false, release: null, result: 'kept', reason: null};
       r.candidates.push(c);
       c.release = o.operation?.branch === branch ? 'operation' : o.ownerWords && ownerNames(o.ownerWords, branch) ? 'owner' : null;
-      if (!c.merged) { c.reason = 'unmerged: listed, never removed'; continue; }
+      if (!c.merged) {
+        // the withdrawn-change branch (D5, task 10.2): an unmerged change/<name> on the owner's release, whose change exists at its
+        // archive location on the default, is force-deleted only after archive/change/<name> is made and verified at its tip
+        const w = c.release === 'owner' ? withdrawnOf(primary, branch, target) : null;
+        if (c.release === 'owner' && !w) { c.reason = 'unmerged: the owner named it, but its change is not at its archive location on the default, so it is not withdrawn; kept'; continue; }
+        if (!w) { c.reason = 'unmerged: listed, never removed'; continue; }
+        c.withdrawn = w;
+        if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
+        if (o.dryRun) { c.reason = 'inventory only (withdrawn change)'; continue; }
+        const closed = [];
+        const why = held[0] ? worktreeGuard({primary, tree: held[0], trees, protectedPaths, drafts, sessions, me: o.me, target: `change ${branch.slice(7)}`, closed}) : null;
+        r.closed.push(...closed);
+        if (why) { c.reason = why; continue; }
+        const keep = `refs/heads/archive/${branch}`, had = localRefs(primary).get(`archive/${branch}`) ?? null;
+        if (had && had !== tip) { c.reason = `archive/${branch} exists at ${short(had)}, not the observed tip ${short(tip)}; kept`; continue; }
+        if (!had && git(primary, ['update-ref', '-m', 'osgk branch-cleanup: withdrawn change kept', keep, tip, '0'.repeat(40)], {soft: true}) === null) { c.reason = `archive/${branch} could not be created; kept`; continue; }
+        if (localRefs(primary).get(`archive/${branch}`) !== tip) { c.reason = `archive/${branch} was not verified at ${short(tip)}; kept`; continue; }
+        c.archive = `archive/${branch}`;
+        // the removal boundary: every fact is observed again
+        if ((localRefs(primary).get(branch) ?? null) !== tip || worktrees(primary).filter(t => t.branch === branch).length !== held.length) { c.reason = `facts changed before removal; archive/${branch} kept at ${short(tip)}`; continue; }
+        try {
+          if (held[0]) { git(primary, ['worktree', 'remove', held[0].path]); if (existsSync(held[0].path) || worktrees(primary).some(t => t.path === held[0].path)) throw new Error('worktree absence not verified'); c.worktreeRemoved = true; }
+          if (worktrees(primary).some(t => t.branch === branch)) throw new Error('occupancy changed before ref deletion');
+          git(primary, ['update-ref', '-d', `refs/heads/${branch}`, tip]);   // with force: the branch is unmerged; its tip is kept on archive/
+          if (localRefs(primary).has(branch)) throw new Error('local absence not verified');
+          Object.assign(c, {result: 'removed', reason: `removed on the owner's release (withdrawn change; tip kept on archive/${branch} at ${short(tip)}${o.localOnly ? '; local-only, nothing published' : ''})`});
+        } catch (e) { Object.assign(c, {result: 'uncertain', reason: e.message.split('\n')[0]}); r.status = 'partial'; }
+        continue;
+      }
       if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
       if (!c.release) { c.reason = o.dryRun ? 'merged: remove on the owner\'s release' : 'no release names it: listed for the owner'; c.recommend = 'remove'; continue; }
       if (o.dryRun) { c.reason = 'inventory only'; continue; }

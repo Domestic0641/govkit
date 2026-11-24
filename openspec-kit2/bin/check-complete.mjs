@@ -764,11 +764,11 @@ await group(11, 'integrate', async () => {
   fx = completionFx('in-dirty');
   writeFileSync(join(fx.repo, 'a.txt'), 'dirty\n');
   await unchanged('a dirty primary default', fx, {}, 'primary-dirty (stop)');
-  // a publishing setting stops until task 10.1
+  // a publishing policy with an unreachable remote stops with nothing merged (the publishing path is group 19's)
   fx = completionFx('in-pub');
   G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'none.git')]); writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n'); G(fx.repo, ['add', 'AGENTS.md']); G(fx.repo, ['commit', '-qm', 'policy']);
   fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
-  await unchanged('a publishing policy with a remote', fx, {}, 'publishing-not-built (stop)');
+  await unchanged('a publishing policy with an unreachable remote', fx, {}, 'error (stop)');
   // a clean primary default advanced: the merge has the parents default then completion, the primary is fast-forwarded,
   // every other checkout is unchanged, and branch-cleanup is the stub
   fx = completionFx('in-ok');
@@ -968,6 +968,25 @@ await group(13, 'branch-cleanup', async () => {
   const su = merged('bc-start'), sc = nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--release', 'remove change/bc-start', '--json'], {cwd: su.wt, env: {PASEO_BIN: '/bin/false'}});
   const sr = (() => { try { return JSON.parse(sc.out); } catch { return {candidates: []}; } })();
   expect(p, /^kept: this session runs in it/.test(cand(sr, 'change/bc-start').reason ?? '') && existsSync(su.wt) && exists(su, 'refs/heads/change/bc-start'), `the startup checkout: ${sc.status} ${sc.out.slice(0, 400)}${sc.err.slice(0, 300)}`);
+  // the withdrawn-change branch (task 10.2, D5): force-deleted only with the change archived on the default, and only after
+  // archive/change/<name> is made and verified at the observed tip; otherwise kept
+  const withdrawn = (name, archived) => { const fx = scratch({name}); const tip = fx.commit(fx.wt, {[`${name}.txt`]: 'unmerged\n'}, 'work');
+    if (archived) fx.commit(fx.repo, {[`openspec/changes/archive/2026-11-24-${name}/proposal.md`]: 'withdrawn\n'}, 'withdraw');
+    return {...fx, tip}; };
+  fx = withdrawn('bc-wd', true);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd').result === 'removed' && cand(r, 'change/bc-wd').archive === 'archive/change/bc-wd' && !exists(fx, 'refs/heads/change/bc-wd') && G(fx.repo, ['rev-parse', 'refs/heads/archive/change/bc-wd']).trim() === fx.tip && !existsSync(fx.wt),
+    `withdrawn: ${JSON.stringify(cand(r, 'change/bc-wd'))}`);
+  fx = withdrawn('bc-wd-no', false);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-no', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-no').result === 'kept' && /not at its archive location/.test(cand(r, 'change/bc-wd-no').reason) && exists(fx, 'refs/heads/change/bc-wd-no') && !exists(fx, 'refs/heads/archive/change/bc-wd-no') && existsSync(fx.wt),
+    `not archived: ${JSON.stringify(cand(r, 'change/bc-wd-no'))}`);
+  fx = withdrawn('bc-wd-nr', true);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-nr').result === 'kept' && exists(fx, 'refs/heads/change/bc-wd-nr') && !exists(fx, 'refs/heads/archive/change/bc-wd-nr'), `no release: ${JSON.stringify(cand(r, 'change/bc-wd-nr'))}`);
+  fx = withdrawn('bc-wd-ex', true); G(fx.repo, ['branch', 'archive/change/bc-wd-ex', 'main']);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-ex', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-ex').result === 'kept' && /exists at .*not the observed tip/.test(cand(r, 'change/bc-wd-ex').reason) && exists(fx, 'refs/heads/change/bc-wd-ex'), `an archive branch at another tip: ${JSON.stringify(cand(r, 'change/bc-wd-ex'))}`);
   return p;
 });
 
@@ -1130,6 +1149,85 @@ await group(18, 'change.write\'s start prints the latest disposition\'s Owner di
     `the Owner direction: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 400)}`);
   x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); r = dgo(x, 'correct plan'); card = r.next ? DF.cardOf(x.s) : '';
   expect(p, r.commit && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nnone\n/.test(card) && !/carry it, in the owner's words/.test(card), `none: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 300)}`);
+  return p;
+});
+
+// ---- 19. the publishing path (task 10.1, design D2 and D4): github-repository-policy's four routes through a stubbed `gh`,
+// integrate's guarded push with the read-back against a local bare repository, a reported failure resolved by reading back, a
+// rejected push not published, the old-tip guard, and checkpoint-publish (published, not-published: no remote, a manual policy).
+await group(19, 'the publishing path: the policy, the guarded push and its read-back, checkpoint-publish', async () => {
+  const p = [], I = await kmod('bin/lib/integrate.mjs'), PB = await kmod('bin/lib/publish.mjs');
+  const dir = join(TMP, 'publish'); mkdirSync(dir, {recursive: true});
+  const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
+  writeFileSync(gh, `#!/usr/bin/env node
+const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
+if (a[0] === 'repo' && a[1] === 'view') { console.log('o/r'); process.exit(0); }
+const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
+if (s.missing) { console.error('gh: Not Found (HTTP 404)'); process.exit(1); }
+if (ep === '/repos/o/r') out({full_name: 'o/r', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false});
+if (ep.startsWith('/repos/o/r/rules/branches/')) out(s.rules ?? []);
+if (ep.endsWith('/protection')) out(s.protection ?? {});
+if (ep.startsWith('/repos/o/r/branches/')) out({name: 'main', protected: !!s.protected});
+console.error('gh: unknown (HTTP 404)'); process.exit(1);
+`); chmodSync(gh, 0o755);
+  const setGh = st => writeFileSync(ghState, JSON.stringify(st));
+  const policyRoute = st => { setGh(st); const r = nodeRun('bin/github-repository-policy.mjs', ['--repository', 'o/r', '--branch', 'main'], {env: cleanEnv({OSGK_GH: gh})}); try { return JSON.parse(r.out).route; } catch { return `${r.status} ${r.out}${r.err}`; } };
+  // the policy's four routes
+  const routes = [policyRoute({}), policyRoute({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]}),
+    policyRoute({protected: true, rules: [{type: 'required_linear_history'}]}), policyRoute({missing: true})];
+  expect(p, JSON.stringify(routes) === JSON.stringify(['direct-eligible', 'pull-request', 'incompatible', 'unresolved']), `the four routes: ${JSON.stringify(routes)}`);
+  // a completion with a bare remote at the checked default, under a publishing policy (AGENTS.md on disk, untracked)
+  const pubFx = name => {
+    const fx = completionFx(name), bare = join(fx.dir, 'remote.git');
+    execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]);
+    G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+    return {...fx, bare};
+  };
+  const remoteMain = fx => G(fx.bare, ['rev-parse', 'refs/heads/main']).trim();
+  const withEnv = (env, f) => { const old = {}; for (const k of Object.keys(env)) { old[k] = process.env[k]; process.env[k] = env[k]; } try { return f(); } finally { for (const k of Object.keys(env)) if (old[k] === undefined) delete process.env[k]; else process.env[k] = old[k]; } };
+  const run = (fx, env = {}) => withEnv({OSGK_GH: gh, ...env}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, cleanup: I.cleanupStub}));
+  // published: the merge (parents remote default, then completion) is pushed from the old tip, read back, and the local default follows
+  setGh({});
+  let fx = pubFx('pb-ok'), r = run(fx);
+  const parents = r.merge ? G(fx.repo, ['show', '-s', '--format=%P', r.merge]).trim() : '';
+  expect(p, r.status === 'integrated' && r.mode === 'publishing' && r.publication === 'verified' && remoteMain(fx) === r.merge && parents === `${fx.def} ${fx.completion}` && G(fx.repo, ['rev-parse', 'main']).trim() === r.merge,
+    `published: ${r.status} ${r.code} ${r.reason} ${r.publication}`);
+  // the policy routes a pull request: nothing merged, nothing pushed
+  setGh({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]});
+  fx = pubFx('pb-pr'); r = run(fx);
+  expect(p, r.status === 'stopped' && r.code === 'policy (stop)' && /pull-request/.test(r.reason) && remoteMain(fx) === fx.def && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `a pull-request policy: ${r.code} ${r.reason}`);
+  // a reported failure resolved by reading it back: a git that pushes, then reports a failure
+  setGh({});
+  const wrap = join(dir, 'gitwrap'); mkdirSync(wrap, {recursive: true});
+  const realGit = execFileSync('sh', ['-c', 'command -v git'], {encoding: 'utf8'}).trim();
+  writeFileSync(join(wrap, 'git'), `#!/bin/sh\n${realGit} "$@"; s=$?\ncase " $* " in *" push "*) echo "fatal: the connection was reset" >&2; exit 1;; esac\nexit $s\n`); chmodSync(join(wrap, 'git'), 0o755);
+  fx = pubFx('pb-fail'); r = run(fx, {PATH: `${wrap}:${process.env.PATH}`});
+  expect(p, r.status === 'integrated' && r.publication === 'verified' && remoteMain(fx) === r.merge && /the push reported a failure; the read-back shows the merge published/.test(r.reason), `a reported failure, read back: ${r.status} ${r.code} ${r.reason}`);
+  // a rejected push is not published: the remote refuses, the read-back shows the old tip
+  fx = pubFx('pb-rej');
+  writeFileSync(join(fx.bare, 'hooks/pre-receive'), '#!/bin/sh\necho refused >&2\nexit 1\n'); chmodSync(join(fx.bare, 'hooks/pre-receive'), 0o755);
+  r = run(fx);
+  expect(p, r.status === 'stopped' && r.code === 'not-published (stop)' && r.publication === 'not-verified' && remoteMain(fx) === fx.def && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `a rejected push: ${r.code} ${r.publication} ${r.reason}`);
+  // the old-tip guard: a push from a tip other than the remote's is refused by the command-local hook, and the remote is unchanged
+  fx = pubFx('pb-guard');
+  const other = fx.commit(fx.repo, {'o.txt': 'o\n'}, 'another tip');
+  const gp = PB.guardedPush(fx.repo, 'origin', {localRef: other, remoteRef: 'refs/heads/main', oldTip: fx.completion});
+  expect(p, gp.status !== 0 && remoteMain(fx) === fx.def, `the old-tip guard: ${gp.status} ${gp.stderr.slice(0, 200)}`);
+  // checkpoint-publish: published with the read-back; not-published: no remote; a manual policy pushes nothing
+  fx = pubFx('pb-cp'); G(fx.repo, ['branch', 'ideas', 'main']);
+  let c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'published' && c.tip === G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim(), `checkpoint-publish: ${JSON.stringify(c)}`);
+  const cl = nodeRun('bin/checkpoint-publish.mjs', ['ideas', '--repo', fx.repo]);
+  expect(p, cl.status === 0 && /^published refs\/heads\/ideas to origin at [0-9a-f]{40} \(read back\)/.test(cl.out), `the command: ${cl.status} ${cl.out}${cl.err}`);
+  G(fx.repo, ['remote', 'remove', 'origin']);
+  c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'not-published' && c.reason === 'no remote', `no remote: ${JSON.stringify(c)}`);
+  G(fx.repo, ['remote', 'add', 'origin', fx.bare]); writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: manual\n');
+  fx.commit(fx.repo, {'i.txt': 'i\n'}, 'later'); G(fx.repo, ['branch', '-f', 'ideas', 'main']);
+  const before = G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim();
+  c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'not-published' && /permits no remote effect/.test(c.reason) && G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim() === before, `a manual policy: ${JSON.stringify(c)}`);
   return p;
 });
 

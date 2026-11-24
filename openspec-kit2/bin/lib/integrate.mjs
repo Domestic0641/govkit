@@ -1,9 +1,8 @@
 // integrate (C6 design D4): integrates one change's completion commit into the local default. The guards run before any
 // effect; the local-only path builds the merge outside every checkout's working tree (merge-tree, commit-tree with the
 // parents default then completion) and moves the default with the old value: `update-ref` when no checkout holds the
-// branch, otherwise `merge --ff-only` in that checkout, which must be clean (v1's advanceLocalDefault rule). Publishing is
-// task 10.1's; until then a publishing setting stops with nothing merged. `branch-cleanup` is called through a stub until
-// group 7. Node built-ins only.
+// branch, otherwise `merge --ff-only` in that checkout, which must be clean (v1's advanceLocalDefault rule). The publishing path
+// (task 10.1) reads the default from the remote under github-repository-policy, and publishes through publishMerge. Node built-ins only.
 import {cleanupBranches, renderCleanup} from './branch-cleanup.mjs';
 import {existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
@@ -11,6 +10,7 @@ import {git, revParse, isAncestor, readAt, listAt} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {qualifiedDefault, primaryOf, policyLine} from './project.mjs';
 import {integratedTree} from './integrated-tree.mjs';
+import {remoteTip, githubPolicy, guardedPush} from './publish.mjs';
 import {integratePaths} from './integrate-paths.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 
@@ -64,6 +64,34 @@ export function localIntegrate({repo, defaultBranch, completion, expectedDefault
   }
   if (revParse(repo, ref) !== merge || (holder && revParse(holder, 'HEAD') !== merge)) return {status: 'stopped', reason: `the default was not verified at the merge ${short(merge)} after the move`, merge};
   return {status: 'integrated', merge, before, moved: holder ? 'ff-only' : 'update-ref', holder};
+}
+
+// The publishing merge (D4, ported): the merge is built outside every checkout (parents: the remote default, then the completion),
+// the policy is re-read and the remote tip rechecked, then v1's guarded push moves the remote default only from oldTip, and the
+// remote ref is read back. A push that reports a failure but whose read-back shows the merge is published. The local default
+// then follows when it can (the holder rule); when it cannot, that is said, and the publication stands.
+export function publishMerge({repo, remote, defaultBranch, completion, oldTip, tree, message}) {
+  const ref = `refs/heads/${defaultBranch}`;
+  const merge = git(repo, ['commit-tree', tree, '-p', oldTip, '-p', completion, '-m', message], {env: identity(repo)}).trim();
+  if (git(repo, ['show', '-s', '--format=%P', merge]).trim() !== `${oldTip} ${completion}`) return {status: 'stopped', code: 'not-merged', publication: 'not-attempted', reason: 'unexpected merge parents; nothing was published'};
+  const pol = githubPolicy(repo, remote, defaultBranch);
+  if (pol.route !== 'direct-eligible') return {status: 'stopped', code: 'policy', publication: 'not-attempted', merge, reason: `github-repository-policy, re-read before the push: ${pol.route}; nothing was published`};
+  if (remoteTip(repo, remote, ref) !== oldTip) return {status: 'stopped', code: 'default-moved', publication: 'not-attempted', merge, reason: `${remote}'s ${defaultBranch} moved past ${short(oldTip)} before the push; nothing was published. Run the action again.`};
+  const push = guardedPush(repo, remote, {localRef: merge, remoteRef: ref, oldTip});
+  let back = null; try { back = remoteTip(repo, remote, ref); } catch { /* unreadable: not verified */ }
+  if (back !== merge) return {status: 'stopped', code: 'not-published', publication: push.status === 0 ? 'uncertain' : 'not-verified', merge,
+    reason: `${push.status === 0 ? 'the push reported success but' : `the push failed (${(push.stderr.trim().split('\n').pop() || 'no message')}) and`} the read-back shows ${back ? short(back) : 'no ref'}, not the merge ${short(merge)}`};
+  const note = push.status === 0 ? null : 'the push reported a failure; the read-back shows the merge published';
+  git(repo, ['fetch', '-q', '--no-tags', remote, `+${ref}:refs/remotes/${remote}/${defaultBranch}`]);
+  if (revParse(repo, `refs/remotes/${remote}/${defaultBranch}`) !== merge) return {status: 'stopped', code: 'unverified', publication: 'uncertain', merge, reason: `the fetched ${remote}/${defaultBranch} is not the merge ${short(merge)}`};
+  // the local default follows: update-ref when no checkout holds it, else --ff-only in the clean holder
+  const local = revParse(repo, ref), holder = holderOf(repo, defaultBranch);
+  let moved = null, follow = null;
+  if (!local) follow = `no local ${defaultBranch}`;
+  else if (!isAncestor(repo, local, merge)) follow = `the local ${defaultBranch} has commits the merge lacks; it was left`;
+  else if (!holder) { git(repo, ['update-ref', '-m', 'osgk integrate (published)', ref, merge, local]); moved = 'update-ref'; }
+  else { const why = holderUnclean(holder); if (why) follow = `${why}; the local ${defaultBranch} was left`; else if (git(holder, ['merge', '--ff-only', '--no-edit', '-q', merge], {soft: true}) !== null) moved = 'ff-only'; else follow = `the fast-forward in ${holder} failed; the local ${defaultBranch} was left`; }
+  return {status: 'integrated', publication: 'verified', merge, moved, holder: moved === 'ff-only' ? holder : null, note: [note, follow].filter(Boolean).join('; ') || null};
 }
 
 // The archived ledger at the completion commit, and its last completion entry.
@@ -126,8 +154,15 @@ export function integrate({repo, name, completion, env = process.env, remote = '
     if (source !== completion && source !== null) return stop(r, 'source-moved', 'stop', `change/${name} is at ${short(source)}, not the completion commit ${short(completion)}; nothing was merged`);
     const md = integrationMode(repo, remote); r.mode = md.mode;
     const def = qualifiedDefault(repo, {remote});
-    if (md.mode !== 'local-only' || !def.ref.startsWith('refs/heads/')) return stop(r, 'publishing-not-built', 'stop', `${md.why}: integrate's publishing path is not built yet (C6 task 10.1); nothing was merged`);
-    r.defaultBranch = def.ref.slice(11); r.defaultTip = revParse(repo, def.ref);
+    if (md.mode === 'publishing') {   // task 10.1: the default is read from the remote, under the GitHub policy, before any effect
+      r.defaultBranch = def.ref.replace(/^refs\/remotes\/[^/]+\/|^refs\/heads\//, '');
+      r.defaultTip = remoteTip(repo, remote, `refs/heads/${r.defaultBranch}`);
+      if (!r.defaultTip) return stop(r, 'default-unavailable', 'stop', `${remote} has no refs/heads/${r.defaultBranch}; nothing was merged`);
+      git(repo, ['fetch', '-q', '--no-tags', remote, `+refs/heads/${r.defaultBranch}:refs/remotes/${remote}/${r.defaultBranch}`]);
+      const pol = githubPolicy(repo, remote, r.defaultBranch);
+      if (pol.route !== 'direct-eligible') return stop(r, 'policy', 'stop', `github-repository-policy: ${pol.route}${pol.problems?.length ? ` (${pol.problems.join('; ')})` : ''}; nothing was merged`);
+    } else if (!def.ref.startsWith('refs/heads/')) return stop(r, 'default-unavailable', 'stop', `${md.why}, and the default ${def.ref} is not a local branch; nothing was merged`);
+    else { r.defaultBranch = def.ref.slice(11); r.defaultTip = revParse(repo, def.ref); }
     // The idempotent repeat: the completion is already in the default.
     if (isAncestor(repo, completion, r.defaultTip)) { Object.assign(r, {status: 'already-integrated', reason: `${short(completion)} is already contained in ${r.defaultBranch} at ${short(r.defaultTip)}`}); r.cleanup = cleanup(r); return r; }
     if (source === null) return stop(r, 'source-moved', 'stop', `change/${name} is gone and ${short(completion)} is not in ${r.defaultBranch}; nothing was merged`);
@@ -150,6 +185,14 @@ export function integrate({repo, name, completion, env = process.env, remote = '
     const changedPaths = git(repo, ['diff', '--no-renames', '--name-only', '-z', r.defaultTip, it.tree, '--']).split('\0').filter(Boolean);
     const unlisted = changedPaths.filter(p => !ip.paths.includes(p));   // literal string comparison, never a pathspec
     if (unlisted.length) return stop(r, 'scope', 'stop', `paths the merge changes that integrate-paths does not report: ${unlisted.join(', ')}; nothing was merged`);
+    if (md.mode === 'publishing') {
+      const pm = publishMerge({repo, remote, defaultBranch: r.defaultBranch, completion, oldTip: r.defaultTip, tree: it.tree, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}`});
+      Object.assign(r, {publication: pm.publication, merge: pm.merge ?? null});
+      if (pm.status !== 'integrated') return stop(r, pm.code, 'stop', pm.reason);
+      Object.assign(r, {status: 'integrated', moved: pm.moved, holder: pm.holder, reason: `merged ${short(completion)} into ${r.defaultBranch} as ${short(pm.merge)} and published it to ${remote} (read back)${pm.note ? `; ${pm.note}` : ''}`});
+      r.cleanup = cleanup(r);
+      return r;
+    }
     const li = localIntegrate({repo, defaultBranch: r.defaultBranch, completion, expectedDefault: ce.checkedDefault, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}`});
     if (li.status !== 'integrated') { const code = /^(primary-dirty|default-moved)/.exec(li.reason)?.[1] ?? 'not-merged'; return stop(r, code, 'stop', li.reason); }
     if (git(repo, ['rev-parse', `${li.merge}^{tree}`]).trim() !== it.tree) return stop(r, 'unverified', 'stop', `the merge ${short(li.merge)} has a tree other than the checked integrated tree; ${r.defaultBranch} was moved to it: inspect it`);

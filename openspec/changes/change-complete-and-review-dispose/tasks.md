@@ -164,9 +164,9 @@ D7 and D9 are the specification.
 
 D2, D4 and D5 are the specification.
 
-- [ ] 10.1 Port `github-repository-policy` and build `checkpoint-publish` (publishing only). Add `integrate`'s publishing path, proven only against a local bare repository as the remote and a stubbed `gh`. Remove the two "Not built yet" paragraphs, and flip `check-records.mjs:811` to require the built-by sentence (D7). Proof: the policy's four routes, the guarded push with read-back, a reported failure resolved by reading it back, and `not-published: no remote`. Depends on: 9.6.
-- [ ] 10.2 Build the withdrawn-change branch of `branch-cleanup` (D5). If C6 runs long, return it to the planner instead, so that it can move to C7 with the owner's word, and record that. Proof: it force-deletes only with an archived change on the default and after the tip is kept on a named ref; otherwise it refuses. Depends on: 10.1.
-- [ ] 10.3 Run the checkers. Commit this group.
+- [x] 10.1 Port `github-repository-policy` and build `checkpoint-publish` (publishing only). Add `integrate`'s publishing path, proven only against a local bare repository as the remote and a stubbed `gh`. Remove the two "Not built yet" paragraphs, and flip `check-records.mjs:811` to require the built-by sentence (D7). Proof: the policy's four routes, the guarded push with read-back, a reported failure resolved by reading it back, and `not-published: no remote`. Depends on: 9.6.
+- [x] 10.2 Build the withdrawn-change branch of `branch-cleanup` (D5). If C6 runs long, return it to the planner instead, so that it can move to C7 with the owner's word, and record that. Proof: it force-deletes only with an archived change on the default and after the tip is kept on a named ref; otherwise it refuses. Depends on: 10.1.
+- [x] 10.3 Run the checkers. Commit this group.
 
 ## 11. The text and the trace
 

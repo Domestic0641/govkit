@@ -31,6 +31,8 @@ bin/integration-check.mjs
 bin/branch-cleanup.mjs
 bin/cleanup.mjs
 bin/integrate.mjs
+bin/checkpoint-publish.mjs
+bin/github-repository-policy.mjs
 bin/link-inventory.mjs
 bin/openspec-archive.mjs
 bin/openspec-archive-rehearsal.mjs

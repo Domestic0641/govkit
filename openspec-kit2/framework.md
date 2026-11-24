@@ -4585,8 +4585,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, push the ref once without force under the publication policy (`project-context`), read the remote ref back, and to receive, fetch and check that the commit is contained.
-
 **What it is for.** `osgk checkpoint-publish <ref> [--receive]` publishes a topic checkpoint or the `ideas` branch under the repository's publication policy and verifies it; with `--receive` it fetches and verifies that a named commit is contained. Command `follow-up` and the cleanup at an integration (`sessions.cleanup`) call it when the `ideas` branch is to be published.
 
 **What it does and returns.** It reads the publication policy (`project-context`). It pushes the ref once, without force, and reads the remote ref back; it returns `published` with the verified tip, or `not-published` with the reason. Under a policy that permits no remote effect it pushes nothing and says so. With `--receive` it fetches the ref and returns whether the named commit is contained.
@@ -4595,7 +4593,7 @@ draft
 Pushes one ref without force, when the policy permits it; a fetch updates remote-tracking refs. Nothing else.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H14 (`docs/rule-mechanics.md`, "Future helper candidates"; "Checkpoint publish and receive"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M218, M221)". The rows of `homes.md` that use it: M218, M221.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H14 (`docs/rule-mechanics.md`, "Future helper candidates"; "Checkpoint publish and receive"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M218, M221)". The rows of `homes.md` that use it: M218, M221. Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6, design D2) as `openspec-kit2/bin/checkpoint-publish.mjs`, publishing only, which removed the "Not built yet" paragraph; `--receive` is deferred, because nothing calls it.
 
 ## cleanup · Cleanup list
 
@@ -4723,15 +4721,13 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `.openspec-kit/bin/github-repository-policy.mjs`, which does this work.
-
 Run by `integrate` before and immediately before integration. Read-only report of a GitHub repository's effective integration policy: default branch, merge strategies, every active rule for the branch including organization rulesets, classic protection and delete-on-merge. Returns only `direct-eligible`, `pull-request`, `incompatible` or `unresolved`; empty rulesets or a 404 never prove protection absent; a required pull request, disabled merge commits or an unsupported route is never `direct-eligible`. Settings constrain the route.
 
 **Effects:**
 Read-only; none.
 
 **Kit source:**
-`conversion/frame/distillation.md` G38 (R396, R493, R495, R2106, R2107, R2108); `conversion/frame/catalogue-additions.md` `command:github-repository-policy`.
+`conversion/frame/distillation.md` G38 (R396, R493, R495, R2106, R2107, R2108); `conversion/frame/catalogue-additions.md` `command:github-repository-policy`. Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6, design D2) as `openspec-kit2/bin/github-repository-policy.mjs`, ported from today's `github-repository-policy`, which removed the "Not built yet" paragraph.
 
 ## idea-state · Idea state
 
@@ -4769,7 +4765,7 @@ draft
 Merges into the qualified default and pushes once without force; no extra evidence commit, tag or note. `stopped` or `partial` is not success, a conflicted or unverified worktree is retained and reported, and nothing is rolled back.
 
 **Kit source:**
-`conversion/frame/distillation.md` G39 (R398, R475a, R489, R491, R492, R497, R499, R503, R504, R505, R527, R528, R530, R532, R1908, R2116, R2120, R2121, R2124, R2226, R2257, R2258, R2259); `conversion/frame/catalogue-additions.md` `command:integrate`. The local-only route's merge outside every working tree is the owner's answer (a) to Q3 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6). Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/integrate.mjs`: its guards and its local-only route rebuilt, which removed the "Not built yet" paragraph; the publishing route is ported from today's `integrate` by the same change.
+`conversion/frame/distillation.md` G39 (R398, R475a, R489, R491, R492, R497, R499, R503, R504, R505, R527, R528, R530, R532, R1908, R2116, R2120, R2121, R2124, R2226, R2257, R2258, R2259); `conversion/frame/catalogue-additions.md` `command:integrate`. The local-only route's merge outside every working tree is the owner's answer (a) to Q3 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6). Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/integrate.mjs`: its guards and its local-only route rebuilt, which removed the "Not built yet" paragraph; the publishing route is ported from today's `integrate` by the same change (task 10.1), proven only against a local bare repository as the remote and a stubbed `gh`.
 
 ## integrate-paths · Integrate paths
 
