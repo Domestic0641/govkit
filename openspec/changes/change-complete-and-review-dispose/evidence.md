@@ -364,3 +364,10 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - Every other checker passed: actions, complete, framework, interface, records, server, session and trace. The total was 288.8 s.
 - **Cause, explained:** the new groups 15–17 take about 23 to 26 s run alone (`node K/bin/check-execute.mjs 15 16 17`). No existing group slowed.
 - **Return to the planner:** required. `check-execute` is over 60 s inside `check-all.mjs`. Task 8.3 is not ticked.
+
+## Planner disposition: timing return at group 8 (at `ed7dfaa22`)
+
+- **Accepted as recommended.** This is a conformance correction within the plan, not a plan change. There is no Change Update, and the plan is unchanged at `0919d7da3`.
+- D11 already places Automated Evidence 1–8 in `check-complete`. Putting groups 15–17 in `check-execute` departed from the plan, and the departure is what pushed `check-execute` to 64.4 s inside `check-all.mjs`.
+- Move the `review.dispose` groups 15–17 to `check-complete`. Share the delivered-change fixture builder: import it from a library module, not from `check-execute`, which runs on import. Keep `check-execute`'s 60 s limit unchanged.
+- In 8.3, record `check-execute`'s time inside `check-all.mjs` (it is expected to be back near group 7's 35–38 s), the paired difference and the case groups that moved. Then continue with groups 9–14 under the same rules.
