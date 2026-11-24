@@ -623,3 +623,15 @@ R2b is to prove it live. The owner of this note is a later `osgk-roadmap-develop
 - check-actions 0 problems; check-execute 14 groups, 0 problems, 59.1 s; check-records, check-session, check-interface, check-server and check-framework 0 problems; `trace.mjs check` 0 problems.
 - `node .openspec-kit/bin/openspec-native.mjs validate change-execute-and-delivery-review --strict`: valid.
 - Every changed file since the merge base is under `openspec-kit2/` or this change's folder.
+
+## 13. Completion (osgk-change-complete)
+
+### 13.1 Before the archive
+
+- **A:** `c208648339b04f2ba9a77f8d138f08a36b609786` (Human Acceptance, owner: "Yes complete"). **T:** `main` at `cf1fb5eed30a6cd1f2cdb9a6f328797806b54fa3` (moved from the planning base `1d78dbb70` by the archived `executor-blockers-reach-planner` and a speed-up improvement; their touched paths do not overlap this change's, and `git merge-tree` of T and A is conflict-free).
+- **Large tests:** this change adds no test file; no disposal commit.
+- **Specs:** `skip_specs: true`; no deltas; strict validation valid.
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, item C5. Entry state: file tracked, clean at A and byte-identical to T's. Edit unit: the single line `- **Status:** Proposed.` Replaced by `- **Status:** Done; [change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review).`
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change change-execute-and-delivery-review --target-ref main --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, no paths, `specCombination` passed with no comparisons. Saved at `~/.cache/osgk-work/complete/rehearsal.json`.
+- **Pre-integration check (practice):** `pass`, checked tree `5fba5573665aec9913e5f3eef0d90bfd25eed14d`, T `cf1fb5eed`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, `node scripts/pre-integration-check.mjs`, exit 0, 145 s.
+- **Paseo workspace** `wks_c462777ba63b2f07`: retained.

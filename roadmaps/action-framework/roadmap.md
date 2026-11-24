@@ -1641,7 +1641,7 @@ command candidates is the write check named here.
 
 ### C5. Execute and delivery, including re-entry and `execution-stop`
 
-- **Status:** Proposed.
+- **Status:** Done; [change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review).
 - **Outcome:**
   - **First step: the cheap executor (the draft's experiment B5),
     merged in from item E on 2026-11-21.** It runs on a plan that C4's
