@@ -56,3 +56,14 @@ The planner checked these claims against the code:
 **Coverage of the corrections:** `bounded`. No correction replaces the result or its framing.
 
 **Status:** not acceptance ready. FI1 and FI4 wait for the owner. After the owner's answers, the order is: Change Update (FI1, FI2, FI4, RF6), then Plan Review, then a new Execute for every implementation and record item, then Change Review round 2 in this session.
+
+### Owner decisions and correction routing
+
+- **Owner, confirmation 6:** "1. ok 2. ok yes add any live runs you think are needed."
+  - FI1 is resolved as recommended: D8 is kept and keyed on reach.
+  - FI4 is resolved as recommended: published-mode cleanup moves to C7, and the withdrawn path refuses while a remote change branch exists.
+  - Live runs: the planner adds **d-l2**, a repeat of run (d) on the corrected tip with a follow-up to settle. It covers D-1 under the reworded sentence (repeated on the owner's word) and the follow-up half of D-2.
+  - No other live run is needed. FI2's refusal, RF5's default update, FI4's refusal and the remaining dispose routes are command refusals or mechanics, which are proven without a model under D12's "one run per row".
+- **Change Update `c66ef44b6`:** D1 (`no-acceptance`), D4 and D5 (publishing path, withdrawn refusal), D6 (the `became` reopen exception), D8 (reach-keyed), D12 (d-l2), the Documentation Plan, the proposal (confirmation 6, AE4, the C7 limit), and tasks group 15 (15.1–15.8), which carries every accepted item of the round-1 table.
+- **Plan Review (bounded, Verification, in this session):** the update realizes exactly the dispositions above. Every round-1 item maps to a task in group 15. No other planned behaviour, bound or proof changes, `validate --strict` passes, and the budget stays inside 30 (12 used, about 4 more). **Stable.** Execution authority: the proposal's "What confirming covered" and confirmation 6.
+- **Next:** a new Change Execute for group 15. Its delivery returns here for Change Review round 2, bounded and in this session.
