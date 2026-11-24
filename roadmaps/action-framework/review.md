@@ -5,6 +5,58 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C5 completion reconciliation (2026-11-24)
+
+- **Source:** Change Complete for
+  [change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/)
+  (item C5), integrated as `764f804e8` on `main`. Its `evidence.md`
+  sections 12.3 and 13.2 and `findings.md` left five inputs: C6's two
+  questions (one `plan passed` admitting more than one executor start;
+  a change executor's return without a work id), the `check-execute`
+  speed-up against D11's 60 s bound, design D14 for C6's actions and
+  research workers, the deferred model-selection framework, and AD278's
+  outcome. The owner approved the launch with "Yes strat roadmap develop
+  with opus meidum".
+- **Owner confirmation:** the session previewed the C5 result entry, the
+  four items returned to C6, the R2b proof, row (f), the simpler
+  alternative, the write set, the review, publication to `main`, removal
+  of the roadmap branch, and five leftover branches with a release
+  suggestion for two. The preview put the model-selection framework
+  under the owner-configured models roadmap's item 5. The owner
+  answered: "The model selection time shoukd be kept on this roadmap hut
+  as a post cutover item. Approve". The framework is therefore recorded
+  here as a post-cutover item, and the two suggested leftovers are
+  released.
+- **Changes in `roadmap.md`:**
+  1. The cutover line gains a post-cutover item for choosing the model
+     and reasoning level, with AD278's starting position until then, the
+     Haiku B5 evidence, and the overlap with the owner-configured models
+     roadmap's "No automatic difficulty detection" boundary, left to
+     that roadmap's own run.
+  2. Row (f) of the item 44 table: AD278 settled in C5.
+  3. C5 gains "Result at completion": AD278's answer, the `check-execute`
+     limitation covered by the active change
+     `speed-up-framework-test-scripts`, and a pointer to C6.
+  4. C6 gains "Returned from C5" with four items for its plan to settle
+     or return as named gaps.
+  5. R2b's real-use proof gains the live proof of D14 in corrections and
+     research plans.
+- **Simpler alternative compared:** recording the inputs only here. It
+  writes less, but `roadmap.md` is the canonical strategy, so C6's
+  planner could miss them. Not chosen.
+- **Not changed:** the objective, the principles, the rest of the cutover
+  line, the sequence (C6, R2b, C7, with C7's preparation during C6), the
+  suggested models, every Done item's status, and the boundaries of C6,
+  R2b and C7. C5's Done status was set by Change Complete. The
+  conversion register's AD278 entry (another roadmap's workspace) and
+  the owner-configured models roadmap are not edited.
+- **Improvement packets:** scanned all ten active packets. None is used.
+  `speed-up-framework-test-scripts` is already taken up by its active
+  change; `add-bounded-cheap-classifier`,
+  `title-close-and-resume-job-workers` and
+  `optimize-harness-context-compaction` match on shared words only. No
+  packet changes.
+
 ## C4 completion reconciliation (2026-11-23)
 
 - **Source:** Change Complete for

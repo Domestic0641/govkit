@@ -393,6 +393,29 @@ None is built before cutover, and no item here builds them:
   first and is not convinced the idea is needed. It is one way to reach
   "a single change that skips the sequence card" above.
 
+**After cutover, on this roadmap: choosing the model and reasoning level
+(owner, 2026-11-23 and 2026-11-24).** One post-cutover item, kept here
+by the owner's direction. It has no letter yet; no item before cutover
+builds it, and it starts only through Change Initiate after C7 is
+accepted.
+
+- **Outcome:** a framework the agent uses to assess a work unit in any
+  action by its stakes, ambiguity, complexity and scale, and to choose
+  both the model and the reasoning level from a preset list of profiles,
+  with escalation pathways (owner, B5 decision in C5's
+  [plan review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/plan-review.md)).
+- **Until then:** AD278's starting position holds. The planner marks no
+  level per task; the executor and workers use the role default (Sonnet
+  5.5 medium), and Haiku is used only when the owner or an agreed
+  orchestration names it, as a fresh-context worker, never in place of
+  the executor.
+- **Evidence so far:** C5's Haiku B5 run finished every task of a small,
+  fully settled plan, and its misses were gaps in the plan.
+- **Overlap:** the owner-configured models roadmap's item 5 (the
+  escalation ladder) excludes automatic difficulty detection. This item
+  needs that boundary lifted or reconciled; that edit belongs to that
+  roadmap's own Roadmap Develop run.
+
 ## Current sequence (2026-11-21)
 
 Item letters follow the draft where an item comes from it. P was added on
@@ -479,7 +502,7 @@ Where each part of conversion handoff item 44 goes:
 | (c) | held Context words (Q10) | W1 records the final wording; W2 changes the parser and adopts the words |
 | (d) | workers' drafted follow-ups (Q11) | W1 records the final wording; W2 changes the checker and adopts the words |
 | (e) | live claims and the label command | P for the two text fixes; C3a for the label command, LC1 and LC2; Sb for LC4 |
-| (f) | held register entries | C5 for AD278; after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
+| (f) | held register entries | AD278 settled in C5 (owner, 2026-11-23: the starting position stays); after cutover for AD124; AD125 is still open: it is to be offered to the owner as a follow-up for the ledgers' owners, and no item here builds it |
 | (g) | Q2 to Q9 | P |
 | (h) | rule in full or by reference (Q1) | W1 |
 | (i) | 39 facts and 18 helpers without catalogue entries | W1 for the definitions; each is built by the item that first uses it |
@@ -1724,6 +1747,22 @@ command candidates is the write check named here.
     the route refuses this pairing for all three change actions, with a
     test. A refusal changes the route R2a built, so it is approved in
     C5's plan.
+- **Result at completion (2026-11-24).** From C5's
+  [evidence](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
+  (sections 12.3 and 13.2) and
+  [findings](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md):
+  - **AD278:** the owner kept the starting position above. The planner
+    marks no level per task; the executor is Sonnet 5.5 medium, the role
+    default, and so are workers unless the owner or an agreed
+    orchestration names another model. The framework for choosing a
+    model and reasoning level is a post-cutover item on this roadmap
+    (see the cutover line).
+  - **`check-execute` timing:** one run took 66 s against design D11's
+    60-second bound, accepted by the owner as a limitation with a
+    speed-up as the follow-up. The active change
+    `speed-up-framework-test-scripts` already covers `check-execute`;
+    no item here builds it.
+  - Four questions go to C6 ("Returned from C5").
 - **Boundaries:** Delivery only; no completion.
 - **Primary real-use proof:** In the test environment, a real change:
   - executes;
@@ -1778,6 +1817,32 @@ command candidates is the write check named here.
   the same context: to the executor, to the worker that makes the edit,
   and to the review (owner, 2026-11-20). The change's plan tests it or
   returns it to the owner.
+- **Returned from C5 (2026-11-24).** C5's
+  [evidence](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
+  (section 12.3) and
+  [findings](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md)
+  (RF4) returned four items. C6's plan settles each one, or returns it to
+  the design as a named gap:
+  1. **More than one executor start under one `plan passed`.** In C5's
+     run `b-l6` the planner restarted the executor under the first
+     `plan passed`, with no owner words. C6 owns the recovery route, so
+     its plan decides whether one `plan passed` may admit more than one
+     executor start, and brings the answer to the owner.
+  2. **A change executor's return.** Today's helper's `return` needs a
+     work id, and a change's executor has none, so it returns by
+     starting `osgk-plan-review` or `osgk-change-review` instead. C6's
+     plan confirms that v2's return and correction routes reach the
+     planner without a work id. Until cutover, today's workaround stays
+     a known limitation for C6, R2b and C7; fixing today's helper is
+     outside this roadmap.
+  3. **The execution direction (C5's design D14) in C6's actions.** A
+     direction the owner gives during a correction, in `review.dispose`
+     or a route back into planning, is written into the revised plan's
+     Execution direction section, as C5 does for execution.
+  4. **The execution direction for research workers.** A direction is
+     written into the research plan the workers receive. The delegation
+     was built in Sb; C6 adds this because it is the next item that
+     builds, and R2b only proves and fixes.
 - **Boundaries:** None beyond the adopted design.
 - **Primary real-use proof:** In the test environment:
   - a real change completes end to end;
@@ -1871,7 +1936,11 @@ the follow-up helper and cleanup.
     the sessions it used and any that failed;
   - one real owner-prescribed orchestrated sequence of several sessions
     and models runs through the interface, and its sessions are found
-    from the commits.
+    from the commits;
+  - an owner direction given during a correction reaches the revised
+    plan, and one given for research reaches the research plan, and the
+    sessions that read each plan follow it (C5's design D14, built in
+    C6).
 
 ### C9. The front end stays read-only
 
