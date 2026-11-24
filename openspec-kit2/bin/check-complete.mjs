@@ -1004,6 +1004,121 @@ await group(14, 'cleanup list', async () => {
   return p;
 });
 
+// ---- 15–17. review.dispose (task 8.2, design D6 and D8; Automated Evidence 6), on the delivered-change fixture builder shared with
+// check-execute (bin/check-lib/delivered-fixture.mjs): a change carried to plan passed, delivered and reviewed.
+const {deliveredFixtures} = await kmod('bin/check-lib/delivered-fixture.mjs');
+const DF = deliveredFixtures(TMP), A = await kmod('bin/lib/session-adapter.mjs'), AC = await kmod('bin/action.mjs');
+// Groups 15 and 16: a delivered change with a review.delivery
+// review entry holding one open line; a planner session labelled review.dispose (with a unit in its state when `unit`).
+const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.'}) =>
+  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\nnone\n\n## Route\n${route}.\n`;
+const OPEN_REVIEW = (name, n, reviewed) => DF.REVIEW(name, n, 'review.delivery', 'findings', reviewed, '').replace('subject: specs and tasks', 'subject: implementation').replace('result: pass', 'result: findings')
+  .replace('## Lines\n', '## Lines\n\n### the wording is wrong\nof: change › tasks v1\n- **Step and product**: the README\n- **Reference**: task 1.3\n- **Result**: open: the README wording differs; evidence: a.txt; smallest remedy: reword it\n');
+const ids3 = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
+function disposeFx({unit = null, approved = true} = {}) {
+  const fx = DF.scratchExecution(), delivery = fx.deliver(ids3(fx));   // entries 3–5: the evidence
+  if (!approved) fx.commit({[fx.rel('ledger.md')]: fx.ledger().replace(/execution-approved: yes/g, 'execution-approved: no')}, 'test: no execution approval');
+  fx.commit({[fx.rel('ledger.md')]: fx.ledger() + OPEN_REVIEW(fx.name, 6, delivery)}, DF.trailers('review.delivery', 'findings', fx.name));
+  const k = DF.nextSession(), ref = `sess-d-${k}`, dir = join(TMP, `delivered-sessions-d-${k}`), label = {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'review.dispose'};
+  const env = {OSGK_OPENSPEC_CLI: fx.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: DF.fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label, profile: 'planner', ...(unit ? {unit} : {})}]}), TMPDIR: join(TMP, 'labelled-tmp')};
+  const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+  return {fx, s: {env, me: A.caller(env)}};
+}
+const dgo = (x, routeName, o = {}) => { try { return AC.route({action: 'review.dispose', routeName, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused', problems: []}}), close: () => ({ok: true})}, ...o}); } catch (e) { return {error: e.message}; } };
+const dstart = x => { try { const r = AC.start({action: 'review.dispose', slug: x.fx.name, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); DF.readAll(x.s, 'review.dispose'); return r; } catch (e) { return {error: e.message}; } };
+const draft = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, 7, o));
+const tipOf = x => G(x.fx.wt, ['rev-parse', 'HEAD']).trim();
+
+await group(15, 'review.dispose: the start, no-disposition, the reach, the round count, execution-stop, rework\'s approval and --where, resume', async () => {
+  const p = [];
+  // the start prints the open lines, their source kept apart, with their records
+  let x = disposeFx(), r = dstart(x), card = r.error ? '' : DF.cardOf(x.s);
+  expect(p, !r.error && /open lines addressed to review\.dispose for change alpha \(1\), by source:\nreview findings \(1\):\n- change-ledger entry 6 [^\n]*line 1, review\.delivery: the wording is wrong/.test(card) && /owner feedback written as a line \(0\)/.test(card)
+    && /the records they concern:/.test(card) && /the approvals: origin entry 1/.test(card) && /ledger-query rounds:/.test(card) && /ledger-query execution-approval:/.test(card), `the start: ${r.error ?? card.slice(0, 600)}`);
+  // no-disposition; then reach-mismatch; then round-mismatch: each refused, nothing committed
+  let t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^no-disposition \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `no-disposition: ${r.error ?? r.output}`);
+  draft(x, {route: 'rework', reach: 'delivery'}); r = dgo(x, 'correct plan');
+  expect(p, /^reach-mismatch \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `reach-mismatch: ${r.error ?? r.output}`);
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 1 of/, '$1round: 2 of')); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round-mismatch: ${r.error ?? r.output}`);
+  // rework needs --where; with it, one commit with its trailers and the handoff to change.execute here, the line pasted as an open item
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 2 of/, '$1round: 1 of')); r = dgo(x, 'rework');
+  expect(p, /^missing-option \(retry-safe\): the route "rework" needs/.test(r.error ?? ''), `rework without --where: ${r.error ?? r.output}`);
+  r = dgo(x, 'rework', {where: 'here'});
+  const m = r.commit ? G(x.fx.wt, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && /\nOsgk-From: review\.dispose\nOsgk-Route: rework\n/.test(m) && /review\.dispose: disposition entry 7, reach delivery, round 1/.test(r.output) && r.next?.label?.action === 'change.execute'
+    && /routed line: review 3 line 1 · the wording is wrong \(fidelity; delivery; bounded\) from change ledger entry 7/.test(r.output), `rework here: ${r.error ?? r.output?.slice(-800)}`);
+  // no-execution-approval: the plan passed with execution-approved: no
+  x = disposeFx({approved: false}); dstart(x); draft(x, {route: 'rework', reach: 'delivery'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^no-execution-approval \(stop\)/.test(r.error ?? '') && tipOf(x) === t0, `no-execution-approval: ${r.error ?? r.output}`);
+  // correct plan: execution-stop first, this session's own unit recorded and not discarded, then change.write here
+  x = disposeFx({unit: '1.2'}); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); writeFileSync(join(x.fx.wt, 'b.txt'), 'half-done\n'); r = dgo(x, 'correct plan');
+  const led = r.commit ? G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]) : '';
+  expect(p, r.commit && /execution-stop/.test(r.output) && /this session's own unit 1\.2 is recorded on entry 7/.test(r.output) && /## Execution stop\n\nthis session's own unit 1\.2 was executing here/.test(led)
+    && readFileSync(join(x.fx.wt, 'b.txt'), 'utf8') === 'half-done\n' && /\nOsgk-Route: correct plan\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && r.next?.label?.action === 'change.write', `correct plan: ${r.error ?? r.output?.slice(-800)}`);
+  // resume: back to the raising action (the drafted of names review entry 6, which review.delivery wrote)
+  x = disposeFx(); dstart(x); draft(x, {route: 'resume', reach: 'none', of: 'review 6 line 1', heading: 'review 6 line 1 · the wording is wrong'}); r = dgo(x, 'resume');
+  expect(p, r.commit && /\nOsgk-Route: resume\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && r.next?.label?.action === 'review.delivery', `resume: ${r.error ?? r.output?.slice(-600)}`);
+  // revise objective: execution-stop, then the label moves to the origin idea (idea one) for idea.intent
+  x = disposeFx(); dstart(x); draft(x, {route: 'revise objective', reach: 'objective'}); r = dgo(x, 'revise objective');
+  expect(p, r.commit && /\nOsgk-Route: revise objective\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && /execution-stop/.test(r.output) && r.next?.label?.target === 'idea one' && r.next?.label?.action === 'idea.intent', `revise objective: ${r.error ?? r.output?.slice(-900)}`);
+  // --continue belongs to review.dispose
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cont: 'go on', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option|label-elsewhere/.test(r.error ?? ''), `--continue elsewhere: ${r.error ?? r.output}`);
+  return p;
+});
+
+// Group 17: the round cases (Automated Evidence 6): a new count after owner feedback, the third
+// unattended round, the same finding returning, and --continue continuing the same count.
+await group(17, 'review.dispose round count: owner direction opens a new count; the third unattended round and a returning finding stop; --continue continues the count', async () => {
+  const p = [];
+  // two earlier dispositions of the count (rounds 1 and 2), committed, each naming a review line; then a new open line
+  const withRounds = (rounds, heading = 'review 9 line 1 · another wording') => {
+    const x = disposeFx(); let n = 6;
+    for (let k = 1; k <= rounds; k++) x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route: 'rework', reach: 'delivery', round: `${k} of the current count; stopped at the limit: no`, of: `review ${k === 1 ? 6 : n - 1} line 1`, heading: `review ${k === 1 ? 6 : n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', 'rework', x.fx.name));
+    x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+    x.n = n; return x;
+  };
+  const d = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
+  // the third unattended round: refused, owner-action, nothing committed
+  let x = withRounds(2), st = dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); let t0 = tipOf(x), r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !st.error && /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round: ${st.error ?? ''} ${r.error ?? r.output}`);
+  // --continue: the owner's words continue the same count (round 3), recorded in the Round section, and the route commits
+  r = dgo(x, 'rework', {where: 'here', cont: 'carry on with one more round'});
+  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "carry on with one more round" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
+  // owner direction opens a new count at 1
+  x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, r.commit && /round 1/.test(r.output), `a new count after owner feedback: ${r.error ?? r.output?.slice(-500)}`);
+  // the same finding returns after its correction (round 2): refused
+  x = withRounds(1); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: yes', heading: `review 6 line 1 · round 1`}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the same finding returns: ${r.error ?? r.output}`);
+  return p;
+});
+
+// Group 16: the no-model chain of D8 in one planner session: rework --where here → change.execute (the line as an open item;
+// rework-lines-open until an evidence entry names the line) → execute.worker's work recorded here → tasks done → review.delivery →
+// delivery passed → change.complete's start.
+await group(16, 'D8: a delivery wording fix from rework --where here through change.execute, review.delivery and delivery passed to change.complete\'s start, in one session', async () => {
+  const p = [], x = disposeFx(); dstart(x); draft(x, {route: 'rework', reach: 'delivery'});
+  let r = dgo(x, 'rework', {where: 'here'});
+  if (!r.commit) return [`rework: ${r.error ?? r.output}`];
+  DF.readAll(x.s, 'change.execute');
+  writeFileSync(join(x.fx.wt, 'README.md'), 'reworded\n');
+  appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('none', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 8'));
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^rework-lines-open \(retry-safe\): the rework line entry 7 review 3 line 1 has no later evidence entry/.test(r.error ?? ''), `rework-lines-open: ${r.error ?? r.output}`);
+  appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('1.3', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 9').replace('source: s', 'source: disposition entry 7, review 3 line 1'));
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, r.commit && r.next?.label?.action === 'review.delivery', `tasks done: ${r.error ?? r.output?.slice(-500)}`);
+  if (!r.commit) return p;
+  DF.readAll(x.s, 'review.delivery');
+  appendFileSync(join(x.fx.F, 'ledger.md'), DF.REVIEW(x.fx.name, 10, 'review.delivery', 'delivery passed', tipOf(x)).replace('subject: specs and tasks', 'subject: implementation'));
+  r = (() => { try { return AC.route({action: 'review.delivery', routeName: 'delivery passed', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, r.commit && /run: change\.complete · target change alpha/.test(r.output ?? ''), `delivery passed → change.complete: ${r.error ?? r.output?.slice(-500)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

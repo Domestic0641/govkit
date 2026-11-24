@@ -371,3 +371,13 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 - D11 already places Automated Evidence 1–8 in `check-complete`. Putting groups 15–17 in `check-execute` departed from the plan, and the departure is what pushed `check-execute` to 64.4 s inside `check-all.mjs`.
 - Move the `review.dispose` groups 15–17 to `check-complete`. Share the delivered-change fixture builder: import it from a library module, not from `check-execute`, which runs on import. Keep `check-execute`'s 60 s limit unchanged.
 - In 8.3, record `check-execute`'s time inside `check-all.mjs` (it is expected to be back near group 7's 35–38 s), the paired difference and the case groups that moved. Then continue with groups 9–14 under the same rules.
+
+## 8.3 Checkers, group 8, after the planner's disposition
+
+- **Groups moved:** `review.dispose` groups 15–17 moved from `check-execute` to `check-complete`, keeping their numbers, as D11 places Automated Evidence 1–8. The 8.2 deviation is resolved.
+- **Shared fixture builder:** `K/bin/check-lib/delivered-fixture.mjs` (new) holds `deliveredFixtures(TMP)`: the fake OpenSpec CLI, `scratchExecution`, the stand-in sessions, and the card readers. Importing it runs nothing. Both checkers import it, and neither imports the other.
+  - It is not in `K/bin/lib`, because `check-interface` and `check-session` group 9 forbid harness names in every `bin/lib` module (D13). The stand-in sessions set the harness's variables. The first placement in `bin/lib` failed both checks, which is how this was found.
+  - Its scratch folders are named `delivered-fx-*` and `delivered-sessions-*`, so they do not collide with `check-complete`'s own `fx-*` and `sessions-*`. A first run collided (`re-init` warnings, then `card-not-read` in group 16).
+- **`check-all.mjs`:** all nine checkers passed, total 326.0 s on 4 cores.
+  - `check-execute`: 14 groups, 0 problems, **35.3 s** inside `check-all.mjs`. That is a paired difference of −29.1 s against 64.4 s at `ed7dfaa22`, and it is back inside group 7's 35–38 s. Its 60 s limit is unchanged.
+  - `check-complete`: 17 groups, 0 problems, 290.7 s. Groups 15–17 took 19.8 s, 13.2 s and 0.4–10 s in the earlier runs. `check-complete` has no time limit.

@@ -147,7 +147,7 @@ D6 and D8 are the specification.
   - `trace.mjs owner` lists no C6 mark.
 
   Depends on: 8.1.
-- [ ] 8.3 Run the checkers. Commit this group.
+- [x] 8.3 Run the checkers. Commit this group.
 
 ## 9. The handoffs and the C5 returns
 
