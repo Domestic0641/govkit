@@ -45,3 +45,27 @@ All 12 are accepted. None changes the confirmed meaning. Each correction realise
 ### Route
 
 These are implementation and proof-record corrections under the plan's confirmed execution authority. They go to a new Change Execute run, and its delivery returns here for round 2, which is bounded.
+
+## Change Review round 2 (bounded, context-integrated)
+
+### Preflight
+
+- **Entry:** automatic, the corrected delivery returned from Change Execute (executor `e6a0c831`) at `1277d6c88` (with `33f90d921`), clean.
+- **Count:** round 2 of 3. Coverage is `bounded`, because it returns from round 1's corrections, so Stage 1 ran in this session.
+- **Scope:** the 19 changed files of `c56244eb6..1277d6c88`, all under `openspec-kit2/` or the change folder, and the proof that depends on them.
+
+### Stage 1 (planner, in context)
+
+- **Diff read:** `verify.mjs`, covering S4 from the recorded commits, `outcomeResult` plus `citedItems`, and A8's relay reply. Also `execute.mjs`'s `directionPair` (only the explicit `Executor pair:` line), the run-block wording, and the evidence section "Change Review round 1 corrections".
+- **Each RF1–RF12 disposition is realised as written.** RF5 went further than recording a limitation: it found and fixed a K race in `execution-stop`, a worker started during the stop, and added a case for it. Its stand-in reruns of `--only=b` passed three times.
+- **Rerun here at `1277d6c88`:**
+  - `check-framework`, `check-records`, `check-actions`, `check-interface`, `check-session` and `check-server` exit 0, with 0 problems.
+  - `trace.mjs check` reports 0 problems.
+  - `openspec validate --strict` is valid.
+  - `check-execute`: all 14 case groups report 0 problems, but the run took **66.0 s**, so its timing row failed and it exited 1. The executor's runs took 53–59.7 s. The host was running other sessions.
+- **T:** Paseo lists no session open in `~/Dev/paseo-remote-exec-v2`.
+
+### Stage 2
+
+- **D11's "under 60 seconds" bound for `check-execute` is not met reliably on this host.** RF11 recorded it as a limitation; this run exceeded it. All behaviour cases pass. It goes to the owner at Human Acceptance as a named limitation, with the alternative of a follow-up to speed up the script. No correction cycle is opened for a timing-only bound.
+- No other finding. **Result: stable.** Delivery is acceptance-ready, subject to Human Acceptance 1 and the owner's decision on the timing limitation.

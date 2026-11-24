@@ -577,6 +577,11 @@ Each correction follows its disposition in `findings.md`. No live session was st
 
 check-actions, check-execute (59.7 s), check-session, check-records, check-interface, check-server and check-framework each report 0 problems; `trace.mjs check` 0 problems after the `write-plan` and `plan-faithful` rows took the RF8 text; `openspec validate change-execute-and-delivery-review --strict` valid.
 
+## Change Review
+
+- **Round 1** (isolated, `a693ba36`, at `ff761caaf`): 12 findings, all accepted and corrected (`findings.md`).
+- **Round 2** (in context, at `1277d6c88`): stable. The planner reran every checker. `check-execute` passed all 14 case groups but took 66.0 s, above D11's 60-second bound. That is a named limitation for the owner (`findings.md`, round 2).
+
 ## 12.1 The run record
 
 - **Kit tip under test:** each live run rebuilt T from K's working tree at the change's commit of the time (the `rebuild` row of `R/<run>/prepare.json`). The final runs used these commits: `b-l6` at `0052d38e2` (the 11.2 setup), and `c-l2` at `7c61681a4` (the 11.3 setup, after Plan Review round 9). Delivery ends at the commit that carries this record. Tasks 11.7 and 11.8 changed K after the last live run, so no live run saw them.
