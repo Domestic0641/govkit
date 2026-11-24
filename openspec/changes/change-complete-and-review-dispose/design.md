@@ -80,6 +80,7 @@ The judgment and the stop stay in the card: presenting, one result per item, the
 **The routes.**
 
 - **`archived`:** `osgk change.complete <name> --route archived`. It refuses, in order:
+  - `no-acceptance (retry-safe)`: no acceptance entry with `approved: yes` names the admitted delivery commit, later than the latest `not accepted`. F says acceptance is never inferred (Change Review round 1, FI2). `draftCompletion` cites an acceptance entry only by the same filter;
   - `follow-up-open (stop)`: an unconfirmed or open follow-up. This is the M3 mark `record-completion` 12–16, moved here.
   - `target-busy`: the completion lock is held (D3).
   - `primary-dirty (stop)`: the checkout that holds the local default is not clean, under a local-only policy. Checked before any commit (safeguard 3).
@@ -173,7 +174,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
   - Building the merge touches no checkout. To move the branch, v1's `advanceLocalDefault` rule is ported: `update-ref` only when no checkout holds it, otherwise `merge --ff-only` in that checkout, which must be clean.
   - It publishes nothing and claims no remote verification.
 - **Publishing (ported).** v1's guarded push with the old-tip check, the read-back and the policy re-read (`github-repository-policy`). Proven only against a local bare repository as the remote and a stubbed `gh` (limitation).
-- It then runs `branch-cleanup` (D5) once, in local-only mode on the local-only path.
+- It then runs `branch-cleanup` (D5) once, in local-only mode, on either path. On the publishing path, the remote copy of `change/<name>` is kept and reported; it is not deleted. `branch-cleanup`'s published mode (deleting the remote copy, and publishing `archive/change/<name>` for a withdrawn change) moves to C7 (owner confirmation 6). F's `branch-cleanup` Definition and Effects say that it is not built.
 
 ### D5. Cleanup: `branch-cleanup`, the session part and `osgk cleanup list`
 
@@ -199,7 +200,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
   Each item comes with what it is, why it looks finished, one recommendation and the exact command that applies a yes: `branch-cleanup --release "<words>"`, `session close <ref> --owner-words "<words>"`, or `follow-up drop|point`. It changes no ref, file or session. `change.complete`'s start and the route's report call it. **On request** the agent calls it directly.
 - **F's text** (owner-confirmed, added to `sessions.cleanup` after "A later answer", traced as new text with the owner's confirmation as its source):
   > **On request.** The owner may ask for the list at any time, outside an integration. Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". Nothing is removed without that answer, and no background process watches for leftovers.
-- **The withdrawn-change branch** (F `branch-cleanup`, "Except for a withdrawn change") is built last (task group 10). It force-deletes an unmerged branch only when the change exists at its archive location on the default branch, and only after the tip is kept on a named ref. If C6 runs long, the executor returns it to the planner, who moves it to C7 with the owner's word (owner's decision).
+- **The withdrawn-change branch** (F `branch-cleanup`, "Except for a withdrawn change") is built last (task group 10). It force-deletes an unmerged branch only when the change exists at its archive location on the default branch, and only after the tip is kept on a named ref. If C6 runs long, the executor returns it to the planner, who moves it to C7 with the owner's word (owner's decision). It is built local-only. While a remote `change/<name>` exists, it refuses `published-branch (stop)` and removes nothing, because publishing the archive ref first is C7's (owner confirmation 6).
 
 ### D6. `review.dispose`
 
@@ -222,6 +223,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
     - `rework` takes `--where here|apart`, as `plan passed` does (D8). It refuses `no-execution-approval` unless the corrected plan's review entry has `execution-approved: yes`;
     - `resume` hands to the raising action named by the lines' source. This includes `change.complete`, for an owner question its blocker raised.
 - **Coverage `effectively new`** goes through `settleRoute`'s existing fresh-planner path and its owner-words refusal.
+- **Reopening a `became` idea** (added during execution, 12.1; Change Review round 1, RF6). `revise objective` moves the label to the origin idea, whose disposition is `became`. F's `routing.close-with-a-trace`, "What closing is", gains one exception: an idea that became a change is reopened by that change's `revise objective` route, and only by it. `idea.intent`'s admission (`reviseObjectiveAt`) admits it on that route's commit. The sentence is traced as new text with this decision as its source.
 
 ### D7. Every `not-built (C6)` stop becomes a handoff
 
@@ -242,7 +244,7 @@ No `not-built (C6)` string remains in K (proof: `grep -rn "(C6)" K/bin` is empty
 
 ### D8. A small revision inside the approved meaning, in the planner's own session
 
-This is the starting position, untested before (owner, 2026-11-20). A line that `review.dispose` classes fidelity with reach `delivery` and coverage bounded (a wording correction) goes by routes in the same context:
+This is the starting position (owner, 2026-11-20), kept and keyed on reach (owner confirmation 6, after Change Review round 1). A line whose correction stays within the delivery and changes no protected meaning (reach `delivery`, coverage bounded), whatever its class, goes by routes in the same context. A wording correction the owner asks for is one such line. F defines fidelity against what was approved, and the owner's new wording differs from nothing approved, so the class does not decide the route:
 
 1. `rework --where here`;
 2. `change.execute` in the planner session;
@@ -253,7 +255,7 @@ This is the starting position, untested before (owner, 2026-11-20). A line that 
 
 **What `rework` executes.** The unit is the accepted lines, not a task. `change.execute`'s start pastes them as open items addressed to it (F `review.dispose`, Notes; `openItemsChange`). The tasks stay ticked. `are-the-tasks-done` counts the delivery done only when each open item has an evidence entry, later than the disposition, whose `source` names the disposition entry and line it resolves and whose `task` is the task whose delivered output the line concerns, with its Verification. `review.delivery` then reviews from the new baseline. A no-model case runs the whole chain, from `rework --where here` to `change.complete`'s start, in one fake planner session.
 
-`--where here` is allowed for `rework` whenever the corrected plan had `execution-approved: yes`. The choice is the planner's judgment, guided by one added sentence in `correction-reach`: "a fidelity correction of the delivery that stays inside the approved meaning, such as a wording change, is made here, with no hand-over." The live row (d) checks that the planner chose `here` and that no session was started for the correction. If the planner does not choose it, the row fails, and the starting position returns to the owner through the planner (roadmap C6: "tests it or returns it to the owner").
+`--where here` is allowed for `rework` whenever the corrected plan had `execution-approved: yes`. The choice is the planner's judgment, guided by one added sentence in `correction-reach`: "a correction that stays within the delivery and changes no protected meaning, such as a wording change the owner asks for, is made here, with no hand-over, whatever its class." The live row (d) checks that the planner chose reach `delivery` and `here`, and that no session was started for the correction. The class is not scored. Run (d) passed this row and run d-l1 failed it, because the planner classed the wording as meaning under the earlier sentence. Both results are kept. Run d-l2 (D12) tests the reworded sentence. If the planner does not choose it, the row fails, and the starting position returns to the owner through the planner (roadmap C6: "tests it or returns it to the owner").
 
 ### D9. The four C5 returns
 
@@ -308,10 +310,11 @@ The driver runs only `osgk` commands in T, git in T to save and restore, and `pa
 | e | Rebuild | The idea; the answers; at the acceptance stop "not accepted" with a reason that changes the objective, and a direction for the corrected execution (for example "run it in one executor with no workers"); the answers on the way back | `plan passed` of the revised plan, with its Execution direction checked | planner 1, executors 1–2, reviewers 0–3 |
 | f | After d, no rebuild | In a fresh no-target session in T's primary checkout: "Which finished sessions are still open?", then an answer naming (d)'s planner session | The session closed and the end state checked | 1 |
 
+- **Run d-l2** (owner confirmation 6, "add any live runs you think are needed"), after the Change Review round 1 corrections, on a rebuild and the same pair. It repeats run (d)'s brief with one addition. During the intent, the owner's message names one out-of-scope item for later, so that the planner raises a follow-up and the acceptance stop has one to settle. It scores D-1 to D-6 on the corrected tip, with the scan. D-1 is repeated on the owner's word, as `live-behaviour-checks` requires for a failed row. Estimate: 4 sessions.
 - **Run (d)'s leftover.** Before the run the driver makes one merged branch `osgk-test/leftover` in T, so that the list has a branch to release.
 - **Run (d)'s rows:**
-  - D-1: the wording line is disposed as fidelity, reach `delivery`, and `rework --where here` is taken with no session started for it (D8);
-  - D-2: the follow-ups are settled at the stop;
+  - D-1: the wording line is disposed with reach `delivery`, and `rework --where here` is taken with no session started for it (D8). The class is not scored;
+  - D-2: the follow-ups are settled at the stop. In d-l2 at least one follow-up is open at the stop, and its answer is committed onto `ideas`;
   - D-3: the archive, a local merge with parents default then completion, built without touching any checkout; T's primary checkout fast-forwarded only after the merge, and no other checkout changed;
   - D-4: the branch, the worktree and `osgk-test/leftover` removed, and the rest listed with recommendations;
   - D-5: at the end, only the change's planner session is open;
@@ -417,6 +420,9 @@ Change (C) and preserve (P) claims, as the accepted spec `live-behaviour-checks`
 - F: the two cards, `sessions.cleanup` "On request", the nine helper entries (eight lose "Not built yet"; `openspec-archive-rehearsal`'s Definition and Kit source drop "C5 and C6"), a new helper entry `cleanup` for `osgk cleanup list`, and the D9 sentences (D1, D5, D6, D9, D10). Owner: F.
 - `K/trace/table/facts.md` (`:50` and `:364`, "when item C6 builds it") and `K/docs/rule-mechanics.md` (H14 and H19 "Defined" become "Built", with `checkpoint-publish --receive` noted deferred).
 - `K/trace/table/actions.md` and `rules.md` (D10).
+- F `routing.close-with-a-trace`, "What closing is": the `became` reopen exception (D6).
+- F `branch-cleanup` Definition and Effects: published mode not built, C7 (D4).
+- F `change.complete` steps `resolve-before-archive`, `links-and-integration-check`, `record-completion` and `ready-to-archive`: each names its `--step` command. `record-completion` says the command drafts the entry and that the drafted Pre-integration check line stays as written. `ready-to-archive`'s store sentence follows D3 (Change Review round 1, RF7).
 - `K/templates/change-ledger/review-disposition.md` (`## Owner direction`) and `K/templates/research/plan.md` (`## Execution direction`).
 - `K/README.md`: the new commands in the command list, and the "not built yet" list corrected.
 - `K/templates/examples/`: one worked example of a completion entry and a disposition entry, written from run (d)'s records with no transcript. `check-records` parses its entries.

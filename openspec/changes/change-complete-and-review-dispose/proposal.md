@@ -31,6 +31,7 @@ The owner confirmed the meaning below on 2026-11-24 in Pi session `01a20b8a-79e2
 3. "Approve and recommended and ask fable low for feedback On which helpers, which whether the existing helpers should be convorted, whether they should be rebuilt, and what additional candidate helpers should be added at this stage versus deferred. to later." This approved the recommendations and asked for the advisory review.
 4. "Appprve as recommended . Alps make sure as pert of love tests you look for failed command calls and issues agents have with commands … I saw that in the last chnage and we tried to mitigate". This adopted the review as recommended and added the command-failure scan to the live tests.
 5. "please switch all the next live sessions to deepseek/deepseek flash 4.1", then, offered a choice between stopping run (d) and letting it finish, "i want to use this now". Every live-test session from then on runs on `openrouter/deepseek/deepseek-v4.1-flash-1017` low. Run (d) on the earlier pair was stopped and is kept on record.
+6. After Change Review round 1, asked two questions with recommendations: "1. ok 2. ok yes add any live runs you think are needed." This keeps D8's starting position, keyed on reach and not on class; moves `branch-cleanup`'s published mode to C7, with the withdrawn path refusing while a remote change branch exists; and adds run d-l2 with a follow-up to settle (design D4, D5, D8, D12).
 
 **Outcome, one change `change-complete-and-review-dispose`:**
 
@@ -182,6 +183,7 @@ The existing checkers (`check-framework`, `check-actions`, `check-records`, `che
    Plus the new cases: link classes with round-trip splices, the archive result classes, and the withdrawn-change branch if it is built.
 3. **The steps.** Each `--step` reruns safely with nothing changed. `archive-change` refuses a second archive and never retries with wider flags. The links step refuses before a passing comparison, and refuses an inventory that differs from the saved one. After the archive, a missing saved inventory is recomputed from `HEAD`, and the step says so. `record-completion` drafts the entry's facts from the earlier outputs. The blocked route after the archive commits the action's own effects and refuses any other dirty path.
 4. **The `archived` route.** It refuses:
+   - no acceptance entry with `approved: yes` naming the admitted delivery commit, later than the latest `not accepted`;
    - an open or unconfirmed follow-up (M3 mark);
    - a commit tree that differs from the checked tree outside the ledger;
    - a dirty primary default, before any commit;
@@ -227,4 +229,5 @@ In T, rebuilt from K at the tip under test and reset between runs, with at most 
 - The publishing path and the GitHub policy are not run live (C7).
 - Return 4 is proven without a model only (R2b proves it live).
 - The withdrawn-change branch may move to C7 if C6 runs long.
+- `branch-cleanup`'s published mode (the remote copy, and publishing the archive ref for a withdrawn change) is not built; it moves to C7 (owner confirmation 6).
 - Until cutover, today's helper still needs the workaround for an executor's return.
