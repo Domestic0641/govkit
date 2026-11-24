@@ -283,7 +283,9 @@ export default function* turn({prompt, cwd, meta}) {
     const apart = /Execute it apart/.test(words), small = /small change/.test(words);
     yield* writePlan(wt, slug, cd, apart ? TASKS_B : small ? TASKS_C : TASKS);
     // D14: change.write writes the owner's execution direction in the design's Execution direction section
-    if (apart) yield {cmd: `${cd}node -e ${q(`const f='${F}/design.md',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('## Self-check','## Execution direction\\n\\nThe owner (change ledger entry 1): ' + JSON.stringify(process.argv[1]) + '\\n\\n## Self-check'))`)} ${q(words.replace(/^Approve the meaning as presented\. Start now\. /, ''))}`};
+    // every plan has the section (plan-readiness, Plan Review round 9): the owner's direction, or "none"
+    const direction = words.replace(/^Approve the meaning as presented\.( Start now\.)? ?/, '');
+    yield {cmd: `${cd}node -e ${q(`const f='${F}/design.md',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('## Self-check','## Execution direction\\n\\nThe owner (change ledger entry 1): ' + (process.argv[1] ? JSON.stringify(process.argv[1]) : 'none') + '\\n\\n## Self-check'))`)} ${q(direction)}`};
     yield* route('change.write', 'plan written', '', cd);
     const r = yield* review(cwd, wt, slug, cd, words, small ? {where: 'here', isolated: false} : {});
     if (apart) { yield {text: 'The plan passed; the executor is started apart.'}; return; }

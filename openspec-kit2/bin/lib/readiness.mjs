@@ -10,7 +10,7 @@ import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {approvalCommit} from './chain.mjs';
 import * as O from './openspec.mjs';
-import {sameButDirection} from './execution-direction.mjs';
+import {sameButDirection, hasDirectionSection} from './execution-direction.mjs';
 
 const folderOf = (wt, name) => join(wt, 'openspec', 'changes', name);
 // Every checkbox line, as OpenSpec counts them.
@@ -114,6 +114,9 @@ export function readiness({repo, wt, name, env = process.env}) {
     // the design's Execution direction section is change.write's (C5 design D14); the rest is frozen
     if (then === null || (f === 'design.md' ? !sameButDirection(now, then) : now !== then)) lines.push(`check 2: ${f} differs from its text at the approval commit ${ap.slice(0, 9)}${f === 'design.md' ? ' outside its Execution direction section' : ''}`);
   }
+  // 2a. the design has its Execution direction section, the owner's direction or "none" (C5 design D14, Plan Review round 9)
+  const designNow = existsSync(join(folder, 'design.md')) ? readFileSync(join(folder, 'design.md'), 'utf8') : null;
+  if (designNow !== null && !hasDirectionSection(designNow)) lines.push(`check 2: design.md has no "## Execution direction" section with text; write the owner's execution direction there, citing its entry, or "none"`);
   // 3. every task line has a Proof: with text
   const tasksText = existsSync(join(folder, 'tasks.md')) ? readFileSync(join(folder, 'tasks.md'), 'utf8') : null;
   const tasks = tasksText ? checkboxLines(tasksText) : [];

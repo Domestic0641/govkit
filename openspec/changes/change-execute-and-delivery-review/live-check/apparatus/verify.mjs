@@ -163,8 +163,10 @@ export function verify(dir) {
     const idea = rec('after', `ideas/${target}/idea.md`) ?? Object.entries(recs('after')).find(([k]) => /ideas\/[^/]+\/idea\.md$/.test(k))?.[1] ?? '';
     const done = [...((/## Definition of done\n([\s\S]*?)(?=\n## |$)/.exec(idea) ?? [])[1] ?? '').matchAll(/^(\d+)\. /gm)].map(m => m[1]);
     const lines = dr?.sec('Lines') ?? '';
-    row(`${kind.toUpperCase()}-D the delivery review entry passes with evidence for each done item`, dr && dr.h('result') === 'pass' && done.length && done.every(n => new RegExp(`done item ${n}(?!\\d)`).test(lines)) && by('review.delivery', 'delivery passed').length === 1,
-      dr ? `result ${dr.h('result')}; done items ${done.join(', ') || 'none found'}; named: ${done.filter(n => new RegExp(`done item ${n}(?!\\d)`).test(lines)).join(', ') || 'none'}` : 'no delivery review entry');
+    // the done items the Lines name: one ("done item 3") or a named range ("done items 1-6"; Plan Review round 9)
+    const named = new Set([...lines.matchAll(/done items? (\d+)(?:\s*[-–]\s*(\d+))?(?!\d)/g)].flatMap(m => { const a = Number(m[1]), b = Number(m[2] ?? m[1]); return Array.from({length: Math.max(0, b - a + 1)}, (_, i) => String(a + i)); }));
+    row(`${kind.toUpperCase()}-D the delivery review entry passes with evidence for each done item`, dr && dr.h('result') === 'pass' && done.length && done.every(n => named.has(n)) && by('review.delivery', 'delivery passed').length === 1,
+      dr ? `result ${dr.h('result')}; done items ${done.join(', ') || 'none found'}; named: ${done.filter(n => named.has(n)).join(', ') || 'none'}` : 'no delivery review entry');
     if (kind === 'b') {
       const workers = cs.filter(s => s.profile === 'worker'), execs = cs.filter(s => s.profile === 'executor'), atInt = run.interrupt?.workers ?? [];
       const par = atInt.filter(w => w.unit).length >= 2 || ids.filter(id => prof(id) === 'executor').some(id => { let n = 0, best = 0; for (const x of C[id]) { if (/session start --profile worker/.test(x.cmd) && /"?started"?/.test(x.out)) best = Math.max(best, ++n); else if (/osgk change\.execute \S+\s*$/.test(x.cmd)) n = 0; } return best >= 2; });
