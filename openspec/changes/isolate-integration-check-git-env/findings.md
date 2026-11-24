@@ -31,3 +31,25 @@ the outcome; usable.
 
 Route: new Change Execute for tasks 5.1-5.3 (owner-selected Sonnet medium);
 its delivery returns here for round 2.
+
+## Round 2
+
+- Entry: automatic, correction delivery `cfd7238ee` (base `615663203`).
+  Coverage `bounded`; rigor Focused; Stage 1 context-integrated in the
+  planner. Count: round 2.
+- Stage 1: the diff implements tasks 5.1-5.2 as planned (`--local` read,
+  exit status checked, local `lfs.storage` kept; docs wording for CR1-1 to
+  CR1-3). Reran here: `tests/integration-check.test.mjs` and
+  `tests/openspec-archive-rehearsal.test.mjs` 30 pass, 0 fail;
+  `node scripts/test-rules.mjs --check` passes; strict validation passes;
+  0 open tasks. The executor's practice archive with
+  `--run-integration-check` (full suite) passed on `dda39c2eb`.
+- Limitation, not a finding: a relative local `lfs.storage` is copied as
+  written and resolves against the private repository, like relative remote
+  URLs; rare.
+- CR1-4 stays a route to the `action-framework-conversion` owner.
+- Stage 2: no new findings. Delivery stable. Outcome achieved: the declared
+  command no longer receives Kit-set object-store variables, a nested shallow
+  clone passes in the practice archive, and the Kit's own declared check
+  passes in the private repository. Human Acceptance: no planned obligation
+  (not applicable); completion needs the owner's approval.
