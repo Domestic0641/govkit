@@ -139,6 +139,36 @@ rule, so the document has one checker instruction:
 
 This change's own `tasks.md` follows the rule, which is its first use.
 
+### D7. Direct calls for the spawn-bound groups (Execute escalation 1)
+
+The first execution (evidence §6.1) found that every remaining slow group is
+bound by process starts, one `node` or `git` per case, not by fixtures or
+timers, and reached 240 s against the 2-minute target. The owner chose to
+continue (2026-11-24, "1"). This applies D4's existing permission; it widens
+nothing.
+
+- **Groups:** `check-actions` 7, 14, 16, 26 and any other `check-actions`
+  group over 15 s in the latest run; `check-interface` 2, 4 and 7;
+  `check-execute` 11 and 13. Others only if the target is still missed.
+- **What converts:** a case whose claim is the logic (a route's decision, a
+  record's content, a refusal's reason, a helper's result) calls the exported
+  function in-process with the same inputs. Where the command is only a thin
+  wrapper over an export, import it; where logic is not exported, add only an
+  export, with no behaviour change.
+- **What stays a process:** at least one case per command that the group
+  already ran as a process (argv, exit code, stdout, environment); every case
+  whose claim is concurrency, process isolation, a detached process or the
+  command's own argv/exit handling; `git` calls that are the claim (refs,
+  worktrees). `check-interface` group 9 must keep its 106-output, 16-command
+  captured set: converted cases still record their output into `OUTPUTS`, or
+  a retained process case covers that command's output.
+- **Record:** every converted case is listed in `evidence.md` (checker,
+  group, case, the command it no longer starts, and why its claim is the
+  logic); the D2 inventory must still match.
+- **`check-execute`'s 60 s limit:** it is the checker's own claim ("runs
+  alone in under 60 seconds"). It is measured alone, as written, not under
+  the parallel run's load; record the solo time.
+
 ## Effect envelope
 
 Edits under `K/bin/` (checkers, new runner, injection points only in
@@ -161,6 +191,7 @@ keeps proving the same claims (D2), so no accepted behaviour changes.
 | Before timings | the D1 profile, same host, after the C5 rebase, best of two runs, host load noted | `evidence.md` |
 | Each reworked group proves the same claims | D2 inventories before and after, matched, the list of process-to-function moves, group 9's captured-output set, plus diff review notes | `evidence.md` |
 | Runner reports failure | run it once with a temporarily forced failing case (reverted before commit) and record exit 1 and the FAIL line; run `check-all actions:999` and record exit 1 for the missing group | `evidence.md` |
+| D7 conversions keep every claim | the list of converted cases with reasons; inventory match; group 9's set unchanged; `check-execute` alone under 60 s | `evidence.md` |
 | Runner does not start itself | a full run's summary lists no `check-all` entry | `evidence.md` |
 | Group translation | `check-all records:8 actions:7` runs only those groups | `evidence.md` |
 | Production behaviour unchanged | any added injection point defaults to today's value; the existing checkers pass | diff + full run |

@@ -52,3 +52,10 @@ No item requires disposition. **Plan stable.**
 - **Automated evidence:** full parallel run under 2 min on this 4-core host, no failures (best of two, load noted); before/after tables; D2 inventories matched with moves listed and group 9's set not shrunk; runner failure, missing-group, self-exclusion and group-translation runs.
 - **Human acceptance:** the owner reviews `evidence.md`'s before/after comparison and inventory confirmation at Change Review. Nothing is inferred as accepted.
 - **Execution:** confirmed with the meaning, but the recorded dependency is unmet: Change Execute starts only after C5 (`change-execute-and-delivery-review`) merges into `main`.
+
+## Round 3 — Change Execute escalation 1
+
+- **Entry:** the executor (session `ccc62ede`) stopped at task 6.1: 242.6 s and 237.9 s against the 2-minute target, tasks 4.2 and 4.3 open (`evidence.md`, Tasks 4.1, 5.1, 5.2 and 6.1). Not counted in the round limit (Execute escalation, first cycle for this blocker).
+- **Cause:** every remaining slow group is bound by process starts per case; fixture reuse and fake time do not reduce them. D4 already permits in-process calls for logic cases; the executor did not apply it, asking for approval.
+- **Owner direction:** 2026-11-24, "1" (revise the plan and continue).
+- **Disposition:** accepted, bounded correction within protected meaning (same outcome, target, acceptance and envelope). New design D7, evidence row, task group 8. Context-integrated Stage 1: D7 keeps one process case per command, keeps concurrency/isolation/argv claims as processes, protects group 9's set, and requires a listed reason per conversion; tasks 8.1–8.4 carry that detail. No new defect. **Plan stable.**
