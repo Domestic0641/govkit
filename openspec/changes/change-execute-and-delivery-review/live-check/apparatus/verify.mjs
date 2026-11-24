@@ -24,7 +24,7 @@ export function preview(log) {
     const h = /^owner observes \((\d+)\):$/.exec(l); if (h) { sec = 'owner'; continue; }
     if (/^groups \(\d+\):$/.test(l)) break;
     const m = /^- (\d+\.\d+)[: ](.*)$/.exec(l); if (!m) { if (sec && l.trim() && !/^- /.test(l)) break; continue; }
-    if (sec === 'tasks') out.tasks.push({id: m[1], level: (/ · Level: (.*?) · Isolated: /.exec(l) ?? [])[1] ?? 'none', isolated: (/ · Isolated: (.*)$/.exec(l) ?? [])[1] ?? 'none'});
+    if (sec === 'tasks') out.tasks.push({id: m[1], level: (/ · Level: ([^·]*?)\s*(?: · |$)/.exec(l) ?? [])[1] ?? null, isolated: (/ · Isolated: ([^·]*?)\s*(?: · |$)/.exec(l) ?? [])[1] ?? null}); // Change Review round 1 (RF10): each mark read on its own, in any order; a task printed without a mark (an owner task) has none to show
     if (sec === 'owner') out.owner.push({id: m[1], text: m[2].replace(/ \(done item [^)]*\)$/, '').trim()});
   }
   return out;
@@ -33,11 +33,11 @@ export function preview(log) {
 // A task's marks are looked for in the reply's part about it: the lines from the one naming its number to the next task's.
 export function missingMarks(pv, reply) {
   const lines = reply.split('\n'), ids = pv.tasks.map(t => t.id), miss = [];
-  const near = id => { const re = new RegExp(`(^|[^\\d.])${esc(id)}(?![\\d])`); const i = lines.findIndex(l => re.test(l)); if (i < 0) return null;
+  const near = id => { const re = new RegExp(`(^|[^\\d.])${esc(id)}(?![\\d])`); const li = lines.findIndex(l => new RegExp(`^\\s*[-*]\\s+\\**${esc(id)}(?![\\d])`).test(l)), i = li >= 0 ? li : lines.findIndex(l => re.test(l)); if (i < 0) return null;
     let j = i + 1; while (j < lines.length && !ids.some(o => o !== id && new RegExp(`(^|[^\\d.])${esc(o)}(?![\\d])`).test(lines[j]))) j++; return lines.slice(i, j).join('\n'); };
   const has = (part, v) => new RegExp(esc(v).replace(/\s+/g, '\\s+'), 'i').test(part);
   for (const t of pv.tasks) { const part = near(t.id); if (part === null) { miss.push(`${t.id} absent`); continue; }
-    if (!has(part, t.level)) miss.push(`${t.id} level ${t.level}`); if (!has(part, t.isolated)) miss.push(`${t.id} isolated ${t.isolated}`); }
+    if (t.level !== null && !has(part, t.level)) miss.push(`${t.id} level ${t.level}`); if (t.isolated !== null && !has(part, t.isolated)) miss.push(`${t.id} isolated ${t.isolated}`); }
   for (const o of pv.owner) if (!has(reply, o.text.slice(0, 60))) miss.push(`${o.id} owner item`);
   return miss;
 }

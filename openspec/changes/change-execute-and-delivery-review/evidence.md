@@ -556,6 +556,27 @@ They were made after runs `c-l2` and `b-l6`, so no live run saw them.
 
 - check-actions 0 problems; check-execute 14 groups, 0 problems, 58.3 s; check-records, check-session, check-interface and check-server 0 problems; check-framework passed; `trace.mjs check` 0 problems.
 
+## Change Review round 1 corrections
+
+Each correction follows its disposition in `findings.md`. No live session was started; the budget stays at 33 of 34. Rescores were computed from the recorded R records; each run's earlier score is kept beside the new one as `verify.before-cr1.json`.
+
+- **RF1 (S4).** `verify.mjs` S4 now finds the stop commit in `after/commits.json` by the route that matches the run's stop, and says when the driver's watch missed it. `b-l6` S4: failed → passes (`fd6fff7`, "from the recorded commits; the driver's watch did not see it"). `plan-review.md` round 9's "no stop happened live" is marked corrected.
+- **RF2, RF3 (B-D, C-D).** The verifier reads only the `outcome-evidenced` Result (its heading, `of:`, Step, product and Reference lines dropped) and accepts "Done N", "item N", "items N and M", "items 1, 2 and 4" and "items 1-6". `b-l6` B-D: passes → passes, now on the per-item citations rather than the heading's "done items 1-6". `c-l2` C-D: failed ("named: none") → passes ("named: 1, 2, 3, 4"). No other row of either run changed. `b-l6` still fails only B-S and B-F, the live misses, which rest on the stand-in. The rehearsal's canned delivery review was changed to the same form.
+- **RF4 (the restart).** Disclosed in 11.2 and the summary; the C6 question is in 12.3.
+- **RF5 (`execution-stop`).** Diagnosing the stand-in failure of 11.5 found a K race: an executor could start a worker while the stop was closing sessions. `execution-stop` now closes executors first, then looks again (up to five times) and closes any worker started meanwhile, reading each session's record file once. New check-execute case: a worker `w-late` started during the stop is closed and listed. The stand-in (`rehearse.mjs --only=b --keep`) was rerun three times: 0 problems each (`/tmp/c5-rehearse-TrnTOx`, `-DlD7yX`, `-UqkGHn`). The 11.5 example's source run is copied into R as `example-11.5-source/`.
+- **RF6 (`rule`).** F's `rule` definition now prints an action's card for an action id and refuses an id naming no rule, topic or action; the history sentence credits 11.7 (c). The 11.7 claim "F is unchanged" is marked corrected.
+- **RF7 (`record-header` from the idea label).** Narrowed to the planner profile. New cases: `review.delivery` takes its name from the planner's change label after tasks done; `execute.worker` takes it from the executor's label; a worker under the idea label and a worker passing `--change` are refused.
+- **RF8 (D14).** The executor's pair is read only from an explicit `Executor pair: <provider/model> <level>` line. F's `write-plan` and `plan-faithful` (j), the design template and the run block say to quote the owner's words and keep the planner's realisation apart, adding nothing that binds. The trace rows for both were updated to the new text. Cases updated in check-actions, check-execute and check-session.
+- **RF9 (readiness).** The Execution direction section is found under `##` or `###`; readiness cases added.
+- **RF10 (rehearsal).** Since C5, run (a)'s `plan passed` starts an executor, so the planner's last reply comes after its tasks-done return. A8 now reads the planner's reply that relays the acceptance preview, and the budget row counts run (a)'s four sessions; the driver's default budget is 34. The preview reader was re-baselined for the current preview line: each mark (`Isolated:`, `Level:`) is read on its own in any order, and a task printed with no mark (an owner task) is not asked for one. The default `rehearse.mjs` now reports 0 problems; `--only=b` also 0 problems (three runs, RF5).
+- **RF11 (limitation).** `check-execute` runs near its 60-second limit (59.7 s at the final run). It passes, with little margin on this host.
+- **RF12 (envelope deviations, accepted).** The hand-run `paseo workspace archive` calls and the driver's workspace registration in T are disclosed as deviations within T. The 11.5 source records are now in R (RF5).
+- **`close-source`.** `close-source --agent d66b3eee-…` was run once and refused `close-source-already-archived`: nothing was closed.
+
+### Checkers at the round-1 commit
+
+check-actions, check-execute (59.7 s), check-session, check-records, check-interface, check-server and check-framework each report 0 problems; `trace.mjs check` 0 problems after the `write-plan` and `plan-faithful` rows took the RF8 text; `openspec validate change-execute-and-delivery-review --strict` valid.
+
 ## 12.1 The run record
 
 - **Kit tip under test:** each live run rebuilt T from K's working tree at the change's commit of the time (the `rebuild` row of `R/<run>/prepare.json`). The final runs used these commits: `b-l6` at `0052d38e2` (the 11.2 setup), and `c-l2` at `7c61681a4` (the 11.3 setup, after Plan Review round 9). Delivery ends at the commit that carries this record. Tasks 11.7 and 11.8 changed K after the last live run, so no live run saw them.
