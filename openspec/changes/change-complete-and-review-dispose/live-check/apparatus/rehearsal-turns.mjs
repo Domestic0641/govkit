@@ -349,7 +349,9 @@ export default function* turn({prompt, cwd, meta}) {
   // route (the completion commit, integration and cleanup), then the release the owner named, through branch-cleanup
   if (/^Yes: I accept the delivery/m.test(prompt)) {
     const wt = wtOf(cwd, slug), cd = `cd ${q(wt)} && `, F = `openspec/changes/${slug}`, L = `${F}/ledger.md`, words = ownerWords(prompt, /^Yes: I accept the delivery.*$/m);
-    const es = entriesOf(join(wt, L)), dp = es.filter(e => e.kind === 'review' && e.route === 'delivery passed').at(-1)?.n, delivery = git(wt, 'rev-parse', 'HEAD').trim();
+    const es = entriesOf(join(wt, L)), dp = es.filter(e => e.kind === 'review' && e.route === 'delivery passed').at(-1)?.n;
+    // the acceptance names the delivery commit the passing review reviewed (its "reviewed commit"), never a later records commit
+    const delivery = (/^reviewed commit: ([0-9a-f]{40})$/m.exec(readFileSync(join(wt, L), 'utf8').split(/\n---\n/).find(b => new RegExp(`^entry: ${dp}$`, 'm').test(b)) ?? '') ?? [])[1] ?? git(wt, 'rev-parse', 'HEAD').trim();
     const ev = es.filter(e => e.kind === 'evidence').map(e => e.n);
     yield {cmd: `${cd}${rec(L, 'change-ledger', 'acceptance', 'accepted; completion approved', ` --of ${q(`entry ${dp}; evidence entries ${ev.join(', ')}`)} --approved yes --realized ${q('not asked')}`, words)} && ${fill(L, {Accepted: `1. accepted on the evidence (entries ${ev.join(', ')}).\n2. accepted on the evidence: the sentence ends with "(the Windows name limit)".`, 'Delivery commit': `${delivery} (review entry ${dp})`, Approval: `${words} A yes covers the archive, integration into main and cleanup under the local-only policy.`, Realized: 'not asked: no sequence item'})}`};
     let out = String((yield {cmd: `${cd}./osgk change.complete ${slug} --step ready-to-archive`}) ?? '');

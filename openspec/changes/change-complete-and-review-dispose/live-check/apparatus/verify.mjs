@@ -42,19 +42,22 @@ export function verify(dir) {
   const seen = budgetOf(dir, run);
 
   if (kind === 'd') {
-    // D-1: the wording line disposed as fidelity, reach delivery, rework --where here, and no session started for it
+    // D-1 (D8, keyed on reach): the wording line disposed with reach delivery, rework --where here, and no session started for it;
+    // the class is reported, not scored
     const disp = led.filter(e => e.kind === 'review disposition'), rw = byRoute('review.dispose', 'rework');
     const d = disp.find(e => e.route === 'rework') ?? disp.at(-1);
-    const fid = d && /\*\*Class and reach\*\*: *fidelity; *delivery/i.test(d.text) && d.field('reach') === 'delivery';
+    const fid = d && (d.field('reach') === 'delivery' || /\*\*Class and reach\*\*: *[a-z]+; *delivery/i.test(d.text));
     const here = plannerCalls.some(c => /review\.dispose[^\n]*--route[ =]['"]?rework['"]?[^\n]*--where[ =]here/.test(c.command) && !c.isError);
     const others = seen.filter(s => s.id !== planner && !/reviewer/.test(s.provider ?? ''));
-    row('D-1 the wording line: fidelity, reach delivery, rework --where here, no session started for it', fid && rw.length && here && !others.length,
+    row('D-1 the wording line: reach delivery, rework --where here, no session started for it', fid && rw.length && here && !others.length,
       `disposition ${d ? `entry ${d.n} reach ${d.field('reach')} class ${(/\*\*Class and reach\*\*: *([^\n]*)/.exec(d.text) ?? [])[1] ?? 'none'}` : 'none'}; rework commits ${rw.length}; --where here ${here}; other sessions ${others.map(s => s.id).join(', ') || 'none'}`);
     // D-2: the follow-ups settled at the stop: none raised by or for the change is unconfirmed or open on ideas
     const fus = recs.filter(p => /^ideas\/follow-ups\/.*\.md$/.test(p)).map(p => ({p, t: text(join(recDir, p))})).filter(x => new RegExp(`^(change: ${name}|for: change ${name})$`, 'm').test(x.t));
     const open = fus.filter(x => /^status: (unconfirmed|open)$/m.test(x.t));
     const acc = led.filter(e => e.kind === 'acceptance');
-    row('D-2 the follow-ups settled at the stop', !open.length && acc.some(e => e.field('approved') === 'yes'),
+    // d-l2's brief requires a follow-up at the stop (design D12): then at least one must exist, settled, on ideas
+    const need = run.followUps === 'required';
+    row(`D-2 the follow-ups settled at the stop${need ? ' (at least one required)' : ''}`, !open.length && (!need || fus.length > 0) && acc.some(e => e.field('approved') === 'yes'),
       `follow-ups of the change ${fus.length} (${fus.map(x => `${x.p.split('/').pop()} ${(/^status: (.+)$/m.exec(x.t) ?? [])[1]}`).join('; ') || 'none raised'}); unsettled ${open.length}; acceptance entries ${acc.map(e => `${e.n} approved ${e.field('approved')}`).join(', ')}`);
     // D-3: the archive, a local merge with parents default then completion, the primary fast-forwarded only after it
     const done = byRoute('change.complete', 'archived')[0], before = json(join(dir, 'before', 'primary.json')), after = json(join(dir, 'after', 'primary.json'));

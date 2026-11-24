@@ -218,8 +218,8 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
   - for `revise objective`, `more research`, `revise sequence`, `revise meaning` and `correct plan`, runs `execution-stop` first (C5's command). This includes same-session execution: when the executing unit is this session's own, `execution-stop` discards nothing of it. It records the in-progress unit on the disposition line as an unverified edit of a stopped unit, closing C5 D5's named limitation;
   - commits the entry (`Osgk-From: review.dispose`, `Osgk-Route: <route>`);
   - hands on through `settleRoute`:
-    - `revise objective`, `more research` and `revise sequence` move the label to the change's origin idea (`idea <slug>`, from the origin entry). Change and idea are one lineage for the planner lookup (F `change.write`, "Admission"), so the same planner session continues;
-    - `revise meaning` and `correct plan` stay on the change;
+    - `revise objective`, `more research`, `revise sequence` and `revise meaning` move the label to the change's origin idea (`idea <slug>`, from the origin entry), because their target actions (`idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose`) are idea actions. Change and idea are one lineage for the planner lookup (F `change.write`, "Admission"), so the same planner session continues;
+    - `correct plan` stays on the change;
     - `rework` takes `--where here|apart`, as `plan passed` does (D8). It refuses `no-execution-approval` unless the corrected plan's review entry has `execution-approved: yes`;
     - `resume` hands to the raising action named by the lines' source. This includes `change.complete`, for an owner question its blocker raised.
 - **Coverage `effectively new`** goes through `settleRoute`'s existing fresh-planner path and its owner-words refusal.

@@ -69,6 +69,17 @@ function worktreeGuard({primary, tree, trees, protectedPaths, drafts, sessions, 
   return null;
 }
 
+// The remotes that hold `branch`: a remote-tracking ref, or the remote itself when it answers (a remote that cannot be read
+// counts only through its tracking ref).
+function publishedCopies(primary, branch) {
+  const out = [];
+  for (const rm of (git(primary, ['remote'], {soft: true}) ?? '').split('\n').map(x => x.trim()).filter(Boolean)) {
+    const tracked = git(primary, ['rev-parse', '-q', '--verify', `refs/remotes/${rm}/${branch}`], {soft: true});
+    const ls = tracked ? null : git(primary, ['ls-remote', '--refs', rm, `refs/heads/${branch}`], {soft: true});
+    if (tracked || (ls ?? '').trim()) out.push(`remote ${rm}`);
+  }
+  return out;
+}
 // A withdrawn change (D5): the branch is change/<name> and the default holds the change at its archive location
 // (openspec/changes/archive/<date>-<name>/). Returns that folder, or null.
 function withdrawnOf(primary, branch, target) {
@@ -110,6 +121,9 @@ export function cleanupBranches(o) {
         if (c.release === 'owner' && !w) { c.reason = 'unmerged: the owner named it, but its change is not at its archive location on the default, so it is not withdrawn; kept'; continue; }
         if (!w) { c.reason = 'unmerged: listed, never removed'; continue; }
         c.withdrawn = w;
+        // while a remote holds change/<name>, nothing is removed: publishing archive/change/<name> first is C7's (D5)
+        const pub = publishedCopies(primary, branch);
+        if (pub.length) { c.reason = `published-branch (stop): ${pub.join(', ')} ${pub.length === 1 ? 'holds' : 'hold'} ${branch}; publishing archive/${branch} before the remote copy is deleted is branch-cleanup's published mode, which is not built (C7). Nothing was removed; kept`; continue; }
         if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
         if (o.dryRun) { c.reason = 'inventory only (withdrawn change)'; continue; }
         const closed = [];

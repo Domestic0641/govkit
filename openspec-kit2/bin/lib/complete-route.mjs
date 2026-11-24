@@ -9,7 +9,7 @@ import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines, readLines} from './records.mjs';
 import {admitComplete} from './complete.mjs';
-import {archiveState, checkedRecord, ledgerPath, prepareArchivedBlocked} from './complete-steps.mjs';
+import {archiveState, checkedRecord, ledgerPath, prepareArchivedBlocked, acceptedYes} from './complete-steps.mjs';
 import {message, commitChange, prepare, commit} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
@@ -79,6 +79,8 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
   // The planner is read before the integration: cleanup may remove the worktree the route runs in, and the lookup reads
   // the change's commits and labels from that place (a removed place found no planner: run (d) of the live proof).
   const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
+  // 0. no-acceptance: the owner's yes names the admitted delivery commit, later than the latest not accepted (FI2)
+  if (!acceptedYes(wt, name, ad.delivery)) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});

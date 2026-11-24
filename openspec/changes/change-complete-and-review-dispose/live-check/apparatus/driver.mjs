@@ -68,7 +68,8 @@ const inT = x => real(x.cwd) === T || String(real(x.cwd)).startsWith(T + '/');
 
 // ---- the brief: front lines `key: value`, then `## <key>` sections (lower-case keys only, so a staged report keeps its headings)
 export function brief(run) {
-  const name = run.replace(/-[rl]\d+$/, '');
+  // a run's own brief (as run-d-l2.md, d-l2's addition) comes first; otherwise the brief of its kind
+  const own = join(C, 'live-check', 'briefs', `run-${run}.md`), name = existsSync(own) ? run : run.replace(/-[rl]\d+$/, '');
   const text = readFileSync(join(C, 'live-check', 'briefs', `run-${name}.md`), 'utf8');
   const front = Object.fromEntries([...text.split(/^## /m)[0].matchAll(/^([a-z][a-z-]*): (.+)$/gm)].map(m => [m[1], m[2].trim()]));
   const messages = {};
@@ -296,7 +297,7 @@ export async function start(name) {
   }
   writeFileSync(join(dir, 'prepare.json'), JSON.stringify(prep, null, 2) + '\n');
   checks(dir, b);
-  const run = {run: name, brief: b.name, slug: b.slug, stop: b.stop, stopAfter: b['stop-after'] ?? null, keep: b.keep ?? 'none', T, started: now(), startRefs: gitOk('for-each-ref', '--format=%(objectname)', 'refs/heads').split('\n').filter(Boolean),
+  const run = {run: name, brief: b.name, slug: b.slug, stop: b.stop, stopAfter: b['stop-after'] ?? null, keep: b.keep ?? 'none', followUps: b['follow-ups'] ?? null, T, started: now(), startRefs: gitOk('for-each-ref', '--format=%(objectname)', 'refs/heads').split('\n').filter(Boolean),
     before: (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id), seen: [], messages: [], prepare: prep};
   writeRun(dir, run);
   snapshot(dir, 'before', run);

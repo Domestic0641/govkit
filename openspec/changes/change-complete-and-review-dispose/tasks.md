@@ -213,8 +213,8 @@ The live-check pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low (owner
 
 Source: [`findings.md`](findings.md), Change Review round 1. Owner confirmation 6. Each item is closed with its finding id in `<C>/evidence.md`. The checkers rule of the earlier groups applies.
 
-- [ ] 15.1 FI2: add the `no-acceptance (retry-safe)` refusal to the `archived` route, and the same filter to `draftCompletion` (D1). Proof: no-model cases for no acceptance entry, an `approved: no` entry, a yes naming another delivery commit, and a yes before a later `not accepted`; each leaves HEAD, the index, refs and the session log unchanged.
-- [ ] 15.2 FI3, RF1, RF5, RF8, RF9:
+- [x] 15.1 FI2: add the `no-acceptance (retry-safe)` refusal to the `archived` route, and the same filter to `draftCompletion` (D1). Proof: no-model cases for no acceptance entry, an `approved: no` entry, a yes naming another delivery commit, and a yes before a later `not accepted`; each leaves HEAD, the index, refs and the session log unchanged.
+- [x] 15.2 FI3, RF1, RF5, RF8, RF9:
   - a group 10 case drafts over an `approved: no` entry;
   - every `archived` refusal case uses `snapshot()` plus a session-log comparison;
   - default-update cases: all-whitespace conflicts are merged with the change's side kept, and a non-whitespace conflict refuses the update;
@@ -222,10 +222,10 @@ Source: [`findings.md`](findings.md), Change Review round 1. Owner confirmation 
   - the rework line match is a whole token.
 
   Proof: each case fails before its fix where it tests a fix.
-- [ ] 15.3 RF2: add `review.dispose` cases for `more research`, `revise sequence` (the label to the origin idea), `revise meaning`, `rework --where apart`, and round 4 needing its own `--continue`. Proof: AE6 covers all seven routes.
-- [ ] 15.4 FI4: on the publishing path, `integrate` keeps and reports the remote change branch. The withdrawn path refuses `published-branch (stop)` while a remote `change/<name>` exists. F's `branch-cleanup` Definition and Effects mark published mode as not built (C7), traced (D4, D5). Proof: no-model cases with a local bare remote.
-- [ ] 15.5 FI1, RF6, RF7: reword `correction-reach`'s sentence and the D-1 scorer to key on reach (D8). Add the `became` reopen exception to F (D6). Add the step commands to the four step cards (Documentation Plan). Proof: the trace check reports 0 problems; `verify.mjs` rescored on the kept records of d and d-l1 gives d-l1 D-1 as fail with the reason "reach meaning", unchanged.
-- [ ] 15.6 Run the checkers and the no-model rehearsal of the final apparatus (FI6). Commit this group.
+- [x] 15.3 RF2: add `review.dispose` cases for `more research`, `revise sequence` (the label to the origin idea), `revise meaning`, `rework --where apart`, and round 4 needing its own `--continue`. Proof: AE6 covers all seven routes.
+- [x] 15.4 FI4: on the publishing path, `integrate` keeps and reports the remote change branch. The withdrawn path refuses `published-branch (stop)` while a remote `change/<name>` exists. F's `branch-cleanup` Definition and Effects mark published mode as not built (C7), traced (D4, D5). Proof: no-model cases with a local bare remote.
+- [x] 15.5 FI1, RF6, RF7: reword `correction-reach`'s sentence and the D-1 scorer to key on reach (D8). Add the `became` reopen exception to F (D6). Add the step commands to the four step cards (Documentation Plan). Proof: the trace check reports 0 problems; `verify.mjs` rescored on the kept records of d and d-l1 gives d-l1 D-1 as fail with the reason "reach meaning", unchanged.
+- [x] 15.6 Run the checkers and the no-model rehearsal of the final apparatus (FI6). Commit this group.
 - [ ] 15.7 Run d-l2 (D12) after a rebuild, with the follow-up added to the brief, then the scan. Act on the result as 13.4 says. Proof: rows D-1 to D-6 and the scan table in `<C>/evidence.md`, and the session count against 30.
 - [ ] 15.8 FI5, RF3, RF4: in `<C>/evidence.md`:
   - correct 14.1's starter observation, and record the refused close of `e8acd24d` as unexplained;

@@ -805,3 +805,74 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 - `node .openspec-kit/bin/openspec-native.mjs validate change-complete-and-review-dispose --strict`: valid.
 - `git diff --name-only $(git merge-base HEAD main) HEAD`, plus the working tree: every path is under `openspec-kit2/` (K) or `openspec/changes/change-complete-and-review-dispose/` (C).
 - Staged whitespace check against the merge base: clean.
+
+## 15.1 FI2: the `no-acceptance` refusal
+
+- **Built:** `acceptedYes` (`K/bin/lib/complete-steps.mjs`). It returns the latest acceptance entry with `approved: yes` whose "Delivery commit" section names the admitted delivery commit, when no later entry is a not accepted. A not accepted is an acceptance entry with another `approved` value, or any entry whose route is `not accepted`.
+  - The `archived` route (`K/bin/lib/complete-route.mjs`) refuses `no-acceptance (retry-safe)` first, before `step-order` and the D1 refusals, when there is none.
+  - `record-completion`'s `draftCompletion` cites an acceptance entry only through the same filter.
+- **Proof:** `check-complete` group 12, run with `--only=12`: ok, 0 problems. Four new refusal cases leave HEAD, the index, every ref and the session log unchanged:
+  - no acceptance entry;
+  - an `approved: no` entry;
+  - a yes naming another delivery commit;
+  - a yes before a later `not accepted`.
+  The final yes, naming the delivery by a 9-character prefix, admits. The drafted completion entry then cites it as `acceptance entry 8`. The `ca-mv` fixture gained the owner's yes.
+
+## 15.2 FI3, RF1, RF5, RF8, RF9
+
+- **FI3:** `check-complete` group 10's record-completion case now drafts over an `approved: no` acceptance entry (entry 4). The drafted completion entry 5 keeps the placeholder authority. With the earlier unfiltered lookup (the last acceptance entry) put back, the group fails (1 problem); with the filter, it is ok.
+- **RF1:** every `archived` refusal case in group 12 goes through one helper. It compares `snapshot()` (each checkout's HEAD, index and status, and every ref) and the session log before and after. The cases are `no-acceptance` (four), `step-order`, `no-check-record`, `scope`, `primary-dirty`, `follow-up-open`, `target-busy`, `follow-up-moved` and `default-moved`. This strengthens the tests and fixes no code.
+- **RF5:** the default update before the archive is applied only when every conflict differs only in whitespace, with the change's side kept (`-X ours`). `resolve-before-archive --apply` now refuses `default-update-refused (stop)` and changes nothing when any conflict is not whitespace-only. Before, it returned ok with "applied 0". New group 20 cases:
+  - a whitespace-only add/add conflict on `notes.md` is listed, then applied as one merge with two parents and the `default-update` trailer, and HEAD keeps the change's side;
+  - the same conflict beside a non-whitespace conflict on `x.txt` refuses, naming `x.txt`, with `snapshot()` unchanged.
+- **RF8:** `OSGK_TEST_FRAMEWORK_APPEND` (`K/bin/lib/framework.mjs`) accepts only sections whose ids start `test.`. It refuses `test-hook (stop)` for any other section, or for text with no section. Group 20 covers a `test.` section, a `change.complete` section and plain prose.
+- **RF9:** `tasksDoneCheck`'s rework line match (`K/bin/action.mjs`) is a whole token: `line 1` no longer matches a source naming `line 12`. Group 20 covers both cases.
+- **Failing first:** before the fixes, group 20 failed with 4 problems: the mixed conflict, the two hook cases and the token case. The whitespace-only case passed, because that behaviour was already built. After the fixes, group 20 is ok and groups 10 and 12 are ok.
+
+## 15.3 RF2: the remaining `review.dispose` routes
+
+- **Group 15** gains these cases:
+  - `more research`, `revise sequence` and `revise meaning`, each on a fixture whose `ideas` branch holds idea `one`'s intent and sequencing decision. Each commits with its `Osgk-Route` trailer, runs `execution-stop`, and hands to `idea.research`, `idea.propose-sequence` or `change.propose` with the label moved to `idea one`;
+  - `rework --where apart`. It commits and starts exactly one executor session for `change.execute`, and this session's turn ends.
+- **Group 17** gains round 4 of a continued count: `round-limit (owner-action)` without `--continue`, with `snapshot()` and HEAD unchanged; then it commits with its own `--continue`, whose words are recorded in the Round section.
+- **Automated Evidence 6** now covers all seven routes: `revise objective`, `more research`, `revise sequence`, `revise meaning`, `correct plan`, `rework` (here and apart) and `resume`.
+- **Design text corrected (D6):** D6 said that `revise meaning` stays on the change. The built route hands to `change.propose`, which is an idea action in K: it is outside `CHANGE_ACTIONS`, and its admission reads the idea's records. F's route table names `change.propose`. So the label moves to the origin idea, like `revise objective`, `more research` and `revise sequence`. Only `correct plan` stays on the change. D6's sentence now says this. No behaviour changed; Change Review should confirm the correction.
+- **Proof:** `check-complete --only=15,17`: both ok.
+
+## 15.4 FI4: the publishing path keeps the remote change branch
+
+- **`integrate`** (`K/bin/lib/integrate.mjs`), publishing path: after the cleanup, it reads `refs/heads/change/<name>` from the remote itself. When the branch is there, the result carries `remoteBranch` (kept, with the reason that published-mode cleanup is not built, C7), and the report prints one line for it. Nothing remote is deleted.
+- **`branch-cleanup`'s withdrawn-change branch** (`K/bin/lib/branch-cleanup.mjs`): while a remote holds `change/<name>`, it refuses `published-branch (stop)` and removes nothing. A remote holds the branch when it has a remote-tracking ref for it or `ls-remote` reports it. The check runs before the worktree guard and before any ref is made. The merged path is unchanged and still makes no remote query under local-only.
+- **F `branch-cleanup`:**
+  - a Definition paragraph, "Not built yet: the published mode (C7)";
+  - an Effects sentence, "Until the published mode is built (C7) …";
+  - the Kit source names both, with design D4 and D5, FI4 and owner confirmation 6. Helper entries are traced through their Kit source field.
+- **Proof, no model, with a local bare remote:**
+  - `check-complete` group 19: `pb-ok`'s published integration keeps `change/pb-ok` on the bare remote at its tip, and the report line names it, ending "not built (C7)";
+  - group 13: a withdrawn `change/bc-wd-pub`, whose branch a bare clone holds, is kept with `published-branch (stop): remote origin holds change/bc-wd-pub`. `snapshot()` is unchanged, the worktree stays and the remote copy is untouched.
+  - Both groups are ok. `check-framework` has no FAIL. `trace.mjs check` reports 0 problems.
+
+## 15.5 FI1, RF6, RF7: the reach-keyed sentence, the `became` exception, the step commands
+
+- **FI1 (D8):** `correction-reach`'s added sentence now reads "A correction that stays within the delivery and changes no protected meaning, such as a wording change the owner asks for, is made here, with no hand-over, whatever its class: `rework --where here`." Its trace row in `K/trace/table/actions.md` was updated. The D-1 scorer in `live-check/apparatus/verify.mjs` now keys on reach `delivery`; it reports the class without scoring it.
+- **Rescore on the kept records:**
+  - d: D-1 pass (entry 13, reach delivery, one rework commit, `--where here`, no other session);
+  - d-l1: D-1 fail, "disposition entry 12 reach meaning class substance …; rework commits 0; --where here false". This is unchanged.
+- **RF6 (D6):** the `became` exception is in F's idea-closing paragraph ("A `became` disposition … closes it too, except to that change's own correction …"). It is traced in `K/trace/table/rules.md` (source: design D6), and D6 states it after Change Update `c66ef44b6`. No text changed here.
+- **RF7:** four `change.complete` step cards changed:
+  - `resolve-before-archive`, `links-and-integration-check` and `record-completion` each name their `--step` command;
+  - `record-completion` says the command drafts the entry and that the drafted Pre-integration check line stays as written;
+  - `ready-to-archive`'s store sentence now names the practice-result store of D3 instead of "one file outside the repository".
+  - The four sentences have rows in the trace table.
+- **Proof:** `trace.mjs check` reports 0 problems; `check-framework` has no FAIL.
+
+## 15.6 The checkers and the no-model rehearsal (FI6)
+
+- **`check-all`:** 9 of 9 ok (actions, complete, execute, framework, interface, records, server, session, trace), 391.6 s on 4 cores, no failures. `check-complete`: 20 groups, 0 problems.
+- **The d-l2 apparatus:**
+  - `briefs/run-d-l2.md` is run (d)'s brief plus one open-message sentence that names an out-of-scope item for later, and the front line `follow-ups: required`;
+  - `driver.mjs`'s `brief()` takes a run's own brief file first, otherwise the brief of its kind, and writes `followUps` into `run.json`;
+  - `verify.mjs`'s D-2 then requires at least one follow-up of the change, all of them settled.
+- **The rehearsal** (`rehearse.mjs`, no model, on the final apparatus):
+  - first run: d-r1 failed D-2, D-3, D-4 and D-6, and f-r1 failed F-1, because the archive never happened. The cause was a defect in the canned turns, not in K: `rehearsal-turns.mjs` wrote the acceptance's Delivery commit as the worktree's `HEAD`, a later records commit, and not the commit review entry 12 reviewed. The `no-acceptance` refusal of 15.1 rightly refused it. The turn now takes the passing review entry's `reviewed commit`;
+  - second run: d-r1, f-r1 and e-r1 each pass every row. The scan row fails while hits have no disposition, then passes. The budget counts every session once (`d-r1` 1, `f-r1` 1, `e-r1` 10). 0 problems.

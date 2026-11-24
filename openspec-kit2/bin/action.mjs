@@ -256,7 +256,7 @@ export function tasksDoneCheck(wt, name) {
   const missing = [];
   for (const d of now.filter(e => getH(e, 'kind') === 'review disposition' && String(getH(e, 'route') ?? '').trim() === 'rework' && Number(numOf(e)) > since)) {
     const n = Number(numOf(d)), ev = now.filter(e => getH(e, 'kind') === 'evidence' && Number(numOf(e)) > n && !/^none\b/i.test(String(getH(e, 'task') ?? '').trim()));
-    for (const ln of reworkLines(d)) if (!ev.some(e => { const src = String(getH(e, 'source') ?? ''); return new RegExp(`\\bentry ${n}\\b`).test(src) && src.includes(ln); })) missing.push(`entry ${n} ${ln}`);
+    for (const ln of reworkLines(d)) if (!ev.some(e => { const src = String(getH(e, 'source') ?? ''); return new RegExp(`\\bentry ${n}\\b`).test(src) && new RegExp(`(?<![\\w.])${ln.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`).test(src); })) missing.push(`entry ${n} ${ln}`);
   }
   if (missing.length) return `rework-lines-open (retry-safe): the rework line${missing.length === 1 ? '' : 's'} ${missing.join('; ')} ${missing.length === 1 ? 'has' : 'have'} no later evidence entry whose source names the disposition entry and the line, with the task whose delivered output the line concerns and its Verification. Record one for each, then take the route again. Nothing was committed.`;
   return null;

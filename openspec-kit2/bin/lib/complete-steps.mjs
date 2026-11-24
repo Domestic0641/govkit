@@ -4,7 +4,7 @@
 import {existsSync, readdirSync, readFileSync, writeFileSync, appendFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
-import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, setHeader} from './records.mjs';
+import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, setHeader, body, sectionLines} from './records.mjs';
 import * as O from './openspec.mjs';
 import * as Store from './practice-store.mjs';
 import * as L from './link-inventory.mjs';
@@ -132,6 +132,8 @@ async function resolveBeforeArchive({repo, wt, name, ad, defaultRef, env, apply}
   for (const f of fixes) out.push(`correction · ${f.class} · ${f.path}: remove ${f.removed} byte${f.removed === 1 ? '' : 's'} (${JSON.stringify(f.before.slice(-f.removed - 1))} → ${JSON.stringify(f.after.slice(-1))}); verification: the rehearsal's whitespace check no longer names it`);
   if (update) out.push(`correction · the one default update before the archive · merge ${short(def)} into change/${name}, conflicts ${conflicts.map(c => c.path).join(', ')} differing only in whitespace (kept as the change has them)${updates.length ? ` · refused: the default update before the archive was already made (${updates.map(short).join(', ')})` : ''}`);
   if (!apply) { out.push(fixes.length || update ? `apply with: ./osgk change.complete ${name} --step resolve-before-archive --apply` : '', nextLine(name, 'resolve-before-archive')); return {ok: true, output: out.filter(Boolean).join('\n')}; }
+  // the default update applies only when every conflict differs only in whitespace (RF5); otherwise nothing is applied
+  if (conflicts.length && !update) return refusal('default-update-refused', 'stop', `the default update before the archive applies only when every conflict differs only in whitespace; ${conflicts.filter(c => c.class !== 'whitespace').map(c => `${c.path} (${c.class})`).join(', ')} ${conflicts.filter(c => c.class !== 'whitespace').length === 1 ? 'does' : 'do'} not. Take the blocked route. Nothing was merged or changed.`);
   for (const f of fixes) writeFileSync(join(wt, f.path), f.after);
   if (update && !updates.length) {
     const dirty = git(wt, ['status', '--porcelain', '--untracked-files=no']).trim();
@@ -240,6 +242,18 @@ export function checkedRecord(wt, name) {
   const now = worktreeTree(wt), diff = (git(wt, ['diff', '--name-only', '-z', c.tree, now]) ?? '').split('\0').filter(Boolean).filter(x => !isLedger(x));
   return diff.length ? {ok: false, why: `the worktree changed since the check outside the ledger: ${diff.join(', ')}`} : {ok: true, practice: p, checked: c};
 }
+// The owner's yes for the admitted delivery (D1; Change Review round 1, FI2): acceptance is never inferred. The latest
+// acceptance entry with `approved: yes` whose "Delivery commit" section names `delivery`, when no later entry is a not accepted
+// (an acceptance entry with another `approved`, or any entry whose route is `not accepted`). Null when there is none.
+export function acceptedYes(wt, name, delivery) {
+  const lp = ledgerPath(wt, name); if (!lp || !delivery) return null;
+  let es; try { es = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries; } catch { return null; }
+  const isNo = e => (get(e, 'kind') === 'acceptance' && get(e, 'approved') !== 'yes') || get(e, 'route') === 'not accepted';
+  const names = e => (sectionLines(body(e), 'Delivery commit').join(' ').match(/\b[0-9a-f]{7,40}\b/g) ?? []).some(h => delivery.startsWith(h));
+  let yes = -1, no = -1;
+  es.forEach((e, i) => { if (isNo(e)) no = i; else if (get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes' && names(e)) yes = i; });
+  return yes > no ? es[yes] : null;
+}
 export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance}) {
   const lp = ledgerPath(wt, name), text = readFileSync(join(wt, lp), 'utf8'), es = parseRecord(text).entries, head = new Set(parseRecord(readAt(wt, 'HEAD', lp) ?? readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) ?? '').entries.map(e => numberOf(e)));
   const drafted = es.find(e => get(e, 'kind') === 'completion' && !head.has(numberOf(e)));
@@ -263,7 +277,7 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
   const cr = checkedRecord(wt, name);
   if (!cr.ok) return stepOrder('record-completion', 'links-and-integration-check', `a check record for the tree as it stands: ${cr.why}`);
   const lp = ledgerPath(wt, name);
-  let acc = null; try { acc = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries.filter(e => get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes').at(-1) ?? null; } catch { /* none */ }
+  const acc = acceptedYes(wt, name, ad.delivery);
   const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
   const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
     'the agent adds: the success measures (confirmed or pending), the pending line, the corrections and the policy mode.'];

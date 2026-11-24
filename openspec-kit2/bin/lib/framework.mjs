@@ -435,5 +435,9 @@ export function testActionSection(text) {
   const i = text.indexOf('\n## idea.intent · '), j = text.indexOf('\n## ', i + 5);
   return text.slice(i, j).replace('## idea.intent · ', `## ${TEST_NOT_BUILT} · `);
 }
-function appendActions(text, extra) { const i = text.indexOf('\n## idea.intent · '); return text.slice(0, i) + extra + text.slice(i); }
+// Only sections whose ids start with `test.` are accepted (Change Review round 1, RF8); anything else refuses.
+function appendActions(text, extra) {
+  const parts = String(extra).split(/\n(?=## )/).filter(x => x.trim()), bad = parts.map(x => x.replace(/^\n+/, '')).filter(x => !/^## test\.[^\s·]+ · /.test(x));
+  if (!parts.length || bad.length) throw new Error(`test-hook (stop): OSGK_TEST_FRAMEWORK_APPEND may append only action sections whose ids start with "test."; ${parts.length ? `it holds ${bad.map(x => JSON.stringify(x.split('\n')[0].slice(0, 60))).join(', ')}` : 'it holds no section'}.`);
+  const i = text.indexOf('\n## idea.intent · '); return text.slice(0, i) + extra + text.slice(i); }
 export const exists = root => existsSync(join(root, 'framework.md'));
