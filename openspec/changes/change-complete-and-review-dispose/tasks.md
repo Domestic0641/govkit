@@ -41,13 +41,13 @@ D2, D3 and D11 are the specification.
 
 D2 and D3 are the specification.
 
-- [ ] 2.1 Port `integration-check` into `K/bin/integration-check.mjs` and its library, with D2's three adaptations: the ledger-only reuse pattern, `decideReuse` on a default commit and a built tree, and `timed-out` mapped to `fail` with `timeout after <n> s` in the reason. Remove F's "Not built yet" paragraph. Proof:
+- [x] 2.1 Port `integration-check` into `K/bin/integration-check.mjs` and its library, with D2's three adaptations: the ledger-only reuse pattern, `decideReuse` on a default commit and a built tree, and `timed-out` mapped to `fail` with `timeout after <n> s` in the reason. Remove F's "Not built yet" paragraph. Proof:
   - failing-first cases 1 and 2 now pass against K;
   - the carried cases (Automated Evidence 2, `integration-check`) pass;
   - `reuse-practice-pass: false` turns reuse off.
 
   Depends on: 1.4.
-- [ ] 2.2 Run the checkers. Commit this group.
+- [x] 2.2 Run the checkers. Commit this group.
 
 ## 3. The rehearsal and spec restoration
 

@@ -63,7 +63,7 @@ function scratch({name = 'alpha', files = {}} = {}) {
   mkdirSync(repo, {recursive: true});
   G(repo, ['init', '-q', '-b', 'main']);
   const base = {'README.md': 'scratch\n', 'a.txt': 'a\n', '.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(0)"]\ntimeout: 30\n', ...files};
-  for (const [p, t] of Object.entries(base)) { mkdirSync(dirname(join(repo, p)), {recursive: true}); writeFileSync(join(repo, p), t); }
+  for (const [p, t] of Object.entries(base)) { if (t === null) continue; mkdirSync(dirname(join(repo, p)), {recursive: true}); writeFileSync(join(repo, p), t); }
   G(repo, ['add', '.']); G(repo, ['commit', '-qm', 'base']);
   writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n');
   const wt = join(repo, '.osgk-worktrees', name);
@@ -288,6 +288,85 @@ await group(4, 'integrate-paths', async () => {
   const CC = G(fx.repo, ['commit-tree', tree, '-p', left, '-p', right, '-m', 'topic']).trim(), TT = G(fx.repo, ['commit-tree', tree, '-p', right, '-p', left, '-m', 'default']).trim();
   const amb = JSON.parse(run(['--tip', CC, '--base', moved, '--expected-default', TT]).out);
   expect(p, amb.status === 'stopped' && /ambiguous/.test(amb.reason) && amb.paths.length === 0, `ambiguous ancestry: ${JSON.stringify(amb)}`);
+  return p;
+});
+
+// ---- 5. integration-check (design D2): the carried v1 cases on K fixtures, the timeout mapping and each reuse condition.
+await group(5, 'integration-check', async () => {
+  const p = [], I = await kmod('bin/lib/integration-check.mjs');
+  if (!I) { pending.push('integration-check: not built yet'); return p; }
+  const decl = (cmd, extra = '') => `version: 1\ncommand: ${cmd}\ntimeout: 2\n${extra}`;
+  // The declaration reader.
+  expect(p, I.parseDeclaration('version: 1\ncommand: [node, x.mjs]\n').declaration?.timeoutSeconds === 300, 'the default timeout is not 300');
+  for (const [text, reason] of [['version: 2\ncommand: [a]\n', 'bad-version'], ['version: 1\ncommand: []\n', 'empty-command'], ['version: 1\ncommand: [a]\ncolour: red\n', 'unknown-key:colour'],
+    ['version: 1\ncommand: [a]\ntimeout: 601\n', 'timeout-above-ceiling'], ['version: 1\ncommand: [a]\nreuse-practice-pass: maybe\n', 'bad-reuse-practice-pass']])
+    expect(p, I.parseDeclaration(text).reason?.startsWith(reason), `${JSON.stringify(text)} not refused ${reason}: ${JSON.stringify(I.parseDeclaration(text))}`);
+  const fx = scratch({name: 'ic', files: {'.osgk/integration-check.yaml': decl('[node, check.cjs]'), 'check.cjs': "const fs=require('fs');const m=fs.readFileSync('mode.txt','utf8').trim();if(m==='pass')process.exit(0);if(m==='sleep')setTimeout(()=>{},5000);else{console.log('line\\x07 one');process.exit(3)}\n", 'mode.txt': 'pass\n'}});
+  const def = G(fx.repo, ['rev-parse', 'main']).trim();
+  const tip = fx.commit(fx.wt, {'b.txt': 'b\n'}), tree = treeOf(fx.repo, tip);
+  const worktrees = () => G(fx.repo, ['worktree', 'list', '--porcelain']);
+  const wtBefore = worktrees(), snap = snapshot(fx.repo);
+  const pass = await I.runCheck({repo: fx.repo, tree, defaultCommit: def, parent: tip});
+  expect(p, pass.status === 'pass' && pass.treeId === tree && pass.runs.length === 1 && pass.runs[0].exitCode === 0, `a pass: ${JSON.stringify(pass)}`);
+  expect(p, worktrees() === wtBefore && snapshot(fx.repo) === snap && !/osgk-integration-check-/.test(G(fx.repo, ['worktree', 'list'])), 'the temporary checkout was not removed, or a checkout or ref changed');
+  const failTree = treeWith(fx.repo, tip, {'mode.txt': 'fail\n'});
+  const fail = await I.runCheck({repo: fx.repo, tree: failTree, defaultCommit: def});
+  expect(p, fail.status === 'fail' && fail.exitCode === 3 && fail.reason === 'exit-code:3' && /line one/.test(fail.outputTail) && !/\x07/.test(fail.outputTail), `a fail with its code and a clean tail: ${JSON.stringify(fail)}`);
+  // A timeout is fail, with its reason kept; a reported lock wait covers an overrun; a wait beyond it does not.
+  const sleepTree = treeWith(fx.repo, tip, {'mode.txt': 'sleep\n'});
+  const t0 = Date.now(), timed = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def});
+  expect(p, timed.status === 'fail' && timed.reason === 'timeout after 2 s' && Date.now() - t0 < 4500, `a timeout: ${JSON.stringify(timed)}`);
+  const covered = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def, readWait: () => 4});
+  expect(p, covered.status === 'pass' || (covered.status === 'fail' && covered.reason === 'exit-code:0'), `an overrun covered by the lock wait: ${JSON.stringify({s: covered.status, r: covered.reason})}`);
+  const beyond = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def, readWait: () => 1});
+  expect(p, beyond.status === 'fail' && /^timeout after 2 s \(\+1 s lock wait\)$/.test(beyond.reason), `run time beyond the reported waits: ${JSON.stringify(beyond.reason)}`);
+  // A start failure is a fail; no declaration is none-declared and runs nothing.
+  const noStart = await I.runCheck({repo: fx.repo, tree: treeWith(fx.repo, tip, {'.osgk/integration-check.yaml': decl('[no-such-command-osgk]')}), defaultCommit: def});
+  expect(p, noStart.status === 'fail' || noStart.runs.some(r => /start-failure/.test(r.reason ?? '')), `a start failure: ${JSON.stringify(noStart.runs)}`);
+  const bare = scratch({name: 'none', files: {'.osgk/integration-check.yaml': null}});
+  const nd = await I.runCheck({repo: bare.repo, tree: treeOf(bare.repo, 'HEAD'), defaultCommit: G(bare.repo, ['rev-parse', 'HEAD']).trim()});
+  expect(p, nd.status === 'none-declared' && nd.runs.length === 0 && I.exitCodeForStatus(nd.status) === 0, `none declared: ${JSON.stringify(nd)}`);
+  // The change's own, different declaration runs too, after the default's; both must pass.
+  const twoTree = treeWith(fx.repo, tip, {'.osgk/integration-check.yaml': decl('[node, -e, "process.exit(4)"]')});
+  const two = await I.runCheck({repo: fx.repo, tree: twoTree, defaultCommit: def});
+  expect(p, two.runs.length === 2 && two.runs[0].declarationFrom === 'default' && two.runs[0].status === 'pass' && two.status === 'fail' && two.exitCode === 4, `two declarations: ${JSON.stringify(two.runs)}`);
+  // In place: a dirty checkout fails and runs nothing.
+  writeFileSync(join(fx.wt, 'dirt.txt'), 'x\n');
+  const dirty = await I.runCheck({repo: fx.wt});
+  expect(p, dirty.status === 'fail' && dirty.reason === 'dirty-checkout' && dirty.runs.length === 0, `a dirty checkout: ${JSON.stringify(dirty)}`);
+  rmSync(join(fx.wt, 'dirt.txt'));
+  // Reuse: each unmet condition names the first failed one and runs the check.
+  const good = {integrationCheck: I.practiceCheck(fx.repo, pass, 'ic')};
+  const viaCli = nodeRun('bin/integration-check.mjs', ['--tree', tree, '--default', def, '--practice', (() => { const f = join(fx.dir, 'practice.json'); writeFileSync(f, JSON.stringify(good)); return f; })(), '--repo', fx.repo]);
+  expect(p, viaCli.status === 0 && /^pre-integration check: reused from /m.test(viaCli.out), `reuse through the command: ${viaCli.status} ${viaCli.out.slice(0, 200)}`);
+  const ledgerOnly = treeWith(fx.repo, tip, {'openspec/changes/ic/ledger.md': 'completion entry\n'});
+  const lr = await I.runCheck({repo: fx.repo, tree: ledgerOnly, defaultCommit: def, practice: good});
+  expect(p, lr.status === 'reused' && lr.reason === 'only-ledger-differs' && I.exitCodeForStatus('reused') === 0, `only the ledger differs: ${JSON.stringify({s: lr.status, r: lr.reason})}`);
+  const variants = [
+    ['practice-unreadable', {integrationCheck: {status: 'pass'}}, tree, def],
+    ['practice-unverified', {integrationCheck: {...good.integrationCheck, treeId: failTree}}, tree, def],
+    ['practice-not-passed', {integrationCheck: {...good.integrationCheck, status: 'fail'}}, tree, def],
+    ['target-changed', good, tree, tip],
+    ['declaration-changed', good, twoTree, def],
+    ['tree-differs:b.txt', good, treeWith(fx.repo, tip, {'b.txt': 'other\n'}), def],
+  ];
+  for (const [reason, practice, t, d] of variants) {
+    const r = await I.runCheck({repo: fx.repo, tree: t, defaultCommit: d, practice});
+    expect(p, r.status !== 'reused' && r.reuse?.reason === reason && r.runs.length > 0, `${reason}: ${JSON.stringify({s: r.status, reuse: r.reuse, runs: r.runs.length})}`);
+  }
+  // reuse-practice-pass: false turns reuse off.
+  const optFx = scratch({name: 'opt', files: {'.osgk/integration-check.yaml': decl('[node, -e, "process.exit(0)"]', 'reuse-practice-pass: false\n')}});
+  const oTip = optFx.commit(optFx.wt, {'b.txt': 'b\n'}), oDef = G(optFx.repo, ['rev-parse', 'main']).trim();
+  const oPass = await I.runCheck({repo: optFx.repo, tree: treeOf(optFx.repo, oTip), defaultCommit: oDef});
+  const opted = await I.runCheck({repo: optFx.repo, tree: treeOf(optFx.repo, oTip), defaultCommit: oDef, practice: {integrationCheck: I.practiceCheck(optFx.repo, oPass, 'opt')}});
+  expect(p, opted.status === 'pass' && opted.reuse?.reason === 'opted-out', `reuse-practice-pass: false: ${JSON.stringify({s: opted.status, reuse: opted.reuse})}`);
+  // The store: --name reads the saved practice result; with none saved the check runs and says so.
+  const S = await kmod('bin/lib/practice-store.mjs');
+  const none = nodeRun('bin/integration-check.mjs', ['--tree', tree, '--default', def, '--name', 'ic', '--repo', fx.repo, '--json']);
+  expect(p, JSON.parse(none.out).status === 'pass' && /no saved practice result/.test(JSON.parse(none.out).practice ?? ''), `no saved practice result: ${none.out.slice(0, 200)}`);
+  S.save(fx.repo, 'ic', 'practice', good);
+  const saved = nodeRun('bin/integration-check.mjs', ['--tree', ledgerOnly, '--default', def, '--name', 'ic', '--repo', fx.repo, '--json']);
+  expect(p, JSON.parse(saved.out).status === 'reused', `the saved practice result: ${saved.out.slice(0, 200)}`);
   return p;
 });
 

@@ -38,3 +38,15 @@ Written at task 14.2.
 - `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`, `check-complete`: 0 problems.
 - `check-execute`: 14 case groups, 0 problems, but its own 60-second bound failed (84.7 s, then 98.5 s alone). The host was loaded (load average 8 on 4 cores) by another session running the `speed-up-framework-test-scripts` checkers at the same time; this group changes no file `check-execute` loads. Recorded as host contention, not a delivery defect; the bound is rechecked at later groups.
 - `speed-up-framework-test-scripts` has not integrated into `main` (main is at the base), so nothing is merged.
+
+## 2.1 `integration-check`
+
+- **Built:** `K/bin/integration-check.mjs` over `K/bin/lib/integration-check.mjs`, ported from v1's library. D2's adaptations: reuse may differ only in the change's ledger (`ledgerPattern`); `decideReuse({repo, defaultCommit, tree, practice})` reads no merge commit; a timeout is `fail` with `timeout after <n> s` (plus `(+<w> s lock wait)` when waits were reported). `--name` reads the saved practice result from the store. Added to `COMMANDS` and `install-manifest.txt`. F's "Not built yet" paragraph was removed; the built-by sentence is in its Kit source. `trace.mjs check`: 0 problems.
+- **Failing-first:** `check-complete --only=1` → `ok`; `pattern` and `builtTree` no longer pending (only `localMerge` remains, for group 3 of tasks).
+- **Carried cases:** `check-complete --only=5` → `ok 5. integration-check` (11.9 s). Covered: the declaration reader's default timeout and its refusals; pass; fail with the exit code and a cleaned tail; timeout; an overrun covered by a lock wait; run time beyond the waits; a start failure; none-declared runs nothing (exit 0); the change's own declaration runs after the default's; a dirty in-place checkout; the temporary checkout removed and no ref changed; reuse when only the ledger differs; each unmet condition (`practice-unreadable`, `-unverified`, `-not-passed`, `target-changed`, `declaration-changed`, `tree-differs:<path>`) runs the check and names that condition; the CLI prints `reused from`; the store, with and without a saved result.
+- **Opt-out:** with `reuse-practice-pass: false` the check runs, and the result is `reuse: not applied (opted-out)`.
+
+## 2.2 Checkers, group 2
+
+- `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`, `check-complete` (5 groups, 13.9 s): 0 problems.
+- `check-execute`: 14 case groups, 0 problems; its own 60-second bound failed again (65.5 s; load average fell from 4.7 during the run). This group changes no file `check-execute` loads. This is still treated as host contention; it is open for the planner if it persists at the next checkpoint.
