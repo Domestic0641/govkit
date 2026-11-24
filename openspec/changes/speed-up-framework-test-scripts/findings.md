@@ -16,3 +16,9 @@
 | RF6. "Solo time" wording; in-process helper risk | **Wording accepted**; helper risk reviewed here, no defect found | Execute: correct the wording in `evidence.md` 2.2 |
 
 No finding changes protected meaning. Corrections are records and README text only; no checker rerun is needed beyond `check-all framework`.
+
+## Change Review round 2
+
+- **Preflight:** correction return at `b1f3de7cb`; coverage `bounded`; context-integrated Stage 1.
+- **Stage 1:** diff `6db7db677..b1f3de7cb` touches only `K/README.md` (the `check-execute` and `check-all` rows disclose `--jitless` and the self-restart) and `evidence.md` (2.2 wording; "Review round 1 corrections" for RF1, RF3–RF6). No code or assertion changed. Every round-1 disposition is met.
+- **Stage 2:** no new item. **Delivery accepted**: the owner accepted the measured result and asked to complete ("Accept and complete", 2026-11-24). Proceed to Change Complete.
