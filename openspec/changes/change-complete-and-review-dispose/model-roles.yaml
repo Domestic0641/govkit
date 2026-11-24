@@ -1,0 +1,55 @@
+# Change overlay for change-complete-and-review-dispose (roadmap action-framework,
+# item C6). The owner approved these pairs on 2026-11-24 in Pi session
+# 01a20b8a-79e2-7789-ba12-62dbf35ab937: "Approve . But use fanlenlwo as plan
+# reviewer not opus high. And use deepseek for live tests ." and, asked whether
+# that meant Fable 5.2 low, "Yes fable low." The planner, executor and change
+# reviewer pairs are the ones the planning preview recommended and the owner
+# approved with it. Every Claude model uses the claude-bridge provider.
+# - planner: this planner session, and the presiding session of Plan Review and
+#   Change Review. Opus 5.5 medium. The isolated Stage 1 change reviewer stays
+#   with the planner role, as in C4's and C5's overlays.
+# - plan-reviewer: the isolated Stage 1 plan reviewer. Fable 5.2 low.
+# - executor: Change Execute. Opus 5.5 low.
+# - worker: keeps Change Complete on the kit's default pair, as in C5's overlay.
+# - live-check: every test session of the live proof in T (planner, reviewer,
+#   executor and worker sessions included; design D12). DeepSeek flash latest
+#   through OpenRouter, low. Risks the owner accepted with the choice: a cheaper
+#   model may miss rows (a miss is a result, not a setup defect), and T's content
+#   goes to OpenRouter (T holds no private data).
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-change-review
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  executor:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+  worker:
+    workflows:
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  live-check:
+    workflows: []
+    default:
+      model: openrouter/~deepseek/deepseek-flash-latest
+      thinking: low
