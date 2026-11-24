@@ -643,3 +643,8 @@ R2b is to prove it live. The owner of this note is a later `osgk-roadmap-develop
 - **Links:** every Markdown link in the change is same-folder or external, or is quoted text in 13.1. No rewrite was needed, and no outside file links to the active path.
 - **Origin item:** C5's Status now reads Done with the archive link (the only roadmap write).
 - **Roadmap reconciliation:** the Done edit is not material by itself. The owner's follow-ups in 12.3 and `findings.md` remain open for a later `osgk-roadmap-develop` run, and none was started here: C6's questions (one `plan passed` admitting more than one executor start; the helper gap for a change executor's return); a `check-execute` speed-up (D11's 60 s bound); the D14 principle for C6's actions and research workers; and the deferred model-selection framework under `owner-configured-models-toward-automated-lifecycle-handoffs` item 5. Old idle sessions `09feedad` and `6c1ff3d9` are for cleanup at integration.
+
+### 13.3 Before integration
+
+- **Route:** `Policy: balanced`, so the publishing route (`./osgk integrate`). `integrate-paths` returned `status: ok` for base `1d78dbb70`, expected default T `cf1fb5eed` and the completion tip. T did not move after the practice archive. No improvement packet was used.
+- **Pre-integration check:** `reused` from the practice tree `5fba5573665aec9913e5f3eef0d90bfd25eed14d` (X). The integrated tree I at the time of the check was `88b55e934e9fd2b2e74975d26aa170c9c29ceba5`, T was `cf1fb5eed`, and the reason was `only-evidence-differs`. This is a reuse of the practice pass, not a fresh pass. Declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
