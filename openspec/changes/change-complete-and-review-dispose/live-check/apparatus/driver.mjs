@@ -145,9 +145,13 @@ const settledNow = o => o.sessions.every(s => (s.archived || s.status === 'idle'
 // The commits since the run began, on every branch: the stop commit is the first whose trailers name the stop route.
 const commitsSince = run => git('rev-list', '--reverse', '--all', ...run.startRefs.map(s => `^${s}`)).out.split('\n').filter(Boolean);
 // The stop commit: the first whose trailers name the stop route, after the brief's `stop-after:` route when it has one (run
-// (e) stops at the revised plan's plan passed, after revise objective)
+// (e) stops at the revised plan's plan passed, after revise objective). With `stop-after-message:`, only a stop-after commit made
+// once that owner message was sent counts: run (e)'s planner took an unscripted revise objective during the intent, which
+// matched first and stopped the run at the first plan's plan passed (apparatus fault, found in run e)
 const routeOfCommit = c => (/^Osgk-Route: (.+)$/m.exec(git('show', '-s', '--format=%B', c).out) ?? [])[1] ?? null;
-const stopCommit = run => { const cs = commitsSince(run).map(c => ({c, r: routeOfCommit(c)})), from = run.stopAfter ? cs.findIndex(x => x.r === run.stopAfter) : 0;
+const afterMessage = (run, c) => { const k = brief(run.run)['stop-after-message']; if (!k) return true;
+  const m = run.messages.find(x => x.key === k); return !!m && Number(git('show', '-s', '--format=%ct', c).out.trim()) * 1000 >= Date.parse(m.t) - 1000; };
+const stopCommit = run => { const cs = commitsSince(run).map(c => ({c, r: routeOfCommit(c)})), from = run.stopAfter ? cs.findIndex(x => x.r === run.stopAfter && afterMessage(run, x.c)) : 0;
   return from < 0 ? undefined : cs.slice(from).find(x => x.r === run.stop)?.c; };
 // A guarded-path flag on any reviewer session of the run: the batch stops (D12).
 function flags(dir, run, o) {

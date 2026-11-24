@@ -190,8 +190,8 @@ D12 is the specification.
 
 The live-check pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low (owner confirmation 5). Run (d)'s first attempt, on the earlier pair, was stopped by the owner's switch. It is kept in `<C>/evidence.md` as a stopped run, with its session count, and it gives no verdict. Before 13.1, repeat the readiness pair check on the new pair, which counts one session.
 
-- [ ] 13.1 Run (d) after a rebuild, then the scan. Proof: each row D-1 to D-6 in `<C>/evidence.md` with commits and session references, labelled live; the scan's table with a cause and a disposition for every hit; the session count. Depends on: 12.4.
-- [ ] 13.2 Run (f) on (d)'s end state, with no rebuild, then the scan. Proof: rows F-1 to F-3 and the scan table, as in 13.1. Depends on: 13.1.
+- [x] 13.1 Run (d) after a rebuild, then the scan. Proof: each row D-1 to D-6 in `<C>/evidence.md` with commits and session references, labelled live; the scan's table with a cause and a disposition for every hit; the session count. Depends on: 12.4.
+- [x] 13.2 Run (f) on (d)'s end state, with no rebuild, then the scan. Proof: rows F-1 to F-3 and the scan table, as in 13.1. Depends on: 13.1.
 - [ ] 13.3 Run (e) after a rebuild, then the scan. Proof: rows E-1 to E-5 and the scan table, as in 13.1. Depends on: 13.2.
 - [ ] 13.4 Act on the results:
   - a setup defect is fixed and repeated once inside the budget;

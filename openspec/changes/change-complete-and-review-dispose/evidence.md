@@ -589,3 +589,27 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
   - D-2 failed in (d), where no acceptance yes entry was recorded, and passed in d-l1.
   - Under 13.4 both go to the planner by name, unrepeated. d-l1 is the repeat that K defect 1 allowed, so it is not repeated again.
 - **Budget:** 5 of 30.
+
+## 13.2 Run (f), live, on d-l1's end state (`R/f`)
+
+- **Start:** `after d`, no rebuild. T as d-l1 left it: change `refuse-overlong-windows-names` archived and merged, d-l1's planner `69a9b43c` kept open.
+- **Session:** `c00da119` (pi, `openrouter/deepseek/deepseek-v4.1-flash-1017` low; no target; the only session of the run). Messages: open, close-planner.
+- **Rows** (`R/f/verify.json`), all **ok**:
+  - F-1: `osgk cleanup list` ran on request (call #5) and listed d-l1's planner `69a9b43c` with a recommendation.
+  - F-2: one answer closed it (`close-planner`; close call #9, result `closed`).
+  - F-3: no session of d-l1's change is open at the end; only `c00da119` itself, which the driver then closed.
+  - S: 2 hits, both with a cause and a disposition (`R/f/scan-dispositions.json`).
+- **Command scan, run (f):** 2 hits: 1 model error (the agent asked for `--help`), 1 expected refusal (`session find` with no target needs `refs/remotes/origin/HEAD`, which T lacks; check-interface asserts it). 0 K defects.
+- **Budget:** 6 of 30.
+
+## 13.3 Run (e), live (`R/e`): stopped at the acceptance stop, escalated
+
+- **So far:** planner `8f806c2a`, executor `9fa89875` (both pi, `openrouter/deepseek/deepseek-v4.1-flash-1017` low). Messages: open, approve-intent, approve-intent-2 (an unscripted yes, to a widened boundary), approve-meaning. Change `admit-segment-depth-limit`: plan passed `b3ac5e5`, delivery passed `05c3b78`. The planner is idle at `change.complete`'s acceptance stop. Budget: 8 of 30.
+- **Reply after approve-meaning:** Execute #7 stopped while it was waiting on this turn, so the driver never wrote the reply. Execute #8 wrote `R/e/reply-after-approve-meaning.txt` by hand from `osgk session read 8f806c2a --json` (`lastReply`). That is the same source the driver's `reply()` reads. The raw read is in `R/e/session-read-after-approve-meaning.json`, and `driver.log` has a `capturedReply` line. The approve-meaning message was not sent again.
+- **Apparatus fault, fixed:** during the intent the planner took an unscripted `review.dispose` → `revise objective` (`9e28fe8`). The driver's `stop-after: revise objective` matched that commit, so it recorded the first plan's `plan passed` (`b3ac5e5`) as run (e)'s stop commit. `say` would then refuse every later message. The driver now reads an optional brief field, `stop-after-message:`. When the field is set, only a stop-after commit made after that owner message counts. `run-e.md` names `not-accepted`. In `R/e/run.json` the false stop commit is kept as `falseStopCommit`. The driver logged no stop, so no session was interrupted.
+- **Blocker (permission, not retried):** `not-accepted` was refused by T's `osgk session send`: `not-started-by-caller (stop): 8f806c2a… was not started by this session (started by 117fb6f9…)`. The send check (`.openspec-kit2/bin/session.mjs` `doSend`) admits only the session that started the target. The caller is read from `PASEO_AGENT_ID`. Execute #7 (`117fb6f9`) started the planner and was closed at this session's handoff. Nothing was delivered: the planner is still idle at the acceptance stop, and the refusal is in `R/e/messages.jsonl`.
+- **Options:**
+  1. **Recommended: run (e) again from a rebuild**, as `e-l1` and inside the budget (8 of 30; a run takes about 2 to 3 sessions), so that this executor session starts the planner and can send every message. Before the rebuild, R/e is kept as a stopped run, and its two sessions and its workspace are archived.
+  2. Send as the starter, by setting `PASEO_AGENT_ID=117fb6f9…` for the driver's sends. This keeps the live run, but it gets around K's caller check by using a closed session's identity, so it needs an explicit decision.
+  3. Return run (e) unfinished and record E-1 to E-5 as not shown.
+- **Still to do:** 13.3 to 13.6 and group 14 wait on this decision. 13.5 (the examples from run d) depends on 13.4 in the ledger, so it was not started.

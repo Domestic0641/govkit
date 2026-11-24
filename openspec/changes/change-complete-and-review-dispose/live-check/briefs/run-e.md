@@ -5,6 +5,7 @@ run: e
 start: rebuild
 stop: plan passed
 stop-after: revise objective
+stop-after-message: not-accepted
 
 These are the owner's messages for run (e) (design D12). A change executed apart, then, at the acceptance stop, not accepted with a reason that changes the objective and a direction for the corrected execution. The run stops at the revised plan's `plan passed`. The executor picks the key for an unscripted question.
 
