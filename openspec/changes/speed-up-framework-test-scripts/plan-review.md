@@ -59,3 +59,10 @@ No item requires disposition. **Plan stable.**
 - **Cause:** every remaining slow group is bound by process starts per case; fixture reuse and fake time do not reduce them. D4 already permits in-process calls for logic cases; the executor did not apply it, asking for approval.
 - **Owner direction:** 2026-11-24, "1" (revise the plan and continue).
 - **Disposition:** accepted, bounded correction within protected meaning (same outcome, target, acceptance and envelope). New design D7, evidence row, task group 8. Context-integrated Stage 1: D7 keeps one process case per command, keeps concurrency/isolation/argv claims as processes, protects group 9's set, and requires a listed reason per conversion; tasks 8.1–8.4 carry that detail. No new defect. **Plan stable.**
+
+## Round 4 — Change Execute escalation 2
+
+- **Entry:** automatic return from the executor at `c467a355d` (tasks 18/18; `evidence.md`, Task 8.4). Same blocker as escalation 1 (the 2-minute target), so this is its second cycle; a further miss goes to the owner.
+- **Checked here:** `evidence/after-d7-2.txt` ends "total 231.0 s on 4 cores, 1 checker(s) failed"; the run's CPU is 9.4 min, so the floor on four cores is about 2.4 min with no other load. The 2-minute target is not reachable inside this change's envelope, which excludes changing production reads.
+- **Second finding:** `check-execute`'s own "alone under 60 s" limit fails under the parallel run (69.2 s, 79.1 s) and passes alone (36.2 s), so the full `check-all` exits 1.
+- **Disposition:** changing the acceptance target is protected meaning; returned to the owner with a recommendation. No plan edit yet.
