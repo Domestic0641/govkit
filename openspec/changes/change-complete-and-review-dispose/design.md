@@ -342,6 +342,8 @@ Each hit records the session, the call, the command and the output's first lines
 - its cause: K defect, card or text unclear, model error, harness, or expected refusal working as designed;
 - its disposition: fixed in C6, with the fix's commit, a new no-model case and the affected run repeated once inside the budget; or returned as a finding to the planner; or "expected", with the reason.
 
+**Recurring hits** (owner, after Change Review round 1). A hit whose pattern recurs in two or more runs (the same command misuse, option mistake, missing record line or failed ledger hand-edit) is classed "card or text unclear", not "model error", even when the agent recovered. Each such pattern is listed once in `evidence.md`'s recurring-patterns table, with its runs, calls and the command fix it suggests. It is returned as a finding for the follow-on command-usability work and is not fixed in C6.
+
 **A run's rows do not pass while a hit has no cause and disposition.** The scan's patterns are tested without a model against the stored C5 session files in `~/.cache/osgk-work/c5-live/`, which hold known failures (C5 evidence: the `--unit D.1` refusal in `b-l5`, the `OSGK_OPENSPEC_CLI` refusals). The scan must find those.
 
 **Readiness before the first run:**

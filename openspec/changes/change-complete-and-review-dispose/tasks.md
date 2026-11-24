@@ -231,7 +231,8 @@ Source: [`findings.md`](findings.md), Change Review round 1. Owner confirmation 
   - correct 14.1's starter observation, and record the refused close of `e8acd24d` as unexplained;
   - commit the command-failure table, one row per hit (session, call, the command's first line, cause, disposition; no transcript), for every run with a verdict;
   - fix run (d)'s counts, and say that run (e)'s hits are undisposed as a stopped run;
-  - update the summary: D-2 with its follow-up evidence from d-l2, D-4's fail in (d) and pass in d-l1, and d-l2's results.
+  - update the summary: D-2 with its follow-up evidence from d-l2, D-4's fail in (d) and pass in d-l1, and d-l2's results;
+  - reclassify recurring hits under D12's recurring-hits rule across d, d-l1, f, e-l1 and d-l2, and write the recurring-patterns table (pattern, runs and calls, suggested command fix).
 
   Run the checkers and `validate --strict`. Commit.
 
