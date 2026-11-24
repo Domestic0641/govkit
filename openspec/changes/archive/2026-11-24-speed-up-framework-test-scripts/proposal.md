@@ -14,7 +14,7 @@ checkers, and runs them again after each correction and after the merge with
 change. Most of the time is spent starting `node` and `git` to build fixtures
 from scratch and waiting on real timers; computation is a small share (system
 time 342 s against user time 283 s). Detailed timings are in the adopted
-packet's [evidence](../../../improvements/archive/2026-11-23-speed-up-framework-test-scripts/evidence.md).
+packet's [evidence](../../../../improvements/archive/2026-11-23-speed-up-framework-test-scripts/evidence.md).
 
 ## What Changes
 

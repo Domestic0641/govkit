@@ -186,3 +186,14 @@ Per-group times and spawn counts are in the profile table above; they come from 
 - **RF5, limitation (Task 9.1):** the D8 proof is a single passing run on a quiet host (load 0.7). That satisfies 9.1, but the 305 s → 224 s comparison mixes the change with different host load, so it is not a clean measure of D8 alone.
 - **RF6:** the "solo time" wording in Task 2.2 now says what it measures (each group alone on a lightly loaded host). RF2 was corrected in `design.md` by the planner.
 - **Checks:** `node openspec-kit2/bin/check-all.mjs framework`: ok, no failures (2.2 s); `openspec validate speed-up-framework-test-scripts --strict`: valid.
+
+## Completion
+
+- **Accepted checkpoint A:** `dcb5aa024` (Change Review round 2 acceptance; owner "Accept and complete", 2026-11-24).
+- **Target T:** `origin/main` = `3908fa9a9`.
+- **Large tests:** none added under `tests/`; nothing disposed.
+- **Origin item status:** standalone change; no-op. No roadmap write.
+- **Practice archive:** `passed`, no paths; integrated pre-integration check `pass` (tree `542efef46`, `node scripts/pre-integration-check.mjs`, exit 0).
+- **Archive:** `openspec-native.mjs archive --json --yes` succeeded (`skip_specs: true`, no spec change); post-archive `--compare-synced` `passed`.
+- **Links:** the improvement disposition's destination and the proposal's packet-evidence link rewritten to the archived locations; both resolve.
+- **Strategy:** no material roadmap consequence (standalone; the `action-framework` roadmap is unchanged).
