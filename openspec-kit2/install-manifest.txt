@@ -26,5 +26,6 @@ bin/reviewer-dispatch.mjs
 bin/git-changes.mjs
 bin/review-baseline.mjs
 bin/execution-stop.mjs
+bin/integrate-paths.mjs
 config/
 bin/model-roles.mjs

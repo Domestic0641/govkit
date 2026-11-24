@@ -23,19 +23,19 @@ The short names are those in [`design.md`](design.md): **K**, **F**, **v1**, **T
 
 D2, D3 and D11 are the specification.
 
-- [ ] 1.1 Create `K/bin/check-complete.mjs`, with temporary Git repositories, K's fake CLI and Sb's fake harness, a `--only=<group>` option and a duration report. Write the three failing-first cases of D3 against a v1-shaped stand-in kept inside the script as a test double:
+- [x] 1.1 Create `K/bin/check-complete.mjs`, with temporary Git repositories, K's fake CLI and Sb's fake harness, a `--only=<group>` option and a duration report. Write the three failing-first cases of D3 against a v1-shaped stand-in kept inside the script as a test double:
   - reuse refused when a path other than the ledger differs;
   - reuse decided on a built tree, with no merge commit and no new ref;
   - building the local-only merge changes no checkout's HEAD, index or worktree, and afterwards only the one clean checkout that holds the default is fast-forwarded.
 
   Proof: each case fails against the stand-in. Record the output in the evidence entry. Depends on: none.
-- [ ] 1.2 Build `K/bin/lib/integrated-tree.mjs` (`worktreeTree` and `integratedTree`, D3) and `K/bin/lib/practice-store.mjs` (`<git common dir>/osgk/complete/<name>/`, with `practice.json` and `links.json`, D3). Proof:
+- [x] 1.2 Build `K/bin/lib/integrated-tree.mjs` (`worktreeTree` and `integratedTree`, D3) and `K/bin/lib/practice-store.mjs` (`<git common dir>/osgk/complete/<name>/`, with `practice.json` and `links.json`, D3). Proof:
   - `check-complete` cases show that the real index is untouched, that an ancestor default returns the tree, that a merged tree is returned or the conflicted paths are listed, and that no ref names a new object;
   - cases show a store round trip, that only the last passing result is kept, and that the store is outside every tracked tree.
 
   Depends on: 1.1.
-- [ ] 1.3 Port `integrate-paths` (`K/bin/integrate-paths.mjs` and its library), adding `defaultTip`, `defaultIsAncestor` and `--since <tip>` (D2). Remove F's "Not built yet" paragraph. Proof: the carried path cases (both sides of renames and deletions, literal strings) and a spec-drift case. Depends on: 1.2.
-- [ ] 1.4 Run the checkers. Commit this group.
+- [x] 1.3 Port `integrate-paths` (`K/bin/integrate-paths.mjs` and its library), adding `defaultTip`, `defaultIsAncestor` and `--since <tip>` (D2). Remove F's "Not built yet" paragraph. Proof: the carried path cases (both sides of renames and deletions, literal strings) and a spec-drift case. Depends on: 1.2.
+- [x] 1.4 Run the checkers. Commit this group.
 
 ## 2. `integration-check`
 

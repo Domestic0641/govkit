@@ -4764,8 +4764,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `./osgk integrate-paths`, which does this work.
-
 **What it is for.** Run read-only by `change.complete`'s completion and by `integrate`, and callable on its own. Reports the literal repository-relative paths integration checks for an accepted completion tip, from the planning base, the completion tip and the qualified default, including both sides of renames and deletions. The caller passes every reported path unchanged and computes no Git paths itself.
 
 **What else it returns.** It also returns the qualified default's tip that it read, and whether the default is an ancestor of the completion tip (fact `git.default-tip`). Given the default tip recorded for the practice archive, it returns the spec paths the change touched that changed on the default since that tip (fact `git.spec-drift`).
@@ -4774,7 +4772,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-`conversion/frame/distillation.md` G39 (R398, R497, R499, R530); `conversion/frame/catalogue-additions.md` `command:integrate-paths`. Callable on its own (owner, 2026-11-02, A3; reverses mapping Q2's "kept as text").
+`conversion/frame/distillation.md` G39 (R398, R497, R499, R530); `conversion/frame/catalogue-additions.md` `command:integrate-paths`. Callable on its own (owner, 2026-11-02, A3; reverses mapping Q2's "kept as text"). Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/integrate-paths.mjs`, ported from today's `integrate-paths`, which removed the "Not built yet" paragraph.
 
 ## integration-check · Integration check
 

@@ -32,6 +32,7 @@ export const COMMANDS = {
   'execution-stop': ['execution-stop.mjs', [], 'stop a live execution of a change for a correction: close its sessions, discard the stopped units\' own edits, record the stop'],
   'review-baseline': ['review-baseline.mjs', [], 'a change\'s review baseline, its delivery commit and the paths changed between them'],
   'openspec-preflight': ['openspec-preflight.mjs', [], 'check the OpenSpec CLI against the pinned version and read a change\'s state'],
+  'integrate-paths': ['integrate-paths.mjs', [], 'the literal paths integration checks for a completion tip, the default\'s tip and the spec drift'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };
