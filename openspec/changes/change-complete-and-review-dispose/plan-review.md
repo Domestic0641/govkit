@@ -50,3 +50,29 @@ These checks were made in this session, not taken from the reviewer:
 | RF10. "Under `live-behaviour-checks`" is not shown | **Accepted.** A repeat after a K fix is a new run on a new tip, and the failed run is kept with its verdict. The authority gates (removal only on a release, nothing routed at the round limit, the scope and lock refusals) are command refusals proven without a model. The live rows observe route choice, one run each, and this is stated as the reason. The surfaces table gains change and preserve claims. The restart is no-model only and is claimed nowhere live | Bounded; Specification impact, D12, surfaces table | Change Update |
 
 **Coverage of the correction:** `bounded`. No correction replaces the result or its framing. RF5 restores F's wording. RF3 and RF4 add what F already requires. **Minimum sufficiency:** unchanged. Nothing is added beyond what the findings name, and no work is removed.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return for round 1's RF1 to RF10.
+- **Placement:** same branch and worktree, base `3908fa9a9`. Reviewed tip `7d7ca2bb5` (successor of `22ef50798`), clean.
+- **Readiness: ready.** `validate --strict` passes and `isPlanningComplete` is true. The changed paths are `design.md`, `proposal.md` and `tasks.md` only. The `skip_specs` classification is unchanged: no accepted behaviour contract changes.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** round 2 of the count opened by the automatic first review. **Coverage:** `bounded` (a Change Update return). **Rigor:** Verification. Stage 1 runs in this session.
+
+### Stage 1 (in this session)
+
+I checked each RF's correction against the diff `22ef50798..7d7ca2bb5` and against K's code. RF1 to RF10 are each realized where the round 1 table says. Two new defects came out of the corrections themselves:
+
+- **P2-1.** D8 records a rework's evidence as `task: none` with a `line:` property. The change-ledger evidence template (`K/templates/change-ledger/evidence.md`) has no `line` property, so `record-header` would refuse it. `task: none` is reserved for the tests entry before the delivery commit, so it would also confuse `no-tests-entry`.
+- **P2-2.** D11 still says that `check-actions` and `check-execute` "gain only" new cases. D7 now replaces existing cases in four checkers.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| P2-1 | **Accepted.** The rework's evidence entry takes `task:` as the task whose delivered output the line concerns. Its `source` names the disposition entry and line. `are-the-tasks-done` matches the open item by that `source`, on an entry later than the disposition | Bounded; D8, task 8.2 | Change Update |
+| P2-2 | **Accepted.** D11 says the checkers keep passing, with the cases D7 lists replaced in the group that breaks them | Bounded; D11 | Change Update |
+
+**Coverage:** `bounded`.
