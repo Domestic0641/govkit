@@ -63,11 +63,14 @@ the store entries). In this order:
    needs `origin/HEAD`: `scripts/pre-integration-check.mjs:42` and
    `scripts/test-rules.mjs:164` resolve the default branch through it.
 4. Copy only the settings the check needs, not the whole config (PR1-4).
-   Read `git config -z --get-regexp '^(remote|url)\.'` from the real
+   Read `git config --local -z --get-regexp '^(remote|url)\.'` from the real
    repository and add each key and value to the private repository with
-   `git config --add`. Set `lfs.storage` to the real
-   `<common dir>/lfs` so Git LFS finds local objects as a linked worktree
-   did. Including the whole real config was rejected: it would carry
+   `git config --add`; an exit status other than 0 or 1 fails the build
+   (Change Review CR1-1). `--local` keeps global and system values from being
+   copied twice, since they still apply. Set `lfs.storage` to the real
+   repository's local `lfs.storage` when set, otherwise to the real
+   `<common dir>/lfs`, so Git LFS finds local objects as a linked worktree
+   did (CR1-2). Including the whole real config was rejected: it would carry
    repository-specific settings such as `core.worktree`, `core.bare`,
    sparse-checkout, `core.fsmonitor` and index settings into a different
    repository.
@@ -104,10 +107,13 @@ docs.
 
 ### 4. Settings not carried over
 
-Only `remote.*`, `url.*` and `lfs.storage` apply in the private repository.
-Other project settings of the real repository (for example `core.autocrlf`,
-filters other than LFS, `user.*`) do not. Global and system settings still
-apply as usual. Relative remote URLs are copied as written and resolve
+Only `remote.*`, `url.*` and `lfs.storage` from the real repository's local
+config apply in the private repository. Its other local settings do not, for
+example `core.autocrlf`, `user.*` and every `filter.*` setting, including a
+Git LFS filter installed only locally (`git lfs install --local`); Git LFS
+content is checked out only when its filter comes from global or system
+config, the usual setup (CR1-2). Global and system settings, including a
+global `core.hooksPath`, still apply as usual. Relative remote URLs are copied as written and resolve
 against the private repository; recorded as a limitation in the docs.
 
 ## Evidence and Acceptance Plan

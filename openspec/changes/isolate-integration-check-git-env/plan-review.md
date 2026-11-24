@@ -68,3 +68,16 @@ session; coverage `bounded`.
   and `symbolic-ref` mirror `origin/HEAD`; `config -z --get-regexp` copies the
   remote URL and leaves `core.autocrlf` behind. No new findings.
 - Stage 2: plan stable for Change Execute.
+
+## Round 3 (from Change Review round 1)
+
+- Originating Change Review round 1 (`findings.md`); new count, round 1 of
+  that count. Coverage `bounded`, context-integrated.
+- Correction applied through Change Update: design Decision 1 step 4 reads
+  settings with `--local`, fails on a config error, and keeps a local
+  `lfs.storage`; design Decision 4 states that local `filter.*` (including a
+  locally installed LFS filter) is not carried over and a global
+  `core.hooksPath` still applies; tasks 5.1-5.3 added. Spec deltas unchanged
+  and still consistent ("copies the real repository's `remote.*` and `url.*`
+  settings"). Protected meaning unchanged.
+- Strict validation passes. Plan stable for Change Execute of tasks 5.1-5.3.
