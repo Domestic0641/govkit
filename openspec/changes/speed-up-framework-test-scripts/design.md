@@ -169,6 +169,17 @@ nothing.
   alone in under 60 seconds"). It is measured alone, as written, not under
   the parallel run's load; record the solo time.
 
+### D8. The measured target and `check-execute` alone (Execute escalation 2)
+
+On 2026-11-24 the owner accepted the measured result ("Accept and complete",
+answering the option-1 recommendation). The full run needs at least 2.4 min
+of CPU on four cores, so the 2-minute target is replaced by: a full
+`check-all` run that passes, takes about 4–4.5 minutes on this shared host
+(305 s before), keeps every check, and reports per-group times.
+`check-all` runs `check-execute` alone after the parallel set has finished,
+so its own "alone in under 60 seconds" limit is tested as written. A run
+naming only `execute` is unchanged.
+
 ## Effect envelope
 
 Edits under `K/bin/` (checkers, new runner, injection points only in

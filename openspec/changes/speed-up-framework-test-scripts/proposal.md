@@ -90,6 +90,13 @@ behaviour contract changes (`skip_specs: true`; see design, Specification impact
 - **OpenSpec:** bootstrap and ordinary preflight ready; schema `spec-driven`.
   **Publication policy:** balanced (root `AGENTS.md`).
 
+## Acceptance revised after delivery
+
+On 2026-11-24 the owner accepted the measured result in place of the
+2-minute target (design D8): a passing full run of about 4–4.5 minutes,
+down from 305 s, with every check kept, and `check-execute` run alone after
+the parallel set.
+
 ## Confirmed meaning
 
 On 2026-11-23 the owner confirmed the plan preview in Pi session

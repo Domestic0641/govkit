@@ -47,3 +47,7 @@ set.
 ## 7. After the merge with `main`
 
 - [x] 7.1 After any merge with `main` before delivery, run the full set again and record the result.
+
+## 9. The measured target (Execute escalation 2, design D8)
+
+- [ ] 9.1 `K/bin/check-all.mjs`: when `execute` is in a run with other checkers, start it alone after the parallel set has finished; update its README row. Proof: a full `node K/bin/check-all.mjs` exits 0, its summary shows `execute` ran after the others and under 60 s; record wall time in `evidence.md` against D8.
