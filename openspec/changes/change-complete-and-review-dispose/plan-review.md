@@ -76,3 +76,32 @@ I checked each RF's correction against the diff `22ef50798..7d7ca2bb5` and again
 | P2-2 | **Accepted.** D11 says the checkers keep passing, with the cases D7 lists replaced in the group that breaks them | Bounded; D11 | Change Update |
 
 **Coverage:** `bounded`.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return for round 2's P2-1 and P2-2.
+- **Placement:** same branch and worktree, base `3908fa9a9`. Reviewed tip `0919d7da3` (successor of `5e358a54c`), clean.
+- **Readiness: ready.** `validate --strict` passes and `isPlanningComplete` is true. The changed paths are `design.md` and `tasks.md`. The `skip_specs` classification is unchanged.
+- **Practice archive:** `passed`, with no paths.
+- **Count:** round 3 of the same count, which is allowed. A fourth round would have stopped for the owner. **Coverage:** `bounded`. **Rigor:** Verification, in this session.
+
+### Stage 1 (in this session)
+
+- The diff `5e358a54c..0919d7da3` realizes P2-1 in D8 and task 8.2, and P2-2 in D11. No `line:` property or `task: none` rework entry remains in the change.
+- Nothing new was exposed.
+
+### Stage 2
+
+No item needs disposition or correction. **The plan is stable at `0919d7da3`.**
+
+**Acceptance preview.** Each label has a planned producer and a recorded place:
+
+- Automated Evidence 1–8 come from `check-complete` and the named checker cases (tasks 1–10, AE numbers in each Proof).
+- Live (d), (e) and (f) come from tasks 13.1–13.3, scored by `verify.mjs`, with the command scan on every run (12.2).
+- Human Acceptance 1 is the summary at the head of `evidence.md` (14.2) and T's session list after run (f).
+
+No acceptance is inferred.
+
+**Execution authority:** recorded in [`proposal.md`](proposal.md), "What confirming covered": "Change Execute once Plan Review returns the plan stable". It covers the executor launch on the `executor` role (Opus 5.5 low).
