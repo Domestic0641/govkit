@@ -65,3 +65,9 @@
 - Links: the archived change has no relative Markdown links, and nothing outside it links to the retired active path; no rewrites.
 - Roadmap: standalone change, no origin item, so no Done Status entry. No strategic follow-up arises from the delivery. Review's CR1-4 (stale `action-framework-conversion` inventory rows K141 and T297) stays routed to that roadmap's owner; completion writes no roadmap.
 - Paseo workspace `wks_3c679ca7e220962c` is retained.
+
+## Completion: pre-integration gate (step 11)
+
+- T (`aa3ed0a89`) is an ancestor of the completion tip, so the integrated tree I is the completion tip's tree `e1ea2960ef2b34684287130f21999567d3efbe34` (checked as a throwaway two-parent commit with no ref). X, the practice archive's checked tree, is `6675dc9e37036ab40b18b8e5ec5e362dd9017aea`.
+- `./osgk integration-check run --ref <throwaway> --practice <saved JSON>`: `pre-integration check: reused from 6675dc9e37036ab40b18b8e5ec5e362dd9017aea`; I `e1ea2960…`, T declaration digest `a614c071…fb74a`, reason `only-evidence-differs`. A reuse, not a fresh pass. T and the declarations are unchanged and the change branch adds no declaration of its own.
+- Used-packet drift: no packet used (`improvements/` had none for this objective). T has not moved since the planning base.
