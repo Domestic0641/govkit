@@ -112,3 +112,15 @@ Solo time and spawn counts for each group are in the profile table above. Proces
 
 - Tried: an `OSGK_CLOSE_POLL_MS` injection point in `session.mjs` (default 2000) and replacing the `sleep 0.25` loops in group 7 with 25 ms waits. Group 7 took 22.8 s with the change against 21.4 s without it: the polling is not the cause (the profile shows 491 stub/session node starts). The change was reverted; no production code was changed.
 - Group 9's captured-output set is unchanged (nothing in `check-interface` was edited): 106 outputs from the same 16 commands.
+
+## Tasks 4.1, 5.1, 5.2 and 6.1
+
+- 4.1: `check-records` group 8 clones the repository with a local clone (hard-linked objects) instead of `--no-local`: 46.7 s → 36.8 s solo. The rest of the group is `sequence-status` replay reading git (6595 git calls), which is the claim, so it was not changed. Records 10 and 13 were not reworked (their fixture builds are 28% and 2% of their git calls).
+- `check-all` starts `check-actions` and `check-execute` with `--jitless --no-expose-wasm` (not `check-server`, which needs WebAssembly for `fetch`, and not the CPU-bound checkers, where it measured no gain). Parent memory falls from about 210 MB to 130 MB and the forks it makes get cheaper: `check-actions` 16: 23.7 s → 16.1 s; 7: 26.2 s → 18.6 s; 3: 8.3 s → 5.7 s. No assertion changed.
+- 5.1, 5.2: `README.md` has the `bin/check-all.mjs` row and the "Which checkers to run" rule; `docs/test-environment.md` §4 step 1 now runs `node bin/check-all.mjs`. `check-all framework` passes.
+- 6.1 (two full runs on this 4-core host, shared with other sessions, load average 5–8 during the runs): wall 242.6 s and 237.9 s, against 305 s before. Per checker (second run): actions 237.8, session 198.8, records 163.0, interface 129.8, execute 95.9, framework 5.2, server 1.2, trace 1.4. Files: `evidence/after-full-1.txt`, `evidence/after-full-2.txt`.
+  - **The 2-minute target is not met.** The full set costs about 10 minutes of CPU (5 min user, 4.7 min sys) even before contention, so four cores need 2.5 minutes at best.
+  - `check-execute` still fails its own 60 s limit under this load (95.9 s; 62 s alone before any change). It passed its groups.
+  - Slowest groups after the work (second run): session 12 (88.7 s), records 8 (75.8), interface 7 (53.1), records 10 (39.0), actions 7 (39.0), session 21 (32.5), execute 13 (31.6), actions 26 (25.8), execute 11 (22.7), interface 2 (22.5), interface 4 (22.1), actions 14 (20.9), records 13 (20.7), actions 16 (17.9).
+  - Their causes are the process spawns recorded in 2.2: a node or git per case, whose count a faster fixture cannot reduce without moving cases from processes to in-process calls (D4). That needs the owner's approval of which cases may change form; I did not make those moves.
+- 6.2: the claim inventory matches the before-inventory for every group of every checker (0 differences, rerun after the last edit). No process-to-function move was made. Group 9's captured-output set is unchanged because `check-interface` was not edited. The diff removes no assertion.

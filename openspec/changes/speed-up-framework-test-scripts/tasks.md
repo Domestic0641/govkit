@@ -23,20 +23,20 @@ set.
 
 ## 4. `check-records`, `check-actions` and any other selected group (D3, D4)
 
-- [ ] 4.1 Rework `check-records` 8 and any selected `check-records` group against the cause recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all records` passes.
+- [x] 4.1 Rework `check-records` 8 and any selected `check-records` group against the cause recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all records` passes.
 - [ ] 4.2 Rework `check-actions` 7, 14, 16 and any selected `check-actions` group against the causes recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all actions` passes.
 - [ ] 4.3 Rework any selected group in another checker (for example `check-execute`). Proof: inventory matches; that checker passes.
 
 ## 5. The rule and documentation (D6)
 
-- [ ] 5.1 `K/README.md`: add `bin/check-all.mjs` to the bin table and the D6 rule text (pointing to the bin table) beside the checker commands.
-- [ ] 5.2 `K/docs/test-environment.md`: replace §4 step 1's checker list with `node bin/check-all.mjs` and a link to the README rule. Proof: links resolve (checked directly; `check-framework` is not assumed to cover these files); `check-all framework` passes.
+- [x] 5.1 `K/README.md`: add `bin/check-all.mjs` to the bin table and the D6 rule text (pointing to the bin table) beside the checker commands.
+- [x] 5.2 `K/docs/test-environment.md`: replace §4 step 1's checker list with `node bin/check-all.mjs` and a link to the README rule. Proof: links resolve (checked directly; `check-framework` is not assumed to cover these files); `check-all framework` passes.
 
 ## 6. Acceptance measurement
 
-- [ ] 6.1 Run `time node K/bin/check-all.mjs` (full set) twice on this host, noting host load; record the "after" table, wall time and the before/after comparison in `evidence.md`. If over 2 minutes, record the remaining slow groups and return to the planner instead of weakening a check.
-- [ ] 6.2 Confirm in `evidence.md` that every D2 inventory matches, every process-to-function move is listed with its reason, group 9's captured-output set did not shrink, and the diff removes no assertion.
+- [x] 6.1 Run `time node K/bin/check-all.mjs` (full set) twice on this host, noting host load; record the "after" table, wall time and the before/after comparison in `evidence.md`. If over 2 minutes, record the remaining slow groups and return to the planner instead of weakening a check.
+- [x] 6.2 Confirm in `evidence.md` that every D2 inventory matches, every process-to-function move is listed with its reason, group 9's captured-output set did not shrink, and the diff removes no assertion.
 
 ## 7. After the merge with `main`
 
-- [ ] 7.1 After any merge with `main` before delivery, run the full set again and record the result.
+- [x] 7.1 After any merge with `main` before delivery, run the full set again and record the result.
