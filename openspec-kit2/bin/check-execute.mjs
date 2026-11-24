@@ -324,6 +324,18 @@ await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-t
   const diff = before.split('\n').filter((l, i) => l !== after.split('\n')[i]);
   expect(p, diff.length === 1 && diff[0].startsWith('- [ ] 1.3') && after.includes('- [x] 1.3'), `the tick changed other lines: ${diff.join(' | ')}`);
   expect(p, G(fx.wt, ['rev-parse', 'HEAD']) === head, 'the tick committed');
+  // task 11.7 (a): the change name omitted, taken from the session's label; no label, or a label naming an idea, still refuses
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.5'));
+  const bare = (s, me = s.me) => { const cwd = process.cwd(); process.chdir(fx.wt); try { return AC.tickCommand({action: 'change.execute', rest: ['--tick', '1.5'], ti: 0, env: s.env, me, cwd: fx.wt}); } catch (e) { return {error: e.message}; } finally { process.chdir(cwd); } };
+  const idea = session(fx, {label: {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, profile: 'planner'});
+  let b0 = readFileSync(T, 'utf8'), rb = bare(idea);
+  expect(p, /^change\.execute needs one change name: this session's label names idea one, not a change\n/.test(rb.error ?? '') && readFileSync(T, 'utf8') === b0, `a tick with no name under an idea label: ${rb.error ?? rb.out}`);
+  rb = bare(ex, {reference: null});
+  expect(p, /^change\.execute needs one change name: this session has no label to take it from\n/.test(rb.error ?? '') && readFileSync(T, 'utf8') === b0, `a tick with no name and no session: ${rb.error ?? rb.out}`);
+  rb = bare(ex);
+  expect(p, !rb.error && /ticked 1\.5 .*nothing committed/.test(rb.out) && readFileSync(T, 'utf8').includes('- [x] 1.5'), `a tick with the name from the label: ${rb.error ?? rb.out}`);
+  let rm; try { rm = AC.main(['review.delivery'], idea.env); } catch (e) { rm = {error: e.message}; }
+  expect(p, /^review\.delivery needs one change name: this session's label names idea one, not a change\n/.test(rm.error ?? ''), `review.delivery with no name under an idea label: ${rm.error ?? rm.out?.slice(0, 120)}`);
   return p;
 });
 
@@ -508,6 +520,8 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   expect(p, /^tasks-open \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks-open: ${r.error ?? r.output}`);
   tickAll(fx); r = go(fx, s, 'change.execute', 'tasks done');
   expect(p, /^no-tests-entry \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `no-tests-entry: ${r.error ?? r.output}`);
+  // task 11.7 (b): the refusal prints the exact command that records the tests entry, and where it goes
+  expect(p, (r.error ?? '').includes('in the change ledger itself, not in a unit file: ./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind evidence --task none --outcome done --source '), `no-tests-entry names no command: ${r.error}`);
   mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', '1.1.md'), fx.evidence('1.1').replace(/^\n---\n\n/, ''));
   appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
   r = go(fx, s, 'change.execute', 'tasks done');

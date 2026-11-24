@@ -1027,6 +1027,22 @@ await group(10, 'record-header under a label: the header from the label, an opti
     '--subject', 'proposal and design', '--coverage', 'bounded', '--rigor', 'Verification', '--result', 'pass', '--execution-approved', 'held', '--of', 'entries 1', '--json'], {env: envP, cwd: wt});
   const rv = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8').split(/^entry: /m).at(-1) : '';
   expect(p, r.status === 0 && /^kind: review$/m.test(rv) && rv.includes('change: c\n') && !/^idea: /m.test(rv) && rv.includes('action: change.propose\n'), `the review entry under change.propose: ${r.status} ${r.err.split('\n')[0]} ${rv.split('\n').slice(0, 6).join(' | ')}`);
+  // C5 task 11.7 (d): a planner whose label names the idea writes an entry of the change ledger of a change the idea became: the
+  // change from the file's path (or --change), checked against the origin entry's idea; another idea's label is refused
+  const envW = labelled(join(TMP, 'g10-sessions-w'), 'sess-10w', {mode: 'GOVERNED', target: 'idea one', action: 'change.write'}, repo);
+  const rvw = ['--file', 'openspec/changes/c/ledger.md', '--record', 'change-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the plan self-check',
+    '--subject', 'specs and tasks', '--coverage', 'new', '--rigor', 'Verification', '--result', 'pass', '--execution-approved', 'held', '--of', 'entries 1', '--json'];
+  r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envW, cwd: wt});
+  const rw = existsSync(ledgerW) ? readFileSync(ledgerW, 'utf8').split(/^entry: /m).at(-1) : '';
+  expect(p, r.status === 0 && rw.includes('change: c\n') && rw.includes('action: change.write\n') && rw.includes('summary: the plan self-check\n'), `11.7 (d) the change from the path under an idea label: ${r.status} ${r.err.split('\n')[0]}`);
+  const envX = labelled(join(TMP, 'g10-sessions-x'), 'sess-10x', {mode: 'GOVERNED', target: 'idea two', action: 'change.write'}, repo), bx = readFileSync(ledgerW, 'utf8');
+  r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envX, cwd: wt});
+  expect(p, r.status === 1 && /^not-this-idea \(retry-safe\): this session's label names idea two; .*change c's origin names one/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) another idea's label: ${r.status} ${r.err.split('\n')[0]}`);
+  // 11.7 (d): the "not a property" and "is missing" refusals list the properties
+  r = nodeRun('bin/record.mjs', ['write', ...rvw, '--version', '1'], {env: envW, cwd: wt});
+  expect(p, r.status === 1 && /^"version" is not a property declared for change-ledger › review; its properties: [a-z-]+(, [a-z-]+)*\n/.test(r.err) && r.err.split('\n')[0].includes('execution-approved'), `11.7 (d) not a property: ${r.err.split('\n')[0]}`);
+  r = nodeRun('bin/record.mjs', ['write', ...rvw.filter((x, i, a) => x !== '--source' && a[i - 1] !== '--source')], {env: envW, cwd: wt});
+  expect(p, r.status === 1 && /^"source" is missing; change-ledger › review requires action, route, session, source, purpose, authority, base, summary \(missing: source\)/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) is missing: ${r.err.split('\n')[0]}`);
   // the approval commit, read by chain-reader by its trailers (G17): unknown before, the trailer commit after
   G(wt, ['add', '-A']); G(wt, ['commit', '-q', '-m', 'origin, no trailers']);
   let cr = nodeRun('bin/chain-reader.mjs', ['change c', '--repo', repo, '--default', 'main', '--json'], {cwd: repo});
@@ -1162,6 +1178,11 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   expect(p, r.status === 0 && /^## Rule `open-items` · /m.test(r.stdout) && /^## Rule `routing.follow-up-outcomes` · /m.test(r.stdout) && !r.stdout.includes('output-cut'), `rule run plainly: ${r.status} ${r.stdout.slice(0, 80)}`);
   r = spawnSync(process.execPath, [osgk, 'rule', 'open-items', 'nope.x'], {encoding: 'utf8', cwd: repo, env: base});
   expect(p, r.status === 2 && r.stderr.includes('unknown-rule-id') && r.stdout === '', `an unknown id through osgk rule: ${r.status} ${r.stderr.slice(0, 80)}`);
+  // C5 task 11.7 (c): an action id prints that action's card (a session return says "enter the action: ./osgk rule <action>")
+  r = spawnSync(process.execPath, [osgk, 'rule', 'change.execute'], {encoding: 'utf8', cwd: repo, env: base});
+  expect(p, r.status === 0 && /^# Action: change\.execute · /m.test(r.stdout) && r.stdout.includes("(change.execute's card as framework.md holds it. ./osgk change.execute starts the action") && !r.stderr.includes('unknown-rule-id'), `rule <action id>: ${r.status} ${r.stderr.slice(0, 80)}`);
+  r = spawnSync(process.execPath, [osgk, 'rule', 'change.execute', 'nope.x'], {encoding: 'utf8', cwd: repo, env: base});
+  expect(p, r.status === 2 && r.stderr.includes('unknown-rule-id') && r.stdout === '', `an action id with an unknown id: ${r.status} ${r.stdout.slice(0, 80)}`);
   return p;
 });
 

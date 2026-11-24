@@ -38,7 +38,14 @@ try {
     process.exit(asked ? 0 : 2);
   }
   const find = id => doc.topics.find(t => t.id === id) ?? doc.rules.find(r => r.id === id);
-  const unknown = ids.find(id => !find(id));
-  if (unknown !== undefined) { console.error(`unknown-rule-id (retry-safe): "${unknown}" names no rule or topic; name a rule or topic id of framework.md`); process.exit(2); }
+  // Task 11.7 (c): an action id prints that action's card as F holds it (the kit's returns say "enter the action: ./osgk rule <action>")
+  const action = id => !find(id) && doc.actions.some(a => a.id === id);
+  const unknown = ids.find(id => !find(id) && !action(id));
+  if (unknown !== undefined) { console.error(`unknown-rule-id (retry-safe): "${unknown}" names no rule, topic or action; name a rule or topic id of framework.md, or an action id for its card`); process.exit(2); }
+  if (ids.some(action)) {
+    const {renderCard} = await import('./lib/render.mjs');
+    process.stdout.write(ids.map(id => action(id) ? `${renderCard(doc, id, join(root, 'templates')).trimEnd()}\n\n(${id}'s card as framework.md holds it. ./osgk ${id} starts the action and prints the card with its facts.)\n` : `## Rule \`${id}\` · ${find(id)?.title}\n\n${find(id)?.fields.Statement}\n`).join('\n'));
+    process.exit(0);
+  }
   process.stdout.write(ids.map(id => { const x = find(id); return `## Rule \`${id}\` · ${x.title}\n\n${x.fields.Statement}\n`; }).join('\n'));
 } catch (e) { console.error(e.message); process.exit(1); }

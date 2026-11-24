@@ -501,3 +501,22 @@ This time the cause was not the kit or the driver. The executor used its own dis
 ### Task 11.6: the checkers
 
 - check-actions 0 problems; check-execute 14 groups, 0 problems (59.6 s); check-records 0 problems (run again after 11.5); check-session, check-interface and check-server 0 problems; check-framework passed (run again after 11.5); `trace.mjs check` 0 problems.
+
+### Task 11.7: the four usability fixes (Plan Review round 10)
+
+They were made after runs `c-l2` and `b-l6`, so no live run saw them.
+
+- **(a) The change name from the label** (`K/bin/action.mjs`, `nameFromLabel`): when the name is omitted, `change.execute` (its start and `--tick`), `review.delivery` and `execute.worker` take it from the session's GOVERNED label when that label names a change. With no label, the refusal is "<action> needs one change name: this session has no label to take it from". With a label naming another kind of target, it is "…: this session's label names idea one, not a change".
+  - Proof: `check-execute` group 7 has a tick with no name that takes `alpha` from the executor's label, plus a refusal under an idea label, a refusal with no session, and `review.delivery` with no name under an idea label.
+- **(b) `no-tests-entry`** now prints where the entry goes ("in the change ledger itself, not in a unit file") and the exact `./osgk record-header --file openspec/changes/<name>/ledger.md --record change-ledger --kind evidence --task none --outcome done …` command. It also names the sections to fill.
+  - Proof: `check-execute` group 13 checks the command in the refusal.
+- **(c) `./osgk rule <action id>`** prints that action's card as `framework.md` holds it, followed by a line naming `./osgk <action>` as the command that starts it with its facts. The kit's own session returns say "enter the action: ./osgk rule change.execute". An unknown id still refuses `unknown-rule-id`, which now also mentions action ids.
+  - Proof: `check-actions` group 13 has `rule change.execute`, exit 0 with the card, and `rule change.execute nope.x`, refused with nothing printed.
+- **(d) `record-header`** under a label naming an idea, for an entry of the change ledger, takes the change from `--change` or from the file's path (`openspec/changes/<name>/ledger.md`). It checks that the change's origin entry names that idea, and refuses `not-this-idea` otherwise. The worktree check of `--change` is kept. The "not a property" refusal now lists the entry's properties. The "is missing" refusal lists the required header fields and the missing ones. The "target … is missing" refusal names the option.
+  - Proof: `check-actions` group 10 has a review entry written under a `change.write` label naming idea one with no `--change`, a refusal under idea two's label with the file unchanged, and the two listing refusals.
+- **Kept refusals:** every existing refusal case in these groups still passes, including `header-from-label` for `--change` on a record other than the change ledger, and `wrong-checkout`.
+- **F is unchanged.** Each fix makes a command accept what its contract already implies, or print a fuller refusal.
+
+### Task 11.8: the checkers
+
+- check-actions 0 problems; check-execute 14 groups, 0 problems, 58.3 s; check-records, check-session, check-interface and check-server 0 problems; check-framework passed; `trace.mjs check` 0 problems.

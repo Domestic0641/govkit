@@ -22,7 +22,16 @@ export function headerFromLabel(flags, {me = caller(), cwd = process.cwd()} = {}
   const label = currentState(me).state?.label;
   if (label?.mode !== 'GOVERNED') return flags;
   const [kind, name] = label.target.split(' ');
-  const originChange = label.action === 'change.propose' && flags.record === 'change-ledger' && flags.change !== undefined;
+  // Task 11.7 (d): under a label naming an idea, an entry of the change ledger of a change that idea became takes the change from
+  // --change or the file's path (openspec/changes/<name>/ledger.md); the change's origin entry must name the idea.
+  const pathChange = /(?:^|\/)openspec\/changes\/([^/]+)\/ledger\.md$/.exec(String(flags.file ?? ''))?.[1];
+  if (kind === 'idea' && label.action !== 'change.propose' && flags.record === 'change-ledger') {
+    flags.change ??= pathChange;
+    let origin = null; try { origin = parseRecord(readFileSync(flags.file, 'utf8')).entries.find(e => e.header.some(h => h.key === 'kind' && h.value === 'origin')); } catch { /* no file */ }
+    const from = origin?.header.find(h => h.key === 'idea')?.value;
+    if (!flags.change || from !== name) throw new Error(`not-this-idea (retry-safe): this session's label names idea ${name}; an entry of a change ledger under it needs --change <name> or a file openspec/changes/<name>/ledger.md whose origin entry names idea ${name}${flags.change ? ` (change ${flags.change}'s origin names ${from ?? 'no idea'})` : ''}`);
+  }
+  const originChange = flags.record === 'change-ledger' && flags.change !== undefined && (label.action === 'change.propose' || kind === 'idea');
   const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange));
   if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
   if (originChange) {

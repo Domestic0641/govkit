@@ -141,11 +141,13 @@ export function buildEntry(cat, {record, kind, target, fields = {}, props = {}, 
   const given = {...fields, ...props}, vals = {};
   for (const k of Object.keys(fields)) if (!AFTER_TARGET.includes(k)) throw new Error(`"${k}" is not a fixed header field`);
   const declared = new Set(def.props.map(p => p.name));
-  for (const k of Object.keys(props)) if (!declared.has(k)) throw new Error(`"${k}" is not a property declared for ${record} › ${kind}`);
+  for (const k of Object.keys(props)) if (!declared.has(k)) throw new Error(`"${k}" is not a property declared for ${record} › ${kind}; its properties: ${def.props.map(p => p.name).join(', ') || 'none'}`);
   vals[def.numKey] = String(number);
   vals.kind = kind; vals.record = record;
-  if (def.targetKey) { const t = target?.[def.targetKey]; if (!t) throw new Error(`the target ${def.targetKey} is missing`); vals[def.targetKey] = one(def.targetKey, t); }
+  if (def.targetKey) { const t = target?.[def.targetKey]; if (!t) throw new Error(`the target ${def.targetKey} is missing; ${record} › ${kind} needs --${def.targetKey} <name> (or, in a session, a label naming the ${def.targetKey})`); vals[def.targetKey] = one(def.targetKey, t); }
   else if (target && (target.idea || target.change)) { const k = target.idea ? 'idea' : 'change'; vals[k] = one(k, target[k]); }
+  const absent = AFTER_TARGET.filter(k => k !== 'date' && (typeof given[k] !== 'string' || given[k].trim() === ''));
+  if (absent.length) throw new Error(`"${absent[0]}" is missing; ${record} › ${kind} requires ${AFTER_TARGET.filter(k => k !== 'date').join(', ')} (missing: ${absent.join(', ')})`);
   for (const k of AFTER_TARGET) vals[k] = k === 'date' ? one('date', given.date ?? date ?? today()) : one(k, given[k]);
   for (const p of def.props) if (p.name in props) {
     if (p.name === 'note' && props.note === '') { vals.note = ''; continue; }   // a follow-up's note starts empty

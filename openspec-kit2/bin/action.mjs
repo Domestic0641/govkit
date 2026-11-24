@@ -232,7 +232,7 @@ export function tasksDoneCheck(wt, name) {
   let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
   const old = new Set(parseRecord(was).entries.map(e => numOf(e)));
   const tests = now.some(e => !old.has(numOf(e)) && getH(e, 'kind') === 'evidence' && /^none\b/i.test(String(getH(e, 'task') ?? '').trim()));
-  if (!tests) return `no-tests-entry (retry-safe): the change ledger has no drafted entry of the tests run before the commit (kind evidence, task: none). With the delivery staged, run the tests that cover what was changed and record each command and its result in that entry, then take the route again. Nothing was committed.`;
+  if (!tests) return `no-tests-entry (retry-safe): the change ledger has no drafted entry of the tests run before the commit (kind evidence, task: none). With the delivery staged, run the tests that cover what was changed and record each command and its result in that entry, then take the route again. Write the entry in the change ledger itself, not in a unit file: ./osgk record-header --file openspec/changes/${name}/ledger.md --record change-ledger --kind evidence --task none --outcome done --source "<what was tested>" --purpose "Tests run before the delivery commit" --authority "none needed" --summary "<the result>", then fill its sections (Claim, Command or observation, Result, Verification). Nothing was committed.`;
   return null;
 }
 // Execute escalation 4: blocked needs a drafted blocker entry (kind evidence, outcome blocked or partly done) not in HEAD,
@@ -709,11 +709,22 @@ export function settleRoute({doc, action, r, slug, target, change, me, find, rep
   return {kind: 'return', to: older.reference, toState: f.planner ? 'open' : 'closed', coveredBy: via};
 }
 
+// Task 11.7 (a): change.execute, review.delivery and execute.worker take the change name from the session's GOVERNED label when
+// it is omitted. No label, or a label naming another kind of target, refuses as before with the reason.
+const LABEL_NAMED = ['change.execute', 'review.delivery', 'execute.worker'];
+function nameFromLabel(action, env, usage, me = caller(env)) {
+  const label = me.reference ? currentState(me, env).state?.label ?? null : null;
+  const m = /^change (\S+)$/.exec(label?.target ?? '');
+  if (label?.mode === 'GOVERNED' && m) return m[1];
+  throw new Refusal(`${action} needs one change name: ${!label ? 'this session has no label to take it from' : `this session's label names ${label.target || 'no target'}, not a change`}\n${usage}`, 2);
+}
+
 // C5 D2: `osgk change.execute <name> --tick <task>`, the supervisor's only tick path. Commits nothing.
 export function tickCommand({action, rest, ti, env = process.env, cwd = process.cwd(), me = caller(env)}) {
   if (action !== 'change.execute') throw new Refusal(`--tick belongs to change.execute\n${USAGE}`, 2);
   const task = rest[ti + 1], names = rest.filter((x, i) => i !== ti && i !== ti + 1);
-  if (!task || task.startsWith('--') || names.length !== 1 || names[0].startsWith('--')) throw new Refusal(`usage: osgk change.execute <change name> --tick <task>`, 2);
+  if (!task || task.startsWith('--') || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(`usage: osgk change.execute <change name> --tick <task>`, 2);
+  if (!names.length) names.push(nameFromLabel(action, env, 'usage: osgk change.execute [<change name>] --tick <task>', me));
   const state = me.reference ? currentState(me, env).state : null, profile = state?.profile ?? null, label = state?.label ?? null;
   if (profile === 'worker') { const r = tick({profile}); throw new Refusal(r.message); }
   if (!label || label.target !== `change ${names[0]}` || label.action !== 'change.execute') throw new Refusal(`label-elsewhere (owner-action): a tick is made by the session in change.execute for change ${names[0]}; this session is ${label ? `in ${label.action} for ${label.target}` : 'not labelled'}. Nothing was written.`);
@@ -771,6 +782,7 @@ export function main(argv, env = process.env) {
   const unknown = left.find(x => x.startsWith('--') && x !== '--full');
   if (unknown) throw new Refusal(`unknown option "${unknown}"\n${USAGE}`, 2);
   const slugs = left.filter(x => !x.startsWith('--'));
+  if (!slugs.length && LABEL_NAMED.includes(action)) slugs.push(nameFromLabel(action, env, USAGE));
   if (slugs.length !== 1) throw new Refusal(`${action} needs one ${CHANGE_ACTIONS.includes(action) ? 'change name' : 'idea slug'}\n${USAGE}`, 2);
   return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, owner, env}).output};
 }
