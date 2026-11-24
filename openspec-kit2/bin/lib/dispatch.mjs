@@ -10,6 +10,7 @@ import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
 import {requestRoot, GUARDED_PATHS} from './session-adapter.mjs';
+import {reviewBaseline} from './git-changes.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BEGIN = '<<<OSGK REVIEW RESULT BEGIN>>>', END = '<<<OSGK REVIEW RESULT END>>>';
@@ -21,13 +22,17 @@ const git = (dir, args, soft = false) => { const r = spawnSync('git', ['-C', dir
 const ledgerPath = name => `openspec/changes/${name}/ledger.md`;
 const isNone = v => !v || /^none\b/i.test(String(v).trim());
 
-// The change ledger: the committed entries (HEAD) and the drafted review entry of review.planning (in the worktree, route pending).
+// The review actions reviewer-dispatch serves (C4 D6; C5 D8), and what each reviews against.
+export const REVIEWS = ['review.planning', 'review.delivery'];
+// The change ledger: the committed entries (HEAD) and the drafted review entry of review.planning or review.delivery (in the
+// worktree, route pending); `action` is the drafted entry's.
 export function ledgerOf(wt, name) {
   const committed = parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${ledgerPath(name)}`], true) ?? '').entries;
   let now; try { now = parseRecord(readFileSync(join(wt, ledgerPath(name)), 'utf8')).entries; } catch { now = []; }
   const seen = new Set(committed.map(numberOf));
-  const drafted = now.filter(e => !seen.has(numberOf(e)) && get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning');
-  return {committed, drafted: drafted.at(-1) ?? null};
+  const drafted = now.filter(e => !seen.has(numberOf(e)) && get(e, 'kind') === 'review' && REVIEWS.includes(get(e, 'action')));
+  const last = drafted.at(-1) ?? null;
+  return {committed, drafted: last, action: last ? get(last, 'action') : null};
 }
 // The drafted first line: coverage and rigor from the header, the reviewed commit and the baseline from the section
 // "Coverage and rigor" (`reviewed commit: <sha>`, `baseline: <sha>`). null fields when unreadable.
@@ -47,14 +52,20 @@ const sameCommit = (repo, a, b) => { const r = x => git(repo, ['rev-parse', '--v
 
 // The decision (review.isolation): {isolate, reasons, first} or a Refusal isolation-undecidable. The model never decides it.
 export function decide({repo, wt, name, ownerRequest = null}) {
-  const {committed, drafted} = ledgerOf(wt, name), f = firstLine(drafted);
+  const {committed, drafted, action} = ledgerOf(wt, name), f = firstLine(drafted), what = action === 'review.delivery' ? 'delivery' : 'plan';
   const undecidable = why => refuse('isolation-undecidable', 'blocked', `${why}. The isolation cannot be decided, so the review does not start (fail closed): correct the drafted review entry's first line and run reviewer-dispatch again.`);
-  if (!f) throw undecidable(`no drafted review entry of review.planning is in ${ledgerPath(name)} in ${wt}`);
+  if (!f) throw undecidable(`no drafted review entry of review.planning or review.delivery is in ${ledgerPath(name)} in ${wt}`);
   if (!COVERAGES.includes(f.coverage) || !RIGORS.includes(f.rigor) || !f.reviewed || !f.baseline) throw undecidable(`the first line of entry ${f.entry} cannot be read (coverage ${f.coverage ?? 'missing'}, rigor ${f.rigor ?? 'missing'}, reviewed commit ${f.reviewed ?? 'missing'}, baseline ${f.baseline ?? 'missing'})`);
   const plan = planCommit(repo, name);
-  if (!plan || !sameCommit(repo, f.baseline, plan)) throw undecidable(`the baseline ${f.baseline} is not the plan commit ${plan ? plan.slice(0, 9) : '(none: no plan written commit on change/' + name + ')'}`);
+  let delivery = null, paths = [];
+  if (action === 'review.delivery') {
+    let b; try { b = reviewBaseline(repo, name); } catch (e) { throw undecidable(`the review baseline cannot be read: ${e.message.split('\n')[0]}`); }
+    if (!sameCommit(repo, f.baseline, b.baseline)) throw undecidable(`the baseline ${f.baseline} is not the review baseline ${b.baseline.slice(0, 9)} (${b.baselineFrom})`);
+    if (!b.delivery || !sameCommit(repo, f.reviewed, b.delivery)) throw undecidable(`the reviewed commit ${f.reviewed} is not the delivery commit ${b.delivery ? b.delivery.slice(0, 9) : '(none: no tasks done commit)'}`);
+    delivery = b.delivery; paths = b.paths;
+  } else if (!plan || !sameCommit(repo, f.baseline, plan)) throw undecidable(`the baseline ${f.baseline} is not the plan commit ${plan ? plan.slice(0, 9) : '(none: no plan written commit on change/' + name + ')'}`);
   const reasons = [];
-  if (!committed.some(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning') && ISOLATING_RIGOR.includes(f.rigor)) reasons.push(`the first plan review of the change, at rigor ${f.rigor}`);
+  if (!committed.some(e => get(e, 'kind') === 'review' && get(e, 'action') === action) && ISOLATING_RIGOR.includes(f.rigor)) reasons.push(`the first ${what} review of the change, at rigor ${f.rigor}`);
   const disp = committed.filter(e => get(e, 'kind') === 'review disposition').at(-1);
   if (disp && get(disp, 'coverage')?.trim() === 'effectively new' && f.coverage === 'effectively new' && !isNone(get(disp, 'authority'))) reasons.push(`the latest disposition (entry ${numberOf(disp)}) classed the correction effectively new, approved: ${get(disp, 'authority')}`);
   // the owner's words: they isolate, unless they ask for the review in context, which then wins over every other reason
@@ -62,7 +73,7 @@ export function decide({repo, wt, name, ownerRequest = null}) {
   if (ownerRequest !== null && !inContext) reasons.push(`the owner asked: "${ownerRequest}"`);
   const isolate = reasons.length > 0 && !inContext;
   if (isolate && f.coverage === 'bounded') throw undecidable(`coverage is bounded, and an isolating reason holds (${reasons.join('; ')})`);
-  return {isolate, reasons: isolate ? reasons : [], first: f, plan, committed};
+  return {isolate, reasons: isolate ? reasons : [], first: f, plan, committed, action, delivery, paths};
 }
 
 // dispatch.json, under the request root of the change. {dispatches: [{baseline, reference, round, state, …}]}
@@ -75,15 +86,15 @@ export function writeDispatch(name, data, env) {
 }
 // The round: this review's place in the count, from the change ledger's review entries of review.planning since the newest
 // entry that carries the owner's words (owner direction starts a new count at 1).
-export function roundOf(committed) {
-  const at = committed.findLastIndex(e => get(e, 'kind') !== 'review' && !isNone(get(e, 'authority')) && get(e, 'action') !== 'review.planning');
-  return committed.slice(at + 1).filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning').length + 1;
+export function roundOf(committed, action = 'review.planning') {
+  const at = committed.findLastIndex(e => get(e, 'kind') !== 'review' && !isNone(get(e, 'authority')) && get(e, 'action') !== action);
+  return committed.slice(at + 1).filter(e => get(e, 'kind') === 'review' && get(e, 'action') === action).length + 1;
 }
 // The guards before a start (D6). Throws a Refusal; returns the round.
 export function guards({name, d, env}) {
   if (!['new', 'effectively new'].includes(d.first.coverage)) throw refuse('coverage-not-isolable', 'blocked', `coverage is ${d.first.coverage}; an isolated reviewer starts only at new or effectively new coverage`);
-  const round = roundOf(d.committed);
-  if (round > ROUND_LIMIT) throw refuse('round-limit', 'stop', `this would be round ${round} of plan review since the owner's last direction, and the limit is ${ROUND_LIMIT}; ask the owner`);
+  const round = roundOf(d.committed, d.action ?? 'review.planning');
+  if (round > ROUND_LIMIT) throw refuse('round-limit', 'stop', `this would be round ${round} of ${d.action === 'review.delivery' ? 'delivery' : 'plan'} review since the owner's last direction, and the limit is ${ROUND_LIMIT}; ask the owner`);
   const open = readDispatch(name, env).dispatches.find(x => x.state === 'open' && x.baseline === d.first.baseline);
   if (open) throw refuse('reviewer-exists', 'stop', `dispatch ${open.reference} for baseline ${open.baseline.slice(0, 9)} is open (started ${open.started}); continue it with: osgk reviewer-dispatch ${name} --poll`);
   return round;
@@ -92,12 +103,14 @@ export function guards({name, d, env}) {
 // The packet, from structured fields only, in D6's six parts. Throws packet-incomplete when a part is empty.
 export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), followUps = null}) {
   const card = renderCard(doc, 'review.worker', join(KIT, 'templates'), {}).replace(/<!-- slot: [^>]*-->\n?/g, '').trim();
-  const a = doc.actions.find(x => x.id === 'review.planning');
+  const delivery = d.action === 'review.delivery', a = doc.actions.find(x => x.id === (delivery ? 'review.delivery' : 'review.planning'));
   const steps = a.steps.filter(s => s.type === 'review' || s.type === 'judge').filter(s => s.label !== 'execute-now-or-hold');
   const fu = followUps ?? (() => { try { const l = listFollowUps({repo, filters: {newIdea: true}}); return l.length ? renderList(l) : 'none: no aligned proposed idea is recorded'; } catch (e) { return `the list cannot be read: ${e.message.split('\n')[0]}`; } })();
   const parts = [
     ['The review contract', `${card}\n\nWrite your result between these two lines, and nothing else between them:\n${BEGIN}\n${END}\nThe result is numbered lines, one per review step and one per finding, each naming its step.`],
-    ['The review', [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`].join('\n')],
+    ['The review', (delivery ? [`review kind: delivery`, `change: ${name}`, `branch: change/${name}`, `delivery commit: ${d.delivery}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`,
+      `read the diff from the baseline at the delivery commit: git diff ${d.first.baseline} ${d.delivery}`, `paths changed between them (${d.paths.length}):`, ...d.paths.map(x => `- ${x}`)]
+      : [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`]).join('\n')],
     ['The review steps', steps.map((s, i) => `${i + 1}. ${s.label}: ${s.text}\n   Against: ${(s.against ?? []).map(x => `${x.id} › ${x.entry}`).join(', ') || 'none named'}`).join('\n\n')],
     ['Coverage and rigor', `coverage: ${d.first.coverage}\nrigor: ${d.first.rigor}`],
     ['Aligned proposed ideas', fu],

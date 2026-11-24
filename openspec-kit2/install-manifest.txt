@@ -23,5 +23,8 @@ bin/worktree.mjs
 bin/openspec-preflight.mjs
 bin/plan-readiness.mjs
 bin/reviewer-dispatch.mjs
+bin/git-changes.mjs
+bin/review-baseline.mjs
+bin/execution-stop.mjs
 config/
 bin/model-roles.mjs

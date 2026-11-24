@@ -128,7 +128,13 @@ The five tests: (1) the owner prescribes who does the work and with which model,
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.1 | rule · kept |  |  |
+| 1.1–5.1 | rule · kept |  |  |
+| 5.2 | rule · shortened | Limit 2 now names the plan's Execution direction section for a change, and the revision route for one given after the plan passed; for a target with no plan the entry the current action commits, as before | design D14 of change `change-execute-and-delivery-review`; owner, 2026-11-23 ("why can't the planner just convey the direction in the plan itself?", approved) |
+| 5.3–8.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "2. The agreed orchestration is recorded with the target. For a change it is in the plan's design, in its Execution direction section; one given after the plan passed changes the plan through the revision route (`change.write`). Otherwise, for a target with no plan, it is in the entry that the current action commits, with the owner's words. Nothing else stores it." | Limit 2 reworded to match the plan's Execution direction section (Plan Review round 8, RF7) | design D14 of change `change-execute-and-delivery-review` |
 
 ## planning.explore-stance
 
@@ -660,7 +666,7 @@ Text that has no table section and that the pattern for work handed on changes (
 | `idea.research`, Notes, "Session context" | One sentence added: the research runs in `research.execute` in either form, and `conduct-here` is the same-context form until roadmap item Sb builds the hand-on | The same |
 | Profile `executor`, Definition | "In a session of its own, apart from the target's planner session" and "its session is never the target's planner session, whatever its model" stay for a change that is not simple. One sentence is added: "For a simple change the planner's session may run the execution (`work.handed-on`, "A simple change in one session")." "It never talks with the owner" becomes "In a session of its own it never talks with the owner" | owner, 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1); example D, "The other pairs" |
 | `change.execute`, Notes, "Session context" | Opens with `either`: here, in the planner's session, only for a simple change; apart for any other. The rest of the paragraph is unchanged and describes the form apart | The same |
-| `execute.worker`, Notes, "Session context" | Opens with `either`: `change.execute` chooses for each unit; `do-here` is the same-context form until roadmap item C5 builds the hand-on. The rest is unchanged | The same |
+| `execute.worker`, Notes, "Session context" | Opens with `either`: `change.execute` chooses for each unit; `do-here` hands on to `osgk execute.worker <name> --unit <tasks>` in the executor's session (built by change `change-execute-and-delivery-review`, design D4; before it, `do-here` was the same-context form). The level sentence becomes D3's pair rule. The rest is unchanged | The same; design D3, D4 of change `change-execute-and-delivery-review` |
 | `review.delivery`, Notes, "Session context" | "It never runs in the executor's session" becomes "It never runs in a separate executor's session", and one sentence says that the route `tasks done` continues in the planner's session when that session executed a simple change, and that the entry says the review was not independent | The same |
 | `idea.research`, Notes, "Session context", last sentence (Sb) | "until roadmap item Sb builds the hand-on in the same context, `conduct-here` is that form" becomes: here, this session runs the command and its route gives the label back; apart, fresh workers run it and return | change `routes-that-start-sessions`, design D2 and D7 |
 | `research.execute`, Notes, "Session context" (Sb) | The sentence on the form here names the command and says that the planner session keeps its profile and that the route `return` gives its label back to `idea.research` | The same |

@@ -256,11 +256,13 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
-  // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g)
+  // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g); C5: hostByTarget and hostName too, so `find` from
+  // the primary checkout lists a change's executor and workers, which run in its worktree
   {
     const before = stub.calls().length, e2 = {...env, PATH: process.env.PATH};
     A.hasLabel('plan-a', 'osgk-target', 'idea one', e2);
     A.launch({place, title: 't', pair: {model: 'm', thinking: 'low'}, marker: 'mk'}, e2);
+    A.hostByTarget('idea one', e2); A.hostName('plan-a', e2);   // C5: find's label copy and the name, for a change's worktree sessions too
     const ls = stub.calls().slice(before).filter(c => c[0] === 'ls');
     expect(p, ls.length >= 2 && ls.some(c => c.includes('--label')) && ls.some(c => !c.includes('--label')) && ls.every(c => c.includes('-g') && c.includes('--all')), `the session lists without -g: ${JSON.stringify(ls)}`);
   }
@@ -320,8 +322,8 @@ await group(5, 'the entry point: every command of the table answers, and the thr
     expect(p, !/node bin\//.test(h.out.split('\n\nContract')[0]), `osgk ${c} help still names the script`);
   }
   for (const c of want) if (COMMANDS && !COMMANDS[c]) p.push(`${c} is not in the entry point's table`);
-  r = osgk(['review.delivery']);   // C4 builds review.planning; review.delivery is C5's
-  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk review.delivery is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
+  r = osgk(['change.complete']);   // C5 builds review.delivery; change.complete is a later item's
+  expect(p, r.status === 1 && r.err.trim() === 'not-built (stop): osgk change.complete is not built yet.', `an action id not built: ${r.status} ${r.err.trim()}`);
   r = osgk(['admission']);
   expect(p, r.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(r.err.trim()), `admission, run by the action commands: ${r.status} ${r.err.trim()}`);
   r = osgk(['nonsense']);
@@ -589,6 +591,10 @@ await group(11, 'a claim not yet applied: find needs both the pending request an
   expect(p, world(copy, true) === 'ses-1', 'the request and the copy: find does not name the planner');
   expect(p, world(bare, true) === null, 'the request alone: find names the planner (the copy is not needed)');
   expect(p, world(copy, false) === null, 'the copy alone: find names the planner (the request is not needed)');
+  // C5 D5: a worker with no readable state yet is found by its label copy's profile, so execution-stop closes it
+  const wstub = stubPaseo(join(TMP, 'g11-paseo-w'), {'wk-1': {id: 'wk-1', status: 'running', cwd: repo, labels: {'osgk-target': 'change-two', 'osgk-profile': 'worker'}}});
+  const wf = S.findSessions('change two', repo, {reference: null}, {TMPDIR: join(tmp, 'w'), PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: wstub.bin});
+  expect(p, wf.sessions.find(x => x.reference === 'wk-1')?.profile === 'worker' && wf.planner === null, `a just-launched worker: ${JSON.stringify(wf.sessions)}`);
   return p;
 });
 
@@ -1044,7 +1050,7 @@ export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += 
 
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
-export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan'} = {}) {
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false} = {}) {
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   mkdirSync(repo, {recursive: true}); dir = repo;
@@ -1055,6 +1061,16 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
   const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
   writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
   const plan = g('rev-parse', 'HEAD').stdout.trim();
+  if (delivery) {   // C5 D8: plan passed, then a tasks done commit, then the drafted review.delivery entry
+    const rv = entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'plan passed', extra: `coverage: new\nrigor: Focused\n\n## Coverage and rigor\nreviewed commit: ${plan}\nbaseline: ${plan}\n`});
+    const passed = head + '\n\n---\n\n' + rv;
+    writeFileSync(join(F, 'ledger.md'), passed + '\n'); g('add', '.'); g('commit', '-qm', `plan passed\n\nOsgk-From: review.planning\nOsgk-Route: plan passed\n`);
+    writeFileSync(join(wt, 'code.txt'), 'delivered\n'); writeFileSync(join(F, 'tasks.md'), '- [x] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `tasks done\n\nOsgk-From: change.execute\nOsgk-Route: tasks done\n`);
+    const del = g('rev-parse', 'HEAD').stdout.trim();
+    writeFileSync(join(F, 'ledger.md'), passed + '\n\n---\n\n' + entry(committed.length + 3, {kind: 'review', action: 'review.delivery', route: 'pending',
+      extra: `subject: delivery\ncoverage: ${delivery.coverage ?? 'new'}\nrigor: ${delivery.rigor ?? 'Focused'}\nresult: open\nof: entry 1\n\n## Coverage and rigor\nreviewed commit: ${delivery.reviewed ?? del}\nbaseline: ${plan}\n`}) + '\n');
+    return {repo, wt, F, plan, delivery: del, name};
+  }
   if (drafted) { const base = drafted.baseline ?? (at === 'plan' ? plan : 'f'.repeat(40));
     writeFileSync(join(F, 'ledger.md'), head + '\n\n---\n\n' + entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'pending',
       extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
@@ -1231,7 +1247,7 @@ await group(23, 'start --from-follow-up: its refusals, a new idea, an entry acti
   refusedWith('unconfirmed', run(['--from-follow-up', '2026-11-10-unc', '--action', 'idea.intent', ...act]), 'unconfirmed');
   refusedWith('no --action for an existing target', run(['--from-follow-up', '2026-11-10-open', ...act]), 'missing-option');
   refusedWith('an unknown action', run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.nope', ...act]), 'bad-action');
-  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.execute', ...act]), 'not-built');
+  refusedWith('an action not built', run(['--from-follow-up', '2026-11-10-open', '--action', 'change.complete', ...act]), 'not-built');
   refusedWith('a new idea without --slug', run(['--from-follow-up', '2026-11-10-new', ...act]), 'missing-option');
   refusedWith('--slug on an existing target', run(['--from-follow-up', '2026-11-10-open', '--slug', 'x', '--action', 'idea.intent', ...act]), 'bad-option');
   let r = run(['--from-follow-up', '2026-11-10-new', '--slug', 'a-fresh-thing', ...act]);
@@ -1328,6 +1344,69 @@ await group(24, 'the workspace rename: first write, the idea-to-change follow, e
   expect(p, /workspace renamed/.test(st.warning ?? '') && wsOf(w2.h, 'w1').name === 'idea one', `store: ${st.warning}`);
   const st2 = AD.store({reference: 'me', adapter: 'paseo'}, gov('idea one'), {name: 'n', env: {...w2.env, PI_CODING_AGENT_SESSION_DIR: join(root, 'sess')}});
   expect(p, !/rename/.test(st2.warning ?? ''), `store without prev: ${st2.warning}`);
+  return p;
+});
+
+// Group 25 (C5 task 6.2, design D3, D4): execute.worker apart. Two parallel worker starts for different units are admitted;
+// the same task twice refuses overlap; the packet holds the unit's structured fields only; with no named pair the worker
+// role's default is used; a pair from the plan is refused.
+await group(25, 'execute.worker apart: two parallel units, overlap on a shared task, the packet\'s fields only, the worker role\'s default pair, no pair from the plan', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g25'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n'); }
+  const F = join(wt, 'openspec/changes/alpha'); mkdirSync(join(F, 'drafts'), {recursive: true});
+  writeFileSync(join(F, 'tasks.md'), '# Tasks\n\n## 1. Work\n\n- [ ] 1.1 Apply drafts/guide.md to docs. Proof: node -e 1. Independent: yes.\n- [ ] 1.2 Change b. Proof: node -e 2. Independent: yes.\n- [ ] 1.3 Change c. Proof: node -e 3.\n');
+  writeFileSync(join(F, 'drafts/guide.md'), '# Guide\nDRAFT BODY\n');
+  writeFileSync(join(F, 'design.md'), '# Design\n\n## Effect envelope\n\nWrites in the worktree only.\n\n## Recovery\n\nRetry once.\n\n## Other\n\nNOT IN THE PACKET\n');
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'executor', cwd: wt, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  A.store({adapter: 'pi', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'}, profile: 'executor'}, {name: 'executor', env});
+  const start = (unit, extra = []) => S.startRun(['--profile', 'worker', '--target', 'change alpha', '--action', 'execute.worker', '--unit', unit,
+    '--covered-by', 'change.execute entered for change alpha, step delegate-tasks', ...extra], {env, cwd: wt}).r;
+  const a = start('1.1'), b = start('1.2');
+  expect(p, a.result === 'started' && b.result === 'started', `two parallel starts: ${a.result} ${JSON.stringify(a.problems ?? '')} · ${b.result} ${JSON.stringify(b.problems ?? '')}`);
+  const roles = (() => { try { return h.data().agents[a.reference]; } catch { return null; } })();
+  const sent = roles?.sent?.[0] ?? '';
+  for (const [what, ok] of [['the unit', /\nunit: 1\.1\n/.test(sent)], ['the task text', /\ntask: Apply drafts\/guide\.md to docs\. Proof: node -e 1\. Independent: yes\.\n/.test(sent)], ['the proof', /\nproof: node -e 1\n/.test(sent)],
+    ['the draft', /draft openspec\/changes\/alpha\/drafts\/guide\.md:\n# Guide\nDRAFT BODY/.test(sent)], ['the envelope', /Writes in the worktree only\./.test(sent)], ['the recovery terms', /Retry once\./.test(sent)],
+    ['no other design text', !/NOT IN THE PACKET/.test(sent)], ['no other task', !/Change b/.test(sent)], ['the unit file', /units\/1\.1\.md/.test(sent)], ['the entry line', /enter the action: \.\/osgk execute\.worker alpha --unit 1\.1$/.test(sent)]])
+    expect(p, ok, `the packet: ${what}: ${sent.slice(0, 600)}`);
+  expect(p, a.pair === 'claude-bridge/claude-sonnet-5-5 medium' && /\npair: claude-bridge\/claude-sonnet-5-5 medium \(from role worker, tier default\)\n/.test(sent), `the worker role's default pair: ${a.pair}`);
+  const c = start('1.3,1.1');
+  expect(p, c.result === 'refused' && c.problems.some(x => x.code === 'overlap'), `a shared task: ${c.result} ${JSON.stringify(c.problems ?? '')}`);
+  const d = start('1.3', ['--model', 'm', '--thinking', 'high', '--pair-source', 'plan']);
+  expect(p, d.result === 'refused' && d.problems.some(x => x.code === 'bad-option' && /owner's words or an agreed orchestration/.test(x.fix) && /Executor pair line names the executor's pair only/.test(x.fix) && /--pair-source orchestration/.test(x.fix)), `a pair from the plan: ${d.result} ${JSON.stringify(d.problems ?? '')}`);
+  const e = start('4.4');
+  expect(p, e.result === 'refused' && e.problems.some(x => x.code === 'no-such-task'), `an unknown task: ${e.result} ${JSON.stringify(e.problems ?? '')}`);
+  return p;
+});
+
+// Group 26 (C5 task 8.2, design D8): reviewer-dispatch for review.delivery: isolated (the first delivery review at Focused) with
+// its three criteria and the diff from the baseline at the delivery commit; in context at Verification; a reviewed commit that is
+// not the delivery commit is undecidable.
+await group(26, 'reviewer-dispatch for review.delivery: isolated with the three delivery criteria and the diff at the delivery commit; in context; reviewed commit not the delivery commit', async () => {
+  const p = [], RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
+  const root = join(TMP, 'g26'), h = dispatchHarness(join(root, 'paseo'));
+  const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
+  const calls = [], ok = (args) => { calls.push(args); const id = `rev-${calls.length}`; h.set(id, {name: 'reviewer · review.worker · change x', status: 'running', cwd: root}); return {r: {result: 'started', reference: id, pair: 'claude-bridge/claude-opus-5-5 high'}}; };
+  const run = (c, extra = []) => RDm.dispatch([c.name, ...extra], {env, cwd: c.wt, start: ok, c: fakeClock()});
+  let c = dispatchRepo(join(root, 'iso'), {delivery: {}}), r = run(c);
+  expect(p, r.result === 'started' && /^isolated: the first delivery review of the change, at rigor Focused$/.test(r.lines[0]), `isolated: ${JSON.stringify(r).slice(0, 600)}`);
+  const args = calls.at(-1) ?? [], pk = readFileSync(args[args.indexOf('--task-file') + 1], 'utf8');
+  expect(p, args.includes('review.delivery entered for change alpha, step read-delivery (review.isolation)'), `covered-by: ${args.join(' ')}`);
+  const steps = [...pk.matchAll(/^(\d+)\. ([a-z-]+): /gm)].map(m => m[2]);
+  expect(p, JSON.stringify(steps) === JSON.stringify(['review-delivery', 'documents-match-plan', 'outcome-evidenced']), `the steps: ${JSON.stringify(steps)}`);
+  expect(p, pk.includes('review kind: delivery') && pk.includes(`delivery commit: ${c.delivery}`) && pk.includes(`git diff ${c.plan} ${c.delivery}`) && /- code\.txt/.test(pk), `the review part: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 3.'))}`);
+  c = dispatchRepo(join(root, 'ctx'), {name: 'beta', delivery: {rigor: 'Verification'}}); r = run(c);
+  expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
+  c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);
+  expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): the reviewed commit e{40} is not the delivery commit/.test(r.lines[0]), `undecidable: ${JSON.stringify(r)}`);
   return p;
 });
 

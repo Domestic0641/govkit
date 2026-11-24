@@ -31,7 +31,7 @@ function ideaRecords(repo, slug, opts, at) {
 
 // ---- tasks: every checkbox line with its id and tick
 export function readTasks(text) {
-  return String(text).split('\n').flatMap(l => { const m = l.match(/^\s*- \[( |x|X)\] (\d+(?:\.\d+)*)\.?\s+(.*)$/); return m ? [{id: m[2], done: m[1] !== ' ', text: m[3].trim()}] : []; });
+  return String(text).split('\n').flatMap(l => { const m = l.match(/^\s*- \[( |x|X)\] (\d+(?:\.\d+)*|D\.\d+)\.?\s+(.*)$/); return m ? [{id: m[2], done: m[1] !== ' ', text: m[3].trim()}] : []; });
 }
 
 // ---- the approval commit (C3b design D9, settling G17): the latest commit, in the history of the commit read, whose trailers are
