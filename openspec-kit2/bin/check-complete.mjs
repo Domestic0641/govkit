@@ -3,7 +3,7 @@
 // C5 returns, as each is built. Needs no model, no Paseo daemon and no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI),
 // the harness is a fake Paseo (OSGK_PASEO_CLI), and every repository is made in a temporary folder removed at the end.
 // Usage: node bin/check-complete.mjs [--only=<group>[,<group>…]]   (a group by number or name). Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync, realpathSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -603,7 +603,7 @@ await group(9, 'change.complete admission and start', async () => {
   const b = M.completeBlock({repo: fx.repo, wt: fx.wt, name: fx.name, ad: a, defaultRef: 'main', env});
   for (const [what, re] of [['the delivery review', /^delivery review: change ledger entry 3 \(review\.delivery, route delivery passed\)/m], ['evidence per item', /^- entry 2 \(evidence, task 1\.1\)/m],
     ['done items', /^the intent's done items/m], ['success measures', /^the intent's success measures/m], ['ledger-query acceptance', /^ledger-query acceptance:\n(?!default branch unknown)/m], ['the policy', /^project-context \(the publication policy/m],
-    ['--origin', /osgk follow-up list --origin "change cc-start"\), recommendation:/], ['--for', /osgk follow-up list --for "change cc-start"\), recommendation:/], ['--orphaned', /osgk follow-up list --orphaned\), recommendation:/], ['the cleanup list', /^cleanup list: not yet built$/m]])
+    ['--origin', /osgk follow-up list --origin "change cc-start"\), recommendation:/], ['--for', /osgk follow-up list --for "change cc-start"\), recommendation:/], ['--orphaned', /osgk follow-up list --orphaned\), recommendation:/], ['the cleanup list', /^cleanup list \(osgk cleanup list --for cc-start\):\ncleanup list \(for change cc-start\): /m]])
     expect(p, re.test(b), `the start prints ${what}: ${b.slice(0, 1500)}`);
   expect(p, snapshot(fx.repo) === snap, 'the start wrote something');
   return p;
@@ -772,7 +772,7 @@ await group(11, 'integrate', async () => {
   // a clean primary default advanced: the merge has the parents default then completion, the primary is fast-forwarded,
   // every other checkout is unchanged, and branch-cleanup is the stub
   fx = completionFx('in-ok');
-  const before = JSON.parse(snapshot(fx.repo)), r = await run(fx), after = JSON.parse(snapshot(fx.repo));
+  const before = JSON.parse(snapshot(fx.repo)), r = await run(fx, {cleanup: I.cleanupStub}), after = JSON.parse(snapshot(fx.repo));
   const merge = G(fx.repo, ['rev-parse', 'main']).trim(), parents = G(fx.repo, ['rev-list', '--parents', '-n', '1', merge]).trim().split(' ').slice(1);
   expect(p, r.status === 'integrated' && r.merge === merge && parents.join(' ') === `${fx.def} ${fx.completion}` && r.moved === 'ff-only' && r.mode === 'local-only', `local-only integration: ${JSON.stringify(r)}`);
   expect(p, r.cleanup?.status === 'not run' && r.publication === 'none (local-only)', `cleanup stub or publication: ${JSON.stringify(r.cleanup)} ${r.publication}`);
@@ -781,7 +781,7 @@ await group(11, 'integrate', async () => {
     else expect(p, a.head === c.head && a.index === c.index && a.status === c.status, `checkout ${c.w} changed`); }
   expect(p, r.paths.includes(`${ARCH('in-ok')}/ledger.md`) && r.paths.includes('b.txt'), `integrate-paths' paths not reported: ${r.paths}`);
   // the idempotent repeat: already integrated, nothing moves
-  const s2 = snapshot(fx.repo), again = await run(fx);
+  const s2 = snapshot(fx.repo), again = await run(fx, {cleanup: I.cleanupStub});
   expect(p, again.status === 'already-integrated' && snapshot(fx.repo) === s2, `the repeat: ${again.status} ${again.reason}`);
   // the local-only merge when no checkout holds the default: update-ref with the old value
   const fr = completionFx('in-ref'); G(fr.repo, ['checkout', '-q', '--detach']);
@@ -789,7 +789,9 @@ await group(11, 'integrate', async () => {
   expect(p, r3.status === 'integrated' && r3.moved === 'update-ref' && G(fr.repo, ['rev-parse', 'main']).trim() === r3.merge && G(fr.repo, ['rev-parse', 'HEAD']).trim() === fr.def, `update-ref when no checkout holds the default: ${JSON.stringify(r3)}`);
   // the command: exit codes and the refusal format
   const c = nodeRun('bin/integrate.mjs', ['in-ok', '--completion', fx.completion, '--repo', fx.repo]);
-  expect(p, c.status === 0 && /integrate: already-integrated/.test(c.out), `the command's repeat: ${c.status} ${c.out}${c.err}`);
+  expect(p, c.status === 0 && /integrate: already-integrated/.test(c.out) && /- change\/in-ok at [0-9a-f]{9} · worktree .*: removed, removed on the operation's own release/.test(c.out) && Gsoft(fx.repo, ['rev-parse', '-q', '--verify', 'refs/heads/change/in-ok']) === null, `the command's repeat, with the operation's cleanup: ${c.status} ${c.out}${c.err}`);
+  const c2 = nodeRun('bin/integrate.mjs', ['in-ok', '--completion', fx.completion, '--repo', fx.repo]);
+  expect(p, c2.status === 0 && /integrate: already-integrated/.test(c2.out), `a repeat after the branch is gone: ${c2.status} ${c2.out}`);
   const u = nodeRun('bin/integrate.mjs', ['in-ref']);
   expect(p, u.status === 2, `no --completion is a usage error: ${u.status}`);
   return p;
@@ -864,6 +866,8 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   expect(p, !r.commit && /no second commit/.test(r.output ?? '') && /^status: done$/m.test(G(fx.repo, ['show', `ideas:${FP}`])) && /ideas: committed/.test(r.output ?? ''), `the answer on ideas after the re-run: ${r.error ?? r.output}`);
   r = {...r, commit: made};
   expect(p, r.commit && r.exit === 0 && /\nOsgk-From: change\.complete\nOsgk-Route: archived\n/.test(msg) && /Osgk-Target: change\/ca-ok/.test(msg) && r.integrate?.status === 'integrated' && Gsoft(fx.repo, ['merge-base', '--is-ancestor', r.commit, 'main']) !== null && G(fx.wt, ['status', '--porcelain', '--', '.', ':(exclude)follow-ups']).trim() === '', `archived: ${r.error ?? r.output}`);
+  // cleanup after the integration: the change's worktree is the completing session's place, so it is kept with D5's line
+  expect(p, /- change\/ca-ok at [0-9a-f]{9} · worktree .*: kept, kept: this session runs in it; close it, then answer `remove worktree / .test(r.output ?? '') && existsSync(fx.wt) && /^sessions closed: none$/m.test(r.output ?? '') && /^the planner session: none found open$/m.test(r.output ?? '') && /^cleanup list \(osgk cleanup list --for ca-ok\):$/m.test(r.output ?? ''), `cleanup in the route's report: ${r.output}`);
   // a re-run makes no second commit
   const tip = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r2 = go('archived');
   expect(p, !r2.commit && /no second commit/.test(r2.output ?? '') && /already-integrated/.test(r2.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip, `archived re-run: ${r2.error ?? r2.output}`);
@@ -902,6 +906,101 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const disp = Gsoft(fm.repo, ['show', 'ideas:ideas/one/ledger.md']) ?? '';
   expect(p, /^outcome: realized$/m.test(disp) && /^action: change\.complete$/m.test(disp) && /^route: archived$/m.test(disp) && /ideas: committed .*ideas\/one\/ledger\.md/.test(r.output ?? ''), `the realized disposition on ideas: ${r.error ?? r.output}\n${disp.slice(0, 600)}`);
   expect(p, r.commit && r.commit !== first && r.exit === 0 && r.integrate?.status === 'integrated' && G(fm.wt, ['rev-parse', `${r.commit}^`]).trim() === first, `the successor completion commit: ${r.error ?? r.output}`);
+  return p;
+});
+
+// ---- 13. branch-cleanup: the ported Git guards, the two releases and the session guard (design D5; Automated Evidence 2).
+await group(13, 'branch-cleanup', async () => {
+  const p = [], B = await kmod('bin/lib/branch-cleanup.mjs');
+  if (!B) { pending.push('branch-cleanup: not built yet'); return p; }
+  // a merged change branch with its worktree
+  const merged = (name, o = {}) => { const fx = scratch({name}); fx.commit(fx.wt, {[`${name}.txt`]: 'x\n'}, 'work'); G(fx.repo, ['merge', '-q', '--ff-only', `change/${name}`]); fx.def = G(fx.repo, ['rev-parse', 'main']).trim(); return fx; };
+  const fake = (list = [], closeR = 'closed', onClose = null) => { const closed = []; return {closed, inPlace: () => list, close: ref => { closed.push(ref); onClose?.(); return {result: closeR}; }}; };
+  const run = (fx, o = {}) => B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', operation: {branch: `change/${fx.name}`}, sessions: fake(), ...o});
+  const cand = (r, b) => r.candidates.find(c => c.branch === b) ?? {};
+  const exists = (fx, ref) => Gsoft(fx.repo, ['rev-parse', '-q', '--verify', ref]) !== null;
+  // the operation's own release: a finished session of the change there is closed, then the worktree and branch go
+  let fx = merged('bc-ok'), sess = fake([{reference: 'w1', state: 'idle', profile: 'worker', label: {target: 'change bc-ok'}}]);
+  G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'nowhere.git')]);
+  let r = run(fx, {sessions: sess});
+  expect(p, r.status === 'assessed' && cand(r, 'change/bc-ok').result === 'removed' && !existsSync(fx.wt) && !exists(fx, 'refs/heads/change/bc-ok') && sess.closed.join() === 'w1' && r.closed.join() === 'w1', `the operation's release with a remote that local-only never queries: ${JSON.stringify(r).slice(0, 700)}`);
+  // a session still in a turn keeps the worktree
+  fx = merged('bc-run'); sess = fake([{reference: 'w2', state: 'running', profile: 'worker', label: {target: 'change bc-run'}}]); r = run(fx, {sessions: sess});
+  expect(p, cand(r, 'change/bc-run').result === 'kept' && /w2 is still in a turn/.test(cand(r, 'change/bc-run').reason) && existsSync(fx.wt) && !sess.closed.length, `a session in a turn: ${JSON.stringify(cand(r, 'change/bc-run'))}`);
+  // a session of another target there keeps it; the planner there keeps it
+  fx = merged('bc-oth'); r = run(fx, {sessions: fake([{reference: 'o1', state: 'idle', profile: 'worker', label: {target: 'idea other'}}])});
+  expect(p, /o1 of idea other is open there/.test(cand(r, 'change/bc-oth').reason) && existsSync(fx.wt), `another target's session: ${cand(r, 'change/bc-oth').reason}`);
+  // the completing session's own place: kept with D5's line
+  fx = merged('bc-own'); r = run(fx, {protectedPaths: [fx.wt]});
+  expect(p, cand(r, 'change/bc-own').reason === `kept: this session runs in it; close it, then answer \`remove worktree ${realpathSync(fx.wt)}\`` && existsSync(fx.wt) && exists(fx, 'refs/heads/change/bc-own'), `the completing session's place: ${cand(r, 'change/bc-own').reason}`);
+  fx = merged('bc-me'); r = run(fx, {me: 'me1', sessions: fake([{reference: 'me1', state: 'running', profile: 'planner', label: {target: 'change bc-me'}}])});
+  expect(p, /^kept: this session runs in it/.test(cand(r, 'change/bc-me').reason), `the completing session found there: ${cand(r, 'change/bc-me').reason}`);
+  // an ignored follow-up draft keeps the worktree and is reported by its path
+  fx = merged('bc-draft'); appendFileSync(join(fx.repo, '.git/info/exclude'), 'follow-ups/\n');
+  mkdirSync(join(fx.wt, 'follow-ups'), {recursive: true}); writeFileSync(join(fx.wt, 'follow-ups/2026-11-24-x.md'), 'draft\n');
+  r = run(fx);
+  expect(p, cand(r, 'change/bc-draft').reason === 'kept: it holds a draft not committed on ideas: follow-ups/2026-11-24-x.md' && existsSync(join(fx.wt, 'follow-ups/2026-11-24-x.md')), `an ignored draft: ${cand(r, 'change/bc-draft').reason}`);
+  // a dirty worktree, and an unmerged branch (listed, never removed)
+  fx = merged('bc-dirty'); writeFileSync(join(fx.wt, 'bc-dirty.txt'), 'changed\n'); r = run(fx);
+  expect(p, cand(r, 'change/bc-dirty').reason === 'dirty or recovery files present' && existsSync(fx.wt), `a dirty worktree: ${cand(r, 'change/bc-dirty').reason}`);
+  fx = scratch({name: 'bc-un'}); fx.commit(fx.wt, {'u.txt': 'u\n'}, 'unmerged'); r = run(fx);
+  expect(p, cand(r, 'change/bc-un').reason === 'unmerged: listed, never removed' && exists(fx, 'refs/heads/change/bc-un'), `an unmerged branch: ${cand(r, 'change/bc-un').reason}`);
+  // a ref that moves at the removal boundary is kept (it moves while the finished session is closed)
+  fx = merged('bc-move'); const tipBefore = G(fx.repo, ['rev-parse', 'change/bc-move']).trim();
+  r = run(fx, {sessions: fake([{reference: 'w3', state: 'idle', profile: 'worker', label: {target: 'change bc-move'}}], 'closed', () => G(fx.repo, ['update-ref', 'refs/heads/change/bc-move', G(fx.repo, ['commit-tree', `${tipBefore}^{tree}`, '-p', tipBefore, '-m', 'late'], {env: GENV}).trim()]))});
+  expect(p, cand(r, 'change/bc-move').reason === 'facts changed before removal' && existsSync(fx.wt), `a ref moved at the boundary: ${cand(r, 'change/bc-move').reason}`);
+  // the owner's release names a branch exactly; another merged branch is only listed; a family adds eligibility only
+  fx = merged('bc-owner'); G(fx.repo, ['branch', 'job/one', 'main']); G(fx.repo, ['branch', 'change/bc-owner2', 'main']);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-owner2 please', sessions: fake()});
+  expect(p, cand(r, 'change/bc-owner2').result === 'removed' && cand(r, 'change/bc-owner').result === 'kept' && /no release names it/.test(cand(r, 'change/bc-owner').reason) && !cand(r, 'job/one').branch, `the owner's release: ${JSON.stringify(r.candidates)}`);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['job/'], sessions: fake()});
+  expect(p, cand(r, 'job/one').result === 'kept' && exists(fx, 'refs/heads/job/one'), `a family adds eligibility only: ${JSON.stringify(cand(r, 'job/one'))}`);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['archive/'], sessions: fake()});
+  expect(p, r.status === 'stopped' && /archive\/ is refused/.test(r.reason), `an archive/ family: ${r.reason}`);
+  // the inventory changes nothing; the published mode stops until task 10.1; the CLI
+  const snap = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, dryRun: true, ownerWords: 'change/bc-owner', sessions: fake()});
+  expect(p, r.status === 'assessed' && snapshot(fx.repo) === snap && cand(r, 'change/bc-owner').reason === 'inventory only', `the inventory: ${JSON.stringify(r).slice(0, 400)}`);
+  r = B.cleanupBranches({repo: fx.repo, ownerWords: 'change/bc-owner', sessions: fake()});
+  expect(p, /^publishing-not-built/.test(r.reason) && snapshot(fx.repo) === snap, `the published mode: ${r.reason}`);
+  const c = nodeRun('bin/branch-cleanup.mjs', ['--dry-run', '--repo', fx.repo]);
+  expect(p, c.status === 0 && /branch-cleanup: assessed \(inventory\)/.test(c.out) && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.out}${c.err}`);
+  // the startup checkout is never erased: the command run from inside the released worktree keeps it
+  const su = merged('bc-start'), sc = nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--release', 'remove change/bc-start', '--json'], {cwd: su.wt, env: {PASEO_BIN: '/bin/false'}});
+  const sr = (() => { try { return JSON.parse(sc.out); } catch { return {candidates: []}; } })();
+  expect(p, /^kept: this session runs in it/.test(cand(sr, 'change/bc-start').reason ?? '') && existsSync(su.wt) && exists(su, 'refs/heads/change/bc-start'), `the startup checkout: ${sc.status} ${sc.out.slice(0, 400)}${sc.err.slice(0, 300)}`);
+  return p;
+});
+
+// ---- 14. osgk cleanup list: read-only, the four kinds of leftover, each with a recommendation and the applying command
+// (design D5; Automated Evidence 5).
+await group(14, 'cleanup list', async () => {
+  const p = [], L = await kmod('bin/lib/cleanup-list.mjs');
+  if (!L) { pending.push('cleanup list: not built yet'); return p; }
+  const fx = scratch({name: 'cl-m'}); fx.commit(fx.wt, {'m.txt': 'm\n'}, 'work'); G(fx.repo, ['merge', '-q', '--ff-only', 'change/cl-m']);
+  // an archived change, a worktree whose branch is gone, an unmerged branch
+  mkdirSync(join(fx.repo, 'openspec/changes/archive/2026-11-20-cl-old'), {recursive: true}); writeFileSync(join(fx.repo, 'openspec/changes/archive/2026-11-20-cl-old/proposal.md'), 'old\n');
+  G(fx.repo, ['add', '-A']); G(fx.repo, ['commit', '-qm', 'archive cl-old']);
+  G(fx.repo, ['worktree', 'add', '-q', '-b', 'change/cl-gone', join(fx.dir, 'gone'), 'main']); G(fx.repo, ['-C', join(fx.dir, 'gone'), 'checkout', '-q', '--detach']); G(fx.repo, ['branch', '-D', 'change/cl-gone']);
+  G(fx.repo, ['branch', 'change/cl-un', 'main']); G(fx.repo, ['commit-tree', 'main^{tree}', '-p', 'main', '-m', 'u'], {env: GENV}); const u = G(fx.repo, ['commit-tree', 'main^{tree}', '-p', 'main', '-m', 'u'], {env: GENV}).trim(); G(fx.repo, ['update-ref', 'refs/heads/change/cl-un', u]);
+  // an orphaned follow-up (for an archived change) and a proposed idea whose origin change was archived
+  commitIdeas(fx.repo, {'follow-ups/2026-11-24-orph.md': FU('2026-11-24-orph', 'cl-old', 'open'),
+    'follow-ups/2026-11-24-prop.md': FU('2026-11-24-prop', 'cl-old', 'open').replace('for: change cl-old', 'for: new idea: cl-next')});
+  const sessions = [{reference: 'pl1', state: 'idle', profile: 'planner', label: {target: 'change cl-m'}}, {reference: 'wk1', state: 'idle', profile: 'worker', label: {target: 'change cl-old'}}, {reference: 'ot1', state: 'idle', profile: 'worker', label: {target: 'change cl-un'}}];
+  const snap = snapshot(fx.repo), r = L.cleanupList({repo: fx.repo, open: () => sessions});
+  const of = k => r.items.filter(x => x.kind === k), text = L.renderCleanupList(r);
+  expect(p, snapshot(fx.repo) === snap, 'cleanup list changed a ref or a file');
+  const br = of('branch').find(x => /change\/cl-m /.test(x.what)), un = of('branch').find(x => /change\/cl-un /.test(x.what));
+  expect(p, br?.recommendation === 'remove' && br.command === 'osgk branch-cleanup --local-only --release "remove change/cl-m"' && un?.command === null && /never removed/.test(un?.recommendation), `branches: ${JSON.stringify(of('branch'))}`);
+  expect(p, of('worktree').some(x => /gone/.test(x.what) && /worktree remove/.test(x.command)), `a worktree whose branch is gone: ${JSON.stringify(of('worktree'))}`);
+  const ss = of('session');
+  expect(p, ss.length === 2 && ss.some(x => /^planner session pl1 of change cl-m/.test(x.what) && /once cleanup has reported/.test(x.recommendation) && x.command === 'osgk session close pl1 --owner-words "close pl1"') && ss.some(x => /wk1 of change cl-old/.test(x.what) && /archived/.test(x.why)) && !ss.some(x => /ot1/.test(x.what)), `sessions of closed targets: ${JSON.stringify(ss)}`);
+  expect(p, of('follow-up').some(x => /2026-11-24-orph/.test(x.what) && /follow-up point 2026-11-24-orph .*follow-up drop 2026-11-24-orph/.test(x.command)), `an orphaned follow-up: ${JSON.stringify(of('follow-up'))}`);
+  expect(p, of('proposed idea').some(x => /cl-next/.test(x.what) && x.command === 'osgk follow-up drop 2026-11-24-prop --owner "<words>"'), `a proposed idea: ${JSON.stringify(of('proposed idea'))}`);
+  expect(p, r.items.every(x => x.why && x.recommendation) && /read-only: nothing was changed/.test(text), `every item has why and a recommendation: ${text}`);
+  const f = L.cleanupList({repo: fx.repo, for: 'cl-m', open: () => []}).items.find(x => /change\/cl-m /.test(x.what));
+  expect(p, /operation's own cleanup/.test(f?.recommendation) && f.command === null, `--for: ${JSON.stringify(f)}`);
+  const c = nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo, '--json'], {env: {PASEO_BIN: '/bin/false'}});
+  expect(p, c.status === 0 && JSON.parse(c.out).schema === 'osgk-cleanup-list/v1' && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.err.slice(0, 300)}`);
   return p;
 });
 

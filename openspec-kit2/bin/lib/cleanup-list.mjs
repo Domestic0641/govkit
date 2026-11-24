@@ -1,0 +1,75 @@
+// osgk cleanup list (C6 design D5): the read-only inventory of leftovers that `sessions.cleanup` lists for the owner. It
+// composes branch-cleanup's inventory, the open sessions of closed targets with the finished target's planner, the orphaned
+// follow-ups and the proposed ideas whose origin closed. Each item: what it is, why it looks finished, one recommendation and
+// the exact command that applies a yes. It changes no ref, file or session. Node built-ins only.
+import {existsSync} from 'node:fs';
+import {cleanupBranches, worktrees} from './branch-cleanup.mjs';
+import {listFollowUps} from './follow-ups.mjs';
+import {loadChanges, resolveTarget, ideasRead} from './state.mjs';
+import {git} from './git-store.mjs';
+import {readSession} from '../session.mjs';
+import {hostOpen, hostByTarget} from './session-adapter.mjs';
+import {basename} from 'node:path';
+
+export const SCHEMA = 'osgk-cleanup-list/v1';
+const short = c => (c ?? 'none').slice(0, 9);
+const q = s => `"${String(s).replace(/"/g, '\\"')}"`;
+
+// opts: {repo, for: <change name> | null, open (() -> the open sessions [{reference, state, profile, label, name}]), env}
+export function cleanupList({repo, for: name = null, open = null, env = process.env}) {
+  const items = [], primary = worktrees(git(repo, ['rev-parse', '--show-toplevel']).trim())[0].path;
+  const inv = cleanupBranches({repo: primary, dryRun: true, sessions: {inPlace: () => [], close: () => ({result: 'refused'})}, env});
+  const own = name ? `change/${name}` : null, ro = inv.defaultBranch ? {defaultRef: `refs/heads/${inv.defaultBranch}`} : {};
+  // 1. branches and worktrees
+  for (const c of inv.candidates) {
+    if (c.branch === own) { items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: 'the branch this completion integrates', recommendation: 'removed by the operation\'s own cleanup at integration', command: null}); continue; }
+    if (c.merged) items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: `merged into ${inv.defaultBranch}`, recommendation: 'remove', command: `osgk branch-cleanup --local-only --release ${q(`remove ${c.branch}`)}`});
+    else items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: `not merged into ${inv.defaultBranch}`, recommendation: 'keep: an unmerged branch is never removed', command: null});
+  }
+  for (const t of worktrees(primary).slice(1)) {
+    if (t.branch && git(primary, ['rev-parse', '-q', '--verify', `refs/heads/${t.branch}`], {soft: true}) !== null) continue;
+    if (t.branch && inv.candidates.some(c => c.branch === t.branch)) continue;
+    items.push({kind: 'worktree', what: `worktree ${t.path}${t.branch ? ` (branch ${t.branch} is gone)` : ` (detached at ${short(t.tip)})`}`, why: t.branch ? 'its branch is gone' : 'it holds no branch', recommendation: existsSync(t.path) ? 'remove it once nothing in it is needed' : 'prune it: the folder is missing', command: existsSync(t.path) ? `git -C ${q(primary)} worktree remove ${q(t.path)}` : `git -C ${q(primary)} worktree prune`});
+  }
+  // 2. open sessions of closed targets, with the finished target's planner
+  let changes = []; try { changes = loadChanges(primary, ro); } catch { /* none readable */ }
+  // the host's open sessions: one listing; labels are read only for the targets that can be closed leftovers (the --for change,
+  // a merged change branch, or a closed change that an open session's folder names), one labelled search each
+  const merged = c => inv.candidates.some(b => b.branch === `change/${c}` && b.merged);
+  let opened = [];
+  try {
+    if (open) opened = open();
+    else {
+      const host = hostOpen(env), folders = new Set(host.map(h => basename(String(h.place ?? ''))));
+      const targets = [...new Set([name, ...changes.filter(c => merged(c.name) || (['archived', 'withdrawn'].includes(c.state) && folders.has(c.name))).map(c => c.name)].filter(Boolean))];
+      const live = new Set(host.map(h => h.reference)), seen = new Set();
+      for (const t of targets) for (const ref of hostByTarget(`change ${t}`, env)) if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env)); }
+    }
+  } catch { /* no host */ }
+  for (const s of opened) {
+    if (!['running', 'idle'].includes(s.state)) continue;
+    const m = /^change (.+)$/.exec(s.label?.target ?? ''); if (!m) continue;
+    const c = changes.find(x => x.name === m[1]), state = c?.state;
+    if (!(m[1] === name || ['archived', 'withdrawn'].includes(state) || merged(m[1]))) continue;
+    const planner = s.profile === 'planner';
+    items.push({kind: 'session', what: `${planner ? 'planner ' : ''}session ${s.reference}${s.name ? ` (${s.name})` : ''} of change ${m[1]}`, why: m[1] === name ? 'the target this completion finishes' : `change ${m[1]} is ${state ?? 'merged'}`,
+      recommendation: planner ? 'close it once cleanup has reported' : s.state === 'running' ? 'keep until its turn ends, then close it' : 'close it', command: `osgk session close ${s.reference} --owner-words ${q(`close ${s.reference}`)}`});
+  }
+  // 3. orphaned follow-ups; 4. proposed ideas whose origin closed and that nothing took up
+  let fus = []; try { fus = listFollowUps({repo: primary, filters: {orphaned: true}, opts: ro}); } catch { /* no ideas branch */ }
+  for (const x of fus) items.push({kind: 'follow-up', what: `follow-up ${x.id} for ${x.for}: ${x.summary}`, why: 'its destination is closed, archived or unknown', recommendation: 'point it at an open target, or drop it', command: `osgk follow-up point ${x.id} "<idea or change>" --owner-words "<words>" | osgk follow-up drop ${x.id} --owner "<words>"`});
+  let ideasRef = null; try { ideasRef = ideasRead(primary, ro); } catch { /* none */ }
+  let props = []; try { props = ideasRef ? listFollowUps({repo: primary, filters: {newIdea: true}, opts: ro}) : []; } catch { /* none */ }
+  for (const x of props) {
+    const [kind, ...rest] = String(x.origin ?? '').split(' '); if (!['idea', 'change'].includes(kind)) continue;
+    let t; try { t = resolveTarget(primary, kind, rest.join(' '), ro, {changes, ideas: ideasRef}); } catch { continue; }
+    const closed = kind === 'change' ? ['archived', 'withdrawn'].includes(t.state) : t.closing === true;
+    if (closed) items.push({kind: 'proposed idea', what: `proposed idea ${x.for.replace(/^new idea: /, '')} (follow-up ${x.id})`, why: `its origin ${x.origin} has closed and nothing took it up`, recommendation: 'drop it, or keep it for a new idea', command: `osgk follow-up drop ${x.id} --owner "<words>"`});
+  }
+  return {schema: SCHEMA, for: name, defaultBranch: inv.defaultBranch, items, note: 'read-only: nothing was changed; each item is removed only on your answer naming it'};
+}
+export function renderCleanupList(r) {
+  if (!r.items.length) return `cleanup list${r.for ? ` (for change ${r.for})` : ''}: nothing left over. ${r.note}`;
+  return [`cleanup list${r.for ? ` (for change ${r.for})` : ''}: ${r.items.length} item${r.items.length > 1 ? 's' : ''}. ${r.note}`,
+    ...r.items.map((x, i) => `${i + 1}. ${x.kind} · ${x.what}\n   why: ${x.why}\n   recommendation: ${x.recommendation}${x.command ? `\n   applies a yes: ${x.command}` : ''}`)].join('\n');
+}

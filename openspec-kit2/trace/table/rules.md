@@ -583,6 +583,10 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 8.2 | rule · restored | Words put back from before M1: "An item the owner does not answer stays, and is listed again at the next cleanup.". | finding R1-11 of the independent reading (session 1) |
 | 9.1 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "The owner may ask for the list at any time, outside an integration. … Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". … Nothing is removed without that answer, and no background process watches for leftovers." | The owner may ask for the leftover list outside an integration; `osgk cleanup list` takes it read-only. | change `change-complete-and-review-dispose` (item C6), design D5: the owner's confirmation of the paragraph as written |
+
 ## review.correction-routing
 
 Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: `review.dispose` routes corrections on every run. Only one action cites it. It is kept as a rule and not folded into that card, for this reason: other text names it by its id for sessions that have no card of `review.dispose`: the always-on rule `routing.feedback` ("No authority"), the pasted rule `recovery.bounded` and the command `ledger-query`. Its one-disposer sentence and local-finding clause are the owner's design of 2026-10-26.

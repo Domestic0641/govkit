@@ -115,16 +115,16 @@ D1, D3 and D4 are the specification.
 
 D5 is the specification.
 
-- [ ] 7.1 Build `branch-cleanup`: v1's Git guards ported, the two releases rebuilt, and the session guard on K's session interface. Every git call runs with `-C <primary checkout>`. A worktree that is the completing session's place is kept and reported. Remove F's "Not built yet" paragraph. Proof:
+- [x] 7.1 Build `branch-cleanup`: v1's Git guards ported, the two releases rebuilt, and the session guard on K's session interface. Every git call runs with `-C <primary checkout>`. A worktree that is the completing session's place is kept and reported. Remove F's "Not built yet" paragraph. Proof:
   - the carried `branch-cleanup` cases (Automated Evidence 2) pass;
   - a session still in a turn keeps the worktree;
   - the completing session's own place is kept with D5's report line;
   - a worktree holding an uncommitted follow-up draft under its ignored path is kept and reported.
 
   Depends on: 6.3.
-- [ ] 7.2 Build the session part of cleanup, and wire `branch-cleanup` into `integrate` in place of 6.1's stub. Proof: Automated Evidence 4's cleanup half: finished sessions are closed, the planner is kept and listed, a worktree with an open session is kept, and the other leftovers are listed. Depends on: 7.1.
-- [ ] 7.3 Build `osgk cleanup list [--for <name>] [--json]` (read-only, D5) and print it from `change.complete`'s start and the route's report. Add the "On request" paragraph to F's `sessions.cleanup` exactly as D5 quotes it, traced in `rules.md` with the owner's confirmation as its source. Add a helper entry `cleanup` to F for `osgk cleanup list`. Proof: Automated Evidence 5: the four kinds, each with a recommendation and the exact applying command; no ref, file or session is changed. Depends on: 7.2.
-- [ ] 7.4 Run the checkers. Commit this group.
+- [x] 7.2 Build the session part of cleanup, and wire `branch-cleanup` into `integrate` in place of 6.1's stub. Proof: Automated Evidence 4's cleanup half: finished sessions are closed, the planner is kept and listed, a worktree with an open session is kept, and the other leftovers are listed. Depends on: 7.1.
+- [x] 7.3 Build `osgk cleanup list [--for <name>] [--json]` (read-only, D5) and print it from `change.complete`'s start and the route's report. Add the "On request" paragraph to F's `sessions.cleanup` exactly as D5 quotes it, traced in `rules.md` with the owner's confirmation as its source. Add a helper entry `cleanup` to F for `osgk cleanup list`. Proof: Automated Evidence 5: the four kinds, each with a recommendation and the exact applying command; no ref, file or session is changed. Depends on: 7.2.
+- [x] 7.4 Run the checkers. Commit this group.
 
 ## 8. `review.dispose`
 

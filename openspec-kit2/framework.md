@@ -2143,6 +2143,8 @@ End every integration into the default branch with cleanup, after the integratio
 
 **A later answer.** The owner's reply to a list in a closing message is an ordinary owner message. Apply each answer through the same commands: `branch-cleanup` for a branch or a worktree, with the owner's words as the release; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea. An item the owner does not answer stays, and is listed again at the next cleanup.
 
+**On request.** The owner may ask for the list at any time, outside an integration. Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". Nothing is removed without that answer, and no background process watches for leftovers.
+
 **Report.** The closing message reports every candidate as removed, or as kept with the command's own reason, and says what became of the local default branch.
 
 **Kit source:**
@@ -4521,8 +4523,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `./osgk branch-cleanup`, which does this work.
-
 Run by `integrate` after verified publication, or by `integrate` in its local-only mode; run read-only before an integrating action's last owner stop, to take the inventory; and run by the agent to apply the owner's answer to a cleanup list (`sessions.cleanup`). Except for a withdrawn change (below), acts only after verified integration: completion tip and accepted checkpoint present in the result, exact parents, clean worktree, no recovery artifacts, no other worktree or running session needing the branch, no unresolved Git operation. The clean worktree it asks for is the worktree of the branch it removes, never the checkout it runs from. It removes a branch only on one of two releases. The operation's own release covers the integrated branch and that branch's worktree, whichever session created them. The owner's release names a branch exactly, in the owner's words. A branch or a worktree that neither release covers is reported and preserved, and is never removed to satisfy cleanup. The other leftovers (other branches already merged, and worktrees whose branch is gone or merged) are listed for the owner at every integration, each with its tip, its worktree and one recommendation, and removed only on the owner's release (`sessions.cleanup`); listing or removing them is never a prerequisite or an acceptance condition of `change.complete`. An unmerged branch is listed and never removed, with one exception: a change withdrawn before completion. On the owner's release naming a withdrawn change, it first creates the branch `archive/change/<name>` at the observed tip of `change/<name>` and verifies it, so that the idea ledger's `became` link still resolves. Where the change branch was published, it publishes the archive branch too, under the publication policy, before the remote `change/<name>` is deleted. Only then does it remove `change/<name>` and its worktree. The guards that apply to a withdrawn change are: the archive branch verified at the observed tip, a clean worktree of that branch, no recovery artifacts, no other worktree or running session needing the branch, and no unresolved Git operation. The integration guards (completion tip, accepted checkpoint, exact parents) do not apply to it, since its branch is unmerged. `archive/` branches are never removed, and they are not active changes (`active-changes`). A caller may add branch families for one run (`--eligible-prefix <prefix/>`): `archive` prefixes are refused, the default branch is never selected, and every guard still applies; `integrate` passes the declared prefixes only to its cleanup after publication. It removes branches and worktrees only: sessions are closed by `osgk session close` and follow-ups are changed by `osgk follow-up`.
 
 **The primary checkout.** It also brings the primary checkout's default branch up to date when it can, and says when it cannot. If it kept the primary checkout as it was, it says why, and what is left to do: bring its default branch up to date once the checkout is clean and on the default branch.
@@ -4531,7 +4531,7 @@ Run by `integrate` after verified publication, or by `integrate` in its local-on
 Removes the worktree and deletes the merged local branch without force; deletes the branch's remote copy when its tip is the one observed and the published default contains it, except on a route that publishes nothing, as `change.complete`'s local-only route, which makes no remote query and changes nothing remote; and may fast-forward an idle, clean primary checkout that is not the caller. Idle means that the checkout has no unfinished Git operation. Run from the primary checkout, it brings that checkout's default branch up to date itself, by a fast-forward, when the checkout is clean and on the default branch; a primary checkout that is not clean, or is on another branch, is kept as it is and reported with the reason. Clean means that no tracked file of the checkout has a change, staged or not, whichever session made it. An untracked file counts only when the update would write over it. A retained local default is a note for the owner, never a stop. Failure or uncertainty retains the branch and worktree and reports branch, tip, cleanliness, publication state, failed operation and recovery owner. On the owner's release of a withdrawn change, creates and verifies `archive/change/<name>` at the observed tip, publishes it first where the change branch was published, and only then removes the worktree and deletes `change/<name>`. The local branch is deleted with force, because it is unmerged, and only after the archive branch has been verified at the same tip; the remote copy is deleted only when its tip is the one observed; when the archive branch cannot be created, verified or published, the change branch and worktree are kept and reported. Every candidate is reported as removed, or as kept with the reason. The inventory run is read-only.
 
 **Kit source:**
-`conversion/frame/distillation.md` G37 (R280, R394, R515, R516, R533, R534, R2117, R2118, R2119, R2260); `conversion/frame/catalogue-additions.md` `command:branch-cleanup`. The withdrawn-change exception: item P (owner, 2026-11-17, placement decision, condition 3; change `adopt-placement-decision`, design D5), which keeps the tip on a branch so that other hosts fetch it. The sentences on what clean (Definition: Q7; Effects: Q2) and idle (Effects: Q9) mean are the owner's answers (a) to Q2, Q7 and Q9 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6).
+`conversion/frame/distillation.md` G37 (R280, R394, R515, R516, R533, R534, R2117, R2118, R2119, R2260); `conversion/frame/catalogue-additions.md` `command:branch-cleanup`. The withdrawn-change exception: item P (owner, 2026-11-17, placement decision, condition 3; change `adopt-placement-decision`, design D5), which keeps the tip on a branch so that other hosts fetch it. The sentences on what clean (Definition: Q7; Effects: Q2) and idle (Effects: Q9) mean are the owner's answers (a) to Q2, Q7 and Q9 (owner, 2026-11-18; `roadmaps/action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6). Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6, design D5) as `openspec-kit2/bin/branch-cleanup.mjs`: today's Git guards ported, the two releases and the session guard rebuilt on the session interface, which removed the "Not built yet" paragraph; the remote copy and the published local default come with the publishing route of the same change, and the withdrawn-change exception last.
 
 ## chain-reader · Chain reader
 
@@ -4594,6 +4594,25 @@ Pushes one ref without force, when the policy permits it; a fetch updates remote
 
 **Kit source:**
 Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H14 (`docs/rule-mechanics.md`, "Future helper candidates"; "Checkpoint publish and receive"). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Still needed (M218, M221)". The rows of `homes.md` that use it: M218, M221.
+
+## cleanup · Cleanup list
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**What it is for.** `osgk cleanup list [--for <name>] [--json]` takes the leftover inventory that rule `sessions.cleanup` lists for the owner: `change.complete`'s start and the archived route's report run it, and the agent runs it directly when the owner asks. It composes `branch-cleanup`'s inventory (merged branches, worktrees whose branch is gone, unmerged branches with no removal recommended), the open sessions of closed targets with the finished target's planner, `osgk follow-up list --orphaned`, and the proposed ideas whose origin closed and that nothing took up. With `--for <name>`, change `<name>`'s own branch is reported as removed by the operation's cleanup.
+
+**What each item carries.** What it is, why it looks finished, one recommendation, and the exact command that applies a yes: `osgk branch-cleanup --local-only --release "<words>"`, `osgk session close <ref> --owner-words "<words>"`, or `osgk follow-up drop|point`.
+
+**Effects:**
+Read-only; it changes no ref, file or session.
+
+**Kit source:**
+Change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6), design D5, with the owner's confirmation of the "On request" paragraph of `sessions.cleanup`. Built by the same change as `openspec-kit2/bin/cleanup.mjs`, with its library `openspec-kit2/bin/lib/cleanup-list.mjs`.
 
 ## execution-stop · Execution stop
 

@@ -3,6 +3,7 @@
 // the one completion commit, commits the follow-up answers and the realized disposition onto `ideas`, runs `integrate` and
 // prints the report. A re-run after its commit makes no second commit. Returns {refusal} or {output, exit, commit}; the
 // caller (action.mjs) turns a refusal into its Refusal. Node built-ins only.
+import {cleanupLine} from './complete.mjs';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
@@ -44,7 +45,7 @@ function ideasStep({wt, slug, me, dec, r, name}) {
   try { const c = commit({repo: wt, files: prep.files, msg}); return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`}; }
   catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
 }
-function report({name, made, ideas, ir, wt, repo, defaultRef}) {
+function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = process.env}) {
   const st = archiveState(wt, name), out = [];
   out.push(ir.status === 'integrated' || ir.status === 'already-integrated' ? `result: change ${name} is archived and integrated into ${ir.defaultBranch} (${ir.status}).` : `result: change ${name} is archived and committed; integration stopped (${ir.code}).`);
   out.push(`completion commit: ${made}`, ideas, renderIntegrate(ir), `archive: ${st.archived ?? 'none'}`);
@@ -52,15 +53,22 @@ function report({name, made, ideas, ir, wt, repo, defaultRef}) {
   const by = new Map(); for (const x of done) if (!by.has(x.id) || x.uncommitted) by.set(x.id, x);
   const fu = [...by.values()], next = fu.filter(x => x.status === 'open' && /take (it )?up|next/i.test(x.authority ?? '')), rest = fu.filter(x => !next.includes(x) && x.status !== 'dropped'), dropped = fu.filter(x => x.status === 'dropped');
   out.push(fu.length ? 'follow-ups the change raised:' : 'follow-ups the change raised: none', ...[...next, ...rest, ...dropped].map((x, i) => `${i + 1}. ${x.id} · ${x.status} · for ${x.for} · ${x.summary}`));
-  out.push(`remains: ${ir.status === 'integrated' || ir.status === 'already-integrated' ? 'cleanup (branch-cleanup is not built yet, C6 group 7); publication under the policy' : `integration: ${ir.reason}`}.`);
+  // the session part of cleanup (D5): the change's finished sessions were closed by branch-cleanup; the planner is listed
+  const closed = ir.cleanup?.closed ?? [];
+  out.push(`sessions closed: ${closed.length ? closed.join(', ') : 'none'}`);
+  out.push(planner ? `the planner session ${planner}: recommendation: close it once this cleanup has reported; it is closed only on your answer naming it (osgk session close ${planner} --owner-words "<your words>")` : 'the planner session: none found open');
+  const kept = (ir.cleanup?.candidates ?? []).filter(c => c.result !== 'removed');
+  if (ir.status === 'integrated' || ir.status === 'already-integrated') out.push(cleanupLine(repo, name, env));
+  out.push(`remains: ${ir.status === 'integrated' || ir.status === 'already-integrated' ? (kept.length ? `kept by cleanup: ${kept.map(c => `${c.branch} (${c.reason})`).join('; ')}` : 'nothing kept by cleanup') : `integration: ${ir.reason}`}.`);
   return out.join('\n');
 }
 
 // The archived route. opts: {place, name, slug, label, r, dec, me, env, defaultRefOf}.
-export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env}) {
+export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions}) {
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
   const wt = ad.wt, def = qualifiedDefault(repo);
+  const plannerOf = () => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } };
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});
@@ -73,8 +81,8 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       if (ideas.refused) return refuse(/^follow-up-moved/.test(ideas.refused) ? 'follow-up-moved' : 'ideas-not-committed', 'retry-safe', `${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(tip)} is kept; run the route again.`);
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
-      const ir = integrate({repo, name, completion: tip, env});
-      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
+      const ir = integrate({repo, name, completion: tip, env, me: me.reference, protectedPaths: [place.top ?? wt], sessions});
+      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
     }
     // 3. primary-dirty, under a local-only policy, before any commit (safeguard 3)
     if (integrationMode(repo).mode === 'local-only') {
@@ -93,8 +101,8 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
     const out = [`committed the completion commit ${made} on change/${name}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`];
     const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
     if (ideas.refused) return {output: [...out, `${/^follow-up-moved/.test(ideas.refused) ? '' : 'ideas-not-committed (retry-safe): '}${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(made)} is kept; run ./osgk change.complete --route archived again: it resumes from the ideas commit.`].join('\n'), exit: 1, commit: made};
-    const ir = integrate({repo, name, completion: made, env});
-    out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref}));
+    const ir = integrate({repo, name, completion: made, env, me: me.reference, protectedPaths: [place.top ?? wt], sessions});
+    out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env}));
     return {output: out.join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: made, integrate: ir};
   };
   try { return withTargetLock(repo, `${label.target}#complete`, go, {env}); }

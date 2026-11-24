@@ -142,6 +142,10 @@ export function hostName(id, env = process.env) {
   const list = json(paseo(['ls', '--all', '-g', '--json'], env)) ?? [];
   return list.find(x => x.id === id)?.name ?? null;
 }
+// The references of every session the host has open (not closed), read once.
+export function hostOpen(env = process.env) {
+  return (json(paseo(['ls', '-g', '--json'], env)) ?? []).map(x => ({reference: x.id, place: x.cwd ?? null}));
+}
 export function hostByTarget(target, env = process.env) {
   return (json(paseo(['ls', '--all', '-g', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
 }

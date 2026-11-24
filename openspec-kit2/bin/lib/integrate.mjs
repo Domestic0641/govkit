@@ -4,6 +4,7 @@
 // branch, otherwise `merge --ff-only` in that checkout, which must be clean (v1's advanceLocalDefault rule). Publishing is
 // task 10.1's; until then a publishing setting stops with nothing merged. `branch-cleanup` is called through a stub until
 // group 7. Node built-ins only.
+import {cleanupBranches, renderCleanup} from './branch-cleanup.mjs';
 import {existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {git, revParse, isAncestor, readAt, listAt} from './git-store.mjs';
@@ -100,27 +101,36 @@ export function followUpsOpen(repo, name, opts = {}) {
   const all = [...by.values()];
   return {raised: all.filter(x => x.origin === `change ${name}` && x.status === 'unconfirmed'), open: all.filter(x => x.status === 'open' && x.for === `change ${name}`)};
 }
-// The branch-cleanup stub (until group 7 builds it).
-export const cleanupStub = () => ({status: 'not run', reason: 'branch-cleanup is not built yet (C6 group 7)'});
+// A cleanup that does nothing (a caller that wants integration only, as the integrate checks).
+export const cleanupStub = () => ({status: 'not run', reason: 'cleanup not requested', candidates: [], closed: []});
+// The operation's cleanup after a verified local-only integration (D5): the operation's own release covers change/<name> and its
+// worktree; the completing session's place is protected. A failing or unsure cleanup keeps what it could not remove; it never
+// makes the integration fail.
+export const operationCleanup = ({repo, name, env, me = null, protectedPaths = [], sessions}) => r => {
+  try { return cleanupBranches({repo, localOnly: true, defaultBranch: r.defaultBranch, integrationTip: revParse(repo, `refs/heads/${r.defaultBranch}`), operation: {branch: `change/${name}`}, me, protectedPaths, sessions, env}); }
+  catch (e) { return {status: 'partial', reason: `cleanup failed: ${e.message.split('\n')[0]}; nothing was undone`, candidates: [], closed: []}; }
+};
 
 const result = (o, extra = {}) => ({schema: SCHEMA, status: 'stopped', name: o.name ?? null, completion: o.completion ?? null, mode: null, defaultBranch: null,
   defaultTip: null, checkedDefault: null, merge: null, paths: [], publication: 'not-attempted', cleanup: null, code: null, reason: null, ...extra});
 const stop = (r, code, kind, reason) => Object.assign(r, {status: 'stopped', code: `${code} (${kind})`, reason});
 
 // osgk integrate <name> --completion <commit>. opts: {repo, name, completion, env, remote, cleanup}.
-export function integrate({repo, name, completion, env = process.env, remote = 'origin', cleanup = cleanupStub}) {
+export function integrate({repo, name, completion, env = process.env, remote = 'origin', me = null, protectedPaths = [], sessions, cleanup = operationCleanup({repo, name, env, me, protectedPaths, sessions})}) {
   const r = result({name, completion});
   try {
     if (!NAME.test(name ?? '')) return stop(r, 'usage', 'retry-safe', 'a change name is needed');
     if (!EXACT.test(completion ?? '') || revParse(repo, completion) !== completion) return stop(r, 'usage', 'retry-safe', 'the exact 40-character completion commit is needed');
     const source = revParse(repo, `refs/heads/change/${name}`);
-    if (source !== completion) return stop(r, 'source-moved', 'stop', `change/${name} is at ${short(source)}, not the completion commit ${short(completion)}; nothing was merged`);
+    // a repeat after the operation's cleanup removed change/<name>: only a completion already in the default passes (below)
+    if (source !== completion && source !== null) return stop(r, 'source-moved', 'stop', `change/${name} is at ${short(source)}, not the completion commit ${short(completion)}; nothing was merged`);
     const md = integrationMode(repo, remote); r.mode = md.mode;
     const def = qualifiedDefault(repo, {remote});
     if (md.mode !== 'local-only' || !def.ref.startsWith('refs/heads/')) return stop(r, 'publishing-not-built', 'stop', `${md.why}: integrate's publishing path is not built yet (C6 task 10.1); nothing was merged`);
     r.defaultBranch = def.ref.slice(11); r.defaultTip = revParse(repo, def.ref);
     // The idempotent repeat: the completion is already in the default.
     if (isAncestor(repo, completion, r.defaultTip)) { Object.assign(r, {status: 'already-integrated', reason: `${short(completion)} is already contained in ${r.defaultBranch} at ${short(r.defaultTip)}`}); r.cleanup = cleanup(r); return r; }
+    if (source === null) return stop(r, 'source-moved', 'stop', `change/${name} is gone and ${short(completion)} is not in ${r.defaultBranch}; nothing was merged`);
     const ce = completionEntryAt(repo, completion, name);
     if (!ce.ok) return stop(r, 'no-check-record', 'stop', `${ce.why}; nothing was merged`);
     r.checkedDefault = ce.checkedDefault;
@@ -154,5 +164,5 @@ export function renderIntegrate(r) {
     ...(r.defaultBranch ? [`default ${r.defaultBranch} at ${r.defaultTip}${r.checkedDefault ? ` (checked ${r.checkedDefault})` : ''}`] : []),
     ...(r.merge ? [`merge ${r.merge}${r.moved ? `, moved by ${r.moved}${r.holder ? ` in ${r.holder}` : ''}` : ''}`] : []),
     ...(r.paths.length ? [`paths (${r.paths.length}): ${r.paths.join(', ')}`] : []),
-    `publication: ${r.publication}`, ...(r.cleanup ? [`branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
+    `publication: ${r.publication}`, ...(r.cleanup ? [r.cleanup.schema ? renderCleanup(r.cleanup) : `branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
 }

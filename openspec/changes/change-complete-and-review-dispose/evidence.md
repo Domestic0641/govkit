@@ -241,3 +241,77 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - On the quieter pairs (load 3 to 6), the differences are −1.0, +1.7, 0.0, −0.2, +0.7, +0.4 and −5.4 s. The mean difference is within the base spread.
 - **Case groups that moved, and the cause:** none attributable. Group 6 adds and replaces no `check-execute` case: its cases are in `check-complete` groups 11 and 12. The shared changes (`draftPaths`, the archived lineage, `record write`) run only when a worktree holds `ideas` files, after an archive, or under a `change.complete` label.
 - **Return to the planner:** not required. No slowdown beyond the base spread remains unexplained by load, and `check-execute` stayed under 60 s inside `check-all.mjs`.
+
+## 7.1 `branch-cleanup`
+
+- **Built:** `K/bin/branch-cleanup.mjs` and `K/bin/lib/branch-cleanup.mjs` (`osgk branch-cleanup [--local-only] [--release "<owner's words>"] [--eligible-prefix <p/>]... [--dry-run] [--json]`, exit 0, 1 or 2).
+  - **Ported from v1:** the eligible branch families and `--eligible-prefix`, where `archive/` is refused. Also ported: the exact tips, locked, missing, prunable, nested and foreign worktrees, unresolved Git operations, dirty or ignored files, the startup checkout, and the recheck at the removal boundary.
+  - **The releases:** there are two. One is the operation's own (`{branch: change/<name>}`, passed by `integrate`). The other is the owner's words, which must name the branch as a whole word. There is no JSON release file. A merged branch that no release names is only listed.
+  - **The session guard,** built on K's session interface (`session find`, `session close`, session places):
+    - the change's finished sessions in the worktree are closed;
+    - a session still in a turn keeps the worktree;
+    - so does another target's session, or the planner;
+    - the completing session's own place, and the startup checkout, are kept with "kept: this session runs in it; close it, then answer `remove worktree <path>`".
+  - An uncommitted `follow-ups/` or `ideas/` draft keeps the worktree and is reported by its path.
+  - Every git call runs with `-C <primary checkout>`.
+  - The published mode stops with `publishing-not-built` until task 10.1. `--dry-run` is the read-only inventory.
+- **F:** the "Not built yet" paragraph is removed, and a built-by sentence is added to the Kit source. `osgk.mjs` and `install-manifest.txt` list the command.
+- **Proof:** `check-complete` group 13 passes. It covers:
+  - the operation's release, with a remote that local-only never queries;
+  - a session in a turn, another target's session, and the completing session found in the worktree;
+  - the completing session's place, with D5's line;
+  - an ignored follow-up draft;
+  - a dirty worktree;
+  - an unmerged branch, which is listed and never removed;
+  - a ref moved at the removal boundary, which is kept;
+  - the owner's release naming one branch exactly, while another merged branch is only listed;
+  - a family adds eligibility only, and `archive/` is refused;
+  - the inventory and the published-mode stop, which change nothing;
+  - the command run from inside the released worktree, which keeps it (the startup checkout).
+- **Not built here:** the withdrawn-change (`archive/change/<name>`) exception, as the proposal allows.
+
+## 7.2 The session part of cleanup, and `branch-cleanup` in `integrate`
+
+- **Wiring:** `integrate`'s default cleanup is now `operationCleanup`. It runs `branch-cleanup` local-only after a verified integration and after an `already-integrated` repeat, with the operation's release for `change/<name>`. The completing session's reference and place are protected. A failed cleanup is reported and never fails the integration.
+- **`integrate` fix:** a repeat after the cleanup has removed `change/<name>` used to stop with `source-moved`. It now reports `already-integrated` when the completion is in the default. When the completion is not in the default, it still stops with `source-moved`.
+- **Report:** the archived route's report lists:
+  - the sessions closed;
+  - the planner session, with the recommendation to close it once cleanup has reported and the command for an answer naming it;
+  - every item cleanup kept, with its reason;
+  - the cleanup list.
+- **Proof:**
+  - `check-complete` group 12: the route's report keeps the change's worktree as the completing session's place, with D5's line, and prints the session lines and the cleanup list.
+  - `check-complete` group 11: the command's repeat removes `change/in-ok` and its worktree on the operation's release, and a further repeat is still `already-integrated`.
+  - Group 13 covers closing a finished session and keeping a worktree that holds an open session or a draft.
+- **Limitation:** the planner line in the route's report is shown only as "none found open". The case with an open planner is covered by group 13's guard (a planner in the worktree keeps it) and by group 14's listing. It is not covered through the route's own report.
+
+## 7.3 `osgk cleanup list`
+
+- **Built:** `K/bin/cleanup.mjs` and `K/bin/lib/cleanup-list.mjs`. The command is read-only. It composes:
+  - the `branch-cleanup` inventory: merged branches, unmerged branches with no removal recommended, and worktrees whose branch is gone;
+  - the open sessions of closed targets, with the planner;
+  - the orphaned follow-ups;
+  - the proposed ideas whose origin closed.
+  Each item gives what it is, why, one recommendation and the command that applies a yes. `change.complete`'s start (`cleanupLine`) and the archived route's report print it.
+- **Session reading:** labels are not in Paseo's listing. The command lists the open sessions once, then searches by label only for the targets that can be closed leftovers: the `--for` change, a merged change branch, or a closed change named by an open session's folder.
+  - **Limitation:** an open session of an archived change whose folder does not carry the change's name is not listed.
+  - On this repository the command takes about 47 s, mostly in the existing change and follow-up loaders.
+- **F:** the "On request" paragraph is added to `sessions.cleanup` exactly as D5 quotes it, after "A later answer". It is traced under "New text" in `trace/table/rules.md`, with the owner's confirmation in D5 as its source. A new helper entry `cleanup` is added. `trace.mjs check`: 0 problems.
+- **Proof:** `check-complete` group 14 passes. It shows:
+  - each of the four kinds with a recommendation and the applying command: a merged branch, a worktree whose branch is gone, the planner of a merged change and a session of an archived change, an orphaned follow-up, and a proposed idea from an archived change;
+  - a session of an active change is not listed;
+  - `--for` marks the change's own branch as removed by the operation's cleanup;
+  - the command's `--json` output;
+  - no ref or file changed. Sessions are only read, through the injected lister.
+  - The case changed `check-complete`'s group 9 start expectation from "not yet built" to the list.
+
+## 7.4 Checkers, group 7
+
+- **All checkers:** `node K/bin/check-all.mjs` passed: every checker ok, no failures, total 261.0 s on 4 cores, load about 2.6 to 4.9. `check-execute` took 34.3 s inside `check-all.mjs`, under 60 s. The first run failed `check-complete` group 11: the real cleanup removed the branch before the command's repeat. That was fixed in `integrate` (7.2).
+- **`check-execute` against its paired base (group 6, `871ccd348`, temporary detached worktree, since removed):**
+  - Standalone pairs, base / group 7: 32.6 / 38.0, 32.6 / 34.8, 34.5 / 43.9, 34.1 / 35.5, 34.0 / 39.0, 37.3 / 38.0 s. The base spread is 4.7 s (32.6 to 37.3). The mean difference is +4.0 s, within that spread. The pairs at the lowest load (3.2) differ by +1.4 s.
+  - `check-all.mjs execute` pairs, with per-group times: 46.6 / 56.0 (load 5 to 8), 43.2 / 35.7, 33.9 / 35.8 s.
+- **Case groups that moved, and the cause:**
+  - No group is slower in every pair. Per-group mean differences are at most +0.9 s (group 9), +0.8 s (group 12) and +0.7 s (group 6), and −1.2 s for group 13. Each comes from the one high-load pair.
+  - Group 7 adds and replaces no `check-execute` case: its cases are `check-complete` groups 13 and 14. The only shared change is that `integrate.mjs` imports `branch-cleanup.mjs`. `check-execute` does not run it.
+- **Return to the planner:** not required. No slowdown beyond the base spread is left unexplained by load, and `check-execute` stayed under 60 s inside `check-all.mjs`.
