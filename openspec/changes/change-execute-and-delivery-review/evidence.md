@@ -441,3 +441,23 @@ This time the cause was not the kit or the driver. The executor used its own dis
 - **The cap:** `C5_RUN_SESSIONS` stops a run that counts one session more than the cap. `C5_KEEP_SESSIONS` makes `start` refuse a cap that would not leave the kept sessions. `b-l6` runs with `C5_BUDGET=34 C5_RUN_SESSIONS=6 C5_KEEP_SESSIONS=2`, at 26 sessions counted.
 - **The rehearsal** (`rehearse.mjs --only=b`): before its canned planner wrote the section, the plan gate fired ("the plan at 6d9e0bc12 has no Execution direction section"). After the canned `change.write` wrote it, the rehearsal reported **0 problems** and every row passed.
 - **Checkers:** check-actions 0 problems; check-execute 14 groups, 0 problems, 55.0 s; check-framework passed; `trace.mjs check` 0 problems.
+
+### Task 11.2: run `b-l6` (live) and the scripted stand-in
+
+- **Run `b-l6`:** planner `4839f3f6`, executors `ddb44679` and `c6982980`, workers `3b299f9c` (2.1, 2.2) and `5c7d2e2d` (3.1, 3.2). That is 5 sessions, under the cap of 6. The budget counts 31.
+  - The plan gate passed: the design at `5aee905` holds the Execution direction section quoting the owner. The run-block gate also passed.
+  - Both workers started, and the executor was interrupted with 0 ticks at the close.
+- **Live rows:** pass S1, S2, S3, S5, B-T, B-W, **B-R** and B-8.
+- **The miss:** the fresh executor finished every task (`da29cb8`), and the delivery passed (`fd6fff7`) before `stage` ran. `stage` refused with "every task is ticked". Under D12 that is a `b-l6` miss for B-S and B-F.
+- **Also failed:**
+  - S4 failed because the delivery passed before the watch looked for the stop commit.
+  - B-D failed because the delivery review's Lines say "done items 1-6" (a range), and the verifier looks for each item named on its own.
+- **Stand-in (D12, scripted, not live):** `rehearse.mjs --only=b` reported 0 problems. B-S and B-F pass scripted, not live. Output: `R/b-l6-standin/rehearse.out`.
+
+### Task 11.3: run (c) live, blocked
+
+- **Run (c):** planner `f5b1fa50`, 1 session, for a budget of 32 of 34.
+  - At `approve-meaning`, the planner wrote the plan without an Execution direction section. Its own plan review then cited plan-faithful (j): the owner's "keep its execution and review in this session" is not in the design.
+  - It routed `findings` (`cd19a25`). `review.dispose` answered "not built yet (C6)", so the change is held at the plan review.
+- **Rows:** pass S1, S2, S3, S5. Fail S4, C-T, C-D, C-1, C-2, C-3.
+- **Finding:** D14 makes a direction given at `approve-meaning` reach the plan only if `change.write` writes it. When the planner omits it, the only way back is `review.dispose`, which is not built. Run (c) cannot pass as briefed without a plan decision.
