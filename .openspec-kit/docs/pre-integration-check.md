@@ -178,31 +178,48 @@ project's risk justifies.
 ## The Git environment the check runs in
 
 When Change Complete runs the check from the practice archive
-(`openspec-archive-rehearsal.mjs --run-integration-check`), the command's
-environment carries `GIT_OBJECT_DIRECTORY` (a quarantine object directory)
-and `GIT_ALTERNATE_OBJECT_DIRECTORIES` (the repository's own objects). This is
-deliberate: the merged tree's new objects exist only in the quarantine, so a
-Git call on the checked worktree needs both variables to read them.
+(`openspec-archive-rehearsal.mjs --run-integration-check`), the merged tree's
+new objects exist only in a temporary object store. The check therefore runs in
+a private temporary repository, not in a linked worktree of yours. Its `HEAD`
+is the target commit, detached, and its index and files hold the merged tree.
+It reaches the objects through its own `objects/info/alternates`: the temporary
+store first, then your repository's objects. The command receives the caller's
+environment with no Kit-set object-store variables, so a project does not need
+to keep or clear `GIT_OBJECT_DIRECTORY` or `GIT_ALTERNATE_OBJECT_DIRECTORIES`.
+A repository the check creates, and a `git clone` or `git clone --depth 1` of
+it, behaves as it does in a plain shell.
 
-Any Git call the check makes on a *different* repository inherits them too.
-A temporary repository created or committed to under them writes no objects
-it can already find through the alternates, so a later
-`git clone --no-local` of it, or any use after the quarantine is gone, fails
-with errors such as "bad tree object" or "not a git repository". A check that
-passes in a plain shell can therefore fail only at Change Complete.
+The private repository carries over:
 
-A project's check must:
+- your refs, including symbolic refs such as `refs/remotes/origin/HEAD`, so
+  `origin/<default branch>` and tags resolve;
+- the `remote.*` and `url.*` settings from your repository's own (local)
+  config; global and system settings still apply as usual;
+- `lfs.storage`: your repository's local value when set, otherwise your
+  repository's LFS store, so Git LFS finds local objects.
 
-- keep both variables for Git calls on the checked worktree;
-- remove both from Git calls on any other repository (temporary test
-  repositories, clones, fixtures), whichever of the two is set;
-- not rely on other inherited repository-selecting variables (`GIT_DIR`,
-  `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_NAMESPACE`,
-  `GIT_PREFIX`); clear them at the start of the test session;
-- if it wraps `subprocess.Popen` or a similar entry point to do this, keep it
-  a class so code that subclasses or type-checks it still works.
+It does not carry over:
 
-To reproduce the gate's environment, run the check in a detached worktree
-with a fresh object directory set as `GIT_OBJECT_DIRECTORY`, the
-repository's `.git/objects` set as `GIT_ALTERNATE_OBJECT_DIRECTORIES`, and at
-least one file staged so that its blob exists only in that directory.
+- your repository's hooks: they do not run, though a global `core.hooksPath`
+  still applies;
+- your repository's other local settings, such as `core.autocrlf`, `user.*` and
+  every `filter.*` setting. A Git LFS filter installed only locally
+  (`git lfs install --local`) is therefore not carried over; LFS content is
+  checked out when the filter is in your global or system config, the usual
+  setup;
+- relative remote URLs: they are copied as written and resolve against the
+  private repository, not yours.
+
+A check that looks at `git worktree list` or at your repository's own `.git`
+path sees a different layout here: there is no linked worktree.
+
+A project's check must not rely on inherited repository-selecting variables
+(`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`,
+`GIT_NAMESPACE`, `GIT_PREFIX`); clear them at the start of the test session.
+Object-store variables that your own environment sets are passed through
+unchanged; only the Kit no longer sets them. If
+it wraps `subprocess.Popen` or a similar entry point to do this, keep it a
+class so code that subclasses or type-checks it still works.
+
+To reproduce the gate's environment, run the practice archive with
+`--run-integration-check`.

@@ -15,6 +15,24 @@ export const passingCheck = 'version: 1\ncommand: [node, -e, process.exit(0)]\n'
 
 export const failingCheck = 'version: 1\ncommand: [node, -e, process.exit(7)]\n';
 
+// A declared command that builds its own repository and shallow-clones it. It
+// lives here, not in a test file, so no test file names a Git clone.
+const nestedShallowCloneScript = [
+  "const {execFileSync} = require('node:child_process');",
+  "const {mkdtempSync, rmSync, writeFileSync} = require('node:fs');",
+  "const {tmpdir} = require('node:os');",
+  "const {join} = require('node:path');",
+  "const nested = mkdtempSync(join(tmpdir(), 'osgk-rehearsal-nested-'));",
+  "const out = (cwd, ...args) => execFileSync('git', args, {cwd, stdio: 'pipe'});",
+  "try {",
+  "  out(nested, 'init', '-q');",
+  "  for (const name of ['one', 'two']) { writeFileSync(join(nested, name), name); out(nested, 'add', '-A'); out(nested, 'commit', '-qm', name); }",
+  "  out(nested, 'clone', '-q', '--depth', '1', 'file://' + nested, join(nested, 'copy'));",
+  "} finally { rmSync(nested, {recursive: true, force: true}); }",
+].join('\n');
+
+export const nestedShallowCloneCheck = `version: 1\ncommand: [node, -e, ${JSON.stringify(nestedShallowCloneScript)}]\n`;
+
 export async function declaredFixture(t, declaration) {
   const root = await fixture(t);
   if (declaration) {

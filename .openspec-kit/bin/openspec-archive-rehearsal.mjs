@@ -449,8 +449,8 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
     }
     // Opt-in pre-archive gate: the tree the real archive would integrate is
     // checked before any archive effect. No commit is created and nothing is
-    // given a ref: the checked worktree sits on the real T commit with the
-    // merged tree read into its index and files.
+    // given a ref: the checked tree is a private temporary repository whose
+    // HEAD is the real T commit, with the merged tree in its index and files.
     if (options.runIntegrationCheck && output.status === 'passed') {
       const treeId = output.whitespace.tree;
       const storeEnv = { GIT_OBJECT_DIRECTORY: env.GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES: env.GIT_ALTERNATE_OBJECT_DIRECTORIES };

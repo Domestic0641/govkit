@@ -10,7 +10,7 @@ import { checkTree, rehearse, compareSynced, rehearseFromRef } from '../.openspe
 import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
 import { specPath, accepted, requirement, added, modified, git, fixture, bytes, snapshot, crlf, mixedFix, mixedText, commitAll, rehearsalCli, cli, prepareArchive } from './support/rehearsal-fixture.mjs';
 import { roadmapPath, roadmap, roadmapFixture, roadmapSnapshot, capturedPath, capturedFixture } from './support/rehearsal-roadmap-fixture.mjs';
-import { passingCheck, failingCheck, declaredFixture } from './support/rehearsal-declared-fixture.mjs';
+import { passingCheck, failingCheck, nestedShallowCloneCheck, declaredFixture } from './support/rehearsal-declared-fixture.mjs';
 
 test('clean practice archive passes without changing specs, active change, refs, index or objects, and runs no declared check without the flag', async t => {
   // A declared check that would fail is committed: without --run-integration-check
@@ -52,4 +52,13 @@ test('tree whitespace check reports the spec path and Git line diagnostic', asyn
   assert.equal(output.status, 'whitespace-failed', JSON.stringify(output));
   assert.deepEqual(output.paths, [specPath]);
   assert.match(output.detail, /spec\.md:\d+: new blank line at EOF/);
+});
+
+test('a declared check that makes a nested shallow clone passes in the practice archive', async t => {
+  // The check runs in a private repository, so the rehearsal's temporary
+  // object-store variables never reach the repositories the command creates.
+  const root = await declaredFixture(t, nestedShallowCloneCheck);
+  const output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  assert.equal(output.integrationCheck.status, 'pass', JSON.stringify(output.integrationCheck));
 });

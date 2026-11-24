@@ -1365,10 +1365,10 @@ After the practice archive passes and before the real archive, Change Complete S
 
 #### Scenario: Checked tree is applied on top of the real target commit
 - **WHEN** the helper builds the checked tree
-- **THEN** it checks out `T` in a detached worktree and replaces that worktree's index and files with the merged tree read from its temporary object store, so the checked `HEAD` is the real commit `T`, creates no commit and no ref, and runs the check there
+- **THEN** it checks out `T` with a detached `HEAD` in a private temporary repository outside the real repository and replaces that checkout's index and files with the merged tree read from its temporary object store, so the checked `HEAD` is the real commit `T`, creates no commit and no ref, and runs the check there
 
 #### Scenario: Declared check that clones the checkout
-- **WHEN** the declared check clones the checked worktree with `git clone --local`
+- **WHEN** the declared check clones the checked checkout with `git clone --local`
 - **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
 
 ### Requirement: A failing pre-archive check leaves the change active and routes to Execute
