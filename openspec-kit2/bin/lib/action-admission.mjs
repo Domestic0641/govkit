@@ -22,7 +22,9 @@ const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, mes
 // entry, at the tip of change/<name>, names it. Reads; never throws on a missing branch or record.
 const originIdea = (repo, name) => {
   const tip = git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}^{commit}`], {soft: true})?.trim();
-  const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) : null;
+  // after the archive (C6 D1) the ledger is in the change's one archived folder
+  const archived = () => (git(repo, ['ls-tree', '-d', '--name-only', tip, 'openspec/changes/archive/'], {soft: true}) ?? '').split('\n').filter(p => p.endsWith(`-${name}`) && /\/\d{4}-\d{2}-\d{2}-/.test(p));
+  const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) ?? (a => a.length === 1 ? readAt(repo, tip, `${a[0]}/ledger.md`) : null)(archived()) : null;
   const o = text ? parseRecord(text).entries.find(e => get(e, 'kind') === 'origin') : null;
   const idea = o ? String(get(o, 'idea') ?? '').trim() : '';
   return SLUG.test(idea) ? idea : null;

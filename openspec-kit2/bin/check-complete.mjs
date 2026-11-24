@@ -722,6 +722,189 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   return p;
 });
 
+// ---- 11. integrate: the guards before any effect and the local-only path (design D4; Automated Evidence 1 case 3 and 2).
+// A completion commit with its archived ledger: the entry names the integrated tree checked before the ledger was written.
+function completionFx(name, {record = 'pre-integration check: pass on tree TREE', route = 'archived', extra = {}} = {}) {
+  const fx = scratch({name}), arch = ARCH(name);
+  const checkedTip = fx.commit(fx.wt, {[`${arch}/proposal.md`]: 'p\n', 'b.txt': 'b\n', ...extra}, 'archive');
+  const def = G(fx.repo, ['rev-parse', 'main']).trim(), checked = treeOf(fx.repo, checkedTip);
+  const entry = [`entry: 1`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', `route: ${route}`, '', '## Binding and checkpoints',
+    `Default tip read for the practice archive: ${def}; for the last pre-integration check: ${def}.`, '', '## Pre-integration check',
+    `Integrated tree ${checked} (checked tree ${checked}): ${record.replace('TREE', checked)}`, ''].join('\n');
+  const completion = fx.commit(fx.wt, {[`${arch}/ledger.md`]: entry}, 'completion');
+  return {...fx, def, checked, completion};
+}
+await group(11, 'integrate', async () => {
+  const p = [], I = await kmod('bin/lib/integrate.mjs');
+  const run = (fx, extra = {}) => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, ...extra});
+  const unchanged = async (what, fx, extra, code) => { const before = snapshot(fx.repo); const r = await run(fx, extra);
+    expect(p, r.status === 'stopped' && r.code === code, `${what}: expected ${code}, got ${r.status} ${r.code}: ${r.reason}`);
+    expect(p, snapshot(fx.repo) === before, `${what}: a checkout or ref changed on the refusal`); return r; };
+  // exact inputs refused before any effect
+  let fx = completionFx('in-exact');
+  await unchanged('a short completion id', fx, {completion: fx.completion.slice(0, 12)}, 'usage (retry-safe)');
+  await unchanged('a bad name', fx, {name: 'Bad Name'}, 'usage (retry-safe)');
+  // a moved source
+  fx.commit(fx.wt, {'late.txt': 'late\n'}, 'after the completion');
+  await unchanged('a source moved past the completion', fx, {}, 'source-moved (stop)');
+  // no check record: a failed record, and a route other than archived
+  await unchanged('a failed check record', completionFx('in-fail', {record: 'pre-integration check: fail on tree TREE'}), {}, 'no-check-record (stop)');
+  await unchanged('a pending route', completionFx('in-pend', {route: 'pending'}), {}, 'no-check-record (stop)');
+  // a scope difference: the completion commit changes a path outside the ledger after the check
+  fx = completionFx('in-scope');
+  fx.completion = fx.commit(fx.wt, {'z.txt': 'z\n'}, 'outside the ledger');
+  const sc = await unchanged('a tree differing outside the ledger', fx, {}, 'scope (stop)');
+  expect(p, /z\.txt/.test(sc.reason ?? ''), `the scope stop does not name z.txt: ${sc.reason}`);
+  // a moved default (drift) is not overwritten: nothing merged
+  fx = completionFx('in-moved');
+  const mainBefore = fx.commit(fx.repo, {'m.txt': 'm\n'}, 'default moves');
+  const mv = await unchanged('a moved default', fx, {}, 'default-moved (stop)');
+  expect(p, G(fx.repo, ['rev-parse', 'main']).trim() === mainBefore && /links-and-integration-check/.test(mv.reason ?? ''), `the moved default was overwritten, or the steps are not named: ${mv.reason}`);
+  // a dirty primary checkout holding the default: stops with nothing merged
+  fx = completionFx('in-dirty');
+  writeFileSync(join(fx.repo, 'a.txt'), 'dirty\n');
+  await unchanged('a dirty primary default', fx, {}, 'primary-dirty (stop)');
+  // a publishing setting stops until task 10.1
+  fx = completionFx('in-pub');
+  G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'none.git')]); writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n'); G(fx.repo, ['add', 'AGENTS.md']); G(fx.repo, ['commit', '-qm', 'policy']);
+  fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  await unchanged('a publishing policy with a remote', fx, {}, 'publishing-not-built (stop)');
+  // a clean primary default advanced: the merge has the parents default then completion, the primary is fast-forwarded,
+  // every other checkout is unchanged, and branch-cleanup is the stub
+  fx = completionFx('in-ok');
+  const before = JSON.parse(snapshot(fx.repo)), r = await run(fx), after = JSON.parse(snapshot(fx.repo));
+  const merge = G(fx.repo, ['rev-parse', 'main']).trim(), parents = G(fx.repo, ['rev-list', '--parents', '-n', '1', merge]).trim().split(' ').slice(1);
+  expect(p, r.status === 'integrated' && r.merge === merge && parents.join(' ') === `${fx.def} ${fx.completion}` && r.moved === 'ff-only' && r.mode === 'local-only', `local-only integration: ${JSON.stringify(r)}`);
+  expect(p, r.cleanup?.status === 'not run' && r.publication === 'none (local-only)', `cleanup stub or publication: ${JSON.stringify(r.cleanup)} ${r.publication}`);
+  for (const c of before.checkouts) { const a = after.checkouts.find(x => x.w === c.w);
+    if (c.w === fx.repo) expect(p, a.head === merge && a.status === '', `the clean primary was not fast-forwarded: ${a.head}`);
+    else expect(p, a.head === c.head && a.index === c.index && a.status === c.status, `checkout ${c.w} changed`); }
+  expect(p, r.paths.includes(`${ARCH('in-ok')}/ledger.md`) && r.paths.includes('b.txt'), `integrate-paths' paths not reported: ${r.paths}`);
+  // the idempotent repeat: already integrated, nothing moves
+  const s2 = snapshot(fx.repo), again = await run(fx);
+  expect(p, again.status === 'already-integrated' && snapshot(fx.repo) === s2, `the repeat: ${again.status} ${again.reason}`);
+  // the local-only merge when no checkout holds the default: update-ref with the old value
+  const fr = completionFx('in-ref'); G(fr.repo, ['checkout', '-q', '--detach']);
+  const r3 = I.localIntegrate({repo: fr.repo, defaultBranch: 'main', completion: fr.completion, expectedDefault: fr.def});
+  expect(p, r3.status === 'integrated' && r3.moved === 'update-ref' && G(fr.repo, ['rev-parse', 'main']).trim() === r3.merge && G(fr.repo, ['rev-parse', 'HEAD']).trim() === fr.def, `update-ref when no checkout holds the default: ${JSON.stringify(r3)}`);
+  // the command: exit codes and the refusal format
+  const c = nodeRun('bin/integrate.mjs', ['in-ok', '--completion', fx.completion, '--repo', fx.repo]);
+  expect(p, c.status === 0 && /integrate: already-integrated/.test(c.out), `the command's repeat: ${c.status} ${c.out}${c.err}`);
+  const u = nodeRun('bin/integrate.mjs', ['in-ref']);
+  expect(p, u.status === 2, `no --completion is a usage error: ${u.status}`);
+  return p;
+});
+
+// A commit onto `ideas` without a checkout (a temporary index), for the follow-up fixtures.
+function commitIdeas(repo, files, message = 'ideas') {
+  const idx = join(TMP, `idx-${Date.now()}-${Math.random().toString(36).slice(2)}`), env = {...process.env, GIT_INDEX_FILE: idx};
+  let old = null; try { old = execFileSync('git', ['-C', repo, 'rev-parse', '-q', '--verify', 'refs/heads/ideas'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); } catch { /* none */ }
+  const g = (args, input) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env, input}).trim();
+  if (old) g(['read-tree', old]); else g(['read-tree', '--empty']);
+  for (const [path, text] of Object.entries(files)) g(['update-index', '--add', '--cacheinfo', `100644,${g(['hash-object', '-w', '--stdin'], text)},${path}`]);
+  const c = g(['commit-tree', g(['write-tree']), ...(old ? ['-p', old] : []), '-m', message]);
+  g(['update-ref', 'refs/heads/ideas', c]); rmSync(idx, {force: true}); return c;
+}
+const FU = (id, name, status) => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nchange: ${name}\naction: review.delivery\nroute: findings\ndate: 2026-11-24\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: change ${name}\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
+
+// ---- 12. change.complete's archived and not accepted routes (design D1, D3, D4).
+await group(12, 'change.complete archived and not accepted routes', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!(await kmod('bin/lib/complete-route.mjs'))) { pending.push('change.complete archived route: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const fx = build('ca-ok', {branch: {'openspec/changes/ca-ok/design.md': DESIGN}});
+  const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  const s = await completeSession(fx, real);
+  AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
+  const go = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  // not accepted with no drafted review entry: no-open-line, nothing committed
+  let head = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r = go('not accepted');
+  expect(p, /no-open-line \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `not accepted without an open line: ${r.error ?? r.output}`);
+  // archived before the archive: step-order
+  r = go('archived');
+  expect(p, /step-order/.test(r.error ?? ''), `archived before the archive: ${r.error ?? r.output}`);
+  for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check']) { const x = await step(id); expect(p, x.ok, `${id}: ${x.message ?? x.refused}`); }
+  // no drafted completion entry: no-check-record
+  r = go('archived');
+  expect(p, /^no-check-record \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `archived before record-completion: ${r.error ?? r.output}`);
+  const rc = await step('record-completion'); expect(p, rc.ok, `record-completion: ${rc.message ?? rc.output}`);
+  // scope: a path outside the ledger
+  writeFileSync(join(fx.wt, 'z.txt'), 'z\n'); r = go('archived');
+  expect(p, /^scope \(stop\): .*z\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `archived with z.txt: ${r.error ?? r.output}`);
+  rmSync(join(fx.wt, 'z.txt'));
+  // primary-dirty under local-only
+  const tracked = G(fx.repo, ['ls-files']).trim().split('\n')[0], keep = readFileSync(join(fx.repo, tracked), 'utf8');
+  writeFileSync(join(fx.repo, tracked), keep + 'dirt\n'); r = go('archived');
+  expect(p, /^primary-dirty \(stop\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `archived with a dirty primary: ${r.error ?? r.output}`);
+  writeFileSync(join(fx.repo, tracked), keep);
+  // follow-up-open: an open follow-up for the change, committed on ideas
+  const FID = '2026-11-24-ca-fu', FP = `follow-ups/${FID}.md`; commitIdeas(fx.repo, {[FP]: FU(FID, fx.name, 'open')});
+  r = go('archived');
+  expect(p, new RegExp(`^follow-up-open \\(stop\\): ${FID} \\(open, for the change\\)`).test(r.error ?? '') && /--route blocked/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `follow-up-open: ${r.error ?? r.output}`);
+  // the owner's answer, drafted in the worktree by this session
+  const answer = () => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...s.env, PI_SESSION_ID: s.me.reference}, cwd: fx.wt});
+  let a = answer(); expect(p, a.status === 0, `follow-up done: ${a.err}`);
+  // target-busy: a live process holds the completion lock
+  const TL = await kmod('bin/lib/target-lock.mjs'), lock = TL.lockPath(fx.repo, `change ${fx.name}#complete`, s.env);
+  mkdirSync(lock, {recursive: true}); writeFileSync(join(lock, 'owner.json'), JSON.stringify({pid: process.pid, reference: 'other', time: new Date().toISOString(), token: 't'}));
+  s.env.OSGK_LOCK_WAIT_MS = '200'; r = go('archived'); delete s.env.OSGK_LOCK_WAIT_MS; rmSync(lock, {recursive: true, force: true});
+  expect(p, /^target-busy \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `target-busy: ${r.error ?? r.output}`);
+  // follow-up-moved: the file changed on ideas after the draft; the completion commit is kept
+  commitIdeas(fx.repo, {[FP]: FU(FID, fx.name, 'open').replace('summary: ', 'summary: moved ')});
+  r = go('archived');
+  const made = r.commit;
+  expect(p, made && r.exit === 1 && /follow-up-moved/.test(r.output ?? '') && /completion commit .* is kept/.test(r.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === made && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `follow-up-moved: ${r.error ?? r.output}`);
+  r = go('archived');
+  expect(p, /^follow-up-moved \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === made, `follow-up-moved re-run: ${r.error ?? r.output}`);
+  rmSync(join(fx.wt, FP)); a = answer(); expect(p, a.status === 0, `follow-up done again: ${a.err}`);
+  // the re-run: no second commit; the answer onto ideas, then integrate
+  r = go('archived');
+  const msg = made ? G(fx.wt, ['log', '-1', '--format=%B', made]) : '';
+  expect(p, !r.commit && /no second commit/.test(r.output ?? '') && /^status: done$/m.test(G(fx.repo, ['show', `ideas:${FP}`])) && /ideas: committed/.test(r.output ?? ''), `the answer on ideas after the re-run: ${r.error ?? r.output}`);
+  r = {...r, commit: made};
+  expect(p, r.commit && r.exit === 0 && /\nOsgk-From: change\.complete\nOsgk-Route: archived\n/.test(msg) && /Osgk-Target: change\/ca-ok/.test(msg) && r.integrate?.status === 'integrated' && Gsoft(fx.repo, ['merge-base', '--is-ancestor', r.commit, 'main']) !== null && G(fx.wt, ['status', '--porcelain', '--', '.', ':(exclude)follow-ups']).trim() === '', `archived: ${r.error ?? r.output}`);
+  // a re-run makes no second commit
+  const tip = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r2 = go('archived');
+  expect(p, !r2.commit && /no second commit/.test(r2.output ?? '') && /already-integrated/.test(r2.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip, `archived re-run: ${r2.error ?? r2.output}`);
+  // not accepted: the acceptance entry and a review entry with an open line commit; the route hands to review.dispose
+  const fn = build('ca-na', {branch: {'openspec/changes/ca-na/design.md': DESIGN}}), sn = await completeSession(fn, real);
+  AC.start({action: 'change.complete', slug: fn.name, cwd: fn.wt, env: sn.env, me: sn.me, find: () => ({planner: null, sessions: []})}); await readCard(sn, 'change.complete');
+  const goN = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fn.wt, env: sn.env, me: sn.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  const NL = join(fn.wt, 'openspec/changes/ca-na/ledger.md'), hdN = (n, kind, extra) => hd(n, kind, 'change.complete', 'pending', extra).replace('NAME', 'ca-na');
+  appendFileSync(NL, `\n---\n\n${hdN(4, 'acceptance', 'of: 3\napproved: no\nrealized: not asked\n')}\n## Accepted\n1. not accepted: b.txt is wrong.\n\n## Delivery commit\n${fn.delivery}, entry 3.\n\n## Approval\nno.\n\n## Realized\nnot asked.\n`);
+  const reviewN = result => `\n---\n\n${hdN(5, 'review', `subject: implementation\ncoverage: bounded\nrigor: Verification\nresult: open\nof: 4\n`)}\n## Coverage and rigor\nr\n\n## Isolation\nnone\n\n## Lines\n\n### acceptance · item 1\nof: entry 4\n- **Result**: ${result}\n\n## Limitations\nnone\n`;
+  const headN = G(fn.wt, ['rev-parse', 'HEAD']).trim(), withAcc = readFileSync(NL, 'utf8');
+  appendFileSync(NL, reviewN('pass')); r = goN('not accepted');
+  expect(p, /^no-open-line \(retry-safe\): .*has no line whose Result is open/.test(r.error ?? '') && G(fn.wt, ['rev-parse', 'HEAD']).trim() === headN, `not accepted with no open line: ${r.error ?? r.output}`);
+  writeFileSync(NL, withAcc + reviewN('`open`: b.txt is wrong; remedy: fix it.')); r = goN('not accepted');
+  const nm = r.commit ? G(fn.wt, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && /\nOsgk-From: change\.complete\nOsgk-Route: not accepted\n/.test(nm) && /review\.dispose/.test(r.output ?? ''), `not accepted: ${r.error ?? r.output}`);
+  // a moved default: the completion commit is made and integrate stops; the re-run names the steps to the successor commit
+  const fm = build('ca-mv', {branch: {'openspec/changes/ca-mv/design.md': DESIGN}}), sm = await completeSession(fm, real);
+  const stepM = async id => { const a = M.admitComplete({place: fm.place, name: fm.name, env}); return a.ok ? await S.runStep({ad: a, repo: fm.repo, name: fm.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  AC.start({action: 'change.complete', slug: fm.name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []})}); await readCard(sm, 'change.complete');
+  const goM = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await stepM(id); expect(p, x.ok, `ca-mv ${id}: ${x.message ?? x.refused}`); }
+  fm.commit(fm.repo, {'m.txt': 'm\n'}, 'the default moves');
+  r = goM('archived'); const first = r.commit;
+  expect(p, first && r.exit === 1 && /integration stopped \(default-moved/.test(r.output ?? ''), `archived on a moved default: ${r.error ?? r.output}`);
+  r = goM('archived');
+  expect(p, /^default-moved \(stop\): .*--step links-and-integration-check.*--step record-completion/.test(r.error ?? '') && G(fm.wt, ['rev-parse', 'HEAD']).trim() === first, `the re-run on a moved default: ${r.error ?? r.output}`);
+  for (const id of ['links-and-integration-check', 'record-completion']) { const x = await stepM(id); expect(p, x.ok, `ca-mv ${id} again: ${x.message ?? x.refused}`); }
+  // the realized disposition for a last sequence item, drafted by this session in the idea ledger, goes onto ideas
+  mkdirSync(join(fm.wt, 'ideas/one'), {recursive: true});
+  const w = nodeRun('bin/record.mjs', ['write', '--file', join(fm.wt, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'the idea is realized', '--outcome', 'realized', '--target', `change ca-mv @ ${first.slice(0, 9)}`, '--source', 's', '--purpose', 'p', '--authority', 'the owner: realized', '--json'], {env: sm.env, cwd: fm.wt});
+  const IL = join(fm.wt, 'ideas/one/ledger.md');
+  if (existsSync(IL)) writeFileSync(IL, readFileSync(IL, 'utf8').replace(/^## Why\n/m, '## Why\nThe objective is realized.\n').replace(/^## Other open items\n/m, '## Other open items\nnone\n'));
+  expect(p, w.status === 0, `the realized disposition draft: ${w.err}${w.out}`);
+  r = goM('archived');
+  const disp = Gsoft(fm.repo, ['show', 'ideas:ideas/one/ledger.md']) ?? '';
+  expect(p, /^outcome: realized$/m.test(disp) && /^action: change\.complete$/m.test(disp) && /^route: archived$/m.test(disp) && /ideas: committed .*ideas\/one\/ledger\.md/.test(r.output ?? ''), `the realized disposition on ideas: ${r.error ?? r.output}\n${disp.slice(0, 600)}`);
+  expect(p, r.commit && r.commit !== first && r.exit === 0 && r.integrate?.status === 'integrated' && G(fm.wt, ['rev-parse', `${r.commit}^`]).trim() === first, `the successor completion commit: ${r.error ?? r.output}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

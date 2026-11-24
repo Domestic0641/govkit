@@ -234,18 +234,19 @@ perAction('each route command is shown once, in route order, under its Command h
     if (count(c, head) !== 1) p.push(`command ${id}: not shown exactly once under its heading`);
     const at = c.indexOf(head); if (at < last) p.push(`command ${id}: not in route order`); last = at; }
   return p; });
-run('render: a built command shows its first paragraph; a command not built shows its whole Definition, or with asBuilt the paragraph after the mark', () => {
-  const p = [], built = doc.commands.find(c => c.id === 'follow-up'), notBuilt = doc.commands.find(c => c.id === 'integrate');
+run('render: a built command shows its first paragraph; a command not built (kit-update) shows its whole Definition, or with asBuilt the paragraph after the mark', () => {
+  const p = [], built = doc.commands.find(c => c.id === 'follow-up'), notBuilt = doc.commands.find(c => c.id === 'kit-update');
   const paras = d => d.split(/\n[ \t]*\n/).map(x => x.trim()).filter(Boolean);
   if (commandText(built, false) !== paras(built.fields.Definition)[0] || commandText(built, true) !== paras(built.fields.Definition)[0]) p.push('a built command does not show its first paragraph');
   const np = paras(notBuilt.fields.Definition);
-  if (!/^\*\*Not built yet\.\*\*/.test(np[0])) p.push('integrate is expected to be not built');
+  if (!/^\*\*Not built yet\.\*\*/.test(np[0])) p.push('kit-update is expected to be not built');
   if (commandText(notBuilt, false) !== notBuilt.fields.Definition.trim()) p.push('a command not built does not show its whole Definition');
   if (commandText(notBuilt, true) !== np[1]) p.push('asBuilt does not show the paragraph after the mark');
   const lone = {fields: {Definition: '**Not built yet.** only the mark.'}};
   if (commandText(lone, true) !== '**Not built yet.** only the mark.') p.push('asBuilt does not fall back to the mark paragraph');
   const card = renderCard(doc, 'change.complete', templatesDir, {asBuilt: true});
-  if (!card.includes('\n## Command `integrate` · ' + notBuilt.title + '\n\n' + np[1] + '\n')) p.push('change.complete --as-built does not show integrate by its paragraph');
+  const integ = doc.commands.find(x => x.id === 'integrate');   // built by C6 task 6.1: the card shows its first paragraph
+  if (!card.includes('\n## Command `integrate` · ' + integ.title + '\n\n' + paras(integ.fields.Definition)[0] + '\n')) p.push('change.complete --as-built does not show the built integrate by its first paragraph');
   return p; });
 run('render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else', () => {
   const t = renderStatic(doc), p = [], items = staticItems(doc);

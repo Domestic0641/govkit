@@ -577,7 +577,8 @@ Element trace: `history/adopted-drafts/complete.mapping.md`, section `change.com
 | archive-change 1–2, 5–6 | card · kept |  |  |
 | archive-change 3–4 | code | `osgk change.complete <change> --step archive-change` compares the real specs with the practice archive's saved digests as soon as `openspec-archive` succeeds, before any other effect, and on a divergence restores them under `recovery.spec-restoration`, printing the comparison and the restoration result; the step's line "What is observed" says so, and its `Blocked if` on a failed restoration or a comparison that cannot be set up stays. | design D1 and D3 of change `change-complete-and-review-dispose` |
 | links-and-integration-check 1–6 | card · kept |  |  |
-| record-completion 1–16 | card · kept | Mark: `integrate` (C6): the route command refuses the archived route while a follow-up the change raised is unconfirmed or one for the change is open, and sentences 12 to 16 leave the step. |  |
+| record-completion 1–11 | card · kept |  |  |
+| record-completion 12–16 | code | `osgk change.complete <change> --route archived` refuses `follow-up-open (stop)`, before the completion commit and under the completion lock, while a follow-up the change raised is unconfirmed or one for the change is open (the draft in the worktree standing for the committed file), and names the blocked route and the owner question at the acceptance stop on re-entry under `recovery.archived-change`. One sentence of the step says so. The mark `record-completion` 1–16 (C6) is closed, moved to the command. | design D1 of change `change-complete-and-review-dispose` |
 
 | New text | Why | Source |
 |---|---|---|

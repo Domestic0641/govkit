@@ -203,3 +203,41 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - Item 3 of the earlier disposition is narrowed, because it stopped on a cost the plan itself requires. From group 6, record each paired difference with the case groups that moved and the cause. Return to the planner only for one of two reasons:
     - a slowdown beyond the base spread that no case added or replaced by that group's tasks explains;
     - `check-execute` over 60 s within a `check-all.mjs` run.
+
+## 6.1 `integrate`: the guards and the local-only path
+
+- **Built:** `K/bin/integrate.mjs` and `K/bin/lib/integrate.mjs` (`osgk integrate <name> --completion <commit>`, exit 0, 1 or 2). The guards run before any effect: usage, `source-moved`, `publishing-not-built`, `already-integrated`, `no-check-record`, `follow-up-open`, `default-moved`, `conflict`, `scope` and `primary-dirty`. The local path builds the merge with `merge-tree --write-tree` and `commit-tree` (parents: the default, then the completion). It moves the default with `merge --ff-only` in the one clean checkout that holds it, or with `update-ref` and the old value when no checkout holds it. `branch-cleanup` is a stub that reports "not run" until group 7.
+- **F and the checker:** F's "Not built yet" paragraph for `integrate` is removed, and a built-by sentence is added. `check-framework`'s not-built fixture is now `kit-update`.
+- **Proof:** `check-complete` group 11 passes. It covers failing-first case 3 and the carried `integrate` cases: exact-input refusals, a moved source, a failed check record and a pending route, a scope difference and a moved default (nothing merged), a dirty primary, a clean fast-forward that leaves other checkouts unchanged, the cleanup stub, the paths, an idempotent repeat, `update-ref` with a detached primary, and the CLI exit codes.
+
+## 6.2 The `archived` and `not accepted` routes
+
+- **Built:** `K/bin/lib/complete-route.mjs`, called from `action.mjs`.
+  - `archived` runs under the target lock `<target>#complete`. It refuses, in order, `follow-up-open`, `target-busy`, `primary-dirty` (local-only, before any commit), `scope` and `no-check-record`.
+  - It then makes the one completion commit (`Osgk-From: change.complete`, `Osgk-Route: archived`). It commits the follow-up answers and the idea-ledger drafts of this session onto `ideas` through `route.mjs` `prepare` and `commit`, and a `follow-up-moved` stop keeps the completion commit. Then it runs `integrate` and prints the report.
+  - A re-run at the completion commit makes no second commit. It resumes the `ideas` step, then either integrates or refuses `default-moved (stop)` and names `--step links-and-integration-check`, then `--step record-completion`. Those steps lead to a successor completion commit.
+  - `not accepted` refuses `no-open-line` unless the drafted review entry has a line whose Result is open and names each open follow-up for the change.
+- **Fixes needed by the proof (within D1):**
+  - `ideas` drafts in the worktree (`ideas/`, `follow-ups/*.md`) are excluded from the checked tree, from the archived-route and post-archive blocked commits, and from their scope checks (`git-store.mjs` `draftPaths`).
+  - The lineage reads the origin entry from the archived folder after the archive (`action-admission.mjs`).
+  - `osgk record write` under a `change.complete` label writes an idea-ledger entry for the change's origin idea, so the agent can draft the realized disposition.
+- **Trace:** `record-completion` 12–16 leave the card for one sentence naming the route's `follow-up-open (stop)`. The row is `code`, and the mark `record-completion` 1–16 (C6) is closed, moved to the command. `trace.mjs check`: 0 problems.
+- **Proof:** `check-complete` group 12 passes (about 45 s) and covers:
+  - `no-open-line` and its success, which hands to `review.dispose`;
+  - `step-order`, `no-check-record`, `scope`, `primary-dirty`, `follow-up-open` and `target-busy`, each with HEAD unchanged;
+  - `follow-up-moved` keeping the completion commit, and its re-run;
+  - the follow-up answer on `ideas` after the re-run, with a local-only integration;
+  - a re-run on an unchanged default (`already-integrated`, no second commit);
+  - a moved default: integration stops, the re-run refuses `default-moved` naming the steps, and the successor completion commit integrates;
+  - a realized disposition drafted by the session, committed onto `ideas` with `route: archived`.
+- **Limitation:** the refusal cases check HEAD. They do not separately snapshot the index, every ref and the session log.
+
+## 6.3 Checkers, group 6
+
+- **All checkers:** `node K/bin/check-all.mjs` passed: every checker ok, no failures, total 339.7 s on 4 cores. The host load average was 7 to 13 because another session's ETL job was running. `check-execute` took 42.1 s inside `check-all.mjs`, under 60 s.
+- **`check-execute` against its paired base (group 5, `cf84e8b83`, temporary detached worktree, since removed):**
+  - Pairs, base / group 6: 34.4 / 33.4, 36.4 / 38.1, 34.3 / 34.3, 38.5 / 44.7, 38.0 / 37.8, 37.5 / 86.8 (FAIL >60 s, standalone), 34.0 / 34.7, 33.3 / 33.7, 41.6 / 36.2 s.
+  - The 86.8 s run and the 44.7 s run fell in the window with load average 13. The 86.8 s run passed its 14 case groups but failed the 60-second bound. It was a standalone run, not inside `check-all.mjs`. A full `check-all.mjs` run, made just before these pairs under load 7 to 13, kept `check-execute` at 42.1 s.
+  - On the quieter pairs (load 3 to 6), the differences are −1.0, +1.7, 0.0, −0.2, +0.7, +0.4 and −5.4 s. The mean difference is within the base spread.
+- **Case groups that moved, and the cause:** none attributable. Group 6 adds and replaces no `check-execute` case: its cases are in `check-complete` groups 11 and 12. The shared changes (`draftPaths`, the archived lineage, `record write`) run only when a worktree holds `ideas` files, after an archive, or under a `change.complete` label.
+- **Return to the planner:** not required. No slowdown beyond the base spread remains unexplained by load, and `check-execute` stayed under 60 s inside `check-all.mjs`.

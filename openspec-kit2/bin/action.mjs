@@ -28,6 +28,7 @@ import {findSessions, doReturn, startRun, readSession} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
+import {archivedRoute, notAcceptedCheck} from './lib/complete-route.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
@@ -37,7 +38,7 @@ import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
-import {readAt, git} from './lib/git-store.mjs';
+import {readAt, git, draftPaths} from './lib/git-store.mjs';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
@@ -200,6 +201,8 @@ export const BEFORE_COMMIT = {
   'review.delivery/delivery passed': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
   'review.delivery/findings': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
   'review.delivery/blocked': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
+  // C6 D1: not accepted commits the acceptance entry and the review entry with the open line
+  'change.complete/not accepted': o => notAcceptedCheck(o),
 };
 function ledgerOnly({name, files}, action, under) {
   const other = files.map(f => f.path).filter(f => f !== `openspec/changes/${name}/ledger.md`);
@@ -262,7 +265,11 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const done = action === 'change.complete';
-  if (done && r.name !== 'blocked') throw new Refusal(`not-built (stop): the ${r.name} route of change.complete is not built yet (C6 group 6). Nothing was committed.`);
+  if (done && r.name === 'archived') {   // C6 D1: the archived route, under the completion lock
+    const ar = archivedRoute({place, name, slug, label, r, dec, me, env});
+    if (ar.refusal) throw new Refusal(ar.refusal);
+    return ar;
+  }
   const ad = done ? admitComplete({place, name, env}) : admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   const exec = action === 'change.execute', afterArchive = done && !archiveState(ad.wt, name).active;   // C6 D1: the blocked route after archive-change
@@ -282,7 +289,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
       const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
-      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive, exclude: afterArchive ? draftPaths(ad.wt) : []}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');

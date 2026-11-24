@@ -1,7 +1,7 @@
 // A route of an action: one call, one commit (C3b design D8, D8a). Node built-ins only; names no harness.
 import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
-import {git, listDrafts, commitFiles, readAt, ConflictError} from './git-store.mjs';
+import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from './git-store.mjs';
 import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {DRAFT_LINE} from './follow-ups.mjs';
@@ -131,8 +131,8 @@ export function prepareChange({wt, name, label, routeName, all = false}) {
   return {files};
 }
 // Commit 1: stages only the change folder in the worktree and commits it there. Any failure puts the files back.
-export function commitChange({wt, name, files, msg, all = false}) {
-  const spec = all ? ['.'] : [`openspec/changes/${name}/`];
+export function commitChange({wt, name, files, msg, all = false, exclude = []}) {
+  const spec = all ? ['.', ...excludeSpecs(exclude)] : [`openspec/changes/${name}/`];
   for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.after);
   try {
     git(wt, ['add', '-A', '--', ...spec]);

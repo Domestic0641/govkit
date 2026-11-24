@@ -37,6 +37,7 @@ export const COMMANDS = {
   'openspec-archive': ['openspec-archive.mjs', [], 'the pinned OpenSpec archive of one change, once, with its result class'],
   'openspec-archive-rehearsal': ['openspec-archive-rehearsal.mjs', [], 'the practice archive with its gate, the comparison after the archive, and the spec restoration'],
   'integration-check': ['integration-check.mjs', [], 'run the project\'s declared pre-integration check on one tree, or reuse a matching practice pass'],
+  'integrate': ['integrate.mjs', [], 'integrate a change\'s completion commit into the default after its guards; local-only builds the merge outside every checkout'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],
   'agents-block': ['agents-block.mjs', [], 'write or check the static rule block of AGENTS.md (install)'],
 };

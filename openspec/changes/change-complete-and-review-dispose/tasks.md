@@ -86,14 +86,14 @@ D1 is the specification.
 
 D1, D3 and D4 are the specification.
 
-- [ ] 6.1 Build `integrate` (`K/bin/integrate.mjs` and its library): the guards before any effect and the local-only path (D4). Until group 7 lands, `branch-cleanup` is called through a stub that reports "not run". Remove F's "Not built yet" paragraph, and change `check-framework`'s not-built command fixture from `integrate` to `kit-update` (D7). Proof:
+- [x] 6.1 Build `integrate` (`K/bin/integrate.mjs` and its library): the guards before any effect and the local-only path (D4). Until group 7 lands, `branch-cleanup` is called through a stub that reports "not run". Remove F's "Not built yet" paragraph, and change `check-framework`'s not-built command fixture from `integrate` to `kit-update` (D7). Proof:
   - failing-first case 3 passes against K;
   - the carried `integrate` cases (Automated Evidence 2) pass;
   - a moved default or a scope difference stops with nothing merged;
   - only the one clean checkout that holds the default branch is fast-forwarded, after the merge is built.
 
   Depends on: 5.4.
-- [ ] 6.2 Build the `archived` route as D1 orders it:
+- [x] 6.2 Build the `archived` route as D1 orders it:
   - the target lock around it;
   - the refusals (`follow-up-open`, `target-busy`, `primary-dirty`, `scope`, `no-check-record`);
   - the one completion commit with its trailers;
@@ -109,7 +109,7 @@ D1, D3 and D4 are the specification.
   - a re-run on an unchanged default and on a moved default.
 
   Depends on: 6.1.
-- [ ] 6.3 Run the checkers. Commit this group.
+- [x] 6.3 Run the checkers. Commit this group.
 
 ## 7. Cleanup
 

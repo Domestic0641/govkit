@@ -3,7 +3,7 @@
 // file; each is safe to rerun. Node built-ins only.
 import {existsSync, readdirSync, readFileSync, writeFileSync, appendFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {git, revParse, readAt, isAncestor} from './git-store.mjs';
+import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, setHeader} from './records.mjs';
 import * as O from './openspec.mjs';
 import * as Store from './practice-store.mjs';
@@ -289,7 +289,7 @@ export async function runStep({ad, repo, name, step, apply = false, defaultRef, 
 export function ownDirtyPaths(wt, name) {
   const st = archiveState(wt, name), p = Store.load(wt, name, 'practice'), links = Store.load(wt, name, 'links');
   const specs = new Set(Object.keys(p?.syncedSpecs ?? {})), sources = new Set([...(links?.incoming ?? [])].filter(l => l.rewrite).map(l => l.source));
-  const dirty = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3));
+  const drafts = new Set(draftPaths(wt)), dirty = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3)).filter(x => !drafts.has(x));
   const own = x => (st.archived && x.startsWith(`${st.archived}/`)) || x.startsWith(`openspec/changes/${name}/`) || specs.has(x) || sources.has(x);
   return {archived: st.archived, dirty, other: dirty.filter(x => !own(x))};
 }

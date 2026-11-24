@@ -5,7 +5,7 @@ import {mkdtempSync, rmSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {git, isAncestor} from './git-store.mjs';
+import {git, isAncestor, draftPaths, excludeSpecs} from './git-store.mjs';
 
 // The tree of the worktree's files (tracked and untracked, ignored ones left out), written through a temporary index
 // (GIT_INDEX_FILE) seeded from the real one, so the real index is untouched. Returns the tree id.
@@ -14,7 +14,7 @@ export function worktreeTree(wt) {
   try {
     const env = {GIT_INDEX_FILE: join(dir, 'index')};
     git(wt, ['read-tree', 'HEAD'], {env});
-    git(wt, ['add', '-A', '--', '.'], {env});
+    git(wt, ['add', '-A', '--', '.', ...excludeSpecs(draftPaths(wt))], {env});   // the ideas drafts stay out (C6 D1)
     return git(wt, ['write-tree'], {env}).trim();
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }

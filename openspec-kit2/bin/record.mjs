@@ -11,6 +11,7 @@ import {catalogue, parseRecord, validateRecord, writeEntry, numberOf, body} from
 import {caller, currentState} from './lib/session-adapter.mjs';
 import {git} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
+import {lineageOf} from './lib/action-admission.mjs';
 
 // C3b design D7: in a session with a GOVERNED label the header's target, action, session, base and date come from the label, the
 // reference, Git and the clock, and an option the label supplies is refused. Under a change.propose label, --change <name> is
@@ -41,6 +42,11 @@ export function headerFromLabel(flags, {env = process.env, me = caller(env), cwd
     const branch = git(cwd, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (branch !== `change/${flags.change}`) throw new Error(`wrong-checkout (stop): --change ${flags.change} writes the change ledger's entry inside that change's worktree (branch change/${flags.change}); this checkout is on ${branch ?? 'no branch'}`);
     if (kind === 'idea' && flags.kind === 'origin') flags.idea = name;   // the origin entry names the idea as a property; no other entry declares it
+  } else if (kind === 'change' && label.action === 'change.complete' && flags.record === 'idea-ledger') {
+    // C6 D1: change.complete's realized disposition is an entry of the idea ledger of the idea the change came from
+    const idea = lineageOf(cwd, label.target).idea;
+    if (!idea) throw new Error(`no-idea (stop): change ${name} names no idea in its origin entry; an idea-ledger entry under this label has no idea to name`);
+    flags.idea = idea;
   } else flags[kind] = name;
   flags.action = label.action;
   flags.session = me.reference;
