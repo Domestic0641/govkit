@@ -57,3 +57,11 @@
 - `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change isolate-integration-check-git-env --target-ref aa3ed0a89 --run-integration-check --json`: `passed`. Whitespace checks (synchronized specs, prospective integration) had no findings. `specCombination` passed: `openspec/specs/change-completion/spec.md` `b576e57c…da872` and `openspec/specs/project-integration-check/spec.md` `78e10716…01697` match their expected digests.
 - `integrationCheck`: status `pass`, checked tree id `6675dc9e37036ab40b18b8e5ec5e362dd9017aea`, T commit `aa3ed0a89`, declaration from T (digest `a614c071…fb74a`), `node scripts/pre-integration-check.mjs` exit 0 in 148.5 s. Change-branch declaration identical to T's.
 - Saved rehearsal JSON (outside the repository): `/tmp/osgk-complete-iicge/rehearsal.saved.json`.
+
+## Completion: archive result
+
+- `openspec-native.mjs archive isolate-integration-check-git-env --json --yes`: archived as `2026-11-24-isolate-integration-check-git-env`; accepted specs updated (2 modified: `openspec/specs/change-completion/spec.md`, `openspec/specs/project-integration-check/spec.md`; 0 added, removed or renamed). No warnings.
+- `--compare-synced` against the saved rehearsal JSON: `passed`, no divergent paths. The active change has no working copy. `validate --specs --strict`: 29 passed, 0 failed.
+- Links: the archived change has no relative Markdown links, and nothing outside it links to the retired active path; no rewrites.
+- Roadmap: standalone change, no origin item, so no Done Status entry. No strategic follow-up arises from the delivery. Review's CR1-4 (stale `action-framework-conversion` inventory rows K141 and T297) stays routed to that roadmap's owner; completion writes no roadmap.
+- Paseo workspace `wks_3c679ca7e220962c` is retained.
