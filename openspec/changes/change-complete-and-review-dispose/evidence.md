@@ -473,3 +473,17 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 ## 10.3 Group 10 checkers
 
 - `check-all`: all 9 checkers ok, 361.5 s in total; `check-execute` 40.4 s.
+
+## 11.1 The text and the trace
+
+- **Helper entries:** every one of the ten C6 helpers (`branch-cleanup`, `checkpoint-publish`, `cleanup`, `github-repository-policy`, `integrate`, `integrate-paths`, `integration-check`, `link-inventory`, `openspec-archive`, `openspec-archive-rehearsal`) has a "Built by change `change-complete-and-review-dispose`" sentence and no "Not built yet" paragraph. `openspec-archive-rehearsal` gained its sentence here. `branch-cleanup`'s sentence now states that the remote copy and the published mode are not built, which is the 10.1 gap.
+- **`osgk` entry point (defect found and fixed):** `ACTION_IDS` in `K/bin/osgk.mjs` lacked `review.dispose` and `change.complete`. As a result, `./osgk change.complete …` from a shell gave `not-built (stop)`, and `help` marked `change.complete` "not built". The checkers had not caught this because they call the actions in process. Both actions are now dispatched and described, and `help` marks `change.complete` built. `check-interface`'s help case now expects `change.complete` built. A live start through the wrapper reaches `action.mjs`, where `output-cut` refuses a piped start.
+- **`K/README.md`:** the help block was regenerated from `osgk help`. The "not built yet" paragraph was replaced. The `action.mjs` row names both actions. Rows were added for the C6 commands and `check-complete`.
+- **`K/trace/table/facts.md`:** `sequence.item-status` and `follow-ups.raised` now say that `change.complete`'s command prints them (built by C6).
+- **`K/docs/rule-mechanics.md`:** H14 says that publishing is built and receiving is deferred. H19 says it is built.
+- **`sessions.cleanup`:** its "On request" paragraph is present once.
+- **Proof:** `check-framework` has no FAIL. `trace.mjs check` reports 0 problems. `trace.mjs owner` lists no C6 mark. `check-records` and `check-interface` report 0 problems. None of the eight helpers that had a "Not built yet" paragraph still has one.
+
+## 11.2 Group 11 checkers
+
+- First `check-all`: 8 of 9 ok, 465.2 s on a loaded host; `check-execute` 45.6 s. `check-actions` group 8 failed because its `osgk help` pattern listed the actions without `review.dispose` and `change.complete`. That was the 11.1 fix. The pattern now includes both. Group 8 was rerun and is ok (0 problems). Only that test pattern changed after the run.

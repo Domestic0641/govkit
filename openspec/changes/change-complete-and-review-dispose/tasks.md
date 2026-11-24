@@ -172,8 +172,8 @@ D2, D4 and D5 are the specification.
 
 D10 and the Documentation Plan are the specification.
 
-- [ ] 11.1 Bring F's two cards, `sessions.cleanup` and the nine helper entries into line with groups 1 to 10, with a "Built by change `change-complete-and-review-dispose`" sentence on each helper. Update `K/README.md`'s command list and its "not built yet" list, `K/trace/table/facts.md` (`:50`, `:364`) and `K/docs/rule-mechanics.md` (H14, H19). Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists no C6 mark; `grep -n "Not built yet" K/framework.md` shows none of the eight helpers that had it. Depends on: 10.3.
-- [ ] 11.2 Run the checkers. Commit this group.
+- [x] 11.1 Bring F's two cards, `sessions.cleanup` and the nine helper entries into line with groups 1 to 10, with a "Built by change `change-complete-and-review-dispose`" sentence on each helper. Update `K/README.md`'s command list and its "not built yet" list, `K/trace/table/facts.md` (`:50`, `:364`) and `K/docs/rule-mechanics.md` (H14, H19). Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists no C6 mark; `grep -n "Not built yet" K/framework.md` shows none of the eight helpers that had it. Depends on: 10.3.
+- [x] 11.2 Run the checkers. Commit this group.
 
 ## 12. The live apparatus, the command scan and readiness
 

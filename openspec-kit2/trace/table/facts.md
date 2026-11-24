@@ -47,7 +47,7 @@ Fetched: the agent first decides which spec or change bears on the work, and the
 
 ## sequence.item-status
 
-Use: `selective` at the base, `always` now: printed. The built start command of `change.propose` already prints it, and every run of that action judges whether the change is an item of a sequence and whether its dependencies are met. Also cited by `owner-acceptance` of `change.complete`, which asks the realized question from it; its command prints it when item C6 builds it.
+Use: `selective` at the base, `always` now: printed. The built start command of `change.propose` already prints it, and every run of that action judges whether the change is an item of a sequence and whether its dependencies are met. Also cited by `owner-acceptance` of `change.complete`, which asks the realized question from it; its command prints it (built by change `change-complete-and-review-dispose`, item C6).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -361,7 +361,7 @@ Fetched. Cited by `ready-to-archive` of `change.complete`.
 
 ## follow-ups.raised
 
-Use: `selective` at the base, `always` now: printed, because the approval stop of `idea.intent` asks about the unconfirmed ones on every run. Also cited by `ready-to-archive` of `change.complete`, whose command prints it when item C6 builds it.
+Use: `selective` at the base, `always` now: printed, because the approval stop of `idea.intent` asks about the unconfirmed ones on every run. Also cited by `ready-to-archive` of `change.complete`, whose command prints it (built by change `change-complete-and-review-dispose`, item C6).
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
