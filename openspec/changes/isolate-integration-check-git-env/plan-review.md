@@ -18,3 +18,13 @@
   new scenario "Private repository reaches objects, refs and config"; the
   requirement keeps the store input, private repository, detached `HEAD`,
   command environment and caller-owned store. No protected meaning changes.
+- Run 2 on the PR1-1 correction: `passed`.
+
+### Coverage and rigor
+
+- Coverage: `new` (first review of the first plan; count round 1).
+- Rigor: Focused. Factors: a behaviour change in Git handling on the
+  Change Complete path with repository-safety claims; small, bounded code
+  surface; no permission or security change.
+- Stage 1: isolated read-only reviewer, owner-selected model
+  `claude-bridge/claude-opus-5-5`, thinking `medium`.
