@@ -4911,8 +4911,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, run today's `node .openspec-kit/bin/openspec-native.mjs archive <name> --json --yes`, the kit's exact-version entry to the OpenSpec archive.
-
 **What it is for.** Called from `change.complete` › `archive-change`, once, after every guard and the pre-integration gate have passed or been exactly waived. Runs the pinned OpenSpec archive transaction for one named change through the kit's exact-version runtime entry, non-interactive and with a structured result: it merges the change's deltas into the accepted specs, retires a capability only under valid retirement metadata, validates the rebuilt specs, moves the change's folder to its dated archive location, and rolls back on failure.
 
 **Options and result.** A change whose specs artifact is validly skipped archives without delta files. Skipping the spec update, or skipping validation, is an option the step passes only on the exact decision its text names. The result is success, success with warnings, blocked or error, with the archive location and the specs it touched. The transaction's own behaviour is OpenSpec's; the kit pins the version and the entry. The practice run in a temporary copy is `openspec-archive-rehearsal`.
@@ -4921,7 +4919,7 @@ draft
 Changes the working tree only: the accepted specs the deltas update, and the change's folder, moved to its archive location. Commits nothing. A failed transaction rolls back and leaves the change active.
 
 **Kit source:**
-`conversion/complete/catalogue-additions.md` `command:openspec-archive`; `conversion/complete/distillation.md` G31 (R146). The step's conditions on the call are G4's (R67b, R67c); the transaction's internals are `left-to:openspec`.
+`conversion/complete/catalogue-additions.md` `command:openspec-archive`; `conversion/complete/distillation.md` G31 (R146). The step's conditions on the call are G4's (R67b, R67c); the transaction's internals are `left-to:openspec`. Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/openspec-archive.mjs`, thin: `openspec-preflight`, one call to `openspec archive <name> --json --yes`, never retried, which removed the "Not built yet" paragraph. A change that exists only at its archive location refuses `already-archived (stop)`.
 
 ## openspec-archive-rehearsal · OpenSpec archive rehearsal
 

@@ -459,6 +459,46 @@ await group(6, 'archive rehearsal', async () => {
   return p;
 });
 
+// ---- 7. openspec-archive (design D2): one case per result class, a second archive refused, no retry, flags only when passed.
+await group(7, 'openspec-archive', async () => {
+  const p = [], A = await kmod('bin/openspec-archive.mjs'), real = realOpenspec();
+  if (!A) { pending.push('openspec-archive: not built yet'); return p; }
+  if (!real) return ['OpenSpec 1.14.1 is not in the runtime store'];
+  // A wrapper CLI: every call is logged; `archive` is the real one unless FAKE_ARCHIVE names a canned answer.
+  const dir = join(TMP, 'oa-cli'); mkdirSync(dir, {recursive: true});
+  const cli = join(dir, 'openspec'), log = join(dir, 'calls.log');
+  writeFileSync(cli, `#!/bin/sh\necho "$*" >> ${JSON.stringify(log)}\nif [ "$1" = archive ] && [ -n "$FAKE_ARCHIVE" ]; then cat "$FAKE_ARCHIVE"; exit "\${FAKE_CODE:-0}"; fi\nexec ${JSON.stringify(process.execPath)} ${JSON.stringify(real)} "$@"\n`); chmodSync(cli, 0o755);
+  const calls = () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(l => l.startsWith('archive ')) : [];
+  const canned = (n, text) => { const f = join(dir, `${n}.json`); writeFileSync(f, text); return f; };
+  const run = (fx, extra = {}, flags = {}) => { rmSync(log, {force: true}); return A.archive({repo: fx.wt, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: cli, ...extra}), ...flags}); };
+  // success: the real transaction, then a second archive is refused already-archived (stop) with no call.
+  let fx = specFixture('arch-ok'), a = run(fx);
+  expect(p, a.class === 'success' && /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-arch-ok$/.test(a.location) && a.specsUpdated === true && calls().length === 1 && calls()[0] === 'archive arch-ok --json --yes', `success: ${JSON.stringify(a)} ${calls()}`);
+  a = run(fx);
+  expect(p, a.refused === 'already-archived (stop)' && calls().length === 0, `a second archive: ${JSON.stringify(a)}`);
+  const cliRun = nodeRun('bin/openspec-archive.mjs', ['arch-ok', '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: cli}});
+  expect(p, cliRun.status === 1 && /^already-archived \(stop\): change arch-ok exists only at its archive location/m.test(cliRun.out), `the command's refusal: ${cliRun.status} ${cliRun.out}`);
+  // blocked: OpenSpec refuses (a MODIFIED header not in the accepted spec); called once, no retry with wider flags; the change stays active.
+  fx = specFixture('arch-blocked', {delta: DELTA().replace('Alpha works', 'Not there')}); a = run(fx);
+  expect(p, a.class === 'blocked' && /archive_spec_update_failed/.test(a.reason) && calls().length === 1 && !calls()[0].includes('--skip-specs') && !calls()[0].includes('--no-validate') && existsSync(join(fx.wt, 'openspec/changes/arch-blocked/proposal.md')), `blocked: ${JSON.stringify(a)} ${calls()}`);
+  // warnings: a canned success with a warning.
+  fx = specFixture('arch-warn');
+  a = run(fx, {FAKE_ARCHIVE: canned('warn', JSON.stringify({archive: {change: 'arch-warn', path: join(fx.wt, 'openspec/changes/archive/2026-11-24-arch-warn'), specsUpdated: true}, status: [{severity: 'warning', code: 'w1', message: 'incomplete tasks'}]}))});
+  expect(p, a.class === 'warnings' && a.warnings[0]?.code === 'w1' && calls().length === 1, `warnings: ${JSON.stringify(a)}`);
+  // error: no JSON at all, exit 3; called once.
+  a = run(fx, {FAKE_ARCHIVE: canned('err', 'segfault\n'), FAKE_CODE: '3'});
+  expect(p, a.class === 'error' && /printed no JSON/.test(a.reason) && calls().length === 1, `error: ${JSON.stringify(a)}`);
+  // The two flags only when passed.
+  a = run(fx, {FAKE_ARCHIVE: canned('ok', JSON.stringify({archive: {path: join(fx.wt, 'x')}}))}, {skipSpecs: true, noValidate: true});
+  expect(p, calls()[0] === 'archive arch-warn --json --yes --skip-specs --no-validate' && JSON.stringify(a.flags) === JSON.stringify(['--skip-specs', '--no-validate']), `the flags when passed: ${calls()}`);
+  // A failing preflight stops before any archive call.
+  a = run(fx, {FAKE_ARCHIVE: canned('ok2', '{}')}, {});
+  const badCli = join(dir, 'old'); writeFileSync(badCli, '#!/bin/sh\necho 1.0.0\n'); chmodSync(badCli, 0o755);
+  a = A.archive({repo: fx.wt, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: badCli})});
+  expect(p, a.refused === 'preflight-failed (stop)' && /pinned to 1\.14\.1/.test(a.text), `the preflight: ${JSON.stringify(a)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

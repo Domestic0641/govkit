@@ -33,6 +33,7 @@ export const COMMANDS = {
   'review-baseline': ['review-baseline.mjs', [], 'a change\'s review baseline, its delivery commit and the paths changed between them'],
   'openspec-preflight': ['openspec-preflight.mjs', [], 'check the OpenSpec CLI against the pinned version and read a change\'s state'],
   'integrate-paths': ['integrate-paths.mjs', [], 'the literal paths integration checks for a completion tip, the default\'s tip and the spec drift'],
+  'openspec-archive': ['openspec-archive.mjs', [], 'the pinned OpenSpec archive of one change, once, with its result class'],
   'openspec-archive-rehearsal': ['openspec-archive-rehearsal.mjs', [], 'the practice archive with its gate, the comparison after the archive, and the spec restoration'],
   'integration-check': ['integration-check.mjs', [], 'run the project\'s declared pre-integration check on one tree, or reuse a matching practice pass'],
   'project-context': ['project-context.mjs', [], 'the project inventory and context'],

@@ -106,3 +106,15 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 
 - `check-framework`, `check-actions` (the whole set, including the readiness and `plan written` groups), `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`: 0 problems. `check-complete`: 6 groups, 0 problems, 43.8 s.
 - `check-execute`: 14 case groups, 0 problems. Its own 60-second bound failed (78.2 s). To separate this from the change, the same checker was run at the plan-review base `45a358469` in a temporary detached worktree, under the same load (average 6 to 9): 85.3 s, the same failure. The overrun is in the base, not in this delivery. **Open for the planner:** `check-execute`'s 60-second bound fails on this host under concurrent load. This change does not alter the bound.
+
+## 4.1 `openspec-archive`
+
+- **Built:** `K/bin/openspec-archive.mjs` (thin), which runs these steps in order: name check, `already-archived (stop)` when the change exists only at `openspec/changes/archive/<date>-<name>`, `openspec-preflight`, then one call to `openspec archive <name> --json --yes`, with `--skip-specs` and `--no-validate` only when passed. The result is classed as `success`, `warnings`, `blocked` (OpenSpec's `archive: null` with error status) or `error` (no JSON, or another failure). It never retries. Added to `COMMANDS` and `install-manifest.txt`. F's "Not built yet" paragraph removed; the built-by sentence is in its Kit source. `trace.mjs check`: 0 problems.
+- **Command:** `node K/bin/check-complete.mjs --only=7` → `ok 7. openspec-archive` (5.2 s). Cases, through a logging wrapper around the pinned CLI:
+  - success: the real transaction, logged as exactly one call `archive arch-ok --json --yes`;
+  - second archive: refused `already-archived (stop)` with no call, through both the library and the command;
+  - blocked: the real `archive_spec_update_failed`; one call, no retry with wider flags, and the change stays active;
+  - warnings: a canned success with a warning;
+  - error: no JSON, exit 3; one call;
+  - the flags appear only when passed;
+  - a failing preflight stops before any archive call.
