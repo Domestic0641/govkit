@@ -167,3 +167,34 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - The 60-second stop came from the planner's direction to Execute #2, not from the plan. That direction is replaced by this entry.
   - The plan already covers the cause. `speed-up-framework-test-scripts` is integrated into `main` (`a1818d280`). So tasks.md step 0 and D11 apply now: merge `main` before 5.3 (never rebase), then run the checkers through its runner `bin/check-all.mjs`. That runner starts `check-execute` only after the other checkers have finished. A trial merge has no conflicts.
   - After the merge, `check-execute`'s time is judged against a paired base run of the merged tree before the group under the same load, not against 60 s. A group that is slower than its paired base by more than the spread of the base runs is a regression and returns here. A run over 60 s that is not slower than its base is recorded as host contention.
+
+## 5.3 `change.complete`: the shrink of F's step texts
+
+- **Merge first:** `main` (`a1818d280`, `speed-up-framework-test-scripts`) was merged, not rebased, at `6d6459779`. `node K/bin/check-all.mjs` passed before the merge commit: every checker ok, total 262.5 s on 4 cores; `check-execute` 41.5 s.
+- **Criterion (D1):** a sentence leaves only when it is a list of what to read, a mechanical sequence or a fact the completion entry takes from output, and its trace row names the replacing output. The steps were read in order. `owner-acceptance` keeps "What to read", because the start does not print the open items addressed here. `resolve-before-archive` and `links-and-integration-check` hold judgment, authority and stop sentences only. `record-completion` 1–16 is task 6.2's.
+- **Removed, each with its replacing output:**
+  - `ready-to-archive`, "**The links:** inventory every inline and reference-style Markdown link and image destination in the change's folder, classing each …" → `link-inventory`'s inventory with its five classes, run and saved (`links.json`) by `--step ready-to-archive`, which prints the ambiguous links.
+  - `ready-to-archive`, "**Link resolution and rewrites:** for each repository-local relative path record the source, the literal destination, the resolved target, … never guess." → `link-inventory`'s computed rewrites (byte-span splices that keep the literal form), saved by the step and applied only by `links-and-integration-check`; an unresolved or ambiguous target is printed and stays a `Blocked if`.
+  - `ready-to-archive`, "**Incoming links:** Inspect the incoming links and executable dependencies on the active change path, …" → `link-inventory`'s incoming links and executable dependencies, printed by the step as "Incoming dependencies".
+  - `archive-change`, "Immediately after the archive succeeds, before any correction, link rewrite or record, compare the real specs with the practice archive's saved result." → `--step archive-change`'s line "comparison with the saved practice result: <status>", made at once after `openspec-archive`.
+  - `archive-change`, "On a divergence, restore as `recovery.spec-restoration` requires." → the same step's `restoreSpecs` and its line "spec restoration: <status>".
+- **Added (traced as new text):** one "What is observed" line on `ready-to-archive` naming `--step ready-to-archive` and what it prints for judgment, and one on `archive-change` naming `--step archive-change`. Every `Blocked if`, Ask, stop and guard stays.
+- **Trace:** `K/trace/table/actions.md`, `## change.complete`: `ready-to-archive` 1, 3 kept and 2 shortened (the mark closed, moved to the command); `archive-change` 3–4 `code`; the two new-text rows.
+- **Proof:** `node K/bin/trace.mjs check` → 0 problems. `check-framework` → ok. `node K/bin/trace.mjs owner` lists no `ready-to-archive` mark; C6 still lists `record-completion` 1–16 (group 6) and `review.dispose`'s two (group 8).
+
+## 5.4 Checkers, group 5
+
+- **All checkers:** `node K/bin/check-all.mjs` after 5.3: every checker ok, no failures, total 267.0 s on 4 cores (actions 232.2 s, complete 135.9 s, execute 34.7 s, framework 4.9 s, interface 126.0 s, records 166.0 s, server 1.6 s, session 203.8 s, trace 1.5 s).
+- **`check-execute` against its paired base (planner disposition, item 3):** the base is the tree before group 5, `818a84f93` merged with `main` (`155812c8d`, in a temporary detached worktree, since removed). Six alternating pairs, `node <tree>/K/bin/check-execute.mjs`, load average 2.5 to 4.0:
+  - base: 32.8, 31.4, 32.1, 31.3, 32.8, 31.7 s (mean 32.0 s, spread 1.5 s);
+  - group 5: 33.7, 33.6, 33.6, 33.6, 33.2, 34.1 s (mean 33.6 s, spread 0.9 s).
+  - Group 5 is 1.6 s slower on the mean, which is more than the base's 1.5 s spread. By the disposition's rule this returns to the planner (below).
+  - Per case group (`check-all.mjs execute`, one run each): every group is within 0.2 s except group 13, the routes: 14.2 s on the base, 16.0 s on group 5. That is 5.1's planned D7 replacement: `delivery passed` now continues to `change.complete` in the planner session and runs its start, where the base stopped at `not-built`.
+
+## Escalation after 5.4: `check-execute` slower than its paired base
+
+- **Blocker:** the disposition's rule (item 3) returns a group to the planner when it is slower than its paired base by more than the spread of the base runs. Group 5 is 1.6 s slower on the mean (33.6 s against 32.0 s); the base spread is 1.5 s.
+- **Cause:** case group 13 only, +1.8 s, from the planned D7 case replacement in 5.1 (`delivery passed` now runs `change.complete`'s start). No other case group changed. No time bound fails: the runs are about 34 s.
+- **Options:** (a) accept the difference as the cost of the planned case and take group 5's runs as the new base for group 6; (b) have Execute make the start cheaper in that case (for example, a lighter fixture for group 13), within 5.1's scope; (c) another direction.
+- **Recommendation:** (a). The slowdown is the planned replacement doing its work, and it is small.
+- **State:** group 5 is committed at the checkpoint after this entry. Groups 6 to 14 remain.
