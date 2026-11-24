@@ -2,16 +2,17 @@
 // composes branch-cleanup's inventory, the open sessions of closed targets with the finished target's planner, the orphaned
 // follow-ups and the proposed ideas whose origin closed. Each item: what it is, why it looks finished, one recommendation and
 // the exact command that applies a yes. It changes no ref, file or session. Node built-ins only.
-import {existsSync} from 'node:fs';
+import {existsSync, realpathSync} from 'node:fs';
+import {homedir} from 'node:os';
 import {cleanupBranches, worktrees} from './branch-cleanup.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 import {loadChanges, resolveTarget, ideasRead} from './state.mjs';
 import {git} from './git-store.mjs';
 import {readSession} from '../session.mjs';
 import {hostOpen, hostByTarget} from './session-adapter.mjs';
-import {basename} from 'node:path';
 
 export const SCHEMA = 'osgk-cleanup-list/v1';
+const realOf = p => { try { return realpathSync(p); } catch { return p; } };
 const short = c => (c ?? 'none').slice(0, 9);
 const q = s => `"${String(s).replace(/"/g, '\\"')}"`;
 
@@ -33,17 +34,17 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
   }
   // 2. open sessions of closed targets, with the finished target's planner
   let changes = []; try { changes = loadChanges(primary, ro); } catch { /* none readable */ }
-  // the host's open sessions: one listing; labels are read only for the targets that can be closed leftovers (the --for change,
-  // a merged change branch, or a closed change that an open session's folder names), one labelled search each
+  // the host's open sessions: one listing; a label is read for each open session whose place is this repository's primary
+  // checkout or one of its worktrees (T's planners run in the primary checkout, D5), and for the --for change one labelled search
   const merged = c => inv.candidates.some(b => b.branch === `change/${c}` && b.merged);
   let opened = [];
   try {
     if (open) opened = open();
     else {
-      const host = hostOpen(env), folders = new Set(host.map(h => basename(String(h.place ?? ''))));
-      const targets = [...new Set([name, ...changes.filter(c => merged(c.name) || (['archived', 'withdrawn'].includes(c.state) && folders.has(c.name))).map(c => c.name)].filter(Boolean))];
-      const live = new Set(host.map(h => h.reference)), seen = new Set();
-      for (const t of targets) for (const ref of hostByTarget(`change ${t}`, env)) if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env)); }
+      const host = hostOpen(env), here = new Set(worktrees(primary).map(t => realOf(t.path))), live = new Set(host.map(h => h.reference)), seen = new Set();
+      const add = ref => { if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env)); } };
+      for (const h of host) if (here.has(realOf(String(h.place ?? '').replace(/^~(?=\/)/, homedir())))) add(h.reference);
+      if (name) for (const ref of hostByTarget(`change ${name}`, env)) add(ref);
     }
   } catch { /* no host */ }
   for (const s of opened) {

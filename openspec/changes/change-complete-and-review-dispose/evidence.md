@@ -487,3 +487,42 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 ## 11.2 Group 11 checkers
 
 - First `check-all`: 8 of 9 ok, 465.2 s on a loaded host; `check-execute` 45.6 s. `check-actions` group 8 failed because its `osgk help` pattern listed the actions without `review.dispose` and `change.complete`. That was the 11.1 fix. The pattern now includes both. Group 8 was rerun and is ok (0 problems). Only that test pattern changed after the run.
+
+## 12.1 The apparatus, the briefs and the rehearsal
+
+- **Apparatus:** C5's `live-check/apparatus/` was copied to `live-check/apparatus/` and adapted as D12 says: the prefix `C6_`, R `~/.cache/osgk-work/c6-live`, a budget of 30 sessions, the live-check pair (DeepSeek Flash, thinking low), the acceptance and cleanup answers, the no-target session for (f) and the end-state check. Briefs `briefs/run-d.md`, `run-e.md` and `run-f.md` are written. `verify.mjs` scores rows D-1 to D-6, E-1 to E-5 and F-1 to F-3, plus row S (every scan hit has a cause and a disposition).
+- **Deviation, the leftover branch:** it is `change/osgk-test-leftover`, not `osgk-test/leftover`. `osgk-test/` is not an eligible prefix, so `branch-cleanup` would never offer the release for it.
+- **Deviation, run (e)'s objective:** the slug is `segment-depth-limit` (refuse a path of more than 32 segments). T's `admitRelative` already refuses the objectives considered first, so these were replaced.
+- **K defects that the rehearsal found and that were fixed:**
+  - **The archived route kept the change's worktree** (D-4). `change.complete` must run in the worktree (`wrong-checkout` otherwise, `K/bin/lib/complete.mjs`), and `branch-cleanup` also protected the checkout the command ran in. As a result, the worktree was always kept as "this session runs in it". Fix: the route now takes the completing session's place from its session file header's `cwd` (`sessionPlace`, `K/bin/lib/complete-route.mjs`) and protects that place only (`startup: false`, through `integrate` and `operationCleanup` to `cleanupBranches`). With no readable session file, it protects the command's checkout, as before. Design D5 safeguard 4 says "the route runs from the primary checkout". The intent of the safeguard is kept: the session's place is protected. The command itself runs in the worktree, as its card says.
+  - **The route's report showed `cleanup list: not yet built`**, because the worktree that held the kit files was gone after the cleanup. `cleanupLine` now builds the list in-process (`cleanupList`, `renderCleanupList`).
+  - **`osgk cleanup list` without `--for` found no open sessions** (F-1). It read labels only for targets whose folder name matched. T's planners run in the primary checkout. It now reads the label of every open session whose place is the primary checkout or one of its worktrees, plus a labelled search for the `--for` change.
+  - **`revise objective` could not continue in `idea.intent`** (E-3). The route's handoff refused `idea-closed`, because the origin idea has a `became` disposition. Fix: `recordsRequire` admits `idea.intent` for an idea whose dispositions are all `became` while that change's branch tip is `review.dispose`'s revise objective commit (`reviseObjectiveAt`, `K/bin/lib/action-admission.mjs`). F gains one sentence in `routing.close-with-a-trace`, "What closing is", with a New text trace row (`trace.mjs check`: 0 problems). D6 requires this behaviour ("the same planner session continues"), but the plan did not name this text.
+- **Checker cases added:** `check-actions` group 1 covers a became idea that is reopened, one that is not reopened, a withdrawn idea that is never reopened, and `reviseObjectiveAt` on a plain or missing branch. `check-complete` covers `reviseObjectiveAt` after the revise objective route, `cleanupBranches` run from the worktree with `startup` false (removed) and true (kept), and `sessionPlace`. `check-complete`: 19 groups, 0 problems. `check-actions`: 0 problems.
+- **Proof:** `node rehearse.mjs` (dfe, stub harness, no model), 7 min 36 s: `d-r1`, `f-r1` and `e-r1` each pass every row; the budget counts every session once (`{"d-r1":1,"f-r1":1,"e-r1":10}`); 0 problems.
+
+## 12.2 The command scan
+
+- `apparatus/command-scan.mjs` records four hit kinds (error, failed, retry, by-hand) and the refusals. The failed patterns read only the first 6 lines of the output, and the exit-code pattern reads the last 3, so card text gives no false hits. The scan writes `command-scan.json` per run.
+- **Proof:** `node command-scan.mjs --self-test` against `~/.cache/osgk-work/c5-live/` reports `self-test: ok`. It finds:
+  - the `--unit D.1,D.2` `no-such-task` refusal in **`b-l4`**, session `4ca74236` #10. D12 names `b-l5`, but the C5 records place it in `b-l4`;
+  - the `preflight-failed` (`OSGK_OPENSPEC_CLI`) refusal in run (a), session `8912bafa` #18;
+  - 23 error results in `b-l6`.
+- A synthetic session checks each kind and a clean call.
+
+## 12.3 Readiness
+
+Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-recheck.json`), after `node driver.mjs rebuild` (T at fixture `be7189efe`, built from `46aa3f71` with the kit's two install commits):
+
+- T rebuilt; `test-env check` passes, the guard included: **ok** (each check, the guard's included);
+- `paseo provider ls` lists `pi` and `pi-reviewer`: **ok**;
+- the live-check pair (`openrouter/~deepseek/deepseek-flash-latest`, thinking low) resolves under both: **ok**;
+- one trivial prompt to the pair answers: **ok**, session `0d591166-754a-46ca-ba7e-3fb9069f7918`, now closed;
+- T has no remote: **ok**;
+- `OSGK_OPENSPEC_CLI` answers `1.14.1`: **failed in the driver's check, then confirmed by hand**. The driver ran without the variable set (the same setup fault as C5's attempt `a`). Rerunning the driver's readiness would have started a second model session, so the variable was instead set to the runtime store's 1.14.1 (`~/.local/share/osgk/rt/1.14.1-8cbddcd…/node_modules/.bin/openspec`), and `--version` answered `1.14.1` (`cli-recheck.json`). Each `driver.mjs start` refuses to start without this answer, so no run can start without it;
+- the count started from zero: **ok**. The readiness prompt is session 1 of 30;
+- the no-model rehearsal of each run passes, and so does the scan's self-test: **ok** (12.1, 12.2).
+
+## 12.4 Group 12 checkers
+
+- `check-all`: all 9 checkers ok, 456.4 s in total; `check-execute` 41.7 s, under 60 s.

@@ -1,8 +1,6 @@
 // change.complete's admission and start (C6 design D1). Reads only. Node built-ins only.
 import {existsSync} from 'node:fs';
-import {join, resolve, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {join, resolve} from 'node:path';
 import {git, readAt, revParse, isAncestor} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {chainRead} from './chain.mjs';
@@ -15,8 +13,8 @@ import {projectContext, renderContext} from './project.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
 import {sequenceStatus} from './state.mjs';
 import {render as renderSequence} from '../sequence-status.mjs';
+import {cleanupList, renderCleanupList} from './cleanup-list.mjs';
 
-const BIN = join(dirname(fileURLToPath(import.meta.url)), '..');
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
 export const CHANGE_NAME = /^[a-z0-9][a-z0-9.-]*$/;
@@ -72,9 +70,9 @@ export function admitComplete({place, name, env = process.env}) {
   return {ok: true, wt: wt.path, tip, status, origin, folder: f.folder, archived: f.archived, delivery, review: dp};
 }
 
-const run = (repo, script, args, env) => { const r = spawnSync(process.execPath, [join(BIN, script), ...args, '--repo', repo], {encoding: 'utf8', env, maxBuffer: 1 << 26}); return (r.stdout || r.stderr || '').replace(/\n*Contract \(framework\.md[\s\S]*$/, '').trim(); };
-// The cleanup inventory (D5): `osgk cleanup list --for <name>`, read-only.
-export const cleanupLine = (repo, name, env) => existsSync(join(BIN, 'cleanup.mjs')) ? `cleanup list (osgk cleanup list --for ${name}):\n${run(repo, 'cleanup.mjs', ['list', '--for', name], env)}` : 'cleanup list: not yet built';
+// The cleanup inventory (D5): `osgk cleanup list --for <name>`, read-only. Built in this process: after the archived route's
+// cleanup has removed the change's worktree, the kit files the command was started from may be gone with it.
+export const cleanupLine = (repo, name, env) => `cleanup list (osgk cleanup list --for ${name}):\n${renderCleanupList(cleanupList({repo, for: name, env}))}`;
 // The start's block (owner-acceptance; D1): reads only.
 export function completeBlock({repo, wt, name, ad, defaultRef = null, env = process.env}) {
   const out = [`delivery review: change ledger entry ${ad.review.number} (review.delivery, route delivery passed) at the delivery commit ${short(ad.delivery)}${ad.archived ? `; the change is archived at ${ad.folder}/ (recovery.archived-change)` : ''}`];

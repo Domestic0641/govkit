@@ -1644,7 +1644,7 @@ fetched
 Close an idea only when its trace table shows where every part of it now lives, or that the owner approved dropping it. Do not let content disappear because its idea was absorbed, withdrawn or superseded.
 
 **Statement:**
-**What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change deliberately took its content), withdrawn (the owner dropped it), or superseded (other work covered its content or made it no longer matter). The idea's own action writes it when the owner chooses **withdraw** or **route elsewhere** at its approval stop. These two options are called the escapes.
+**What closing is.** An idea is closed by a disposition entry in its ledger: absorbed (another idea or a change deliberately took its content), withdrawn (the owner dropped it), or superseded (other work covered its content or made it no longer matter). The idea's own action writes it when the owner chooses **withdraw** or **route elsewhere** at its approval stop. These two options are called the escapes. A `became` disposition, written when the idea became a change, closes it too, except to that change's own correction: `review.dispose`'s revise objective sends the change back to the idea, and `idea.intent` runs on it again in the same planner session.
 
 **Primary first, then close.** The trace table can be filled only after the target that takes the content has committed it. So the content moves first, in the primary idea's own action, and the closing comes to this idea as a follow-up for it. A **route elsewhere** taken before the content has moved writes no disposition.
 

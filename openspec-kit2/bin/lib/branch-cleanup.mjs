@@ -78,13 +78,16 @@ function withdrawnOf(primary, branch, target) {
   return dirs.length === 1 ? dirs[0] : null;
 }
 // opts: {repo, localOnly, defaultBranch, integrationTip, operation: {branch} | null, ownerWords, eligiblePrefixes, dryRun,
-// protectedPaths (the completing session's place), me (its reference), sessions}. Returns the result object.
+// protectedPaths (the completing session's place), startup (false: do not also protect the command's own checkout), me (its
+// reference), sessions}. Returns the result object.
 export function cleanupBranches(o) {
   const r = {schema: SCHEMA, mode: o.dryRun ? 'inventory' : o.localOnly ? 'local-only' : 'published', status: 'stopped', defaultBranch: o.defaultBranch ?? null, defaultTip: null, candidates: [], closed: [], localDefault: {status: 'not-applicable', reason: o.dryRun ? 'inventory mode' : 'local-only: integrate moved the default'}, reason: null};
   try {
     const top = git(o.repo, ['rev-parse', '--show-toplevel']).trim(), all = worktrees(top), primary = real(all[0].path);
     const startup = (() => { try { return real(git(process.cwd(), ['rev-parse', '--show-toplevel']).trim()); } catch { return null; } })();
-    const protectedPaths = [...(o.protectedPaths ?? []).map(real), ...(startup && startup !== primary ? [startup] : [])];
+    // the command's own checkout is protected too, unless the caller names the session's place (o.startup false: change.complete's
+    // archived route, D5 safeguard 4, protects the session's place from its session header, not where the command runs)
+    const protectedPaths = [...(o.protectedPaths ?? []).map(real), ...(o.startup !== false && startup && startup !== primary ? [startup] : [])];
     if (!o.localOnly && !o.dryRun) throw new Error('publishing-not-built (stop): branch-cleanup\'s published mode (the remote copy and the local default) is not built: integrate\'s publishing path runs the cleanup local-only (C6 task 10.1); run with --local-only, or --dry-run for the inventory');
     const def = o.defaultBranch ?? git(primary, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (!def || git(primary, ['check-ref-format', `refs/heads/${def}`], {soft: true}) === null) throw new Error('usage (retry-safe): no qualified default branch');

@@ -6,6 +6,8 @@
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync, realpathSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
+import {reviseObjectiveAt} from './lib/action-admission.mjs';
+import * as CR from './lib/complete-route.mjs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
@@ -933,6 +935,17 @@ await group(13, 'branch-cleanup', async () => {
   // the completing session's own place: kept with D5's line
   fx = merged('bc-own'); r = run(fx, {protectedPaths: [fx.wt]});
   expect(p, cand(r, 'change/bc-own').reason === `kept: this session runs in it; close it, then answer \`remove worktree ${realpathSync(fx.wt)}\`` && existsSync(fx.wt) && exists(fx, 'refs/heads/change/bc-own'), `the completing session's place: ${cand(r, 'change/bc-own').reason}`);
+  // D5 safeguard 4, run from the worktree: the session's place (its session header, the primary checkout) is what is protected;
+  // with startup false the command's own checkout (the worktree) is not, so the operation's worktree goes; with it, it stays
+  const back = process.cwd();
+  for (const [startup, gone] of [[false, true], [true, false]]) {
+    fx = merged(`bc-sp-${startup}`); process.chdir(fx.wt);
+    try { r = run(fx, {protectedPaths: [fx.repo], startup}); } finally { process.chdir(back); }
+    expect(p, existsSync(fx.wt) === !gone && (cand(r, `change/bc-sp-${startup}`).result === 'removed') === gone, `run from the worktree, startup ${startup}: ${JSON.stringify(cand(r, `change/bc-sp-${startup}`))}`);
+  }
+  // the session's place comes from its session file header; no readable file gives none
+  { const d = join(TMP, 'sp-header'); mkdirSync(d, {recursive: true}); writeFileSync(join(d, 's.jsonl'), JSON.stringify({type: 'session', cwd: '/some/primary'}) + '\n');
+    expect(p, CR.sessionPlace({file: join(d, 's.jsonl')}) === '/some/primary' && CR.sessionPlace({file: join(d, 'none.jsonl')}) === null && CR.sessionPlace(null) === null, 'sessionPlace does not read the header cwd'); }
   fx = merged('bc-me'); r = run(fx, {me: 'me1', sessions: fake([{reference: 'me1', state: 'running', profile: 'planner', label: {target: 'change bc-me'}}])});
   expect(p, /^kept: this session runs in it/.test(cand(r, 'change/bc-me').reason), `the completing session found there: ${cand(r, 'change/bc-me').reason}`);
   // an ignored follow-up draft keeps the worktree and is reported by its path
@@ -1082,6 +1095,8 @@ await group(15, 'review.dispose: the start, no-disposition, the reach, the round
   // revise objective: execution-stop, then the label moves to the origin idea (idea one) for idea.intent
   x = disposeFx(); dstart(x); draft(x, {route: 'revise objective', reach: 'objective'}); r = dgo(x, 'revise objective');
   expect(p, r.commit && /\nOsgk-Route: revise objective\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && /execution-stop/.test(r.output) && r.next?.label?.target === 'idea one' && r.next?.label?.action === 'idea.intent', `revise objective: ${r.error ?? r.output?.slice(-900)}`);
+  // C6 D6: the branch tip is the revise objective commit, which reopens a became origin idea for idea.intent
+  expect(p, reviseObjectiveAt(x.fx.wt, x.fx.name), 'reviseObjectiveAt does not read the revise objective commit at the change branch tip');
   // --continue belongs to review.dispose
   r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cont: 'go on', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
   expect(p, /^bad-option|label-elsewhere/.test(r.error ?? ''), `--continue elsewhere: ${r.error ?? r.output}`);

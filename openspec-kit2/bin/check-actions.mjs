@@ -219,6 +219,14 @@ await group(1, 'the label check and admission: each row of D3\'s two tables; a r
     if (code === null) expect(p, got.ok, `${what}: refused ${got.message}`);
     else expect(p, !got.ok && got.code === code && ['stop', 'owner-action'].includes(got.kind) && got.message.startsWith(`${code} (`), `${what}: expected ${code}, got ${got.ok ? 'admitted' : got.code}`);
   }
+  // C6 D6: an idea closed only as became is reopened while the change it became stands at review.dispose's revise objective
+  const became = {idea: recordText(entry(1, 'intent')), ledger: recordText(entry(1, 'disposition', 'outcome: became\ntarget: change x at abc'))};
+  const withdrawnToo = {idea: became.idea, ledger: recordText(entry(1, 'disposition', 'outcome: became\ntarget: change x at abc'), entry(2, 'disposition', 'outcome: withdrawn'))};
+  const asked = [];
+  expect(p, AD.recordsRequire('idea.intent', 'b', became, {reopened: n => (asked.push(n), true)}) === null && asked.join() === 'x', `a became idea at its change's revise objective is not reopened: ${asked}`);
+  expect(p, AD.recordsRequire('idea.intent', 'b', became, {reopened: () => false})?.code === 'idea-closed', 'a became idea whose change is not at revise objective is not refused idea-closed');
+  expect(p, AD.recordsRequire('idea.intent', 'b', withdrawnToo, {reopened: () => true})?.code === 'idea-closed', 'a withdrawn idea is reopened');
+  expect(p, AD.reviseObjectiveAt(repo, 'x') === false && AD.reviseObjectiveAt(repo, 'missing') === false, 'reviseObjectiveAt reads a plain tip or a missing branch as revise objective');
   // A tip that moves between the two reads is refused as changed.
   let calls = 0;
   const moving = (repoPath, slug) => ({tip: `tip-${calls++}`, idea: recordText(entry(1, 'intent')), ledger: null});

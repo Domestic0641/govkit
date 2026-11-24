@@ -21,6 +21,7 @@ Its paragraph "Other open items" is not fetched: `change.propose` closes the ide
 | New text | Why | Source |
 |---|---|---|
 | "At `change.propose` the owner may also withdraw the idea because the objective or its solutions are unwise or unjustified." | The rule is read at the stop of either action, so it says which withdrawal belongs to `change.propose` alone. The Ask of `approve-meaning` names it at the base | change `adopt-outcome-cards`, `adoption/README.md` ("The four trial actions are adopted as the trial left them"); roadmap item M2 |
+| "A `became` disposition, written when the idea became a change, closes it too, except to that change's own correction: `review.dispose`'s revise objective sends the change back to the idea, and `idea.intent` runs on it again in the same planner session." | The run (e) rehearsal: `revise objective` handed to `idea.intent`, which refused `idea-closed` for the idea the change came from; design D6 has the same planner continue in the idea | design D6 of change `change-complete-and-review-dispose` |
 
 ## routing.follow-up-outcomes
 

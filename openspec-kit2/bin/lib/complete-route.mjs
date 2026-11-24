@@ -18,6 +18,13 @@ import {listFollowUps} from './follow-ups.mjs';
 
 const short = c => (c ?? 'none').slice(0, 9);
 const refuse = (code, kind, text) => ({refusal: `${code} (${kind}): ${text}`});
+// The completing session's place (D5 safeguard 4): its session file header's cwd, where T's planners run (the primary
+// checkout), or null without a readable session file. Where the command itself runs does not decide it.
+export function sessionPlace(me) {
+  try { const cwd = JSON.parse(readFileSync(me?.file, 'utf8').split('\n', 1)[0]).cwd; return typeof cwd === 'string' && cwd ? cwd : null; } catch { return null; }
+}
+// What the cleanup protects: the session's place, else (no session file) the command's checkout
+const guarded = (me, place, wt) => { const sp = sessionPlace(me); return sp ? {protectedPaths: [sp], startup: false} : {protectedPaths: [place.top ?? wt], startup: true}; };
 const STEPS_AGAIN = name => `./osgk change.complete ${name} --step links-and-integration-check, then ./osgk change.complete ${name} --step record-completion`;
 
 // Whether `commit` is this change's completion commit: its trailers name change.complete and the archived route.
@@ -81,7 +88,7 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       if (ideas.refused) return refuse(/^follow-up-moved/.test(ideas.refused) ? 'follow-up-moved' : 'ideas-not-committed', 'retry-safe', `${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(tip)} is kept; run the route again.`);
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
-      const ir = integrate({repo, name, completion: tip, env, me: me.reference, protectedPaths: [place.top ?? wt], sessions});
+      const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions});
       return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
     }
     // 3. primary-dirty, under a local-only policy, before any commit (safeguard 3)
@@ -101,7 +108,7 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
     const out = [`committed the completion commit ${made} on change/${name}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`];
     const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
     if (ideas.refused) return {output: [...out, `${/^follow-up-moved/.test(ideas.refused) ? '' : 'ideas-not-committed (retry-safe): '}${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(made)} is kept; run ./osgk change.complete --route archived again: it resumes from the ideas commit.`].join('\n'), exit: 1, commit: made};
-    const ir = integrate({repo, name, completion: made, env, me: me.reference, protectedPaths: [place.top ?? wt], sessions});
+    const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions});
     out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env}));
     return {output: out.join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: made, integrate: ir};
   };

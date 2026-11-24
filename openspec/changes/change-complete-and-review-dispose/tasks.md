@@ -179,10 +179,10 @@ D10 and the Documentation Plan are the specification.
 
 D12 is the specification.
 
-- [ ] 12.1 Copy C5's `live-check/apparatus/` into `<C>/live-check/apparatus/` and adapt it as D12 says: the prefix `C6_`, R, the budget of 30, the time limits, the live-check pair, the acceptance and cleanup answers, the leftover branch `osgk-test/leftover`, the no-target session for (f), and the end-state check. Write briefs d, e and f. Make `verify.mjs` score rows D-1 to D-6, E-1 to E-5 and F-1 to F-3 from records. Proof: the no-model rehearsal of each run with the stub harness passes every row and counts its sessions. Depends on: 11.2.
-- [ ] 12.2 Write `command-scan.mjs` (D12's four kinds of hit) and its self-test against `~/.cache/osgk-work/c5-live/`. Proof: the self-test finds the known C5 failures (the `--unit D.1` refusal in `b-l5`, the `OSGK_OPENSPEC_CLI` refusals, and `b-l6`'s error results) and writes `command-scan.json`. Depends on: 12.1.
-- [ ] 12.3 Readiness, as D12 lists it. Proof: each item recorded in `<C>/evidence.md`. Depends on: 12.2.
-- [ ] 12.4 Run the checkers. Commit this group.
+- [x] 12.1 Copy C5's `live-check/apparatus/` into `<C>/live-check/apparatus/` and adapt it as D12 says: the prefix `C6_`, R, the budget of 30, the time limits, the live-check pair, the acceptance and cleanup answers, the leftover branch `osgk-test/leftover`, the no-target session for (f), and the end-state check. Write briefs d, e and f. Make `verify.mjs` score rows D-1 to D-6, E-1 to E-5 and F-1 to F-3 from records. Proof: the no-model rehearsal of each run with the stub harness passes every row and counts its sessions. Depends on: 11.2.
+- [x] 12.2 Write `command-scan.mjs` (D12's four kinds of hit) and its self-test against `~/.cache/osgk-work/c5-live/`. Proof: the self-test finds the known C5 failures (the `--unit D.1` refusal in `b-l5`, the `OSGK_OPENSPEC_CLI` refusals, and `b-l6`'s error results) and writes `command-scan.json`. Depends on: 12.1.
+- [x] 12.3 Readiness, as D12 lists it. Proof: each item recorded in `<C>/evidence.md`. Depends on: 12.2.
+- [x] 12.4 Run the checkers. Commit this group.
 
 ## 13. The live proof
 

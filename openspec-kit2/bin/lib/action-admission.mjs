@@ -120,11 +120,20 @@ function readIdea(repo, slug) {
   if (!ideas) return {tip: null, idea: null, ledger: null};
   return {tip: ideas.tip, idea: readAt(repo, ideas.ref, `ideas/${slug}/idea.md`), ledger: readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`)};
 }
+// The tip of change/<name> is review.dispose's revise objective commit (its Osgk-From and Osgk-Route trailers)
+export function reviseObjectiveAt(repo, name) {
+  const msg = git(repo, ['log', '-1', '--format=%B', `refs/heads/change/${name}`], {soft: true});
+  return !!msg && /^Osgk-From: review\.dispose$/m.test(msg) && /^Osgk-Route: revise objective$/m.test(msg);
+}
 // What the records require for each action. Returns null when admitted, else a refusal.
-export function recordsRequire(action, slug, {idea, ledger}) {
+export function recordsRequire(action, slug, {idea, ledger}, {reopened = () => false} = {}) {
   if (!SLUG.test(slug ?? '')) return refuse('invalid-slug', 'stop', `"${slug ?? ''}" is not an idea slug: lowercase words joined by hyphens.`);
   const iKinds = kinds(idea), lKinds = kinds(ledger), intent = iKinds.includes('intent');
   if (action === 'idea.intent') {
+    // C6 D6: an idea closed only as became is reopened while the change it became stands at review.dispose's revise objective
+    const ds = entries(ledger).filter(e => get(e, 'kind') === 'disposition');
+    const names = ds.map(e => /^change (\S+)/.exec(get(e, 'target') ?? '')?.[1]);
+    if (ds.length && ds.every(e => get(e, 'outcome') === 'became') && names.every(Boolean) && reopened(names.at(-1))) return null;
     if (lKinds.includes('disposition')) return refuse('idea-closed', 'stop', `idea ${slug} has a disposition entry in its ledger, so it is closed. A new idea needs a new slug.`);
     return null;
   }
@@ -177,7 +186,7 @@ export function admit({cwd = process.cwd(), action, slug, change = null, route =
     if (!ok) return refuse('wrong-checkout', 'stop', `this command runs in ${place.top} (branch ${place.branch ?? 'detached'}), which is not the primary checkout ${place.primary}.${action === 'change.propose' ? ` change.propose may also run from the worktree of change/${change ?? '<name>'}.` : ''} Run it from ${place.primary}.`);
   }
   const before = read(place.primary, slug);
-  const r = recordsRequire(action, slug, before);
+  const r = recordsRequire(action, slug, before, {reopened: name => reviseObjectiveAt(place.primary, name)});
   if (r) return r;
   const context = resolveContext(contextField, {...contextLedgers(place.primary, {slug, change}), 'idea-ledger': before.ledger}, {action, leadsTo, used});
   if (context !== 'same' && worked) return refuse('needs-fresh-session', 'stop', `${action} for idea ${slug} needs a ${context} session (its Context reads ${context}), and this session has already worked the target. Starting one is the session layer's.`);
