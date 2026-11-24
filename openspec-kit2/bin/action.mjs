@@ -27,6 +27,7 @@ import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, quali
 import {findSessions, doReturn, startRun, readSession} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
+import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
@@ -260,13 +261,16 @@ export const RELAY_LAST = {
 function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where = null}) {
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
-  const ad = admitChange({place, action, name, env});
+  const done = action === 'change.complete';
+  if (done && r.name !== 'blocked') throw new Refusal(`not-built (stop): the ${r.name} route of change.complete is not built yet (C6 group 6). Nothing was committed.`);
+  const ad = done ? admitComplete({place, name, env}) : admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
-  const exec = action === 'change.execute';
+  const exec = action === 'change.execute', afterArchive = done && !archiveState(ad.wt, name).active;   // C6 D1: the blocked route after archive-change
   if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name); if (td) throw new Refusal(td); }
   if (exec && r.name === 'blocked') { const bc = blockedCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   const folded = exec ? applyFold(ad.wt, name) : null;   // C5 D3: the unit files fold into the change ledger in the route's commit
-  let pc; try { pc = prepareChange({wt: ad.wt, name, label, routeName: r.name, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  let pc; try { pc = afterArchive ? prepareArchivedBlocked({wt: ad.wt, name, label, routeName: r.name}) : prepareChange({wt: ad.wt, name, label, routeName: r.name, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  if (pc.refusal) throw new Refusal(pc.refusal);
   // C4 D2: the check before the commit
   const hook = beforeCommit !== undefined ? beforeCommit : BEFORE_COMMIT[`${action}/${r.name}`] ?? null;
   const checked = hook ? hook({repo: place.primary, wt: ad.wt, name, files: pc.files, tip: ad.tip, env}) : null;
@@ -278,7 +282,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
       const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
-      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(`committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
@@ -735,6 +739,20 @@ export function tickCommand({action, rest, ti, env = process.env, cwd = process.
   return {out: r.output};
 }
 
+// C6 D1: `osgk change.complete [<name>] --step <id> [--apply]`. Returns a promise of {out, exit}.
+export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env)}) {
+  const usage = 'usage: osgk change.complete [<change name>] --step <ready-to-archive | resolve-before-archive | archive-change | links-and-integration-check | record-completion> [--apply]';
+  if (action !== 'change.complete') throw new Refusal(`--step belongs to change.complete\n${USAGE}`, 2);
+  const step = rest[si + 1], left = rest.filter((x, i) => i !== si && i !== si + 1), apply = left.includes('--apply'), names = left.filter(x => x !== '--apply');
+  if (!step || step.startsWith('--') || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
+  if (!names.length) names.push(nameFromLabel(action, env, usage, me));
+  const place = placement(cwd), ad = admitComplete({place, name: names[0], env});
+  if (!ad.ok) throw new Refusal(ad.message);
+  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: qualifiedDefault(place.primary).ref, env, session: me.reference ?? null});
+  if (r.code) throw new Refusal(r.message);
+  return {out: r.output, exit: r.exit ?? 0};
+}
+
 export function main(argv, env = process.env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
@@ -748,6 +766,8 @@ export function main(argv, env = process.env) {
     if (!me.reference) throw new Refusal('no-session (stop): a card\'s parts belong to the session that made it; run this inside that session.');
     try { return {out: partOf(me.reference, n, action, env)}; } catch (e) { throw new Refusal(`no-part (stop): ${e.message}`); }
   }
+  const si = rest.indexOf('--step');
+  if (si >= 0) return stepCommand({action, rest, si, env});
   const ti = rest.indexOf('--tick');
   if (ti >= 0) return tickCommand({action, rest, ti, env});
   const ri = rest.indexOf('--route');
@@ -800,6 +820,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
       process.exit(1);
     }
   }
-  try { const r = main(argv); process.stdout.write(r.out.replace(/\n?$/, '\n')); if (r.exit) process.exit(r.exit); }
+  try { const r = await main(argv); process.stdout.write(r.out.replace(/\n?$/, '\n')); if (r.exit) process.exit(r.exit); }
   catch (e) { if (e instanceof Refusal) { console.error(e.message); process.exit(e.exit); } console.error(`failed (stop): ${e.message.split('\n')[0]}`); process.exit(1); }
 }

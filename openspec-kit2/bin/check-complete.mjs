@@ -380,8 +380,8 @@ const realOpenspec = () => {
 };
 const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here, at enough length to pass validation.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
 const DELTA = (extra = '') => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.${extra}\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n`;
-function specFixture(name, {delta = DELTA(), decl} = {}) {
-  const fx = scratch({name, files: {'openspec/specs/alpha/spec.md': SPEC, 'openspec/config.yaml': 'schema: spec-driven\n', ...(decl ? {'.osgk/integration-check.yaml': decl} : {})}});
+function specFixture(name, {delta = DELTA(), decl, files = {}} = {}) {
+  const fx = scratch({name, files: {...files, 'openspec/specs/alpha/spec.md': SPEC, 'openspec/config.yaml': 'schema: spec-driven\n', ...(decl ? {'.osgk/integration-check.yaml': decl} : {})}});
   const C = `openspec/changes/${name}`;
   fx.tip = fx.commit(fx.wt, {[`${C}/proposal.md`]: '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n',
     [`${C}/tasks.md`]: '- [x] 1.1 Done. Proof: here.\n', [`${C}/ledger.md`]: '# ledger\n', [`${C}/specs/alpha/spec.md`]: delta});
@@ -550,26 +550,27 @@ await group(8, 'link-inventory', async () => {
   return p;
 });
 
+// A change carried to `delivery passed` (groups 9 and 10).
+const hd = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
+const ORIGIN = nm => `# Change ledger · change ${nm}\n\n---\n\n${hd(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', nm)}\n## Planning only\nnone\n`;
+const EVID = (nm, n) => `\n---\n\n${hd(n, 'evidence', 'execute.worker', 'return', 'task: 1.1\noutcome: done\n').replace('NAME', nm)}\n## Claim\ntask 1.1\n`;
+const PASSED = (nm, n, reviewed, route = 'delivery passed') => `\n---\n\n${hd(n, 'review', 'review.delivery', route, 'result: pass\nof: 2\n').replace('NAME', nm)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
+const tr = (from, route, nm) => `${route}\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\nOsgk-Target: change/${nm}\n`;
+// A change carried to `delivery passed`: the delivery commit (tasks done), then the review entry.
+const build = (nm, {review = true, route, files = {}, branch = {}} = {}) => {
+  const fx = specFixture(nm, {files}), C = `openspec/changes/${nm}`, L = join(fx.wt, C, 'ledger.md');
+  writeFileSync(L, ORIGIN(nm) + EVID(nm, 2));
+  fx.delivery = fx.commit(fx.wt, {'b.txt': 'b\n', ...branch}, tr('change.execute', 'tasks done', nm));
+  if (review) { appendFileSync(L, PASSED(nm, 3, fx.delivery, route)); fx.tip = fx.commit(fx.wt, {}, tr('review.delivery', route ?? 'delivery passed', nm)); }
+  fx.place = {primary: fx.repo, top: fx.wt, branch: `change/${nm}`};
+  return fx;
+};
 // ---- 9. change.complete: admission in D1's order, the archived-change admission, and the start (reads only, D1's list).
 await group(9, 'change.complete admission and start', async () => {
   const p = [], M = await kmod('bin/lib/complete.mjs'), real = realOpenspec();
   if (!M) { pending.push('change.complete: not built yet'); return p; }
   if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
   const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
-  const hd = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
-  const ORIGIN = nm => `# Change ledger · change ${nm}\n\n---\n\n${hd(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', nm)}\n## Planning only\nnone\n`;
-  const EVID = (nm, n) => `\n---\n\n${hd(n, 'evidence', 'execute.worker', 'return', 'task: 1.1\noutcome: done\n').replace('NAME', nm)}\n## Claim\ntask 1.1\n`;
-  const PASSED = (nm, n, reviewed, route = 'delivery passed') => `\n---\n\n${hd(n, 'review', 'review.delivery', route, 'result: pass\nof: 2\n').replace('NAME', nm)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
-  const tr = (from, route, nm) => `${route}\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\nOsgk-Target: change/${nm}\n`;
-  // A change carried to `delivery passed`: the delivery commit (tasks done), then the review entry.
-  const build = (nm, {review = true, route} = {}) => {
-    const fx = specFixture(nm), C = `openspec/changes/${nm}`, L = join(fx.wt, C, 'ledger.md');
-    writeFileSync(L, ORIGIN(nm) + EVID(nm, 2));
-    fx.delivery = fx.commit(fx.wt, {'b.txt': 'b\n'}, tr('change.execute', 'tasks done', nm));
-    if (review) { appendFileSync(L, PASSED(nm, 3, fx.delivery, route)); fx.tip = fx.commit(fx.wt, {}, tr('review.delivery', route ?? 'delivery passed', nm)); }
-    fx.place = {primary: fx.repo, top: fx.wt, branch: `change/${nm}`};
-    return fx;
-  };
   const admit = (fx, o = {}) => M.admitComplete({place: fx.place, name: fx.name, env, ...o});
   // each refusal, in order, and that it writes nothing
   let fx = build('cc-ok'), snap = snapshot(fx.repo), a = admit(fx);
@@ -605,6 +606,119 @@ await group(9, 'change.complete admission and start', async () => {
     ['--origin', /osgk follow-up list --origin "change cc-start"\), recommendation:/], ['--for', /osgk follow-up list --for "change cc-start"\), recommendation:/], ['--orphaned', /osgk follow-up list --orphaned\), recommendation:/], ['the cleanup list', /^cleanup list: not yet built$/m]])
     expect(p, re.test(b), `the start prints ${what}: ${b.slice(0, 1500)}`);
   expect(p, snapshot(fx.repo) === snap, 'the start wrote something');
+  return p;
+});
+
+// ---- 10. change.complete's steps (Automated Evidence 3) and the blocked route before and after the archive.
+function fixtureSession(dir, {cwd, reference, states = []}) {
+  mkdirSync(dir, {recursive: true});
+  const lines = [{type: 'session', version: 3, id: reference, timestamp: '2026-11-24T00:00:00.000Z', cwd}];
+  let parent = null, n = 0;
+  const add = e => { const i = `e${++n}`; lines.push({...e, id: i, parentId: parent}); parent = i; };
+  add({type: 'message', message: {role: 'user', content: 'hello'}});
+  for (const st of states) add({type: 'custom', customType: 'osgk.session', data: {schema: 'osgk-session/v1', reference, ...st}});
+  const file = join(dir, `2026-11-24T00-00-00-000Z_${reference}.jsonl`);
+  writeFileSync(file, lines.map(l => JSON.stringify(l)).join('\n') + '\n');
+  return file;
+}
+let sessionsMade = 0;
+async function completeSession(fx, cli) {
+  const A = await kmod('bin/lib/session-adapter.mjs'), ref = `sess-c-${++sessionsMade}`, dir = join(TMP, `sessions-${sessionsMade}`);
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: cli, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+  const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+  return {env, me: A.caller(env)};
+}
+async function readCard(s, action) {
+  const A = await kmod('bin/lib/session-adapter.mjs'), D = await kmod('bin/lib/delivery.mjs'), dir = A.requestDir(s.me.reference, s.env), m = D.splitBodies(readFileSync(join(dir, D.newestCard(dir)), 'utf8')).length;
+  for (let n = 1; n <= m; n++) {
+    const file = s.me.file ?? s.env.PI_SESSION_FILE, lines = readFileSync(file, 'utf8').trimEnd().split('\n'), last = JSON.parse(lines.at(-1));
+    appendFileSync(file, JSON.stringify({type: 'message', id: `tr${lines.length}`, parentId: last.id ?? null, message: {role: 'toolResult', content: [{type: 'text', text: D.partOf(s.me.reference, n, action, s.env)}]}}) + '\n');
+  }
+}
+await group(10, 'change.complete steps and the blocked route', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), ST = await kmod('bin/lib/practice-store.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!S) { pending.push('change.complete steps: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const mk = nm => build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
+  const step = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
+  const wtState = fx => JSON.stringify([G(fx.wt, ['rev-parse', 'HEAD']), G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']), G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(fx.wt, ['diff', 'HEAD'])]);
+  const twice = async (fx, id, what, ok, o) => { const r1 = await step(fx, id, o), s1 = wtState(fx), r2 = await step(fx, id, o), s2 = wtState(fx);
+    expect(p, ok(r1), `${what}: ${r1.message ?? r1.refused ?? r1.output}`); expect(p, s1 === s2 && ok(r2), `${what} rerun changed something or failed: ${r2.message ?? r2.output}`); return r2; };
+  const fx = mk('cs-ok'); let snap = snapshot(fx.repo);
+  // before ready-to-archive: archive-change refuses step-order naming it
+  let r = await step(fx, 'archive-change');
+  expect(p, r.code === 'step-order' && /--step ready-to-archive first/.test(r.message) && snapshot(fx.repo) === snap, `archive-change before ready-to-archive: ${r.message ?? r.output}`);
+  // ready-to-archive (reads only; saves to the store), twice
+  r = await twice(fx, 'ready-to-archive', 'ready-to-archive', x => x.ok && /^\| guard \| result \| from \|$/m.test(x.output) && /no guard failed\./.test(x.output) && /next: \.\/osgk change\.complete cs-ok --step resolve-before-archive$/m.test(x.output));
+  expect(p, snapshot(fx.repo) === snap && ST.load(fx.wt, fx.name, 'practice')?.status === 'passed' && ST.load(fx.wt, fx.name, 'links')?.incoming?.length === 1, `ready-to-archive saved the practice result and the links, and changed nothing else: ${r.output?.slice(0, 600)}`);
+  // resolve-before-archive: nothing to resolve, twice; the later steps refuse step-order
+  await twice(fx, 'resolve-before-archive', 'resolve-before-archive', x => x.ok && /nothing to resolve\./.test(x.output));
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.code === 'step-order' && /--step archive-change first/.test(r.message), `links before the archive: ${r.message ?? r.output}`);
+  r = await step(fx, 'record-completion');
+  expect(p, r.code === 'step-order' && /--step links-and-integration-check first/.test(r.message), `record-completion before the links step: ${r.message ?? r.output}`);
+  expect(p, snapshot(fx.repo) === snap, 'a refused step or a read-only step changed something');
+  // the blocked route before the archive: the generic change commit (only the change folder)
+  const s = await completeSession(fx, real), st = AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})});
+  await readCard(s, 'change.complete');
+  const goRoute = (name, o = {}) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}, ...o}); } catch (e) { return {error: e.message}; } };
+  expect(p, st.output && /next: \.\/osgk change\.complete cs-ok --step ready-to-archive/.test(st.output), `the start: ${st.output?.slice(0, 300)}`);
+  // archive-change, twice (the second establishes it was archived and does not call openspec-archive again)
+  r = await step(fx, 'archive-change');
+  const arch = S.archiveState(fx.wt, fx.name).archived;
+  expect(p, r.ok && /openspec-archive: success/.test(r.output) && /comparison with the saved practice result: passed/.test(r.output) && arch && !existsSync(join(fx.wt, `openspec/changes/${fx.name}`)), `archive-change: ${r.message ?? r.output}`);
+  let s1 = wtState(fx); r = await step(fx, 'archive-change');
+  expect(p, r.ok && /already archived at .*openspec-archive is not called again/.test(r.output) && /comparison with the saved practice result: passed/.test(r.output) && wtState(fx) === s1, `archive-change rerun: ${r.message ?? r.output}`);
+  // the links step: the saved rewrites, the check; rerun skips what is applied
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /link rewrites: applied docs\/index\.md \(1\)/.test(r.output) && /link-inventory --archived: verified/.test(r.output) && /pre-integration check: (pass|reused)/.test(r.output) && /checked tree: [0-9a-f]{40}/.test(r.output), `links-and-integration-check: ${r.message ?? r.output}`);
+  expect(p, readFileSync(join(fx.wt, 'docs/index.md'), 'utf8').includes(`../${arch}/proposal.md`), `docs/index.md was not rewritten to the archive: ${readFileSync(join(fx.wt, 'docs/index.md'), 'utf8')}`);
+  s1 = wtState(fx); r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /link rewrites: applied none; skipped docs\/index\.md \(1, already applied\)/.test(r.output) && wtState(fx) === s1, `links rerun: ${r.message ?? r.output}`);
+  // inventory-changed: a saved inventory that the recomputed one differs from
+  const saved = ST.load(fx.wt, fx.name, 'links'); ST.save(fx.wt, fx.name, 'links', {...saved, dependencies: [{path: 'x.sh', line: 1}]});
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.code === 'inventory-changed' && wtState(fx) === s1, `inventory-changed: ${r.message ?? r.output}`);
+  // a missing saved inventory: recomputed from HEAD, and said so
+  ST.clear(fx.wt, fx.name, 'links'); r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /recomputed from HEAD/.test(r.output) && wtState(fx) === s1, `links with no saved inventory: ${r.message ?? r.output}`);
+  ST.save(fx.wt, fx.name, 'links', saved);
+  // record-completion drafts the entry's facts; a rerun drafts no second entry
+  r = await step(fx, 'record-completion');
+  const L = readFileSync(join(fx.wt, arch, 'ledger.md'), 'utf8');
+  expect(p, r.ok && /drafted completion entry 4 in .*\(route pending\)/.test(r.output) && /^kind: completion$/m.test(L) && L.includes(`Delivery commit accepted: ${fx.delivery}`) && /^## Pre-integration check\nBefore the archive: pre-integration check: pass on tree [0-9a-f]{40}/m.test(L) && /follow-ups: none unconfirmed or open\./.test(r.output), `record-completion: ${r.message ?? r.output}\n${L.slice(-1500)}`);
+  s1 = wtState(fx); r = await step(fx, 'record-completion');
+  expect(p, r.ok && /already in .*not drafted again/.test(r.output) && wtState(fx) === s1, `record-completion rerun: ${r.message ?? r.output}`);
+  // the blocked route after the archive: an unrelated dirty path refuses scope (stop); the action's own effects commit
+  const head = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+  writeFileSync(join(fx.wt, 'z.txt'), 'z\n');
+  r = goRoute('blocked');
+  expect(p, /^scope \(stop\): .*z\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `blocked after the archive with z.txt: ${r.error ?? r.output}`);
+  rmSync(join(fx.wt, 'z.txt'));
+  // the drafted completion entry is not the blocked route's: put the ledger back to its committed state plus nothing
+  writeFileSync(join(fx.wt, arch, 'ledger.md'), L.slice(0, L.lastIndexOf('\n---\n\nentry: 4')) + '\n');
+  r = goRoute('blocked');
+  const files = r.commit ? G(fx.wt, ['show', '--no-renames', '--name-only', '--format=', r.commit]).trim().split('\n').sort() : [];
+  expect(p, r.commit && files.includes('docs/index.md') && files.includes('openspec/specs/alpha/spec.md') && files.some(f => f.startsWith(`${arch}/`)) && files.includes(`openspec/changes/${fx.name}/proposal.md`) && /\nOsgk-From: change\.complete\nOsgk-Route: blocked\n/.test(G(fx.wt, ['log', '-1', '--format=%B', r.commit])) && G(fx.wt, ['status', '--porcelain']).trim() === '', `blocked after the archive: ${r.error ?? r.output} ${files.join(', ')}`);
+  // after the blocked commit the change is admitted as archived, and the steps rerun from the committed archive
+  const a = M.admitComplete({place: fx.place, name: fx.name, env});
+  expect(p, a.ok && a.archived, `admission after the blocked commit: ${a.message ?? 'ok'}`);
+  r = await step(fx, 'archive-change');
+  expect(p, r.ok && /already archived/.test(r.output), `archive-change after the blocked commit: ${r.message ?? r.output}`);
+  // resolve-before-archive with a mechanical correction: listed without --apply (nothing written), applied with it
+  const fr = build('cs-fix', {branch: {'openspec/changes/cs-fix/design.md': DESIGN, 'openspec/changes/cs-fix/tasks.md': '- [x] 1.1 Done. Proof: here.\n\n\n'}});
+  s1 = wtState(fr); r = await step(fr, 'resolve-before-archive');
+  expect(p, r.ok && /correction · formatting: blank lines at the end of a change file · openspec\/changes\/cs-fix\/tasks\.md: remove 2 bytes/.test(r.output) && /--step resolve-before-archive --apply/.test(r.output) && wtState(fr) === s1, `resolve-before-archive lists: ${r.message ?? r.output}`);
+  r = await step(fr, 'resolve-before-archive', {apply: true});
+  expect(p, r.ok && /applied 1 formatting correction; the rehearsal now: passed/.test(r.output) && readFileSync(join(fr.wt, 'openspec/changes/cs-fix/tasks.md'), 'utf8') === '- [x] 1.1 Done. Proof: here.\n', `resolve-before-archive --apply: ${r.message ?? r.output}`);
+  // the blocked route before the archive: the generic change commit of the change folder only
+  const fb = mk('cs-pre'), sb = await completeSession(fb, real);
+  AC.start({action: 'change.complete', slug: fb.name, cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []})}); await readCard(sb, 'change.complete');
+  writeFileSync(join(fb.wt, `openspec/changes/${fb.name}/notes.md`), 'n\n');
+  try { r = AC.route({action: 'change.complete', routeName: 'blocked', cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { r = {error: e.message}; }
+  const fbFiles = r.commit ? G(fb.wt, ['show', '--name-only', '--format=', r.commit]).trim() : '';
+  expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && /not-built \(stop\): osgk review\.dispose/.test(r.output), `blocked before the archive: ${r.error ?? r.output} [${fbFiles}]`);
   return p;
 });
 

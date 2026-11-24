@@ -66,7 +66,7 @@ export function admitComplete({place, name, env = process.env}) {
     return refuse('wrong-checkout', 'stop', `${e.message}. change.complete runs in the change's worktree ${worktreePlace(repo, name)}. Nothing was written.`);
   }
   let status = {artifactPaths: {}};
-  if (f.archived) { const v = O.version({cwd: wt.path, env}); if (!v.ok) return refuse('preflight-failed', 'stop', `the OpenSpec runtime in ${wt.path}: ${v.failure}. Nothing was written.`); }
+  if (f.archived || !existsSync(join(wt.path, 'openspec/changes', name))) { const v = O.version({cwd: wt.path, env}); if (!v.ok) return refuse('preflight-failed', 'stop', `the OpenSpec runtime in ${wt.path}: ${v.failure}. Nothing was written.`); }
   else { const pf = preflight({repo: wt.path, change: name, env}); if (!pf.ok) return refuse('preflight-failed', 'stop', `openspec-preflight (ordinary) in ${wt.path}: ${pf.failure}. Nothing was written.`); status = {artifactPaths: pf.artifactPaths}; }
   if (resolve(place.top ?? '') !== resolve(wt.path)) return refuse('wrong-checkout', 'stop', `this command runs in ${place.top ?? 'no checkout'} (branch ${place.branch ?? 'detached'}); ${action} for change ${name} runs in the change's worktree ${wt.path}. Run it from there. Nothing was written.`, {worktree: wt.path});
   return {ok: true, wt: wt.path, tip, status, origin, folder: f.folder, archived: f.archived, delivery, review: dp};

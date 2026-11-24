@@ -1,0 +1,310 @@
+// change.complete's five step modes and its blocked route after the archive (C6 design D1). `osgk change.complete <name>
+// --step <id>`. Each step re-derives what it needs from Git, the records and the practice store (D3), never from a progress
+// file; each is safe to rerun. Node built-ins only.
+import {existsSync, readdirSync, readFileSync, writeFileSync, appendFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {git, revParse, readAt, isAncestor} from './git-store.mjs';
+import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, setHeader} from './records.mjs';
+import * as O from './openspec.mjs';
+import * as Store from './practice-store.mjs';
+import * as L from './link-inventory.mjs';
+import {rehearse, renderRehearsal, compareSynced, restoreSpecs} from './rehearsal.mjs';
+import {integratePaths, renderPaths} from './integrate-paths.mjs';
+import {runCheck, renderCheck} from './integration-check.mjs';
+import {worktreeTree, integratedTree} from './integrated-tree.mjs';
+import {reviewBaseline, renderBaseline} from './git-changes.mjs';
+import {planProgress} from './change-start.mjs';
+import {listFollowUps, renderList} from './follow-ups.mjs';
+import {archive as archiveChange, render as renderArchive} from '../openspec-archive.mjs';
+import {inventoryAtHead} from '../link-inventory.mjs';
+import {readTasks} from './chain.mjs';
+import {spawnSync} from 'node:child_process';
+
+export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
+const short = c => (c ?? 'none').slice(0, 9);
+const refusal = (code, kind, text) => ({ok: false, code, message: `${code} (${kind}): ${text}`});
+const stepOrder = (step, need, why) => refusal('step-order', 'retry-safe', `--step ${step} needs ${why}. Run ./osgk change.complete <name> --step ${need} first. Nothing was written.`);
+const nextLine = (name, step) => { const i = STEPS.indexOf(step); return i < STEPS.length - 1 ? `next: ./osgk change.complete ${name} --step ${STEPS[i + 1]}` : `next: fill the drafted entry's success measures and dispositions, then ./osgk change.complete ${name} --route archived (or the blocked route the output above names)`; };
+
+// Where the change stands in its worktree: active (openspec/changes/<name>/), archived there (one archive folder, the
+// active folder gone; committed or not), or neither.
+export function archiveState(wt, name) {
+  const active = existsSync(join(wt, 'openspec/changes', name)), d = join(wt, 'openspec/changes/archive');
+  const folders = existsSync(d) ? readdirSync(d).filter(x => /^\d{4}-\d{2}-\d{2}-/.test(x) && x.slice(11) === name).map(x => `openspec/changes/archive/${x}`) : [];
+  return {active, archived: !active && folders.length === 1 ? folders[0] : null, folders};
+}
+export const ledgerPath = (wt, name) => { const s = archiveState(wt, name); return s.active ? `openspec/changes/${name}/ledger.md` : s.archived ? `${s.archived}/ledger.md` : null; };
+const defaultTipOf = (repo, defaultRef) => revParse(repo, defaultRef);
+// The saved practice result that stands for the current tips: the change's HEAD, the worktree's tree when it was checked and the default's tip.
+export function currentPractice(wt, name, defaultTip) {
+  const p = Store.load(wt, name, 'practice');
+  if (!p) return {ok: false, why: 'no saved practice result'};
+  const head = revParse(wt, 'HEAD');
+  if (p.headCommit !== head) return {ok: false, why: `the saved practice result is for ${short(p.headCommit)}, not HEAD ${short(head)}`, practice: p};
+  if (p.defaultCommit !== defaultTip) return {ok: false, why: `the saved practice result is for the default at ${short(p.defaultCommit)}, and the default is now at ${short(defaultTip)}`, practice: p};
+  return {ok: true, practice: p};
+}
+// The capabilities a change's deltas touch, each delta's requirements beside the accepted spec's scenario set.
+function deltaTable(wt, folder) {
+  const dir = join(wt, folder, 'specs'), out = [];
+  if (!existsSync(dir)) return ['deltas: none (the change has no specs/ folder)'];
+  for (const cap of readdirSync(dir).sort()) {
+    const f = join(dir, cap, 'spec.md'); if (!existsSync(f)) continue;
+    const delta = readFileSync(f, 'utf8'), acc = existsSync(join(wt, 'openspec/specs', cap, 'spec.md')) ? readFileSync(join(wt, 'openspec/specs', cap, 'spec.md'), 'utf8') : null;
+    const reqs = text => { const m = new Map(); let op = null, cur = null; for (const l of text.split('\n')) { const h = /^## (ADDED|MODIFIED|REMOVED|RENAMED) Requirements/.exec(l); if (h) { op = h[1]; continue; } const r = /^### Requirement: (.+)$/.exec(l); if (r) { cur = r[1].trim(); m.set(cur, {op, scenarios: []}); continue; } const s = /^#### Scenario: (.+)$/.exec(l); if (s && cur) m.get(cur).scenarios.push(s[1].trim()); } return m; };
+    const d = reqs(delta), a = acc === null ? new Map() : reqs(acc);
+    out.push(`capability ${cap} (accepted spec ${acc === null ? 'new' : `openspec/specs/${cap}/spec.md`}):`);
+    for (const [r, x] of d) { const was = a.get(r); out.push(`- ${x.op ?? '?'} "${r}": delta scenarios ${x.scenarios.length ? x.scenarios.join('; ') : 'none'}; accepted scenarios ${was ? (was.scenarios.join('; ') || 'none') : 'none (not in the accepted spec)'}${was && x.op === 'MODIFIED' ? (was.scenarios.filter(s => !x.scenarios.includes(s)).length ? `; LOST: ${was.scenarios.filter(s => !x.scenarios.includes(s)).join('; ')}` : '') : ''}`); }
+  }
+  return out.length ? out : ['deltas: none'];
+}
+const followUpRows = (repo, name, opts) => {
+  const raised = listFollowUps({repo, filters: {origin: `change ${name}`}, opts}).filter(x => x.status === 'unconfirmed');
+  const open = listFollowUps({repo, filters: {for: `change ${name}`}, opts});
+  return {raised, open};
+};
+const row = (guard, verdict, why) => `| ${guard} | ${verdict} | ${why} |`;
+
+// ---- ready-to-archive (observe): the guard table; saves the practice result and the link inventory to the store.
+async function readyToArchive({repo, wt, name, ad, defaultRef, env}) {
+  const st = archiveState(wt, name), def = defaultTipOf(repo, defaultRef), out = [], rows = [];
+  if (!st.active) {
+    out.push(`the change is archived in its worktree at ${st.archived ?? '?'} (recovery.archived-change): the archived state is a scope condition here; the practice archive is not rerun. Saved practice result: ${Store.load(wt, name, 'practice') ? Store.storePath(wt, name, 'practice') : 'none'}.`);
+    return {ok: true, output: [...out, nextLine(name, 'resolve-before-archive').replace('resolve-before-archive', 'archive-change')].join('\n')};
+  }
+  let rb = null; try { rb = reviewBaseline(repo, name); } catch (e) { rb = {error: e.message}; }
+  rows.push(row('delivery review entry, delivery commit unchanged outside the records', 'pass', `admission: review.delivery entry ${ad.review.number}, delivery commit ${short(ad.delivery)}`));
+  const tasks = (() => { try { return readTasks(readFileSync(join(wt, `openspec/changes/${name}/tasks.md`), 'utf8')); } catch { return []; } })(), open = tasks.filter(t => !t.done).map(t => t.id);
+  rows.push(row('every tracked task done', open.length ? 'fail' : 'pass', open.length ? `open: ${open.join(', ')}` : `${tasks.length} of ${tasks.length} ticked`));
+  rows.push(row('specification-impact, behaviour, metadata and delta inventory agree', 'needs judgment', 'the deltas below beside the accepted scenario sets'));
+  const deltas = deltaTable(wt, `openspec/changes/${name}`), lost = deltas.some(l => /; LOST: /.test(l));
+  rows.push(row('no strict scenario loss', lost ? 'fail' : 'needs judgment', lost ? 'a MODIFIED requirement drops an accepted scenario (LOST below)' : 'no accepted scenario dropped by name; renames are judged'));
+  const inv = L.inventory(wt, name, {}), saveLinks = inv.refused ? null : Store.save(wt, name, 'links', inv);
+  const collision = !inv.refused && existsSync(join(wt, inv.archived));
+  const amb = inv.refused ? [] : inv.links.filter(l => l.class === 'unsupported or ambiguous'), missing = inv.refused ? [] : inv.links.filter(l => l.class === 'repository-local relative path' && !l.exists);
+  rows.push(row('no unresolved or ambiguous link target, archive-path collision or unsupported syntax', inv.refused || collision || amb.length || missing.length ? 'fail' : 'pass', inv.refused ? inv.refused : collision ? `${inv.archived} exists` : amb.length || missing.length ? `${amb.length} ambiguous, ${missing.length} unresolved` : `${inv.links.length} links, rewrites precomputed`));
+  rows.push(row('every incoming dependency has a durable replacement', inv.refused ? 'fail' : inv.dependencies.length ? 'needs judgment' : 'pass', inv.refused ? 'no inventory' : `${inv.incoming.length} incoming links (rewrites precomputed), ${inv.dependencies.length} executable dependencies`));
+  const r = await rehearse({repo: wt, name, defaultCommit: def, gate: true, save: true, env});
+  if (r.saved) Store.save(wt, name, 'practice', {...Store.load(wt, name, 'practice'), checkedWorktree: worktreeTree(wt)});
+  const pa = r.status === 'passed' ? 'pass' : r.mechanical || (r.whitespace?.findings ?? []).every(f => f.hint?.kind === 'completion-correctable') && r.status === 'whitespace-failed' ? 'needs judgment' : 'fail';
+  rows.push(row('the practice archive passes (never bypassed)', pa, `${r.status}${pa === 'needs judgment' ? ': every cause is classed mechanical; see --step resolve-before-archive' : ''}`));
+  rows.push(row('the merged-tree specs equal the default\'s own specs with the delta', r.specCombination?.status === 'passed' ? 'pass' : 'fail', r.specCombination ? r.specCombination.status : 'not computed'));
+  const gs = r.integrationCheck?.status;
+  rows.push(row('pre-integration gate is not fail or invalid-declaration (or exactly waived)', ['pass', 'none-declared'].includes(gs) ? 'pass' : 'fail', gs ?? 'not run (the practice archive did not pass)'));
+  const since = git(repo, ['merge-base', def, ad.tip], {soft: true})?.trim();
+  const ip = integratePaths({repo, tip: ad.tip, base: since ?? ad.tip, since: since ?? undefined, name});
+  rows.push(row('no change-owned drift that cannot be requalified', ip.specDrift?.paths?.length ? 'needs judgment' : 'pass', ip.status !== 'ok' ? `integrate-paths: ${ip.reason}` : ip.specDrift?.paths?.length ? `spec paths changed on the default since the branch point: ${ip.specDrift.paths.join(', ')}` : 'no touched spec path changed on the default'));
+  const fu = followUpRows(repo, name, {defaultRef});
+  rows.push(row('no follow-up the change raised is unconfirmed', fu.raised.length ? 'fail' : 'pass', fu.raised.map(x => x.id).join(', ') || 'none'));
+  rows.push(row('no open follow-up for the change', fu.open.length ? 'fail' : 'pass', fu.open.map(x => x.id).join(', ') || 'none'));
+  out.push('guards (F ready-to-archive, Blocked if):', '| guard | result | from |', '|---|---|---|', ...rows, '',
+    rb.error ? `review-baseline: ${rb.error}` : renderBaseline(rb), planProgress(wt, name, env), ...deltas,
+    renderRehearsal(r), ...(r.archivePath ? [] : []),
+    ...(r.detail?.archive?.warnings?.length ? r.detail.archive.warnings.map(w => `warning: ${JSON.stringify(w)}`) : []),
+    inv.refused ? `link-inventory: ${inv.refused}: ${inv.text}` : L.render(inv), ...(saveLinks ? [`link inventory saved: ${saveLinks}`] : []),
+    ...(amb.length ? ['ambiguous links:', ...amb.map(l => `- ${l.source}:${l.line} ${l.reason}`)] : []),
+    renderPaths(ip));
+  const failed = rows.filter(x => x.includes('| fail |')).length;
+  out.push(failed ? `${failed} guard${failed === 1 ? '' : 's'} failed: resolve what --step resolve-before-archive may, else take the blocked route.` : 'no guard failed.', nextLine(name, 'ready-to-archive'));
+  return {ok: true, output: out.join('\n')};
+}
+
+// ---- resolve-before-archive: the corrections the rehearsal classed mechanical; --apply applies only those.
+const DEFAULT_UPDATE = /^Osgk-Step: resolve-before-archive default-update$/m;
+export function defaultUpdates(repo, name, since) {
+  const log = git(repo, ['log', '--format=%H%x00%B%x01', `${since}..refs/heads/change/${name}`], {soft: true}) ?? '';
+  return log.split('\x01').map(x => x.trim()).filter(Boolean).filter(x => DEFAULT_UPDATE.test(x)).map(x => x.split('\0')[0]);
+}
+async function resolveBeforeArchive({repo, wt, name, ad, defaultRef, env, apply}) {
+  const st = archiveState(wt, name), def = defaultTipOf(repo, defaultRef);
+  if (!st.active) return {ok: true, output: [`the change is archived in its worktree at ${st.archived}: nothing to resolve before the archive (recovery.archived-change).`, nextLine(name, 'resolve-before-archive')].join('\n')};
+  const r = await rehearse({repo: wt, name, defaultCommit: def, gate: false, env});
+  const fixes = [];
+  for (const f of r.whitespace?.findings ?? []) if (f.hint?.kind === 'completion-correctable' && f.hint.sourcePath) {
+    const p = join(wt, f.hint.sourcePath), text = existsSync(p) ? readFileSync(p, 'utf8') : null; if (text === null) continue;
+    const fixed = text.replace(/(\r?\n)(?:\r?\n)+$/, '$1');
+    if (fixed !== text && !fixes.some(x => x.path === f.hint.sourcePath)) fixes.push({class: 'formatting: blank lines at the end of a change file', path: f.hint.sourcePath, before: text, after: fixed, removed: Buffer.byteLength(text) - Buffer.byteLength(fixed)});
+  }
+  const conflicts = r.status === 'merge-conflict' ? r.resolution ?? [] : [], judged = (r.whitespace?.findings ?? []).filter(f => f.hint?.kind !== 'completion-correctable');
+  const updates = defaultUpdates(repo, name, ad.delivery), update = r.status === 'merge-conflict' && r.mechanical && conflicts.every(c => c.class === 'whitespace');
+  const out = [`archive rehearsal (no gate): ${r.status}`];
+  if (!fixes.length && !update) out.push(r.status === 'passed' ? 'nothing to resolve.' : `nothing mechanical to resolve: ${r.status}${judged.length ? ` (${judged.map(f => `${f.path}:${f.line} ${f.message}`).join('; ')})` : ''}${conflicts.length ? ` (conflicts: ${conflicts.map(c => `${c.path} ${c.class}`).join('; ')})` : ''}; take the blocked route.`);
+  for (const f of fixes) out.push(`correction · ${f.class} · ${f.path}: remove ${f.removed} byte${f.removed === 1 ? '' : 's'} (${JSON.stringify(f.before.slice(-f.removed - 1))} → ${JSON.stringify(f.after.slice(-1))}); verification: the rehearsal's whitespace check no longer names it`);
+  if (update) out.push(`correction · the one default update before the archive · merge ${short(def)} into change/${name}, conflicts ${conflicts.map(c => c.path).join(', ')} differing only in whitespace (kept as the change has them)${updates.length ? ` · refused: the default update before the archive was already made (${updates.map(short).join(', ')})` : ''}`);
+  if (!apply) { out.push(fixes.length || update ? `apply with: ./osgk change.complete ${name} --step resolve-before-archive --apply` : '', nextLine(name, 'resolve-before-archive')); return {ok: true, output: out.filter(Boolean).join('\n')}; }
+  for (const f of fixes) writeFileSync(join(wt, f.path), f.after);
+  if (update && !updates.length) {
+    const dirty = git(wt, ['status', '--porcelain', '--untracked-files=no']).trim();
+    if (dirty) return refusal('dirty-worktree', 'retry-safe', `the default update merges into a clean worktree; ${wt} has changes: ${dirty.split('\n').join(', ')}. Nothing was merged.`);
+    const m = git(wt, ['merge', '--no-ff', '-X', 'ours', '-m', `change.complete: the default update before the archive\n\nOsgk-From: change.complete\nOsgk-Step: resolve-before-archive default-update\nOsgk-Target: change/${name}`, def], {soft: true});
+    if (m === null) { git(wt, ['merge', '--abort'], {soft: true}); return refusal('default-update-failed', 'stop', `merging ${short(def)} into change/${name} failed; it was aborted. Take the blocked route.`); }
+    out.push(`applied: the default update ${short(revParse(wt, 'HEAD'))}`);
+  } else if (update) return refusal('default-update-spent', 'stop', `at most one default update before the archive; ${updates.map(short).join(', ')} was it. Take the blocked route.`);
+  const again = await rehearse({repo: wt, name, defaultCommit: def, gate: false, env});
+  out.push(`applied ${fixes.length} formatting correction${fixes.length === 1 ? '' : 's'}${update ? ' and the default update' : ''}; the rehearsal now: ${again.status}`, `rerun --step ready-to-archive to save a practice result for the corrected state, then ${nextLine(name, 'resolve-before-archive').slice(6)}`);
+  return {ok: true, output: out.join('\n')};
+}
+
+// ---- archive-change: once, then the comparison with the saved digests, and restoration on a divergence.
+async function archiveStep({repo, wt, name, defaultRef, env}) {
+  const st = archiveState(wt, name), def = defaultTipOf(repo, defaultRef), out = [];
+  const p = Store.load(wt, name, 'practice');
+  if (!st.active && st.archived) {
+    if (!p) return stepOrder('archive-change', 'ready-to-archive', `a saved practice result to compare the archived specs with, and the store has none (${Store.storePath(wt, name, 'practice')})`);
+    const c = compareSynced(wt, p);
+    out.push(`already archived at ${st.archived}: openspec-archive is not called again (recovery.archived-change).`, `comparison with the saved practice result: ${c.status}${c.paths?.length ? ` (${c.paths.join(', ')})` : ''}`);
+    if (c.status === 'archive-divergence') { const rs = restoreSpecs(wt, {change: name, sourceRef: 'HEAD', practice: p, env}); out.push(`spec restoration: ${rs.status}${rs.reason ? `: ${rs.reason}` : ''}`); if (rs.status !== 'restored') return {ok: false, exit: 1, output: [...out, 'blocked: take the blocked route.'].join('\n')}; }
+    return {ok: true, output: [...out, nextLine(name, 'archive-change')].join('\n')};
+  }
+  const cp = currentPractice(wt, name, def);
+  if (!cp.ok) return stepOrder('archive-change', 'ready-to-archive', `a passing practice result for the current tips: ${cp.why}`);
+  if (cp.practice.checkedWorktree && cp.practice.checkedWorktree !== worktreeTree(wt)) return stepOrder('archive-change', 'ready-to-archive', 'a passing practice result for the worktree as it is: it changed since the practice archive');
+  const a = archiveChange({repo: wt, name, env});
+  out.push(renderArchive(a));
+  if (a.refused || a.class !== 'success') return {ok: false, exit: 1, output: [...out, `blocked: the archive's result is ${a.refused ?? a.class}; the reported state is kept and no link effect begins. Rerun command: ./osgk openspec-archive ${name}. Take the blocked route.`].join('\n')};
+  const c = compareSynced(wt, cp.practice);
+  out.push(`operations per capability: ${a.totals ? Object.entries(a.totals).map(([k, v]) => `${k} ${v}`).join(', ') : 'not reported'}`, `comparison with the saved practice result: ${c.status}`);
+  if (c.status === 'archive-divergence') {
+    out.push(...c.detail.map(d => `- ${d.path}: expected ${d.expected ?? 'absent'}, actual ${d.actual ?? 'absent'}`));
+    const rs = restoreSpecs(wt, {change: name, sourceRef: 'HEAD', practice: cp.practice, env});
+    out.push(`spec restoration: ${rs.status}${rs.reason ? `: ${rs.reason}` : ''}`, ...(rs.restored ?? []).map(x => `- ${x.action} ${x.path}`));
+    if (rs.status !== 'restored') return {ok: false, exit: 1, output: [...out, 'blocked: a failed restoration is never a pass. Take the blocked route.'].join('\n')};
+  } else if (c.status !== 'passed') return {ok: false, exit: 1, output: [...out, 'blocked: the comparison could not be set up, which is never a pass. Take the blocked route.'].join('\n')};
+  out.push(`the change now exists only at ${archiveState(wt, name).archived}.`, nextLine(name, 'archive-change'));
+  return {ok: true, output: out.join('\n')};
+}
+
+// ---- links-and-integration-check
+const sameInventory = (a, b) => JSON.stringify([a.archived, a.links, a.incoming, a.dependencies]) === JSON.stringify([b.archived, b.links, b.incoming, b.dependencies]);
+function applyRewrites(wt, inv) {
+  const by = new Map(), applied = [], skipped = [];
+  for (const l of [...inv.links, ...inv.incoming].filter(l => l.rewrite)) { const file = inv.links.includes(l) ? l.archivedSource : l.source; (by.get(file) ?? by.set(file, []).get(file)).push(l.rewrite); }
+  for (const [file, rws] of by) {
+    const abs = join(wt, file); if (!existsSync(abs)) return {problem: `${file} does not exist`};
+    const buf = readFileSync(abs), fresh = rws.every(r => buf.subarray(r.span[0], r.span[1]).toString() === r.from);
+    if (fresh) { writeFileSync(abs, L.splice(buf, rws)); applied.push(`${file} (${rws.length})`); continue; }
+    // already applied by an earlier run: each rewrite's new bytes stand where the shifted span puts them
+    let shift = 0, done = true;
+    for (const r of [...rws].sort((x, y) => x.span[0] - y.span[0])) { if (buf.subarray(r.span[0] + shift, r.span[0] + shift + Buffer.byteLength(r.to)).toString() !== r.to) { done = false; break; } shift += Buffer.byteLength(r.to) - (r.span[1] - r.span[0]); }
+    if (done) skipped.push(`${file} (${rws.length}, already applied)`); else return {problem: `${file} matches neither the saved inventory nor its applied rewrites`};
+  }
+  return {applied, skipped};
+}
+export function comparisonPassed(wt, name) {
+  const st = archiveState(wt, name), p = Store.load(wt, name, 'practice');
+  if (!st.archived) return {ok: false, why: 'the change is not archived in its worktree'};
+  if (!p) return {ok: false, why: 'no saved practice result to compare with'};
+  const c = compareSynced(wt, p);
+  return c.status === 'passed' ? {ok: true, practice: p, archived: st.archived} : {ok: false, why: `the specs do not match the saved practice result (${c.status}${c.paths?.length ? `: ${c.paths.join(', ')}` : ''})`};
+}
+async function linksStep({repo, wt, name, defaultRef, env}) {
+  const cp = comparisonPassed(wt, name);
+  if (!cp.ok) return stepOrder('links-and-integration-check', 'archive-change', `archive-change's passing comparison: ${cp.why}`);
+  const out = [], date = cp.archived.split('/').at(-1).slice(0, 10), headActive = readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) !== null;
+  let saved = Store.load(wt, name, 'links');
+  const recomputed = headActive ? inventoryAtHead(wt, name, date) : null;
+  if (!saved) {
+    if (!recomputed || recomputed.refused) return refusal('links-unavailable', 'stop', `no saved link inventory, and HEAD holds no pre-archive openspec/changes/${name}/ to recompute it from. Take the blocked route.`);
+    saved = recomputed; out.push('no saved link inventory: it was recomputed from HEAD, the pre-archive state');
+  } else if (recomputed && !recomputed.refused && !sameInventory(saved, recomputed)) return refusal('inventory-changed', 'stop', `the inventory recomputed from HEAD differs from the saved one (${Store.storePath(wt, name, 'links')}); the saved rewrites no longer describe the files. Nothing was rewritten. Take the blocked route.`);
+  const ap = applyRewrites(wt, saved);
+  if (ap.problem) return refusal('inventory-changed', 'stop', `${ap.problem}. Nothing more was rewritten. Take the blocked route.`);
+  out.push(`link rewrites: applied ${ap.applied.join(', ') || 'none'}${ap.skipped.length ? `; skipped ${ap.skipped.join(', ')}` : ''}`);
+  const v = L.verifyArchived(wt, saved);
+  out.push(`link-inventory --archived: ${v.ok ? 'verified' : 'failed'} (${v.checked} repository-local links)`, ...v.problems.map(x => `- ${x}`));
+  const val = O.run(['validate', '--specs', '--strict', '--json'], {cwd: wt, env}); let vs = 'unreadable';
+  try { const j = JSON.parse(val.stdout); vs = `${j.items?.filter(i => i.valid).length ?? 0} of ${j.items?.length ?? 0} specs valid${val.status === 0 ? '' : ' (failed)'}`; } catch { /* unreadable */ }
+  out.push(`strict validation (openspec validate --specs --strict): ${vs}`);
+  const tree = worktreeTree(wt), head = revParse(wt, 'HEAD');
+  const dc = spawnSync('git', ['-C', wt, 'diff', '--check', head, tree], {encoding: 'utf8'});
+  out.push(`git diff --check: ${dc.status === 0 ? 'clean' : `findings\n${(dc.stdout || dc.stderr).trim()}`}`);
+  out.push('the whole diff this action made (HEAD → worktree):', git(wt, ['diff', '--stat', '--find-renames', head, tree]).trim() || 'none');
+  const def = defaultTipOf(repo, defaultRef), moved = def !== cp.practice.defaultCommit;
+  const ip = integratePaths({repo, tip: head, base: head, since: cp.practice.defaultCommit, name});
+  out.push(`default: ${short(def)}; ${moved ? `moved since the practice archive (${short(cp.practice.defaultCommit)})` : 'unchanged since the practice archive'}`, `spec drift since the practice archive: ${ip.specDrift?.paths?.length ? ip.specDrift.paths.join(', ') : 'none'}`);
+  const it = integratedTree(wt, {defaultCommit: def, tree, parent: head});
+  if (!it.ok) return {ok: false, exit: 1, output: [...out, `integrated tree: conflicts ${it.conflicts.join(', ')} (${it.detail}); blocked unless mechanical: take the blocked route.`].join('\n')};
+  const rec = await runCheck({repo: wt, tree: it.tree, defaultCommit: def, parent: head, practice: cp.practice, env});
+  Store.save(wt, name, 'practice', {...cp.practice, checked: {tree, integratedTree: it.tree, defaultCommit: def, head, record: rec, links: {ok: v.ok, checked: v.checked}, validation: vs, at: new Date().toISOString()}});
+  out.push(`checked tree: ${tree}; integrated tree: ${it.tree}`, renderCheck(rec));
+  const ok = v.ok && ['pass', 'reused', 'none-declared'].includes(rec.status) && !ip.specDrift?.paths?.length;
+  out.push(ok ? nextLine(name, 'links-and-integration-check') : 'blocked: a failed link verification, a pre-integration check that is not pass or reused, or spec drift; take the blocked route.');
+  return {ok, exit: ok ? 0 : 1, output: out.join('\n')};
+}
+
+// ---- record-completion: drafts the completion entry from the outputs above.
+const isLedger = p => /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
+export function checkedRecord(wt, name) {
+  const p = Store.load(wt, name, 'practice'), c = p?.checked;
+  if (!c) return {ok: false, why: 'no check record from links-and-integration-check in the store'};
+  const now = worktreeTree(wt), diff = (git(wt, ['diff', '--name-only', '-z', c.tree, now]) ?? '').split('\0').filter(Boolean).filter(x => !isLedger(x));
+  return diff.length ? {ok: false, why: `the worktree changed since the check outside the ledger: ${diff.join(', ')}`} : {ok: true, practice: p, checked: c};
+}
+export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance}) {
+  const lp = ledgerPath(wt, name), text = readFileSync(join(wt, lp), 'utf8'), es = parseRecord(text).entries, head = new Set(parseRecord(readAt(wt, 'HEAD', lp) ?? readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) ?? '').entries.map(e => numberOf(e)));
+  const drafted = es.find(e => get(e, 'kind') === 'completion' && !head.has(numberOf(e)));
+  if (drafted) return {existing: true, number: numberOf(drafted), path: lp};
+  const p = cr.practice, c = cr.checked, rec = c.record, n = Math.max(0, ...es.map(e => Number(numberOf(e)) || 0)) + 1, ic = p.integrationCheck;
+  const check = r => r.status === 'none-declared' ? 'pre-integration check: none declared' : r.status === 'reused' ? `pre-integration check: reused from ${r.reusedFrom}, on the integrated tree ${c.integratedTree} (${r.reason})` : `pre-integration check: ${r.status} on tree ${r.treeId}${r.runs?.length ? ` (${r.runs.map(x => `${x.declarationFrom ?? '?'} declaration: ${x.status}`).join('; ')})` : ''}${r.reuse ? `; reuse not applied: ${r.reuse.reason}` : ''}`;
+  const entry = [`entry: ${n}`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: pending', `date: ${new Date().toISOString().slice(0, 10)}`, `session: ${session ?? 'unknown'}`,
+    `source: the step outputs of change.complete for change ${name}`, 'purpose: Record completion before the archived route\'s commit', `authority: ${acceptance ?? '<the owner\'s yes at owner-acceptance>'}`, `base: ${revParse(wt, 'HEAD')}`,
+    `summary: change ${name} archived at ${archiveState(wt, name).archived}; ${check(rec)}`, 'pending: <the success measures recorded pending, by number, or none>', '',
+    '## Binding and checkpoints', `Repository ${repo}; change ${name}; branch change/${name}; tip at entry ${ad.tip}. Delivery commit accepted: ${ad.delivery} (review.delivery entry ${ad.review.number}). Default tip read for the practice archive: ${p.defaultCommit}; for the last pre-integration check: ${c.defaultCommit}.`, '',
+    '## Practice archive and corrections', `Practice archive: ${p.status} at ${p.headCommit} on the default ${p.defaultCommit}; archive path ${p.archivePath}; spec combination ${p.specCombination?.status ?? 'not computed'}. Saved practice result: ${Store.storePath(wt, name, 'practice')}. Corrections: <each correction proved mechanical, with its class, differences and verification, or none>.`, '',
+    '## Archive', `Archived at ${archiveState(wt, name).archived}. Synchronized specs: ${Object.keys(p.syncedSpecs ?? {}).join(', ') || 'none'}; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (${c.links?.checked ?? 0} repository-local links). Validation: ${c.validation}.`, '',
+    '## Pre-integration check', `Before the archive: ${check({...ic, treeId: ic?.treeId})}. Integrated tree ${c.integratedTree} (checked tree ${c.tree}): ${check(rec)}. It covers everything that is integrated except this ledger.`, '',
+    '## Integration', `Target: ${defaultRef} at ${c.defaultCommit}; mode: <the installed policy's mode, publishing or local-only>.`, '',
+    '## Success measures', '<each success measure of the intent by its number: confirmed, with what confirmed it; or pending, with what real use will show and when it is read>', '',
+    '## Recovery', 'Not applicable.', ''].join('\n');
+  appendFileSync(join(wt, lp), `\n---\n\n${entry}`);
+  return {existing: false, number: n, path: lp, text: entry};
+}
+async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
+  const cr = checkedRecord(wt, name);
+  if (!cr.ok) return stepOrder('record-completion', 'links-and-integration-check', `a check record for the tree as it stands: ${cr.why}`);
+  const lp = ledgerPath(wt, name);
+  let acc = null; try { acc = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries.filter(e => get(e, 'kind') === 'acceptance').at(-1) ?? null; } catch { /* none */ }
+  const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
+  const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
+    'the agent adds: the success measures (confirmed or pending), the pending line, the corrections and the policy mode.'];
+  const fu = followUpRows(repo, name, {defaultRef});
+  if (fu.raised.length || fu.open.length) {
+    out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);
+    return {ok: false, exit: 1, output: out.join('\n')};
+  }
+  out.push('follow-ups: none unconfirmed or open.', nextLine(name, 'record-completion'));
+  return {ok: true, output: out.join('\n')};
+}
+
+// One step. opts: {place, name, step, apply, defaultRef, env, session}. Returns {ok, output, exit} or a refusal.
+export async function runStep({ad, repo, name, step, apply = false, defaultRef, env = process.env, session = null}) {
+  if (!STEPS.includes(step)) return refusal('unknown-step', 'retry-safe', `"${step}" is not a step of change.complete; the steps are ${STEPS.join(', ')}.`);
+  if (apply && step !== 'resolve-before-archive') return refusal('unknown-option', 'retry-safe', '--apply belongs to --step resolve-before-archive.');
+  const o = {repo, wt: ad.wt, name, ad, defaultRef, env, apply, session};
+  const r = await ({'ready-to-archive': readyToArchive, 'resolve-before-archive': resolveBeforeArchive, 'archive-change': archiveStep, 'links-and-integration-check': linksStep, 'record-completion': recordStep})[step](o);
+  return r.ok === false && r.code ? r : {...r, output: `change.complete --step ${step} · change ${name}\n${r.output}`};
+}
+
+// ---- the blocked route after archive-change (D1): the commit carries the action's own effects as they are.
+export function ownDirtyPaths(wt, name) {
+  const st = archiveState(wt, name), p = Store.load(wt, name, 'practice'), links = Store.load(wt, name, 'links');
+  const specs = new Set(Object.keys(p?.syncedSpecs ?? {})), sources = new Set([...(links?.incoming ?? [])].filter(l => l.rewrite).map(l => l.source));
+  const dirty = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3));
+  const own = x => (st.archived && x.startsWith(`${st.archived}/`)) || x.startsWith(`openspec/changes/${name}/`) || specs.has(x) || sources.has(x);
+  return {archived: st.archived, dirty, other: dirty.filter(x => !own(x))};
+}
+export function prepareArchivedBlocked({wt, name, label, routeName}) {
+  const o = ownDirtyPaths(wt, name);
+  if (o.other.length) return {refusal: `scope (stop): after archive-change the blocked route commits only the action's own effects (the archive folder, the specs the archive touched, the applied rewrites' sources and the ledger); ${o.other.join(', ')} ${o.other.length === 1 ? 'is' : 'are'} not among them. Nothing was committed.`};
+  const lp = `${o.archived}/ledger.md`, abs = join(wt, lp), files = [];
+  const text = readFileSync(abs, 'utf8'); let rec; try { rec = parseRecord(text); } catch (e) { return {refusal: `draft-invalid (retry-safe): ${lp}: ${e.message}. Nothing was committed.`}; }
+  const errs = validateRecord(rec, catalogue());
+  if (errs.length) return {refusal: `draft-invalid (retry-safe): ${lp}: ${errs[0]}. Nothing was committed.`};
+  const before = readAt(wt, 'HEAD', lp) ?? readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) ?? '', old = new Set(parseRecord(before).entries.map(e => `${numberOf(e)}`));
+  const added = rec.entries.filter(e => !old.has(`${numberOf(e)}`));
+  for (const e of added) if (get(e, 'action') !== label.action || get(e, 'change') !== name) return {refusal: `entry-elsewhere (retry-safe): ${lp} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`};
+  for (const e of added) if (get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
+  files.push({path: lp, abs, original: text, after: serializeRecord(rec), added: added.map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
+  for (const x of o.dirty.filter(x => x !== lp)) files.push({path: x, abs: join(wt, x), deleted: true, work: true, added: []});
+  return {files};
+}
