@@ -8,13 +8,13 @@ set.
 
 ## 1. Rebase and the runner (D5)
 
-- [ ] 1.1 Confirm C5 is merged; rebase onto `main`; confirm every checker passes there (record the result in `evidence.md`). Depends on: none.
-- [ ] 1.2 Write `K/bin/check-all.mjs` as D5 specifies (discovery of `check-*.mjs` excluding itself, plus `trace.mjs check`; group translation incl. `--section=` for `check-records`; refusal for checkers without subsets and for non-numeric groups; a missing result line for a requested group counts as a failure; parallel start with `--jobs`; buffered output with per-group elapsed seconds; summary; exit code). Proof: the runs in the design's Evidence and Acceptance Plan rows "Runner reports failure", "Runner does not start itself" and "Group translation". Depends on: 1.1.
+- [x] 1.1 Confirm C5 is merged; rebase onto `main`; confirm every checker passes there (record the result in `evidence.md`). Depends on: none.
+- [x] 1.2 Write `K/bin/check-all.mjs` as D5 specifies (discovery of `check-*.mjs` excluding itself, plus `trace.mjs check`; group translation incl. `--section=` for `check-records`; refusal for checkers without subsets and for non-numeric groups; a missing result line for a requested group counts as a failure; parallel start with `--jobs`; buffered output with per-group elapsed seconds; summary; exit code). Proof: the runs in the design's Evidence and Acceptance Plan rows "Runner reports failure", "Runner does not start itself" and "Group translation". Depends on: 1.1.
 
 ## 2. Profile and inventory (D1, D2)
 
-- [ ] 2.1 Run the full set with `check-all` twice; record the per-group "before" table (best of two, host load noted) in `evidence.md`; resolve the six named groups by name to their numbers after the rebase; select the rework set (those six plus any other over 15 s). Depends on: 1.2.
-- [ ] 2.2 For each selected group record its claim inventory with its checker's assertion forms (D2) and its measured cost cause (D1) in `evidence.md`. Record `check-interface` group 9's captured-output count and command set. Depends on: 2.1.
+- [x] 2.1 Run the full set with `check-all` twice; record the per-group "before" table (best of two, host load noted) in `evidence.md`; resolve the six named groups by name to their numbers after the rebase; select the rework set (those six plus any other over 15 s). Depends on: 1.2.
+- [x] 2.2 For each selected group record its claim inventory with its checker's assertion forms (D2) and its measured cost cause (D1) in `evidence.md`. Record `check-interface` group 9's captured-output count and command set. Depends on: 2.1.
 
 ## 3. `check-session` and `check-interface` (D3, D4)
 

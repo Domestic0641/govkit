@@ -1,0 +1,101 @@
+# Evidence: faster openspec-kit2 checker runs
+
+Short names follow [`proposal.md`](proposal.md). Host: 4 cores, shared (load average 3–6 from other sessions throughout; noted per run).
+
+## 1.1 Rebase and baseline
+
+- C5 (`change-execute-and-delivery-review`) is archived on `main` (`2026-11-24-change-execute-and-delivery-review`, `main@764f804e8`). `main` was merged into this branch (merge `e9539a5b6`), not rebased, because the branch already carries merge history and task 7.1 expects merges.
+- Baseline, all checkers started at once by hand (before the runner exists), load ≈ 4.4 at start. Wall seconds: actions 312, session 254, records 186, interface 148, execute 140, framework 6, server 2, trace 2. Every group of every checker printed `ok`; actions, session, records, interface, framework, server, trace exit 0.
+- `check-execute` exits 1 on the base for one reason only: its final self-check `FAIL the run took more than 60 seconds`. All 14 groups print `ok`. Alone on the same loaded host it took 62.3 s (user 24.9 s, sys 43.2 s), also failing; so the wall cap is host-sensitive and the base does not pass it here. This is a timing self-check, not a claim; the rework in this change is expected to bring it back under the cap. Logs: `/tmp/sufts/base-*.log` (not kept).
+
+## 1.2 The runner `K/bin/check-all.mjs` (D5)
+
+Proof runs (K = `openspec-kit2`, from `K/`):
+
+- **Group translation.** `node bin/check-all.mjs records:8 actions:7` ran only those two groups (`--section=8` and positional `7`), each with its elapsed time (records 8: 39.7 s, actions 7: 23.3 s), exit 0, summary lists only `actions` and `records`.
+- **Missing group fails.** `check-all actions:999`: the checker printed `0 problems` and exited 0, the runner reported `FAIL group 999 of actions printed no result line (mistyped or removed?)` and exited 1.
+- **Refusals before starting.** `server:1` → "server has no group subset; run it whole" (exit 2); `actions:x` → "group "x" of actions is not a number" (exit 2); `nosuch` → names the available checkers (exit 2).
+- **Forced failure.** With one `p.push("FORCED failing case (temporary)")` added to `check-interface` group 1 (reverted with `git checkout`; no trace left), `check-all interface:1` printed the FAIL line and the problem, the summary line `FAIL interface`, and exit 1.
+- **Does not start itself.** The summary of the full run (`evidence/before-1.txt`) lists actions, execute, framework, interface, records, server, session and trace; no `check-all` entry. `check-execute` and `trace` are found automatically.
+- Full-run exit was 1 because of `check-execute`'s 60 s cap alone (see 1.1); the runner reported it as `FAIL the run took more than 60 seconds`.
+
+## 2.1 The "before" profile (D1)
+
+Two full `check-all` runs on the merged base (`evidence/before-1.txt`, `evidence/before-2.txt`), all eight checkers in parallel on 4 cores. Host load average at start: 3.3 and 3.3 (other sessions share the host throughout, so the figures include contention). Whole-run wall time: 343.0 s and 305.0 s (best 305.0 s). Per-checker best of two: actions 304.9, session 243.1, records 174.9, interface 139.8, execute 134.2 (exits 1 on its 60 s cap only), framework 4.8, server 1.3, trace 1.5. Group times are seconds since the checker's previous result line, so they include the contention of the parallel run; the best of the two runs is shown.
+
+**The six named groups, resolved by name after the merge (numbers unchanged by C5):** `check-session` 21 (reviewer-dispatch collects, 66.0 s), `check-records` 8 (sequence status replay, 88.5 s), `check-interface` 7 (send, wait, close, branch…, 54.2 s), `check-actions` 7 (change.propose's route, 44.9 s), 14 (the trial, 30.5 s), 16 (the route kinds, 23.7 s).
+
+**Rework set (the six plus every other group of 15 s or more):** `check-session` 12 (the 50-start check, 90.9 s, not a named group), `check-execute` 13 (42.0), 11 (28.0), 5 (16.8), 6 (15.1); `check-records` 10 (38.0), 13 (18.4); `check-actions` 26 (37.2), 5 (20.1), 3 (19.5), 28 (16.7), 23 (16.5); `check-interface` 2 (26.9), 4 (25.0). Twenty groups in all.
+
+All groups with a time of 5 s or more, best of two:
+
+| Checker | Group | Best-of-two s | Name |
+|---|---|---|---|
+| session | 12 | 90.9 | the 50-start check: ten pairs of claimants (a route, a nested call and a change target aga |
+| records | 8 | 88.5 | sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered;  |
+| session | 21 | 66.0 | reviewer-dispatch collects: saved before the close, only between the markers; stalled and  |
+| interface | 7 | 54.2 | send, wait (each result, two calls, the ceiling), close (each condition and result), branc |
+| actions | 7 | 44.9 | change.propose's route: two commits, the became target filled, a second run, from either c |
+| execute | 13 | 42.0 | the routes: tasks done (tasks-open, no-tests-entry; here continues to review.delivery; apa |
+| records | 10 | 38.0 | follow-ups: add in a worktree, commit with commitFiles, list from main and a second clone, |
+| actions | 26 | 37.2 | plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, apa |
+| actions | 14 | 30.5 | the trial: an empty Self-check is refused, withdraw without its disposition is refused and |
+| execute | 11 | 28.0 | execution-stop: sessions closed; a stopped unit's own edits discarded and nothing else; sh |
+| interface | 2 | 26.9 | start: refusals, the corrected call, derived values, the packet, the order of effects, the |
+| interface | 4 | 25.0 | return: each row of the table, across worktrees, to the starter, to another repository, th |
+| actions | 16 | 23.7 | the route kinds: here, not-built, return, the effectively new path for both ledgers, owner |
+| actions | 5 | 20.1 | a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no comm |
+| actions | 3 | 19.5 | the card: run block, open items on a first run and a re-entry, fact slots, one-line and fu |
+| records | 13 | 18.4 | ledger query: target resolution, both ledgers, --at, the order rule (G14), the seven queri |
+| execute | 5 | 16.8 | change.execute admission: no-change, no-plan-passed, plan-moved, preflight-failed, status- |
+| actions | 28 | 16.7 | B2 change.propose case 1–3 and B2 change.write case 1–3: the start pastes the open items,  |
+| actions | 23 | 16.5 | plan written: meaning-edited and each readiness failure refused with nothing committed; a  |
+| execute | 6 | 15.1 | the run block: the re-entry reading for each state; the tasks' notes; the chain, plan.prog |
+| actions | 4 | 14.8 | delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/sessi |
+| session | 23 | 14.0 | start --from-follow-up: its refusals, a new idea, an entry action not built, one session s |
+| actions | 25 | 13.0 | review.planning start: no-plan, no-readiness, plan-moved, dirty-worktree; a drafted review |
+| execute | 12 | 12.5 | review.delivery: no-delivery, tasks-open, delivery-moved, dirty-worktree refused with noth |
+| interface | 1 | 9.7 | usage and help: model-roles and session |
+| session | 8 | 9.1 | test-env: the three commits, its own checks, the same ids in another folder, the refusals, |
+| interface | 3 | 9.0 | start: a hung, killed or noisy launch, uncertain with the marker, two attempts at most |
+| actions | 27 | 8.8 | the handoffs: findings and blocked stop not-built at review.dispose; a planner elsewhere t |
+| session | 18 | 7.9 | replacing the caller: no mark after a refused or uncertain start; after a start, marked cl |
+| actions | 9 | 7.1 | one whole pass: idea.intent, idea.research, idea.propose-sequence and change.propose on a  |
+| execute | 9 | 6.5 | execute.worker apart: entries in the unit file, the return to change.execute; the record c |
+| records | 15 | 6.0 | idea state: each row of D6 through the command, undetermined with its gap, the entries the |
+| records | 14 | 5.7 | chain reader: idea records, change records, the approval commit, proposal and design with  |
+| session | 3 | 5.7 | read and find against a stub paseo, fixture session files and a scratch repository: one pl |
+| actions | 29 | 5.5 | the owner's direction: required from no label, written to the label and the first route co |
+| records | 7 | 5.4 | publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, ho |
+| actions | 8 | 5.0 | the helpers: active-changes, project-context, active-change-paths, openspec-show, target-c |
+
+## Task 2.2: claim inventory and measured cost cause (D1, D2)
+
+Inventory of assertion sites per group before any rework: `evidence/inventory-before.json` (made with a one-off script that counts `expect(`, `p.push(`, `problems.push(`, `eq(`, `refused(` per group and hashes the text of every line holding a site). The same script is rerun after the rework and compared (task 6.2).
+
+| Group | Sites | By form | Line hash | Measured cause (solo run, strace and CPU profile) |
+|---|---|---|---|---|
+| session 12 | 2 | p.push 1, expect 1 | 0230df54b6 | 1355 paseo-stub node starts, 132 claimant.cjs starts, 2363 git; 29 s of the profile is idle waiting |
+| records 8 | 13 | problems.push 13 | 99d23d9df4 | 6595 git reads (rev-parse 2967, merge-base 1188, ls-tree 1175, for-each-ref 604) from the replay loop; scratchClone packs the 63 MiB repository (7 s) |
+| session 21 | 13 | p.push 1, expect 12 | ab39dd5f18 | 24 s of 65 s reading the real ~/.pi/agent/sessions (PI_CODING_AGENT_SESSION_DIR not isolated); the rest 652 paseo-stub node starts + git |
+| interface 7 | 28 | expect 28 | 5ddfc12675 | 491 paseo-stub/session.mjs node starts; sleep 0.25 polling loops and the 2 s poll in closeSelf |
+| actions 7 | 27 | expect 27 | dd6471dbea | 2499 git (route reads), 34 openspec and 29 record.mjs node starts |
+| execute 13 | 15 | p.push 2, expect 13 | a78a4dcdaf | 2188 git, 84 openspec node starts |
+| records 10 | 65 | problems.push 16, eq 49 | 54edaca066 | 3872 git, 28% fixture building (rev-parse 1733, hash-object 1015) |
+| actions 26 | 19 | p.push 1, expect 18 | eb4eb03817 | 4000 git reads, 201 openspec node starts |
+| actions 14 | 21 | expect 21 | 9fcb3e86dd | 1345 git, 17 record.mjs node starts |
+| execute 11 | 14 | expect 14 | 16a93f4a78 | not spawn-bound: 12 real `paseo inspect` node starts (about 1 s each) from the stop group closing/finding sessions, 12 s of user CPU |
+| interface 2 | 27 | expect 27 | cb72d995be | 453 git, 33 session.mjs node starts |
+| interface 4 | 21 | expect 21 | 1d162879de | 348 git, 17 session.mjs node starts |
+| actions 16 | 24 | expect 24 | c4636b1a65 | 2336 git (route/settle), 26 record.mjs starts |
+| actions 5 | 20 | expect 20 | 1790b7bf84 | 816 git, 17 record.mjs starts |
+| actions 3 | 27 | p.push 1, expect 26 | 8c7fa25e83 | 1070 git, 22 stub openspec starts; per-spawn cost grows with parent memory (about 200 MB rss) |
+| records 13 | 71 | problems.push 10, eq 44, refused 17 | 147b4cc579 | 2631 git, 7 ledger-query starts |
+| execute 5 | 14 | expect 6, refused 8 | 18cd8535c6 | 766 git, 22 openspec starts |
+| actions 28 | 20 | expect 20 | 8a7916f403 | 2009 git, 58 openspec starts |
+| actions 23 | 11 | p.push 1, expect 4, refused 6 | a774a691fd | 1696 git, 86 openspec starts |
+| execute 6 | 16 | expect 16 | c42c22bd0a | 932 git, 24 openspec starts |
+
+Solo time and spawn counts for each group are in the profile table above. Process spawns dominate every group (`spawnSync` is 85-99% of each CPU profile except session 12); a spawn costs about 2.8 ms from a small parent and 12 ms or more from a 200 MB parent.
+
+`check-interface` group 9 before the rework: `evidence/group9-before.txt`: 106 captured operation outputs from 16 commands (`bin/model-roles.mjs` with no args, `--frob`, `--help`, `--profile`; `bin/osgk.mjs model-roles` and `session`; `bin/session.mjs` with no args, branch, close, find, frob, read, return, send, start, wait). The rework must keep these.
