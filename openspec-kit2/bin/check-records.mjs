@@ -364,7 +364,7 @@ section(7, 'publish retry: a rejected push is fetched, rebuilt and pushed withou
 let replayOutput = '', draftsOutput = '', ledgerOutput = '';
 section(8, 'sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)', () => {
   const problems = [], BASE = '001383614', root = join(K, '..');
-  const clone = scratchClone(root, 's8');   // origin is repointed at a bare repository in tmp at once, before any other command
+  const clone = scratchClone(root, 's8', {noLocal: false});   // a local clone shares the objects by hard links instead of packing 60 MB again; origin is repointed at a bare repository in tmp at once, before any other command
   git(clone, ['switch', '-q', '-C', 'main', BASE]);
   for (const b of git(clone, ['for-each-ref', '--format=%(refname:short)', 'refs/heads/']).split('\n').filter(x => x && x !== 'main')) git(clone, ['branch', '-q', '-D', b]);
   for (const r of git(clone, ['for-each-ref', '--format=%(refname)', 'refs/remotes/']).split('\n').filter(Boolean)) git(clone, ['update-ref', '-d', r]);

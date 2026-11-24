@@ -1,0 +1,2 @@
+OUTPUTS 106 ["bin/model-roles.mjs ","bin/model-roles.mjs --frob","bin/model-roles.mjs --help","bin/model-roles.mjs --profile","bin/osgk.mjs model-roles","bin/osgk.mjs session","bin/session.mjs ","bin/session.mjs branch","bin/session.mjs close","bin/session.mjs find","bin/session.mjs frob","bin/session.mjs read","bin/session.mjs return","bin/session.mjs send","bin/session.mjs start","bin/session.mjs wait"]
+0 problems

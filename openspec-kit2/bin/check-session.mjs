@@ -1143,7 +1143,7 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   // a dispatch started and left waiting: the reviewer is running, so the start's call ends with "waiting"
   const begin = (o = {}, R = RDm) => {
     const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k});
-    const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
+    const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PI_CODING_AGENT_SESSION_DIR: join(root, 'sessions'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
       OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '100', OSGK_DISPATCH_GRACE_MS: '3000', OSGK_DISPATCH_STALL_MS: '2000', OSGK_DISPATCH_TIMEOUT_MS: '600000', ...o.env});
     mkdirSync(env.TMPDIR, {recursive: true}); env.DISPATCH_RESULT = join(DPm.dispatchDir(k, env), 'result.md');
     h.set('rv', {name: `reviewer · review.worker · change ${k}`, status: 'running', cwd: c.wt, labels: {'osgk-profile': 'reviewer', 'osgk-started-by': 'boss'}, text: 'thinking…\n'});
