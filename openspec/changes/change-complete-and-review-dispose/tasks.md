@@ -26,12 +26,12 @@ D2, D3 and D11 are the specification.
 - [ ] 1.1 Create `K/bin/check-complete.mjs`, with temporary Git repositories, K's fake CLI and Sb's fake harness, a `--only=<group>` option and a duration report. Write the three failing-first cases of D3 against a v1-shaped stand-in kept inside the script as a test double:
   - reuse refused when a path other than the ledger differs;
   - reuse decided on a built tree, with no merge commit and no new ref;
-  - the local-only merge leaves HEAD, the index and the worktree of every registered checkout unchanged.
+  - building the local-only merge changes no checkout's HEAD, index or worktree, and afterwards only the one clean checkout that holds the default is fast-forwarded.
 
   Proof: each case fails against the stand-in. Record the output in the evidence entry. Depends on: none.
-- [ ] 1.2 Build `K/bin/lib/integrated-tree.mjs` (`worktreeTree` and `integratedTree`, D3) and `K/bin/lib/practice-store.mjs` (the path computed as `lockPath` computes it, `practice.json` and `links.json`). Proof:
+- [ ] 1.2 Build `K/bin/lib/integrated-tree.mjs` (`worktreeTree` and `integratedTree`, D3) and `K/bin/lib/practice-store.mjs` (`<git common dir>/osgk/complete/<name>/`, with `practice.json` and `links.json`, D3). Proof:
   - `check-complete` cases show that the real index is untouched, that an ancestor default returns the tree, that a merged tree is returned or the conflicted paths are listed, and that no ref names a new object;
-  - cases show a store round trip and that only the last passing result is kept.
+  - cases show a store round trip, that only the last passing result is kept, and that the store is outside every tracked tree.
 
   Depends on: 1.1.
 - [ ] 1.3 Port `integrate-paths` (`K/bin/integrate-paths.mjs` and its library), adding `defaultTip`, `defaultIsAncestor` and `--since <tip>` (D2). Remove F's "Not built yet" paragraph. Proof: the carried path cases (both sides of renames and deletions, literal strings) and a spec-drift case. Depends on: 1.2.
@@ -54,7 +54,7 @@ D2 and D3 are the specification.
 D2 and D3 are the specification.
 
 - [ ] 3.1 Before porting, record `plan-readiness`'s output on every `check-actions` readiness fixture, so that the later comparison has a baseline. Proof: the outputs are saved in R and their digests are in the evidence entry. Depends on: 2.2.
-- [ ] 3.2 Port `openspec-archive-rehearsal` into `K/bin/lib/rehearsal.mjs`, with its command, without `--roadmap-file` and through K's `openspec.mjs` runner. The saved result says "ledger". It saves to the practice store. Its gate calls `integration-check` on the default merged with the change. Include spec restoration (`recovery.spec-restoration`). Remove F's "Not built yet" paragraph. Proof: the carried rehearsal cases pass (Automated Evidence 2), and so do a restoration case and a failed-restoration stop. Depends on: 3.1.
+- [ ] 3.2 Port `openspec-archive-rehearsal` into `K/bin/lib/rehearsal.mjs`, with its command, without `--roadmap-file` and through K's `openspec.mjs` runner. The saved result says "ledger". It saves to the practice store. Its gate calls `integration-check` on the default merged with the change. Include spec restoration (`recovery.spec-restoration`). F's entry has no "Not built yet" paragraph: edit its Definition and Kit source where they say what K's helper does not do ("C5 and C6"), traced. Proof: the carried rehearsal cases pass (Automated Evidence 2), and so do a restoration case and a failed-restoration stop. Depends on: 3.1.
 - [ ] 3.3 Point `K/bin/lib/readiness.mjs` at the new library, so that one rehearsal implementation remains. Proof: `plan-readiness`'s outputs are byte-identical to 3.1's, and the captured-evidence refusal case still refuses. Depends on: 3.2.
 - [ ] 3.4 Run the checkers. Commit this group.
 
@@ -77,23 +77,38 @@ D2 is the specification.
 
 D1 is the specification.
 
-- [ ] 5.1 Add `change.complete` to `ACTIONS`, `CHANGE_ACTIONS` and `LABEL_NAMED`, with the admission refusals in D1's order and the archived-change admission. Build the start (`owner-acceptance`): it reads only and prints D1's list, `osgk cleanup list --for <name>` included. Until group 7, the list is printed as "cleanup list: not yet built", and 7.3 replaces that line. Proof: one case per refusal; the start writes nothing and prints each item. Depends on: 4.3.
-- [ ] 5.2 Build the five `--step <id>` modes as D1's table says, with `step-order (retry-safe)`, results re-derived from Git, the records and the store, and the closing line naming the next command. Build the `archive-change` comparison and restoration, the links step's two refusals (before a passing comparison, and `inventory-changed (stop)`), and the drafted completion entry. Proof: Automated Evidence 3, where every step reruns safely with nothing changed. Depends on: 5.1.
-- [ ] 5.3 Shrink F's six step texts as D1 says, keeping every judgment sentence and every `Blocked if`. Each moved sentence is traced, and the marks `ready-to-archive` 1–3 and `record-completion` 1–11 close as "moved to the command". Proof: `check-framework` and `trace.mjs check` pass, and `trace.mjs owner` no longer lists those marks. Depends on: 5.2.
+- [ ] 5.1 Add `change.complete` to `ACTIONS`, `CHANGE_ACTIONS` and `LABEL_NAMED`, with the admission refusals in D1's order and the archived-change admission. Build the start (`owner-acceptance`): it reads only and prints D1's list, `osgk cleanup list --for <name>` included. Until group 7, the list is printed as "cleanup list: not yet built", and 7.3 replaces that line. Replace the checker cases D7 lists for `change.complete` with the test-only not-built action id. Proof: one case per refusal; the start writes nothing and prints each item; the replaced cases pass. Depends on: 4.3.
+- [ ] 5.2 Build the five `--step <id>` modes as D1's table says, with `step-order (retry-safe)`, results re-derived from Git, the records and the store, and the closing line naming the next command. Build the `archive-change` comparison and restoration, the links step's two refusals (before a passing comparison, and `inventory-changed (stop)`), the recomputed inventory when `links.json` is missing, and the drafted completion entry. Build the blocked route after `archive-change` (D1): it commits the action's own effects and refuses `scope (stop)` for any other dirty path. Proof: Automated Evidence 3, where every step reruns safely with nothing changed, plus a blocked-route case before and after the archive. Depends on: 5.1.
+- [ ] 5.3 Shrink F's six step texts by D1's criterion. Remove only a sentence whose trace row names the command output or effect that replaces it. Keep every judgment sentence, `Blocked if`, Ask and stop, and the wording F's Notes keep word for word. The marks `ready-to-archive` 1–3 close as "moved to the command". Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` no longer lists those marks; the evidence entry lists each removed sentence with its replacing output. Depends on: 5.2.
 - [ ] 5.4 Run the checkers. Commit this group.
 
 ## 6. The routes `archived` and `not accepted`, and `integrate` local-only
 
 D1, D3 and D4 are the specification.
 
-- [ ] 6.1 Build `integrate` (`K/bin/integrate.mjs` and its library): the guards before any effect and the local-only path (D4). Until group 7 lands, `branch-cleanup` is called through a stub that reports "not run". Remove F's "Not built yet" paragraph. Proof:
+- [ ] 6.1 Build `integrate` (`K/bin/integrate.mjs` and its library): the guards before any effect and the local-only path (D4). Until group 7 lands, `branch-cleanup` is called through a stub that reports "not run". Remove F's "Not built yet" paragraph, and change `check-framework`'s not-built command fixture from `integrate` to `kit-update` (D7). Proof:
   - failing-first case 3 passes against K;
   - the carried `integrate` cases (Automated Evidence 2) pass;
   - a moved default or a scope difference stops with nothing merged;
-  - a checkout holding the default branch is advanced only when clean.
+  - only the one clean checkout that holds the default branch is fast-forwarded, after the merge is built.
 
   Depends on: 5.4.
-- [ ] 6.2 Build the `archived` route: the target lock around it, then the refusals in D1's order (`follow-up-open`, `target-busy`, `primary-dirty`, `scope`, `no-check-record`), the one commit with its trailers, `integrate`, and the report. Build the `not accepted` route with `no-open-line`. Close the mark `record-completion` 12–16 as "moved to the command", traced. Proof: Automated Evidence 4's refusals, each with HEAD, the index, every ref and the session log unchanged; one local-only integration. Depends on: 6.1.
+- [ ] 6.2 Build the `archived` route as D1 orders it:
+  - the target lock around it;
+  - the refusals (`follow-up-open`, `target-busy`, `primary-dirty`, `scope`, `no-check-record`);
+  - the one completion commit with its trailers;
+  - the `ideas` commit of the follow-up files and, when confirmed, the realized disposition (`route.mjs` `prepare` and `commit`, `follow-up-moved`);
+  - `integrate`, and the report;
+  - the re-run after its commit (no second commit; `default-moved (stop)` naming the steps to the successor completion commit).
+
+  Build the `not accepted` route with `no-open-line`. Close the marks `record-completion` 1–16 as "moved to the command", traced. Proof:
+  - Automated Evidence 4's refusals, each with HEAD, the index, every ref and the session log unchanged;
+  - one local-only integration with the follow-up answers on `ideas` afterwards;
+  - a realized disposition for a last sequence item;
+  - a `follow-up-moved` stop that keeps the completion commit, and its re-run;
+  - a re-run on an unchanged default and on a moved default.
+
+  Depends on: 6.1.
 - [ ] 6.3 Run the checkers. Commit this group.
 
 ## 7. Cleanup
@@ -103,35 +118,42 @@ D5 is the specification.
 - [ ] 7.1 Build `branch-cleanup`: v1's Git guards ported, the two releases rebuilt, and the session guard on K's session interface. Every git call runs with `-C <primary checkout>`. A worktree that is the completing session's place is kept and reported. Remove F's "Not built yet" paragraph. Proof:
   - the carried `branch-cleanup` cases (Automated Evidence 2) pass;
   - a session still in a turn keeps the worktree;
-  - the completing session's own place is kept with D5's report line.
+  - the completing session's own place is kept with D5's report line;
+  - a worktree holding an uncommitted follow-up draft under its ignored path is kept and reported.
 
   Depends on: 6.3.
 - [ ] 7.2 Build the session part of cleanup, and wire `branch-cleanup` into `integrate` in place of 6.1's stub. Proof: Automated Evidence 4's cleanup half: finished sessions are closed, the planner is kept and listed, a worktree with an open session is kept, and the other leftovers are listed. Depends on: 7.1.
-- [ ] 7.3 Build `osgk cleanup list [--for <name>] [--json]` (read-only, D5) and print it from `change.complete`'s start and the route's report. Add the "On request" paragraph to F's `sessions.cleanup` exactly as D5 quotes it, traced in `rules.md` with the owner's confirmation as its source. Proof: Automated Evidence 5: the four kinds, each with a recommendation and the exact applying command; no ref, file or session is changed. Depends on: 7.2.
+- [ ] 7.3 Build `osgk cleanup list [--for <name>] [--json]` (read-only, D5) and print it from `change.complete`'s start and the route's report. Add the "On request" paragraph to F's `sessions.cleanup` exactly as D5 quotes it, traced in `rules.md` with the owner's confirmation as its source. Add a helper entry `cleanup` to F for `osgk cleanup list`. Proof: Automated Evidence 5: the four kinds, each with a recommendation and the exact applying command; no ref, file or session is changed. Depends on: 7.2.
 - [ ] 7.4 Run the checkers. Commit this group.
 
 ## 8. `review.dispose`
 
 D6 and D8 are the specification.
 
-- [ ] 8.1 Add `review.dispose` to `ACTIONS`, with `no-open-lines` and the start (the mark `read-open-items` 1–2 moved and traced). Add the `## Owner direction` section to `K/templates/change-ledger/review-disposition.md`. Proof: the start prints the open lines with their source kept apart and their records; the template parses in `check-records`. Depends on: 7.4.
+- [ ] 8.1 Add `review.dispose` to `ACTIONS`, with `no-open-lines` and the start (the mark `read-open-items` 1–2 moved and traced). Add the `## Owner direction` section to `K/templates/change-ledger/review-disposition.md`. Replace the checker cases D7 lists for `review.dispose` with the handoff assertions. Proof: the start prints the open lines with their source kept apart and their records; the template parses in `check-records`; the replaced cases pass. Depends on: 7.4.
 - [ ] 8.2 Build the seven routes:
   - `no-disposition`, and the reach check;
-  - the round count with `round-limit (owner-action)` and `--continue` (the mark `correction-reach` 1–14 moved and traced);
+  - the round count as D6 says: `round-mismatch (form)`, `round-limit (owner-action)`, and `--continue` continuing the same count (the mark `correction-reach` 1–14 moved and traced);
   - `execution-stop` before the five routes to the plan or earlier, including same-session execution with the unit recorded as an unverified edit of a stopped unit;
   - the commit, and the handoff through `settleRoute`;
   - the label moves to the origin idea;
   - `rework --where here|apart` with `no-execution-approval`;
   - `resume` to the raising action.
 
-  Add D8's sentence to `correction-reach`, traced. Proof: Automated Evidence 6; `trace.mjs owner` lists no C6 mark. Depends on: 8.1.
+  Build `rework`'s execution as D8 says: `change.execute` pastes the lines as open items, and `are-the-tasks-done` needs an evidence entry naming each line. Add D8's sentence to `correction-reach`, traced. Proof:
+  - Automated Evidence 6;
+  - round cases: a new count after owner feedback, the third unattended round, the same finding returning, and `--continue`;
+  - the no-model chain from `rework --where here` to `change.complete`'s start;
+  - `trace.mjs owner` lists no C6 mark.
+
+  Depends on: 8.1.
 - [ ] 8.3 Run the checkers. Commit this group.
 
 ## 9. The handoffs and the C5 returns
 
 D7 and D9 are the specification.
 
-- [ ] 9.1 Remove the three `(C6)` stops (D7), and give `check-actions` group 16 a new not-built fixture. Proof: Automated Evidence 7; `grep -rn "(C6)" K/bin` is empty. Depends on: 8.3.
+- [ ] 9.1 Remove the three `(C6)` stops (D7); any not-built assertion still left uses the test-only action id from 5.1. Proof: Automated Evidence 7; `grep -rn "(C6)" K/bin` is empty. Depends on: 8.3.
 - [ ] 9.2 Return 1: the executor restart under one `plan passed` (`--restart-reason`, `restart-reason-needed`, `executor-in-turn`, the closing of the earlier executor, the run block's restart lines). Add one traced sentence each to F's `plan passed` and `sessions.launches`. Proof: Automated Evidence 8, first item. Depends on: 9.1.
 - [ ] 9.3 Return 2: a `check-session` case shows that an executor's `return` and its blocked route reach the planner with no work id. Proof: Automated Evidence 8, second item. Depends on: 9.1.
 - [ ] 9.4 Return 3: `change.write`'s start prints the latest disposition's Owner direction. Change F's `write-plan` and `review.planning` (j), traced. Proof: Automated Evidence 8, third item. Depends on: 9.1.
@@ -142,7 +164,7 @@ D7 and D9 are the specification.
 
 D2, D4 and D5 are the specification.
 
-- [ ] 10.1 Port `github-repository-policy` and build `checkpoint-publish` (publishing only). Add `integrate`'s publishing path, proven only against a local bare repository as the remote and a stubbed `gh`. Remove the two "Not built yet" paragraphs. Proof: the policy's four routes, the guarded push with read-back, a reported failure resolved by reading it back, and `not-published: no remote`. Depends on: 9.6.
+- [ ] 10.1 Port `github-repository-policy` and build `checkpoint-publish` (publishing only). Add `integrate`'s publishing path, proven only against a local bare repository as the remote and a stubbed `gh`. Remove the two "Not built yet" paragraphs, and flip `check-records.mjs:811` to require the built-by sentence (D7). Proof: the policy's four routes, the guarded push with read-back, a reported failure resolved by reading it back, and `not-published: no remote`. Depends on: 9.6.
 - [ ] 10.2 Build the withdrawn-change branch of `branch-cleanup` (D5). If C6 runs long, return it to the planner instead, so that it can move to C7 with the owner's word, and record that. Proof: it force-deletes only with an archived change on the default and after the tip is kept on a named ref; otherwise it refuses. Depends on: 10.1.
 - [ ] 10.3 Run the checkers. Commit this group.
 
@@ -150,7 +172,7 @@ D2, D4 and D5 are the specification.
 
 D10 and the Documentation Plan are the specification.
 
-- [ ] 11.1 Bring F's two cards, `sessions.cleanup` and the nine helper entries into line with groups 1 to 10, with a "Built by change `change-complete-and-review-dispose`" sentence on each helper. Update `K/README.md`'s command list and its "not built yet" list. Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists no C6 mark; `grep -n "Not built yet" K/framework.md` shows none of the nine helpers. Depends on: 10.3.
+- [ ] 11.1 Bring F's two cards, `sessions.cleanup` and the nine helper entries into line with groups 1 to 10, with a "Built by change `change-complete-and-review-dispose`" sentence on each helper. Update `K/README.md`'s command list and its "not built yet" list, `K/trace/table/facts.md` (`:50`, `:364`) and `K/docs/rule-mechanics.md` (H14, H19). Proof: `check-framework` and `trace.mjs check` pass; `trace.mjs owner` lists no C6 mark; `grep -n "Not built yet" K/framework.md` shows none of the eight helpers that had it. Depends on: 10.3.
 - [ ] 11.2 Run the checkers. Commit this group.
 
 ## 12. The live apparatus, the command scan and readiness
@@ -190,6 +212,7 @@ D12 is the specification.
 Each action of the Documentation Plan in [`design.md`](design.md) is a task above:
 
 - **F:** 1.3, 2.1, 3.2, 4.1, 4.2, 5.3, 6.1, 6.2, 7.1, 7.3, 8.2, 9.2, 9.4, 9.5, 10.1 and 11.1;
+- **`K/trace/table/facts.md` and `K/docs/rule-mechanics.md`:** 11.1;
 - **the trace:** each of those;
 - **the templates:** 8.1 and 9.5;
 - **`K/README.md`:** 11.1;

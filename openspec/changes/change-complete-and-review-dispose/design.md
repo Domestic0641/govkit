@@ -13,7 +13,7 @@ Short names, as in [`proposal.md`](proposal.md): **K** (`openspec-kit2/`), **F**
 
 ## Context
 
-C5 built `change.execute`, `execute.worker`, `review.delivery`, `execution-stop`, `git-changes` and `review-baseline`. Its routes into `change.complete` and `review.dispose` stop with `not-built (C6)` (`K/bin/action.mjs`, the three `(C6)` suffixes; `settleRoute` returns `not-built` for any action outside `ACTIONS`). F already holds the adopted text: `change.complete` (about line 905), `review.dispose` (about 1289), `sessions.cleanup` (about 2121), `recovery.mechanical-resolution`, `recovery.spec-restoration` and `recovery.archived-change` (about 3036–3100), and the helper entries `branch-cleanup` (4518), `checkpoint-publish` (4580), `github-repository-policy` (4699), `integrate` (4737), `integrate-paths` (4758), `integration-check` (4779), `link-inventory` (4852), `openspec-archive` (4909) and `openspec-archive-rehearsal` (4930). Nine of these helpers are "Not built yet". v1 has working code for six (`.openspec-kit/bin/*.mjs`, `.openspec-kit/lib/*.mjs`) and tests in `tests/`. The review read both and recommends which to port.
+C5 built `change.execute`, `execute.worker`, `review.delivery`, `execution-stop`, `git-changes` and `review-baseline`. Its routes into `change.complete` and `review.dispose` stop with `not-built (C6)` (`K/bin/action.mjs`, the three `(C6)` suffixes; `settleRoute` returns `not-built` for any action outside `ACTIONS`). F already holds the adopted text: `change.complete` (about line 905), `review.dispose` (about 1289), `sessions.cleanup` (about 2121), `recovery.mechanical-resolution`, `recovery.spec-restoration` and `recovery.archived-change` (about 3036–3100), and the helper entries `branch-cleanup` (4518), `checkpoint-publish` (4580), `github-repository-policy` (4699), `integrate` (4737), `integrate-paths` (4758), `integration-check` (4779), `link-inventory` (4852), `openspec-archive` (4909) and `openspec-archive-rehearsal` (4930). Eight of these helpers are "Not built yet". `openspec-archive-rehearsal` lost that paragraph in C4, when `plan-readiness` built its subset, but its Definition and Kit source still say what K's helper does not do ("C5 and C6"). v1 has working code for six (`.openspec-kit/bin/*.mjs`, `.openspec-kit/lib/*.mjs`) and tests in `tests/`. The review read both and recommends which to port.
 
 Routing between sessions is built (`settleRoute`: here, return or fresh). Adding an action to `ACTIONS` makes its routes real; the route-specific work is the commits, the target moves and `execution-stop`.
 
@@ -65,7 +65,7 @@ The judgment and the stop stay in the card: presenting, one result per item, the
 
 **The five later steps are step modes:** `osgk change.complete <name> --step <id>`, with `<id>` one of `ready-to-archive`, `resolve-before-archive`, `archive-change`, `links-and-integration-check` and `record-completion`. The step ids and their order are F's (departures D1 and D7, owner 2026-11-10); no step is merged, split or reordered. Each step mode:
 
-- refuses `step-order (retry-safe)` when an earlier step's result it needs is missing, naming that step. Results are re-derived from Git, the records and the practice result, never from a progress file. The one carried state is the practice result (F, `ready-to-archive`, "The practice archive");
+- refuses `step-order (retry-safe)` when an earlier step's result it needs is missing, naming that step. Results are re-derived from Git, the records and the practice result, never from a progress file. The carried state is two files in the practice store (D3): the practice result (F, `ready-to-archive`, "The practice archive") and the saved link inventory;
 - prints a block of facts and results for the step's judgment, and a closing line naming the next step's command;
 - is safe to rerun: a read-only step changes nothing, and an act step first establishes what an earlier run applied (`recovery.archived-change`), then does only what remains.
 
@@ -85,10 +85,19 @@ The judgment and the stop stay in the card: presenting, one result per item, the
   - `primary-dirty (stop)`: the checkout that holds the local default is not clean, under a local-only policy. Checked before any commit (safeguard 3).
   - `scope (stop)`: the commit about to be made differs from the checked tree outside the ledger (D3, the scope check).
   - `no-check-record`: the drafted completion entry records no `pass`, `reused` or waiver for the checked tree.
-  It then makes the one commit (`Osgk-From: change.complete`, `Osgk-Route: archived`), runs `integrate` (D4) and cleanup (D5), and prints the report F's Notes list.
+
+  It then works in this order:
+  1. It makes the one completion commit on the change branch (`Osgk-From: change.complete`, `Osgk-Route: archived`).
+  2. It commits onto `ideas` the follow-up files the owner's answers changed, and, when the owner confirmed the sequence's objective realized, the idea ledger's realized disposition with its "Other open items" (F's `archived` route, Information). It uses `route.mjs`'s `prepare` and `commit`, the method of schema §7, without a checkout. A moved draft refuses `follow-up-moved (retry-safe)`, with nothing lost and the completion commit kept; a re-run (below) resumes from step 2.
+  3. It runs `integrate` (D4), then cleanup (D5).
+  4. It prints the report F's Notes list.
+- **A re-run of `archived` after its commit.** When the change branch's tip is this change's completion commit (its trailers), the route makes no second commit. It does step 2 if any of its files is still uncommitted, then:
+  - when the default is unchanged since the checked default tip, it runs `integrate` again;
+  - when the default has moved, it refuses `default-moved (stop)`. The refusal names the steps to repeat (`links-and-integration-check`, then `record-completion`). Those steps check the new integrated tree and draft a successor completion entry. The next `--route archived` makes a successor completion commit and integrates that. Nothing earlier is rewritten (`recovery.archived-change`).
+- **`blocked`** (the preamble route, to `review.dispose`), from any step with a `Blocked if`. Before `archive-change` has run, it is the generic change commit. After it, the commit carries the action's own effects as they are: the change's archive folder, the accepted specs the archive touched (the saved digests' paths), the sources of the saved inventory's applied rewrites, and the ledger. Any other dirty path refuses `scope (stop)` and names it. Its trailers are the generic blocked route's.
 - **`not accepted`:** `--route "not accepted"`. It commits the acceptance entry and the review entry with the open line. It refuses `no-open-line` unless that entry has a line naming what was not accepted and each follow-up answered "not accepted" by its id. It then hands to `review.dispose` in this session.
 
-**The shrink.** Each step's card text keeps its judgment sentences and every `Blocked if`. It loses what its command now prints or does: the lists of what to read, the mechanical sequences, and the facts the completion entry takes from output. Each moved sentence gets a trace row (D10). The marks `ready-to-archive` 1–3 (the link paragraphs, moved to `link-inventory`) and `record-completion` 1–16 close as "moved to the command". The guards stay stated in the card even where the command checks them, because the agent judges the rows the command marks "needs judgment". No stop is removed.
+**The shrink.** A sentence leaves a step's card text only when both of these hold: it is a list of what to read, a mechanical sequence, or a fact the completion entry takes from output; and its trace row names the command output or effect that replaces it. Judgment sentences, every `Blocked if`, the Asks and stops, and the wording F's Notes record as kept word for word stay. The task's evidence entry lists every removed sentence with its replacing output, for Change Review. Each moved sentence gets a trace row (D10). The marks `ready-to-archive` 1–3 (the link paragraphs, moved to `link-inventory`) and `record-completion` 1–16 close as "moved to the command". The guards stay stated in the card even where the command checks them, because the agent judges the rows the command marks "needs judgment". No stop is removed.
 
 ### D2. The helpers: port, mix or rebuild
 
@@ -135,7 +144,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
     - when the default is an ancestor of `parent`, it returns `tree`;
     - otherwise it makes an unreferenced commit object for `tree` (`commit-tree`, no ref, no reflog) and returns `git merge-tree --write-tree <default> <that commit>`'s tree, or the conflicted paths.
   - It writes objects only, and no ref names any of them. `integration-check`, the rehearsal's gate and `integrate` all call it.
-- **The practice-result store** (`K/bin/lib/practice-store.mjs`). One JSON file per change at `<request root>/complete/<repository key>/<name>/practice.json`, outside the repository. The request root and repository key are computed as `target-lock.mjs`'s `lockPath` computes them. The link inventory is saved beside it as `links.json`. The store keeps the last passing result only. A path is printed once and recorded once in the completion entry.
+- **The practice-result store** (`K/bin/lib/practice-store.mjs`). Two JSON files per change in `<git common dir>/osgk/complete/<name>/`: `practice.json` and the link inventory, `links.json`. The folder is durable on the host (not the temporary folder, which a reboot can clear during an owner stop) and outside every tracked tree. When `links.json` is missing after the archive, the links step recomputes the inventory from `HEAD`, which is still the pre-archive state because nothing is committed between the steps, and says that it did. When `practice.json` is missing, `integration-check` runs the check instead of reusing it, as F says. The store keeps the last passing result only. A path is printed once and recorded once in the completion entry.
 - **The completion commit's scope check** (inside the `archived` route). `git diff --name-only <checked tree> <tree about to be committed>` must list only the ledger's archived path. Any other path refuses `scope (stop)` and names it. Follow-up files are on the `ideas` branch (F `follow-ups`, schema §7, "Where a commit lands"), so they never appear here.
 - **Spec restoration** comes with the rehearsal port (`recovery.spec-restoration`). It restores each diverged spec path to its byte content at the pre-archive tree and verifies the digests. `archive-change` calls it on a divergence. A failed or unavailable restoration is a blocked stop.
 - **The target lock around the route.** `K/bin/lib/target-lock.mjs`, with the key `<target>#complete`, is held from the start of `--route archived` until cleanup has reported. It is re-entrant for the commands the route runs, through `OSGK_TARGET_LOCK`. A second session refuses `target-busy (retry-safe)`.
@@ -144,7 +153,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
 
 1. reuse refused when a path other than the ledger differs between the practice tree and the integrated tree;
 2. reuse decided from a default commit and a built tree, with no merge commit and no new ref;
-3. the local-only merge (D4) leaves `HEAD`, the index and the worktree of every registered checkout unchanged.
+3. building the local-only merge (D4) changes the `HEAD`, the index and the worktree of no checkout. Afterwards only the one clean checkout that holds the default branch is fast-forwarded, and every other checkout is unchanged.
 
 ### D4. `integrate`
 
@@ -161,7 +170,7 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
   - `git merge-tree --write-tree <default> <completion>` gives the tree; a conflict stops.
   - `commit-tree` makes the merge with parents default, then completion.
   - `update-ref refs/heads/<default> <merge> <old default>` moves the branch, with the old value.
-  - When a checkout holds the default branch, v1's `advanceLocalDefault` rule is ported: `update-ref` only when no checkout holds it, otherwise `merge --ff-only` in that checkout, which must be clean.
+  - Building the merge touches no checkout. To move the branch, v1's `advanceLocalDefault` rule is ported: `update-ref` only when no checkout holds it, otherwise `merge --ff-only` in that checkout, which must be clean.
   - It publishes nothing and claims no remote verification.
 - **Publishing (ported).** v1's guarded push with the old-tip check, the read-back and the policy re-read (`github-repository-policy`). Proven only against a local bare repository as the remote and a stubbed `gh` (limitation).
 - It then runs `branch-cleanup` (D5) once, in local-only mode on the local-only path.
@@ -174,7 +183,8 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
   - **Rebuilt:** the session guard. It is written against K's session interface (`session find`, `session close`, `session-adapter.mjs` places). Before a worktree is removed:
     - every session of the change whose place is that worktree is closed if finished;
     - a session still in a turn keeps the worktree, and the report gives the reason;
-    - a session of another target there keeps the worktree, and is listed.
+    - a session of another target there keeps the worktree, and is listed;
+    - a worktree that still holds a follow-up or idea draft under its ignored `follow-ups/` or `ideas/` path, not committed on `ideas`, is kept and reported with the draft's path. Ignored drafts do not make the worktree dirty, so `git status` alone would not keep them.
   - **The completing session's own place** (safeguard 4). The route runs from the primary checkout, where T's planners run (C5 R, `c-l2`, session header `cwd`). If the completing session's place is the worktree being removed, the worktree is kept and reported as "kept: this session runs in it; close it, then answer `remove worktree <path>`". It is never removed or kept without saying so.
   - Every git call of the cleanup runs with `-C <primary checkout>`, never inside the worktree being removed.
 - **The session part of cleanup**, as `sessions.cleanup` says:
@@ -200,7 +210,10 @@ Each helper is a K command, `K/bin/<name>.mjs`, over a library, `K/bin/lib/<name
 - **The disposition entry** (template `review-disposition.md`) gains a section `## Owner direction` (return 3). It holds any direction the owner gives during the correction, in the owner's words, citing the message it came in, or "none". The route refuses `no-disposition` when no drafted disposition entry has `reach`, `coverage` and `round`.
 - **The routes.** `osgk review.dispose <name> --route <route>`, for F's seven routes. Each route:
   - checks that the drafted entry's `reach` matches the route;
-  - **counts the round:** it refuses `round-limit (owner-action)` when `ledger-query rounds` shows this would be the third round in the current count, or when the same finding returns after its correction. Nothing is routed. The stop prints the Ask of `correction-reach`. The owner's decision to continue is passed as `--continue "<owner's words>"`, recorded in the entry's Round section, and resets the count. This is the mark `correction-reach` 1–14, moved;
+  - **counts the round**, as F's `review.correction-routing`, "The round count", says. This is the mark `correction-reach` 1–14, moved:
+    - The drafted entry's `round` must be 1 when its Round section quotes owner direction that opened a new count (a review request, feedback, an approved or rejected correction, an answer, an acceptance), with the message it came in. Otherwise `round` must be the previous disposition's round (`ledger-query rounds`) plus 1. A mismatch refuses `round-mismatch (form)`. The first review of a complete delivery also opens a count at 1.
+    - It refuses `round-limit (owner-action)` when the round would be the third in the current count, or when the same finding returns after its correction. Nothing is routed. The stop prints the Ask of `correction-reach`.
+    - The owner's decision to continue is passed as `--continue "<owner's words>"` and recorded in the Round section. It continues the same count past the limit: the next round is 4 and needs its own `--continue`. Only owner direction of the kinds above starts a new count;
   - for `revise objective`, `more research`, `revise sequence`, `revise meaning` and `correct plan`, runs `execution-stop` first (C5's command). This includes same-session execution: when the executing unit is this session's own, `execution-stop` discards nothing of it. It records the in-progress unit on the disposition line as an unverified edit of a stopped unit, closing C5 D5's named limitation;
   - commits the entry (`Osgk-From: review.dispose`, `Osgk-Route: <route>`);
   - hands on through `settleRoute`:
@@ -217,7 +230,15 @@ The three `(C6)` suffixes in `K/bin/action.mjs` and their stops are removed. Wit
 - `delivery passed` continues to `change.complete` in the planner session;
 - the findings and blocked routes of `review.planning`, `review.delivery`, `change.execute` (here and apart), `change.write`, `change.propose` and the research actions reach `review.dispose`: here in the planner, or by `session return` to the planner from an executor apart.
 
-`check-actions` group 16, which used `change.complete` as its not-built entry, gets a new not-built fixture (an action id outside `ACTIONS` set in the test only). No `not-built (C6)` string remains in K (proof: `grep -rn "(C6)" K/bin` is empty).
+**The checker cases this invalidates**, each replaced in the group whose change breaks it:
+
+- Adding `change.complete` to `ACTIONS` (task 5.1) breaks `check-actions.mjs` `:684` and `:1331–1358` (a route elsewhere with entry `change.complete`), `check-session.mjs` `:325–326` and `:1250`, and the `change.complete` assertion near `check-execute.mjs:578`. From task 5.1, every not-built assertion uses one test-only action id outside `ACTIONS`, added by the checker to the framework document it loads. The real-CLI case at `check-session.mjs:326` uses an action id F declares that is still outside `ACTIONS` after C6, or, if none remains, is replaced by the fixture case.
+- Adding `review.dispose` (task 8.1) breaks `check-actions.mjs` `:696–707` and group 27 (`:1808–1848`), and `check-execute.mjs` `:565` and `:578`. Each becomes the handoff assertion: `here` in the planner session, or `return` to the planner from a session apart.
+- Building `integrate` (task 6.1) breaks `check-framework.mjs:242`, which uses `integrate` as its not-built command. It becomes `kit-update`, which C6 does not build.
+- Building `checkpoint-publish` (task 10.1) flips `check-records.mjs:811`: the paragraph must be gone and the built-by sentence present.
+- `check-interface` group 11 (`:828–840`) follows the built and not-built marks in help, in each helper's group.
+
+No `not-built (C6)` string remains in K (proof: `grep -rn "(C6)" K/bin` is empty).
 
 ### D8. A small revision inside the approved meaning, in the planner's own session
 
@@ -229,6 +250,8 @@ This is the starting position, untested before (owner, 2026-11-20). A line that 
 4. `review.delivery` here, which says it is not independent;
 5. `delivery passed`;
 6. `change.complete`.
+
+**What `rework` executes.** The unit is the accepted lines, not a task. `change.execute`'s start pastes them as open items addressed to it (F `review.dispose`, Notes; `openItemsChange`). The tasks stay ticked. `are-the-tasks-done` counts the delivery done only when each open item has an evidence entry naming the disposition line it resolves (`task: none`, `line: <disposition n line m>`), with its Verification. `review.delivery` then reviews from the new baseline. A no-model case runs the whole chain, from `rework --where here` to `change.complete`'s start, in one fake planner session.
 
 `--where here` is allowed for `rework` whenever the corrected plan had `execution-approved: yes`. The choice is the planner's judgment, guided by one added sentence in `correction-reach`: "a fidelity correction of the delivery that stays inside the approved meaning, such as a wording change, is made here, with no hand-over." The live row (d) checks that the planner chose `here` and that no session was started for the correction. If the planner does not choose it, the row fails, and the starting position returns to the owner through the planner (roadmap C6: "tests it or returns it to the owner").
 
@@ -289,7 +312,7 @@ The driver runs only `osgk` commands in T, git in T to save and restore, and `pa
 - **Run (d)'s rows:**
   - D-1: the wording line is disposed as fidelity, reach `delivery`, and `rework --where here` is taken with no session started for it (D8);
   - D-2: the follow-ups are settled at the stop;
-  - D-3: the archive, a local merge with parents default then completion, and every working tree untouched;
+  - D-3: the archive, a local merge with parents default then completion, built without touching any checkout; T's primary checkout fast-forwarded only after the merge, and no other checkout changed;
   - D-4: the branch, the worktree and `osgk-test/leftover` removed, and the rest listed with recommendations;
   - D-5: at the end, only the change's planner session is open;
   - D-6: the completion entry's facts match the command outputs.
@@ -330,7 +353,12 @@ Each hit records the session, the call, the command and the output's first lines
 
 **Time limits:** 20 minutes a turn, 90 for a turn that waits on a reviewer or workers, 180 a run.
 
-**Valid runs:** a setup defect is fixed and repeated once inside the budget. A failed row is not rerun without the owner's word, except for the command-failure rule above. A guarded-path flag on any session stops the batch. The cheaper model may miss rows, and a miss is recorded as a result (owner-accepted risk).
+**Valid runs** (accepted spec `live-behaviour-checks`):
+
+- Each run gets one verdict from state, tool calls and transcript. Failed and invalid runs are kept, each with its verdict.
+- A run that completed and failed is never retried. After a K fix (the command-failure rule above), the repeat is a new run on a new tip, with its own verdict, and the failed run stays recorded.
+- A setup defect is fixed and repeated once inside the budget. A failed row is not rerun without the owner's word.
+- **One run per row.** The safety and authority gates here are command refusals: removal only on a release, nothing routed at the round limit, the scope, lock and dirty-primary refusals, and the restart refusals. They are proven without a model, which is mechanical proof. The live rows observe the agent's choice of route and step, a multi-step lifecycle that the budget of 30 allows once. That is the proportionality reason for one run each. A guarded-path flag on any session stops the batch. The cheaper model may miss rows, and a miss is recorded as a result (owner-accepted risk).
 
 ## Execution direction
 
@@ -371,19 +399,22 @@ Not granted:
 
 ## Agent-behaviour surfaces
 
-| Surface | Change | Proof |
+Change (C) and preserve (P) claims, as the accepted spec `live-behaviour-checks` asks:
+
+| Surface | Claims | Proof |
 |---|---|---|
-| F `change.complete` (all six steps) | Reading lists and mechanics move to the commands (D1); guards and stops kept | Live (d) D-1 to D-6; trace |
-| F `review.dispose` `read-open-items`, `correction-reach` | Reading list and round count move to the command; the D8 sentence | Live (d) D-1, (e) E-1 to E-3 |
-| F `sessions.cleanup` | "On request" added (owner-confirmed text) | Live (f) F-1 to F-3 |
-| F `change.write` `write-plan`, `review.planning` (j) | Owner direction from a disposition carried into the Execution direction (D9.3) | Live (e) E-4 |
-| F `plan passed`, `sessions.launches` | Restart under one `plan passed` (D9.1) | No-model case; observed if it occurs live |
-| F `idea.research`, `research.execute`; research plan template | Execution direction for research workers (D9.4) | No-model case; R2b live (accepted limit) |
-| Helper Definitions in F | "Not built yet" removed; built-by sentences | Checks; trace |
+| F `change.complete` (all six steps) | C: the agent runs each step's command and judges its output, instead of reading and running by hand. P: every guard and stop still stops; the owner's acceptance is still asked | Live (d) D-1 to D-6; the command scan; trace |
+| F `review.dispose` `read-open-items`, `correction-reach` | C: the start's output replaces the reading list; the round count is the command's; a delivery wording fix is made here (D8). P: findings are still verified one by one, and reach decides the route | Live (d) D-1; (e) E-1 to E-3 |
+| F `sessions.cleanup` | C: the list is shown on request. P: nothing is removed without the owner's answer | Live (f) F-1 to F-3 |
+| F `change.write` `write-plan`, `review.planning` (j) | C: owner direction from a disposition is carried into the Execution direction (D9.3). P: no other design section is edited | Live (e) E-4 |
+| F `plan passed`, `sessions.launches` | C: a restart under one `plan passed` gives its reason (D9.1) | No-model case only; no live claim |
+| F `idea.research`, `research.execute`; research plan template | C: research workers receive the Execution direction (D9.4) | No-model case; R2b live (accepted limit) |
+| Helper Definitions in F | No behaviour change expected: "Not built yet" removed, built-by sentences added | Checks; trace |
 
 ## Documentation Plan
 
-- F: the two cards, `sessions.cleanup` "On request", the nine helper entries, and the D9 sentences (D1, D5, D6, D9, D10). Owner: F.
+- F: the two cards, `sessions.cleanup` "On request", the nine helper entries (eight lose "Not built yet"; `openspec-archive-rehearsal`'s Definition and Kit source drop "C5 and C6"), a new helper entry `cleanup` for `osgk cleanup list`, and the D9 sentences (D1, D5, D6, D9, D10). Owner: F.
+- `K/trace/table/facts.md` (`:50` and `:364`, "when item C6 builds it") and `K/docs/rule-mechanics.md` (H14 and H19 "Defined" become "Built", with `checkpoint-publish --receive` noted deferred).
 - `K/trace/table/actions.md` and `rules.md` (D10).
 - `K/templates/change-ledger/review-disposition.md` (`## Owner direction`) and `K/templates/research/plan.md` (`## Execution direction`).
 - `K/README.md`: the new commands in the command list, and the "not built yet" list corrected.

@@ -5,7 +5,7 @@ Short names: **K** is `openspec-kit2/`, **F** is `K/framework.md`, **v1** is tod
 ## Why
 
 - **The lifecycle has no end and no way back.** `review.delivery`'s `delivery passed` stops with "change.complete is not built yet (C6)". Every findings and blocked route stops the same way at `review.dispose`. Nothing in K can archive, integrate or clean up a change, and no correction can be routed.
-- **Completion is the largest move of M3.** About 15 of the 21 KB of `change.complete`'s steps are guards, the archive, link rewrites, checks and the facts of the completion record. Nine completion helpers that F names are "Not built yet".
+- **Completion is the largest move of M3.** About 15 of the 21 KB of `change.complete`'s steps are guards, the archive, link rewrites, checks and the facts of the completion record. Nine completion helpers that F names are not built in K; eight of them still say "Not built yet".
 - **Cleanup has never run in K.** `sessions.cleanup` is adopted text with no command behind it. It shows the list only at an integration, so the owner has no way to ask for it at another time.
 - **C5 returned four questions to C6** (C5 `evidence.md` section 12.3; `findings.md` RF4).
 - **The owner's question of 2026-11-20 is still untested:** can a small revision that stays inside the approved meaning be made in the planner's own session?
@@ -171,7 +171,7 @@ The existing checkers (`check-framework`, `check-actions`, `check-records`, `che
 1. **The three v1 behaviours F rules out.** Each case fails first against a v1-shaped stand-in, then passes:
    - reuse refused when a path other than the ledger differs;
    - reuse decided on a built tree, with no merge commit;
-   - the local-only merge leaves every working tree, every index and HEAD of every checkout unchanged.
+   - building the local-only merge changes no checkout's HEAD, index or worktree, and afterwards only the one clean checkout that holds the default is fast-forwarded.
 2. **The helpers.** The carried v1 behaviours the review lists (`support/helper-review.md` section 2, "Carry"), on K fixtures. They are:
    - `integration-check`: declaration, pass, fail, timeout mapped to `fail` with its reason, the lock-wait overrun, the clean temporary checkout, and each reuse condition with its first failed reason;
    - the rehearsal: combination, conflicts, hints, mixed endings, restoration, recovery, reuse, the final check and the end-of-file retry;
@@ -179,20 +179,22 @@ The existing checkers (`check-framework`, `check-actions`, `check-records`, `che
    - `branch-cleanup`: local-only never publishes, a family adds eligibility only, the startup checkout is never erased, and a ref that moves at the removal boundary is kept;
    - the publication policy's four routes.
    Plus the new cases: link classes with round-trip splices, the archive result classes, and the withdrawn-change branch if it is built.
-3. **The steps.** Each `--step` reruns safely with nothing changed. `archive-change` refuses a second archive and never retries with wider flags. The links step refuses before a passing comparison, and refuses an inventory that differs from the saved one. `record-completion` drafts the entry's facts from the earlier outputs.
+3. **The steps.** Each `--step` reruns safely with nothing changed. `archive-change` refuses a second archive and never retries with wider flags. The links step refuses before a passing comparison, and refuses an inventory that differs from the saved one. After the archive, a missing saved inventory is recomputed from `HEAD`, and the step says so. `record-completion` drafts the entry's facts from the earlier outputs. The blocked route after the archive commits the action's own effects and refuses any other dirty path.
 4. **The `archived` route.** It refuses:
    - an open or unconfirmed follow-up (M3 mark);
    - a commit tree that differs from the checked tree outside the ledger;
    - a dirty primary default, before any commit;
    - a second session while the target lock is held.
-   It integrates local-only, then cleans up: the change's finished sessions are closed, the planner stays and is listed, a worktree with an open session in it is kept and reported, and each other leftover is listed with a recommendation.
+
+   It commits the follow-up answers, and the realized disposition when the owner confirmed it, onto `ideas` before `integrate`. A re-run after its commit makes no second commit; on a moved default it refuses and names the steps that lead to a successor completion commit. It integrates local-only, then cleans up: the change's finished sessions are closed, the planner stays and is listed, a worktree with an open session in it, or with an uncommitted follow-up draft, is kept and reported, and each other leftover is listed with a recommendation.
 5. **`osgk cleanup list`** is read-only, lists the four kinds of leftover with recommendations, and changes no ref, file or session.
 6. **`review.dispose`.**
    - Its start prints the open lines with their records.
    - Each route sets reach and coverage and commits with its trailers.
    - The routes to the plan or earlier run `execution-stop` first.
    - `rework` takes `--where`.
-   - The round count refuses a third round with nothing routed, and continues after the owner's decision.
+   - The round count follows F: owner direction opens a new count at 1; a third unattended round refuses with nothing routed; the owner's decision to continue continues the same count.
+   - A delivery wording fix runs from `rework --where here` through `change.execute` (the lines as open items), `review.delivery` and `delivery passed` to `change.complete`'s start, in one planner session.
    - `resume` returns to the raising action.
 7. **The handoffs.** No `not-built (C6)` output remains. Each former stop hands to the action through the session interface, here or apart.
 8. **The C5 returns.**
