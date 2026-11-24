@@ -69,3 +69,12 @@ These are implementation and proof-record corrections under the plan's confirmed
 
 - **D11's "under 60 seconds" bound for `check-execute` is not met reliably on this host.** RF11 recorded it as a limitation; this run exceeded it. All behaviour cases pass. It goes to the owner at Human Acceptance as a named limitation, with the alternative of a follow-up to speed up the script. No correction cycle is opened for a timing-only bound.
 - No other finding. **Result: stable.** Delivery is acceptance-ready, subject to Human Acceptance 1 and the owner's decision on the timing limitation.
+
+## Human Acceptance
+
+- **Human Acceptance 1:** `passed`. Owner's words: "Yes complete", given in answer to the planner's acceptance request at `88cf34c2c`.
+  - That request presented the owner summary at the head of `evidence.md`.
+  - It reported T's session list with no open session.
+  - It named three limits: no live run after task 11.7 and the round-1 corrections; R2-A; and `check-execute`'s 66.0 s against D11's 60 s bound.
+- **Limits accepted by the owner in the same answer:** those three. The timing limit takes the recommended follow-up, a speed-up of `check-execute`.
+- **Completion:** the owner approved `osgk-change-complete` in the same answer.
