@@ -62,7 +62,11 @@ const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.en
 // the section's text, as the agent does after the helper.
 const SELF_CHECK = 'Checked: the list. Uncertain: none. Differs from the approval: no difference.';
 const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); } catch {} };
-const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
+// `inProc` (D7): bin/record.mjs's `run` called in this process with the same env, working directory and arguments, for a case whose
+// claim is the record or the route (not the command's own argv, exit code or output handling, which a process case still covers).
+const REC = await imp('bin/record.mjs');
+const recordInProc = (args, env, cwd) => { const old = process.cwd(); process.chdir(cwd); try { const r = REC.run(args[0], args.slice(1), {env, cwd}); return {status: r.status, stdout: r.stdout, stderr: r.stderr}; } finally { process.chdir(old); } };
+const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true, inProc = false} = {}) => { const r = inProc && script === 'bin/record.mjs' ? recordInProc(args, cleanEnv(env), cwd) : spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
   if (fill && script === 'bin/record.mjs' && args[0] === 'write' && r.status === 0 && args.includes('--file')) fillSelfCheck(args[args.indexOf('--file') + 1]);
   return {status: r.status, out: r.stdout, err: r.stderr}; };
 const labelled = (dir, ref, label, cwd, profile = 'planner') => ({OSGK_OPENSPEC_CLI: join(TMP, 'openspec-any', 'openspec'), PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile}]}), TMPDIR: join(TMP, 'labelled-tmp')});
@@ -640,6 +644,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
 
 // Group 5: a route (D8): one call, one commit, for each route kind; the fill, the trailers, Osgk-Writes; refusals change nothing.
 await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no commit, a moved tip, a clash, refusals', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process, the rest run in this process
   const p = [];
   const today = new Date().toISOString().slice(0, 10);
   const setup = (n, action = 'idea.intent', steps = []) => {
@@ -649,7 +654,7 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
     const me = A.caller(env); readCard(me, env, action);
     return {repo, env, me};
   };
-  const intent = (s, extra = []) => nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json', ...extra], {env: s.env, cwd: s.repo});
+  const intent = (s, extra = []) => nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the intent', '--json', ...extra], {env: s.env, cwd: s.repo, inProc: inProcOf()});
   const route = (s, name, o = {}) => { try { return AC.route({action: o.action ?? 'idea.intent', routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), ...o}); } catch (e) { return {error: e.message}; } };
   const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), existsSync(join(s.repo, 'ideas/one/idea.md')) ? readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') : null, G(s.repo, ['status', '--porcelain'])].join('\n--\n');
   const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
@@ -739,6 +744,7 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
 // refuses an idea with committed records and no disposition entry, and prints the closing rule; `route elsewhere` without a disposition
 // is never refused; a disposition that closes the idea is refused until its trace table is filled (routing-adapter D2).
 await group(14, 'the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process (the command's own argv and exit code), the rest run in this process
   const p = [], RULE = '## Rule `routing.close-with-a-trace` · ', NOTE = 'no disposition was committed';
   const setup = (n, action) => {
     const repo = scratchRepo(join(TMP, `g14-repo-${n}`)), ref = `sess-14-${n}`;
@@ -747,18 +753,18 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
     const me = A.caller(env); readCard(me, env, action);
     const out = {repo, env, me, f: x => join(repo, 'ideas/one', x)};
     if (action !== 'idea.intent') {   // these actions are admitted once an intent entry is committed
-      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo, inProc: inProcOf()});
       const files = {'ideas/one/idea.md': readFileSync(out.f('idea.md'), 'utf8')};
       if (action === 'change.propose') {
-        nodeRun('bin/record.mjs', ['write', '--file', out.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+        nodeRun('bin/record.mjs', ['write', '--file', out.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo, inProc: inProcOf()});
         files['ideas/one/ledger.md'] = readFileSync(out.f('ledger.md'), 'utf8');
       }
       commitOn(repo, 'ideas', files, 'records');
     }
     return out;
   };
-  const empty = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, fill: false});
-  const filled = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+  const empty = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, fill: false, inProc: inProcOf()});
+  const filled = (s, args) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
   const route = (s, action, name, o = {}) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), ...o}); } catch (e) { return {error: e.message}; } };
   const snap = s => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(s.repo, ['status', '--porcelain'])].join('\n--\n') + ['idea.md', 'ledger.md'].map(x => existsSync(s.f(x)) ? readFileSync(s.f(x), 'utf8') : '').join('\n--\n');
   const intentArgs = s => ['--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent'];
@@ -875,7 +881,7 @@ await group(6, 'the follow-up draft line: written by point, done and drop when t
 const CH = await imp('bin/lib/chain.mjs');
 await group(7, 'change.propose\'s route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged', async () => {
   const p = [];
-  const rec = (args, o) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], o);
+  const rec = (args, o) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {inProc: true, ...o});
   const setup = n => {
     const repo = scratchRepo(join(TMP, `g7-repo-${n}`)), ref = `sess-7-${n}`;
     writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
@@ -936,7 +942,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const CRM = /^change-records-missing \(retry-safe\): the route "meaning written" needs the records that write-meaning writes, and one is missing\. Nothing was committed on either branch\.\n- /;
   const drafts = (s, wt) => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8'), existsSync(join(wt, 'openspec/changes/alpha/ledger.md')) ? readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8') : null, G(wt, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
   const origin = (s, wt) => rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
-  const disposition = (s, target = ['--target', 'change alpha']) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo});
+  const disposition = (s, target = ['--target', 'change alpha'], proc = false) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo, inProc: !proc});
   const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`); return w.path; };
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
@@ -949,7 +955,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   r = route(s);
   expect(p, CRM.test(r.error ?? '') && r.error.includes(`- the idea's became disposition, with outcome: became and the line "target: change alpha": in ideas/one/ledger.md in the primary checkout ${s.repo}.`) && r.error.includes('./osgk record-header --file ideas/one/ledger.md --record idea-ledger --kind disposition --outcome became --target "change alpha"') && drafts(s, wt) === b4, `the became disposition missing: ${r.error ?? r.output}`);
   // a disposition with no target: change <name> line
-  const nt = disposition(s, []); b4 = drafts(s, wt);
+  const nt = disposition(s, [], true); b4 = drafts(s, wt);   // the one process case of this group: record.mjs write as a command (D7)
   expect(p, nt.status === 0 && /outcome: became/.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')) && !/^target: /m.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')), `the disposition with no target line was not written: ${nt.err.split('\n')[0]}`);
   r = route(s);
   expect(p, CRM.test(r.error ?? '') && r.error.includes("the idea's became disposition") && drafts(s, wt) === b4, `a disposition with no target line: ${r.error ?? r.output}`);
@@ -1094,6 +1100,7 @@ await group(11, 'the install and the test environment: .gitignore lines, reset r
 
 // Group 9: one whole pass of the four actions on a scratch project built by test-env.mjs, drafts written by record-header (D13).
 await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequence and change.propose on a built project; four transitions, five commits, D9\'s placement', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process, the rest run in this process
   const p = [], TE = await imp('bin/test-env.mjs');
   const src = scratchRepo(join(TMP, 'g9-src')), dest = join(TMP, 'g9-dest');
   TE.build({source: src, at: G(src, ['rev-parse', 'main']).trim(), dest});
@@ -1108,7 +1115,7 @@ if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spe
   const me = A.caller(env), find = () => ({planner: null, sessions: []});
   const snap = () => [G(dest, ['rev-parse', 'main']), G(dest, ['symbolic-ref', 'HEAD']), G(dest, ['ls-files', '-s']), G(dest, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
   const before = snap(), main0 = G(dest, ['rev-parse', 'main']).trim();
-  const rec = (args, cwd = dest) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env, cwd});
+  const rec = (args, cwd = dest) => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env, cwd, inProc: inProcOf()});
   const go = (action, routeName, o = {}) => { readCard(me, env, action); try { return AC.route({action, routeName, cwd: dest, env, me, find, ...o}); } catch (e) { return {error: e.message}; } };
   const labelNow = () => A.currentState(me, env).state?.label?.action;
   const f = x => join(dest, 'ideas/one', x), steps = [];
@@ -1230,6 +1237,7 @@ await group(15, 'the Context: the disposition routed to the target, the change l
 
 // Group 16: the route kinds (Sb D1, D9; Automated Evidence 2) with no model: the launches are recorded, not run.
 await group(16, 'the route kinds: here, not-built, return, the effectively new path for both ledgers, owner words, a refused fresh start, --reset', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process (the command's own argv and exit code), the rest run in this process
   const p = [], SO = await imp('bin/lib/session-ops.mjs');
   const setup = (n, action) => {
     const repo = scratchRepo(join(TMP, `g16-repo-${n}`)), ref = `sess-16-${n}`;
@@ -1238,12 +1246,12 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     const me = A.caller(env); readCard(me, env, action);
     const out = {repo, env, me, f: x => join(repo, 'ideas/one', x)};
     if (action !== 'idea.intent') {
-      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+      nodeRun('bin/record.mjs', ['write', '--file', out.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo, inProc: inProcOf()});
       commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(out.f('idea.md'), 'utf8')}, 'records');
     }
     return out;
   };
-  const decision = s => { nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+  const decision = s => { nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
     const t = readFileSync(s.f('ledger.md'), 'utf8'); writeFileSync(s.f('ledger.md'), t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
   const calls = [];
   const launch = (startResult = 'started') => ({doReturn: (argv) => { calls.push(['return', argv]); return {result: 'delivered', reference: 'old-p'}; },
@@ -1312,7 +1320,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   const away = (s, action, o = {}) => go2(s, action, 'route elsewhere', {to: 'idea two', entry: 'idea.propose-sequence', ...o});
   const go2 = (s, action, name, o = {}) => { try { return AC.route({action, routeName: name, cwd: s.repo, env: s.env, me: s.me, ...o}); } catch (e) { return {error: e.message}; } };
   const none = {find: () => ({planner: null, sessions: []})}, openTwo = {find: () => ({planner: 'two-p', sessions: [{reference: 'two-p', name: 'planner two', profile: 'planner', state: 'idle', label: {target: 'idea two'}}]})};
-  const intent = (s) => { nodeRun('bin/record.mjs', ['write', '--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo}); };
+  const intent = (s) => { nodeRun('bin/record.mjs', ['write', '--file', s.f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()}); };
   for (const action of ['change.propose', 'idea.intent']) {
     // refusals: nothing committed
     const prep = s => { two(s); if (action === 'idea.intent') { intent(s); go2(s, action, 'left for now', none); } else { decision(s); commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': readFileSync(s.f('ledger.md'), 'utf8')}, 'decision'); } };
@@ -1359,7 +1367,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     const fid = r.output.match(/to-be-closed follow-up: (\S+)/)?.[1];
     expect(p, fid, `the second form's setup: ${r.error ?? r.output}`);
     commitOn(s.repo, 'ideas', {}, 'noop');
-    nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'absorbed by two', '--outcome', 'absorbed', '--target', 'idea two @ abc1234', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+    nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'absorbed by two', '--outcome', 'absorbed', '--target', 'idea two @ abc1234', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
     const L = s.f('ledger.md'), put = (rows, items) => writeFileSync(L, readFileSync(L, 'utf8').replace(/\| Part[\s\S]*?\n(?=## )/, '').replace(/^## Trace\n/m, `## Trace\n| Part | Where it now lives |\n|---|---|\n${rows}\n\n`).replace(/^## Other open items\n[^\n]*\n?/m, `## Other open items\n${items}\n`));
     fillSelfCheck(L);
     const before = G(s.repo, ['rev-parse', 'ideas']).trim(); calls.length = 0;
@@ -1382,6 +1390,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
 
 // Group 17: research handed on, here and apart (Sb D2; Automated Evidence 5), with no model.
 await group(17, 'research.execute: packet-missing, the packet on the card, a return that commits nothing, the fold of units here and apart', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process, the rest run in this process
   const p = [];
   const setup = n => {
     const repo = scratchRepo(join(TMP, `g17-repo-${n}`)), ref = `sess-17-${n}`;
@@ -1389,20 +1398,20 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
     const dir = A.requestDir(ref, env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), 'osgk-session-store/1\n');
     const me = A.caller(env); readCard(me, env, 'idea.research');
     const f = x => join(repo, 'ideas/one', x);
-    nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo});
+    nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env, cwd: repo, inProc: inProcOf()});
     commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(f('idea.md'), 'utf8')}, 'records');
     return {repo, env, me, f};
   };
   const unitText = (name, where, qs) => `### Unit ${name}\nWhere: ${where}, ${where === 'here' ? 'one small question' : 'independent questions'}\n${qs.map(q => `- [ ] ${q}`).join('\n')}\nSources and methods: the docs.\nBudget and stop: one hour.\nWhat to return: one report entry per question.\n`;
   const plan = (s, units) => {
-    nodeRun('bin/record.mjs', ['write', '--file', s.f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo});
+    nodeRun('bin/record.mjs', ['write', '--file', s.f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
     appendFileSync(s.f('research.md'), `\n${units.join('\n')}`);
   };
   const report = (s, unit, n, {inSession = true, session = 'w'} = {}) => {
     const file = join(s.repo, `ideas/one/research/${unit}.md`); mkdirSync(dirname(file), {recursive: true});
     const base = ['write', '--file', file, '--record', 'research', '--kind', 'report', '--summary', `report ${n}`, '--basis', 'answered', '--outcome', 'answered', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'];
     return inSession ? nodeRun('bin/record.mjs', base, {env: s.env, cwd: s.repo})
-      : nodeRun('bin/record.mjs', [...base, '--idea', 'one', '--action', 'research.execute', '--route', 'return', '--session', session, '--base', 'abc1234'], {cwd: s.repo});
+      : nodeRun('bin/record.mjs', [...base, '--idea', 'one', '--action', 'research.execute', '--route', 'return', '--session', session, '--base', 'abc1234'], {cwd: s.repo, inProc: inProcOf()});
   };
   const find = () => ({planner: null, sessions: []});
   const tryIt = f => { try { return f(); } catch (e) { return {error: e.message}; } };
@@ -1976,6 +1985,7 @@ await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: th
 
 // Group 18: the owner's direction (R2a D3; Automated Evidence 5), with no model.
 await group(29, 'the owner\'s direction: required from no label, written to the label and the first route commit only, verified for a route or follow-up at the first labelled start', async () => {
+  const inProcOf = (left => () => left-- <= 0)(1);   // D7: the first record.mjs write of the group stays a process, the rest run in this process
   const p = [];
   const repo = scratchRepo(join(TMP, 'g29-repo'));
   const mk = (ref, states = []) => {
@@ -1997,14 +2007,14 @@ await group(29, 'the owner\'s direction: required from no label, written to the 
   // 2. the first route commit carries Osgk-Direction, a later one does not, and the label keeps the words
   const st = req(a), s = applied('g29-b', st), f = x => join(repo, 'ideas/one', x);
   readCard(s.me, s.env, 'idea.intent');
-  nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s.env, cwd: repo});
+  nodeRun('bin/record.mjs', ['write', '--file', f('idea.md'), '--record', 'idea', '--kind', 'intent', '--summary', 'the intent', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s.env, cwd: repo, inProc: inProcOf()});
   r = tryIt(() => AC.route({action: 'idea.intent', routeName: 'pursue now', cwd: repo, env: s.env, me: s.me, find: none}));
   const msg = c => G(repo, ['log', '-1', '--format=%B', c]), firstRoute = r.commit;
   expect(p, !r.error && r.commit && msg(r.commit).includes('Osgk-Session: planner g29-b\nOsgk-Direction: take idea one now\n'), `the first route commit: ${r.error ?? r.output}`);
   const after = req(s);
   expect(p, after && after.pendingDirection === undefined && after.label?.direction === 'take idea one now' && after.label.action === 'idea.research', `after the first commit: ${JSON.stringify(after)}`);
   const s2 = applied('g29-b2', after); readCard(s2.me, s2.env, 'idea.research');
-  nodeRun('bin/record.mjs', ['write', '--file', f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s2.env, cwd: repo});
+  nodeRun('bin/record.mjs', ['write', '--file', f('research.md'), '--record', 'research', '--kind', 'plan', '--summary', 'the plan', '--source', 's', '--purpose', 'p', '--authority', 'the owner approved', '--json'], {env: s2.env, cwd: repo, inProc: inProcOf()});
   const r2 = tryIt(() => AC.route({action: 'idea.research', routeName: 'research complete', cwd: repo, env: s2.env, me: s2.me, find: none}));
   expect(p, !r2.error && r2.commit && !/Osgk-Direction/.test(msg(r2.commit)), `a later route commit: ${r2.error ?? msg(r2.commit)}`);
   // 3. a session labelled for the target needs no --owner and is not re-checked

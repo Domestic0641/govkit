@@ -24,8 +24,8 @@ set.
 ## 4. `check-records`, `check-actions` and any other selected group (D3, D4)
 
 - [x] 4.1 Rework `check-records` 8 and any selected `check-records` group against the cause recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all records` passes.
-- [ ] 4.2 Rework `check-actions` 7, 14, 16 and any selected `check-actions` group against the causes recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all actions` passes.
-- [ ] 4.3 Rework any selected group in another checker (for example `check-execute`). Proof: inventory matches; that checker passes.
+- [x] 4.2 Rework `check-actions` 7, 14, 16 and any selected `check-actions` group against the causes recorded in 2.2 (D3/D4). Proof: inventory matches; `check-all actions` passes.
+- [x] 4.3 Rework any selected group in another checker (for example `check-execute`). Proof: inventory matches; that checker passes.
 
 ## 5. The rule and documentation (D6)
 
@@ -39,10 +39,10 @@ set.
 
 ## 8. Direct calls for the spawn-bound groups (Execute escalation 1, design D7)
 
-- [ ] 8.1 `check-actions` 7, 14, 16, 26 and any other `check-actions` group over 15 s: convert logic cases to in-process calls per D7, keeping one process case per command; add exports only where needed (no behaviour change). List each converted case in `evidence.md`. Proof: inventory matches; `check-all actions` passes. Completes 4.2.
-- [ ] 8.2 `check-interface` 2, 4 and 7: the same, keeping group 9's 106-output, 16-command captured set. Proof: inventory matches; group 9's set unchanged; `check-all interface` passes.
-- [ ] 8.3 `check-execute` 11 and 13: the same. Proof: inventory matches; `node K/bin/check-execute.mjs` alone passes, including its 60 s limit (record the solo time). Completes 4.3.
-- [ ] 8.4 Rerun 6.1 and 6.2 (two full runs, host load noted). If the target is still missed, convert further groups over 15 s under D7 once; if still missed, record the remaining groups and return to the planner.
+- [x] 8.1 `check-actions` 7, 14, 16, 26 and any other `check-actions` group over 15 s: convert logic cases to in-process calls per D7, keeping one process case per command; add exports only where needed (no behaviour change). List each converted case in `evidence.md`. Proof: inventory matches; `check-all actions` passes. Completes 4.2.
+- [x] 8.2 `check-interface` 2, 4 and 7: the same, keeping group 9's 106-output, 16-command captured set. Proof: inventory matches; group 9's set unchanged; `check-all interface` passes.
+- [x] 8.3 `check-execute` 11 and 13: the same. Proof: inventory matches; `node K/bin/check-execute.mjs` alone passes, including its 60 s limit (record the solo time). Completes 4.3.
+- [x] 8.4 Rerun 6.1 and 6.2 (two full runs, host load noted). If the target is still missed, convert further groups over 15 s under D7 once; if still missed, record the remaining groups and return to the planner.
 
 ## 7. After the merge with `main`
 
