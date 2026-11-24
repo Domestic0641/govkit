@@ -198,3 +198,8 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
 - **Options:** (a) accept the difference as the cost of the planned case and take group 5's runs as the new base for group 6; (b) have Execute make the start cheaper in that case (for example, a lighter fixture for group 13), within 5.1's scope; (c) another direction.
 - **Recommendation:** (a). The slowdown is the planned replacement doing its work, and it is small.
 - **State:** group 5 is committed at the checkpoint after this entry. Groups 6 to 14 remain.
+- **Planner disposition (Plan Review Stage 2, escalation, at `82e8648b3`):** option (a) is accepted. There is no plan correction and no Change Update, and the plan is unchanged at `0919d7da3`.
+  - The +1.8 s in case group 13 is the cost of the planned D7 replacement from 5.1. Group 5's runs become group 6's base.
+  - Item 3 of the earlier disposition is narrowed, because it stopped on a cost the plan itself requires. From group 6, record each paired difference with the case groups that moved and the cause. Return to the planner only for one of two reasons:
+    - a slowdown beyond the base spread that no case added or replaced by that group's tasks explains;
+    - `check-execute` over 60 s within a `check-all.mjs` run.
