@@ -69,7 +69,7 @@ read-only.
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
 | `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
-| `bin/check-all.mjs` | Runs the checkers in parallel (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n]`; every `check-*.mjs` found except itself, plus `trace.mjs check`), prints each group's seconds and a summary, and exits 1 on any failure or on a requested group that printed no result line. |
+| `bin/check-all.mjs` | Runs the checkers in parallel (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n]`; every `check-*.mjs` found except itself, plus `trace.mjs check`), starts `check-execute` alone after the others have finished when it is in a run with them (its own limit is "alone"), prints each group's seconds and a summary, and exits 1 on any failure or on a requested group that printed no result line. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser

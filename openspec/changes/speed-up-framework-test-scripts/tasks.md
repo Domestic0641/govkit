@@ -50,4 +50,4 @@ set.
 
 ## 9. The measured target (Execute escalation 2, design D8)
 
-- [ ] 9.1 `K/bin/check-all.mjs`: when `execute` is in a run with other checkers, start it alone after the parallel set has finished; update its README row. Proof: a full `node K/bin/check-all.mjs` exits 0, its summary shows `execute` ran after the others and under 60 s; record wall time in `evidence.md` against D8.
+- [x] 9.1 `K/bin/check-all.mjs`: when `execute` is in a run with other checkers, start it alone after the parallel set has finished; update its README row. Proof: a full `node K/bin/check-all.mjs` exits 0, its summary shows `execute` ran after the others and under 60 s; record wall time in `evidence.md` against D8.

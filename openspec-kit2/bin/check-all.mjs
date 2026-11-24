@@ -1,5 +1,6 @@
 // Runs the framework's checkers in parallel and reports each group's time. Exit 0 only when every selected checker
 // exits 0 and every requested group printed its result line.
+// `execute` runs alone, after the others, when it is in a run with other checkers.
 // Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>]
 //   <checker> is the short name: actions, records, session, interface, execute, framework, server, trace (every
 //   bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a checker with
@@ -79,18 +80,24 @@ function run(c) {
 
 const t0 = Date.now();
 const results = [];
-let next = 0;
-await Promise.all(Array.from({length: Math.min(jobs, selected.length)}, async () => {
-  while (next < selected.length) {
-    const c = selected[next++];
-    const r = await run(c);
-    results.push(r);
-    for (const l of r.lines) {
-      const tail = l.secs !== null ? `  [${l.secs.toFixed(1)} s]` : '';
-      console.log(`${c.name.padEnd(9)} ${l.text}${tail}`);
-    }
+// check-execute's own claim is "runs alone in under 60 seconds", so when it runs with other checkers it starts only after
+// the parallel set has finished (design D8). A run naming only `execute` is unchanged.
+const ALONE = 'execute';
+const parallel = selected.filter(c => c.name !== ALONE || selected.length === 1);
+const alone = selected.filter(c => !parallel.includes(c));
+async function runAndPrint(c) {
+  const r = await run(c);
+  results.push(r);
+  for (const l of r.lines) {
+    const tail = l.secs !== null ? `  [${l.secs.toFixed(1)} s]` : '';
+    console.log(`${c.name.padEnd(9)} ${l.text}${tail}`);
   }
+}
+let next = 0;
+await Promise.all(Array.from({length: Math.min(jobs, parallel.length)}, async () => {
+  while (next < parallel.length) await runAndPrint(parallel[next++]);
 }));
+for (const c of alone) await runAndPrint(c);
 
 console.log('\n--- summary');
 let bad = 0;
