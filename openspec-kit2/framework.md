@@ -4854,8 +4854,6 @@ helper
 draft
 
 **Definition:**
-**Not built yet.** Until it is built, inventory the links by hand as `change.complete` says at `ready-to-archive` ("The links", "Link resolution and rewrites", "Incoming links").
-
 **What it is for.** `osgk link-inventory <change> [--archived]` reads every Markdown link in a change's folder and the links into it, and computes the rewrites for the folder's archived location. `change.complete` calls it at `ready-to-archive`, and with `--archived` at `links-and-integration-check`, to verify the inventory from the archived locations.
 
 **What it reads and returns.** Every inline and reference-style link and image destination in the folder, with its class: repository-local relative path, fragment-only, external or protocol-relative, root-relative, or unsupported or ambiguous. For a repository-local relative path: the source, the literal destination, the resolved target, the expected archived source and target, and the rewrite needed. It also returns the incoming links and the executable dependencies on the folder's path. It applies no rewrite; the step does.
@@ -4864,7 +4862,7 @@ draft
 Read-only; none.
 
 **Kit source:**
-Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H19 (`docs/rule-mechanics.md`, "Future helper candidates"; "Link inventory", added by the mechanics inventory and widened by audit item A9). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M65, M71, M237.
+Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H19 (`docs/rule-mechanics.md`, "Future helper candidates"; "Link inventory", added by the mechanics inventory and widened by audit item A9). Its state under decision J32 (`roadmaps/action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M65, M71, M237. Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/link-inventory.mjs`, which removed the "Not built yet" paragraph: a small CommonMark-subset scanner, byte-span rewrites of the destination's path, and `--save` to the practice store's `links.json`.
 
 ## model-roles · Model roles
 

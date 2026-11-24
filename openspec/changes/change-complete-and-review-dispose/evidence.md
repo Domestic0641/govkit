@@ -118,3 +118,17 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - error: no JSON, exit 3; one call;
   - the flags appear only when passed;
   - a failing preflight stops before any archive call.
+
+## 4.2 `link-inventory`
+
+- **Built:** `K/bin/lib/link-inventory.mjs` and `K/bin/link-inventory.mjs`. The scanner is a CommonMark subset. It blanks fenced blocks and inline code spans while keeping offsets, then reads inline links and images, reference definitions, angle-bracketed destinations with titles, and autolinks. Each destination gets one of F's five classes, with byte spans. A rewrite is a splice of the path span only. Incoming links come from the other tracked `.md` files; executable dependencies come from `git grep -F` over tracked non-Markdown files. `--save` writes `links.json` to the practice store. `--archived` verifies the saved rewrites from the archived location and re-scans the archived folder; with no saved inventory, it recomputes from HEAD and says so. Added to `COMMANDS` and `install-manifest.txt`. F's "Not built yet" paragraph removed; the built-by sentence is in its Kit source. `trace.mjs check`: 0 problems.
+- **Command:** `node K/bin/check-complete.mjs --only=8` → `ok 8. link-inventory` (1.5 s). Cases:
+  - **one per class:** `design.md` and `../../specs/…#req` (relative); `#top` (fragment-only); `https://…` and `//cdn…` (external or protocol-relative); `/README.md` (root-relative); unbalanced parentheses and a backslash escape (unsupported or ambiguous, each with its reason);
+  - **round trip:** the splice keeps `%20` encoding, `<…>` brackets with a literal space, `"…"` and `'…'` titles, `?x=1`, `#f` and `#req`. Each rewrite adds exactly one `../`, three bytes each. A link inside the folder (`design.md`) needs no rewrite;
+  - fenced and inline code are skipped;
+  - incoming link `docs/index.md` → rewritten to the archived path; the executable dependency `scripts/run.sh:1`;
+  - **`--archived`:** verified after a faithful move with the rewrites applied; fails (exit 1, "does not resolve from the archived location") with the rewrites not applied; with no saved inventory, it recomputes from HEAD and passes.
+
+## 4.3 Checkers, group 4
+
+- `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server`, `trace.mjs check`: 0 problems. `check-execute`: 14 case groups, 0 problems, 58.1 s, within its bound (load average 1 to 4), which supports the host-contention reading of 1.4, 2.2 and 3.4. `check-complete`: 8 groups, 0 problems, 30.4 s.

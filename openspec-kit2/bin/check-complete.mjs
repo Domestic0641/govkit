@@ -499,6 +499,57 @@ await group(7, 'openspec-archive', async () => {
   return p;
 });
 
+// ---- 8. link-inventory (design D2): one case per class, round-trip splices, code skipped, ambiguity, --archived.
+await group(8, 'link-inventory', async () => {
+  const p = [], L = await kmod('bin/lib/link-inventory.mjs');
+  if (!L) { pending.push('link-inventory: not built yet'); return p; }
+  const C = 'openspec/changes/links';
+  const doc = [
+    '# Links', '', 'See [the design](design.md), [a spec](../../specs/alpha/spec.md#req "The spec"), [up](<../../../docs/a b.md?x=1#f>),',
+    '[encoded](../../../docs/a%20b.md), ![img](../../../docs/pic.png \'Pic\'), [here](#top), [web](https://example.com/x), [proto](//cdn.example.com/y),',
+    '[root](/README.md), [odd](../../../docs/a(b.md), [esc](../../../docs/a\\_b.md).', '',
+    '```', '[fenced](../../../docs/no.md)', '```', '', 'Inline `[code](../../../docs/no.md)` is skipped.', '',
+    '[ref]: ../../../docs/a%20b.md "Ref title"', ''].join('\n');
+  const fx = scratch({name: 'links', files: {'docs/a b.md': 'a\n', 'docs/pic.png': 'png\n', 'openspec/specs/alpha/spec.md': '# alpha\n',
+    [`${C}/proposal.md`]: doc, [`${C}/design.md`]: '# design\n[back](proposal.md)\n',
+    'docs/index.md': `[the change](../${C}/proposal.md#why) and [unrelated](a%20b.md)\n`, 'scripts/run.sh': `cat ${C}/tasks.md\n`}});
+  const inv = L.inventory(fx.repo, 'links', {date: '2026-11-24'});
+  const by = lit => inv.links.find(l => l.literal === lit);
+  const want = {'design.md': 'repository-local relative path', '../../specs/alpha/spec.md#req': 'repository-local relative path', '../../../docs/a b.md?x=1#f': 'repository-local relative path',
+    '#top': 'fragment-only', 'https://example.com/x': 'external or protocol-relative', '//cdn.example.com/y': 'external or protocol-relative', '/README.md': 'root-relative'};
+  for (const [lit, cls] of Object.entries(want)) expect(p, by(lit)?.class === cls, `${lit}: ${JSON.stringify(by(lit))}`);
+  const unsup = inv.links.filter(l => l.class === 'unsupported or ambiguous');
+  expect(p, unsup.length === 2 && unsup.every(l => l.reason), `the uncertain destinations: ${JSON.stringify(unsup)}`);
+  expect(p, !inv.links.some(l => (l.literal ?? '').includes('no.md')), 'fenced or inline code was read');
+  expect(p, by('design.md').rewrite === null && by('../../specs/alpha/spec.md#req').rewrite?.destination === '../../../specs/alpha/spec.md#req', `rewrites inside and outside the folder: ${JSON.stringify([by('design.md').rewrite, by('../../specs/alpha/spec.md#req').rewrite])}`);
+  expect(p, inv.incoming.length === 1 && inv.incoming[0].source === 'docs/index.md' && inv.incoming[0].rewrite?.destination === '../openspec/changes/archive/2026-11-24-links/proposal.md#why', `incoming: ${JSON.stringify(inv.incoming)}`);
+  expect(p, JSON.stringify(inv.dependencies) === JSON.stringify([{path: 'scripts/run.sh', line: 1}]), `dependencies: ${JSON.stringify(inv.dependencies)}`);
+  // Round trip: splice the rewrites into the bytes; only the path parts change, and every rewritten link resolves from the archive.
+  const bytes = readFileSync(join(fx.repo, C, 'proposal.md')), rw = inv.links.filter(l => l.source === `${C}/proposal.md` && l.rewrite).map(l => l.rewrite);
+  const out = L.splice(bytes, rw).toString();
+  for (const s of ['[a spec](../../../specs/alpha/spec.md#req "The spec")', '[up](<../../../../docs/a b.md?x=1#f>)', '[encoded](../../../../docs/a%20b.md)', "![img](../../../../docs/pic.png 'Pic')", '[ref]: ../../../../docs/a%20b.md "Ref title"', '[here](#top)', '[root](/README.md)', '[the design](design.md)'])
+    expect(p, out.includes(s), `the splice kept the encoding, brackets, title, query and fragment: ${s}`);
+  expect(p, out.length - doc.length === rw.length * 3, `only path spans changed: ${out.length - doc.length} bytes for ${rw.length} rewrites`);
+  // --archived: archive by hand (move the folder, apply the rewrites), then verify; a broken rewrite fails.
+  const S = await kmod('bin/lib/practice-store.mjs');
+  const save = nodeRun('bin/link-inventory.mjs', ['links', '--date', '2026-11-24', '--save', '--repo', fx.repo]);
+  expect(p, save.status === 0 && S.load(fx.repo, 'links', 'links')?.archived === 'openspec/changes/archive/2026-11-24-links', `--save: ${save.status} ${save.out.slice(-300)}`);
+  const A = 'openspec/changes/archive/2026-11-24-links';
+  mkdirSync(join(fx.repo, 'openspec/changes/archive'), {recursive: true}); G(fx.repo, ['mv', C, A]);
+  writeFileSync(join(fx.repo, A, 'proposal.md'), out);
+  writeFileSync(join(fx.repo, 'docs/index.md'), L.splice(readFileSync(join(fx.repo, 'docs/index.md')), inv.incoming.map(l => l.rewrite)));
+  let v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 0 && /^link-inventory --archived: verified \(\d+ repository-local links\)/m.test(v.out), `--archived after a faithful move: ${v.status} ${v.out}`);
+  writeFileSync(join(fx.repo, A, 'proposal.md'), doc);
+  v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 1 && /does not resolve from the archived location/.test(v.out), `--archived with the rewrites not applied: ${v.status} ${v.out}`);
+  // No saved inventory: recomputed from HEAD (the pre-archive commit) and said so.
+  S.clear(fx.repo, 'links', 'links'); writeFileSync(join(fx.repo, A, 'proposal.md'), out);
+  v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 0 && /recomputed from HEAD/.test(v.out), `--archived with no saved inventory: ${v.status} ${v.out}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

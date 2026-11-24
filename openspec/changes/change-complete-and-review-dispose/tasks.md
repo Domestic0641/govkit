@@ -63,7 +63,7 @@ D2 and D3 are the specification.
 D2 is the specification.
 
 - [x] 4.1 Build `openspec-archive` (thin): preflight, one call, the four result classes, `already-archived (stop)`, no retry, and the two flags only when passed. Remove F's "Not built yet" paragraph. Proof: one case per result class, the refusal of a second archive, and no retry with wider flags. Depends on: 3.4.
-- [ ] 4.2 Build `link-inventory` with `--archived` and `--json` (D2): the scanner, the five classes, byte-span splices, incoming links and executable dependencies. Remove F's "Not built yet" paragraph. Proof:
+- [x] 4.2 Build `link-inventory` with `--archived` and `--json` (D2): the scanner, the five classes, byte-span splices, incoming links and executable dependencies. Remove F's "Not built yet" paragraph. Proof:
   - one case per class;
   - round-trip splices that keep encoding, brackets, title, query and fragment;
   - fenced and inline code are skipped;
@@ -71,7 +71,7 @@ D2 is the specification.
   - `--archived` verifies saved rewrites.
 
   Depends on: 4.1.
-- [ ] 4.3 Run the checkers. Commit this group.
+- [x] 4.3 Run the checkers. Commit this group.
 
 ## 5. `change.complete`'s command: admission, the start and the steps
 
