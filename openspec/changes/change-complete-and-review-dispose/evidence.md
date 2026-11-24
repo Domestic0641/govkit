@@ -315,3 +315,52 @@ ac0f630fffad63497610cbd9e83133ce2f959056aaa71332815c5c1b35ed39c6  017-rehearse.j
   - No group is slower in every pair. Per-group mean differences are at most +0.9 s (group 9), +0.8 s (group 12) and +0.7 s (group 6), and −1.2 s for group 13. Each comes from the one high-load pair.
   - Group 7 adds and replaces no `check-execute` case: its cases are `check-complete` groups 13 and 14. The only shared change is that `integrate.mjs` imports `branch-cleanup.mjs`. `check-execute` does not run it.
 - **Return to the planner:** not required. No slowdown beyond the base spread is left unexplained by load, and `check-execute` stayed under 60 s inside `check-all.mjs`.
+
+## 8.1 `review.dispose`'s admission and start
+
+- **Built:** `K/bin/lib/dispose.mjs` (new), wired into `K/bin/action.mjs`. `review.dispose` is in `ACTIONS` (not in `CHANGE_ACTIONS`). It takes a change name, or `--idea <slug>`.
+  - **Admission:** `no-open-lines (stop)` when no review entry has an open line that no disposition names, no blocker is undisposed and no follow-up for the target is open.
+  - **Start:** the fact `ledger.open-items` is filled by `disposeBlock`. It holds the open lines with their source kept apart (review findings, owner feedback, blockers, follow-ups) and the records they concern. It also holds the earlier review and disposition entries, `ledger-query rounds` and, for a change, `ledger-query execution-approval`. `ledger.open-items` is added to `OBSERVED`. `check-framework`'s invariant-10 planted fact moved to `ledger.latest-action`, which is still unobserved.
+  - The ledgers are read against the qualified default (`qualifiedDefault`), so a missing `origin/HEAD` is no refusal.
+- **Template:** `## Owner direction` was added to `K/templates/change-ledger/review-disposition.md`. `check-records`: 0 problems.
+- **Trace:** `read-open-items 1–2` is now `code` (the mark `review.dispose` (C6) is closed). The mark `ledger-query` (C6) on `correction-reach 1–14` is closed. Both rows cite design D6. `trace.mjs check`: 0 problems.
+- **Replaced D7 cases (handoff assertions):**
+  - `check-actions` group 5 (blocked; owner feedback by findings) and group 27 (three handoffs): each route now continues to `review.dispose`'s card here, with no `not-built`.
+  - `check-execute` group 13: blocked here and findings or blocked from `review.delivery` hand to `review.dispose`. Blocked apart returns to the planner, where `review.dispose` continues.
+  - `check-complete` group 10: blocked before the archive hands to `review.dispose`. The fixture has no approval commit, so `review.dispose`'s admission refuses after the route commit, and the case asserts that.
+
+## 8.2 The seven routes
+
+- **Built** (`disposeRoute` in `action.mjs`; the idea path is in `route`):
+  - The checks before any commit:
+    - `no-disposition`;
+    - `reach-mismatch`;
+    - `round-mismatch (form)`;
+    - `round-limit (owner-action)`, at round 3 or when the same finding returns.
+  - A "new count:" line quoting owner direction opens a count at 1. `--continue "<words>"` continues the same count; the words are recorded in the Round section.
+  - `rework` takes `--where here|apart` and refuses `no-execution-approval (stop)` unless the latest plan review reads `execution-approved: yes`.
+  - `resume` goes to the action of the entry the disposition's `of` names.
+  - The five routes to the plan or earlier run `execution-stop` first. This session's own unit is recorded in the entry's `## Execution stop` section, and nothing of it is discarded.
+  - An idea action starts on the origin idea, in the primary checkout. The label moves to `idea <origin>`. Fix: an idea start given a `target` now takes its slug from it.
+- **D8:** `tasks done` refuses `rework-lines-open` until each accepted line of a `rework` disposition later than the last `review.delivery` review has a later evidence entry. That entry's `source` must name the disposition entry and the line, and its task must not be `none`. `change.execute`'s start already pastes the lines as open items (`openItemsChange`). D8's sentence was added to `correction-reach` as the item "A delivery wording fix" and traced under "New text".
+- **Proof** (`check-execute` groups 15–17, all ok):
+  - Group 15:
+    - the start's open lines and records;
+    - each refusal, with nothing committed;
+    - `rework` with its missing `--where`, then `--where here`: one commit with its trailers, and `change.execute` with the routed line;
+    - `no-execution-approval`;
+    - `correct plan` with execution-stop and the own unit recorded, its edit kept;
+    - `revise objective` with the label moved to `idea one` and `idea.intent`;
+    - `resume` to `review.delivery`.
+  - Group 17: the round cases (the third unattended round, `--continue`, a new count after owner feedback, a returning finding).
+  - Group 16: the no-model chain from `rework --where here` through `tasks done` (`rework-lines-open` first), `review.delivery` and `delivery passed` to `change.complete`'s start, in one session.
+  - `trace.mjs owner`: no C6 mark listed.
+- **Deviation:** the groups are in `check-execute`, not `check-complete` as design "Automated tests" names for Automated Evidence 1–8. Only `check-execute` has the delivered-change fixtures (an approval commit and a passed plan).
+
+## 8.3 Checkers, group 8
+
+- **`check-all.mjs`:**
+  - `check-execute` FAILED "the run took more than 60 seconds": 64.4 s inside `check-all.mjs`, and 67.4 s standalone, against about 35 to 38 s at group 7.
+  - Every other checker passed: actions, complete, framework, interface, records, server, session and trace. The total was 288.8 s.
+- **Cause, explained:** the new groups 15–17 take about 23 to 26 s run alone (`node K/bin/check-execute.mjs 15 16 17`). No existing group slowed.
+- **Return to the planner:** required. `check-execute` is over 60 s inside `check-all.mjs`. Task 8.3 is not ticked.

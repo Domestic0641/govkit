@@ -533,9 +533,9 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.dispo
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | purpose 1–3 | card · kept | The Purpose is unchanged. |  |
-| read-open-items 1–2 | card · kept | Each is an item with a lead. Mark: `review.dispose` (C6): the start command prints the open lines with the records they concern, and the list of what to read leaves the step. |  |
+| read-open-items 1–2 | code | The start command prints the open lines, their source kept apart, with the records they concern (ledger.open-items). The mark `review.dispose` (C6) is closed, moved to the command. | design D6 of change `change-complete-and-review-dispose` |
 | verify-each-finding 1–9 | card · kept | Each sentence is in an item with a lead; 6 to 9 are one item, "A follow-up for the target". |  |
-| correction-reach 1–14 | card · kept | Each sentence after the question is in an item with a lead; 13 and 14 are one item. The stop at the round limit is sentence 11, "The round", with the step's `Stop` and `Ask`, which are unchanged. Mark: `ledger-query` (C6): the route command counts the round and refuses a third unattended round, as `review.correction-routing`, "The round count", defines it. |  |
+| correction-reach 1–14 | card · kept | Each sentence after the question is in an item with a lead; 13 and 14 are one item. The stop at the round limit is sentence 11, "The round", with the step's `Stop` and `Ask`, which are unchanged. The route command counts the round and refuses a third unattended round (round-limit), as `review.correction-routing`, "The round count", defines it. The mark `ledger-query` (C6) is closed, moved to the command. | design D6 of change `change-complete-and-review-dispose` |
 
 | New text | Why | Source |
 |---|---|---|
@@ -544,6 +544,7 @@ Element trace: `history/adopted-drafts/review.mapping.md`, section `review.dispo
 | `verify-each-finding`: "Verify each line against the whole change, then accept, narrow or reject it." | The short opening line of the step | placement model, "A step is a short opening line and a list" |
 | `correction-reach`: "`./osgk ledger-query execution-approval` gives the recorded execution approval of the plan a correction corrects." | The step gives the call that observes the fetched fact `review.execution-approval` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 | `correction-reach`: "`./osgk ledger-query rounds` gives the round within the current count." | The step gives the call that observes the fetched fact `review.round-count` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
+| `correction-reach`: "A fidelity correction of the delivery that stays inside the approved meaning, such as a wording change, is made here, with no hand-over: `rework --where here`." | The planner's guide to choosing `here` for a small revision inside the approved meaning | owner, 2026-11-20; design D8 of change `change-complete-and-review-dispose` |
 | `correction-reach`: "Before you start a session for a correction, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`." | The line that names the three fetched session rules, in one call | design D3 |
 | `correction-reach`: "When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you classify the sequence impact." | The line that names the fetched rule | design D3 |
 

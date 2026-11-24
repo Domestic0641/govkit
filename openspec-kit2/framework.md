@@ -1326,6 +1326,7 @@ planner
    - **A blocker of change.complete.** A blocker of change.complete whose only need is the owner's decision (an exact waiver of a failed pre-integration check, a resolution of a default-branch conflict that leaves accepted meaning unchanged, a project-configuration fault) reaches no earlier layer: it returns by `resume` to change.complete, whose acceptance stop asks it. Resume's target then is change.complete, as the action that raised the blocker.
    - **Before a launch.** Before you start a session for a correction, print `./osgk rule sessions.launches sessions.waiting sessions.route-kinds`.
    - **A sequence item.** When the change is an item of a sequence, print `./osgk rule roadmap.relationship` before you classify the sequence impact.
+   - **A delivery wording fix.** A fidelity correction of the delivery that stays inside the approved meaning, such as a wording change, is made here, with no hand-over: `rework --where here`.
    - Options: objective / research / sequence / meaning / plan / delivery / none
    - Ref: rules `review.correction-routing`, `review.isolation`, `review.rigor`, `review.gate-scope`, `recovery.bounded`, `owner.continue-or-stop`, `owner.authority`, `sessions.context`, `sessions.planner-session`; facts `review.round-count`, `review.execution-approval`; helpers `ledger-query`
    - Stop: only if the round limit is reached without owner direction

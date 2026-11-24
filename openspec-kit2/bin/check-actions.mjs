@@ -703,18 +703,21 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   s = setup('cr32-change'); intent(s);
   r = route(s, 'route elsewhere', {to: 'change two', entry: 'change.write'});
   expect(p, !/^entry-target-mismatch/.test(r.error ?? ''), `CR3-2, a change target is refused: ${r.error}`);
-  // blocked (a preamble route) to review.dispose, not built
+  // blocked (a preamble route) to review.dispose: C6 D7, the handoff here in the planner session, review.dispose's card for idea one
+  const handedHere = r => !r.error && r.exit === 0 && !/not-built/.test(r.output) && r.next?.label?.action === 'review.dispose' && /\nrun: review\.dispose · target idea one\n/.test(r.output);
   s = setup('blocked'); intent(s);
+  const bk = nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'blocker', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the research source is unreachable',
+    '--step', 'what-intent', '--of', 'none', '--safety', 'no', '--json'], {env: s.env, cwd: s.repo});
   r = route(s, 'blocked');
-  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n'), `blocked: ${r.error ?? r.output}`);
-  // owner feedback (CA A3; Automated Evidence 9): drafted as an open review line, it leaves by the default findings route to review.dispose, not built
+  expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n') && A.currentState(s.me, s.env).state?.label?.target === 'idea one', `blocked: ${r.error ?? r.output} ${bk.err ?? ''}`);
+  // owner feedback (CA A3; Automated Evidence 9): drafted as an open review line, it leaves by the default findings route to review.dispose, here
   s = setup('feedback'); intent(s);
   const fb = nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the objective is vague', '--summary', 'owner feedback',
     '--subject', 'intent', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › intent', '--json'], {env: s.env, cwd: s.repo});
   const lf = join(s.repo, 'ideas/one/ledger.md');
   if (existsSync(lf)) writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open: the objective is vague; evidence: the owner said so; smallest remedy: restate it; affects the intent\n$2'));
   r = route(s, 'findings');
-  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
+  expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
   // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
   s = setup('moved'); intent(s);
   r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});
@@ -1831,7 +1834,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
 // stop not-built at review.dispose; a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
 // meaning written → change.write (group 9's whole pass, the "run the next commands from" line), plan written → review.planning
 // (group 22), the review steps → review.worker (check-session groups 20 and 21), plan passed and hold (group 26).
-await group(27, 'the handoffs: findings and blocked stop not-built at review.dispose; a planner elsewhere takes the return route', async () => {
+await group(27, 'the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route', async () => {
   const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, written = true) => {
     const c = scratchChange(join(TMP, `g27-${n}`), {design}), ref = `sess-27-${n}`;
@@ -1843,11 +1846,13 @@ await group(27, 'the handoffs: findings and blocked stop not-built at review.dis
     return {c, s};
   };
   const go = (x, action, route, o = {}) => { try { return AC.route({action, routeName: route, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
-  const L = x => { const f = join(x.c.F, 'ledger.md'); appendFileSync(f, '\n'); };
+  // the route's record: a drafted blocker entry of the routing action (route pending), so review.dispose has an open line to start on
+  const L = (x, action) => { const f = join(x.c.F, 'ledger.md'), n = (readFileSync(f, 'utf8').match(/^entry: \d+$/gm) ?? []).length + 1;
+    appendFileSync(f, `\n---\n\nentry: ${n}\nkind: blocker\nrecord: change-ledger\nchange: alpha\naction: ${action}\nroute: pending\ndate: 2026-11-24\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: the plan cannot be followed\ntask: none\nstep: s\nof: none\nsafety: no\nstop: none\n\n## What stopped\nx\n\n## What was tried\nx\n\n## Best explanation\nx\n\n## What would unblock it\nx\n\n## Remaining work\nx\n`); };
   for (const [what, action, route, written] of [['review.planning findings', 'review.planning', 'findings', true], ['review.planning blocked', 'review.planning', 'blocked', true], ['change.write blocked', 'change.write', 'blocked', false]]) {
-    const x = setup(what.replace(/\W+/g, '-'), written); L(x); const r = go(x, action, route);
+    const x = setup(what.replace(/\W+/g, '-'), written); L(x, action); const r = go(x, action, route);
     const msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
-    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && /\nnot-built \(stop\): osgk review\.dispose is not built yet \(C6\)\. The route is committed\.$/.test(r.output ?? ''), `${what}: ${r.error ?? r.output?.slice(-300)}`);
+    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && !/not-built/.test(r.output ?? '') && r.exit === 0 && r.next?.label?.action === 'review.dispose' && /open lines addressed to review\.dispose for change alpha \(1\)/.test(readFileSync(join(A.requestDir(x.s.me.reference, x.s.env), D.newestCard(A.requestDir(x.s.me.reference, x.s.env))), 'utf8')), `${what}: ${r.error ?? r.output?.slice(-300)}`);
   }
   // a planner session elsewhere for the lineage: plan written takes the return route; review.planning does not start here
   const x = setup('ret', false), calls = [];

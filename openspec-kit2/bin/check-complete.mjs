@@ -718,7 +718,7 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   writeFileSync(join(fb.wt, `openspec/changes/${fb.name}/notes.md`), 'n\n');
   try { r = AC.route({action: 'change.complete', routeName: 'blocked', cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { r = {error: e.message}; }
   const fbFiles = r.commit ? G(fb.wt, ['show', '--name-only', '--format=', r.commit]).trim() : '';
-  expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && /not-built \(stop\): osgk review\.dispose/.test(r.output), `blocked before the archive: ${r.error ?? r.output} [${fbFiles}]`);
+  expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && !/not-built/.test(r.output) && /\nrun: review\.dispose · target change |start review\.dispose once the refusal is cleared/.test(r.output), `blocked before the archive (C6 D7: handed to review.dispose): ${r.error ?? r.output} [${fbFiles}]`);
   return p;
 });
 

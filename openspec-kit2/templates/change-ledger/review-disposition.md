@@ -30,6 +30,9 @@ One section per line disposed, in the order of the review entries, each a readab
 - **Affected surfaces and authority**: the exact affected-surface set the correction and its later review will use; the authority the correction rests on (the recorded approval it stays within, or the approval the proposing action must ask).
 - **Sequence impact** (when the line could change the plan's or the sequence's meaning): none; the current item's result, scope or dependencies; the sequence itself.
 
+## Owner direction
+Any direction the owner gave during this correction, in the owner's words, each citing the message it came in; or none.
+
 ## Route
 The one route taken, to the earliest action any accepted line reaches, and why that layer; the coverage set for the correction and, for effectively new, the reason and the owner question the proposing action will ask; whether a live execution was stopped by the route's command, and at which commit; the other open lines of this change still waiting in their review entries and the action each is addressed to.
 

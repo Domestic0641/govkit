@@ -121,7 +121,7 @@ export function prepareChange({wt, name, label, routeName, all = false}) {
     if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${path}: ${errs[0]}. Nothing was committed.`);
     const before = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true});
     const added = newEntries(text, before), keys = new Set(added.map(pieceKey));
-    const mine = a => a === label.action || (label.action === 'change.execute' && a === 'execute.worker');   // C5 D3: folded unit entries
+    const mine = a => a === label.action || (['change.execute', 'review.dispose'].includes(label.action) && a === 'execute.worker');   // C5 D3: folded unit entries; C6 D6: folded by execution-stop
     for (const e of added) if (!mine(get(e, 'action')) || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
     for (const e of rec.entries) if (keys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);

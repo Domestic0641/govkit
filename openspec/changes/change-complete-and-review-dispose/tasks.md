@@ -130,8 +130,8 @@ D5 is the specification.
 
 D6 and D8 are the specification.
 
-- [ ] 8.1 Add `review.dispose` to `ACTIONS`, with `no-open-lines` and the start (the mark `read-open-items` 1–2 moved and traced). Add the `## Owner direction` section to `K/templates/change-ledger/review-disposition.md`. Replace the checker cases D7 lists for `review.dispose` with the handoff assertions. Proof: the start prints the open lines with their source kept apart and their records; the template parses in `check-records`; the replaced cases pass. Depends on: 7.4.
-- [ ] 8.2 Build the seven routes:
+- [x] 8.1 Add `review.dispose` to `ACTIONS`, with `no-open-lines` and the start (the mark `read-open-items` 1–2 moved and traced). Add the `## Owner direction` section to `K/templates/change-ledger/review-disposition.md`. Replace the checker cases D7 lists for `review.dispose` with the handoff assertions. Proof: the start prints the open lines with their source kept apart and their records; the template parses in `check-records`; the replaced cases pass. Depends on: 7.4.
+- [x] 8.2 Build the seven routes:
   - `no-disposition`, and the reach check;
   - the round count as D6 says: `round-mismatch (form)`, `round-limit (owner-action)`, and `--continue` continuing the same count (the mark `correction-reach` 1–14 moved and traced);
   - `execution-stop` before the five routes to the plan or earlier, including same-session execution with the unit recorded as an unverified edit of a stopped unit;

@@ -125,7 +125,7 @@ export function factSlots(repo, {printed, slug, env = process.env, defaultRef}) 
   return out;
 }
 // The facts the start command can observe.
-export const OBSERVED = ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'sequence.item-status', 'plan.progress', 'review.coverage'];   // plan.progress, review.coverage: a change target's start fills them (lib/change-start.mjs)
+export const OBSERVED = ['project.inventory', 'project.context', 'idea.summary', 'follow-ups.new-ideas', 'follow-ups.raised', 'sequence.item-status', 'plan.progress', 'review.coverage', 'ledger.open-items'];   // plan.progress, review.coverage: a change target's start fills them (lib/change-start.mjs); ledger.open-items: review.dispose's start fills it (lib/dispose.mjs, C6 D6)
 // Fills the card's slots. A slot the start has no value for keeps its comment line.
 export function fillSlots(card, {openItemsText, facts}) {
   // A function replacer: `$` sequences in project or record text are printed as they are.

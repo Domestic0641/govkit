@@ -8,7 +8,7 @@ import {readFollowUp} from './follow-ups.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker', 'change.execute', 'execute.worker', 'review.delivery', 'change.complete'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker', 'change.execute', 'execute.worker', 'review.delivery', 'change.complete', 'review.dispose'];
 // Actions whose card renders and whose route is checked, but which no command runs: reviewer-dispatch works them (C4 D7).
 export const DISPATCHED = {'review.worker': 'reviewer-dispatch'};
 // The actions whose target is a change (C4 D1): their command takes a change name, not an idea slug.
