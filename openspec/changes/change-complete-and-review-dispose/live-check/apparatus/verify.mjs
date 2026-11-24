@@ -80,8 +80,8 @@ export function verify(dir) {
     row('D-5 at the end only the change\'s planner is open', openEnd.length === 1 && openEnd[0].id === planner, `open in T at the end: ${openEnd.map(s => `${s.id.slice(0, 8)} ${s.status}`).join(', ') || 'none'}; planner ${planner?.slice(0, 8)}`);
     // D-6: the completion entry's facts match the command outputs
     const ce = led.find(e => e.kind === 'completion'), passed = led.filter(e => e.kind === 'review' && e.route === 'delivery passed').at(-1);
-    const accepted = ce && (/Delivery commit accepted: ([0-9a-f]{7,40})/.exec(ce.text) ?? [])[1];
-    const reviewed = passed && (/reviewed commit: ([0-9a-f]{7,40})/.exec(passed.text) ?? [])[1];
+    const accepted = ce && (/Delivery commit accepted: `?([0-9a-f]{7,40})/.exec(ce.text) ?? [])[1];
+    const reviewed = passed && (/reviewed commit: `?([0-9a-f]{7,40})/.exec(passed.text) ?? [])[1];
     const tree = ce && (/pre-integration check: (?:pass|reused)[^\n]*?([0-9a-f]{40})/.exec(ce.text) ?? [])[1];
     const outTree = tree && plannerLog.includes(tree);
     const archPath = ce && (new RegExp(`openspec/changes/archive/[0-9-]+-${name}`).exec(ce.text) ?? [])[0];

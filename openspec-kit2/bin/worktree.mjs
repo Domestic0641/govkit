@@ -3,8 +3,8 @@
 // Usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json]
 // Exit codes: 0 done; 1 refused, stopped or not clear (one line, or the result); 2 unknown option.
 import {pathToFileURL} from 'node:url';
-import {realpathSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {realpathSync, existsSync} from 'node:fs';
+import {resolve, join} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import * as CP from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
@@ -29,7 +29,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (o.pos.length !== 2 || !['create', 'verify', 'path'].includes(verb)) { console.error(usage); process.exit(2); }
     if (verb === 'create') {
       const r = CP.worktreeCreate(o.repo, name, {base: o.base, idea: o.idea ?? null, remote: o.remote});
-      const pf = r.ok ? preflight({repo: r.path, change: name, bootstrap: true}) : null;   // G7: before the line that makes the change folder
+      // G7: the bootstrap preflight runs before the line that makes the change folder. A reused worktree whose change folder
+      // exists (change.propose re-entered, for example by review.dispose's meaning route) takes the ordinary preflight and
+      // gets no such line: the bootstrap one always fails there (run d-l1 of C6's live proof)
+      const made = r.ok && existsSync(join(r.path, 'openspec', 'changes', name));
+      const pf = r.ok ? {...preflight({repo: r.path, change: name, bootstrap: !made}), made} : null;
       out(pf ? {...r, preflight: pf} : r, CP.renderCreate(r, pf), r.ok && pf.ok);
     }
     const v = CP.worktreeVerify(o.repo, name);

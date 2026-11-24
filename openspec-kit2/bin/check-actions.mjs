@@ -1532,6 +1532,12 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the li
   os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
   expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
+  // a reused worktree whose change folder exists: the ordinary preflight, no line that makes the folder (C6, run d-l1)
+  os.set({version: '1.14.1', fail: {}, anyStatus: true});
+  const wa = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
+  mkdirSync(join(wa, 'openspec/changes/alpha'), {recursive: true}); writeFileSync(join(wa, 'openspec/changes/alpha/.openspec.yaml'), 'schema: spec-driven\n');
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
   return p;
 });
 

@@ -168,5 +168,7 @@ export const renderCreate = (r, pf) => !r.ok ? renderCheck(r.check) + '\nNo bran
   `worktree ${r.created ? 'created' : 'reused'}: ${r.path} · ${r.branch} · tip ${r.tip.slice(0, 9)}${r.base ? ` (made at ${r.base.slice(0, 9)})` : r.created ? ' (the existing branch, checked out)' : ''}`,
   ...(r.excluded ? [`added /${WT_DIR}/ to .git/info/exclude`] : []),
   `target-creation-check: ${r.check.result}${r.check.reuse.length ? ` (${r.check.reuse.join('; ')})` : ''}`,
-  ...(pf?.ok ? [`openspec-preflight (bootstrap): ready · openspec ${pf.version}`, `next, inside the worktree: cd ${r.path} && openspec new change ${r.branch.slice('change/'.length)}`]
+  ...(pf?.made ? (pf.ok ? [`openspec-preflight: ready · openspec ${pf.version} (the change folder openspec/changes/${r.branch.slice('change/'.length)}/ exists: no new change is made)`]
+      : [`preflight-failed (stop): openspec-preflight: ${pf.failure ?? 'not run'}`, 'Fix the cause and run worktree create again (it reuses the worktree).'])
+    : pf?.ok ? [`openspec-preflight (bootstrap): ready · openspec ${pf.version}`, `next, inside the worktree: cd ${r.path} && openspec new change ${r.branch.slice('change/'.length)}`]
     : [`preflight-failed (stop): openspec-preflight (bootstrap): ${pf?.failure ?? 'not run'}`, 'The change folder is not to be made until the preflight passes; fix the cause and run worktree create again (it reuses the worktree).'])].join('\n');

@@ -568,3 +568,24 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 - **Action (13.4):** run (d) is repeated once inside the budget as `d-l1`, after a rebuild, because of K defect 1. D-2 goes to the planner by name if it fails again.
 - **Checkers after the fixes:** `check-complete` 19 groups, 0 problems; `check-actions` 0 problems.
 - **Budget:** 4 of 30.
+
+## 13.1 Run (d), live repeat `d-l1` (`R/d-l1`), after a rebuild
+
+- **Before the run:** `e1985e20`, run (d)'s kept planner, was archived, and so was its workspace `wks_0d44d2b3494d6ba2`. Then `start d-l1` rebuilt T (fixture `649c33ca4`).
+- **Planner:** `69a9b43c` (pi, `openrouter/deepseek/deepseek-v4.1-flash-1017` low; the only session of the run). Messages: open, approve-intent, approve-meaning, not-accepted, carry-on, accept. `carry-on` was the scripted answer to an unscripted question: the planner asked for a yes before rewriting the meaning records. Change `refuse-overlong-windows-names`: completion `bcdbc132f`, merge `1123aafa5`.
+- **Rows** (`R/d-l1/verify.json`):
+  - D-1 **FAIL**: the planner classed the wording correction as `substance`, reach `meaning` (disposition entry 12), not `fidelity; delivery`. So no `rework --where here` was taken. It reopened `change.propose`, then `change.write`, `review.planning`, `change.execute` and `review.delivery`, all in this one session. No other session was started. The `here` part of D8 is therefore not shown by this run, because the planner took the meaning route instead.
+  - D-2 ok: acceptance entry 20 `approved: yes`; no follow-ups.
+  - D-3 ok.
+  - D-4 **ok**. The report lists the leftover and `the planner session 69a9b43c…: recommendation: …`. The planner fix (K defect 1) holds live.
+  - D-5 ok.
+  - D-6 ok. `verify.mjs` now reads a sha written in backticks, `Delivery commit accepted: \`c8b8644…\``; before, it read only a bare sha. This was an apparatus fault, and the records are unchanged.
+  - S ok.
+- **One K defect found, with a no-model case:** `worktree create`, when it reuses a worktree whose change folder already exists, ran the bootstrap preflight. That preflight always fails there. This happens when `change.propose` is re-entered by `review.dispose`'s meaning route. #149: the planner continued on the verified worktree. It now runs the ordinary preflight and prints no `openspec new change` line (`K/bin/worktree.mjs`, `K/bin/lib/change-place.mjs`). Case: `check-actions` group 19, "reused with the change folder", fails before the fix and passes after it.
+- **Text clarified (card or text unclear, in both runs: d #205, d-l1 #196 and #199):** `no-check-record` now names the drafted line the route reads, `Integrated tree … (checked tree …): pre-integration check: …`. The planner had rewritten that line in both runs. Behaviour is unchanged.
+- **Command scan, d-l1:** 31 hits: 1 K defect (#149, fixed), 2 card or text (#196, #199, clarified), 17 expected refusals, 11 model errors. Every hit has a cause and a disposition.
+- **Results across the two runs:**
+  - D-1 passed in (d) and failed in d-l1 (an agent judgment of reach).
+  - D-2 failed in (d), where no acceptance yes entry was recorded, and passed in d-l1.
+  - Under 13.4 both go to the planner by name, unrepeated. d-l1 is the repeat that K defect 1 allowed, so it is not repeated again.
+- **Budget:** 5 of 30.
