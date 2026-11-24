@@ -635,3 +635,11 @@ R2b is to prove it live. The owner of this note is a later `osgk-roadmap-develop
 - **Practice archive:** `openspec-archive-rehearsal.mjs --change change-execute-and-delivery-review --target-ref main --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, no paths, `specCombination` passed with no comparisons. Saved at `~/.cache/osgk-work/complete/rehearsal.json`.
 - **Pre-integration check (practice):** `pass`, checked tree `5fba5573665aec9913e5f3eef0d90bfd25eed14d`, T `cf1fb5eed`, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, `node scripts/pre-integration-check.mjs`, exit 0, 145 s.
 - **Paseo workspace** `wks_c462777ba63b2f07`: retained.
+
+### 13.2 After the archive
+
+- `openspec-native.mjs archive change-execute-and-delivery-review --json --yes`: archived as `2026-11-24-change-execute-and-delivery-review`; `specsUpdated: false` (`skip_specs: true`). No warnings.
+- `--compare-synced` against the saved rehearsal: `passed`, no paths. The active folder is gone; the change exists only at the archive path.
+- **Links:** every Markdown link in the change is same-folder or external, or is quoted text in 13.1. No rewrite was needed, and no outside file links to the active path.
+- **Origin item:** C5's Status now reads Done with the archive link (the only roadmap write).
+- **Roadmap reconciliation:** the Done edit is not material by itself. The owner's follow-ups in 12.3 and `findings.md` remain open for a later `osgk-roadmap-develop` run, and none was started here: C6's questions (one `plan passed` admitting more than one executor start; the helper gap for a change executor's return); a `check-execute` speed-up (D11's 60 s bound); the D14 principle for C6's actions and research workers; and the deferred model-selection framework under `owner-configured-models-toward-automated-lifecycle-handoffs` item 5. Old idle sessions `09feedad` and `6c1ff3d9` are for cleanup at integration.
