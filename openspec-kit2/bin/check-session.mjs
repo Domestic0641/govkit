@@ -1381,7 +1381,7 @@ await group(25, 'execute.worker apart: two parallel units, overlap on a shared t
   const c = start('1.3,1.1');
   expect(p, c.result === 'refused' && c.problems.some(x => x.code === 'overlap'), `a shared task: ${c.result} ${JSON.stringify(c.problems ?? '')}`);
   const d = start('1.3', ['--model', 'm', '--thinking', 'high', '--pair-source', 'plan']);
-  expect(p, d.result === 'refused' && d.problems.some(x => x.code === 'bad-option' && /owner's words or an agreed orchestration/.test(x.fix)), `a pair from the plan: ${d.result} ${JSON.stringify(d.problems ?? '')}`);
+  expect(p, d.result === 'refused' && d.problems.some(x => x.code === 'bad-option' && /owner's words or an agreed orchestration/.test(x.fix) && /Executor pair line names the executor's pair only/.test(x.fix) && /--pair-source orchestration/.test(x.fix)), `a pair from the plan: ${d.result} ${JSON.stringify(d.problems ?? '')}`);
   const e = start('4.4');
   expect(p, e.result === 'refused' && e.problems.some(x => x.code === 'no-such-task'), `an unknown task: ${e.result} ${JSON.stringify(e.problems ?? '')}`);
   return p;

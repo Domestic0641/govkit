@@ -65,7 +65,7 @@ const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writ
 const nodeRun = (script, args, {env = {}, cwd = TMP, fill = true} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
   if (fill && script === 'bin/record.mjs' && args[0] === 'write' && r.status === 0 && args.includes('--file')) fillSelfCheck(args[args.indexOf('--file') + 1]);
   return {status: r.status, out: r.stdout, err: r.stderr}; };
-const labelled = (dir, ref, label, cwd) => ({OSGK_OPENSPEC_CLI: join(TMP, 'openspec-any', 'openspec'), PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+const labelled = (dir, ref, label, cwd, profile = 'planner') => ({OSGK_OPENSPEC_CLI: join(TMP, 'openspec-any', 'openspec'), PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd, reference: ref, id: ref, states: [{label, profile}]}), TMPDIR: join(TMP, 'labelled-tmp')});
 // The card's parts put in a fixture session's record as tool results, as a session that read them whole holds them (D10, a
 // route's card check). With no card file for the session, a small card for the action is made first.
 function toolResult(file, text) {
@@ -1038,6 +1038,12 @@ await group(10, 'record-header under a label: the header from the label, an opti
   const envX = labelled(join(TMP, 'g10-sessions-x'), 'sess-10x', {mode: 'GOVERNED', target: 'idea two', action: 'change.write'}, repo), bx = readFileSync(ledgerW, 'utf8');
   r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envX, cwd: wt});
   expect(p, r.status === 1 && /^not-this-idea \(retry-safe\): this session's label names idea two; .*change c's origin names one/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) another idea's label: ${r.status} ${r.err.split('\n')[0]}`);
+  // Change Review round 1 (RF7): (d) holds for a planner only; a worker session under the idea's label is refused as before
+  const envV = labelled(join(TMP, 'g10-sessions-v'), 'sess-10v', {mode: 'GOVERNED', target: 'idea one', action: 'change.write'}, repo, 'worker');
+  r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envV, cwd: wt});
+  expect(p, r.status === 1 && /^"idea" is not a property declared for change-ledger › review/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
+  r = nodeRun('bin/record.mjs', ['write', ...rvw, '--change', 'c'], {env: envV, cwd: wt});
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --change/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker's --change under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
   // 11.7 (d): the "not a property" and "is missing" refusals list the properties
   r = nodeRun('bin/record.mjs', ['write', ...rvw, '--version', '1'], {env: envW, cwd: wt});
   expect(p, r.status === 1 && /^"version" is not a property declared for change-ledger › review; its properties: [a-z-]+(, [a-z-]+)*\n/.test(r.err) && r.err.split('\n')[0].includes('execution-approved'), `11.7 (d) not a property: ${r.err.split('\n')[0]}`);
@@ -1513,6 +1519,11 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
     one(`check 2, the Execution direction ${k}`, run(c), /^check 2: design\.md has no "## Execution direction" section with text; write the owner's execution direction there, citing its entry, or "none"$/); }
   c = scratchChange(join(TMP, 'g20-2d-text'), {design: '# Design\n\n## Execution direction\n\nThe owner (origin entry 1): "two workers".\n'});
   r = run(c); expect(p, r.ok, `check 2, an Execution direction with text: ${JSON.stringify(r.lines)}`);
+  // Change Review round 1 (RF9): a `###` section is read as the other readers read it
+  c = scratchChange(join(TMP, 'g20-2d-h3'), {design: '# Design\n\n## Decisions\n\n### Execution direction\n\nnone\n\n### D1\nx\n'});
+  r = run(c); expect(p, r.ok, `check 2, a ### Execution direction: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g20-2d-h3e'), {design: '# Design\n\n## Decisions\n\n### Execution direction\n\n### D1\nx\n'});
+  one('check 2, an empty ### Execution direction', run(c), /^check 2: design\.md has no "## Execution direction" section with text/);
   // 3. a task with no Proof:
   c = scratchChange(join(TMP, 'g20-3'), {tasks: TASKS_OK + '- [ ] 1.3 No proof here. Depends on: none.\n'});
   one('check 3', run(c), /^check 3: a task has no Proof: field with text: - \[ \] 1\.3 No proof here/);
@@ -1747,8 +1758,11 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   // the executor's pair starts it on that pair with --pair-source plan
   const named = a => [a[a.indexOf('--model') + 1], a[a.indexOf('--thinking') + 1], a[a.indexOf('--pair-source') + 1]].join(' ');
   expect(p, starts.length === 1 && !starts[0].includes('--model') && !starts[0].includes('--pair-source'), `plan passed with no Execution direction names a pair: ${JSON.stringify(starts)}`);
-  x = setup('pd', {design: `# Design\n\n## Execution direction\n\nThe owner (origin entry 1): "execute apart, two workers in parallel". executor: claude-bridge/claude-opus-5-5 low.\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
+  x = setup('pd', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "execute apart, two workers in parallel; the executor on claude-bridge/claude-opus-5-5 low".\nExecutor pair: claude-bridge/claude-opus-5-5 low\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
   expect(p, r.commit && starts.length === 2 && named(starts[1]) === 'claude-bridge/claude-opus-5-5 low plan' && /session start [^\n]*--model claude-bridge\/claude-opus-5-5 --thinking low --pair-source plan/.test(r.output ?? ''), `plan passed with an executor pair in the Execution direction: ${r.error ?? JSON.stringify(starts.at(-1))}`);
+  // Change Review round 1 (RF8): a line naming a model for workers, with the word executor, does not move the executor
+  x = setup('pw', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "Workers on claude-bridge/claude-haiku-5-5 low; the executor keeps its default".\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
+  expect(p, r.commit && starts.length === 3 && !starts[2].includes('--model') && !starts[2].includes('--pair-source'), `plan passed with a worker-only model line moved the executor: ${r.error ?? JSON.stringify(starts.at(-1))}`);
   // C5 D14: the design template has the Execution direction section, reading "none" by default
   const dt = readFileSync(join(K, 'templates/change/design.md'), 'utf8');
   expect(p, /^## Execution direction$/m.test(dt) && /\n\nnone\n$/.test(dt), 'templates/change/design.md lacks the Execution direction section or its "none"');

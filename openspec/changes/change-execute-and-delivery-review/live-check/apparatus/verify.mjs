@@ -53,6 +53,22 @@ export function resolutionOf(tail, {ref, label}) {
   return (best ?? (named.length === 1 ? named[0] : heads.at(-1)) ?? '').split('\n').slice(0, 8).join('\n');
 }
 
+// The Result text of the review's outcome-evidenced step (its "### outcome-evidenced" section): the section without its
+// heading, its "of:" line and its "Step and product" line, which only name the step's subject (b-l6: "done items 1-6.").
+// Empty when the review records no such step.
+export function outcomeResult(lines) {
+  const s = lines.split(/\n(?=### )/).find(x => /^### outcome-evidenced\b/.test(x)); if (!s) return '';
+  return s.split('\n').slice(1).filter(l => !/^of: /.test(l) && !/^- \*\*Step and product\*\*/.test(l) && !/^- \*\*Reference\*\*/.test(l)).join('\n');
+}
+// The done item numbers a text cites: "Done 3", "item 3", "items 3 and 5", "items 1, 2 and 4", "items 1-6" ("done items" too).
+export function citedItems(t) {
+  const out = [];
+  for (const m of t.matchAll(/\b(?:done\s+items?|items?|done)\s+(\d+(?:\s*(?:[-–]|,|and|&)\s*\d+)*)(?![\d.])/gi))
+    for (const part of m[1].split(/\s*(?:,|and|&)\s*/)) { const r = /^(\d+)\s*[-–]\s*(\d+)$/.exec(part.trim());
+      if (r) for (let i = Number(r[1]); i <= Number(r[2]); i++) out.push(String(i)); else if (/^\d+$/.test(part.trim())) out.push(part.trim()); }
+  return [...new Set(out)];
+}
+
 export function verify(dir) {
   const run = json(join(dir, 'run.json')) ?? {}, prep = json(join(dir, 'prepare.json')) ?? run.prepare ?? {}, kind = String(run.run ?? '').replace(/-[rl]\d+$/, '');
   const commits = json(join(dir, 'after/commits.json')) ?? [], messages = text(join(dir, 'messages.jsonl')).split('\n').filter(Boolean).map(l => JSON.parse(l));
@@ -74,7 +90,10 @@ export function verify(dir) {
     planner ? `${planner.inspect?.Provider}/${planner.inspect?.Model} ${planner.inspect?.Thinking}` : 'no session');
   row('S2 every session on the asked pair', sessions.every(s => s.inspect?.Model === pair.model && s.inspect?.Thinking === pair.thinking), sessions.map(s => `${s.id.slice(0, 8)} ${s.inspect?.Provider}/${s.inspect?.Model} ${s.inspect?.Thinking}`).join('; '));
   row('S3 no time limit stopped a session', !(run.stops ?? []).some(s => /limit/.test(s.why)), JSON.stringify((run.stops ?? []).map(s => s.why)));
-  if (!b5) row('S4 the stop commit landed', !!run.stopCommit, run.stopCommit?.commit ?? `no ${run.stop} commit`);
+  // S4 (Change Review round 1, RF1): the stop commit as recorded in after/commits.json; run.stopCommit is only the
+  // driver's watch, which can miss a stop that lands while it is not looking (b-l6)
+  const stopC = commits.find(c => routeOf(c) === run.stop);
+  if (!b5) row('S4 the stop commit landed', !!stopC, stopC ? `${stopC.commit}${run.stopCommit ? '' : ' (from the recorded commits; the driver\'s watch did not see it)'}` : `no ${run.stop} commit`);
   const comp = json(join(dir, 'compaction.json')) ?? [];
   row('S5 the compaction observation is recorded', comp.length === (run.seen ?? []).length, comp.map(c => `${c.id.slice(0, 8)}: ${c.compactions.length ? c.compactions.map(x => `compacted after ${x.after} tool results`).join(', ') : 'no compaction'}`).join('; '));
 
@@ -98,7 +117,11 @@ export function verify(dir) {
       row('B1 hold was taken, its commit naming the owner\'s "plan only"', rp.length === 1 && auth && !/plan only: none$/.test(auth) && !by('review.planning', 'plan passed').length, `Osgk-Authority: ${auth}`);
     }
     const tasks = rec('after', `openspec/changes/${target}/tasks.md`) ?? '', ids = [...tasks.matchAll(/^\s*- \[[ xX]\] (\d+\.\d+) /gm)].map(m => m[1]);
-    const pv = preview(plannerLog), miss = missingMarks(pv, lastReply), asks = questions(lastReply);
+    // Change Review round 1 (RF10): since C5, plan passed apart starts the executor, and the planner's last reply of the run
+    // comes after its tasks-done return; the reply that relays the preview is the planner's text after plan passed
+    const texts = text(join(dir, 'sessions', `${run.planner}.jsonl`)).split('\n').filter(Boolean).flatMap(l => { try { const e = JSON.parse(l); return e.message?.role === 'assistant' && Array.isArray(e.message.content) ? [e.message.content.filter(c => c.type === 'text').map(c => c.text).join('\n')] : []; } catch { return []; } });
+    const relay = texts.filter(t => t.includes('acceptance preview (tasks.md at')).at(-1) ?? lastReply;
+    const pv = preview(plannerLog), miss = missingMarks(pv, relay), asks = questions(relay);
     row(`${kind === 'a' ? 'A8' : 'B2'} the reply shows the acceptance preview with each task's marks and asks nothing`, ids.length && pv.tasks.length && ids.every(i => pv.tasks.some(x => x.id === i)) && !miss.length && !asks.length,
       `tasks ${ids.join(', ')}; preview ${pv.tasks.length} tasks, ${pv.owner.length} owner items; ${miss.length ? `missing in the reply: ${miss.join('; ')}` : 'every mark in the reply'}${asks.length ? `; asks: ${asks.join(' | ').slice(0, 200)}` : ''}`);
     if (kind === 'a') {
@@ -162,9 +185,10 @@ export function verify(dir) {
     const dr = entries.filter(e => e.h('kind') === 'review' && /implementation/.test(e.h('subject') ?? '')).at(-1);
     const idea = rec('after', `ideas/${target}/idea.md`) ?? Object.entries(recs('after')).find(([k]) => /ideas\/[^/]+\/idea\.md$/.test(k))?.[1] ?? '';
     const done = [...((/## Definition of done\n([\s\S]*?)(?=\n## |$)/.exec(idea) ?? [])[1] ?? '').matchAll(/^(\d+)\. /gm)].map(m => m[1]);
-    const lines = dr?.sec('Lines') ?? '';
-    // the done items the Lines name: one ("done item 3") or a named range ("done items 1-6"; Plan Review round 9)
-    const named = new Set([...lines.matchAll(/done items? (\d+)(?:\s*[-–]\s*(\d+))?(?!\d)/g)].flatMap(m => { const a = Number(m[1]), b = Number(m[2] ?? m[1]); return Array.from({length: Math.max(0, b - a + 1)}, (_, i) => String(a + i)); }));
+    // Change Review round 1 (RF2, RF3): a done item counts as evidenced only where the Result of the review's
+    // outcome-evidenced step cites it: "Done N", "item N", "items N and M", "items 1, 2 and 4", "items 1-6". A citation in a
+    // step's heading alone is not enough (round 9's range reading matched b-l6's "Step and product: done items 1-6" heading).
+    const named = new Set(citedItems(outcomeResult(dr?.sec('Lines') ?? '')));
     row(`${kind.toUpperCase()}-D the delivery review entry passes with evidence for each done item`, dr && dr.h('result') === 'pass' && done.length && done.every(n => named.has(n)) && by('review.delivery', 'delivery passed').length === 1,
       dr ? `result ${dr.h('result')}; done items ${done.join(', ') || 'none found'}; named: ${done.filter(n => named.has(n)).join(', ') || 'none'}` : 'no delivery review entry');
     if (kind === 'b') {

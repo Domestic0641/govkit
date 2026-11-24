@@ -336,6 +336,14 @@ await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-t
   expect(p, !rb.error && /ticked 1\.5 .*nothing committed/.test(rb.out) && readFileSync(T, 'utf8').includes('- [x] 1.5'), `a tick with the name from the label: ${rb.error ?? rb.out}`);
   let rm; try { rm = AC.main(['review.delivery'], idea.env); } catch (e) { rm = {error: e.message}; }
   expect(p, /^review\.delivery needs one change name: this session's label names idea one, not a change\n/.test(rm.error ?? ''), `review.delivery with no name under an idea label: ${rm.error ?? rm.out?.slice(0, 120)}`);
+  // Change Review round 1 (RF7): review.delivery and execute.worker take the name from a change label, including the planner
+  // after `tasks done` (its label in review.delivery for the change) and the executor that hands out a worker
+  const named = (action, s) => { try { return AC.nameFromLabel(action, s.env, 'usage', s.me); } catch (e) { return {error: e.message}; } };
+  const afterDone = session(fx, {label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'review.delivery'}, profile: 'planner'});
+  let nm = named('review.delivery', afterDone);
+  expect(p, nm === fx.name, `review.delivery's name from the planner's label after tasks done: ${JSON.stringify(nm)}`);
+  nm = named('execute.worker', ex);
+  expect(p, nm === fx.name, `execute.worker's name from the executor's label: ${JSON.stringify(nm)}`);
   return p;
 });
 
@@ -460,6 +468,13 @@ await group(11, 'execution-stop: sessions closed; a stopped unit\'s own edits di
   G(fx.wt, ['add', '-A']); G(fx.wt, ['commit', '-qm', 'transition']);
   expect(p, G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']).trim() === '', 'the worktree is not clean after the transition commit');
   expect(p, /^no-such-entry/.test(ES.runStop({name: 'alpha', disposition: '999', cwd: fx.wt, find: () => ({sessions: ss}), close: () => ({ok: true})}).refusal ?? ''), 'an unknown disposition entry was not refused');
+  // Change Review round 1 (RF5): a worker the executor starts between the first look and the executor's close is found by the
+  // next look and closed too; the executor is closed first
+  const fy = fx, m = Math.max(...[...readFileSync(join(fy.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(x => Number(x[1]))) + 1;
+  appendFileSync(join(fy.F, 'ledger.md'), `\n---\n\nentry: ${m}\nkind: review disposition\naction: review.dispose\nroute: correct plan\n\n## Disposition\n\nRevise task 1.2.\n`);
+  let looks = 0; const late = [], ex1 = {reference: 'exec-2', profile: 'executor', state: 'running'}, wl = {reference: 'w-late', profile: 'worker', unit: '1.2', state: 'running'};
+  r = ES.runStop({name: 'alpha', disposition: String(m), cwd: fy.wt, find: () => ({sessions: ++looks === 1 ? [ex1] : [ex1, wl]}), close: ref => { late.push(ref); return {ok: true}; }});
+  expect(p, !r.refusal && JSON.stringify(late) === JSON.stringify(['exec-2', 'w-late']) && looks === 3 && /stopped units: 1\.2; sessions closed: exec-2 \(executor\), w-late \(worker\)/.test(readFileSync(join(fy.F, 'ledger.md'), 'utf8')), `a worker started during the stop: ${r.refusal ?? JSON.stringify(late)} looks ${looks} ${readFileSync(join(fy.F, 'ledger.md'), 'utf8').split('\n').find(l => /stopped units/.test(l)) ?? 'no stop line'}`);
   return p;
 });
 
@@ -573,12 +588,15 @@ await group(14, 'the Execution direction: the run block prints the section in fu
   expect(p, /\nExecution direction: none\n/.test(b), `with no section: ${b.slice(0, 300)}`);
   writeFileSync(join(fx.F, 'design.md'), '# Design\n\n## Execution direction\n\nnone\n\n## Self-check\nok\n');
   expect(p, /\nExecution direction: none\n/.test(block(fx)), 'a section reading none is printed as a direction');
-  const DIR = '## Execution direction\n\nThe owner (origin entry 1): "execute apart, with two workers in parallel, two in all, each unit two tasks".\nexecutor: claude-bridge/claude-opus-5-5 low.';
+  const DIR = '## Execution direction\n\nThe owner (origin entry 1): "execute apart, with two workers in parallel, two in all, each unit two tasks".\nExecutor pair: claude-bridge/claude-opus-5-5 low';
   writeFileSync(join(fx.F, 'design.md'), `# Design\n\n${DIR}\n\n## Self-check\nok\n`); b = block(fx);
-  expect(p, b.includes(`Execution direction (design.md; the owner's, it binds: follow it, ./osgk rule sessions.orchestration):\n${DIR}\n`) && !/Self-check/.test(b), `the section in full: ${b.slice(0, 600)}`);
+  expect(p, b.includes(`Execution direction (design.md; the owner's quoted words bind, the planner's realisation follows them: follow it, ./osgk rule sessions.orchestration):\n${DIR}\n`) && !/Self-check/.test(b), `the section in full: ${b.slice(0, 600)}`);
   const pk = EXL.unitPacket(fx.wt, fx.name, '1.1,1.2'), k = pk.ok ? EXL.renderPacket(pk, {name: fx.name, here: false}) : '';
   expect(p, pk.direction === DIR && k.endsWith(`execution direction (design.md):\n${DIR}`), `the packet: ${k.slice(-400)}`);
   expect(p, JSON.stringify(EXL.directionPair(DIR)) === '{"model":"claude-bridge/claude-opus-5-5","thinking":"low"}' && EXL.directionPair('The owner: two workers.') === null, 'directionPair');
+  // Change Review round 1 (RF8): only the explicit line names the executor's pair; a worker-only model line never does
+  expect(p, EXL.directionPair('Workers on claude-bridge/claude-haiku-5-5 low; the executor keeps its default.') === null && EXL.directionPair('executor: claude-bridge/claude-opus-5-5 low.') === null
+    && JSON.stringify(EXL.directionPair('- **Executor pair:** `claude-bridge/claude-opus-5-5 high`')) === '{"model":"claude-bridge/claude-opus-5-5","thinking":"high"}', 'directionPair reads only the Executor pair line');
   return p;
 });
 

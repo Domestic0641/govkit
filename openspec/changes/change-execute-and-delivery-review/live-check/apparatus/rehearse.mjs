@@ -88,7 +88,9 @@ try {
     step(`${run}: the session counted on ${model}`, {ok: !!s && JSON.parse(readFileSync(join(R, run, 'run.json'), 'utf8')).pair.model === model, out: JSON.stringify(s), err: ''});
   }
   const b = budget();
-  step('the budget counts every session once: caller-free planner, reviewer and two B5 sessions', {ok: n0 === 2 && b.length === 4 && new Set(b.map(x => x.id)).size === 4, out: JSON.stringify(b.map(x => [x.run, x.name, x.model])), err: ''});
+  // Change Review round 1 (RF10): since C5, run (a)'s plan passed apart starts an executor, which hands out a worker, so run
+  // (a) counts four sessions
+  step('the budget counts every session once: caller-free planner, reviewer, executor and worker, and two B5 sessions', {ok: n0 === 4 && b.length === 6 && new Set(b.map(x => x.id)).size === 6, out: JSON.stringify(b.map(x => [x.run, x.name, x.model])), err: ''});
   // a run (a) that does not end at plan passed saves no restore point, and no B5 run starts
   const wt = JSON.parse(readFileSync(join(R, 'b5-plan.json'), 'utf8')).worktrees.find(x => x.branch.startsWith('change/')).path;
   step('a findings commit on the change branch', sh('git', ['-C', wt, '-c', 'user.name=kit', '-c', 'user.email=kit@localhost', 'commit', '-q', '--allow-empty', '-m', 'findings\n\nOsgk-From: change.write\nOsgk-Route: findings']));

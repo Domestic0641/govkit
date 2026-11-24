@@ -232,7 +232,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   else if (o.model) {
     pair = {model: o.model, thinking: o.thinking};
     if (!o['pair-source']) add('missing-option', 'a named pair needs --pair-source plan, orchestration or owner', {add: ['--pair-source', '<plan|orchestration|owner>']});
-    else if (o.action === 'execute.worker' && !['owner', 'orchestration'].includes(o['pair-source'])) add('bad-option', `a worker's pair comes from the owner's words or an agreed orchestration (--pair-source owner|orchestration), not ${o['pair-source']}; the plan names no level. With neither, name no pair: the worker role's default is used`);
+    else if (o.action === 'execute.worker' && !['owner', 'orchestration'].includes(o['pair-source'])) add('bad-option', `a worker's pair comes from the owner's words or an agreed orchestration (--pair-source owner|orchestration), not ${o['pair-source']}; the plan's Executor pair line names the executor's pair only, and a model the Execution direction names for workers is an agreed orchestration (--pair-source orchestration). With neither, name no pair: the worker role's default is used`);
     else pairSource = o['pair-source'];
   } else if (rolePair) {
     if (!rolePair.ok) add('no-profile', `${rolePair.detail}; set the role in a settings layer, or name a pair (--model, --thinking, --pair-source)`);

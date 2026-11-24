@@ -10,10 +10,11 @@ export function withoutDirection(text) {
 }
 // Equal but for the Execution direction section (and trailing space).
 export const sameButDirection = (a, b) => a !== null && b !== null && withoutDirection(a) === withoutDirection(b);
-// Whether the design has a `## Execution direction` section with text: the direction, or "none" (D14; Plan Review round 9).
+// Whether the design has an Execution direction section (`##` or `###`, as the other readers take it) with text: the
+// direction, or "none" (D14; Plan Review round 9; Change Review round 1, RF9).
 export function hasDirectionSection(text) {
-  const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^## execution direction\s*$/i.test(l));
+  const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => HEAD.test(l));
   if (i < 0) return false;
-  const j = ls.findIndex((l, k) => k > i && /^#{1,2} /.test(l));
+  const lv = /^(#+)/.exec(ls[i])[1].length, j = ls.findIndex((l, k) => k > i && new RegExp(`^#{1,${lv}} `).test(l));
   return ls.slice(i + 1, j < 0 ? undefined : j).some(l => l.trim());
 }

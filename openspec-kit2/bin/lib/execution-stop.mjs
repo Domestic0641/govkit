@@ -18,14 +18,25 @@ const claimsOf = text => { const out = new Set(); for (const block of String(tex
   for (const x of m[1].matchAll(/[\w.-]+(?:\/[\w.-]+)+|[\w-]+\.[a-z]{1,5}\b/g)) out.add(x[0]); } return out; };
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
 
-export function executionStop({wt, name, disposition, sessions = [], close = () => ({ok: true}), discard = true}) {
-  const live = sessions.filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state));
+export function executionStop({wt, name, disposition, sessions = [], close = () => ({ok: true}), discard = true, refind = null}) {
+  let live = sessions.filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state));
   if (!live.length) return {live: false, output: `execution-stop: no executor or worker session of change ${name} is open; nothing is executing, so nothing was changed.`};
   const L = join(wt, rel(name, 'ledger.md'));
   if (!new RegExp(`^entry: ${disposition}$`, 'm').test(read(L))) return {refusal: `no-such-entry (stop): the change ledger has no entry ${disposition} for the disposition. Nothing was changed.`};
   const commit = git(wt, ['rev-parse', 'HEAD']).trim();
-  // 1. close each live session
-  const closed = live.map(s => { const r = close(s.reference, `execution-stop at ${disposition}`); return {reference: s.reference, profile: s.profile, unit: s.unit ?? null, ok: r.ok !== false, detail: r.detail ?? null}; });
+  // 1. close each live session, the executors first so that they start no more workers; then look again, since an executor may
+  // have started a worker between the first look and its close (Change Review round 1, RF5: the stand-in's 1.3 worker), and
+  // close what the new look finds, until a look finds no live session not yet closed (at most five looks)
+  const closeOne = s => { const r = close(s.reference, `execution-stop at ${disposition}`); return {reference: s.reference, profile: s.profile, unit: s.unit ?? null, ok: r.ok !== false, detail: r.detail ?? null}; };
+  const execFirst = xs => [...xs.filter(s => s.profile === 'executor'), ...xs.filter(s => s.profile !== 'executor')];
+  const closed = execFirst(live).map(closeOne);
+  for (let look = 0; refind && look < 5; look++) {
+    const again = refind() ?? [], seen = new Set(live.map(s => s.reference));
+    const more = again.filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state) && !seen.has(s.reference));
+    if (!more.length) break;
+    closed.push(...execFirst(more).map(closeOne)); live = [...live, ...more];
+    sessions = [...sessions, ...more];
+  }
   // 2. discard each stopped unit's own edits
   const stopped = live.filter(s => s.unit), records = new Set([rel(name, 'ledger.md'), rel(name, 'tasks.md')]), isRecord = p => records.has(p) || p.startsWith(rel(name, 'units/'));
   const changed = gitChanges(wt).map(c => c.path), unitFile = u => rel(name, `units/${unitIds(u).join('+')}.md`);

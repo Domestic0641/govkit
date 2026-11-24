@@ -15,23 +15,26 @@ Written during execution. Each result goes under its task number (see [`tasks.md
 - **R2-A** is a named limitation: the planner rated run (a)'s plan Verification, below Focused, so no isolated review ran (2.1).
 
 **Live 2, run (b), final run `b-l6`.**
-- Passed live: two parallel workers started, and the executor was interrupted. A fresh executor collected the workers' drafted work without redoing it. Every tick came after proof, and the delivery review passed with evidence for each done item. That covers rows S1–S3, S5, B-T, B-D, B-W, B-R and B-8.
-- **Not live:** the staged correction mid-run. The fresh executor finished before the correction could be staged, so `execution-stop` and the revised plan's frozen ticks (B-S, B-F) and S4 rest on the scripted stand-in ("scripted, not live").
-- B-D first failed on the wording "done items 1-6" (a range). The verifier was corrected and `b-l6` was rescored from its records, as disclosed in 11.3.
+- Passed live: two parallel workers started, and the executor was interrupted. Every tick came after proof, the delivery passed (`fd6fff7`, the stop commit) and the delivery review cites evidence for each done item. That covers rows S1–S5, B-T, B-D, B-W, B-R and B-8.
+- **How the restart happened (not as D12 scripted it):** your `restart` message was not delivered, because the planner was in a turn. The planner itself waited on both workers, tried to close them and started the fresh executor `c6982980`, covered by the first `plan passed`, with no owner words. That executor's re-entry reading found the workers' drafted units and handed none out again, so B-R stands. Whether one `plan passed` covering may admit more than one executor start is a follow-up for C6 (12.3).
+- **Not live:** the staged correction mid-run. The fresh executor finished before the correction could be staged, so `execution-stop` and the revised plan's frozen ticks (B-S and B-F only) rest on the scripted stand-in ("scripted, not live"). The stand-in was rerun three times at Change Review round 1, each with 0 problems; its row-level verify output and the K commit are now in R.
+- **Rescored at Change Review round 1, disclosed:** S4 was failed ("no delivery passed commit") only because the driver's watch never recorded the stop commit; it now reads the recorded commits and passes. B-D now passes on the per-item citations in the review's `outcome-evidenced` Result ("Items 1, 2 and 4 … Items 3 … Items 5 and 6"), not on the step's heading "done items 1-6", which round 9's reading had matched. Both scores are in the "Change Review round 1 corrections" section.
 - Runs `b` to `b-l5` missed, for reasons recorded in 11.2.
 
 **Live 3, run (c), repeat `c-l2`.**
 - One planner session planned, executed and reviewed the change in its own session. It made the same route commits and entry kinds as run (b) (rows S1–S5, C-T, C-1, C-2 and C-3 pass).
-- **C-D failed and is returned to the planner by name.** The delivery review cites each done item by the idea's own label ("Done 1 … Done 4") rather than "done item N", so the verifier found none.
+- **C-D passes after a disclosed verifier correction (Change Review round 1).** The delivery review cites each done item by the idea's own label ("Done 1 … Done 4"), which the verifier did not read. It now reads "Done N" and "item(s) N" inside the `outcome-evidenced` Result. `c-l2` was rescored from its records with no new session: C-D was failed ("named: none") and now passes ("named: 1, 2, 3, 4"); every other row is unchanged.
 - The first run (c) had written no Execution direction section, and `plan-readiness` now refuses such a design.
 
 **Also delivered:** four usability fixes you asked for (11.7) and the execution-run example (11.5).
+
+**Change Review round 1 corrections (RF1–RF12).** Besides the rescores above: F's `rule` definition now says it prints an action's card; the idea-label `record-header` path is narrowed to planner sessions; the executor's pair is read only from one `Executor pair: <provider/model> <level>` line; the Execution direction separates your quoted words from the planner's realisation; readiness reads a `###` section; `execution-stop` looks again after its closes and closes a worker an executor started meanwhile (a K race the stand-in exposed); the default rehearsal reports 0 problems again. No live session was started. See "Change Review round 1 corrections".
 
 **Sessions:** 33 of 34 used (12.1).
 
 **What to look at (Human Acceptance 1):** this summary, then T's session list in Paseo (`~/Dev/paseo-remote-exec-v2`). You should see the planner, executor, worker and reviewer sessions of each run, all closed. The table in 12.1 lists them by run.
 
-**Next:** the delivery review, which decides on C-D and the stand-in rows. The roadmap notes in 12.3 are later `osgk-roadmap-develop` work.
+**Next:** Change Review round 2 (bounded) of these corrections. The roadmap notes in 12.3 are later `osgk-roadmap-develop` work.
 
 ## 1.1 The apparatus, the packet and brief a
 
@@ -481,9 +484,10 @@ This time the cause was not the kit or the driver. The executor used its own dis
 - **Live rows:** pass S1, S2, S3, S5, B-T, B-W, **B-R** and B-8.
 - **The miss:** the fresh executor finished every task (`da29cb8`), and the delivery passed (`fd6fff7`) before `stage` ran. `stage` refused with "every task is ticked". Under D12 that is a `b-l6` miss for B-S and B-F.
 - **Also failed:**
-  - S4 failed because the delivery passed before the watch looked for the stop commit.
-  - B-D failed because the delivery review's Lines say "done items 1-6" (a range), and the verifier looks for each item named on its own.
-- **Stand-in (D12, scripted, not live):** `rehearse.mjs --only=b` reported 0 problems. B-S and B-F pass scripted, not live. Output: `R/b-l6-standin/rehearse.out`.
+  - S4 failed because the delivery passed before the watch looked for the stop commit. *Change Review round 1 (RF1): the stop commit `fd6fff7` is in `after/commits.json`; S4 now reads it there and passes live.*
+  - B-D failed because the delivery review's Lines say "done items 1-6" (a range), and the verifier looks for each item named on its own. *Change Review round 1 (RF2): rescored on the per-item citations of the `outcome-evidenced` Result; passes.*
+- **The restart (disclosed at Change Review round 1, RF4):** the owner's `restart` message was `not-delivered` ("the session is in a turn", `R/b-l6/messages.jsonl`, 23:33:40). The planner instead waited on both workers itself, tried to close them, and started executor `c6982980` covered by "plan passed at 5aee905", with no owner words, not as D12's event sequence has it. B-R stands on the fresh executor's re-entry reading.
+- **Stand-in (D12, scripted, not live):** `rehearse.mjs --only=b` reported 0 problems. B-S and B-F pass scripted, not live. Output: `R/b-l6-standin/rehearse.out`. *Rerun at Change Review round 1 (RF5) with row-level verify output and the K commit kept in R: see that section.*
 
 ### Task 11.3: run (c) live, blocked
 
@@ -499,7 +503,7 @@ This time the cause was not the kit or the driver. The executor used its own dis
 - **Checker cases each way:** `check-actions` group 20 refuses a design with no section and one with an empty section, each with that one line, and finds ready a design whose section reads "none" (the scratch default) or holds a direction. The scratch designs in groups 20 to 30 now carry the section, reading "none". Group 23's two D14 cases now edit that section.
 - **The rehearsal's canned `change.write`** (`rehearsal-turns.mjs`) now writes the section on every run: the owner's words after "Approve the meaning as presented. Start now.", or "none".
 - **B-D (verifier correction, disclosed):** `verify.mjs` reads the done items the Lines name, one at a time ("done item 3") or as a named range ("done items 1-6"). **`b-l6` rescored from its records** (`driver.mjs verify R/b-l6`; the earlier score is kept as `R/b-l6/verify.before-round9.json`): B-D now passes ("named: 1, 2, 3, 4, 5, 6"). No other row changed.
-- **`b-l6`, the final scoring:** live pass S1, S2, S3, S5, B-T, B-D, B-W, B-R, B-8. Scripted, not live (the D12 stand-in, `R/b-l6-standin/rehearse.out`, 0 problems): B-S, B-F and **S4** (no stop happened live; S4 is reported with the stand-in rows, as round 9 directs).
+- **`b-l6`, the final scoring:** live pass S1, S2, S3, S5, B-T, B-D, B-W, B-R, B-8. Scripted, not live (the D12 stand-in, `R/b-l6-standin/rehearse.out`, 0 problems): B-S, B-F and **S4** (no stop happened live; S4 is reported with the stand-in rows, as round 9 directs). *Superseded at Change Review round 1 (RF1, RF2): S4 passes live, and B-D passes on the per-item reading.*
 - **Checkers:** check-actions 0 problems; check-execute 14 groups, 0 problems, 59.6 s; check-records, check-session, check-interface and check-server 0 problems; check-framework passed.
 - **Rehearsals:** `rehearse.mjs --only=b` 0 problems. `--only=c` passes every row but C-2, which has no run (b) to compare against when run alone. The default rehearsal (run a and B5) reports 2 problems, A8 and the budget row. The same 2 fail at `4e96c5792` without these edits (a detached copy at that commit, `--only=a`), so they predate this work and do not touch runs (b) or (c). They are recorded here and not fixed under task 11.3.
 
@@ -509,25 +513,25 @@ This time the cause was not the kit or the driver. The executor used its own dis
 - **Session:** planner `022ebbe6` (pi, claude-bridge/claude-sonnet-5-5 medium), asked and observed. That is 1 session, and the budget counts **33 of 34**. No executor or worker session was started.
 - **Route commits on T:** `ee73e5a`/`73ce9e2` meaning written, `3cabb7e` plan written, `4a58128` plan passed ("execute now", `--where here`), `55c55c0` tasks done, `49880f6` delivery passed, all by `022ebbe6`. This time the design at `3cabb7e` holds the Execution direction section quoting the owner ("keep its execution and review in this session if the procedure allows it").
 - **Rows (`R/c-l2/verify.json`):** pass S1, S2, S3, S4 (stop commit `49880f6`), S5 (compacted after 57 tool results), C-T (7 of 7 ticks by the planner, each after a passing Verification), C-1 (one session from plan passed to delivery passed), C-2 (the same routes as `b-l6`: tasks done, delivery passed, plan passed; the same entry kinds: evidence, origin, review) and C-3 (the review says it is not independent).
-- **Failed row, C-D:** the delivery review passed, but the verifier found none of done items 1 to 4 named ("named: none"). The review's `outcome-evidenced` line cites each item by the idea's own label ("Done 1: entry 8 … Done 2: entry 9 … Done 3: entry 10 … Done 4: left out for the stated reason"), not as "done item N". Whether C-D's pattern should also read "Done N" is a scoring decision this session may not make, so C-D stays failed and is returned to the planner by name. No further run.
+- **Failed row, C-D:** the delivery review passed, but the verifier found none of done items 1 to 4 named ("named: none"). The review's `outcome-evidenced` line cites each item by the idea's own label ("Done 1: entry 8 … Done 2: entry 9 … Done 3: entry 10 … Done 4: left out for the stated reason"), not as "done item N". Whether C-D's pattern should also read "Done N" is a scoring decision this session may not make, so C-D stays failed and is returned to the planner by name. No further run. *Change Review round 1 (RF3): a verifier defect; corrected and rescored from the records, C-D passes.*
 - **Comparison with run (b):** run (c) took the same records and route commits as `b-l6` (C-2), in one session instead of `b-l6`'s five, with no `change.execute` start apart.
 
 ### Task 11.4: acting on the results
 
 - **Setup defects:** none in `c-l2`. The `OSGK_OPENSPEC_CLI` refusal stopped the driver before any session and is not a run.
 - **Returned to the planner by name, unrepeated:**
-  - **C-D** (`c-l2`): see above.
-  - **`b-l6`:** B-S, B-F and S4 pass only scripted, not live (the D12 stand-in).
+  - **C-D** (`c-l2`): see above. *Passes after the round-1 verifier correction.*
+  - **`b-l6`:** B-S, B-F and S4 pass only scripted, not live (the D12 stand-in). *Round 1: S4 passes live; only B-S and B-F rest on the stand-in.*
 - **Level marks (D3):** no run shows a task going wrong for lack of a level mark, so nothing is returned to the owner on that ground.
 
 ### Task 11.5: `K/templates/examples/execution-run.md`
 
-- **Written from run (b)'s records.** `b-l6` had no live stop, so the two entries come from run (b)'s scripted stand-in (`rehearse.mjs --only=b --keep`, kept at `/tmp/c5-rehearse-RrllcB`; T's commit `10ae8dd`). They are labelled "scripted, not live" in the file's comment.
+- **Written from run (b)'s records.** `b-l6` had no live stop, so the two entries come from run (b)'s scripted stand-in (`rehearse.mjs --only=b --keep`, kept at `/tmp/c5-rehearse-RrllcB`, copied into R as `example-11.5-source/` at Change Review round 1; T's commit `10ae8dd`). They are labelled "scripted, not live" in the file's comment.
   - Entry 3 is the staged review disposition with the `## Execution stop` section that `osgk execution-stop` wrote.
   - Entry 4 is the worker's evidence entry for task 1.1, with the Verification the executor added before it ticked.
   - The comment quotes the re-entry reading and the tick output from that run, and names `b-l6`'s live reading for executor `c6982980`.
 - **Proof:** `check-records` group 2 (examples round-trip) parses, validates and writes back every entry in the file: 0 problems. The file was also built by parsing and writing back through `records.mjs` (round-trip true, no validation problems).
-- **Rehearsal note:** this kept run of `--only=b` reported 1 problem, B-T, B-D, B-W and B-F, with B-S and B-R passing. After `revise`, the canned planner's `review.planning --route 'plan passed'` was refused `label-elsewhere` ("this session is in change.write"). A worker's `[osgk session return]` arrived during that turn of the fake harness. The run just before it, on the same code, reported 0 problems, so this is a timing race in the scripted harness, not in K. It is recorded here and not fixed.
+- **Rehearsal note:** this kept run of `--only=b` reported 1 problem, B-T, B-D, B-W and B-F, with B-S and B-R passing. After `revise`, the canned planner's `review.planning --route 'plan passed'` was refused `label-elsewhere` ("this session is in change.write"). A worker's `[osgk session return]` arrived during that turn of the fake harness. The run just before it, on the same code, reported 0 problems, so this is a timing race in the scripted harness, not in K. It is recorded here and not fixed. *Corrected at Change Review round 1 (RF5): the diagnosis found a K race in `execution-stop`, now fixed; see that section.*
 
 ### Task 11.6: the checkers
 
@@ -546,7 +550,7 @@ They were made after runs `c-l2` and `b-l6`, so no live run saw them.
 - **(d) `record-header`** under a label naming an idea, for an entry of the change ledger, takes the change from `--change` or from the file's path (`openspec/changes/<name>/ledger.md`). It checks that the change's origin entry names that idea, and refuses `not-this-idea` otherwise. The worktree check of `--change` is kept. The "not a property" refusal now lists the entry's properties. The "is missing" refusal lists the required header fields and the missing ones. The "target … is missing" refusal names the option.
   - Proof: `check-actions` group 10 has a review entry written under a `change.write` label naming idea one with no `--change`, a refusal under idea two's label with the file unchanged, and the two listing refusals.
 - **Kept refusals:** every existing refusal case in these groups still passes, including `header-from-label` for `--change` on a record other than the change ledger, and `wrong-checkout`.
-- **F is unchanged.** Each fix makes a command accept what its contract already implies, or print a fuller refusal.
+- **F is unchanged.** Each fix makes a command accept what its contract already implies, or print a fuller refusal. *Corrected at Change Review round 1 (RF6): false for (c); F's `rule` definition said it refuses an id that names no rule or topic, and it is now amended.*
 
 ### Task 11.8: the checkers
 
@@ -569,9 +573,9 @@ They were made after runs `c-l2` and `b-l6`, so no live run saw them.
 | b-l3 | `387fd487`; `55d4daeb`; `f648d773`, `fa111b4a` | miss |
 | b-l4 | `48866561`; `4ca74236`; `9f50444b` | miss (one worker) |
 | b-l5 | `8235c2c2`; `79cf1a53` | miss (no workers) |
-| b-l6 | `4839f3f6` planner; `ddb44679`, `c6982980` executors; `3b299f9c`, `5c7d2e2d` workers | live pass but B-S, B-F, S4 (stand-in, scripted) |
+| b-l6 | `4839f3f6` planner; `ddb44679`, `c6982980` executors; `3b299f9c`, `5c7d2e2d` workers | live pass but B-S, B-F (stand-in, scripted); S4 and B-D rescored at Change Review round 1 |
 | c | `f5b1fa50` (planner) | held at `review.dispose` (no Execution direction) |
-| c-l2 | `022ebbe6` (planner) | every row passes but C-D |
+| c-l2 | `022ebbe6` (planner) | every row passes; C-D after the round-1 rescore (was failed) |
 
 ## 12.3 Roadmap note for the owner (D14)
 
@@ -585,7 +589,8 @@ R2b is to prove it live. The owner of this note is a later `osgk-roadmap-develop
 ### Follow-ups recorded for delivery review
 
 - The helper gap from Plan Review round 9: a change's executor has no work id, so it cannot use the helper's `return` route, and it returns through `start --entry osgk-plan-review` or `osgk-change-review` instead.
-- The rehearsal harness's timing race in the run (b) revision path (11.5), and run (a)'s A8 and budget rows in the default rehearsal (11.3). Both predate round 9.
+- The rehearsal harness's timing race in the run (b) revision path (11.5), and run (a)'s A8 and budget rows in the default rehearsal (11.3). Both predate round 9. *Both settled at Change Review round 1 (RF5, RF10).*
+- From Change Review round 1 (RF4), for C6, owner of the recovery route: may one `plan passed` covering admit more than one executor start? In `b-l6` it admitted the planner's own restart with no owner words.
 
 ## 12.4 The checkers and validation
 

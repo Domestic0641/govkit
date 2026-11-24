@@ -140,11 +140,12 @@ const sectionOf = (text, re) => { const ls = String(text ?? '').split('\n'), i =
 // The plan's Execution direction (D14): design.md's section in full, or null when it is missing or reads "none".
 export const executionDirection = (wt, name) => { const f = join(wt, rel(name, 'design.md')), t = existsSync(f) ? sectionOf(readFileSync(f, 'utf8'), /^#{2,3} execution direction\s*$/i) : null;
   return t && !/^#{2,3} [^\n]*\n\s*none\.?\s*$/i.test(t) ? t : null; };
-// The executor's pair the Execution direction names (D14): a line naming the executor with a provider/model and a level.
+// The executor's pair the Execution direction names (D14): its one explicit line "Executor pair: <provider/model> <level>"
+// (Change Review round 1, RF8). No other line moves the executor, so a model named for workers never does.
 export function directionPair(text) {
-  for (const l of String(text ?? '').split('\n')) { if (!/\bexecutor\b/i.test(l)) continue;
-    const m = /([\w.-]+\/[\w.-]+)/.exec(l), t = /\b(minimal|low|medium|high|xhigh|max)\b/i.exec(l.replace(m?.[1] ?? '', ''));
-    if (m && t) return {model: m[1], thinking: t[1].toLowerCase()}; }
+  for (const l of String(text ?? '').split('\n')) {
+    const m = /^\s*(?:[-*]\s+)?(?:\*\*)?Executor pair:(?:\*\*)?\s*`?([\w.-]+\/[\w.-]+)\s+(minimal|low|medium|high|xhigh|max)`?\s*\.?\s*$/i.exec(l);
+    if (m) return {model: m[1], thinking: m[2].toLowerCase()}; }
   return null;
 }
 export function executionBlock({repo, wt, name, tip, plan, plans = [], env = process.env, sessions = () => [], defaultRef = null, recordOf = () => null}) {
@@ -152,7 +153,7 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   let chain; try { chain = renderChain(chainRead(repo, `change ${name}`, defaultRef ? {defaultRef} : {})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`the chain at the tip ${short(tip)} (the ledger's evidence, review and disposition entries):`, chain);
   const dir = executionDirection(wt, name);
-  out.push(dir ? `Execution direction (design.md; the owner's, it binds: follow it, ./osgk rule sessions.orchestration):\n${dir}` : 'Execution direction: none');
+  out.push(dir ? `Execution direction (design.md; the owner's quoted words bind, the planner's realisation follows them: follow it, ./osgk rule sessions.orchestration):\n${dir}` : 'Execution direction: none');
   out.push(planProgress(wt, name, env));
   let ch; try { ch = renderChanges(gitChanges(wt)); } catch (e) { ch = `git-changes could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`git-changes: ${ch}`);

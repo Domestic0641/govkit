@@ -304,7 +304,7 @@ The corrected D12, D14, proposal and tasks 10.3, 10.4, 11.2 and 12.3 were read a
 - **Entry:** the executor (`6c1ff3d9`) stopped blocked at `faf656ba5`, clean. It reported in its own session, not through the helper. `return` needs a work id, and a change's executor has none, so the launch note's instruction could not be followed. The owner pointed the planner to it ("check the executor. its lbocked").
 - **Done and checked:** D14 is built and checked (`ff9b902fb`). Run `b-l6` reached the interruption live: two workers started, and the fresh executor collected their work (B-R passed live). The executor finished before the correction could be staged, so B-S and B-F take the scripted stand-in, as approved in advance (0 problems).
 - **Two rows failed in `b-l6`:**
-  - S4: no stop happened live. It belongs with the stand-in rows.
+  - S4: no stop happened live. It belongs with the stand-in rows. *Corrected at Change Review round 1 (RF1): this was wrong. `b-l6`'s stop commit, `fd6fff7` (delivery passed), landed live and is in `R/b-l6/after/commits.json`; S4 failed only because the driver's watch never set `run.stopCommit`. S4 now reads the recorded commits and passes live; the stand-in carries only B-S and B-F.*
   - B-D: the review named the done items as a range ("done items 1-6"), and the verifier's pattern takes only single items. That is a verifier defect.
 - **Run (c), 1 session (32 of 34):**
   - The T planner (Sonnet 5.5 medium) was shown `change.write`'s Execution direction step, but wrote no section.
@@ -316,7 +316,7 @@ The corrected D12, D14, proposal and tasks 10.3, 10.4, 11.2 and 12.3 were read a
 - **A correction within D14**, which already says "With no direction the section reads 'none'":
   - `plan-readiness` refuses a `design.md` that has no `## Execution direction` section.
   - A missing section then stops the writer before review, instead of after it.
-- **A verifier correction:** B-D accepts a named range. `b-l6` is rescored from its records, with the change disclosed. S4 is reported with the stand-in rows.
+- **A verifier correction:** B-D accepts a named range. `b-l6` is rescored from its records, with the change disclosed. S4 is reported with the stand-in rows. *(Corrected at Change Review round 1: S4 passes live; see RF1 above and `evidence.md`.)*
 - **One repeat of run (c),** at most 1 session (33 of 34). A miss is a failed row returned by name.
 - **Routed:**
   - The helper gap (a change's executor cannot `return`) is recorded for delivery review as a follow-up.

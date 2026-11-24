@@ -22,9 +22,10 @@ export function runStop({name, disposition, cwd = process.cwd(), env = process.e
   if (!place.top) return {refusal: `not-a-checkout (stop): ${cwd} is not in a Git checkout. Nothing was changed.`};
   let wt; try { wt = worktreeVerify(place.primary ?? cwd, name).path; } catch (e) { return {refusal: `wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was changed.`}; }
   const me = caller(env);
-  const found = (find ?? (t => findSessions(t, place.primary, me, env)))(`change ${name}`).sessions ?? [];
-  const sessions = found.map(s => ({...s, file: s.file ?? (() => { try { const r = readSession(s.reference, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } })()}));
-  return executionStop({wt, name, disposition, sessions, close: close ?? ((ref) => AD.stopAndArchive(ref, env))});
+  // each look reads a session's record file once; a look after the closes reads only the sessions it has not seen
+  const files = new Map(), fileOf = s => { if (s.file) return s.file; if (!files.has(s.reference)) files.set(s.reference, (() => { try { const r = readSession(s.reference, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } })()); return files.get(s.reference); };
+  const look = () => ((find ?? (t => findSessions(t, place.primary, me, env)))(`change ${name}`).sessions ?? []).map(s => ({...s, file: fileOf(s)}));
+  return executionStop({wt, name, disposition, sessions: look(), refind: look, close: close ?? ((ref) => AD.stopAndArchive(ref, env))});
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/execution-stop.mjs'), 'execution-stop');

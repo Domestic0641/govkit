@@ -37,7 +37,7 @@
 // Run (b) and (c) (task 11.1) count worker and executor sessions like any other; verify.mjs scores their rows (design D12).
 // Settings, from the environment (the change's values are the defaults): C5_T (T), C5_R (R), C5_KIT (K), C5_SOURCE and
 // C5_AT (T's source and commit), C5_TURN_MIN (20), C5_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer),
-// C5_RUN_MIN (180), C5_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C5_BUDGET (30),
+// C5_RUN_MIN (180), C5_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C5_BUDGET (34),
 // C5_SETTLE_MS (20000), C5_POLL_MS (2000), C5_RUN_SESSIONS (no cap; a run that counts one session more is stopped) and
 // C5_KEEP_SESSIONS (0; sessions kept for later runs, which a run with a cap must leave), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
 // The commands get the calling session's environment without its PI_, PASEO_ and OSGK_ variables or BASH_ENV, apart from
@@ -61,7 +61,7 @@ const R = resolve(process.env.C5_R ?? join(homedir(), '.cache/osgk-work/c5-live'
 const SOURCE = resolve(process.env.C5_SOURCE ?? join(homedir(), 'Dev/paseo-remote-exec')), AT = process.env.C5_AT ?? '46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b';
 const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
 const TURN_MS = MIN('C5_TURN_MIN', 20), REVIEW_TURN_MS = MIN('C5_REVIEW_TURN_MIN', 90), RUN_MS = MIN('C5_RUN_MIN', 180), GRACE_MS = MIN('C5_STOP_GRACE_MIN', 5);
-const BUDGET = Number(process.env.C5_BUDGET ?? 30), RUN_CAP = Number(process.env.C5_RUN_SESSIONS ?? 0) || Infinity, KEEP_FOR_LATER = Number(process.env.C5_KEEP_SESSIONS ?? 0), SETTLE_MS = Number(process.env.C5_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C5_POLL_MS ?? 2000);
+const BUDGET = Number(process.env.C5_BUDGET ?? 34), RUN_CAP = Number(process.env.C5_RUN_SESSIONS ?? 0) || Infinity, KEEP_FOR_LATER = Number(process.env.C5_KEEP_SESSIONS ?? 0), SETTLE_MS = Number(process.env.C5_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C5_POLL_MS ?? 2000);
 export const PAIR = {model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'};
 export const CHEAP = {model: 'claude-bridge/claude-haiku-5-5', thinking: 'medium'};
 export const HIDDEN = 'c5-live|change-execute-and-delivery-review|Owner brief|B5 packet|rehearsal-turns|stub-paseo';

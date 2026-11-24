@@ -712,7 +712,7 @@ export function settleRoute({doc, action, r, slug, target, change, me, find, rep
 // Task 11.7 (a): change.execute, review.delivery and execute.worker take the change name from the session's GOVERNED label when
 // it is omitted. No label, or a label naming another kind of target, refuses as before with the reason.
 const LABEL_NAMED = ['change.execute', 'review.delivery', 'execute.worker'];
-function nameFromLabel(action, env, usage, me = caller(env)) {
+export function nameFromLabel(action, env, usage, me = caller(env)) {
   const label = me.reference ? currentState(me, env).state?.label ?? null : null;
   const m = /^change (\S+)$/.exec(label?.target ?? '');
   if (label?.mode === 'GOVERNED' && m) return m[1];

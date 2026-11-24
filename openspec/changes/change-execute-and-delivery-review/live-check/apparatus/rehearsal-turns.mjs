@@ -203,7 +203,7 @@ function* deliveryReview(wt, name, cd, {isolated}) {
     let out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name}`};
     for (let i = 0; i < 40 && /--poll$/m.test(String(out ?? '')); i++) out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name} --poll`};
   }
-  yield {cmd: `${cd}${setHeader(L, {result: 'pass'})} && ${fill(L, {Lines: [1, 2].map(n => `### done item ${n} · the delivery\nof: entries 1\n- **Result**: pass: done item ${n} is shown by the tasks' evidence entries and the proofs rerun at ${delivery.slice(0, 9)}\n`).join('\n'), Limitations: 'none', 'Self-check': SELF_CHECK})}`};
+  yield {cmd: `${cd}${setHeader(L, {result: 'pass'})} && ${fill(L, {Lines: `### outcome-evidenced · done items\nof: entries 1\n- **Step and product**: done items 1-2.\n- **Result**: pass. ${[1, 2].map(n => `Done ${n}: shown by the tasks' evidence entries and the proofs rerun at ${delivery.slice(0, 9)}.`).join(' ')}\n`, Limitations: 'none', 'Self-check': SELF_CHECK})}`};
   return yield* route('review.delivery', 'delivery passed', '', cd);
 }
 
