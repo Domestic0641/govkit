@@ -363,7 +363,11 @@ Not granted:
 
 ## Specification impact
 
-`skip_specs: true`. No accepted spec under `openspec/specs/` describes K's actions, and today's kit's behaviour is unchanged. K's behaviour is specified here and in F, and proven by the checks and the live proof. Compared with each affected accepted owner: the specs that govern today's completion (`openspec/specs/` for v1's integration and cleanup) describe `.openspec-kit/`, which is unchanged. Each is unchanged and compatible.
+`skip_specs: true`. No accepted spec under `openspec/specs/` describes K's actions, and today's kit's behaviour is unchanged. K's behaviour is specified here and in F, and proven by the checks and the live proof. Compared with each affected accepted owner:
+
+- `change-completion`, `default-branch-integration`, `project-integration-check` and `line-ending-tolerance` describe today's completion, integration, pre-integration check and whitespace policy in `.openspec-kit/`. That code is unchanged. K ports parts of it into a separate tree, which no accepted spec covers. Unchanged and compatible.
+- `change-review` and `governed-review` describe today's review and correction routes, and `live-behaviour-checks` describes live checks run under today's kit. This change runs its own live proof under them and changes none of their rules. Unchanged and compatible.
+- `distribution-boundary` and `toolkit-installation`: K is outside the release payload (`.openspec-kit/distribution.txt`), and nothing is added to the payload. Unchanged and compatible.
 
 ## Agent-behaviour surfaces
 
