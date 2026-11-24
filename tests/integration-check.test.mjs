@@ -408,6 +408,9 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
       "  if (out('.', 'symbolic-ref', 'refs/remotes/origin/HEAD') !== 'refs/remotes/origin/main') process.exit(24);",
       "  if (existsSync(join(out('.', 'rev-parse', '--absolute-git-dir'), 'hooks', 'pre-push'))) process.exit(25);",
       "  if (spawnSync('git', ['config', '--local', '--get', 'core.autocrlf']).status !== 1) process.exit(26);",
+      // A local lfs.storage is carried over; a global-only url rewrite is not copied into local config.
+      "  if (out('.', 'config', '--local', '--get', 'lfs.storage') !== process.env.OSGK_AE3_LFS) process.exit(27);",
+      "  if (spawnSync('git', ['config', '--local', '--get-regexp', '^url\\\\.']).status !== 1) process.exit(28);",
       "}",
     ].join('\n') + '\n');
     put(dir, 'src/file.txt', 'base\n');
@@ -420,6 +423,8 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
     git(dir, 'update-ref', 'refs/remotes/origin/main', base);
     git(dir, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
     git(dir, 'config', 'core.autocrlf', 'input');
+    const lfsStorage = join(storeRoot, 'lfs-elsewhere');
+    git(dir, 'config', 'lfs.storage', lfsStorage);
     mkdirSync(join(dir, '.git/hooks'), { recursive: true });
     writeFileSync(join(dir, '.git/hooks/pre-push'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
     const realState = () => ({ refs: git(dir, 'for-each-ref'), objects: git(dir, 'count-objects', '-v'), worktrees: git(dir, 'worktree', 'list') });
@@ -444,8 +449,14 @@ test('AE-3 a supplied tree sits on the real ref and a local clone of the checked
 
     const cwdFile = join(storeRoot, 'cwd');
     const mergedEnv = { ...process.env, OSGK_AE3_HEAD: base, OSGK_AE3_TREE: mergedTree, OSGK_AE3_MERGED: '1',
-      OSGK_AE3_PRIVATE: '1', OSGK_AE3_ORIGIN: origin, OSGK_AE3_CWDFILE: cwdFile };
-    const record = await runCheck({ root: dir, ref: base, tree: mergedTree, env: mergedEnv, storeEnv });
+      OSGK_AE3_PRIVATE: '1', OSGK_AE3_ORIGIN: origin, OSGK_AE3_CWDFILE: cwdFile, OSGK_AE3_LFS: lfsStorage };
+    // A rewrite that exists only in the isolated global config.
+    const globalConfig = process.env.GIT_CONFIG_GLOBAL;
+    const globalBefore = readFileSync(globalConfig, 'utf8');
+    writeFileSync(globalConfig, `${globalBefore}[url "https://example.invalid/rewritten/"]\n    insteadOf = https://example.invalid/original/\n`);
+    let record;
+    try { record = await runCheck({ root: dir, ref: base, tree: mergedTree, env: mergedEnv, storeEnv }); }
+    finally { writeFileSync(globalConfig, globalBefore); }
     assert.equal(record.status, 'pass', JSON.stringify(record));
     assert.equal(record.treeId, mergedTree);
     assert.equal(record.ref, base);

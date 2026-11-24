@@ -283,13 +283,19 @@ async function preparePrivateRepository({root, store, ref, treeId, env}) {
     if (plain.length > 0) privately(['update-ref', '--stdin'], {input: plain.map(([oid, name]) => `create ${name} ${oid}\n`).join('')});
     for (const [, name, target] of refs.filter(([, , target]) => target)) privately(['symbolic-ref', name, target]);
 
-    const settings = git(root, ['config', '-z', '--get-regexp', '^(remote|url)\\.'], store.options);
-    if (settings.error) throw settings.error;
-    for (const entry of (settings.stdout ?? '').split('\0').filter(Boolean)) {
+    // Local settings only: global and system values still apply to the private
+    // repository, so copying them would add them twice. Exit status 1 means no match.
+    const local = (args) => {
+      const found = git(root, ['config', '--local', ...args], store.options);
+      if (found.error || (found.status !== 0 && found.status !== 1)) throw found.error ?? new Error(`git-config-failed:${found.status}`);
+      return found.status === 0 ? found.stdout ?? '' : '';
+    };
+    for (const entry of local(['-z', '--get-regexp', '^(remote|url)\\.']).split('\0').filter(Boolean)) {
       const newline = entry.indexOf('\n');
       privately(['config', '--add', newline < 0 ? entry : entry.slice(0, newline), newline < 0 ? '' : entry.slice(newline + 1)]);
     }
-    privately(['config', 'lfs.storage', join(commonDirectory, 'lfs')]);
+    const localLfs = local(['--get', 'lfs.storage']).replace(/\n$/u, '');
+    privately(['config', 'lfs.storage', localLfs || join(commonDirectory, 'lfs')]);
 
     privately(['update-ref', '--no-deref', 'HEAD', ref]);
     privately(['read-tree', '--reset', '-u', treeId]);

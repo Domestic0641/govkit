@@ -193,24 +193,31 @@ The private repository carries over:
 
 - your refs, including symbolic refs such as `refs/remotes/origin/HEAD`, so
   `origin/<default branch>` and tags resolve;
-- the `remote.*` and `url.*` settings of your repository;
-- `lfs.storage`, set to your repository's LFS store, so Git LFS finds local
-  objects.
+- the `remote.*` and `url.*` settings from your repository's own (local)
+  config; global and system settings still apply as usual;
+- `lfs.storage`: your repository's local value when set, otherwise your
+  repository's LFS store, so Git LFS finds local objects.
 
 It does not carry over:
 
-- hooks, because the private repository has none;
-- other repository-level settings, such as `core.autocrlf`, filters other than
-  LFS and `user.*`; global and system settings still apply;
+- your repository's hooks: they do not run, though a global `core.hooksPath`
+  still applies;
+- your repository's other local settings, such as `core.autocrlf`, `user.*` and
+  every `filter.*` setting. A Git LFS filter installed only locally
+  (`git lfs install --local`) is therefore not carried over; LFS content is
+  checked out when the filter is in your global or system config, the usual
+  setup;
 - relative remote URLs: they are copied as written and resolve against the
   private repository, not yours.
 
 A check that looks at `git worktree list` or at your repository's own `.git`
 path sees a different layout here: there is no linked worktree.
 
-A project's check must not rely on other inherited repository-selecting
-variables (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`,
-`GIT_NAMESPACE`, `GIT_PREFIX`); clear them at the start of the test session. If
+A project's check must not rely on inherited repository-selecting variables
+(`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`,
+`GIT_NAMESPACE`, `GIT_PREFIX`); clear them at the start of the test session.
+Object-store variables that your own environment sets are passed through
+unchanged; only the Kit no longer sets them. If
 it wraps `subprocess.Popen` or a similar entry point to do this, keep it a
 class so code that subclasses or type-checks it still works.
 

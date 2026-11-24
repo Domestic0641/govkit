@@ -35,3 +35,18 @@
 - Suite mode: `full` ("`.openspec-kit/bin/openspec-archive-rehearsal.mjs` is outside the untested paths"), so `./osgk-test` was not run separately. The test-rules lane line reports 142.0 s of a 120 s budget (over budget, under the 240 s timeout; a report, not a failure).
 - An earlier run on the first working commit (`2cc3234fe`, amended away) failed on the `clone` test rule; fixed and recorded under "2.2 correction" above.
 - Spec reconciliation: `project-integration-check` delta modified for the temporary-store requirement; `change-completion` delta wording changed from "detached worktree" to private temporary repository and checkout in the two named scenarios. Delivery matches the reviewed `skip_specs` classification (no new behaviour beyond the deltas).
+
+## 5.1 Local settings and local lfs.storage (CR1-1, CR1-2)
+
+- `preparePrivateRepository` now reads `remote.*`/`url.*` with `git config --local -z --get-regexp` and `lfs.storage` with `git config --local --get`; exit status other than 0 or 1 (or a spawn error) fails the build. `lfs.storage` is the real local value when set, otherwise `<common dir>/lfs`.
+- AE-3 test extended: the fixture sets a local `lfs.storage` (carried over, exit 27 otherwise) and the isolated global config gets a `url.<base>.insteadOf` that must not appear in the private repository's local config (exit 28 otherwise); the global file is restored in `finally`. Against the pre-correction library the test fails (exit 27); with the correction `node --import ./tests/support/git-isolation.mjs --test tests/integration-check.test.mjs`: 26 pass, 0 fail. `node scripts/test-rules.mjs --check`: passed.
+
+## 5.2 Documentation corrections (CR1-1, CR1-2, CR1-3)
+
+- `.openspec-kit/docs/pre-integration-check.md` "The Git environment the check runs in": settings are read from your repository's own (local) config; `lfs.storage` is the local value when set; hooks do not run though a global `core.hooksPath` still applies; the "not carried over" list is split into hooks, other local settings (including every `filter.*`, so a locally installed LFS filter, with LFS content checked out when the filter is in global or system config) and relative remote URLs; the inherited-variables paragraph drops "other" and says object-store variables set by your own environment pass through unchanged. Reads consistently with design Decisions 1, 3 and 4.
+- Same-context rewrite: the edit is a bounded revision of reference prose; reread against design Decisions 1, 3, 4 and the three findings; no meaning change from the plan.
+
+## 5.3 Rerun after the round 1 corrections
+
+- `node --import ./tests/support/git-isolation.mjs --test tests/openspec-archive-rehearsal.test.mjs`: 4 pass, 0 fail.
+- `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change isolate-integration-check-git-env --target-ref main --run-integration-check --json` on `dda39c2eb` (tasks 5.1 and 5.2 committed): `status: passed`, `integrationCheck.status: pass`, 2 m 40 s wall. The Kit's own declared check ran in the private repository. Suite mode as in 4.1 (full); `./osgk-test` not needed.
