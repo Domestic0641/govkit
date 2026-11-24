@@ -5,6 +5,9 @@
 # that meant Fable 5.2 low, "Yes fable low." The planner, executor and change
 # reviewer pairs are the ones the planning preview recommended and the owner
 # approved with it. Every Claude model uses the claude-bridge provider.
+# On 2026-11-24, during live run (d), the owner switched the live-check pair:
+# "please switch all the next live sessions to deepseek/deepseek flash 4.1",
+# then "i want to use this now". Run (d) on the earlier pair was stopped.
 # - planner: this planner session, and the presiding session of Plan Review and
 #   Change Review. Opus 5.5 medium. The isolated Stage 1 change reviewer stays
 #   with the planner role, as in C4's and C5's overlays.
@@ -51,5 +54,5 @@ roles:
   live-check:
     workflows: []
     default:
-      model: openrouter/~deepseek/deepseek-flash-latest
+      model: openrouter/deepseek/deepseek-v4.1-flash-1017
       thinking: low

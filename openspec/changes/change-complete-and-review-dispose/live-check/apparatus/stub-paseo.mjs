@@ -144,7 +144,7 @@ if (c1 === 'workspace' && c2 === 'ls') out([...(process.env.STUB_NO_WS ? [] : [{
 if (c1 === 'workspace' && c2 === 'create') { const w = {workspaceId: `wks_${ws().length + 1}`, project: 'stub-project', name: opt('--title'), cwd: opt('--path')}; writeJson(join(HOME, 'workspaces.json'), [...ws(), w]); out(w); }
 if (c1 === 'workspace' && c2 === 'archive') { writeJson(join(HOME, 'workspaces.json'), ws().filter(w => w.workspaceId !== a[2])); out('archived'); }
 if (c1 === 'provider' && c2 === 'ls') out([{provider: 'pi', status: 'available'}, ...(process.env.STUB_NO_REVIEWER ? [] : [{provider: 'pi-reviewer', status: 'available'}])]);
-if (c1 === 'provider' && c2 === 'models') out([{id: 'openrouter/~deepseek/deepseek-flash-latest', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-sonnet-5-5', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-haiku-5-5', thinkingOptionIds: ['low', 'medium', 'high']}]);
+if (c1 === 'provider' && c2 === 'models') out([{id: 'openrouter/deepseek/deepseek-v4.1-flash-1017', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-sonnet-5-5', thinkingOptionIds: ['low', 'medium', 'high']}, {id: 'claude-bridge/claude-haiku-5-5', thinkingOptionIds: ['low', 'medium', 'high']}]);
 if (c1 === 'run') {
   const n = readdirSync(join(HOME, 'agents')).length + 1, id = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
   // as Paseo: with no --workspace, an agent-scoped caller's session goes to the caller's workspace, whatever --cwd says

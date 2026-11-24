@@ -30,6 +30,7 @@ The owner confirmed the meaning below on 2026-11-24 in Pi session `01a20b8a-79e2
 2. "Yes fable low." This settles the plan reviewer as Fable 5.2 low.
 3. "Approve and recommended and ask fable low for feedback On which helpers, which whether the existing helpers should be convorted, whether they should be rebuilt, and what additional candidate helpers should be added at this stage versus deferred. to later." This approved the recommendations and asked for the advisory review.
 4. "Appprve as recommended . Alps make sure as pert of love tests you look for failed command calls and issues agents have with commands … I saw that in the last chnage and we tried to mitigate". This adopted the review as recommended and added the command-failure scan to the live tests.
+5. "please switch all the next live sessions to deepseek/deepseek flash 4.1", then, offered a choice between stopping run (d) and letting it finish, "i want to use this now". Every live-test session from then on runs on `openrouter/deepseek/deepseek-v4.1-flash-1017` low. Run (d) on the earlier pair was stopped and is kept on record.
 
 **Outcome, one change `change-complete-and-review-dispose`:**
 
@@ -81,7 +82,7 @@ The owner confirmed the meaning below on 2026-11-24 in Pi session `01a20b8a-79e2
   - plan reviewer: Fable 5.2 low;
   - executor: Opus 5.5 low;
   - change reviewer: the planner's pair;
-  - every live-test session: `openrouter/~deepseek/deepseek-flash-latest` low.
+  - every live-test session: `openrouter/deepseek/deepseek-v4.1-flash-1017` (DeepSeek V4.1 Flash) low. This was `openrouter/~deepseek/deepseek-flash-latest` until the owner's switch during live run (d), confirmation 5.
   The owner accepted two risks with the live-test model: a cheaper model may miss rows, and a miss is a result; T's content goes to OpenRouter, and T holds no private data.
 - Change Execute once Plan Review returns the plan stable. The owner did not say "plan only".
 - The effect envelope in [`design.md`](design.md):

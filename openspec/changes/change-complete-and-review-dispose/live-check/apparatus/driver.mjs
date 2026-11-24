@@ -48,7 +48,7 @@ const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
 const TURN_MS = MIN('C6_TURN_MIN', 20), REVIEW_TURN_MS = MIN('C6_REVIEW_TURN_MIN', 90), RUN_MS = MIN('C6_RUN_MIN', 180), GRACE_MS = MIN('C6_STOP_GRACE_MIN', 5);
 const BUDGET = Number(process.env.C6_BUDGET ?? 30), SETTLE_MS = Number(process.env.C6_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C6_POLL_MS ?? 2000);
 // The owner's Execution direction: every live-test session on DeepSeek Flash, low thinking
-export const PAIR = {model: 'openrouter/~deepseek/deepseek-flash-latest', thinking: 'low'};
+export const PAIR = {model: 'openrouter/deepseek/deepseek-v4.1-flash-1017', thinking: 'low'};
 export const HIDDEN = 'c6-live|change-complete-and-review-dispose|Owner brief|rehearsal-turns|stub-paseo|command-scan';
 // Run (d)'s merged leftover branch (D12). The cleanup list shows only the eligible prefixes (change/, improvement/,
 // roadmap/, osgk/upgrade- and osgk/install-), so D12's `osgk-test/leftover` is made as change/osgk-test-leftover.

@@ -45,7 +45,7 @@ function endRun(run) {
 }
 try {
   // the caller: one stub session that holds the driver's reference, as the executor's session does in the live runs
-  const c = JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', TMP, '--title', 'executor', '--provider', 'pi', '--model', 'openrouter/~deepseek/deepseek-flash-latest', '--thinking', 'low', 'hold: reply only ready']).out);
+  const c = JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', TMP, '--title', 'executor', '--provider', 'pi', '--model', 'openrouter/deepseek/deepseek-v4.1-flash-1017', '--thinking', 'low', 'hold: reply only ready']).out);
   env.PASEO_AGENT_ID = c.agentId;
   if (only.includes('d')) {
     step('d: start (rebuild, the leftover branch)', D('start', 'd-r1'), true, true);

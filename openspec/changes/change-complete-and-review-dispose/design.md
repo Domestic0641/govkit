@@ -6,7 +6,7 @@ Short names, as in [`proposal.md`](proposal.md): **K** (`openspec-kit2/`), **F**
 - **the base**: `3908fa9a9`, the commit this change branches from (`main` after C5's reconciliation, `affe04829`).
 - **the review**: the advisory helper review, [`support/helper-review.md`](support/helper-review.md), adopted as recommended. "Review §n" names its sections.
 - **the marks**: the M3 marks left for C6 (`node K/bin/trace.mjs owner`, "Marked mechanics", C6): `change.complete` `ready-to-archive` 1–3 and `record-completion` 1–16; `review.dispose` `read-open-items` 1–2 and `correction-reach` 1–14.
-- **the live-check pair**: `openrouter/~deepseek/deepseek-flash-latest` low ([`model-roles.yaml`](model-roles.yaml), role `live-check`).
+- **the live-check pair**: `openrouter/deepseek/deepseek-v4.1-flash-1017` low ([`model-roles.yaml`](model-roles.yaml), role `live-check`).
 - **the checked tree**: the tree `integration-check` ran on at `links-and-integration-check`, before the completion entry was written.
 - **the practice result**: the one file `openspec-archive-rehearsal` saves outside the repository (D3).
 - **the ledger**: the change ledger, `openspec/changes/<name>/ledger.md`, or after the archive `openspec/changes/archive/<dated name>/ledger.md`.
@@ -364,7 +364,8 @@ Each hit records the session, the call, the command and the output's first lines
 
 The owner's words (Pi session `01a20b8a-79e2-7789-ba12-62dbf35ab937`, 2026-11-24):
 
-- "use deepseek for live tests": every live-test session runs on `openrouter/~deepseek/deepseek-flash-latest` low.
+- "use deepseek for live tests": every live-test session runs on DeepSeek, low.
+- "please switch all the next live sessions to deepseek/deepseek flash 4.1" and "i want to use this now" (confirmation 5, during run (d)): the pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low. Run (d)'s first attempt, on `openrouter/~deepseek/deepseek-flash-latest`, was stopped at `change.execute` and is kept as a stopped run, not a verdict.
 - "make sure as pert of love tests you look for failed command calls and issues agents have with commands … I saw that in the last chnage and we tried to mitigate": the scan and table of D12, on every live run.
 
 The other sessions of this change use the pairs in [`model-roles.yaml`](model-roles.yaml), approved by the owner: Fable 5.2 low as plan reviewer, Opus 5.5 low as executor. The planner's realization adds nothing that binds.
