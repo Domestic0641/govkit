@@ -18,8 +18,8 @@ set.
 
 ## 3. `check-session` and `check-interface` (D3, D4)
 
-- [ ] 3.1 Rework `check-session` 21 and any selected `check-session` group against its recorded cause (D1). For fixture builds use D3: a per-group template, a fresh per-case copy with the linked worktree added or repaired inside the copy, per-case change names kept. Proof: inventory matches; each case's worktree resolves inside its own copy; `check-all session` passes.
-- [ ] 3.2 Rework `check-interface` 7 and any selected `check-interface` group against its recorded cause: for group 7, add an injection point for the hard-coded 2 s polling in `session.mjs` (D4, default unchanged) and replace the `sleep 0.25` loops. Proof: inventory matches; group 9's captured-output set did not shrink; `check-all interface` passes.
+- [x] 3.1 Rework `check-session` 21 and any selected `check-session` group against its recorded cause (D1). For fixture builds use D3: a per-group template, a fresh per-case copy with the linked worktree added or repaired inside the copy, per-case change names kept. Proof: inventory matches; each case's worktree resolves inside its own copy; `check-all session` passes.
+- [x] 3.2 Rework `check-interface` 7 and any selected `check-interface` group against its recorded cause: for group 7, add an injection point for the hard-coded 2 s polling in `session.mjs` (D4, default unchanged) and replace the `sleep 0.25` loops. Proof: inventory matches; group 9's captured-output set did not shrink; `check-all interface` passes.
 
 ## 4. `check-records`, `check-actions` and any other selected group (D3, D4)
 

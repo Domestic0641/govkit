@@ -99,3 +99,16 @@ Inventory of assertion sites per group before any rework: `evidence/inventory-be
 Solo time and spawn counts for each group are in the profile table above. Process spawns dominate every group (`spawnSync` is 85-99% of each CPU profile except session 12); a spawn costs about 2.8 ms from a small parent and 12 ms or more from a 200 MB parent.
 
 `check-interface` group 9 before the rework: `evidence/group9-before.txt`: 106 captured operation outputs from 16 commands (`bin/model-roles.mjs` with no args, `--frob`, `--help`, `--profile`; `bin/osgk.mjs model-roles` and `session`; `bin/session.mjs` with no args, branch, close, find, frob, read, return, send, start, wait). The rework must keep these.
+
+## Task 3.1: check-session
+
+- Change: group 21's `begin` now sets `PI_CODING_AGENT_SESSION_DIR` to a folder inside the group's temporary folder. It had been scanning the real `~/.pi/agent/sessions` (24 s of 65 s). Group 21 went from about 61 s to 34.5 s solo. No assertion changed.
+- Not reworked, with the reason: group 12 (55 s) is the 50-start race (10 pairs × 5 rounds of real concurrent processes, plus the bypassed copy that must show two winners). The concurrent real processes are the claim; shortening or faking them would weaken it. Its 29 s of idle is the rounds' own process waits.
+- D3 templates for the repository fixture were not applied to group 21: fixture builds are 22% of its git calls and the profile shows the stub node starts, not the builds, dominate.
+- Inventory: every group of every checker is identical to `evidence/inventory-before.json` (0 differences).
+- `check-all session records:8` passes: `evidence/after-3.txt` (session 163.5 s vs 243.1 s before; records 8 passes). Host load during the run was about 3.
+
+## Task 3.2: check-interface
+
+- Tried: an `OSGK_CLOSE_POLL_MS` injection point in `session.mjs` (default 2000) and replacing the `sleep 0.25` loops in group 7 with 25 ms waits. Group 7 took 22.8 s with the change against 21.4 s without it: the polling is not the cause (the profile shows 491 stub/session node starts). The change was reverted; no production code was changed.
+- Group 9's captured-output set is unchanged (nothing in `check-interface` was edited): 106 outputs from the same 16 commands.
