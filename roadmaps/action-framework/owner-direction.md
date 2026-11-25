@@ -304,3 +304,35 @@ roadmap carries this as items O1, O2 and O3.
 The owner gave this direction in the R2b change review session on
 2026-11-25, from an External Advisory packet, and approved the roadmap
 preview in the roadmap session that wrote this section.
+
+## C7 split into C7a and C7b (owner, 2026-11-25)
+
+C7's Change Initiate found that C7 needs two changes in sequence. The
+owner's promotion decision is a real stop between proving v2 and
+replacing v1. Without the split, the spec rewrite would be planned
+before that decision.
+
+- **The split.** The owner agreed ("I agree."). C7a proves v2 on the kit
+  that would ship and ends with the promotion decision. C7b is the
+  cutover.
+- **Fixes bundled into C7a.** The owner asked for "any reasonably scoped
+  post cutover fixes that can be safely bundled and addressed in c7a".
+  The owner then confirmed two groups:
+  - the correctness and authority fixes R2b left open (group 1);
+  - four savings pulled forward from O1 (group 2): `record-header`
+    knowing the session, a card in one part, whitespace caught when the
+    plan or tasks are written, and `change.execute --done`.
+- **What this revises.** The section above says "R2b and C7 finish
+  without the built actions being rewritten first", and the roadmap said
+  no item before cutover builds O1's savings except R2b's three. Group 2
+  is a second exception. The fixes change only commands, messages or
+  card wording; no action boundary, route, owner stop, review isolation
+  rule, or record or archive format changes.
+- **Windows.** v2 has no Windows entry point. The owner decided that
+  Windows support can come after cutover ("can come after cutover"), so
+  neither C7a nor C7b runs Windows.
+
+The owner confirmed this in C7's Change Initiate session (`a5f5f621`),
+which carried out the Roadmap Develop run after the launched roadmap
+session failed on the kit's 128 KiB roadmap-size limit (raised to 1 MiB
+by an owner-approved DIRECT change, `3c57469f6`).
