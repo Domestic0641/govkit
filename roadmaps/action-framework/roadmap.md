@@ -2011,6 +2011,10 @@ the follow-up helper and cleanup.
     Sb, R2a and R2b, and a direct v1-versus-v2 comparison. R2b's
     unbroken run is the comparison's v2 side.
   - There is no selector, so cutover is a straight replacement.
+- **Carried from C6 (owner, 2026-11-25).** C6 built only local-only cleanup, and ran no live publishing or Windows run. This change takes:
+  - `branch-cleanup`'s published mode: deleting the remote `change/<name>` branch, and publishing `archive/change/<name>` before a withdrawn change's branch is deleted. Until then, C6's cleanup keeps and reports a remote change branch, and refuses `published-branch` for a withdrawn one;
+  - a live run of the publishing path and the GitHub policy;
+  - the Windows runs.
 - **Primary real-use proof:** After cutover:
   - the kit's next real governed work runs on v2;
   - no kit path runs the old skills;

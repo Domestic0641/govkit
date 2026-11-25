@@ -5,6 +5,36 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C6 completion reconciliation (2026-11-25)
+
+- **Source:** Change Complete for
+  [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/)
+  (item C6), integrated as `d22100946` on `main`. Its proposal and
+  owner confirmation 6 sent three things to C7: `branch-cleanup`'s
+  published mode, a live publishing run with the GitHub policy, and the
+  Windows runs. C7's entry named none of them.
+- **Owner confirmation:** the session previewed one added C7 bullet,
+  naming the three, with nothing else changed, then review and
+  publication. The owner answered "Approve".
+- **Changes in `roadmap.md`:** C7 gains "Carried from C6". C6's Done
+  status was set by Change Complete.
+- **Not changed:** the objective, the sequence (R2b, then C7), every
+  other item, and C7's dependencies and boundaries. The two improvements
+  captured during C6 (command usability from the live scans, and
+  `change.propose` closing an idea over an open follow-up) are still
+  awaiting the owner's approval of their capture. They are not
+  placed on the roadmap here.
+- **Improvement packets:** none of the nine active packets is used.
+- **Review:** automatic entry from this Authoring; coverage `bounded`;
+  Verification rigor; context-integrated.
+  - **Checked:** the bullet against C6's proposal ("Deferred or kept
+    dropped", the C7 limits), design D4 and D5 after Change Update
+    `c66ef44b6`, and `findings.md` (FI4, owner confirmation 6); the
+    wording matches the built refusal `published-branch (stop)` and the
+    kept remote branch; the bullet sits before C7's real-use proof; no
+    link is added.
+  - **Findings:** none. **Result:** stable.
+
 ## C5 completion reconciliation (2026-11-24)
 
 - **Source:** Change Complete for
