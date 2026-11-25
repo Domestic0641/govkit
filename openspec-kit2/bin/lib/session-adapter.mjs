@@ -3,7 +3,7 @@
 // and makes the Paseo calls. The commands that use it (`session-label`, `session`, `follow-up`, `given`) name no harness.
 // Under Paseo the reference is `PASEO_AGENT_ID`; with no Paseo it is Pi's session id. `paseo` is found on PATH, or at
 // OSGK_PASEO_CLI. Node built-ins only.
-import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync, unlinkSync, statSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync, chmodSync, unlinkSync, statSync, openSync, readSync, closeSync} from 'node:fs';
 import {homedir, tmpdir, userInfo} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -86,30 +86,61 @@ export function sessionsRoot(env = process.env) {
 }
 // The session file of another session: among the files whose header `cwd` is the session's place, the one whose
 // osgk.session entry carries the reference. null when none has (the session has stored no state).
-export function findSessionFile(reference, place, env = process.env) {
-  const root = sessionsRoot(env);
+// Only the first line of one file per folder is read to find the place's folder (R2b: reading each folder's first file
+// whole read about 450 MB per lookup). Inside withPaseoCache the place's files are indexed once, so a lookup of several
+// sessions reads each file at most once.
+const headerLine = path => {
+  let fd; try { fd = openSync(path, 'r'); } catch { return null; }
+  try {
+    const buf = Buffer.alloc(65536); let text = '', pos = 0;
+    for (;;) { const n = readSync(fd, buf, 0, buf.length, pos); if (n <= 0) return text; const i = buf.subarray(0, n).indexOf(10); text += buf.subarray(0, i < 0 ? n : i).toString('utf8'); if (i >= 0) return text; pos += n; }
+  } catch { return null; } finally { closeSync(fd); }
+};
+function placeIndex(root, place) {
+  const key = `files:${root}\u0000${place}`;
+  if (cache?.has(key)) return cache.get(key);
+  const index = new Map();   // reference -> the last file, in folder order, whose osgk.session entry carries it
   let dirs = []; try { dirs = readdirSync(root); } catch { return null; }
-  let found = null;
   for (const d of dirs) {
     let files = []; try { files = readdirSync(join(root, d)).filter(f => f.endsWith('.jsonl')); } catch { continue; }
+    let here = false;
     for (const f of files) {
       const path = join(root, d, f);
+      if (!here) { const first = headerLine(path); if (first === null) continue; try { if (place && JSON.parse(first).cwd !== place) break; } catch { continue; } here = true; }   // one folder holds one place's files
       let text; try { text = readFileSync(path, 'utf8'); } catch { continue; }
-      const first = text.slice(0, text.indexOf('\n') < 0 ? text.length : text.indexOf('\n'));
-      try { if (place && JSON.parse(first).cwd !== place) break; } catch { continue; }   // one folder holds one place's files
-      if (!text.includes(ENTRY_TYPE) || !text.includes(JSON.stringify(reference))) continue;
-      if (readEntries(path).some(e => e.type === 'custom' && e.customType === ENTRY_TYPE && e.data?.reference === reference)) found = path;
+      if (!text.includes(ENTRY_TYPE)) continue;
+      for (const line of text.split('\n')) {
+        if (!line.includes(ENTRY_TYPE)) continue;
+        try { const e = JSON.parse(line); if (e.type === 'custom' && e.customType === ENTRY_TYPE && e.data?.reference) index.set(e.data.reference, path); } catch {}
+      }
     }
   }
-  return found;
+  if (cache) cache.set(key, index);
+  return index;
+}
+export function findSessionFile(reference, place, env = process.env) {
+  const index = placeIndex(sessionsRoot(env), place);
+  return index?.get(reference) ?? null;
 }
 
 // Paseo. Each call returns {ok, out, err}.
+// Inside withPaseoCache(fn), a read-only call (a list, inspect or logs) with the same arguments reuses the first answer:
+// one session lookup asked `paseo ls` up to 19 times at about 1.3 s each (R2b u-2). Outside it nothing is cached. Any
+// other call (run, send, label, archive, stop…) may change what a list shows, so it clears the cache, as does sleepMs.
+const READ_ONLY = a => a[0] === 'ls' || a[0] === 'inspect' || a[0] === 'logs' || (['workspace', 'project', 'provider'].includes(a[0]) && ['ls', 'models'].includes(a[1]));
+let cache = null;
+export const withHostCache = fn => withPaseoCache(fn);
+export function withPaseoCache(fn) { if (cache) return fn(); cache = new Map(); try { return fn(); } finally { cache = null; } }
 export function paseo(args, env = process.env) {
+  const cli = env.OSGK_PASEO_CLI || 'paseo', ro = READ_ONLY(args), key = cache && ro ? JSON.stringify([cli, args]) : null;
+  if (key && cache.has(key)) return cache.get(key);
+  if (cache && !ro) cache.clear();
   const timeout = Number(env.OSGK_PASEO_TIMEOUT_MS) || 60000;
-  const r = spawnSync(env.OSGK_PASEO_CLI || 'paseo', args, {encoding: 'utf8', env, timeout, killSignal: 'SIGKILL'});
+  const r = spawnSync(cli, args, {encoding: 'utf8', env, timeout, killSignal: 'SIGKILL'});
   const unknown = r.error?.code === 'ETIMEDOUT' || r.signal !== null && r.signal !== undefined;
-  return {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim(), unknown};
+  const out = {ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim(), unknown};
+  if (key && out.ok && !unknown) cache.set(key, out);
+  return out;
 }
 export const labelPairs = state => {
   const l = state?.label ?? {};
@@ -119,7 +150,8 @@ export const labelPairs = state => {
 };
 // Is this session one of Paseo's sessions with the label? (Paseo's lists filter by a label and do not print labels;
 // `-g` lists every project's sessions, C4 D16 item 6.)
-export const hasLabel = (id, key, value, env = process.env) => (json(paseo(['ls', '--all', '-g', '--json', '--label', `${key}=${labelValue(value)}`], env)) ?? []).some(x => x.id === id);
+export const hasLabel = (id, key, value, env = process.env) => { const st = agentStore(env); if (st) return st.get(id)?.labels?.[key] === labelValue(value); return hasLabelNow(id, key, value, env); };
+const hasLabelNow = (id, key, value, env) => (json(paseo(['ls', '--all', '-g', '--json', '--label', `${key}=${labelValue(value)}`], env)) ?? []).some(x => x.id === id);
 // A Paseo label value: no spaces or commas (`idea one` is written `idea-one`); find asks in the same form.
 export const labelValue = v => String(v ?? '').trim().replace(/[\s,]+/g, '-');
 // Copies the name and the label keys to Paseo. Returns null, or one line saying the copy failed (the copy is never the record).
@@ -132,13 +164,46 @@ export function hostCopy(id, state, name, env = process.env) {
 }
 const json = r => { try { return JSON.parse(r.out); } catch { return null; } };
 // One session as Paseo reports it: state, place, pair and parent. state is missing when Paseo does not know it.
-export function hostSession(id, env = process.env) {
+// Paseo's agent store (R2b, the slow routes): one JSON file per session under <home>/agents/<folder>/<id>.json, holding the
+// labels, status, archive time, folder, model and title that `paseo ls` and `inspect` print. Each Paseo call costs at least
+// 0.7 s; reading the store costs about 0.2 s for 5,000 sessions. Read only inside withPaseoCache, only when OSGK_PASEO_CLI is
+// not set (a stub CLI means a test) or OSGK_PASEO_STORE names the folder, and only files of the known form; null when it
+// cannot be read, and every caller then asks Paseo as before. Commands that change something always go through Paseo.
+export function agentStore(env = process.env) {
+  if (!cache) return null;
+  const dir = env.OSGK_PASEO_STORE || (env.OSGK_PASEO_CLI ? null : join(homedir(), '.paseo', 'agents'));
+  if (!dir) return null;
+  const key = `store:${dir}`;
+  if (cache.has(key)) return cache.get(key);
+  let st = new Map();
+  try {
+    for (const d of readdirSync(dir)) {
+      let files = []; try { files = readdirSync(join(dir, d)).filter(f => f.endsWith('.json')); } catch { continue; }
+      for (const f of files) {
+        let a; try { a = JSON.parse(readFileSync(join(dir, d, f), 'utf8')); } catch { continue; }
+        if (typeof a?.id !== 'string' || typeof a.cwd !== 'string' || typeof a.lastStatus !== 'string' || !a.labels || typeof a.labels !== 'object') continue;
+        st.set(a.id, {id: a.id, title: a.title ?? null, status: a.lastStatus, archived: a.archivedAt != null, cwd: a.cwd, labels: a.labels,
+          provider: a.provider ?? null, model: a.runtimeInfo?.model ?? a.config?.model ?? '-', thinking: a.runtimeInfo?.thinkingOptionId ?? a.config?.thinkingOptionId ?? 'auto'});   // as `inspect` prints them
+      }
+    }
+  } catch { st = null; }
+  if (st && !st.size) st = null;
+  cache.set(key, st);
+  return st;
+}
+// {listed: true}, inside withPaseoCache: read from Paseo's agent store when it can be read (agentStore), with the parent from
+// its label; otherwise Paseo is asked for this one session, as outside the cache.
+export function hostSession(id, env = process.env, {listed = false} = {}) {
+  const st = listed ? agentStore(env) : null, x = st?.get(id);
+  if (x) return {state: x.archived ? 'closed' : ['running', 'idle', 'closed'].includes(x.status) ? x.status : String(x.status ?? 'missing'),
+    place: x.cwd, pair: `${x.provider}/${x.model} ${x.thinking}`.trim(), parent: x.labels['paseo.parent-agent-id'] ?? null};
   const r = paseo(['inspect', id, '--json'], env), d = r.ok ? json(r) : null;
   if (!d) return {state: 'missing'};
   return {state: d.Archived ? 'closed' : d.Status === 'running' ? 'running' : d.Status === 'idle' ? 'idle' : String(d.Status ?? 'missing'),
     place: d.Cwd ?? null, pair: d.Model ? `${d.Provider}/${d.Model} ${d.Thinking ?? ''}`.trim() : null, parent: d.ParentAgentId ?? null};
 }
 export function hostName(id, env = process.env) {
+  const st = agentStore(env); if (st?.has(id)) return st.get(id).title;
   const list = json(paseo(['ls', '--all', '-g', '--json'], env)) ?? [];
   return list.find(x => x.id === id)?.name ?? null;
 }
@@ -147,6 +212,7 @@ export function hostOpen(env = process.env) {
   return (json(paseo(['ls', '-g', '--json'], env)) ?? []).map(x => ({reference: x.id, place: x.cwd ?? null}));
 }
 export function hostByTarget(target, env = process.env) {
+  const st = agentStore(env); if (st) return [...st.values()].filter(a => a.labels['osgk-target'] === labelValue(target)).map(a => a.id);
   return (json(paseo(['ls', '--all', '-g', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
 }
 // The last reply: the text of the last assistant message after the last owner message, read from the session's record
@@ -389,7 +455,7 @@ export function endedInError(file) {
 }
 export const stop = (reference, env = process.env) => paseo(['stop', reference], env).ok;
 export const rename = (reference, name, env = process.env) => paseo(['agent', 'update', reference, '--name', name], env).ok;
-export const sleepMs = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+export const sleepMs = ms => { cache?.clear(); return Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
 // The repository a folder belongs to (its common Git directory), to keep a return in one repository.
 export function commonDir(dir) {
   const r = spawnSync('git', ['-C', dir, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'});

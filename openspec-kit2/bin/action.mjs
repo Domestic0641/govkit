@@ -12,7 +12,7 @@ import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
-import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
+import {caller, currentState, isReady, store, withHostCache} from './lib/session-adapter.mjs';
 import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
@@ -850,7 +850,10 @@ export async function stepCommand({action, rest, si, env = process.env, cwd = pr
   return {out: r.output, exit: r.exit ?? 0};
 }
 
-export function main(argv, env = process.env) {
+// One command, one cache of the harness's answers (R2b): a route or a start looks up the target's sessions several times.
+// The session adapter clears it on any call that may change what the harness shows.
+export function main(argv, env = process.env) { return withHostCache(() => mainNow(argv, env)); }
+function mainNow(argv, env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
   if (!ACTIONS.includes(action)) throw new Refusal(`not-built (stop): osgk ${action} is not built yet.`);

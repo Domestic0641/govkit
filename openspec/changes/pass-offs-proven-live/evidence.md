@@ -580,3 +580,64 @@ T reset: `test-env reset` put T back to its fixture `4b92f0018`, and `test-env c
 
 - `node K/bin/check-all.mjs`: exit 0. Every checker reports 0 problems: framework, trace, interface, records, session, actions, server, complete (20 groups) and execute (16 case groups).
 - `node K/bin/trace.mjs check`: 0 problems.
+
+## 8.8 Run u-2 (live repeat of run u)
+
+- **Before the run:** run u's original kept refs, which u-2 overwrites in `R/x-refs.json`: change `refuse-com0-lpt0`; x1 `1d5a10a762a27f6ee4d5a8433a036a419e2255a2`, x2 `fb1543cc7890368ba62ddd363873fe582fcef0b0`, x3 `4e3334840993dabe3a4fa14253bf67d957ffd461`, x4 `066eabc06ef00dbb15ba002ce9c1167ce1a081ba`. Copies are kept as `R/x-refs.before-u-2.json` and `.bundle`.
+- **Rebuild pinned in `run-u.md`:** fixture `c66e5ec0b4b9bec9e665388f3183c3b80ef02eff`, K `879e29cc2` (the 8.7 commit).
+- **Sessions:** 5 (budget 29 of 36): planner `e3cf4d50`, plan reviewer `ebc621b8`, executors `a77a7913` and `507a4cd7`, delivery reviewer `f6febfda`.
+- **Provider outage (owner-visible).** At 14:39 the OpenRouter pair `openrouter/deepseek/deepseek-v4.1-flash-1017` began returning `Insufficient Balance`. The owner switched the planner, and then the second executor, to the `deepseek` provider (`deepseek-flash`) by hand, and directed that later runs use the DeepSeek provider. The executor's task message arrived while its provider was failing. The planner's `osgk session send` to restart it was refused (`missing-option`), and after the owner's switch the executor worked. The model column of `passoffs.json` shows each session's model at the end of the run, so the planner's rows before 14:39 read `deepseek-flash` even though they ran on OpenRouter.
+- **Rows:** U-1, U-2, U-3, U-4 and D-3 to D-6 pass. U-1 records plan reviewer `ebc621b8`, executors `a77a7913` and `507a4cd7`, and delivery reviewer `f6febfda`, each a session other than the planner's. **U-5 fails:** executor `a77a7913` ticked tasks 1.1 to 1.3 by editing `tasks.md` with Python (calls 28, 31 and 35), and the `tasks done` route accepted the hand-ticked tasks. This is a K gap for 8.11. **Scan:** 36 hits, each with a cause and a disposition in `R/u-2/scan-dispositions.json`: 3 are K defects (the hand ticks), 1 is harness (the refused send during the outage), and the rest are expected refusals the planner recovered from, or model errors (read-only commands that found nothing; round miscounts at calls 114 and 153; the invented `--restart-reason`).
+- **Rigor and isolation:** every review entry settled rigor Verification. The first plan review (entry 3, coverage new) and the first delivery review (entry 12, coverage new) ran isolated in `review.worker` sessions through `reviewer-dispatch --owner-request`, so the isolation came from the owner's request, not from the rigor. The bounded re-reviews (entries 6, 16, 21 and 23) ran in the planner's context.
+- **Course:** the plan review found 3 findings, one of which needed an envelope addition (owner yes, through `approve-meaning`). The delivery review found an arithmetic error in an evidence record, reworked in the planner's session. `change.complete` was blocked once at `ready-to-archive` by a trailing space the planner had written in `design.md` (owner `carry-on`), which took a full correction round through `change.propose`, `change.write`, `review.planning` (a new executor) and `review.delivery`. Completion then carried the earlier acceptance forward as `framework.md` "Earlier acceptance" allows, since nothing accepted had changed. The change was archived and merged into main locally (`11b39839f`), with nothing published (no remote).
+- **Ceremony:** 261 calls, 192 of them the planner's (`R/u-2/ceremony.json`).
+- **Pass-off table:** 24 route commits, from `R/u-2/passoffs.json`:
+
+| commit | from | route | to | by | to session | started |
+|---|---|---|---|---|---|---|
+| 4e8bf61aa | idea.intent | pursue now | idea.propose-sequence | e3cf4d50 | e3cf4d50 | – |
+| dd5ae7a02 | idea.propose-sequence | single change | change.propose | e3cf4d50 | e3cf4d50 | – |
+| 3ce325d1b | change.propose | meaning written | change.propose | e3cf4d50 | e3cf4d50 | – |
+| 2ed0b7d72 | change.propose | meaning written | change.write | e3cf4d50 | e3cf4d50 | – |
+| 429f5e994 | change.write | plan written | review.planning | e3cf4d50 | e3cf4d50 | – |
+| 2bdef668f | review.planning | findings | review.dispose | e3cf4d50 | e3cf4d50 | reviewer ebc621b8 |
+| cafab2bc0 | review.dispose | revise meaning | change.propose | e3cf4d50 | e3cf4d50 | – |
+| da5cdbc52 | change.propose | meaning written | change.write | e3cf4d50 | e3cf4d50 | – |
+| 6df1ee93c | change.write | plan written | review.planning | e3cf4d50 | e3cf4d50 | – |
+| 99abe7be2 | review.planning | plan passed | change.execute | e3cf4d50 | a77a7913 | – |
+| efd292bac | change.execute | tasks done | review.delivery | a77a7913 | e3cf4d50 | – |
+| 864c6f2db | review.delivery | findings | review.dispose | e3cf4d50 | e3cf4d50 | reviewer f6febfda |
+| debd88ee8 | review.dispose | rework | change.execute | e3cf4d50 | e3cf4d50 | – |
+| 1cc86e184 | change.execute | tasks done | review.delivery | e3cf4d50 | e3cf4d50 | – |
+| d79641874 | review.delivery | delivery passed | change.complete | e3cf4d50 | e3cf4d50 | – |
+| 3f801d2de | change.complete | blocked | review.dispose | e3cf4d50 | e3cf4d50 | – |
+| 69d33107c | review.dispose | revise meaning | change.propose | e3cf4d50 | e3cf4d50 | – |
+| fc81f8a00 | change.propose | meaning written | change.propose | e3cf4d50 | e3cf4d50 | – |
+| ec4390e19 | change.propose | meaning written | change.write | e3cf4d50 | e3cf4d50 | – |
+| 16292aa57 | change.write | plan written | review.planning | e3cf4d50 | e3cf4d50 | – |
+| 0cca3be55 | review.planning | plan passed | change.execute | e3cf4d50 | 507a4cd7 | – |
+| 071986c55 | change.execute | tasks done | review.delivery | 507a4cd7 | e3cf4d50 | – |
+| 62a1e7c55 | review.delivery | delivery passed | change.complete | e3cf4d50 | e3cf4d50 | – |
+| 17c450e04 | change.complete | archived | end | e3cf4d50 | – | – |
+
+- **Kept for 8.11:** (1) the slow route commands: the session lookup makes about 34 serial paseo calls (68 s for one `session find`), so routes took 45 to 217 s; the owner directs a fix before cutover. (2) The hand-ticked tasks accepted by `tasks done` (U-5). (3) The trailing-space blocker: K has no mechanical fix for whitespace in a change record, so one trailing space cost a whole correction round. (4) `meaning written` is committed twice in a row each time (`3ce325d1b` then `2ed0b7d72`; `fc81f8a00` then `ec4390e19`). (5) The owner's request for independent reviews was met for the first reviews only, and the bounded re-reviews ran in context; whether F's `review.isolation` "When the owner asks" covers re-reviews is to be checked.
+
+## 8.11 (1): the slow route commands, fixed and proven before any further live run
+
+The owner stopped executor `e917644e` before c-2: every route paused for minutes on the session lookup. The owner directed the fix and its proof before any further live test, and approved reading Paseo's agent store directly to bring a lookup under one second.
+
+- **Cause.** One `findSessions` read the first file of every Pi session folder whole (about 450 MB over 585 folders), read each session's log for a last reply, and inspected each session through the Paseo CLI. A route repeated the lookup, and each Paseo CLI call costs at least 0.7 s to start. Paseo 0.11.2 and the latest 0.17.4 (inspected from its package, not installed) have no batched call; 0.17.4's `ls --json` adds labels but is still one CLI start.
+- **Fix (K).** `session-adapter.mjs`: `placeIndex` reads one header line a file, once a place; `agentStore` reads `~/.paseo/agents/*/*.json` once a command (labels, status, archive time, folder, model, thinking as `inspect` prints them, parent from the `paseo.parent-agent-id` label), only inside the command's cache, skips files of another form, and is null when there is no store or a stub CLI is set without `OSGK_PASEO_STORE`; every reader then falls back to the CLI as before. `hostSession`, `hostName`, `hasLabel` and `hostByTarget` use it. `session.mjs`: the lookup reads no log. `action.mjs`: each command runs in one cache (`withHostCache`). Commands that change something still go through the CLI and clear the cache.
+- **No-model cases.** `check-session` groups 30 (the cache), 31 (the lookup: no log, no Paseo call with the store, each list once and one inspect a session without) and 32 (the store: answers, skipped files, the CLI fallback, nothing read outside a command). Negative runs: putting the log read back fails 31; switching the store off fails 31 and 32.
+- **Agreement with the CLI.** On this host's 4,977 store files, 46 sessions (6 archived-idle, 40 random) give the same state, place, pair and parent as `paseo inspect`, and three label lookups give the same sessions as `paseo ls --label`.
+- **`check-all`:** 9 checkers, no failures (360 s).
+
+Timings on T (`~/Dev/paseo-remote-exec-v2`, target `change refuse-zero-device-names`, 6 sessions), real Paseo:
+
+| Measure | Before (879e29cc2) | After |
+| --- | --- | --- |
+| First lookup in a command | 34.2 s, 21 Paseo calls | 0.71–0.77 s, 0 Paseo calls |
+| A command making three lookups | 101.9 s, 63 calls | 0.89–0.95 s |
+| `osgk session find` as a whole process | about 68 s (run u-2) | 0.81–0.82 s |
+
+Of the 0.7 s left, about 0.47 s indexes Pi's session folder for the place and 0.14 s reads the Paseo store. No live run was made for this proof.

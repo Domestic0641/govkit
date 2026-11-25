@@ -6,7 +6,7 @@ start: rebuild
 stop: archived
 keep: planner
 source: ~/Dev/paseo-remote-exec at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b
-fixture: 22657646ffc828217fedce694344d470a45b60be (K tip 901e76080; two rebuilds, evidence 6.1)
+fixture: c66e5ec0b4b9bec9e665388f3183c3b80ef02eff (K tip 879e29cc2, the 8.7 commit; the u-2 rebuild, evidence 8.8)
 
 These are the owner's messages for run u (design D9): one idea, one change with two task groups, no research, from the intent to the archive. The open message asks for independent reviews of the plan and of the delivery (`review.isolation`, "When the owner asks"; Change Review round 1, Review Finding 2), so the change is not simple. Apart from that, the brief asks for nothing about where the work runs: the plan review, the executor and the delivery review run in the sessions the routes start, and workers are the executor's choice. The driver sends only these messages; the executor picks the key for an unscripted question.
 

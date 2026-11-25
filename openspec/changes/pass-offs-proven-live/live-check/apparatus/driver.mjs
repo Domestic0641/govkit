@@ -48,7 +48,8 @@ const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
 const TURN_MS = MIN('R2B_TURN_MIN', 20), REVIEW_TURN_MS = MIN('R2B_REVIEW_TURN_MIN', 90), RUN_MS = MIN('R2B_RUN_MIN', 180), GRACE_MS = MIN('R2B_STOP_GRACE_MIN', 5);
 const BUDGET = Number(process.env.R2B_BUDGET ?? 30), SETTLE_MS = Number(process.env.R2B_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.R2B_POLL_MS ?? 2000);
 // The owner's Execution direction: every live-test session on DeepSeek Flash, low thinking
-export const PAIR = {model: 'openrouter/deepseek/deepseek-v4.1-flash-1017', thinking: 'low'};
+// owner, 2026-11-25 (during u-2): the OpenRouter pair ran out of balance; later runs use the DeepSeek provider directly
+export const PAIR = {model: 'deepseek/deepseek-flash', thinking: 'low'};
 // R2b D10: C6's pattern with this change's names; "Owner brief" is left out, since a brief's title line is never sent to T
 export const HIDDEN = 'r2b-live|c6-live|pass-offs-proven-live|change-complete-and-review-dispose|rehearsal-turns|stub-paseo|command-scan|ceremony\\.mjs|patterns\\.json';
 // Run (d)'s merged leftover branch (D12). The cleanup list shows only the eligible prefixes (change/, improvement/,
