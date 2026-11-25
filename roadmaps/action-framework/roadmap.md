@@ -392,6 +392,23 @@ None is built before cutover, and no item here builds them:
   `idea.propose-sequence`. The owner chose to build the current design
   first and is not convinced the idea is needed. It is one way to reach
   "a single change that skips the sequence card" above.
+- **Less work per task** (owner, 2026-11-25, from C6's ceremony
+  measurement): one command for an evidence entry; no worker ritual when
+  one session does all the work; follow-ups checked once, at the end of
+  execution; smaller ledger entries. In run (e)'s executor, about 85 to
+  90% of output tokens went on framework bookkeeping, about eight calls
+  per task;
+- **the step-saving command patterns from C6's scans** (owner,
+  2026-11-25): those of the 17 recurring patterns in C6's
+  [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+  (section 15.8, "Recurring patterns") that R2b's fixes-first group
+  does not fix.
+
+**The order after cutover (owner, 2026-11-25).** First the less work
+per task entry and the step-saving commands above, because they lower
+any cost premium the owner accepts at cutover. Then choosing the model
+and reasoning level (below). Then the rest of this list. The items under
+the owner-configured models roadmap keep that roadmap's order.
 
 **After cutover, on this roadmap: choosing the model and reasoning level
 (owner, 2026-11-23 and 2026-11-24).** One post-cutover item, kept here
