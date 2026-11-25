@@ -37,3 +37,15 @@ The planner checked each finding against the source before deciding.
 **Route.** Findings 1 to 6, 8 and 9 go to Change Update in this session as one bounded correction, together with the owner's answer to Finding 7. Expected coverage of the next round: `bounded`. The plan is not stable.
 
 **Owner question (Finding 7).** Asked in this session after this record's checkpoint.
+
+### Finding 7: the history of card delivery
+
+The owner answered the question with: "We had already done in depth testing and analysis to determine the optimal card delivery mechanism and landed on multi part as a result of that work. I'm concerned about revisiting that decision unless there is new evidence or capabilities that we did not have then. Please review the history of this issue and come back with next steps." The planner reviewed the history:
+
+- **C3b** (`planning-action-commands`, `evidence.md`, task 7.4): a 113 KB card printed in one tool result was refused by the bridge. Parts of at most 40,000 bytes each arrived whole. `K/docs/harness-adapters.md` (Pi, "An action command") still says so.
+- **W3** (`2026-11-20-card-delivery-design`, design D13): a live comparison of four delivery designs, among them `harness`, in which the kit's Pi extension sent the rules. The owner chose parts, with the standing line and the refusal ("Approve", 2026-11-20). `harness` was rejected because it was Pi-only and showed no gain over parts that two runs could see. The extension went back to "stores only, as before". Claude Code's part size was left open.
+- **R2b** (`findings.md`, "Recurring patterns"; `evidence.md` 5.2): `card-not-read` hit 3 times in five runs, and each time the next call passed. R2b found no message or card wording change that would prevent the first call. The `output-cut` hits (9 to 12) were pipes, a redirect to a file and `/dev/null`; they are not caused by parts.
+- **The roadmap line** "a card arrives in one part" was added to O1 in `6b09f5a8d` (2026-11-25) and pulled into C7a in `effe4fd71`. Neither commit cites W3 or C3b. Under Pi's 50 KiB limit and the "commands, messages and card wording" boundary, it cannot be met for the 8 cards whose budget is over 50 KiB.
+- **New evidence or capability since W3:** none. Pi's `tool_result` hook already existed (W3's `harness` arm used the extension). R2b's 3 `card-not-read` hits are the only new data, and they are cheap. C3b's bridge refusal of a whole card remains a risk for the change's own Claude sessions.
+
+**Planner's assessment.** D8's one-part delivery reopens W3's decision without new evidence, and its mechanism is close to the rejected `harness` arm. Recommendation: remove one-part delivery from this change and keep W3's parts. Keep the `2>&1` wording fix, which is message wording and addresses a misreading of `output-cut`. Record the departure from the roadmap's wording, as W3 did for its own (W3 proposal, decision 3), for Change Complete to reconcile with the roadmap. Waiting on the owner's answer. Removing an item from the confirmed outcome changes protected meaning.
