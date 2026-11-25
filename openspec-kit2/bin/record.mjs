@@ -3,6 +3,7 @@
 // Usage: node bin/record.mjs <write|read> … [--json]   (see `node bin/record.mjs help`)
 // Exit codes: 0 success; 1 a record or Git step was refused or failed (one line on stderr names the cause); 2 unknown command or option.
 import {readFileSync, realpathSync} from 'node:fs';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {commitFiles, publishBranch, listDrafts, DRAFTS_LIMIT} from './lib/git-store.mjs';
@@ -12,6 +13,7 @@ import {caller, currentState} from './lib/session-adapter.mjs';
 import {git} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 import {lineageOf} from './lib/action-admission.mjs';
+import {didYouMean, exactCall} from './lib/suggest.mjs';
 
 // C3b design D7: in a session with a GOVERNED label the header's target, action, session, base and date come from the label, the
 // reference, Git and the clock, and an option the label supplies is refused. Under a change.propose label, --change <name> is
@@ -20,6 +22,7 @@ import {lineageOf} from './lib/action-admission.mjs';
 // under a label that is not GOVERNED, the options work as before (route pending when not given).
 const SUPPLIED = ['idea', 'change', 'action', 'session', 'base', 'date'];
 export function headerFromLabel(flags, {env = process.env, me = caller(env), cwd = process.cwd()} = {}) {
+  const asGiven = {...flags};   // R2b D2.7: the call as given, for the exact call a refusal prints
   flags.route ??= 'pending';
   if (!me.reference) return flags;
   const st = currentState(me, env).state, label = st?.label;
@@ -37,7 +40,7 @@ export function headerFromLabel(flags, {env = process.env, me = caller(env), cwd
   }
   const originChange = flags.record === 'change-ledger' && flags.change !== undefined && (label.action === 'change.propose' || ideaPlanner);
   const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange));
-  if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
+  if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}. Run instead:\n${exactCall('./osgk record-header', asGiven, given)}\nNothing was written.`);
   if (originChange) {
     const branch = git(cwd, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (branch !== `change/${flags.change}`) throw new Error(`wrong-checkout (stop): --change ${flags.change} writes the change ledger's entry inside that change's worktree (branch change/${flags.change}); this checkout is on ${branch ?? 'no branch'}`);
@@ -66,14 +69,14 @@ export function parseArgs(argv, known) {
     if (BOOLEAN.has(name)) { flags[name] = true; continue; }
     const v = eq > 0 ? a.slice(eq + 1) : argv[++i];
     if (v === undefined) throw Object.assign(new Error(`option --${name} needs a value`), {code: 2});
-    if (known && !known(name)) throw Object.assign(new Error(`unknown option --${name}`), {code: 2});
+    if (known && !known(name)) throw Object.assign(new Error(`unknown option --${name}${didYouMean('--' + name, USAGE)}`), {code: 2});
     flags[name] = v;
   }
   return {flags, rest};
 }
 const FIXED = ['action', 'route', 'session', 'source', 'purpose', 'authority', 'base', 'summary', 'date'];
 const USAGE = `usage:
-  node bin/record.mjs write --file <path> --record <id> --kind <entry> (--idea <slug> | --change <name>) --action … --route … --session … --source … --purpose … --authority … --base … --summary … [--date yyyy-mm-dd] [--number <id>] [--<property> <value> …] [--json]
+  node bin/record.mjs write --file <path> --record <id> --kind <entry> (--idea <slug> | --change <name>) --action <action> --route <route> --session <session> --source "<source>" --purpose "<purpose>" --authority "<authority>" --base <commit> --summary "<one line>" [--date <yyyy-mm-dd>] [--number <id>] [--<property> <value> …] [--json] (--help prints this)
   node bin/record.mjs read <file> [--json]
   node bin/record.mjs commit --branch <name> --message-file <file> [--repo <path>] [--remote origin] [--json] <path>…
   node bin/record.mjs view <file>… [--json]
@@ -134,6 +137,22 @@ const commands = {
   },
 };
 
+// R2b D2.7: `record-header --help --record <id>`: the record's declared properties for each kind, with the values a property
+// takes, and the target option the kind needs.
+export function recordProperties(id) {
+  const defs = [...catalogue().defs.values()].filter(d => d.record === id);
+  const ids = [...new Set([...catalogue().defs.values()].map(d => d.record))];
+  if (!defs.length) return {ok: false, text: `unknown record "${id}"${didYouMean(id, ids)}; the records with a kit template: ${ids.join(', ')}`};
+  const lines = [`record ${id}: the kinds and the properties each declares (pass a property as --<property> <value>)`];
+  for (const d of defs) {
+    lines.push(`  --kind ${d.kind}${d.targetKey ? ` (target --${d.targetKey} <name>)` : ''}`);
+    if (!d.props.length) lines.push('    no declared properties');
+    let shown = {}; try { shown = Object.fromEntries(parseRecord(readFileSync(join(catalogue().root, d.template), 'utf8')).entries[0].header.map(h => [h.key, h.value])); } catch { /* the template's own placeholders are a help only */ }
+    for (const p of d.props) lines.push(`    --${p.name} ${p.values.length ? p.values.join(' | ') : shown[p.name] || '<value>'}`);
+  }
+  return {ok: true, text: lines.join('\n')};
+}
+
 // Runs one command and returns what the script prints: {status, stdout, stderr}. The script itself prints it and exits with the
 // status; a check may call it in-process with the session's env and working directory.
 export function run(cmd, args, ctx = {}) {
@@ -143,6 +162,11 @@ export function run(cmd, args, ctx = {}) {
   // Through the entry point (`osgk record-header`) only the write line is shown, named as the command.
   const SHOWN = env.OSGK_COMMAND ? 'usage:\n' + asCommand(USAGE.split('\n').find(l => l.includes('record.mjs write')), 'node bin/record.mjs write', env) : USAGE;
   const usage = isWrite ? withContract(SHOWN, 'record-header') : SHOWN;
+  if ((cmd === 'write' || cmd === 'help' || cmd === '--help') && (cmd !== 'write' || args.includes('--help'))) {
+    const i = args.indexOf('--record'), id = i >= 0 ? args[i + 1] : undefined;
+    if (id !== undefined) { const t = recordProperties(id); return t.ok ? {status: 0, stdout: t.text + '\n', stderr: ''} : {status: 2, stdout: '', stderr: t.text + '\n'}; }
+    if (cmd === 'write') return {status: 0, stdout: usage + '\n', stderr: ''};
+  }
   if (!cmd || cmd === 'help' || cmd === '--help') return {status: cmd ? 0 : 2, stdout: usage + '\n', stderr: ''};
   if (!commands[cmd]) return {status: 2, stdout: '', stderr: `unknown command "${cmd}"\n${USAGE}\n`};
   try { const out = commands[cmd](args, ctx); return {status: 0, stdout: (cmd === 'write' && !json ? withContract(out, 'record-header') : out) + '\n', stderr: ''}; }

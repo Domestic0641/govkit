@@ -7,6 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {load} from './lib/framework.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // command → [script, arguments put first, what it does]
@@ -48,7 +49,7 @@ export const COMMANDS = {
 import {entryTable} from './lib/entry-table.mjs';
 export const ACTION_IDS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker', 'change.execute', 'execute.worker', 'review.delivery', 'review.dispose', 'change.complete'];
 const ACTION_WHAT = {'review.dispose': 'dispose of a review\'s open lines, feedback, blockers and follow-ups: choose the route and its reach', 'change.complete': 'accept, archive and integrate a reviewed delivery, from its worktree; --step <name> runs one step', 'review.delivery': 'review a complete delivery against its baseline, from the change\'s worktree', 'execute.worker': 'carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker', 'change.execute': 'execute a passed plan, from its worktree; --tick <task> ticks a verified task', 'review.planning': 'review a written plan, before execution', 'review.worker': 'refused by hand: worked only in a reviewer session that reviewer-dispatch starts', 'idea.intent': 'write or revise an idea\'s intent', 'idea.research': 'research an idea', 'idea.propose-sequence': 'propose one change or a sequence of changes', 'change.propose': 'propose a change\'s meaning and create its branch and worktree', 'research.execute': 'answer one unit of a research plan (--unit <name>), here or in a worker', 'change.write': 'write or revise a change\'s plan (osgk change.write <change name>, from its worktree)'};
-export const usage = () => ['usage: osgk <command> <arguments>', '', 'Actions (run inside an agent session: osgk <action> <idea slug or change name>, then --part <n> and --route "<name>"):',
+export const usage = () => ['usage: osgk <command> <arguments> (--help prints this; osgk <command> --help prints the command\'s)', '', 'Actions (run inside an agent session: osgk <action> <idea slug or change name>, then --part <n> and --route "<name>"):',
   ...ACTION_IDS.map(a => `  ${a.padEnd(22)} ${ACTION_WHAT[a]}`), '', 'Commands:', ...Object.entries(COMMANDS).map(([c, [, , what]]) => `  ${c.padEnd(22)} ${what}`), '', entryTable(ACTION_IDS)].join('\n');
 // Commands F catalogues that are run by the action commands and never by an agent.
 const INTERNAL = {admission: 'admission is not an agent command: the action commands run it themselves at each start and route (osgk <action> <idea slug>).'};
@@ -65,11 +66,11 @@ function main() {
       console.error(`not-built (stop): osgk ${cmd} is not built yet.`);
       process.exit(1);
     }
-    console.error(`unknown-command (retry-safe): "${cmd}" is not an osgk command; use one of the commands below\n${usage()}`);
+    console.error(`unknown-command (retry-safe): "${cmd}" is not an osgk command${didYouMean(cmd, [...ACTION_IDS, ...Object.keys(COMMANDS)])}; use one of the commands below\n${usage()}`);
     process.exit(2);
   }
   const [script, first] = known;
-  const rest = cmd === 'record-header' && (!args.length || args[0] === 'help' || args[0] === '--help') ? ['help'] : [...first, ...args];
+  const rest = cmd === 'record-header' && (!args.length || args[0] === 'help' || args.includes('--help')) ? ['help', ...args.filter(a => a !== 'help' && a !== '--help')] : [...first, ...args];   // R2b D2.7: --help keeps --record <id>
   const r = spawnSync(process.execPath, [join(KIT, 'bin', script), ...rest], {stdio: 'inherit', env: {...process.env, OSGK_COMMAND: cmd}});
   process.exit(r.status ?? 1);
 }

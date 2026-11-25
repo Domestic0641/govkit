@@ -443,7 +443,7 @@ function routeCardCases(big) {
   ];
   for (const [what, texts, seen] of refusals) {
     record(...texts); const before = state(), r = go();
-    expect(p, r.error === [HEAD, `part 2: ${seen}. Run: ./osgk idea.intent --part 2`, TAIL].join('\n') && state() === before, `${what}: ${r.error ?? r.output}`);
+    expect(p, r.error === [HEAD, `./osgk idea.intent one --part 2   (part 2: ${seen})`, TAIL].join('\n') && state() === before, `${what}: ${r.error ?? r.output}`);   // R2b D2.3 (Automated Evidence 4): the exact command
   }
   // no card file; no readable record
   const ref2 = 'sess-4r-nocard', env2 = labelled(join(TMP, 'g4r-sessions-2'), ref2, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
@@ -1049,6 +1049,9 @@ await group(10, 'record-header under a label: the header from the label, an opti
     const before = existsSync(file) ? readFileSync(file, 'utf8') : '';
     r = nodeRun('bin/record.mjs', ['write', ...base, ...opt], {env, cwd: repo});
     expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --/.test(r.err) && readFileSync(file, 'utf8') === before, `${opt[0]} under a label is not refused, or the file changed: ${r.status} ${r.err.split('\n')[0]}`);
+    // R2b D2.7 (Automated Evidence 7): the refusal prints the exact call, with the dropped option removed
+    const call = './osgk record-header ' + base.map(x => / /.test(x) ? `'${x}'` : x).join(' ');
+    expect(p, r.err.split('\n').slice(0, 3).join('\n') === `header-from-label (retry-safe): in a session the header comes from its label; drop ${opt[0]}. Run instead:\n${call}\nNothing was written.`, `${opt[0]}: the refusal does not print the exact call: ${r.err.split('\n').slice(0, 3).join(' | ')}`);
   }
   // change.propose: --change for the change ledger, only inside that change's worktree
   const envP = labelled(join(TMP, 'g10-sessions-p'), 'sess-10p', {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
@@ -1083,7 +1086,7 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envV, cwd: wt});
   expect(p, r.status === 1 && /^"idea" is not a property declared for change-ledger › review/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
   r = nodeRun('bin/record.mjs', ['write', ...rvw, '--change', 'c'], {env: envV, cwd: wt});
-  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --change/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker's --change under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --change\. Run instead:\n\.\/osgk record-header (?!.*--change )/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker's --change under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
   // 11.7 (d): the "not a property" and "is missing" refusals list the properties
   r = nodeRun('bin/record.mjs', ['write', ...rvw, '--version', '1'], {env: envW, cwd: wt});
   expect(p, r.status === 1 && /^"version" is not a property declared for change-ledger › review; its properties: [a-z-]+(, [a-z-]+)*\n/.test(r.err) && r.err.split('\n')[0].includes('execution-approved'), `11.7 (d) not a property: ${r.err.split('\n')[0]}`);

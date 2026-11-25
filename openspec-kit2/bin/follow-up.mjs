@@ -8,15 +8,17 @@ import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {caller, currentState} from './lib/session-adapter.mjs';
 import {DRAFTS_LIMIT, git} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
+import {didYouMean, exactCall} from './lib/suggest.mjs';
 
 const USAGE = `usage:
-  node bin/follow-up.mjs add --for "<idea slug|change name|new idea: working name>" --slug <slug> --summary "<one line>" --note-file <file> [--owner "<words>"] [--idea <slug> | --change <name>] --action … --route … --session … --source … --purpose … --base … [--date yyyy-mm-dd] [--repo <path>] [--json]
+  node bin/follow-up.mjs add --for "<idea slug|change name|new idea: working name>" --slug <slug> --summary "<one line>" --note-file <file> [--owner "<words>"] [--idea <slug> | --change <name>] --action <action> --route <route> --session <session> --source "<source>" --purpose "<purpose>" --base <commit> [--date <yyyy-mm-dd>] [--repo <path>] [--json]
   node bin/follow-up.mjs list [--for <target> | --origin <target> | --new-idea | --unconfirmed | --orphaned] [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs point <id> "<destination>" --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs done <id> --by "<target>" --ref "<entry or commit>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs drop <id> --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   (a target is "idea <slug>", "change <name>" or "new idea: <working name>")
-  (in an agent session, add takes --idea or --change, --action, --session and --base from the session's label and refuses them)`;
+  (in an agent session, add takes --idea or --change, --action, --session and --base from the session's label and refuses them)
+  (--help prints this)`;
 const USAGE_SHOWN = asCommand(USAGE, 'node bin/follow-up.mjs');
 const BOOL = new Set(['json', 'new-idea', 'unconfirmed', 'orphaned']);
 const bad = m => Object.assign(new Error(m), {code: 2});
@@ -26,7 +28,7 @@ function parse(argv, known, positional = 0) {
     const a = argv[i];
     if (!a.startsWith('--')) { if (rest.length >= positional) throw bad(`unexpected argument "${a}"`); rest.push(a); continue; }
     const name = a.slice(2);
-    if (!known.includes(name)) throw bad(`unknown option ${a}`);
+    if (!known.includes(name)) throw bad(`unknown option ${a}${didYouMean(a, known.map(k => '--' + k))}`);
     if (BOOL.has(name)) { flags[name] = true; continue; }
     if (argv[i + 1] === undefined) throw bad(`option ${a} needs a value`);
     flags[name] = argv[++i];
@@ -45,7 +47,7 @@ function fromLabel(f) {
   const me = caller();
   if (!me.reference) return;
   const given = ['action', 'session', 'idea', 'change', 'base'].filter(k => f[k] !== undefined);
-  if (given.length) throw refusal(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}`);
+  if (given.length) throw Object.assign(refusal(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}. Run instead:\n${exactCall('./osgk follow-up add', f, given)}\nNothing was written.`), {whole: true});
   const label = currentState(me).state?.label;
   if (!label) throw refusal('no-label (owner-action): this session has no label, so it writes nothing; the owner chooses the work first (osgk session-label)');
   f.session = me.reference;
@@ -90,12 +92,12 @@ const [cmd, ...args] = process.argv.slice(2);
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
   const json = args.includes('--json'), usage = withContract(USAGE_SHOWN, 'follow-up');   // the contract is printed at use; with --json nothing more
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
-  if (!commands[cmd]) { console.error(`unknown command "${cmd}"\n${usage}`); process.exit(2); }
+  if (!commands[cmd]) { console.error(`unknown command "${cmd}"${didYouMean(cmd, Object.keys(commands))}\n${usage}`); process.exit(2); }
   try {
     const out = commands[cmd](args);
     console.log(json ? out : withContract(out, 'follow-up'));
   } catch (e) {
-    const first = e.message.split('\n')[0], contract = json ? '' : contractBlock('follow-up');
+    const first = e.whole ? e.message : e.message.split('\n')[0], contract = json ? '' : contractBlock('follow-up');
     console.error(e.code === 2 ? `${e.message}\n${usage}` : first + (contract ? `\n${contract}` : ''));
     process.exit(e.code === 2 ? 2 : 1);
   }

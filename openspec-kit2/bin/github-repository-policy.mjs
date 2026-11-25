@@ -1,7 +1,7 @@
 // osgk github-repository-policy (C6 design D2, task 10.1): ported from .openspec-kit/bin/github-repository-policy.mjs. Read-only
 // report of a GitHub repository's effective integration policy through `gh api`; the route is direct-eligible, pull-request,
 // incompatible or unresolved.
-// Usage: node bin/github-repository-policy.mjs --repository OWNER/REPO [--branch <name>]
+// Usage: node bin/github-repository-policy.mjs --repository <owner/repo> [--branch <name>]
 // Exit codes: 0 no attention required; 1 attention required; 2 a usage error.
 import {pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
@@ -9,7 +9,7 @@ import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import {createGhApiReader, inspectGitHubRepositoryPolicy} from './lib/github-repository-policy.mjs';
 
-const USAGE = 'usage: node bin/github-repository-policy.mjs --repository OWNER/REPO [--branch <name>]';
+const USAGE = 'usage: node bin/github-repository-policy.mjs --repository <owner/repo> [--branch <name>] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/github-repository-policy.mjs'), 'github-repository-policy');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }

@@ -8,8 +8,9 @@ import {resolve, join} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import * as CP from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/worktree.mjs'), 'worktree');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -19,7 +20,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (a === '--json') continue;
     if (['--repo', '--remote', '--type', '--base', '--idea'].includes(a) && v !== undefined) { o[a.slice(2)] = v; i++; continue; }
     if (a === '--deltas-only') { o.deltasOnly = true; continue; }
-    if (a.startsWith('--')) { console.error(`unknown argument "${a}"\n${usage}`); process.exit(2); }
+    if (a.startsWith('--')) { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
     o.pos.push(a);
   }
   const out = (r, text, ok = true) => { console.log(json ? JSON.stringify(r, null, 2) : withContract(text, 'worktree')); process.exit(ok ? 0 : 1); };

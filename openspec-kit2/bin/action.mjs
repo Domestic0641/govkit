@@ -44,12 +44,14 @@ import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-u
 import {readAt, git, draftPaths} from './lib/git-store.mjs';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>]';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> --tick <task> | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--continue', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -830,6 +832,7 @@ export function main(argv, env = process.env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
   if (!ACTIONS.includes(action)) throw new Refusal(`not-built (stop): osgk ${action} is not built yet.`);
+  if (rest[0] === 'help' || rest.includes('--help')) return {out: USAGE};   // R2b D2.1
   if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const pi = rest.indexOf('--part');
   if (pi >= 0) {
@@ -858,7 +861,7 @@ export function main(argv, env = process.env) {
       else if (x === '--continue') { cont = v ?? ''; i++; }
       else if (x === '--reset') { reset = {...(reset ?? {}), to: v}; i++; }
       else if (x === '--reason') { reset = {...(reset ?? {}), reason: v}; i++; }
-      else throw new Refusal(`unexpected argument "${x}"\n${USAGE}`, 2);
+      else throw new Refusal(`unexpected argument "${x}"${didYouMean(x, ROUTE_OPTIONS)}\n${USAGE}`, 2);
     }
     if (!name) throw new Refusal(`--route needs a route name\n${USAGE}`, 2);
     if (reset && !reset.to) throw new Refusal(`--reason goes with --reset fresh\n${USAGE}`, 2);
@@ -877,7 +880,7 @@ export function main(argv, env = process.env) {
   const drop = new Set([...(ui >= 0 ? [ui, ui + 1] : []), ...(oi >= 0 ? [oi, oi + 1] : []), ...(ii >= 0 ? [ii, ii + 1] : [])]);
   const left = rest.filter((_, i) => !drop.has(i));
   const unknown = left.find(x => x.startsWith('--') && x !== '--full');
-  if (unknown) throw new Refusal(`unknown option "${unknown}"\n${USAGE}`, 2);
+  if (unknown) throw new Refusal(`unknown option "${unknown}"${didYouMean(unknown, USAGE)}\n${USAGE}`, 2);
   const slugs = left.filter(x => !x.startsWith('--'));
   if (ideaSlug) { if (slugs.length) throw new Refusal(`review.dispose takes a change name or --idea <slug>, not both\n${USAGE}`, 2); return {out: start({action, slug: ideaSlug, target: `idea ${ideaSlug}`, full: left.includes('--full'), owner, env}).output}; }
   if (!slugs.length && LABEL_NAMED.includes(action)) slugs.push(nameFromLabel(action, env, USAGE));
@@ -888,7 +891,7 @@ export function main(argv, env = process.env) {
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   // Step 0 of a start, a --part call and a route (D2, D8): where the output goes (D10).
   const argv = process.argv.slice(2);
-  if (ACTIONS.includes(argv[0]) && argv.length > 1) {
+  if (ACTIONS.includes(argv[0]) && argv.length > 1 && argv[1] !== 'help' && !argv.includes('--help')) {   // the usage needs no whole-output check (R2b D2.1)
     const t = outputTarget();
     if (!t.ok) {
       const line = outputCutLine(t.where, argv) + '\n';

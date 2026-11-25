@@ -9,11 +9,12 @@ import {resolve} from 'node:path';
 import {readiness, render} from './lib/readiness.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {placement} from './lib/action-admission.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: osgk plan-readiness <name> [--repo <path>] [--json]';
+const USAGE = 'usage: osgk plan-readiness <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const a = process.argv.slice(2), json = a.includes('--json'); let repo = process.cwd(); const pos = [];
-  for (let i = 0; i < a.length; i++) { if (a[i] === '--json') continue; if (a[i] === '--repo' && a[i + 1]) { repo = a[++i]; continue; } if (a[i] === 'help' || a[i] === '--help') { console.log(USAGE); process.exit(0); } if (a[i].startsWith('--')) { console.error(`unknown argument "${a[i]}"\n${USAGE}`); process.exit(2); } pos.push(a[i]); }
+  for (let i = 0; i < a.length; i++) { if (a[i] === '--json') continue; if (a[i] === '--repo' && a[i + 1]) { repo = a[++i]; continue; } if (a[i] === 'help' || a[i] === '--help') { console.log(USAGE); process.exit(0); } if (a[i].startsWith('--')) { console.error(`unknown argument "${a[i]}"${didYouMean(a[i], USAGE)}\n${USAGE}`); process.exit(2); } pos.push(a[i]); }
   if (pos.length !== 1) { console.error(USAGE); process.exit(2); }
   try {
     const primary = placement(repo).primary, wt = worktreeVerify(primary, pos[0]).path;

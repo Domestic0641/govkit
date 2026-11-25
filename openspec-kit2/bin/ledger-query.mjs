@@ -7,6 +7,7 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {ledgerQuery, renderResult} from './lib/ledger.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 const USAGE = `usage: node bin/ledger-query.mjs <query> --target <"change <name>" | "idea <slug>" | name> [--at <commit>] [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   queries:
@@ -17,7 +18,8 @@ const USAGE = `usage: node bin/ledger-query.mjs <query> --target <"change <name>
     acceptance                                        the change's latest acceptance entry, whole, with its results (change targets)
     execution-approval                                the latest review entry of the change ledger with an execution-approved property (change targets)
     open-items --action <action>                      the routed review lines and the blockers addressed to the action
-  (give the query as the first word, or as --kind <kind>; --at reads the target's own ledger at that commit)`;
+  (give the query as the first word, or as --kind <kind>; --at reads the target's own ledger at that commit)
+  (--help prints this)`;
 const VALUE = ['target', 'at', 'kind', 'of', 'entry', 'action', 'repo', 'default', 'remote'];
 const bad = m => Object.assign(new Error(m), {code: 2});
 export function parse(argv) {
@@ -27,7 +29,7 @@ export function parse(argv) {
     if (a === '--json') { f.json = true; continue; }
     if (!a.startsWith('--')) { rest.push(a); continue; }
     const name = a.slice(2);
-    if (!VALUE.includes(name)) throw bad(`unknown option ${a}`);
+    if (!VALUE.includes(name)) throw bad(`unknown option ${a}${didYouMean(a, [...VALUE.map(v => '--' + v), '--json'])}`);
     if (argv[i + 1] === undefined) throw bad(`option ${a} needs a value`);
     f[name] = argv[++i];
   }

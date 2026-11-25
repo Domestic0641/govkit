@@ -26,7 +26,7 @@ if (args.length) {
     process.exit(1);
   }
 }
-const USAGE = 'usage: node bin/rule.mjs <id>… [--framework <path>]   (osgk rule <id>…)';
+const USAGE = 'usage: node bin/rule.mjs <id>… [--framework <path>]   (osgk rule <id>…) (--help prints this)';
 const SHOWN = asCommand(USAGE, 'node bin/rule.mjs');
 try {
   const doc = parse(readFileSync(frameworkPath, 'utf8'));

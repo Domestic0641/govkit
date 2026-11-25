@@ -7,8 +7,9 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import {integratePaths, renderPaths} from './lib/integrate-paths.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/integrate-paths.mjs --tip <C> --base <B> [--expected-default <T>] [--since <tip> --name <change>] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/integrate-paths.mjs --tip <C> --base <B> [--expected-default <T>] [--since <tip> --name <change>] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/integrate-paths.mjs'), 'integrate-paths');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -17,7 +18,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--json') { json = true; continue; }
     const k = keys[argv[i]];
-    if (!k || argv[i + 1] === undefined || o[k] !== undefined && k !== 'repo') { console.error(`unknown or repeated argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    if (!k || argv[i + 1] === undefined || o[k] !== undefined && k !== 'repo') { console.error(`unknown or repeated argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
     o[k] = argv[++i];
   }
   if (o.since && !o.name) { console.error(`--since needs --name <change>\n${usage}`); process.exit(2); }

@@ -12,8 +12,9 @@ import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import * as RH from './lib/rehearsal.mjs';
 import * as Store from './lib/practice-store.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/openspec-archive-rehearsal.mjs <name> (--default <commit> [--gate] [--save] [--normalize-spec-eof] | --compare-synced | --restore --source-ref <commit> | --source-ref <commit> --write-specs <dir>) [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/openspec-archive-rehearsal.mjs <name> (--default <commit> [--gate] [--save] [--normalize-spec-eof] | --compare-synced | --restore --source-ref <commit> | --source-ref <commit> --write-specs <dir>) [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/openspec-archive-rehearsal.mjs'), 'openspec-archive-rehearsal');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -23,7 +24,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (flags.has(argv[i])) f.add(argv[i]);
     else if (values[argv[i]] && argv[i + 1] !== undefined) o[values[argv[i]]] = argv[++i];
     else if (!argv[i].startsWith('--') && !name) name = argv[i];
-    else { console.error(`unknown argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
   }
   const modes = [o.defaultCommit !== undefined, f.has('--compare-synced'), f.has('--restore'), o.writeSpecs !== undefined].filter(Boolean).length;
   if (!name || modes !== 1 || (f.has('--restore') && !o.sourceRef) || (o.writeSpecs && !o.sourceRef) || (o.defaultCommit === undefined && ['--gate', '--save', '--normalize-spec-eof'].some(x => f.has(x)))) { console.error(`one mode, with its options\n${usage}`); process.exit(2); }

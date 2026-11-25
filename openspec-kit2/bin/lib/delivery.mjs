@@ -118,7 +118,7 @@ export function cardCheck({reference, action, slug, entries, place, env = proces
       let tail = 0; if (e >= 0) while (tail < k - 1 - head && e - tail >= floor && r[e - tail] === lines[k - 1 - tail]) tail++;
       best = Math.max(best, head + tail);
     }
-    if (best !== k) missing.push(`part ${n}: ${best < 0 ? 'not in the session' : `${best} of ${k} lines`}. Run: ./osgk ${action} --part ${n}`);
+    if (best !== k) missing.push(`./osgk ${action} ${slug} --part ${n}   (part ${n}: ${best < 0 ? 'not in the session' : `${best} of ${k} lines`})`);   // R2b D2.3: the exact command
   }
   if (!missing.length) return {ok: true};
   return {ok: false, message: [`card-not-read (retry-safe): this route needs the whole card in the session, and ${missing.length} of its ${m} parts are missing or cut.`, ...missing, 'Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.'].join('\n')};

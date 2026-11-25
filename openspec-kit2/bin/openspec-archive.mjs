@@ -10,6 +10,7 @@ import {resolve, join, relative} from 'node:path';
 import * as O from './lib/openspec.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {withContract, asCommand} from './lib/contract.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 export const CLASSES = ['success', 'warnings', 'blocked', 'error'];
 const NAME = /^[a-z0-9][a-z0-9.-]*$/;
@@ -42,7 +43,7 @@ export const render = a => a.refused ? `${a.refused}: ${a.text}` : [`openspec-ar
   ...a.warnings.map(w => `warning: ${w.code ?? ''} ${w.message ?? JSON.stringify(w)}`.trim()), ...(a.reason ? [`reason: ${a.reason}`] : []),
   ...(a.class === 'blocked' || a.class === 'error' ? ['the change stays active; the archive is not retried'] : [])].join('\n');
 
-const USAGE = 'usage: node bin/openspec-archive.mjs <name> [--skip-specs] [--no-validate] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/openspec-archive.mjs <name> [--skip-specs] [--no-validate] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/openspec-archive.mjs'), 'openspec-archive');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -51,7 +52,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (argv[i] === '--json') json = true; else if (argv[i] === '--skip-specs') o.skipSpecs = true; else if (argv[i] === '--no-validate') o.noValidate = true;
     else if (argv[i] === '--repo' && argv[i + 1] !== undefined) o.repo = argv[++i];
     else if (!argv[i].startsWith('--') && !o.name) o.name = argv[i];
-    else { console.error(`unknown argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
   }
   if (!o.name) { console.error(usage); process.exit(2); }
   const a = archive(o);

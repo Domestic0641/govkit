@@ -13,6 +13,7 @@ import {spawnSync} from 'node:child_process';
 import {withContract, asCommand} from './lib/contract.mjs';
 import * as L from './lib/link-inventory.mjs';
 import * as Store from './lib/practice-store.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 // The inventory as it was before the archive, from HEAD's tree (the links step's fallback when links.json is missing).
 export function inventoryAtHead(repo, name, date) {
@@ -25,7 +26,7 @@ export function inventoryAtHead(repo, name, date) {
     return inv.refused ? {refused: 'links-unavailable (stop)', text: `no saved link inventory, and HEAD holds no openspec/changes/${name}/`} : inv;
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
-const USAGE = 'usage: node bin/link-inventory.mjs <name> [--archived] [--date <YYYY-MM-DD>] [--save] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/link-inventory.mjs <name> [--archived] [--date <YYYY-MM-DD>] [--save] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/link-inventory.mjs'), 'link-inventory');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -34,7 +35,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (['--archived', '--save', '--json'].includes(argv[i])) f.add(argv[i]);
     else if (['--date', '--repo'].includes(argv[i]) && argv[i + 1] !== undefined) o[argv[i].slice(2)] = argv[++i];
     else if (!argv[i].startsWith('--') && !o.name) o.name = argv[i];
-    else { console.error(`unknown argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
   }
   if (!/^[a-z0-9][a-z0-9.-]*$/.test(o.name ?? '') || (o.date && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) || (f.has('--archived') && f.has('--save'))) { console.error(usage); process.exit(2); }
   const json = f.has('--json'), say = (v, t) => console.log(json ? JSON.stringify(v, null, 2) : withContract(t, 'link-inventory'));

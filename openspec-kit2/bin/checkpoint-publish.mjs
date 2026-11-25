@@ -7,8 +7,9 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import {checkpointPublish, renderPublish} from './lib/publish.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/checkpoint-publish.mjs <ref> [--remote <name>] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/checkpoint-publish.mjs <ref> [--remote <name>] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/checkpoint-publish.mjs'), 'checkpoint-publish');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -18,7 +19,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     else if (['--remote', '--repo'].includes(argv[i]) && argv[i + 1] !== undefined) o[argv[i].slice(2)] = argv[++i];
     else if (argv[i] === '--receive') { console.error('checkpoint-publish --receive is not built (deferred: nothing calls it)'); process.exit(2); }
     else if (!argv[i].startsWith('--') && !o.ref) o.ref = argv[i];
-    else { console.error(`unknown argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
   }
   if (!o.ref) { console.error(usage); process.exit(2); }
   const r = checkpointPublish(o);

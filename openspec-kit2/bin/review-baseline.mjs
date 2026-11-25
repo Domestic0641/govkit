@@ -7,8 +7,9 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import {reviewBaseline, renderBaseline} from './lib/git-changes.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/review-baseline.mjs <name> [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/review-baseline.mjs <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/review-baseline.mjs'), 'review-baseline');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -17,7 +18,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     const a = argv[i];
     if (a === '--json') continue;
     if (a === '--repo' && argv[i + 1] !== undefined) { repo = argv[++i]; continue; }
-    if (a.startsWith('--')) { console.error(`unknown argument "${a}"\n${usage}`); process.exit(2); }
+    if (a.startsWith('--')) { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
     pos.push(a);
   }
   if (pos.length !== 1) { console.error(usage); process.exit(2); }

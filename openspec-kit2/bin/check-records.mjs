@@ -217,6 +217,8 @@ section(5, 'change branch read: ledgers on unmerged local and published-only bra
   if (defaultRef(repo) !== 'origin/main') problems.push('default ref is not origin/main from refs/remotes/origin/HEAD');
   if (branchTip(repo, 'change/y').source !== 'published') problems.push('branchTip of a published-only branch is not published');
   const nodef = scratchRepo('s5-nodefault'); commitFile(nodef, 'a', 'a');
+  if (defaultRef(nodef) !== git(nodef, ['symbolic-ref', '--short', 'HEAD']).trim()) problems.push('no remote HEAD: the primary checkout\'s branch is not the default (R2b D2.9)');
+  git(nodef, ['checkout', '-q', '--detach']);   // R2b D2.9: a detached primary checkout gives no default
   try { changeBranches(nodef); problems.push('no default branch: not refused'); } catch (e) { if (!/default branch unknown/.test(e.message)) problems.push(`no default branch: wrong message "${e.message}"`); }
   if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
   return problems;
@@ -1142,6 +1144,50 @@ section(15, 'idea state: each row of D6 through the command, undetermined with i
   const bad2 = cli('going', '--nope');
   if (bad2.code !== 2) problems.push(`idea-state unknown option: exit ${bad2.code}`);
   if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
+  return problems;
+});
+
+// R2b D2.4 (Automated Evidence 5): an entry filled from the review template, for review.planning and review.delivery, parses; its
+// `reviewed commit` line is read where K reads it (dispatch.firstLine), and its Lines hold one `###` section per card step
+import * as DSP from './lib/dispatch.mjs';
+import {readLines} from './lib/records.mjs';
+section(40, 'the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step', () => {
+  const problems = [], tmpl = read('templates/change-ledger/review.md'), doc = loadFramework(K);
+  if (!/^reviewed commit: <commit>$/m.test(sectionText(tmpl, 'Coverage and rigor'))) problems.push('the template has no "reviewed commit: <commit>" line under Coverage and rigor');
+  if (!/^### <step label> · <what was checked>$/m.test(sectionText(tmpl, 'Lines'))) problems.push('the template has no "### <step label>" section under Lines');
+  for (const action of ['review.planning', 'review.delivery']) {
+    const steps = doc.actions.find(a => a.id === action).steps.map(x => x.label);
+    const text = buildEntry(cat, {record: 'change-ledger', kind: 'review', target: {change: 'alpha'}, number: 1, fields: {action, route: 'pending', session: 's', source: 's', purpose: 'p', authority: 'none needed', base: 'abc1234', summary: 'review'}, props: {subject: 'specs and tasks', coverage: 'new', rigor: 'Focused', result: 'pass', of: 'entry 1'}});
+    const filled = text.replace('## Coverage and rigor\n', '## Coverage and rigor\nNew coverage, focused rigor; round 1.\nreviewed commit: 1234567abc\nbaseline: 7654321abc\n')
+      .replace('## Lines\n', '## Lines\n' + steps.map(l => `### ${l} · the ${l} check\nof: entry 1\n- **Step and product**: ${l} at 1234567\n- **Reference**: the design\n- **Result**: pass\n`).join('\n'));
+    let rec; try { rec = parseRecord(filled); } catch (e) { problems.push(`${action}: the filled entry does not parse: ${e.message}`); continue; }
+    for (const m of validateRecord(rec, cat)) problems.push(`${action}: ${m}`);
+    const e = rec.entries[0], fl = DSP.firstLine(e), lines = readLines(body(e));
+    if (fl.reviewed !== '1234567abc') problems.push(`${action}: the reviewed commit reads as ${fl.reviewed}`);
+    if (lines.map(x => x.label).join() !== steps.join() || lines.some(x => x.of !== 'entry 1')) problems.push(`${action}: the lines read as ${lines.map(x => `${x.label}/${x.of}`).join(', ')}, not one per step (${steps.join(', ')})`);
+  }
+  return problems;
+});
+function sectionText(t, name) { const i = t.indexOf(`\n## ${name}\n`); if (i < 0) return ''; const j = t.indexOf('\n## ', i + 4); return t.slice(i, j < 0 ? undefined : j); }
+
+// R2b D2.7 (Automated Evidence 7): `osgk record-header --help --record <id>` prints that record's declared properties for each kind
+section(41, 'record-header --help --record <id>: each kind of the record with its declared properties; an unknown record named', () => {
+  const problems = [], osgk = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', ...args], {encoding: 'utf8'});
+  for (const id of cat.records) for (const args of [['--help', '--record', id], ['--record', id, '--help']]) {
+    const r = osgk(args), defs = [...cat.defs.values()].filter(d => d.record === id);
+    if (r.status !== 0) { problems.push(`${args.join(' ')}: exit ${r.status} ${r.stderr.split('\n')[0]}`); continue; }
+    for (const d of defs) {
+      const i = r.stdout.indexOf(`\n  --kind ${d.kind}`); if (i < 0) { problems.push(`${id}: kind ${d.kind} not shown`); continue; }
+      const block = r.stdout.slice(i + 1).split('\n  --kind ')[0];
+      for (const p of d.props) if (!block.includes(`\n    --${p.name} `)) problems.push(`${id} › ${d.kind}: property ${p.name} not shown`);
+    }
+  }
+  const cov = osgk(['--help', '--record', 'change-ledger']).stdout;
+  if (!cov.includes('    --coverage new | bounded | effectively new | unbounded')) problems.push('the review entry\'s coverage values are not shown');
+  const bad = osgk(['--help', '--record', 'chnge-ledger']);
+  if (bad.status !== 2 || !bad.stderr.startsWith('unknown record "chnge-ledger" (did you mean change-ledger?)')) problems.push(`an unknown record: exit ${bad.status} ${bad.stderr.split('\n')[0]}`);
+  const plain = osgk(['--help']);
+  if (plain.status !== 0 || !plain.stdout.startsWith('usage:')) problems.push('record-header --help no longer prints the usage');
   return problems;
 });
 

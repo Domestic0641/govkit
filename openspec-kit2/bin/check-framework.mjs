@@ -406,4 +406,24 @@ run('placement tables: a copy of framework.md in which one kept sentence is chan
     writeFileSync(join(dir, 'framework.md'), text.replace(a, a.replace('safely ', '')));
     return traceCheck({kit: dir}).problems.some(m => m.startsWith('owner.continue-or-stop') && m.includes('not word for word')) ? [] : ['the changed sentence of owner.continue-or-stop is not reported']; }
   finally { rmSync(dir, {recursive: true, force: true}); } });
+// R2b D2.5, D2.6, D2.8 (Automated Evidence 6): on each card, every step line that prints a fetched rule says "run plainly"; the
+// write-plan step lists plan-readiness's checks; change.execute names the tests entry before `tasks done`; each route that
+// takes --where shows `--where here|apart`
+const PLAIN = '(run plainly: no pipe, head, tail or redirect)';
+perAction('a step line that prints a rule says "run plainly"', (a, c) => c.split('\n').filter(l => /^\s+- \*\*/.test(l) && /`\.\/osgk rule [a-z]/.test(l)).filter(l => (l.match(/`\.\/osgk rule [a-z][^`]*`/g) ?? []).length !== count(l, PLAIN)).map(l => `no "run plainly": ${l.trim().slice(0, 90)}`));
+run('render: write-plan lists the readiness checks; change.execute names the tests entry before tasks done', () => {
+  const p = [], w = cardOf('change.write'), e = cardOf('change.execute');
+  const rl = w.split('\n').find(l => l.includes('**The readiness checks.**')) ?? '';
+  for (const x of ['`plan-readiness`', 'every required artifact', 'approval commit', 'Execution direction', 'a Proof line on every task', 'done item', 'task count', 'archive rehearsal']) if (!rl.includes(x)) p.push(`change.write's readiness line lacks "${x}"`);
+  const ti = e.indexOf('**The tests entry, before `tasks done`.**'), ri = e.indexOf('- **tasks done**');
+  if (ti < 0 || ri < 0 || ti > ri) p.push('change.execute does not name the tests entry before the route tasks done');
+  return p; });
+run('render: each route that takes --where shows `--where here|apart`', () => {
+  const p = [];
+  for (const [a, r] of [['review.planning', 'plan passed'], ['review.dispose', 'rework']]) {
+    const c = cardOf(a), i = c.indexOf(`- **${r}** →`), block = c.slice(i, c.indexOf('\n- **', i + 1));
+    if (i < 0 || !block.startsWith(`- **${r}** → change.execute\n  - Take it with: \`--where here|apart\` (here: this session, a simple change; apart: a fresh executor session)\n`)) p.push(`${a}'s route ${r} does not show --where here|apart`);
+  }
+  for (const a of doc.actions) if (!['review.planning', 'review.dispose'].includes(a.id) && cardOf(a.id).includes('Take it with: `--where')) p.push(`${a.id} shows --where, which only plan passed and rework take`);
+  return p; });
 process.exit(results.some(r => r.problems.length) ? 1 : 0);

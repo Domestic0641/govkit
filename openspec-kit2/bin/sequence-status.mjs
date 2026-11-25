@@ -8,8 +8,9 @@ import {resolve} from 'node:path';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {sequenceStatus} from './lib/state.mjs';
 import {DRAFTS_LIMIT} from './lib/git-store.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json]';
+const USAGE = 'usage: node bin/sequence-status.mjs --repo <path> [--idea <slug>] [--default <ref>] [--remote <name>] [--json] (--help prints this)';
 export function render(r) {
   const tail = [...(r.unreadable ?? []).map(u => `not readable: ${u.checkout} (${u.reason})`), DRAFTS_LIMIT];
   if (!r.ideas) return ['no ideas branch found (local or published): no sequences.', ...tail].join('\n');
@@ -30,7 +31,7 @@ function main(argv) {
     const a = argv[i];
     if (a === '--json') { f.json = true; continue; }
     const name = a.startsWith('--') ? a.slice(2) : null;
-    if (!['repo', 'idea', 'default', 'remote'].includes(name)) throw Object.assign(new Error(`unknown argument "${a}"`), {code: 2});
+    if (!['repo', 'idea', 'default', 'remote'].includes(name)) throw Object.assign(new Error(`unknown argument "${a}"${didYouMean(a, ['--repo', '--idea', '--default', '--remote', '--json'])}`), {code: 2});
     if (argv[i + 1] === undefined) throw Object.assign(new Error(`option ${a} needs a value`), {code: 2});
     f[name] = argv[++i];
   }

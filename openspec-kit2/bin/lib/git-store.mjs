@@ -44,13 +44,20 @@ export function childrenAt(repo, ref, dir) {
   return out ? out.split('\0').filter(Boolean).map(p => p.slice(dir.replace(/\/*$/, '').length + 1)) : [];
 }
 
-// The default branch: the caller's ref, else refs/remotes/<remote>/HEAD. No other guess.
-export function defaultRef(repo, {defaultRef: given, remote = 'origin'} = {}) {
-  if (given) { if (!revParse(repo, given)) throw new GitError(`default branch "${given}" does not resolve to a commit`); return given; }
+// The default branch (R2b D2.9): the caller's ref; else refs/remotes/<remote>/HEAD; else the branch the primary checkout has
+// checked out, as session-ops.mjs takes it, unless that is a change/* branch or a detached HEAD. `defaultRefFrom` also names
+// where the branch came from. Otherwise a refusal naming --default <ref>.
+export function defaultRefFrom(repo, {defaultRef: given, remote = 'origin'} = {}) {
+  if (given) { if (!revParse(repo, given)) throw new GitError(`default branch "${given}" does not resolve to a commit`); return {ref: given, from: '--default'}; }
   const head = git(repo, ['symbolic-ref', '--short', `refs/remotes/${remote}/HEAD`], {soft: true})?.trim();
-  if (head && revParse(repo, head)) return head;
-  throw new GitError('default branch unknown (pass --default <ref>; refs/remotes/' + remote + '/HEAD is not set)');
+  if (head && revParse(repo, head)) return {ref: head, from: `refs/remotes/${remote}/HEAD`};
+  const primary = /^worktree (.+)$/m.exec(git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '')?.[1];
+  const b = primary ? git(primary, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() : null;
+  if (b && !b.startsWith('change/') && revParse(repo, `refs/heads/${b}`)) return {ref: b, from: `the primary checkout ${primary}`};
+  const why = !primary ? 'no primary checkout was found' : !b ? `the primary checkout ${primary} has a detached HEAD` : b.startsWith('change/') ? `the primary checkout ${primary} is on the change branch ${b}` : `the primary checkout's branch ${b} has no commit`;
+  throw new GitError(`default branch unknown (pass --default <ref>; refs/remotes/${remote}/HEAD is not set, and ${why})`);
 }
+export const defaultRef = (repo, opts) => defaultRefFrom(repo, opts).ref;
 
 // The local and published tips of a branch, and which one a reader uses (design D5, "Which `ideas` tip is read").
 // tip/ref/source: the local branch unless it is missing or a strict ancestor of the published one, then the published one.

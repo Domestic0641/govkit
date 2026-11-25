@@ -23,7 +23,7 @@ const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> 
    or: ${NAME} return [--target "<target>" [--commit <sha>] [--action <action id> [--approval "<owner's words>" | --covered-by "<owner act>"]]] [--text-file <file> --by <owner|agent>] [--json]
    or: ${NAME} wait <reference>... [--ceiling <minutes>] [--json]
    or: ${NAME} close [<reference>] [--owner-words "<owner's words>"] [--after-wait] [--json]
-   or: ${NAME} branch <reference> <start's options without --profile> [--json]`;
+   or: ${NAME} branch <reference> <start's options without --profile> [--json] (--help prints this)`;
 const NOT_BUILT = [];
 const NO_RECORD = 'not found: the session has stored no state';
 
@@ -112,7 +112,7 @@ export function main() {
   const unknown = argv.find((a, i) => a.startsWith('--') && !['--json', '--repo', '--help'].includes(a));
   if (!op || op === 'help' || argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(op || argv.includes('--help') ? 0 : 2); }
   if (OPS[op]) return OPS[op](argv.slice(argv.indexOf(op) + 1));
-  if (unknown) refuse(`unknown option ${unknown}\n${USAGE}`, 2);
+  if (unknown) refuse(`unknown option ${unknown}${didYouMean(unknown, USAGE)}\n${USAGE}`, 2);
   if (NOT_BUILT.includes(op)) refuse(`not-built (stop): osgk session ${op} is not built yet.`);
   if (op === 'read') {
     const me = caller(), ref = rest[0] ?? me.reference;
@@ -710,6 +710,7 @@ function closeSelf(ref, name, env = process.env) {
 }
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {didYouMean} from './lib/suggest.mjs';
 
 // branch: start's checks, then the adapter is asked to copy the session. The Paseo adapter cannot.
 export function doBranch(argv, {env = process.env, cwd = process.cwd()} = {}) {

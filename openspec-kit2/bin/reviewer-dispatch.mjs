@@ -17,11 +17,12 @@ import {placement} from './lib/action-admission.mjs';
 import {startRun, doClose} from './session.mjs';
 import * as AD from './lib/session-adapter.mjs';
 import {homedir} from 'node:os';
+import {didYouMean} from './lib/suggest.mjs';
 
 const KIT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CLOCK = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
 
-export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request "<owner\'s words>"] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json]';
+export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request "<owner\'s words>"] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json] (--help prints this)';
 const VALUED = ['owner-request', 'feedback-file', 'approval', 'repo'], FLAGS = ['poll', 'json'];
 export const NO_CHANGE = 'Change nothing in the worktree until the final result: the post-check compares it with the snapshot taken before the start.';
 
@@ -32,7 +33,7 @@ export function parse(argv) {
     if (!m) { pos.push(argv[i]); continue; }
     if (FLAGS.includes(m[1])) o[m[1]] = true;
     else if (VALUED.includes(m[1]) && argv[i + 1] !== undefined) o[m[1]] = argv[++i];
-    else return {bad: `unknown or incomplete option ${argv[i]}`};
+    else return {bad: `unknown or incomplete option ${argv[i]}${didYouMean(argv[i], USAGE)}`};
   }
   return pos.length === 1 ? {name: pos[0], o} : {bad: 'one change name is needed'};
 }

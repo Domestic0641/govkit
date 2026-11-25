@@ -73,7 +73,9 @@ export function renderCard(doc, actionId, templatesDir, options = {}) {
     else out.push(`Template: \`${t}\``, '');
   }
 
-  out.push('# Routes', '', ...a.routes.flatMap(routeLines));
+  // R2b D2.8: a route that takes --where shows it on its line (action.mjs takes --where on exactly these two routes)
+  const WHERE = ['review.planning/plan passed', 'review.dispose/rework'], whereLine = '  - Take it with: `--where here|apart` (here: this session, a simple change; apart: a fresh executor session)';
+  out.push('# Routes', '', ...a.routes.flatMap(r => WHERE.includes(`${a.id}/${r.name}`) ? [...routeLines(r).slice(0, 1), whereLine, ...routeLines(r).slice(1)] : routeLines(r)));
   if (!a.routes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');
   if (!a.routes.some(r => r.name === 'findings')) out.push(`- **findings** → ${FINDINGS_TARGET}`, '  - Kind: re-route', '  - See: `findings-route`');
   out.push('');

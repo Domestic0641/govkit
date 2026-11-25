@@ -353,7 +353,7 @@ await group(6, 'follow-up add in each of the four cases: GOVERNED label, DIRECT 
   let h = r.status === 0 ? header(JSON.parse(r.out).id) : {};
   expect(p, h.change === 'add-export' && !h.idea && h.action === 'review.planning' && h.session === 'fu-1' && h.base === head && h.source === 'the plan', `GOVERNED: ${r.err.split('\n')[0] || JSON.stringify(h)}`);
   r = add('refused', ['--source', 's', '--action', 'a'], inSession);
-  expect(p, r.status === 1 && r.err.startsWith('header-from-label (retry-safe)') && r.err.includes('--action'), `--action in a session is not refused: ${r.err.split('\n')[0]}`);
+  expect(p, r.status === 1 && r.err.startsWith('header-from-label (retry-safe): in a session the header comes from its label; drop --action. Run instead:\n./osgk follow-up add --for ') && !r.err.split('\n')[1].includes('--action') && r.err.split('\n')[1].includes("--source s"), `--action in a session is not refused, or the exact call is wrong (R2b D2.7): ${r.err.split("\n").slice(0, 2).join(" | ")}`.slice(0, 900) + `: ${r.err.split('\n')[0]}`);
   A.leaveRequest('fu-1', {state: {label: {mode: 'DIRECT', scope: 'fix the typo'}}}, {TMPDIR: tmp});
   r = add('direct', [], inSession);
   h = r.status === 0 ? header(JSON.parse(r.out).id) : {};
@@ -1487,6 +1487,36 @@ await group(26, 'reviewer-dispatch for review.delivery: isolated with the three 
   expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
   c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);
   expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): the reviewed commit e{40} is not the delivery commit/.test(r.lines[0]), `undecidable: ${JSON.stringify(r)}`);
+  return p;
+});
+
+// R2b D2.9 (Automated Evidence 8): the local default branch. The remote HEAD; else the primary checkout's branch, named as the
+// source, unless it is a change/* branch or detached; else a refusal naming --default <ref>.
+await group(29, 'the default branch: no remote, a remote with no HEAD, the primary checkout on change/* (refused), neither', async () => {
+  const p = [], GS = await import(pathToFileURL(join(K, 'bin/lib/git-store.mjs')).href);
+  const g = (cwd, ...a) => { const r = spawnSync('git', a, {cwd, encoding: 'utf8'}); if (r.status) throw new Error(`git ${a.join(' ')}: ${r.stderr}`); return r.stdout; };
+  const mk = n => { const d = join(TMP, `g29-${n}`); mkdirSync(d, {recursive: true}); g(d, 'init', '-q', '-b', 'main'); g(d, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'one'); return realpathSync(d); };
+  const take = (repo, o) => { try { return GS.defaultRefFrom(repo, o); } catch (e) { return {error: e.message}; } };
+  // no remote: the primary checkout's branch, named as the source; a worktree of it gets the same answer
+  const a = mk('noremote'); g(a, 'branch', 'change/x'); g(a, 'worktree', 'add', '-q', join(TMP, 'g29-noremote-wt'), 'change/x');
+  let r = take(a);
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${a}`, `no remote: ${JSON.stringify(r)}`);
+  r = take(join(TMP, 'g29-noremote-wt'));
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${a}`, `no remote, from a worktree on change/x: ${JSON.stringify(r)}`);
+  expect(p, GS.defaultRef(a) === 'main', 'defaultRef does not give the same answer');
+  // a remote with no HEAD ref: the same; once the remote HEAD is set, it wins
+  const b = mk('nohead'), bare = join(TMP, 'g29-bare.git'); g(TMP, 'init', '-q', '--bare', bare); g(b, 'remote', 'add', 'origin', bare); g(b, 'push', '-q', 'origin', 'main'); g(b, 'fetch', '-q', 'origin');
+  r = take(b);
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${b}`, `a remote with no HEAD: ${JSON.stringify(r)}`);
+  g(b, 'remote', 'set-head', 'origin', 'main'); r = take(b);
+  expect(p, r.ref === 'origin/main' && r.from === 'refs/remotes/origin/HEAD', `a remote with HEAD: ${JSON.stringify(r)}`);
+  // the primary checkout on a change/* branch: refused, naming --default
+  const c = mk('onchange'); g(c, 'checkout', '-q', '-b', 'change/y'); r = take(c);
+  expect(p, r.error === `default branch unknown (pass --default <ref>; refs/remotes/origin/HEAD is not set, and the primary checkout ${c} is on the change branch change/y)`, `primary on change/y: ${JSON.stringify(r)}`);
+  expect(p, take(c, {defaultRef: 'main'}).ref === 'main', '--default does not win');
+  // neither: a detached primary checkout and no remote HEAD
+  const d = mk('detached'); g(d, 'checkout', '-q', '--detach'); r = take(d);
+  expect(p, /^default branch unknown \(pass --default <ref>; .*has a detached HEAD\)$/.test(r.error ?? ''), `detached: ${JSON.stringify(r)}`);
   return p;
 });
 
