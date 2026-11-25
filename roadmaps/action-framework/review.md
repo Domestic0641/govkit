@@ -5,6 +5,35 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Post-cutover improvements tracked here (2026-11-25)
+
+- **Source:** the owner asked to track the post-cutover improvements in
+  this roadmap, not as separate improvement packets, and to see the
+  full sequence of the items that come next and after cutover.
+- **Owner confirmation:** the session previewed three things: the two C6
+  entries added to "further optimization", closing the two capture
+  sessions without saving anything, and an optional order after
+  cutover. The owner answered "Approve.", which covers all three.
+- **Changes in `roadmap.md`:** "further optimization" gains "less work
+  per task" and "the step-saving command patterns from C6's scans",
+  which links C6's evidence, plus "The order after cutover".
+- **Capture sessions:** `bcf93bfa` (command usability) and `98cb2179`
+  (the `change.propose` gap) are closed with no packet written. R2b's
+  "Fixes first" carries the `change.propose` gap and the message and
+  template fixes. This list carries the step savings.
+- **Not changed:** the pre-cutover sequence (R2b, then C7); the rule
+  that nothing on this list is built before cutover; the model-selection
+  item; and the owner-configured models roadmap.
+- **Review:** automatic entry from this Authoring; coverage `bounded`;
+  Verification rigor; context-integrated.
+  - **Checked:**
+    - the figures match C6's ceremony analysis and section 15.8;
+    - the new link resolves on `main`;
+    - "a record written in one call" is not listed twice; "less work
+      per task" names only the other savings;
+    - the order touches no item before cutover.
+  - **Findings:** none. **Result:** stable.
+
 ## R2b fixes and the same-change comparison (2026-11-25)
 
 - **Source:** after C6's completion, the owner asked to combine the
