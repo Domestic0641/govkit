@@ -99,3 +99,10 @@ The planner checked these claims against the code:
   - R2-4: fixed now.
 - **Change Update:** tasks group 16 (16.1, 16.2) carries both. Nothing else in the plan changes. **Plan Review (bounded, in this session): stable.**
 - **Next:** Change Execute for group 16, then a bounded Change Review round 3 here.
+
+## Change Review round 3
+
+- **Entry:** automatic, Execute #11's delivery handoff (ask-on-escalation). **Delivery:** `e73df342d`, with a clean worktree. **Count:** round 3 of the same count, which opened with round 1's owner review. **Coverage:** `bounded`, reviewed in the presiding session. **Rigor:** Focused, on group 16.
+- **R2-4: conforms.** `check-complete:19` sets `TMPDIR` inside its own temporary root, which is removed with it. The executor showed the fix with a folder planted 4 s into the run: it fails group 6 before the fix and passes after it. `check-all` exit 0, 350.8 s; check-execute 37.7 s, inside its 60 s limit.
+- **R2-1: conforms.** The evidence summary records D-2 as a fail with both causes. It names the acceptance-stop half as a limitation proven without a model (group 12), and lists it under "Limits you accepted". No new run. The `change.propose` gap is captured as improvement `propose-close-over-open-follow-up` (session `98cb2179`).
+- **New findings:** none. **Status: acceptance ready.** The owner's acceptance is asked next. Review grants no acceptance or completion authority.
