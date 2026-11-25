@@ -1153,3 +1153,11 @@ Each row is one scan hit (session, call, the command's first line, cause, dispos
 - **Archive comparison:** `--compare-synced ~/.cache/osgk-work/c6-complete/rehearsal.json`: `passed`, with no divergent paths.
 - **Links:** an inventory of every Markdown link and image in the archived change, resolved from its old and new positions. No link leaves the change folder; the one `../../` match is inside a code span in this file, quoting the roadmap line, and is not a link. Rewrites: 0. Nothing outside the change links to the active path.
 - **Validation:** `validate --specs --strict`: 29 passed, 0 failed.
+
+## Completion: pre-integration gate
+
+- **Commits:** A = `78794da72` (accepted delivery). C = `e9bfae0c2` (archive), then this record. T = `a80d4a2bd` (`origin/main`), unchanged since the practice archive. B = `3908fa9a9`, the planning base: the parent of `dffa69ffc`, the first initiate commit.
+- **Paths:** `./osgk integrate-paths --tip e9bfae0c2 --base 3908fa9a9 --expected-default a80d4a2bd --json`: `ok`, 100 paths. All are under `openspec-kit2/` or this change, except `roadmaps/action-framework/roadmap.md`, the origin-item Done Status.
+- **Used packets:** none. The proposal names no improvement packet.
+- **Integrated tree:** T is not an ancestor of C, so I = `git merge-tree --write-tree T C` = `9df30e587eac080f9cbb0820b50810c1c4b1cb0a`, conflict-free. It was wrapped in the throwaway commit `d6ae257ef`, which has no ref.
+- **pre-integration check: reused from `bd285a2417215b5bb5c9d110dde813ea0050a9e7`** for I `9df30e587`. Reason: `only-evidence-differs`. Declaration digest `a614c071…`, from T. X = `bd285a241` (the practice archive's checked tree); I = `9df30e587`; T = `a80d4a2bd`.
