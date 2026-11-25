@@ -375,10 +375,12 @@ here.
 
 **After cutover, as further optimization (owner, 2026-11-20).** These
 are found and built with the new kit itself, each through its own idea.
-None is built before cutover, and no item here builds them:
+None is built before cutover, and no item here builds them, except the
+three step savings that R2b builds (owner, 2026-11-25; see R2b's "Fixes
+first"):
 
 - the savings that M3's planning measured on M2's run and that need a
-  command: a record written in one call; one command that creates a
+  command: a record written in one call (built in R2b); one command that creates a
   change's branch, worktree and folder; a single change that skips the
   sequence card; and commands that detect a rule's condition and print
   the rule;
@@ -393,19 +395,27 @@ None is built before cutover, and no item here builds them:
   first and is not convinced the idea is needed. It is one way to reach
   "a single change that skips the sequence card" above.
 - **Less work per task** (owner, 2026-11-25, from C6's ceremony
-  measurement): one command for an evidence entry; no worker ritual when
-  one session does all the work; follow-ups checked once, at the end of
-  execution; smaller ledger entries. In run (e)'s executor, about 85 to
-  90% of output tokens went on framework bookkeeping, about eight calls
-  per task;
+  measurement; reduced the same day): R2b builds one command for a record
+  or evidence entry, no worker ritual when one session does all the
+  work, and follow-ups checked once at the end of execution. What stays
+  here is smaller ledger entries and R2b's deferred list (below). In run
+  (e)'s executor, about 85 to 90% of output tokens went on framework
+  bookkeeping, about eight calls per task;
 - **the step-saving command patterns from C6's scans** (owner,
   2026-11-25): those of the 17 recurring patterns in C6's
   [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
   (section 15.8, "Recurring patterns") that R2b's fixes-first group
-  does not fix.
+  does not fix;
+- **R2b's deferred list** (owner, 2026-11-25): the steps R2b's runs show
+  could be bundled or skipped, with their evidence, and any improvement
+  its rounds did not reach;
+- **proportional governance** (owner, 2026-11-25): lighter ceremony for
+  simple work and fuller ceremony for extensive work, designed from
+  R2b's record of where ceremony is too heavy. Authority stops are never
+  skipped at either level.
 
-**The order after cutover (owner, 2026-11-25).** First the less work
-per task entry and the step-saving commands above, because they lower
+**The order after cutover (owner, 2026-11-25).** First R2b's deferred
+list and the remaining step savings above, because they lower
 any cost premium the owner accepts at cutover. Then choosing the model
 and reasoning level (below). Then the rest of this list. The items under
 the owner-configured models roadmap keep that roadmap's order.
@@ -477,7 +487,7 @@ table sets no role and changes no configuration.
 | R2a | Opus low | Opus medium | Sonnet medium |
 | C5 | Opus medium | Opus medium | Sonnet medium; Opus low for re-entry and interruption |
 | C6 | Opus medium | Opus high | Opus low |
-| R2b | Opus low | Opus medium | Sonnet medium |
+| R2b | Opus medium | Fable low | Opus low |
 | C7 | Fable medium or Opus high | Opus high | Sonnet medium |
 
 - **Where high thinking is suggested, and why.** It is on the reviewer
@@ -496,10 +506,13 @@ table sets no role and changes no configuration.
     executor, and its result is the verdict. One more run on a cheaper
     model (Haiku or DeepSeek Flash) shows where the plan stops being
     enough.
+  - R2b's live test sessions, including the unbroken run (owner,
+    2026-11-25): DeepSeek v4.1 Flash 1017 low
+    (`openrouter/deepseek/deepseek-v4.1-flash-1017`). It matches C6's
+    baseline, so the figures compare like for like, and C7's v1 side
+    uses the same model.
   - R2b's orchestrated sequence: several models, for example Opus as
     planner, Sonnet as executor and a cheaper model for one worker task.
-  - R2b's unbroken run: the host's defaults, because it is the v2 side
-    of C7's cost comparison.
 - **Delivery reviews:** the planner's model, one thinking level above
   the level it planned with.
 
@@ -1945,13 +1958,39 @@ the follow-up helper and cleanup.
 - **Dependencies:** R2a, C6; conversion A4b.
 - **Boundaries:** Proofs, and the fixes they show are needed. No engine
   or state machine.
-- **Fixes first, from C6 (owner, 2026-11-25).** Before its runs, this
-  change fixes `change.propose`'s close over an open follow-up of the
-  idea, and the message and template patterns from C6's command scans
-  (for example `--help` on every command, "did you mean", the corrected
-  command printed, and templates that hold their required lines). Each
-  fix has a no-model case, and the runs confirm them. The step-saving
-  commands, such as a record written in one call, stay after cutover.
+- **Fixes first, from C6 (owner, 2026-11-25; widened the same day).**
+  Before its runs, this change makes a fixed list of fixes. Each fix has
+  a no-model case, and the runs confirm them.
+  - `change.propose` refuses to close an idea as `became` while a
+    follow-up the idea raised is unconfirmed.
+  - The cheap fixes among the 17 recurring patterns in C6's
+    [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+    (section 15.8). They change only messages, usage, templates or card
+    wording and add no command: `--help` and "did you mean"; value forms
+    in usage lines; the exact `--part N` command printed; review-template
+    placeholders (the reviewed commit, one line per item); "run plainly"
+    on the step line; the readiness and tests-entry lines on the cards;
+    the `record-header` guidance; `--where` on the route line; and the
+    fallback to the local default branch when there is no remote.
+  - Three step savings, chosen from C6's evidence (run (e) spent 85 to
+    90% of output tokens on bookkeeping): a record or evidence entry
+    written in one call; no worker ritual when one session does all the
+    work; and follow-ups checked once, at the end of execution.
+
+  The other step savings stay after cutover.
+- **Easier for agents, bounded (owner, 2026-11-25).** At most two
+  improvement rounds, on the simple task only, measured against C6's run
+  d-l2 (192 tool calls in the planner session, 19 hits classed "card or
+  text unclear"). The bar: no recurring "card or text unclear" pattern,
+  and at least 30% fewer tool calls than d-l2. The rounds stop when the
+  bar is met, or after two rounds either way.
+- **Where ceremony is too heavy (owner, 2026-11-25).** Each run counts
+  tool calls per step and records the steps that could be bundled or
+  skipped, including whether simple work needs less ceremony. These
+  become R2b's deferred list, with their evidence; proportional
+  governance is designed after cutover from it.
+- **Order and size (owner, 2026-11-25).** The proofs below run on the
+  final kit, after the rounds. R2b uses about 25 test sessions in all.
 - **Repeatable for the comparison (owner, 2026-11-25).** The unbroken
   run uses a written brief of the owner's messages and a fixed starting
   commit of the test repository, so that C7 can run the same change
@@ -2040,7 +2079,8 @@ the follow-up helper and cleanup.
     unbroken run is the comparison's v2 side.
   - **The same change on both sides (owner, 2026-11-25).** The v1 side
     runs R2b's change again through v1: the same rebuilt starting
-    commit, the same brief and the same models, from the owner's
+    commit, the same brief and the same models (DeepSeek v4.1 Flash
+    1017 low, as in R2b's runs), from the owner's
     request to the archive. Both runs are measured by W1's method, class
     by class, and scored on the same correctness and authority rows,
     with the command-failure scan on both.

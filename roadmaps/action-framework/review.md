@@ -5,6 +5,48 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## R2b widened to the balanced version (2026-11-25)
+
+- **Source:** R2b's Change Initiate planner session (`ede8ace0`). The
+  owner asked R2b to use its live runs to make the kit easier for agents
+  and to find where ceremony is too heavy, in proportion to the work.
+  The owner then asked for a bounded version that does not delay
+  cutover.
+- **Owner confirmation:** the planner previewed "the balanced version"
+  and recommended a roadmap edit first. The owner answered "You are
+  alrdy in meidum . Please proceed".
+- **Changes in `roadmap.md`:**
+  1. R2b's "Fixes first" widens to a fixed list: the `change.propose`
+     refusal, the cheap message, usage, template and card fixes, and
+     three step savings.
+  2. R2b gains "Easier for agents, bounded": at most two rounds, with
+     the bar measured against C6's run d-l2.
+  3. R2b gains "Where ceremony is too heavy", which feeds R2b's deferred
+     list.
+  4. R2b gains "Order and size": the proofs run on the final kit, and
+     R2b uses about 25 test sessions.
+  5. The model table's R2b row becomes Opus medium, Fable low and Opus
+     low. The live tests, including the unbroken run, use DeepSeek v4.1
+     Flash 1017 low.
+  6. In C7, the v1 side uses the same model.
+  7. In the post-cutover list, "less work per task" is reduced, R2b's
+     deferred list and proportional governance are added, and the order
+     after cutover starts with R2b's deferred list. The "none is built
+     before cutover" rule now excepts R2b's three step savings.
+- **Not changed:** the sequence (R2b, then C7), R2b's proofs and its
+  repeatable brief, the promotion rule, W1's method, and every other
+  item. No change is created by this edit.
+- **Review:** automatic entry from this Authoring; coverage `bounded`;
+  Verification rigor; context-integrated.
+  - **Checked:**
+    - each edit matches the brief's eight points;
+    - the three step savings appear in R2b and are marked built in R2b
+      on the post-cutover list, so none is listed as still waiting;
+    - "the fixes they show are needed" still bounds any other R2b fix;
+    - the new evidence link is the one already used on `main`;
+    - no item before R2b changes.
+  - **Findings:** none. **Result:** stable.
+
 ## Post-cutover improvements tracked here (2026-11-25)
 
 - **Source:** the owner asked to track the post-cutover improvements in
