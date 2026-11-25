@@ -410,9 +410,16 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
     `target-creation-check` call.
   - **Smaller ledger entries,** where a field repeats commit or session
     facts.
-  - What remains of C6's 17 recurring patterns (evidence section 15.8)
-    and R2b's deferred list (its `ceremony.md`) after R2b, where a
-    command, usage line or card wording fixes it.
+  - **Commands that detect a rule's condition and print the rule,** a
+    saving M3's planning measured on M2's run.
+  - What remains after R2b of the 17 recurring patterns in C6's
+    [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+    (section 15.8, "Recurring patterns") and of R2b's deferred list (its
+    `ceremony.md`), where a command, usage line or card wording fixes
+    it.
+- **Evidence:** in C6's run (e), about 85 to 90% of the executor's
+  output tokens went on framework bookkeeping, about eight calls per
+  task.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
   any cost premium the owner accepts at C7.

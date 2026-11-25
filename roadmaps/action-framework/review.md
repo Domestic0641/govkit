@@ -63,7 +63,29 @@ episodes are in the [review history](review-history/README.md).
   (local and remote tips differ).
 - **Not changed:** every item before cutover, R2b's proofs, the promotion
   rule, W1's method and the owner-configured models roadmap.
-- **Review:** pending.
+- **Review:** automatic entry from this Authoring (`6b09f5a8d`); coverage
+  `bounded` (the post-cutover block, the sequence table, C7's two
+  sentences, "Completion", four cross-references and the owner-direction
+  section); Focused rigor; context-integrated.
+  - **Checked:**
+    - every removed note of the old post-cutover list is carried by O1,
+      O2, O3 or the "not yet assigned" list, or is recorded as replaced;
+    - the edits match the confirmed preview and the two decisions;
+    - every cited path resolves on `main` (`principles.md`, C5's plan
+      review, C6's evidence, `trace.mjs`, `trace/table/`), and the named
+      checks and commands exist in `openspec-kit2`;
+    - no item before cutover changes; R2b and C7 keep their order;
+    - O3 keeps the former model item's outcome, AD278 position, evidence
+      and overlap, word for word apart from its new dependencies and
+      proof;
+    - the owner-direction section keeps every 2026-11-20 approval.
+  - **Finding 1, corrected:** the first write dropped three things from
+    the old list: "commands that detect a rule's condition and print
+    the rule", the link to C6's evidence, and run (e)'s bookkeeping
+    figure. The confirmed preview moves these notes into O1, so the
+    correction adds them to O1 with no change of strategy.
+  - **Recheck:** the corrected O1 carries all three; no new defect.
+  - **Result:** stable.
 
 ## R2b widened to the balanced version (2026-11-25)
 
