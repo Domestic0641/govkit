@@ -1014,20 +1014,21 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
     const raise = s => FU.addFollowUp({repo: s.repo, for: 'idea one', slug: 'later', summary: 'noticed later', noteText: NOTE9, header: {idea: 'one', action: 'change.propose', route: 'pending', session: 's', source: 's', purpose: 'p', base: 'abc1234'}}).id;
     const snap = s => [G(s.repo, ['rev-parse', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(s.env.PI_SESSION_FILE, 'utf8')].join('\n--\n');
     const GS = await imp('bin/lib/git-store.mjs');
-    for (const settle of ['point', 'drop', 'committed']) {   // committed (R2b round 2, run s-2): committed unconfirmed on ideas by an earlier route, then pointed
+    for (const settle of ['point', 'drop', 'committed', 'leftover']) {   // committed (R2b round 2, run s-2): committed unconfirmed on ideas by an earlier route, then pointed; leftover (run s-3): the same with the committed file left in the checkout
       s = setup(`fu-${settle}`); w = write(s);
       const id = raise(s);
-      if (settle === 'committed') {
+      if (settle === 'committed' || settle === 'leftover') {
         const f = join(s.repo, 'follow-ups', `${id}.md`); writeFileSync(f, readFileSync(f, 'utf8').replace(FU.DRAFT_LINE, ''));
-        GS.commitFiles({repo: s.repo, branch: 'ideas', paths: [`follow-ups/${id}.md`], message: 'an earlier route'}); rmSync(f);
+        GS.commitFiles({repo: s.repo, branch: 'ideas', paths: [`follow-ups/${id}.md`], message: 'an earlier route'}); if (settle === 'committed') rmSync(f);
       }
       const b0 = snap(s);
       r = route(s);
       expect(p, /^follow-up-unconfirmed \(stop\): idea one cannot close as became while a follow-up it raised is unconfirmed: /.test(r.error ?? '') && r.error.includes(id) && r.error.includes(`./osgk follow-up point ${id} `) && r.error.includes(`./osgk follow-up drop ${id} --owner`) && /Nothing was committed\.$/.test(r.error) && snap(s) === b0 && true, `${settle}: the became close with an unconfirmed follow-up: ${r.error ?? r.output}`);
-      if (settle !== 'drop') FU.pointFollowUp({repo: s.repo, id, destination: 'new idea: later work', owner: 'keep it for later'});
+      if (settle !== 'drop') FU.pointFollowUp({repo: s.repo, id, destination: 'new idea: later work', owner: 'keep it for later', session: s.me.reference});   // as the CLI: the label's session
       else FU.dropFollowUp({repo: s.repo, id, owner: 'not needed'});
       r = route(s);
       expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `${settle}: the route once the follow-up is settled: ${r.error ?? r.output}`);
+      if (settle === 'committed' || settle === 'leftover') { const fu = G(s.repo, ['show', `refs/heads/ideas:follow-ups/${id}.md`]); expect(p, /^status: open$/m.test(fu) && /^for: new idea: later work$/m.test(fu), `${settle}: the pointed follow-up committed on ideas with the route: ${fu.split('\n').filter(l => /^(for|status):/.test(l)).join('; ')}`); }
     }
   }
   // G9 (C4 task 1.2): the ordinary preflight runs before commit 1; a failure refuses preflight-failed with OpenSpec's lines kept

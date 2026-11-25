@@ -48,3 +48,41 @@ session 08a35790 (planner): 247
 - **D-2 fails.** The follow-up `built-segment-name-limit` is still open after the close. The owner said "take your recommendation", but the planner offered to create the idea later instead of settling the follow-up at the stop.
 
 Round 2 is needed (D7).
+
+## Round 2: run s-3
+
+Run on 2026-11-25, after s-2 was aborted by a K defect (see `evidence.md`, 5.4). Planner `753be268`, same model and thinking. Proof: `R/s-3/ceremony.json`, `command-scan.json`, `scan-dispositions.json` and `verify.json`.
+
+```text
+run s-3: 191 tool calls in 1 session(s); planner 191
+session 753be268 (planner): 191
+  idea.intent: 37 · steps approve-and-pursue-now 2, write-intent 2 · other 2, card reading 3, usage probing 4, real work 17, record writing 6, routing 1
+  research.execute: 18 · steps none · card reading 2, record writing 6, real work 9, routing 1
+  idea.research: 19 · steps none · routing 2, other 1, real work 13, record writing 3
+  idea.propose-sequence: 21 · steps write-sequence 1 · routing 1, observing 3, real work 10, other 1, record writing 5
+  change.propose: 1 · steps none · routing 1
+  change.write: 21 · steps none · card reading 1, real work 14, usage probing 1, record writing 2, observing 2, routing 1
+  review.planning: 3 · steps read-plan 1 · card reading 1, routing 1
+  change.execute: 32 · steps verify-units 7 · card reading 2, usage probing 1, real work 15, record writing 3, routing 4
+  review.delivery: 4 · steps read-delivery 1 · routing 2, other 1
+  change.complete: 28 · steps ready-to-archive 1, resolve-before-archive 1, archive-change 1, links-and-integration-check 1, record-completion 1, owner-acceptance 2 · card reading 2, real work 6, record writing 5, routing 6, usage probing 1, other 1
+  review.dispose: 7 · steps verify-each-finding 2 · routing 2, card reading 1, real work 2
+```
+
+### The bar's two results
+
+- **Tool calls: not met.** 191 against 134, one fewer than d-l2's 192 and 56 fewer than s-1. This time the wording correction went through one rework round without an owner stop. The cost moved to the idea actions: idea.intent, research and the sequence decision took 95 calls together.
+- **Recurring "card or text unclear" hits: not met.** 4 of 29 hits recur:
+  - "output-cut" (P5): 1 hit, down from 12.
+  - "no open lines" (P10): 1 hit.
+  - "rework-lines-open" (P9): 1 hit.
+  - "card-not-read" (P6): 1 hit.
+  - The other hits: 15 model errors and 9 expected usage prints or retries, plus one K defect, the `findings` route with a research unit file (P14, deferred).
+
+### C6's rows
+
+- D-1, D-3, D-4, D-6 and S pass.
+- **D-2 fails.** The planner pointed the follow-up at a new idea with the owner's words. The file was left in the checkout by an earlier route commit, so `follow-up point` edited it without a draft line, and the `became` route did not commit it. On `ideas` the follow-up stays open for the closed idea. This is a K defect, fixed after the round (`evidence.md`, 5.4).
+- **D-5 fails.** The planner listed "this planner session" among the cleanup items released by a yes, and the owner's acceptance yes then closed it. F allows a planner close only on the owner's yes that names it. `osgk session close` with no reference checks no words. A new refusal is not one of D7's kinds, so this goes on the deferred list.
+
+The rounds stop here (D7). The shortfall is recorded for the deferred list.

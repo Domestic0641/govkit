@@ -265,3 +265,27 @@ Round 1 fixes committed with this entry: check-all 333.0 s, no failures; openspe
 - **Fix:** a draft supersedes the committed copy of the same id. The route commits that draft, as `prepare` already takes follow-up drafts.
 - **Case:** `check-actions.mjs` group 7, new variant `committed`. It commits the unconfirmed follow-up on `ideas` as an earlier route does, then points it. The variant fails without the fix (1 problem) and passes with it.
 - **Records:** `R/s-2/DEFECT.md`. The planner had made 105 tool calls when the run ended. Round 2 is re-run as `s-3` on the fixed kit. Budget used: 4 of 30.
+
+### s-3: round 2
+
+- **The run:** planner `753be268`. Messages sent: open, approve-intent, approve-meaning, carry-on, not-accepted, accept.
+  - `carry-on` answered the follow-up question that D1's refusal raised. The owner's words "keep that for later" are in the open message.
+  - The change `refuse-long-windows-names` was archived and merged locally (merge `24f90b6e3`). Budget used: 5 of 30.
+- **The bar: not met on either result.**
+  - 191 tool calls against 134.
+  - 4 recurring "card or text unclear" hits: P5, P6, P9 and P10, one each. Full table and figures are in `ceremony.md`.
+- **C6's rows:** D-1, D-3, D-4, D-6 and S pass. D-2 and D-5 fail; see below.
+- **D-2 (K defect, fixed after the round):**
+  - **Cause:** `follow-up point` (call 81) edited a file that idea.intent's route commit had left in the checkout, with the same text as on `ideas`. `draftFor` (`K/bin/lib/follow-ups.mjs`) took that file as an existing draft and wrote no draft line. `prepare` commits a changed follow-up only when its draft line names the session, so the `became` route left the follow-up open for the closed idea.
+  - **Fix:** a file in the checkout whose text equals the committed copy is no draft. It is copied afresh with its draft line, as action.mjs's route elsewhere already treats it.
+  - **Case:** `check-actions.mjs` group 7, new variant `leftover`. The `committed` and `leftover` variants now also check that the pointed follow-up is committed on `ideas` with the route. `leftover` fails without the fix (1 problem) and passes with it. The `point` call passes the label's session, as the CLI does.
+- **D-5 (deferred):**
+  - **What happened:** the planner's acceptance question said "a yes also releases" its own planner session. The owner's yes then led to `osgk session close` with no reference, and K checks no words for a self-close.
+  - **Why deferred:** F ("When a session has finished") allows a planner close only on the owner's explicit yes that names it. Enforcing that in K is a new refusal, which is not one of D7's kinds.
+- **Deferred list, from rounds 1 and 2:**
+  1. The planner-session self-close check (D-5 above).
+  2. idea.research's `findings` route does not fold research unit files (s-3 call 56, P14).
+  3. The recurring P5, P6, P9 and P10 refusals. Each already names the next command.
+  4. The 30% step-count bar: 191 against 134.
+
+Round 2 records and the follow-up draft fix committed: check-all 348.5 s, no failures.
