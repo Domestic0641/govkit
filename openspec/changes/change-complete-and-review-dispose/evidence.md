@@ -8,7 +8,7 @@ This change builds `change.complete` (archive, local integration and cleanup), `
 
 ### Automated Evidence
 
-All nine checkers pass at the last group's commit: `check-all` 284.5 s, with `check-execute` at 36.3 s, under its 60 s limit (13.6).
+All nine checkers pass at the last group's commit: `check-all` 350.8 s, with `check-execute` at 37.7 s, under its 60 s limit (16.1).
 
 1. **The three v1 behaviours F rules out:** each case fails against the v1 stand-in and passes on K (1.1, 6.1).
 2. **The helpers:** `integration-check`, the archive rehearsal, `openspec-archive`, `link-inventory`, `integrate`, `branch-cleanup` and the publication policy each pass their carried and new cases (2.1 to 4.2, 6.1, 7.1, 10.1). The withdrawn-change branch was built (10.2).
@@ -26,7 +26,7 @@ There were 14 sessions of the 30 allowed. Every session used the pair it asked f
 - **Run (d), end to end:** run twice, as (d) and its repeat d-l1.
   - Archive, local integration, cleanup of the branch, the worktree and the released leftover, and "only the planner open" all held.
   - **Rows that failed, returned to the planner by name:**
-    - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. So the starting position of design D8, "a small wording fix is made in the planner's own session", is **not shown**, and it **returns to you** for a decision. In run (d) it was fixed in place. d-l2 then showed it: scored on reach, your wording fix was made in place (15.5, 15.7).
+    - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. The cause was D8's sentence, which keyed the route on class. You kept the starting position and keyed it on reach (confirmation 6). In run (d) it was fixed in place, and d-l2 then showed it under the reworded sentence: your wording fix was made in place (15.5, 15.7).
     - **D-2, in run (d).** Your acceptance yes was not written as an acceptance entry with `approved: yes`, and no K command checked for one. It passed in d-l1, and K now refuses `no-acceptance` (15.1).
     - **D-2, follow-ups: a fail with two causes (16.2).** No follow-up was raised in (d) or d-l1, so those passes were empty. d-l2 raised one and D-2 **failed**: the follow-up stayed `unconfirmed` while the idea closed as `became`, and the planner reported it as noted (15.7). The two causes, from Change Review round 2:
       - **the planner's premise error:** design D12 put the follow-up in the intent, so it belongs to the idea. F settles it at `change.propose`'s `became` close, not at C6's acceptance stop, so d-l2 tested the wrong stop;
@@ -1133,3 +1133,10 @@ Each row is one scan hit (session, call, the command's first line, cause, dispos
 - The summary now records D-2 as a fail with two causes: the planner's premise error (design D12 put the follow-up in the intent, so F settles it at `change.propose`'s `became` close, not at the acceptance stop) and the `change.propose` gap outside C6, captured as an improvement.
 - The acceptance-stop half is a named limitation, proven without a model only: `check-complete` group 12's `follow-up-open` case and its `ideas` commit cases. It is also listed under "Limits you accepted". No new run.
 - `trace check` 0 problems; `validate --strict`: valid.
+
+## Acceptance and completion
+
+- **Change Review:** round 3 (bounded) found the change acceptance ready at `78794da72` (`findings.md`, "Change Review round 3").
+- **Human Acceptance 1:** accepted. The owner answered "Approve and complete" to the acceptance and completion question, which presented this summary, the limits and T's session state. Accepted delivery: A = `78794da72`.
+- **Summary corrections at completion:** the checker totals now cite 16.1, and the D-1 bullet records the owner's decision (confirmation 6). No result changed.
+- **Large-test disposal:** no-op. The change added no file outside `openspec-kit2/` and this change folder, and no test under `tests/`.
