@@ -36,15 +36,14 @@ The owner confirmed the meaning below on 2026-11-25, in planner session `ede8ace
    - `change.propose` refuses a `became` close while a follow-up the idea raised is `unconfirmed`.
    - **The cheap fixes among C6's 17 patterns.** They change only messages, usage, templates or card wording, and add no command:
      - `--help` and "did you mean";
-     - value forms in usage lines, and a space-separated `--unit`;
+     - value forms in usage lines;
      - the exact `--part N` command printed on a `card-not-read` refusal;
      - review-template placeholders: the reviewed commit, and one line per review item;
      - "run plainly" on the step line;
      - the readiness and tests-entry lines on the cards;
      - the `record-header` guidance;
      - `--where` on the route line;
-     - the fallback to the local default branch when there is no remote;
-     - refusals that name the action to start and the entry to fill.
+     - the fallback to the local default branch when there is no remote.
    - **Three step savings:**
      - a record or evidence entry written in one call;
      - no worker ritual when one session does all the work;
@@ -97,10 +96,10 @@ Each item realizes the confirmed meaning, for Plan Review to check:
 
 - **The `became` refusal's scope** (D1): the follow-ups whose origin is the idea (`idea: <slug>`), which is the scope C6's D-2 filter found it needed.
 - **"One call" is an option on the existing command** (D3): `record-header` gains `--body-file <path|->`, so the header and the body are written and validated in one call. No new command.
-- **"No worker ritual"** (D4): when `next-tasks` keeps every unit in this session, the session does the tasks under `change.execute`'s own card. It starts no `execute.worker`, reads no worker card and takes no `return` route. `verify-units`, the evidence entries and every stop stay.
+- **"No worker ritual"** (D4): a unit `change.execute` keeps in this session (`here`) is done under `change.execute`'s own card, unit by unit, so some units may still go to workers. It starts no `execute.worker`, reads no worker card and takes no `return` route. `verify-units`, the evidence entries and every stop stay.
 - **"Follow-ups once"** (D5): the follow-up check moves from each task boundary to the `tasks done` route, which runs it itself and refuses on a new open follow-up.
-- **What "recurring" means for the bar** (D7): a hit that matches one of C6's 17 patterns, or a pattern seen in two or more of this change's runs.
-- **The orchestrated sequence's models** (D9). Two owner lines meet here: every test session runs on the live-check pair, and the orchestrated sequence uses several models (roadmap R2b's example: "Opus as planner, Sonnet as executor and a cheaper model for one worker task"). The plan keeps the planner, which the driver starts, on the live-check pair. The brief then prescribes Sonnet 5.5 low for the executor and Haiku 5.5 low for one worker task. Plan Review should confirm this reading or return it to the owner.
+- **What "recurring" means for the bar** (D7): a hit that matches one of C6's 17 patterns, or a pattern seen in two or more of this change's runs. Hits on the patterns the fixed list leaves out count too; the bar is the owner's and is not narrowed.
+- **The orchestrated sequence's models** (D9). Two owner lines meet here: every test session runs on the live-check pair, and the orchestrated sequence uses several models (roadmap R2b's example: "Opus as planner, Sonnet as executor and a cheaper model for one worker task"). The plan keeps the planner, which the driver starts, on the live-check pair. The brief then prescribes Sonnet 5.5 low for the executor and Haiku 5.5 low for one worker task. Plan Review round 1 accepted this reading: the roadmap's owner text lists the orchestrated sequence apart from the DeepSeek test sessions (Review Finding 6, `plan-review.md`).
 - **The ceremony record** is a script in this change's apparatus, `ceremony.mjs`, plus the change-local record `ceremony.md` (D8).
 
 ## Compared with smaller and larger options
@@ -132,7 +131,7 @@ None. No accepted spec under `openspec/specs/` changes, and today's kit (`.opens
 - No engine or state machine: the agent analyses, and the workflow records and checks.
 - No other step saving. In particular, there is no command that creates a change's branch, worktree and folder; no skip of the sequence card for a single change; no rule-condition commands; and no smaller ledger entries. These stay on the post-cutover list.
 - No design of proportional governance; only its evidence is recorded.
-- C6's patterns that the fixed list does not cover stay unfixed and go on the deferred list: "rework-lines-open", "not-accepted line form" and "no-check-record".
+- C6's patterns that the fixed list does not cover are not fixed before round 1: "rework-lines-open", "not-accepted line form", "no-check-record" and "label or entry elsewhere". The space-separated `--unit` form is not added either. A round hit on any of them may be fixed between rounds, within the approved kinds of fix (D7). Otherwise they go on the deferred list.
 - No publishing or GitHub live run, and no Windows host (C7).
 - No roadmap, register or improvement-packet writes. No change to today's kit or to any accepted spec. No push before completion. No writes to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration. No installs.
 
@@ -152,15 +151,15 @@ The existing checkers run through `node K/bin/check-all.mjs` (the runner from `s
 
 1. **The `became` refusal.** `change.propose`'s route that writes the `became` disposition refuses while a follow-up whose origin is the idea is `unconfirmed`. The refusal names the follow-up and the command that settles it. It commits nothing, and leaves HEAD, the index and the refs unchanged. With the follow-up confirmed or dropped, the route commits as before.
 2. **`--help` and "did you mean".** Every `osgk` command and action accepts `--help` and `help`, prints its usage and exits 0. An unknown command or option within edit distance 2 of a known one names it ("did you mean …").
-3. **Usage lines.** Every option that takes a value shows its value form (`--unit <task[,task…]>`). `--unit` accepts the tasks separated by commas, by spaces, or both, and refuses an unknown task as before.
+3. **Usage lines.** Every option that takes a value shows its value form (`--unit <task[,task…]>`).
 4. **`card-not-read`.** The refusal prints each missing part as an exact `./osgk <action> <target> --part N` command.
 5. **Templates.** The review template, used for planning and delivery reviews, carries a `reviewed commit: <commit>` placeholder and one line per review item. `check-records` parses an entry filled from them.
 6. **Card wording.** Every card step whose output must be read whole says "run plainly" on the step line. The write-plan card lists the readiness checks. The execute card puts the tests entry before `tasks done`. The route line shows `--where here|apart` where the route takes it. A check reads the rendered step and route lines, which agents and the route commands read; the rest of the card's prose is not checked by exact text.
 7. **`record-header` guidance.** In a session, the `header-from-label` refusal prints the exact call with `--file` and `--record` only. The usage and the card step print the record's declared properties.
 8. **The default branch.** With no remote and no `refs/remotes/*/HEAD`, the default branch is the primary checkout's branch, and the output says where it came from. With neither, the refusal names `--default <ref>`.
-9. **Refusals that name the way on.** A refusal for a label or an entry in the wrong place names the action to start and the entry to fill.
+9. *(Withdrawn at Plan Review round 1: refusals that name the way on are not in the roadmap's fixed list. They are on the deferred list. The number is kept so that later numbers stay the same.)*
 10. **One call.** `record-header --body-file` writes a valid entry, header and body, in one call. A body that misses a template heading, or adds one, is refused with nothing written. Without `--body-file`, the command works as before.
-11. **No worker ritual.** When every unit stays in the session, `change.execute` proceeds without an `execute.worker` session or card, and `tasks done` admits evidence entries drafted under `change.execute`. With a worker, the ritual is unchanged.
+11. **No worker ritual.** A unit kept in the session (`here`) is done without an `execute.worker` session or card, and `tasks done` admits its evidence entries drafted under `change.execute`. A unit handed to a worker (`apart`) keeps the ritual unchanged, and a mixed execution admits both.
 12. **Follow-ups once.** `tasks done` runs the follow-up check itself. It refuses on a new open follow-up for the change, naming it, and passes when there is none or when a disposition entry already names it. The card no longer asks for the check at each task boundary.
 
 ### Live proof
@@ -194,3 +193,4 @@ In T, rebuilt from K at the tip under test and reset between runs, on the live-c
 - The publishing path, the GitHub policy and Windows are not run live (C7).
 - The live model may miss rows; a miss is a result (the risk the owner accepted with this model for C6).
 - If the bar is not met after round 2, the shortfall is recorded with its evidence and the proofs still run; the remaining items go on the deferred list.
+- Round 1 is likely to miss the bar on the patterns the fixed list leaves out: d-l2 hit "not-accepted line form" and "rework-lines-open", and run s repeats d-l2's brief. Round 2 can fix them only by card wording or messages; a fix that needs a new option, such as a `--line` option, stays a shortfall.
