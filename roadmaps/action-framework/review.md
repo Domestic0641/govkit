@@ -5,6 +5,39 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## R2b fixes and the same-change comparison (2026-11-25)
+
+- **Source:** after C6's completion, the owner asked to combine the
+  `change.propose` fix and the message and template fixes from C6's
+  command scans with the item that does complete run-throughs (R2b), and
+  asked whether v1 and v2 would be compared by running the same change
+  through both.
+- **Owner confirmation:** the session previewed three edits, with the
+  same review and publication route. The owner answered "Appprve".
+- **Changes in `roadmap.md`:**
+  1. R2b gains "Fixes first, from C6": the fixes come before its runs,
+     and the runs confirm them. The step-saving commands stay after
+     cutover, as decided on 2026-11-20.
+  2. R2b gains "Repeatable for the comparison": a written brief and a
+     fixed starting commit.
+  3. C7's boundaries gain "The same change on both sides".
+- **Not changed:** the sequence (R2b, then C7), R2b's other boundaries
+  and proofs, the promotion rule, W1's method, and every other item.
+  The two captured improvements are still waiting for the owner's
+  approval of their capture. R2b's plan takes them in as inputs once
+  they are recorded.
+- **Review:** automatic entry from this Authoring; coverage `bounded`;
+  Verification rigor; context-integrated.
+  - **Checked:**
+    - the edits match the three previewed sentences;
+    - "Fixes first" covers only the message and template kind and keeps
+      the 2026-11-20 deferral of step savings;
+    - "the fixes they show are needed" still bounds any other R2b fix;
+    - "The same change" uses W1's class-by-class method and leaves the
+      promotion rule as it was;
+    - no link was added.
+  - **Findings:** none. **Result:** stable.
+
 ## C6 completion reconciliation (2026-11-25)
 
 - **Source:** Change Complete for

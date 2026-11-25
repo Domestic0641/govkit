@@ -1928,6 +1928,17 @@ the follow-up helper and cleanup.
 - **Dependencies:** R2a, C6; conversion A4b.
 - **Boundaries:** Proofs, and the fixes they show are needed. No engine
   or state machine.
+- **Fixes first, from C6 (owner, 2026-11-25).** Before its runs, this
+  change fixes `change.propose`'s close over an open follow-up of the
+  idea, and the message and template patterns from C6's command scans
+  (for example `--help` on every command, "did you mean", the corrected
+  command printed, and templates that hold their required lines). Each
+  fix has a no-model case, and the runs confirm them. The step-saving
+  commands, such as a record written in one call, stay after cutover.
+- **Repeatable for the comparison (owner, 2026-11-25).** The unbroken
+  run uses a written brief of the owner's messages and a fixed starting
+  commit of the test repository, so that C7 can run the same change
+  through v1 from the same start.
 - **Primary real-use proof:** In the test environment:
   - one real idea runs from `idea.intent` to `change.complete` through
     the session interface in one unbroken run: every pass-off is
@@ -2010,6 +2021,12 @@ the follow-up helper and cleanup.
   - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
     Sb, R2a and R2b, and a direct v1-versus-v2 comparison. R2b's
     unbroken run is the comparison's v2 side.
+  - **The same change on both sides (owner, 2026-11-25).** The v1 side
+    runs R2b's change again through v1: the same rebuilt starting
+    commit, the same brief and the same models, from the owner's
+    request to the archive. Both runs are measured by W1's method, class
+    by class, and scored on the same correctness and authority rows,
+    with the command-failure scan on both.
   - There is no selector, so cutover is a straight replacement.
 - **Carried from C6 (owner, 2026-11-25).** C6 built only local-only cleanup, and ran no live publishing or Windows run. This change takes:
   - `branch-cleanup`'s published mode: deleting the remote `change/<name>` branch, and publishing `archive/change/<name>` before a withdrawn change's branch is deleted. Until then, C6's cleanup keeps and reports a remote change branch, and refuses `published-branch` for a withdrawn one;
