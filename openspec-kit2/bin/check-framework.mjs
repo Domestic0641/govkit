@@ -234,18 +234,19 @@ perAction('each route command is shown once, in route order, under its Command h
     if (count(c, head) !== 1) p.push(`command ${id}: not shown exactly once under its heading`);
     const at = c.indexOf(head); if (at < last) p.push(`command ${id}: not in route order`); last = at; }
   return p; });
-run('render: a built command shows its first paragraph; a command not built shows its whole Definition, or with asBuilt the paragraph after the mark', () => {
-  const p = [], built = doc.commands.find(c => c.id === 'follow-up'), notBuilt = doc.commands.find(c => c.id === 'integrate');
+run('render: a built command shows its first paragraph; a command not built (kit-update) shows its whole Definition, or with asBuilt the paragraph after the mark', () => {
+  const p = [], built = doc.commands.find(c => c.id === 'follow-up'), notBuilt = doc.commands.find(c => c.id === 'kit-update');
   const paras = d => d.split(/\n[ \t]*\n/).map(x => x.trim()).filter(Boolean);
   if (commandText(built, false) !== paras(built.fields.Definition)[0] || commandText(built, true) !== paras(built.fields.Definition)[0]) p.push('a built command does not show its first paragraph');
   const np = paras(notBuilt.fields.Definition);
-  if (!/^\*\*Not built yet\.\*\*/.test(np[0])) p.push('integrate is expected to be not built');
+  if (!/^\*\*Not built yet\.\*\*/.test(np[0])) p.push('kit-update is expected to be not built');
   if (commandText(notBuilt, false) !== notBuilt.fields.Definition.trim()) p.push('a command not built does not show its whole Definition');
   if (commandText(notBuilt, true) !== np[1]) p.push('asBuilt does not show the paragraph after the mark');
   const lone = {fields: {Definition: '**Not built yet.** only the mark.'}};
   if (commandText(lone, true) !== '**Not built yet.** only the mark.') p.push('asBuilt does not fall back to the mark paragraph');
   const card = renderCard(doc, 'change.complete', templatesDir, {asBuilt: true});
-  if (!card.includes('\n## Command `integrate` · ' + notBuilt.title + '\n\n' + np[1] + '\n')) p.push('change.complete --as-built does not show integrate by its paragraph');
+  const integ = doc.commands.find(x => x.id === 'integrate');   // built by C6 task 6.1: the card shows its first paragraph
+  if (!card.includes('\n## Command `integrate` · ' + integ.title + '\n\n' + paras(integ.fields.Definition)[0] + '\n')) p.push('change.complete --as-built does not show the built integrate by its first paragraph');
   return p; });
 run('render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else', () => {
   const t = renderStatic(doc), p = [], items = staticItems(doc);
@@ -291,8 +292,8 @@ perAction('the run block slot, and a fact slot for exactly the printed facts', (
 const unobserved = d => BUILT_ACTIONS.flatMap(id => printedFacts(d, d.actions.find(a => a.id === id)).filter(f => !OBSERVED.includes(f)).map(f => `${id}: the start command observes no value for the printed fact ${f}`));
 run('invariant 10: the start command of each built action observes every printed fact its steps cite', () => unobserved(doc));
 run('invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported', () => { const d = clone(doc);
-  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('ledger.open-items');
-  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact ledger\.open-items/.test(m)) ? [] : ['the planted fact was not reported']; });
+  d.actions.find(a => a.id === 'idea.intent').steps[0].ref.facts.push('ledger.latest-action');
+  return unobserved(d).some(m => /idea\.intent: the start command observes no value for the printed fact ledger\.latest-action/.test(m)) ? [] : ['the planted fact was not reported']; });
 // Schema §2, "Templates on a returning action's card": the card of an action whose only route is a return shows the template of each entry its steps Produce.
 run('render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other', () => { const c = cardOf('research.execute'), p = [];
   if (count(c, '\n## Template: `research` › report\n') !== 1) p.push('the report template is not shown exactly once');

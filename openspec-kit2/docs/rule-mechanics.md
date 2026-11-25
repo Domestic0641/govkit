@@ -86,7 +86,7 @@ Each step is put in one of five places:
 | work.declare-state | Verify branch, worktree and `PASEO_AGENT_CWD` before mutation | Kit helpers: `paseo-workspace --verify-session`, `openspec-preflight` |
 | | State declaration and footer fields | Kit helper (`./osgk presentation render-footer`, optional) → Framework (planned): automatic status |
 | work.context-from-repository | Verify the recipient's access: registered worktree, branch, checkpoint present | Kit helper in part (`session-handoff`, `paseo-workspace`) |
-| | Publish a checkpoint for another machine (6 steps) and receive it (fetch, verify containment) | Future helper H14 |
+| | Publish a checkpoint for another machine (6 steps) and receive it (fetch, verify containment) | Helper H14 (command `checkpoint-publish`) |
 | | Handoff report fields | Framework (built) route Information + Framework (planned) status |
 | work.owning-location | Which file holds what (`plan-review.md`, `findings.md`, `evidence.md`) | Framework (built): replaced by the change ledger |
 | | One branch `change/<name>`; worktree inspection and reuse rules | Kit helper: `paseo-workspace` |
@@ -109,8 +109,8 @@ the change is archived, its folder is under `openspec/changes/archive/`.
 | H17 | Chain reader | Defined | command `chain-reader` |
 | H3 | Concurrent-work overlap | Defined | command `active-change-paths` |
 | H12 | Review preflight facts | Defined | command `review-baseline` |
-| H14 | Checkpoint publish and receive | Defined | command `checkpoint-publish` |
-| H19 | Link inventory | Defined | command `link-inventory` |
+| H14 | Checkpoint publish and receive | Defined; publishing built by change `change-complete-and-review-dispose`, receiving deferred | command `checkpoint-publish` |
+| H19 | Link inventory | Defined; built by change `change-complete-and-review-dispose` | command `link-inventory` |
 | H6 | Target state | Defined | command `idea-state` |
 | H11 | Experiment run record | Defined | command `experiment-runs` |
 | H2 | Plan readiness check | Merged | command `plan-readiness` |

@@ -9,6 +9,11 @@ import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
+// C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
+{ const {testActionSection} = await import('./lib/framework.mjs'); const d = mkdtempSync(join(tmpdir(), 'osgk-test-action-')), f = join(d, 'actions.md');
+  writeFileSync(f, testActionSection(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'framework.md'), 'utf8'))); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
+  process.on('exit', () => rmSync(d, {recursive: true, force: true})); }
+
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-actions-'));
@@ -214,6 +219,14 @@ await group(1, 'the label check and admission: each row of D3\'s two tables; a r
     if (code === null) expect(p, got.ok, `${what}: refused ${got.message}`);
     else expect(p, !got.ok && got.code === code && ['stop', 'owner-action'].includes(got.kind) && got.message.startsWith(`${code} (`), `${what}: expected ${code}, got ${got.ok ? 'admitted' : got.code}`);
   }
+  // C6 D6: an idea closed only as became is reopened while the change it became stands at review.dispose's revise objective
+  const became = {idea: recordText(entry(1, 'intent')), ledger: recordText(entry(1, 'disposition', 'outcome: became\ntarget: change x at abc'))};
+  const withdrawnToo = {idea: became.idea, ledger: recordText(entry(1, 'disposition', 'outcome: became\ntarget: change x at abc'), entry(2, 'disposition', 'outcome: withdrawn'))};
+  const asked = [];
+  expect(p, AD.recordsRequire('idea.intent', 'b', became, {reopened: n => (asked.push(n), true)}) === null && asked.join() === 'x', `a became idea at its change's revise objective is not reopened: ${asked}`);
+  expect(p, AD.recordsRequire('idea.intent', 'b', became, {reopened: () => false})?.code === 'idea-closed', 'a became idea whose change is not at revise objective is not refused idea-closed');
+  expect(p, AD.recordsRequire('idea.intent', 'b', withdrawnToo, {reopened: () => true})?.code === 'idea-closed', 'a withdrawn idea is reopened');
+  expect(p, AD.reviseObjectiveAt(repo, 'x') === false && AD.reviseObjectiveAt(repo, 'missing') === false, 'reviseObjectiveAt reads a plain tip or a missing branch as revise objective');
   // A tip that moves between the two reads is refused as changed.
   let calls = 0;
   const moving = (repoPath, slug) => ({tip: `tip-${calls++}`, idea: recordText(entry(1, 'intent')), ledger: null});
@@ -636,7 +649,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   expect(p, tc.status === 1 && /: collision/.test(tc.stdout) && /Contract \(framework\.md, command target-creation-check\)/.test(tc.stdout), `osgk target-creation-check: ${tc.status} ${tc.stdout.slice(0, 200)}${tc.stderr}`);
   const ent = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), ...args], {encoding: 'utf8', env: cleanEnvG8()});
   const hp = ent(['help']), adm = ent(['admission']), cw = ent(['change.write']), un = ent(['nonsense']);
-  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n  review\.planning .*\n  review\.worker .*\n  change\.execute .*\n  execute\.worker .*\n  review\.delivery .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
+  expect(p, hp.status === 0 && /\nActions \(run inside an agent session[^\n]*\n  idea\.intent .*\n  idea\.research .*\n  idea\.propose-sequence .*\n  change\.propose .*\n  research\.execute .*\n  change\.write .*\n  review\.planning .*\n  review\.worker .*\n  change\.execute .*\n  execute\.worker .*\n  review\.delivery .*\n  review\.dispose .*\n  change\.complete .*\n\nCommands:\n/.test(hp.stdout) && ['active-change-paths', 'openspec-show', 'target-creation-check', 'worktree', 'active-changes', 'project-context'].every(c => hp.stdout.includes(`\n  ${c} `)), `osgk help: ${hp.stdout.slice(0, 300)}`);
   expect(p, adm.status === 1 && /^not-agent-facing \(stop\): admission is not an agent command: the action commands run it/.test(adm.stderr), `osgk admission: ${adm.status} ${adm.stderr}`);
   expect(p, cw.status === 2 && /^change\.write needs one change name\n/.test(cw.stderr) && un.status === 2 && /^unknown-command .*\nusage: osgk/.test(un.stderr), `osgk change.write / nonsense: ${cw.stderr} ${un.stderr.slice(0, 120)}`);
   return p;
@@ -686,8 +699,8 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   expect(p, G(s.repo, ['rev-parse', 'ideas']).trim() === nrTip && (r.error || r.commit === null), `a second run of the route commits: ${r.error ?? r.output}`);
   // re-route to an action not built
   s = setup('reroute'); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
-  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'change.complete'});
-  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
+  r = route(s, 'route elsewhere', {to: 'idea two', entry: 'test.not-built'});
+  expect(p, !r.error && r.exit === 1 && r.commit && /not-built \(stop\): osgk test\.not-built is not built yet\. The route is committed\./.test(r.output) && msgOf(s, r.commit).includes('Osgk-Route: route elsewhere\n'), `re-route: ${r.error ?? r.output}`);
   // C5 D10 (CR3-2): an entry action that works on a change, with an idea target, is refused; nothing committed, no session started
   for (const entry of ['change.write', 'review.planning', 'change.execute']) {
     s = setup(`cr32-${entry}`); intent(s); commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'two');
@@ -698,18 +711,21 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   s = setup('cr32-change'); intent(s);
   r = route(s, 'route elsewhere', {to: 'change two', entry: 'change.write'});
   expect(p, !/^entry-target-mismatch/.test(r.error ?? ''), `CR3-2, a change target is refused: ${r.error}`);
-  // blocked (a preamble route) to review.dispose, not built
+  // blocked (a preamble route) to review.dispose: C6 D7, the handoff here in the planner session, review.dispose's card for idea one
+  const handedHere = r => !r.error && r.exit === 0 && !/not-built/.test(r.output) && r.next?.label?.action === 'review.dispose' && /\nrun: review\.dispose · target idea one\n/.test(r.output);
   s = setup('blocked'); intent(s);
+  const bk = nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'blocker', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--summary', 'the research source is unreachable',
+    '--step', 'what-intent', '--of', 'none', '--safety', 'no', '--json'], {env: s.env, cwd: s.repo});
   r = route(s, 'blocked');
-  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n'), `blocked: ${r.error ?? r.output}`);
-  // owner feedback (CA A3; Automated Evidence 9): drafted as an open review line, it leaves by the default findings route to review.dispose, not built
+  expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: blocked\n') && A.currentState(s.me, s.env).state?.label?.target === 'idea one', `blocked: ${r.error ?? r.output} ${bk.err ?? ''}`);
+  // owner feedback (CA A3; Automated Evidence 9): drafted as an open review line, it leaves by the default findings route to review.dispose, here
   s = setup('feedback'); intent(s);
   const fb = nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the objective is vague', '--summary', 'owner feedback',
     '--subject', 'intent', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › intent', '--json'], {env: s.env, cwd: s.repo});
   const lf = join(s.repo, 'ideas/one/ledger.md');
   if (existsSync(lf)) writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open: the objective is vague; evidence: the owner said so; smallest remedy: restate it; affects the intent\n$2'));
   r = route(s, 'findings');
-  expect(p, !r.error && r.exit === 1 && r.commit && /osgk review\.dispose is not built yet/.test(r.output) && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
+  expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
   // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
   s = setup('moved'); intent(s);
   r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});
@@ -1336,9 +1352,9 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     expect(p, /^bad-option .*belong to the route "route elsewhere"/.test(r.error ?? '') && tip() === t0, `${action}: --to on another route: ${r.error ?? r.output}`);
     // an entry action that is not built: committed, with the trailer and the follow-up, and nothing started
     calls.length = 0;
-    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'change.complete', launch: launch()});
+    r = go2(s, action, 'route elsewhere', {...none, to: 'idea two', entry: 'test.not-built', launch: launch()});
     let fid = (r.output ?? '').match(/to-be-closed follow-up: (\S+)/)?.[1], m = r.commit ? msgOf(s, r.commit) : '';
-    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk change\.complete is not built yet \(C6\)\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two change.complete\n')
+    expect(p, !r.error && r.exit === 1 && /not-built \(stop\): osgk test\.not-built is not built yet\. The route is committed\./.test(r.output) && !calls.length && m.includes('Osgk-Destination: idea two test.not-built\n')
       && fid && m.includes(`follow-ups/${fid}`) && /^to be closed: content routed to idea two$/m.test(G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]).match(/^summary: .*$/m)?.[0].replace('summary: ', '') ?? ''), `${action} not built: ${r.error ?? r.output} | ${m}`);
     const fu = fid ? G(s.repo, ['show', `${r.commit}:follow-ups/${fid}.md`]) : '';
     expect(p, /^for: idea one$/m.test(fu) && /^status: unconfirmed$/m.test(fu) && /^## Primary target\nidea two\n/m.test(fu) && /ideas\/one\/idea\.md/.test(fu) && /\nroute elsewhere/.test(fu.split('\n## ')[0]) === false || /^route: route elsewhere$/m.test(fu), `${action}: the follow-up: ${fu.slice(0, 400)}`);
@@ -1363,7 +1379,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   // the second form: the closing disposition with its trace table, the to-be-closed follow-up marked done in the same commit, no action entered
   {
     s = setup('second', 'idea.intent'); two(s); intent(s); go2(s, 'idea.intent', 'left for now', none); calls.length = 0;
-    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'change.complete'});   // the first form leaves the follow-up (an entry not built; CR3-2 refuses a change action for an idea)
+    r = away(s, 'idea.intent', {...none, launch: launch(), entry: 'test.not-built'});   // the first form leaves the follow-up (an entry not built; CR3-2 refuses a change action for an idea)
     const fid = r.output.match(/to-be-closed follow-up: (\S+)/)?.[1];
     expect(p, fid, `the second form's setup: ${r.error ?? r.output}`);
     commitOn(s.repo, 'ideas', {}, 'noop');
@@ -1461,6 +1477,21 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  // C6 D9 return 4: the plan's Execution direction reaches every unit's packet, in full; with no section, the packet says none
+  const RU = await import(pathToFileURL(join(K, 'bin/lib/research-units.mjs')).href);
+  s = setup('direction'); plan(s, [unitText('u1', 'fresh', ['q one?']), unitText('u2', 'fresh', ['q two?'])]);
+  writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('## Execution direction\n', '## Execution direction\nThe owner: "one worker per unit, on claude-bridge/claude-haiku-5-5 low" (entry 1).\n'));
+  const pks = ['u1', 'u2'].map(u => RU.packetOf(s.repo, 'one', u));
+  expect(p, pks.every(k => k.ok && /\n\nExecution direction \(the research plan's, for every unit\):\nThe owner: "one worker per unit, on claude-bridge\/claude-haiku-5-5 low" \(entry 1\)\.$/.test(k.unit.packet)), `the direction in each packet: ${JSON.stringify(pks.map(k => k.ok ? k.unit.packet.slice(-200) : k.why))}`);
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u2', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
+  expect(p, !r.error && /## The packet: unit u2[\s\S]*Execution direction \(the research plan's, for every unit\):\nThe owner: "one worker per unit/.test(r.output), `the direction on the card: ${r.error ?? r.output.slice(-400)}`);
+  // an empty section reads none; a plan written before the template had the section says it has none
+  s = setup('no-direction'); plan(s, [unitText('u1', 'fresh', ['q one?'])]);
+  let pk0 = RU.packetOf(s.repo, 'one', 'u1');
+  expect(p, pk0.ok && /Execution direction \(the research plan's, for every unit\):\nnone$/.test(pk0.unit.packet), `an empty section: ${pk0.ok ? pk0.unit.packet.slice(-200) : pk0.why}`);
+  writeFileSync(s.f('research.md'), readFileSync(s.f('research.md'), 'utf8').replace('## Execution direction\n', ''));
+  pk0 = RU.packetOf(s.repo, 'one', 'u1');
+  expect(p, pk0.ok && /Execution direction \(the research plan's, for every unit\):\nnone \(the plan entry has no "## Execution direction" section\)$/.test(pk0.unit.packet), `no section: ${pk0.ok ? pk0.unit.packet.slice(-200) : pk0.why}`);
   return p;
 });
 
@@ -1501,11 +1532,26 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the li
   os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
   expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
+  // a reused worktree whose change folder exists: the ordinary preflight, no line that makes the folder (C6, run d-l1)
+  os.set({version: '1.14.1', fail: {}, anyStatus: true});
+  const wa = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
+  mkdirSync(join(wa, 'openspec/changes/alpha'), {recursive: true}); writeFileSync(join(wa, 'openspec/changes/alpha/.openspec.yaml'), 'schema: spec-driven\n');
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
   return p;
 });
 
 // Group 20: plan-readiness checks 1 to 5 (C4 task 2.1, design D4).
-const RD = await imp('bin/lib/readiness.mjs');
+const RD = await (async () => {
+  const m = await imp('bin/lib/readiness.mjs'), out = process.env.OSGK_READINESS_BASELINE;
+  if (!out) return m;
+  // C6 task 3.1: record every readiness and rehearsal result, with temporary paths and object ids normalized, so that a later
+  // port of the rehearsal can be compared byte for byte.
+  mkdirSync(out, {recursive: true}); let n = 0;
+  const norm = v => JSON.stringify(v, null, 2).replace(/\/tmp\/[^"\s:]*?(?=[\/"\s:])/g, '<tmp>').replace(/\b[0-9a-f]{40}\b/g, '<oid>').replace(/\b[0-9a-f]{7,12}\b/g, '<short>');
+  const wrap = f => (...a) => { const r = f(...a); writeFileSync(join(out, `${String(++n).padStart(3, '0')}-${f.name}.json`), norm(r) + '\n'); return r; };
+  return {...m, readiness: wrap(m.readiness), rehearse: wrap(m.rehearse)};
+})();
 await group(20, 'plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready', async () => {
   const p = [];
   const run = (c, env = {}) => RD.readiness({repo: c.repo, wt: c.wt, name: c.name, env: cleanEnv({OSGK_OPENSPEC_CLI: c.os.bin, ...env})});
@@ -1814,10 +1860,10 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
 });
 
 // Group 27: the handoffs of D8 (C4 task 6.3), one case per row not proved elsewhere: findings and blocked are committed and
-// stop not-built at review.dispose; a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
+// continue to review.dispose here (C6 D7); a planner session elsewhere for the lineage takes the return route. Rows proved elsewhere:
 // meaning written → change.write (group 9's whole pass, the "run the next commands from" line), plan written → review.planning
 // (group 22), the review steps → review.worker (check-session groups 20 and 21), plan passed and hold (group 26).
-await group(27, 'the handoffs: findings and blocked stop not-built at review.dispose; a planner elsewhere takes the return route', async () => {
+await group(27, 'the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route', async () => {
   const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, written = true) => {
     const c = scratchChange(join(TMP, `g27-${n}`), {design}), ref = `sess-27-${n}`;
@@ -1829,11 +1875,13 @@ await group(27, 'the handoffs: findings and blocked stop not-built at review.dis
     return {c, s};
   };
   const go = (x, action, route, o = {}) => { try { return AC.route({action, routeName: route, cwd: x.c.wt, env: x.s.env, me: x.s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
-  const L = x => { const f = join(x.c.F, 'ledger.md'); appendFileSync(f, '\n'); };
+  // the route's record: a drafted blocker entry of the routing action (route pending), so review.dispose has an open line to start on
+  const L = (x, action) => { const f = join(x.c.F, 'ledger.md'), n = (readFileSync(f, 'utf8').match(/^entry: \d+$/gm) ?? []).length + 1;
+    appendFileSync(f, `\n---\n\nentry: ${n}\nkind: blocker\nrecord: change-ledger\nchange: alpha\naction: ${action}\nroute: pending\ndate: 2026-11-24\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: the plan cannot be followed\ntask: none\nstep: s\nof: none\nsafety: no\nstop: none\n\n## What stopped\nx\n\n## What was tried\nx\n\n## Best explanation\nx\n\n## What would unblock it\nx\n\n## Remaining work\nx\n`); };
   for (const [what, action, route, written] of [['review.planning findings', 'review.planning', 'findings', true], ['review.planning blocked', 'review.planning', 'blocked', true], ['change.write blocked', 'change.write', 'blocked', false]]) {
-    const x = setup(what.replace(/\W+/g, '-'), written); L(x); const r = go(x, action, route);
+    const x = setup(what.replace(/\W+/g, '-'), written); L(x, action); const r = go(x, action, route);
     const msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
-    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && /\nnot-built \(stop\): osgk review\.dispose is not built yet \(C6\)\. The route is committed\.$/.test(r.output ?? ''), `${what}: ${r.error ?? r.output?.slice(-300)}`);
+    expect(p, r.commit && new RegExp(`Osgk-From: ${action.replace('.', '\\.')}\\nOsgk-Route: ${route}\\n`).test(msg) && !/not-built/.test(r.output ?? '') && r.exit === 0 && r.next?.label?.action === 'review.dispose' && /open lines addressed to review\.dispose for change alpha \(1\)/.test(readFileSync(join(A.requestDir(x.s.me.reference, x.s.env), D.newestCard(A.requestDir(x.s.me.reference, x.s.env))), 'utf8')), `${what}: ${r.error ?? r.output?.slice(-300)}`);
   }
   // a planner session elsewhere for the lineage: plan written takes the return route; review.planning does not start here
   const x = setup('ret', false), calls = [];

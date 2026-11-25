@@ -1,7 +1,7 @@
 // A route of an action: one call, one commit (C3b design D8, D8a). Node built-ins only; names no harness.
 import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
-import {git, listDrafts, commitFiles, readAt, ConflictError} from './git-store.mjs';
+import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from './git-store.mjs';
 import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {DRAFT_LINE} from './follow-ups.mjs';
@@ -121,7 +121,7 @@ export function prepareChange({wt, name, label, routeName, all = false}) {
     if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${path}: ${errs[0]}. Nothing was committed.`);
     const before = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true});
     const added = newEntries(text, before), keys = new Set(added.map(pieceKey));
-    const mine = a => a === label.action || (label.action === 'change.execute' && a === 'execute.worker');   // C5 D3: folded unit entries
+    const mine = a => a === label.action || (['change.execute', 'review.dispose'].includes(label.action) && a === 'execute.worker');   // C5 D3: folded unit entries; C6 D6: folded by execution-stop
     for (const e of added) if (!mine(get(e, 'action')) || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
     for (const e of rec.entries) if (keys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
@@ -131,8 +131,8 @@ export function prepareChange({wt, name, label, routeName, all = false}) {
   return {files};
 }
 // Commit 1: stages only the change folder in the worktree and commits it there. Any failure puts the files back.
-export function commitChange({wt, name, files, msg, all = false}) {
-  const spec = all ? ['.'] : [`openspec/changes/${name}/`];
+export function commitChange({wt, name, files, msg, all = false, exclude = []}) {
+  const spec = all ? ['.', ...excludeSpecs(exclude)] : [`openspec/changes/${name}/`];
   for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.after);
   try {
     git(wt, ['add', '-A', '--', ...spec]);

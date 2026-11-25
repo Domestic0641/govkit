@@ -808,7 +808,10 @@ section(12, 'contract printing and F edits: each command prints its Definition a
       if (kit.split('Built by change `build-ledger-layer`').length !== 2) problems.push(`${id}: the Kit source has the build sentence ${kit.split('Built by change `build-ledger-layer`').length - 1} times`);
     }
     // the mark stays on a command this change does not build
-    if (!/\*\*Not built yet\.\*\*/.test(cmd('checkpoint-publish')?.fields.Definition ?? '')) problems.push('checkpoint-publish lost its "Not built yet" paragraph, which is C6\'s');
+    // C6 D7: checkpoint-publish is built (task 10.1); its Definition holds no "Not built yet" paragraph and its Kit source the sentence
+    const cp = cmd('checkpoint-publish');
+    if (/\*\*Not built yet\.\*\*/.test(cp?.fields.Definition ?? '')) problems.push('checkpoint-publish still holds its "Not built yet" paragraph');
+    if (!(cp?.fields['Kit source'] ?? '').includes('Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6, design D2) as `openspec-kit2/bin/checkpoint-publish.mjs`')) problems.push('checkpoint-publish: the Kit source does not hold the built-by sentence');
   }
   // ---- the edits to F (design D10, c): the draft reader in `follow-up` is settled; the same pointer in `routing.focus` stays (gap G18)
   {

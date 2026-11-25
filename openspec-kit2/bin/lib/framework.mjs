@@ -426,5 +426,18 @@ export const deliveredBy = doc => { const m = new Map();
   for (const c of doc.commands) for (const p of paragraphs(c.fields.Definition)) if (p.startsWith('**Delivers.**'))
     for (const [, id] of p.matchAll(/`([^`]+)`/g)) if (doc.rules.some(r => r.id === id)) m.set(id, [...new Set([...(m.get(id) ?? []), c.id])]);
   return m; };
-export const load = root => parse(readFileSync(join(root, 'framework.md'), 'utf8'));
+// A checker may append test-only actions to the document it loads (C6 design D7): OSGK_TEST_FRAMEWORK_APPEND names a file of
+// action sections, appended after the actions part. Only the checkers set it; no command does.
+export const load = root => { let t = readFileSync(join(root, 'framework.md'), 'utf8'); const x = process.env.OSGK_TEST_FRAMEWORK_APPEND; if (x) t = appendActions(t, readFileSync(x, 'utf8')); return parse(t); };
+// The test-only action: a copy of idea.intent's section with the id `test.not-built`, outside ACTIONS.
+export const TEST_NOT_BUILT = 'test.not-built';
+export function testActionSection(text) {
+  const i = text.indexOf('\n## idea.intent · '), j = text.indexOf('\n## ', i + 5);
+  return text.slice(i, j).replace('## idea.intent · ', `## ${TEST_NOT_BUILT} · `);
+}
+// Only sections whose ids start with `test.` are accepted (Change Review round 1, RF8); anything else refuses.
+function appendActions(text, extra) {
+  const parts = String(extra).split(/\n(?=## )/).filter(x => x.trim()), bad = parts.map(x => x.replace(/^\n+/, '')).filter(x => !/^## test\.[^\s·]+ · /.test(x));
+  if (!parts.length || bad.length) throw new Error(`test-hook (stop): OSGK_TEST_FRAMEWORK_APPEND may append only action sections whose ids start with "test."; ${parts.length ? `it holds ${bad.map(x => JSON.stringify(x.split('\n')[0].slice(0, 60))).join(', ')}` : 'it holds no section'}.`);
+  const i = text.indexOf('\n## idea.intent · '); return text.slice(0, i) + extra + text.slice(i); }
 export const exists = root => existsSync(join(root, 'framework.md'));

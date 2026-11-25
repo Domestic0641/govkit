@@ -3,7 +3,7 @@
 // Nothing here reads or changes a working tree, the index or HEAD. Git runs through execFileSync with an argument array,
 // never a shell string, and GIT_TERMINAL_PROMPT=0. Node built-ins only.
 import {execFileSync, spawnSync} from 'node:child_process';
-import {readFileSync, readdirSync, statSync, existsSync, mkdtempSync, rmSync} from 'node:fs';
+import {readFileSync, readdirSync, statSync, existsSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join, isAbsolute, relative} from 'node:path';
 import {tmpdir} from 'node:os';
 
@@ -154,6 +154,13 @@ export function listDrafts({repo, remote = 'origin'}) {
   }
   return {drafts, stale, unreadable};
 }
+// The `ideas` files held uncommitted in the checkout `wt` (C6 D1): the namespace listDrafts reads (`ideas/`, `follow-ups/*.md`).
+// They go onto `ideas` (or stay as drafts), never into the change branch's commit or its checked tree.
+export function draftPaths(wt) {
+  return git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', 'ideas', 'follow-ups'], {soft: true})?.split('\0').filter(Boolean).map(l => l.slice(3))
+    .filter(p => p.startsWith('ideas/') || /^follow-ups\/[^/]+\.md$/.test(p)) ?? [];
+}
+export const excludeSpecs = paths => paths.map(p => `:(exclude,literal)${p}`);
 
 // ---- the guarded commit (design D5): B3's checkout-less method with the old-tip guard
 export class ConflictError extends GitError {

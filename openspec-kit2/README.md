@@ -51,7 +51,7 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick`), `execute.worker` and `review.delivery`; admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--step`); admission, the card in parts, and the route's commit (see "Actions"). |
 | `bin/lib/execute.mjs` | `change.execute`'s admission, run block and re-entry reading, the tick, and `execute.worker`'s unit packet, unit files, record check and fold. |
 | `bin/lib/review-delivery.mjs` | `review.delivery`'s admission and the run block's delivery part. |
 | `bin/execution-stop.mjs` | Stops a live execution of a change for a correction: closes its executor and worker sessions, discards the stopped units' own uncommitted edits and records the stop on the disposition entry (helper `execution-stop`; library `bin/lib/execution-stop.mjs`). |
@@ -67,6 +67,11 @@ read-only.
 | `bin/project-context.mjs` | Prints the project's inventory: OpenSpec's lists, the active changes, the default branch and the publication policy (helper `project-context`). |
 | `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
 | `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
+| `bin/integrate.mjs` | Integrates a change's completion commit into the default after its guards: local-only builds the merge outside every checkout; publishing pushes it with the old-tip guard and reads it back (helper `integrate`; libraries `bin/lib/integrate.mjs`, `bin/lib/integrated-tree.mjs`, `bin/lib/publish.mjs`). Built by change `change-complete-and-review-dispose`. |
+| `bin/integrate-paths.mjs`, `bin/integration-check.mjs`, `bin/openspec-archive.mjs`, `bin/openspec-archive-rehearsal.mjs`, `bin/link-inventory.mjs` | `change.complete`'s helpers: the literal integration paths, the declared pre-integration check (or a reused practice pass), the pinned archive, the practice archive with its gate and spec restoration, and the change folder's links and their archive rewrites. Built by change `change-complete-and-review-dispose`. |
+| `bin/branch-cleanup.mjs`, `bin/cleanup.mjs` | Removes a merged branch and its worktree on a release, or a withdrawn change's branch after keeping its tip on `archive/change/<name>` (helper `branch-cleanup`); lists the leftovers with one recommendation each, read-only (helper `cleanup`). Built by change `change-complete-and-review-dispose`. |
+| `bin/checkpoint-publish.mjs`, `bin/github-repository-policy.mjs` | Publishes a topic checkpoint or `ideas` under the publication policy and reads it back (`--receive` is deferred); reads a GitHub repository's effective integration policy through `gh`. Built by change `change-complete-and-review-dispose`. |
+| `bin/check-complete.mjs` | Checks `change.complete`, `review.dispose` and their helpers with scratch Git repositories, a stubbed OpenSpec CLI and a stubbed `gh`, without a model or a Paseo daemon (`--only=<groups>`). |
 | `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
 | `bin/check-all.mjs` | Runs the checkers in parallel (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n]`; every `check-*.mjs` found except itself, plus `trace.mjs check`), starts `check-execute` alone after the others have finished when it is in a run with them (its own limit is "alone"), runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a requested group that printed no result line. |
@@ -198,6 +203,8 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
+  review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach
+  change.complete        accept, archive and integrate a reviewed delivery, from its worktree; --step <name> runs one step
 
 Commands:
   session-label          show, set or clear the session's label
@@ -221,6 +228,16 @@ Commands:
   execution-stop         stop a live execution of a change for a correction: close its sessions, discard the stopped units' own edits, record the stop
   review-baseline        a change's review baseline, its delivery commit and the paths changed between them
   openspec-preflight     check the OpenSpec CLI against the pinned version and read a change's state
+  integrate-paths        the literal paths integration checks for a completion tip, the default's tip and the spec drift
+  link-inventory         the Markdown links of a change folder, their classes and archive rewrites; --archived verifies them
+  openspec-archive       the pinned OpenSpec archive of one change, once, with its result class
+  openspec-archive-rehearsal the practice archive with its gate, the comparison after the archive, and the spec restoration
+  integration-check      run the project's declared pre-integration check on one tree, or reuse a matching practice pass
+  branch-cleanup         remove a merged branch and its worktree on the operation's or the owner's release, and list the rest; --dry-run is the inventory
+  cleanup                list the leftovers (branches, worktrees, sessions of closed targets, orphaned follow-ups, proposed ideas) with one recommendation each; read-only
+  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout
+  checkpoint-publish     publish a topic checkpoint or the ideas branch under the publication policy and read it back
+  github-repository-policy the GitHub repository's effective integration policy for a branch, through gh; read-only
   project-context        the project inventory and context
   agents-block           write or check the static rule block of AGENTS.md (install)
 
@@ -232,7 +249,7 @@ Owner intent → entry action:
   review.planning        built      existing change: Review a complete plan
   change.execute         built      existing change: Execute or resume a reviewed plan
   review.delivery        built      existing change: Review a completed delivery
-  change.complete        not built  existing change: Accept and archive
+  change.complete        built      existing change: Accept and archive
   Not entered on owner direction: change.write, review.dispose, research.execute, execute.worker, review.worker
 ```
 
@@ -312,9 +329,8 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   (retry-safe)` and does nothing else; `osgk rule` refuses a cut call too, and
   prints no rule text ([schema §8b](schema/action-schema.md)).
 
-Routes to an action that is not built yet (`review.dispose` and
-`change.complete`, roadmap item C6) are committed, and the command then
-stops with `not-built (stop)`.
+Every action is built. `review.dispose` and `change.complete` were built by
+change `change-complete-and-review-dispose` (roadmap item C6).
 
 ## Where the rest went
 

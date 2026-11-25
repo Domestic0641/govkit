@@ -21,6 +21,7 @@ Its paragraph "Other open items" is not fetched: `change.propose` closes the ide
 | New text | Why | Source |
 |---|---|---|
 | "At `change.propose` the owner may also withdraw the idea because the objective or its solutions are unwise or unjustified." | The rule is read at the stop of either action, so it says which withdrawal belongs to `change.propose` alone. The Ask of `approve-meaning` names it at the base | change `adopt-outcome-cards`, `adoption/README.md` ("The four trial actions are adopted as the trial left them"); roadmap item M2 |
+| "A `became` disposition, written when the idea became a change, closes it too, except to that change's own correction: `review.dispose`'s revise objective sends the change back to the idea, and `idea.intent` runs on it again in the same planner session." | The run (e) rehearsal: `revise objective` handed to `idea.intent`, which refused `idea-closed` for the idea the change came from; design D6 has the same planner continue in the idea | design D6 of change `change-complete-and-review-dispose` |
 
 ## routing.follow-up-outcomes
 
@@ -109,6 +110,10 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | 4.1–4.8 | code | Command `session-launch` (`osgk session start`) prints the table with its refusal `launch-not-approved` for a launch that no act covers (command candidate 4 of item M1). | change `routes-that-start-sessions`, design D7 |
 | 5.1–5.2 | rule · kept |  |  |
 | 6.1–15.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "A change's executor may be started again under the same `plan passed` only with `--restart-reason "<text>"`, which the start records and the run block prints; the start is refused while the earlier executor is in a turn, and otherwise closes it first, so one executor runs at a time." | Several executor starts under one `plan passed` (C5 return 1); `osgk session start` refuses `restart-reason-needed` and `executor-in-turn` | owner-approved C5 return 1; design D9 of change `change-complete-and-review-dispose` |
 
 ## sessions.waiting
 
@@ -582,6 +587,10 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 4.1–8.1 | rule · kept |  |  |
 | 8.2 | rule · restored | Words put back from before M1: "An item the owner does not answer stays, and is listed again at the next cleanup.". | finding R1-11 of the independent reading (session 1) |
 | 9.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "The owner may ask for the list at any time, outside an integration. … Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". … Nothing is removed without that answer, and no background process watches for leftovers." | The owner may ask for the leftover list outside an integration; `osgk cleanup list` takes it read-only. | change `change-complete-and-review-dispose` (item C6), design D5: the owner's confirmation of the paragraph as written |
 
 ## review.correction-routing
 

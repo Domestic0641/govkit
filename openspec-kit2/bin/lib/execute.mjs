@@ -164,7 +164,9 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   out.push(renderReading(rs), renderTaskFields(rs));
   let ss = []; try { ss = sessions().filter(s => ['executor', 'worker'].includes(s.profile)); } catch (e) { out.push(`sessions could not be read: ${e.message.split('\n')[0]}`); }
   out.push(`executor and worker sessions of change ${name} (osgk session find "change ${name}"): ${ss.length ? '' : 'none'}`,
-    ...ss.map(s => `- ${s.reference} · ${s.profile}${s.unit ? ` · unit ${s.unit}` : ''} · ${s.state}${s.profile !== 'worker' ? '' : s.state === 'running' ? ' · wait for it (osgk session wait), then the record check, before its unit is read; do not hand its unit out again' : s.state === 'closed' || s.state === 'missing' ? ' · closed: read its unit from its unit file only' : ' · collect it: the record check, then read its unit; do not hand its unit out again'}`));
+    ...ss.map(s => `- ${s.reference} · ${s.profile}${s.unit ? ` · unit ${s.unit}` : ''} · ${s.state}${s.restartReason ? ` · restart: ${s.restartReason}` : ''}${s.profile !== 'worker' ? '' : s.state === 'running' ? ' · wait for it (osgk session wait), then the record check, before its unit is read; do not hand its unit out again' : s.state === 'closed' || s.state === 'missing' ? ' · closed: read its unit from its unit file only' : ' · collect it: the record check, then read its unit; do not hand its unit out again'}`));
+  const restarts = ss.filter(s => s.profile === 'executor' && s.restartReason);   // C6 D9 return 1
+  out.push(`executor restarts under a plan passed: ${restarts.length ? '' : 'none'}`, ...restarts.map(s => `- ${s.reference} restarted: ${s.restartReason}${s.coveredBy ? ` (${s.coveredBy})` : ''}`));
   for (const s of ss.filter(s => s.profile === 'worker' && s.state !== 'running' && s.unit)) out.push(renderRecordCheck(recordCheck({wt, name, reference: s.reference, unit: s.unit, file: s.file ?? recordOf(s.reference)})));
   return out.join('\n');
 }

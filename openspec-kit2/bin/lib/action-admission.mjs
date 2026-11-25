@@ -8,11 +8,11 @@ import {readFollowUp} from './follow-ups.mjs';
 import {parseRecord, get, numberOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 
-export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker', 'change.execute', 'execute.worker', 'review.delivery'];
+export const ACTIONS = ['idea.intent', 'idea.research', 'idea.propose-sequence', 'change.propose', 'research.execute', 'change.write', 'review.planning', 'review.worker', 'change.execute', 'execute.worker', 'review.delivery', 'change.complete', 'review.dispose'];
 // Actions whose card renders and whose route is checked, but which no command runs: reviewer-dispatch works them (C4 D7).
 export const DISPATCHED = {'review.worker': 'reviewer-dispatch'};
 // The actions whose target is a change (C4 D1): their command takes a change name, not an idea slug.
-export const CHANGE_ACTIONS = ['change.write', 'review.planning', 'change.execute', 'execute.worker', 'review.delivery'];
+export const CHANGE_ACTIONS = ['change.write', 'review.planning', 'change.execute', 'execute.worker', 'review.delivery', 'change.complete'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 
@@ -22,7 +22,9 @@ const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, mes
 // entry, at the tip of change/<name>, names it. Reads; never throws on a missing branch or record.
 const originIdea = (repo, name) => {
   const tip = git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}^{commit}`], {soft: true})?.trim();
-  const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) : null;
+  // after the archive (C6 D1) the ledger is in the change's one archived folder
+  const archived = () => (git(repo, ['ls-tree', '-d', '--name-only', tip, 'openspec/changes/archive/'], {soft: true}) ?? '').split('\n').filter(p => p.endsWith(`-${name}`) && /\/\d{4}-\d{2}-\d{2}-/.test(p));
+  const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) ?? (a => a.length === 1 ? readAt(repo, tip, `${a[0]}/ledger.md`) : null)(archived()) : null;
   const o = text ? parseRecord(text).entries.find(e => get(e, 'kind') === 'origin') : null;
   const idea = o ? String(get(o, 'idea') ?? '').trim() : '';
   return SLUG.test(idea) ? idea : null;
@@ -118,11 +120,20 @@ function readIdea(repo, slug) {
   if (!ideas) return {tip: null, idea: null, ledger: null};
   return {tip: ideas.tip, idea: readAt(repo, ideas.ref, `ideas/${slug}/idea.md`), ledger: readAt(repo, ideas.ref, `ideas/${slug}/ledger.md`)};
 }
+// The tip of change/<name> is review.dispose's revise objective commit (its Osgk-From and Osgk-Route trailers)
+export function reviseObjectiveAt(repo, name) {
+  const msg = git(repo, ['log', '-1', '--format=%B', `refs/heads/change/${name}`], {soft: true});
+  return !!msg && /^Osgk-From: review\.dispose$/m.test(msg) && /^Osgk-Route: revise objective$/m.test(msg);
+}
 // What the records require for each action. Returns null when admitted, else a refusal.
-export function recordsRequire(action, slug, {idea, ledger}) {
+export function recordsRequire(action, slug, {idea, ledger}, {reopened = () => false} = {}) {
   if (!SLUG.test(slug ?? '')) return refuse('invalid-slug', 'stop', `"${slug ?? ''}" is not an idea slug: lowercase words joined by hyphens.`);
   const iKinds = kinds(idea), lKinds = kinds(ledger), intent = iKinds.includes('intent');
   if (action === 'idea.intent') {
+    // C6 D6: an idea closed only as became is reopened while the change it became stands at review.dispose's revise objective
+    const ds = entries(ledger).filter(e => get(e, 'kind') === 'disposition');
+    const names = ds.map(e => /^change (\S+)/.exec(get(e, 'target') ?? '')?.[1]);
+    if (ds.length && ds.every(e => get(e, 'outcome') === 'became') && names.every(Boolean) && reopened(names.at(-1))) return null;
     if (lKinds.includes('disposition')) return refuse('idea-closed', 'stop', `idea ${slug} has a disposition entry in its ledger, so it is closed. A new idea needs a new slug.`);
     return null;
   }
@@ -175,7 +186,7 @@ export function admit({cwd = process.cwd(), action, slug, change = null, route =
     if (!ok) return refuse('wrong-checkout', 'stop', `this command runs in ${place.top} (branch ${place.branch ?? 'detached'}), which is not the primary checkout ${place.primary}.${action === 'change.propose' ? ` change.propose may also run from the worktree of change/${change ?? '<name>'}.` : ''} Run it from ${place.primary}.`);
   }
   const before = read(place.primary, slug);
-  const r = recordsRequire(action, slug, before);
+  const r = recordsRequire(action, slug, before, {reopened: name => reviseObjectiveAt(place.primary, name)});
   if (r) return r;
   const context = resolveContext(contextField, {...contextLedgers(place.primary, {slug, change}), 'idea-ledger': before.ledger}, {action, leadsTo, used});
   if (context !== 'same' && worked) return refuse('needs-fresh-session', 'stop', `${action} for idea ${slug} needs a ${context} session (its Context reads ${context}), and this session has already worked the target. Starting one is the session layer's.`);

@@ -26,5 +26,15 @@ bin/reviewer-dispatch.mjs
 bin/git-changes.mjs
 bin/review-baseline.mjs
 bin/execution-stop.mjs
+bin/integrate-paths.mjs
+bin/integration-check.mjs
+bin/branch-cleanup.mjs
+bin/cleanup.mjs
+bin/integrate.mjs
+bin/checkpoint-publish.mjs
+bin/github-repository-policy.mjs
+bin/link-inventory.mjs
+bin/openspec-archive.mjs
+bin/openspec-archive-rehearsal.mjs
 config/
 bin/model-roles.mjs

@@ -1774,7 +1774,7 @@ command candidates is the write check named here.
 
 ### C6. `change.complete`, `review.dispose` routing and cleanup
 
-- **Status:** Proposed.
+- **Status:** Done; [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/).
 - **Outcome:**
   - `change.complete`: the acceptance stop, then mechanical archive,
     integration and cleanup.
