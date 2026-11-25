@@ -67,3 +67,27 @@ The planner checked these claims against the code:
 - **Change Update `c66ef44b6`:** D1 (`no-acceptance`), D4 and D5 (publishing path, withdrawn refusal), D6 (the `became` reopen exception), D8 (reach-keyed), D12 (d-l2), the Documentation Plan, the proposal (confirmation 6, AE4, the C7 limit), and tasks group 15 (15.1–15.8), which carries every accepted item of the round-1 table.
 - **Plan Review (bounded, Verification, in this session):** the update realizes exactly the dispositions above. Every round-1 item maps to a task in group 15. No other planned behaviour, bound or proof changes, `validate --strict` passes, and the budget stays inside 30 (12 used, about 4 more). **Stable.** Execution authority: the proposal's "What confirming covered" and confirmation 6.
 - **Next:** a new Change Execute for group 15. Its delivery returns here for Change Review round 2, bounded and in this session.
+
+## Change Review round 2
+
+### Preflight
+
+- **Entry:** automatic, Execute #10's delivery handoff (ask-on-escalation) to this planner session.
+- **Delivery:** `29e5bb3b5`. 59 of 59 tasks are done, and the worktree is clean. The baseline is round 1's correction plan, `2ac1a2c9b` (owner update `f7e7695fa`).
+- **Count:** round 2 of the count opened in round 1. **Coverage:** `bounded`. Per the helper, a bounded round is reviewed in the presiding session and not dispatched. **Rigor:** Focused, on group 15.
+- **Planner checks:**
+  - read the K diff `2ac1a2c9b..29e5bb3b5`: `acceptedYes`, the `published-branch` refusal, the kept remote branch, the `default-update-refused` refusal, the `test.`-only hook and the whole-token match;
+  - read evidence sections 15.1–15.8;
+  - ran `check-all`. It failed once on `check-complete` group 6 ("a temporary copy or checkout was left"), while another worktree's rehearsal was running on the same host. A rerun with a private `TMPDIR` gave 20 groups and 0 problems in 251.6 s.
+
+### Findings
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| R2-1 D-2 fails in d-l2 | **Planner premise error, plus a K gap outside C6.** D12 put the follow-up in the intent, so it belongs to the idea. F settles it at `change.propose`'s `became` close, not at the acceptance stop, so d-l2 tested the wrong stop. The run also showed that `change.propose` closes the idea over an unconfirmed follow-up, which F forbids. That is not C6's action. Recommendation: keep D-2 as a fail with both causes. The acceptance-stop half stays a named limitation, proven without a model (the `follow-up-open` cases and the `ideas` commit cases). Capture the `change.propose` gap as an improvement. No new run | Record and limitation; the K gap is out of scope | Owner, then the record |
+| R2-2 D6 `revise meaning` edited by the executor | **Accepted as a fidelity correction.** F's route table maps `revise meaning` to `change.propose`, an idea action, and the built route already did this. The executor corrected D6's text without returning it. It should have been returned, but the correction changes no meaning; it aligns the plan with F and the built code. Ratified here | Plan text, fidelity | None |
+| R2-3 publishing path keeps the remote branch | **Conforms** to confirmation 6 and D4/D5 (`published-branch (stop)`, `remoteBranch: kept`, cases with a local bare remote) | — | None |
+| R2-4 `check-complete` group 6 counts shared temporary folders | **Accepted, minor.** `tmpCount` reads the host's shared temporary folder, so a concurrent rehearsal elsewhere fails the case. It passes in isolation. Recommendation: do it in C6 as a one-line fix (a private `TMPDIR` inside the checker), with the checker rerun. Executed by the planner under the existing approval, as a bounded fidelity fix | Implementation, bounded | Planner fix |
+| R2-5 recurring patterns | **Conforms.** 17 patterns, with totals reclassified across d, d-l1, f, e-l1 and d-l2. They are returned for improvement `command-usability-from-live-scans` (capture session `bcf93bfa`) | — | None |
+
+**Status:** acceptance ready once the owner answers R2-1 and the R2-4 fix lands with a passing checker.
