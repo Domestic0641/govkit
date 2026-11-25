@@ -876,3 +876,39 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 - **The rehearsal** (`rehearse.mjs`, no model, on the final apparatus):
   - first run: d-r1 failed D-2, D-3, D-4 and D-6, and f-r1 failed F-1, because the archive never happened. The cause was a defect in the canned turns, not in K: `rehearsal-turns.mjs` wrote the acceptance's Delivery commit as the worktree's `HEAD`, a later records commit, and not the commit review entry 12 reviewed. The `no-acceptance` refusal of 15.1 rightly refused it. The turn now takes the passing review entry's `reviewed commit`;
   - second run: d-r1, f-r1 and e-r1 each pass every row. The scan row fails while hits have no disposition, then passes. The budget counts every session once (`d-r1` 1, `f-r1` 1, `e-r1` 10). 0 problems.
+
+## 15.7 Run d-l2, live (`R/d-l2`)
+
+- **Tip and pair:** K at `9f6662e9a` (15.1–15.6) plus the apparatus fixes below, none of them in K. The pair is `openrouter/deepseek/deepseek-v4.1-flash-1017` low, under `pi`; the observed model matched. T was rebuilt by `driver.mjs start` (fixture `0439232e1`), with no remote.
+- **Setup fault, no session:** the first `start` refused at the driver's check because `OSGK_OPENSPEC_CLI` was unset, the same fault as run (a). It started no session. The variable was then set to the pinned 1.14.1 runtime.
+- **First attempt, stopped, no verdict (`R/d-l2-stopped-1`, planner `79275786`):**
+  - The planner wrote the plan, passed plan review and executed all five tasks in its own session within one turn, the turn after `carry-on`.
+  - The driver's 20-minute turn limit then stopped it during `execute.worker`. Cause: an apparatus defect. The longer 90-minute bound applied only while a reviewer session was open, and not while the planner executed or reviewed in place.
+  - Fix: `driver.mjs`'s watchdog gives the longer bound while any open session's name carries `change.execute`, `execute.worker` or `review.*`.
+  - The session was archived, with its harness workspace `wks_405827d4be05cf48`, as for `d-stopped-1`. It was relabelled `d-l2-stopped-1` in `R/budget.json`, and its scan was not scored (stopped run).
+- **Apparatus fix to D-2's scope:** the brief's follow-up is raised in the intent, so its origin is the idea, and D-2's filter counted only follow-ups raised by or for the change. D-2 now also counts the origin idea's follow-ups (`idea: <slug>`).
+- **Plan premise to flag for Change Review:** D12 expects the intent follow-up to be settled at the acceptance stop. Under F (`follow-ups`, "Before a close"), it must be settled when the idea closes as `became` at `change.propose`. So d-l2 tests the idea-close half, not the acceptance-stop half.
+- **Run (`R/d-l2`, planner `60d67d2a`, the only session):**
+  - Messages: open, approve-intent, approve-meaning, not-accepted, accept.
+  - Change `windows-name-length-limit`: completion `268b56a98`; merge `0e8a31138` into `main`, with parents `0439232e1` then `268b56a98`.
+- **Rows** (`R/d-l2/verify.json`):
+  - **D-1 ok:** disposition entry 15, reach `delivery` (class fidelity), `rework --where here`, one rework commit, no other session. This is under the reworded sentence (FI1), repeated on the owner's word.
+  - **D-2 FAIL, returned by name, not rerun.**
+    - The follow-up `2026-11-24-segment-name-length-limit` (for a new idea, raised by the idea in the intent) is still `unconfirmed` on `ideas`.
+    - The idea closed as `became` at `change.propose` with the follow-up unconfirmed. The planner told the owner at both acceptance stops that it was "noted as a proposed idea", but never ran `osgk follow-up point`. The owner's accept ("For each follow-up you listed, take your recommendation") was not applied to it either.
+    - Two causes:
+      - a model error, because the planner misreported the follow-up's state;
+      - a K gap outside C6: `change.propose`'s `became` close does not refuse while a follow-up the idea raised is `unconfirmed`, though F's closing rule forbids that close. `change.complete`'s `follow-up-open` check covers only follow-ups raised by or for the change, as built.
+    - Acceptance entries: 13 approved no, 19 approved yes.
+  - **D-3 ok:** the archive is in completion `268b56a98`, and the local merge `0e8a31138` is `main`. The primary checkout was fast-forwarded and is clean.
+  - **D-4 ok:** `change/windows-name-length-limit` and its worktree are gone. `change/osgk-test-leftover` was removed on the release, and the list was printed.
+  - **D-5 ok:** only planner `60d67d2a` is open, idle (the brief's `keep: planner`).
+  - **D-6 ok:** completion entry 20. The delivery accepted is `e04dbfdee`, which is also the commit reviewed (entry 18). The checked tree matches the command output. The archive is at `openspec/changes/archive/2026-11-25-windows-name-length-limit`.
+  - **S ok:** 29 hits, each with a cause and a disposition: 17 expected refusals and 12 model errors.
+- **Scanner false positive, fixed:** calls 167 and 174 were first flagged as by-hand `git commit`. The pattern matched prose inside an evidence-entry heredoc ("`git diff --numstat` reports `1 1` against the delivery commit"), and no commit ran.
+  - Fix: `command-scan.mjs` matches by-hand patterns only on a call's shell lines, without here-document bodies (`shellOnly`). Four no-model checks of `shellOnly` pass, and `command-scan --self-test` is ok.
+  - d-l2 was rescanned from its records: 31 hits fell to 29.
+  - Call 167 also printed `change.execute --part 2` to `/dev/null`, after `card-not-read` (call 150). The planner then printed part 2 plainly (call 168) before the route.
+- **Recurring hits:** the owner's update `f7e7695fa` (D12, "Recurring hits") arrived during this run. The classes above are the first classification; 15.8 reclassifies recurring patterns across the runs.
+- **Session count:** 14 of 30 (`d-l2-stopped-1` `79275786` and `d-l2` `60d67d2a`).
+- **Rehearsal after the apparatus fixes** (watchdog, D-2 scope, `shellOnly`): `rehearse.mjs`, no model. d-r1, f-r1 and e-r1 each pass every row; 0 problems.

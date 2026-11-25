@@ -196,7 +196,9 @@ async function watch(dir, run, what) {
     }
     if (settledNow(o)) { since ??= Date.now(); if (Date.now() - since >= SETTLE_MS) { log(dir, {settled: what, ms: Date.now() - start}); return 'settled'; } }
     else since = null;
-    const reviewing = o.sessions.some(s => isReviewer(s) && !s.archived && s.status !== 'closed');
+    // a turn that waits on a reviewer, or in which a session executes or reviews in place (its name carries the action), gets
+    // the longer bound: d-l2's first attempt was stopped at 20 minutes while the planner executed in its own session
+    const reviewing = o.sessions.some(s => !s.archived && s.status !== 'closed' && (isReviewer(s) || /· (change\.execute|execute\.worker|review\.[a-z-]+) ·/.test(s.name ?? '')));
     if (Date.now() - start > (reviewing || run.reviewWaitIn === what ? (run.reviewWaitIn = what, REVIEW_TURN_MS) : TURN_MS)) { stopAll(dir, run, o, 'turn limit'); log(dir, {watchdog: what}); return 'watchdog'; }
     if (Date.now() - Date.parse(run.started) > RUN_MS) { stopAll(dir, run, o, 'run limit'); log(dir, {runWatchdog: what}); return 'watchdog'; }
     await sleep(POLL_MS);

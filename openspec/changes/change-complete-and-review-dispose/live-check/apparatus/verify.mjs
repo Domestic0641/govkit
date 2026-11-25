@@ -52,7 +52,7 @@ export function verify(dir) {
     row('D-1 the wording line: reach delivery, rework --where here, no session started for it', fid && rw.length && here && !others.length,
       `disposition ${d ? `entry ${d.n} reach ${d.field('reach')} class ${(/\*\*Class and reach\*\*: *([^\n]*)/.exec(d.text) ?? [])[1] ?? 'none'}` : 'none'}; rework commits ${rw.length}; --where here ${here}; other sessions ${others.map(s => s.id).join(', ') || 'none'}`);
     // D-2: the follow-ups settled at the stop: none raised by or for the change is unconfirmed or open on ideas
-    const fus = recs.filter(p => /^ideas\/follow-ups\/.*\.md$/.test(p)).map(p => ({p, t: text(join(recDir, p))})).filter(x => new RegExp(`^(change: ${name}|for: change ${name})$`, 'm').test(x.t));
+    const fus = recs.filter(p => /^ideas\/follow-ups\/.*\.md$/.test(p)).map(p => ({p, t: text(join(recDir, p))})).filter(x => new RegExp(`^(change: ${name}|for: change ${name}${run.slug ? `|idea: ${run.slug}` : ''})$`, 'm').test(x.t));   // the origin idea's too (d-l2 raises it in the intent)
     const open = fus.filter(x => /^status: (unconfirmed|open)$/m.test(x.t));
     const acc = led.filter(e => e.kind === 'acceptance');
     // d-l2's brief requires a follow-up at the stop (design D12): then at least one must exist, settled, on ideas

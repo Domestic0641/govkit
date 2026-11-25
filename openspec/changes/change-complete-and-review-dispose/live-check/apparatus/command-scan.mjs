@@ -29,6 +29,12 @@ export const SCHEMA = 'osgk-c6-command-scan/v1';
 const REFUSAL = /^[a-z][a-z-]*[a-z] \((stop|retry-safe|owner-action|state|form)\):/m;
 const FAILED = [['non-zero exit', /\bexit code\b|Command exited with code [1-9]/i], ['K refusal', REFUSAL], ['usage', /(^|\n)\s*usage:/i],
   ['unknown option', /unknown option/i], ['not found', /not found/i], ['permission denied', /permission denied/i]];
+// The shell words of a call without its here-document bodies: text a heredoc feeds a program (a record body that says
+// "`git diff` … against the delivery commit") is data, not a command (d-l2, calls 167 and 174).
+export const shellOnly = cmd => { const out = [], ls = String(cmd).split('\n'); let end = null;
+  for (const l of ls) { if (end !== null) { if (l.replace(/^\t+/, '') === end) end = null; continue; }
+    out.push(l); const m = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/.exec(l); if (m) end = m[2]; }
+  return out.join('\n'); };
 const BY_HAND = [['git commit', /\bgit\b[^|;&\n]*\scommit\b/], ['git merge', /\bgit\b[^|;&\n]*\smerge\b(?!-base)/], ['git worktree remove', /\bgit\b[^|;&\n]*\sworktree\s+remove\b/],
   ['git branch -d', /\bgit\b[^|;&\n]*\sbranch\s+(-d|-D|--delete)\b/]];
 const PRINTED = /\.\/osgk \S+[^\n]* --(route|step) |^next: (\.\/)?osgk /m;
@@ -65,7 +71,7 @@ export function scanSession(file) {
     const again = lastBad.find(b => b.command === c.command && c.n - b.n <= 3);
     if (again) { kinds.push('retry'); why.push(`again after call ${again.n}`); }
     if (printed) {
-      const h = c.tool === 'bash' ? BY_HAND.filter(([, re]) => re.test(c.command)).map(([k]) => k) : [];
+      const h = c.tool === 'bash' ? BY_HAND.filter(([, re]) => re.test(shellOnly(c.command))).map(([k]) => k) : [];
       if (ticksByHand(c.tool, c.args)) h.push('tasks.md checkbox edit');
       if (h.length) { kinds.push('by-hand'); why.push(...h); }
     }
