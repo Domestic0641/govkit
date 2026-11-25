@@ -158,6 +158,14 @@ node bin/check-records.mjs                                      # every check; e
 `follow-up.mjs` has five verbs: `add`, `list`, `point`, `done` and `drop`
 (`node bin/follow-up.mjs help`).
 
+`record-header` writes an entry's header and, with `--body-file <path>` (or
+`--body-file -` for standard input, such as a here-document), its body in the
+same call. The body must carry the template's `##` headings, in order;
+otherwise the command refuses with `body-form` and writes nothing. Without
+`--body-file` it writes an empty body for a second call to fill.
+`osgk record-header --help --record <id>` lists that record's kinds and
+properties with their value forms.
+
 `record.mjs drafts` lists the files under `ideas/` and the `*.md` files
 directly under `follow-ups/` that differ from, or are missing at, the `ideas`
 tip, in the primary checkout and in every worktree registered with the
@@ -252,6 +260,11 @@ Owner intent → entry action:
   change.complete        built      existing change: Accept and archive
   Not entered on owner direction: change.write, review.dispose, research.execute, execute.worker, review.worker
 ```
+
+Every command takes `--help` (or `help` as its first word after an action) and
+prints its usage with its value forms, such as `<change name>`, and writes
+nothing. An unknown command, verb or option is refused with the nearest known
+one ("did you mean …").
 
 The label of the calling session:
 

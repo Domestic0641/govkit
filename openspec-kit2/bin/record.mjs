@@ -76,7 +76,7 @@ export function parseArgs(argv, known) {
 }
 const FIXED = ['action', 'route', 'session', 'source', 'purpose', 'authority', 'base', 'summary', 'date'];
 const USAGE = `usage:
-  node bin/record.mjs write --file <path> --record <id> --kind <entry> (--idea <slug> | --change <name>) --action <action> --route <route> --session <session> --source "<source>" --purpose "<purpose>" --authority "<authority>" --base <commit> --summary "<one line>" [--date <yyyy-mm-dd>] [--number <id>] [--<property> <value> …] [--json] (--help prints this)
+  node bin/record.mjs write --file <path> --record <id> --kind <entry> (--idea <slug> | --change <name>) --action <action> --route <route> --session <session> --source "<source>" --purpose "<purpose>" --authority "<authority>" --base <commit> --summary "<one line>" [--date <yyyy-mm-dd>] [--number <id>] [--body-file <path|->] [--<property> <value> …] [--json] (--help prints this)
   node bin/record.mjs read <file> [--json]
   node bin/record.mjs commit --branch <name> --message-file <file> [--repo <path>] [--remote origin] [--json] <path>…
   node bin/record.mjs view <file>… [--json]
@@ -121,9 +121,10 @@ const commands = {
     const tk = catalogue().def(record, kind)?.targetKey, tkeys = tk ? [tk] : ['idea', 'change'];
     const target = Object.fromEntries(tkeys.filter(k => flags[k] !== undefined).map(k => [k, flags[k]]));
     const fields = Object.fromEntries(FIXED.filter(k => flags[k] !== undefined).map(k => [k, flags[k]]));
-    const skip = new Set(['file', 'record', 'kind', ...tkeys, 'number', 'json', ...FIXED]);
+    const skip = new Set(['file', 'record', 'kind', ...tkeys, 'number', 'json', 'body-file', ...FIXED]);
+    const bodyText = flags['body-file'] === undefined ? null : flags['body-file'] === '-' ? readFileSync(0, 'utf8') : readFileSync(flags['body-file'], 'utf8');   // R2b D3
     const props = Object.fromEntries(Object.entries(flags).filter(([k]) => !skip.has(k)));
-    const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {})});
+    const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {}), ...(bodyText !== null ? {body: bodyText} : {})});
     return flags.json ? JSON.stringify(r) : `${r.path}: wrote entry ${r.number} (${record} › ${kind})`;
   },
   read(argv) {

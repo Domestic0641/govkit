@@ -64,3 +64,36 @@ Entries are recorded under their task numbers as execution goes. The summary for
 ## 2.8 The checkers, group 2
 
 - **Proof:** `node K/bin/check-all.mjs`: "total 364.8 s on 4 cores, no failures", exit 0 (log `/tmp/r2b-checkall2.log`). Every suite passed, including the new cases (check-interface 12 and 13, check-records 40 and 41, check-session 29, the three check-framework render cases) and the updated ones (check-actions 4 and 10, check-session 6, check-records 5, check-interface 8). Trace check: 0 problems.
+
+## 3.1 `record-header --body-file` (Automated Evidence 10)
+
+- **Change:**
+  - `K/bin/record.mjs` `write` takes `--body-file <path|->` (`-` reads standard input) and passes the text to `writeEntry`. `K/bin/lib/records.mjs` `buildEntry` writes the given body after the header; the new `bodyChecked` compares the body's level-2 headings outside code fences with the template's, in order, and refuses `body-form (form): the heading "…" is missing | is not in the template | appears twice | is out of order …; … Nothing was written.` before any write. Deeper headings are not compared. Without the option, the output is unchanged. The usage shows `[--body-file <path|->]`.
+  - F: command `record-header` gains the paragraph "**The body in the same call.**", placed after "In a session" so that the contract printed at use still starts there (check-records 12), and its Effects names the body. Five card steps that draft an entry gain "**One call.**" with the exact call: `change.execute` `verify-units` and `execute.worker` `is-each-task-done` (evidence), `review.planning` `read-plan` and `review.delivery` `read-delivery` (review), `review.dispose` `verify-each-finding` (`--kind "review disposition"`). Each has a trace row in `K/trace/table/actions.md`.
+- **Proof:** `node K/bin/check-records.mjs --section=42`: ok. A review entry with `###` line sections written in one call, from a file and from standard input, validates, round-trips and reads back its body and properties; a second entry appends; a missing, an extra and a misordered `##` heading are each refused with exit 1, the exact message and no file; without `--body-file` the template's empty sections, as before. `check-records` (all sections), `check-framework` and `trace.mjs check`: ok.
+
+## 3.2 No worker ritual (D4)
+
+- F `change.execute` `do-here` rewritten: a unit kept here is done under change.execute's card, with no `execute.worker` start, card or `return`; the worker card's stops, blocked conditions and follow-up drafting duty moved in; per-unit rule for mixed execution. Step 3 "The packet" reworded.
+- F `execute.worker`: Context `fresh`; one sentence ("started only in a fresh worker session"); Session context apart only.
+- `lib/execute.mjs` `renderPacket` here text names the in-session form and one-call record-header.
+- `tasks done` already admits change.execute evidence entries (route.mjs `mine`); proven by the new case.
+- Trace rows added/updated in `trace/table/actions.md`; `trace.mjs check`: 0 problems.
+- Proof: check-execute group 15 (single session, apart unit, mixed execution, worker conditions in do-here) passes; check-execute all 15 groups 0 problems; check-framework 0 failures.
+
+## 3.3 Follow-ups once (D5)
+
+- F `change.execute` `plan-executable` "Follow-ups for the change": checked once, when every task is ticked and before `tasks done`; the `tasks done` route runs the same check (`follow-up-new (stop)`). Its Blocked if reworded ("found by the check before `tasks done`"). The `follow-ups` preamble "During execution" and the Notes sentence (F ~860) reworded.
+- Sweep of F: "task boundary" — the four passages above changed; no other occurrence in F (line 83 "later boundary" and the others are unrelated, left). In-session `execute.worker` start (D4): only `do-here` (changed in 3.2) and the packet item; none left.
+- Trace: `trace/table/actions.md` row split (plan-executable 1–6, 8–9 kept; 7, 10 shortened) plus a Blocked if row; `trace/table/always-on.md` 8.2 updated. `trace.mjs check`: 0 problems.
+- K: `lib/execute.mjs` `followUpCheck` (open follow-ups for the change, not named by a review disposition entry in the worktree ledger); `action.mjs` runs it on `tasks done` after `tasksDoneCheck`. The run block's follow-up line wording updated.
+- Proof: check-execute group 16 (refused with a new open follow-up naming its id and `--route blocked`, nothing committed; passes once a disposition names it; commits with none). All 16 check-execute groups: 0 problems. check-framework: no failures.
+
+## 3.4 K/README.md: --help and --body-file
+
+- `openspec-kit2/README.md`: after the `osgk help` listing, a paragraph that every command takes `--help` (or `help` after an action), prints usage with value forms and writes nothing, and refuses an unknown command, verb or option with "did you mean". Under Records, a paragraph on `record-header --body-file <path|->` (the `body-form` refusal, the two-call form without it) and `record-header --help --record <id>`.
+- Proof: the README lists both; check-framework: no failures.
+
+## 3.5 Checkers and the group 3 commit
+
+- `node K/bin/check-all.mjs`: "total 421.1 s on 4 cores, no failures" (log `/tmp/r2b-checkall3.log`). `node K/bin/trace.mjs check`: 0 problems.

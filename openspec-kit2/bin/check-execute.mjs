@@ -516,6 +516,84 @@ await group(14, 'the Execution direction: the run block prints the section in fu
   return p;
 });
 
+// R2b D4 (Automated Evidence 11): no worker ritual when one session does the work. A single-session execution reaches tasks done
+// with change.execute's own evidence entries and no execute.worker start or card; an apart unit keeps the ritual; a mixed
+// execution admits both kinds of entry; every stop and blocked condition of the worker card is in do-here's text.
+await group(15, 'no worker ritual: a single-session execution, an apart unit unchanged, a mixed execution, the worker card\'s conditions in do-here', async () => {
+  const p = [], X = await imp('bin/lib/execute.mjs'), F = await imp('bin/lib/framework.mjs');
+  const ids = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
+  const launch = {doReturn: () => ({result: 'delivered', reference: 'plan-1'}), startRun: () => ({r: {result: 'refused', problems: []}})};
+  const go = (fx, s) => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: fx.wt, env: s.env, me: s.me, find: none, launch}); } catch (e) { return {error: e.message}; } };
+  const cards = s => { const d = A.requestDir(s.me.reference, s.env); return existsSync(d) ? D.cardFiles(d).map(f => readFileSync(join(d, f), "utf8")) : []; };
+  const run = (what, split) => {
+    const fx = scratchExecution(), s = session(fx, {label: EX, profile: 'planner'});
+    let r = startExec(fx, s); if (r.error) { p.push(`${what}: start: ${r.error}`); return; } readAll(s, 'change.execute');
+    writeFileSync(join(fx.wt, 'a.txt'), 'delivered\n');
+    const all = ids(fx), here = split ? all.slice(0, 1) : all, apart = split ? all.slice(1) : [];
+    for (const id of here) appendFileSync(join(fx.F, 'ledger.md'), fx.evidence(id, {action: 'change.execute', route: 'pending'}));
+    if (apart.length) { mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', `${apart.join('+')}.md`), apart.map(id => fx.evidence(id)).join('').replace(/^\n---\n\n/, '')); }
+    for (const id of all) { const t = X.tick({wt: fx.wt, name: fx.name, task: id, profile: 'planner', env: s.env}); expect(p, t.ok, `${what}: tick ${id}: ${t.message ?? ''}`); }
+    appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+    r = go(fx, s);
+    expect(p, !!r.commit, `${what}: tasks done: ${r.error ?? r.output}`);
+    if (!r.commit) return;
+    const led = G(fx.wt, ['show', `${r.commit}:${fx.rel('ledger.md')}`]), ev = led.split('\n---\n').filter(x => /^kind: evidence$/m.test(x));
+    for (const id of here) expect(p, ev.some(x => new RegExp(`^task: ${id.replace('.', '\\.')}$`, 'm').test(x) && /^action: change\.execute$/m.test(x) && /^route: tasks done$/m.test(x)), `${what}: the here entry for ${id} is not committed under change.execute`);
+    for (const id of apart) expect(p, ev.some(x => new RegExp(`^task: ${id.replace('.', '\\.')}$`, 'm').test(x) && /^action: execute\.worker$/m.test(x)), `${what}: the apart entry for ${id} is not folded in`);
+    expect(p, !existsSync(join(fx.F, 'units')) || !readdirSync(join(fx.F, 'units')).length, `${what}: unit files left`);
+    if (!split) expect(p, !cards(s).some(c => /## The packet: unit/.test(c)) && !ev.some(x => /^action: execute\.worker$/m.test(x)), `${what}: an execute.worker card or entry`);
+  };
+  run('a single session', false);
+  run('a mixed execution', true);
+  // an apart unit keeps the ritual: the worker's packet names its unit file and the return
+  { const fx = scratchExecution({tasks: SIX}), w = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'execute.worker'}, profile: 'worker'});
+    const r = startWorker(fx, w, '1.1'), k = r.error ? '' : cardOf(w);
+    expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\.md --record change-ledger --kind evidence/.test(k) && /Then: `\.\/osgk execute\.worker --route return`\./.test(k), `an apart unit: ${r.error ?? 'the ritual changed'}`); }
+  // the worker card's stops and blocked conditions are in do-here's text, as F has them
+  const doc = F.load(K), worker = doc.actions.find(a => a.id === 'execute.worker'), ce = doc.actions.find(a => a.id === 'change.execute');
+  const wtext = [worker.fields.Purpose, ...worker.steps.map(x => x.text)].join('\n'), dh = ce.steps.find(x => x.label === 'do-here').text;
+  const CONDITIONS = ["A failing attempt is corrected under `recovery.bounded` within the task's scope", 'never reconstructed from context', 'only the owner can make', 'ever change the plan', 'ever omit or redefine an approved requirement, task, safeguard, document or proof obligation', 'belongs to another target'];
+  for (const c of CONDITIONS) { expect(p, wtext.includes(c) || worker.routes.some(r => (r.info ?? []).some(i => i.detail.includes(c))), `the worker card no longer says "${c}"`); expect(p, dh.includes(c), `do-here lacks the worker card's "${c}"`); }
+  expect(p, !/\.\/osgk execute\.worker <name> --unit <tasks>` in this session/.test(dh), 'do-here still starts execute.worker in this session');
+  return p;
+});
+
+// R2b D5 (Automated Evidence 12): the follow-ups check runs once, on the tasks done route. A new open follow-up refuses
+// follow-up-new (stop), naming it and the blocked route, with nothing committed; none passes, and so does one a disposition names.
+await group(16, 'follow-ups once: tasks done refuses follow-up-new with a new open follow-up, nothing committed; passes with none, and with one a disposition entry names', async () => {
+  const p = [], X = await imp('bin/lib/execute.mjs'), FU = await imp('bin/lib/follow-ups.mjs');
+  const launch = {doReturn: () => ({result: 'delivered', reference: 'plan-1'}), startRun: () => ({r: {result: 'refused', problems: []}})};
+  const go = (fx, s) => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: fx.wt, env: s.env, me: s.me, find: none, launch}); } catch (e) { return {error: e.message}; } };
+  const NOTE = FU.HEADINGS.map(h => `## ${h}\nnot checked\n`).join('\n');
+  const prepared = () => {
+    const fx = scratchExecution(), s = session(fx, {label: EX, profile: 'planner'});
+    const r = startExec(fx, s); if (r.error) p.push(`start: ${r.error}`); else readAll(s, 'change.execute');
+    writeFileSync(join(fx.wt, 'a.txt'), 'delivered\n');
+    for (const id of [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1])) { appendFileSync(join(fx.F, 'ledger.md'), fx.evidence(id, {action: 'change.execute', route: 'pending'})); X.tick({wt: fx.wt, name: fx.name, task: id, profile: 'planner', env: s.env}); }
+    appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+    return {fx, s};
+  };
+  const add = fx => FU.addFollowUp({repo: fx.wt, for: `change ${fx.name}`, slug: 'noticed-thing', summary: 'a thing noticed', noteText: NOTE, owner: 'owner: keep it', header: {change: fx.name, action: 'change.execute', route: 'pending', session: 's-1', source: 's', purpose: 'p', base: 'abc1234'}});
+  // a new open follow-up
+  let {fx, s} = prepared(); const tip = G(fx.wt, ['rev-parse', 'HEAD']); let fu;
+  try { fu = add(fx); } catch (e) { p.push(`add: ${e.message}`); return p; }
+  let r = go(fx, s);
+  expect(p, /^follow-up-new \(stop\)/.test(r.error ?? '') && (r.error ?? '').includes(fu.id) && /--route blocked/.test(r.error ?? '') && /Nothing was committed\./.test(r.error ?? ''), `follow-up-new: ${r.error ?? r.output}`);
+  expect(p, G(fx.wt, ['rev-parse', 'HEAD']) === tip, 'something was committed under follow-up-new');
+  // one a disposition entry names: passes
+  expect(p, X.followUpCheck({repo: fx.repo, wt: fx.wt, name: fx.name}) !== null, 'the check passes before the disposition names it');
+  const named = readFileSync(join(fx.F, 'ledger.md'), 'utf8');
+  const disp = `\n---\n\n${head(90, 'review disposition', 'review.dispose', 'pending').replace('NAME', fx.name)}\n## Disposition\n${fu.id}\n`;
+  writeFileSync(join(fx.F, 'ledger.md'), named + disp);
+  const d = X.followUpCheck({repo: fx.repo, wt: fx.wt, name: fx.name});
+  writeFileSync(join(fx.F, 'ledger.md'), named);
+  expect(p, d === null, `a follow-up a disposition entry names is still refused: ${d}`);
+  // none: tasks done commits
+  ({fx, s} = prepared()); r = go(fx, s);
+  expect(p, !!r.commit, `with no follow-up, tasks done: ${r.error ?? r.output}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

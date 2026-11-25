@@ -88,7 +88,7 @@ Stays in the static text: every action starts with its open items, and a follow-
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–8.1 | rule · kept |  |  |
-| 8.2 | rule · shortened | The pointer to the preamble topic `follow-ups`, "During execution", is gone with that paragraph (example B). The sentence now says who takes the route and when: "A new one goes to `review.dispose` by the blocked route, which the session that runs `change.execute` takes at a task boundary." The step `plan-executable` of `change.execute` holds the check at each task boundary. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
+| 8.2 | rule · shortened | The pointer to the preamble topic `follow-ups`, "During execution", is gone with that paragraph (example B). The sentence now says who takes the route and when: "A new one goes to `review.dispose` by the blocked route, which the session that runs `change.execute` takes when its one check before `tasks done` finds it." The step `plan-executable` of `change.execute` holds the check, run once before `tasks done` (change `pass-offs-proven-live`, design D5). | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D10) |
 | 8.3–9.1 | rule · kept |  |  |
 | 9.2 | rule · shortened | The sentence is whole; its pointer follows the paragraphs: "The closing rule" and "Closing an idea" are in `routing.open-items-at-a-close`, and "An idea that becomes a change" is on the card of `change.propose` ("Follow-ups at this stop"). | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D11 and D12) |
 

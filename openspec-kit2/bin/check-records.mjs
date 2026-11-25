@@ -1191,6 +1191,44 @@ section(41, 'record-header --help --record <id>: each kind of the record with it
   return problems;
 });
 
+// R2b D3 (Automated Evidence 10): `record-header --body-file <path|->` writes the header and the body in one call; the body's
+// level-2 headings must be the template's, in order; without --body-file the command works as before
+section(42, 'record-header --body-file: one call, a review entry with ### lines, a missing, extra or misordered heading refused, the call without it unchanged', () => {
+  const problems = [], dir = mkdtempSync(join(tmpdir(), 'osgk-s42-'));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  const w = (file, extra, input) => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', '--file', file, '--record', 'change-ledger', '--kind', 'review', '--change', 'alpha', '--action', 'review.planning', '--route', 'pending', '--session', 's', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--base', 'abc1234', '--summary', 'review', '--subject', 'specs and tasks', '--coverage', 'new', '--rigor', 'Focused', '--result', 'pass', '--of', 'entry 1', '--json', ...extra], {encoding: 'utf8', env, cwd: dir, ...(input !== undefined ? {input} : {})});
+  const good = '## Coverage and rigor\nNew, focused; round 1.\nreviewed commit: 1234567abc\nbaseline: 7654321abc\n\n## Isolation\nnone\n\n## Lines\n### read-plan · the plan\nof: entry 1\n- **Result**: pass\n\n### objective-sound · the objective\nof: entry 1\n- **Result**: pass\n\n## Limitations\nnone\n';
+  try {
+    // one call, from a file and from standard input
+    const bf = join(dir, 'body.md'); writeFileSync(bf, good);
+    for (const [what, extra, input] of [['a file', ['--body-file', bf]], ['standard input', ['--body-file', '-'], good]]) {
+      const file = join(dir, `l-${what.replace(/ /g, '-')}.md`), r = w(file, extra, input);
+      if (r.status !== 0) { problems.push(`${what}: exit ${r.status} ${r.stderr.split('\n')[0]}`); continue; }
+      const rec = parseRecord(readFileSync(file, 'utf8')), e = rec.entries[0];
+      for (const m of validateRecord(rec, cat)) problems.push(`${what}: ${m}`);
+      if (body(e).trim() !== good.trim()) problems.push(`${what}: the body reads back differently`);
+      if (get(e, 'coverage') !== 'new' || get(e, 'result') !== 'pass') problems.push(`${what}: the properties are not in the header`);
+      if (serializeRecord(rec) !== readFileSync(file, 'utf8')) problems.push(`${what}: the file does not round-trip`);
+    }
+    // a second entry appended to the same ledger in one call
+    { const file = join(dir, 'l-a-file.md'), r = w(file, ['--body-file', bf]); const rec = parseRecord(readFileSync(file, 'utf8'));
+      if (r.status !== 0 || rec.entries.length !== 2 || body(rec.entries[1]).trim() !== good.trim()) problems.push(`a second entry: exit ${r.status}, ${rec.entries.length} entries`); }
+    // a missing, an extra and a misordered level-2 heading: refused, nothing written
+    const bad = [['missing', good.replace('## Isolation\nnone\n\n', ''), 'the heading "## Isolation" is missing'],
+      ['extra', good.replace('## Limitations', '## Notes\nx\n\n## Limitations'), 'the heading "## Notes" is not in the template'],
+      ['misordered', good.replace('## Isolation\nnone\n\n', '').replace('## Limitations\nnone\n', '## Limitations\nnone\n\n## Isolation\nnone\n'), 'the heading "## Lines" is out of order (expected "## Isolation" here)']];
+    for (const [what, text, msg] of bad) {
+      const file = join(dir, `bad-${what}.md`), bfile = join(dir, `bad-${what}-body.md`); writeFileSync(bfile, text);
+      const r = w(file, ['--body-file', bfile]);
+      if (r.status !== 1 || !r.stderr.startsWith(`body-form (form): ${msg}; `) || !r.stderr.split('\n')[0].endsWith('Nothing was written.') || existsSync(file)) problems.push(`a ${what} heading: exit ${r.status}, ${r.stderr.split('\n')[0]}, file written: ${existsSync(file)}`);
+    }
+    // without --body-file: the template's empty sections, as before
+    { const file = join(dir, 'plain.md'), r = w(file, []); const e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
+      if (!e || body(e).split('\n').filter(l => l.trim()).join('|') !== cat.def('change-ledger', 'review').sections.join('|')) problems.push(`without --body-file: exit ${r.status} ${r.stderr.split('\n')[0]}`); }
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+  return problems;
+});
+
 // ---- run
 const only = process.argv.filter(a => /^--section=\d+$/.test(a)).map(a => Number(a.slice(10)));
 let failed = 0;

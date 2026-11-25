@@ -135,7 +135,7 @@ export function nextNumber(text, def) {
 // Builds the entry text. `fields` holds the fixed keys the caller gives (action, route, session, source, purpose,
 // authority, base, summary, date), `props` the declared properties. A fixed key is also a declared one for some entries
 // (summary, route, change): the caller gives it once, in `fields`.
-export function buildEntry(cat, {record, kind, target, fields = {}, props = {}, number, date}) {
+export function buildEntry(cat, {record, kind, target, fields = {}, props = {}, number, date, body: bodyText = null}) {
   const def = cat.def(record, kind);
   if (!def) throw new Error(`record "${record}" has no entry "${kind}" with a kit template`);
   const given = {...fields, ...props}, vals = {};
@@ -158,7 +158,26 @@ export function buildEntry(cat, {record, kind, target, fields = {}, props = {}, 
   const order = def.record === 'follow-ups' ? [def.numKey, 'kind', 'record', ...(vals.idea ? ['idea'] : vals.change ? ['change'] : []), ...AFTER_TARGET, ...def.props.map(p => p.name)] : def.order;
   const header = order.filter(k => k in vals).map(k => vals[k] === '' ? `${k}:` : `${k}: ${vals[k]}`);
   const heading = def.record === 'follow-ups' ? [] : [`# ${def.numKey === 'version' ? 'version ' : ''}${number} · ${kind} · ${vals.action} / ${vals.route}`, ''];
+  if (bodyText !== null) return [...heading, ...header, ''].join('\n') + '\n' + bodyChecked(def, bodyText);
   return [...heading, ...header, '', ...def.sections.flatMap(s => [s, ''])].join('\n') + '\n';
+}
+// R2b D3: a body given with the header (record-header --body-file). Its level-2 headings must be the template's, in order;
+// deeper headings are not compared. Refused as body-form (form), naming the heading, before anything is written.
+export function bodyChecked(def, text) {
+  const t = String(text).replace(/\r\n/g, '\n').replace(/^\n+/, '').replace(/\n*$/, '\n');
+  let fence = false; const heads = [];
+  for (const l of t.split('\n')) { if (/^(```|~~~)/.test(l)) fence = !fence; else if (!fence && /^## /.test(l)) heads.push(l.trimEnd()); }
+  const want = def.sections, err = m => Object.assign(new Error(`body-form (form): ${m}; the body's level-2 headings must be the template's, in order: ${want.join(', ')}. Nothing was written.`), {code: 1});
+  if (t.trim() && !/^## /.test(t)) throw err('the body has text before its first heading');
+  for (let i = 0; i < Math.max(heads.length, want.length); i++) {
+    if (heads[i] === want[i]) continue;
+    if (heads[i] === undefined) throw err(`the heading "${want[i]}" is missing`);
+    if (!want.includes(heads[i])) throw err(`the heading "${heads[i]}" is not in the template`);
+    if (heads.indexOf(heads[i]) !== i) throw err(`the heading "${heads[i]}" appears twice`);
+    if (want[i] !== undefined && heads.includes(want[i])) throw err(`the heading "${heads[i]}" is out of order (expected "${want[i]}" here)`);
+    throw err(`the heading "${want[i]}" is missing`);
+  }
+  return t;
 }
 // Pure: the new file text for an existing text (or null) and one entry.
 export function appendEntry(cat, existing, spec) {
