@@ -1146,3 +1146,10 @@ Each row is one scan hit (session, call, the command's first line, cause, dispos
 - **Origin item:** roadmap `action-framework`, item C6. At T = `a80d4a2bd` (`origin/main`), `roadmaps/action-framework/roadmap.md` line 1777 was `- **Status:** Proposed.`. The file was byte-identical at HEAD and T, and clean before the edit. The edit unit, that one line, is replaced with `- **Status:** Done; [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/).` The entry bytes are saved at `/tmp/c6-roadmap-entry.md`.
 - **Practice archive:** `openspec-archive-rehearsal.mjs --change change-complete-and-review-dispose --target-ref a80d4a2bd --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, with no conflict paths. The result is saved at `~/.cache/osgk-work/c6-complete/rehearsal.json`.
 - **pre-integration check:** `pass`, checked tree `bd285a2417215b5bb5c9d110dde813ea0050a9e7` on T `a80d4a2bd`. One run, with the declaration from T (digest `a614c071…`): `node scripts/pre-integration-check.mjs`, exit 0, 126.5 s.
+
+## Completion: archive, links and validation
+
+- **Archive:** `openspec-native.mjs archive change-complete-and-review-dispose --json --yes`, exit 0. Archived as `openspec/changes/archive/2026-11-25-change-complete-and-review-dispose`, with `specsUpdated: false` (skip_specs, no deltas). The active path is gone.
+- **Archive comparison:** `--compare-synced ~/.cache/osgk-work/c6-complete/rehearsal.json`: `passed`, with no divergent paths.
+- **Links:** an inventory of every Markdown link and image in the archived change, resolved from its old and new positions. No link leaves the change folder; the one `../../` match is inside a code span in this file, quoting the roadmap line, and is not a link. Rewrites: 0. Nothing outside the change links to the active path.
+- **Validation:** `validate --specs --strict`: 29 passed, 0 failed.
