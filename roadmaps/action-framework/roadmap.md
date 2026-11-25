@@ -373,59 +373,137 @@ once it is revised:**
 Until that revision, those items stay recorded in the `osgk-design` draft and
 here.
 
-**After cutover, as further optimization (owner, 2026-11-20).** These
-are found and built with the new kit itself, each through its own idea.
-None is built before cutover, and no item here builds them, except the
-three step savings that R2b builds (owner, 2026-11-25; see R2b's "Fixes
-first"):
+**After cutover, on this roadmap (owner, 2026-11-20 and 2026-11-25).**
+Cutover is not delayed to redesign actions already built and proven
+before it. Once C7 is accepted, this roadmap runs three post-cutover
+items in order, O1, O2 and O3, built with v2 itself. At C7 they become
+v2's first sequence. The items under the owner-configured models roadmap
+keep that roadmap's order. No item before cutover builds them, except
+the three step savings that R2b builds (see R2b's "Fixes first").
 
-- the savings that M3's planning measured on M2's run and that need a
-  command: a record written in one call (built in R2b); one command that creates a
-  change's branch, worktree and folder; a single change that skips the
-  sequence card; and commands that detect a rule's condition and print
-  the rule;
-- the cost target of about 2.5 million tokens for the test task, which
-  M2 missed and M3 no longer holds as a bar;
-- the open question of a Pi SDK orchestrator or a write check (after
-  M3, below);
-- an open design idea, not decided (owner, 2026-11-21): decide "single
-  change or sequence" in the first step of `change.propose`, with an
-  ordinary pair of routes to the sequence action, instead of in
-  `idea.propose-sequence`. The owner chose to build the current design
-  first and is not convinced the idea is needed. It is one way to reach
-  "a single change that skips the sequence card" above.
-- **Less work per task** (owner, 2026-11-25, from C6's ceremony
-  measurement; reduced the same day): R2b builds one command for a record
-  or evidence entry, no worker ritual when one session does all the
-  work, and follow-ups checked once at the end of execution. What stays
-  here is smaller ledger entries and R2b's deferred list (below). In run
-  (e)'s executor, about 85 to 90% of output tokens went on framework
-  bookkeeping, about eight calls per task;
-- **the step-saving command patterns from C6's scans** (owner,
-  2026-11-25): those of the 17 recurring patterns in C6's
-  [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
-  (section 15.8, "Recurring patterns") that R2b's fixes-first group
-  does not fix;
-- **R2b's deferred list** (owner, 2026-11-25): the steps R2b's runs show
-  could be bundled or skipped, with their evidence, and any improvement
-  its rounds did not reach;
-- **proportional governance** (owner, 2026-11-25): lighter ceremony for
-  simple work and fuller ceremony for extensive work, designed from
-  R2b's record of where ceremony is too heavy. Authority stops are never
-  skipped at either level.
+The letters O1 to O3 were chosen on 2026-11-25 because item P and R2b's
+recurring patterns (P1 to P17 in its ceremony record) already use P.
 
-**The order after cutover (owner, 2026-11-25).** First R2b's deferred
-list and the remaining step savings above, because they lower
-any cost premium the owner accepts at cutover. Then choosing the model
-and reasoning level (below). Then the rest of this list. The items under
-the owner-configured models roadmap keep that roadmap's order.
+### O1. Mechanical command and card ergonomics
 
-**After cutover, on this roadmap: choosing the model and reasoning level
-(owner, 2026-11-23 and 2026-11-24).** One post-cutover item, kept here
-by the owner's direction. It has no letter yet; no item before cutover
-builds it, and it starts only through Change Initiate after C7 is
-accepted.
+- **Status:** Proposed. Starts after C7.
+- **Outcome:** steps that always run the same way leave the model's tool
+  calls. The action graph, the owner's stops and the archive format do
+  not change:
+  - **`record-header` knows the session.** In a labelled session,
+    `--help` shows only the session form and, for each `--kind`, the
+    required `##` body headings in order. An `--idea`, `--change` or
+    `--action` flag whose value matches the session label is accepted
+    and ignored; only a mismatch is refused.
+  - **A task is completed in one call.** `change.execute --done <task>
+    --body-file -` writes the task's evidence entry and ticks it in
+    `tasks.md`. It builds on R2b's one-call record command.
+  - **A card arrives in one part.** A card within W1's budget renders in
+    one call, without a `--part 2` or `card-not-read` split. A plain
+    `2>&1` is accepted; pipes that cut output off stay refused.
+  - **Steps that always run together run as one command.** One command
+    runs `change.complete`'s mechanical steps (`ready-to-archive`, the
+    archive, `links-and-integration-check`, `record-completion`) and
+    stops only on a failed check, a conflict or an unclear link. One
+    command creates the change's branch, worktree, folder and first
+    `origin` and `became` records, without a separate
+    `target-creation-check` call.
+  - **Smaller ledger entries,** where a field repeats commit or session
+    facts.
+  - **Commands that detect a rule's condition and print the rule,** a
+    saving M3's planning measured on M2's run.
+  - What remains after R2b of the 17 recurring patterns in C6's
+    [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+    (section 15.8, "Recurring patterns") and of R2b's deferred list (its
+    `ceremony.md`), where a command, usage line or card wording fixes
+    it.
+- **Evidence:** in C6's run (e), about 85 to 90% of the executor's
+  output tokens went on framework bookkeeping, about eight calls per
+  task.
+- **Why first after cutover:** it carries little design risk and lowers
+  v2's cost straight away, before O2 changes the actions. It pays down
+  any cost premium the owner accepts at C7.
+- **Dependencies:** C7; R2b's final deferred list.
+- **Boundaries:** no action boundary, owner stop, review isolation rule
+  or archive format changes. Every card stays within W1's budget.
+- **Primary real-use proof:** `check-records`, `check-actions`,
+  `check-execute` and `check-complete` cover each command. A live replay
+  of an R2b single-session brief shows no `header-from-label`,
+  `card-not-read` or `body-form` refusals and fewer calls in bootstrap,
+  per-task execution and `change.complete`, measured by W1's method.
 
+### O2. Outcome-driven planning and single-action execution
+
+- **Status:** Proposed. Starts after O1.
+- **Outcome:** planning and execution each become one action driven by
+  outcomes and gates, with optional workers the agent calls when they
+  help. Every gate, role split and record stays:
+  - **Planning in two actions: `plan.shape`, then `change.write`.**
+    `plan.shape` replaces `idea.intent`, `idea.research`,
+    `idea.propose-sequence` and `change.propose` on the `ideas` branch.
+    It states the decisions planning must reach (the objective, must-haves
+    and nice-to-haves, overlap with active work, whether the idea is
+    parked, a single change or a sequence, and each change's protected
+    meaning), the approvals and the records. The agent chooses the order
+    of discovery, reading and conversation. `change.write` then writes the
+    plan in the `change/<name>` worktree.
+  - **Tools on demand, records at commitments.** `research.execute`
+    workers can be started at any point in `plan.shape`. The sequence and
+    follow-up helpers run only when needed. Ledger entries are written
+    only when something is committed (a parked idea or follow-up, an
+    approved sequence, or locked protected meaning), not for "no
+    research" or "single change".
+  - **One owner stop for a clear single change.** No approval is skipped.
+    For a clear single change, `plan.shape` agrees the objective and the
+    change's protected meaning with the owner in one stop. Locking that
+    approval creates the change's branch, worktree and `origin` and
+    `became` records, and enters `change.write`. For an exploratory idea
+    or a sequence, the owner approves the objective and sequence first,
+    and each change's meaning when that change enters `change.write`.
+  - **Rework goes back to the right action.** `review.dispose` sends
+    plan-only defects (`rework plan`) to `change.write` with the locked
+    meaning kept, and meaning defects (`rework meaning`) to `plan.shape`.
+    `change.write` keeps its exit gates, `plan-readiness` and
+    `archive-rehearsal`.
+  - **One execution action, workers optional.** The planner and executor
+    stay in separate sessions for normal and larger changes (`apart`) and
+    may share one for simple changes (`here`, under `work.handed-on`).
+    Inside `change.execute` the executor does tasks itself by default,
+    one `--done` call per task, with no self-verification step;
+    `review.delivery` reviews the delivery. It starts fresh workers
+    (`execute.worker`, through the worker-launch tool, not as an action
+    in its session) only for many tasks, parallel independent units with
+    collision guards, `Isolated:` tasks or a cheaper model (B5).
+    `verify-units` and `recordCheck` apply only to work a worker returns.
+  - **The trace is kept.** Every carried, merged or retired sentence of
+    the replaced cards is traced in `trace/table/` (principle "Keep the
+    trace to the original kit").
+- **Why after O1:** it uses O1's bootstrap command, `--done` and
+  `record-header`, and is measured against C7's and O1's results.
+- **Dependencies:** C7, O1.
+- **Boundaries:** principles 10, 14 and 15 in
+  `openspec-kit2/docs/principles.md` hold: the planner does not implement
+  outside the simple-change rule; no OpenSpec file is written before the
+  meaning is approved; ideas stay on `ideas` and changes in their own
+  worktree. `review.isolation` and `tasksDoneCheck` stay. `change.write`
+  is not merged into `plan.shape`.
+- **Primary real-use proof:** `check-framework`, `check-actions`,
+  `check-execute` and `trace.mjs check` pass, with `plan.shape` and
+  `change.execute` within W1's card budget. Live runs show:
+  - a clear single change reaching completion with one owner stop before
+    writing, at or below W1's v1 baseline in requests and tokens;
+  - an idea with several questions starting `research.execute` workers
+    and recording sequence approval before its first change enters
+    `change.write`;
+  - `change.execute` completing direct tasks in one `--done` call each
+    while still starting and verifying a fresh worker unit cleanly.
+
+### O3. Choosing the model and reasoning level
+
+(owner, 2026-11-23 and 2026-11-24; lettered and placed after O2 on
+2026-11-25)
+
+- **Status:** Proposed. Starts after O2.
 - **Outcome:** a framework the agent uses to assess a work unit in any
   action by its stakes, ambiguity, complexity and scale, and to choose
   both the model and the reasoning level from a preset list of profiles,
@@ -438,10 +516,27 @@ accepted.
   the executor.
 - **Evidence so far:** C5's Haiku B5 run finished every task of a small,
   fully settled plan, and its misses were gaps in the plan.
+- **Dependencies:** C7, O1, O2.
 - **Overlap:** the owner-configured models roadmap's item 5 (the
   escalation ladder) excludes automatic difficulty detection. This item
   needs that boundary lifted or reconciled; that edit belongs to that
   roadmap's own Roadmap Develop run.
+- **Primary real-use proof:** live delegated units across low- and
+  high-stakes tasks choose configured profiles and escalate on bounded
+  triggers, without unapproved jumps in tier.
+
+**Not yet assigned after cutover.** These notes are kept but belong to no
+item yet:
+
+- the open question of a Pi SDK orchestrator or a write check (after
+  M3, below);
+- the cost target of about 2.5 million tokens for the test task, which
+  M2 missed and M3 no longer holds as a bar.
+
+The open design idea of 2026-11-21 (decide "single change or sequence"
+in `change.propose`) is replaced by O2's `plan.shape`. The former note
+on proportional governance is carried by O2's single owner stop and its
+optional workers; authority stops are never skipped.
 
 ## Current sequence (2026-11-21)
 
@@ -458,7 +553,8 @@ executor, B5), and R2 was split into R2a and R2b. Where an earlier entry
 or a design text names E, it means those two parts; where it names R2,
 it means R2a and R2b.
 
-The items left are Sb, C4, R2a, C5, C6, R2b and C7, in this order:
+The items left are Sb, C4, R2a, C5, C6, R2b and C7, in this order.
+After C7, O1, O2 and O3 run on v2 in that order (owner, 2026-11-25):
 
 | Step | On the main line | Alongside |
 |---|---|---|
@@ -468,6 +564,9 @@ The items left are Sb, C4, R2a, C5, C6, R2b and C7, in this order:
 | 4 | C6 | C7's preparation, during C5 and C6 |
 | 5 | R2b | |
 | 6 | C7 | |
+| 7 | O1, after cutover, on v2 | |
+| 8 | O2, after cutover, on v2 | |
+| 9 | O3, after cutover, on v2 | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -1394,7 +1493,8 @@ section 3).
     two calls, and after the meaning was approved the agent made 11
     calls to create the change's place, write its files and take the
     route. So the largest savings left are in the number of calls,
-    which needs commands; they are listed under "After cutover".
+    which needs commands; they are listed under "After cutover" (items
+    O1 and O2).
 
 ### M3. Rewrite and adopt everything a session reads
 
@@ -1498,7 +1598,8 @@ section 3).
     removal would leave a boundary held by text alone, or by a command
     that is not built, the text stays.
   - No new command, and no change to a built command beyond those named
-    above. The savings that need one are listed under "After cutover".
+    above. The savings that need one are listed under "After cutover"
+    (items O1 and O2).
   - The schema changes only where the new shape and the pattern need
     it.
   - One change (owner, 2026-11-20). It is not split, and no second
@@ -1785,7 +1886,7 @@ command candidates is the write check named here.
     marks no level per task; the executor is Sonnet 5.5 medium, the role
     default, and so are workers unless the owner or an agreed
     orchestration names another model. The framework for choosing a
-    model and reasoning level is a post-cutover item on this roadmap
+    model and reasoning level is post-cutover item O3 on this roadmap
     (see the cutover line).
   - **`check-execute` timing:** one run took 66 s against design D11's
     60-second bound, accepted by the owner as a limitation with a
@@ -1987,8 +2088,8 @@ the follow-up helper and cleanup.
 - **Where ceremony is too heavy (owner, 2026-11-25).** Each run counts
   tool calls per step and records the steps that could be bundled or
   skipped, including whether simple work needs less ceremony. These
-  become R2b's deferred list, with their evidence; proportional
-  governance is designed after cutover from it.
+  become R2b's deferred list, with their evidence; O1 and O2 use it
+  after cutover.
 - **Order and size (owner, 2026-11-25).** The proofs below run on the
   final kit, after the rounds. R2b uses about 25 test sessions in all.
 - **Repeatable for the comparison (owner, 2026-11-25).** The unbroken
@@ -2052,7 +2153,9 @@ the follow-up helper and cleanup.
   Work in flight is handled under a migration rule decided in the change:
   - each active improvement packet becomes an idea or is closed with its
     content traced;
-  - each active roadmap becomes a sequence or is finished first;
+  - each active roadmap becomes a sequence or is finished first. This
+    roadmap's post-cutover items, O1, O2 and O3, become v2's first
+    sequence and do not hold up C7;
   - each change in flight is finished under v1 first or converted;
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter. The finished
@@ -2071,7 +2174,8 @@ the follow-up helper and cleanup.
     worse than v1 on correctness and authority handling. On cost, it
     must be no worse, or carry a stated premium that the owner accepts
     for a named benefit. Automatic handoffs must need no more owner steps
-    than v1's.
+    than v1's. Any cost premium the owner accepts
+    here names O1 and O2 as its paydown after cutover.
   - Cost is judged against W1's baseline, class by class, by the method
     in W1's recommendation, and every card is within W1's budget.
   - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
@@ -2097,7 +2201,7 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when C7 is accepted and the post-cutover item
-for choosing the model and reasoning level is done. It grants no implementation,
-planning or publication authority. Each item starts only through Change
-Initiate.
+The roadmap is complete when C7 is accepted and O1, O2 and O3 are done.
+It grants no implementation, planning or publication authority. Each item
+before cutover starts only through Change Initiate; O1, O2 and O3 start
+through v2's governed workflow.

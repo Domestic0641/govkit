@@ -5,6 +5,96 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Post-cutover items O1, O2 and O3 (2026-11-25)
+
+- **Source:** the owner's direction in R2b's change review session
+  (Paseo agent `45f8a2fb`), with an External Advisory packet
+  (Antigravity) that prepared Authoring steps 1 to 4 read-only. The
+  roadmap session (`osgk-roadmap-develop`, Authoring) checked it on
+  `main` at `47a98d9b7`.
+- **Owner confirmation:** the session previewed the update, two
+  decisions (the letters O1 to O3 instead of P1 to P3, and keeping a
+  "not yet assigned" list), the release of four merged branches,
+  publication to `main` after a stable review and removal of this
+  roadmap's branch. The owner answered "approve.", which covers all of
+  them.
+- **Authorized sequence:** R2b, then C7, unchanged; after C7, O1
+  (mechanical command and card ergonomics), then O2 (outcome-driven
+  planning in `plan.shape` and `change.write`, and single-action
+  execution with optional workers), then O3 (choosing the model and
+  reasoning level).
+- **Changes in `roadmap.md`:**
+  1. The loose post-cutover notes and the unlettered model item become
+     items O1, O2 and O3, followed by a "Not yet assigned" list (the Pi
+     SDK orchestrator question and the 2.5 million token figure).
+  2. The sequence table gains steps 7 to 9.
+  3. C7's migration rule says O1 to O3 become v2's first sequence; its
+     promotion rule names O1 and O2 as the paydown of any accepted cost
+     premium.
+  4. "Completion" requires O1, O2 and O3.
+  5. Four cross-references in M2, M3, C5 and R2b point to the new items.
+- **Changes in `owner-direction.md`:** a dated 2026-11-25 section records
+  the direction and reconciles the single owner stop with the 2026-11-20
+  rules.
+- **Corrections to the advisory packet:** the letters (item P and R2b's
+  patterns P1 to P17 already use P); principles 10, 14 and 15 are cited
+  by their file, `openspec-kit2/docs/principles.md`; O1 builds on R2b's
+  one-call record command rather than repeating it; the two notes the
+  packet dropped are kept as "not yet assigned".
+- **Simpler sequence compared:** keeping the five planning actions with a
+  short route from `idea.intent` to `change.propose`, plus O1's fixes
+  only. Rejected: planning stays a fixed card order, research cannot be
+  called mid-proposal, and the executor's self-check stays. O1 and O2 as
+  one change was also rejected: O1's savings arrive sooner and carry no
+  risk to the action graph.
+- **Improvement scan:** all nine active packets were read at `47a98d9b7`
+  (`bugs/persist-isolated-review-results`, `features/add-bounded-cheap-classifier`,
+  `area-based-test-selection`, `cross-platform-line-endings`,
+  `domain-packs`, `guard-bulk-rewrite-commands`,
+  `live-check-design-lessons`, `optimize-harness-context-compaction`,
+  `title-close-and-resume-job-workers`). None is used: each is v1-specific
+  or broader than this update, and C7's migration rule handles them. No
+  packet is changed.
+- **Cleanup:** released and removed `change/change-complete-and-review-dispose`,
+  `change/change-execute-and-delivery-review`,
+  `change/isolate-integration-check-git-env` and
+  `change/speed-up-framework-test-scripts`. Kept:
+  `change/pass-offs-proven-live` (active change) and `change/report-only-ci`
+  (local and remote tips differ).
+- **Not changed:** every item before cutover, R2b's proofs, the promotion
+  rule, W1's method and the owner-configured models roadmap.
+- **Review:** automatic entry from this Authoring (`6b09f5a8d`); coverage
+  `bounded` (the post-cutover block, the sequence table, C7's two
+  sentences, "Completion", four cross-references and the owner-direction
+  section); Focused rigor; context-integrated.
+  - **Checked:**
+    - every removed note of the old post-cutover list is carried by O1,
+      O2, O3 or the "not yet assigned" list, or is recorded as replaced;
+    - the edits match the confirmed preview and the two decisions;
+    - every cited path resolves on `main` (`principles.md`, C5's plan
+      review, C6's evidence, `trace.mjs`, `trace/table/`), and the named
+      checks and commands exist in `openspec-kit2`;
+    - no item before cutover changes; R2b and C7 keep their order;
+    - O3 keeps the former model item's outcome, AD278 position, evidence
+      and overlap, word for word apart from its new dependencies and
+      proof;
+    - the owner-direction section keeps every 2026-11-20 approval.
+  - **Finding 1, corrected:** the first write dropped three things from
+    the old list: "commands that detect a rule's condition and print
+    the rule", the link to C6's evidence, and run (e)'s bookkeeping
+    figure. The confirmed preview moves these notes into O1, so the
+    correction adds them to O1 with no change of strategy.
+  - **Recheck:** the corrected O1 carries all three; no new defect.
+  - **Recheck before publication:** `main` moved to `7fc1b30d0`, which
+    completes R2b (its status line is the only roadmap edit) and archives
+    its final `ceremony.md`. That record withdraws the packet's figure of
+    21 to 33 calls for the sequence decision (recounted at 5 to 7). No
+    item relies on it; the owner-direction section now says the planning
+    actions took "a large share" of a run's calls instead of "most". O1's
+    dependency on R2b's final deferred list is now met. No other claim
+    changes.
+  - **Result:** stable.
+
 ## R2b widened to the balanced version (2026-11-25)
 
 - **Source:** R2b's Change Initiate planner session (`ede8ace0`). The
