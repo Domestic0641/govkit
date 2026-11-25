@@ -67,7 +67,7 @@ export function outputTarget({fd = 1, proc = '/proc', pid = process.pid} = {}) {
 
 const quote = a => /^[A-Za-z0-9._\/=:@%+,-]+$/.test(a) ? a : `"${a.replace(/(["\\$`])/g, '\\$1')}"`;
 export function outputCutLine(where, argv) {
-  return `output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${argv.map(quote).join(' ')}`;
+  return `output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk ${argv.map(quote).join(' ')}`;
 }
 // Whether fds 1 and 2 are one place (the refusal is then written once).
 export function samePlace(a = 1, b = 2) {

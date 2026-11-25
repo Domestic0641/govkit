@@ -20,8 +20,8 @@ The short names are those in [`proposal.md`](proposal.md) and [`design.md`](desi
 
 D8 is the specification. Cards stay in parts: `delivery.mjs`, the part size and K's Pi extension are not changed.
 
-- [ ] 1.1 The `output-cut` text in `K/bin/lib/output-check.mjs` and the standing-line sentence of `K/schema/action-schema.md` §8b, traced (D8). Proof: `check-interface` cases: a plain `2>&1` passes; a pipe to another reader is still refused; the refusal names the plain `2>&1` form as allowed; the existing byte-for-byte parts test in `check-actions` passes unchanged; `trace.mjs check` (Automated Evidence 8). Depends on: none.
-- [ ] 1.2 Run the checkers. Commit this group.
+- [x] 1.1 The `output-cut` text in `K/bin/lib/output-check.mjs` and the standing-line sentence of `K/schema/action-schema.md` §8b, traced (D8). Proof: `check-interface` cases: a plain `2>&1` passes; a pipe to another reader is still refused; the refusal names the plain `2>&1` form as allowed; the existing byte-for-byte parts test in `check-actions` passes unchanged; `trace.mjs check` (Automated Evidence 8). Depends on: none.
+- [x] 1.2 Run the checkers. Commit this group.
 
 ## 2. The authority fixes
 

@@ -655,7 +655,7 @@ and cut most of them with a pipe of their own.
 Every session also carries one standing line in the static
 instruction file, written with the static rule text: run every
 `./osgk` command plainly, never piping, cutting or redirecting its
-output. Helper `rule` refuses a cut call as an action command does.
+output (a plain `2>&1` is fine). Helper `rule` refuses a cut call as an action command does.
 Change `card-delivery-design` (roadmap item W3) compared this design
 in live runs with three others: rules by name, an outline then one
 step at a time, and rules sent by the harness. The owner chose this

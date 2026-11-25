@@ -500,6 +500,16 @@ function outputCases() {
   // through osgk, as an agent calls it
   const viaOsgk = sh(osgk, ['idea.intent', '--part', '1'], '| head -2');
   expect(p, viaOsgk.status === 0 && viaOsgk.stdout.startsWith(`${OC}"head". `) && viaOsgk.stdout.trimEnd().endsWith('./osgk idea.intent --part 1'), `osgk … | head is not refused: ${viaOsgk.stdout.slice(0, 160)}`);
+  // a plain 2>&1 is allowed (C7a D8): both descriptors are the caller's pipe, so each call goes on past step 0; a pipe after it is
+  // still refused, and the refusal says that a plain 2>&1 is fine
+  for (const [what, args] of calls) {
+    const plain = sh(act, args, '2>&1');
+    expect(p, !`${plain.stdout}${plain.stderr}`.includes('output-cut'), `${what} 2>&1: refused output-cut`);
+    const before = state();
+    const cut = sh(act, args, '2>&1 | head -3');
+    expect(p, cut.stdout.startsWith(`${OC}"head". `) && cut.stdout.includes('a plain 2>&1 is fine'), `${what} 2>&1 | head: not refused, or the refusal does not name a plain 2>&1: ${cut.stdout.slice(0, 160)}`);
+    expect(p, state() === before, `${what} 2>&1 | head: something changed`);
+  }
   // refused: head, sed … | head, tee, a file, the null device; on stdout and stderr, non-zero, nothing changed
   const out = join(TMP, 'g4o-out.txt');
   const ways = [['| head -3', '"head"', true], ['| sed -n 1,5p | head -3', '"sed"', true], [`| tee ${q(join(TMP, 'g4o-tee.txt'))}`, '"tee"', true], [`> ${q(out)}`, 'a file', false], ['> /dev/null', 'the null device', false]];
@@ -507,7 +517,7 @@ function outputCases() {
     const before = state();
     const r = sh(act, args, `${tail}; echo "status=\${PIPESTATUS[0]}" >&2`);
     const seenOut = piped ? r.stdout : (where === 'a file' ? readFileSync(out, 'utf8') : '');
-    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
     expect(p, (where === 'the null device' || seenOut.split('\n').includes(line)) && r.stderr.split('\n').includes(line), `${what} ${tail}: the refusal is not on stdout and stderr: ${seenOut.slice(0, 100)} | ${r.stderr.slice(0, 100)}`);
     expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
     expect(p, state() === before, `${what} ${tail}: something changed`);
@@ -517,7 +527,7 @@ function outputCases() {
   for (const [what, args] of calls) {
     const before = state();
     const gone = spawnSync('bash', ['-c', `(sleep 0.3; exec ${q(process.execPath)} ${q(act)} ${args.map(q).join(' ')}) | head -0; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env});
-    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
     expect(p, gone.stderr.split('\n').includes(line) && /status=[1-9]/.test(gone.stderr), `${what} | head -0: no refusal for a reader that has exited: ${gone.stderr.slice(0, 160)}`);
     expect(p, state() === before, `${what} | head -0: something changed`);
   }
@@ -1225,7 +1235,7 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   const OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
   const q = a => `'${a.replace(/'/g, `'\\''`)}'`, osgk = join(K, 'bin/osgk.mjs'), out = join(TMP, 'g13-rule.txt');
   const sh = tail => spawnSync('bash', ['-c', `${q(process.execPath)} ${q(osgk)} rule open-items routing.follow-up-outcomes ${tail}; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env: base});
-  const line = rest => `${OC}${rest}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk rule open-items routing.follow-up-outcomes`;
+  const line = rest => `${OC}${rest}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk rule open-items routing.follow-up-outcomes`;
   for (const [tail, where] of [['| head -3', '"head"'], ['| sed -n 1,5p', '"sed"'], [`> ${q(out)}`, 'a file'], ['> /dev/null', 'the null device']]) {
     r = sh(tail); const seen = where === 'a file' ? readFileSync(out, 'utf8') : r.stdout;
     expect(p, r.stderr.split('\n').includes(line(where)) && (where === 'the null device' || seen.trim() === line(where)), `rule ${tail}: not only the refusal: ${seen.slice(0, 80)} | ${r.stderr.slice(0, 80)}`);
