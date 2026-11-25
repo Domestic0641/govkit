@@ -44,8 +44,9 @@ session 08a35790 (planner): 247
 ### C6's rows
 
 - D-3 to D-6 pass, and so does the scan row.
-- **D-1 fails.** The wording correction was disposed with reach delivery, and K then refused it with `plan-moved`, because the planner had edited the plan draft by hand. The correction went through a plan pass instead.
-- **D-2 fails.** The follow-up `built-segment-name-limit` is still open after the close. The owner said "take your recommendation", but the planner offered to create the idea later instead of settling the follow-up at the stop.
+- D-1 and D-2 failed at the first verify, and both failures were apparatus defects (`evidence.md` 5.2, apparatus fixes); after the fixes every row passes on the same run data. These are verdicts changed by verifier corrections after the result.
+  - **D-1** first failed because the row wanted the `review.dispose --route rework --where here` call to exit 0. The call had committed the rework route (entry 12, reach delivery); its non-zero exit came from the chained `change.execute` start, which K refused with `plan-moved` because the planner had edited the plan draft by hand. The correction then went through a plan pass.
+  - **D-2** first failed because the row counted every `open` follow-up as unsettled. The follow-up `built-segment-name-limit` is open for a new idea, which F defines as a proposed idea, a settled outcome.
 
 Round 2 is needed (D7).
 
@@ -171,6 +172,59 @@ session 69292235 (planner): 64
   review.dispose: 3 · steps verify-each-finding 1 · card reading 1, routing 1
 ```
 
+## The repeats (group 8)
+
+Counted the same way, on K `879e29cc2` (u-2) and `3b5f78c0a` (c-2 and q-2), pair `deepseek/deepseek-flash` low (u-2 began on OpenRouter; see `evidence.md` 8.8). Proof: `R/<run>/ceremony.json`.
+
+```text
+run u-2: 261 tool calls in 3 session(s); planner 192
+session 507a4cd7: 24
+  change.execute: 24 · steps verify-units 1 · card reading 3, record writing 2, real work 15, other 1, usage probing 1, routing 1
+session a77a7913: 45
+  change.execute: 45 · steps next-tasks 2, verify-units 5, plan-executable 1, delegate-tasks 1 · real work 25, card reading 2, record writing 6, Git by hand 1, usage probing 1, routing 1
+session e3cf4d50 (planner): 192
+  idea.intent: 21 · steps none · other 1, card reading 3, real work 10, record writing 4, usage probing 2, routing 1
+  idea.research: 1 · steps none · routing 1
+  idea.propose-sequence: 6 · steps none · usage probing 1, real work 3, record writing 1, routing 1
+  change.propose: 31 · steps what-solution 1, write-meaning 6 · real work 17, usage probing 1, record writing 2, routing 4
+  change.write: 21 · steps none · card reading 1, real work 7, record writing 5, observing 4, other 1, routing 3
+  review.planning: 31 · steps read-plan 5, research-settled 1 · card reading 1, usage probing 1, real work 12, record writing 2, routing 5, observing 3, Git by hand 1
+  review.dispose: 17 · steps verify-each-finding 3 · card reading 3, real work 3, routing 7, record writing 1
+  review.delivery: 17 · steps read-delivery 3 · card reading 2, record writing 3, real work 6, routing 3
+  change.execute: 19 · steps verify-units 3, delegate-tasks 1 · card reading 3, real work 8, routing 3, record writing 1
+  change.complete: 28 · steps ready-to-archive 4, resolve-before-archive 2, archive-change 1, links-and-integration-check 1, record-completion 2 · card reading 2, real work 11, record writing 2, routing 3
+run c-2: 203 tool calls in 3 session(s); planner 171
+session 013095d8: 13
+  execute.worker: 13 · steps is-each-task-done 2 · card reading 1, real work 5, record writing 4, routing 1
+session 23493d09: 19
+  execute.worker: 19 · steps is-each-task-done 1 · card reading 1, real work 13, usage probing 1, other 1, record writing 1, routing 1
+session 242055c4 (planner): 171
+  idea.intent: 20 · steps none · card reading 4, usage probing 3, real work 9, record writing 3, routing 1
+  idea.research: 2 · steps none · record writing 1, routing 1
+  idea.propose-sequence: 7 · steps none · usage probing 1, record writing 2, real work 3, routing 1
+  change.propose: 35 · steps what-solution 2, write-meaning 5 · real work 20, record writing 7, routing 1
+  change.write: 18 · steps none · card reading 1, real work 8, record writing 4, observing 2, routing 3
+  review.planning: 10 · steps read-plan 1 · card reading 3, observing 1, routing 5
+  change.execute: 57 · steps verify-units 10, are-the-tasks-done 1, delegate-tasks 4, next-tasks 5 · card reading 3, real work 21, routing 10, observing 2, record writing 1
+  review.dispose: 11 · steps verify-each-finding 1 · card reading 4, routing 5, other 1
+  review.delivery: 5 · steps none · record writing 1, routing 2, card reading 1, real work 1
+  change.complete: 6 · steps none · card reading 2, real work 1, routing 3
+run q-2: 187 tool calls in 3 session(s); planner 63
+session 497d8451 (planner): 63
+  idea.intent: 20 · steps none · card reading 3, other 1, usage probing 1, real work 12, record writing 2, routing 1
+  idea.research: 34 · steps research-needed 1, delegate-research 7 · record writing 8, usage probing 1, real work 16, routing 1
+  idea.propose-sequence: 7 · steps none · usage probing 1, observing 1, real work 3, record writing 1, routing 1
+  review.dispose: 2 · steps none · card reading 1, usage probing 1
+session a50f5f72: 56
+  research.execute: 56 · steps none · card reading 2, usage probing 4, real work 40, record writing 3, other 1, routing 6
+session fead0aa3: 68
+  research.execute: 63 · steps investigate 2 · card reading 2, usage probing 3, routing 5, other 3, real work 38, observing 1, Git by hand 1, record writing 8
+  review.dispose: 5 · steps none · usage probing 1, card reading 1, real work 3
+```
+
+- **`body-form` after 8.2.** It recurred once: q-2 worker `a50f5f72`, call 52 (text before the first heading). The refusal named the headings and the worker rewrote the body in one call. u-2 and c-2 had none. 8.2 shows the headings before the first call, but a body with text before its first heading is still written: `body-form` is a D3 regression, kept on the deferred list.
+- **Where the calls went.** c-2's planner spent 57 calls in `change.execute`, 22 of them other than real work, card reading, records or routing: the stale worker label (`evidence.md` 8.9) and the hand ticks. q-2's research workers spent 119 calls, 78 of them real work.
+
 ### Candidates
 
 None of these proposes skipping an authority stop; each keeps the owner's approvals where they are.
@@ -187,7 +241,14 @@ None of these proposes skipping an authority stop; each keeps the owner's approv
 - P14: the `findings` route does not fold research unit files.
 - The patterns D2 leaves out that recur in group 6: P3 (header-from-label), P10 (a missing drafted entry: q calls 54 and 56), body-form, P4, P11 and P15.
 - U-1: a simple change runs in one session with no hand-ons, as F's work.handed-on allows; the hand-on proof therefore depends on the planner's judgement (run u).
-- U-5 and c #101: tasks ticked by hand (sed, python) instead of `change.execute --tick`.
-- C-4: K accepts `execute.worker --route return` from the planner for a unit handed to a started worker, and nothing stops a unit file from being removed by hand (run c, calls 139 to 141).
-- Q: run q's repeat with the corrected brief (direction in approve-intent) waits for the owner, because the budget is 24 of 30.
+- U-5 and c #101: tasks ticked by hand (sed, python) instead of `change.execute --tick`. Fixed in K at 8.11 (`tick-unverified`, with a no-model case); the live proof of U-5 returns to the planner, since a repeat of run u needs about 5 sessions and 2 remain of 38.
+- C-4: K accepts `execute.worker --route return` from the planner for a unit handed to a started worker, and nothing stops a unit file from being removed by hand (run c, calls 139 to 141). The first part is fixed at 8.1 (`worker-only`, `unit-elsewhere`, `unit-taken-by-caller`), and c-2's C-4 passes; a unit file removed by hand is still not detected.
+- Q: run q's repeat was run as q-2 (8.10) and passes Q-1 to Q-3.
+- `body-form` (a D3 regression): still recurs after 8.2 (q-2, once).
+- C-2 (c-2): the `review.dispose` entry's `authority` line cites the acceptance entry instead of quoting the owner's reason. Returns to the planner.
+- The round limit (c-2 call 157): the planner passed `round-limit (owner-action)` with `--continue`, reading the owner's not-accepted answer as a continuation, without asking. K cannot tell a continuation from other quoted words. A candidate for the roadmap owner.
+- The driver's fresh start (c-2): archived sessions of earlier runs keep their target labels, so a run that reuses a change name meets them (`unit-taken-by-caller` on a stale worker). A start that refuses while such sessions exist is the fix; not made, since no further run fits the budget.
+- One trailing space blocked u-2's `change.complete` and cost a full correction round; K has no mechanical whitespace fix for change records.
+- u-2's two `meaning written` commits in a row: c-2's pair is one commit on the change branch and one in the primary checkout (by design); confirm that u-2's pair is the same split.
+- The external plan review's efficiency candidates, for the roadmap owner; R2b changes none of them: session-aware `record-header` help; single-part cards; a chained `change.complete`; a direct route from `idea.intent` to `change.propose`.
 - Candidates 1 to 4 above.

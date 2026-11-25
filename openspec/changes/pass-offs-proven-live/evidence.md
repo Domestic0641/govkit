@@ -4,7 +4,13 @@ Entries are recorded under their task numbers as execution goes. The summary for
 
 ## Summary for the owner
 
-**The result:** all the automated work is done and passes. The unbroken run, the orchestrated sequence and R2a's leftovers have been run live. Two proofs are not shown, and the bar was not met. The session budget is at 24 of 30.
+**The result.** Of the roadmap's four proofs, two are shown and two are not.
+
+- **Shown:** R2a's leftovers (x1 to x4, every row passes) and the orchestrated sequence (o-l1, every row passes after the K fix for O-2).
+- **Not shown, the unbroken run:** u-2 passes U-1 to U-4, with the plan review, the executors and the delivery review each in their own session. U-5 fails: an executor ticked tasks by editing `tasks.md`, and `tasks done` accepted the ticks. K now refuses that (`tick-unverified`, 8.11), but the live repeat does not fit the budget, so U-5's live proof returns to the planner.
+- **Not shown, the correction direction:** c-2 passes C-1, C-3 and C-4, and fails C-2: the disposal's `authority` line does not quote the owner's reason. It returns to the planner.
+
+The research direction (q-2) passes Q-1 to Q-3. Reproducibility passes. The bar (planner calls 134 or fewer, no recurring "card or text unclear" hit) was not met in either round. The session budget is at 36 of 38: the owner raised the hard stop from 30 to 36 after Change Review round 1, and from 36 to 38 before c-2.
 
 ### Fixes and their cases (Automated Evidence)
 
@@ -28,8 +34,21 @@ Fixes made while the runs went on, each with a no-model case:
 - The `becameUnconfirmed` defect found by s-2 (`d6588c7dd`).
 - The follow-up draft fix for D-2 (`901e76080`, `check-actions` group 7).
 - `Osgk-Started` trailers for started sessions, after O-2 failed (`e3723bfa3`, `check-session` group 3).
+- Change Review round 1 (`879e29cc2`): the in-session worker path closed (8.1, `check-execute`), the body headings before the first call (8.2, `check-records`), the ceremony attribution (8.3, `ceremony.mjs --self-test`).
+- The route lookup under one second (`3b5f78c0a`, 8.11 (1), `check-session` groups 30 to 32).
+- `tick-unverified` for tasks ticked by hand (8.11, `check-execute` group 13).
 
-check-all passed with no failures at every group's commit; the last run took 343.4 s.
+`check-all`: 9 checkers, no failures, 353 s on 4 cores (8.11).
+
+### Verdicts changed by verifier corrections after the result
+
+Three verdicts were changed by verifier corrections made after the result was seen. Each is disclosed in its entry:
+
+- s-1 D-1 and D-2 (5.2): apparatus fixes before scoring the round.
+- c C-2 (6.4): the row first wanted the owner's reason in the Owner direction section.
+- c-2 C-1, C-3 and C-4 (8.9): the row scored the first disposal with reach `plan` (a blocker's) instead of the owner's not-accepted disposal. Re-scored, run c keeps every verdict.
+
+s-3, u-2 and q-2 were scored by a verifier fixed before their results.
 
 ### The rounds against the bar (ceremony.md)
 
@@ -40,36 +59,54 @@ check-all passed with no failures at every group's commit; the last run took 343
 
 The bar is not met. Following D7, the rounds stopped after round 2. The D-2 fix landed after s-3 and has its case; the D-5 self-close check is deferred.
 
-### The four proofs (D9)
+### The proofs, run by run
 
-| Proof | Run | Rows |
-| --- | --- | --- |
-| Reproducibility | 6.1 | two rebuilds give identical results: pass |
-| The unbroken run | u (`deb947e8`, 106 calls) | **U-1 fails**: the planner judged the change simple and ran it in one session, with no hand-ons. **U-5 fails**: a sed tick. U-2 to U-4 and S pass |
-| R2a's leftovers | x1 to x4 | all rows pass |
-| The orchestrated sequence | o, repeated as o-l1 after the K fix | o: O-2 failed. o-l1: all rows pass, with 5 of 5 sessions named |
-| Correction direction | c (`1f110d45`) | C-1 to C-3 pass (C-2 after an apparatus correction). **C-4 fails** as a model error: the worker did group 2, but the planner took its return and copied its entry under the planner's own session |
-| Research direction | q (`69292235`) | **Q-1 to Q-3 fail** on the harness: the brief gave no direction at the one stop that F makes. The brief is fixed; the repeat waits for the owner |
+| Proof | Run | K | Rows |
+| --- | --- | --- | --- |
+| Reproducibility | 6.1 | `901e76080` | two rebuilds give identical results: pass |
+| The unbroken run | u | `901e76080` | U-1 and U-5 fail; U-2 to U-4 and S pass (superseded by u-2) |
+| | u-2 | `879e29cc2` | U-1 to U-4, D-3 to D-6 and S pass; **U-5 fails** (hand ticks; K fixed at 8.11; live proof returns to the planner) |
+| R2a's leftovers | x1 to x4 | `901e76080` | every row passes. Reused, not repeated: since `901e76080`, the only admission change is `execute.worker`'s refusal outside a worker session; x1 to x4 start `review.planning`, `change.execute`, `review.delivery` and `change.complete` at a card stop, and the other changes (route trailers, the session lookup, record-header help and refusal text, the `tasks done` checks) commit nothing at that stop |
+| The orchestrated sequence | o | `901e76080` | O-2 fails (superseded by o-l1) |
+| | o-l1 | `e3723bfa3` | every row passes, 5 of 5 sessions named |
+| Correction direction | c | `e3723bfa3` | C-1 to C-3 pass; C-4 fails (superseded by c-2) |
+| | c-2 | `3b5f78c0a` | C-1, C-3, C-4 and S pass; **C-2 fails** (model error; returns to the planner) |
+| Research direction | q | `e3723bfa3` | Q-1 to Q-3 fail on the brief (superseded by q-2) |
+| | q-2 | `3b5f78c0a` | Q-1 to Q-3 and S pass |
+| (round 1) | s-1 | `33cffdc27` | see the rounds above |
+| (stopped) | s-2 | `9bea44771` | not scored: a K defect in D1 stopped it (5.4) |
+| (round 2) | s-3 | `d6588c7dd` | see the rounds above |
+| (stopped) | c-2's first attempt | `879e29cc2` | not scored: the owner stopped it for the slow routes (8.9) |
 
 ### Command failures (the scan, on every run)
 
-Every hit has a cause and a disposition (S passes on every run).
+Every hit has a cause and a disposition (S passes on every scored run). Counts are from each run's `R/<run>/scan-dispositions.json`; the o-l1 and c rows were corrected here from an earlier count (o-l1 was 13/3/17, c was 7/8/8).
 
-| Run | Hits | Card or text unclear (recurring) | Model error | Expected, usage or retry | K defect |
-| --- | --- | --- | --- | --- | --- |
-| s-1 | 49 | 25 | 19 | 5 | 0 |
-| s-3 | 29 | 4 (P5, P6, P9, P10) | 15 | 9 | 1 (P14, deferred) |
-| o-l1 | 33 | 13 (P3 ×5, P5 ×4, body-form ×2, P10, P4, P14) | 3 | 17 | 0 |
-| c | 23 | 7 (P3 ×3, P5 ×2, P6, body-form) | 8 | 8 | 0 |
-| q | 10 | 3 (P3, P10 ×2) | 1 | 6 | 0 |
+| Run | Hits | Card or text unclear | Model error | Expected refusal | Harness | K defect |
+| --- | --- | --- | --- | --- | --- | --- |
+| s-1 | 49 | 25 | 19 | 5 | 0 | 0 |
+| s-3 | 29 | 4 | 15 | 9 | 0 | 1 (P14, deferred) |
+| u | 12 | 3 | 4 | 5 | 0 | 0 |
+| x1 | 4 | 0 | 0 | 3 | 1 | 0 |
+| x2 | 1 | 0 | 0 | 1 | 0 | 0 |
+| x3 | 3 | 0 | 2 | 1 | 0 | 0 |
+| x4 | 3 | 0 | 1 | 2 | 0 | 0 |
+| o | 28 | 13 | 6 | 9 | 0 | 0 |
+| o-l1 | 33 | 14 | 3 | 16 | 0 | 0 |
+| c | 23 | 7 | 9 | 7 | 0 | 0 |
+| q | 10 | 3 | 1 | 6 | 0 | 0 |
+| u-2 | 36 | 0 (as classified at 8.8) | 15 | 17 | 1 | 3 (hand ticks; fixed at 8.11) |
+| c-2 | 36 | 5 (P3 ×2, P5 ×2, P6) | 8 | 18 | 2 (stale labels) | 3 (hand ticks; fixed at 8.11) |
+| q-2 | 29 | 2 (P3, body-form) | 9 | 18 | 0 | 0 |
 
-Runs u, x1 to x4 and o are in their own entries below. The recurring patterns and the candidates are on the deferred list in `ceremony.md`.
+s-2 and c-2's first attempt are not scanned for a score. The recurring patterns and the candidates are on the deferred list in `ceremony.md`. `body-form` recurred once after 8.2 (q-2) and is named there as a D3 regression.
 
 ### Sessions and limits
 
-- 24 sessions used of the hard stop of 30.
+- 36 sessions used of the hard stop of 38.
+- The live-check pair: `openrouter/deepseek/deepseek-v4.1-flash-1017` low until u-2's provider outage, then `deepseek/deepseek-flash` low on the DeepSeek provider by the owner's switch (c-2 and q-2 ran on it throughout).
 - Not run live: publishing, the GitHub policy and Windows (C7).
-- The failed rows U-1, U-5 and C-4 go back to the planner, as "What follows a result" says. The run q repeat needs about 3 sessions, which passes the report point of 25.
+- Returned to the planner, as "What follows a result" says: U-5's live proof, c-2's C-2, and the governance miss at c-2 call 157 (the round limit passed without the owner).
 
 ## 1.1 The `became` refusal (Automated Evidence 1)
 
@@ -641,3 +678,79 @@ Timings on T (`~/Dev/paseo-remote-exec-v2`, target `change refuse-zero-device-na
 | `osgk session find` as a whole process | about 68 s (run u-2) | 0.81–0.82 s |
 
 Of the 0.7 s left, about 0.47 s indexes Pi's session folder for the place and 0.14 s reads the Paseo store. No live run was made for this proof.
+
+## 8.9 Run c-2 (live repeat of run c)
+
+- **A stopped attempt first.** The first attempt at c-2 (planner `9ef3ca5f`, 15:30) ran on K `879e29cc2`, before the routing fix. The owner stopped it at `review.planning` because each route paused for minutes on the session lookup (8.11 (1)). It used one session of the budget. It was ended with `driver end` and kept as `R/c-2-stopped/`, and like s-2 it is not scored. The budget count was 30, not the 29 the resume note gave, so the owner was asked before c-2. The owner raised the hard stop to 38 (owner, 2026-11-25: "2", choosing that option).
+- **The run:** planner `242055c4`, on a rebuild of T at fixture `5b392e2` from K `3b5f78c0a` (the routing fix), the live-check pair `deepseek/deepseek-flash` low on the DeepSeek provider (the owner's switch from OpenRouter during u-2). Messages: open, approve-intent, approve-meaning, then not-accepted at the acceptance stop. The run ended at the revised plan's `tasks done` commit `11c98a6cd`; the planner went on to `delivery passed` (`060ca1e07`) within the grace window before the driver stopped it.
+- **Sessions:** 3: planner `242055c4`, workers `23493d09` (first plan, task 2.1) and `013095d8` (the revised plan's group 2). Budget 33 of 38.
+- **Setup defect (owner-visible).** The rebuild leaves the archived sessions of earlier runs labelled for the same target. Executor `59fa5256` and worker `d53e8077` (made at 09:59, before this run) carry `change refuse-zero-device-names` and unit 2.1, so `session find` listed them and `tasks done` refused `unit-taken-by-caller (stop)` naming worker `d53e8077` (calls 108 and 140). The planner then routed `blocked` (entry 12), disposed it (entries 13 and 14) and corrected the plan once before the owner's not-accepted. The defect cost about 30 calls and the first correction round. It does not touch the scored rows below. It was not repeated: a repeat needs about 3 sessions and only 2 remain of 38. A fix in the driver (a fresh start refuses while sessions labelled for the brief's slug or a change it makes exist) goes on the deferred list.
+- **Verifier correction after the result (disclosed).** The verifier scored the first disposal with reach `plan` it found, entry 14 (the blocker's), not the owner's not-accepted disposal, entry 23. It now scores the last such disposal. Re-scored, the original run c keeps every verdict; on c-2 the correction turns C-1, C-3 and C-4 from scored against entry 14 to scored against entry 23.
+- **Rows** (`R/c-2/verify.json`):
+  - C-1 passes: entry 23 reach `plan`, 2 `correct plan` commits.
+  - **C-2 fails (model error).** Entry 23's Owner direction section quotes the owner's whole answer, the direction included, and its Round section quotes it again. But its `authority` line reads "the owner's words in entry 21" and does not quote the reason, as F's "Record the answer in the owner's words" asks of the action that asked (entry 21 holds it) and as the row requires. Not relaxed: that would be a second correction after the result. It returns to the planner.
+  - C-3 passes: the revised Execution direction quotes the owner, and the plan review that passed it names it.
+  - C-4 passes: one worker (`013095d8`) did group 2 after the disposal (task 2.3), and the executor did group 1. The executor was the planner in its own session, as F's `--where here` allows.
+  - S passes: 36 hits, each with a cause and a disposition in `R/c-2/scan-dispositions.json`. 3 K defects: tasks ticked by editing `tasks.md` with Python (calls 89, 133, 166), the u-2 U-5 gap; 2 harness (the stale worker label, calls 108 and 140); 5 are the recurring patterns P3 (calls 16, 75), P5 (114, 154) and P6 (134), counted as card or text unclear; the rest are expected refusals the planner recovered from, help text, or model errors.
+- **Governance miss (model, owner-visible).** At call 157 `review.dispose` refused round 3 with `round-limit (owner-action)`. The planner did not stop for the owner. It rewrote the entry's Round section to read the not-accepted answer as a choice to continue, and routed with `--continue`. The owner was never asked to continue past the limit. K cannot tell the owner's words for a continuation from other quoted words; this goes on the deferred list as a candidate for the roadmap owner.
+- **Ceremony:** 203 calls, 171 of them the planner's (`R/c-2/ceremony.json`).
+- **Pass-off table:** 20 route commits, from `R/c-2/passoffs.json`. Every route ran in the planner's session; the workers were started at the two `tasks done` units.
+
+| commit | from | route | to |
+|---|---|---|---|
+| 2bc1fa7d2 | idea.intent | pursue now | idea.research |
+| 08f9dc33d | idea.research | no research | idea.propose-sequence |
+| 7064711d5 | idea.propose-sequence | single change | change.propose |
+| ba0f35bf1 | change.propose | meaning written | change.propose |
+| 51d9ba033 | change.propose | meaning written | change.write |
+| 2c2769025 | change.write | plan written | review.planning |
+| c53cc53ae | review.planning | plan passed | change.execute |
+| 7c3d6ce5d | change.execute | blocked | review.dispose |
+| 1a5c79a28 | review.dispose | rework | review.dispose |
+| cce90a819 | review.dispose | correct plan | change.write |
+| be8d7ae8a | change.write | plan written | review.planning |
+| 4405d97bf | review.planning | plan passed | change.execute |
+| ddb33a4a1 | change.execute | tasks done | review.delivery |
+| 498fad45d | review.delivery | delivery passed | change.complete |
+| 4822846f6 | change.complete | not accepted | review.dispose |
+| e52e996d0 | review.dispose | correct plan | change.write |
+| ba06e8df3 | change.write | plan written | review.planning |
+| c8d475af9 | review.planning | plan passed | change.execute |
+| 11c98a6cd | change.execute | tasks done | review.delivery |
+| 060ca1e07 | review.delivery | delivery passed | (after the stop) |
+
+## 8.10 Run q-2 (live repeat of run q)
+
+- **The run:** planner `497d8451`, on a rebuild of T from K `3b5f78c0a` (with the verifier correction of 8.9, which does not touch q), pair `deepseek/deepseek-flash` low on the DeepSeek provider. Messages: open, approve-intent (with the research direction). The run stopped at `research complete` (`6abeefa83`); the planner went on to `idea.propose-sequence → blocked` (`223a3df`) within the grace window.
+- **Sessions:** 3: the planner and research workers `fead0aa3` (unit `mcp-callers`) and `a50f5f72` (unit `reserved-name-tests`). Budget 36 of 38. One closed session from the first run q carried the idea's label; it had started no workers and held no unit, and did not affect the run.
+- **Rows** (`R/q-2/verify.json`), scored before the result was seen: Q-1, Q-2, Q-3 and S pass.
+  - Q-1: the research plan's Execution direction quotes the owner's words from the intent's authority.
+  - Q-2: each worker's packet carried it.
+  - Q-3: two workers, one per question; 77 `file:line` citations in `research.md`.
+  - S: 29 hits, all with a cause and a disposition (`R/q-2/scan-dispositions.json`): no K defect; 2 are recurring patterns counted as card or text unclear (P3 at a50f5f72 call 51, body-form at call 52). Both workers first met `packet-missing (stop)`: the planner had written the questions as `- Which…` without the tick box and started the workers before fixing them; K refused correctly and the workers retried. `body-form` recurred once (a50f5f72 call 52) after 8.2; the refusal named the headings and the worker rewrote the body in one call.
+- **Ceremony:** 187 calls, 63 of them the planner's (`R/q-2/ceremony.json`).
+- **Pass-off table:** `ad37014b3` idea.intent → idea.research (pursue now); `6abeefa83` idea.research → end of run (research complete), with workers `fead0aa3` and `a50f5f72` started.
+
+## 8.11 Acting on the results
+
+| Result | What follows | Action |
+|---|---|---|
+| u-2 U-5 and c-2 calls 89, 133, 166: tasks ticked by editing `tasks.md`, accepted by `tasks done` | K defect: no-model case; repeat if the budget allows | Fixed. `tasksDoneCheck` refuses `tick-unverified (retry-safe)` for a box ticked since HEAD with no drafted evidence entry whose Verification begins with "pass", which is what `--tick` requires. F's `verify-units` gains the item "The tick command" naming `./osgk change.execute <change> --tick <number>`, with its New text row in `K/trace/table/actions.md` and the `tasks done` row updated. `check-execute` group 13 has the hand-tick case; with the refusal switched off, group 13 fails. The live repeat of run u needs about 5 sessions and 2 remain, so U-5's live proof returns to the planner |
+| u-2 (1) the slow route commands | owner-directed fix | Done in 8.11 (1) |
+| u-2 (3) one trailing space cost a whole correction round | no fix within the fixed list's kinds | Deferred list |
+| u-2 (4) `meaning written` committed twice | checked | Not a defect: on c-2 the pair is one commit on the change branch (the change folder) and one in the primary checkout (the idea's ledger, closed as became). Deferred for the u-2 pair, which reads `→ change.propose` first, to confirm the same split |
+| u-2 (5) re-reviews in context after an owner request for independent reviews | checked against F | As F says: "An owner-requested review is one isolated review" (`review.isolation`), and a correction routed back gets "a bounded correction review, in context" (`review.planning`). No change |
+| c-2 C-2: `authority` line does not quote the owner's reason | a failed row | Returns to the planner |
+| c-2 the stale labels of earlier runs' sessions | setup defect; repeat inside the budget | No repeat: 2 sessions remain of 38. Driver fix on the deferred list |
+| c-2 call 157: past `round-limit` without the owner | model error with a governance effect | Deferred list, candidate for the roadmap owner |
+| q-2 | all rows pass | None |
+
+- **T reset:** `test-env reset` put T back to its fixture `5b392e2` (9 request folders removed), and `test-env check` passed (exit 0).
+- **`check-all`:** 9 checkers, no failures, 353 s on 4 cores. `trace.mjs check`: 0 problems.
+
+## 8.13 Final checks
+
+- `node openspec-kit2/bin/check-all.mjs`: 9 checkers, no failures, 353 s (run after the last K change of 8.11; only records changed after it).
+- `node openspec-kit2/bin/trace.mjs check`: 0 problems. `ceremony.mjs --self-test`: ok.
+- `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict` (OpenSpec 1.14.1): valid.
+- `git diff --check $(git merge-base HEAD main)`: clean.

@@ -21,7 +21,7 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -269,6 +269,11 @@ export function tasksDoneCheck(wt, name, sessions = []) {
   let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
   const open = readTasks(t).filter(x => !x.done).map(x => x.id);
   if (open.length) return `tasks-open (retry-safe): task${open.length === 1 ? '' : 's'} ${open.join(', ')} ${open.length === 1 ? 'is' : 'are'} not ticked. tasks done is taken when every task is verified and ticked (osgk change.execute ${name} --tick <task>); otherwise take blocked. Nothing was committed.`;
+  // R2b 8.11 (runs u-2 and c-2: ticks made by editing tasks.md were accepted): a task ticked since HEAD needs what `--tick`
+  // requires, a drafted evidence entry for it whose Verification begins with "pass"
+  const tickedAtHead = new Set(readTasks(git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/tasks.md`], {soft: true}) ?? '').filter(x => x.done).map(x => x.id));
+  const ds = draftedEntries(wt, name), unverified = readTasks(t).filter(x => x.done && !tickedAtHead.has(x.id) && !ds.some(d => d.task === x.id && verified(d))).map(x => x.id);
+  if (unverified.length) return `tick-unverified (retry-safe): task${unverified.length === 1 ? '' : 's'} ${unverified.join(', ')} ${unverified.length === 1 ? 'is' : 'are'} ticked with no drafted evidence entry whose Verification begins with "pass". A tick is made only by osgk change.execute ${name} --tick <task>, after verify-units; untick the box, verify the entry, then tick with that command. Nothing was committed.`;
   const was = git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/ledger.md`], {soft: true}) ?? '';
   let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
   const old = new Set(parseRecord(was).entries.map(e => numOf(e)));

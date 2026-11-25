@@ -98,10 +98,10 @@ D8 is the specification.
 - [x] 8.6 The trace row (Review Finding 10): correct the "Why" text of `plan-executable 1–6, 8–9` in `K/trace/table/actions.md`. Proof: `trace.mjs check` passes; the row no longer says "at each task boundary" stays. Depends on: none.
 - [x] 8.7 Run the checkers. Commit 8.1 to 8.6. Depends on: 8.1 to 8.6.
 - [x] 8.8 Repeat run u on a rebuild of T from the 8.7 commit, as `u-2`. Before it, keep run u's original `x-refs` commits in the evidence entry, since `u-2` rewrites `R/x-refs.json`. Pin the fixture commit and the K commit of that rebuild in `run-u.md`'s header for C7 (Change Review round 1, Review Finding 9); if 8.11 repeats u-2, update the pin. Score U-1 to U-5, the scan, the count and the pass-off table, and record the rigor the planner settled for each review. Proof: `R/u-2/verify.json`. Depends on: 8.7.
-- [ ] 8.9 Repeat run c on a rebuild, as `c-2`. Score C-1 to C-4, the scan and the count. Proof: `R/c-2/verify.json`. Depends on: 8.8.
-- [ ] 8.10 Repeat run q on a rebuild, as `q-2`. Score Q-1 to Q-3, the scan and the count. Proof: `R/q-2/verify.json`. Depends on: 8.9.
-- [ ] 8.11 Act on the results as "What follows a result" says, inside the hard stop of 36: a K defect gets a no-model case; a failed row returns to the planner. Reset T to its fixture. Proof: the evidence entry lists each result and its action; `test-env check` passes. Depends on: 8.10.
-- [ ] 8.12 The records (Change Review round 1, Review Findings 1, 6, 7 and 9, Feedback Items 1 and 5; external plan review, Review Finding 5). Rewrite the summary at the head of `evidence.md`:
+- [x] 8.9 Repeat run c on a rebuild, as `c-2`. Score C-1 to C-4, the scan and the count. Proof: `R/c-2/verify.json`. Depends on: 8.8.
+- [x] 8.10 Repeat run q on a rebuild, as `q-2`. Score Q-1 to Q-3, the scan and the count. Proof: `R/q-2/verify.json`. Depends on: 8.9.
+- [x] 8.11 Act on the results as "What follows a result" says, inside the hard stop of 36: a K defect gets a no-model case; a failed row returns to the planner. Reset T to its fixture. Proof: the evidence entry lists each result and its action; `test-env check` passes. Depends on: 8.10.
+- [x] 8.12 The records (Change Review round 1, Review Findings 1, 6, 7 and 9, Feedback Items 1 and 5; external plan review, Review Finding 5). Rewrite the summary at the head of `evidence.md`:
   - which of the four roadmap proofs are shown and which failed, first and in plain words;
   - each run's K commit;
   - the verdicts changed by verifier corrections made after results were seen, stated together (s-1 D-1 and D-2, C-2);
@@ -111,4 +111,4 @@ D8 is the specification.
   - the check of what K changed between `901e76080` and the final K, which justifies reusing x1–x4 without a repeat (external plan review, Review Finding 5).
 
   Add u-2, c-2 and q-2's tables to `ceremony.md`, and say whether `body-form` recurred after 8.2. Add to the deferred list the external plan review's efficiency candidates (session-aware `record-header` help, single-part cards, a chained `change.complete`, a direct `idea.intent` to `change.propose` route), as candidates for the roadmap owner; R2b changes none of them. Reconcile `ceremony.md` with `evidence.md` on s-1's rows. Name `body-form` as a D3 regression in the summary and the deferred list. Proof: no contradiction between the two records on any row; every Automated Evidence and Live item is named with its latest result. Depends on: 8.11.
-- [ ] 8.13 Final checks: the checkers, `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`, and `git diff --check $(git merge-base HEAD main)`. Commit. Proof: all pass, recorded. Depends on: 8.12.
+- [x] 8.13 Final checks: the checkers, `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`, and `git diff --check $(git merge-base HEAD main)`. Commit. Proof: all pass, recorded. Depends on: 8.12.

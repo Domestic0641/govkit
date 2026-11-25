@@ -142,7 +142,9 @@ export function verify(dir) {
     }
   }
   if (kind === 'c') {
-    const d = led.filter(e => e.kind === 'review disposition').find(e => e.field('reach') === 'plan'), cp = byRoute('review.dispose', 'correct plan');
+    // corrected after c-2's result: the owner's not-accepted disposal is the last with reach plan; c-2 made an earlier one
+    // for a blocker in the first plan (entry 14), which the first-found rule scored instead
+    const d = led.filter(e => e.kind === 'review disposition').filter(e => e.field('reach') === 'plan').at(-1), cp = byRoute('review.dispose', 'correct plan');
     const words = /superscript digit/i, od = d?.section('Owner direction') ?? d?.text ?? '';
     row('C-1 review.dispose routes with reach plan', d && cp.length, `disposition ${d ? `entry ${d.n} reach ${d.field('reach')}` : 'none'}; correct plan commits ${cp.length}`);
     // F (review.dispose; dispose.mjs ownerDirectionBlock): the Owner direction section holds the owner's direction for the

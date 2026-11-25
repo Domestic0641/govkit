@@ -458,13 +458,19 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   const ids = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
   const go = (fx, s, action, routeName, find = none) => { try { return AC.route({action, routeName, cwd: fx.wt, env: s.env, me: s.me, find, launch}); } catch (e) { return {error: e.message}; } };
   const ready = (fx, profile) => { const s = session(fx, {label: EX, profile}); const r = startExec(fx, s); if (r.error) p.push(`start: ${r.error}`); else readAll(s, 'change.execute'); return s; };
-  const tickAll = fx => { let t = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); for (const id of ids(fx)) t = t.replace(`- [ ] ${id} `, `- [x] ${id} `); writeFileSync(join(fx.F, 'tasks.md'), t); };
+  // a box ticked by hand, with no verified entry (runs u-2 and c-2); tickAll ticks as --tick would, each task with its verified entry
+  const handTick = fx => { let t = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); for (const id of ids(fx)) t = t.replace(`- [ ] ${id} `, `- [x] ${id} `); writeFileSync(join(fx.F, 'tasks.md'), t); };
+  const tickAll = fx => { for (const id of ids(fx)) appendFileSync(join(fx.F, 'ledger.md'), fx.evidence(id, {action: 'change.execute', route: 'pending'})); handTick(fx); };
   const msg = (fx, c) => G(fx.wt, ['log', '-1', '--format=%B', c]);
   // tasks done, here (the planner): tasks-open, then no-tests-entry, then the commit with the code, the fold and review.delivery's card
   let fx = scratchExecution(), s = ready(fx, 'planner'), head = G(fx.wt, ['rev-parse', 'HEAD']);
   writeFileSync(join(fx.wt, 'a.txt'), 'delivered\n');
   let r = go(fx, s, 'change.execute', 'tasks done');
   expect(p, /^tasks-open \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks-open: ${r.error ?? r.output}`);
+  // R2b 8.11: tasks ticked by editing tasks.md, with no verified evidence entry, are refused (tick-unverified), nothing committed
+  { const before = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); handTick(fx); r = go(fx, s, 'change.execute', 'tasks done');
+    expect(p, /^tick-unverified \(retry-safe\): tasks 1\.1, 1\.2, 1\.3 are ticked/.test(r.error ?? '') && /--tick <task>/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tick-unverified: ${r.error ?? r.output}`);
+    writeFileSync(join(fx.F, 'tasks.md'), before); }
   tickAll(fx); r = go(fx, s, 'change.execute', 'tasks done');
   expect(p, /^no-tests-entry \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `no-tests-entry: ${r.error ?? r.output}`);
   // task 11.7 (b): the refusal prints the exact command that records the tests entry, and where it goes
