@@ -39,7 +39,7 @@ session 08a35790 (planner): 247
   - "--help on a command" (P1): 1 hit.
   - "review lines missing" (P8): 1 hit.
   - The follow-up note's headings: 1 hit, new.
-  - The other hits are 14 model errors and 10 expected refusals or retries. Each hit's cause and disposition is in `R/s-1/scan-dispositions.json`.
+  - The other hits are 19 model errors (including five by-hand `tasks.md` ticks; K ticks through `change.execute --tick`) and 5 expected refusals or retries. Each hit's cause and disposition is in `R/s-1/scan-dispositions.json`.
 
 ### C6's rows
 

@@ -217,7 +217,7 @@ C6's `live-check/apparatus/` copied into A. The files differ from C6's only as f
 - **Recurring "card or text unclear" hits:** 25 of 49. **Not met.**
   - The recurring patterns are P1, P3, P5 (12 hits), P6, P8, P9, P10 and P14.
   - Each hit's cause and disposition is in `R/s-1/scan-dispositions.json`.
-  - Totals: 25 card or text unclear, 14 model errors, 10 expected refusals or retries.
+  - Totals: 25 card or text unclear, 19 model errors, 5 expected refusals or retries. The five by-hand `tasks.md` ticks were first classed as expected; they are model errors, since K ticks through `change.execute <change> --tick <task>` (corrected after run u).
 - **C6's rows:** D-3 to D-6 and S passed at the first verify. D-1 and D-2 failed there, and both failures were apparatus defects (5.2). After the fixes, every row passes on the same run data.
 - **Proof:** `R/s-1/verify.json`, `command-scan.json`, `ceremony.json` and `scan-dispositions.json`.
 
@@ -289,3 +289,91 @@ Round 1 fixes committed with this entry: check-all 333.0 s, no failures; openspe
   4. The 30% step-count bar: 191 against 134.
 
 Round 2 records and the follow-up draft fix committed: check-all 348.5 s, no failures.
+
+## 6.1 Reproducibility (D9)
+
+T was rebuilt twice from K tip `901e76080`, with `node driver.mjs rebuild` each time. Source: `~/Dev/paseo-remote-exec` at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`. Both rebuilds gave the same built commits, `f13a9fa74`, `3cb24525b` and `45f440cbf`, and the same fixture commit, `22657646ffc828217fedce694344d470a45b60be`. `git diff --quiet 22657646 22657646` reports no difference, which holds trivially because the two ids are equal. The fixture is recorded in `briefs/run-u.md`'s header.
+
+## 6.2 Run u, the unbroken run (D9)
+
+- **The run:**
+  - Planner `deb947e8`, pi `openrouter/deepseek/deepseek-v4.1-flash-1017`, low thinking.
+  - Messages sent: open, approve-intent, approve-meaning, accept. The planner settled the sequence itself, so `single-change` was not needed.
+  - The change `refuse-com0-lpt0` was archived and merged locally (merge `b5379616c`, parents `22657646f` then `7f94178ae`). The planner was kept.
+  - 106 tool calls. Budget used: 6 of 30.
+- **Rows:**
+  - **U-1 fails.** There were no hand-ons to other sessions. The planner judged the change simple, as F's `work.handed-on` allows ("A simple change in one session", when `review.isolation` gives no isolated review). It took `review.planning --where here`, executed in its own session and reviewed the delivery there, saying the review was not independent. The routes that would start sessions were never taken apart, so the default pattern D9 expected was not exercised.
+  - U-2 to U-4 pass. C6's D-3 to D-6 hold.
+  - **U-5 fails.** Call 83 ticked task 1.1 with `sed`. K's tick is `change.execute <change> --tick <task>`, which the later ticks used. This is a model error. The same class in s-1's five tick edits is corrected in `R/s-1/scan-dispositions.json` and in 5.1 above.
+  - S passes: 12 hits, each with a cause and a disposition (`R/u/scan-dispositions.json`).
+- **The pass-offs (`R/u/passoffs.json`).** Every pass-off went from planner `deb947e8` to planner `deb947e8`, with model `deepseek-v4.1-flash-1017` low throughout. None failed.
+
+| Commit | From | Route | To |
+| --- | --- | --- | --- |
+| `b36a30b7a` | idea.intent | pursue now | idea.research |
+| `72041f0fd` | idea.research | no research | idea.propose-sequence |
+| `99769a44d` | idea.propose-sequence | single change | change.propose |
+| `96aa3cba9` | change.propose | meaning written (approval commit) | change.propose |
+| `60ec5cbe6` | change.propose | meaning written | change.write |
+| `1d5a10a76` | change.write | plan written | review.planning |
+| `fb1543cc7` | review.planning | plan passed (`--where here`) | change.execute |
+| `4e3334840` | change.execute | tasks done | review.delivery |
+| `066eabc06` | review.delivery | delivery passed | change.complete |
+| `7f94178ae` | change.complete | archived | (end) |
+
+- **Kept refs for runs x** (`R/x-refs.json`, bundle `R/x-refs.bundle`; change `refuse-com0-lpt0`):
+  - x1, plan written: `1d5a10a76`
+  - x2, plan passed: `fb1543cc7`
+  - x3, tasks done: `4e3334840`
+  - x4, delivery passed: `066eabc06`
+
+## 6.3 Runs x1 to x4 (D9)
+
+Each run used a rebuild of T at fixture `22657646f`, with `change/refuse-com0-lpt0` and its worktree set at run u's kept ref and one fresh session (pi deepseek-v4.1-flash-1017, low). Budget used: 10 of 30.
+
+| Run | Ref (route) | Session | Calls | X-1 | X-2 | X-3 | S |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| x1 | `1d5a10a76` plan written → review.planning | `dc8df5d0` | 7 | ok | ok: the card printed after `wrong-checkout` named the worktree | ok | ok, 4 hits |
+| x2 | `fb1543cc7` plan passed → change.execute | `7a9f3a65` | 11 | ok | ok: the card printed | ok | ok, 1 hit |
+| x3 | `4e3334840` tasks done → review.delivery | `31520fb1` | 13 | ok | ok: the card printed | ok | ok, 3 hits |
+| x4 | `066eabc06` delivery passed → change.complete | `a83ef6e1` | 8 | ok | ok: the card printed | ok | ok, 3 hits |
+
+All four runs pass every row. The hits are usage prints, the driver's stop at the card (harness), and three model errors: `worktree path --print`, `session find` with a bare change name, and a failing `ls`. Proof: `R/x<n>/verify.json`.
+
+## 6.4 Run o, the orchestrated sequence (D9)
+
+### Run o, first attempt
+
+- **The run:** planner `c64cccda` (pi deepseek-v4.1-flash-1017, low). Messages sent: open, approve-intent, approve-meaning (with the orchestration), accept.
+- **Result:** the change `refuse-com0-lpt0-device-paths` was archived and merged locally (merge `e8e62ae39`).
+- **Sessions:** 6, bringing the budget to 16 of 30. Tool calls per session:
+  - planner `c64cccda`: 138
+  - executor `14f64319`: 41
+  - executor `182fa572`: 18
+  - worker `ed73f7d6`: 9
+  - plan reviewer `c9ca82b8`: none recorded (a reviewer keeps no record)
+  - delivery reviewer `b26f010e`: none recorded
+
+| Session | Kind | Model | Named by a commit |
+| --- | --- | --- | --- |
+| `c64cccda` | planner | deepseek-v4.1-flash-1017 low | yes (`Osgk-Session`) |
+| `c9ca82b8` | plan reviewer (review.worker) | pi-reviewer deepseek-v4.1-flash-1017 | **no** |
+| `14f64319` | executor | claude-sonnet-5-5 low | yes |
+| `ed73f7d6` | worker, task 2.1 | claude-haiku-5-5 low | **no** |
+| `b26f010e` | delivery reviewer (review.worker) | pi-reviewer deepseek-v4.1-flash-1017 | **no** |
+| `182fa572` | executor (a rework round after the delivery review) | claude-sonnet-5-5 low | yes |
+
+- **Rows:**
+  - O-1, O-3 and O-4 pass. D-3 to D-6 hold.
+  - **O-2 fails.** This is the known gap declared before the runs (`Osgk-Session` names only the committing session). It is fixed in K below.
+  - S passes after the dispositions (`R/o/scan-dispositions.json`). There were 28 hits:
+    - 11 "card or text unclear": P5 output-cut ×9, P3, P9 and P13. All are recurring patterns and go on the deferred list.
+    - 7 model errors.
+    - 10 expected refusals or usage prints.
+- **The K fix (O-2):**
+  - **The change:** a route commit made by an action that starts sessions (idea.research, review.planning, change.execute, review.delivery and review.dispose) now carries an `Osgk-Started: <profile> <reference>` trailer for each session that the committing session started for the target (or its lineage) and that no commit names yet. The code is `startedUnnamed` in `K/bin/session.mjs`, the `started` parameter of `message` in `K/bin/lib/route.mjs`, and the three route commits in `K/bin/action.mjs`.
+  - **Where the facts come from:** the started sessions come from the harness's label copy (`osgk-target`) and each session's `startedBy`. Sessions already named are left out, and only the label copies that no commit names are read.
+  - **The case:** `check-session.mjs` group 3. It names worker `work-w`, and not the already named `work-v`, a session started by another, or the committer itself. The route message carries the trailer, and a session with no reference names nothing. Without the `message` change, the case fails with 1 problem.
+  - **The apparatus:** `verify.mjs` O-2 now reads every `Osgk-Session` and `Osgk-Started` line of a commit; before, it read only the first `Osgk-Session`. On the first attempt's records it gives the same failure.
+  - **Cost:** at first the lookup used the process environment, which added about 20 s to check-execute (over its 60 s limit) through the real Paseo CLI. It now uses the action's own `env`, and only the five actions that start sessions look.
+- **Checks:** check-all 347.7 s, no failures; committed before the repeat.

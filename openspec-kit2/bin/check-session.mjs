@@ -261,6 +261,27 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), RT = await import(pathToFileURL(join(K, 'bin/lib/route.mjs')).href);
+  // R2b O-2: a route commit names, as Osgk-Started, each session the committing session started for the target that no commit
+  // names yet: here the worker work-w (started by plan-p), not work-v (named already), rev-r (started by another) or plan-p itself
+  {
+    const sd = join(TMP, 'g3b-sessions'), st = (profile, by) => [{label: {mode: 'GOVERNED', target: 'change five', action: 'change.execute'}, profile, startedBy: by}];
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'plan-p', id: 's-p', states: st('planner', 'boss')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-w', id: 's-w', states: st('worker', 'plan-p')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-v', id: 's-v', states: st('worker', 'plan-p')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'rev-r', id: 's-r', states: st('worker', 'other')});
+    const five = id => ({id, name: id, status: 'idle', cwd: place, labels: {'osgk-target': 'change-five'}});
+    const stub5 = stubPaseo(join(TMP, 'g3b-paseo'), {'plan-p': five('plan-p'), 'work-w': five('work-w'), 'work-v': five('work-v'), 'rev-r': five('rev-r')});
+    const repo5 = scratchRepo(join(TMP, 'g3b-repo'), [
+      {branch: 'change/five', message: 'change.write → review.planning: plan written\n\nOsgk-From: change.write\nOsgk-Target: change/five\nOsgk-Session: planner plan-p\nOsgk-Started: worker work-v\n'},
+    ]);
+    const e5 = {OSGK_PASEO_CLI: stub5.bin, PI_CODING_AGENT_SESSION_DIR: sd, TMPDIR: join(TMP, 'g3b-tmp'), PATH: process.env.PATH};
+    const got = S.startedUnnamed(repo5, 'change five', {reference: 'plan-p'}, e5);
+    expect(p, JSON.stringify(got) === JSON.stringify([{profile: 'worker', reference: 'work-w'}]), `the sessions to name in the route commit: ${JSON.stringify(got)}`);
+    const msg = RT.message({action: 'change.execute', route: {name: 'tasks done', to: 'review.delivery'}, decided: [], slug: 'five', reference: 'plan-p', writes: [], target: 'change/five', started: got});
+    expect(p, /^Osgk-Session: planner plan-p$/m.test(msg) && /^Osgk-Started: worker work-w$/m.test(msg), `the route message does not name the started session: ${msg}`);
+    expect(p, S.startedUnnamed(repo5, 'change five', {reference: null}, e5).length === 0, 'a session with no reference names started sessions');
+  }
   // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g); C5: hostByTarget and hostName too, so `find` from
   // the primary checkout lists a change's executor and workers, which run in its worktree
   {

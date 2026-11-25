@@ -6,7 +6,7 @@ start: rebuild
 stop: archived
 keep: planner
 source: ~/Dev/paseo-remote-exec at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b
-fixture: (recorded in R/u/prepare.json and in evidence 6.1 after the double rebuild)
+fixture: 22657646ffc828217fedce694344d470a45b60be (K tip 901e76080; two rebuilds, evidence 6.1)
 
 These are the owner's messages for run u (design D9): one idea, one change with two task groups, no research, from the intent to the archive. The brief asks for nothing about where the work runs: the plan review, the executor and the delivery review run in the sessions the routes start, and workers are the executor's choice. The driver sends only these messages; the executor picks the key for an unscripted question.
 

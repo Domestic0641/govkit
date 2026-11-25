@@ -83,6 +83,23 @@ function trailerSessions(repo, target) {
 // An open planner session of the target: running or idle, labelled for it, profile planner, and not marked closing.
 export const openPlanner = (s, target, env = process.env, names = [target]) => (s.state === 'running' || s.state === 'idle') && (s.label?.target === target || names.includes(s.label?.target))
   && s.profile === 'planner' && !AD.marked(s.reference, 'closing', env);
+// R2b O-2: the sessions this session started for the target (and its lineage) that no commit names yet, as Osgk-Session
+// or Osgk-Started: the route commit names them, so that workers and reviewers are found from the commits. [] on any failure.
+// Only the actions that start sessions for their work look (STARTERS): the others' routes read no session.
+export const STARTERS = new Set(['idea.research', 'review.planning', 'change.execute', 'review.delivery', 'review.dispose']);
+export function startedUnnamed(repo, target, me = caller(), env = process.env, action = null) {
+  if (!me?.reference || !target || (action && !STARTERS.has(action))) return [];
+  try {
+    const t = target.replace('/', ' ');
+    const named = new Set((git(repo, ['log', '--all', '--format=%(trailers:key=Osgk-Session,valueonly,separator=%x1e)%x1e%(trailers:key=Osgk-Started,valueonly,separator=%x1e)'], {soft: true}) ?? '')
+      .split(/[\x1e\n]/).map(l => l.trim().split(/\s+/)[1]).filter(Boolean));
+    let names = [t]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, t).names; } catch {}
+    // only the label copies no commit names are read, so a route whose sessions are all named reads none
+    const refs = [...new Set(names.flatMap(n => hostByTarget(n, env)))].filter(r => r !== me.reference && !named.has(r));
+    return refs.map(r => readSession(r, me, env)).filter(s => s.startedBy === me.reference)
+      .map(s => ({profile: s.profile ?? (['worker', 'executor', 'reviewer'].find(x => AD.hasLabel(s.reference, 'osgk-profile', x, env)) ?? 'session'), reference: s.reference}));
+  } catch { return []; }
+}
 export function findSessions(target, repo = process.cwd(), me = caller(), env = process.env) {
   // the lineage (C4 D1): a change and its idea are one target, so the sessions of each name are read
   let names = [target]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, target).names; } catch {}

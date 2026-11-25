@@ -104,7 +104,8 @@ export function verify(dir) {
   const callsOf = id => calls(join(dir, 'sessions', `${id}.jsonl`)), actionOf = x => (/· ([a-z]+\.[a-z-]+) ·/.exec(x?.name ?? '') ?? [])[1] ?? null;
   const scanHits = (json(join(dir, 'command-scan.json'))?.hits ?? []);
   const dPass = () => ['D-3', 'D-4', 'D-5', 'D-6'].every(k => dRows[k]?.pass), dSay = () => ['D-3', 'D-4', 'D-5', 'D-6'].map(k => `${k} ${dRows[k]?.pass ? 'ok' : 'FAIL'}`).join(', ');
-  const ids = commits.map(c => (/([0-9a-f]{8}-[0-9a-f-]{27,})/.exec(trailer(c.message, 'Osgk-Session') ?? '') ?? [])[1]).filter(Boolean);
+  // every session a commit names: its Osgk-Session (the committer) and its Osgk-Started lines (the sessions it started, K's O-2 fix)
+  const ids = commits.flatMap(c => [...String(c.message ?? '').matchAll(/^Osgk-(?:Session|Started): \S+ ([0-9a-f]{8}-[0-9a-f-]{27,})\s*$/gm)].map(m => m[1]));
   if (kind === 'u' || kind === 'o') {
     const po = json(join(dir, 'passoffs.json')) ?? [], keys = new Set(['open', 'approve-intent', 'single-change', 'approve-meaning', 'accept', 'carry-on']);
     const sent = (run.messages ?? []).map(m => m.key), handOn = po.filter(p => p.to && p.toSession && p.toSession !== p.session);

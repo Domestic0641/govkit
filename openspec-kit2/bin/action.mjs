@@ -24,7 +24,7 @@ import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
-import {findSessions, doReturn, startRun, readSession} from './session.mjs';
+import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
@@ -344,7 +344,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     const out = []; let made = null;
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
-      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
+      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, started: startedUnnamed(ad.wt, `change ${name}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
       try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive || !!ds?.stopped, exclude: afterArchive ? draftPaths(ad.wt) : []}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(...(ds?.lines ?? []), `committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
@@ -575,7 +575,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
-      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
+      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, started: startedUnnamed(wt.path, `change ${change}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
       try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       approval = made1;
       out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
@@ -586,7 +586,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const researchLine = folded ? `research.execute ${folded.choice}` : null;
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: [...prep.files.flatMap(f => f.added), ...(followUp ? followUp.split(', ').map(x => `follow-ups/${x}`) : [])], destination: away ? `${to} ${entry}` : null, direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, started: startedUnnamed(repo, label?.target ?? `idea ${slug}`, me, env, action), writes: [...prep.files.flatMap(f => f.added), ...(followUp ? followUp.split(', ').map(x => `follow-ups/${x}`) : [])], destination: away ? `${to} ${entry}` : null, direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
