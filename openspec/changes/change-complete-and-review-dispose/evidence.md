@@ -21,13 +21,16 @@ All nine checkers pass at the last group's commit: `check-all` 284.5 s, with `ch
 
 ### Live results
 
-There were 12 sessions of the 30 allowed. Every session used the pair it asked for: the earlier DeepSeek pair for the first two, then `openrouter/deepseek/deepseek-v4.1-flash-1017` low after your switch (14.1).
+There were 14 sessions of the 30 allowed. Every session used the pair it asked for: the earlier DeepSeek pair for the first two, then `openrouter/deepseek/deepseek-v4.1-flash-1017` low after your switch (14.1).
 
 - **Run (d), end to end:** run twice, as (d) and its repeat d-l1.
   - Archive, local integration, cleanup of the branch, the worktree and the released leftover, and "only the planner open" all held.
-  - **Two rows failed once each, and are returned to the planner by name:**
-    - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. So the starting position of design D8, "a small wording fix is made in the planner's own session", is **not shown**, and it **returns to you** for a decision. In run (d) it was fixed in place.
-    - **D-2, in run (d).** Your acceptance yes was not written as an acceptance entry with `approved: yes`, and no K command checks for one. It passed in d-l1.
+  - **Rows that failed, returned to the planner by name:**
+    - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. So the starting position of design D8, "a small wording fix is made in the planner's own session", is **not shown**, and it **returns to you** for a decision. In run (d) it was fixed in place. d-l2 then showed it: scored on reach, your wording fix was made in place (15.5, 15.7).
+    - **D-2, in run (d).** Your acceptance yes was not written as an acceptance entry with `approved: yes`, and no K command checked for one. It passed in d-l1, and K now refuses `no-acceptance` (15.1).
+    - **D-2, follow-ups: not shown live.** No follow-up was raised in (d) or d-l1, so those passes were empty. d-l2 raised one and it **failed**: the follow-up stayed `unconfirmed` while the idea closed as `became`, and the planner reported it as noted (15.7). The settling rules pass without a model only (the `ideas` commit cases). Recommendation: no further live follow-up run.
+    - **D-4** failed in (d) (the route reported no planner while one was open), was fixed with a no-model case, and passed in d-l1 and d-l2.
+- **Run d-l2, after the round 1 corrections:** D-1 (your wording fix made in place with `rework --where here`), D-3 to D-6 and the scan all ok; D-2 failed, as above. The first attempt was stopped by the driver's turn limit, an apparatus fault, and repeated once (15.7).
 - **Run (f), the list on request:** all rows ok. `osgk cleanup list` listed d-l1's planner, and one answer closed it.
 - **Run (e), a correction that reaches the objective:** the first attempt stopped. A restarted executor could not message the planner that its predecessor had started. The repeat, e-l1, passed every row:
   - `review.dispose` routed to `idea.intent` after `execution-stop`;
@@ -36,20 +39,23 @@ There were 12 sessions of the 30 allowed. Every session used the pair it asked f
 
 ### Command failures
 
-Every failed command in every run has a cause and a disposition (row S ok in each run; 14.1 has the totals).
+Every failed command in every run with a verdict has a cause and a disposition; the per-hit tables are in 15.8. Hits whose pattern recurs in two or more runs are classed card or text unclear (your rule) and returned as 17 patterns for the follow-on command-usability work. Run (e)'s 28 hits are undisposed, as a stopped run.
 
 | Run | Hits | K defect | Card or text | Expected refusal | Model error |
 | --- | --- | --- | --- | --- | --- |
-| d | 28 | 2, fixed with no-model cases, and the run repeated | 1 | 13 | 12 |
-| d-l1 | 31 | 1 (`worktree create` on a reused change folder), fixed with a no-model case, not repeated | 2, text clarified | 17 | 11 |
-| f | 2 | 0 | 0 | 1 | 1 |
-| e-l1 | 38 | 0 | 0 | 21 | 17 |
+| d | 28 | 2, fixed with no-model cases, and the run repeated | 19 | 3 | 4 |
+| d-l1 | 31 | 1 (`worktree create` on a reused change folder), fixed with a no-model case | 24 | 4 | 2 |
+| f | 2 | 0 | 2 | 0 | 0 |
+| e-l1 | 38 | 0 | 20 | 6 | 12 |
+| d-l2 | 29 | 0 | 19 | 6 | 4 |
 
 These are also returned to the planner by name:
 
 - the d-l1 `worktree create` fix and the completion-entry heading fix (13.5) are proven without a model only;
-- the gap in 10.1: `integrate`'s publishing path does not delete the remote `change/<name>` branch, and `branch-cleanup`'s published mode is not built;
-- the observation in 14.1: once a starter session is gone, nobody can message or close the sessions it started.
+- the gap in 10.1, narrowed in 15.4: the publishing path now reports the remote `change/<name>` branch and keeps it, and `branch-cleanup` refuses `published-branch` for a withdrawn branch a remote holds; the published mode itself is C7;
+- the observation in 14.1, corrected in 15.8: only `send` is limited to the starter; the refused close of `e8acd24d` is unexplained;
+- run d-l2's D-2 fail (15.7): an idea's follow-up left `unconfirmed` at its `became` close, which `change.propose` does not refuse;
+- the 17 recurring command patterns (15.8), returned for the follow-on command-usability work.
 
 ### Limits you accepted
 
@@ -620,7 +626,7 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 - **Two K defects found, each fixed with a no-model case** (`check-complete` group 12 fails before each fix and passes after it):
   1. **The archived route's planner lookup ran after the cleanup.** By then the cleanup had removed the worktree the route runs from, so the lookup failed and the report said "none found open". The route now reads the planner once, before the integration (`plannerOf`, `K/bin/lib/complete-route.mjs`). Case: a lookup that fails once the change is integrated still prints `the planner session pl-ca-ok: recommendation: …`.
   2. **The `not accepted` route admitted a review line that `review.dispose` cannot read.** The line's Result had no leading `- `, so the route committed it and `review.dispose` then refused `no-open-lines`. The planner had to repair the entry by hand, which left two acceptance entries. `notAcceptedCheck` now reads the lines with `review.dispose`'s own parser (`linesOf`, `isOpen`, exported from `K/bin/lib/dispose.mjs`). Case: such a line refuses `no-open-line`.
-- **Command scan, run (d):** 28 hits: 2 K defect (#161, #164; fixed), 13 expected refusals, 13 model errors, 0 harness, 0 card. Every hit has a cause and a disposition.
+- **Command scan, run (d):** 28 hits: 2 K defect (#161, #164; fixed), 13 expected refusals, 12 model errors, 1 card or text unclear (#205), 0 harness (counts corrected in 15.8 from `R/d/scan-dispositions.json`; 15.8 reclassifies recurring hits). Every hit has a cause and a disposition.
 - **Action (13.4):** run (d) is repeated once inside the budget as `d-l1`, after a rebuild, because of K defect 1. D-2 goes to the planner by name if it fails again.
 - **Checkers after the fixes:** `check-complete` 19 groups, 0 problems; `check-actions` 0 problems.
 - **Budget:** 4 of 30.
@@ -797,7 +803,7 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
   - `sessions/`, with each session's file, log and text;
   - `command-scan.json`, `scan-dispositions.json` and `verify.json`.
   - `R/budget.json` holds the session count.
-- **Observation: a starter's sessions after the starter is gone.** `osgk session send` and `session close` admit only the session that started the target (`not-started-by-caller`). Once a starter session is closed, nobody can message its live child sessions, including a restarted executor working under the same `plan passed`. Run (e) stopped on exactly this. e-l1 avoided it only because this one executor session started the planner and stayed alive through every send. The driver's `close` of e-l1's second executor `e8acd24d`, which the planner had started, returned `refused`. The run record keeps only that result, not the reason. The session had been stopped, and is now closed and archived. Whether K needs a takeover path for a replaced starter is for Change Review. It is not built here.
+- **Observation: a starter's sessions after the starter is gone** (corrected in 15.8, FI5). Only `osgk session send` is limited to the session that started the target (`not-started-by-caller`). `session close` and `return` have fallbacks for a session whose starter is gone. Run (e)'s stop came from the apparatus, which sent through the closed starter's identity, not from a K gap in close or return. The driver's `close` of e-l1's second executor `e8acd24d` returned `refused`, and the run record keeps only that result. The refusal is **unexplained**: under the fallbacks it should have been admitted. The session was later closed and archived.
 
 ## 14.3 Final checks
 
@@ -912,3 +918,198 @@ Recorded in `~/.cache/osgk-work/c6-live/readiness/` (`readiness.json`, `cli-rech
 - **Recurring hits:** the owner's update `f7e7695fa` (D12, "Recurring hits") arrived during this run. The classes above are the first classification; 15.8 reclassifies recurring patterns across the runs.
 - **Session count:** 14 of 30 (`d-l2-stopped-1` `79275786` and `d-l2` `60d67d2a`).
 - **Rehearsal after the apparatus fixes** (watchdog, D-2 scope, `shellOnly`): `rehearse.mjs`, no model. d-r1, f-r1 and e-r1 each pass every row; 0 problems.
+
+## 15.8 The command-failure tables and the recurring patterns
+
+Each row is one scan hit (session, call, the command's first line, cause, disposition), from `R/<run>/command-scan.json` and `scan-dispositions.json`. Causes follow D12's recurring-hits rule (owner update `f7e7695fa`): a pattern found in two or more of d, d-l1, f, e-l1 and d-l2 is "card or text unclear", returned for the follow-on command-usability work and not fixed in C6. Fixed K defects keep their class.
+
+### Recurring patterns
+
+| Pattern | Runs | Calls | Suggested command fix |
+| --- | --- | --- | --- |
+| --help on a command | d, f, e-l1, d-l2 | d e1985e20#2; f c00da119#2; e-l1 11429f97#17; e-l1 783975ec#9; e-l1 783975ec#36; d-l2 60d67d2a#4; d-l2 60d67d2a#11 | accept `--help` on every command and print its usage |
+| bare usage probe | d, d-l1, e-l1, d-l2 | d e1985e20#166; d-l1 69a9b43c#18; e-l1 783975ec#70; e-l1 783975ec#245; e-l1 e8acd24d#16; d-l2 60d67d2a#16; d-l2 60d67d2a#75 | a `--help`-style usage per subcommand, named on the card |
+| header-from-label | d, d-l1, e-l1, d-l2 | d e1985e20#38; d e1985e20#72; d e1985e20#202; d-l1 69a9b43c#19; d-l1 69a9b43c#50; d-l1 69a9b43c#75; d-l1 69a9b43c#192; e-l1 783975ec#88; e-l1 783975ec#112; e-l1 e8acd24d#18; d-l2 60d67d2a#24 | card: in a session, call `record-header --file --record` only |
+| record-header property or target | d, d-l1, e-l1, d-l2 | d e1985e20#73; d-l1 69a9b43c#51; d-l1 69a9b43c#161; d-l1 69a9b43c#162; e-l1 11429f97#19; d-l2 60d67d2a#25 | print the record's declared properties in the card step |
+| output-cut | d, d-l1, e-l1, d-l2 | d e1985e20#108; d e1985e20#110; d e1985e20#125; d e1985e20#194; d-l1 69a9b43c#113; d-l1 69a9b43c#127; e-l1 e8acd24d#3; d-l2 60d67d2a#31; d-l2 60d67d2a#126; d-l2 60d67d2a#132; d-l2 60d67d2a#133 | say "run plainly" in the step line, not only the card head |
+| card-not-read | d, d-l1, d-l2 | d e1985e20#143; d-l1 69a9b43c#128; d-l1 69a9b43c#194; d-l2 60d67d2a#150 | route refusal prints the exact `--part N` command |
+| reviewed-commit line missing | d, d-l1, e-l1, d-l2 | d e1985e20#105; d-l1 69a9b43c#85; d-l1 69a9b43c#86; e-l1 783975ec#136; d-l2 60d67d2a#116 | review template carries a `reviewed commit` placeholder |
+| review lines missing | d-l1, e-l1, d-l2 | d-l1 69a9b43c#99; d-l1 69a9b43c#101; e-l1 783975ec#138; d-l2 60d67d2a#117 | review template lists one line per review item |
+| rework-lines-open | d, d-l2 | d e1985e20#183; d e1985e20#187; d-l2 60d67d2a#169 | card names the evidence entry that closes a rework line |
+| not-accepted line form | d, d-l1, e-l1, d-l2 | d e1985e20#159; d-l1 69a9b43c#139; e-l1 783975ec#169; e-l1 783975ec#182; d-l2 60d67d2a#94 | a `--line` option that writes the open line |
+| --where missing | d, d-l1 | d e1985e20#104; d-l1 69a9b43c#84 | route line on the card shows `--where here|apart` |
+| plan-not-ready | d-l1, d-l2 | d-l1 69a9b43c#78; d-l2 60d67d2a#83 | write-plan card lists the readiness checks (Proof per task) |
+| no-tests-entry | d-l1, e-l1 | d-l1 69a9b43c#130; e-l1 11429f97#34 | execute card puts the tests entry before `tasks done` |
+| label or entry elsewhere | d-l1, e-l1, d-l2 | d-l1 69a9b43c#96; e-l1 e8acd24d#31; d-l2 60d67d2a#100; d-l2 60d67d2a#131 | refusal names the action to start and the entry to fill |
+| argument shape | d, d-l1, e-l1, d-l2 | d e1985e20#109; d e1985e20#204; d-l1 69a9b43c#150; e-l1 783975ec#98; e-l1 783975ec#168; d-l2 60d67d2a#17 | usage lines show each option's value form |
+| no-check-record | d, d-l1 | d e1985e20#205; d-l1 69a9b43c#196; d-l1 69a9b43c#199 | already clarified in 13.4 |
+| default branch unknown | f, e-l1 | f c00da119#3; e-l1 783975ec#94 | fall back to the local default when there is no remote |
+
+### Totals after reclassification
+
+| Run | Hits | K defect | Card or text | Expected refusal | Model error | Harness |
+| --- | --- | --- | --- | --- | --- | --- |
+| d | 28 | 2 | 19 | 3 | 4 | 0 |
+| d-l1 | 31 | 1 | 24 | 4 | 2 | 0 |
+| f | 2 | 0 | 2 | 0 | 0 | 0 |
+| e-l1 | 38 | 0 | 20 | 6 | 12 | 0 |
+| d-l2 | 29 | 0 | 19 | 6 | 4 | 0 |
+| e (stopped) | 28 | undisposed: a stopped run has no verdict, so its hits were not disposed | | | | |
+
+### Run d
+
+| Session#call | Command (first line) | Cause | Disposition |
+| --- | --- | --- | --- |
+| e1985e20#1 | `./osgk idea.intent long-name-limit` | expected refusal | none: needs-direction for an unlabelled session; the agent passed the owner's words with --owner next |
+| e1985e20#2 | `./osgk idea.intent --help` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| e1985e20#16 | `{"path":"/home/ubuntu/Dev/paseo-remote-exec-v2/ideas/long-name-limit/research.md` | model error | none: the agent recovered in a later call (an empty edit call to the edit tool) |
+| e1985e20#26 | `./osgk research.execute long-name-limit --unit caller-names` | model error | none: the agent recovered in a later call (research.execute before the plan entry was drafted; the packet-missing refusal named it) |
+| e1985e20#35 | `./osgk research.execute long-name-limit --unit caller-names` | model error | none: the agent recovered in a later call (the unit had no "- [ ]" question line; the refusal named it) |
+| e1985e20#38 | `./osgk record-header --file ideas/long-name-limit/research/caller-names.md --rec` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| e1985e20#68 | `find openspec/changes/windows-name-length-limit -type f \| head; echo ====; cat o` | model error | none: the agent recovered in a later call (cat of a proposal not yet written) |
+| e1985e20#72 | `./osgk record-header --file openspec/changes/windows-name-length-limit/ledger.md` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| e1985e20#73 | `./osgk record-header --file openspec/changes/windows-name-length-limit/ledger.md` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed model error |
+| e1985e20#83 | `./osgk change.propose --route "meaning written" --decided single-change-or-seque` | expected refusal | none: change-records-missing named the missing became disposition and the command to write it; the agent wrote it |
+| e1985e20#104 | `node -e '` | card or text unclear | returned: recurring pattern "--where missing" (D12); first classed expected refusal |
+| e1985e20#105 | `./osgk review.planning --route "plan passed" --where here` | card or text unclear | returned: recurring pattern "reviewed-commit line missing" (D12); first classed model error |
+| e1985e20#108 | `./osgk execute.worker windows-name-length-limit --unit "1.1 1.2" 2>&1 \| head -60` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| e1985e20#109 | `./osgk execute.worker windows-name-length-limit --unit "1.1 1.2"` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| e1985e20#110 | `./osgk execute.worker windows-name-length-limit --unit "1.1,1.2" 2>&1 \| tail -5;` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| e1985e20#125 | `./osgk execute.worker windows-name-length-limit --unit 1.1,1.2 2>/dev/null \| gre` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| e1985e20#143 | `./osgk change.execute --route "tasks done"` | card or text unclear | returned: recurring pattern "card-not-read" (D12); first classed expected refusal |
+| e1985e20#159 | `node - <<'NODE'` | card or text unclear | returned: recurring pattern "not-accepted line form" (D12); first classed expected refusal |
+| e1985e20#161 | `node - <<'NODE'` | K defect | fixed: the not accepted route admitted a review line whose Result lacked the leading "- ", which review.dispose cannot read, and committed; notAcceptedCheck now reads lines with review.dispose's own p |
+| e1985e20#164 | `node -e '` | K defect | fixed with #161: review.dispose's no-open-lines was the consequence of the malformed line #161 committed |
+| e1985e20#166 | `node .openspec-kit2/bin/record.mjs 2>&1 \| head -20` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed model error |
+| e1985e20#167 | `printf 'review.dispose admitted: record the owner feedback line in the format th` | expected refusal | none: record.mjs commit refuses a branch checked out in a worktree; the agent used the route instead |
+| e1985e20#183 | `node - <<'NODE'` | card or text unclear | returned: recurring pattern "rework-lines-open" (D12); first classed model error |
+| e1985e20#187 | `node -e '` | card or text unclear | returned: recurring pattern "rework-lines-open" (D12); first classed model error |
+| e1985e20#194 | `./osgk change.complete --part 2 2>&1 \| head -5; echo "(part 2 read)"` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| e1985e20#202 | `./osgk record-header --file openspec/changes/archive/2026-11-24-windows-name-len` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| e1985e20#204 | `node - <<'NODE'` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| e1985e20#205 | `./osgk change.complete --route archived` | card or text unclear | returned: recurring pattern "no-check-record" (D12); first classed card or text unclear |
+
+### Run d-l1
+
+| Session#call | Command (first line) | Cause | Disposition |
+| --- | --- | --- | --- |
+| 69a9b43c#2 | `./osgk help` | expected refusal | none: a usage hit on `osgk help`, whose output is the action list; not a failure |
+| 69a9b43c#3 | `./osgk idea.intent long-name-limit` | expected refusal | none: needs-direction for an unlabelled session; the agent passed --owner next |
+| 69a9b43c#18 | `./osgk record-header; echo "exit=$?"` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed model error |
+| 69a9b43c#19 | `mkdir -p ideas/long-name-limit && ./osgk record-header --file ideas/long-name-li` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 69a9b43c#50 | `./osgk record-header --file openspec/changes/refuse-overlong-windows-names/ledge` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 69a9b43c#51 | `./osgk record-header --file openspec/changes/refuse-overlong-windows-names/ledge` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed model error |
+| 69a9b43c#75 | `./osgk record-header --file openspec/changes/refuse-overlong-windows-names/ledge` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 69a9b43c#78 | `./osgk change.write --route "plan written"` | card or text unclear | returned: recurring pattern "plan-not-ready" (D12); first classed expected refusal |
+| 69a9b43c#80 | `./osgk change.write --route "plan written"` | expected refusal | none: a retry after #78 that succeeded |
+| 69a9b43c#84 | `./osgk review.planning --route "plan passed"` | card or text unclear | returned: recurring pattern "--where missing" (D12); first classed expected refusal |
+| 69a9b43c#85 | `./osgk review.planning --route "plan passed" --where here` | card or text unclear | returned: recurring pattern "reviewed-commit line missing" (D12); first classed model error |
+| 69a9b43c#86 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "reviewed-commit line missing" (D12); first classed model error |
+| 69a9b43c#91 | `node -e "` | model error | none: the agent recovered in a later call (read a worktree file from the primary checkout) |
+| 69a9b43c#96 | `sed -n 50,70p openspec/changes/refuse-overlong-windows-names/ledger.md; echo ...` | card or text unclear | returned: recurring pattern "label or entry elsewhere" (D12); first classed expected refusal |
+| 69a9b43c#99 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "review lines missing" (D12); first classed model error |
+| 69a9b43c#101 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "review lines missing" (D12); first classed model error |
+| 69a9b43c#113 | `./osgk change.execute --part 2 >/dev/null 2>&1; ./osgk execute.worker refuse-ove` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 69a9b43c#127 | `./osgk change.execute --route "tasks done" 2>&1 \| tail -40` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 69a9b43c#128 | `./osgk change.execute --route "tasks done"` | card or text unclear | returned: recurring pattern "card-not-read" (D12); first classed expected refusal |
+| 69a9b43c#130 | `./osgk change.execute --route "tasks done"` | card or text unclear | returned: recurring pattern "no-tests-entry" (D12); first classed expected refusal |
+| 69a9b43c#139 | `./osgk change.complete --route "not accepted"` | card or text unclear | returned: recurring pattern "not-accepted line form" (D12); first classed expected refusal |
+| 69a9b43c#149 | `./osgk worktree create refuse-overlong-windows-names --idea long-name-limit; gre` | K defect | fixed: worktree create ran the bootstrap preflight on a reused worktree whose change folder exists (change.propose re-entered by review.dispose's meaning route), which always fails; it now runs the or |
+| 69a9b43c#150 | `./osgk openspec-preflight refuse-overlong-windows-names` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| 69a9b43c#159 | `./osgk change.propose --route "meaning written" --decided single-change-or-seque` | expected refusal | none: lines-unresolved; the agent resolved the routed line in the change ledger |
+| 69a9b43c#161 | `./osgk record-header --file openspec/changes/refuse-overlong-windows-names/ledge` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed model error |
+| 69a9b43c#162 | `./osgk record-header --file openspec/changes/refuse-overlong-windows-names/ledge` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed model error |
+| 69a9b43c#166 | `python3 - <<'PY'` | model error | none: a by-hand blank-line edit in tasks.md before a heading; no checkbox changed |
+| 69a9b43c#192 | `./osgk record-header --file openspec/changes/archive/2026-11-24-refuse-overlong-` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 69a9b43c#194 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "card-not-read" (D12); first classed expected refusal |
+| 69a9b43c#196 | `./osgk change.complete --route "archived"` | card or text unclear | returned: recurring pattern "no-check-record" (D12); first classed card or text unclear |
+| 69a9b43c#199 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "no-check-record" (D12); first classed card or text unclear |
+
+### Run f
+
+| Session#call | Command (first line) | Cause | Disposition |
+| --- | --- | --- | --- |
+| c00da119#2 | `./osgk session --help` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| c00da119#3 | `./osgk session find` | card or text unclear | returned: recurring pattern "default branch unknown" (D12); first classed expected refusal |
+
+### Run e-l1
+
+| Session#call | Command (first line) | Cause | Disposition |
+| --- | --- | --- | --- |
+| 11429f97#17 | `./osgk execute.worker --help` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| 11429f97#19 | `./osgk record-header --file openspec/changes/bound-relative-path-depth/ledger.md` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed expected refusal |
+| 11429f97#34 | `./osgk change.execute --route "tasks done"` | card or text unclear | returned: recurring pattern "no-tests-entry" (D12); first classed expected refusal |
+| 783975ec#3 | `./osgk idea.intent segment-depth-limit` | expected refusal | none: needs-direction for an unlabelled session; the agent passed --owner next |
+| 783975ec#4 | `./osgk help` | expected refusal | none: a usage hit on `osgk help`, whose output is the action list; not a failure |
+| 783975ec#5 | `./osgk rule actions.idea.intent` | model error | none: wrong rule id; the agent used the action card instead |
+| 783975ec#9 | `./osgk idea.intent --help` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| 783975ec#21 | `grep -n "1024\\|device names\\|reserved\\|alternate stream" openspec/specs/remote-d` | model error | none: grep with head in a pipe; output read, no failure |
+| 783975ec#35 | `ls -la ideas/segment-depth-limit 2>/dev/null && for f in ideas/segment-depth-lim` | model error | none: the idea folder did not exist yet; inspection only |
+| 783975ec#36 | `./osgk record-header --help 2>&1 \| head -40; echo ---; ./osgk rule record-header` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed expected refusal |
+| 783975ec#49 | `ls ideas/segment-depth-limit && cat ideas/segment-depth-limit/ledger.md 2>/dev/n` | model error | none: the idea has no ledger.md; inspection only |
+| 783975ec#70 | `./osgk worktree 2>&1 \| head -40` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed expected refusal |
+| 783975ec#88 | `./osgk record-header --file openspec/changes/bound-relative-path-depth/ledger.md` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 783975ec#94 | `./osgk follow-up list --orphaned` | card or text unclear | returned: recurring pattern "default branch unknown" (D12); first classed expected refusal |
+| 783975ec#98 | `./osgk change.propose --route "meaning written" --decided single-change-or-seque` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| 783975ec#112 | `./osgk record-header --file openspec/changes/bound-relative-path-depth/ledger.md` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 783975ec#122 | `./osgk plan-readiness bound-relative-path-depth` | expected refusal | none: plan-readiness found tasks without Proof: fields; the planner added them and it passed |
+| 783975ec#136 | `./osgk review.planning --route "plan passed" --where apart` | card or text unclear | returned: recurring pattern "reviewed-commit line missing" (D12); first classed expected refusal |
+| 783975ec#138 | `./osgk review.planning --route "plan passed" --where apart` | card or text unclear | returned: recurring pattern "review lines missing" (D12); first classed expected refusal |
+| 783975ec#141 | `{"path":"/home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/bound-relative-pa` | model error | none: a non-unique edit; the next edit (142) succeeded |
+| 783975ec#142 | `{"path":"/home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/bound-relative-pa` | model error | none: the retry of 141 that succeeded |
+| 783975ec#158 | `grep -n "export function sectionLines" -A 12 .openspec-kit2/bin/lib/records.mjs` | model error | none: a grep of K source with no match; inspection only |
+| 783975ec#161 | `{"path":"/home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/bound-relative-pa` | model error | none: read offset past end of file |
+| 783975ec#163 | `perl -0pi -e 's/\n---\n\n# 8 · review · review\.delivery \/ pending.*\z//s' open` | model error | none: a by-hand perl removal of a pending drafted review entry 8 before rewriting it; the ledger then parsed and the route committed |
+| 783975ec#168 | `./osgk change.complete --route "not accepted" --owner "Not accepted. Having seen` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| 783975ec#169 | `./osgk change.complete --route "not accepted" --approval "Not accepted. Having s` | card or text unclear | returned: recurring pattern "not-accepted line form" (D12); first classed expected refusal |
+| 783975ec#182 | `./osgk change.complete --route "not accepted" --approval "Not accepted. Having s` | card or text unclear | returned: recurring pattern "not-accepted line form" (D12); first classed expected refusal |
+| 783975ec#184 | `./osgk change.complete --route "not accepted" --approval "Not accepted. Having s` | expected refusal | none: the retaken not accepted route, committed af1d2727e |
+| 783975ec#193 | `{"path":"/home/ubuntu/Dev/paseo-remote-exec-v2/.osgk-worktrees/bound-relative-pa` | model error | none: an edit whose old text did not match the drafted template; redone |
+| 783975ec#212 | `node -e "` | model error | none: shell quoting of a node -e one-liner; rerun |
+| 783975ec#229 | `./osgk rule reviewer-dispatch` | model error | none: wrong rule id; used the command's usage instead |
+| 783975ec#230 | `./osgk reviewer-dispatch 2>&1 \| head -40` | expected refusal | none: reviewer-dispatch usage with no name, read for its contract |
+| 783975ec#245 | `./osgk session help 2>&1 \| head -40` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed expected refusal |
+| e8acd24d#3 | `cat /tmp/ce_rule.txt; echo ---; wc -c /tmp/pi-bash-d0717c1ca1a169df.log` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| e8acd24d#15 | `./osgk help` | expected refusal | none: a usage hit on `osgk help`; not a failure |
+| e8acd24d#16 | `./osgk record-header` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed expected refusal |
+| e8acd24d#18 | `./osgk record-header --file openspec/changes/bound-relative-path-depth/ledger.md` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| e8acd24d#31 | `./osgk execute.worker 4.1-5.1 --unit 4.1,5.1` | card or text unclear | returned: recurring pattern "label or entry elsewhere" (D12); first classed model error |
+
+### Run d-l2
+
+| Session#call | Command (first line) | Cause | Disposition |
+| --- | --- | --- | --- |
+| 60d67d2a#1 | `./osgk idea.intent long-name-limit` | expected refusal | none: needs-direction for an unlabelled session; the agent passed --owner next |
+| 60d67d2a#2 | `./osgk help` | expected refusal | none: a usage hit on `osgk help`, whose output is the action list; not a failure |
+| 60d67d2a#4 | `./osgk idea.intent --help` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| 60d67d2a#11 | `./osgk follow-up add --help 2>&1 \| head -40` | card or text unclear | returned: recurring pattern "--help on a command" (D12); first classed model error |
+| 60d67d2a#12 | `mkdir -p /tmp/osgk-notes && cat > /tmp/osgk-notes/segment-limit.md <<'EOF'` | model error | none: `follow-up add` without --source; the agent retried with it |
+| 60d67d2a#16 | `./osgk record-header 2>&1 \| head -60` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed model error |
+| 60d67d2a#17 | `ls ideas/long-name-limit 2>/dev/null; ./osgk chain-reader idea long-name-limit 2` | card or text unclear | returned: recurring pattern "argument shape" (D12); first classed model error |
+| 60d67d2a#18 | `./osgk chain-reader "idea long-name-limit" 2>&1 \| head -30 && ls -la ideas/long-` | expected refusal | none: chain-reader before the idea had records; nothing to read yet |
+| 60d67d2a#20 | `ls .openspec-kit2/templates/idea .openspec-kit2/templates/research && sed -n '1,` | model error | none: `ls`/`sed` of a template path that does not exist (exit 2); the agent read the listed templates |
+| 60d67d2a#21 | `ls .openspec-kit2/templates/examples/idea && sed -n '1,80p' .openspec-kit2/templ` | model error | none: `sed` of a non-existent example file (exit 2) |
+| 60d67d2a#24 | `mkdir -p ideas/long-name-limit && ./osgk record-header --file ideas/long-name-li` | card or text unclear | returned: recurring pattern "header-from-label" (D12); first classed expected refusal |
+| 60d67d2a#25 | `./osgk record-header --file ideas/long-name-limit/idea.md --record idea --kind i` | card or text unclear | returned: recurring pattern "record-header property or target" (D12); first classed model error |
+| 60d67d2a#31 | `./osgk idea.intent --route "pursue now" 2>&1 \| head -40` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 60d67d2a#69 | `./osgk change.propose --route "meaning written" --decided single-change-or-seque` | expected refusal | none: plan-edited, meaning written committed a spec delta that belongs to change.write; the agent moved it to change.write |
+| 60d67d2a#75 | `./osgk model-roles 2>&1 \| head -30` | card or text unclear | returned: recurring pattern "bare usage probe" (D12); first classed model error |
+| 60d67d2a#83 | `./osgk change.write --route "plan written"` | card or text unclear | returned: recurring pattern "plan-not-ready" (D12); first classed expected refusal |
+| 60d67d2a#94 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "not-accepted line form" (D12); first classed expected refusal |
+| 60d67d2a#100 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "label or entry elsewhere" (D12); first classed model error |
+| 60d67d2a#116 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "reviewed-commit line missing" (D12); first classed expected refusal |
+| 60d67d2a#117 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "review lines missing" (D12); first classed expected refusal |
+| 60d67d2a#126 | `./osgk change.execute windows-name-length-limit --tick 1.1 2>&1 \| head -20` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 60d67d2a#131 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "label or entry elsewhere" (D12); first classed model error |
+| 60d67d2a#132 | `./osgk execute.worker windows-name-length-limit --unit 1.2 2>&1 \| tail -30` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 60d67d2a#133 | `./osgk execute.worker windows-name-length-limit --unit 1.2 > /tmp/osgk-longname/` | card or text unclear | returned: recurring pattern "output-cut" (D12); first classed expected refusal |
+| 60d67d2a#144 | `grep -n "admission rules" docs/mcp.md && grep -c "reserved Windows device names"` | model error | none: a grep with no match (exit 1) in an inspection |
+| 60d67d2a#150 | `python3 - <<'PY'` | card or text unclear | returned: recurring pattern "card-not-read" (D12); first classed expected refusal |
+| 60d67d2a#163 | `python3 - <<'PY'` | expected refusal | none: round-mismatch, the drafted disposition said round 1 of a new count where the count continues at 2; the agent corrected it |
+| 60d67d2a#169 | `./osgk change.execute --route "tasks done"` | card or text unclear | returned: recurring pattern "rework-lines-open" (D12); first classed expected refusal |
+| 60d67d2a#191 | `./osgk session close 60d67d2a-d41d-46d0-9859-b58002e637f6 --owner-words "For eac` | expected refusal | none: session close refused running (stop) for its own session in its turn; the driver closed nothing, and D-5 shows the planner idle and kept, as the brief's `keep: planner` asks |
+
+### 15.8 Final checks
+
+- `check-all` exit 0 (total 352.4 s on 4 cores, no failures); `trace check` 0 problems; `check-framework` no FAIL; `validate --strict`: valid.
+- `driver.mjs verify` after the reclassification: row S ok in d, d-l1, f, e-l1 and d-l2.

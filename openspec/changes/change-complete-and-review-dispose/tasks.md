@@ -227,7 +227,7 @@ Source: [`findings.md`](findings.md), Change Review round 1. Owner confirmation 
 - [x] 15.5 FI1, RF6, RF7: reword `correction-reach`'s sentence and the D-1 scorer to key on reach (D8). Add the `became` reopen exception to F (D6). Add the step commands to the four step cards (Documentation Plan). Proof: the trace check reports 0 problems; `verify.mjs` rescored on the kept records of d and d-l1 gives d-l1 D-1 as fail with the reason "reach meaning", unchanged.
 - [x] 15.6 Run the checkers and the no-model rehearsal of the final apparatus (FI6). Commit this group.
 - [x] 15.7 Run d-l2 (D12) after a rebuild, with the follow-up added to the brief, then the scan. Act on the result as 13.4 says. Proof: rows D-1 to D-6 and the scan table in `<C>/evidence.md`, and the session count against 30.
-- [ ] 15.8 FI5, RF3, RF4: in `<C>/evidence.md`:
+- [x] 15.8 FI5, RF3, RF4: in `<C>/evidence.md`:
   - correct 14.1's starter observation, and record the refused close of `e8acd24d` as unexplained;
   - commit the command-failure table, one row per hit (session, call, the command's first line, cause, disposition; no transcript), for every run with a verdict;
   - fix run (d)'s counts, and say that run (e)'s hits are undisposed as a stopped run;
