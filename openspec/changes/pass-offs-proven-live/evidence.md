@@ -758,3 +758,18 @@ Of the 0.7 s left, about 0.47 s indexes Pi's session folder for the place and 0.
 ## Change Review round 2
 
 Change Review round 2 ran in the planner session on delivery `0b89ed0e0` (baseline `a62a451ed`), bounded, Stage 1 in this session. Reruns: `check-execute` 0 problems, `trace.mjs check` 0 problems, `ceremony.mjs --self-test` ok, `validate --strict` valid, whitespace clean. Result: not acceptance ready without an owner decision on U-5's live proof, C-2 and the unmet bar; see `findings.md`, round 2.
+
+## Change Review round 2: corrections
+
+These corrections come from the owner-requested independent Stage 1 (reviewer `c87fb4cf`, Fable 5.2 low; `findings.md`, round 2). The presiding review checked them. Where they differ from this file's summary, they supersede it.
+
+1. **"On the final kit."** No proof ran on the delivered kit `0b89ed0e0`: x1 to x4 ran on `901e76080`, o-l1 on `e3723bfa3`, u-2 on `879e29cc2`, and c-2 and q-2 on `3b5f78c0a`. The reuse disclosure covers x1 to x4 only.
+   - Since o-l1's commit, K gained the `worker-only`, `unit-elsewhere` and `unit-taken-by-caller` refusals and the rewritten session lookup.
+   - o-l1's executor made 11 `execute.worker` calls in its own session, which the final kit refuses.
+   - Partial live support exists on `3b5f78c0a`: q-2's workers were started, and c-2's C-4 passed, with those refusals present. `check-session` groups 3 and 30 to 32 cover the lookup.
+   - "On the final kit" is declared not shown and passed to the roadmap owner.
+2. **The hand-tick fix is narrower than the summary says.** `tasks done` refuses a box ticked since the last commit only when no drafted entry for that task has a Verification beginning "pass". A hand tick with such an entry is accepted, and the U-5 row scores any hand edit, so a live repeat could still fail U-5. "K now refuses that" should read "K refuses a hand tick without a verified entry".
+3. **u-2's "card or text unclear" count is 7, not 0,** under the classification used in o-l1, c-2 and s-3: P3 #16 and #47, P5 #171 and #186, P6 #112, and P9 #123 and #130. About a quarter of all scan hits are usage prints, successful writes or passing retries that the scan flags. "S passes" means every hit is annotated, not that the hits were few.
+4. **C-2's likely cause is the row or the card, not the model.** F's "Record the answer in the owner's words" (`framework.md:1992`) names the action that asked, and entry 21 (`change.complete`) holds the answer. The row also requires `review.dispose`'s `authority` line to quote it. The roadmap-level obligation, that the direction reaches the revised plan and is followed, is C-3 and C-4, and both pass. C-2 stays "not shown", as scored.
+5. **The round-limit miss at c-2 call 157 is also a K limit.** `review.dispose` accepts any non-empty `--continue` words (`dispose.mjs:131-132`), and nothing ties them to an owner message after the refusal. This goes to the roadmap owner as an authority-handling gap, not only a model act.
+6. **u-2's inputs for C7.** u-2 began on `openrouter/deepseek/deepseek-v4.1-flash-1017` and ended on `deepseek/deepseek-flash`, with the owner switching the provider by hand mid-run. The planner's `session send` restart was refused (e3cf4d50#173). Its `passoffs.json` shows the end-of-run model for every row. R2b recorded tool calls only, with no requests, tokens or bytes, so u-2 gives C7 no like-for-like cost figure under W1's method.
