@@ -45,3 +45,32 @@ Not acceptance ready. The evidence does not yet show the roadmap's primary proof
 ### Owner decision
 
 Owner, 2026-11-25: "I choose A". Option A raises the hard stop from 30 to 36 test sessions and repeats runs u, c and q on the final kit after the corrections. Route: Review Finding 2 and the budget go to Plan Review Stage 2 in this session, then Change Update. The implementation corrections (Review Findings 1 and 3 to 10, Feedback Items 1 and 5) become task group 8, so that one executor does them before the repeats. The corrected delivery returns to this Change Review as round 2.
+
+## Round 2 (count 1, after the owner's "I choose A"): task group 8
+
+### Preflight
+
+- **Entry:** automatic, the delivery return from executor `c427dc79` to the planner session (Paseo agent `45f8a2fb`).
+- **Delivery:** `0b89ed0e048004f83b5d74c16a3a3e81bad28304` on `change/pass-offs-proven-live`; review baseline `a62a451ed` (the stable plan after round 4 of Plan Review); base `47a98d9b7`. Worktree clean.
+- **State:** `openspec status` complete (specs skipped); every task in `tasks.md` ticked; `validate --strict` (1.14.1) valid.
+- **Coverage and rigor:** `bounded` (a delivery returned after a review correction); Focused rigor. Stage 1 in this session; no helper call.
+
+### Stage 1 and independent checks
+
+- **Code since `3b5f78c0a`:** `tasksDoneCheck` refuses `tick-unverified` for a box ticked since HEAD without a drafted entry whose Verification passes; `check-execute` group 13 has the hand-tick case; F's `verify-units` and the trace table name the tick command. The verifier now scores the last disposal with reach `plan`. All match the evidence entries 8.9 to 8.13.
+- **Rerun here:** `check-execute` 16 groups, 0 problems; `trace.mjs check` 0 problems; `ceremony.mjs --self-test` ok; `git diff --check` against the merge base clean. `check-all` was not rerun: the executor's 353 s run came after the last K change, and only records changed since.
+- **Run records read:** `R/c-2/verify.json` and `R/q-2/verify.json` give the verdicts the evidence states. C-2's detail: the Owner direction section holds the owner's whole answer, but the `authority` line does not hold the reason.
+- **Budget:** 36 sessions used; the owner raised the hard stop to 38 before c-2 (evidence 8.9). `R/budget.json` still records `limit 30`, because the driver takes the limit from `R2B_BUDGET`; the file's own field is stale (nonblocking).
+
+### Stage 2: assessment and dispositions
+
+- **U-5 (u-2, hand ticks): implementation done, live proof not shown.** The K fix holds with a no-model case. The proposal's proof-run rule wants a live repeat, and no budget remains for it. Owner decision (below).
+- **C-2 (c-2, the reason in the `authority` line): failed row, stands as scored.** The row's form was accepted at round 1 (Feedback Item 5). One note for the owner: F's "Record the answer in the owner's words" names the action that asked, here `change.complete` (entry 21, which holds the answer). A planner could read that as not binding on `review.dispose`, so the cause may be card text rather than a model error. Either way the owner's words did reach the revised plan (C-3 passes).
+- **The bar: not met.** The planner made 171 calls in c-2, against the bar of 134. P3 recurs in c-2 and q-2. Both improvement rounds have been used, which is the plan's limit; the result is recorded, not repeated.
+- **Governance miss at c-2 call 157 (the round limit passed without the owner): deferred list, candidate for the roadmap owner.** It is a model act that K cannot yet tell apart from the owner's words. It stays outside R2b's fixed list, as the evidence says.
+- **Proofs on the final kit.** Each proof ran on an earlier K, and the evidence records each run's K commit. The changes since then are the route lookup (read-only) and the `tick-unverified` refusal; neither changes a scored row of x1 to x4, o-l1 or q-2.
+- **Nonblocking:** the stale `limit` field in `R/budget.json`; the driver's stale-label setup defect (deferred list).
+
+### Outcome and acceptance readiness
+
+Not acceptance ready without an owner decision. Two of the roadmap's four proofs are shown (R2a's leftovers; the orchestrated sequence), and the research direction passes. Two are not: the unbroken run (U-5 live) and the correction direction (C-2). The bar was not met after the two rounds the plan allows. The owner decides between a further live round, accepting the delivery with these declared as not shown, or carrying them to a successor.

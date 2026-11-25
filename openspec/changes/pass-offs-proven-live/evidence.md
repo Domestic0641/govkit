@@ -754,3 +754,7 @@ Of the 0.7 s left, about 0.47 s indexes Pi's session folder for the place and 0.
 - `node openspec-kit2/bin/trace.mjs check`: 0 problems. `ceremony.mjs --self-test`: ok.
 - `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict` (OpenSpec 1.14.1): valid.
 - `git diff --check $(git merge-base HEAD main)`: clean.
+
+## Change Review round 2
+
+Change Review round 2 ran in the planner session on delivery `0b89ed0e0` (baseline `a62a451ed`), bounded, Stage 1 in this session. Reruns: `check-execute` 0 problems, `trace.mjs check` 0 problems, `ceremony.mjs --self-test` ok, `validate --strict` valid, whitespace clean. Result: not acceptance ready without an owner decision on U-5's live proof, C-2 and the unmet bar; see `findings.md`, round 2.
