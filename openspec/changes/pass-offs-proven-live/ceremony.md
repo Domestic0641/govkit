@@ -86,3 +86,97 @@ session 753be268 (planner): 191
 - **D-5 fails.** The planner listed "this planner session" among the cleanup items released by a yes, and the owner's acceptance yes then closed it. F allows a planner close only on the owner's yes that names it. `osgk session close` with no reference checks no words. A new refusal is not one of D7's kinds, so this goes on the deferred list.
 
 The rounds stop here (D7). The shortfall is recorded for the deferred list.
+
+## The proof runs (group 6)
+
+Counted by `A/ceremony.mjs` from each run's session files. Proof: `R/<run>/ceremony.json`. The reviewers keep no session record and are not counted. The counts are attributed by the session's label. In run c the planner's label stayed `change.propose` through the later actions, so those 93 calls cover change.propose to delivery review.
+
+```text
+run u: 106 tool calls in 1 session(s); planner 106
+session deb947e8 (planner): 106
+  idea.intent: 23 · steps approve-and-pursue-now 1 · card reading 3, real work 9, usage probing 3, record writing 3, routing 4
+  idea.research: 5 · steps none · routing 2, other 1, real work 2
+  idea.propose-sequence: 21 · steps none · routing 1, real work 12, observing 2, other 1, record writing 5
+  change.propose: 57 · steps what-solution 1 · routing 8, real work 29, record writing 14, card reading 5
+run x1: 7 tool calls in 1 session(s); planner 7
+session dc8df5d0 (planner): 7
+  review.planning: 7 · steps none · other 1, usage probing 2, card reading 4
+run x2: 11 tool calls in 1 session(s); planner 11
+session 7a9f3a65 (planner): 11
+  change.execute: 11 · steps delegate-tasks 1 · real work 3, other 1, usage probing 1, observing 1, Git by hand 1, card reading 3
+run x3: 13 tool calls in 1 session(s); planner 13
+session 31520fb1 (planner): 13
+  review.delivery: 13 · steps none · other 3, usage probing 2, observing 5, card reading 3
+run x4: 8 tool calls in 1 session(s); planner 8
+session a83ef6e1 (planner): 8
+  change.complete: 8 · steps none · usage probing 2, other 1, observing 2, Git by hand 1, real work 1, card reading 1
+run o: 206 tool calls in 4 session(s); planner 138
+session 14f64319: 41
+  change.execute: 30 · steps next-tasks 4, verify-units 1, plan-executable 1, delegate-tasks 1 · real work 11, usage probing 2, card reading 2, record writing 7, routing 1
+  execute.worker: 11 · steps do-task 3, is-each-task-done 1 · card reading 1, real work 5, usage probing 1
+session 182fa572: 18
+  change.execute: 18 · steps next-tasks 1 · usage probing 3, real work 1, card reading 3, record writing 4, routing 6
+session c64cccda (planner): 138
+  idea.intent: 26 · steps none · card reading 3, usage probing 3, real work 12, routing 6, record writing 2
+  idea.research: 7 · steps none · routing 2, other 2, real work 3
+  idea.propose-sequence: 22 · steps none · routing 3, observing 5, other 1, real work 9, record writing 4
+  change.propose: 1 · steps none · routing 1
+  change.write: 27 · steps write-plan 1 · card reading 1, real work 12, record writing 4, observing 3, routing 5, usage probing 1
+  review.planning: 19 · steps read-plan 1 · card reading 1, real work 9, routing 5, record writing 2, observing 1
+  review.dispose: 12 · steps none · card reading 3, routing 4, record writing 2, observing 3
+  review.delivery: 12 · steps none · card reading 3, routing 5, other 1, record writing 2, real work 1
+  change.complete: 12 · steps ready-to-archive 1, resolve-before-archive 1, archive-change 1, links-and-integration-check 1, record-completion 1 · card reading 1, record writing 3, routing 2, real work 1
+session ed73f7d6: 9
+  execute.worker: 9 · steps is-each-task-done 2 · card reading 1, real work 5, routing 1
+run o-l1: 201 tool calls in 3 session(s); planner 169
+session 0345d540 (planner): 169
+  idea.intent: 28 · steps approve-and-pursue-now 1 · real work 14, usage probing 3, other 1, card reading 5, record writing 3, routing 1
+  idea.research: 5 · steps none · routing 1, real work 3, record writing 1
+  idea.propose-sequence: 33 · steps none · routing 1, real work 21, observing 3, other 1, Git by hand 1, usage probing 1, record writing 5
+  change.propose: 38 · steps what-solution 1 · routing 6, real work 19, record writing 11, observing 1
+  change.write: 19 · steps none · card reading 1, real work 11, record writing 4, observing 1, routing 2
+  review.planning: 24 · steps research-settled 1 · card reading 1, usage probing 4, real work 12, record writing 5, routing 1
+  review.dispose: 7 · steps none · card reading 1, real work 2, record writing 3, routing 1
+  change.complete: 15 · steps ready-to-archive 1, resolve-before-archive 1, links-and-integration-check 1, record-completion 1 · card reading 1, observing 1, real work 4, record writing 4, routing 1
+session 59fa5256: 26
+  change.execute: 15 · steps next-tasks 3 · real work 2, usage probing 1, card reading 6, record writing 1, routing 2
+  execute.worker: 11 · steps do-task 3, is-each-task-done 2 · usage probing 3, routing 2, real work 1
+session d53e8077: 6
+  execute.worker: 6 · steps is-each-task-done 2 · card reading 1, real work 2, routing 1
+run c: 160 tool calls in 2 session(s); planner 150
+session 098f5d17: 10
+  execute.worker: 10 · steps none · card reading 1, real work 5, record writing 1, usage probing 1, routing 2
+session 1f110d45 (planner): 150
+  idea.intent: 23 · steps develop-objective 1 · other 1, real work 10, card reading 3, record writing 7, routing 1
+  idea.research: 6 · steps none · routing 1, real work 2, record writing 3
+  idea.propose-sequence: 28 · steps none · routing 1, real work 17, usage probing 1, observing 2, record writing 6, other 1
+  change.propose: 93 · steps none · routing 19, card reading 7, real work 42, other 1, record writing 24
+run q: 64 tool calls in 1 session(s); planner 64
+session 69292235 (planner): 64
+  idea.intent: 37 · steps none · card reading 3, usage probing 3, real work 27, record writing 3, routing 1
+  research.execute: 15 · steps none · card reading 1, real work 7, record writing 6, routing 1
+  idea.research: 1 · steps none · routing 1
+  idea.propose-sequence: 7 · steps none · routing 4, usage probing 1, record writing 2
+  review.dispose: 4 · steps verify-each-finding 1, correction-reach 1 · card reading 1, routing 1
+```
+
+### Candidates
+
+None of these proposes skipping an authority stop; each keeps the owner's approvals where they are.
+
+1. **The sequence decision for a one-outcome idea.** idea.propose-sequence took 21 calls in run u (planner `deb947e8`), 22 in o (`c64cccda`), 33 in o-l1 (`0345d540`) and 28 in c (`1f110d45`). Every time it decided "a single change" for an idea whose research found one outcome. Bundling that decision into change.propose when the research names one outcome would save about 15 to 25 calls per run. Simple work needs less of it. No authority stop is involved: the owner still approves the meaning.
+2. **Record headers in a session.** "header-from-label" (P3) refused a `--action`, `--idea` or `--change` flag 5 times in o-l1, 3 in c (calls 18, 55, 72) and 1 in q (call 33). The `record-header --help` usage lists the flags that a session must drop. A usage print that, in a labelled session, shows only the session form would save about one call per write. Simple work needs no less of it.
+3. **Plain card output.** "output-cut" (P5) came 4 times in o-l1 and 2 times in c (calls 109 and 124). Each is one wasted call. A card line that names "no `2>&1 | head`" at the route command would remove most of them.
+4. **The worker's return.** In run c the planner took the worker's return itself (calls 139 to 141) and spent 3 calls, plus a hand copy, on a step that the worker had already done. A refusal naming the worker would save them and keep the record true. See the deferred list.
+
+## The deferred list
+
+- The bar shortfall (rounds 1 and 2): tool calls 191 against 134; the recurring patterns P5, P6, P9 and P10 (round 2).
+- D-5: a planner's self-close is not checked against an owner yes that names it (a new refusal, outside D7's kinds).
+- P14: the `findings` route does not fold research unit files.
+- The patterns D2 leaves out that recur in group 6: P3 (header-from-label), P10 (a missing drafted entry: q calls 54 and 56), body-form, P4, P11 and P15.
+- U-1: a simple change runs in one session with no hand-ons, as F's work.handed-on allows; the hand-on proof therefore depends on the planner's judgement (run u).
+- U-5 and c #101: tasks ticked by hand (sed, python) instead of `change.execute --tick`.
+- C-4: K accepts `execute.worker --route return` from the planner for a unit handed to a started worker, and nothing stops a unit file from being removed by hand (run c, calls 139 to 141).
+- Q: run q's repeat with the corrected brief (direction in approve-intent) waits for the owner, because the budget is 24 of 30.
+- Candidates 1 to 4 above.

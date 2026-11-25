@@ -2,6 +2,75 @@
 
 Entries are recorded under their task numbers as execution goes. The summary for the owner is written last (task 7.2).
 
+## Summary for the owner
+
+**The result:** all the automated work is done and passes. The unbroken run, the orchestrated sequence and R2a's leftovers have been run live. Two proofs are not shown, and the bar was not met. The session budget is at 24 of 30.
+
+### Fixes and their cases (Automated Evidence)
+
+| Item | Result | Case |
+| --- | --- | --- |
+| 1. The `became` refusal | pass | 1.1, `check-actions` |
+| 2. `--help` and "did you mean" | pass | 2.1 |
+| 3. Value forms in usage | pass | 2.2 |
+| 4. `card-not-read` names `--part N` | pass | 2.3 |
+| 5. Review-template placeholders | pass | 2.4, `check-records` |
+| 6. Card wording | pass | 2.5, the framework render checks |
+| 7. `record-header` guidance | pass | 2.6 |
+| 8. The local default branch | pass | 2.7 |
+| 9. (withdrawn at Plan Review) | — | — |
+| 10. `record-header --body-file` | pass | 3.1 |
+| 11. No worker ritual | pass | 3.2 |
+| 12. Follow-ups once | pass | 3.3 |
+
+Fixes made while the runs went on, each with a no-model case:
+
+- The `becameUnconfirmed` defect found by s-2 (`d6588c7dd`).
+- The follow-up draft fix for D-2 (`901e76080`, `check-actions` group 7).
+- `Osgk-Started` trailers for started sessions, after O-2 failed (`e3723bfa3`, `check-session` group 3).
+
+check-all passed with no failures at every group's commit; the last run took 343.4 s.
+
+### The rounds against the bar (ceremony.md)
+
+| Round | Planner calls (bar 134; d-l2 192) | Recurring "card or text unclear" | C6 rows |
+| --- | --- | --- | --- |
+| 1, s-1 | 247 | 25 of 49 (P1, P3, P5 ×12, P6, P8, P9, P10, P14) | all pass after apparatus fixes (5.2) |
+| 2, s-3 | 191 | 4: P5, P6, P9, P10 | D-2 and D-5 fail; the rest pass |
+
+The bar is not met. Following D7, the rounds stopped after round 2. The D-2 fix landed after s-3 and has its case; the D-5 self-close check is deferred.
+
+### The four proofs (D9)
+
+| Proof | Run | Rows |
+| --- | --- | --- |
+| Reproducibility | 6.1 | two rebuilds give identical results: pass |
+| The unbroken run | u (`deb947e8`, 106 calls) | **U-1 fails**: the planner judged the change simple and ran it in one session, with no hand-ons. **U-5 fails**: a sed tick. U-2 to U-4 and S pass |
+| R2a's leftovers | x1 to x4 | all rows pass |
+| The orchestrated sequence | o, repeated as o-l1 after the K fix | o: O-2 failed. o-l1: all rows pass, with 5 of 5 sessions named |
+| Correction direction | c (`1f110d45`) | C-1 to C-3 pass (C-2 after an apparatus correction). **C-4 fails** as a model error: the worker did group 2, but the planner took its return and copied its entry under the planner's own session |
+| Research direction | q (`69292235`) | **Q-1 to Q-3 fail** on the harness: the brief gave no direction at the one stop that F makes. The brief is fixed; the repeat waits for the owner |
+
+### Command failures (the scan, on every run)
+
+Every hit has a cause and a disposition (S passes on every run).
+
+| Run | Hits | Card or text unclear (recurring) | Model error | Expected, usage or retry | K defect |
+| --- | --- | --- | --- | --- | --- |
+| s-1 | 49 | 25 | 19 | 5 | 0 |
+| s-3 | 29 | 4 (P5, P6, P9, P10) | 15 | 9 | 1 (P14, deferred) |
+| o-l1 | 33 | 13 (P3 ×5, P5 ×4, body-form ×2, P10, P4, P14) | 3 | 17 | 0 |
+| c | 23 | 7 (P3 ×3, P5 ×2, P6, body-form) | 8 | 8 | 0 |
+| q | 10 | 3 (P3, P10 ×2) | 1 | 6 | 0 |
+
+Runs u, x1 to x4 and o are in their own entries below. The recurring patterns and the candidates are on the deferred list in `ceremony.md`.
+
+### Sessions and limits
+
+- 24 sessions used of the hard stop of 30.
+- Not run live: publishing, the GitHub policy and Windows (C7).
+- The failed rows U-1, U-5 and C-4 go back to the planner, as "What follows a result" says. The run q repeat needs about 3 sessions, which passes the report point of 25.
+
 ## 1.1 The `became` refusal (Automated Evidence 1)
 
 - **Change:** `K/bin/lib/route.mjs` gains `becameUnconfirmed`, which reads the idea's follow-ups through `listFollowUps` (origin `idea <slug>`, status `unconfirmed`, committed and drafted). `K/bin/action.mjs` calls it in `meaning written` after `change-records-missing` and before the preflight and either commit, and refuses `follow-up-unconfirmed (stop)`, naming each id with its `./osgk follow-up point …` and `./osgk follow-up drop …` commands, ending "Nothing was committed."
@@ -448,3 +517,10 @@ All four runs pass every row. The hits are usage prints, the driver's stop at th
 
 T reset: `test-env reset` put T back to its fixture `4b92f0018`, and `test-env check` passed with no failures (exit 0).
 - **6.8 checks:** check-all 343.4 s, no failures; `openspec validate pass-offs-proven-live` passes.
+
+## 7.3 Final checks
+
+- check-all: 329.0 s, no failures.
+- `node K/bin/trace.mjs check`: passes (exit 0).
+- `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`: valid.
+- `git diff --check $(git merge-base HEAD main)`: clean.
