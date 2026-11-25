@@ -44,4 +44,4 @@ Not acceptance ready. The evidence does not yet show the roadmap's primary proof
 
 ### Owner decision
 
-Pending. The question is how many more live sessions to spend; the options are in the planner's report of this round. Nothing is routed until the owner answers.
+Owner, 2026-11-25: "I choose A". Option A raises the hard stop from 30 to 36 test sessions and repeats runs u, c and q on the final kit after the corrections. Route: Review Finding 2 and the budget go to Plan Review Stage 2 in this session, then Change Update. The implementation corrections (Review Findings 1 and 3 to 10, Feedback Items 1 and 5) become task group 8, so that one executor does them before the repeats. The corrected delivery returns to this Change Review as round 2.

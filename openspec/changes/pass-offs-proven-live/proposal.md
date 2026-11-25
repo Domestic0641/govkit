@@ -65,7 +65,7 @@ The owner confirmed the meaning below on 2026-11-25, in planner session `ede8ace
 - No publishing or GitHub live run, and no Windows run; both are C7's.
 - No roadmap writes.
 - C6's live-check apparatus is reused, with the lessons applied: a clean environment, a dry run of the apparatus first, and reproducibility first.
-- About 25 test sessions in all.
+- About 25 test sessions in all; raised to a hard stop of 36 by the owner after Change Review round 1 ("I choose A") for the repeats of runs u, c and q.
 
 **Models (owner):**
 
@@ -88,7 +88,7 @@ They are recorded in [`model-roles.yaml`](model-roles.yaml), as C6 did.
 
 - The meaning above, the name `pass-offs-proven-live`, one change, and the model pairs.
 - Change Execute once Plan Review returns the plan stable. The confirmation starts nothing before then.
-- The effect envelope in [`design.md`](design.md): test sessions in T only, about 25 (hard stop at 30); no push before completion; no Windows host; no roadmap writes; no change to today's kit; no installs.
+- The effect envelope in [`design.md`](design.md): test sessions in T only, about 25 (hard stop at 30, raised by the owner to 36 after Change Review round 1); no push before completion; no Windows host; no roadmap writes; no change to today's kit; no installs.
 
 ### What the plan adds to the confirmed meaning
 
@@ -164,7 +164,7 @@ The existing checkers run through `node K/bin/check-all.mjs` (the runner from `s
 
 ### Live proof
 
-In T, rebuilt from K at the tip under test and reset between runs, on the live-check pair (design D7 to D10). About 25 test sessions in all, with a hard stop at 30.
+In T, rebuilt from K at the tip under test and reset between runs, on the live-check pair (design D7 to D10). About 25 test sessions in all, with a hard stop at 30; after Change Review round 1 the owner raised the hard stop to 36 for the repeats of runs u, c and q (group 8 of the tasks).
 
 - **Round 1, then at most round 2: the simple task.** d-l2's brief (C6 `live-check/briefs/run-d-l2.md`) on the same source commit. Rows:
   - the bar: no recurring "card or text unclear" hit, and at most 134 tool calls in the planner session (30% fewer than d-l2's 192);

@@ -9,7 +9,7 @@ The short names are those in [`proposal.md`](proposal.md) and [`design.md`](desi
 - Record each result in `<C>/evidence.md` under its task number. Where a result proves an Automated Evidence or Live item of [`proposal.md`](proposal.md), name that item. Write each entry in one call where the kit allows it.
 - The effect envelope is the one in [`design.md`](design.md), "Effect envelope". Write only under K and `<C>`.
   - Commit no transcript, session file or raw run record. They stay in R.
-  - Count every test session. Run the driver with `R2B_BUDGET=30`, and report to the planner before any run that would start the 26th session.
+  - Count every test session. Run the driver with `R2B_BUDGET=30`, and report to the planner before any run that would start the 26th session. For group 8, the owner raised the hard stop to 36 (`R2B_BUDGET=36`); report to the planner before any run that would pass it.
 - Trace each changed sentence of F in the same commit (D6).
 - New code uses Node built-ins only and K's refusal format (`<code> (<class>): <text>`).
 - Before every driver start, set `OSGK_OPENSPEC_CLI` to the pinned 1.14.1 runtime (the executable `node .openspec-kit/bin/openspec-preflight.mjs` reports). Keep long waits in the background and poll in short calls.
@@ -85,3 +85,27 @@ D8 is the specification.
 - [x] 7.1 Complete `<C>/ceremony.md`: the tables of every run, the candidates with their evidence, and the deferred list (the candidates, the patterns and forms D2 leaves out and the round fixes did not reach, anything the rounds did not reach, and any bar shortfall). Proof: each candidate names its run, session and calls; none proposes skipping an authority stop. Depends on: 6.8.
 - [x] 7.2 Write the summary at the head of `<C>/evidence.md`: the fixes and their cases, the rounds against the bar, the four proofs with their rows, the command-failure table with the recurring patterns, the session count and the limits. Proof: every Automated Evidence and Live item of the proposal is named with its result. Depends on: 7.1.
 - [x] 7.3 Final checks: the checkers, `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`, and `git diff --check $(git merge-base HEAD main)`. Commit. Proof: all pass, recorded. Depends on: 7.2.
+
+## 8. Change Review round 1 corrections and the repeats
+
+`findings.md`, round 1, is the specification, with D4, D8, D9 and the proposal's "What follows a result". The owner raised the hard stop to 36 test sessions ("I choose A"). Do 8.1 to 8.7 before any repeat, so that every repeat runs on the same final K.
+
+- [ ] 8.1 Close the in-session worker path (Review Findings 3 and 4; D4): `./osgk execute.worker` is refused outside a worker session, naming `do-here`; remove the here-return path from `workerReturn` (`K/bin/action.mjs`) and the "started here anyway" text from `renderPacket` (`K/bin/lib/execute.mjs`); a return for a unit handed to a started worker is refused in any other session. Make F's `execute.worker` and `do-here` text agree, traced. Proof: `check-execute` cases: the start refused in a planner or executor session, with nothing written; the C-4 path (a planner taking a worker's unit) refused; the worker's own return unchanged. Depends on: none.
+- [ ] 8.2 The `body-form` refusal prints the template's level-2 headings in order, and the one-call form, so that the next call can be right (Review Finding 7). Proof: the `check-records` `body-form` cases expect the headings. Depends on: none.
+- [ ] 8.3 The ceremony attribution (Review Finding 5; D8): in `A/ceremony.mjs`, attribute each call to the action in force when one session runs several actions in turn, with a `--self-test` case for such a session; recount every run from its stored session file in R, and replace the per-run tables in `ceremony.md`. If the cause cannot be fixed, disclose it for each affected run. Proof: `--self-test` ok; run u's table shows the actions its pass-off table names. Depends on: none.
+- [ ] 8.4 Run q's readiness (Review Finding 8): align `A/rehearsal-turns.mjs` with F (no "Is research needed?" stop); in `run-q.md`, give the direction where F's stop takes it and drop the `## research` message; explain in the evidence entry why the first run q went past its stop point. Proof: `node A/rehearse.mjs` passes run q, with a negative case for each of Q-1 to Q-3. Depends on: none.
+- [ ] 8.5 Run u's brief (Review Finding 2; D9): the open message asks for an independent review of the plan, and no longer calls the idea small; the rest of the brief is unchanged. Rehearse run u. Proof: `rehearse.mjs` passes run u, with a negative case where everything runs in one session and U-1 fails. Depends on: none.
+- [ ] 8.6 The trace row (Review Finding 10): correct the "Why" text of `plan-executable 1–6, 8–9` in `K/trace/table/actions.md`. Proof: `trace.mjs check` passes; the row no longer says "at each task boundary" stays. Depends on: none.
+- [ ] 8.7 Run the checkers. Commit 8.1 to 8.6. Depends on: 8.1 to 8.6.
+- [ ] 8.8 Repeat run u on a rebuild of T from the 8.7 commit, as `u-2`. Pin the fixture commit of that rebuild in `run-u.md`'s header for C7 (Review Finding 9). Score U-1 to U-5, the scan, the count and the pass-off table. Proof: `R/u-2/verify.json`. Depends on: 8.7.
+- [ ] 8.9 Repeat run c on a rebuild, as `c-2`. Score C-1 to C-4, the scan and the count. Proof: `R/c-2/verify.json`. Depends on: 8.8.
+- [ ] 8.10 Repeat run q on a rebuild, as `q-2`. Score Q-1 to Q-3, the scan and the count. Proof: `R/q-2/verify.json`. Depends on: 8.9.
+- [ ] 8.11 Act on the results as "What follows a result" says, inside the hard stop of 36: a K defect gets a no-model case; a failed row returns to the planner. Reset T to its fixture. Proof: the evidence entry lists each result and its action; `test-env check` passes. Depends on: 8.10.
+- [ ] 8.12 The records (Review Findings 1, 6, 7 and 9; Feedback Items 1 and 5). Rewrite the summary at the head of `evidence.md`:
+  - which of the four roadmap proofs are shown and which failed, first and in plain words;
+  - each run's K commit;
+  - the verdicts changed by verifier corrections made after results were seen, stated together (s-1 D-1 and D-2, C-2);
+  - one check-all timing.
+
+  Reconcile `ceremony.md` with `evidence.md` on s-1's rows. Name `body-form` as a D3 regression in the summary and the deferred list. Proof: no contradiction between the two records on any row; every Automated Evidence and Live item is named with its latest result. Depends on: 8.11.
+- [ ] 8.13 Final checks: the checkers, `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`, and `git diff --check $(git merge-base HEAD main)`. Commit. Proof: all pass, recorded. Depends on: 8.12.

@@ -58,3 +58,16 @@ Checked each correction against its finding and the passages it touches: the fix
 - **Acceptance preview:** Automated Evidence 1 to 8 and 10 to 12 each map to a task's no-model cases (9 withdrawn, on the deferred list). The live proof maps to groups 5 and 6 and their rows. Human Acceptance 1 is the owner reading the summary at the head of `evidence.md`; it is not inferred.
 - **Execution authority:** the owner's confirmation of the change ("Approve the balanced version and the roadmap edit first; Please proceed; Roadmap is updated"), which under Change Initiate's confirmation grant approves the effect envelope and Change Execute of the stable reviewed plan. No owner question is pending.
 - **Next:** start Change Execute in a fresh session (executor `claude-bridge/claude-opus-5-5` low, from `model-roles.yaml`).
+
+## Round 3 (new count 1): Change Review round 1 finding and owner decision
+
+### Entry
+
+A finding passed from Change Review round 1 (`findings.md`, Review Finding 2) and the owner's decision on the round 1 packet ("I choose A"), in the change's planner session. The owner direction starts a new count.
+
+### Stage 2
+
+- **Review Finding 2 (run u cannot produce pass-offs):** accepted as a plan defect. D9 assumed a default pattern with separate sessions, but F lets a simple change run in one session, and the idea was simple. Correction inside protected meaning: the proof's obligation stays; run u's brief adds the owner's request for an independent plan review, which makes the change not simple under `review.isolation`.
+- **The budget:** a change to protected meaning (the owner's "about 25", hard stop 30). The owner approved it: hard stop 36 for the repeats of runs u, c and q.
+- **Minimum sufficiency:** the obligations are unchanged and the approach is the same. Group 8 adds only the corrections Change Review found and one repeat of each failed proof. Run x is not repeated: its rows passed, and the record states which K it ran on (Review Finding 9).
+- **Change Update:** applied in this session. Changes: proposal (budget), design D9 (run u, "Not a simple change") and D10 (budget), tasks (budget rule and group 8). Expected coverage of the return: `bounded`.
