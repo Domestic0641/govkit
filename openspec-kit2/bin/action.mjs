@@ -12,7 +12,7 @@ import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
-import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
+import {caller, currentState, isReady, store, withHostCache} from './lib/session-adapter.mjs';
 import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
@@ -21,10 +21,10 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, renderPacket, unitReturn, applyFold, draftedEntries, rel as relOf} from './lib/execute.mjs';
+import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
-import {findSessions, doReturn, startRun, readSession} from './session.mjs';
+import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
@@ -35,7 +35,7 @@ import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
-import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
@@ -44,12 +44,14 @@ import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-u
 import {readAt, git, draftPaths} from './lib/git-store.mjs';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>]';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> --tick <task> | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--continue', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -145,6 +147,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const lc = labelCheck(label, {action, target, lineage: lin.names});
   if (!lc.ok) throw new Refusal(lc.message);
   // C5 D4: execute.worker's unit comes from --unit or the stored state; its packet from the worktree's plan, never reconstructed
+  if (action === 'execute.worker' && state?.profile !== 'worker') throw new Refusal(workerOnly(name));   // R2b D4: in-session work stays in change.execute
   if (action === 'execute.worker') { unit = unit ?? state?.unit ?? null; if (!unit) throw new Refusal(unitTasks(null, name, '').message); }
   const ad = action === 'change.complete' ? admitComplete({place, name, env}) : admitChange({place, action, name, env, after: ['change.execute', 'execute.worker'].includes(action) ? o => admitExecute({...o, name}) : null});   // C6 D1
   if (!ad.ok) throw new Refusal(ad.message);
@@ -182,7 +185,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
+    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -240,11 +243,37 @@ export const RELAY_WHERE = {
 // C5 D9: tasks done needs every task ticked and a drafted entry of the tests run before the commit (kind evidence, task none).
 // The accepted or narrowed lines of a disposition entry, by their of value (e.g. "review 3 line 1").
 const reworkLines = d => { const out = []; for (const sec of bodyOf(d).split(/\n(?=### )/).slice(1)) { const of = (sec.match(/^of: (.+)$/m) ?? [])[1], disp = (sec.match(/^- \*\*Disposition\*\*: ?(.*)$/m) ?? [])[1] ?? ''; if (of && /^(accepted|narrowed)\b/i.test(disp.trim())) out.push(of.trim()); } return out; };
-export function tasksDoneCheck(wt, name) {
+// R2b D4: a task of a unit handed to a worker session of this execution has its evidence entry drafted by that worker (or a
+// replacement worker for the unit); another session's drafted entry for it refuses tasks done, unless the worker stopped without a
+// return and the entry records the unit blocked. A worker of this execution: one whose entries are not already committed at HEAD.
+export function unitTakenCheck(wt, name, sessions = []) {
+  const F = `openspec/changes/${name}`, committed = new Set();
+  for (const f of ['ledger.md']) { try { for (const e of parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${F}/${f}`], {soft: true}) ?? '').entries) committed.add(String(getH(e, 'session') ?? '').trim()); } catch { /* none */ } }
+  const workers = sessions.filter(s => s.profile === 'worker' && s.unit && !committed.has(s.reference)), unitOf = s => String(s.unit).split(',').map(x => x.trim());
+  if (!workers.length) return null;
+  const atHead = new Set(); try { for (const e of parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${F}/ledger.md`], {soft: true}) ?? '').entries) atHead.add(numOf(e)); } catch { /* none */ }
+  const drafted = draftedEntries(wt, name).filter(d => !(d.where === 'ledger.md' && atHead.has(d.number)));
+  const bad = [];
+  for (const w of workers) for (const t of unitOf(w)) for (const d of drafted.filter(d => d.task === t && d.session && d.session !== w.reference)) {
+    if (workers.some(o => o.reference === d.session && unitOf(o).includes(t))) continue;   // a replacement worker for the unit
+    const stopped = w.state !== 'running' && !drafted.some(x => x.task === t && x.session === w.reference);
+    if (stopped && /^(blocked|partly done)$/.test(d.outcome)) continue;   // the worker stopped without a return; the unit recorded blocked
+    bad.push(`task ${t} (entry ${d.number} in ${d.where}, session ${d.session}; unit handed to worker ${w.reference})`);
+  }
+  return bad.length ? `unit-taken-by-caller (stop): ${bad.join('; ')}: a unit handed to a worker session is drafted by that worker, and its return is read from its unit file; the entry was drafted in another session. Restore the worker's own entry, or record the unit blocked if the worker stopped without returning. Nothing was committed.` : null;
+}
+export function tasksDoneCheck(wt, name, sessions = []) {
+  const taken = unitTakenCheck(wt, name, sessions);
+  if (taken) return taken;
   const F = join(wt, `openspec/changes/${name}`);
   let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
   const open = readTasks(t).filter(x => !x.done).map(x => x.id);
   if (open.length) return `tasks-open (retry-safe): task${open.length === 1 ? '' : 's'} ${open.join(', ')} ${open.length === 1 ? 'is' : 'are'} not ticked. tasks done is taken when every task is verified and ticked (osgk change.execute ${name} --tick <task>); otherwise take blocked. Nothing was committed.`;
+  // R2b 8.11 (runs u-2 and c-2: ticks made by editing tasks.md were accepted): a task ticked since HEAD needs what `--tick`
+  // requires, a drafted evidence entry for it whose Verification begins with "pass"
+  const tickedAtHead = new Set(readTasks(git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/tasks.md`], {soft: true}) ?? '').filter(x => x.done).map(x => x.id));
+  const ds = draftedEntries(wt, name), unverified = readTasks(t).filter(x => x.done && !tickedAtHead.has(x.id) && !ds.some(d => d.task === x.id && verified(d))).map(x => x.id);
+  if (unverified.length) return `tick-unverified (retry-safe): task${unverified.length === 1 ? '' : 's'} ${unverified.join(', ')} ${unverified.length === 1 ? 'is' : 'are'} ticked with no drafted evidence entry whose Verification begins with "pass". A tick is made only by osgk change.execute ${name} --tick <task>, after verify-units; untick the box, verify the entry, then tick with that command. Nothing was committed.`;
   const was = git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/ledger.md`], {soft: true}) ?? '';
   let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
   const old = new Set(parseRecord(was).entries.map(e => numOf(e)));
@@ -323,7 +352,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const ad = done ? admitComplete({place, name, env}) : admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   const exec = action === 'change.execute', afterArchive = done && !archiveState(ad.wt, name).active;   // C6 D1: the blocked route after archive-change
-  if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name); if (td) throw new Refusal(td); }
+  if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name, (() => { try { return find(target).sessions ?? []; } catch { return []; } })()) ?? followUpCheck({repo: place.primary, wt: ad.wt, name}); if (td) throw new Refusal(td); }
   if (exec && r.name === 'blocked') { const bc = blockedCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   // C6 D6: review.dispose's routes: the disposition, the reach and the round; rework's execution approval; resume's raising action;
   // execution-stop before a route to the plan or earlier
@@ -342,7 +371,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     const out = []; let made = null;
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
-      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
+      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, started: startedUnnamed(ad.wt, `change ${name}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
       try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive || !!ds?.stopped, exclude: afterArchive ? draftPaths(ad.wt) : []}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(...(ds?.lines ?? []), `committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
@@ -509,6 +538,8 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     if (lu) throw new Refusal(lu);
     const crm = changeRecordsMissing({repo, wt: wt.path, name: change, slug, files: prep.files, approval, ideasRef: ideasRead(repo)?.ref ?? null});
     if (crm) throw new Refusal(crm);
+    const bu = becameUnconfirmed({repo, slug});   // R2b D1
+    if (bu) throw new Refusal(bu);
     // G9 (C4 design D3): the ordinary preflight before commit 1, OpenSpec's lines kept
     const pf = preflight({repo: wt.path, change, env});
     if (!pf.ok) throw new Refusal(`preflight-failed (stop): openspec-preflight (ordinary) in ${wt.path}: ${pf.failure}. Nothing was committed on either branch.`);
@@ -571,7 +602,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
-      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
+      const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, started: startedUnnamed(wt.path, `change ${change}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
       try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       approval = made1;
       out.push(`committed ${made1} on change/${change} in ${wt.path} (the approval commit): ${msg1.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`);
@@ -582,7 +613,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!prep.files.length) out.push(`nothing committed${mw ? ' on ideas' : ''}: route "${r.name}" has no ${mw ? 'idea ' : ''}draft to commit.`);
   else {
     const researchLine = folded ? `research.execute ${folded.choice}` : null;
-    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, writes: [...prep.files.flatMap(f => f.added), ...(followUp ? followUp.split(', ').map(x => `follow-ups/${x}`) : [])], destination: away ? `${to} ${entry}` : null, direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
+    const msg = message({action, route: r, decided: dec, slug, reference: me.reference, started: startedUnnamed(repo, label?.target ?? `idea ${slug}`, me, env, action), writes: [...prep.files.flatMap(f => f.added), ...(followUp ? followUp.split(', ').map(x => `follow-ups/${x}`) : [])], destination: away ? `${to} ${entry}` : null, direction: made1 ? null : state?.pendingDirection ?? null, context: [made1 ? null : state?.pendingContext, researchLine, plan.line].filter(Boolean).join('; ') || null});
     let c; try { c = commit({repo, files: prep.files, msg, beforeUpdate}); } catch (e) {
       const stands = made1 ? ` The commit ${made1} on change/${change} stands; run the route again to make only the commit on ideas.` : '';
       if (e.refusal) throw new Refusal(e.message + stands); throw e;
@@ -728,9 +759,11 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
   return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
 }
 
-// execute.worker's route `return` (C5 D4): each task of the unit has a drafted evidence entry with an outcome; nothing is
-// committed. Here (the executor's own session): the entries are in ledger.md and the label goes back to change.execute, whose
-// card is reissued. Apart (a worker session): the entries are in the unit file, and `session return` hands back to change.execute.
+// R2b D4: execute.worker, start and return, runs only in a session with the profile worker; a unit kept in this session is done
+// under change.execute's do-here, with no execute.worker start or return.
+const workerOnly = name => `worker-only (retry-safe): ./osgk execute.worker runs only in a worker session that change.execute started apart. A unit kept in this session is done under change.execute's do-here: draft one evidence entry per task in openspec/changes/${name}/ledger.md under change.execute, with no execute.worker start or return. Nothing was written.`;
+// execute.worker's route `return` (C5 D4): each task of the unit has an evidence entry with an outcome, drafted in its unit file
+// by this worker session; nothing is committed, and `session return` hands back to change.execute.
 export function workerReturn({routeName, cwd, env, me, find, launch}) {
   if (routeName !== 'return') throw new Refusal(`no-such-route (stop): execute.worker has one route, "return". Nothing was written.`);
   if (!me.reference) throw new Refusal('no-session (stop): a route runs inside the session that started the action.');
@@ -738,17 +771,15 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
   const lc = labelCheck(label, {action: 'execute.worker', target: label?.target ?? '', route: true});
   if (!lc.ok) throw new Refusal(lc.message);
   if (!/^change \S+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): execute.worker works for a change, not ${label.target}. Nothing was written.`);
-  const name = label.target.slice(7), unit = state?.unit ?? null, here = (state?.profile ?? 'planner') !== 'worker';
+  const name = label.target.slice(7), unit = state?.unit ?? null;
+  if (state?.profile !== 'worker') throw new Refusal(workerOnly(name));
   if (!unit) throw new Refusal(`no-unit (stop): this session's stored state names no unit; start the action with ./osgk execute.worker ${name} --unit <tasks>. Nothing was written.`);
   let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, name).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
-  const r = unitReturn(wt, name, unit, {here});
+  const r = unitReturn(wt, name, unit);
   if (!r.ok) throw new Refusal(r.message);
+  const other = r.entries.filter(e => e.session && e.session !== me.reference);
+  if (other.length) throw new Refusal(`unit-elsewhere (stop): unit ${unit} was taken in another session (${other.map(e => `task ${e.task}, entry ${e.number}, session ${e.session}`).join('; ')}); a worker returns only the entries it drafted itself. Nothing was written.`);
   const out = [`execute.worker return: unit ${unit}, ${r.entries.map(e => `${e.task} ${e.outcome} (entry ${e.number})`).join(', ')} in ${relOf(name, r.where)}; nothing committed (change.execute verifies and ticks; its route tasks done commits them).`];
-  if (here) {
-    const s2 = startChange({action: 'change.execute', name, cwd, env, me, find});
-    out.push('here: the label is back in change.execute; go on at verify-units.', s2.output);
-    return {output: out.join('\n'), exit: 0, commit: null, next: s2};
-  }
   const rr = launch.doReturn(['--action', 'change.execute', '--covered-by', `route return of execute.worker for ${label.target}`], {env, cwd});
   const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
   out.push(`apart: return ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`, ...(rr.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code}: ${x.fix}`),
@@ -824,10 +855,14 @@ export async function stepCommand({action, rest, si, env = process.env, cwd = pr
   return {out: r.output, exit: r.exit ?? 0};
 }
 
-export function main(argv, env = process.env) {
+// One command, one cache of the harness's answers (R2b): a route or a start looks up the target's sessions several times.
+// The session adapter clears it on any call that may change what the harness shows.
+export function main(argv, env = process.env) { return withHostCache(() => mainNow(argv, env)); }
+function mainNow(argv, env) {
   const [action, ...rest] = argv;
   if (!action || action === 'help' || action === '--help') return {out: USAGE};
   if (!ACTIONS.includes(action)) throw new Refusal(`not-built (stop): osgk ${action} is not built yet.`);
+  if (rest[0] === 'help' || rest.includes('--help')) return {out: USAGE};   // R2b D2.1
   if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const pi = rest.indexOf('--part');
   if (pi >= 0) {
@@ -856,7 +891,7 @@ export function main(argv, env = process.env) {
       else if (x === '--continue') { cont = v ?? ''; i++; }
       else if (x === '--reset') { reset = {...(reset ?? {}), to: v}; i++; }
       else if (x === '--reason') { reset = {...(reset ?? {}), reason: v}; i++; }
-      else throw new Refusal(`unexpected argument "${x}"\n${USAGE}`, 2);
+      else throw new Refusal(`unexpected argument "${x}"${didYouMean(x, ROUTE_OPTIONS)}\n${USAGE}`, 2);
     }
     if (!name) throw new Refusal(`--route needs a route name\n${USAGE}`, 2);
     if (reset && !reset.to) throw new Refusal(`--reason goes with --reset fresh\n${USAGE}`, 2);
@@ -875,7 +910,7 @@ export function main(argv, env = process.env) {
   const drop = new Set([...(ui >= 0 ? [ui, ui + 1] : []), ...(oi >= 0 ? [oi, oi + 1] : []), ...(ii >= 0 ? [ii, ii + 1] : [])]);
   const left = rest.filter((_, i) => !drop.has(i));
   const unknown = left.find(x => x.startsWith('--') && x !== '--full');
-  if (unknown) throw new Refusal(`unknown option "${unknown}"\n${USAGE}`, 2);
+  if (unknown) throw new Refusal(`unknown option "${unknown}"${didYouMean(unknown, USAGE)}\n${USAGE}`, 2);
   const slugs = left.filter(x => !x.startsWith('--'));
   if (ideaSlug) { if (slugs.length) throw new Refusal(`review.dispose takes a change name or --idea <slug>, not both\n${USAGE}`, 2); return {out: start({action, slug: ideaSlug, target: `idea ${ideaSlug}`, full: left.includes('--full'), owner, env}).output}; }
   if (!slugs.length && LABEL_NAMED.includes(action)) slugs.push(nameFromLabel(action, env, USAGE));
@@ -886,7 +921,7 @@ export function main(argv, env = process.env) {
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   // Step 0 of a start, a --part call and a route (D2, D8): where the output goes (D10).
   const argv = process.argv.slice(2);
-  if (ACTIONS.includes(argv[0]) && argv.length > 1) {
+  if (ACTIONS.includes(argv[0]) && argv.length > 1 && argv[1] !== 'help' && !argv.includes('--help')) {   // the usage needs no whole-output check (R2b D2.1)
     const t = outputTarget();
     if (!t.ok) {
       const line = outputCutLine(t.where, argv) + '\n';

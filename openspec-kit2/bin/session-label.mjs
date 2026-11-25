@@ -8,7 +8,7 @@ import {caller, currentState, isReady, store} from './lib/session-adapter.mjs';
 import {parseLabel, labelText, sessionName} from './lib/label.mjs';
 
 const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'node bin/session-label.mjs';
-const USAGE = `usage: ${NAME} [show] | set <label lines, as arguments or on standard input> | clear`;
+const USAGE = `usage: ${NAME} [show] | set <label lines, as arguments or on standard input> | clear (--help prints this)`;
 const refuse = (line, code = 1) => { const c = contractBlock('session-label'); console.error(line + (c ? `\n${c}` : '')); process.exit(code); };
 
 const [verb = 'show', ...args] = process.argv.slice(2);

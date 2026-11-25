@@ -14,8 +14,9 @@ import {worktreeVerify} from './lib/change-place.mjs';
 import {findSessions, readSession} from './session.mjs';
 import {caller} from './lib/session-adapter.mjs';
 import * as AD from './lib/session-adapter.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/execution-stop.mjs <name> --disposition <entry> [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/execution-stop.mjs <name> --disposition <entry> [--repo <path>] [--json] (--help prints this)';
 // The sessions with their record files; close stops and archives (an execution-stop closes a running session too).
 export function runStop({name, disposition, cwd = process.cwd(), env = process.env, find = null, close = null}) {
   const place = placement(cwd);
@@ -36,7 +37,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     if (a === '--json') continue;
     if (a === '--repo' && argv[i + 1] !== undefined) { cwd = argv[++i]; continue; }
     if (a === '--disposition' && argv[i + 1] !== undefined) { disposition = argv[++i]; continue; }
-    if (a.startsWith('--')) { console.error(`unknown argument "${a}"\n${usage}`); process.exit(2); }
+    if (a.startsWith('--')) { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
     pos.push(a);
   }
   if (pos.length !== 1 || !/^\d+$/.test(disposition ?? '')) { console.error(usage); process.exit(2); }

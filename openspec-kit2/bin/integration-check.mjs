@@ -10,8 +10,9 @@ import {withContract, asCommand} from './lib/contract.mjs';
 import {runCheck, renderCheck, exitCodeForStatus} from './lib/integration-check.mjs';
 import {storePath} from './lib/practice-store.mjs';
 import {existsSync} from 'node:fs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/integration-check.mjs [--tree <tree> --default <commit> [--parent <commit>] [--name <change> | --practice <file>]] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/integration-check.mjs [--tree <tree> --default <commit> [--parent <commit>] [--name <change> | --practice <file>]] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/integration-check.mjs'), 'integration-check');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -20,7 +21,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--json') { json = true; continue; }
     const k = keys[argv[i]];
-    if (!k || argv[i + 1] === undefined) { console.error(`unknown argument "${argv[i]}"\n${usage}`); process.exit(2); }
+    if (!k || argv[i + 1] === undefined) { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
     o[k] = argv[++i];
   }
   if ((o.tree && !o.defaultCommit) || (!o.tree && (o.defaultCommit || o.parent || o.name || o.practice)) || (o.name && o.practice)) { console.error(`--tree and --default go together, and --name or --practice needs them\n${usage}`); process.exit(2); }

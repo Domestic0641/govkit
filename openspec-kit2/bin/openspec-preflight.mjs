@@ -10,6 +10,7 @@ import {pathToFileURL} from 'node:url';
 import {realpathSync, existsSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 import * as O from './lib/openspec.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 // The preflight. Returns {ok, mode, version, failure?, schemaName?, artifactPaths?, isPlanningComplete?}.
 export function preflight({repo = process.cwd(), change, bootstrap = false, env = process.env}) {
@@ -34,7 +35,7 @@ export const render = r => r.ok
       ...Object.entries(r.artifactPaths).map(([k, a]) => `- ${k}: ${a.outputPath}${a.existingOutputPaths?.length ? '' : ' (not written yet)'}`)] : [])].join('\n')
   : `preflight-failed (stop): openspec-preflight (${r.mode}): ${r.failure}`;
 
-const USAGE = 'usage: osgk openspec-preflight [--bootstrap] --change <name> [--repo <path>] [--json]';
+const USAGE = 'usage: osgk openspec-preflight [--bootstrap] --change <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const a = process.argv.slice(2), o = {repo: process.cwd(), bootstrap: false, change: null};
   for (let i = 0; i < a.length; i++) {
@@ -42,7 +43,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     else if (a[i] === '--bootstrap') o.bootstrap = true;
     else if (['--change', '--repo'].includes(a[i]) && a[i + 1] !== undefined) { o[a[i].slice(2)] = a[++i]; }
     else if (a[i] === 'help' || a[i] === '--help') { console.log(USAGE); process.exit(0); }
-    else { console.error(`unknown argument "${a[i]}"\n${USAGE}`); process.exit(2); }
+    else { console.error(`unknown argument "${a[i]}"${didYouMean(a[i], USAGE)}\n${USAGE}`); process.exit(2); }
   }
   if (!/^[a-z0-9][a-z0-9.-]*$/.test(o.change ?? '')) { console.error(`--change <name> is needed\n${USAGE}`); process.exit(2); }
   const r = preflight(o);

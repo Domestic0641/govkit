@@ -23,14 +23,15 @@ const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> 
    or: ${NAME} return [--target "<target>" [--commit <sha>] [--action <action id> [--approval "<owner's words>" | --covered-by "<owner act>"]]] [--text-file <file> --by <owner|agent>] [--json]
    or: ${NAME} wait <reference>... [--ceiling <minutes>] [--json]
    or: ${NAME} close [<reference>] [--owner-words "<owner's words>"] [--after-wait] [--json]
-   or: ${NAME} branch <reference> <start's options without --profile> [--json]`;
+   or: ${NAME} branch <reference> <start's options without --profile> [--json] (--help prints this)`;
 const NOT_BUILT = [];
 const NO_RECORD = 'not found: the session has stored no state';
 
 // One session, as `read` returns it. `me` is the caller, whose session file is known.
-export function readSession(reference, me = caller(), env = process.env) {
+// {reply: false} leaves out the last reply (lastReply undefined), which costs a read of the session's log.
+export function readSession(reference, me = caller(), env = process.env, {reply = true} = {}) {
   const self = me.reference === reference && !!me.file;
-  const h = hostSession(reference, env);
+  const h = hostSession(reference, env, {listed: true});
   const file = self ? me.file : (h.state === 'missing' ? null : findSessionFile(reference, h.place, env));
   let state = self ? currentState(me, env).state : currentState({reference, file}, env).state;
   // C4 D6: a reviewer stores nothing; its profile, target and action are Paseo's label copy and its name, and it says so
@@ -42,7 +43,7 @@ export function readSession(reference, me = caller(), env = process.env) {
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null, ...(state?.unit !== undefined ? {unit: state.unit} : {}),
     ...(state?.freshFor ? {freshFor: state.freshFor} : {}), ...(state?.replaces ? {replaces: state.replaces} : {}),
     ...(state?.coveredBy ? {coveredBy: state.coveredBy} : {}), ...(state?.restartReason ? {restartReason: state.restartReason} : {}),
-    lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null,
+    ...(reply ? {lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null} : {}),
     record: reviewer ? REVIEWER_RECORD : file && (self || state) ? file : NO_RECORD,
   };
 }
@@ -83,14 +84,37 @@ function trailerSessions(repo, target) {
 // An open planner session of the target: running or idle, labelled for it, profile planner, and not marked closing.
 export const openPlanner = (s, target, env = process.env, names = [target]) => (s.state === 'running' || s.state === 'idle') && (s.label?.target === target || names.includes(s.label?.target))
   && s.profile === 'planner' && !AD.marked(s.reference, 'closing', env);
+// R2b O-2: the sessions this session started for the target (and its lineage) that no commit names yet, as Osgk-Session
+// or Osgk-Started: the route commit names them, so that workers and reviewers are found from the commits. [] on any failure.
+// Only the actions that start sessions for their work look (STARTERS): the others' routes read no session.
+export const STARTERS = new Set(['idea.research', 'review.planning', 'change.execute', 'review.delivery', 'review.dispose']);
+export function startedUnnamed(repo, target, me = caller(), env = process.env, action = null) {
+  if (!me?.reference || !target || (action && !STARTERS.has(action))) return [];
+  return AD.withPaseoCache(() => startedUnnamedNow(repo, target, me, env));
+}
+function startedUnnamedNow(repo, target, me, env) {
+  try {
+    const t = target.replace('/', ' ');
+    const named = new Set((git(repo, ['log', '--all', '--format=%(trailers:key=Osgk-Session,valueonly,separator=%x1e)%x1e%(trailers:key=Osgk-Started,valueonly,separator=%x1e)'], {soft: true}) ?? '')
+      .split(/[\x1e\n]/).map(l => l.trim().split(/\s+/)[1]).filter(Boolean));
+    let names = [t]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, t).names; } catch {}
+    // only the label copies no commit names are read, so a route whose sessions are all named reads none
+    const refs = [...new Set(names.flatMap(n => hostByTarget(n, env)))].filter(r => r !== me.reference && !named.has(r));
+    return refs.map(r => readSession(r, me, env, {reply: false})).filter(s => s.startedBy === me.reference)
+      .map(s => ({profile: s.profile ?? (['worker', 'executor', 'reviewer'].find(x => AD.hasLabel(s.reference, 'osgk-profile', x, env)) ?? 'session'), reference: s.reference}));
+  } catch { return []; }
+}
 export function findSessions(target, repo = process.cwd(), me = caller(), env = process.env) {
+  return AD.withPaseoCache(() => findSessionsNow(target, repo, me, env));
+}
+function findSessionsNow(target, repo, me, env) {
   // the lineage (C4 D1): a change and its idea are one target, so the sessions of each name are read
   let names = [target]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, target).names; } catch {}
   const fromCommits = names.flatMap(n => trailerSessions(repo, n));
   const refs = new Set([...fromCommits.map(s => s.reference), ...names.flatMap(n => hostByTarget(n, env))]);
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
-    const s = readSession(ref, me, env);
+    const s = readSession(ref, me, env, {reply: false});
     // C5 D5: a worker or executor launched moments ago may have no readable state yet; its label copy names the profile, so
     // execution-stop does not miss it (a planner still needs its request too: Sb task 1.2)
     const copied = s.profile ?? c?.profile ?? (s.state === 'missing' ? null : ['worker', 'executor'].find(x => AD.hasLabel(ref, 'osgk-profile', x, env)) ?? null);
@@ -112,7 +136,7 @@ export function main() {
   const unknown = argv.find((a, i) => a.startsWith('--') && !['--json', '--repo', '--help'].includes(a));
   if (!op || op === 'help' || argv.includes('--help')) { console.log(withContract(USAGE, 'session')); process.exit(op || argv.includes('--help') ? 0 : 2); }
   if (OPS[op]) return OPS[op](argv.slice(argv.indexOf(op) + 1));
-  if (unknown) refuse(`unknown option ${unknown}\n${USAGE}`, 2);
+  if (unknown) refuse(`unknown option ${unknown}${didYouMean(unknown, USAGE)}\n${USAGE}`, 2);
   if (NOT_BUILT.includes(op)) refuse(`not-built (stop): osgk session ${op} is not built yet.`);
   if (op === 'read') {
     const me = caller(), ref = rest[0] ?? me.reference;
@@ -166,7 +190,7 @@ export function overview(repo) {
   return {repository: top, entries: entries.map(e => {
     const f = findSessions(`${e.kind} ${e.name}`, top);
     const pl = f.planner ? f.sessions.find(s => s.reference === f.planner) : null;
-    return {...e, status: statusOf(top, e.kind, e.name), planner: pl ? {reference: pl.reference, name: pl.name, state: pl.state, lastReply: pl.lastReply} : null, plannerNote: f.plannerNote};
+    return {...e, status: statusOf(top, e.kind, e.name), planner: pl ? {reference: pl.reference, name: pl.name, state: pl.state, lastReply: pl.state === 'idle' || pl.state === 'closed' ? hostLastReply(pl.reference, [NO_RECORD, REVIEWER_RECORD].includes(pl.record) ? null : pl.record) : null} : null, plannerNote: f.plannerNote};
   })};
 }
 export function showOverview(v) {
@@ -710,6 +734,7 @@ function closeSelf(ref, name, env = process.env) {
 }
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {didYouMean} from './lib/suggest.mjs';
 
 // branch: start's checks, then the adapter is asked to copy the session. The Paseo adapter cannot.
 export function doBranch(argv, {env = process.env, cwd = process.cwd()} = {}) {

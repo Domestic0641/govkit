@@ -22,6 +22,7 @@ of: <what this entry reviewed: entry numbers of this ledger or the idea ledger, 
 
 ## Coverage and rigor
 The reviewed commit and the baseline. Why this coverage and rigor (rule review.rigor), with the evidence for scope, risk, complexity, uncertainty, reversibility, invalidated claims, credible alternatives and direct provability. The round number within the current count: round 1 opens a count, each later round in the count follows one correction, and owner direction starts a new count at 1; the first review of a complete delivery opens a new count of its own, which a plan review entered for a delivery finding carries.
+reviewed commit: <commit>
 
 ## Isolation
 Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the selection source (an owner-named pair, or the role and tier through model-roles); the selected pair after validation; the requested pair sent to the harness; the actual pair the harness independently reported or observed, or "unknown" when no independent source exposes it (neither the selection nor matching selected and requested values establish it); any override, frozen-condition conflict, unsupported choice or request mismatch; the validation report reviewer-dispatch returned; for a flagged result, the decision (usable, with the format problems as limitations; or unusable, with the reason); the containment limits disclosed with the result. Whether the presiding session executed the delivery under review, which is allowed only for a simple change: if it did, say that this review was not independent.
@@ -34,6 +35,13 @@ One per reviewed step and per incoming item, in step order; each a readable sect
 - **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
 - An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
 - **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
+
+### <step label> · <what was checked>
+One section per review step the card names, in card order, each headed by the step's label.
+of: <entry numbers, or the artifact entry and version>
+- **Step and product**: <the step label and what was checked, at which commit>
+- **Reference**: <what it was checked against>
+- **Result**: pass | corrected <what was found, what changed, attempts> | open <claim, evidence, confidence, smallest remedy, affected surface>
 
 ## Limitations
 What was not checked and why.

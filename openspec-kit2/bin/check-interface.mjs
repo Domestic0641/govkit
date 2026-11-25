@@ -659,8 +659,10 @@ await group(8, 'the overview: two ideas and two changes, the status from the led
     props: Object.fromEntries(cat.def(record, kind).props.map(q => [q.name, q.values[0] ?? 'v'])), ...extra});
   const put = (branch, path, text) => { g(repo, 'checkout', '-q', branch); mkdirSync(join(repo, dirname(path)), {recursive: true}); writeFileSync(join(repo, path), text); g(repo, 'add', '.'); g(repo, 'commit', '-qm', `add ${path}`); g(repo, 'checkout', '-q', 'main'); };
   g(repo, 'worktree', 'remove', '--force', w.repo.wt);
+  const onBranch = g(repo, 'symbolic-ref', '--short', 'HEAD').stdout.trim(); g(repo, 'checkout', '-q', '--detach');   // R2b D2.9: a detached primary checkout gives no default
   let r = w.op('anyone', ['find'], repo);
   expect(p, r.status === 1 && /^records-unreadable \(stop\): .*default branch unknown/.test(r.err), `no default branch: ${first(r)}`);
+  g(repo, 'checkout', '-q', onBranch);
   g(repo, 'remote', 'set-head', 'origin', 'main');
   let led = R.appendEntry(cat, null, {...spec('change-ledger', 'origin', {change: 'add-x'}), props: {...spec('change-ledger', 'origin', {}).props, idea: 'none'}}).text;
   put('change/add-x', 'openspec/changes/add-x/ledger.md', led);
@@ -879,6 +881,63 @@ await group(11, 'osgk help prints the entry table of A2, each action marked buil
     expect(p, !!line && line.includes(built.includes(action) ? ' built ' : 'not built'), `help marks ${action} wrongly: ${line}`);
   }
   expect(p, r.stdout.includes('Not entered on owner direction: ' + ET.NOT_OWNER_ENTRIES.join(', ')), 'help lacks the "Not entered" line');
+  return p;
+});
+
+// R2b D2.1 (Automated Evidence 2): --help and help on every command and action print the usage and exit 0; an unknown command
+// or option names the nearest known one within edit distance 2
+await group(12, '--help and help on every command and action; "did you mean" for an unknown command and an unknown option', async () => {
+  const p = [], OS = await imp('bin/osgk.mjs'), AC = await imp('bin/action.mjs');
+  const cwd = join(TMP, 'g12-repo'); mkdirSync(cwd, {recursive: true}); spawnSync('git', ['init', '-q', cwd]);
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  for (const c of [...Object.keys(OS.COMMANDS), ...OS.ACTION_IDS]) for (const h of ['--help', 'help']) {
+    const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), c, h], {cwd, env, encoding: 'utf8', timeout: 20000});
+    const out = `${r.stdout}${r.stderr}`;
+    expect(p, r.status === 0 && /usage:/.test(r.stdout) && out.includes('(--help prints this)'), `osgk ${c} ${h}: exit ${r.status}, ${out.split('\n')[0].slice(0, 140)}`);
+  }
+  // R2b round 1 (s-1 hits 13 and 19): --help after a subcommand is a usage request, and add's usage names the note's headings
+  for (const h of ['--help', 'help']) {
+    const sub = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'follow-up', 'add', h], {cwd, env, encoding: 'utf8', timeout: 20000});
+    expect(p, sub.status === 0 && /usage:/.test(sub.stdout) && sub.stdout.includes('## Primary target, ## Why it matters') && !/unknown option/.test(sub.stderr), `osgk follow-up add ${h}: exit ${sub.status}, ${`${sub.stdout}${sub.stderr}`.split('\n')[0].slice(0, 140)}`);
+  }
+  const top = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), '--help'], {cwd, env, encoding: 'utf8'});
+  expect(p, top.status === 0 && top.stdout.split('\n')[0].includes('(--help prints this'), `osgk --help: ${top.stdout.split('\n')[0]}`);
+  const cmd = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'worktre', 'path', 'x'], {cwd, env, encoding: 'utf8'});
+  expect(p, cmd.status === 2 && cmd.stderr.startsWith('unknown-command (retry-safe): "worktre" is not an osgk command (did you mean worktree?)'), `an unknown command: exit ${cmd.status}, ${cmd.stderr.split('\n')[0]}`);
+  const far = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'zzzzzz'], {cwd, env, encoding: 'utf8'});
+  expect(p, far.status === 2 && !far.stderr.includes('did you mean'), `a command far from every known one: ${far.stderr.split('\n')[0]}`);
+  let e = null; try { AC.main(['change.execute', 'alpha', '--wher', 'here'], env); } catch (x) { e = x; }
+  expect(p, e && e.exit === 2 && e.message.startsWith('unknown option "--wher" (did you mean --where?)'), `an unknown option: ${e?.message.split('\n')[0]}`);
+  e = null; try { AC.main(['change.execute', '--route', 'tasks done', '--wher', 'here'], env); } catch (x) { e = x; }
+  expect(p, e && e.exit === 2 && e.message.startsWith('unexpected argument "--wher" (did you mean --where?)'), `an unknown route option: ${e?.message.split('\n')[0]}`);
+  const opt = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'worktree', 'verify', 'x', '--rep', '.'], {cwd, env, encoding: 'utf8'});
+  expect(p, opt.status === 2 && opt.stderr.startsWith('unknown argument "--rep" (did you mean --repo?)'), `an unknown option of a command: exit ${opt.status}, ${opt.stderr.split('\n')[0]}`);
+  return p;
+});
+
+// R2b D2.2 (Automated Evidence 3): every option in a usage line that takes a value shows its form, <…> or a|b
+export function formProblems(usage) {
+  const bad = [];
+  for (const line of usage.split('\n').filter(l => /^\s*(usage:|or:|osgk |node )/.test(l))) {
+    const t = line.replace(/\(--help prints this[^)]*\)/, '').split(/\s+/);
+    for (let i = 0; i < t.length - 1; i++) {
+      const o = t[i].replace(/^[[(]+/, ''), v = t[i + 1];
+      if (!/^--[a-z][a-z0-9-]*$/.test(o) || /^[[(|]|^--|^\.\.\.|^…$/.test(v) || /[\])]$/.test(t[i]) || v === '|') continue;
+      if (!/^"?</.test(v) && !/^[a-z0-9-]+(\|[a-z0-9-]+)+[\])]*$/.test(v) && `${o} ${v}` !== '--reset fresh') bad.push(`${o} ${v}`);   // `fresh` is the one value --reset takes
+    }
+  }
+  return bad;
+}
+await group(13, 'usage lines: every option that takes a value shows its form', async () => {
+  const p = [], OS = await imp('bin/osgk.mjs');
+  const cwd = join(TMP, 'g13-repo'); mkdirSync(cwd, {recursive: true}); spawnSync('git', ['init', '-q', cwd]);
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  for (const c of [...Object.keys(OS.COMMANDS), 'change.execute']) {
+    const r = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), c, '--help'], {cwd, env, encoding: 'utf8', timeout: 20000});
+    const bad = formProblems(r.stdout);
+    expect(p, !bad.length, `osgk ${c}: options without a value form: ${bad.join('; ')}`);
+  }
+  expect(p, formProblems('usage: osgk x --file path --kind <k> [--json]').join() === '--file path', 'the form check misses a bare value');
   return p;
 });
 

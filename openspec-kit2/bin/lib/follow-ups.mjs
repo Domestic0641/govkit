@@ -99,8 +99,11 @@ const NOTE_SEP = ' · ';
 function draftFor(repo, id, opts) {   // the draft's path and text; a committed file is first copied into the drafts
   const top = toplevel(repo), path = join(draftDir(top), `${id}.md`), here = relative(top, path).split(sep).join('/');
   const isStale = listDrafts({repo, remote: opts.remote}).stale.some(s => s.checkout === top && s.path === here);   // a stale copy counts as no draft (CR1-1)
-  if (existsSync(path) && !isStale) return {path, text: readFileSync(path, 'utf8'), copied: false};
   const ideas = ideasRead(repo, opts), text = ideas ? readAt(repo, ideas.ref, `follow-ups/${id}.md`) : null;
+  // a file left in the checkout by an earlier commit of the same text is no draft (as action.mjs's route elsewhere): copy it
+  // afresh so that it carries its draft line and the route commits it (R2b round 2, run s-3)
+  const here0 = existsSync(path) && !isStale ? readFileSync(path, 'utf8') : null;
+  if (here0 !== null && !(text !== null && here0 === text)) return {path, text: here0, copied: false};
   if (text === null) throw new Error(`no follow-up "${id}" in the drafts or on the ideas branch`);
   mkdirSync(draftDir(top), {recursive: true});
   return {path, text, copied: true, of: ideas.tip};

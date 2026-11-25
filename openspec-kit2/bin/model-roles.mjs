@@ -11,11 +11,12 @@ import {git} from './lib/git-store.mjs';
 import {loadRoles, roleFor, resolvePair, adapterSetting, TIERS, KEYS} from './lib/model-roles.mjs';
 import {inventoryHas, detectedAdapter} from './lib/session-adapter.mjs';
 import {PROFILES} from './lib/session-ops.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'node bin/model-roles.mjs';
 export const USAGE = `usage: ${NAME} --profile <profile> [--key <${KEYS.join('|')}>] [--tier <${TIERS.join('|')}>] ` +
-  `[--target "<change <name> | idea <slug>>"] [--model <provider/id> --thinking <level>] [--json]`;
+  `[--target "<change <name> | idea <slug>>"] [--model <provider/id> --thinking <level>] [--json] (--help prints this)`;
 const VALUED = ['--profile', '--key', '--tier', '--target', '--model', '--thinking'];
 
 export function resolveRoles({profile, key, tier = 'default', target, model, thinking, repo, kit = KIT, env = process.env, inventory = inventoryHas, layers}) {
@@ -48,7 +49,7 @@ function main() {
     const a = argv[i];
     if (a === '--json') continue;
     if (!VALUED.includes(a) || argv[i + 1] === undefined || argv[i + 1].startsWith('--')) {
-      console.error(`${VALUED.includes(a) ? 'missing-option' : 'unknown-option'} (retry-safe): ${a}${VALUED.includes(a) ? ' needs a value' : ' is not an option'}\n${USAGE}`); process.exit(2);
+      console.error(`${VALUED.includes(a) ? 'missing-option' : 'unknown-option'} (retry-safe): ${a}${VALUED.includes(a) ? ' needs a value' : ' is not an option' + didYouMean(a, [...VALUED, '--json'])}\n${USAGE}`); process.exit(2);
     }
     o[a.slice(2)] = argv[++i];
   }

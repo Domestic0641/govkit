@@ -50,7 +50,7 @@ export function check(file, kit = KIT) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-  const USAGE = 'usage: osgk agents-block write|check [--file <AGENTS.md>] [--kit <installed K>]';
+  const USAGE = 'usage: osgk agents-block write|check [--file <AGENTS.md>] [--kit <installed K>] (--help prints this)';
   const verb = argv[0], file = resolve(opt('--file') ?? 'AGENTS.md'), kit = resolve(opt('--kit') ?? KIT);
   if (verb === 'help' || verb === '--help') { console.log(USAGE); process.exit(0); }
   if (verb !== 'write' && verb !== 'check') { console.error(USAGE); process.exit(2); }

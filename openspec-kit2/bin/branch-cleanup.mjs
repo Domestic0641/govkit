@@ -7,8 +7,9 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
 import {cleanupBranches, renderCleanup} from './lib/branch-cleanup.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/branch-cleanup.mjs [--local-only] [--release "<owner\'s words>"] [--eligible-prefix <p/>]... [--dry-run] [--repo <path>] [--json]';
+const USAGE = 'usage: node bin/branch-cleanup.mjs [--local-only] [--release "<owner\'s words>"] [--eligible-prefix <p/>]... [--dry-run] [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/branch-cleanup.mjs'), 'branch-cleanup');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -21,7 +22,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     else if (a === '--release' && argv[i + 1] !== undefined) o.ownerWords = argv[++i];
     else if (a === '--repo' && argv[i + 1] !== undefined) o.repo = argv[++i];
     else if (a === '--eligible-prefix' && argv[i + 1] !== undefined) o.eligiblePrefixes.push(argv[++i]);
-    else { console.error(`unknown argument "${a}"\n${usage}`); process.exit(2); }
+    else { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
   }
   const r = cleanupBranches(o);
   console.log(json ? JSON.stringify(r, null, 2) : withContract(renderCleanup(r), 'branch-cleanup'));

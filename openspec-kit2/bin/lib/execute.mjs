@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, readAt} from './git-store.mjs';
-import {parseRecord, serializeRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
 import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -148,6 +148,17 @@ export function directionPair(text) {
     if (m) return {model: m[1], thinking: m[2].toLowerCase()}; }
   return null;
 }
+// R2b D5: a follow-up is named when a review disposition entry of the change ledger names its id.
+const namedBy = (ledgerText, id) => { let es = []; try { es = parseRecord(ledgerText).entries; } catch { /* none */ } return es.some(e => get(e, 'kind') === 'review disposition' && (body(e).includes(id) || String(get(e, 'of') ?? '').includes(id))); };
+// R2b D5: the one follow-ups check, before tasks done: the open follow-ups for the change that no review disposition entry of
+// the worktree's ledger (drafted or committed) names. Returns the refusal text, or null.
+export function followUpCheck({repo, wt, name}) {
+  let fus; try { fus = listFollowUps({repo, filters: {for: `change ${name}`}}); } catch (e) { return `follow-ups-unreadable (retry-safe): the follow-ups for change ${name} could not be read (${e.message.split('\n')[0]}). Nothing was committed.`; }
+  let led = ''; try { led = readFileSync(join(wt, rel(name, 'ledger.md')), 'utf8'); } catch { /* none */ }
+  const fresh = fus.filter(f => !namedBy(led, f.id));
+  if (!fresh.length) return null;
+  return `follow-up-new (stop): ${fresh.length === 1 ? 'a new open follow-up is' : `${fresh.length} new open follow-ups are`} for change ${name}, named by no review disposition entry: ${fresh.map(f => `${f.id} (${f.summary})`).join('; ')}. Do not take it up or judge what it touches: take the blocked route (./osgk change.execute --route blocked), and review.dispose decides. Nothing was committed.`;
+}
 export function executionBlock({repo, wt, name, tip, plan, plans = [], env = process.env, sessions = () => [], defaultRef = null, recordOf = () => null}) {
   const out = [`execution (change.execute, D2): plan commit ${short(plan)}${plans.length > 1 ? ` · revised: ${plans.length} plan commits, the revision at ${short(plans.at(-1))}` : ''}`];
   let chain; try { chain = renderChain(chainRead(repo, `change ${name}`, defaultRef ? {defaultRef} : {})); } catch (e) { chain = `chain could not be read: ${e.message.split('\n')[0]}`; }
@@ -157,9 +168,9 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   out.push(planProgress(wt, name, env));
   let ch; try { ch = renderChanges(gitChanges(wt)); } catch (e) { ch = `git-changes could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`git-changes: ${ch}`);
-  const ledgerText = readAt(repo, tip, rel(name, 'ledger.md')) ?? '', named = id => parseRecord(ledgerText).entries.some(e => get(e, 'kind') === 'review disposition' && (body(e).includes(id) || String(get(e, 'of') ?? '').includes(id)));
+  const ledgerText = readAt(repo, tip, rel(name, 'ledger.md')) ?? '', named = id => namedBy(ledgerText, id);
   let fus = []; try { fus = listFollowUps({repo, filters: {for: `change ${name}`}}); } catch (e) { out.push(`follow-ups could not be read: ${e.message.split('\n')[0]}`); }
-  out.push(`follow-ups for change ${name} (osgk follow-up list --for "change ${name}"): ${fus.length ? '' : 'none open'}`, ...fus.map(f => `- ${f.id} · ${named(f.id) ? 'named by a review disposition entry' : 'new: start no further unit, finish the units in hand, take the blocked route'} · ${f.summary}`));
+  out.push(`follow-ups for change ${name} (osgk follow-up list --for "change ${name}"): ${fus.length ? '' : 'none open'}`, ...fus.map(f => `- ${f.id} · ${named(f.id) ? 'named by a review disposition entry' : 'new: the check before tasks done refuses it (follow-up-new); take the blocked route'} · ${f.summary}`));
   const rs = reentryReading({repo, wt, name, plan, plans});
   out.push(renderReading(rs), renderTaskFields(rs));
   let ss = []; try { ss = sessions().filter(s => ['executor', 'worker'].includes(s.profile)); } catch (e) { out.push(`sessions could not be read: ${e.message.split('\n')[0]}`); }
@@ -199,9 +210,11 @@ export function unitPacket(wt, name, u) {
   const envelope = sectionOf(design, /effect envelope|envelope/i), recovery = sectionOf(design, /recovery/i);
   return {ok: true, ids: ut.ids, fields, envelope, recovery, direction: executionDirection(wt, name), file: unitFileOf(name, u)};
 }
-export function renderPacket(pk, {name, here}) {
-  const file = here ? rel(name, 'ledger.md') : pk.file, out = [`## The packet: unit ${pk.ids.join(',')}`, '',
-    `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${file}: \`./osgk record-header --file ${file} --record change-ledger --kind evidence\` for each, with \`task: <number>\`. Then: \`./osgk execute.worker --route return\`.`];
+export function renderPacket(pk, {name}) {
+  // R2b D4: the packet is for a worker session only; a unit kept in change.execute's session is done under its do-here.
+  let heads = []; try { heads = catalogue().def('change-ledger', 'evidence')?.sections ?? []; } catch { /* the headings are a help only */ }
+  const one = `\`./osgk record-header --file ${pk.file} --record change-ledger --kind evidence --task <number> --outcome <done|partly done|blocked> --body-file -\`${heads.length ? ` (the body's headings, in order: ${heads.join(', ')})` : ''}`;
+  const out = [`## The packet: unit ${pk.ids.join(',')}`, '', `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${pk.file}, in one call each: ${one}. Then: \`./osgk execute.worker --route return\`.`];
   for (const f of pk.fields) {
     out.push('', `### Task ${f.id} (${f.n}/${f.m})`, '', `task: ${f.text}`, `proof: ${f.proof ?? 'not given'}`);
     for (const d of f.drafts) out.push('', `draft ${d.path}:`, d.text === null ? '(missing: the packet is broken; return the task blocked)' : d.text.trimEnd());
@@ -209,9 +222,9 @@ export function renderPacket(pk, {name, here}) {
   out.push('', 'effect envelope (design.md):', pk.envelope ?? 'none', '', 'recovery terms (design.md):', pk.recovery ?? 'none', '', 'execution direction (design.md):', pk.direction ?? 'none');
   return out.join('\n');
 }
-// The return's check (D4): each task of the unit has a drafted entry with an outcome, in the ledger (here) or the unit file (apart).
-export function unitReturn(wt, name, u, {here}) {
-  const ids = unitIds(u), where = here ? 'ledger.md' : `units/${ids.join('+')}.md`;
+// The return's check (D4): each task of the unit has a drafted entry with an outcome in the unit file.
+export function unitReturn(wt, name, u) {
+  const ids = unitIds(u), where = `units/${ids.join('+')}.md`;
   const ds = draftedEntries(wt, name).filter(d => d.where === where);
   const missing = ids.filter(i => !ds.some(d => d.task === i && /^(done|partly done|blocked)$/.test(d.outcome)));
   if (missing.length) return refuse('reports-missing', 'retry-safe', `task ${missing.join(', ')} of unit ${ids.join(',')} has no drafted evidence entry with an outcome (done, partly done, or blocked) in ${rel(name, where)}. Draft it, then run the route again. Nothing was written.`);

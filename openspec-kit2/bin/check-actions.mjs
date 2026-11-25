@@ -443,7 +443,7 @@ function routeCardCases(big) {
   ];
   for (const [what, texts, seen] of refusals) {
     record(...texts); const before = state(), r = go();
-    expect(p, r.error === [HEAD, `part 2: ${seen}. Run: ./osgk idea.intent --part 2`, TAIL].join('\n') && state() === before, `${what}: ${r.error ?? r.output}`);
+    expect(p, r.error === [HEAD, `./osgk idea.intent one --part 2   (part 2: ${seen})`, TAIL].join('\n') && state() === before, `${what}: ${r.error ?? r.output}`);   // R2b D2.3 (Automated Evidence 4): the exact command
   }
   // no card file; no readable record
   const ref2 = 'sess-4r-nocard', env2 = labelled(join(TMP, 'g4r-sessions-2'), ref2, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, repo);
@@ -1006,6 +1006,31 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const other = join(TMP, 'g7-other'); G(s.repo, ['worktree', 'add', '-q', '-b', 'change/zeta', other]);
   r = route({...s, repo: other});
   expect(p, /^wrong-checkout \(stop\)/.test(r.error ?? ''), `another worktree: ${r.error ?? r.output}`);
+  // R2b D1 (Automated Evidence 1): the became close is refused while a follow-up the idea raised is unconfirmed; nothing moves
+  // (HEAD, the index, the refs, the session log); it commits as before once the follow-up is confirmed for a target, or dropped
+  {
+    const FU = await imp('bin/lib/follow-ups.mjs');
+    const NOTE9 = FU.HEADINGS.map(h => `## ${h}\ntext\n`).join('\n');
+    const raise = s => FU.addFollowUp({repo: s.repo, for: 'idea one', slug: 'later', summary: 'noticed later', noteText: NOTE9, header: {idea: 'one', action: 'change.propose', route: 'pending', session: 's', source: 's', purpose: 'p', base: 'abc1234'}}).id;
+    const snap = s => [G(s.repo, ['rev-parse', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(s.env.PI_SESSION_FILE, 'utf8')].join('\n--\n');
+    const GS = await imp('bin/lib/git-store.mjs');
+    for (const settle of ['point', 'drop', 'committed', 'leftover']) {   // committed (R2b round 2, run s-2): committed unconfirmed on ideas by an earlier route, then pointed; leftover (run s-3): the same with the committed file left in the checkout
+      s = setup(`fu-${settle}`); w = write(s);
+      const id = raise(s);
+      if (settle === 'committed' || settle === 'leftover') {
+        const f = join(s.repo, 'follow-ups', `${id}.md`); writeFileSync(f, readFileSync(f, 'utf8').replace(FU.DRAFT_LINE, ''));
+        GS.commitFiles({repo: s.repo, branch: 'ideas', paths: [`follow-ups/${id}.md`], message: 'an earlier route'}); if (settle === 'committed') rmSync(f);
+      }
+      const b0 = snap(s);
+      r = route(s);
+      expect(p, /^follow-up-unconfirmed \(stop\): idea one cannot close as became while a follow-up it raised is unconfirmed: /.test(r.error ?? '') && r.error.includes(id) && r.error.includes(`./osgk follow-up point ${id} `) && r.error.includes(`./osgk follow-up drop ${id} --owner`) && /Nothing was committed\.$/.test(r.error) && snap(s) === b0 && true, `${settle}: the became close with an unconfirmed follow-up: ${r.error ?? r.output}`);
+      if (settle !== 'drop') FU.pointFollowUp({repo: s.repo, id, destination: 'new idea: later work', owner: 'keep it for later', session: s.me.reference});   // as the CLI: the label's session
+      else FU.dropFollowUp({repo: s.repo, id, owner: 'not needed'});
+      r = route(s);
+      expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `${settle}: the route once the follow-up is settled: ${r.error ?? r.output}`);
+      if (settle === 'committed' || settle === 'leftover') { const fu = G(s.repo, ['show', `refs/heads/ideas:follow-ups/${id}.md`]); expect(p, /^status: open$/m.test(fu) && /^for: new idea: later work$/m.test(fu), `${settle}: the pointed follow-up committed on ideas with the route: ${fu.split('\n').filter(l => /^(for|status):/.test(l)).join('; ')}`); }
+    }
+  }
   // G9 (C4 task 1.2): the ordinary preflight runs before commit 1; a failure refuses preflight-failed with OpenSpec's lines kept
   s = setup('g9'); w = write(s);
   const osBad = fakeOpenspec(join(TMP, 'g7-os-bad'), {fail: {status: 'Error: schema spec-driven could not be resolved'}});
@@ -1031,6 +1056,9 @@ await group(10, 'record-header under a label: the header from the label, an opti
     const before = existsSync(file) ? readFileSync(file, 'utf8') : '';
     r = nodeRun('bin/record.mjs', ['write', ...base, ...opt], {env, cwd: repo});
     expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --/.test(r.err) && readFileSync(file, 'utf8') === before, `${opt[0]} under a label is not refused, or the file changed: ${r.status} ${r.err.split('\n')[0]}`);
+    // R2b D2.7 (Automated Evidence 7): the refusal prints the exact call, with the dropped option removed
+    const call = './osgk record-header ' + base.map(x => / /.test(x) ? `'${x}'` : x).join(' ');
+    expect(p, r.err.split('\n').slice(0, 3).join('\n') === `header-from-label (retry-safe): in a session the header comes from its label; drop ${opt[0]}. Run instead:\n${call}\nNothing was written.`, `${opt[0]}: the refusal does not print the exact call: ${r.err.split('\n').slice(0, 3).join(' | ')}`);
   }
   // change.propose: --change for the change ledger, only inside that change's worktree
   const envP = labelled(join(TMP, 'g10-sessions-p'), 'sess-10p', {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
@@ -1065,7 +1093,7 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/record.mjs', ['write', ...rvw], {env: envV, cwd: wt});
   expect(p, r.status === 1 && /^"idea" is not a property declared for change-ledger › review/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
   r = nodeRun('bin/record.mjs', ['write', ...rvw, '--change', 'c'], {env: envV, cwd: wt});
-  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --change/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker's --change under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --change\. Run instead:\n\.\/osgk record-header (?!.*--change )/.test(r.err) && readFileSync(ledgerW, 'utf8') === bx, `11.7 (d) a worker's --change under the idea's label: ${r.status} ${r.err.split('\n')[0]}`);
   // 11.7 (d): the "not a property" and "is missing" refusals list the properties
   r = nodeRun('bin/record.mjs', ['write', ...rvw, '--version', '1'], {env: envW, cwd: wt});
   expect(p, r.status === 1 && /^"version" is not a property declared for change-ledger › review; its properties: [a-z-]+(, [a-z-]+)*\n/.test(r.err) && r.err.split('\n')[0].includes('execution-approved'), `11.7 (d) not a property: ${r.err.split('\n')[0]}`);

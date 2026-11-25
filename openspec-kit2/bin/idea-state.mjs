@@ -10,8 +10,9 @@ import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {loadIdea, ideasRead} from './lib/state.mjs';
 import {parseRecord, get, numberOf} from './lib/records.mjs';
 import {readAt} from './lib/git-store.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/idea-state.mjs <idea> [--repo <path>] [--default <ref>] [--remote <name>] [--json]';
+const USAGE = 'usage: node bin/idea-state.mjs <idea> [--repo <path>] [--default <ref>] [--remote <name>] [--json] (--help prints this)';
 const bad = m => Object.assign(new Error(m), {code: 2});
 const entries = text => text === null ? [] : parseRecord(text).entries;
 
@@ -42,7 +43,7 @@ export function main(argv) {
     if (a === '--json') { f.json = true; continue; }
     if (!a.startsWith('--')) { rest.push(a); continue; }
     const name = a.slice(2);
-    if (!['repo', 'default', 'remote'].includes(name)) throw bad(`unknown option ${a}`);
+    if (!['repo', 'default', 'remote'].includes(name)) throw bad(`unknown option ${a}${didYouMean(a, ['--repo', '--default', '--remote', '--json'])}`);
     if (argv[i + 1] === undefined) throw bad(`option ${a} needs a value`);
     f[name] = argv[++i];
   }

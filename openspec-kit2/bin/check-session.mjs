@@ -261,6 +261,27 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   expect(p, r.json?.planner === null && r.json.plannerNote === 'no planner session is open' && r.json.sessions.some(s => s.reference === 'bare-e' && s.foundBy === 'label copy'), `none: ${r.out}`);
   r = run(['find', 'change two']);
   expect(p, r.json?.planner === null && /more than one planner session: /.test(r.json.plannerNote) && r.json.sessions.length === 2, `two: ${r.out}`);
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), RT = await import(pathToFileURL(join(K, 'bin/lib/route.mjs')).href);
+  // R2b O-2: a route commit names, as Osgk-Started, each session the committing session started for the target that no commit
+  // names yet: here the worker work-w (started by plan-p), not work-v (named already), rev-r (started by another) or plan-p itself
+  {
+    const sd = join(TMP, 'g3b-sessions'), st = (profile, by) => [{label: {mode: 'GOVERNED', target: 'change five', action: 'change.execute'}, profile, startedBy: by}];
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'plan-p', id: 's-p', states: st('planner', 'boss')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-w', id: 's-w', states: st('worker', 'plan-p')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-v', id: 's-v', states: st('worker', 'plan-p')});
+    fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'rev-r', id: 's-r', states: st('worker', 'other')});
+    const five = id => ({id, name: id, status: 'idle', cwd: place, labels: {'osgk-target': 'change-five'}});
+    const stub5 = stubPaseo(join(TMP, 'g3b-paseo'), {'plan-p': five('plan-p'), 'work-w': five('work-w'), 'work-v': five('work-v'), 'rev-r': five('rev-r')});
+    const repo5 = scratchRepo(join(TMP, 'g3b-repo'), [
+      {branch: 'change/five', message: 'change.write → review.planning: plan written\n\nOsgk-From: change.write\nOsgk-Target: change/five\nOsgk-Session: planner plan-p\nOsgk-Started: worker work-v\n'},
+    ]);
+    const e5 = {OSGK_PASEO_CLI: stub5.bin, PI_CODING_AGENT_SESSION_DIR: sd, TMPDIR: join(TMP, 'g3b-tmp'), PATH: process.env.PATH};
+    const got = S.startedUnnamed(repo5, 'change five', {reference: 'plan-p'}, e5);
+    expect(p, JSON.stringify(got) === JSON.stringify([{profile: 'worker', reference: 'work-w'}]), `the sessions to name in the route commit: ${JSON.stringify(got)}`);
+    const msg = RT.message({action: 'change.execute', route: {name: 'tasks done', to: 'review.delivery'}, decided: [], slug: 'five', reference: 'plan-p', writes: [], target: 'change/five', started: got});
+    expect(p, /^Osgk-Session: planner plan-p$/m.test(msg) && /^Osgk-Started: worker work-w$/m.test(msg), `the route message does not name the started session: ${msg}`);
+    expect(p, S.startedUnnamed(repo5, 'change five', {reference: null}, e5).length === 0, 'a session with no reference names started sessions');
+  }
   // C4 D16 item 6: hasLabel and byMarker list every project's sessions (-g); C5: hostByTarget and hostName too, so `find` from
   // the primary checkout lists a change's executor and workers, which run in its worktree
   {
@@ -353,7 +374,7 @@ await group(6, 'follow-up add in each of the four cases: GOVERNED label, DIRECT 
   let h = r.status === 0 ? header(JSON.parse(r.out).id) : {};
   expect(p, h.change === 'add-export' && !h.idea && h.action === 'review.planning' && h.session === 'fu-1' && h.base === head && h.source === 'the plan', `GOVERNED: ${r.err.split('\n')[0] || JSON.stringify(h)}`);
   r = add('refused', ['--source', 's', '--action', 'a'], inSession);
-  expect(p, r.status === 1 && r.err.startsWith('header-from-label (retry-safe)') && r.err.includes('--action'), `--action in a session is not refused: ${r.err.split('\n')[0]}`);
+  expect(p, r.status === 1 && r.err.startsWith('header-from-label (retry-safe): in a session the header comes from its label; drop --action. Run instead:\n./osgk follow-up add --for ') && !r.err.split('\n')[1].includes('--action') && r.err.split('\n')[1].includes("--source s"), `--action in a session is not refused, or the exact call is wrong (R2b D2.7): ${r.err.split("\n").slice(0, 2).join(" | ")}`.slice(0, 900) + `: ${r.err.split('\n')[0]}`);
   A.leaveRequest('fu-1', {state: {label: {mode: 'DIRECT', scope: 'fix the typo'}}}, {TMPDIR: tmp});
   r = add('direct', [], inSession);
   h = r.status === 0 ? header(JSON.parse(r.out).id) : {};
@@ -1487,6 +1508,122 @@ await group(26, 'reviewer-dispatch for review.delivery: isolated with the three 
   expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
   c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);
   expect(p, r.result === 'refused' && /^isolation-undecidable \(blocked\): the reviewed commit e{40} is not the delivery commit/.test(r.lines[0]), `undecidable: ${JSON.stringify(r)}`);
+  return p;
+});
+
+// R2b D2.9 (Automated Evidence 8): the local default branch. The remote HEAD; else the primary checkout's branch, named as the
+// source, unless it is a change/* branch or detached; else a refusal naming --default <ref>.
+await group(29, 'the default branch: no remote, a remote with no HEAD, the primary checkout on change/* (refused), neither', async () => {
+  const p = [], GS = await import(pathToFileURL(join(K, 'bin/lib/git-store.mjs')).href);
+  const g = (cwd, ...a) => { const r = spawnSync('git', a, {cwd, encoding: 'utf8'}); if (r.status) throw new Error(`git ${a.join(' ')}: ${r.stderr}`); return r.stdout; };
+  const mk = n => { const d = join(TMP, `g29-${n}`); mkdirSync(d, {recursive: true}); g(d, 'init', '-q', '-b', 'main'); g(d, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'one'); return realpathSync(d); };
+  const take = (repo, o) => { try { return GS.defaultRefFrom(repo, o); } catch (e) { return {error: e.message}; } };
+  // no remote: the primary checkout's branch, named as the source; a worktree of it gets the same answer
+  const a = mk('noremote'); g(a, 'branch', 'change/x'); g(a, 'worktree', 'add', '-q', join(TMP, 'g29-noremote-wt'), 'change/x');
+  let r = take(a);
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${a}`, `no remote: ${JSON.stringify(r)}`);
+  r = take(join(TMP, 'g29-noremote-wt'));
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${a}`, `no remote, from a worktree on change/x: ${JSON.stringify(r)}`);
+  expect(p, GS.defaultRef(a) === 'main', 'defaultRef does not give the same answer');
+  // a remote with no HEAD ref: the same; once the remote HEAD is set, it wins
+  const b = mk('nohead'), bare = join(TMP, 'g29-bare.git'); g(TMP, 'init', '-q', '--bare', bare); g(b, 'remote', 'add', 'origin', bare); g(b, 'push', '-q', 'origin', 'main'); g(b, 'fetch', '-q', 'origin');
+  r = take(b);
+  expect(p, r.ref === 'main' && r.from === `the primary checkout ${b}`, `a remote with no HEAD: ${JSON.stringify(r)}`);
+  g(b, 'remote', 'set-head', 'origin', 'main'); r = take(b);
+  expect(p, r.ref === 'origin/main' && r.from === 'refs/remotes/origin/HEAD', `a remote with HEAD: ${JSON.stringify(r)}`);
+  // the primary checkout on a change/* branch: refused, naming --default
+  const c = mk('onchange'); g(c, 'checkout', '-q', '-b', 'change/y'); r = take(c);
+  expect(p, r.error === `default branch unknown (pass --default <ref>; refs/remotes/origin/HEAD is not set, and the primary checkout ${c} is on the change branch change/y)`, `primary on change/y: ${JSON.stringify(r)}`);
+  expect(p, take(c, {defaultRef: 'main'}).ref === 'main', '--default does not win');
+  // neither: a detached primary checkout and no remote HEAD
+  const d = mk('detached'); g(d, 'checkout', '-q', '--detach'); r = take(d);
+  expect(p, /^default branch unknown \(pass --default <ref>; .*has a detached HEAD\)$/.test(r.error ?? ''), `detached: ${JSON.stringify(r)}`);
+  return p;
+});
+
+// R2b u-2: a session lookup asked `paseo ls` up to 19 times at about 1.3 s each; inside withPaseoCache each read-only call
+// runs once, a changing call clears the cache, and nothing is cached outside it
+await group(30, 'the paseo cache: one lookup asks each list once; a change or a sleep clears it; nothing cached outside', async () => {
+  const p = [], AD = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href);
+  const d = join(TMP, 'g30'); mkdirSync(d, {recursive: true});
+  const log = join(d, 'calls.log'), cli = join(d, 'paseo');
+  writeFileSync(cli, `#!/bin/sh\necho "$*" >> ${JSON.stringify(log)}\necho '[]'\n`); chmodSync(cli, 0o755);
+  const env = {...process.env, OSGK_PASEO_CLI: cli}, n = () => existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter(Boolean).length : 0;
+  AD.withPaseoCache(() => { for (let i = 0; i < 5; i++) AD.paseo(['ls', '--all', '-g', '--json'], env); AD.paseo(['inspect', 'a', '--json'], env); AD.paseo(['inspect', 'a', '--json'], env); });
+  expect(p, n() === 2, `inside the cache, five equal lists and two equal inspects ran ${n()} calls, not 2`);
+  writeFileSync(log, '');
+  AD.withPaseoCache(() => { AD.paseo(['ls', '--all', '-g', '--json'], env); AD.paseo(['send', 'a', 'x'], env); AD.paseo(['ls', '--all', '-g', '--json'], env); AD.sleepMs(1); AD.paseo(['ls', '--all', '-g', '--json'], env); });
+  expect(p, n() === 4, `a send and a sleep each clear the cache: ${n()} calls, not 4`);
+  writeFileSync(log, '');
+  AD.paseo(['ls', '--all', '-g', '--json'], env); AD.paseo(['ls', '--all', '-g', '--json'], env);
+  expect(p, n() === 2, `outside withPaseoCache nothing is cached: ${n()} calls, not 2`);
+  return p;
+});
+
+// R2b, the slow routes: a lookup read every session folder's first file whole and each session's log, and asked Paseo the
+// same lists again for each lookup. Now one lookup reads one header line per folder and no log; with Paseo's agent store it
+// calls Paseo not at all, and without it (the fallback) it asks each list once and inspects each session once.
+await group(31, 'the lookup: no log, the right session files; no Paseo call with the store; each list once and one inspect a session without', async () => {
+  const p = [], SS = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), sess = join(TMP, 'g31-sessions'), place = '/work/fast';
+  const gov = (profile, startedBy = null) => [{label: {mode: 'GOVERNED', target: 'change fast', action: 'change.execute'}, profile, ...(startedBy ? {startedBy} : {})}];
+  const big = fixtureSession(join(sess, '--aaa--'), {cwd: '/other', reference: 'plan-x', id: 's-o', states: [{label: null, profile: 'planner'}]});
+  writeFileSync(big, readFileSync(big, 'utf8') + `${JSON.stringify({type: 'message', pad: 'x'.repeat(200000)})}\n`.repeat(20));
+  fixtureSession(join(sess, '--work-fast--'), {cwd: place, reference: 'plan-x', id: 's-p', states: gov('planner')});
+  fixtureSession(join(sess, '--work-fast--'), {cwd: place, reference: 'work-y', id: 's-w', states: gov('worker', 'plan-x')});
+  const stub = stubPaseo(join(TMP, 'g31-paseo'), {
+    'plan-x': {id: 'plan-x', name: 'planner · change.execute · change fast', status: 'idle', cwd: place, reply: 'r', labels: {'osgk-target': 'change-fast'}},
+    'work-y': {id: 'work-y', name: 'worker', status: 'closed', cwd: place, reply: 'w', labels: {'osgk-target': 'change-fast', 'osgk-profile': 'worker'}},
+  });
+  const repo = scratchRepo(join(TMP, 'g31-repo'), [{branch: 'change/fast', message: trailer('change/fast', 'change.execute', 'planner plan-x')}]);
+  const f = SS.findSessions('change fast', repo, {reference: null}, {TMPDIR: join(TMP, 'g31-tmp'), PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: stub.bin});
+  const calls = stub.calls(), of = k => calls.filter(a => a[0] === k);
+  const by = Object.fromEntries((f.sessions ?? []).map(s => [s.reference, s]));
+  expect(p, f.planner === 'plan-x' && by['plan-x']?.profile === 'planner' && by['work-y']?.profile === 'worker' && by['work-y']?.startedBy === 'plan-x' && by['work-y']?.state === 'closed',
+    `the lookup found the wrong sessions: ${JSON.stringify(f.sessions)}`);
+  expect(p, !(f.sessions ?? []).some(s => 'lastReply' in s) && of('logs').length === 0, `the lookup read a log or gave a last reply: ${JSON.stringify(of('logs'))}`);
+  const ins = of('inspect').map(a => a[1]).sort(), lists = calls.filter(a => a[0] === 'ls').map(a => JSON.stringify(a));
+  expect(p, JSON.stringify(ins) === '["plan-x","work-y"]', `the fallback inspected ${JSON.stringify(ins)}, not each session once`);
+  expect(p, lists.length === new Set(lists).size, `the fallback asked a list twice: ${lists.join(' ')}`);
+  const store = join(TMP, 'g31-store'); mkdirSync(join(store, 'f'), {recursive: true});
+  for (const [id, a] of Object.entries(stub.agents())) writeFileSync(join(store, 'f', `${id}.json`), JSON.stringify({id, title: a.name, cwd: a.cwd, lastStatus: a.status,
+    archivedAt: null, provider: 'pi', labels: a.labels ?? {}, config: {model: 'm'}}));
+  const before = stub.calls().length;
+  const g = SS.findSessions('change fast', repo, {reference: null}, {TMPDIR: join(TMP, 'g31-tmp'), PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: store});
+  expect(p, JSON.stringify(g.sessions?.map(s => [s.reference, s.profile, s.state, s.startedBy ?? null])) === JSON.stringify(f.sessions?.map(s => [s.reference, s.profile, s.state, s.startedBy ?? null])),
+    `the store gave other sessions than the CLI: ${JSON.stringify(g.sessions)}`);
+  expect(p, stub.calls().length === before, `with the store the lookup called Paseo: ${JSON.stringify(stub.calls().slice(before))}`);
+  return p;
+});
+
+// R2b, under a second: inside one command the adapter reads Paseo's agent store (one JSON file a session) instead of
+// calling the CLI, which costs at least 0.7 s a call. A file of another form is skipped; no store means the CLI, as before.
+await group(32, 'the agent store: reads with no Paseo call and the answers inspect gives; odd files skipped; no store, the CLI', async () => {
+  const p = [], dir = join(TMP, 'g32-store'), place = '/work/store';
+  const put = (folder, a) => { mkdirSync(join(dir, folder), {recursive: true}); writeFileSync(join(dir, folder, `${a.id}.json`), typeof a.raw === 'string' ? a.raw : JSON.stringify(a)); };
+  put('f1', {id: 'p-1', title: 'planner · change.execute · change s', cwd: place, lastStatus: 'idle', archivedAt: null, provider: 'pi',
+    labels: {'osgk-target': 'change-s'}, config: {model: 'm/a', thinkingOptionId: 'medium'}, runtimeInfo: {model: 'm/a', thinkingOptionId: 'low'}});
+  put('f1', {id: 'w-2', title: 'w', cwd: place, lastStatus: 'idle', archivedAt: '2026-01-01T00:00:00Z', provider: 'pi',
+    labels: {'osgk-target': 'change-s', 'paseo.parent-agent-id': 'p-1'}, config: {model: 'm/b'}});
+  put('f2', {id: 'r-3', title: 'r', cwd: place, lastStatus: 'running', provider: 'pi', labels: {}, config: {model: 'm/c', thinkingOptionId: 'high'}});
+  put('f2', {id: 'bad-4', raw: '{not json'});
+  put('f2', {id: 'odd-5', cwd: place, labels: {'osgk-target': 'change-s'}});
+  const stub = stubPaseo(join(TMP, 'g32-paseo'), {'q-9': {id: 'q-9', name: 'q', status: 'idle', cwd: place, labels: {'osgk-target': 'change-s'}}});
+  const env = {OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: dir};
+  A.withPaseoCache(() => {
+    const p1 = A.hostSession('p-1', env, {listed: true}), w2 = A.hostSession('w-2', env, {listed: true}), r3 = A.hostSession('r-3', env, {listed: true});
+    expect(p, p1.state === 'idle' && p1.place === place && p1.pair === 'pi/m/a low' && p1.parent === null, `p-1 read wrong: ${JSON.stringify(p1)}`);
+    expect(p, w2.state === 'closed' && w2.parent === 'p-1' && w2.pair === 'pi/m/b auto', `an archived session with a parent read wrong: ${JSON.stringify(w2)}`);
+    expect(p, r3.state === 'running' && r3.pair === 'pi/m/c high', `r-3 read wrong: ${JSON.stringify(r3)}`);
+    expect(p, JSON.stringify(A.hostByTarget('change s', env).sort()) === '["p-1","w-2"]', `by target: ${JSON.stringify(A.hostByTarget('change s', env))}`);
+    expect(p, A.hostName('p-1', env) === 'planner · change.execute · change s' && A.hasLabel('w-2', 'osgk-target', 'change s', env) && !A.hasLabel('r-3', 'osgk-target', 'change s', env), 'name or label read wrong');
+    expect(p, A.agentStore(env).size === 3, `the store took ${A.agentStore(env).size} sessions, not 3 (a broken and an odd file skipped)`);
+  });
+  expect(p, stub.calls().length === 0, `the store path called Paseo: ${JSON.stringify(stub.calls())}`);
+  A.withPaseoCache(() => { expect(p, A.agentStore({OSGK_PASEO_CLI: stub.bin}) === null, 'a stub CLI with no store named still read a store');
+    expect(p, A.agentStore({OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: join(TMP, 'g32-none')}) === null, 'a missing store is not null');
+    const q = A.hostSession('q-9', {OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: join(TMP, 'g32-none')}, {listed: true});
+    expect(p, q.state === 'idle' && stub.calls().some(a => a[0] === 'inspect' && a[1] === 'q-9'), `no store did not fall back to inspect: ${JSON.stringify(q)}`); });
+  expect(p, A.agentStore(env) === null, 'the store was read outside one command\'s cache');
   return p;
 });
 
