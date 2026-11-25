@@ -35,7 +35,7 @@ import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
-import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed} from './lib/route.mjs';
 import {worktreeVerify} from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
@@ -509,6 +509,8 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     if (lu) throw new Refusal(lu);
     const crm = changeRecordsMissing({repo, wt: wt.path, name: change, slug, files: prep.files, approval, ideasRef: ideasRead(repo)?.ref ?? null});
     if (crm) throw new Refusal(crm);
+    const bu = becameUnconfirmed({repo, slug});   // R2b D1
+    if (bu) throw new Refusal(bu);
     // G9 (C4 design D3): the ordinary preflight before commit 1, OpenSpec's lines kept
     const pf = preflight({repo: wt.path, change, env});
     if (!pf.ok) throw new Refusal(`preflight-failed (stop): openspec-preflight (ordinary) in ${wt.path}: ${pf.failure}. Nothing was committed on either branch.`);

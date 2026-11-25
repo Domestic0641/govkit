@@ -1006,6 +1006,24 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const other = join(TMP, 'g7-other'); G(s.repo, ['worktree', 'add', '-q', '-b', 'change/zeta', other]);
   r = route({...s, repo: other});
   expect(p, /^wrong-checkout \(stop\)/.test(r.error ?? ''), `another worktree: ${r.error ?? r.output}`);
+  // R2b D1 (Automated Evidence 1): the became close is refused while a follow-up the idea raised is unconfirmed; nothing moves
+  // (HEAD, the index, the refs, the session log); it commits as before once the follow-up is confirmed for a target, or dropped
+  {
+    const FU = await imp('bin/lib/follow-ups.mjs');
+    const NOTE9 = FU.HEADINGS.map(h => `## ${h}\ntext\n`).join('\n');
+    const raise = s => FU.addFollowUp({repo: s.repo, for: 'idea one', slug: 'later', summary: 'noticed later', noteText: NOTE9, header: {idea: 'one', action: 'change.propose', route: 'pending', session: 's', source: 's', purpose: 'p', base: 'abc1234'}}).id;
+    const snap = s => [G(s.repo, ['rev-parse', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(s.env.PI_SESSION_FILE, 'utf8')].join('\n--\n');
+    for (const settle of ['point', 'drop']) {
+      s = setup(`fu-${settle}`); w = write(s);
+      const id = raise(s), b0 = snap(s);
+      r = route(s);
+      expect(p, /^follow-up-unconfirmed \(stop\): idea one cannot close as became while a follow-up it raised is unconfirmed: /.test(r.error ?? '') && r.error.includes(id) && r.error.includes(`./osgk follow-up point ${id} `) && r.error.includes(`./osgk follow-up drop ${id} --owner`) && /Nothing was committed\.$/.test(r.error) && snap(s) === b0 && true, `${settle}: the became close with an unconfirmed follow-up: ${r.error ?? r.output}`);
+      if (settle === 'point') FU.pointFollowUp({repo: s.repo, id, destination: 'new idea: later work', owner: 'keep it for later'});
+      else FU.dropFollowUp({repo: s.repo, id, owner: 'not needed'});
+      r = route(s);
+      expect(p, !r.error && r.approval && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${r.approval}`), `${settle}: the route once the follow-up is settled: ${r.error ?? r.output}`);
+    }
+  }
   // G9 (C4 task 1.2): the ordinary preflight runs before commit 1; a failure refuses preflight-failed with OpenSpec's lines kept
   s = setup('g9'); w = write(s);
   const osBad = fakeOpenspec(join(TMP, 'g7-os-bad'), {fail: {status: 'Error: schema spec-driven could not be resolved'}});

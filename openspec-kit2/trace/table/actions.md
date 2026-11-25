@@ -268,6 +268,7 @@ Structural changes:
 | `what-solution`: "`./osgk openspec-show <name>` prints one" | The command for the fetched fact `project.spec-text` | owner, 2026-11-20 ("what is being observed and why"); design D5 |
 | `what-solution`: "Hold the solution to the project's own context, which the Facts section gives (`project.context`)." | The step names the fact it uses and says why. The use was sentence 1.1 of the fact's Definition at the base | The same |
 | `single-change-or-sequence`: "that the Facts section gives (`sequence.item-status`)" | The step names the printed fact in place of the helper | The same |
+| `write-meaning`: "The route refuses the `became` close with `follow-up-unconfirmed` while a follow-up the idea raised is `unconfirmed`: confirm it for a target with `osgk follow-up point` or drop it in the owner's words first." | The close step names the route's check, so the planner settles the follow-up before the close (F `follow-ups`, "Before a close"); C6's run d-l2 closed the idea with a follow-up still unconfirmed (row D-2) | design D1 of change `pass-offs-proven-live` |
 
 ## change.write
 

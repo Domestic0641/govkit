@@ -19,8 +19,8 @@ The short names are those in [`proposal.md`](proposal.md) and [`design.md`](desi
 
 D1 is the specification.
 
-- [ ] 1.1 In the `change.propose` route that commits the `became` disposition (`K/bin/lib/route.mjs`), refuse with `follow-up-unconfirmed (stop)` while a follow-up whose origin is the idea is `unconfirmed`, before any effect. Read the follow-ups through `K/bin/lib/follow-ups.mjs`. The refusal names each id and the `follow-up point` and drop commands, and ends "Nothing was committed." Add the check's name to the close step of F `change.propose`, traced. Proof: `check-actions` cases (Automated Evidence 1): refused with one unconfirmed follow-up, with HEAD, the index, the refs and the session log unchanged; committed as before once it is confirmed, and once it is dropped. Depends on: none.
-- [ ] 1.2 Run the checkers. Commit this group.
+- [x] 1.1 In the `change.propose` route that commits the `became` disposition (`K/bin/lib/route.mjs`), refuse with `follow-up-unconfirmed (stop)` while a follow-up whose origin is the idea is `unconfirmed`, before any effect. Read the follow-ups through `K/bin/lib/follow-ups.mjs`. The refusal names each id and the `follow-up point` and drop commands, and ends "Nothing was committed." Add the check's name to the close step of F `change.propose`, traced. Proof: `check-actions` cases (Automated Evidence 1): refused with one unconfirmed follow-up, with HEAD, the index, the refs and the session log unchanged; committed as before once it is confirmed, and once it is dropped. Depends on: none.
+- [x] 1.2 Run the checkers. Commit this group.
 
 ## 2. The cheap fixes
 

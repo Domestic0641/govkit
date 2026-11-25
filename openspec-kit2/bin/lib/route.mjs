@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from './git-store.mjs';
 import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
-import {DRAFT_LINE} from './follow-ups.mjs';
+import {DRAFT_LINE, listFollowUps} from './follow-ups.mjs';
 
 const refuse = (code, cls, text) => Object.assign(new Error(`${code} (${cls}): ${text}`), {refusal: true});
 
@@ -172,4 +172,15 @@ export function changeRecordsMissing({repo, wt, name, slug, files, approval, ide
   if (!hasBecame) missing.push(`- the idea's became disposition, with outcome: became and the line "target: change ${name}": in ideas/${slug}/ledger.md in the primary checkout ${repo}. Write it there with ./osgk record-header --file ideas/${slug}/ledger.md --record idea-ledger --kind disposition --outcome became --target "change ${name}" --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>"`);
   if (!missing.length) return null;
   return [`change-records-missing (retry-safe): the route "meaning written" needs the records that write-meaning writes, and ${missing.length === 2 ? 'both are' : 'one is'} missing. Nothing was committed on either branch.`, ...missing, 'Then run the route again.'].join('\n');
+}
+
+// R2b D1: the idea cannot close as `became` while a follow-up it raised (origin `idea <slug>`) is unconfirmed (F `follow-ups`,
+// "Before a close"). Read through the follow-up library, committed and drafted. Returns null, or the refusal's message.
+export function becameUnconfirmed({repo, slug}) {
+  const open = listFollowUps({repo, filters: {origin: `idea ${slug}`, unconfirmed: true}});
+  if (!open.length) return null;
+  const ids = [...new Set(open.map(x => x.id))];
+  return [`follow-up-unconfirmed (stop): idea ${slug} cannot close as became while ${ids.length === 1 ? 'a follow-up it raised is' : 'follow-ups it raised are'} unconfirmed: ${ids.join(', ')}. Settle each first, with the owner's words:`,
+    ...ids.map(id => `- confirm it for a target: ./osgk follow-up point ${id} "<idea <slug>|change <name>|new idea: <name>>" --owner "<owner's words>"; or drop it: ./osgk follow-up drop ${id} --owner "<owner's words>"`),
+    'Then run the route again. Nothing was committed.'].join('\n');
 }
