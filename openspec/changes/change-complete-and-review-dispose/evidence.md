@@ -1140,3 +1140,9 @@ Each row is one scan hit (session, call, the command's first line, cause, dispos
 - **Human Acceptance 1:** accepted. The owner answered "Approve and complete" to the acceptance and completion question, which presented this summary, the limits and T's session state. Accepted delivery: A = `78794da72`.
 - **Summary corrections at completion:** the checker totals now cite 16.1, and the D-1 bullet records the owner's decision (confirmation 6). No result changed.
 - **Large-test disposal:** no-op. The change added no file outside `openspec-kit2/` and this change folder, and no test under `tests/`.
+
+## Completion: origin item, practice archive and pre-integration check
+
+- **Origin item:** roadmap `action-framework`, item C6. At T = `a80d4a2bd` (`origin/main`), `roadmaps/action-framework/roadmap.md` line 1777 was `- **Status:** Proposed.`. The file was byte-identical at HEAD and T, and clean before the edit. The edit unit, that one line, is replaced with `- **Status:** Done; [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/).` The entry bytes are saved at `/tmp/c6-roadmap-entry.md`.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change change-complete-and-review-dispose --target-ref a80d4a2bd --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md --json`: `passed`, with no conflict paths. The result is saved at `~/.cache/osgk-work/c6-complete/rehearsal.json`.
+- **pre-integration check:** `pass`, checked tree `bd285a2417215b5bb5c9d110dde813ea0050a9e7` on T `a80d4a2bd`. One run, with the declaration from T (digest `a614c071…`): `node scripts/pre-integration-check.mjs`, exit 0, 126.5 s.
