@@ -177,7 +177,10 @@ export function changeRecordsMissing({repo, wt, name, slug, files, approval, ide
 // R2b D1: the idea cannot close as `became` while a follow-up it raised (origin `idea <slug>`) is unconfirmed (F `follow-ups`,
 // "Before a close"). Read through the follow-up library, committed and drafted. Returns null, or the refusal's message.
 export function becameUnconfirmed({repo, slug}) {
-  const open = listFollowUps({repo, filters: {origin: `idea ${slug}`, unconfirmed: true}});
+  // a draft supersedes the committed copy of the same id: the route commits that draft (R2b round 2, run s-2)
+  const latest = new Map();
+  for (const x of listFollowUps({repo, filters: {origin: `idea ${slug}`}})) if (!latest.has(x.id) || x.uncommitted) latest.set(x.id, x);
+  const open = [...latest.values()].filter(x => x.status === 'unconfirmed');
   if (!open.length) return null;
   const ids = [...new Set(open.map(x => x.id))];
   return [`follow-up-unconfirmed (stop): idea ${slug} cannot close as became while ${ids.length === 1 ? 'a follow-up it raised is' : 'follow-ups it raised are'} unconfirmed: ${ids.join(', ')}. Settle each first, with the owner's words:`,

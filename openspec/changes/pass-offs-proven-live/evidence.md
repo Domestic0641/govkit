@@ -255,3 +255,13 @@ C6's `live-check/apparatus/` copied into A. The files differ from C6's only as f
 ## 5.3 Commit
 
 Round 1 fixes committed with this entry: check-all 333.0 s, no failures; openspec validate: valid.
+
+## 5.4 Round 2
+
+### s-2: aborted by a K defect in D1
+
+- **What happened:** at change.propose `meaning written`, D1's refusal correctly stopped the `became` close while the follow-up was unconfirmed. The planner asked the owner, who answered with `carry-on` (the open message's "keep that for later"). The planner then ran `follow-up point`, which wrote a draft with status `open`.
+- **The defect:** `becameUnconfirmed` (`K/bin/lib/route.mjs`) still read the committed copy on `ideas`, which idea.intent's route had written as `unconfirmed`. The refusal could never clear. The planner diagnosed this correctly and offered a hand commit as a waiver. The waiver was not given, and the run was ended.
+- **Fix:** a draft supersedes the committed copy of the same id. The route commits that draft, as `prepare` already takes follow-up drafts.
+- **Case:** `check-actions.mjs` group 7, new variant `committed`. It commits the unconfirmed follow-up on `ideas` as an earlier route does, then points it. The variant fails without the fix (1 problem) and passes with it.
+- **Records:** `R/s-2/DEFECT.md`. The planner had made 105 tool calls when the run ended. Round 2 is re-run as `s-3` on the fixed kit. Budget used: 4 of 30.
