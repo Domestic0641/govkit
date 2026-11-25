@@ -167,7 +167,7 @@ export function bodyChecked(def, text) {
   const t = String(text).replace(/\r\n/g, '\n').replace(/^\n+/, '').replace(/\n*$/, '\n');
   let fence = false; const heads = [];
   for (const l of t.split('\n')) { if (/^(```|~~~)/.test(l)) fence = !fence; else if (!fence && /^## /.test(l)) heads.push(l.trimEnd()); }
-  const want = def.sections, err = m => Object.assign(new Error(`body-form (form): ${m}; the body's level-2 headings must be the template's, in order: ${want.join(', ')}. Nothing was written.`), {code: 1});
+  const want = def.sections, err = m => Object.assign(new Error(`body-form (form): ${m}; the body's level-2 headings must be the template's, in order: ${want.join(', ')}. Nothing was written. Write it in one call, the header options and the body as a here-document:\n./osgk record-header <the same options> --body-file - <<'BODY'\n${want.map(h => `${h}\n<text>\n`).join('\n')}BODY`), {code: 1});
   if (t.trim() && !/^## /.test(t)) throw err('the body has text before its first heading');
   for (let i = 0; i < Math.max(heads.length, want.length); i++) {
     if (heads[i] === want[i]) continue;

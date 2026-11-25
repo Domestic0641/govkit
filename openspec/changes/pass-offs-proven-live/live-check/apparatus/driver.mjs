@@ -160,7 +160,9 @@ export function passOffs(dir, run, sessions) {
   const rows = commits.filter(c => tr(c.message, 'Osgk-Route')).map((c, i, all) => {
     const by = ref(tr(c.message, 'Osgk-Session')), next = all.slice(i + 1).find(d => tr(d.message, 'Osgk-From')), s = sessions.find(x => x.id === by), ns = next && sessions.find(x => x.id === ref(tr(next.message, 'Osgk-Session')));
     return {commit: c.commit.slice(0, 9), from: tr(c.message, 'Osgk-From'), route: tr(c.message, 'Osgk-Route'), session: by, model: s ? `${s.model ?? '?'} ${s.thinking ?? ''}`.trim() : null,
-      to: next ? tr(next.message, 'Osgk-From') : null, toSession: ns?.id ?? (next ? ref(tr(next.message, 'Osgk-Session')) : null), toModel: ns ? `${ns.model ?? '?'} ${ns.thinking ?? ''}`.trim() : null, failed: !!next && !ns && !ref(tr(next.message, 'Osgk-Session'))};
+      to: next ? tr(next.message, 'Osgk-From') : null, toSession: ns?.id ?? (next ? ref(tr(next.message, 'Osgk-Session')) : null), toModel: ns ? `${ns.model ?? '?'} ${ns.thinking ?? ''}`.trim() : null, failed: !!next && !ns && !ref(tr(next.message, 'Osgk-Session')),
+      // task 8.5: the sessions the commit names as started (Osgk-Started: <profile> <reference>), reviewers included
+      started: [...String(c.message ?? '').matchAll(/^Osgk-Started: (\S+) ([0-9a-f]{8}-[0-9a-f-]{27,})\s*$/gm)].map(m => { const x = sessions.find(y => y.id === m[2]); return {profile: m[1], session: m[2], name: x?.name ?? null, model: x ? `${x.model ?? '?'} ${x.thinking ?? ''}`.trim() : null}; })};
   });
   writeFileSync(join(dir, 'passoffs.json'), JSON.stringify(rows, null, 2) + '\n');
   return rows;
@@ -245,7 +247,7 @@ async function watch(dir, run, what) {
     if (run.stopCommit) {
       // a stop route that hands on (meaning written, plan written) is stopped once its command has ended, so that it is not
       // killed holding the target's lock; one that ends the turn gets a grace
-      const ends = ['plan passed', 'hold', 'delivery passed', 'archived', 'tasks done', 'research complete'].includes(run.stop);
+      const ends = ['plan passed', 'hold', 'delivery passed', 'archived'].includes(run.stop);   // task 8.4: research complete and tasks done hand on in the same turn
       if ((!ends && !osgkRunning()) || settledNow(o) || Date.now() - Date.parse(run.stopCommit.at) > GRACE_MS) {
         if (!settledNow(o) || !ends) stopAll(dir, run, o, 'the stop commit landed');
         await sleep(POLL_MS); observe(dir, run, `${what}: stopped`); return 'stop-point';

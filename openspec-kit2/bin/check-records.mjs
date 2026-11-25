@@ -1171,7 +1171,7 @@ section(40, 'the review template: an entry filled from it parses for review.plan
 function sectionText(t, name) { const i = t.indexOf(`\n## ${name}\n`); if (i < 0) return ''; const j = t.indexOf('\n## ', i + 4); return t.slice(i, j < 0 ? undefined : j); }
 
 // R2b D2.7 (Automated Evidence 7): `osgk record-header --help --record <id>` prints that record's declared properties for each kind
-section(41, 'record-header --help --record <id>: each kind of the record with its declared properties; an unknown record named', () => {
+section(41, 'record-header --help --record <id>: each kind of the record with its declared properties and body headings in order; an unknown record named', () => {
   const problems = [], osgk = args => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', ...args], {encoding: 'utf8'});
   for (const id of cat.records) for (const args of [['--help', '--record', id], ['--record', id, '--help']]) {
     const r = osgk(args), defs = [...cat.defs.values()].filter(d => d.record === id);
@@ -1180,6 +1180,7 @@ section(41, 'record-header --help --record <id>: each kind of the record with it
       const i = r.stdout.indexOf(`\n  --kind ${d.kind}`); if (i < 0) { problems.push(`${id}: kind ${d.kind} not shown`); continue; }
       const block = r.stdout.slice(i + 1).split('\n  --kind ')[0];
       for (const p of d.props) if (!block.includes(`\n    --${p.name} `)) problems.push(`${id} › ${d.kind}: property ${p.name} not shown`);
+      if (d.sections?.length && !block.includes(`\n    body headings, in order (--body-file): ${d.sections.join(', ')}`)) problems.push(`${id} › ${d.kind}: the body headings are not shown in order`);   // R2b task 8.2
     }
   }
   const cov = osgk(['--help', '--record', 'change-ledger']).stdout;
@@ -1220,7 +1221,10 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
     for (const [what, text, msg] of bad) {
       const file = join(dir, `bad-${what}.md`), bfile = join(dir, `bad-${what}-body.md`); writeFileSync(bfile, text);
       const r = w(file, ['--body-file', bfile]);
-      if (r.status !== 1 || !r.stderr.startsWith(`body-form (form): ${msg}; `) || !r.stderr.split('\n')[0].endsWith('Nothing was written.') || existsSync(file)) problems.push(`a ${what} heading: exit ${r.status}, ${r.stderr.split('\n')[0]}, file written: ${existsSync(file)}`);
+      if (r.status !== 1 || !r.stderr.startsWith(`body-form (form): ${msg}; `) || !r.stderr.split('\n')[0].includes('. Nothing was written.') || existsSync(file)) problems.push(`a ${what} heading: exit ${r.status}, ${r.stderr.split('\n')[0]}, file written: ${existsSync(file)}`);
+      // R2b task 8.2: the refusal shows the template's headings and the one-call here-document form
+      const heads = cat.def('change-ledger', 'review').sections, form = `./osgk record-header <the same options> --body-file - <<'BODY'\n${heads.map(h => `${h}\n<text>\n`).join('\n')}BODY`;
+      if (!r.stderr.includes(`in order: ${heads.join(', ')}.`) || !r.stderr.includes(form)) problems.push(`a ${what} heading: the refusal lacks the headings or the one-call form: ${r.stderr}`);
     }
     // without --body-file: the template's empty sections, as before
     { const file = join(dir, 'plain.md'), r = w(file, []); const e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;

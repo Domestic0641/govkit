@@ -150,6 +150,7 @@ export function recordProperties(id) {
     if (!d.props.length) lines.push('    no declared properties');
     let shown = {}; try { shown = Object.fromEntries(parseRecord(readFileSync(join(catalogue().root, d.template), 'utf8')).entries[0].header.map(h => [h.key, h.value])); } catch { /* the template's own placeholders are a help only */ }
     for (const p of d.props) lines.push(`    --${p.name} ${p.values.length ? p.values.join(' | ') : shown[p.name] || '<value>'}`);
+    if (d.sections?.length) lines.push(`    body headings, in order (--body-file): ${d.sections.join(', ')}`);   // R2b task 8.2
   }
   return {ok: true, text: lines.join('\n')};
 }

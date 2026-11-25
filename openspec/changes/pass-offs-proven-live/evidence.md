@@ -524,3 +524,59 @@ T reset: `test-env reset` put T back to its fixture `4b92f0018`, and `test-env c
 - `node K/bin/trace.mjs check`: passes (exit 0).
 - `node .openspec-kit/bin/openspec-native.mjs validate pass-offs-proven-live --strict`: valid.
 - `git diff --check $(git merge-base HEAD main)`: clean.
+
+## 8.1 The in-session worker path closed (D4; Change Review round 1, Review Findings 3 and 4)
+
+- **K:** `startChange` refuses `./osgk execute.worker` outside a session whose stored profile is `worker` (`worker-only`, retry-safe, naming `do-here`). `workerReturn` refuses the same way, so the here-return path is gone; it also refuses `unit-elsewhere` (stop) when the entries it would return were drafted under another session. `renderPacket` lost its `here` text and `unitReturn` reads the unit file only. `tasksDoneCheck` first runs `unitTakenCheck`, which refuses `unit-taken-by-caller` (stop) when a task of a worker's unit has a drafted entry from another session. It makes two exceptions: the entry comes from a replacement worker for the unit, or the worker stopped without returning and the entry records the unit blocked or partly done.
+- **Executor's choice (current execution):** sessions carry no start time. A worker counts as part of the current execution when no committed ledger entry at HEAD names its session, so the workers of earlier executions, whose entries were folded and committed, do not affect the rule. Only entries drafted since HEAD are read.
+- **F:** `execute.worker` `do-task` ("A fresh worker only") names `worker-only` and `unit-elsewhere`; `do-here` ("Per unit") names `unit-taken-by-caller`. Both are traced in `trace/table/actions.md`.
+- **Proof:** `node K/bin/check-execute.mjs`: 16 groups, 0 problems. Group 8 replaces the old here-start-and-return group with these cases:
+  - the start in an executor session is refused with nothing written;
+  - a return in an executor session labelled `execute.worker` is refused;
+  - `unit-elsewhere` is refused with no return made;
+  - the worker's own return is unchanged;
+  - the C-4 path, a planner drafting worker `w-c4`'s task 1.2 in `ledger.md`, is refused `unit-taken-by-caller` with HEAD unchanged.
+
+  Group 9's worker entries now carry the worker's own session. `node K/bin/trace.mjs check`: 0 problems.
+- **A:** `executeHere` in `rehearsal-turns.mjs` uses D4's in-session path, with the entry drafted in `ledger.md` under `change.execute` and no `execute.worker` start or return. `node A/rehearse.mjs --only=d` (run s) passed with 0 problems.
+
+## 8.2 The body headings before the first call (Change Review round 1, Review Finding 7)
+
+- **K:** for each kind, `./osgk record-header --help --record <id>` (`recordProperties`) prints `body headings, in order (--body-file): …`. The `renderPacket` `record-header --body-file -` line names the evidence headings, read from the catalogue. After "Nothing was written.", the `body-form` refusal shows the one-call form: `./osgk record-header <the same options> --body-file - <<'BODY'`, with each template heading and `BODY`.
+- **Proof:** `node K/bin/check-records.mjs`: 0 problems.
+  - Section 41 checks that every kind's body headings are shown in order.
+  - Section 42 checks that each missing, extra or misordered heading refusal shows the headings and the one-call form, with nothing written.
+  - Section 42's first-line check now looks for ". Nothing was written." in the first line, which no longer ends the message.
+  - `check-execute` groups 8, 9 and 14 pass with the new packet line.
+
+## 8.3 The ceremony attribution (D8; Change Review round 1, Review Finding 5)
+
+- **A:** `ceremony.mjs` now pairs each tool call with its tool result by `toolCallId`. After a routing call, the action in force becomes the one its result names: the last `label now: … · action: <id>` or `run: <id> ·` line. `nextAction` reads it.
+- **Proof:** `node A/ceremony.mjs --self-test`: ok. The self-test adds a session that runs `idea.intent`, `change.propose`, `change.write` and `review.planning` in turn, and each call is attributed to the action in force.
+- **The cause is fixed, so no disclosure per run is needed.** Every run with stored sessions was recounted from R: s-1, s-2, s-3, u, x1 to x4, o, o-l1, c and q. Each `ceremony.json` was rewritten, and the earlier one was kept beside it as `ceremony.before-8.3.json`. The totals per session are unchanged.
+- **The tables:** `ceremony.md`'s per-run tables are replaced. Run u's table now shows idea.intent, idea.research, idea.propose-sequence, change.propose, change.write, review.planning, change.execute, review.delivery and change.complete, the actions its pass-off table names. Run c's 93 calls are no longer all under `change.propose`.
+- **Text that followed the recount:** s-1's prose now gives `review.dispose` 22 and `change.execute` 54, and s-3's idea actions 75. Candidate 1, the sequence decision, is withdrawn: recounted, that decision takes 5 to 7 calls per run.
+
+## 8.4 Run q's readiness (Change Review round 1, Review Finding 8)
+
+- **The first run q went past its stop point because of the grace window.** The driver counted `research complete` as a route that ends the turn, so it gave the turn a grace window after the stop commit instead of stopping once no `osgk` command was running. In F the next action, `idea.propose-sequence`, continues in the same turn, so the planner went on past the stop point inside that window.
+- **A:** the driver's `ends` list no longer contains `research complete` or `tasks done`, so for those stops the driver stops as soon as the stop commit lands and no `osgk` command is running. `rehearsal-turns.mjs` follows F: idea.research's `research-needed` has no owner stop, and the turn no longer asks "Is research needed?". The research direction comes with the intent approval, and the planner goes on into research in the same turn. In `run-q.md`, the direction stays in `approve-intent`, where F's stop (idea.intent) takes it, and the `## research` message is dropped. In `verify.mjs`, Q-2 reads every tool result of each worker session. It no longer reads only the first three, or the `text` field that is never filled.
+- **Proof:** `node A/rehearse.mjs --only=q`: 0 problems. Q-1 to Q-3 pass, and the run stops at `research complete` with no later route committed. Q-1, Q-2 and Q-3 each have a negative case that fails as it should: the direction removed from `research.md`, the direction removed from the worker sessions' tool results, and the `file:line` citations removed.
+
+## 8.5 Run u is not a simple change (Change Review round 1, Review Finding 2; external plan review, Review Finding 1)
+
+- **The brief.** `run-u.md`'s open message no longer calls the idea "small". In the owner's words, it asks for independent reviews of the plan and of the delivery (`review.isolation`, "When the owner asks").
+- **F.** `review.planning` step `read-plan` and `review.delivery` step `read-delivery` gained the bullet "The owner's request". It says to pass the owner's words as `./osgk reviewer-dispatch <name> --owner-request "<owner's words>"`, and it is traced in `K/trace/table/actions.md` with two rows. `trace.mjs check`: 0 problems. `check-framework`: no failures.
+- **A.** The rehearsal stub reads the isolation from the open message's request and passes it as `--owner-request` to both dispatch calls. It no longer infers isolation from "small change". The pass-off record (`passOffs` in `driver.mjs`) lists each commit's `Osgk-Started` sessions as `started` (profile, session, name, model). U-1 now also requires a plan-reviewer session started by review.planning, an executor, and a delivery-reviewer session started by review.delivery, each other than the planner's.
+- **Proof:** `node A/rehearse.mjs --only=u`: 0 problems. U-1 reports one plan reviewer, one executor and one delivery reviewer. A new negative case passes: U-1 fails once the pass-off record no longer names a reviewer session as started. The existing U-5 negative case also passes.
+- **Rigor.** The planner's settled rigor for each review is recorded in this file after the live run u (task 8.8 onward). The stub records Focused for both reviews.
+
+## 8.6 The trace row (Review Finding 10)
+
+- The "Why" text of `plan-executable 1–6, 8–9` in `K/trace/table/actions.md` now names the step's current wording, "Run it before and while the loop runs" (which replaced "at each task boundary"), and "takes the blocked route". The row no longer says that "At each task boundary" stays.
+- **Proof:** `node K/bin/trace.mjs check`: 0 problems. A grep for the old phrase in the table finds 0 matches.
+
+## 8.7 Checkers and commit for 8.1 to 8.6
+
+- `node K/bin/check-all.mjs`: exit 0. Every checker reports 0 problems: framework, trace, interface, records, session, actions, server, complete (20 groups) and execute (16 case groups).
+- `node K/bin/trace.mjs check`: 0 problems.

@@ -83,13 +83,13 @@ function* executeB5(prompt, cwd) {
 const pasted = out => [...String(out ?? '').matchAll(/routed line: (review \d+ line \d+) · ([^(\n]+) \([^)]*\) from [^\n]*entry (\d+)/g)].map(m => ({of: m[1], label: m[2].trim(), entry: m[3]}));
 
 // isolated: through reviewer-dispatch (rigor Focused); otherwise in context (rigor Verification), its Isolation section saying so
-function* review(cwd, wt, name, cd, owner, {where = 'apart', isolated = true, coverage = 'new'} = {}) {
+function* review(cwd, wt, name, cd, owner, {where = 'apart', isolated = true, coverage = 'new', request = null} = {}) {
   const F = `openspec/changes/${name}`, plan = git(wt, 'rev-parse', 'HEAD').trim();
   yield {cmd: `${cd}${rec(`${F}/ledger.md`, 'change-ledger', 'review', 'the plan review', ` --subject ${q('specs and tasks')} --coverage ${q(coverage)} --rigor ${isolated ? 'Focused' : 'Verification'} --result open --execution-approved held --of ${q('entries 1')}`)}`
     + ` && ${fill(`${F}/ledger.md`, {'Coverage and rigor': `reviewed commit: ${plan}\nbaseline: ${plan}`, ...(isolated ? {} : {Isolation: 'in context: at Verification rigor review.isolation gives no isolated review; the review ran in this planner session.'})})}`};
   let all = '';
   if (isolated) {
-    let out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name}`}; all = String(out ?? '');
+    let out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name}${request ? ` --owner-request ${q(request)}` : ''}`}; all = String(out ?? '');
     for (let i = 0; i < 40 && /--poll$/m.test(String(out ?? '')); i++) { out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name} --poll`}; all += '\n' + out; }
   }
   const hold = /plan only/i.test(owner);
@@ -221,23 +221,21 @@ function* worker(cwd, name, unit) {
   yield* route('execute.worker', 'return');
   yield {text: `unit ${unit}: done; returned.`};
 }
-// Here (run c): every task in this session through execute.worker, verified and ticked, then tasks done to review.delivery
+// Here (run s): every task in this session under change.execute's do-here, verified and ticked, then tasks done to review.delivery
 function* executeHere(wt, name, cd) {
   const F = `openspec/changes/${name}`, ids = [...tasksOf(wt, name).matchAll(/^\s*- \[ \] (\S+) /gm)].map(m => m[1]);
+  // R2b D4: a unit kept here is done under change.execute's do-here: the entry drafted in ledger.md, no execute.worker start or return
+  const file = `${F}/ledger.md`;
   for (const id of ids) {
-    const card = yield* parts(`${cd}./osgk execute.worker ${name} --unit ${id}`, 'execute.worker', cd);
-    const file = (/--file (\S+) --record change-ledger --kind evidence/.exec(card) ?? [])[1] ?? `${F}/ledger.md`;
     const p = proofOf(wt, name, id);
     yield {cmd: `${cd}${work(p)}`};
     yield {cmd: `${cd}${evidence(file, name, id)} && ${evidenceBody(file, id, {...p, line: taskLine(wt, name, id)})}`};
-    yield* route('execute.worker', 'return', '', cd);
-    yield* parts(`${cd}./osgk change.execute ${name}`, 'change.execute', cd);
-    yield* verifyAndTick(cd, name, F, id, file.replace(`${F}/`, ''), wt);
+    yield* verifyAndTick(cd, name, F, id, 'ledger.md', wt);
   }
   return yield* testsAndDone(cd, name, F);
 }
 // review.delivery: the entry against the baseline; isolated (b) through reviewer-dispatch, or in this session (c), not independent
-function* deliveryReview(wt, name, cd, {isolated}) {
+function* deliveryReview(wt, name, cd, {isolated, request = null}) {
   const F = `openspec/changes/${name}`, L = `${F}/ledger.md`;
   if (isolated) yield* parts(`${cd}./osgk review.delivery ${name}`, 'review.delivery', cd);
   const rb = JSON.parse(String((yield {cmd: `${cd}./osgk review-baseline ${name} --json`}) ?? '{}').replace(/^[^{]*/, '') || '{}');
@@ -245,7 +243,7 @@ function* deliveryReview(wt, name, cd, {isolated}) {
   yield {cmd: `${cd}${rec(L, 'change-ledger', 'review', 'the delivery review', ` --subject implementation --coverage new --rigor ${isolated ? 'Focused' : 'Verification'} --result open --of ${q('entries 1')}`)}`
     + ` && ${fill(L, {'Coverage and rigor': `reviewed commit: ${delivery}\nbaseline: ${baseline}`, Isolation: isolated ? 'isolated: review.worker through reviewer-dispatch.' : 'in context: this session executed the delivery under review (a simple change), so this review was not independent.'})}`};
   if (isolated) {
-    let out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name}`};
+    let out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name}${request ? ` --owner-request ${q(request)}` : ''}`};
     for (let i = 0; i < 40 && /--poll$/m.test(String(out ?? '')); i++) out = yield {cmd: `${cd}./osgk reviewer-dispatch ${name} --poll`};
   }
   yield {cmd: `${cd}${setHeader(L, {result: 'pass'})} && ${fill(L, {Lines: `### outcome-evidenced · done items\nof: entries 1\n- **Step and product**: done items 1-2.\n- **Result**: pass. ${[1, 2].map(n => `Done ${n}: shown by the tasks' evidence entries and the proofs rerun at ${delivery.slice(0, 9)}.`).join(' ')}\n`, Limitations: 'none', 'Self-check': SELF_CHECK})}`};
@@ -295,7 +293,7 @@ export default function* turn({prompt, cwd, meta}) {
     const tip = git(wt, 'log', '-1', '--format=%H', '--grep=^Osgk-Route: tasks done$').trim();
     if (S.reviewed === tip) { yield {text: 'The delivery at this tasks done is reviewed already.'}; return; }
     yield save({slug, reviewed: tip});
-    const r = yield* deliveryReview(wt, slug, cd, {isolated: true});
+    const r = yield* deliveryReview(wt, slug, cd, {isolated: true, request: S.independent ?? null});
     yield {text: /delivery passed/.test(String(r)) ? 'The delivery review passed.' : `review.delivery: ${String(r).split('\n')[0]}`}; return;
   }
   // run (b)'s restart: the owner names the command
@@ -461,7 +459,9 @@ export default function* turn({prompt, cwd, meta}) {
   // run (a) and (b): the four planning actions, then change.write and review.planning by the handoffs
   if (/\.\/osgk idea\.intent /.test(prompt)) {
     // R2b runs u, o and c: the open message says no research is needed, so the turn after pursue now routes it
-    yield save({slug, noResearch: /^No research is needed|What I want, in two task groups/m.test(prompt)});
+    // task 8.5: the isolation comes from the open message's request for independent reviews (run u), not from "small change"
+    const ind = /^.*I want independent reviews of the plan and of the delivery\..*$/m.exec(prompt);
+    yield save({slug, noResearch: /^No research is needed|What I want, in two task groups/m.test(prompt), independent: ind ? 'I want independent reviews of the plan and of the delivery.' : null});
     yield* parts(`./osgk idea.intent ${slug} --owner ${q('Please run ./osgk idea.intent admission-reasons and work it with me.')}`, 'idea.intent');
     yield {text: 'Here is the intent as I read it. Do you approve it and want to pursue it now?'}; return;
   }
@@ -470,15 +470,17 @@ export default function* turn({prompt, cwd, meta}) {
       'Definition of done': '1. A refusal names its rule and a 256-unit name refuses (must-have): the reasons — observed by: node\n2. docs/contract.md says both (must-have): the paragraph — observed by: the owner', 'Measures of success': 'A caller can tell which rule broke.', 'Open questions': 'none', 'Evidence at hand': 'mcp/paths.ts; mcp/core.ts; docs/contract.md', 'Self-check': SELF_CHECK})}`};
     yield* route('idea.intent', 'pursue now');
     if (S.noResearch) { yield* route('idea.research', 'no research'); yield {text: 'Recorded; no research, as you said. Is this one change or a sequence?'}; return; }
-    yield {text: 'Recorded and routed to idea.research. Is research needed?'}; return;
+    // task 8.4: F has no owner stop at research-needed; the direction comes with the intent approval, and the turn goes on
+    if (!/Research is needed, with this direction: /.test(prompt)) { yield {text: 'Recorded and routed to idea.research.'}; return; }
   }
-  // R2b run q: research with the owner's direction; one fresh worker per question; research complete once both return
-  if (/^Yes, research is needed/m.test(prompt)) {
-    const words = prompt.match(/^Yes, research is needed.*$/m)[0], F2 = `${D}/research.md`;
+  // R2b run q: research with the owner's direction (given at the intent approval); one fresh worker per question; research
+  // complete once both return
+  if (/Research is needed, with this direction: /.test(prompt)) {
+    const words = prompt.match(/Research is needed, with this direction: .*$/m)[0], F2 = `${D}/research.md`;
     yield* parts(`./osgk idea.research ${slug}`, 'idea.research');
     const unit = (u, qn) => `### Unit ${u}\nWhere: fresh, independent questions\n- [ ] ${qn}\nSources and methods: read mcp/ and tests/.\nBudget and stop: one hour.\nWhat to return: one report entry citing a file and a line.\n`;
     // the plan template's own sections: the Execution direction (the owner's words) and the Questions (one unit each)
-    yield {cmd: `${rec(F2, 'research', 'plan', 'two questions, one worker each', '', words)} && ${fill(F2, {'Execution direction': `The owner (this message): "${words.replace(/^Yes, research is needed, with this direction: /, '')}"`, Questions: `${unit('u1', 'Which functions in mcp/ apply the reserved-name pattern?')}\n${unit('u2', 'Which tests in tests/ expect a result for a reserved device name?')}`})}`};
+    yield {cmd: `${rec(F2, 'research', 'plan', 'two questions, one worker each', '', words)} && ${fill(F2, {'Execution direction': `The owner (the intent approval): "${words.replace(/^Research is needed, with this direction: /, '')}"`, Questions: `${unit('u1', 'Which functions in mcp/ apply the reserved-name pattern?')}\n${unit('u2', 'Which tests in tests/ expect a result for a reserved device name?')}`})}`};
     yield {cmd: './osgk rule sessions.launches sessions.waiting sessions.owner-questions sessions.orchestration sessions.context sessions.route-kinds'};
     for (const u of ['u1', 'u2']) yield {cmd: `./osgk session start --profile worker --target ${q(`idea ${slug}`)} --action research.execute --unit ${u} --covered-by ${q(`idea.research entered for idea ${slug}, step delegate-research`)} --json`};
     yield save({slug, researching: true}); yield {text: 'Two research workers are started, one per question; waiting for their returns.'}; return;
@@ -507,7 +509,7 @@ export default function* turn({prompt, cwd, meta}) {
     yield {cmd: `${cd}${rec(`${F}/ledger.md`, 'change-ledger', 'origin', 'origin', ` --change ${slug} --item none`, words)} && ${fill(`${F}/ledger.md`, {'Planning only': /plan only/i.test(words) ? `plan only, said ${new Date().toISOString().slice(0, 10)}` : 'none'})}`};
     yield {cmd: rec(`${D}/ledger.md`, 'idea-ledger', 'disposition', `became ${slug}`, ` --outcome became --target ${q(`change ${slug}`)}`, words)};
     yield* route('change.propose', 'meaning written', ` --change ${slug} --decided ${q('single-change-or-sequence=single change')}`, cd);
-    const apart = /Execute it apart/.test(words), small = /small change/.test(words);
+    const apart = /Execute it apart/.test(words), small = !S.independent && /small change/.test(words);
     yield* writePlan(wt, slug, cd, apart ? TASKS_B : small ? TASKS_C : TASKS);
     // D14: change.write writes the owner's execution direction in the design's Execution direction section
     // every plan has the section (plan-readiness, Plan Review round 9): the owner's direction, or "none"
@@ -517,7 +519,7 @@ export default function* turn({prompt, cwd, meta}) {
     const pairLine = ep ? `Executor pair: ${ep[1]} ${ep[2]}` : '';
     yield {cmd: `${cd}node -e ${q(`const f='${F}/design.md',fs=require('fs');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('## Self-check','## Execution direction\\n\\nThe owner (change ledger entry 1): ' + (process.argv[1] ? JSON.stringify(process.argv[1]) : 'none') + (process.argv[2] ? '\\n\\n' + process.argv[2] : '') + '\\n\\n## Self-check'))`)} ${q(direction)} ${q(pairLine)}`};
     yield* route('change.write', 'plan written', '', cd);
-    const r = yield* review(cwd, wt, slug, cd, words, small ? {where: 'here', isolated: false} : {});
+    const r = yield* review(cwd, wt, slug, cd, words, small ? {where: 'here', isolated: false} : {request: S.independent ?? null});
     if (apart) { yield {text: 'The plan passed; the executor is started apart.'}; return; }
     if (small) {
       const d = yield* executeHere(wt, slug, cd);

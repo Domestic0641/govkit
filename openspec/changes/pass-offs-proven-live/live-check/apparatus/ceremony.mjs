@@ -30,9 +30,11 @@ export function sessionCalls(file) {
   const out = []; let label = null;
   for (const l of readFileSync(file, 'utf8').split('\n')) { if (!l.trim()) continue; let e; try { e = JSON.parse(l); } catch { continue; }
     if (!label) { const t = JSON.stringify(e).match(/action: ([a-z]+\.[a-z-]+)/); if (t && /osgk/.test(JSON.stringify(e).slice(0, 4000))) label = t[1]; }
-    const m = e.type === 'message' ? e.message : null; if (!m || m.role !== 'assistant') continue;
+    const m = e.type === 'message' ? e.message : null;
+    if (m?.role === 'toolResult') { const c = out.find(x => x.id && x.id === m.toolCallId); if (c) c.result = (m.content ?? []).map(x => x?.text ?? '').join('\n'); continue; }
+    if (!m || m.role !== 'assistant') continue;
     for (const c of m.content ?? []) if (c?.type === 'toolCall') {
-      const a = c.arguments ?? {}; out.push({n: out.length + 1, tool: c.name, command: c.name === 'bash' ? String(a.command ?? '') : '', path: String(a.path ?? a.file_path ?? '')});
+      const a = c.arguments ?? {}; out.push({n: out.length + 1, id: c.id ?? null, tool: c.name, command: c.name === 'bash' ? String(a.command ?? '') : '', path: String(a.path ?? a.file_path ?? ''), result: ''});
     } }
   return {calls: out, label};
 }
@@ -66,6 +68,11 @@ export function attribute(c, action, st) {
   if (c.tool === 'read') return {kind: /\.osgk-cards?|\/card-\d+\.md$/.test(c.path) ? 'card reading' : 'real work'};
   return {kind: 'other'};
 }
+// The action a route's result hands on to: the last `label now: … · action: <id>` or `run: <id> ·` it prints, else null
+export function nextAction(text) {
+  const hits = [...String(text ?? '').matchAll(/label now: [^\n]*?\baction: ([a-z]+\.[a-z-]+)|(?:^|\n)run: ([a-z]+\.[a-z-]+) ·/g)];
+  const h = hits.at(-1); return h ? (h[1] ?? h[2]) : null;
+}
 export async function ceremonyOf(file) {
   const st = await steps(), {calls, label} = sessionCalls(file);
   let action = label ?? 'none';
@@ -73,6 +80,9 @@ export async function ceremonyOf(file) {
   for (const c of calls) {
     const m = c.tool === 'bash' ? ACTION.exec(c.command) : null; if (m) action = m[1];
     const a = attribute(c, action, st); rows.push({n: c.n, action, ...a});
+    // Task 8.3 (D8): after a route (or a session return), the action in force is the one its result names, so that a session
+    // that runs several actions in turn is attributed per action
+    if (a.kind === 'routing') { const nx = nextAction(c.result); if (nx) action = nx; }
   }
   const by = {};
   for (const r of rows) { const x = (by[r.action] ??= {total: 0, steps: {}, kinds: {}}); x.total++; if (r.step) x.steps[r.step] = (x.steps[r.step] ?? 0) + 1; else x.kinds[r.kind] = (x.kinds[r.kind] ?? 0) + 1; }
@@ -112,6 +122,15 @@ export async function selfTest() {
     if (o.total !== cs.length) problems.push(`total ${o.total}, want ${cs.length}`);
     cs.forEach(([, a, act, want], i) => { const r = o.calls[i]; if (r.action !== act || (want.step ? r.step !== want.step : r.kind !== want.kind)) problems.push(`call ${i + 1} (${a.command ?? a.path}): ${r.action} ${r.step ?? r.kind}, want ${act} ${want.step ?? want.kind}`); });
     const sum = Object.values(o.byAction).reduce((n, x) => n + x.total, 0); if (sum !== o.total) problems.push(`per-action totals ${sum} ≠ ${o.total}`);
+    // task 8.3: one session, several actions in turn: each route's result names the next action, and the calls after it are its
+    const res = (id, text) => ({type: 'message', message: {role: 'toolResult', toolCallId: id, content: [{type: 'text', text}]}});
+    const seq = [['r1', './osgk idea.intent demo', null], ['r2', './osgk idea.intent --route "intent approved"', 'idea.intent: committed\nrun: change.propose · target idea demo\nlabel: x'],
+      ['r3', 'ls', null], ['r4', './osgk change.propose --route "meaning written"', 'label now: mode: GOVERNED · target: change demo · action: change.write · direction: x'],
+      ['r5', 'node -e 1', null], ['r6', './osgk change.write --route "plan written"', 'label now: mode: GOVERNED · target: change demo · action: review.planning'], ['r7', 'cat x', null]];
+    writeFileSync(join(d, 'm.jsonl'), [{type: 'session'}, ...seq.flatMap(([id, command, out]) => [{type: 'message', message: {role: 'assistant', content: [{type: 'toolCall', id, name: 'bash', arguments: {command}}]}}, ...(out ? [res(id, out)] : [])])].map(x => JSON.stringify(x)).join('\n') + '\n');
+    const m = await ceremonyOf(join(d, 'm.jsonl')), want = ['idea.intent', 'idea.intent', 'change.propose', 'change.propose', 'change.write', 'change.write', 'review.planning'];
+    m.calls.forEach((r, i) => { if (r.action !== want[i]) problems.push(`several actions, call ${i + 1} (${seq[i][1]}): ${r.action}, want ${want[i]}`); });
+    if (Object.keys(m.byAction).sort().join() !== 'change.propose,change.write,idea.intent,review.planning') problems.push(`several actions: per-action keys ${Object.keys(m.byAction).join(', ')}`);
   } finally { rmSync(d, {recursive: true, force: true}); }
   for (const p of problems) console.log(`FAIL ${p}`);
   console.log(problems.length ? `self-test: ${problems.length} problem(s)` : 'self-test: ok');

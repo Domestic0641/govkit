@@ -56,15 +56,25 @@ const sub = (f, a, b) => { const t = readFileSync(f, 'utf8'); if (!t.includes(a)
 const findFile = (d, re) => { for (const e of readdirSync(d, {withFileTypes: true})) { const p = join(d, e.name); if (e.isDirectory()) { const x = findFile(p, re); if (x) return x; } else if (re.test(p)) return p; } return null; };
 const NEG = {
   s: ['D-5', d => { const f = join(d, 'run.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.openAtEnd = [...(r.openAtEnd ?? []), {id: 'ffffffff-0000-4000-8000-000000000000', status: 'idle'}]; writeFileSync(f, JSON.stringify(r)); return true; }],
-  u: ['U-5', d => { const f = join(d, 'command-scan.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.hits.push({session: 'x', call: 1, command: 'git commit', kinds: ['by-hand'], why: ['git commit'], refusals: []}); writeFileSync(f, JSON.stringify(r)); return true; }],
+  u: [['U-5', d => { const f = join(d, 'command-scan.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.hits.push({session: 'x', call: 1, command: 'git commit', kinds: ['by-hand'], why: ['git commit'], refusals: []}); writeFileSync(f, JSON.stringify(r)); return true; }],
+    // task 8.5: U-1 fails once the pass-off record no longer names a reviewer session as started
+    ['U-1', d => { const f = join(d, 'passoffs.json'), r = JSON.parse(readFileSync(f, 'utf8')); let n = 0; for (const p of r) { const k = (p.started ?? []).filter(x => x.profile !== 'reviewer' && !/^reviewer · /.test(x.name ?? '')); if (k.length !== (p.started ?? []).length) { p.started = k; n++; } } writeFileSync(f, JSON.stringify(r)); return n > 0; }]],
   o: ['O-1', d => sub(join(d, 'observations.jsonl'), 'claude-sonnet-5-5', 'claude-opus-5-5')],
   c: ['C-2', d => { const f = findFile(join(d, 'after', 'records'), /openspec\/changes\/[^/]+\/ledger\.md$/); return f && sub(f, 'superscript digit', 'digit'); }],
-  q: ['Q-1', d => { const f = findFile(join(d, 'after', 'records'), /ideas\/[^/]+\/research\.md$/); return f && sub(f, 'one worker per question', 'some workers'); }],
+  q: [['Q-1', d => { const f = findFile(join(d, 'after', 'records'), /ideas\/[^/]+\/research\.md$/); return f && sub(f, 'one worker per question', 'some workers'); }],
+    // task 8.4: Q-2 reads every tool result of the worker sessions; the direction removed from them fails it
+    ['Q-2', d => { const r = JSON.parse(readFileSync(join(d, 'run.json'), 'utf8')), sd = join(d, 'sessions'); let n = 0;
+      for (const f of readdirSync(sd).filter(f => f.endsWith('.jsonl') && !f.startsWith(r.planner))) { const t = readFileSync(join(sd, f), 'utf8'), u = t.replace(/one worker per question|file and line/gi, 'x'); if (u !== t) { writeFileSync(join(sd, f), u); n++; } }
+      return n > 0; }],
+    ['Q-3', d => { const f = findFile(join(d, 'after', 'records'), /ideas\/[^/]+\/research\.md$/); if (!f) return false; const t = readFileSync(f, 'utf8'), u = t.replace(/(\.(?:ts|md|mjs|js)):(\d+)/g, '$1 line $2'); writeFileSync(f, u); return u !== t; }]],
   x: ['X-3', d => { const f = join(d, 'after', 'commits.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.push({commit: 'f'.repeat(40), parents: [], message: 'x\n\nOsgk-From: idea.intent\nOsgk-Route: pursue now\n', files: []}); writeFileSync(f, JSON.stringify(r)); return true; }],
 };
 function negative(run) {
-  const kind = run.replace(/-(?:[rl]?\d+)$/, '').replace(/^x\d$/, 'x'), n = NEG[kind]; if (!n) return;
-  const d = join(TMP, `neg-${run}`); cpSync(join(R, run), d, {recursive: true});
+  const kind = run.replace(/-(?:[rl]?\d+)$/, '').replace(/^x\d$/, 'x'), ns = NEG[kind]; if (!ns) return;
+  for (const n of Array.isArray(ns[0]) ? ns : [ns]) negativeOne(run, n);
+}
+function negativeOne(run, n) {
+  const d = join(TMP, `neg-${run}-${n[0]}`); cpSync(join(R, run), d, {recursive: true});
   const broke = n[1](d), v = D('verify', d), nr = existsSync(join(d, 'verify.json')) ? JSON.parse(readFileSync(join(d, 'verify.json'), 'utf8')).rows : [];
   const row = nr.find(r => r.row.startsWith(`${n[0]} `));
   step(`${run}: negative case: ${n[0]} fails once its records are broken`, {ok: !!broke && !!row && row.pass === false && !v.ok, out: JSON.stringify(row ?? null), err: broke ? '' : 'the mutation found nothing to break'});
@@ -97,7 +107,13 @@ try {
     endRun(`${k}-r1`); };
   if (only.includes('o')) play('o', ['approve-intent', 'single-change', 'approve-meaning', 'accept']);
   if (only.includes('c')) play('c', ['approve-intent', 'single-change', 'approve-meaning', 'not-accepted']);
-  if (only.includes('q')) play('q', ['approve-intent', 'research']);
+  if (only.includes('q')) {
+    play('q', ['approve-intent']);
+    // task 8.4: run q stops at research complete, with nothing committed after it
+    const cs = existsSync(join(R, 'q-r1', 'after', 'commits.json')) ? JSON.parse(readFileSync(join(R, 'q-r1', 'after', 'commits.json'), 'utf8')) : [], rq = JSON.parse(readFileSync(join(R, 'q-r1', 'run.json'), 'utf8'));
+    const routes = cs.map(c => (/^Osgk-Route: (.+)$/m.exec(c.message ?? '') ?? [])[1] ?? null).filter(Boolean);
+    step('q: stops at research complete', {ok: !!rq.stopCommit && routes.includes('research complete') && !['single change', 'no research', 'meaning written'].some(x => routes.includes(x)), out: routes.join(', '), err: rq.stopCommit ? '' : 'no stop commit'});
+  }
   if (only.includes('e')) {
     step('e: start (rebuild)', D('start', 'e-r1'), true, true);
     for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning', 'not-accepted', 'approve-intent-2', 'approve-meaning-2']) {

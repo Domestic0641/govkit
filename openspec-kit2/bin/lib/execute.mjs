@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, readAt} from './git-store.mjs';
-import {parseRecord, serializeRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
 import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -210,13 +210,11 @@ export function unitPacket(wt, name, u) {
   const envelope = sectionOf(design, /effect envelope|envelope/i), recovery = sectionOf(design, /recovery/i);
   return {ok: true, ids: ut.ids, fields, envelope, recovery, direction: executionDirection(wt, name), file: unitFileOf(name, u)};
 }
-export function renderPacket(pk, {name, here}) {
-  // R2b D4: a unit kept in this session needs no execute.worker start; when one was started here anyway, the packet says the
-  // in-session form, and the return only puts the label back.
-  const file = here ? rel(name, 'ledger.md') : pk.file, one = `\`./osgk record-header --file ${file} --record change-ledger --kind evidence --task <number> --outcome <done|partly done|blocked> --body-file -\``;
-  const out = [`## The packet: unit ${pk.ids.join(',')}`, '', here
-    ? `This unit is done in this session, and a unit kept here needs no execute.worker start: change.execute's \`do-here\` carries it out under change.execute's own card. Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${file}, in one call each: ${one}. Then run \`./osgk execute.worker --route return\` once, which puts the label back in change.execute at verify-units.`
-    : `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${file}, in one call each: ${one}. Then: \`./osgk execute.worker --route return\`.`];
+export function renderPacket(pk, {name}) {
+  // R2b D4: the packet is for a worker session only; a unit kept in change.execute's session is done under its do-here.
+  let heads = []; try { heads = catalogue().def('change-ledger', 'evidence')?.sections ?? []; } catch { /* the headings are a help only */ }
+  const one = `\`./osgk record-header --file ${pk.file} --record change-ledger --kind evidence --task <number> --outcome <done|partly done|blocked> --body-file -\`${heads.length ? ` (the body's headings, in order: ${heads.join(', ')})` : ''}`;
+  const out = [`## The packet: unit ${pk.ids.join(',')}`, '', `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${pk.file}, in one call each: ${one}. Then: \`./osgk execute.worker --route return\`.`];
   for (const f of pk.fields) {
     out.push('', `### Task ${f.id} (${f.n}/${f.m})`, '', `task: ${f.text}`, `proof: ${f.proof ?? 'not given'}`);
     for (const d of f.drafts) out.push('', `draft ${d.path}:`, d.text === null ? '(missing: the packet is broken; return the task blocked)' : d.text.trimEnd());
@@ -224,9 +222,9 @@ export function renderPacket(pk, {name, here}) {
   out.push('', 'effect envelope (design.md):', pk.envelope ?? 'none', '', 'recovery terms (design.md):', pk.recovery ?? 'none', '', 'execution direction (design.md):', pk.direction ?? 'none');
   return out.join('\n');
 }
-// The return's check (D4): each task of the unit has a drafted entry with an outcome, in the ledger (here) or the unit file (apart).
-export function unitReturn(wt, name, u, {here}) {
-  const ids = unitIds(u), where = here ? 'ledger.md' : `units/${ids.join('+')}.md`;
+// The return's check (D4): each task of the unit has a drafted entry with an outcome in the unit file.
+export function unitReturn(wt, name, u) {
+  const ids = unitIds(u), where = `units/${ids.join('+')}.md`;
   const ds = draftedEntries(wt, name).filter(d => d.where === where);
   const missing = ids.filter(i => !ds.some(d => d.task === i && /^(done|partly done|blocked)$/.test(d.outcome)));
   if (missing.length) return refuse('reports-missing', 'retry-safe', `task ${missing.join(', ')} of unit ${ids.join(',')} has no drafted evidence entry with an outcome (done, partly done, or blocked) in ${rel(name, where)}. Draft it, then run the route again. Nothing was written.`);

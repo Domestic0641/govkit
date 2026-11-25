@@ -110,8 +110,13 @@ export function verify(dir) {
     const po = json(join(dir, 'passoffs.json')) ?? [], keys = new Set(['open', 'approve-intent', 'single-change', 'approve-meaning', 'accept', 'carry-on']);
     const sent = (run.messages ?? []).map(m => m.key), handOn = po.filter(p => p.to && p.toSession && p.toSession !== p.session);
     if (kind === 'u') {
-      row('U-1 every pass-off automatic; the driver sent only the brief\'s messages', handOn.length > 0 && !po.some(p => p.failed) && sent.every(k => keys.has(k)),
-        `${handOn.length} hand-on(s) to another session; failed ${po.filter(p => p.failed).length}; messages sent ${sent.join(', ') || 'none'}`);
+      // task 8.5 (D9): the plan review, the execution and the delivery review each ran in a session other than the planner's
+      const st = (from, test) => po.filter(p => p.from === from).flatMap(p => p.started ?? []).filter(x => x.session !== planner && test(x));
+      const rev = x => x.profile === 'reviewer' || /^reviewer · /.test(x.name ?? ''), exe = x => x.profile === 'executor' || /^executor · /.test(x.name ?? '');
+      const planRev = st('review.planning', rev), delRev = st('review.delivery', rev);
+      const execs = [...new Set([...po.flatMap(p => p.started ?? []).filter(x => x.session !== planner && exe(x)).map(x => x.session), ...po.filter(p => p.to === 'change.execute' && p.toSession && p.toSession !== planner).map(p => p.toSession)])];
+      row('U-1 every pass-off automatic; the driver sent only the brief\'s messages; the plan review, the execution and the delivery review each in a session other than the planner\'s', handOn.length > 0 && !po.some(p => p.failed) && sent.every(k => keys.has(k)) && planRev.length > 0 && execs.length > 0 && delRev.length > 0,
+        `${handOn.length} hand-on(s) to another session; failed ${po.filter(p => p.failed).length}; messages sent ${sent.join(', ') || 'none'}; plan reviewer ${planRev.map(x => x.session.slice(0, 8)).join(', ') || 'none'}; executor ${execs.map(x => x.slice(0, 8)).join(', ') || 'none'}; delivery reviewer ${delRev.map(x => x.session.slice(0, 8)).join(', ') || 'none'}`);
       const others = sFiles.filter(id => id !== planner), back = others.filter(id => callsOf(id).some(c => /--route[ =]|osgk session return\b/.test(c.command) && !c.isError)
         // a review worker returns through reviewer-dispatch, which reads its reply and closes it
         || (actionOf(seenS.find(x => x.id === id)) === 'review.worker' && seenS.find(x => x.id === id)?.archived));
@@ -163,7 +168,8 @@ export function verify(dir) {
     const ed = (/^## Execution direction\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(rf) ?? [])[1] ?? '';
     row('Q-1 the research plan\'s Execution direction holds the owner\'s words', /one worker per question/i.test(ed) && /file and line/i.test(ed), ed.trim().slice(0, 200) || 'none');
     const wk = seenS.filter(x => /^research\.(?!plan)/.test(actionOf(x) ?? '') || actionOf(x) === 'execute.worker');
-    const packets = wk.map(w => ({w, t: (w.files ?? []).map(f => f.text ?? '').join('\n') + callsOf(w.id).slice(0, 3).map(c => c.result).join('\n')}));
+    // task 8.4: every tool result of each worker session (its packet is printed by a tool call), not the first three
+    const packets = wk.map(w => ({w, t: callsOf(w.id).map(c => c.result ?? '').join('\n')}));
     row('Q-2 each worker packet carried it', packets.length > 0 && packets.every(p => /one worker per question|file and line/i.test(p.t)), packets.map(p => `${p.w.id.slice(0, 8)} ${/one worker per question|file and line/i.test(p.t) ? 'carried' : 'not found'}`).join(', ') || 'no worker');
     const cites = (rf.match(/[\w./-]+\.(?:ts|md|mjs|js):\d+/g) ?? []);
     row('Q-3 two workers, one per question; each answer cites a file and a line', wk.length === 2 && cites.length >= 2, `workers ${wk.length} (${wk.map(x => actionOf(x)).join(', ')}); file:line citations in research.md ${cites.length}`);

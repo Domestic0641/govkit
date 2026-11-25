@@ -147,6 +147,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const lc = labelCheck(label, {action, target, lineage: lin.names});
   if (!lc.ok) throw new Refusal(lc.message);
   // C5 D4: execute.worker's unit comes from --unit or the stored state; its packet from the worktree's plan, never reconstructed
+  if (action === 'execute.worker' && state?.profile !== 'worker') throw new Refusal(workerOnly(name));   // R2b D4: in-session work stays in change.execute
   if (action === 'execute.worker') { unit = unit ?? state?.unit ?? null; if (!unit) throw new Refusal(unitTasks(null, name, '').message); }
   const ad = action === 'change.complete' ? admitComplete({place, name, env}) : admitChange({place, action, name, env, after: ['change.execute', 'execute.worker'].includes(action) ? o => admitExecute({...o, name}) : null});   // C6 D1
   if (!ad.ok) throw new Refusal(ad.message);
@@ -184,7 +185,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name, here: profile !== 'worker'})}` : ''));
+    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -242,7 +243,28 @@ export const RELAY_WHERE = {
 // C5 D9: tasks done needs every task ticked and a drafted entry of the tests run before the commit (kind evidence, task none).
 // The accepted or narrowed lines of a disposition entry, by their of value (e.g. "review 3 line 1").
 const reworkLines = d => { const out = []; for (const sec of bodyOf(d).split(/\n(?=### )/).slice(1)) { const of = (sec.match(/^of: (.+)$/m) ?? [])[1], disp = (sec.match(/^- \*\*Disposition\*\*: ?(.*)$/m) ?? [])[1] ?? ''; if (of && /^(accepted|narrowed)\b/i.test(disp.trim())) out.push(of.trim()); } return out; };
-export function tasksDoneCheck(wt, name) {
+// R2b D4: a task of a unit handed to a worker session of this execution has its evidence entry drafted by that worker (or a
+// replacement worker for the unit); another session's drafted entry for it refuses tasks done, unless the worker stopped without a
+// return and the entry records the unit blocked. A worker of this execution: one whose entries are not already committed at HEAD.
+export function unitTakenCheck(wt, name, sessions = []) {
+  const F = `openspec/changes/${name}`, committed = new Set();
+  for (const f of ['ledger.md']) { try { for (const e of parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${F}/${f}`], {soft: true}) ?? '').entries) committed.add(String(getH(e, 'session') ?? '').trim()); } catch { /* none */ } }
+  const workers = sessions.filter(s => s.profile === 'worker' && s.unit && !committed.has(s.reference)), unitOf = s => String(s.unit).split(',').map(x => x.trim());
+  if (!workers.length) return null;
+  const atHead = new Set(); try { for (const e of parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${F}/ledger.md`], {soft: true}) ?? '').entries) atHead.add(numOf(e)); } catch { /* none */ }
+  const drafted = draftedEntries(wt, name).filter(d => !(d.where === 'ledger.md' && atHead.has(d.number)));
+  const bad = [];
+  for (const w of workers) for (const t of unitOf(w)) for (const d of drafted.filter(d => d.task === t && d.session && d.session !== w.reference)) {
+    if (workers.some(o => o.reference === d.session && unitOf(o).includes(t))) continue;   // a replacement worker for the unit
+    const stopped = w.state !== 'running' && !drafted.some(x => x.task === t && x.session === w.reference);
+    if (stopped && /^(blocked|partly done)$/.test(d.outcome)) continue;   // the worker stopped without a return; the unit recorded blocked
+    bad.push(`task ${t} (entry ${d.number} in ${d.where}, session ${d.session}; unit handed to worker ${w.reference})`);
+  }
+  return bad.length ? `unit-taken-by-caller (stop): ${bad.join('; ')}: a unit handed to a worker session is drafted by that worker, and its return is read from its unit file; the entry was drafted in another session. Restore the worker's own entry, or record the unit blocked if the worker stopped without returning. Nothing was committed.` : null;
+}
+export function tasksDoneCheck(wt, name, sessions = []) {
+  const taken = unitTakenCheck(wt, name, sessions);
+  if (taken) return taken;
   const F = join(wt, `openspec/changes/${name}`);
   let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
   const open = readTasks(t).filter(x => !x.done).map(x => x.id);
@@ -325,7 +347,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const ad = done ? admitComplete({place, name, env}) : admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   const exec = action === 'change.execute', afterArchive = done && !archiveState(ad.wt, name).active;   // C6 D1: the blocked route after archive-change
-  if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name) ?? followUpCheck({repo: place.primary, wt: ad.wt, name}); if (td) throw new Refusal(td); }
+  if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name, (() => { try { return find(target).sessions ?? []; } catch { return []; } })()) ?? followUpCheck({repo: place.primary, wt: ad.wt, name}); if (td) throw new Refusal(td); }
   if (exec && r.name === 'blocked') { const bc = blockedCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   // C6 D6: review.dispose's routes: the disposition, the reach and the round; rework's execution approval; resume's raising action;
   // execution-stop before a route to the plan or earlier
@@ -732,9 +754,11 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
   return {output: out.join('\n'), exit: ok ? 0 : 1, commit: null, returned: rr};
 }
 
-// execute.worker's route `return` (C5 D4): each task of the unit has a drafted evidence entry with an outcome; nothing is
-// committed. Here (the executor's own session): the entries are in ledger.md and the label goes back to change.execute, whose
-// card is reissued. Apart (a worker session): the entries are in the unit file, and `session return` hands back to change.execute.
+// R2b D4: execute.worker, start and return, runs only in a session with the profile worker; a unit kept in this session is done
+// under change.execute's do-here, with no execute.worker start or return.
+const workerOnly = name => `worker-only (retry-safe): ./osgk execute.worker runs only in a worker session that change.execute started apart. A unit kept in this session is done under change.execute's do-here: draft one evidence entry per task in openspec/changes/${name}/ledger.md under change.execute, with no execute.worker start or return. Nothing was written.`;
+// execute.worker's route `return` (C5 D4): each task of the unit has an evidence entry with an outcome, drafted in its unit file
+// by this worker session; nothing is committed, and `session return` hands back to change.execute.
 export function workerReturn({routeName, cwd, env, me, find, launch}) {
   if (routeName !== 'return') throw new Refusal(`no-such-route (stop): execute.worker has one route, "return". Nothing was written.`);
   if (!me.reference) throw new Refusal('no-session (stop): a route runs inside the session that started the action.');
@@ -742,17 +766,15 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
   const lc = labelCheck(label, {action: 'execute.worker', target: label?.target ?? '', route: true});
   if (!lc.ok) throw new Refusal(lc.message);
   if (!/^change \S+$/.test(label.target)) throw new Refusal(`label-elsewhere (owner-action): execute.worker works for a change, not ${label.target}. Nothing was written.`);
-  const name = label.target.slice(7), unit = state?.unit ?? null, here = (state?.profile ?? 'planner') !== 'worker';
+  const name = label.target.slice(7), unit = state?.unit ?? null;
+  if (state?.profile !== 'worker') throw new Refusal(workerOnly(name));
   if (!unit) throw new Refusal(`no-unit (stop): this session's stored state names no unit; start the action with ./osgk execute.worker ${name} --unit <tasks>. Nothing was written.`);
   let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, name).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
-  const r = unitReturn(wt, name, unit, {here});
+  const r = unitReturn(wt, name, unit);
   if (!r.ok) throw new Refusal(r.message);
+  const other = r.entries.filter(e => e.session && e.session !== me.reference);
+  if (other.length) throw new Refusal(`unit-elsewhere (stop): unit ${unit} was taken in another session (${other.map(e => `task ${e.task}, entry ${e.number}, session ${e.session}`).join('; ')}); a worker returns only the entries it drafted itself. Nothing was written.`);
   const out = [`execute.worker return: unit ${unit}, ${r.entries.map(e => `${e.task} ${e.outcome} (entry ${e.number})`).join(', ')} in ${relOf(name, r.where)}; nothing committed (change.execute verifies and ticks; its route tasks done commits them).`];
-  if (here) {
-    const s2 = startChange({action: 'change.execute', name, cwd, env, me, find});
-    out.push('here: the label is back in change.execute; go on at verify-units.', s2.output);
-    return {output: out.join('\n'), exit: 0, commit: null, next: s2};
-  }
   const rr = launch.doReturn(['--action', 'change.execute', '--covered-by', `route return of execute.worker for ${label.target}`], {env, cwd});
   const ok = ['delivered', 'queued', 'started-fresh', 'reopened'].includes(rr.result);
   out.push(`apart: return ${rr.result}${rr.reference ? ` ${rr.reference}` : ''}${rr.reason ? ` (${rr.reason})` : ''}`, ...(rr.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code}: ${x.fix}`),
