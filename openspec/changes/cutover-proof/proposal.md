@@ -32,6 +32,9 @@ The owner confirmed the meaning below on 2026-11-25 in planner session `a5f5f621
    - a throwaway private GitHub repository `Domestic0641/osgk-publish-check` for the live publishing run, deleted at the end;
    - `deepseek/deepseek-flash` at low reasoning for every role in both comparison runs, set through a project overlay in each test checkout, with at most 24 test sessions in all.
    It also sets plan review to Fable 5.2 low in place of the roadmap table's "Opus high".
+3. At Plan Review round 1, after reviewing the history of card delivery (`plan-review.md`, "Finding 7: the history of card delivery"), the owner approved removing one-part card delivery from this change and keeping the `2>&1` wording fix: "approve." W3's decision stands: cards arrive in parts.
+
+This plan was written in planner session `2b11c179`, which the session helper started from planner session `a5f5f621` for Change Initiate. The owner's confirmations above are in `a5f5f621`; the round 1 answer is in `2b11c179`.
 
 **Outcome, one change `cutover-proof`:** the fixes below land in K, then the comparison runs, and the change ends with the owner's promotion decision recorded at Change Review's acceptance stop. The decision is one of three: promote; promote with a named cost premium; or do not promote. v1 stays the kit in use, and no project changes.
 
@@ -44,7 +47,7 @@ The owner confirmed the meaning below on 2026-11-25 in planner session `a5f5f621
    - **Driver start:** the live-check driver refuses to start fresh while labelled sessions from earlier runs exist.
 2. **Group 2 savings (pulled forward from O1).**
    - **`record-header` knows the session:** in a labelled session its help shows only the session form, and a flag whose value matches the label is accepted.
-   - **One-part cards:** a card within its W1 budget renders in one part, and a plain `2>&1` is accepted.
+   - **A plain `2>&1`:** the `output-cut` text says a plain `2>&1` is fine; pipes that cut output off stay refused. Cards keep arriving in parts, as W3 chose (owner, Plan Review round 1).
    - **Trailing whitespace** is stripped from change records when the plan or the tasks are written, and reported. No extra call.
    - **`change.execute --done <task> --body-file -`** writes the evidence entry and ticks the task in one call.
 3. **From C6:** `branch-cleanup`'s published mode, and one live publishing run under the GitHub policy on the throwaway private repository.
@@ -69,6 +72,7 @@ The owner confirmed the meaning below on 2026-11-25 in planner session `a5f5f621
 
 - **Smallest complete outcome:** group 1, C6's two items, the v1 tooling, the two runs and the migration draft. Without group 1, authority would be judged with known gaps.
 - **Kept beyond it:** group 2, because the owner chose it ("reasonably scoped post cutover fixes that can be safely bundled").
+- **Removed at Plan Review round 1 (owner):** one-part card delivery. Under Pi's 50 KiB limit it needs the kit's Pi extension to restore cut output, which reopens W3's choice of parts without new evidence (`plan-review.md`, "Finding 7: the history of card delivery"). This departs from roadmap C7a's wording "a card arrives in one part"; Change Complete reconciles the roadmap item with this result.
 - **Kept, with its reason:** the v1 tooling. Without it the v1 side cannot finish, as in every earlier v1 run.
 - **Removed or routed:** R2b's 134-call bar (the promotion rule is the bar); Windows (after cutover); O1's other savings (after cutover).
 
@@ -82,10 +86,10 @@ The owner confirmed the meaning below on 2026-11-25 in planner session `a5f5f621
 
 Each item realizes the confirmed meaning, for Plan Review to check:
 
-- **"Matches an owner message"** (design D1) means: the `--continue` words, with whitespace collapsed, appear in a user message of the caller's session record that comes after the last tool result holding that change's `round-limit` refusal. The same reader serves the self-close (D2) and the authority line (D3). Where no session record can be read, the quote is refused as unverifiable; nothing falls back to accepting the words.
-- **One-part cards need the harness to show the whole output** (D8). Pi cuts a tool result at 50 KiB or 2,000 lines, and several cards' budgets are larger (up to 96,000 bytes). So the card prints in one part where K's own Pi extension is loaded, and the extension restores a card command's whole output when Pi cut it. Elsewhere cards keep today's parts. An early live check (one session) proves it before the rest of group 2 is built.
+- **"Matches an owner message"** (design D1) means: the `--continue` words, with whitespace collapsed, appear in an owner message of the caller's session record that comes after the tool result of the `review.dispose` route call for this change that printed the `round-limit` refusal. An owner message is a user message the kit did not send: not the launch hold message and not one beginning `[osgk session `. The same reader serves the self-close (D2) and the authority line (D3). Where no session record can be read, the quote is refused as unverifiable; nothing falls back to accepting the words.
 - **The v1 open message** (D15) is run u's open message with the v2 command sentence replaced by a neutral request, so that v1's own Governance chooses the route.
-- **The live publishing run uses a small synthetic project** (D12), not the real project's content, so that nothing of a real project goes to GitHub.
+- **The live publishing run uses a small synthetic project** (D12), not the real project's content, so that nothing of a real project goes to GitHub. Its withdrawn path uses a fixed release string as labelled test input, not owner words.
+- **A run that does not reach the archive** (D18, D22) leaves cost not comparable and the promotion rule not shown.
 - **The owner's promotion decision** is asked at Change Review's acceptance stop and recorded there (D18). The comparison states whether the promotion rule is met and, if not, the premium in figures; it recommends but does not decide.
 
 ## Compared with smaller and larger options
@@ -93,11 +97,11 @@ Each item realizes the confirmed meaning, for Plan Review to check:
 - **Chosen:** the confirmed outcome above, with R2b's apparatus reused and one no-model case per fix.
 - **Proofs only, no group 2:** smaller, and the owner asked for group 2. Not chosen.
 - **Reuse R2b's run u-2 as the v2 side:** cheapest, but it has no token figures and failed U-5. Not chosen (roadmap C7a).
-- **Cards in one part by raising the part size to just under Pi's 50 KiB:** stays within commands and messages, but most large cards would still split, so it does not meet the confirmed outcome. Not chosen (D8).
+- **Cards in one part through K's Pi extension:** proposed in the first plan and removed by the owner at Plan Review round 1, because W3 chose parts and nothing new has been found since (D8).
 
 ## What Changes
 
-- **K's commands and text:** D1 to D11 (group 1, group 2 and the published mode). They touch `bin/lib/dispose.mjs`, `bin/session.mjs`, `bin/lib/session-adapter.mjs`, `bin/lib/execute.mjs`, `bin/lib/research-units.mjs`, `bin/lib/route.mjs`, `bin/record.mjs`, `bin/follow-up.mjs`, `bin/lib/delivery.mjs`, `bin/lib/output-check.mjs`, `bin/action.mjs`, `bin/lib/branch-cleanup.mjs`, `pi/session-store.js` and the other files the design names; F; `trace/`; `README.md`; `docs/test-environment.md`; and the checkers that gain cases.
+- **K's commands and text:** D1 to D11 (group 1, group 2 and the published mode). They touch `bin/lib/dispose.mjs`, `bin/session.mjs`, `bin/lib/session-adapter.mjs`, `bin/lib/execute.mjs`, `bin/lib/research-units.mjs`, `bin/lib/route.mjs`, `bin/record.mjs`, `bin/follow-up.mjs`, `bin/lib/output-check.mjs`, `bin/action.mjs`, `bin/lib/branch-cleanup.mjs` and the other files the design names; F; `trace/`; `README.md`; `docs/test-environment.md`; and the checkers that gain cases.
 - **This change's `live-check/`:** R2b's apparatus copied and adapted, the v1 tooling, the measurer, the briefs, and the frozen comparison setup.
 - **This change's records:** `evidence.md`, `comparison.md` (the frozen setup and the side-by-side results) and `migration-rule.md` (the draft for C7b).
 
@@ -140,15 +144,14 @@ The checkers run through `node K/bin/check-all.mjs` with `node K/bin/trace.mjs c
 5. **Findings route.** The `findings` route taken while research unit files exist folds them into `research.md` in its commit, and no longer refuses `label-elsewhere` or `entry-elsewhere` for them.
 6. **Driver start.** `A/driver.mjs start` refuses while the test project lists an open session with an `osgk-*` label that the current run did not start, naming each, and starts when none is listed (stub harness).
 7. **`record-header` knows the session.** In a labelled session, `--help` prints only the session form and, for each `--kind`, the required level-2 body headings in order; an `--idea`, `--change` or `--action` value equal to the label's is accepted and ignored; a different value is still refused `header-from-label`.
-8. **One-part cards.** With K's Pi extension marked loaded, every card within its budget renders as one part with no `--part 2`; without it, parts are unchanged. The extension, given a Pi tool result cut by Pi for a card command, replaces it with the whole output; other tool results are untouched. A plain `2>&1` passes the output check, and a pipe to another reader is still refused. The `output-cut` text names the plain `2>&1` form as allowed.
+8. **A plain `2>&1`.** A plain `2>&1` passes the output check, and a pipe to another reader is still refused. The `output-cut` text names the plain `2>&1` form as allowed. Cards still arrive in parts: the existing byte-for-byte parts test passes unchanged.
 9. **Trailing whitespace.** The routes that commit the plan or the tasks strip trailing whitespace and extra blank lines at the end of the change's Markdown files they commit, report each file and count in their output, and leave other files untouched.
 10. **`--done`.** `change.execute <change> --done <task> --body-file -` writes one evidence entry with outcome `done` and ticks the task in one call. A body that fails the template headings, or whose Verification does not begin with "pass", is refused with nothing written and nothing ticked.
 11. **Published mode.** With a local bare remote: after an integration, `branch-cleanup` deletes the remote `change/<name>` once it is merged into the published default; for a withdrawn change it publishes `archive/change/<name>` at the tip, verifies it on the remote, then deletes the remote branch. With an unreachable remote it removes nothing remote and reports it.
 
 ### Live proof
 
-- **The one-part card check** (D8): one Pi session in T reads a card larger than 51,200 bytes in one call, and the session record holds it whole.
-- **The live publishing run** (D12): on `Domestic0641/osgk-publish-check`, a change's checkpoint is published and read back, its completion is integrated and published and read back, the GitHub policy is read, the published mode removes the remote change branch, and a withdrawn change's `archive/change/<name>` is published and read back. The repository is then deleted, and its absence is confirmed.
+- **The live publishing run** (D12): on `Domestic0641/osgk-publish-check`, a change's checkpoint is published and read back, its completion is integrated and published and read back, the GitHub policy is read, the published mode removes the remote change branch, and a withdrawn change's `archive/change/<name>` is published and read back, with its release taken from the plan's labelled test input. The repository is then deleted, and its absence is confirmed.
 - **The comparison** (D13 to D17): the setup in `comparison.md` is committed before any scored run; V and T are built from source `46aa3f71` with the same overlay commit; the v1 run and the v2 run of R2b's run-u brief both run from the owner's request to the archive; each run's measures and rows are recorded side by side, with the command-failure scan on both; each run's Paseo workspaces and worktrees are listed before and after, and only those it created are removed.
 
 ### Proof Method Gate
@@ -159,7 +162,7 @@ The comparison is a controlled scored experiment, planned under the testing stan
 - **Cheaper faithful alternatives considered:** reusing R2b's run u-2 (no token figures, failed U-5, older kit); comparing v2 with W1's recorded baseline only (not the same work, so not like for like). Neither answers the rule, which asks about the same real work.
 - **Proof-owned surfaces:** A (driver, v1 tooling, measurer, verifier), V and both bare origins, the frozen sections of `comparison.md`. All stay outside K's release payload and v1.
 - **Prior evidence invalidated:** none is relied on as a result. R2b's u-2 files are used only to calibrate the measurer.
-- **Stop or reframe:** if the measurer or verifier cannot pass its known-answer cases, or either side ends `invalid` twice, stop and return to the planner; the comparison is not reported.
+- **Stop or reframe:** if the measurer or verifier cannot pass its known-answer cases, or either side ends `invalid` twice, stop and return to the planner; the comparison is not reported. If either side ends `timed-out` or `budget-reached`, cost is reported as not comparable and the promotion rule as not shown (D18).
 
 ### What follows a result
 

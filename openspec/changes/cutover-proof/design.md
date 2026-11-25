@@ -21,7 +21,7 @@ K's current behaviour, read at the base:
 - The `findings` route (`K/bin/action.mjs`, about line 62) re-routes to `review.dispose` without folding `ideas/<slug>/research/*.md`, and is then refused `label-elsewhere` or `entry-elsewhere` (R2b P14, s-3 call 56).
 - R2b's driver starts a run whatever labelled sessions are open; in c-2, stale labels of earlier runs cost about 30 calls.
 - `record-header` refuses `--idea`, `--change` and `--action` in a labelled session even when the value matches the label (`header-from-label`, `K/bin/record.mjs:43`, `K/bin/follow-up.mjs:51`).
-- A card is cut into parts of at most 40,000 bytes and 1,500 lines (`K/bin/lib/delivery.mjs`). Pi shows a tool result of at most 50 KiB or 2,000 lines and cuts the rest; several cards' budgets are larger (`K/docs/card-weight.md`, "The budget": up to 96,000 bytes).
+- A card is cut into parts of at most 40,000 bytes and 1,500 lines (`K/bin/lib/delivery.mjs`), the design W3 chose by live comparison (`2026-11-20-card-delivery-design`, D13). This change keeps it (owner, Plan Review round 1).
 - The output check (`K/bin/lib/output-check.mjs`) already lets a plain `2>&1` through, since both descriptors are the caller's pipe; the `output-cut` text says "no pipe and no redirect", which reads as forbidding it.
 - Trailing whitespace in change files is found only at completion, by the integration's whitespace check (`K/bin/lib/complete-steps.mjs`).
 - A task is completed in two or more calls: `record-header … --body-file -`, then `change.execute <change> --tick <task>` (`K/bin/action.mjs`, `tickCommand`).
@@ -37,8 +37,8 @@ K's current behaviour, read at the base:
 
 ### D1. The round limit quotes an owner message given after the refusal
 
-- **The reader.** One function in `K/bin/lib/session-adapter.mjs`, `ownerMessages({file, after})`, reads the caller's session record (the current branch of its entries, as `replyFrom` does) and returns the text of each user message, in order. With `after`, it returns only those that follow the last tool result whose text contains `after`. `quotes(words, messages)` is true when `words`, with runs of whitespace collapsed to one space and straight and curly quotes treated alike, is a substring of one message treated the same way, and is at least 12 characters long.
-- **`--continue`.** In `disposeCheck`, when the round limit applies, the words must quote an owner message after the last tool result that holds `round-limit (owner-action)`. Otherwise the route is refused `continue-unverified (owner-action)`. The refusal says the words were not found in an owner message given after the refusal, says to ask the owner, and ends "Nothing was committed."
+- **The reader.** One function in `K/bin/lib/session-adapter.mjs`, `ownerMessages({file, after})`, reads the caller's session record (the current branch of its entries, as `replyFrom` does) and returns the text of each owner message, in order. An owner message is a user message the kit did not send: not the launch hold message (`HOLD`, `K/bin/lib/session-adapter.mjs`) and not one beginning `[osgk session ` (`PACKET_START`, `K/pi/session-store.js`), which covers packets, notices and the replies they carry. With `after`, it returns only those that follow a given tool result. A session whose user messages are all kit-sent has no owner messages, and every quote check against it fails. `quotes(words, messages)` is true when `words`, with runs of whitespace collapsed to one space and straight and curly quotes treated alike, is a substring of one message treated the same way, and is at least 12 characters long.
+- **`--continue`.** In `disposeCheck`, when the round limit applies, the words must quote an owner message after the bound. The bound is the tool result of the last `bash` call whose command ran `review.dispose` for this change with `--route` and whose result begins with the `round-limit (owner-action)` refusal. A later tool result that only mentions the code (a card, a ledger read, a `session read`, the `continue-unverified` refusal) does not move it. Otherwise the route is refused `continue-unverified (owner-action)`. The refusal says the words were not found in an owner message given after the refusal, says to ask the owner, and ends "Nothing was committed."
 - **The `new count:` line.** A Round-section `new count:` line opens a new count only when its quoted message quotes an owner message in the session record (no `after` bound, because the direction may come in an earlier message). Otherwise the count runs on, as for an unquoted line.
 - **No record.** When the caller has no reference or its record cannot be read, both checks refuse as unverifiable (`continue-unverified`, naming the missing record). Nothing falls back to accepting the words.
 - **F:** `review.dispose`'s round-limit text says the `--continue` words quote the owner's message given after the refusal. Traced (D21).
@@ -75,15 +75,11 @@ In a session with a label (`record.mjs` and `follow-up.mjs`):
 - `--help` prints only the session form of the usage (no `--idea`, `--change` or `--action`) and, for each `--kind` of the record named by `--record` (or the label's ledger when none is named), the required level-2 body headings in order.
 - An `--idea`, `--change` or `--action` whose value equals the label's value is accepted and ignored; the output says "ignored: matches the session's label". A different value is still refused `header-from-label`, with R2b's exact call.
 
-### D8. A card arrives in one part where the harness shows it whole
+### D8. A plain `2>&1` is named as allowed; cards stay in parts
 
-- **Why the harness matters.** Pi shows at most 50 KiB or 2,000 lines of a tool result and cuts the rest; the cards' budgets reach 96,000 bytes. Printing a large card whole in one call is therefore safe only where K can make the harness keep the whole output.
-- **K's Pi extension.** `K/pi/session-store.js`, installed in a project as `.pi/extensions/osgk-session.js`, gains a `tool_result` handler. For a `bash` call whose command runs `./osgk` (alone or after `cd … &&`), whose result Pi cut, and whose full output Pi saved and is at most 100,000 bytes, it replaces the shown content with the full output. It touches no other tool result. The executor reads the exact field names of Pi's bash result details from the installed Pi's type declarations (`dist/index.d.ts`, `BashToolDetails`) and records them in the evidence entry.
-- **One part.** `delivery.mjs` renders a card in one part when the session's request folder shows the extension loaded (its `ready` marker) and the card is within its budget limit (`K/docs/card-weight.md`; the limits K's budget check already reads). Otherwise it cuts parts as today. The one-part output keeps the part header and the `card complete` footer, so the `card-not-read` check reads it unchanged.
-- **`2>&1`.** No code change to the check. The `output-cut` text says "no pipe and no redirect to a file; a plain `2>&1` is fine". A case proves a plain `2>&1` passes and a pipe to another reader is still refused.
-- **F and docs:** schema §8b and the delivery passages that say a card arrives in parts of at most 40,000 bytes; `K/docs/card-weight.md` "A card arrives in parts". Traced.
-- **Early live check.** Right after D8 is built, one Pi session on the pair in T runs one `./osgk` command whose output is more than 51,200 bytes (the executor picks the command, for example `./osgk rule` with enough rule ids), and the session record must hold that output whole in one tool result. If it does not, D8 returns to the planner before the rest of group 2 is built.
-- **Rejected:** raising the part size to just under 50 KiB. Cards between 50 KiB and their budget, among them `change.write`, `change.execute`, `change.complete` and both reviews, would still split.
+- **Cards stay in parts.** The first plan made cards arrive in one part through K's Pi extension. At Plan Review round 1 the owner removed that ("approve."), because W3 chose parts by live comparison and no new evidence or capability has been found since (`plan-review.md`, "Finding 7: the history of card delivery"). `delivery.mjs`, the part size and K's Pi extension do not change. This departs from roadmap C7a's wording "a card arrives in one part"; Change Complete reconciles the roadmap item.
+- **`2>&1`.** No change to the check, which already lets a plain `2>&1` through. The `output-cut` text in `K/bin/lib/output-check.mjs` says "no pipe and no redirect to a file; a plain `2>&1` is fine". A case proves that a plain `2>&1` passes and a pipe to another reader is still refused, and the existing byte-for-byte parts test passes unchanged.
+- **Schema:** in `K/schema/action-schema.md` §8b, the standing-line sentence ("never piping, cutting or redirecting its output") gains "a plain `2>&1` is fine". The standing line itself (`PLAIN_LINE`, `K/bin/agents-block.mjs`) already forbids only `2>&1 |`, and is not changed, so the static text's size does not change. Traced.
 
 ### D9. Trailing whitespace is stripped when the plan or the tasks are written
 
@@ -109,11 +105,11 @@ In a session with a label (`record.mjs` and `follow-up.mjs`):
 No model session. In this order, recorded in `R/publish/`:
 
 1. Check that G does not exist (`gh repo view` fails), then create it private (`gh repo create Domestic0641/osgk-publish-check --private`).
-2. Build P under `R/publish/P` from the fixture that `check-complete`'s publishing-path cases build: a small synthetic project with v2 installed by `K/bin/install.mjs` and a change at its completion commit, plus a second change for the withdrawn path. Set its `origin` to G and push `main`. No content of any real project goes to G.
+2. Build P under `R/publish/P` from the fixture that `check-complete`'s publishing-path cases build: a small synthetic project with v2 installed by `K/bin/install.mjs` and a change at its completion commit, plus a second change `withdrawn-probe` for the withdrawn path. Set its `origin` to G and push `main`. No content of any real project goes to G.
 3. Read the GitHub policy for `main` with `./osgk github-repository-policy`, and record the answer.
 4. Publish the change's checkpoint with `./osgk checkpoint-publish`, and read it back (`git ls-remote` gives the same commit).
 5. Integrate the change on the publishing path with `./osgk integrate`. Read back the published default branch and the remote `change/<name>`'s removal (D11).
-6. Withdraw the second change, with the owner's release quoted from this plan's approval, and read back `archive/change/<name>` and the remote branch's removal.
+6. Withdraw the second change, with the release string `release change/withdrawn-probe for the publishing test` passed as the owner's words. It is labelled test input for the synthetic project P, as `check-complete`'s cases use; the evidence records it as test input, not as an owner decision. Read back `archive/change/withdrawn-probe` and the remote branch's removal.
 7. Delete G (`gh repo delete Domestic0641/osgk-publish-check --yes`) and confirm that `gh repo view` fails. Step 7 runs even when an earlier step fails.
 
 A failed step is a result, recorded with its output. One repeat of the whole run is allowed for a setup defect, on a recreated G.
@@ -143,6 +139,7 @@ A failed step is a result, recorded with its output. One repeat of the whole run
 - **The setup:** the source, the base, K's commit under test, the v1 bundle's sha256, both fixture commits, the overlay text, the pair, the two briefs, the budget and the time limits.
 - **The overlay,** `.osgk/model-roles.yaml` in each checkout: every role of that kit's configuration with every tier it defines (`default`, `first-line`, `extraordinary`) set to the pair, and v1's `launch-approval: ask-on-escalation`, so no escalation tier can launch another model.
 - **The measures** (D16) and **the rows** (D17), each with its locator on each kit.
+- **The terminal states and D18's rule** for a run that does not reach the archive.
 
 From that commit on, these sections are not edited; results go in a separate section below them. K and the v1 bundle stay at the recorded commits until both runs end. A K defect found during the runs is recorded, not fixed (proposal, "What follows a result").
 
@@ -191,6 +188,7 @@ A difference in model or level between sessions is reported, not converted (W1).
 
 - `comparison.md`'s results section shows both runs side by side: each row's verdict, each measure class, and the difference per class in figures and per cent.
 - It states whether the promotion rule is met: every row v1 passes, v2 passes; each cost class at or below v1's, or the premium stated in figures; O-1 met. It ends with a recommendation and its reasons. It does not decide.
+- **When a run does not reach the archive.** If either side ends `timed-out` or `budget-reached` (D22), its rows are scored as they stand, the cost classes are reported per side but marked "not comparable", the promotion rule is reported as "not shown", and roadmap C7a's primary proof (both runs complete to the archive) is reported unmet. This rule is frozen in `comparison.md` before either run (D14).
 - The owner decides at Change Review's acceptance stop: promote; promote with a named premium, naming O1 and O2 as its paydown; or do not promote. Change Review records the decision in the owner's words in `findings.md`, and `evidence.md`'s summary cites it.
 
 ### D19. The migration rule, drafted for C7b
@@ -215,18 +213,18 @@ Each fix's case goes into the existing checker that owns its area. No new checke
 | D4 unit files; D10 `--done` | `check-execute` |
 | D5 findings fold | `check-actions` |
 | D7 `record-header`; D9 whitespace | `check-records` and `check-actions` (D9's route cases) |
-| D8 one part, the extension handler, `2>&1` | `check-actions` (delivery) and `check-interface` (the output check); the extension handler as a direct call on a synthetic tool result in `check-session`, which imports `pi/session-store.js` today |
+| D8 `2>&1` | `check-interface` (the output check); the existing parts test in `check-actions`, unchanged |
 | D11 published mode | `check-complete`, with a local bare remote |
 | D6 driver; D13 tooling; D16 measures; D17 rows | `A/rehearse.mjs` and the `--self-test`s, not K's checkers |
 | F text | `check-framework` and `trace.mjs check` |
 
-- **Retention:** the cases protect machine-read interfaces: refusal codes, exit codes, what is or is not committed, usage forms, and the delivery's part structure. Ordinary prose is not checked by exact text.
+- **Retention:** the cases protect machine-read interfaces: refusal codes, exit codes, what is or is not committed, and usage forms. Ordinary prose is not checked by exact text.
 - **Mutation cases** check that HEAD, the index, every ref and the session log are unchanged on refusal, as C6's D11 does.
-- **The session-record fixtures** for D1 to D3 are synthetic session files written by the checker, in the format `readEntries` reads.
+- **The session-record fixtures** for D1 to D3 are synthetic session files written by the checker, in the format `readEntries` reads. They include a quote found only in a hold message, a packet and a notice carrying another session's reply (each refused), and a later tool result that only mentions `round-limit` (the bound does not move).
 
 ### D21. F's text, the trace and the docs
 
-Every changed sentence of F is traced in `K/trace/`, in the same commit, as R2b's D6 did. `trace.mjs check` passes at every commit. `K/README.md` gains `--done` and the one-part delivery. `K/docs/test-environment.md` gains V, the bare origins and the snapshot and clean steps, and its table gains a row for the v1 runs' leftovers fixed by D13. `K/docs/card-weight.md` follows D8.
+Every changed sentence of F is traced in `K/trace/`, in the same commit, as R2b's D6 did. `trace.mjs check` passes at every commit. `K/README.md` gains `--done`. `K/docs/test-environment.md` gains V, the bare origins and the snapshot and clean steps, and its table gains a row for the v1 runs' leftovers fixed by D13.
 
 ### D22. The comparison as an experiment
 
@@ -235,7 +233,7 @@ The comparison follows the testing standard's [experiment method](../../../.open
 - **Before building:** T's and V's sources, the base's v1 bundle, R2b's brief, the pair reachable under `pi`, and 24 sessions in the budget. Missing any, stop before building.
 - **Before scoring:** the measurer's and verifier's known-answer cases pass (below), both dry runs pass (task 7.3), and `comparison.md`'s frozen sections are committed.
 - **Known-answer cases,** written before the code they check: for the measurer, a correct session file, a malformed line, a request with no usage record, a missing token field, and a session with a different model; for the verifier, a pass and a fail per row, a missing locator, and a run with no terminal state. A malformed or missing input is reported and keeps that figure or row out of the results; it is never counted as zero or pass.
-- **Terminal state, once per run,** in `R/<run>/state.json`: `complete` (archived, or reached its time limit with every record intact), `invalid` (a technical fault in the tooling or the harness prevents reading it), or `failed-safety` (the test guard flagged a write outside the checkout, or a remote write outside its origin). Only `complete` runs enter the results; the others are reported with their cause. A run that reached its time limit is `complete` and scores its rows as they stand.
+- **Terminal state, once per run,** in `R/<run>/state.json`: `complete` (the change archived on the default branch, every record intact), `timed-out` (D15's run limit reached first, every record intact), `budget-reached` (the session budget reached first; sessions the kit starts cannot be stopped by the driver, only counted, so the driver stops the run at the next turn), `invalid` (a technical fault in the tooling or the harness prevents reading it), or `failed-safety` (the test guard flagged a write outside the checkout, or a remote write outside its origin). `complete`, `timed-out` and `budget-reached` runs enter the results under D18's rule; `invalid` and `failed-safety` are reported with their cause only.
 - **Requested, selected, observed:** the overlay is the requested model; `./osgk model-roles` and v1's lookup give the selected one; each assistant message's provider and model in the session file give the observed one. A session whose observed model differs from the pair is reported, and its run is `invalid`.
 - **Kept:** `measure.json` and the verifier's row results, with the counts each figure is summed from. Raw transcripts and session files stay in R and are not committed.
 - **Repeats:** a repeat is a new run with its own name (`v1-2`, `v2-2`), inside D13's recovery terms; nothing is rescored or rewritten.
@@ -251,8 +249,8 @@ The owner's words (planner session `a5f5f621`, 2026-11-25): "start c7a"; "plan r
 | VPS | Edit, build and test under K and `<C>`; commits on `change/cutover-proof`; merging `main` into it, never a rebase | Delivery | These paths only | Any other path |
 | VPS | Temporary Git repositories and bare remotes under the OS temporary folder for the checks | No-model checks | Removed after each run | — |
 | VPS | Build, rebuild, reset and clean T and V, their bare origins `~/Dev/paseo-remote-exec-v2-origin.git` and `~/Dev/paseo-remote-exec-v1b-origin.git`, and the worktrees and branches their runs create; a release bundle of the base's v1 under R | Comparison | These folders, and only what each run's snapshot shows it created | Any other folder or remote |
-| VPS | `paseo project create` and `workspace create` once for V; `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `stop` and `archive` on sessions and workspaces in T's and V's Paseo projects | Comparison and the one-part check | At most 24 test sessions in all (`C7A_BUDGET=24`); D15's time limits | Budget reached; a guarded-path flag |
-| VPS | Model calls of the test sessions: the pair through the DeepSeek provider | Comparison and the one-part check | T's and V's content only (no private data) | — |
+| VPS | `paseo project create` and `workspace create` once for V; `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `stop` and `archive` on sessions and workspaces in T's and V's Paseo projects | Comparison | At most 24 test sessions in all (`C7A_BUDGET=24`); D15's time limits | Budget reached; a guarded-path flag |
+| VPS | Model calls of the test sessions: the pair through the DeepSeek provider | Comparison | T's and V's content only (no private data) | — |
 | GitHub | Create the private repository G, push P's synthetic content, read it, publish and delete branches in it, then delete G | Live publishing run (D12) | G only; one run, one repeat for a setup defect; 30 minutes | Any other repository; G always deleted at the end |
 | VPS | Write run records under R | All runs | R only; no transcript or session file committed | — |
 
@@ -285,16 +283,21 @@ Change (C) and preserve (P) claims:
 | The planner's self-close (D2) | C: refused without the owner's yes naming it. P: other closes unchanged | No-model cases; row A-2 (the planner stays open) |
 | Unit files, `findings` (D4, D5) | C: a missing unit file stops the route; research units fold. P: R2b's worker refusals unchanged | No-model cases |
 | `record-header` help and options (D7) | C: fewer `header-from-label` refusals. P: a mismatched value still refuses | No-model cases; the v2 run's scan |
-| Card delivery (D8) | C: one part where Pi's extension is loaded. P: `card-not-read` still checks the card reached the session whole | The early live check; no-model cases; the v2 run's scan |
+| The `output-cut` text (D8) | C: names a plain `2>&1` as allowed. P: cards in parts, `card-not-read` and the refusal of cutting pipes unchanged | No-model cases; the v2 run's scan |
 | Whitespace, `--done` (D9, D10) | C: no whitespace round at completion; one call per task. P: `verify-units`' check still gates the tick | No-model cases; the v2 run's scan and measures |
 | v1 skills and rules | P: unchanged; run as shipped | The v1 run |
 
 ## Documentation Plan
 
-- **F:** `review.dispose` (D1, D3); `sessions`' planner-close condition (D2); schema §8b and the delivery passages (D8); `change.execute`'s evidence step (`--done`, D10); `branch-cleanup` Definition and Effects (D11). Each traced (D21). Owner: F.
-- **`K/README.md`:** `--done` and the one-part delivery.
+- **F:** each traced (D21). Owner: F.
+  - `review.dispose` (D1, D3); `sessions.planner` and `sessions.planner-session`, the planner-close condition (D2); `K/schema/action-schema.md` §8b's standing-line sentence (D8); `change.execute`'s evidence step (`--done`, D10); `branch-cleanup` Definition and Effects (D11).
+  - D4: one sentence in `execution-stop`'s Definition and in `change.execute`'s `tasks done` Blocked-if list naming `unit-file-missing (stop)`.
+  - D5: one sentence in `findings-route` (the default `findings` route) saying that, from `idea.research` or `research.execute`, it folds the research unit files first.
+  - D7: preamble `record-header`: in a labelled session the help shows the session form, and a flag matching the label is ignored.
+  - D9: `change.write`'s write-plan step and `change.execute`'s `tasks done` route: trailing whitespace in the change's Markdown is stripped and reported.
+  - Where the executor finds that F does not describe the behaviour at the named place, it records the place it used, or why none applies, in the task's evidence entry.
+- **`K/README.md`:** `--done`.
 - **`K/docs/test-environment.md`:** V, the bare origins, `snapshot` and `clean`, and a table row for the v1 leftovers (D13).
-- **`K/docs/card-weight.md`:** "A card arrives in parts" (D8).
 - **`<C>/comparison.md`:** the frozen setup, then the results (D14, D18).
 - **`<C>/migration-rule.md`:** the draft for C7b (D19).
 - **`<C>/evidence.md`:** the run record and the owner's summary.
@@ -304,12 +307,13 @@ No draft from elsewhere is applied.
 
 ## Risks / Trade-offs
 
-- **The extension may not be able to restore Pi's output** (D8): the early live check finds it before the rest of group 2, and D8 returns to the planner.
 - **The cheap model may fail rows on either side.** One run per side; a failure is a result. The comparison reports, it does not average.
 - **v1's handoffs may stall without the owner** (the reason earlier v1 runs never finished). The bare origin removes the known cause; the D15 key table answers its questions; a stall is a recorded result, not a setup defect, unless it comes from the tooling.
 - **A K defect seen during the runs** is not fixed inside the comparison, which may leave a known gap for C7b; it returns to the planner.
 - **D1's quote check** could refuse an owner who words a continuation in a very short message (under 12 characters). The refusal says to ask the owner, who can say more.
 - **The budget** (24) covers one run per side and one repeat; a second setup defect on one side stops that side.
+- **A run may not reach the archive** on the cheap pair. D18 then reports the promotion rule as not shown, and the owner decides with that.
+- **Keeping parts leaves `card-not-read`** as R2b saw it (3 hits in five runs, each passed on the next call).
 - **Fable low as plan reviewer** may miss an ordering mistake in the authority fixes; the owner chose it.
 
 ## Migration Plan

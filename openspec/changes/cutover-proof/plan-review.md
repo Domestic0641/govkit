@@ -49,3 +49,18 @@ The owner answered the question with: "We had already done in depth testing and 
 - **New evidence or capability since W3:** none. Pi's `tool_result` hook already existed (W3's `harness` arm used the extension). R2b's 3 `card-not-read` hits are the only new data, and they are cheap. C3b's bridge refusal of a whole card remains a risk for the change's own Claude sessions.
 
 **Planner's assessment.** D8's one-part delivery reopens W3's decision without new evidence, and its mechanism is close to the rejected `harness` arm. Recommendation: remove one-part delivery from this change and keep W3's parts. Keep the `2>&1` wording fix, which is message wording and addresses a misreading of `output-cut`. Record the departure from the roadmap's wording, as W3 did for its own (W3 proposal, decision 3), for Change Complete to reconcile with the roadmap. Waiting on the owner's answer. Removing an item from the confirmed outcome changes protected meaning.
+
+### Owner answer and correction
+
+- **Owner, 2026-11-25:** "approve." It answered the recommendation to remove one-part card delivery from this change, keep the `2>&1` wording fix, and record the departure from the roadmap's wording for Change Complete.
+- **Finding 7:** resolved by the owner's answer. This is a protected-meaning change: it removes one item of the confirmed group 2. Findings 3 and 4 fall away with it, because they concern the removed mechanism.
+- **Minimum-sufficiency check after the change.** The baseline is unchanged: group 1, C6's two items, the v1 tooling, the two runs and the migration draft. Removed: D8's extension handler, the one-part render, the early live check, one test session and the `card-weight.md` edit. Kept: three of the four group 2 savings, plus the `2>&1` wording. Nothing was added.
+- **Change Update, in this session (bounded).** The changes:
+  - Findings 1 and 2: D1's owner-message definition and the bound.
+  - Finding 5: D18's rule and D22's `timed-out` and `budget-reached` states, frozen in D14.
+  - Finding 6: D12's labelled test release.
+  - Finding 8: F passages named for D4, D5, D7 and D9.
+  - Finding 9: the session sentence in the proposal.
+  - Finding 7: D8 rewritten as the `2>&1` wording, with cards in parts.
+  - Files: `proposal.md`, `design.md` and `tasks.md` (group 1 is now the `2>&1` wording; the cases were added to tasks 2.1 to 2.3, 3.1, 3.2, 4.1, 4.2, 5.4, 7.4 and 8.3).
+- **Return:** Plan Review round 2, coverage `bounded`, in this session.
