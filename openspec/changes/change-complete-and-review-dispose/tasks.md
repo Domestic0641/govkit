@@ -236,6 +236,13 @@ Source: [`findings.md`](findings.md), Change Review round 1. Owner confirmation 
 
   Run the checkers and `validate --strict`. Commit.
 
+## 16. Change Review round 2 corrections
+
+Source: [`findings.md`](findings.md), Change Review round 2. Owner: "Proceed as recommended".
+
+- [ ] 16.1 R2-4: `check-complete` counts its temporary folders in a private `TMPDIR` that the checker creates and removes, so a concurrent rehearsal elsewhere cannot fail group 6. Proof: group 6 passes while a folder named `osgk-archive-rehearsal-x` is planted in the host's shared temporary folder; `check-all` passes.
+- [ ] 16.2 R2-1: in `<C>/evidence.md`, record D-2 as a fail with both causes (the planner's premise error and the `change.propose` gap outside C6). Name the acceptance-stop half of D-2 as a limitation proven only without a model, with its cases. Update the summary. No new run. Run the checkers and `validate --strict`. Commit.
+
 ## Documentation
 
 Each action of the Documentation Plan in [`design.md`](design.md) is a task above:

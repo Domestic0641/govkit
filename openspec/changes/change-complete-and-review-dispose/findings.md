@@ -91,3 +91,11 @@ The planner checked these claims against the code:
 | R2-5 recurring patterns | **Conforms.** 17 patterns, with totals reclassified across d, d-l1, f, e-l1 and d-l2. They are returned for improvement `command-usability-from-live-scans` (capture session `bcf93bfa`) | — | None |
 
 **Status:** not acceptance ready yet. The owner decides R2-1 and whether R2-4 is fixed now or recorded as a limitation.
+
+### Owner decisions, round 2
+
+- **Owner:** "Proceed as recommended".
+  - R2-1: D-2 stays a fail with both causes. The acceptance-stop half is a named limitation, proven without a model. No new run. The `change.propose` gap is captured as an improvement.
+  - R2-4: fixed now.
+- **Change Update:** tasks group 16 (16.1, 16.2) carries both. Nothing else in the plan changes. **Plan Review (bounded, in this session): stable.**
+- **Next:** Change Execute for group 16, then a bounded Change Review round 3 here.
