@@ -1942,7 +1942,7 @@ the follow-up helper and cleanup.
 
 ### R2b. Every pass-off proven live
 
-- **Status:** Proposed.
+- **Status:** Done; [pass-offs-proven-live](../../openspec/changes/archive/2026-11-25-pass-offs-proven-live).
 - **Outcome:** The live proof that every pass-off works together.
   - **The whole chain.** One real idea runs from `idea.intent` to
     `change.complete` with no manual step. The run is also the v2 side

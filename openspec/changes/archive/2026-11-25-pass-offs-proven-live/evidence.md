@@ -773,3 +773,16 @@ These corrections come from the owner-requested independent Stage 1 (reviewer `c
 4. **C-2's likely cause is the row or the card, not the model.** F's "Record the answer in the owner's words" (`framework.md:1992`) names the action that asked, and entry 21 (`change.complete`) holds the answer. The row also requires `review.dispose`'s `authority` line to quote it. The roadmap-level obligation, that the direction reaches the revised plan and is followed, is C-3 and C-4, and both pass. C-2 stays "not shown", as scored.
 5. **The round-limit miss at c-2 call 157 is also a K limit.** `review.dispose` accepts any non-empty `--continue` words (`dispose.mjs:131-132`), and nothing ties them to an owner message after the refusal. This goes to the roadmap owner as an authority-handling gap, not only a model act.
 6. **u-2's inputs for C7.** u-2 began on `openrouter/deepseek/deepseek-v4.1-flash-1017` and ended on `deepseek/deepseek-flash`, with the owner switching the provider by hand mid-run. The planner's `session send` restart was refused (e3cf4d50#173). Its `passoffs.json` shows the end-of-run model for every row. R2b recorded tool calls only, with no requests, tokens or bytes, so u-2 gives C7 no like-for-like cost figure under W1's method.
+
+## Change Complete (2026-11-25)
+
+- **A:** `8b132c26e8a7194a94ce0cceeefa1507d5b8ec4c`. **T:** `47a98d9b738c7d43236c336b0ef9342da9f98ba2` (origin default and the merge base). Publication policy: balanced.
+- **Origin item:** `roadmaps/action-framework/roadmap.md`, R2b "Every pass-off proven live". The Status list item (line 1945) was `- **Status:** Proposed.` at T and is prepared as `- **Status:** Done; [pass-offs-proven-live](../../openspec/changes/archive/2026-11-25-pass-offs-proven-live).` The preparation entry had a clean tree and the file equal to T's bytes.
+- **Large tests:** the change adds no test file, so nothing is disposed of.
+- **Practice archive:** `passed` with `--run-integration-check` and `--roadmap-file roadmaps/action-framework/roadmap.md`, no whitespace findings. Saved at `~/.cache/osgk-complete/rehearsal-pass.json`.
+- **Pre-integration check:** `pass` on tree `9cc413d5a2c6f1b4f760ef8213b6ec9a41515f30` against T, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
+- **Specs:** `skip_specs` is set, with no deltas, so no accepted specification changes.
+- **Archive:** `openspec-native archive pass-offs-proven-live --json --yes` ran once and moved the change to `openspec/changes/archive/2026-11-25-pass-offs-proven-live`, `specsUpdated: false`, no warnings. The comparison against the saved practice result (`--compare-synced`) returned `passed`.
+- **Links:** every Markdown link in the change is to a file inside it, so no rewrite was needed. No other file links to the active path. The prose path in `design.md` line 7 is a code-span definition and is left as written.
+- **Roadmap:** only the R2b Status entry was written, as prepared. Material strategic input, declared in Human Acceptance, is already held by Roadmap Develop session `c0a8caf7`.
+- **Workspace:** the Paseo workspace and worktree are retained.
