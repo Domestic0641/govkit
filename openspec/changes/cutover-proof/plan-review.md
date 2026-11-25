@@ -64,3 +64,34 @@ The owner answered the question with: "We had already done in depth testing and 
   - Finding 7: D8 rewritten as the `2>&1` wording, with cards in parts.
   - Files: `proposal.md`, `design.md` and `tasks.md` (group 1 is now the `2>&1` wording; the cases were added to tasks 2.1 to 2.3, 3.1, 3.2, 4.1, 4.2, 5.4, 7.4 and 8.3).
 - **Return:** Plan Review round 2, coverage `bounded`, in this session.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return from round 1, on `725d54518`.
+- **Placement:** branch `change/cutover-proof`; base `042cc01b2`; tip `725d54518`; clean.
+- **Complete-plan readiness:** `isPlanningComplete: true`; strict validation valid; links resolve; staged whitespace clean.
+- **Practice archive:** `passed`, spec combination `passed`.
+- **Round count:** round 2 of the first count.
+- **Coverage:** `bounded`, because the correction removes one item and corrects realization; it does not replace the result or its framing.
+- **Rigor:** Focused. **Stage 1 route:** context-integrated, in this session.
+
+### Stage 1
+
+The planner read the correction diff (`2fdd69403..725d54518`) against the round 1 dispositions and the owner's answer.
+
+- **Findings 1, 2, 5, 6, 8 and 9:** each is carried into the design and into a task with its proof. The details are in tasks 2.1 to 2.3, 3.1, 3.2, 4.1, 4.2, 5.4, 7.4 and 8.3.
+- **Finding 7:** one-part delivery is gone from the proposal, the design, the tasks, the effect envelope, the Documentation Plan, the surfaces table and the risks. The only text left about it records why it was removed, and that the departure from the roadmap goes to Change Complete.
+- **Finding 8 check:** schema §8b is in `K/schema/action-schema.md`, not in F; D8 and the Documentation Plan now name that file. `PLAIN_LINE` already forbids only `2>&1 |`, so the static text does not change.
+- **New defects:** none found. The outcome, boundaries, models, envelope (24 sessions, G created and deleted) and Human Acceptance are as the owner confirmed them, less the removed item.
+
+### Stage 2
+
+- **Disposition:** no item needs correction. The plan is **stable**.
+- **Acceptance preview:**
+  - Automated Evidence 1 to 11: each has a named checker case in tasks 1.1 to 5.1.
+  - Live proof: the live publishing run (task 5.4) and the comparison (tasks 7.1 to 8.3).
+  - Human Acceptance 1: the owner's promotion decision at Change Review's acceptance stop. Not inferred here.
+- **Execution authority:** the proposal's "What confirming covered" says Change Execute starts once Plan Review returns the plan stable. The owner's round 1 answer did not withhold it.
+- **Next:** start Change Execute in a fresh session through the session helper, on the executor role (`claude-bridge/claude-sonnet-5-5`, medium).
