@@ -37,3 +37,24 @@ No accepted item changes protected meaning, so no reapplication is needed. Findi
 ### Change Update
 
 Applied in this session as one bounded correction batch on top of the reviewed baseline `7afa506fe` (preserved): Review Findings 1 to 9 as dispositioned above, in `proposal.md`, `design.md` and `tasks.md`. Task 2.8 ("refusals that name the way on") is removed and the group's commit task renumbered 2.8; Automated Evidence 9 is kept as a withdrawn number. No proof already obtained is invalidated (none exists yet). Strict validation passes.
+
+## Round 2 (count 1): Change Update return
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return in this session.
+- **Baseline:** `59c1b7804` on `change/pass-offs-proven-live`, base `47a98d9b7`; predecessor `7afa506fe` preserved. Worktree clean.
+- **Readiness:** strict validation passes; planning complete; `skip_specs` unchanged and still correct.
+- **Practice archive:** `passed`; no paths, no findings; tree `b863a85a`.
+- **Coverage and rigor:** `bounded` (the corrections clarify or restore confirmed meaning and replace no result or framing). Verification rigor. Stage 1 context-integrated, in this session; no helper call.
+
+### Stage 1
+
+Checked each correction against its finding and the passages it touches: the fixed list in the proposal, D2 and the tasks now match roadmap R2b's list; D4's per-unit rule is the same in the K bullet, the F bullet, D11 and task 3.2; D3's level-2 rule matches the template's sections and task 3.1's cases; the Documentation Plan, D5 and task 3.3 name the F passages Review Finding 4 found; D7 and task 4.3 keep d-l2's header; D9 and tasks 6.2 and 6.3 name run u's idea and take run x's states after run u ends; D11 and tasks 2.6, 2.7 and 7.3 carry Review Finding 9's points. Task numbering and Depends-on lines are consistent (2.8 is the group 2 commit; 3.1 depends on it). No new defect found.
+
+### Stage 2
+
+- **Result:** stable. No item needs disposition or correction.
+- **Acceptance preview:** Automated Evidence 1 to 8 and 10 to 12 each map to a task's no-model cases (9 withdrawn, on the deferred list). The live proof maps to groups 5 and 6 and their rows. Human Acceptance 1 is the owner reading the summary at the head of `evidence.md`; it is not inferred.
+- **Execution authority:** the owner's confirmation of the change ("Approve the balanced version and the roadmap edit first; Please proceed; Roadmap is updated"), which under Change Initiate's confirmation grant approves the effect envelope and Change Execute of the stable reviewed plan. No owner question is pending.
+- **Next:** start Change Execute in a fresh session (executor `claude-bridge/claude-opus-5-5` low, from `model-roles.yaml`).
