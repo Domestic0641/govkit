@@ -97,3 +97,107 @@ Entries are recorded under their task numbers as execution goes. The summary for
 ## 3.5 Checkers and the group 3 commit
 
 - `node K/bin/check-all.mjs`: "total 421.1 s on 4 cores, no failures" (log `/tmp/r2b-checkall3.log`). `node K/bin/trace.mjs check`: 0 problems.
+- Committed `6334188e1`.
+
+## 4.1 The apparatus, adapted from C6 (D10)
+
+C6's `live-check/apparatus/` copied into A. The files differ from C6's only as follows (`diff` line counts: driver 94, verify 91, rehearse 13, command-scan 15; rehearsal-turns, rehearsal-fill and stub-paseo unchanged):
+
+- **All files:** the prefix `C6_` → `R2B_`, R `c6-live` → `r2b-live`, the temporary-folder prefixes `c6-` → `r2b-`, and the scan schema `osgk-r2b-command-scan/v1`. rehearse.mjs also keeps `C6_` variables out of the child environment.
+- **driver.mjs:**
+  - `HIDDEN` adds `c6-live`, `pass-offs-proven-live`, `ceremony.mjs` and `patterns.json`, and drops "Owner brief", since a brief's title line is never sent. The T grep still excludes `.openspec-kit2`, as in C6: K's F names past changes as history.
+  - `kindOf` maps run names (s-1, u, x3, o-r1, o-l1) to kinds. A brief with only `open-<x>` sections parses.
+  - Runs x: `start: at-ref` rebuilds T and takes run u's kept commit from `R/x-refs.bundle`, setting the change branch and worktree there. `stop: card` stops once the card is printed. `<change>` in the open message is replaced by the change name.
+  - After run u ends, `keepRefs` finds the first commits for plan written, plan passed, tasks done and delivery passed. It keeps them as `refs/r2b/x1`–`x4` and in a bundle (`R/x-refs.json`).
+  - `end` writes `passoffs.json` (the pass-off record: from, to, route, session, model, toSession, toModel, failed) and `ceremony.json`.
+  - The watchdog's longer review bound now covers `research.*` sessions too. `tasks done` and `research complete` are stop points.
+  - The usage line names runs s, u, o, c, q and x1–x4.
+  - `R2B_REHEARSAL_FOLLOWUPS` lets the rehearsal relax run s's `follow-ups: required`, because the stub turns raise no follow-up. The live run keeps the requirement.
+- **verify.mjs:**
+  - Run s keeps C6's rows D-1 to D-6; the kind `d` is renamed `s`.
+  - Runs u and o share D-3 to D-6. The leftover release is checked only for run s.
+  - New rows: U-1 to U-5, O-1 to O-4 (the per-session model check, from `paseo inspect` observations), C-1 to C-4, Q-1 to Q-3 and X-1 to X-3, as D9 lists them.
+- **rehearse.mjs:** run d-r1 → s-r1.
+- **command-scan.mjs:** each hit carries `patterns`, a suggested match against the 17 patterns in `patterns.json` (4.2).
+- **Proof:** `node A/driver.mjs` prints its usage (exit 0). The rehearsal `node A/rehearse.mjs --only=d` (run s-r1): "s-r1: verify passes every row … 0 problems" (`/tmp/r2b-reh2.log`). Its first run failed D-2 before the follow-ups relaxation above. A smoke run of the new rows on copies of d-l2's records relabelled u, o, c, q and x1 computes every row without error. The rows fail where d-l2's data does not fit, which is expected.
+
+## 4.2 ceremony.mjs and patterns.json (D7, D8)
+
+- **`A/ceremony.mjs`** reads `R/<run>/sessions/*.jsonl` and writes `ceremony.json`.
+  - Each tool call is attributed to the action in force: the session's label, else the latest `./osgk <action>` it ran.
+  - Within that action, a call is attributed to a card step when the call names the step (`--step`) or a command the step names (from F through `bin/lib/framework.mjs`). Otherwise it gets one kind: card reading, record writing, routing, observing, real work, Git by hand, usage probing or other.
+  - Totals are kept per session, per action and per step.
+- **`A/patterns.json`:** C6 15.8's 17 recurring patterns, each with the fix that answers it (D2 item, or none) and the regular expressions the scan suggests from. The executor's reading decides, as D7 says.
+- **Proof:**
+  - `node A/ceremony.mjs --self-test`: ok. The synthetic session covers each kind, a `--step` and a named-command attribution, and three actions.
+  - `--count` on d-l2's planner session `60d67d2a…`: 192 tool calls, equal to the target; no difference to settle.
+  - The pattern suggestions on d-l2's hits match the 15.8 table, for example #4 P1, #24 P3, #31 P5, #83 P12, #116 P7 and #150 P6.
+  - `command-scan --self-test`: ok.
+
+## 4.3 The briefs
+
+- `briefs/run-s.md` is d-l2's brief with only the run name changed. `stop: archived`, `keep: planner` and `follow-ups: required` stay.
+- `run-u.md` sets out the idea `reserved-zero-ports` as D9 describes it:
+  - the facts in project terms: `admitRelative`, the `com[1-9¹²³]` pattern, the contract's Admission line and `tests/mcp.test.ts`;
+  - two task groups, no research and one change;
+  - d-l2's no-install proof rule;
+  - the source commit `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`;
+  - the v2 kit command on its own line (`v2-command:`), for C7.
+- `run-o.md` is run u's idea, with the orchestration in the meaning approval:
+  - review the plan fresh;
+  - the executor on `claude-bridge/claude-sonnet-5-5` with thinking low;
+  - task 2.1 to one worker on `claude-bridge/claude-haiku-5-5` with thinking low;
+  - review the delivery fresh.
+- In `run-u.md` and `run-o.md`, the accept message ends: "Cleanup: take your recommendation for each item, but keep this planner session open." The owner names the cleanup answer, so the workers close and the branch is removed, while the planner stays open as `keep: planner` needs. Added during 4.4, after the first stub run of u kept its branch.
+- `run-c.md` is run u's idea up to the acceptance stop.
+  - Not accepted: superscript digits must stay refused, with a check for each as its own task in group 2.
+  - The direction: group 2 goes to one fresh worker, and group 1 stays in the executor.
+  - The run stops at tasks done after `correct plan`.
+- `run-q.md` is the idea `reserved-name-callers` with two questions. The research direction: one worker per question, each answer citing a file and a line. The run stops at research complete.
+- `run-x.md` has one open message per run x1–x4. They start at run u's kept refs and stop at the card.
+- **Proof:**
+  - The driver's `brief()` parses all seven briefs: s, u, o, c, q, x1 and x4.
+  - `grep -rlE "$HIDDEN"` finds nothing in the briefs.
+  - In T, outside `.openspec-kit2` (the driver's own exclusion), it also finds nothing.
+
+## 4.4 The dry run (D10)
+
+`A/rehearse.mjs` plays every run kind on the stub harness with no model: s (as C6's d), u, x1–x4 (after u), o, c and q. Each run is verified, and then a negative case breaks one record in a copy and expects its row to fail.
+
+- **Apparatus fixes the dry run found** (all in A, none in K):
+  - `atRef` adds `/.osgk-worktrees/` to T's `.git/info/exclude`, as K's worktree creation does. Without it, T's clean-tree check failed.
+  - A fresh start (rebuild or at-ref) now runs `closeEarlier()`. It first refuses while any earlier run has not ended. It then stops and archives the open sessions in T and archives the target workspaces. Each close is recorded in `run.json` under `prepare.closedEarlier`. Reason: an earlier run's kept planner (`keep: planner`, checked at that run's end) still carries its change's label. A later run of the same change then meets two sessions for one target. In the stub, run o's planner was then refused (`label-elsewhere`), and the x runs got `planner-session-open` instead of their cards.
+  - D-5 counts only the run's own sessions; sessions open before the run started are left out.
+  - X-2 also accepts the refusal wording that names the way on ("Continue the work there", "run the command again", "Start … first").
+  - C-3: the plan review's lines name the Execution direction. C-4 counts the workers that did work after the disposition, not every worker in the run.
+  - The rehearsal alone sets `R2B_BUDGET=200`, because the stub starts a worker per task. The driver's hard stop did refuse at 30 of 30 during the full rehearsal. The live budget stays 30.
+- **Stub turns added:** run u's cleanup message (sessions closed first, the planner kept); run o's orchestration; run c's not accepted with reach plan; and run q's research plan and two research workers. Run o's orchestration covers the Executor pair line, the worker on the named pair with `--pair-source orchestration`, and the rest done in the executor. Run c's not-accepted path covers the Owner direction, `correct plan`, a self-check line resolving the routed line, the new tasks 2.3–2.8, the revised Execution direction, the in-context plan review and group 2 to one worker. `rehearsal-fill.mjs --entry <n>` fills one entry of a unit file with several entries.
+- **Diff against C6's apparatus after 4.4** (changed lines, `diff | grep -c '^[<>]'`): driver 131, verify 97, rehearse 59, command-scan 15, rehearsal-turns 129, rehearsal-fill 11, stub-paseo 0. The growth since 4.1 is the changes listed above and the stub turns.
+- **Known gap, declared and not counted:** O-2 fails on the stub. K's route trailer names only the committing session (`bin/lib/route.mjs`, `Osgk-Session: planner …`), so workers and reviewers are never named in a commit. The design's path for it is O-4: the gap is recorded and fixed in K with a no-model case during run o (task 6.4). K is not changed ahead of that run.
+- **Proof:**
+  - The full rehearsal (`/tmp/r2b-reh-all2.log`): s, u, x1–x4, o and c pass every row (o with O-2 as the declared known gap). Every negative case fails its row: s D-5, u U-5, x1–x4 X-3, o O-1 and c C-2.
+  - Runs c then q (`--only=cq`, `/tmp/r2b-reh-cq.log`): 0 problems. q starts after c's kept planner is closed by `closeEarlier()`. Q-1 to Q-3 pass, and the Q-1 negative case fails as expected.
+  - `command-scan.mjs --self-test`: ok. `ceremony.mjs --self-test`: ok.
+
+## 4.5 Readiness (D10)
+
+`node A/driver.mjs readiness` with `OSGK_OPENSPEC_CLI` set to the 1.14.1 executable that `openspec-preflight.mjs` reports. The result is `R/readiness/readiness.json`: every row ok.
+
+- T is rebuilt, and `test-env check` passes, the guard included.
+- `pi` and `pi-reviewer` are listed, and the live-check pair resolves under both.
+- Run o's `claude-bridge/claude-sonnet-5-5` and `claude-bridge/claude-haiku-5-5` resolve under `pi`.
+- The counter gives 192 on d-l2's planner session.
+- T has no remote. `OSGK_OPENSPEC_CLI` answers 1.14.1.
+- The trivial prompt answered `READY`, and its session ran in T.
+
+**Deviation: the session count is 2, not 1.** The first attempt was a setup defect. It is kept as `R/readiness-setup-defect-1/` with `DEFECT.md`.
+
+- **What happened.** `paseo run` without `--workspace` puts an agent-scoped caller's session in the caller's workspace, whatever `--cwd` says. So the prompt session (`662fc754`) ran in this kit worktree. It read the governance rules there and ran `./osgk governance.confirm-frame establish --mode READ-ONLY` in it. It did not answer within the wait. No file of the worktree changed (checked with `git status`). The session was stopped and archived.
+- **The fix, in the driver.** The readiness start names T's own workspace through `--workspace`. If T has none, it creates a local one and archives it afterwards (`wks_aa550c3f…`, made and archived). A new row checks that the session ran in T. The count row accepts only a recorded readiness setup-defect attempt. The repeat passed. The run sessions were never affected: `osgk session start` names its workspace itself.
+- **Budget:** 2 of 30 used. D10's estimate already allows one or two sessions for a setup-defect repeat.
+- **T's state before run s:** C6's d-l2 planner `60d67d2a` is still open, and the workspace `idea long-name-limit` is still there. Run s's `closeEarlier()` closes and archives them and records each one in `run.json`.
+
+## 4.6 Checkers and the group 4 commit
+
+- `node openspec-kit2/bin/check-all.mjs`: 386.4 s on 4 cores, no failures. `openspec validate pass-offs-proven-live` (1.14.1): valid.
+- Committed: the apparatus and the briefs under `<C>/live-check/`, this evidence and the ticks. No records from R are committed.

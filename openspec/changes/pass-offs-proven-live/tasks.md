@@ -49,12 +49,12 @@ D3, D4 and D5 are the specification.
 
 D7, D8 and D10 are the specification.
 
-- [ ] 4.1 Copy C6's apparatus into A and adapt it (D10): the prefix `R2B_`, R, `HIDDEN`, the runs s, u, o, c, q and x with their rows in `verify.mjs`, the ref finding for runs x (after run u ends), the pass-off record for run u, the per-session model check for run o, and the watchdog's longer bound for `research.*`. Proof: `node A/driver.mjs` prints its usage; the files differ from C6's only as listed in the evidence entry. Depends on: 3.5.
-- [ ] 4.2 Write `A/ceremony.mjs` and `A/patterns.json` (D7, D8), with a `--self-test` on a synthetic session. Calibrate on d-l2's stored planner session file. Proof: `--self-test` ok; the count of d-l2's planner session is 192, or the difference is explained and settled in the evidence entry before 5.1. Depends on: 4.1.
-- [ ] 4.3 Write the briefs in `<C>/live-check/briefs/`: `run-s.md` (d-l2's brief; only the run name changes, and `stop: archived`, `keep: planner` and `follow-ups: required` stay), `run-u.md`, `run-o.md`, `run-c.md`, `run-q.md` and `run-x.md`, each as D9 describes. `run-u.md` names the source commit and records its v2 kit command on its own line, for C7. No brief contains `HIDDEN` text. Proof: the driver parses each brief; a grep for `HIDDEN` finds nothing in the briefs or in T. Depends on: 4.1.
-- [ ] 4.4 The dry run (D10): `node A/rehearse.mjs` plays every run kind on the stub harness with no model, with negative cases for at least one row of each run; `command-scan --self-test` and `ceremony --self-test` pass. Proof: 0 problems, recorded. Depends on: 4.2, 4.3.
-- [ ] 4.5 Readiness (D10), recorded in `R/readiness/`: each item of D10's list, including the two run-o models resolving. Proof: every item ok; the session count is 1. Depends on: 4.4.
-- [ ] 4.6 Run the checkers. Commit this group (the apparatus and the briefs; no records from R).
+- [x] 4.1 Copy C6's apparatus into A and adapt it (D10): the prefix `R2B_`, R, `HIDDEN`, the runs s, u, o, c, q and x with their rows in `verify.mjs`, the ref finding for runs x (after run u ends), the pass-off record for run u, the per-session model check for run o, and the watchdog's longer bound for `research.*`. Proof: `node A/driver.mjs` prints its usage; the files differ from C6's only as listed in the evidence entry. Depends on: 3.5.
+- [x] 4.2 Write `A/ceremony.mjs` and `A/patterns.json` (D7, D8), with a `--self-test` on a synthetic session. Calibrate on d-l2's stored planner session file. Proof: `--self-test` ok; the count of d-l2's planner session is 192, or the difference is explained and settled in the evidence entry before 5.1. Depends on: 4.1.
+- [x] 4.3 Write the briefs in `<C>/live-check/briefs/`: `run-s.md` (d-l2's brief; only the run name changes, and `stop: archived`, `keep: planner` and `follow-ups: required` stay), `run-u.md`, `run-o.md`, `run-c.md`, `run-q.md` and `run-x.md`, each as D9 describes. `run-u.md` names the source commit and records its v2 kit command on its own line, for C7. No brief contains `HIDDEN` text. Proof: the driver parses each brief; a grep for `HIDDEN` finds nothing in the briefs or in T. Depends on: 4.1.
+- [x] 4.4 The dry run (D10): `node A/rehearse.mjs` plays every run kind on the stub harness with no model, with negative cases for at least one row of each run; `command-scan --self-test` and `ceremony --self-test` pass. Proof: 0 problems, recorded. Depends on: 4.2, 4.3.
+- [x] 4.5 Readiness (D10), recorded in `R/readiness/`: each item of D10's list, including the two run-o models resolving. Proof: every item ok; the session count is 1. Depends on: 4.4.
+- [x] 4.6 Run the checkers. Commit this group (the apparatus and the briefs; no records from R).
 
 ## 5. The improvement rounds
 
