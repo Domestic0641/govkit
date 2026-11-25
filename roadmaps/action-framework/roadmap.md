@@ -259,7 +259,7 @@ adopts that design.
   the adopted framework text, the templates and the static rule text. The
   checkout holds none of the kit's own design documents, roadmaps, conversion
   workspace or change history. It uses that project's real ideas, plans and
-  changes, replayed there. The kit's own governed work stays on v1 until C7.
+  changes, replayed there. The kit's own governed work stays on v1 until C7b.
 - **Reuse today's helpers.** Existing kit commands are reused or extended,
   not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
   `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
@@ -375,32 +375,27 @@ here.
 
 **After cutover, on this roadmap (owner, 2026-11-20 and 2026-11-25).**
 Cutover is not delayed to redesign actions already built and proven
-before it. Once C7 is accepted, this roadmap runs three post-cutover
-items in order, O1, O2 and O3, built with v2 itself. At C7 they become
+before it. Once C7b is accepted, this roadmap runs three post-cutover
+items in order, O1, O2 and O3, built with v2 itself. At C7b they become
 v2's first sequence. The items under the owner-configured models roadmap
 keep that roadmap's order. No item before cutover builds them, except
-the three step savings that R2b builds (see R2b's "Fixes first").
+the three step savings that R2b builds (see R2b's "Fixes first") and
+the four savings that C7a pulls forward from O1 (owner, 2026-11-25; see
+C7a's "Fixes, group 2").
 
 The letters O1 to O3 were chosen on 2026-11-25 because item P and R2b's
 recurring patterns (P1 to P17 in its ceremony record) already use P.
 
 ### O1. Mechanical command and card ergonomics
 
-- **Status:** Proposed. Starts after C7.
+- **Status:** Proposed. Starts after C7b.
 - **Outcome:** steps that always run the same way leave the model's tool
   calls. The action graph, the owner's stops and the archive format do
   not change:
-  - **`record-header` knows the session.** In a labelled session,
-    `--help` shows only the session form and, for each `--kind`, the
-    required `##` body headings in order. An `--idea`, `--change` or
-    `--action` flag whose value matches the session label is accepted
-    and ignored; only a mismatch is refused.
-  - **A task is completed in one call.** `change.execute --done <task>
-    --body-file -` writes the task's evidence entry and ticks it in
-    `tasks.md`. It builds on R2b's one-call record command.
-  - **A card arrives in one part.** A card within W1's budget renders in
-    one call, without a `--part 2` or `card-not-read` split. A plain
-    `2>&1` is accepted; pipes that cut output off stay refused.
+  - **Moved to C7a (owner, 2026-11-25).** `record-header` knowing the
+    session, a task completed in one call (`change.execute --done`) and
+    a card arriving in one part are built before cutover, in C7a's
+    "Fixes, group 2". O1 keeps the rest.
   - **Steps that always run together run as one command.** One command
     runs `change.complete`'s mechanical steps (`ready-to-archive`, the
     archive, `links-and-integration-check`, `record-completion`) and
@@ -422,15 +417,15 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   task.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
-  any cost premium the owner accepts at C7.
-- **Dependencies:** C7; R2b's final deferred list.
+  any cost premium the owner accepts at C7a's promotion decision.
+- **Dependencies:** C7b; R2b's final deferred list, less what C7a
+  fixes.
 - **Boundaries:** no action boundary, owner stop, review isolation rule
   or archive format changes. Every card stays within W1's budget.
 - **Primary real-use proof:** `check-records`, `check-actions`,
   `check-execute` and `check-complete` cover each command. A live replay
-  of an R2b single-session brief shows no `header-from-label`,
-  `card-not-read` or `body-form` refusals and fewer calls in bootstrap,
-  per-task execution and `change.complete`, measured by W1's method.
+  of an R2b single-session brief shows fewer calls in bootstrap and
+  `change.complete` than C7a's v2 run, measured by W1's method.
 
 ### O2. Outcome-driven planning and single-action execution
 
@@ -478,9 +473,9 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   - **The trace is kept.** Every carried, merged or retired sentence of
     the replaced cards is traced in `trace/table/` (principle "Keep the
     trace to the original kit").
-- **Why after O1:** it uses O1's bootstrap command, `--done` and
-  `record-header`, and is measured against C7's and O1's results.
-- **Dependencies:** C7, O1.
+- **Why after O1:** it uses O1's bootstrap command and C7a's `--done`
+  and `record-header`, and is measured against C7a's and O1's results.
+- **Dependencies:** C7b, O1.
 - **Boundaries:** principles 10, 14 and 15 in
   `openspec-kit2/docs/principles.md` hold: the planner does not implement
   outside the simple-change rule; no OpenSpec file is written before the
@@ -516,7 +511,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   the executor.
 - **Evidence so far:** C5's Haiku B5 run finished every task of a small,
   fully settled plan, and its misses were gaps in the plan.
-- **Dependencies:** C7, O1, O2.
+- **Dependencies:** C7b, O1, O2.
 - **Overlap:** the owner-configured models roadmap's item 5 (the
   escalation ladder) excludes automatic difficulty detection. This item
   needs that boundary lifted or reconciled; that edit belongs to that
@@ -553,8 +548,10 @@ executor, B5), and R2 was split into R2a and R2b. Where an earlier entry
 or a design text names E, it means those two parts; where it names R2,
 it means R2a and R2b.
 
-The items left are Sb, C4, R2a, C5, C6, R2b and C7, in this order.
-After C7, O1, O2 and O3 run on v2 in that order (owner, 2026-11-25):
+The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
+order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
+Initiate. After C7b, O1, O2 and O3 run on v2 in that order (owner,
+2026-11-25):
 
 | Step | On the main line | Alongside |
 |---|---|---|
@@ -563,10 +560,11 @@ After C7, O1, O2 and O3 run on v2 in that order (owner, 2026-11-25):
 | 3 | C5, with B5 as its first step | |
 | 4 | C6 | C7's preparation, during C5 and C6 |
 | 5 | R2b | |
-| 6 | C7 | |
-| 7 | O1, after cutover, on v2 | |
-| 8 | O2, after cutover, on v2 | |
-| 9 | O3, after cutover, on v2 | |
+| 6 | C7a | |
+| 7 | C7b, after the owner's promotion decision in C7a | |
+| 8 | O1, after cutover, on v2 | |
+| 9 | O2, after cutover, on v2 | |
+| 10 | O3, after cutover, on v2 | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -587,7 +585,8 @@ table sets no role and changes no configuration.
 | C5 | Opus medium | Opus medium | Sonnet medium; Opus low for re-entry and interruption |
 | C6 | Opus medium | Opus high | Opus low |
 | R2b | Opus medium | Fable low | Opus low |
-| C7 | Fable medium or Opus high | Opus high | Sonnet medium |
+| C7a | Opus medium | Opus high | Sonnet medium |
+| C7b | Fable medium or Opus high | Opus high | Sonnet medium |
 
 - **Where high thinking is suggested, and why.** It is on the reviewer
   more than the planner: a review is short, and its job is to find the
@@ -598,7 +597,9 @@ table sets no role and changes no configuration.
   - C6: the guards, the archive, the link rewrites, the merge and the
     branch removal must run in the right order, and a mistake there is
     hard to undo.
-  - C7: the migration rule covers every kind of work in flight, and no
+  - C7a: the authority fixes and the comparison's scoring decide the
+    promotion; a wrong row would pass a kit that is worse.
+  - C7b: the migration rule covers every kind of work in flight, and no
     test runs before it takes effect.
 - **Where the model is part of the test.**
   - B5, in C5: run on Sonnet medium first, as the host's default
@@ -608,8 +609,9 @@ table sets no role and changes no configuration.
   - R2b's live test sessions, including the unbroken run (owner,
     2026-11-25): DeepSeek v4.1 Flash 1017 low
     (`openrouter/deepseek/deepseek-v4.1-flash-1017`). It matches C6's
-    baseline, so the figures compare like for like, and C7's v1 side
-    uses the same model.
+    baseline, so the figures compare like for like. C7a's two runs use
+    one live-check pair on both sides, named at C7a's planning (R2b's
+    OpenRouter pair ran out of balance mid-run).
   - R2b's orchestrated sequence: several models, for example Opus as
     planner, Sonnet as executor and a cheaper model for one worker task.
 - **Delivery reviews:** the planner's model, one thinking level above
@@ -2138,9 +2140,114 @@ the follow-up helper and cleanup.
   workers. `.openspec-kit/distribution.txt` leaves the server out, and
   C7 keeps it out.
 
-### C7. Governed cutover
+### C7a. Cutover proof
 
 - **Status:** Proposed.
+- **Split from C7 (owner, 2026-11-25).** C7's Change Initiate found that
+  C7 needs two changes in sequence: the owner's promotion decision is a
+  real stop between proving v2 and replacing v1, and the spec rewrite
+  would otherwise be planned before that decision. The owner agreed
+  ("I agree.") and asked for reasonably scoped post-cutover fixes to be
+  bundled here.
+- **Outcome:** the evidence for the promotion decision, on the kit that
+  would ship. v1 stays the kit in use, and nothing changes for any
+  project. It ends with the owner's promotion decision, including any
+  cost premium the owner accepts.
+  - **Fixes, group 1 (correctness and authority).** The promotion rule
+    requires v2 to be no worse on authority handling, and R2b left
+    these gaps open (R2b `findings.md`, round 2; `ceremony.md`, "The
+    deferred list"):
+    - the round limit: `review.dispose --continue` must quote an owner
+      message received after the `round-limit` refusal (today any
+      non-empty words pass);
+    - a planner's self-close is refused unless an owner yes names it
+      (R2b's D-5);
+    - `review.dispose`'s `authority` line quotes the owner's words, and
+      the card says so (R2b's C-2);
+    - a unit file removed by hand is detected (the rest of R2b's C-4);
+    - the `findings` route folds research unit files (R2b's P14);
+    - the live-check driver refuses a fresh start while labelled
+      sessions of earlier runs exist (R2b's stale labels).
+  - **Fixes, group 2 (pulled forward from O1, owner, 2026-11-25):**
+    - `record-header` knows the session: in a labelled session,
+      `--help` shows only the session form and, for each `--kind`, the
+      required `##` body headings in order; an `--idea`, `--change` or
+      `--action` flag whose value matches the label is accepted and
+      ignored, and only a mismatch is refused;
+    - a card arrives in one part: a card within W1's budget renders in
+      one call, without a `--part 2` or `card-not-read` split; a plain
+      `2>&1` is accepted, and pipes that cut output off stay refused;
+    - whitespace in change records is caught or corrected when the plan
+      or the tasks are written, not at `change.complete` (in R2b's run
+      u-2, one trailing space cost a whole correction round);
+    - a task is completed in one call: `change.execute --done <task>
+      --body-file -` writes the task's evidence entry and ticks it in
+      `tasks.md`, building on R2b's `--body-file` and `tick-unverified`.
+  - **Carried from C6 (owner, 2026-11-25):**
+    - `branch-cleanup`'s published mode: deleting the remote
+      `change/<name>` branch, and publishing `archive/change/<name>`
+      before a withdrawn change's branch is deleted. Until then, C6's
+      cleanup keeps and reports a remote change branch, and refuses
+      `published-branch` for a withdrawn one;
+    - a live run of the publishing path and the GitHub policy.
+  - **The comparison,** after the fixes, so that it measures the kit
+    that would ship:
+    - test tooling that builds a v1 test checkout and runs v1 from the
+      owner's request to the archive without leaving workspaces or
+      worktrees outside it (earlier v1 runs did, and could not start
+      sessions without an `origin`; `openspec-kit2/docs/test-environment.md`);
+    - a v1 run and a fresh v2 run of R2b's unbroken-run brief, from the
+      same rebuilt starting commit, with the same live-check pair on
+      both sides, named at C7a's planning;
+    - both runs measured by W1's method, class by class (requests,
+      tokens and bytes), naming the session data each figure is read
+      from, and scored on the same correctness and authority rows, with
+      the command-failure scan on both.
+  - **The migration rule,** drafted for C7b (see C7b's outcome).
+- **Why a fresh v2 run.** R2b's run u-2 cannot be the v2 side: it
+  recorded tool calls only, ran on a kit before R2b's last fixes, had
+  its provider switched by hand mid-run, and failed its U-5 row (R2b
+  `evidence.md`, "Change Review round 2: corrections"). The fresh run
+  also gives R2b's not-shown "U-5 live" and "on the final kit".
+- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, R2a, R2b
+  and C9.
+- **Boundaries:**
+  - The promotion rule is the bar. On the same real work, v2 must be no
+    worse than v1 on correctness and authority handling. On cost, it
+    must be no worse, or carry a stated premium that the owner accepts
+    for a named benefit. Automatic handoffs must need no more owner steps
+    than v1's. Any cost premium the owner accepts here names O1 and O2
+    as its paydown after cutover.
+  - Cost is judged against W1's baseline, class by class, by the method
+    in W1's recommendation, and every card is within W1's budget.
+  - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
+    Sb, R2a and R2b, and this item's v1-versus-v2 comparison.
+  - **The same change on both sides (owner, 2026-11-25).** The v1 side
+    runs R2b's change again through v1: the same rebuilt starting
+    commit, the same brief and the same models as the v2 side, from the
+    owner's request to the archive.
+  - Each fix changes only `openspec-kit2/`'s commands, messages or card
+    wording, and has a no-model case. No action boundary, route, owner
+    stop, review isolation rule, or record or archive format changes.
+  - v1 is not changed, and no project's kit changes.
+  - R2b's bar (134 planner calls) is not carried: the promotion rule is
+    the bar, and O1 and O2 pay down any accepted premium.
+  - Windows is not run here: v2 has no Windows entry point, and Windows
+    support comes after cutover (owner, 2026-11-25).
+- **Primary real-use proof:**
+  - each fix's no-model case passes in the checkers, and `check-all`
+    and `trace.mjs check` pass;
+  - the live publishing run publishes and reads back a change's
+    checkpoint and its completion under the GitHub policy;
+  - both comparison runs complete from the owner's request to the
+    archive, with their figures and rows recorded side by side;
+  - the owner's promotion decision is recorded, with any accepted
+    premium and its named benefit.
+
+### C7b. Governed cutover
+
+- **Status:** Proposed. Starts after the owner's promotion decision in
+  C7a.
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
@@ -2149,59 +2256,40 @@ the follow-up helper and cleanup.
   - the original kit's text, the conversion's mapping ledgers and the
     reference copies stay reachable after the old skills are retired,
     and the trace page says where (principle "Keep the trace to the
-    original kit").
-  Work in flight is handled under a migration rule decided in the change:
+    original kit");
+  - projects that already have v1 installed have a stated way to move to
+    v2.
+  Work in flight is handled under the migration rule drafted in C7a:
   - each active improvement packet becomes an idea or is closed with its
     content traced;
   - each active roadmap becomes a sequence or is finished first. This
     roadmap's post-cutover items, O1, O2 and O3, become v2's first
-    sequence and do not hold up C7;
+    sequence and do not hold up C7b. The `action-framework-conversion`
+    roadmap, whose items are all done, is archived as realized through
+    its own Roadmap Develop run;
   - each change in flight is finished under v1 first or converted;
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter. The finished
     sessions that today's helper left open are listed once for the
     owner's release.
-- **Preparation alongside C5 and C6 (2026-11-21).** The migration rule
-  and the v1 side of the comparison need nothing from v2. They are
-  drafted during C5 and C6 as the first part of this change's planning,
-  under Change Initiate for this item. The plan is completed and
-  reviewed only after R2b.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, R2a, R2b and C9; the whole
+- **Dependencies:** C7a and the owner's promotion decision; the whole
   conversion roadmap.
 - **Boundaries:**
-  - The promotion rule is the bar. On the same real work, v2 must be no
-    worse than v1 on correctness and authority handling. On cost, it
-    must be no worse, or carry a stated premium that the owner accepts
-    for a named benefit. Automatic handoffs must need no more owner steps
-    than v1's. Any cost premium the owner accepts
-    here names O1 and O2 as its paydown after cutover.
-  - Cost is judged against W1's baseline, class by class, by the method
-    in W1's recommendation, and every card is within W1's budget.
-  - The evidence comes from B1, B2 and B5, the live runs of C3a to C6, Sa,
-    Sb, R2a and R2b, and a direct v1-versus-v2 comparison. R2b's
-    unbroken run is the comparison's v2 side.
-  - **The same change on both sides (owner, 2026-11-25).** The v1 side
-    runs R2b's change again through v1: the same rebuilt starting
-    commit, the same brief and the same models (DeepSeek v4.1 Flash
-    1017 low, as in R2b's runs), from the owner's
-    request to the archive. Both runs are measured by W1's method, class
-    by class, and scored on the same correctness and authority rows,
-    with the command-failure scan on both.
   - There is no selector, so cutover is a straight replacement.
-- **Carried from C6 (owner, 2026-11-25).** C6 built only local-only cleanup, and ran no live publishing or Windows run. This change takes:
-  - `branch-cleanup`'s published mode: deleting the remote `change/<name>` branch, and publishing `archive/change/<name>` before a withdrawn change's branch is deleted. Until then, C6's cleanup keeps and reports a remote change branch, and refuses `published-branch` for a withdrawn one;
-  - a live run of the publishing path and the GitHub policy;
-  - the Windows runs.
+  - What C7a's promotion decision accepted is what is cut over; a change
+    to v2 after that decision returns to C7a's comparison.
+  - Windows support is not part of cutover (owner, 2026-11-25); it
+    comes after.
 - **Primary real-use proof:** After cutover:
   - the kit's next real governed work runs on v2;
   - no kit path runs the old skills;
-  - the specs describe the action framework;
-  - the comparison shows the promotion rule is met.
+  - the specs describe the action framework.
 
 ## Completion
 
-The roadmap is complete when C7 is accepted and O1, O2 and O3 are done.
+The roadmap is complete when C7a and C7b are accepted and O1, O2 and O3
+are done.
 It grants no implementation, planning or publication authority. Each item
 before cutover starts only through Change Initiate; O1, O2 and O3 start
 through v2's governed workflow.

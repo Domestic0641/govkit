@@ -5,6 +5,77 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C7 split into C7a and C7b (2026-11-25)
+
+- **Source:** C7's Change Initiate session (`a5f5f621`, Opus medium).
+  Change Boundaries' "One governed execution" test failed for C7: the
+  owner's promotion decision is a real stop between proving v2 and
+  replacing v1, and the spec rewrite (29 capabilities, about 31,000
+  lines and 1,853 requirements) would otherwise be planned before that
+  decision. The launched Roadmap Develop session (`6a29106c`) failed on
+  `target-marker-too-large`: `roadmap.md` (131,433 bytes) was over v1's
+  128 KiB limit. The owner chose DIRECT to raise the limit to 1 MiB
+  (`3c57469f6`, published), and asked for the roadmap to be updated in
+  this session.
+- **Owner confirmation:** "I agree." to the split, with a request for
+  "any reasonably scoped post cutover fixes that can be safely bundled
+  and addressed in c7a". The session previewed the split, the two fix
+  groups, the fresh v2 run, the O1 and model-table edits, and three
+  decisions. The owner answered "1. yes 2. can come after cutover 3.
+  yes":
+  1. group 2 is in C7a;
+  2. Windows support comes after cutover, not in C7a;
+  3. push `3c57469f6` first, then publish to `main` after a stable
+     review and remove this roadmap's branch.
+- **Authorized sequence:** R2b (done), C7a, the owner's promotion
+  decision, C7b, then O1, O2 and O3.
+- **Changes in `roadmap.md`:**
+  1. C7 becomes C7a (cutover proof) and C7b (governed cutover). C7a
+     holds:
+     - the two fix groups;
+     - C6's published cleanup mode and the live publishing and GitHub
+       run;
+     - v1 test tooling, then a v1 run and a fresh v2 run, both measured
+       by W1's method;
+     - the migration rule's draft.
+     C7b keeps C7's cutover outcome and adds a stated move for projects
+     that already have v1, and the conversion roadmap's archive through
+     its own Roadmap Develop.
+  2. "R2b's unbroken run is the comparison's v2 side" is replaced by a
+     fresh v2 run, with the reason (R2b `evidence.md`, "Change Review
+     round 2: corrections", item 6).
+  3. O1 loses the three savings now in C7a's group 2, and its proof no
+     longer names their refusals. O1's, O2's and O3's dependencies name
+     C7b.
+  4. The sequence table, the model table, the high-thinking note, the
+     live-check model note, "After cutover", the test-environment line
+     and "Completion" name C7a and C7b.
+- **Changes in `owner-direction.md`:** a dated section records the split,
+  the bundled fixes, the revision of the "R2b and C7 finish without the
+  built actions being rewritten first" direction, and the Windows
+  decision.
+- **R2b's items passed to the roadmap owner:**
+  - U-5 live and "on the final kit": the fresh v2 run.
+  - C-2 and the round-limit gap: group 1.
+  - The Paseo agent-store dependency: the measurement names its data
+    source.
+  - The like-for-like cost figure: both runs by W1's method.
+  - The bar: not carried; the promotion rule is the bar.
+- **Simpler sequences compared:**
+  - C7 as one change: rejected (the promotion stop).
+  - C7a without group 1: rejected (authority judged with known gaps).
+  - C7a without group 2: credible and smaller, but v2's measured cost
+    stays higher until O1. The owner chose to include group 2.
+- **Improvement scan:** all nine active packets were read at
+  `3c57469f6`. None is used. C7b's migration rule decides their fate,
+  and no packet is changed. `cross-platform-line-endings` relates to the
+  Windows support deferred past cutover.
+- **Cleanup inventory:** `change/pass-offs-proven-live` and
+  `change/report-only-ci` are kept: the command keeps both because
+  their local and remote tips differ. Nothing was released.
+- **Not changed:** the objective, the promotion rule, W1's method, O2's
+  and O3's outcomes, and every finished item.
+
 ## Post-cutover items O1, O2 and O3 (2026-11-25)
 
 - **Source:** the owner's direction in R2b's change review session
