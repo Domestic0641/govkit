@@ -71,7 +71,7 @@ async function rowTitle(root, row) {
     if (row.worktreeRoot || row.source === 'current worktree') {
       const sourceRoot = row.worktreeRoot ?? root;
       await projectFile(sourceRoot, join(sourceRoot, path), 'unsafe-target-title');
-      if ((await lstat(join(sourceRoot, path))).size > 128 * 1024) return { title: null, titlePath: path };
+      if ((await lstat(join(sourceRoot, path))).size > 1024 * 1024) return { title: null, titlePath: path };
       text = await readFile(join(sourceRoot, path), 'utf8');
     } else return { title: null, titlePath: path };
     return { title: descriptiveTitle(text, row.identity), titlePath: path };
@@ -122,7 +122,7 @@ async function sourceRows(root, source, archived = false, selectedIdentity = nul
       await projectFile(root, join(root, candidatePath), 'unsafe-target-source');
       const info = await lstat(join(root, candidatePath));
       if (!info.isFile() || info.isSymbolicLink()) { failure = 'invalid-target-marker'; continue; }
-      if (info.size > 128 * 1024) throw coded('target-marker-too-large');
+      if (info.size > 1024 * 1024) throw coded('target-marker-too-large');
       const markerSha256 = createHash('sha256').update(await readFile(join(root, candidatePath))).digest('hex');
       rows.push({ markerSha256, kind: source.kind, identity: archived ? identityOf(entry.name) : entry.name, existing: true, status: archived ? 'archived' : 'active', path: candidatePath, source: 'current worktree' });
     } catch (error) { if (error.code !== 'ENOENT') failure = error.code ?? 'marker-unavailable'; }
