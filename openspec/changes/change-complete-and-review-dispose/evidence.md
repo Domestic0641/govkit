@@ -28,7 +28,10 @@ There were 14 sessions of the 30 allowed. Every session used the pair it asked f
   - **Rows that failed, returned to the planner by name:**
     - **D-1, in d-l1.** The planner classed your wording correction as a meaning change and went back through planning, instead of fixing it in place with `rework --where here`. So the starting position of design D8, "a small wording fix is made in the planner's own session", is **not shown**, and it **returns to you** for a decision. In run (d) it was fixed in place. d-l2 then showed it: scored on reach, your wording fix was made in place (15.5, 15.7).
     - **D-2, in run (d).** Your acceptance yes was not written as an acceptance entry with `approved: yes`, and no K command checked for one. It passed in d-l1, and K now refuses `no-acceptance` (15.1).
-    - **D-2, follow-ups: not shown live.** No follow-up was raised in (d) or d-l1, so those passes were empty. d-l2 raised one and it **failed**: the follow-up stayed `unconfirmed` while the idea closed as `became`, and the planner reported it as noted (15.7). The settling rules pass without a model only (the `ideas` commit cases). Recommendation: no further live follow-up run.
+    - **D-2, follow-ups: a fail with two causes (16.2).** No follow-up was raised in (d) or d-l1, so those passes were empty. d-l2 raised one and D-2 **failed**: the follow-up stayed `unconfirmed` while the idea closed as `became`, and the planner reported it as noted (15.7). The two causes, from Change Review round 2:
+      - **the planner's premise error:** design D12 put the follow-up in the intent, so it belongs to the idea. F settles it at `change.propose`'s `became` close, not at C6's acceptance stop, so d-l2 tested the wrong stop;
+      - **a K gap outside C6:** `change.propose` closes the idea over an unconfirmed follow-up, which F forbids. It is captured as an improvement, not fixed here.
+    - **Limitation: the acceptance-stop half of D-2 is proven without a model only.** The cases are in `check-complete` group 12: `follow-up-open` (an open follow-up for the change, committed on `ideas`, stops the `archived` route) and the `ideas` commit cases (the answer and the idea disposition are committed on `ideas`). No new live run, by your decision.
     - **D-4** failed in (d) (the route reported no planner while one was open), was fixed with a no-model case, and passed in d-l1 and d-l2.
 - **Run d-l2, after the round 1 corrections:** D-1 (your wording fix made in place with `rework --where here`), D-3 to D-6 and the scan all ok; D-2 failed, as above. The first attempt was stopped by the driver's turn limit, an apparatus fault, and repeated once (15.7).
 - **Run (f), the list on request:** all rows ok. `osgk cleanup list` listed d-l1's planner, and one answer closed it.
@@ -54,13 +57,14 @@ These are also returned to the planner by name:
 - the d-l1 `worktree create` fix and the completion-entry heading fix (13.5) are proven without a model only;
 - the gap in 10.1, narrowed in 15.4: the publishing path now reports the remote `change/<name>` branch and keeps it, and `branch-cleanup` refuses `published-branch` for a withdrawn branch a remote holds; the published mode itself is C7;
 - the observation in 14.1, corrected in 15.8: only `send` is limited to the starter; the refused close of `e8acd24d` is unexplained;
-- run d-l2's D-2 fail (15.7): an idea's follow-up left `unconfirmed` at its `became` close, which `change.propose` does not refuse;
+- run d-l2's D-2 fail (15.7, 16.2): an idea's follow-up left `unconfirmed` at its `became` close, which `change.propose` does not refuse. This is outside C6 and is captured as an improvement;
 - the 17 recurring command patterns (15.8), returned for the follow-on command-usability work.
 
 ### Limits you accepted
 
 - The publishing path and the GitHub policy were not run live (C7). They pass without a model (10.1).
 - Return 4 is proven without a model only.
+- The acceptance-stop half of D-2 is proven without a model only (16.2).
 - The withdrawn-change branch **was built** in C6 (10.2). It did not move to C7.
 - Until cutover, today's helper still needs the workaround for an executor's return.
 
@@ -1113,3 +1117,19 @@ Each row is one scan hit (session, call, the command's first line, cause, dispos
 
 - `check-all` exit 0 (total 352.4 s on 4 cores, no failures); `trace check` 0 problems; `check-framework` no FAIL; `validate --strict`: valid.
 - `driver.mjs verify` after the reclassification: row S ok in d, d-l1, f, e-l1 and d-l2.
+
+## 16. Change Review round 2 corrections
+
+### 16.1 A private TMPDIR in `check-complete` (R2-4)
+
+- **Fix:** `check-complete` sets `TMPDIR` to a folder inside its own temporary root, which it creates at start and removes at the end. Its temporary-folder counts, its in-process modules and its child processes then see only this run's folders.
+- **Proof, with a folder planted in the host's shared temporary folder:**
+  - a static `osgk-archive-rehearsal-x`: group 6 passes. The checker at `0689b7c1a` passes it too, because group 6 counts a before-and-after difference;
+  - `osgk-archive-rehearsal-y`, planted 4 s into the run, which is what a concurrent rehearsal does: group 6 at `0689b7c1a` **fails** ("a temporary copy or checkout was left"); with the fix it **passes**.
+- `check-all` exit 0 (total 350.8 s on 4 cores, no failures).
+
+### 16.2 D-2 recorded as a fail with both causes (R2-1)
+
+- The summary now records D-2 as a fail with two causes: the planner's premise error (design D12 put the follow-up in the intent, so F settles it at `change.propose`'s `became` close, not at the acceptance stop) and the `change.propose` gap outside C6, captured as an improvement.
+- The acceptance-stop half is a named limitation, proven without a model only: `check-complete` group 12's `follow-up-open` case and its `ideas` commit cases. It is also listed under "Limits you accepted". No new run.
+- `trace check` 0 problems; `validate --strict`: valid.

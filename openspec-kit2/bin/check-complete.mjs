@@ -15,6 +15,8 @@ const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const onlyArg = process.argv.slice(2).find(a => a.startsWith('--only='));
 const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-complete-'));
+// A private TMPDIR (R2-4): temporary-folder counts see only this run's folders, never a concurrent rehearsal elsewhere. Removed with TMP.
+process.env.TMPDIR = join(TMP, 'tmp'); mkdirSync(process.env.TMPDIR);
 Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
 const started = Date.now();
 let failures = 0, cases = 0;
