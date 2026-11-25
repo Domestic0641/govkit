@@ -85,6 +85,14 @@ episodes are in the [review history](review-history/README.md).
     figure. The confirmed preview moves these notes into O1, so the
     correction adds them to O1 with no change of strategy.
   - **Recheck:** the corrected O1 carries all three; no new defect.
+  - **Recheck before publication:** `main` moved to `7fc1b30d0`, which
+    completes R2b (its status line is the only roadmap edit) and archives
+    its final `ceremony.md`. That record withdraws the packet's figure of
+    21 to 33 calls for the sequence decision (recounted at 5 to 7). No
+    item relies on it; the owner-direction section now says the planning
+    actions took "a large share" of a run's calls instead of "most". O1's
+    dependency on R2b's final deferred list is now met. No other claim
+    changes.
   - **Result:** stable.
 
 ## R2b widened to the balanced version (2026-11-25)

@@ -259,8 +259,8 @@ only.
 ## Streamlining planning and execution after cutover (owner, 2026-11-25)
 
 R2b's ceremony measurements showed that review and rework had become
-compact, but the five planning actions and the bookkeeping for each task
-still took most of a run's calls. The owner then set how planning,
+compact, but the planning actions and the bookkeeping for each task
+still took a large share of a run's calls. The owner then set how planning,
 execution and mechanical commands are streamlined after cutover. The
 roadmap carries this as items O1, O2 and O3.
 
