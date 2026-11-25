@@ -315,7 +315,7 @@ export const RELAY_LAST = {
 function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, launch, cont}) {
   const ol = openLines(place.primary, target), file = ledgerFile(wt, name);
   const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '';
-  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, continueWords: cont, ask});
+  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, continueWords: cont, ask, record: {file: me.file}});
   if (!dc.ok) throw new Refusal(dc.message);
   if (r.name === 'rework') {
     let v = null; try { v = ledgerQuery(place.primary, 'execution-approval', {target, defaultRef: qualifiedDefault(place.primary).ref}).value; } catch { /* none */ }
@@ -481,7 +481,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   // C6 D6: review.dispose for an idea: the disposition, the reach and the round, resume's raising action (no execution to stop)
   if (action === 'review.dispose') {
     const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '', file = join(repo, `ideas/${slug}/ledger.md`), ir0 = ideasRead(repo);
-    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), continueWords: cont, ask});
+    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), continueWords: cont, ask, record: {file: me.file}});
     if (!dc.ok) throw new Refusal(dc.message);
     if (r.name === 'resume') { if (!dc.raising) throw new Refusal(`no-raising-action (retry-safe): resume hands back to the action that raised the lines, and the drafted entry ${dc.number}'s of names no review or blocker entry of the idea ledger with an action. Nothing was committed.`); r = {...r, to: dc.raising}; }
     if (dc.continued) recordContinue(file, dc.number, dc.continued);

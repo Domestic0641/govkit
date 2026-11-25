@@ -95,6 +95,7 @@ Unchanged, and `pasted` as at the base: steps of five later actions cite it. Exa
 
 | New text | Why | Source |
 |---|---|---|
+| "In `review.dispose` the disposition entry's `authority` line quotes the words its Owner direction section quotes." | `review.dispose`'s entry is named beside the asking action's, so the line is not read as binding only on the action that asked (D3) | change `cutover-proof`, design D1 and D3 |
 | "When an action that does handed-on work runs in the target's planner session (`work.handed-on`, "Here or apart"), that session still talks with the owner as the planner. … The action gains no stop: a decision that only the owner can make goes back with its result, and the calling action asks it at its own stop or takes the blocked route." | In the same context the session that does the work is the session the owner works in, so "a worker never asks the owner" needs its exception said | owner, 2026-11-20; example D, reading 2 |
 
 ## sessions.launches

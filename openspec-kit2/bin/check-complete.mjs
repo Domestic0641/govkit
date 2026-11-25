@@ -1062,8 +1062,8 @@ const {deliveredFixtures} = await kmod('bin/check-lib/delivered-fixture.mjs');
 const DF = deliveredFixtures(TMP), A = await kmod('bin/lib/session-adapter.mjs'), AC = await kmod('bin/action.mjs');
 // Groups 15 and 16: a delivered change with a review.delivery
 // review entry holding one open line; a planner session labelled review.dispose (with a unit in its state when `unit`).
-const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.'}) =>
-  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\nnone\n\n## Route\n${route}.\n`;
+const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.', ownerText = 'none', authority = 'none needed'}) =>
+  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
 const OPEN_REVIEW = (name, n, reviewed) => DF.REVIEW(name, n, 'review.delivery', 'findings', reviewed, '').replace('subject: specs and tasks', 'subject: implementation').replace('result: pass', 'result: findings')
   .replace('## Lines\n', '## Lines\n\n### the wording is wrong\nof: change › tasks v1\n- **Step and product**: the README\n- **Reference**: task 1.3\n- **Result**: open: the README wording differs; evidence: a.txt; smallest remedy: reword it\n');
 const ids3 = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
@@ -1151,18 +1151,66 @@ await group(17, 'review.dispose round count: owner direction opens a new count; 
   // the third unattended round: refused, owner-action, nothing committed
   let x = withRounds(2), st = dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); let t0 = tipOf(x), r = dgo(x, 'rework', {where: 'here'});
   expect(p, !st.error && /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round: ${st.error ?? ''} ${r.error ?? r.output}`);
-  // --continue: the owner's words continue the same count (round 3), recorded in the Round section, and the route commits
-  r = dgo(x, 'rework', {where: 'here', cont: 'carry on with one more round'});
-  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "carry on with one more round" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
+  // C7a D1 (Automated Evidence 1): --continue is accepted only when its words quote an owner message given after the refusal.
+  // The refusal is recorded as the planner's bash call and its tool result, as the harness records it.
+  const {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
+  let callN = 0;
+  const call = (x, r, command = './osgk review.dispose --route rework') => { const id = `cl${++callN}`; appendRecord(x.s.me.file, [{call: id, command}, {result: id, text: r.error ?? r.output ?? ''}]); };
+  const says = (x, text) => appendRecord(x.s.me.file, [{user: text}]);
+  const UNV = /^continue-unverified \(owner-action\)/;
+  const unverified = (what, x, words, o = {}) => {
+    const b = DF.unchanged(x.fx, x.s), t = tipOf(x), q = dgo(x, 'rework', {where: 'here', cont: words, ...o});
+    expect(p, UNV.test(q.error ?? '') && /Nothing was committed\.$/.test(q.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `${what}: ${q.error ?? q.output?.slice(-300)}`);
+    return q;
+  };
+  // words in no later owner message (the owner has said nothing since the refusal), words only before the refusal, words found
+  // only in a packet or a notice, and a record that cannot be read
+  call(x, r); unverified('no owner message after the refusal', x, 'carry on with one more round');
+  // no readable record: the route's card check refuses first, so disposeCheck is called as the route calls it
+  { const DI = await kmod('bin/lib/dispose.mjs'), chk = record => DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name),
+      ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), continueWords: 'carry on with one more round', record});
+    for (const [what, rec] of [['no record named', null], ['no file', {file: null}], ['a file that does not exist', {file: join(TMP, 'no-such-record.jsonl')}]]) { const c = chk(rec);
+      expect(p, c.ok === false && /^continue-unverified \(owner-action\): the --continue words cannot be checked/.test(c.message ?? '') && /Nothing was committed\.$/.test(c.message), `${what}: ${JSON.stringify(c).slice(0, 300)}`); } }
+  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with one more round');
+  unverified('words only in a packet or notice', x, 'carry on with one more round');
+  says(x, 'Please do another round, the fixes look close.');
+  unverified('words not in the owner message', x, 'carry on with one more round');
+  // a later tool result that only mentions the code, and the refusal just given, do not move the bound
+  call(x, {output: 'the card says round-limit (owner-action) stops a round'}, './osgk ledger-query rounds');
+  call(x, {error: 'continue-unverified (owner-action): the --continue words were not found'});
+  r = dgo(x, 'rework', {where: 'here', cont: 'do another round, the fixes look close'});
+  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "do another round, the fixes look close" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
+  // words only before the refusal
+  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); says(x, 'Carry on with one more round, please.'); r = dgo(x, 'rework', {where: 'here'}); call(x, r);
+  unverified('words only before the refusal', x, 'carry on with one more round');
+  // a session whose only owner message is the first one (the bound is the refusal; nothing after it)
+  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); unverified('no refusal on record', x, 'hello there, carry on');
   // round 4 of a continued count needs its own --continue (RF2): refused without it, committed with it
   x = withRounds(3); dstart(x); d(x, {round: '4 of the current count; stopped at the limit: yes', heading: `review ${x.n} line 1 · a fourth wording`}); t0 = tipOf(x);
   { const b = snapshot(x.fx.repo); r = dgo(x, 'rework', {where: 'here'});
     expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `round 4 without --continue: ${r.error ?? r.output}`); }
+  call(x, r); says(x, 'Yes: one more, the fourth, and then stop.');
   r = dgo(x, 'rework', {where: 'here', cont: 'one more, the fourth'});
   expect(p, r.commit && /round 4, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('"one more, the fourth" (--continue)'), `round 4 with its own --continue: ${r.error ?? r.output?.slice(-500)}`);
-  // owner direction opens a new count at 1
-  x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
+  // owner direction opens a new count at 1, when the message it quotes is an owner message of the session record (no bound)
+  x = withRounds(2); dstart(x); says(x, 'Please reword it as the owner said earlier.'); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
   expect(p, r.commit && /round 1/.test(r.output), `a new count after owner feedback: ${r.error ?? r.output?.slice(-500)}`);
+  // ...and runs on when the quote is in no owner message, is in a packet only, or no record can be read
+  for (const [what, setup] of [['a quote in no owner message', () => {}], ['a quote in a packet only', x => says(x, '[osgk session ab12cd34 from planner] reword it as the owner said')]]) {
+    x = withRounds(2); dstart(x); setup(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
+    const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
+    expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `a new count with ${what}: ${r.error ?? r.output?.slice(-300)}`);
+  }
+  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
+    const c = DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), record: {file: null}});
+    expect(p, c.ok === false && /^round-mismatch \(form\)/.test(c.message ?? ''), `a new count with no readable record: ${JSON.stringify(c).slice(0, 300)}`); }
+  // C7a D3 (Automated Evidence 3): when Owner direction quotes the owner's words, the authority line must carry one of the quotes.
+  { x = withRounds(0); const OD = 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00) and \u201Cship it\u201D (message 2026-11-25 09:01).';
+    for (const [what, o, ok] of [['no owner direction', {}, true], ['a quote the authority line lacks', {ownerText: OD, authority: 'the owner asked for a rewording'}, false], ['a straight quote carried', {ownerText: OD, authority: 'reword it, but keep the first sentence'}, true],
+      ['the second (curly) quote carried', {ownerText: OD, authority: 'ship it'}, true], ['owner direction with no quotes', {ownerText: 'The owner asked for a rewording.', authority: 'none needed'}, true]]) {
+      x = withRounds(0); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', ...o}); const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
+      if (ok) expect(p, !!r.commit && !/authority-not-quoted/.test(r.error ?? ''), `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`);
+      else expect(p, /^authority-not-quoted \(form\)/.test(r.error ?? '') && /reword it, but keep the first sentence/.test(r.error) && /entry \d+/.test(r.error) && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`); } }
   // the same finding returns after its correction (round 2): refused
   x = withRounds(1); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: yes', heading: `review 6 line 1 · round 1`}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
   expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the same finding returns: ${r.error ?? r.output}`);
@@ -1197,7 +1245,7 @@ await group(16, 'D8: a delivery wording fix from rework --where here through cha
 await group(18, 'change.write\'s start prints the latest disposition\'s Owner direction', async () => {
   const p = [];
   let x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'});
-  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?## Owner direction\n)none\n/, '$1The owner: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low" (message 2026-11-24 11:00).\n'));
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?## Owner direction\n)none\n/, '$1The owner: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low" (message 2026-11-24 11:00).\n').replace(/(entry: 7[\s\S]*?)authority: none needed/, '$1authority: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low"'));
   let r = dgo(x, 'correct plan'), card = r.next ? DF.cardOf(x.s) : '';
   expect(p, r.commit && r.next?.label?.action === 'change.write' && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nThe owner: "run the tasks with two workers on claude-bridge\/claude-sonnet-5-5 low" \(message 2026-11-24 11:00\)\.\ncarry it, in the owner's words and citing change ledger entry 7, into design\.md's "## Execution direction" section \(write-plan\)\./.test(card),
     `the Owner direction: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 400)}`);

@@ -223,6 +223,32 @@ export const replyFrom = entries => {
     .map(e => (Array.isArray(e.message.content) ? e.message.content : []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim()).filter(Boolean);
   return texts.length ? texts.at(-1) : null;
 };
+// C7a D1: the owner's messages in a session's record. An owner message is a user message the kit did not send: not the launch
+// hold message (HOLD) and not one that begins PACKET_START (a packet, a notice, or the reply a notice carries; the same text as
+// pi/session-store.js, which check-session compares). `after` is the toolCallId of a tool result: only the messages that follow
+// that result in the current branch are returned, and none when the record holds no such result. Returns the texts in order, or
+// null when the record cannot be read.
+const PACKET_START_TEXT = '[osgk session ';
+const userText = c => (Array.isArray(c) ? c.map(b => (b?.type === 'text' ? b.text : '')).join('') : String(c ?? ''));
+export function ownerMessages({file, after = null} = {}) {
+  let entries;
+  try { if (!file || !existsSync(file)) return null; entries = currentBranch(readEntries(file)); } catch { return null; }
+  let from = 0;
+  if (after !== null) {
+    const at = entries.findIndex(e => e.type === 'message' && e.message?.role === 'toolResult' && e.message.toolCallId === after);
+    if (at < 0) return [];
+    from = at + 1;
+  }
+  return entries.slice(from).filter(e => e.type === 'message' && e.message?.role === 'user').map(e => userText(e.message.content))
+    .filter(t => t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT));
+}
+// The words, with runs of whitespace as one space and straight and curly quotes alike, are a substring of one message treated
+// the same way, and at least 12 characters long.
+const flat = t => String(t ?? '').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"').replace(/\s+/g, ' ').trim();
+export const quoting = (words, messages) => { const w = flat(words); return w.length >= 12 ? (messages ?? []).filter(m => flat(m).includes(w)) : []; };
+export const quotes = (words, messages) => quoting(words, messages).length > 0;
+// Whether a message names the session: its reference, the first eight characters of it, or its name (C7a D2).
+export const namesSession = (message, reference, name = null) => { const m = flat(message); return [reference, String(reference ?? '').slice(0, 8), name].some(n => n && m.includes(flat(n))); };
 export function hostLastReply(id, file = null, env = process.env) {
   if (file) { const reply = replyFrom(currentBranch(readEntries(file))); if (reply !== null) return reply; }
   const r = paseo(['logs', id, '--filter', 'text'], env);
