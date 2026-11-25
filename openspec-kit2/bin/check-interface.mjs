@@ -895,6 +895,11 @@ await group(12, '--help and help on every command and action; "did you mean" for
     const out = `${r.stdout}${r.stderr}`;
     expect(p, r.status === 0 && /usage:/.test(r.stdout) && out.includes('(--help prints this)'), `osgk ${c} ${h}: exit ${r.status}, ${out.split('\n')[0].slice(0, 140)}`);
   }
+  // R2b round 1 (s-1 hits 13 and 19): --help after a subcommand is a usage request, and add's usage names the note's headings
+  for (const h of ['--help', 'help']) {
+    const sub = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'follow-up', 'add', h], {cwd, env, encoding: 'utf8', timeout: 20000});
+    expect(p, sub.status === 0 && /usage:/.test(sub.stdout) && sub.stdout.includes('## Primary target, ## Why it matters') && !/unknown option/.test(sub.stderr), `osgk follow-up add ${h}: exit ${sub.status}, ${`${sub.stdout}${sub.stderr}`.split('\n')[0].slice(0, 140)}`);
+  }
   const top = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), '--help'], {cwd, env, encoding: 'utf8'});
   expect(p, top.status === 0 && top.stdout.split('\n')[0].includes('(--help prints this'), `osgk --help: ${top.stdout.split('\n')[0]}`);
   const cmd = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'worktre', 'path', 'x'], {cwd, env, encoding: 'utf8'});

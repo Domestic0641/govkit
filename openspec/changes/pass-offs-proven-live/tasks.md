@@ -60,9 +60,9 @@ D7, D8 and D10 are the specification.
 
 D7 is the specification.
 
-- [ ] 5.1 Round 1: rebuild T, run s, end it, scan it and count it. Record the planner session's tool calls against 134, each hit with its cause and disposition (recurring or not, per D7), C6's rows D-1 to D-6, and the ceremony table in `<C>/ceremony.md`. Proof: `R/s-1/verify.json`, `command-scan.json` and `ceremony.json`; the bar's two results stated. Depends on: 4.6.
-- [ ] 5.2 If round 1 met the bar, record "round 2 not needed" with the figures and tick 5.3 and 5.4 as not needed. Otherwise fix the round's "card or text unclear" hits (including hits on the patterns D2 did not fix up front) and K defects within D7's approved kinds, each with a no-model case and traced F text; list anything else for the deferred list. Proof: the checkers pass; the evidence entry lists each fix with its hit and its case, or the "not needed" figures. Depends on: 5.1.
-- [ ] 5.3 Commit the round's fixes, or record that there are none. Depends on: 5.2.
+- [x] 5.1 Round 1: rebuild T, run s, end it, scan it and count it. Record the planner session's tool calls against 134, each hit with its cause and disposition (recurring or not, per D7), C6's rows D-1 to D-6, and the ceremony table in `<C>/ceremony.md`. Proof: `R/s-1/verify.json`, `command-scan.json` and `ceremony.json`; the bar's two results stated. Depends on: 4.6.
+- [x] 5.2 If round 1 met the bar, record "round 2 not needed" with the figures and tick 5.3 and 5.4 as not needed. Otherwise fix the round's "card or text unclear" hits (including hits on the patterns D2 did not fix up front) and K defects within D7's approved kinds, each with a no-model case and traced F text; list anything else for the deferred list. Proof: the checkers pass; the evidence entry lists each fix with its hit and its case, or the "not needed" figures. Depends on: 5.1.
+- [x] 5.3 Commit the round's fixes, or record that there are none. Depends on: 5.2.
 - [ ] 5.4 Round 2, when 5.2 did not record "not needed": as 5.1, on a rebuild, as run `s-2`. The rounds then stop. Record a shortfall with its evidence for the deferred list. Proof: as 5.1. Depends on: 5.3.
 
 ## 6. The proofs on the final kit

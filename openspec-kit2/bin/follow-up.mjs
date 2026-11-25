@@ -7,7 +7,7 @@ import {resolve} from 'node:path';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {caller, currentState} from './lib/session-adapter.mjs';
 import {DRAFTS_LIMIT, git} from './lib/git-store.mjs';
-import {addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
+import {HEADINGS, addFollowUp, listFollowUps, renderList, pointFollowUp, doneFollowUp, dropFollowUp} from './lib/follow-ups.mjs';
 import {didYouMean, exactCall} from './lib/suggest.mjs';
 
 const USAGE = `usage:
@@ -17,6 +17,7 @@ const USAGE = `usage:
   node bin/follow-up.mjs done <id> --by "<target>" --ref "<entry or commit>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   node bin/follow-up.mjs drop <id> --owner "<words>" [--repo <path>] [--default <ref>] [--remote <name>] [--json]
   (a target is "idea <slug>", "change <name>" or "new idea: <working name>")
+  (add's --note-file has exactly these level-2 headings, in order: ${HEADINGS.map(h => '## ' + h).join(', ')})
   (in an agent session, add takes --idea or --change, --action, --session and --base from the session's label and refuses them)
   (--help prints this)`;
 const USAGE_SHOWN = asCommand(USAGE, 'node bin/follow-up.mjs');
@@ -91,7 +92,7 @@ export const commands = {
 const [cmd, ...args] = process.argv.slice(2);
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
   const json = args.includes('--json'), usage = withContract(USAGE_SHOWN, 'follow-up');   // the contract is printed at use; with --json nothing more
-  if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage); process.exit(cmd ? 0 : 2); }
+  if (!cmd || cmd === 'help' || cmd === '--help' || args[0] === 'help' || args.includes('--help')) { console.log(usage); process.exit(cmd ? 0 : 2); }   // R2b round 1: `follow-up add --help` is a usage request
   if (!commands[cmd]) { console.error(`unknown command "${cmd}"${didYouMean(cmd, Object.keys(commands))}\n${usage}`); process.exit(2); }
   try {
     const out = commands[cmd](args);

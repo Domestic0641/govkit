@@ -201,3 +201,57 @@ C6's `live-check/apparatus/` copied into A. The files differ from C6's only as f
 
 - `node openspec-kit2/bin/check-all.mjs`: 386.4 s on 4 cores, no failures. `openspec validate pass-offs-proven-live` (1.14.1): valid.
 - Committed: the apparatus and the briefs under `<C>/live-check/`, this evidence and the ticks. No records from R are committed.
+
+## 5.1 Round 1: run s-1 (D7)
+
+- **The run:**
+  - Rebuilt T on 2026-11-25, planner `08a35790`.
+  - The start closed C6's kept d-l2 planner `60d67d2a` and the workspace `idea long-name-limit` (`R/s-1/run.json`, `prepare.closedEarlier`).
+  - Messages sent: open, approve-intent, approve-meaning, not-accepted, carry-on, accept, carry-on.
+  - The planner ran research and recorded the single change itself, so the brief's `no-research` and `single-change` messages were not needed.
+  - The two `carry-on` messages answered owner stops that K raised:
+    - the round-limit question after a `plan-moved` refusal;
+    - the round-limit question after the archive refused a 577-character requirement.
+  - The change was archived and merged locally (merge `38e7b62`). Budget used: 3 of 30.
+- **The count:** 247 tool calls against the bar of 134 and d-l2's 192. **Not met.** The full table is in `ceremony.md`.
+- **Recurring "card or text unclear" hits:** 25 of 49. **Not met.**
+  - The recurring patterns are P1, P3, P5 (12 hits), P6, P8, P9, P10 and P14.
+  - Each hit's cause and disposition is in `R/s-1/scan-dispositions.json`.
+  - Totals: 25 card or text unclear, 14 model errors, 10 expected refusals or retries.
+- **C6's rows:** D-3 to D-6 and S passed at the first verify. D-1 and D-2 failed there, and both failures were apparatus defects (5.2). After the fixes, every row passes on the same run data.
+- **Proof:** `R/s-1/verify.json`, `command-scan.json`, `ceremony.json` and `scan-dispositions.json`.
+
+## 5.2 The fixes between rounds (D7)
+
+### K fixes (approved kinds: usage)
+
+- **s-1 hit 13 ("--help on a command", P1):** `osgk follow-up add --help` exited 2 with "unknown option".
+  - **Fix:** `K/bin/follow-up.mjs` treats `help` or `--help` after a subcommand as a usage request, exit 0, as `session.mjs` already does.
+  - **Case:** `check-interface.mjs` group 12 runs `follow-up add --help` and `follow-up add help`.
+- **s-1 hit 19 (the follow-up note's headings, new):** the usage named `--note-file` but not the nine headings the note must have.
+  - **Fix:** the usage prints them from `HEADINGS` in `follow-ups.mjs`, so the usage and the refusal cannot differ. This matches F's `add` contract ("the analysis note under its nine headings").
+  - **Case:** the same group 12 case checks for the headings.
+
+### Apparatus fixes (A, no K effect)
+
+- **D-1:** the row required the `review.dispose --route rework --where here` call to exit 0. In s-1 that call committed the rework route (entry 12, reach delivery). Its non-zero exit came from the chained `change.execute` start, which refused with `plan-moved`.
+  - **Fix:** the row also counts a call whose output shows the committed route `review.dispose → change.execute`.
+- **D-2:** the row counted every `open` follow-up as unsettled. F ("What a follow-up is") defines an open follow-up for a new idea as a proposed idea, which is a confirmed and settled outcome. D1 deals only with `unconfirmed` follow-ups.
+  - **Fix:** the row now counts as unsettled a follow-up that is `unconfirmed`, or `open` for a target other than a new idea.
+- **Case for both:** re-verifying a copy of d-l2 (run renamed `s-9`) still gives D-1 pass and D-2 fail on its `unconfirmed` follow-up. Re-verifying s-1 gives every row ok.
+
+### Not fixed in these kinds: for the deferred list
+
+- **"output-cut" (P5, 12 hits):**
+  - The refusal already says to run the command plainly, and D2.5 put the note on each step line. Pipes, a file redirect and `>/dev/null` still recurred.
+  - Stopping them would need the command to stop refusing these redirects (a parsing change), or a harness change.
+- **"header-from-label" (P3), "card-not-read" (P6), "rework-lines-open" (P9), "no open lines" (P10), "entry-elsewhere / label-elsewhere" (P14) and "review lines missing" (P8):**
+  - Each refusal already names the exact next command or the missing item, and the next call passed.
+  - No message or card wording change was found that the evidence shows would prevent the first call.
+- **The count:** most of the overrun came from two correction rounds that d-l2 did not have. Both started from model errors:
+  - the planner edited the plan draft by hand during execution;
+  - the planner restated an accepted requirement past the 500-character warning.
+
+## 5.3 Commit
+
+Round 1 fixes committed with this entry: check-all 333.0 s, no failures; openspec validate: valid.
