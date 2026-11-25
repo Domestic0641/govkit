@@ -448,3 +448,20 @@ Acceptance itself is the owner's; this review infers none.
 - **Roadmap.** Only lines 372-423 and 1943-2004 were read. C7's own text (2005 onward) was not, so statements about what C7 reruns rest on the proposal and the grep hits.
 - **Owner messages.** The "I choose A", "2" and store-read approvals are taken from the records; the messages themselves were not available.
 - **The earlier review.** I had only the summary of its claims in the request, not the document.
+
+### Human Acceptance
+
+- **Owner, 2026-11-25:** "Approve", in answer to: "Do you approve completion under option A, with the evidence record standing for those two decisions?". The two decisions are the Paseo agent-store read and the hard stop of 38. This closes Review Finding 1.
+- **Accepted:** delivery `0b89ed0e0`, with the records at `8c74d21cc`, under option A.
+- **Declared not shown, and passed to the roadmap owner rather than accepted as passes:**
+  - U-5 live;
+  - C-2;
+  - the bar of 134 planner calls;
+  - "on the final kit" for every proof;
+  - the round-limit authority gap;
+  - the Paseo agent-store dependency;
+  - a like-for-like cost figure for C7.
+
+  Roadmap Develop session `c0a8caf7` holds them.
+- **Result:** `passed` for the shown proofs: R2a's leftovers, the orchestrated sequence and the research direction. `waived` for the items above, by the owner's choice of A.
+- **Completion:** approved. Change Complete starts with the worker role.
