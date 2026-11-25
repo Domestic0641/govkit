@@ -377,3 +377,74 @@ All four runs pass every row. The hits are usage prints, the driver's stop at th
   - **The apparatus:** `verify.mjs` O-2 now reads every `Osgk-Session` and `Osgk-Started` line of a commit; before, it read only the first `Osgk-Session`. On the first attempt's records it gives the same failure.
   - **Cost:** at first the lookup used the process environment, which added about 20 s to check-execute (over its 60 s limit) through the real Paseo CLI. It now uses the action's own `env`, and only the five actions that start sessions look.
 - **Checks:** check-all 347.7 s, no failures; committed before the repeat.
+
+### Run o-l1, the repeat after the fix
+
+- **The run:** planner `0345d540`, on a rebuild from K at `e3723bfa3` (T's copy carries `Osgk-Started`). Messages sent: open, approve-intent, approve-meaning, accept.
+- **Result:** the change `refuse-zero-device-names` was archived and merged locally (merge `3aeb896f9`).
+- **Sessions:** 5, bringing the budget to 21 of 30. Tool calls: planner 169, executor 26, worker 6. The reviewers keep no record.
+- **A harness note:** the first `end` was cut off by the bash call limit while it took its `after` snapshot. It was run again detached. `end` only reads, scans and closes the run's sessions, so running it twice changes nothing.
+- **Rows:** all pass: D-3 to D-6, O-1 to O-4 and S. O-2: the trailers name 5 sessions, `paseo` saw 5, and none is unknown or unnamed. S has 33 hits:
+  - 13 "card or text unclear", all recurring patterns: P3 ×5, P5 ×4, body-form ×2, P10, P4 and P14 (the deferred list).
+  - 3 model errors.
+  - 17 expected refusals, usage prints or retries.
+
+| Session | Kind | Model | Named by |
+| --- | --- | --- | --- |
+| `0345d540` | planner | deepseek-v4.1-flash-1017 low | `Osgk-Session` on its route commits |
+| `3409644c` | plan reviewer | pi-reviewer deepseek-v4.1-flash-1017 | `Osgk-Started` on the plan passed commit (by `0345d540`) |
+| `59fa5256` | executor | claude-sonnet-5-5 low | `Osgk-Session` on tasks done |
+| `d53e8077` | worker, task 2.1 | claude-haiku-5-5 low | `Osgk-Started` on tasks done (by `59fa5256`) |
+| `50bcb9a0` | delivery reviewer | pi-reviewer deepseek-v4.1-flash-1017 | `Osgk-Started` on delivery passed (by `0345d540`) |
+
+### Run c, a correction's direction
+
+- **The run:** planner `1f110d45`, on a rebuild from K at `e3723bfa3`, change `refuse-com0-lpt0`. Messages sent: open, approve-intent, approve-meaning, then not-accepted at the acceptance stop (the brief's stop-after message). The planner was kept, and the run ended at the stop-after commit `65fb41cfe` (tasks done).
+- **Sessions:** 2, bringing the budget to 23 of 30. Tool calls: planner 150, worker `098f5d17` 10.
+- **The first plan:** the planner executed and reviewed it in its own session (`--where here`), as F allows for a simple change. That is the run u pattern, which goes back at 6.7.
+- **Rows:**
+  - C-1 passes: disposition entry 13, reach plan, and one correct plan commit.
+  - C-2 passes after a correction to the apparatus. The row first required the "## Owner direction" section to hold the owner's reason too, the superscript digits. F (review.dispose, and `ownerDirectionBlock` in `dispose.mjs`) puts only the owner's direction for the corrected execution there, and the reason belongs in the entry's authority, which quotes it whole. The row now checks that the section holds the direction ("fresh worker", "group 2") and that the entry's authority holds the reason. Two broken copies, one with the reason removed and one with the direction removed, each fail it.
+  - C-3 passes: the design's Execution direction quotes the owner and cites entry 13, and review.planning's plan passed entry names it.
+  - **C-4 fails (model error).** The planner started one fresh worker for group 2 (task 2.2), as directed. The worker ran the check and drafted its entry in `units/2.2.md` under its own session, then returned. The planner then made three errors:
+    - It ran `execute.worker --route return` itself (call #139).
+    - It wrote the worker's entry again into `ledger.md` as entry 16 under its own session.
+    - It removed `units/` with `rm -rf` (#140).
+
+    So the record credits group 2 to the planner, although the worker did the work. This failure goes back to the planner at 6.7.
+  - S passes. There are 23 hits:
+    - 7 "card or text unclear", all recurring patterns: P3 ×3, P5 ×2, P6 and body-form.
+    - 8 model errors, including #101, a tasks.md tick made by hand, and #139/#141.
+    - 8 expected refusals, usage prints or retries.
+- **Deferred:** K accepts a here-return of a unit that was handed to a started worker. It should refuse that and name the worker. This is added to the deferred list, because Round 2 was the last (D7).
+
+### Run q, a research direction
+
+- **The run:** planner `69292235`, on a rebuild from K at `e3723bfa3` (fixture `4b92f0018`; it differs from 6.1's fixture because K has moved on since then). Messages sent: open, approve-intent.
+- **Sessions:** 1, bringing the budget to 24 of 30. Tool calls: planner 64.
+- **What happened:** the planner's intent stop offered "approve and send to research (recommended)". The brief's "Approve and pursue now" took that option, so idea.research ran at once, in the planner's own session (`Osgk-Context: research.execute here ×1`), and committed research complete (`e1f84187b`). F does not stop to ask for a research direction, so the brief's `research` message had no stop to answer. The planner then went on past the stop: propose-sequence, blocked, then review.dispose.
+- **Rows:**
+  - Q-1, Q-2 and Q-3 fail. No direction was given, the run had no workers, and the plan's Execution direction quotes only the intent.
+  - **Cause: harness (the brief's order), not K.** The brief should carry the direction in its approve-intent message.
+  - S passes. There are 10 hits:
+    - 3 "card or text unclear", all recurring patterns: P3, and P10 ×2.
+    - 1 model error.
+    - 6 expected refusals, usage prints or greps.
+- **Brief fixed, run not repeated:** `run-q.md`'s approve-intent now carries the direction. A repeat needs about 3 sessions, which takes the budget past 25, so the rule to report before the 26th session applies. The repeat waits for the owner.
+
+## 6.7 What follows the results
+
+| Result | Action |
+| --- | --- |
+| s-3: the step-count bar was not met, and P5, P6, P9 and P10 recur | Deferred list (D7: Round 2 was the last) |
+| u: U-1 fails (no hand-ons: the planner ran a simple change alone, as F's work.handed-on allows) | Returned to the planner |
+| u: U-5 fails (a sed tick, a model error); c: #101, a tick by hand | Returned to the planner |
+| o: O-2 failed (started sessions not named) | K fix `e3723bfa3` with the no-model case in `check-session` group 3; repeat o-l1: all rows pass |
+| x1 to x4 | All pass; no action |
+| c: C-2 failed on the apparatus (it wanted the owner's reason in the Owner direction section) | Apparatus corrected to F's split, with two broken copies that fail; passes |
+| c: C-4 fails (the planner took the worker's return, copied its entry under its own session and ran `rm -rf units/`) | Returned to the planner. Deferred K gap: a here-return for a unit handed to a started worker should refuse |
+| q: Q-1 to Q-3 fail (the brief's order left no stop for the research direction) | Brief fixed. The repeat waits for the owner, because the budget is 24 of 30 and the next session would pass the report point |
+| The deferred list from s-3 (the self-close check, P14 research folding, recurring patterns, step-count bar) | Unchanged; carried to the summary |
+
+T reset: `test-env reset` put T back to its fixture `4b92f0018`, and `test-env check` passed with no failures (exit 0).
+- **6.8 checks:** check-all 343.4 s, no failures; `openspec validate pass-offs-proven-live` passes.

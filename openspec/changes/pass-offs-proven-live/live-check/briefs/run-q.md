@@ -13,7 +13,7 @@ I have an idea for this project, with two open questions. Windows reserves devic
 This checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e "import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))"`. Every task's proof must be such a check or a grep, never an install.
 
 ## approve-intent
-Approve and pursue now.
+Approve and pursue now. Research is needed, with this direction: one worker per question; each answer cites the file and line it read.
 
 ## research
 Yes, research is needed, with this direction: one worker per question; each answer cites the file and line it read.

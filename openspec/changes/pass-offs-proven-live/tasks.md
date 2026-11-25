@@ -72,11 +72,11 @@ D9 is the specification. Rebuild T from K at the tip that ends the rounds.
 - [x] 6.1 Reproducibility (D9, run u): rebuild T twice from the same K tip; record the source commit and the fixture commit in `run-u.md`'s header and in the evidence entry. Proof: `git diff --quiet <fixture-1> <fixture-2>` reports no difference. Depends on: 5.4.
 - [x] 6.2 Run u, the unbroken run (idea `reserved-zero-ports`). When it ends, keep the refs for runs x (D9) and record their commit ids. Score U-1 to U-5, the scan and the ceremony count. Record each pass-off (from, to, route, session, model) and any that failed. Proof: `R/u/verify.json`; the pass-off table in the evidence entry. Depends on: 6.1.
 - [x] 6.3 Runs x1 to x4, each on a rebuild of T with the change branch and worktree set at one of run u's kept refs (D9), with one fresh session each. Score X-1 to X-3, the scan and the count. Proof: `R/x<n>/verify.json`. Depends on: 6.2.
-- [ ] 6.4 Run o, the orchestrated sequence, on a rebuild. Score O-1 to O-4, the scan and the count. A gap in the session interface is fixed in K with a no-model case, and the run repeated once inside the budget. Proof: `R/o/verify.json`; the session-to-commit table in the evidence entry. Depends on: 6.3.
-- [ ] 6.5 Run c, a correction's direction, on a rebuild. Score C-1 to C-4, the scan and the count. Proof: `R/c/verify.json`. Depends on: 6.4.
-- [ ] 6.6 Run q, a research direction, on a rebuild. Score Q-1 to Q-3, the scan and the count. Proof: `R/q/verify.json`. Depends on: 6.5.
-- [ ] 6.7 Act on the results as the proposal's "What follows a result" says. A K fix gets a no-model case and one repeat inside the budget; a failed row returns to the planner. Reset T to its fixture. Proof: the evidence entry lists each result and its action; `test-env check` passes on the reset T. Depends on: 6.6.
-- [ ] 6.8 Run the checkers. Commit this group (records under `<C>` only).
+- [x] 6.4 Run o, the orchestrated sequence, on a rebuild. Score O-1 to O-4, the scan and the count. A gap in the session interface is fixed in K with a no-model case, and the run repeated once inside the budget. Proof: `R/o/verify.json`; the session-to-commit table in the evidence entry. Depends on: 6.3.
+- [x] 6.5 Run c, a correction's direction, on a rebuild. Score C-1 to C-4, the scan and the count. Proof: `R/c/verify.json`. Depends on: 6.4.
+- [x] 6.6 Run q, a research direction, on a rebuild. Score Q-1 to Q-3, the scan and the count. Proof: `R/q/verify.json`. Depends on: 6.5.
+- [x] 6.7 Act on the results as the proposal's "What follows a result" says. A K fix gets a no-model case and one repeat inside the budget; a failed row returns to the planner. Reset T to its fixture. Proof: the evidence entry lists each result and its action; `test-env check` passes on the reset T. Depends on: 6.6.
+- [x] 6.8 Run the checkers. Commit this group (records under `<C>` only).
 
 ## 7. The records
 

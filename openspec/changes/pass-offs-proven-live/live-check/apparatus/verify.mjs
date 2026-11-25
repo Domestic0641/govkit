@@ -140,7 +140,12 @@ export function verify(dir) {
     const d = led.filter(e => e.kind === 'review disposition').find(e => e.field('reach') === 'plan'), cp = byRoute('review.dispose', 'correct plan');
     const words = /superscript digit/i, od = d?.section('Owner direction') ?? d?.text ?? '';
     row('C-1 review.dispose routes with reach plan', d && cp.length, `disposition ${d ? `entry ${d.n} reach ${d.field('reach')}` : 'none'}; correct plan commits ${cp.length}`);
-    row('C-2 the disposition\'s Owner direction holds the owner\'s words', words.test(od) && /fresh worker/i.test(od), od.slice(0, 200) || 'none');
+    // F (review.dispose; dispose.mjs ownerDirectionBlock): the Owner direction section holds the owner's direction for the
+    // corrected execution, which change.write carries into the design; the owner's reason is the entry's, quoted whole in its
+    // authority (corrected after run c: the section was first required to hold the reason too)
+    const dt = d?.text ?? '', why = (/^authority: (.*)$/m.exec(dt) ?? [])[1] ?? '';
+    row('C-2 the disposition\'s Owner direction holds the owner\'s words', words.test(why) && /fresh worker/i.test(od) && /group 2/i.test(od),
+      `owner direction: ${od.slice(0, 160) || 'none'}; the reason in the entry's authority: ${words.test(why)}`);
     const des = recs.filter(p => new RegExp(`(^|/)openspec/changes/${name}/design\\.md$`).test(p)).map(p => text(join(recDir, p)))[0] ?? '';
     const ed = (/^## Execution direction\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(des) ?? [])[1] ?? '', rp = byRoute('review.planning', 'plan passed').at(-1);
     const rpe = led.filter(e => e.kind === 'review' && e.route === 'plan passed').at(-1);
