@@ -255,3 +255,52 @@ The section "The next phase" was added later the same day, in the session
 that planned item M3 and then updated the roadmap. The owner dictated the
 first of its three messages; the quotations are corrected for spelling
 only.
+
+## Streamlining planning and execution after cutover (owner, 2026-11-25)
+
+R2b's ceremony measurements showed that review and rework had become
+compact, but the five planning actions and the bookkeeping for each task
+still took most of a run's calls. The owner then set how planning,
+execution and mechanical commands are streamlined after cutover. The
+roadmap carries this as items O1, O2 and O3.
+
+- **Cutover first.** R2b and C7 finish without the built actions being
+  rewritten first. At C7, O1, O2 and O3 become v2's first sequence, in
+  that order. O1 and O2 pay down any cost premium accepted at C7.
+- **Steps that always run together become one command (O1).** The model
+  is not used to route between mechanical steps that always run together
+  when they pass.
+- **Planning in two actions (O2).** `idea.intent`, `idea.research`,
+  `idea.propose-sequence` and `change.propose` become one action,
+  `plan.shape`, on `ideas`. It tells the agent which decisions, approvals
+  and records planning needs, and gives it tools (`research.execute`
+  workers, sequence records, follow-ups) to use whenever they help.
+  Ledger entries are written only when something is committed, not to
+  record "no research" or "single change". `change.write` follows in the
+  change worktree once the change's protected meaning is approved.
+- **One owner stop for a clear single change.** This refines "Where the
+  owner is involved" above; no authority is skipped. The owner still
+  approves the objective, any sequence of several changes, each change's
+  protected meaning, and completion. The 2026-11-20 rule that a single
+  change needs no sequence approval stands. What changes is timing: when
+  the request is already a clear single change, the objective and the
+  change's protected meaning are agreed and approved together in one
+  stop, before the change worktree is created and `change.write`
+  begins. When the objective is exploratory or spans several changes,
+  the objective and the sequence are approved first, and each change's
+  protected meaning when that change is proposed.
+- **One execution action, workers optional (O2).** The split between
+  planner and executor stays proportional: a fresh session for normal and
+  larger changes, the same session for simple ones. There is no
+  enforced split between executor and worker. The executor does tasks
+  itself by default, one `--done` call per task, with no
+  self-verification before `review.delivery`. Fresh workers are an
+  optional tool for many tasks, parallel independent units, `Isolated:`
+  tasks or a cheaper model, and only their returned work is checked by
+  the executor.
+- **Item letters.** The owner approved O1 to O3 in place of P1 to P3,
+  because item P and R2b's recurring patterns already use P.
+
+The owner gave this direction in the R2b change review session on
+2026-11-25, from an External Advisory packet, and approved the roadmap
+preview in the roadmap session that wrote this section.
