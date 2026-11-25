@@ -75,6 +75,32 @@ episodes are in the [review history](review-history/README.md).
   their local and remote tips differ. Nothing was released.
 - **Not changed:** the objective, the promotion rule, W1's method, O2's
   and O3's outcomes, and every finished item.
+- **Review:** automatic entry from this Authoring (`effe4fd71`);
+  coverage `bounded` (the C7a and C7b items, O1, the O2 and O3
+  dependencies, the sequence and model tables and their notes, "After
+  cutover", the test-environment line, "Completion", and the
+  owner-direction section); Focused rigor; context-integrated.
+  - **Checked:**
+    - every part of the old C7 is carried by C7a or C7b, or is replaced
+      by a confirmed decision. "Preparation alongside C5 and C6" was
+      never drafted and is now C7a's migration-rule draft and
+      comparison. "The Windows runs" are dropped by the owner's decision.
+      The model named for the v1 side becomes "the same models as the
+      v2 side", named at C7a's planning, as previewed;
+    - the edits match the confirmed preview and the three decisions;
+    - no forward-looking text still names C7 alone. The remaining
+      mentions are in finished items or dated history;
+    - every cited source exists at `3c57469f6`: R2b's `findings.md`,
+      `ceremony.md` and `evidence.md` sections, and
+      `openspec-kit2/docs/test-environment.md`;
+    - `roadmap.md` is 136,169 bytes, under the new 1 MiB limit, and the
+      target catalog reads it.
+  - **Finding 1, corrected:** C7a's proof had dropped the old C7 proof
+    "the comparison shows the promotion rule is met". The correction
+    restores it, with the accepted premium, and keeps the recorded
+    decision as a separate line. This changes no strategy.
+  - **Recheck:** the corrected proof carries it; no new defect.
+  - **Result:** stable.
 
 ## Post-cutover items O1, O2 and O3 (2026-11-25)
 

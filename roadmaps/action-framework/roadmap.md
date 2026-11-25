@@ -2241,8 +2241,9 @@ the follow-up helper and cleanup.
     checkpoint and its completion under the GitHub policy;
   - both comparison runs complete from the owner's request to the
     archive, with their figures and rows recorded side by side;
-  - the owner's promotion decision is recorded, with any accepted
-    premium and its named benefit.
+  - the comparison shows the promotion rule is met, with any cost
+    premium the owner accepts and its named benefit;
+  - the owner's promotion decision is recorded.
 
 ### C7b. Governed cutover
 
