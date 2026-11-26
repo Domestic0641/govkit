@@ -259,6 +259,25 @@ export function renderRecordCheck(r) {
     r.stoppedWithoutReturn.length ? `- stopped without returning: task ${r.stoppedWithoutReturn.join(', ')} has no entry with an outcome; a blocked return. After a temporary cause (a rate limit) hand the unit to one fresh worker; take the blocked route only if that fails` : '- returned: every task of the unit has an entry with an outcome'].join('\n');
 }
 
+// ---- C7a D4: a unit file removed by hand. For each unit handed apart to a started worker session, the unit file is in the
+// worktree, or the unit's entries are already in the change ledger (committed, or drafted there: the planner's blocked entry for a
+// stopped worker is such). `wrote(s)` is for execution-stop, where a worker that has written nothing yet has no file to miss: it
+// narrows the check to a unit whose file is committed (and so deleted) or that the worker's record shows it wrote. Returns the
+// refusal text, or null.
+export function unitFileMissing(wt, name, sessions = [], {wrote = null} = {}) {
+  let ledger = []; try { ledger = parseRecord(readFileSync(join(wt, rel(name, 'ledger.md')), 'utf8')).entries; } catch { /* none */ }
+  const bad = [];
+  for (const s of sessions.filter(x => x.profile === 'worker' && x.unit)) {
+    const ids = unitIds(s.unit), path = unitFileOf(name, s.unit);
+    if (existsSync(join(wt, path))) continue;
+    if (ids.every(i => ledger.some(e => String(get(e, 'task') ?? '').trim() === i))) continue;
+    const committed = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true}) !== null;
+    if (wrote && !committed && !wrote(s, path)) continue;
+    bad.push(`unit ${ids.join(',')} (worker session ${s.reference}) has no unit file ${path} and no entry in the change ledger; ${committed ? `restore the committed file with: git checkout -- ${path}` : `its entries are not recorded; read the worker's record (osgk session read ${s.reference}) and draft them again, or take the unit back`}`);
+  }
+  return bad.length ? `unit-file-missing (stop): ${bad.join('; ')}. Nothing was committed.` : null;
+}
+
 // ---- the fold (D4): every unit file into the change ledger, units in task order and entries in file order, numbered on from
 // the ledger's last entry. foldUnits computes it (nothing written); applyFold writes the ledger and removes the unit files, for
 // the route that commits them (`tasks done`, `execution-stop`).

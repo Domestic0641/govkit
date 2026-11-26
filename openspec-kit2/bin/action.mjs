@@ -21,7 +21,7 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
+import {unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -265,6 +265,8 @@ export function unitTakenCheck(wt, name, sessions = []) {
 export function tasksDoneCheck(wt, name, sessions = []) {
   const taken = unitTakenCheck(wt, name, sessions);
   if (taken) return taken;
+  const gone = unitFileMissing(wt, name, sessions);
+  if (gone) return gone;
   const F = join(wt, `openspec/changes/${name}`);
   let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
   const open = readTasks(t).filter(x => !x.done).map(x => x.id);
@@ -425,7 +427,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -470,6 +472,20 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const ad0 = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
+  // C7a D5: idea.research's findings route folds the research unit files into research.md first, in its own commit, as `research
+  // complete` does, and then takes the route again; a stray unit file still refuses unit-unknown.
+  if (action === 'idea.research' && r.name === 'findings' && !unitsFolded) {
+    let fz = null; try { fz = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+    if (fz) {
+      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      const files = fp.files.filter(f => f.path === `ideas/${slug}/research.md`);
+      const msg = message({action, route: {name: 'research units folded', to: action}, decided: [], slug, reference: me.reference, writes: files.flatMap(f => f.added)}).replace(/^[^\n]*/, `${action}: research unit files folded into research.md (research.execute ${fz.choice})`);
+      let c; try { c = commit({repo, files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      for (const f of fz.files) rmSync(join(repo, f), {force: true});
+      const again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cont, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true});
+      return {...again, output: [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`, `the findings route is taken again:`, again.output].join('\n')};
+    }
+  }
   // Sb D2: research complete folds the unit files into research.md (in memory; the unit files are removed after the commit)
   let folded = null;
   if (action === 'idea.research' && r.name === 'research complete') { try { folded = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; } }

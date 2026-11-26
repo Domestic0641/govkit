@@ -64,6 +64,10 @@ Stays whole in the static text: five sentences that every action with a review s
 |---|---|---|---|
 | 1.1–3.1 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "Taken from `idea.research` or `research.execute` while research unit files exist, the route folds them into `research.md` first, in its own commit, and then re-routes." | The findings route no longer leaves unit files unfolded, as `research complete` does not | change `cutover-proof` (C7a), design D5 |
+
 ## how-to-work
 
 Not in the static text: the renderer prints it on every card. Its first line is corrected (the adoption, correction 7): a card no longer lists the always-on rules, so the line says where they are.

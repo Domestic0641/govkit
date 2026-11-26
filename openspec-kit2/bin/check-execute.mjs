@@ -618,6 +618,44 @@ await group(16, 'follow-ups once: tasks done refuses follow-up-new with a new op
   return p;
 });
 
+// Group 17: C7a D4 (Automated Evidence 4): a unit file removed by hand is found at tasks done and at execution-stop.
+await group(17, 'unit-file-missing: tasks done and execution-stop name a removed unit file and the restore command, and commit nothing', async () => {
+  const p = [], ES = await imp('bin/execution-stop.mjs');
+  const noPaseo = join(TMP, 'no-paseo-17'); writeFileSync(noPaseo, '#!/bin/sh\nexit 1\n'); chmodSync(noPaseo, 0o755);
+  const penv = {...process.env, OSGK_PASEO_CLI: noPaseo};
+  const prep = () => { const fc = scratchExecution({tasks: SIX}), pl = session(fc, {label: EX, profile: 'planner'}), sr = startExec(fc, pl); if (sr.error) p.push(`start: ${sr.error}`); else readAll(pl, 'change.execute'); return {fc, pl}; };
+  const snap = fc => G(fc.wt, ['rev-parse', 'HEAD']) + G(fc.wt, ['status', '--porcelain=v1', '--untracked-files=all']);
+  const go = (x, state = 'closed') => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fc.wt, env: x.pl.env, me: x.pl.me, find: () => ({planner: x.pl.me.reference, sessions: [{reference: 'w-m', profile: 'worker', unit: '1.2', state}]}), launch: {doReturn: () => ({result: 'delivered'})}}); } catch (e) { return {error: e.message}; } };
+  const U = 'openspec/changes/alpha/units/1.2.md', MISSING = /^unit-file-missing \(stop\): unit 1\.2 \(worker session w-m\) has no unit file openspec\/changes\/alpha\/units\/1\.2\.md and no entry in the change ledger/;
+  // one fixture for the four tasks-done cases: a refusal leaves nothing changed, so each case builds on the last
+  let x = prep(), b = snap(x.fc), r = go(x);
+  expect(p, MISSING.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error) && snap(x.fc) === b, `no file, no entries: ${r.error ?? r.output}`);
+  // a committed unit file deleted in the worktree: the restore command is named
+  x.fc.commit({[x.fc.rel('units/1.2.md')]: x.fc.evidence('1.2', {verification: ''}).replace(/^\n---\n\n/, '')}, 'a committed unit file');
+  rmSync(join(x.fc.F, 'units', '1.2.md')); b = snap(x.fc); r = go(x);
+  expect(p, MISSING.test(r.error ?? '') && r.error.includes(`git checkout -- ${U}`) && snap(x.fc) === b, `committed file deleted: ${r.error ?? r.output}`);
+  // the file restored, or the unit's entries already in the ledger: not this refusal
+  G(x.fc.wt, ['checkout', '--', U]); r = go(x); expect(p, !/unit-file-missing/.test(r.error ?? ''), `the file present: ${r.error ?? r.output}`);
+  G(x.fc.wt, ['rm', '-qf', '--', U]); appendFileSync(join(x.fc.F, 'ledger.md'), x.fc.evidence('1.2', {action: 'change.execute', route: 'pending'}));
+  r = go(x); expect(p, !/unit-file-missing/.test(r.error ?? ''), `the unit's entries in the ledger: ${r.error ?? r.output}`);
+  // execution-stop: the same check before anything is closed; a worker that has written nothing is not stopped from stopping
+  const stopFx = () => { const fx = scratchExecution({tasks: SIX}); const n = Math.max(...[...readFileSync(join(fx.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
+    appendFileSync(join(fx.F, 'ledger.md'), `\n---\n\nentry: ${n}\nkind: review disposition\naction: review.dispose\nroute: correct plan\n\n## Disposition\n\nRevise task 1.2.\n`); return {fx, n}; };
+  const runStop = ({fx, n}, ss, closed) => ES.runStop({env: penv, name: 'alpha', disposition: String(n), cwd: fx.wt, find: () => ({sessions: ss}), close: ref => { closed.push(ref); return {ok: true}; }});
+  const W = {reference: 'w-m', profile: 'worker', unit: '1.2', state: 'running'};
+  let st = stopFx(), closed = [];
+  st.fx.commit({[st.fx.rel('units/1.2.md')]: st.fx.evidence('1.2', {verification: ''}).replace(/^\n---\n\n/, '')}, 'a committed unit file'); rmSync(join(st.fx.F, 'units', '1.2.md'));
+  b = snap({wt: st.fx.wt}); r = runStop(st, [W], closed);
+  expect(p, /^unit-file-missing \(stop\): .*git checkout -- openspec\/changes\/alpha\/units\/1\.2\.md.*Nothing was changed\.$/.test(r.refusal ?? '') && !closed.length && snap({wt: st.fx.wt}) === b, `execution-stop, committed file deleted: ${r.refusal ?? r.output}`);
+  st = stopFx(); const rec = join(TMP, 'stop-17.jsonl');
+  writeFileSync(rec, JSON.stringify({type: 'message', message: {role: 'assistant', content: [{type: 'toolCall', name: 'write', arguments: {path: join(st.fx.wt, U)}}]}}) + '\n');
+  r = runStop(st, [{...W, file: rec}], closed);
+  expect(p, /^unit-file-missing \(stop\): unit 1\.2 \(worker session w-m\)/.test(r.refusal ?? '') && !closed.length, `execution-stop, a file its record shows it wrote: ${r.refusal ?? JSON.stringify(closed)}`);
+  r = runStop(st, [W], closed);
+  expect(p, !r.refusal && JSON.stringify(closed) === JSON.stringify(['w-m']), `execution-stop, a worker that wrote nothing: ${r.refusal ?? JSON.stringify(closed)}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

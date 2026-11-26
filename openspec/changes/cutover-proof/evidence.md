@@ -48,3 +48,19 @@ Entries are recorded under their task numbers as execution goes. The summary for
 
 - `node openspec-kit2/bin/check-all.mjs`: all 9 checkers ok (actions, complete, execute, framework, interface, records, server, session, trace). `node openspec-kit2/bin/trace.mjs check`: 0 problems.
 - One fixture changed because of D3: `check-complete` group 18's disposition entry quoted owner words but its authority line did not, so its authority line now carries the quote.
+
+## 3.1 Removed unit files (D4)
+
+- `unitFileMissing` in `K/bin/lib/execute.mjs`, called by `tasksDoneCheck` (`action.mjs`) and by `execution-stop` before it closes anything; both refuse `unit-file-missing (stop)` naming the unit, the worker session and the restore command, and change nothing.
+- **Proof:** `check-execute` group 17 (the apart unit with no file and no committed entries; a committed unit file deleted in the worktree; the stop refusal changing nothing). Passes in the full checker run.
+- F: new sentences in `change.execute` and execution-stop; `trace.mjs check`: 0 problems.
+
+## 3.2 The findings fold (D5)
+
+- `route(...)` in `K/bin/action.mjs`: an `idea.research` findings route first folds the research unit files into `research.md` in their own commit (message `... research unit files folded into research.md`), removes the unit files, and takes the route again (`unitsFolded` stops a second pass).
+- **Proof:** `check-actions` group 17: with a unit file present, two commits result (fold, then the findings route to review.dispose), no `label-elsewhere`/`entry-elsewhere`, the unit file gone; a stray unit file (`u9`) refuses `unit-unknown` with no commit. With the fold disabled temporarily, the group reported 2 problems; restored, it passes.
+- F: new `findings-route` sentence listed under New text in `trace/table/always-on.md`; `trace.mjs check`: 0 problems.
+
+## 3.3 Group 3 checkers
+
+- `node openspec-kit2/bin/check-all.mjs`: all 9 checkers ok. `node openspec-kit2/bin/trace.mjs check`: 0 problems.

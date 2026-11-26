@@ -1515,6 +1515,26 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  // C7a D5 (Automated Evidence 5): idea.research's findings route folds the unit files first, in its own commit, then re-routes
+  const fnd = (s, extra = '') => {
+    nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the research is thin', '--summary', 'owner feedback',
+      '--subject', 'research', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › research', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
+    const lf = join(s.repo, 'ideas/one/ledger.md');
+    writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the research is thin\nof: idea › research\n- **Step and product**: owner feedback on the research\n- **Reference**: the owner\'s words\n- **Result**: open: the research is thin; evidence: the owner said so; smallest remedy: add a question; affects the research\n$2'));
+  };
+  s = setup('findings-fold'); plan(s, [unitText('u1', 'here', ['what does the API return?'])]); report(s, 'u1', 1); fnd(s);
+  const fTip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {result: 'refused', problems: []}})}}));
+  const flog = G(s.repo, ['log', '--format=%s', `${fTip}..ideas`]).trim().split('\n'), fres = G(s.repo, ['show', 'ideas:ideas/one/research.md']);
+  expect(p, !/label-elsewhere|entry-elsewhere/.test(r.error ?? '') && flog.length === 2 && /research unit files folded into research\.md/.test(flog[1]) && /^idea\.research → review\.dispose: findings/.test(flog[0])
+    && /summary: report 1\n/.test(fres) && !G(s.repo, ['ls-tree', '-r', '--name-only', 'ideas']).includes('research/u1.md') && !existsSync(join(s.repo, 'ideas/one/research/u1.md')) && /the findings route is taken again/.test(r.output ?? ''),
+    `findings folds the unit files first, then routes: ${r.error ?? r.output} | ${flog.join(' | ')}`);
+  // a stray unit file (no unit of the plan) still refuses unit-unknown, and nothing is committed
+  s = setup('findings-stray'); plan(s, [unitText('u1', 'here', ['q?'])]); report(s, 'u9', 1); fnd(s);
+  const sTip = G(s.repo, ['rev-parse', 'ideas']).trim(); readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
+  expect(p, /^unit-unknown \(retry-safe\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === sTip && existsSync(join(s.repo, 'ideas/one/research/u9.md')), `a stray unit file: ${r.error ?? r.output}`);
   // C6 D9 return 4: the plan's Execution direction reaches every unit's packet, in full; with no section, the packet says none
   const RU = await import(pathToFileURL(join(K, 'bin/lib/research-units.mjs')).href);
   s = setup('direction'); plan(s, [unitText('u1', 'fresh', ['q one?']), unitText('u2', 'fresh', ['q two?'])]);

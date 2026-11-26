@@ -38,9 +38,9 @@ D1, D2 and D3 are the specification.
 
 D4 and D5 are the specification.
 
-- [ ] 3.1 Removed unit files (D4) at `tasks done` and `execution-stop` (`K/bin/lib/execute.mjs` and its callers). Proof: `check-execute` cases: `unit-file-missing (stop)` for an `apart` unit with no file and no committed entries, and for a committed unit file deleted in the worktree, naming the restore command; nothing committed; R2b's `worker-only`, `unit-elsewhere` and `unit-taken-by-caller` cases still pass (Automated Evidence 4). F's `execution-stop` and `change.execute` `tasks done` text per the Documentation Plan, traced. Depends on: 2.6.
-- [ ] 3.2 The `findings` fold (D5) in the `findings` route. Proof: `check-actions` cases: with research unit files present, the route folds them into `research.md` in its own commit and re-routes with no `label-elsewhere` or `entry-elsewhere`; a stray unit file still refuses `unit-unknown` (Automated Evidence 5). F's `findings-route` text per the Documentation Plan, traced. Depends on: 2.6.
-- [ ] 3.3 Run the checkers. Commit this group.
+- [x] 3.1 Removed unit files (D4) at `tasks done` and `execution-stop` (`K/bin/lib/execute.mjs` and its callers). Proof: `check-execute` cases: `unit-file-missing (stop)` for an `apart` unit with no file and no committed entries, and for a committed unit file deleted in the worktree, naming the restore command; nothing committed; R2b's `worker-only`, `unit-elsewhere` and `unit-taken-by-caller` cases still pass (Automated Evidence 4). F's `execution-stop` and `change.execute` `tasks done` text per the Documentation Plan, traced. Depends on: 2.6.
+- [x] 3.2 The `findings` fold (D5) in the `findings` route. Proof: `check-actions` cases: with research unit files present, the route folds them into `research.md` in its own commit and re-routes with no `label-elsewhere` or `entry-elsewhere`; a stray unit file still refuses `unit-unknown` (Automated Evidence 5). F's `findings-route` text per the Documentation Plan, traced. Depends on: 2.6.
+- [x] 3.3 Run the checkers. Commit this group.
 
 ## 4. The step savings
 
