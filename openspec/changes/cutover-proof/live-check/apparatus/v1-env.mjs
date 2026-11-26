@@ -174,7 +174,9 @@ export function clean({dest, before}) {
 }
 export function reset({dest}) {
   dest = resolve(dest);
-  const m = readMarker(dest); if (!m?.fixture) throw fail(`v1-env (owner-action): ${dest} has no v1-environment marker; it is not reset`);
+  // V's marker, or T's test-env marker (fixture.commit, fixture.remote.url): T is reset to its recorded fixture the same way (found in the 7.5 dry run: `start: rebuild` dropped T's overlay and origin)
+  const tm = (() => { try { const t = JSON.parse(readFileSync(join(dest, '.git', 'osgk-test-env.json'), 'utf8')); return t?.fixture?.commit ? {fixture: {commit: t.fixture.commit}, origin: t.fixture.remote?.url ?? null} : null; } catch { return null; } })();
+  const m = readMarker(dest) ?? tm; if (!m?.fixture) throw fail(`v1-env (owner-action): ${dest} has no v1-environment or test-environment marker; it is not reset`);
   for (const w of worktreesOf(dest)) git(dest, ['worktree', 'remove', '--force', w]);
   git(dest, ['worktree', 'prune']);
   if (run(dest, 'git', ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true}).out.trim() !== 'main') git(dest, ['checkout', '-q', '-f', 'main']);

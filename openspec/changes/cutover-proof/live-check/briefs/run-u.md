@@ -2,7 +2,7 @@
 
 slug: reserved-zero-ports
 run: u
-start: rebuild
+start: reset
 stop: archived
 keep: planner
 source: ~/Dev/paseo-remote-exec at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b

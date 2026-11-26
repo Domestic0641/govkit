@@ -351,14 +351,16 @@ function checks(dir, b) {
   const check = TE.check(T, {env}), lines = check.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`);
   writeFileSync(join(dir, 'check.txt'), lines.join('\n') + '\n');
   // run (d)'s leftover is a branch the fresh build's check refuses; run (f) starts on T as run (d) left it
-  const allowed = b.start === 'rebuild' ? (b.leftover ? ['no branch besides the built one'] : []) : b.start === 'at-ref' ? ['no branch besides the built one', 'no worktree besides the checkout'] : null;
+  const allowed = b.start === 'rebuild' ? (b.leftover ? ['no branch besides the built one'] : []) : b.start === 'reset' ? [] : b.start === 'at-ref' ? ['no branch besides the built one', 'no worktree besides the checkout'] : null;
   const bad = allowed ? check.filter(c => !c.ok && !allowed.includes(c.name)) : [];
   if (bad.length) throw new Error(`test-env check fails: ${bad.map(c => c.name).join('; ')}`);
   const grep = sh('grep', ['-rlE', '--exclude-dir=.git', '--exclude-dir=.openspec-kit2', HIDDEN, '.'], {cwd: T});
   writeFileSync(join(dir, 'hidden-grep.txt'), grep.out);
   if (grep.out.trim()) throw new Error(`the hidden grep finds files in T: ${grep.out.trim().split('\n').slice(0, 3).join(', ')}`);
-  const remotes = git('remote').out.trim(); if (remotes) throw new Error(`T has a remote: ${remotes}`);
-  if (b.start === 'rebuild' || b.start === 'at-ref') {
+  // T has no remote, except the bare origin that the comparison's v2 runs keep (the test-env marker's fixture.remote), named by `origin` and nothing else
+  const remotes = git('remote').out.trim(), want = (() => { try { return JSON.parse(readFileSync(join(T, '.git', 'osgk-test-env.json'), 'utf8'))?.fixture?.remote?.url ?? null; } catch { return null; } })();
+  if (remotes && !(b.start === 'reset' && remotes === 'origin' && want && git('remote', 'get-url', 'origin').out.trim() === want)) throw new Error(`T has a remote: ${remotes}`);
+  if (['rebuild', 'at-ref', 'reset'].includes(b.start)) {
     const wsList = json(paseo('workspace', 'ls', '--json').out);
     const left = Array.isArray(wsList) ? wsList.filter(w => inT(w) && /^(idea|change) \S+/.test(w.name ?? '')) : null;
     writeFileSync(join(dir, 'workspace-check.json'), JSON.stringify(left ?? wsList, null, 2) + '\n');
@@ -379,14 +381,15 @@ export async function start(name) {
   const b = brief(name), dir = dirOf(name);
   if (existsSync(join(dir, 'run.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
   if (budget().sessions.length >= BUDGET) throw new Error(`the session budget is spent: ${budget().sessions.length} of ${BUDGET}`);
-  if (b.start === 'rebuild' || b.start === 'at-ref') {
+  if (['rebuild', 'at-ref', 'reset'].includes(b.start)) {
     const stale = staleSessions();
     if (stale.length) throw new Error(`stale-sessions (stop): ${stale.length} open session(s) in ${T} carry an osgk label that this run did not start: ${staleText(stale)}. Nothing was started. Close exactly these with: node ${fileURLToPath(import.meta.url)} clean-stale --dest ${T}`);
   }
   mkdirSync(dir, {recursive: true});
   const prep = {start: b.start};
-  if (b.start === 'rebuild' || b.start === 'at-ref') prep.closedEarlier = closeEarlier();
+  if (['rebuild', 'at-ref', 'reset'].includes(b.start)) prep.closedEarlier = closeEarlier();
   if (b.start === 'rebuild') prep.rebuild = rebuild();
+  else if (b.start === 'reset') prep.reset = (await import('./v1-env.mjs')).reset({dest: T});   // task 7.5: T back at its recorded fixture, its overlay and its origin kept
   else if (b.start === 'at-ref') prep.atRef = atRef(name);
   else {
     // `after <run>`: T as that run left it, no rebuild; its planner session is the one the owner asks about
@@ -538,6 +541,12 @@ export async function drive(name) {
 export async function end(name) {
   const dir = dirOf(name), run = readRun(dir);
   observe(dir, run, 'end');
+  // task 7.5: on T the stop route (`archived`) is a commit on the change branch; the archive on the default branch is the merge that follows it, seconds later.
+  // Scoring stops at the archive commit on the default branch (7.4b), so the recorded stop commit becomes that commit, the route commit kept as routeCommit.
+  if (run.stopCommit?.commit && changeOf(run)) {
+    const ac = git('log', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', `:(glob)openspec/changes/archive/*-${changeOf(run)}/*`).out.split('\n').filter(Boolean)[0];
+    if (ac && ac !== run.stopCommit.commit) { run.stopCommit = {...stopStamp(ac), routeCommit: run.stopCommit.commit, routeDate: run.stopCommit.date ?? null}; log(dir, {stopCommit: ac, routeCommit: run.stopCommit.routeCommit}); }
+  }
   if (changeOf(run)) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   snapshot(dir, 'after', run);
   run.openAtEnd = run.side === 'v1' ? projectOpen(run) : openInT();
@@ -572,7 +581,8 @@ export async function end(name) {
   run.passOffs = passOffs(dir, run, seenS).length;
   if (kindOf(name) === 'u') run.keptRefs = keepRefs(dir, run).refs;
   run.closedAtEnd = closed; run.kept = kept; run.openAfterClose = openInT(); run.ended = now(); run.budget = budget().sessions.length; writeRun(dir, run);
-  const {verify} = await import('./verify.mjs'), v = verify(dir);
+  // V's run is scored by the comparison's rows (cmp-v1); R2b's u rows (D-3 to U-5) read v2's records and cannot pass on v1's (found in the 7.5 dry run)
+  const {verify, verifyCmp} = await import('./verify.mjs'), v = run.side === 'v1' ? verifyCmp(dir, 'v1') : verify(dir);
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
   for (const row of v.rows) log(dir, `${row.pass ? 'ok  ' : 'FAIL'} ${row.row} ${row.detail}`);
   return v;

@@ -110,7 +110,9 @@ try {
   }
   // R2b run u: the s flow without the not-accepted stop; the pass-off record and the kept refs for runs x
   if (only.includes('u')) {
-    step('u: start (rebuild)', D('start', 'u-r1'), true, true);
+    // run u's brief starts with `start: reset` (T back at its recorded fixture, as the comparison's T is); the rehearsal's T is built first
+    step('u: rebuild T', D('rebuild'), true, true);
+    step('u: start (reset to the recorded fixture)', D('start', 'u-r1'), true, true);
     for (const k of ['approve-intent', 'single-change', 'approve-meaning', 'accept']) { if (JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit) break; step(`u: say ${k}`, D('say', 'u-r1', k)); }
     { const sc = JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit; step('u: run.stopCommit records the archive commit and its date on T (task 7.4b)', {ok: /^[0-9a-f]{40}$/.test(sc?.commit ?? '') && Number.isFinite(Date.parse(sc?.date)), out: JSON.stringify(sc), err: ''}); }
     endRun('u-r1');
