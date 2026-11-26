@@ -1,0 +1,38 @@
+# Change overlay for carry-v1-changes (roadmap action-framework, item K1).
+# The owner confirmed the planner and executor pairs on 2026-11-26 in source
+# session 01a21549-bb3c-7124-b4d8-4e1466090c71 ("Confirm", row 120), and set the
+# plan reviewer to Fable 5.2 low in this planner session on 2026-11-26 ("Plan
+# reviewer is fable low"), replacing the Opus 5.5 high named there. Every Claude
+# model uses the claude-bridge provider.
+# - planner: the planner session and the presiding session of Plan Review. Opus
+#   5.5 medium.
+# - plan-reviewer: the isolated Stage 1 plan reviewer. Fable 5.2 low.
+# - executor: Change Execute. Sonnet 5.5 medium.
+# - Change Review and Change Complete keep the kit's default pairs.
+# - The live runs' test sessions (design D9) use v2's default model roles in T
+#   (openspec-kit2/config/model-roles.yaml as installed), with no substitution,
+#   so they are not named here.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  executor:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
