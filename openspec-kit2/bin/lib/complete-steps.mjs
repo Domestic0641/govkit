@@ -20,6 +20,8 @@ import {inventoryAtHead} from '../link-inventory.mjs';
 import {readTasks} from './chain.mjs';
 import {spawnSync} from 'node:child_process';
 import {repositoryOf} from './publish.mjs';
+import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
+import {completionEntryAt} from './integrate.mjs';
 
 export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -323,6 +325,14 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session, session
 export async function runStep({ad, repo, name, step, apply = false, defaultRef, env = process.env, session = null, sessions = null}) {
   if (!STEPS.includes(step)) return refusal('unknown-step', 'retry-safe', `"${step}" is not a step of change.complete; the steps are ${STEPS.join(', ')}.`);
   if (apply && step !== 'resolve-before-archive') return refusal('unknown-option', 'retry-safe', '--apply belongs to --step resolve-before-archive.');
+  // 2b.8 (2b.7 defect 1): after the completion commit, while no successor entry is drafted and the default has not moved past
+  // its checked default, every step is refused: rerunning them drafts a successor entry and a second completion commit
+  const tip = revParse(ad.wt, 'HEAD');
+  if (isCompletionCommit(repo, tip, name) && !draftedCompletion(ad.wt, name)) {
+    const ce = completionEntryAt(repo, tip, name), dt = defaultRef ? revParse(repo, defaultRef) : null;
+    const moved = ce.ok && ce.checkedDefault && dt && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt);
+    if (!moved) return refusal('completion-committed', 'retry-safe', `change/${name} is at its completion commit ${short(tip)}: the steps are done and are not rerun. Re-run the route: ./osgk change.complete ${name} --route archived (with the owner's local-only grant: add --approval "<the owner's words>"); it makes no second completion commit. Nothing was written.`);
+  }
   const o = {repo, wt: ad.wt, name, ad, defaultRef, env, apply, session, sessions};
   const r = await ({'ready-to-archive': readyToArchive, 'resolve-before-archive': resolveBeforeArchive, 'archive-change': archiveStep, 'links-and-integration-check': linksStep, 'record-completion': recordStep})[step](o);
   return r.ok === false && r.code ? r : {...r, output: `change.complete --step ${step} · change ${name}\n${r.output}`};

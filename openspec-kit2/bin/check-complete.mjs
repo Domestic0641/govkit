@@ -1808,6 +1808,39 @@ await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 te
   return p;
 });
 
+// ---- 25. 2b.8: the defects of 2b.7's quick completion check. A fresh worker after the completion commit re-ran --step
+// links-and-integration-check and --step record-completion, and the route made a second completion commit (defect 1); the
+// worker closed itself after its return (defect 2).
+await group(25, '2b.7 defects: the steps refuse after the completion commit; the worker never closes itself', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const fx = D9.fixture('c25-ng', {remote: 'other'}), WORDS = 'I grant the local-only integration: merge into local main and push nothing.';
+  const P = D9.session(fx, 'planner'), W1 = D9.session(fx, 'worker'); D9.accept(fx); let find = d9find(fx, [P, W1]);
+  let r = await d9.start(AC, fx, W1, find); const bad = await d9.steps(AC, fx, W1);
+  const stop = d9.route(AC, fx, W1, 'archived', find), made = stop.commit;
+  expect(p, r.output && !bad.length && made && stop.exit === 1 && /integration stopped \(policy/.test(stop.output ?? ''), `the first worker to the not-GitHub stop: ${bad.join(' | ')} ${stop.error ?? stop.output?.slice(-300)}`);
+  // defect 2: the run block says the worker never closes itself and waits after its return
+  const F = readFileSync(join(K, 'framework.md'), 'utf8'), hand = F.split('\n').find(l => /\*\*After the yes: the completion worker\.\*\*/.test(l)) ?? '';
+  expect(p, /never closes itself/.test(r.output ?? '') && /after osgk session return, wait for the planner's answer or close/.test(r.output ?? ''), `defect 2: the run block: ${(r.output ?? '').split('\n').filter(l => /session return|close/.test(l)).join(' / ')}`);
+  expect(p, /never closes itself/.test(hand) && /after `osgk session return` it waits for the planner's answer or close/.test(hand), `defect 2: the hand-on text: ${hand.slice(-600)}`);
+  // defect 1: a fresh worker re-runs the steps after the completion commit; each is refused, naming the route re-run
+  const W2 = D9.session(fx, 'worker'); find = d9find(fx, [P, {...W1, state: 'closed'}, W2]);
+  r = await d9.start(AC, fx, W2, find); expect(p, r.output, `the fresh worker's start: ${r.error}`);
+  const snap = snapshot(fx.repo), status = G(fx.wt, ['status', '--porcelain']);
+  for (const id of ['links-and-integration-check', 'record-completion']) {
+    r = await d9.step(AC, fx, W2, id);
+    expect(p, new RegExp(`^completion-committed \\(retry-safe\\): .*--route archived.*--approval`).test(r.error ?? '') && snapshot(fx.repo) === snap && G(fx.wt, ['status', '--porcelain']) === status,
+      `defect 1: --step ${id} after the completion commit: ${r.error ?? r.out?.slice(-300)}`);
+  }
+  // the route re-run with the grant makes no second completion commit: the merge's second parent is the first commit
+  r = d9.route(AC, fx, W2, 'archived', find, WORDS);
+  const parents = r.integrate?.merge ? G(fx.repo, ['show', '-s', '--format=%P', r.integrate.merge]).trim().split(' ') : [];
+  expect(p, !r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && /no second commit/.test(r.output ?? '') && parents[1] === made,
+    `defect 1: the route re-run: ${r.error ?? r.output?.slice(-500)} parents ${parents.join(' ')} made ${made}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);
