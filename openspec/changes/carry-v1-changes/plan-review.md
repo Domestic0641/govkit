@@ -75,3 +75,31 @@ Each RF1 to RF12 correction was checked against the corrected proposal, design a
 | R2-1 the envelope's W paths | Accepted. The row now lists the W files of D2, D5, D6 and D8 by name. The confirmed meaning already places these records in the conversion workspace (decision 3). | Plan correction within confirmed meaning | Change Update, bounded |
 
 Expected coverage of the next round: `bounded`.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** return from Change Update (R2-1), commit `5001aa6d3`, same planner session.
+- **Placement:** branch `change/carry-v1-changes`, base `26f6c0f43`, clean at `5001aa6d3`.
+- **Complete-plan readiness: ready.** `validate --strict` passes; `isPlanningComplete` true; task ledger 6 groups, 21 tasks (round 2's "20" was a miscount).
+- **Practice archive:** `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (count 1, round 3). **Rigor:** Focused. **Stage 1:** context-integrated.
+
+### Stage 1 result (context-integrated)
+
+The envelope row now names every W path that D2, D5, D6 and D8 write, and no other row changed. No new defect.
+
+### Stage 2 result: stable
+
+No item needs disposition or correction.
+
+**Acceptance preview.**
+
+- A1 register coverage, A2 ledgers, A3 trace, A4 cards (`check-all`, `check-server`, the Blocked-if case), A5 budgets on K1 alone and merged with C7a, A6 verified dispositions: each has a named command or table and a pass condition the executor can record.
+- L1 to L4: each has a starting state, a pass row and a session estimate inside the budget of 10, with D9's recovery terms.
+- Human Acceptance: the owner accepts the dispositions, the carried wording and the live verdicts at Change Review. Nothing is accepted here.
+
+**For the owner.** Two corrections apply the confirmed meaning in a way worth seeing: the `Allowed large test: <path>` line goes in the plan's tasks, because v2 freezes the proposal before `change.write` (RF1); and the prose criteria are proved by the trace check and the live runs instead of text-presence cases, which the testing rule forbids (RF5).
+
+**Execution authority.** The confirmed meaning covers planning; no recorded owner direction yet approves starting Change Execute. The stable plan returns to the owner for that approval.
