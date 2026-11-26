@@ -5,6 +5,77 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## K2 added: integrating on a non-GitHub origin (2026-11-26)
+
+- **Source:** C7a's planner (round 8 of `change/cutover-proof`, at
+  `4035f994e`) recorded that the v2 run stopped at integration with
+  `policy (stop)` on a local bare `origin`, and recommended recording the
+  gap for a follow-up. A capture session investigated it and advised
+  placing the fix through Roadmap Develop. The owner answered "Let's do
+  roadmap develop now".
+- **Evidence (read-only, `main` at `2f48d44`):**
+  - v1's run stopped at the same point ("GitHub policy repository
+    identity unavailable") and finished through Completion's local-only
+    route on an owner-approved local merge, with no push;
+  - v2's `integrationMode` (`openspec-kit2/bin/lib/integrate.mjs`)
+    chooses publishing whenever a remote exists and the policy is not
+    `manual`; `githubPolicy` (`publish.mjs`) then returns `unresolved`;
+    no owner route selects local-only;
+  - v2's publishing cases stub `gh` to report a GitHub repository, so
+    the case was untested.
+- **Owner confirmation:** "Approve" for: a new item K2 after C7a that
+  restores the owner-approved local-only integration for a remote that is
+  not a GitHub repository and re-runs the v2 side of C7a's comparison;
+  the promotion decision at K2's end when C7a does not show the rule;
+  C7b depending on K2.
+- **Changes in `roadmap.md`:** item K2 (between C7a and C7b); a C7a note
+  on where the promotion decision goes; C7b's status, dependencies and
+  boundary wording; the sequence prose and table; "Completion"; the
+  principle "Track v1 until cutover" and O1 now say "the promotion
+  decision" rather than "C7a's promotion decision".
+- **Changes in `owner-direction.md`:** a dated section.
+- **Simpler sequences compared:**
+  - Accept the gap at the promotion decision: rejected. The promotion
+    rule allows a premium on cost only.
+  - Fix it inside C7a: rejected. C7a's fixes may not add a route or
+    owner stop, and its comparison was frozen.
+  - Re-run both sides against a GitHub origin: rejected. It hides the
+    gap and costs two runs.
+  - Treat a non-GitHub remote as "no compatible remote" without asking:
+    rejected. Under `balanced` it would skip publication with no owner
+    decision.
+- **Improvement scan:** all nine active packets were compared at
+  `2f48d44`. None is used and none is changed. No packet was written for
+  this gap; the evidence is held here and in K2.
+- **Cleanup inventory:** `change/carry-v1-changes` (K1's branch, contained
+  in `main`, not released), `change/cutover-proof` (active),
+  `change/pass-offs-proven-live` and `change/report-only-ci` (local and
+  remote tips differ) are kept. Nothing was released.
+- **Not changed:** the promotion rule, C7a's plan, method and comparison,
+  C7b's outcome, O1 to O3, the model table (K2's pair is named when it
+  starts) and every finished item.
+- **Review:** automatic entry from this Authoring (`ba3384013`); coverage
+  `bounded` (K2, the C7a note, C7b's status, dependencies and boundary
+  wording, the sequence prose and table, "Completion", the principle and
+  O1 wording, and the owner-direction section); Focused rigor;
+  context-integrated.
+  - **Checked:**
+    - each approved point is carried: K2's outcome, boundaries, proof
+      and order; the promotion decision at K2's end (C7a note, table,
+      C7b status); C7b depending on K2;
+    - K2's facts match the v1 and v2 run records and the code at
+      `2f48d44` (`integrationMode`, `githubPolicy`, the stubbed `gh` in
+      `check-complete.mjs` section 19);
+    - the C7a note matches C7a's design D18 ("not shown" when a run ends
+      `stopped-by-kit`) and changes neither its plan nor its comparison;
+    - no remaining text names "C7a's promotion decision" as the place of
+      the decision; C7a's outcome keeps the decision as its end, and the
+      note says where it goes when the rule is not shown;
+    - `roadmap.md` is about 145 KB, under the 1 MiB limit, and the
+      target catalog reads it.
+  - **Findings:** none.
+  - **Result:** stable.
+
 ## K1 added: carrying v1's changes since the conversion (2026-11-25)
 
 - **Source:** the owner, in a session on `main` at `042cc01b2`: "One
