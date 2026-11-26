@@ -108,6 +108,7 @@ export function build({source, at, dest, canonical, sweep, tag, predecessor, bun
     const extra = run(dest, 'git', ['worktree', 'list', '--porcelain'], {soft: true}).out.split('\n\n').map(b => ({path: /^worktree (.+)$/m.exec(b)?.[1], branch: /^branch refs\/heads\/(.+)$/m.exec(b)?.[1]})).filter(w => w.path && real(w.path) !== real(dest));
     if (extra.length !== 1 || !extra[0].branch) throw fail(`v1-env (stop): the updater left ${extra.length} worktrees, not one`);
     git(dest, ['merge', '-q', '--ff-only', extra[0].branch], fixed);
+    git(dest, ['commit', '-q', '--amend', '--no-edit', '--reset-author'], fixed);   // the updater's commit carries its own author and time; the fixed ones make two builds equal
     git(dest, ['worktree', 'remove', '--force', extra[0].path]); git(dest, ['branch', '-D', '-q', extra[0].branch]); git(dest, ['worktree', 'prune']);
   } finally { rmSync(tmp, {recursive: true, force: true}); }
   const upgraded = git(dest, ['rev-parse', 'HEAD']).trim();
