@@ -28,7 +28,7 @@ Measured at the base (`node K/bin/render.mjs --sizes`, bytes / limit):
 
 ## Goals / Non-Goals
 
-**Goals:** a whole register of the range; ledgers at the base; v2 carrying v1's per-test, review-threshold, large-test and cleanup duties; a complete trace both ways; live proof of the carried behaviour.
+**Goals:** a whole register of the range; ledgers at the base; v2 carrying v1's per-test, large-test and cleanup duties (not its review threshold, D10); a complete trace both ways; live proof of the carried behaviour.
 
 **Non-goals:** v1 edits; roadmap edits; new actions, steps or routes; automatic deletion of tests; porting v1's Pi bash extension or the marker cap; Windows actions.
 
@@ -62,7 +62,7 @@ v1's rule is kept: a change may keep only the large test its plan names with the
 
 **Where the line lives.** In v1 it is a proposal line. In v2 the proposal and design are frozen once `change.write` starts (F `change.write`, `write-plan`), and the owner confirmed that a missing line is "corrected through `change.write`", leaving its place in v2's plan to be settled. Settled: the line goes in the plan's `tasks.md`, which `change.write` writes. This is the one adaptation of v1's wording beyond decision 2.
 
-**Where the project's terms are read.** The project's sizes, per-test criteria, review threshold and what a reason must contain are read from the project's testing guidance, where v1's contract tells a project to declare them. v2 names no other place.
+**Where the project's terms are read.** The project's sizes and per-test criteria are read from the project's testing guidance, where v1's contract tells a project to declare them. v2 names no other place.
 
 **What "added" means.** Present at the delivery commit and absent at the merge base with the default branch, as in v1: `git diff --name-only --diff-filter=A $(git merge-base <default> <delivery commit>) <delivery commit>`.
 
@@ -97,6 +97,19 @@ The cards apply statement 2 at their own steps:
 The wording is carried closely from v1 and fitted to the card's voice. Statement 2 names the project's testing guidance as the place its terms are read (D3). The rule is pasted into cards, so the static rule text is not its budget; if a citing card (D7) cannot take all four statements, statement 1 is shortened before any duty is dropped, and its last sentence is kept. A duty that cannot fit returns to the planner.
 
 The rest of v1's test-suite contract text (sizes, timeouts, the per-size floor, the slow-lane record and the release rule) stays `left-to:project`, as the conversion decided. The two contract rows that now become kit duties, the review threshold and large tests, move from `left-to:project` to their v2 destinations.
+
+### D10. The review threshold is not carried (owner, 2026-11-26, after Change Review round 2)
+
+The owner: "Could it be just a quick removal without testing? Prefer to just remove that rule but leave the rest of the test rules ?", after being told dagster-etl removed its per-test written-reason rule on 2026-11-25 (`enforced-test-sizes`, decision 3). D3 and D4 stand as delivered, less these parts:
+
+- statement 1 loses "The project's review-threshold reason is the only per-test record."; "A costlier level needs a stated reason." stays, since it concerns the choice of test level, not the threshold;
+- statement 2 becomes "Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change.";
+- `review.planning` (k) loses "and require the project's recorded reason for each test expected over its review threshold";
+- `review.delivery` (k) loses "read the project's check result for tests over its review threshold and judge each recorded reason against what the project requires", keeping "Apply the project's per-test criteria to every added or changed test.".
+
+The print line, cleanup, named claim, per-test criteria and the large-test rule are unchanged. The ledger rows whose destination was the threshold or the reason get `out-of-scope` with this decision as the reason, their trace rows go, and the register row for `ace1d384f` records "carried in part". This is a planned divergence of v2 from v1 until cutover, recorded in `STATUS.md`'s K1 entry.
+
+Proof is no-model only (the owner waived a live run for the removal): `trace.mjs check`, `check-all`, `check-server`, `check-mapping`, `check-register`, `render.mjs --sizes` and `validate --strict`. The live verdicts L2 to L5 on reason behaviour stay as history; they no longer support an accepted duty.
 
 ### D5. The ledger move
 

@@ -150,3 +150,20 @@ Change Update applied to `proposal.md`, `design.md` and `tasks.md` (group 7: RF6
 ### Stage 1 result (context-integrated) and Stage 2: stable
 
 The corrected D3, D4, D5, D7 and D9, proposal items and group 7 agree with each other; no stale "reaches every session", `check-ledger` bar or four-run budget remains outside the record of what was done. The envelope already covers T's rebuild, its Paseo project and workspace, and the 10-session budget. Stable. Execution of group 7 is approved by the owner's "A" ("then a new executor for the fixes and L5").
+
+## Round 6 (new count after owner direction at Change Review round 2)
+
+### Preflight
+
+- **Entry:** owner direction at Change Review round 2, before acceptance: "Could it be just a quick removal without testing? Prefer to just remove that rule but leave the rest of the test rules ?" Told first that dagster-etl removed its written-reason rule (2026-11-25) and the OSGK did not; offered A (accept as is, improvement later) and B (correct now). Owner direction starts a new count: count 3, round 1.
+- **Placement:** branch `change/carry-v1-changes`, clean at `620a84f5f`.
+- **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated.
+
+### Stage 2 disposition
+
+| Item | Disposition | Protected meaning |
+|---|---|---|
+| Remove the review threshold and its reason from what K1 carries | Accepted as D10, with group 8; the other test rules unchanged. | Changed by the owner: `ace1d384f` carried in part; a planned divergence of v2 from v1 |
+| Proof | No-model checks only; live proof for the removal waived by the owner ("without testing"). | Owner waiver, recorded as waived |
+
+Stage 1 (context-integrated): D10 names every place the rule appears in `framework.md` (lines 1109, 1213, 2843, 2845 at `620a84f5f`), and proposal decision 5, the register row and group 8 agree with it. Stable. Execution of group 8 is approved by the owner's direction.

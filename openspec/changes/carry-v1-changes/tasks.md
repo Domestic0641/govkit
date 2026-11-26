@@ -78,3 +78,10 @@ The owner chose option A (`findings.md`, round 1). D3, D4, D7 and D9 as correcte
 - [x] 7.6 Rebuild T and its Paseo project and workspace as in 5.2, record readiness, and run L5, counting every session in `R/budget.json` from its total of 6. Proof: readiness passes (else stop, D9); L5's verdict from `verify.mjs`; the count at most 9. A failed L5 is kept and returns to the planner (no repeat fits). Depends on: 7.5.
 - [x] 7.7 Clean up T as in 5.6. Proof: as in 5.6. Depends on: 7.6.
 - [x] 7.8 Merge `main` if it has moved, rerun every checker and the budget check, and update `<C>/evidence.md`: the corrections, L5, and the owner note (the L3 over-threshold reason now inconclusive and covered by L5). Proof: all pass; every proposal item, L5 included, has an entry. Depends on: 7.2, 7.3, 7.7.
+
+## 8. The review threshold removed (D10)
+
+Owner direction after Change Review round 2. No live run (waived by the owner).
+
+- [ ] 8.1 Remove D10's sentences from `verification.proportionate-tests`, `review.planning` (k) and `review.delivery` (k), with their trace rows, and set the affected ledger rows' destinations to `out-of-scope` with D10 as the reason; update the register row for `ace1d384f`, the mapping sections and `STATUS.md`'s K1 entry. Leave everything else D10 names unchanged. Proof: `trace.mjs check` 0 problems; `check-mapping` at the 7.8 results or lower; `check-register` 0 problems; no other carried sentence changed (the `framework.md` diff).
+- [ ] 8.2 Rerun `check-all`, `check-server` and `render.mjs --sizes` (this branch), and `openspec validate --strict`; record in `<C>/evidence.md` under 8.1 and 8.2, with "live proof waived by the owner (D10)". Proof: all pass. Depends on: 8.1.

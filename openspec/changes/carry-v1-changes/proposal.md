@@ -26,7 +26,8 @@ The owner confirmed this meaning on 2026-11-26 ("Confirm") in source session `01
 3. **Decision 2 (revised by the owner):** an unplanned large test is a finding that goes for disposition, either an execution defect or a review miss. v2 does not delete it, unlike v1's Change Complete. The rule is carried as criteria on four cards and in the pasted testing rule (design D3). A planning defect is corrected through `change.write`, so v1's `Allowed large test: <path>` line goes in the plan's tasks, which `change.write` writes; the owner left that place to be settled.
 4. **Decision 3:** the register, ledgers and mappings stay in the conversion workspace.
 5. **Decision 4:** live runs L1 to L4 prove the carried behaviour, using at most 10 test sessions; after Change Review round 1 the owner added L5, the delegated-worker path (option A, 2026-11-26). By the owner's later direction (2026-11-26), every test session runs on DeepSeek V4.1 Flash 1017 (`openrouter/deepseek/deepseek-v4.1-flash-1017`, low), not on v2's default model roles. They run on the VPS only. A failed run is corrected and repeated at most twice, then the work stops and returns.
-6. **No specification deltas** (`skip_specs: true`). No accepted specification governs `openspec-kit2/`, as for C6.
+6. **Decision 5 (owner, 2026-11-26, after Change Review round 2):** v2 does not carry v1's review threshold or its recorded per-test reason, following dagster-etl's `enforced-test-sizes` (decision 3 there). The rest of the carried test rules stay. The removal has no live run (waived by the owner); the no-model checks still run. v1 keeps the rule until cutover. The owner's words: "Could it be just a quick removal without testing? Prefer to just remove that rule but leave the rest of the test rules ?"
+7. **No specification deltas** (`skip_specs: true`). No accepted specification governs `openspec-kit2/`, as for C6.
 
 ### Provisional dispositions
 
@@ -34,7 +35,7 @@ Confirmed as provisional with the meaning above; execution verifies each (design
 
 | v1 change (commits) | Disposition | Reason |
 |---|---|---|
-| Per-test criteria and review threshold (`ace1d384f`) | Carried | v2's planning review, execution and delivery review do not apply a project's per-test criteria or review threshold, and v2 lacks the named-claim rule. |
+| Per-test criteria and review threshold (`ace1d384f`) | Carried in part (the review threshold and its recorded reason not carried, owner, 2026-11-26) | v2's planning review, execution and delivery review do not apply a project's per-test criteria or review threshold, and v2 lacks the named-claim rule. |
 | Large-test rule at Change Complete (`48d9a1978`, `f5d1108d4`, `a093c0ee7`) | Carried, adapted by owner decision | v2 has no such rule. It becomes a finding instead of a deletion (decision 2). |
 | Lock-wait timeout, 300 s default, 600 s ceiling (same commits) | Already covered | C6 ported the integration check after this landed. v1's `timed-out` status is C6's deliberate `fail` with reason `timeout after <n> s`. |
 | Temporary-folder cleanup (`203b6fcab`) | Carried (the testing rule) | v2's testing rule has no cleanup duty. v2's `integrate` builds trees without a temporary worktree, so the helper fix has nothing to carry (to verify). |
@@ -50,7 +51,7 @@ No commit is provisionally "carried by reuse", because v2 ports v1's helpers rat
 - **Register:** a section "Drift register: 03d40b79 → 26f6c0f43" in `roadmaps/action-framework-conversion/workspace/conversion/drift/register.md`.
 - **Ledgers:** the checkpoint move of the affected ledgers (`change`, `execute`, `review`, `complete`, `frame`) and a header move for the others, under `workspace/conversion/`.
 - **v2 text** (`openspec-kit2/framework.md`):
-  - the rule `verification.proportionate-tests` gains the named-claim sentence, the per-test criteria and review threshold, the cleanup duty and the large-test rule;
+  - the rule `verification.proportionate-tests` gains the named-claim sentence, the per-test criteria, the cleanup duty and the large-test rule (the review threshold and its reason removed after Change Review round 2, decision 6);
   - `review.planning` and `review.delivery` gain the per-test criteria and the large-test criterion;
   - `change.execute` (`do-here`) and `execute.worker` ("Carry it out") gain one line that prints the rule before a test is added or changed, and the large-test criterion;
   - `change.complete`'s `ready-to-archive` gains the added-test observation and one Blocked-if condition.
