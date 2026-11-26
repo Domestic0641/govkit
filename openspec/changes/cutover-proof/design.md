@@ -136,7 +136,7 @@ A failed step is a result, recorded with its output. One repeat of the whole run
 `<C>/comparison.md` is written and committed before either scored run. It holds:
 
 - **The claim:** roadmap C7a's promotion rule, quoted.
-- **The setup:** the source, the base, the sweep commit that both sides carry through (D23), K's commit under test, the v1 bundle's sha256, both fixture commits, the overlay text, the pair, the two briefs, the budget and the time limits.
+- **The setup:** the source, the base, the sweep commit that both sides carry through (D23), the planned divergences between the kits (K1 design D10: v2 no longer requires a recorded reason for a test over the review threshold; a difference there is reported as planned, not scored as a regression), K's commit under test, the v1 bundle's sha256, both fixture commits, the overlay text, the pair, the two briefs, the budget and the time limits.
 - **The overlay,** `.osgk/model-roles.yaml` in each checkout: every role of that kit's configuration with every tier it defines (`default`, `first-line`, `extraordinary`) set to the pair, and v1's `launch-approval: ask-on-escalation`, so no escalation tier can launch another model.
 - **The measures** (D16) and **the rows** (D17), each with its locator on each kit.
 - **The terminal states and D18's rule** for a run that does not reach the archive.

@@ -186,3 +186,18 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
 - **Placement:** branch `change/cutover-proof` at `1a216e284`, clean.
 - **Disposition:** no plan change. Task 7.1 waits for K1 as D23 intends. K1's change `change/carry-v1-changes` is not archived on `origin/main@26f6c0f43`. No task can be done before 7.1.
 - **Resume:** once K1 is archived on `main`, start a fresh executor through the session helper (`--entry osgk-change-execute`), at task 7.1.
+
+## K1 archived: the wait ends (round 6)
+
+- **Source:** K1's handoff `~/.cache/osgk-work/k1-handoff/to-cutover-proof-planner.md`. K1 is archived at `openspec/changes/archive/2026-11-26-carry-v1-changes/`, and `origin/main` is `2f48d44b5`.
+- **Disposition:** a bounded correction (planner). K1 design D10 (owner, 2026-11-26) made v2 deliberately differ from v1 on recorded test reasons. D14 and task 7.6 now record that divergence in the frozen setup, so that a difference there is reported as planned, not scored. Protected meaning is unchanged: the method, the promotion rule and the boundary stay the same.
+- **Passed to the executor as cautions, with no plan change:**
+  - the expected conflict in `openspec-kit2/trace/table/actions.md` at 7.1 (keep both sides' rows);
+  - commit `7a1ef967b` for the sweep;
+  - re-running `render.mjs --sizes` after the merge;
+  - K1's `record-header` friction and its other retry-safe refusals, which are not failures;
+  - checking whether the driver stops at a brief's stop point (K1 L5-1);
+  - reading ledger routes against the commit history;
+  - re-running a checker that failed only its time limit alone;
+  - counting every session.
+- **Round 6:** coverage `bounded`, rigor Focused, Stage 1 in this session. No new defects, and the plan is stable. Execution resumes at task 7.1.
