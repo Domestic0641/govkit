@@ -214,3 +214,18 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
   - A kit-side guard against hand-edited ledger fields would change a route, so it is outside this change's boundary and is left for an improvement record.
 - **Protected meaning:** unchanged. The tasks are inside the apparatus folder, use no model sessions, and change neither the method nor the promotion rule.
 - **Round 7:** coverage `bounded`, rigor Focused, Stage 1 in this session. Each task has a checkable negative case, its dependencies hold, and 7.5 waits for all three. New defects: none. The plan is stable.
+
+## The v2 run stopped by the kit (round 8)
+
+- **Return:** executor `1253f01e` stopped at task 8.2. The v2 run `u` reached the archive route. `integrate` then refused: `default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged`.
+- **Cause, planner reading:**
+  - (1) `qualifiedDefault` (`K/bin/lib/project.mjs:17`) reads `origin/HEAD` with `symbolic-ref --short`, so `integrate` takes `origin/main` as the branch name. This code is older than this change; T's rebuild with an origin (7.3) set `origin/HEAD`.
+  - (2) With an origin and the `balanced` policy, v2 always reads the GitHub repository policy, so a local bare origin stops at `policy (stop)` even with (1) fixed. v1 falls back to a local-only integration grant.
+  - (2) is a gap in v2's behaviour against v1, and closing it needs a route choice outside this change's boundary.
+- **Owner, 2026-11-26:** "Approve" for the planner's recommendation:
+  - the v2 run stands as the v2 result and is not repeated;
+  - (1) is fixed in this change after 8.3 (task 8.4);
+  - (2) is recorded as an improvement for a follow-up.
+- **Changes:** D22 gains the terminal state `stopped-by-kit`, and D18's rule covers it, so the promotion rule is reported "not shown" and roadmap C7a's primary proof unmet. Task 8.2 states the decision and the v2 reading repairs. New task 8.4 covers (1).
+- **For Change Review:** the reading repairs made after the freeze are disclosed in evidence 8.1 and 8.2, and the two runs are scored with the same final files.
+- **Round 8:** coverage `bounded`, rigor Focused, Stage 1 in this session. Protected meaning is unchanged: the method, the rule, the boundary and the budget stay the same. Task 8.4 is a command fix inside the boundary, made after the freeze. New defects: none. The plan is stable.
