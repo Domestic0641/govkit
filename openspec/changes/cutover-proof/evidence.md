@@ -386,3 +386,9 @@ Findings 1 to 11 of `findings.md`, "Owner decision and correction packet". Imple
 - **F9.** Both `before` snapshots were reconstructed after the runs; stated in the summary and Results with what that limits.
 - **F10.** `results/u/` and `results/u-v1/` keep reduced extracts of `run.json` and `messages.jsonl` (`results/EXTRACT.md`); the full files stay in `R`.
 - **F11.** `migration-rule.md` section 3: at this tip `openspec/changes` holds only `cutover-proof`; the other three are listed as branches.
+
+## Human Acceptance 1: the promotion decision
+
+- **Owner, 2026-11-26, at Change Review's acceptance stop:** "Appprve and complete". This answers the planner's recommendation "Accept. Don't promote yet; repeat the comparison after K2." The owner had earlier said that v2 "is likely more efficient since completion is likely one area where it is much more efficient than the v1 kit".
+- **Result:** accepted. Promotion decision: **do not promote on this evidence**. The comparison is repeated in roadmap item K2, whose outcome re-runs the v2 side and records the promotion decision at its end, as the roadmap already says (`main@f42eb2dc4`, owner direction 2026-11-26).
+- **The owner's view, recorded as a judgement and not a measured result:** v2 is likely more efficient overall, with completion probably the largest difference.
