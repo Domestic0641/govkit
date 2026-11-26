@@ -151,3 +151,29 @@ All nine are valid. Dispositions, applied in this Change Update:
 - **Approved:** D9's divergences 1–6 as listed at `6b56e6117`. Execution may resume.
 - **Executor for group 2b (including 2b.1a):** `claude-bridge/claude-opus-5-5` low, in place of Sonnet 5.5 medium for this part.
 - **Checkpoint before the live tests:** after 2b.4 the executor stops and returns; Fable 5.2 low reviews group 2b's delivery (task 2b.5) before 3.3b starts. Sonnet 5.5 medium remains the executor for 3.3b onward unless the owner says otherwise.
+
+## The owner's answer A (2026-11-26, during group 2b)
+
+- **Question (planner, relaying the executor's escalation):** the two-change case of 2b.1a fails in the steps, because with `origin/HEAD` set they compare against the remote-tracking default, which falls behind after a local-only merge. A: on a not-GitHub remote, the steps also use the local default, as D4's "local default throughout" intends. B: test one change only and record the two-change problem as a follow-up.
+- **Owner's words:** "A". D4a and D4b are reconciled with it in `design.md`.
+
+## Task 2b.5: review of group 2b (Fable 5.2 low, session `fc2d50a1`)
+
+Report: `evidence/2b5-stage1-review.md`. No blocking defect; three findings bear on the live runs.
+
+### Stage 2 (presiding planner)
+
+All twelve findings are valid. Dispositions:
+
+- **For a correction round by the executor (within D9 and D4 as approved):**
+  - Finding 1: the worker's run block names the worktree to run from and says to `osgk session return` the report or stop, never asking the owner. The card text cannot be read by the worker as its own refusal.
+  - Finding 2: after a completion commit, the `next:` line names the route re-run, not the links step.
+  - Finding 3: a case through the real session lookup for a replaced planner, or the limit recorded.
+  - Finding 5: `completionDefault` uses D1's full test.
+  - Finding 6: the draft override is limited to the change's planner sessions.
+  - Finding 7: `--step` in a worker checks the acceptance yes and the worker's label (this change, `change.complete`). The start admission reads the acceptance entry.
+  - Finding 8: a case asserts the worktree is removed on a fixture without follow-up drafts. The kept worktree after follow-up drafts is diagnosed and fixed, or recorded.
+  - Finding 9: 2b.1's checkbox is annotated with what only the live runs prove.
+  - Finding 12: the hand-on text names `osgk session send`, `--task-file <file> --task-by owner` outside the primary checkout, and `--approval`.
+- **Recorded by the planner:** Finding 4, this entry and D4a/D4b.
+- **For the owner:** Finding 10 (the shortened `sessions.context` wording, a change of approved words) and Finding 11 (the cost of the fourth session in the card-weight measure).

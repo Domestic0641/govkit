@@ -49,9 +49,11 @@ So `links-and-integration-check` (`K/bin/lib/complete-steps.mjs`) records the lo
 
 In every other case it records `qualifiedDefault` as today. A GitHub remote is never affected. A local default that has diverged from the remote-tracking default keeps today's record, and the later stop says so.
 
+**Widened by the owner's "A" (2026-11-26, task 2b.1a; `plan-review.md`, "The owner's answer A").** The rule above was not enough: a second change's steps still compared against the stale remote-tracking default and reported drift. So, on a not-GitHub remote (D1's full test), every step of `change.complete`, its start, the archived route and `integratePaths` use the local default `refs/heads/<default>`, with or without a grant, and without the containment condition (`K/bin/lib/completion-default.mjs`). A GitHub remote keeps `qualifiedDefault` in every path.
+
 ## D4b. The primary-dirty check before the commit
 
-`archivedRoute` refuses `primary-dirty` before the completion commit when the mode is `local-only` (`complete-route.mjs`). It also refuses when a grant is given and the remote is not GitHub (the D1 test), because the granted path ends in the same local fast-forward. Without a grant, the route behaves as today.
+`archivedRoute` refuses `primary-dirty` before the completion commit when the mode is `local-only` (`complete-route.mjs`). It also refuses when a grant is given and the remote is not GitHub (the D1 test), because the granted path ends in the same local fast-forward. Without a grant, the route's commit behaves as today; the checked default is the local one on a not-GitHub remote (D4a, widened).
 
 ## D5. No-model cases
 
