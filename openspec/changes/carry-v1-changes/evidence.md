@@ -231,3 +231,7 @@ No run failed: L4, L3, L2 and L1 each passed every row (L1 after the scoring cor
 ## 5.6 Clean-up of T
 
 All of T's sessions were closed (the L4 planner was idle and was stopped; the rest were closed by their runs), then `paseo workspace archive wks_507d03d0e2d5c7ef`, `paseo project delete prj_602007b4f12ee0ce` and `rm -rf ~/Dev/remote-exec-carry` (T had no remote). Afterwards `paseo workspace ls`, `paseo project ls` and `paseo ls --all -g` list nothing for `remote-exec-carry`, `~/Dev/remote-exec-carry` does not exist, and no `k1-sweep-` or `paseo-paths-sweep` folder is left in `/tmp`. The run records stay in `~/.cache/osgk-work/k1-live` (uncommitted).
+
+## 6.1 Merge and final checks
+
+`main` has not moved since `26f6c0f43` (`git rev-list --count HEAD..main` is 0), so no merge was needed. Rerun at the branch tip: `check-all` 9 groups ok (569.3 s, no failures); `trace.mjs check` 0 problems; `check-register` 19 commits, 19 rows, 0 problems; `check-mapping` per ledger `change` 0, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 12, `planning` 1, `review` 0 (D5's baselines, `frame` two lower as in 4.1); `render.mjs --sizes` every card and the static rule text within budget (largest `review.planning` 92 218 of 96 000; reference small change in full 628 964 of 653 000); `openspec validate carry-v1-changes --strict` valid.
