@@ -63,5 +63,5 @@ Added: `localOnlyGrant` (whitespace-collapsed, empty = none), D2's stop text for
 
 - `test-env.mjs check` and the 21 model-role reads: recorded at 3.1 (every line `ok`; every role and tier `deepseek/deepseek-flash` / `low`).
 - `node A/driver.mjs stale-sessions`: `{"dest":"/home/ubuntu/Dev/paseo-remote-exec-v2","stale":[]}`, exit 0. No `clean-stale` was needed.
-- `OSGK_OPENSPEC_CLI=/home/ubuntu/.local/bin/openspec` (resolves to the pinned runtime; `--version` read once: `1.14.1`). Every `start`/`say` command is run with it set.
+- `OSGK_OPENSPEC_CLI=/home/ubuntu/.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec` (the path both earlier runs recorded in their `openspec-cli.json`); `--version` read once: `1.14.1`. Every `start`/`say` command is run with it set. (`/home/ubuntu/.local/bin/openspec` is upstream `1.8.0` when called as a file and was not used; the shell's `openspec` function answers `1.14.1` but a daemon-started session cannot call a function.)
 - `R/budget.json` (`~/.cache/osgk-work/c7a-live/budget.json`): limit 24, 13 sessions counted (run `u-v1` and run `u`), so 11 remain, as D7 says: 13 of 24.
