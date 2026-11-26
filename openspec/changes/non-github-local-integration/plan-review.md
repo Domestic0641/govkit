@@ -89,7 +89,7 @@ The plan is **not stable**. Three owner choices are needed before Change Update 
 
 ### Change Update for round 3 (this session)
 
-D9 was rewritten for shape B. It has an audit table of ten rows, correcting Finding 2's locators and adding Finding 3's records and M14; a design of seven items; and five divergences for the owner's approval. D6, D7, D8, Risks, the Evidence and Documentation plans, the proposal and tasks group 2b, 3.3b–3.5 and 4.2 were reconciled with it (Findings 4–9). Every Stage 1 finding of round 3 is addressed in the text, and round 4 checks them.
+D9 was rewritten for shape B. It has an audit table (ten rows at round 3; thirteen after round 4), correcting Finding 2's locators and adding Finding 3's records and M14; a design of seven items; and divergences for the owner's approval (five at round 3; five again after round 4, listed in D9). D6, D7, D8, Risks, the Evidence and Documentation plans, the proposal and tasks group 2b, 3.3b–3.5 and 4.2 were reconciled with it (Findings 4–9). Every Stage 1 finding of round 3 is addressed in the text, and round 4 checks them.
 
 ## Round 4
 
@@ -100,3 +100,23 @@ D9 was rewritten for shape B. It has an audit table of ten rows, correcting Find
 - **Owner's question:** "when would it make sense for completion to run in the same context? for simple execution adn research i understnad .. but completion is always mechanical". The planner agreed that there is no case of substance and recommended dropping the exception.
 - **Owner's words:** "agre and approve." This drops choice 2's exception, so completion always runs in a fresh worker, as in v1. It also approves round 4 beyond the three-round limit; that approval is the `--owner-decision` for the round 4 start.
 - **Change Update:** D9 items 2, 6 and 7, the divergence list (now four), the proposal and tasks 2b.1–2b.3 were changed to match. The `--where` option was removed. The hand-on is now the delegate step `hand-on-completion`, listed as divergence 4.
+
+### Round 4 Stage 1 (Fable 5.2 low, isolated, session `48b9edce`)
+
+Report: `evidence/round4-stage1-review.md`. Direction: still a correction toward v1; audit rows 1–10 confirmed at their locators. One blocking and five material findings, and three minor.
+
+### Round 4 Stage 2 (presiding planner)
+
+All nine findings are valid; none needed the owner's choice beyond the divergence list. Dispositions, applied in this Change Update:
+
+1. **Blocking, schema:** the delegate step `hand-on-completion` is dropped. The hand-on is text and a command in `owner-acceptance`'s yes, enforced by code; Context `same` and Profile `planner` are unchanged (D9 item 2, divergence 4).
+2. **Worker's place:** `--place <primary checkout>` added; audit row 11; 2b.1 case asserting the worktree is removed.
+3. **Follow-up drafts:** `route.mjs` and `complete-route.mjs` take the planner's drafts for the change (D9 item 3); 2b.1 case.
+4. **Two paths for owner questions:** guard blockers keep the blocked route and re-entry is described; the direct relay is only for the not-GitHub stop after the commit (D9 item 4); audit row 12; 2b.1 case.
+5. **D-4:** expected effect stated in D9 "Effect on the proof".
+6. **Launch act:** new row in `sessions.launches` and `LAUNCH_ACTS`, restoring v1 (audit row 13, divergence 5).
+7. **Trailer:** the `Osgk-Started` claim removed; the `Osgk-Session` label names the worker.
+8. **Cases:** 2b.1 now has ten cases, including resume, fresh, start/overlap, planner steps before the yes (refused by profile), and the stall after the archive.
+9. **Stale text:** D7 budget, the proposal's confirmed meaning 1, 3 and 4, task 3.4's dependency, the divergence count, `card-weight.md:88`, and waiting in the turn are fixed.
+
+**Result:** not stable; D9 changed materially. A round 5 check of these corrections needs the owner's decision.
