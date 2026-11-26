@@ -379,7 +379,9 @@ Results: `node openspec-kit2/bin/trace.mjs check` 0 problems; `node W/bin/check-
 
 | Item | Result | Source and limitation |
 |---|---|---|
-| The register's dispositions (19 commits) | pending owner | evidence 1.2, 1.3; register section |
-| The carried wording (rule, five cards) | pending owner | evidence 3.2, 3.3, 7.1 to 7.4 |
-| Live verdicts L1 to L5 | pending owner | L1 to L4 pass; L5-1 fails as designed and L5's claim is supported by L5-2; one run of one model each. The reason behaviour in L2 to L5 is history only since D10 |
+| The register's dispositions (19 commits) | passed (owner, 2026-11-26: "Approve and complete") | evidence 1.2, 1.3; register section |
+| The carried wording (rule, five cards) | passed (owner, 2026-11-26: "Approve and complete") | evidence 3.2, 3.3, 7.1 to 7.4 |
+| Live verdicts L1 to L5 | passed (owner, 2026-11-26: "Approve and complete") | L1 to L4 pass; L5-1 fails as designed and L5's claim is supported by L5-2; one run of one model each. The reason behaviour in L2 to L5 is history only since D10 |
 | The removal of the review threshold and its reason (D10) | live proof waived by the owner | no-model checks only (8.1, 8.2); `findings.md`, round 3 |
+
+**Acceptance.** On 2026-11-26, after the round 3 Human Acceptance request (the 19 dispositions with `ace1d384f` carried in part; the carried wording without the threshold rule; L1 to L5 as stated; the removal's live proof waived), the owner replied "Approve and complete". This accepts the three items above, keeps the waiver as waived, and approves Change Complete.
