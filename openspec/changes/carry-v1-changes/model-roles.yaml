@@ -8,7 +8,12 @@
 #   5.5 medium.
 # - plan-reviewer: the isolated Stage 1 plan reviewer. Fable 5.2 low.
 # - executor: Change Execute. Sonnet 5.5 medium.
-# - Change Review and Change Complete keep the kit's default pairs.
+# - change-reviewer: Change Review, presiding and isolated Stage 1, on the kit's
+#   default planner pair (Opus 5.5 low), because this overlay replaces the
+#   planner role's workflow list.
+# - worker: keeps Change Complete on the kit's default worker pair (Sonnet 5.5
+#   medium); listing it here moves Change Execute to the executor role without
+#   a duplicate mapping.
 # - The live runs' test sessions (design D9) use v2's default model roles in T
 #   (openspec-kit2/config/model-roles.yaml as installed), with no substitution,
 #   so they are not named here.
@@ -33,6 +38,19 @@ roles:
   executor:
     workflows:
       - osgk-change-execute
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  change-reviewer:
+    workflows:
+      - osgk-change-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+  worker:
+    workflows:
+      - osgk-change-complete
     default:
       model: claude-bridge/claude-sonnet-5-5
       thinking: medium
