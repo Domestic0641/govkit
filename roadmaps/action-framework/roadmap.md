@@ -430,9 +430,26 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
     (section 15.8, "Recurring patterns") and of R2b's deferred list (its
     `ceremony.md`), where a command, usage line or card wording fixes
     it.
+  - **The local checkout follows what is published (owner,
+    2026-11-26).** Agents sometimes cannot see the latest changes
+    because the main checkout stays behind the published default:
+    - after `integrate` publishes, the calling checkout is fast-forwarded
+      when it is the main checkout, has no uncommitted tracked changes,
+      no Git operation in progress, and no untracked file the update
+      would overwrite;
+    - at session start, the main checkout is fetched and fast-forwarded
+      under the same conditions; when it cannot be, the session says
+      why in one line;
+    - a step that needs the latest published state reads the remote's
+      default after a fetch, not the working files.
+    Local work is never forced or hidden, and change worktrees keep
+    their own base.
 - **Evidence:** in C6's run (e), about 85 to 90% of the executor's
   output tokens went on framework bookkeeping, about eight calls per
-  task.
+  task. For the local checkout: after K2's roadmap publication
+  (2026-11-26), `integrate` kept the main checkout one merge behind,
+  reporting "default held by the invoking checkout", and the owner had
+  seen agents miss the latest changes after integrations in v1.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
   any cost premium the owner accepts at the promotion decision.
@@ -444,6 +461,10 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   `check-execute` and `check-complete` cover each command. A live replay
   of an R2b single-session brief shows fewer calls in bootstrap and
   `change.complete` than C7a's v2 run, measured by W1's method.
+  A no-model case shows that a clean main checkout that called
+  `integrate` ends at the published tip, that a session start brings a
+  clean main checkout up to the remote's default, and that a checkout
+  with uncommitted tracked changes is kept and the reason reported.
 
 ### O2. Outcome-driven planning and single-action execution
 
@@ -2257,9 +2278,9 @@ the follow-up helper and cleanup.
       required `##` body headings in order; an `--idea`, `--change` or
       `--action` flag whose value matches the label is accepted and
       ignored, and only a mismatch is refused;
-    - a card arrives in one part: a card within W1's budget renders in
-      one call, without a `--part 2` or `card-not-read` split; a plain
-      `2>&1` is accepted, and pipes that cut output off stay refused;
+    - a plain `2>&1` is accepted when a card is read, and pipes that cut
+      output off stay refused; cards still arrive in parts (the owner
+      removed one-part delivery at C7a's Plan Review, 2026-11-25);
     - whitespace in change records is caught or corrected when the plan
       or the tasks are written, not at `change.complete` (in R2b's run
       u-2, one trailing space cost a whole correction round);
@@ -2341,8 +2362,9 @@ the follow-up helper and cleanup.
 - **Status:** Proposed. Starts after C7a is accepted.
 - **Why it is needed.** In C7a's comparison, `origin` was a local bare
   repository and the publication policy was `balanced`. Both kits
-  reached the archive, and both stopped at integration because neither
-  can read a GitHub repository policy for that remote:
+  committed the archive on the change branch, and both stopped at
+  integration because neither can read a GitHub repository policy for
+  that remote:
   - v1's `./osgk integrate` stopped with "GitHub policy repository
     identity unavailable". Completion recorded a judged stop, and its
     local-only route ("`manual` without a remote grant, or no compatible

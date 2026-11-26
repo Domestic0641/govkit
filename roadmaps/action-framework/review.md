@@ -5,6 +5,48 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## O1 extended: the local checkout follows what is published (2026-11-26)
+
+- **Source:** the owner, after K2's publication: how can the local
+  checkout always reflect what was integrated and published?
+- **Evidence (read-only, `main` at `f42eb2dc4`):** after publishing,
+  `advanceLocalDefault` (`.openspec-kit/lib/branch-cleanup.mjs`)
+  fast-forwards the main checkout only when it is not the invoking
+  checkout, has no uncommitted tracked changes, holds no commits the
+  remote lacks, and the remote has not moved; v2's `branch-cleanup` has
+  the same rule. K2's publication left the main checkout one merge
+  behind ("default held by the invoking checkout"). Whether v1 fetches
+  at session start was not checked.
+- **Owner confirmation:** "Ok approve" for adding the fix to O1 rather
+  than K2.
+- **Changes in `roadmap.md`:** a bullet in O1's outcome, a sentence in
+  O1's evidence and a no-model case in O1's proof.
+- **Changes in `owner-direction.md`:** a dated section.
+- **Simpler options compared:**
+  - Add it to K2: rejected. It is not a gap against v1, so it does not
+    bear on promotion, and K2 carries no new design.
+  - A v1 fix now: not chosen. "Track v1 until cutover" would then need
+    v2 to carry it before promotion, for a cost the owner can avoid
+    today by fast-forwarding by hand.
+  - Agent practice only: kept as the interim; it does not cover
+    integrations done elsewhere.
+- **Not changed:** O1's boundaries, dependencies and order; K2; C7a;
+  C7b; every other item.
+- **Improvement scan:** the nine active packets were compared at
+  `f42eb2dc4`; none overlaps, and none is used or changed.
+- **Review:** automatic entry from this Authoring (`eca290158`); coverage
+  `bounded` (O1's new outcome bullet, evidence sentence and proof case,
+  and the owner-direction section); Focused rigor; context-integrated.
+  - **Checked:** the bullet sits in O1's outcome list and keeps O1's
+    boundaries (no action boundary or owner stop changes); the evidence
+    matches K2's integrate result; the conditions match
+    `advanceLocalDefault`'s retain reasons.
+  - **Finding 1, corrected:** the proof covered the update after
+    `integrate` but not the catch-up at session start; a case for it was
+    added. This completes the approved outcome and changes no strategy.
+  - **Recheck:** no new defect.
+  - **Result:** stable.
+
 ## K2 added: integrating on a non-GitHub origin (2026-11-26)
 
 - **Source:** C7a's planner (round 8 of `change/cutover-proof`, at
@@ -2067,3 +2109,13 @@ authority.
   `git diff --check`.
 
 This record grants no implementation, planning or other lifecycle authority.
+
+## Review: reconciliation after C7a's completion (2026-11-26)
+
+- **Entry:** automatic, from Change Complete of `cutover-proof` (archived; `main` merge `c2c5c5aa8`). Owner "Yes" to the two wording fixes. Owner "1": build on the pending O1 addition (`eca290158`, `bc65bdff9`) and publish it with these fixes.
+- **Coverage and rigor:** `bounded`, Verification, context-integrated. The target is commit `66da4f096` (after merging `main` at `f5e4ab7f4`).
+- **Checks:**
+  - C7a, Fixes group 2: the line now says that a plain `2>&1` is accepted and that cards stay in parts. This matches the archived design D8 and the owner's Plan Review round 1 decision.
+  - K2, "Why it is needed": now says that both kits committed the archive on the change branch before integration stopped. This matches the C7a results: v1's local merge came later, on the owner's grant.
+  - No priority, sequence, dependency, boundary or outcome changed. `git diff --check` is clean.
+- **Findings:** none. **Result:** stable.

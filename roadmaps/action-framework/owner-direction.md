@@ -372,3 +372,13 @@ fix should come before or after C7a, the owner chose Roadmap Develop now
 2. the promotion decision taken at the end of K2 when C7a's comparison
    does not show the promotion rule;
 3. C7b depending on K2.
+
+## The local checkout after publication (owner, 2026-11-26)
+
+The owner asked how to keep the local checkout up to date with the remote
+after each integration, having seen agents in v1 miss the latest changes.
+Both kits fast-forward the main checkout after publishing, but skip it
+when the integration ran from that checkout, and in a few other cases.
+Asked whether the fix belongs in K2 or after cutover, the owner approved
+("Ok approve") adding it to O1: K2 carries only v1 behaviour that
+promotion needs, and v1 and v2 behave the same here.
