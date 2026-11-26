@@ -1,0 +1,30 @@
+# Tasks: integrate on an origin that is not GitHub (item K2)
+
+`K` = `openspec-kit2/`; `A` = `openspec/changes/archive/2026-11-26-cutover-proof/live-check/apparatus/`; `R` = `~/.cache/osgk-work/c7a-live/`; `C` = this change's folder. Record each task's commands and results in `C/evidence.md`. Settled detail is in `design.md`. Return to planning if a decision there does not hold.
+
+## 1. The fix and its no-model cases
+
+- [ ] 1.1 Write design D5's cases 1–7 in `K/bin/check-complete.mjs`, beside group 19's `pubFx` cases, with a stub `gh` (`OSGK_GH`). Run them against the unfixed code and record which fail. Proof: the run's output in evidence.
+- [ ] 1.2 Add D1's `cause: 'not-github'` to `githubPolicy` and the URL forms to `repositoryOf` (`K/bin/lib/publish.mjs`). Proof: D5 cases 1 and 5 distinguish the two causes. Depends on: 1.1.
+- [ ] 1.3 Add D2's stop text and D3/D4's grant to `integrate` (`K/bin/lib/integrate.mjs`): `localOnlyGrant`, the local default read, `localIntegrate` with the three trailers, `mode: 'local-only'`, the publication value and the "not used" report line. Proof: D5 cases 1–6 pass. Depends on: 1.2.
+- [ ] 1.4 Pass `--approval` from `action.mjs` through `archivedRoute` (both of its `integrate` calls) as D3 says. Proof: D5 case 7 passes, with no second completion commit. Depends on: 1.3.
+- [ ] 1.5 Run `node K/bin/check-complete.mjs` (every group, the existing `pull-request`, `incompatible` and 8.4 cases included), `node K/bin/check-all.mjs`, `node K/bin/check-server.mjs` and `node K/bin/trace.mjs check`. Proof: 0 problems in each. Depends on: 1.4.
+
+## 2. Kit text
+
+- [ ] 2.1 Add D6's Definition sentence and Kit source sentence to `integrate` in `K/framework.md`, and change the `integrate` row in `K/README.md`. Add a trace row only if `check-framework` or `trace.mjs check` asks for one, as D6 says. Proof: `trace.mjs check` reports 0 problems; `check-all` passes; `node K/bin/render.mjs --sizes` reports every card and reference `ok`. Depends on: 1.5.
+- [ ] 2.2 Commit groups 1 and 2 on `change/non-github-local-integration`. This commit is the K the live run tests. Record its hash. Depends on: 2.1.
+
+## 3. The v2 re-run `u-l1` (recorded as `v2-2`)
+
+- [ ] 3.1 Rebuild T by D7's five steps, with K at 2.2's commit. Record the source, the import, install and fixture commits, `test-env.mjs check` and the 21 model-role reads. Proof: every `check` line `ok`, and every role and tier `deepseek/deepseek-flash` / `low`. Depends on: 2.2.
+- [ ] 3.2 Readiness: `node A/driver.mjs readiness` and `stale-sessions` (`clean-stale` only for the sessions it names), with `OSGK_OPENSPEC_CLI` pinned to 1.14.1. Record `R/budget.json`'s count, which must be 13 of 24. Proof: readiness passes; no stale session. Depends on: 3.1.
+- [ ] 3.3 Run `node A/driver.mjs start u-l1`, then `say u-l1 <key>` at each owner stop, with the key from D15's table (`owner-key`). Do not edit anything under `A/` or `briefs/`. Keep D15's limits. Record each key and why. At the not-GitHub stop, record the planner's question, the key sent and the grant words it used. Proof: `R/u-l1/messages.jsonl` and the merge trailer `Osgk-Local-Only-Grant` on T's `main`. Depends on: 3.2.
+- [ ] 3.4 Run `driver end u-l1` (and `files u-l1` if needed), `node A/measure.mjs u-l1` and `node A/verify.mjs cmp-v2 u-l1 --v1 u-v1`. Use `record-stop` for a kit stop. Add each scan hit's cause and disposition to `scan-dispositions.json`. Clean and reset T as after run `u`. Proof: `state.json` holds one terminal state; `verify.json` and `measure.json` are written; T is back at its fixture. Depends on: 3.3.
+- [ ] 3.5 Recovery, only if needed: one repeat as `u-l2`, for a setup defect only, inside the budget. A failed row is a result. Proof: the budget count at the end is at most 24. Depends on: 3.4.
+
+## 4. Results and the decision
+
+- [ ] 4.1 Copy `u-l1`'s results into `C/live-check/results/u-l1/` under C7a's `EXTRACT.md` rules. Proof: the four full files, and the two extracts with only the kept fields. Depends on: 3.4.
+- [ ] 4.2 Write `C/comparison.md` by D8: `u-l1` beside `u-v1` (each row, each measure class, the difference in figures and per cent), whether the promotion rule is met, the two stated facts (K-2 and O-1), and a recommendation with its reasons. It does not decide. Proof: every number cites its file. Depends on: 4.1.
+- [ ] 4.3 Write `C/evidence.md`'s summary for the owner, pointing to `comparison.md` and listing the three choices. The decision itself is taken and recorded at Change Review's acceptance stop (D8), not here. Depends on: 4.2.
