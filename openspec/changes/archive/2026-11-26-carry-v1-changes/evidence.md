@@ -409,3 +409,10 @@ Results: `node openspec-kit2/bin/trace.mjs check` 0 problems; `node W/bin/check-
 - Links: the archived change holds only same-folder links and the two archive links of the section above (no rewrite needed). One incoming path, `roadmaps/action-framework-conversion/workspace/conversion/drift/register.md` line 110, was rewritten from the active `evidence.md` path to the archived one.
 - Roadmap effect: `roadmaps/action-framework/roadmap.md` K1 Status is `Done; [carry-v1-changes](../../openspec/changes/archive/2026-11-26-carry-v1-changes/)`. No other roadmap field changed. Strategy follow-up (Roadmap Develop) is material and listed in the report: the roadmap line saying K1 "merges C7a's result each time C7a integrates" has the order reversed, as the proposal records.
 - Checks after archive: `check-register` and `trace.mjs check` 0 problems; `validate --specs --strict` valid; the archived record of the practice archive and its pre-integration check is above (tree `2bbf165058d52c27d5bd235ba38693902b2cdb04`).
+
+## Change Complete: pre-integration check before integration
+
+- **T** `7a1ef967b6c21d92f684c516e433b22e963a0209` (unchanged since the practice archive); **A** `1a21e2d38aa5bea9d7b5fa9e89bd4fff9aac465c`; completion tip before this record `0267790ebe170fab9f038cc12610f8534e63e7e5`.
+- **X** (practice archive's checked tree) `2bbf165058d52c27d5bd235ba38693902b2cdb04`; **I** (integrated tree, `git merge-tree --write-tree T C`) `c6a95eb5c771b243c89f1c9ed7a125a3bf85424a`, wrapped in a throwaway commit `1b4a3f998b01d464140ee36606fd738045fa3392` (no ref).
+- `./osgk integration-check run --ref <throwaway> --practice /tmp/k1-complete/rehearsal2.json`: `pass`, exit 0, 118.9 s, declaration digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, from **T** (**C** has the same declaration). Reuse not applied: the tree differs from **X** in `roadmaps/action-framework-conversion/workspace/conversion/drift/register.md` (the one rewritten path). Test lane 114.7 s of 120 s.
+- Integration paths from `./osgk integrate-paths` (68, `status: ok`, base `26f6c0f4314e15c52ec57da1d0cdc9015229430a`).
