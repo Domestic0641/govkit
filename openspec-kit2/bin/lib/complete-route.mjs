@@ -4,7 +4,7 @@
 // prints the report. A re-run after its commit makes no second commit. Returns {refusal} or {output, exit, commit}; the
 // caller (action.mjs) turns a refusal into its Refusal. Node built-ins only.
 import {cleanupLine} from './complete.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync, rmSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines, readLines} from './records.mjs';
@@ -52,7 +52,14 @@ function ideasStep({wt, slug, me, dec, r, name, profile = 'planner', also = []})
   let prep; try { prep = prepare({repo: wt, slug: slug ?? name, label, me, routeName: r.name, also}); } catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
   if (!prep.files.length) return {line: 'ideas: nothing to commit (no follow-up answer or idea-ledger draft of this change\'s sessions)'};
   const msg = message({action: 'change.complete', route: r, decided: dec, slug: slug ?? name, reference: me, profile, writes: prep.files.flatMap(f => f.added), target: slug ? `idea/${slug}` : `change/${name}`, context: `the follow-up answers and records of change ${name}'s completion`});
-  try { const c = commit({repo: wt, files: prep.files, msg}); return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`}; }
+  try {
+    const c = commit({repo: wt, files: prep.files, msg});
+    // 2b.5 Finding 8: the follow-up drafts now committed onto ideas are removed from the change's worktree, so they do not keep
+    // it from cleanup (a draft that differs from what was committed, or another checkout's, stays)
+    for (const f of prep.files) if (f.path.startsWith('follow-ups/') && f.abs.startsWith(wt)) { try { if (readFileSync(f.abs, 'utf8') === f.after) rmSync(f.abs); } catch { /* kept */ } }
+    try { const d = join(wt, 'follow-ups'); if (existsSync(d) && !readdirSync(d).length) rmSync(d, {recursive: true}); } catch { /* kept */ }
+    return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`};
+  }
   catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
 }
 function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = process.env}) {

@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {lineageOf} from './action-admission.mjs';
+import {worktreePlace} from './change-place.mjs';
 export {TargetBusy};
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -213,6 +214,8 @@ export function composePacket(kind, f) {
   if (f.task) lines.push(`task (written by the ${f.taskBy === 'owner' ? 'owner' : 'agent'}):`, f.task.trimEnd());
   else if (f.action && f.unit && /^idea \S+$/.test(f.target ?? '')) lines.push(`enter the action: ./osgk ${f.action} ${f.target.split(' ')[1]} --unit ${f.unit}`);
   else if (f.action && f.unit && /^change \S+$/.test(f.target ?? '')) lines.push(...(f.unitPacket ? ['', f.unitPacket, ''] : []), `enter the action: ./osgk ${f.action} ${f.target.slice(7)} --unit ${f.unit}`);
+  // K2 D9 (2b.5 Finding 1): the completion worker enters the action itself, from the change's worktree, not the static card
+  else if (f.action === 'change.complete' && /^change \S+$/.test(f.target ?? '') && f.repo) lines.push(`enter the action: cd ${worktreePlace(f.repo, f.target.slice(7))} && ./osgk change.complete ${f.target.slice(7)}`);
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }

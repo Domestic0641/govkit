@@ -14,7 +14,7 @@ import {runCheck, renderCheck} from './integration-check.mjs';
 import {worktreeTree, integratedTree} from './integrated-tree.mjs';
 import {reviewBaseline, renderBaseline} from './git-changes.mjs';
 import {planProgress} from './change-start.mjs';
-import {listFollowUps, renderList} from './follow-ups.mjs';
+import {listFollowUps, renderList, DRAFT_LINE} from './follow-ups.mjs';
 import {archive as archiveChange, render as renderArchive} from '../openspec-archive.mjs';
 import {inventoryAtHead} from '../link-inventory.mjs';
 import {readTasks} from './chain.mjs';
@@ -69,15 +69,24 @@ function deltaTable(wt, folder) {
   }
   return out.length ? out : ['deltas: none'];
 }
-const followUpRows = (repo, name, opts) => {   // a draft (an answer not yet committed) counts over the committed copy (K2 D9 item 3)
-  const by = new Map(); for (const x of listFollowUps({repo, opts})) if (!by.has(x.id) || x.uncommitted) by.set(x.id, x);
+// A draft (an answer not yet committed) counts over the committed copy (K2 D9 item 3), but only a draft made by one of `sessions`
+// (2b.5 Finding 6: this change's planner sessions and the step's own); null sessions keeps any draft (a caller without a session).
+const followUpRows = (repo, name, opts, sessions = null) => {
+  const ok = x => !x.uncommitted || sessions === null || sessions.includes(draftSession(x));
+  const by = new Map(); for (const x of listFollowUps({repo, opts}).filter(ok)) if (!by.has(x.id) || x.uncommitted) by.set(x.id, x);
   const all = [...by.values()];
   return {raised: all.filter(x => x.origin === `change ${name}` && x.status === 'unconfirmed'), open: all.filter(x => x.status === 'open' && x.for === `change ${name}`)};
 };
+// The session that made a follow-up draft: the draft line of a copied file, else the new entry's session field.
+function draftSession(x) {
+  let t; try { t = readFileSync(join(x.checkout, 'follow-ups', `${x.id}.md`), 'utf8'); } catch { return null; }
+  const m = t.match(DRAFT_LINE); if (m) return m[2];
+  return /^session: (\S+)$/m.exec(t)?.[1] ?? null;
+}
 const row = (guard, verdict, why) => `| ${guard} | ${verdict} | ${why} |`;
 
 // ---- ready-to-archive (observe): the guard table; saves the practice result and the link inventory to the store.
-async function readyToArchive({repo, wt, name, ad, defaultRef, env}) {
+async function readyToArchive({repo, wt, name, ad, defaultRef, env, sessions = null}) {
   const st = archiveState(wt, name), def = defaultTipOf(repo, defaultRef), out = [], rows = [];
   if (!st.active) {
     out.push(`the change is archived in its worktree at ${st.archived ?? '?'} (recovery.archived-change): the archived state is a scope condition here; the practice archive is not rerun. Saved practice result: ${Store.load(wt, name, 'practice') ? Store.storePath(wt, name, 'practice') : 'none'}.`);
@@ -105,7 +114,7 @@ async function readyToArchive({repo, wt, name, ad, defaultRef, env}) {
   const since = git(repo, ['merge-base', def, ad.tip], {soft: true})?.trim();
   const ip = integratePaths({repo, tip: ad.tip, base: since ?? ad.tip, since: since ?? undefined, name});
   rows.push(row('no change-owned drift that cannot be requalified', ip.specDrift?.paths?.length ? 'needs judgment' : 'pass', ip.status !== 'ok' ? `integrate-paths: ${ip.reason}` : ip.specDrift?.paths?.length ? `spec paths changed on the default since the branch point: ${ip.specDrift.paths.join(', ')}` : 'no touched spec path changed on the default'));
-  const fu = followUpRows(repo, name, {defaultRef});
+  const fu = followUpRows(repo, name, {defaultRef}, sessions);
   rows.push(row('no follow-up the change raised is unconfirmed', fu.raised.length ? 'fail' : 'pass', fu.raised.map(x => x.id).join(', ') || 'none'));
   rows.push(row('no open follow-up for the change', fu.open.length ? 'fail' : 'pass', fu.open.map(x => x.id).join(', ') || 'none'));
   out.push('guards (F ready-to-archive, Blocked if):', '| guard | result | from |', '|---|---|---|', ...rows, '',
@@ -256,6 +265,15 @@ export function checkedRecord(wt, name) {
 // The owner's yes for the admitted delivery (D1; Change Review round 1, FI2): acceptance is never inferred. The latest
 // acceptance entry with `approved: yes` whose "Delivery commit" section names `delivery`, when no later entry is a not accepted
 // (an acceptance entry with another `approved`, or any entry whose route is `not accepted`). Null when there is none.
+// The start admission of the completion worker (2b.5 Finding 7): the change's ledger records the owner's yes later than any no.
+// The delivery it names is checked when the worker starts the action (acceptedYes).
+export function acceptanceStands(wt, name) {
+  const lp = ledgerPath(wt, name); if (!lp) return null;
+  let es; try { es = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries; } catch { return null; }
+  let yes = -1, no = -1;
+  es.forEach((e, i) => { if ((get(e, 'kind') === 'acceptance' && get(e, 'approved') !== 'yes') || get(e, 'route') === 'not accepted') no = i; else if (get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes') yes = i; });
+  return yes > no ? es[yes] : null;
+}
 export function acceptedYes(wt, name, delivery) {
   const lp = ledgerPath(wt, name); if (!lp || !delivery) return null;
   let es; try { es = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries; } catch { return null; }
@@ -284,7 +302,7 @@ export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, ac
   appendFileSync(join(wt, lp), `\n---\n\n${entry}`);
   return {existing: false, number: n, path: lp, text: entry};
 }
-async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
+async function recordStep({repo, wt, name, ad, defaultRef, env, session, sessions = null}) {
   const cr = checkedRecord(wt, name);
   if (!cr.ok) return stepOrder('record-completion', 'links-and-integration-check', `a check record for the tree as it stands: ${cr.why}`);
   const lp = ledgerPath(wt, name);
@@ -292,7 +310,7 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
   const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
   const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
     'the agent adds: the success measures (confirmed or pending), the pending line, the corrections and the policy mode.'];
-  const fu = followUpRows(repo, name, {defaultRef});
+  const fu = followUpRows(repo, name, {defaultRef}, sessions);
   if (fu.raised.length || fu.open.length) {
     out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);
     return {ok: false, exit: 1, output: out.join('\n')};
@@ -302,10 +320,10 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session}) {
 }
 
 // One step. opts: {place, name, step, apply, defaultRef, env, session}. Returns {ok, output, exit} or a refusal.
-export async function runStep({ad, repo, name, step, apply = false, defaultRef, env = process.env, session = null}) {
+export async function runStep({ad, repo, name, step, apply = false, defaultRef, env = process.env, session = null, sessions = null}) {
   if (!STEPS.includes(step)) return refusal('unknown-step', 'retry-safe', `"${step}" is not a step of change.complete; the steps are ${STEPS.join(', ')}.`);
   if (apply && step !== 'resolve-before-archive') return refusal('unknown-option', 'retry-safe', '--apply belongs to --step resolve-before-archive.');
-  const o = {repo, wt: ad.wt, name, ad, defaultRef, env, apply, session};
+  const o = {repo, wt: ad.wt, name, ad, defaultRef, env, apply, session, sessions};
   const r = await ({'ready-to-archive': readyToArchive, 'resolve-before-archive': resolveBeforeArchive, 'archive-change': archiveStep, 'links-and-integration-check': linksStep, 'record-completion': recordStep})[step](o);
   return r.ok === false && r.code ? r : {...r, output: `change.complete --step ${step} · change ${name}\n${r.output}`};
 }

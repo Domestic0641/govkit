@@ -92,6 +92,11 @@ correction: eight cards in three sessions.
 `change.complete` is listed as a planner card. Its acceptance runs in the planner session; its work after the owner's yes
 runs in a fresh completion worker (change `non-github-local-integration`, design D9). The table measures the card once.
 
+> **The real weight is over the limit.** Every change now has a fourth session, the completion worker. Counted as one,
+> the reference small change's designed total is about 585,238 against its limit of 483,000 (the executor's measure at
+> task 2b.3 of that change). This is the cost of restoring v1's fresh completer. The owner kept the limit unchanged
+> (2026-11-26, the answer on that change's task 2b.5, option a); the tables below still count three sessions.
+
 - **Designed total:** the static rule text once for each session, and each
   `pasted` rule in full once in each session.
 - **Full total:** the static rule text once for each session, and every

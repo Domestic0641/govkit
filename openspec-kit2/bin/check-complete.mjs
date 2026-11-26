@@ -1620,13 +1620,15 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
   };
   return {setGh, gh, fixture, addChange, accept, session, yes, DESIGN};
 })();
-const d9find = (fx, list) => () => ({planner: list.find(s => s.profile === 'planner' && s.state !== 'closed')?.ref ?? null,
+// the latest lookup made is the one the scenario uses; --step takes it too (2b.6: the draft override reads the planner sessions)
+let d9current;
+const d9find = (fx, list) => d9current = () => ({planner: list.find(s => s.profile === 'planner' && s.state !== 'closed')?.ref ?? null,
   sessions: list.map(s => ({reference: s.ref, profile: s.profile, state: s.state ?? 'idle', label: {target: `change ${fx.name}`, action: 'change.complete'}}))});
 const d9launch = {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}}), close: () => ({ok: true})};
 const d9 = {
   start: async (AC, fx, s, find) => { try { AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find}); await readCard(s, 'change.complete');
     const D = await kmod('bin/lib/delivery.mjs'), dir = SA.requestDir(s.me.reference, s.env); return {output: readFileSync(join(dir, D.newestCard(dir)), 'utf8')}; } catch (e) { return {error: e.message}; } },
-  step: async (AC, fx, s, id) => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me}); } catch (e) { return {error: e.message}; } },
+  step: async (AC, fx, s, id) => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me, ...(d9current ? {find: d9current} : {})}); } catch (e) { return {error: e.message}; } },
   route: (AC, fx, s, name, find, words = null) => { try { return AC.route({action: 'change.complete', routeName: name, ownerWords: words, cwd: fx.wt, env: s.env, me: s.me, find, launch: d9launch}); } catch (e) { return {error: e.message}; } },
   steps: async (AC, fx, s, ids = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) => {
     const bad = []; for (const id of ids) { const x = await d9.step(AC, fx, s, id); if (x.error || x.exit) bad.push(`${id}: ${x.error ?? x.out}`); } return bad; },
@@ -1695,7 +1697,8 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   expect(p, /^status: done$/m.test(ideasFu(F2)), `the planner's follow-up answer at acceptance, committed by the worker's route: ${ideasFu(F2).slice(0, 300)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
   expect(p, /^status: done$/m.test(ideasFu(F1)), `the replaced planner's follow-up answer, committed by the worker's route: ${ideasFu(F1).slice(0, 300)}`);
   // the follow-up answer drafts stay in the worktree after the ideas commit, so cleanup keeps it (before D9 too; recorded for the planner)
-  expect(p, (!existsSync(fx.wt) || /^remains: kept by cleanup: change\/d9-gh \(dirty or recovery files present\)/m.test(r.output ?? '')) && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup and the report naming the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
+  // 2b.6 (2b.5 Finding 8): the committed follow-up answer drafts no longer keep the worktree: cleanup removes it
+  expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? '') && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup removes the worktree after the follow-up answers, and the report names the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
 
   // ---- not GitHub, fresh workers: one stops after the archive, a fresh one resumes, stops at the policy, and a third carries the grant
   D9.setGh({noRepo: true});
@@ -1716,6 +1719,7 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   r = d9.route(AC, fx, W6, 'archived', find, WORDS);
   expect(p, !r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS}$`, 'm').test(msgOf(fx.repo, r.integrate?.merge)) && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === fx.def,
     `the fresh worker's grant, the trailer the owner's words: ${r.error ?? r.output?.slice(-600)}`);
+  expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? ''), `2b.5 Finding 8: the worktree is removed after the granted integration (no follow-up drafts): ${existsSync(fx.wt)} ${r.output?.match(/^remains: .*$/m)?.[0]}`);
 
   // ---- the launch act: the owner's acceptance yes covers the completion worker; under always-ask its own yes is needed
   expect(p, /owner's yes at `change\.complete`'s acceptance/i.test(SO.LAUNCH_ACTS) && /completion worker/.test(SO.LAUNCH_ACTS), `LAUNCH_ACTS has no row for the completion worker:\n${SO.LAUNCH_ACTS}`);
@@ -1745,6 +1749,62 @@ await group(23, 'two granted changes in a row through the archived route, origin
   };
   await through(f1, 'the first change');
   await through(D9.addChange(f1, 'ra-two'), 'the second change');
+  return p;
+});
+
+// ---- 24. 2b.6: the corrections of 2b.5's review (Findings 1, 2, 5, 6, 7, 12; Finding 8 is in group 22).
+await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 test, draft override, --step and start admission, hand-on', async () => {
+  const p = [], AC = await kmod('bin/action.mjs'), SO = await kmod('bin/lib/session-ops.mjs'), CD = await kmod('bin/lib/completion-default.mjs'), SE = await kmod('bin/session.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const F = readFileSync(join(K, 'framework.md'), 'utf8'), hand = F.split('\n').find(l => /\*\*After the yes: the completion worker\.\*\*/.test(l)) ?? '';
+  // Finding 1: the worker's packet enters the action from the worktree; the run block says where to run and to return, never ask
+  let fx = D9.fixture('c24-one'); const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'); let find = d9find(fx, [P, W]);
+  const pkt = SO.composePacket('start', {from: 'x', target: `change ${fx.name}`, action: 'change.complete', repo: fx.repo, place: fx.repo});
+  expect(p, new RegExp(`^enter the action: cd ${fx.wt.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')} && \\./osgk change\\.complete ${fx.name}$`, 'm').test(pkt) && !/osgk rule change\.complete/.test(pkt), `F1: the worker's packet enters the action from the change's worktree:\n${pkt}`);
+  // Finding 7: a session start of the completion worker before the yes is refused on the acceptance entry
+  const sc = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+  expect(p, (sc.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start before the yes: ${JSON.stringify((sc.problems ?? []).map(x => x.code))}`);
+  // Finding 7: --step in a worker before the yes is refused
+  let r = await d9.step(AC, fx, W, 'ready-to-archive');
+  expect(p, /^no-acceptance \(retry-safe\)/.test(r.error ?? ''), `F7: a worker --step before the yes: ${r.error ?? r.out?.slice(0, 200)}`);
+  D9.accept(fx);
+  const sc2 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+  expect(p, !(sc2.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start after the yes: ${JSON.stringify((sc2.problems ?? []).map(x => x.code))}`);
+  // Finding 7: a worker labelled for another action or change is refused --step
+  const Wx = D9.session(fx, 'worker'); { const sf = Wx.env.PI_SESSION_FILE, t = readFileSync(sf, 'utf8'); writeFileSync(sf, t.replace(/"action":"change\.complete"/g, '"action":"execute.worker"')); }
+  r = await d9.step(AC, fx, Wx, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\).*label/.test(r.error ?? ''), `F7: a worker labelled execute.worker runs --step: ${r.error ?? r.out?.slice(0, 200)}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, r.output && r.output.includes(`run from ${fx.wt}`) && /osgk session return/.test(r.output) && /never ask the owner/.test(r.output), `F1: the worker's run block names where to run and the return: ${r.error ?? r.output?.slice(-500)}`);
+  expect(p, !/this session never runs them/.test(hand) && /the planner session never runs them/.test(hand), `F1: the hand-on text cannot be read by the worker as its own refusal: ${hand.slice(0, 200)}`);
+  // Finding 12: the hand-on text names the relay's commands
+  expect(p, /osgk session send/.test(hand) && /--task-file <file> --task-by owner/.test(hand) && /outside the primary checkout/.test(hand) && /--approval "<the owner's words>"/.test(hand), `F12: the hand-on names session send, --task-file … --task-by owner outside the primary checkout, and --approval: ${hand.slice(-700)}`);
+  // Finding 6: a draft by a session that is not this change's planner (nor the step's own) does not override the committed open follow-up
+  const FID = '2026-11-26-c24-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
+  const by = ref => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...W.env, PI_SESSION_ID: ref}, cwd: fx.wt});
+  let a = by('stranger-1'); expect(p, a.status === 0, `F6: the stranger's draft: ${a.err}`);
+  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  expect(p, /\| no open follow-up for the change \| fail \| 2026-11-26-c24-fu \|/.test(r.out ?? ''), `F6: a stranger's draft overrides the open follow-up: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
+  rmSync(join(fx.wt, 'follow-ups', `${FID}.md`)); a = by(P.ref); expect(p, a.status === 0, `F6: the planner's draft: ${a.err}`);
+  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  expect(p, /\| no open follow-up for the change \| pass \| none \|/.test(r.out ?? ''), `F6: the planner's draft counts: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
+  // Finding 5: D1's full test: a github.com URL that repositoryOf does not parse, with gh naming nothing, keeps the qualified default
+  fx = D9.fixture('c24-five', {remote: 'other', head: true}); G(fx.repo, ['remote', 'set-url', 'origin', 'https://user@github.com/o/r.git']);
+  const cd = CD.completionDefault(fx.repo);
+  expect(p, cd.ref === 'refs/remotes/origin/main', `F5: a github.com URL keeps the qualified default: ${JSON.stringify(cd)}`);
+  G(fx.repo, ['remote', 'set-url', 'origin', fx.bare]);
+  expect(p, CD.completionDefault(fx.repo).ref === 'refs/heads/main', `F5: a not-GitHub URL takes the local default: ${JSON.stringify(CD.completionDefault(fx.repo))}`);
+  // Finding 2: after the completion commit, a fresh worker's next line is the route re-run, not the links step
+  fx = D9.fixture('c24-two', {remote: 'other'});
+  const P2 = D9.session(fx, 'planner'), W2 = D9.session(fx, 'worker'); D9.accept(fx); find = d9find(fx, [P2, W2]);
+  r = await d9.start(AC, fx, W2, find); const bad = await d9.steps(AC, fx, W2);
+  const stop = d9.route(AC, fx, W2, 'archived', find);
+  expect(p, r.output && !bad.length && stop.commit && stop.exit === 1, `F2: the first worker to the policy stop: ${bad.join(' | ')} ${stop.error ?? ''}`);
+  const W3 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W2, state: 'closed'}, W3]);
+  r = await d9.start(AC, fx, W3, find);
+  const nx = (r.output ?? '').split('\n').filter(l => /^next: /.test(l));
+  expect(p, nx.some(l => l.startsWith(`next: ./osgk change.complete ${fx.name} --route archived`)) && !nx.some(l => /--step links-and-integration-check/.test(l)), `F2: the fresh worker's next line after the completion commit: ${r.error ?? nx.join(' / ')}`);
   return p;
 });
 

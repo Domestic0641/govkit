@@ -30,6 +30,11 @@ export function repositoryOf(repo, remote, {gh = process.env.OSGK_GH ?? 'gh'} = 
   const id = r.status === 0 ? r.stdout.trim() : '';
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(id) ? id : null;
 }
+// D1's full "not GitHub" test: gh names no repository for the remote and its URL is not on github.com.
+export function notGitHub(repo, remote = 'origin', opts = {}) {
+  if (repositoryOf(repo, remote, opts) !== null) return false;
+  return !/github\.com/i.test(git(repo, ['remote', 'get-url', remote], {soft: true})?.trim() ?? '');
+}
 // The repository's effective integration policy for the default branch (github-repository-policy): its route and problems.
 export function githubPolicy(repo, remote, branch, {gh = process.env.OSGK_GH ?? 'gh'} = {}) {
   const repository = repositoryOf(repo, remote, {gh});

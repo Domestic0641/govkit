@@ -212,6 +212,8 @@ import * as AD from './lib/session-adapter.mjs';
 import {sessionName} from './lib/label.mjs';
 import {withTargetLock} from './lib/target-lock.mjs';
 import * as EX from './lib/execute.mjs';
+import {acceptanceStands} from './lib/complete-steps.mjs';
+import {worktreePlace} from './lib/change-place.mjs';
 
 const gitRun = (dir, args) => git(dir, args, {soft: true});
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -285,6 +287,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     if (!d.defaultBranch) add('default-branch-unknown', 'origin/HEAD is not set and the primary checkout has a detached HEAD; check out the default branch in the primary checkout, or give the repository a remote with a default branch');
     where = placeFor({profile: o.profile, target, place: o.place && resolvePath(cwd, o.place)}, d, gitRun, existsSync);
     for (const p of where.problems) add(p.code, p.fix);
+    // K2 D9 item 7 (2b.5 Finding 7): the completion worker starts only on the owner's recorded yes
+    if (o.action === 'change.complete' && o.profile === 'worker' && target?.startsWith('change ') && !acceptanceStands(worktreePlace(d.repo, target.slice(7)), target.slice(7)))
+      add('no-acceptance', `the completion worker of ${target} starts only after the owner's yes: the change's ledger in ${worktreePlace(d.repo, target.slice(7))} records no acceptance entry with approved: yes later than a no. Ask the owner at owner-acceptance first`);
   }
   // The overlap check, among the target's sessions as `find` lists them.
   let restart = null;

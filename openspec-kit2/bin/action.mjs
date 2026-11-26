@@ -29,7 +29,7 @@ import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './s
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked, acceptedYes} from './lib/complete-steps.mjs';
-import {archivedRoute, notAcceptedCheck, completionDefault} from './lib/complete-route.mjs';
+import {archivedRoute, notAcceptedCheck, completionDefault, isCompletionCommit, draftedCompletion, plannerRefs} from './lib/complete-route.mjs';
 import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
 import {ledgerQuery} from './lib/ledger.mjs';
@@ -42,7 +42,7 @@ import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
-import {readAt, git, draftPaths} from './lib/git-store.mjs';
+import {readAt, git, draftPaths, revParse} from './lib/git-store.mjs';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
@@ -191,7 +191,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\n${acc ? `acceptance stop skipped in this worker session: acceptance entry ${numOf(acc)} records the owner's yes.\n${(st => st.archived ? `archived at ${st.archived}: the steps go on from links-and-integration-check.\nnext: ./osgk change.complete ${name} --step links-and-integration-check` : `next: ./osgk change.complete ${name} --step ready-to-archive`)(archiveState(ad.wt, name))}` : `after the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, repo)}\nthe worker runs the steps and the archived route; this session does not.`}` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
+    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\n${acc ? `acceptance stop skipped in this worker session: acceptance entry ${numOf(acc)} records the owner's yes.\nrun from ${ad.wt}: every step and route below runs there.\nwhen the route stops or finishes, osgk session return the report (or the stop with its question) to the planner; never ask the owner.\n${workerNext(ad.wt, name, repo)}` : `after the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, repo)}\nthe worker runs the steps and the archived route; the planner session does not.`}` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -795,6 +795,15 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
 // R2b D4: execute.worker, start and return, runs only in a session with the profile worker; a unit kept in this session is done
 // under change.execute's do-here, with no execute.worker start or return.
 // K2 D9: change.complete's work after the owner's yes runs in a fresh worker session; the planner keeps acceptance.
+// The worker's next line (2b.5 Finding 2): after the completion commit (no drafted successor entry) the re-run of the route,
+// never the links step again, which would draft a successor entry and a second completion commit.
+function workerNext(wt, name, repo) {
+  const st = archiveState(wt, name);
+  if (!st.archived) return `next: ./osgk change.complete ${name} --step ready-to-archive`;
+  const tip = revParse(wt, 'HEAD');
+  if (isCompletionCommit(repo, tip, name) && !draftedCompletion(wt, name)) return `completion commit ${String(tip).slice(0, 9)} is made: the route is re-run, with no second commit.\nnext: ./osgk change.complete ${name} --route archived (with the owner's local-only grant: add --approval "<the owner's words>")`;
+  return `archived at ${st.archived}: the steps go on from links-and-integration-check.\nnext: ./osgk change.complete ${name} --step links-and-integration-check`;
+}
 export const handOn = (name, primary) => `./osgk session start --profile worker --target "change ${name}" --action change.complete --place ${primary} --covered-by "change.complete owner-acceptance yes"`;
 const completionInWorker = (name, what, primary) => `completion-in-worker (stop): ${what} runs in the completion worker, never in the planner session. After the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, primary)}. Nothing was written.`;
 const workerOnly = name => `worker-only (retry-safe): ./osgk execute.worker runs only in a worker session that change.execute started apart. A unit kept in this session is done under change.execute's do-here: draft one evidence entry per task in openspec/changes/${name}/ledger.md under change.execute, with no execute.worker start or return. Nothing was written.`;
@@ -913,7 +922,7 @@ export function doneCommand({action, rest, di, env = process.env, cwd = process.
 }
 
 // C6 D1: `osgk change.complete [<name>] --step <id> [--apply]`. Returns a promise of {out, exit}.
-export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env)}) {
+export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env), find = t => findSessions(t, cwd, me, env)}) {
   const usage = 'usage: osgk change.complete [<change name>] --step <ready-to-archive | resolve-before-archive | archive-change | links-and-integration-check | record-completion> [--apply]';
   if (action !== 'change.complete') throw new Refusal(`--step belongs to change.complete\n${USAGE}`, 2);
   const step = rest[si + 1], left = rest.filter((x, i) => i !== si && i !== si + 1), apply = left.includes('--apply'), names = left.filter(x => x !== '--apply');
@@ -923,7 +932,13 @@ export async function stepCommand({action, rest, si, env = process.env, cwd = pr
   if (me.reference && (currentState(me, env).state?.profile ?? 'planner') !== 'worker') throw new Refusal(completionInWorker(names[0], `change.complete --step ${step}`, place.primary ?? cwd));   // K2 D9 item 7
   const ad = admitComplete({place, name: names[0], env});
   if (!ad.ok) throw new Refusal(ad.message);
-  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: completionDefault(place.primary).ref, env, session: me.reference ?? null});
+  // K2 D9 item 7 (2b.5 Finding 7): the worker's label names this change and change.complete, and the owner's yes is recorded
+  const wl = me.reference ? currentState(me, env).state?.label : null, target = `change ${names[0]}`;
+  if (me.reference && (wl?.target !== target || wl?.action !== 'change.complete')) throw new Refusal(`completion-in-worker (stop): change.complete --step ${step} runs in the completion worker of ${target}; this worker session's label names ${wl ? `${wl.target ?? 'no target'}, ${wl.action ?? 'no action'}` : 'nothing'}. Start the completion worker: ${handOn(names[0], place.primary ?? cwd)}. Nothing was written.`);
+  if (!acceptedYes(ad.wt, names[0], ad.delivery)) throw new Refusal(`no-acceptance (retry-safe): the completion steps run only after the owner's yes: no acceptance entry with approved: yes names the delivery commit ${String(ad.delivery).slice(0, 9)}. Acceptance is the planner session's (owner-acceptance). Nothing was written.`);
+  // 2b.5 Finding 6: a follow-up draft counts over the committed copy only when this change's planner sessions or this session made it
+  const sessions = [...new Set([...(me.reference ? [me.reference] : []), ...plannerRefs(find, target)])];
+  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: completionDefault(place.primary).ref, env, session: me.reference ?? null, sessions});
   if (r.code) throw new Refusal(r.message);
   return {out: r.output, exit: r.exit ?? 0};
 }

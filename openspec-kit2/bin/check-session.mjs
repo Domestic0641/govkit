@@ -1681,6 +1681,11 @@ await group(34, 'the completion worker: session start --profile worker --action 
   let r = start(['--covered-by', 'change.complete owner-acceptance yes']);
   expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved'), `always-ask, --covered-by: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
   setting('ask-on-escalation');
+  // 2b.6 (2b.5 Finding 7): the start reads the acceptance entry; before the owner's yes it is refused
+  r = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  expect(p, r.result === 'refused' && codes(r).includes('no-acceptance'), `the completion worker before the owner's yes: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
+  mkdirSync(join(wt, 'openspec/changes/alpha'), {recursive: true});
+  writeFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), '# 4 · acceptance · change.complete / pending\n\nentry: 4\nkind: acceptance\nrecord: change-ledger\nchange: alpha\napproved: yes\n\n## Approval\nyes.\n');
   r = start(['--covered-by', 'change.complete owner-acceptance yes']);
   const placed = (() => { try { return h.data().agents[r.reference]?.cwd; } catch { return null; } })();
   expect(p, r.result === 'started' && realpathSync(placed ?? '/') === realpathSync(repo), `the completion worker's start in the primary checkout: ${r.result} ${JSON.stringify(r.problems ?? '')} ${placed}`);
