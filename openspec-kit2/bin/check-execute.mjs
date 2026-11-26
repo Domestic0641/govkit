@@ -252,6 +252,25 @@ await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-t
   expect(p, /^change\.execute needs one change name: this session has no label to take it from\n/.test(rb.error ?? '') && readFileSync(T, 'utf8') === b0, `a tick with no name and no session: ${rb.error ?? rb.out}`);
   rb = bare(ex);
   expect(p, !rb.error && /ticked 1\.5 .*nothing committed/.test(rb.out) && readFileSync(T, 'utf8').includes('- [x] 1.5'), `a tick with the name from the label: ${rb.error ?? rb.out}`);
+  // C7a D10 (Automated Evidence 10): --done writes the entry (outcome done, the header from the label) and ticks, in one call; a body failing
+  // body-form, a Verification not beginning "pass" and an apart unit's task are refused with nothing written and nothing ticked
+  const bodyFile = join(fx.wt, 'done-body.md'), mkBody = (o = {}) => ['Number', 'Claim', 'Command or observation', 'Result', 'Path or commit', 'Limitation', 'Verification'].filter(h => !(o.drop ?? []).includes(h)).map(h => `## ${h}\n${h === 'Verification' ? o.verification ?? 'pass: the proof was rerun and matched' : h === 'Claim' ? 'task done in one call' : 'none'}\n`).join('\n');
+  const doneRun = (s, task, o = {}, find = () => ({sessions: []})) => { const cwd = process.cwd(); process.chdir(fx.wt); try { return AC.doneCommand({action: 'change.execute', rest: [...(o.name ? [o.name] : []), '--done', task, '--body-file', bodyFile], di: o.name ? 1 : 0, env: s.env, me: s.me, cwd: fx.wt, find}); } catch (e) { return {error: e.message}; } finally { process.chdir(cwd); } };
+  const L = join(fx.F, 'ledger.md'), snapDone = () => [readFileSync(T, 'utf8'), readFileSync(L, 'utf8'), G(fx.wt, ['rev-parse', 'HEAD'])].join('\u0000');
+  for (const [what, task, o, re, s0, find] of [
+    ['body-form', '1.7', {drop: ['Limitation']}, /^body-form \(form\)/, ex],
+    ['a Verification not beginning pass', '1.7', {verification: 'fail: it did not match'}, /^not-verified \(retry-safe\)/, ex],
+    ['an apart unit', '1.9', {}, /^unit-handed-apart \(stop\): task 1\.9 belongs to a unit handed to worker session w-9/, ex, () => ({sessions: [{profile: 'worker', unit: '1.9', reference: 'w-9', state: 'running'}]})],
+    ['a worker session', '1.7', {}, /^worker-cannot-tick \(stop\)/, wk],
+    ['an already ticked task', '1.4', {}, /^already-ticked \(stop\)/, ex]]) {
+    writeFileSync(bodyFile, mkBody(o)); const b4 = snapDone(), rr = doneRun(s0, task, {}, find);
+    expect(p, rr.error && re.test(rr.error) && snapDone() === b4, `--done, ${what}: ${rr.error ?? rr.out} | unchanged: ${snapDone() === b4}`);
+  }
+  writeFileSync(bodyFile, mkBody()); const h0 = G(fx.wt, ['rev-parse', 'HEAD']);
+  const rd = doneRun(ex, '1.7'), ledger7 = readFileSync(L, 'utf8').split(/^entry: /m).at(-1), tk = readFileSync(T, 'utf8');
+  expect(p, !rd.error && /^wrote evidence entry \d+ \(change-ledger › evidence, task 1\.7, outcome done\)/.test(rd.out) && /ticked 1\.7 /.test(rd.out) && /^kind: evidence$/m.test(ledger7) && /^task: 1\.7$/m.test(ledger7) && /^outcome: done$/m.test(ledger7)
+    && ledger7.includes(`session: ${ex.me.reference}\n`) && ledger7.includes('action: change.execute\n') && tk.includes('- [x] 1.7') && !tk.includes('- [x] 1.8') && G(fx.wt, ['rev-parse', 'HEAD']) === h0, `--done writes the entry and ticks: ${rd.error ?? rd.out} | ${ledger7.slice(0, 300)}`);
+  const rd2 = doneRun(ex, '1.7'); expect(p, /^already-ticked \(stop\)/.test(rd2.error ?? ''), `--done again: ${rd2.error ?? rd2.out}`);
   let rm; try { rm = AC.main(['review.delivery'], idea.env); } catch (e) { rm = {error: e.message}; }
   expect(p, /^review\.delivery needs one change name: this session's label names idea one, not a change\n/.test(rm.error ?? ''), `review.delivery with no name under an idea label: ${rm.error ?? rm.out?.slice(0, 120)}`);
   // Change Review round 1 (RF7): review.delivery and execute.worker take the name from a change label, including the planner
@@ -477,7 +496,9 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   expect(p, (r.error ?? '').includes('in the change ledger itself, not in a unit file: ./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind evidence --task none --outcome done --source '), `no-tests-entry names no command: ${r.error}`);
   mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', '1.1.md'), fx.evidence('1.1').replace(/^\n---\n\n/, ''));
   appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+  appendFileSync(join(fx.F, 'tasks.md'), '  \n\n\n');   // C7a D9: tasks done strips the change's Markdown it commits
   r = go(fx, s, 'change.execute', 'tasks done');
+  expect(p, r.commit && !/[ \t]$/m.test(G(fx.wt, ['show', `${r.commit}:${fx.rel('tasks.md')}`])) && !G(fx.wt, ['show', `${r.commit}:${fx.rel('tasks.md')}`]).endsWith('\n\n') && /^trailing whitespace removed: .*tasks\.md \(\d+ lines?\)$/m.test(r.output ?? ''), `tasks done strips trailing whitespace: ${r.error ?? r.output}`);
   let m = r.commit ? msg(fx, r.commit) : '';
   expect(p, r.commit && /\nOsgk-From: change\.execute\nOsgk-Route: tasks done\n/.test(m) && G(fx.wt, ['show', '--name-only', '--format=', r.commit]).includes('a.txt'), `tasks done here, the commit: ${r.error ?? m}`);
   expect(p, r.commit && !existsSync(join(fx.F, 'units', '1.1.md')) && /^task: 1\.1$/m.test(G(fx.wt, ['show', `${r.commit}:${fx.rel('ledger.md')}`])) && /folded: 1 unit entry/.test(r.output), `the fold: ${r.output}`);
@@ -556,7 +577,10 @@ await group(15, 'no worker ritual: a single-session execution, an apart unit unc
     const all = ids(fx), here = split ? all.slice(0, 1) : all, apart = split ? all.slice(1) : [];
     for (const id of here) appendFileSync(join(fx.F, 'ledger.md'), fx.evidence(id, {action: 'change.execute', route: 'pending'}));
     if (apart.length) { mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', `${apart.join('+')}.md`), apart.map(id => fx.evidence(id)).join('').replace(/^\n---\n\n/, '')); }
-    for (const id of all) { const t = X.tick({wt: fx.wt, name: fx.name, task: id, profile: 'planner', env: s.env}); expect(p, t.ok, `${what}: tick ${id}: ${t.message ?? ''}`); }
+    appendFileSync(join(fx.F, 'tasks.md'), ' \t\n\n\n');   // C7a D9: --tick leaves tasks.md with no trailing whitespace
+    const outs = [];
+    for (const id of all) { const t = X.tick({wt: fx.wt, name: fx.name, task: id, profile: 'planner', env: s.env}); outs.push(t.output ?? ''); expect(p, t.ok, `${what}: tick ${id}: ${t.message ?? ''}`); }
+    { const tt = readFileSync(join(fx.F, 'tasks.md'), 'utf8'); expect(p, !/[ \t]$/m.test(tt) && !/\n\n$/.test(tt) && /^trailing whitespace removed: .*tasks\.md \(\d+ lines?\)$/m.test(outs[0]) && outs.slice(1).every(o => !/trailing whitespace removed/.test(o)), `${what}: --tick and trailing whitespace: ${JSON.stringify(tt.slice(-40))} | ${outs[0].split('\n')[0]}`); }
     appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
     r = go(fx, s);
     expect(p, !!r.commit, `${what}: tasks done: ${r.error ?? r.output}`);

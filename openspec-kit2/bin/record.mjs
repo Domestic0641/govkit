@@ -39,7 +39,11 @@ export function headerFromLabel(flags, {env = process.env, me = caller(env), cwd
     if (!flags.change || from !== name) throw new Error(`not-this-idea (retry-safe): this session's label names idea ${name}; an entry of a change ledger under it needs --change <name> or a file openspec/changes/<name>/ledger.md whose origin entry names idea ${name}${flags.change ? ` (change ${flags.change}'s origin names ${from ?? 'no idea'})` : ''}`);
   }
   const originChange = flags.record === 'change-ledger' && flags.change !== undefined && (label.action === 'change.propose' || ideaPlanner);
-  const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange));
+  // C7a D7: an --idea, --change or --action equal to the label's value is accepted and ignored, and the output says so
+  const same = k => flags[k] !== undefined && ((k === 'action' && flags.action === label.action) || (k === kind && k !== 'action' && flags[k] === name));
+  const ignored = SUPPLIED.filter(k => same(k) && !(k === 'change' && originChange));
+  Object.defineProperty(flags, 'ignored', {value: ignored, enumerable: false, configurable: true});
+  const given = SUPPLIED.filter(k => flags[k] !== undefined && !(k === 'change' && originChange) && !ignored.includes(k));
   if (given.length) throw new Error(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}. Run instead:\n${exactCall('./osgk record-header', asGiven, given)}\nNothing was written.`);
   if (originChange) {
     const branch = git(cwd, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
@@ -83,6 +87,11 @@ const USAGE = `usage:
   node bin/record.mjs drafts [--repo <path>] [--remote origin] [--json]
   node bin/record.mjs publish --remote <name> [--branch ideas] [--repo <path>] [--json]`;
 
+// C7a D7: in a session with a GOVERNED label, `--help` prints only the session form: the header's target, action, session, base and
+// date come from the label, so none is an option.
+const SESSION_USAGE = 'usage:\n  node bin/record.mjs write --file <path> --record <id> --kind <entry> [--route <route>] --source "<source>" --purpose "<purpose>" --authority "<authority>" --summary "<one line>" [--number <id>] [--body-file <path|->] [--<property> <value> …] [--json] (--help prints this)';
+const sessionLabel = env => { try { const me = caller(env); const l = me.reference ? currentState(me, env).state?.label : null; return l?.mode === 'GOVERNED' ? l : null; } catch { return null; } };
+
 const commands = {
   view(argv) {
     const {flags, rest} = parseArgs(argv);
@@ -125,7 +134,9 @@ const commands = {
     const bodyText = flags['body-file'] === undefined ? null : flags['body-file'] === '-' ? readFileSync(0, 'utf8') : readFileSync(flags['body-file'], 'utf8');   // R2b D3
     const props = Object.fromEntries(Object.entries(flags).filter(([k]) => !skip.has(k)));
     const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {}), ...(bodyText !== null ? {body: bodyText} : {})});
-    return flags.json ? JSON.stringify(r) : `${r.path}: wrote entry ${r.number} (${record} › ${kind})`;
+    const ign = flags.ignored ?? [];
+    return flags.json ? JSON.stringify(ign.length ? {...r, ignored: ign.map(k => `--${k}: matches the session's label`)} : r)
+      : [`${r.path}: wrote entry ${r.number} (${record} › ${kind})`, ...ign.map(k => `--${k}: ignored: matches the session's label`)].join('\n');
   },
   read(argv) {
     const {flags, rest} = parseArgs(argv);
@@ -140,13 +151,13 @@ const commands = {
 
 // R2b D2.7: `record-header --help --record <id>`: the record's declared properties for each kind, with the values a property
 // takes, and the target option the kind needs.
-export function recordProperties(id) {
+export function recordProperties(id, {session = false} = {}) {
   const defs = [...catalogue().defs.values()].filter(d => d.record === id);
   const ids = [...new Set([...catalogue().defs.values()].map(d => d.record))];
   if (!defs.length) return {ok: false, text: `unknown record "${id}"${didYouMean(id, ids)}; the records with a kit template: ${ids.join(', ')}`};
   const lines = [`record ${id}: the kinds and the properties each declares (pass a property as --<property> <value>)`];
   for (const d of defs) {
-    lines.push(`  --kind ${d.kind}${d.targetKey ? ` (target --${d.targetKey} <name>)` : ''}`);
+    lines.push(`  --kind ${d.kind}${d.targetKey && !session ? ` (target --${d.targetKey} <name>)` : ''}`);
     if (!d.props.length) lines.push('    no declared properties');
     let shown = {}; try { shown = Object.fromEntries(parseRecord(readFileSync(join(catalogue().root, d.template), 'utf8')).entries[0].header.map(h => [h.key, h.value])); } catch { /* the template's own placeholders are a help only */ }
     for (const p of d.props) lines.push(`    --${p.name} ${p.values.length ? p.values.join(' | ') : shown[p.name] || '<value>'}`);
@@ -165,7 +176,13 @@ export function run(cmd, args, ctx = {}) {
   const SHOWN = env.OSGK_COMMAND ? 'usage:\n' + asCommand(USAGE.split('\n').find(l => l.includes('record.mjs write')), 'node bin/record.mjs write', env) : USAGE;
   const usage = isWrite ? withContract(SHOWN, 'record-header') : SHOWN;
   if ((cmd === 'write' || cmd === 'help' || cmd === '--help') && (cmd !== 'write' || args.includes('--help'))) {
-    const i = args.indexOf('--record'), id = i >= 0 ? args[i + 1] : undefined;
+    const i = args.indexOf('--record'), lab = sessionLabel(env);
+    if (lab) {
+      const id = i >= 0 ? args[i + 1] : lab.target.startsWith('change ') ? 'change-ledger' : 'idea-ledger', t = recordProperties(id, {session: true});
+      const head = env.OSGK_COMMAND ? asCommand(SESSION_USAGE, 'node bin/record.mjs write', env) : SESSION_USAGE;
+      return t.ok ? {status: 0, stdout: withContract(`${head}\n\n${t.text}`, 'record-header') + '\n', stderr: ''} : {status: 2, stdout: '', stderr: t.text + '\n'};
+    }
+    const id = i >= 0 ? args[i + 1] : undefined;
     if (id !== undefined) { const t = recordProperties(id); return t.ok ? {status: 0, stdout: t.text + '\n', stderr: ''} : {status: 2, stdout: '', stderr: t.text + '\n'}; }
     if (cmd === 'write') return {status: 0, stdout: usage + '\n', stderr: ''};
   }

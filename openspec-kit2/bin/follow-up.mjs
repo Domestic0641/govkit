@@ -20,6 +20,9 @@ const USAGE = `usage:
   (add's --note-file has exactly these level-2 headings, in order: ${HEADINGS.map(h => '## ' + h).join(', ')})
   (in an agent session, add takes --idea or --change, --action, --session and --base from the session's label and refuses them)
   (--help prints this)`;
+// C7a D7: in a session with a GOVERNED label, `--help` prints the session form of add: the header's target, action, session and base come from the label.
+const SESSION_USAGE = USAGE.split('\n').filter(l => !/^  node bin\/follow-up\.mjs (point|done|drop) /.test(l) && !/in an agent session, add takes/.test(l)).join('\n')
+  .replace(' [--idea <slug> | --change <name>] --action <action> --route <route> --session <session> --source', ' [--route <route>] --source').replace(' --base <commit> [--date', ' [--date');
 const USAGE_SHOWN = asCommand(USAGE, 'node bin/follow-up.mjs');
 const BOOL = new Set(['json', 'new-idea', 'unconfirmed', 'orphaned']);
 const bad = m => Object.assign(new Error(m), {code: 2});
@@ -47,7 +50,12 @@ const refusal = m => Object.assign(new Error(m), {code: 1});
 function fromLabel(f) {
   const me = caller();
   if (!me.reference) return;
-  const given = ['action', 'session', 'idea', 'change', 'base'].filter(k => f[k] !== undefined);
+  const all = ['action', 'session', 'idea', 'change', 'base'].filter(k => f[k] !== undefined);
+  // C7a D7: an --idea, --change or --action equal to the label's value is accepted and ignored, and the output says so
+  const lab = currentState(me).state?.label;
+  const same = k => lab?.mode === 'GOVERNED' && ((k === 'action' && f.action === lab.action) || ((k === 'idea' || k === 'change') && lab.target === `${k} ${f[k]}`));
+  const ignored = all.filter(same), given = all.filter(k => !ignored.includes(k));
+  Object.defineProperty(f, 'ignored', {value: ignored, enumerable: false, configurable: true});
   if (given.length) throw Object.assign(refusal(`header-from-label (retry-safe): in a session the header comes from its label; drop ${given.map(k => '--' + k).join(', ')}. Run instead:\n${exactCall('./osgk follow-up add', f, given)}\nNothing was written.`), {whole: true});
   const label = currentState(me).state?.label;
   if (!label) throw refusal('no-label (owner-action): this session has no label, so it writes nothing; the owner chooses the work first (osgk session-label)');
@@ -79,7 +87,8 @@ export const commands = {
     for (const k of ['for', 'slug', 'summary', 'note-file', 'action', 'route', 'session', 'source', 'purpose', 'base']) if (!f[k]) throw bad(`add needs --${k}`);
     const r = addFollowUp({repo: f.repo ?? process.cwd(), for: f.for, slug: f.slug, summary: f.summary, noteText: readFileSync(f['note-file'], 'utf8'), owner: f.owner,
       header: {idea: f.idea, change: f.change, action: f.action, route: f.route, session: f.session, source: f.source, purpose: f.purpose, base: f.base, date: f.date}, opts: opts(f)});
-    return f.json ? JSON.stringify(r) : r.id;
+    const ign = (f.ignored ?? []).map(k => `--${k}: ignored: matches the session's label`);
+    return f.json ? JSON.stringify(ign.length ? {...r, ignored: ign} : r) : [r.id, ...ign].join('\n');
   },
   list(argv) {
     const f = parse(argv, ['for', 'origin', 'new-idea', 'unconfirmed', 'orphaned', 'repo', 'default', 'remote', 'json']);
@@ -91,7 +100,9 @@ export const commands = {
 };
 const [cmd, ...args] = process.argv.slice(2);
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)
-  const json = args.includes('--json'), usage = withContract(USAGE_SHOWN, 'follow-up');   // the contract is printed at use; with --json nothing more
+  let shown = USAGE_SHOWN;
+  try { const me = caller(), l = me.reference ? currentState(me).state?.label : null; if (l?.mode === 'GOVERNED') shown = asCommand(SESSION_USAGE, 'node bin/follow-up.mjs'); } catch { /* no session: the full usage */ }
+  const json = args.includes('--json'), usage = withContract(shown, 'follow-up');   // the contract is printed at use; with --json nothing more
   if (!cmd || cmd === 'help' || cmd === '--help' || args[0] === 'help' || args.includes('--help')) { console.log(usage); process.exit(cmd ? 0 : 2); }   // R2b round 1: `follow-up add --help` is a usage request
   if (!commands[cmd]) { console.error(`unknown command "${cmd}"${didYouMean(cmd, Object.keys(commands))}\n${usage}`); process.exit(2); }
   try {

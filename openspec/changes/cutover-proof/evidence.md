@@ -64,3 +64,32 @@ Entries are recorded under their task numbers as execution goes. The summary for
 ## 3.3 Group 3 checkers
 
 - `node openspec-kit2/bin/check-all.mjs`: all 9 checkers ok. `node openspec-kit2/bin/trace.mjs check`: 0 problems.
+
+## 4.1 record-header knows the session (D7)
+
+- `K/bin/record.mjs`: `headerFromLabel` ignores an `--idea`, `--change` or `--action` equal to the label's value and `write` says `--<opt>: ignored: matches the session's label` (a field `ignored` under `--json`); a different value still refuses `header-from-label` with the exact call. `--help` in a GOVERNED session prints only the session form of the usage and, for each `--kind` of `--record` (or the label's ledger), the required level-2 headings in order (`recordProperties(id, {session: true})` omits the target option).
+- `K/bin/follow-up.mjs`: the same ignore and the session form of `add --help` (`fromLabel`, `SESSION_USAGE`).
+- F: one new paragraph in the preamble `record-header` ("In a labelled session."); listed under New text in `trace/table/always-on.md`. `trace.mjs check`: 0 problems; `check-framework`: ok.
+- **Proof:** `check-actions` group 10: a matching `--idea` and `--action` accepted with the ignored note; `--idea two` refused; `--help` (three forms) shows no `--idea`/`--change`/`--action`/`--session`/`--base` in its usage and each kind's headings; follow-up `add` likewise. Passes.
+- **Variation:** the cases are in `check-actions` group 10, which holds the labelled-session fixture, not in `check-records`. The existing `header-from-label` cases in `check-actions` and `check-session` needed no text change.
+
+## 4.2 Trailing whitespace (D9)
+
+- New `K/bin/lib/whitespace.mjs` (`stripTrailing`, `stripFiles`): trailing spaces and tabs at line ends removed and final blank lines reduced to one newline, counted per file. Used by `routeChange` for `change.propose`, `change.write` and `change.execute`'s `tasks done` (report line `trailing whitespace removed: <path> (N lines)` per file), by the `meaning written` first commit, and by `tick()` for `tasks.md`.
+- **Proof:** `check-actions` group 23: a plan whose tasks.md has trailing spaces, a tab and three final blank lines commits stripped (4 lines reported), `git diff --check -- '*.md'` clean on the commit, a non-Markdown `notes.txt` byte for byte unchanged and not reported. `check-execute`: `--tick` leaves tasks.md clean and reports it once; `tasks done` commits tasks.md clean and reports it. Both checkers pass (check-execute 53.5 s).
+- F: a bullet in `write-plan` and one in `are-the-tasks-done` (traced as New text rows). The D4 bullet written in task 3.1 sat in `plan-executable`; it moved to `are-the-tasks-done`, where the `tasks done` route is described. `trace.mjs check`: 0 problems; `check-framework` ok.
+
+## 4.3 `change.execute --done <task> --body-file <path|->` (D10)
+
+- `doneCommand` in `K/bin/action.mjs` (next to `tickCommand`, reached by `--done` in the same dispatch): checks the profile, the label, the worktree, that the task is not part of a unit handed to a worker session (`unit-handed-apart (stop)`), that it exists and is not ticked, and that the body has the template's level-2 headings (`body-form`) and a Verification section beginning "pass" (`not-verified`) — all before anything is written. It then builds the entry in memory with `headerFromLabel` and `appendEntry` (record `change-ledger`, kind `evidence`, task, outcome `done`; source, purpose and authority are fixed wording about the task, the summary comes from the Claim), writes the ledger, and ticks through `tick()`; if the tick refuses, the ledger goes back.
+- **Proof:** `check-execute` group 7: refusals for a body missing a heading, a Verification of "fail…", an apart unit's task, a worker session and an already ticked task each leave tasks.md, the ledger and HEAD unchanged; the success writes one `evidence` entry (outcome done, the session and action from the label) and ticks only that task, committing nothing; a second `--done` is refused as already ticked. The existing `--tick` cases are unchanged and pass. Group 7 passes.
+- F: a bullet "Done in one call." on `verify-units`, traced under New text. `trace.mjs check`: 0 problems.
+- **Note:** the `not-verified` refusal is also what `tick()` would give after the write; the check before the write is what keeps the ledger untouched.
+
+## 4.4 K/README.md: `--done` (D21)
+
+- Two lines of `K/README.md` (the `bin/action.mjs` row and the `change.execute` line of the command list) name `--done <task> --body-file <path|->`. `check-framework`: link and section checks ok.
+
+## 4.5 Group 4 checkers
+
+- `node openspec-kit2/bin/check-all.mjs`: all 9 checkers ok. `node openspec-kit2/bin/trace.mjs check`: 0 problems.

@@ -9,6 +9,7 @@ import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 import {planProgress} from './change-start.mjs';
 import * as O from './openspec.mjs';
+import {stripTrailing} from './whitespace.mjs';
 
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
@@ -123,12 +124,13 @@ export function tick({wt, name, task, profile, env = process.env}) {
   const v = ds.filter(verified).at(-1);
   if (!v) return refuse('not-verified', 'retry-safe', `the evidence entry ${ds.at(-1).number} for task ${task} has no Verification section beginning with "pass". verify-units writes it before the tick. Nothing was written.`);
   const esc = task.replace(/\./g, '\\.');
-  writeFileSync(p, text.replace(new RegExp(`^(\\s*- \\[) (\\] ${esc}\\.?\\s)`, 'm'), '$1x$2'));
+  const sw = stripTrailing(text.replace(new RegExp(`^(\\s*- \\[) (\\] ${esc}\\.?\\s)`, 'm'), '$1x$2'));   // C7a D9: tasks.md leaves with no trailing whitespace
+  writeFileSync(p, sw.text);
   const ts = readTasks(readFileSync(p, 'utf8')), ai = O.applyInstructions(name, {cwd: wt, env}), g = ai.ok ? ai.data.progress ?? null : null;
   const n = ts.filter(x => x.done).length, m = ts.length, blocked = draftedEntries(wt, name).filter(d => /^(blocked|partly done)$/.test(d.outcome) && !ts.find(x => x.id === d.task)?.done).map(d => d.task);
   return {ok: true, task, entry: v.number, counts: {done: n, total: m}, cli: g,
     line: `✓ ${task} (${n}/${m}): ${blocked.length ? ` · blocked: ${[...new Set(blocked)].join(', ')}` : ''}`,
-    output: [`ticked ${task} in ${p} (evidence entry ${v.number}, ${v.where}); nothing committed`, `plan.progress: ${n} of ${m} ticked${g ? `; total ${g.total}, complete ${g.complete}, remaining ${g.remaining} (openspec instructions apply)` : `; the CLI's counts could not be read: ${ai.failure}`}`,
+    output: [...(sw.lines ? [`trailing whitespace removed: ${rel(name, 'tasks.md')} (${sw.lines} line${sw.lines === 1 ? '' : 's'})`] : []), `ticked ${task} in ${p} (evidence entry ${v.number}, ${v.where}); nothing committed`, `plan.progress: ${n} of ${m} ticked${g ? `; total ${g.total}, complete ${g.complete}, remaining ${g.remaining} (openspec instructions apply)` : `; the CLI's counts could not be read: ${ai.failure}`}`,
       `completion line (post it, the result in a few words after the colon): ✓ ${task} (${n}/${m}): ${blocked.length ? ` · blocked: ${[...new Set(blocked)].join(', ')} (<condition>)` : ''}`].join('\n')};
 }
 

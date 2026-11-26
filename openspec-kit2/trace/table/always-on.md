@@ -56,6 +56,10 @@ Stays whole in the static text: every action writes an entry, and "A direction f
 |---|---|---|---|
 | 1.1–4.4 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "`--help` shows only the session form of the command, with each kind's required level-2 body headings in order; an `--idea`, `--change` or `--action` equal to the label's value is accepted and ignored, and the output says so, and a different value is refused." | A session sees the form it can use, and a flag that repeats the label is no error | change `cutover-proof` (C7a), design D7 |
+
 ## findings-route
 
 Stays whole in the static text: five sentences that every action with a review step needs, and that tell any session what an open line stops.

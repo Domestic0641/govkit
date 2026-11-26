@@ -51,7 +51,7 @@ read-only.
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--step`); admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick` and `--done`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--step`); admission, the card in parts, and the route's commit (see "Actions"). |
 | `bin/lib/execute.mjs` | `change.execute`'s admission, run block and re-entry reading, the tick, and `execute.worker`'s unit packet, unit files, record check and fold. |
 | `bin/lib/review-delivery.mjs` | `review.delivery`'s admission and the run block's delivery part. |
 | `bin/execution-stop.mjs` | Stops a live execution of a change for a correction: closes its executor and worker sessions, discards the stopped units' own uncommitted edits and records the stop on the disposition entry (helper `execution-stop`; library `bin/lib/execution-stop.mjs`). |
@@ -208,7 +208,7 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   change.write           write or revise a change's plan (osgk change.write <change name>, from its worktree)
   review.planning        review a written plan, before execution
   review.worker          refused by hand: worked only in a reviewer session that reviewer-dispatch starts
-  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task
+  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task; --done <task> --body-file <path|-> writes its evidence and ticks it
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
   review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach

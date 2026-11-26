@@ -1070,6 +1070,20 @@ await group(10, 'record-header under a label: the header from the label, an opti
     const call = './osgk record-header ' + base.map(x => / /.test(x) ? `'${x}'` : x).join(' ');
     expect(p, r.err.split('\n').slice(0, 3).join('\n') === `header-from-label (retry-safe): in a session the header comes from its label; drop ${opt[0]}. Run instead:\n${call}\nNothing was written.`, `${opt[0]}: the refusal does not print the exact call: ${r.err.split('\n').slice(0, 3).join(' | ')}`);
   }
+  // C7a D7 (Automated Evidence 7): a value equal to the label's is accepted and ignored, and the output says so; --help shows only the session form
+  const f2 = join(repo, 'ideas/one/idea2.md');
+  r = nodeRun('bin/record.mjs', ['write', ...base.map(x => x === file ? f2 : x).filter(x => x !== '--json'), '--idea', 'one', '--action', 'idea.intent'], {env, cwd: repo});
+  const t2 = existsSync(f2) ? readFileSync(f2, 'utf8') : '';
+  expect(p, r.status === 0 && /--idea: ignored: matches the session's label/.test(r.out) && /--action: ignored: matches the session's label/.test(r.out) && t2.includes('idea: one\n') && t2.includes('action: idea.intent\n') && t2.includes('session: sess-10\n'),
+    `a matching --idea and --action are not accepted and ignored: ${r.status} ${r.err.split('\n')[0]} | ${r.out}`);
+  r = nodeRun('bin/record.mjs', ['write', ...base, '--idea', 'two'], {env, cwd: repo});
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --idea\. Run instead:\n\.\/osgk record-header /.test(r.err), `a different --idea is still refused: ${r.status} ${r.err.split('\n')[0]}`);
+  for (const [args, rec] of [[['--help'], 'idea-ledger'], [['--help', '--record', 'idea'], 'idea'], [['help', '--record', 'change-ledger'], 'change-ledger']]) {
+    r = nodeRun('bin/record.mjs', args[0] === 'help' ? args : ['write', ...args], {env, cwd: repo});
+    const heads = [...(await imp('bin/lib/records.mjs')).catalogue().defs.values()].filter(d => d.record === rec && d.sections?.length);
+    expect(p, r.status === 0 && !/--idea|--change|--action|--session|--base/.test(r.out.split('\n\n')[0]) && heads.length > 0 && heads.every(d => r.out.includes(`--kind ${d.kind}`) && r.out.includes(`body headings, in order (--body-file): ${d.sections.join(', ')}`)),
+      `--help ${args.join(' ')} in a session: ${r.status} ${r.err.split('\n')[0]} | ${r.out.slice(0, 300)}`);
+  }
   // change.propose: --change for the change ledger, only inside that change's worktree
   const envP = labelled(join(TMP, 'g10-sessions-p'), 'sess-10p', {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
   const ledger = join(repo, 'openspec/changes/c/ledger.md'); mkdirSync(dirname(ledger), {recursive: true});
@@ -1129,6 +1143,13 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo], {env, cwd: repo});
   const fid = r.out.split('\n')[0].trim(), ft = existsSync(join(repo, 'follow-ups', `${fid}.md`)) ? readFileSync(join(repo, 'follow-ups', `${fid}.md`), 'utf8') : '';
   expect(p, r.status === 0 && ft.includes('route: pending\n'), `follow-up add does not write route: pending: ${r.err.split('\n')[0]}`);
+  // C7a D7: follow-up add takes a matching --idea and --action and ignores them; a different one is still refused; --help shows the session form
+  r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later2', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo, '--idea', 'one', '--action', 'idea.intent'], {env, cwd: repo});
+  expect(p, r.status === 0 && /--idea: ignored: matches the session's label/.test(r.out) && /--action: ignored: matches the session's label/.test(r.out), `follow-up add with matching --idea/--action: ${r.status} ${r.err.split('\n')[0]} | ${r.out}`);
+  r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later3', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo, '--idea', 'two'], {env, cwd: repo});
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --idea/.test(r.err), `follow-up add with another --idea: ${r.status} ${r.err.split('\n')[0]}`);
+  r = nodeRun('bin/follow-up.mjs', ['add', '--help'], {env, cwd: repo});
+  expect(p, r.status === 0 && !/--idea|--change|--action|--session|--base/.test(r.out.split('\n\nContract')[0].split('(add\'s --note-file')[0]) && /## Primary target/.test(r.out), `follow-up add --help in a session: ${r.status} ${r.out.slice(0, 400)}`);
   return p;
 });
 
@@ -1775,6 +1796,15 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   // the control: with the hook removed, the unready plan commits, so the refusal case would fail
   r = go(unready, {beforeCommit: null});
   expect(p, !r.error && r.commit && !/Osgk-Readiness/.test(G(unready.c.repo, ['log', '-1', '--format=%B', r.commit])), `without the hook: ${r.error ?? 'committed'}`);
+  // C7a D9 (Automated Evidence 9): trailing spaces, tabs and final blank lines of the change's Markdown are removed in the commit, one report line per file with its count; other files untouched
+  const ws = TASKS_OK.replace('\n', '  \t\n') + '\n\n\n';
+  x = setup('ws', {tasks: ws}); writeFileSync(join(x.c.F, 'notes.txt'), 'keep  \nthis\t\n\n');
+  r = go(x);
+  const wtip = G(x.c.repo, ['rev-parse', 'change/alpha']).trim(), wt = G(x.c.repo, ['show', `${wtip}:openspec/changes/alpha/tasks.md`]);
+  let chk = ''; try { G(x.c.repo, ['diff', '--check', `${wtip}^`, wtip, '--', '*.md']); } catch (e) { chk = e.stdout ?? String(e); }
+  expect(p, !r.error && r.commit === wtip && wt === TASKS_OK.replace(/\n+$/, '\n') && /^trailing whitespace removed: openspec\/changes\/alpha\/tasks\.md \(\d+ lines?\)$/m.test(r.output)
+    && G(x.c.repo, ['show', `${wtip}:openspec/changes/alpha/notes.txt`]) === 'keep  \nthis\t\n\n' && !/notes\.txt \(/.test(r.output.split('\n').filter(l => /^trailing/.test(l)).join('\n')) && chk === '',
+    `trailing whitespace stripped at plan written: ${r.error ?? r.output?.slice(0, 400)} | ${JSON.stringify(wt.slice(0, 120))} | check ${chk.slice(0, 120)}`);
   return p;
 });
 
