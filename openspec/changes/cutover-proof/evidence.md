@@ -221,3 +221,14 @@ The integrate report fix (remote line says deleted) was checked with `check-all`
 - **Blocked:** 7.1 (K1), and 7.2 to 9.3, which depend on it in order. No safe in-scope task remains.
 - **Options:** (a) wait for K1's acceptance and archive, then resume at 7.1 with a fresh executor; (b) none inside this plan.
 - **Recommendation:** (a).
+
+## 7.1 K1 accepted and merged (D23, "The wait")
+
+- **Supersedes** the "7.1 Blocked" entry above: K1 has since been accepted and archived on `main`.
+- **K1's archive path on `main`:** `openspec/changes/archive/2026-11-26-carry-v1-changes/` (at `main` commit `2f48d44b5`).
+- **Merge commit:** `3a956b81f` (`3a956b81fe903a2bf727ba7fb46001efaa64b6b0`), parents `2abfe4103` (this branch) and `2f48d44b5b7fca538af97d213ee112f031640484` (`main`). It is a merge commit, not a rebase. The one conflict was in the trace files; it was resolved by keeping both sides.
+- **Checks on the merge** (run on the staged merge before the commit; the tree did not change when committing):
+  - `node openspec-kit2/bin/check-all.mjs`: actions, complete, execute, framework, interface, records, server, session and trace all `ok`; `total 429.6 s on 4 cores, no failures`.
+  - `node openspec-kit2/bin/trace.mjs check`: `124 elements ... 0 problems`.
+  - `node openspec-kit2/bin/render.mjs --sizes`: every card and the reference sizes `ok` within budget.
+- **Limit:** the sweep commit for 7.2 is `2f48d44b5`. If `main` moves again before the freeze, 7.1 is repeated (task 7.2).
