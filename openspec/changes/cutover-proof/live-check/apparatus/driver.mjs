@@ -16,6 +16,8 @@
 //                                            OpenSpec CLI, the budget, and one trivial prompt to the pair (one session)
 //   node driver.mjs start <run>              rebuild (or keep T, for `start: after d`), the leftover branch, the checks, then
 //                                            `osgk session start --profile planner` with the brief's `open` message
+//   node driver.mjs stale-sessions [--dest <checkout>]   the open osgk-labelled sessions of the checkout (exit 1 when any); `start` refuses `stale-sessions` on them
+//   node driver.mjs clean-stale [--dest <checkout>]      stops and archives exactly those sessions, and nothing else
 //   node driver.mjs say <run> <key>          send the brief's message <key> with `osgk session send --by owner`
 //   node driver.mjs end <run>                the `after` snapshot, the session files, the command scan, the end state of
 //                                            the open sessions, close the run's sessions (the brief's `keep:` ones kept), verify.json
@@ -41,7 +43,9 @@ const KEEP = ['OSGK_PASEO_CLI', 'PI_CODING_AGENT_SESSION_DIR', 'PI_CODING_AGENT_
   'OSGK_DISPATCH_CALL_MS', 'OSGK_DISPATCH_STEP_MS', 'OSGK_OPENSPEC_CLI'];
 export const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => (!/^(PI_|PASEO_|OSGK_)/.test(k) || KEEP.includes(k)) && k !== 'BASH_ENV'));
 if (process.env.STUB_HOME) env.PASEO_HOME = join(process.env.STUB_HOME, 'paseo-home');
-const T = resolve(process.env.C7A_T ?? join(homedir(), 'Dev/paseo-remote-exec-v2'));
+// --dest <checkout> names the test checkout for this call (C7a D6: `stale-sessions` and `clean-stale` run against T or V)
+const DEST = process.argv.includes('--dest') ? process.argv[process.argv.indexOf('--dest') + 1] : null;
+const T = resolve(DEST ?? process.env.C7A_T ?? join(homedir(), 'Dev/paseo-remote-exec-v2'));
 const R = resolve(process.env.C7A_R ?? join(homedir(), '.cache/osgk-work/c7a-live'));
 const SOURCE = resolve(process.env.C7A_SOURCE ?? join(homedir(), 'Dev/paseo-remote-exec')), AT = process.env.C7A_AT ?? '46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b';
 const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
@@ -231,6 +235,26 @@ function closeEarlier() {
   const ws = (json(paseo('workspace', 'ls', '--json').out) ?? []).filter(w => inT(w) && /^(idea|change) \S+/.test(w.name ?? ''));
   return {sessions, workspaces: ws.map(w => ({id: w.workspaceId, name: w.name, ok: paseo('workspace', 'archive', w.workspaceId).ok}))};
 }
+// C7a D6: the sessions open in the checkout (T or V) that carry an osgk-* label and that the run did not start. Paseo's agent
+// store lists every label when it can be read (the real harness); otherwise (the stub harness) each label K writes is asked for.
+function osgkLabelled() {
+  const st = A.withPaseoCache(() => A.agentStore(env));
+  if (st) return new Set([...st.values()].filter(a => Object.keys(a.labels).some(k => k.startsWith('osgk-'))).map(a => a.id));
+  const ids = new Set();
+  for (const [k, vs] of Object.entries({'osgk-profile': ['planner', 'executor', 'worker', 'reviewer'], 'osgk-mode': ['GOVERNED', 'OPERATE', 'DIRECT', 'READ-ONLY']}))
+    for (const v of vs) for (const x of json(paseo('ls', '--all', '-g', '--json', '--label', `${k}=${v}`).out) ?? []) ids.add(x.id);
+  return ids;
+}
+export function staleSessions(mine = []) {
+  const lab = osgkLabelled(), own = new Set(mine);
+  return openInT().filter(x => lab.has(x.id) && !own.has(x.id));
+}
+const staleText = s => s.map(x => `${x.id} "${x.name ?? 'unnamed'}" (${x.status})`).join('; ');
+// stops and archives exactly the stale sessions, and nothing else
+export function cleanStale(mine = []) {
+  const stale = staleSessions(mine), done = stale.map(x => ({id: x.id, name: x.name, stop: paseo('stop', x.id).ok, archive: paseo('archive', x.id).ok}));
+  return {dest: T, cleaned: done, left: staleSessions(mine).map(x => x.id)};
+}
 function openInT() {
   const open = new Set((json(paseo('ls', '-g', '--json').out) ?? []).map(x => x.id));
   return (json(paseo('ls', '--all', '-g', '--json').out) ?? []).filter(x => inT(x) && open.has(x.id)).map(x => ({id: x.id, name: x.name ?? null, status: String(x.status ?? '').toLowerCase(), archived: !!x.archived}))
@@ -342,6 +366,10 @@ export async function start(name) {
   const b = brief(name), dir = dirOf(name);
   if (existsSync(join(dir, 'run.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
   if (budget().sessions.length >= BUDGET) throw new Error(`the session budget is spent: ${budget().sessions.length} of ${BUDGET}`);
+  if (b.start === 'rebuild' || b.start === 'at-ref') {
+    const stale = staleSessions();
+    if (stale.length) throw new Error(`stale-sessions (stop): ${stale.length} open session(s) in ${T} carry an osgk label that this run did not start: ${staleText(stale)}. Nothing was started. Close exactly these with: node ${fileURLToPath(import.meta.url)} clean-stale --dest ${T}`);
+  }
   mkdirSync(dir, {recursive: true});
   const prep = {start: b.start};
   if (b.start === 'rebuild' || b.start === 'at-ref') prep.closedEarlier = closeEarlier();
@@ -485,11 +513,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const [verb, x, y] = process.argv.slice(2);
   try {
     if (verb === 'rebuild') console.log(JSON.stringify(rebuild()));
+    else if (verb === 'stale-sessions') { const s = staleSessions(); console.log(JSON.stringify({dest: T, stale: s})); process.exit(s.length ? 1 : 0); }
+    else if (verb === 'clean-stale') { const o = cleanStale(); console.log(JSON.stringify(o)); process.exit(o.left.length ? 1 : 0); }
     else if (verb === 'readiness') { const o = await readiness(); process.exit(o.pass ? 0 : 1); }
     else if (verb === 'start' && x) await start(x);
     else if (verb === 'say' && x && y) await say(x, y);
     else if (verb === 'end' && x) { const v = await end(x); process.exit(v.pass ? 0 : 1); }
     else if (verb === 'verify' && x) { const {verify} = await import('./verify.mjs'), v = verify(resolve(x)); writeFileSync(join(resolve(x), 'verify.json'), JSON.stringify(v, null, 2) + '\n'); for (const r of v.rows) console.log(`${r.pass ? 'ok  ' : 'FAIL'} ${r.row} ${r.detail}`); process.exit(v.pass ? 0 : 1); }
-    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 26).map(l => l.slice(3)).join('\n')); process.exit(2); }
+    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 28).map(l => l.slice(3)).join('\n')); process.exit(2); }
   } catch (e) { console.error(`driver: ${e.message}`); process.exit(1); }
 }

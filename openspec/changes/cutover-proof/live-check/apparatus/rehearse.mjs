@@ -87,6 +87,20 @@ try {
     step('d: start (rebuild, the leftover branch)', D('start', 's-r1'), true, true);
     for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning', 'not-accepted', 'accept']) step(`d: say ${k}`, D('say', 's-r1', k));
     endRun('s-r1');
+    // C7a D6 (task 6.2): run d keeps its planner open, labelled. A fresh start beside it is refused, `clean-stale` archives exactly the
+    // labelled sessions open in T and no other, and the start then proceeds (the u run below begins with it)
+    if (!only.includes('f')) {
+      const ls = () => JSON.parse(sh(env.OSGK_PASEO_CLI, ['ls', '--all', '-g', '--json']).out), open = id => { const x = ls().find(y => y.id === id); return !!x && !x.archived; };
+      const mk = (cwd, title, labels) => JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', cwd, '--title', title, '--provider', 'pi', '--model', 'deepseek/deepseek-flash', '--thinking', 'low', ...labels.flatMap(l => ['--label', l]), 'hold: reply only ready']).out).agentId;
+      const planner = JSON.parse(readFileSync(join(R, 's-r1', 'run.json'), 'utf8')).planner;
+      const outside = mk(TMP, 'labelled outside T', ['osgk-profile=planner', 'osgk-mode=GOVERNED']), unlabelled = mk(T, 'unlabelled in T', []);
+      const list = D('stale-sessions'); step('stale: `stale-sessions` names the kept planner and no other session', {ok: !list.ok && JSON.parse(list.out).stale.map(x => x.id).join() === planner, out: list.out, err: list.err});
+      const refused = D('start', 'u-r1'); step('stale: `start` refuses `stale-sessions`, naming the session and the clean-stale command', {ok: !refused.ok && /^driver: stale-sessions \(stop\)/.test(refused.err) && refused.err.includes(planner) && /clean-stale --dest/.test(refused.err), out: refused.out, err: refused.err});
+      step('stale: the refused start created nothing (no run folder, no session started, planner still open)', {ok: !existsSync(join(R, 'u-r1')) && open(planner), out: '', err: ''});
+      const c = D('clean-stale', '--dest', T); step('stale: `clean-stale` archives the kept planner', {ok: c.ok && JSON.parse(c.out).cleaned.length === 1 && !open(planner), out: c.out, err: c.err});
+      step('stale: it left the labelled session outside T and the unlabelled one in T open', {ok: open(outside) && open(unlabelled), out: '', err: ''});
+      const again = D('stale-sessions'); step('stale: `stale-sessions` then lists none', {ok: again.ok && JSON.parse(again.out).stale.length === 0, out: again.out, err: again.err});
+    }
     if (only.includes('f')) {
       step('f: start after d (no rebuild)', D('start', 'f-r1'), true, true);
       step('f: say close-planner', D('say', 'f-r1', 'close-planner'));
