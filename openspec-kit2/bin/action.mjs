@@ -174,7 +174,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     const {label: _l, name: _n, ...kept} = state ?? {};   // the profile and the stored state stay (G8)
-    return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname, ...(pk ? {unit: pk.ids.join(',')} : {})}, {name: sname, env});
+    return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname, ...(pk ? {unit: pk.ids.join(',')} : {})}, {name: sname, env, prev: label});   // task 3.6: prev, so a planner's idea-to-change move renames its workspace
   };
   let warning;
   try { ({warning} = profile === 'planner' ? claimPlanner(place.primary, target, claim, {env}) : claim()); }

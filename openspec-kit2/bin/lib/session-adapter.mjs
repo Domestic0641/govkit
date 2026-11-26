@@ -355,6 +355,22 @@ export function workspaceFor({project, folder, title}, env = process.env, {make 
   const r = paseo(['workspace', 'create', '--isolation', 'local', '--path', folder, '--project', project.id, '--title', title, '--json'], env), w = r.ok ? json(r) : null;
   return w?.workspaceId ? {ok: true, id: w.workspaceId, made: true} : {ok: false, code: 'workspace-create-failed', detail: r.err.split('\n')[0] || 'workspace create failed'};
 }
+// The open workspace that holds a session, from Paseo's agent record (task 3.6: the completion worker joins its planner's
+// workspace, whatever its title). {ok, id} or {ok: false, detail}; found, never made.
+export function workspaceOfAgent(reference, env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
+  let id = null;
+  try {
+    for (const folder of readdirSync(root, {withFileTypes: true})) {
+      if (!folder.isDirectory()) continue;
+      try { const a = JSON.parse(readFileSync(join(root, folder.name, `${reference}.json`), 'utf8')); if (a.id === reference && !a.archivedAt) { id = a.workspaceId ?? null; break; } } catch {}
+    }
+  } catch {}
+  if (!id) return {ok: false, detail: `no open agent record of ${reference} names a workspace`};
+  const list = json(paseo(['workspace', 'ls', '--json'], env));
+  if (!Array.isArray(list)) return {ok: false, detail: 'the workspace list cannot be read'};
+  return list.some(w => w.workspaceId === id) ? {ok: true, id} : {ok: false, detail: `the workspace ${id} of ${reference} is not open`};
+}
 // The existing workspace of a folder, for a title-only start (no target): found, never made. Paseo puts a session
 // started with no --workspace in the caller's workspace, so a title-only start names the folder's own.
 // {ok, id} or {ok: false, code, detail}.

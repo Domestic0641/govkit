@@ -1686,7 +1686,13 @@ await group(34, 'the completion worker: session start --profile worker --action 
   expect(p, r.result === 'refused' && codes(r).includes('no-acceptance'), `the completion worker before the owner's yes: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
   mkdirSync(join(wt, 'openspec/changes/alpha'), {recursive: true});
   writeFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), '# 4 · acceptance · change.complete / pending\n\nentry: 4\nkind: acceptance\nrecord: change-ledger\nchange: alpha\napproved: yes\n\n## Approval\nyes.\n');
+  // task 3.6: the planner's workspace still carries its idea title; the worker joins it rather than making `change alpha`
+  h.addWorkspaces([{workspaceId: 'wks_planner', project: 'repo', name: 'idea alpha-idea', isolation: 'local', cwd: repo}]);
+  mkdirSync(join(root, '.paseo', 'agents', 'p'), {recursive: true});
+  writeFileSync(join(root, '.paseo', 'agents', 'p', 'boss.json'), JSON.stringify({id: 'boss', cwd: repo, workspaceId: 'wks_planner', archivedAt: null}));
   r = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  const joined = (() => { try { const d = h.data(); return {ws: d.agents[r.reference]?.workspace, made: d.workspaces.filter(w => w.name === 'change alpha').length}; } catch { return {}; } })();
+  expect(p, joined.ws === 'wks_planner' && joined.made === 0, `the completion worker joins its planner's workspace: ${JSON.stringify(joined)}`);
   const placed = (() => { try { return h.data().agents[r.reference]?.cwd; } catch { return null; } })();
   expect(p, r.result === 'started' && realpathSync(placed ?? '/') === realpathSync(repo), `the completion worker's start in the primary checkout: ${r.result} ${JSON.stringify(r.problems ?? '')} ${placed}`);
   const again = start(['--covered-by', 'change.complete owner-acceptance yes']);

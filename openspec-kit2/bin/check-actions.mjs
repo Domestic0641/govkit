@@ -1738,6 +1738,21 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
   expect(p, !r.error && /^label replaced: mode: GOVERNED · target: idea one · action: change\.propose\nlabel now: mode: GOVERNED · target: change alpha · action: change\.write\n/.test(r.output ?? ''), `the label move: ${r.error ?? r.output?.slice(0, 300)}`);
   expect(p, now?.label?.target === 'change alpha' && now.label.action === 'change.write' && now.profile === 'planner' && now.startedBy === 'boss-1' && now.freshFor === 'idea-ledger #4', `the stored state: ${JSON.stringify(now)}`);
   expect(p, G(c.repo, ['rev-parse', 'change/alpha']).trim() === c.ap, 'the start committed something (G4)');
+  // task 3.6: under Paseo, the planner's label move from idea to change renames its workspace (the write passes prev)
+  { const cw = scratchChange(join(TMP, 'g22-ws'), {design}), ref = 'sess-22-ws', dir = join(TMP, 'g22-ws-paseo'); mkdirSync(dir, {recursive: true});
+    const F = join(dir, 'data.json'), bin = join(dir, 'paseo');
+    writeFileSync(F, JSON.stringify({ws: [{workspaceId: 'w1', project: 'prj', name: 'idea one', cwd: cw.wt}]}));
+    writeFileSync(bin, `#!/usr/bin/env node\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
+      + `if(a[0]==='inspect')o=JSON.stringify({Id:a[1],Cwd:${JSON.stringify(cw.wt)}});else if(a[0]==='workspace'&&a[1]==='ls')o=JSON.stringify(d.ws);`
+      + `else if(a[0]==='workspace'&&a[1]==='rename'){d.ws.find(w=>w.workspaceId===a[2]).name=a[3];fs.writeFileSync(F,JSON.stringify(d))}`
+      + `else if(a[0]==='ls')o=JSON.stringify([{id:${JSON.stringify(ref)},cwd:${JSON.stringify(cw.wt)}}]);\nif(o)console.log(o);\n`);
+    chmodSync(bin, 0o755);
+    const env = {...labelled(join(TMP, 'g22-s-ws'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, cw.wt), OSGK_OPENSPEC_CLI: cw.os.bin, PASEO_AGENT_ID: ref, OSGK_PASEO_CLI: bin, OSGK_PASEO_TIMEOUT_MS: '20000'};
+    const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+    const sw = {env, me: A.caller(env)};
+    A.store(sw.me, {label: {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, profile: 'planner'}, {env});
+    const rw = st(cw, sw), named = JSON.parse(readFileSync(F, 'utf8')).ws[0].name;
+    expect(p, !rw.error && named === 'change alpha' && /workspace renamed: idea one → change alpha/.test(rw.output ?? ''), `the planner's workspace follows its label to the change: ${rw.error ?? named} ${rw.output?.slice(0, 300)}`); }
   // task 3.3: the run block (the chain at the tip, the artifact paths), the two facts, the open items; the list of what to read is gone
   const card = A0 => readFileSync(join(A.requestDir(s.me.reference, s.env), D.newestCard(A.requestDir(s.me.reference, s.env))), 'utf8');
   let k = card();
