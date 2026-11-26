@@ -57,7 +57,7 @@ D9 is the specification.
 - [x] 5.2 Build T at `~/Dev/remote-exec-carry` with the fixture commit (sizes, the review threshold and its reason contents in the testing guidance, one allowed large test), create its Paseo project and workspace, and record readiness in `R/readiness/`. Proof: `test-env check` passes, Pi trust included (else stop, D9); the DeepSeek pair resolves and answers (else stop and ask the owner, D9); the readiness items of D9 hold; the budget count is zero. Depends on: 5.1.
 - [x] 5.3 Run L4 and L3. Proof: each run's verdict from `verify.mjs`, with the sessions counted (L3, L4). Depends on: 5.2.
 - [x] 5.4 Run L2 and L1. Proof: each run's verdict, with the sessions counted (L1, L2). Depends on: 5.2.
-- [ ] 5.5 For a failed run: correct the card wording, observation wording included (with its trace rows and checks, as in group 3), and repeat that run alone, at most twice in all. A third failure stops the work and returns to the planner. Proof: every run kept in R with its verdict; the final budget count, at most 10. Depends on: 5.3, 5.4.
+- [x] 5.5 For a failed run: correct the card wording, observation wording included (with its trace rows and checks, as in group 3), and repeat that run alone, at most twice in all. A third failure stops the work and returns to the planner. Proof: every run kept in R with its verdict; the final budget count, at most 10. Depends on: 5.3, 5.4.
 
 - [ ] 5.6 Close T's sessions, remove its Paseo workspace and project, and delete T (D9). Proof: `paseo` lists neither, and the folder is gone. Depends on: 5.5.
 
