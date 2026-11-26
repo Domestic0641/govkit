@@ -58,3 +58,10 @@ Added: `localOnlyGrant` (whitespace-collapsed, empty = none), D2's stop text for
 **Deviations while doing it, so the record is faithful.** (a) The first `overlay` call named `--kit openspec-kit2` (the wrong folder; T's installed kit is `.openspec-kit2`) and failed with "model-roles.yaml does not exist"; `origin` and `record-fixture` then ran once on the pre-overlay commit `e724a533b…`, so (b) the stale bare origin that the first `origin` call had just made (tip `e724a533b…`, not the earlier run's) was deleted and made again after the overlay, and `record-fixture` ran again. The older origin (tip `26ae6c129…`) was the previous run's, replaced by the first rebuild because `build --replace` had dropped its marker. The final state is the one in steps 1–5; nothing from the failed order remains.
 
 **Model roles** (`./osgk model-roles … --tier <t> --json`, run in T; `evidence/model-role-reads.log`): 4 profiles (`planner`, `worker`, `executor`, `reviewer`) + `reviewer` with `stage-1-plan-review` + `reviewer` with `stage-1-change-review` + `user-selected` with `live-check`, each at `default`, `first-line` and `extraordinary` = 21 reads, every one `deepseek/deepseek-flash` / `low`.
+
+## 3.2 Readiness (D7, without `driver readiness`)
+
+- `test-env.mjs check` and the 21 model-role reads: recorded at 3.1 (every line `ok`; every role and tier `deepseek/deepseek-flash` / `low`).
+- `node A/driver.mjs stale-sessions`: `{"dest":"/home/ubuntu/Dev/paseo-remote-exec-v2","stale":[]}`, exit 0. No `clean-stale` was needed.
+- `OSGK_OPENSPEC_CLI=/home/ubuntu/.local/bin/openspec` (resolves to the pinned runtime; `--version` read once: `1.14.1`). Every `start`/`say` command is run with it set.
+- `R/budget.json` (`~/.cache/osgk-work/c7a-live/budget.json`): limit 24, 13 sessions counted (run `u-v1` and run `u`), so 11 remain, as D7 says: 13 of 24.
