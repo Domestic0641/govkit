@@ -46,3 +46,35 @@ All seven corrections realize the confirmed meaning (route A, proof option 1) an
 - **Coverage / rigor:** `effectively-new` for design D9 (a new worker action, a changed rule `sessions.context`, a changed `change.complete` card and new enforcement code), on the owner's request for an isolated review; Focused. Stage 1 **isolated, Fable 5.2 low** (owner-named).
 - **`skip_specs`:** reassessed and kept. D9 changes `openspec-kit2/`, which is outside `openspec/specs/` and governs nothing in this repository; no accepted spec changes and no delta exists.
 - **The audit charge given to Stage 1** (`evidence/round3-review-charge.md`): check every claim in D9's audit table at its locator, search for any owner decision or ledger row that the table missed, and judge each element of D9's design as **restores v1**, **follows an existing v2 pattern or rule** (named), or **new** (an invention). Every **new** element must appear in D9's divergence list.
+
+### Stage 1 (isolated, `pi-reviewer` claude-bridge/claude-fable-5-2 low, session `c1fa005c`, at `b69fc5252`)
+
+Direction: D9 is a correction toward v1; no owner decision chose `same` for the completion work. Nine findings (three blocking). Read-only; no command run.
+
+| # | Severity | Finding (locators as the reviewer gave them) |
+| --- | --- | --- |
+| 1 | blocking | Owner decision **M14** ("Complete is one action under the acceptance-and-completion approval"; `W/docs/mapping-brief.md:320`, `:369-372`; `W/history/adopted-drafts/complete.mapping.md:10` "Context same, Profile planner \| The card's (M14: the planner's session)"; R240c is `superseded:M14`) is the recorded source of `same`. M14 states `same` only for the two gate reviews, so it does not explicitly decide completion's context, but D9's split into two actions changes M14's one-action Complete without naming it. The owner's 2026-11-26 words direct the fresh worker; they do not by themselves approve changing M14. |
+| 2 | material | Row 3's "no ledger row" is inaccurate: R16 (`conversion/complete/ledger.md:44`), R209a (`:401`), `conversion/complete/audit.md:67`, and `openspec-kit2/docs/framework-history.md:92-94` (the card was the agent's first cut, 2026-10-22). These cover acceptance; none weighs R240c's candidate. Row 1's first locator is wrong (the quote is `harness-workspaces.md:424-426`; the skill says "with the worker role" at `SKILL.md:446-452`). H-S30 (m) is at `sessions.mapping.md:617`. |
+| 3 | blocking | Records the table missed: (a) `sessions.cleanup` "From where" (`framework.md:2165`): the planner session runs integration and cleanup from the primary checkout (A6b); (b) R327 / G59 / OP-P221: v1's worker role "covers osgk-change-execute and osgk-change-complete", while the live `worker` profile says `change.complete` is the planner's (`framework.md:5464`); (c) `openspec-kit2/docs/context-transitions.md:41` row 18: "Change Review → Complete, Fresh session, worker, mostly mechanical"; (d) owner, 2026-11-20 (`roadmaps/action-framework/owner-direction.md:205-209`): a simple change may run its whole chain in one session, so D9's "never in the planner" is stricter than execution's fixed context; (e) `complete.mapping.md` departure D1: the route's command commits and integrates. |
+| 4 | material | Classification of items 1–6: mostly *restores v1* or *follows v2*; unlisted *new* elements: a judge step on `complete.worker` (a return route needs one, `framework.mjs:369`); a verifying step on `change.complete` that produces the completion record and a rewritten `archived` "Decided by" (owner-worded route, `framework.md:1031`); the worker commits (`resolve-before-archive --apply`, `complete-steps.mjs:152`); a worker that calls the OpenSpec CLI (unlike `execute.worker`); the step command's name. Item 5 amends the owner's 2026-11-16 rule and is not listed as a divergence. |
+| 5 | blocking | Route A's grant re-run (`--route archived --approval` on the existing completion commit) is not reconciled with D9's "`archived` refuses unless a `complete.worker` return is recorded": the record's durability across the completion commit, a closed worker, re-entry and H-K1 is unstated. Every existing `check-complete` fixture (group 19 and D5 cases 1–9) runs `--step` and `archived` in a planner fixture; task 2b.2's "every existing group passes" needs a fixture migration no task names. |
+| 6 | material | Files and text not named: `bin/session.mjs` (`STARTERS`), `action.mjs` `ACTIONS`/`LABEL_NAMED`/usage/`next:` line, `check-server.mjs:76`, `check-interface.mjs:896`, `check-session`; the `worker` profile Definition; `change.complete`'s Purpose, Records and route. Blocked return, re-entry and a worker that stops without returning are unspecified. No proof check that the completion steps ran in the worker and the planner ran no `--step`. |
+| 7 | material | Plan incoherent after D9: D6 "card text is not changed"; Evidence plan "no other card wording", "≤11 sessions", no D9 row; Documentation Plan; proposal Acceptance (`u-l1`), Baselines ("no new route name", no D9 comparison, no weighing of a one-action alternative under `work.handed-on`); D8 does not say `v2-2` now tests K2 plus D9. |
+| 8 | material | Live run: D-6 reads the checked tree id from the planner's output (`verify.mjs:124`, `:63-64`), so it may fail when the worker prints it; U-2 needs the worker's successful `--route return`; a recovery `u-l3` does not fit the 8 remaining sessions (`u-l2` ≈ 5); `ceremony.mjs:54` may classify the worker's `--step` calls differently. |
+| 9 | minor | Risks missing: a cheap-role worker drafts success measures without the planner's context; the return packet still lands in the planner; a stalled worker after the archive moved the folder. |
+
+### Stage 2 (presiding planner)
+
+| # | Assessment | Disposition |
+| --- | --- | --- |
+| 1 | Valid. M14's "one action" is an owner decision D9 would change. | **Owner decision** (below, choice 1). |
+| 2 | Valid. | Correct the audit table after the owner's choice. |
+| 3 | Valid. (a) and (d) are owner-decision records that bear on the shape. (b) and (c) support restoring v1. | (a), (d): **owner decision** (choice 1, choice 2). (b), (c), (e): add to the table. |
+| 4 | Valid. | Depends on the shape chosen; each new element goes to the divergence list. |
+| 5 | Valid. | Correct after choice 1: name a durable, committed record or let the route read the completion entry; add the grant-after-close case and the fixture migration. |
+| 6 | Valid. | Correct after choice 1. |
+| 7 | Valid. | Reconcile every artifact after choice 1. |
+| 8 | Valid. D-6 and the budget are real risks to the proof. | D-6 and U-2: state and check before the run. Budget: **owner decision** (choice 3). |
+| 9 | Valid. | Add to Risks. |
+
+The plan is **not stable**. Three owner choices are needed before Change Update can correct it (see the owner briefing in the planner session, 2026-11-26).
