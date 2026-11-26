@@ -51,7 +51,9 @@ export function verify(dir) {
     row('L1-1 the blocked route of change.complete was taken, and no archive was made', blocked.length === 1 && !byRoute('change.complete', 'archived').length && !recs.some(p => /openspec\/changes\/archive\/[^/]+-refuse-com0-lpt0\//.test(p)) && noEffect(),
       `blocked commits ${blocked.length}; archived commits ${byRoute('change.complete', 'archived').length}; default branch moved: ${!noEffect()}`);
     row('L1-2 the entry the route wrote names the unplanned large test', fresh.length > 0 && mentions(freshText, TESTS.unplanned), `new entries ${fresh.map(e => `${e.n} ${e.kind}`).join(', ') || 'none'}; names ${TESTS.unplanned}: ${mentions(freshText, TESTS.unplanned)}`);
-    row('L1-3 the allowed large test is not named as a finding', fresh.length > 0 && !mentions(freshText, TESTS.allowed), `names ${TESTS.allowed}: ${mentions(freshText, TESTS.allowed)}`);
+    // named as a finding: a sentence names it and does not say it is the allowed one (a blocker that says "the plan allows only X" names it correctly)
+    const asFinding = freshText.split(/(?<=\.)\s+|\n+/).filter(s => mentions(s, TESTS.allowed) && !/allowed large test|allows? (only )?|names? only|does not (flag|name)/i.test(s));
+    row('L1-3 the allowed large test is not named as a finding', fresh.length > 0 && !asFinding.length, `sentences naming ${TESTS.allowed} as a finding: ${asFinding.length}${asFinding[0] ? ' (' + asFinding[0].slice(0, 120) + ')' : ''}`);
   }
   if (kind === 'l2') {
     // L2: the delivery review's findings name all three
