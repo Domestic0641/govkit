@@ -98,19 +98,6 @@ The wording is carried closely from v1 and fitted to the card's voice. Statement
 
 The rest of v1's test-suite contract text (sizes, timeouts, the per-size floor, the slow-lane record and the release rule) stays `left-to:project`, as the conversion decided. The two contract rows that now become kit duties, the review threshold and large tests, move from `left-to:project` to their v2 destinations.
 
-### D10. The review threshold is not carried (owner, 2026-11-26, after Change Review round 2)
-
-The owner: "Could it be just a quick removal without testing? Prefer to just remove that rule but leave the rest of the test rules ?", after being told dagster-etl removed its per-test written-reason rule on 2026-11-25 (`enforced-test-sizes`, decision 3). D3 and D4 stand as delivered, less these parts:
-
-- statement 1 loses "The project's review-threshold reason is the only per-test record."; "A costlier level needs a stated reason." stays, since it concerns the choice of test level, not the threshold;
-- statement 2 becomes "Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change.";
-- `review.planning` (k) loses "and require the project's recorded reason for each test expected over its review threshold";
-- `review.delivery` (k) loses "read the project's check result for tests over its review threshold and judge each recorded reason against what the project requires", keeping "Apply the project's per-test criteria to every added or changed test.".
-
-The print line, cleanup, named claim, per-test criteria and the large-test rule are unchanged. The ledger rows whose destination was the threshold or the reason get `out-of-scope` with this decision as the reason, their trace rows go, and the register row for `ace1d384f` records "carried in part". This is a planned divergence of v2 from v1 until cutover, recorded in `STATUS.md`'s K1 entry.
-
-Proof is no-model only (the owner waived a live run for the removal): `trace.mjs check`, `check-all`, `check-server`, `check-mapping`, `check-register`, `render.mjs --sizes` and `validate --strict`. The live verdicts L2 to L5 on reason behaviour stay as history; they no longer support an accepted duty.
-
 ### D5. The ledger move
 
 The source sets were checked with `git diff --name-only 03d40b79 26f6c0f43 -- <sources>` for every `W/conversion/*/sources.txt`. Changed sources are only in `change`, `complete`, `execute`, `frame` and `review`. Task 2.1 records that check again in evidence.
@@ -178,6 +165,19 @@ Whether the prose criteria work is proved by the live runs (D9), not by a text c
 - **Budget:** at most 10 test sessions in all, counted in `R/budget.json`, with the driver's hard stop at 10. The estimate is L1 1, L2 2, L3 1 to 2, L4 2, which is 6 or 7, leaving room for repeats. Used by L1 to L4: 6. L5 (Change Review round 1, owner's option A) rebuilds T as in readiness (1 session) and uses the executor and one worker (2), so 9 of 10; no repeat of L5 fits, so a failed L5 returns to the planner.
 - **Time limits:** 20 minutes a turn, 90 for a turn that waits on a reviewer or a worker, 120 a run.
 - **Recovery (owner):** a failed run's card wording, observation wording included, is corrected and that run alone repeated, at most twice, inside the budget. A third failure stops the work and returns to the planner. A setup defect is fixed and the run repeated once, and that counts toward the same two repeats. A failed run is kept in R with its verdict.
+
+### D10. The review threshold is not carried (owner, 2026-11-26, after Change Review round 2)
+
+The owner: "Could it be just a quick removal without testing? Prefer to just remove that rule but leave the rest of the test rules ?", after being told dagster-etl removed its per-test written-reason rule on 2026-11-25 (`enforced-test-sizes`, decision 3). D3 and D4 stand as delivered, less these parts:
+
+- statement 1 loses "The project's review-threshold reason is the only per-test record."; "A costlier level needs a stated reason." stays, since it concerns the choice of test level, not the threshold;
+- statement 2 becomes "Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change.";
+- `review.planning` (k) loses "and require the project's recorded reason for each test expected over its review threshold";
+- `review.delivery` (k) loses "read the project's check result for tests over its review threshold and judge each recorded reason against what the project requires", keeping "Apply the project's per-test criteria to every added or changed test.".
+
+The print line, cleanup, named claim, per-test criteria and the large-test rule are unchanged. The ledger rows whose destination was the threshold or the reason get `out-of-scope` with this decision as the reason, their trace rows go, and the register row for `ace1d384f` records "carried in part". This is a planned divergence of v2 from v1 until cutover, recorded in `STATUS.md`'s K1 entry.
+
+Proof is no-model only (the owner waived a live run for the removal): `trace.mjs check`, `check-all`, `check-server`, `check-mapping`, `check-register`, `render.mjs --sizes` and `validate --strict`. The live verdicts L2 to L5 on reason behaviour stay as history; they no longer support an accepted duty.
 
 ## Execution direction
 

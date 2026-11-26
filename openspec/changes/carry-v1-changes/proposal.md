@@ -51,7 +51,7 @@ No commit is provisionally "carried by reuse", because v2 ports v1's helpers rat
 - **Register:** a section "Drift register: 03d40b79 → 26f6c0f43" in `roadmaps/action-framework-conversion/workspace/conversion/drift/register.md`.
 - **Ledgers:** the checkpoint move of the affected ledgers (`change`, `execute`, `review`, `complete`, `frame`) and a header move for the others, under `workspace/conversion/`.
 - **v2 text** (`openspec-kit2/framework.md`):
-  - the rule `verification.proportionate-tests` gains the named-claim sentence, the per-test criteria, the cleanup duty and the large-test rule (the review threshold and its reason removed after Change Review round 2, decision 6);
+  - the rule `verification.proportionate-tests` gains the named-claim sentence, the per-test criteria, the cleanup duty and the large-test rule (the review threshold and its reason removed after Change Review round 2, decision 5);
   - `review.planning` and `review.delivery` gain the per-test criteria and the large-test criterion;
   - `change.execute` (`do-here`) and `execute.worker` ("Carry it out") gain one line that prints the rule before a test is added or changed, and the large-test criterion;
   - `change.complete`'s `ready-to-archive` gains the added-test observation and one Blocked-if condition.
