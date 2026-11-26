@@ -53,7 +53,7 @@ D6 is the specification.
 
 D9 is the specification.
 
-- [ ] 5.1 Copy and adapt R2b's apparatus into `<C>/live-check/apparatus/` (D9's list, `patterns.json` included, without `ceremony.mjs` or the calibration read) and write the briefs `run-l1.md` to `run-l4.md`, each with its starting state and pass rows. Proof: `rehearse.mjs` plays every run on the stub harness with no model, and the scan's self-tests pass. Depends on: 3.3.
+- [x] 5.1 Copy and adapt R2b's apparatus into `<C>/live-check/apparatus/` (D9's list, `patterns.json` included, without `ceremony.mjs` or the calibration read) and write the briefs `run-l1.md` to `run-l4.md`, each with its starting state and pass rows. Proof: `rehearse.mjs` plays every run on the stub harness with no model, and the scan's self-tests pass. Depends on: 3.3.
 - [ ] 5.2 Build T at `~/Dev/remote-exec-carry` with the fixture commit (sizes, the review threshold and its reason contents in the testing guidance, one allowed large test), create its Paseo project and workspace, and record readiness in `R/readiness/`. Proof: `test-env check` passes, Pi trust included (else stop, D9); the DeepSeek pair resolves and answers (else stop and ask the owner, D9); the readiness items of D9 hold; the budget count is zero. Depends on: 5.1.
 - [ ] 5.3 Run L4 and L3. Proof: each run's verdict from `verify.mjs`, with the sessions counted (L3, L4). Depends on: 5.2.
 - [ ] 5.4 Run L2 and L1. Proof: each run's verdict, with the sessions counted (L1, L2). Depends on: 5.2.
