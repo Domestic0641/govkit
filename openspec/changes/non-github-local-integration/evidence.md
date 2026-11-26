@@ -126,3 +126,43 @@ By `claude-bridge/claude-opus-5-5` low, on the owner's "approve" (`plan-review.m
 - **Finding 10** is accepted as delivered and was not changed.
 - **Proof.** `node bin/check-complete.mjs --only=22,23,24`: 3 groups, 0 problems. `node bin/trace.mjs check`: 0 problems. `node bin/render.mjs --sizes` (`evidence/2b6-sizes.log`): every figure `ok` (`idea.intent` 39,979 of 40,000; `change.complete` 84,037 of 89,000; designed 464,311 of 483,000; in full 633,890 of 653,000). `node bin/check-all.mjs` (`evidence/2b6-check-all.log`): `total 695.4 s on 4 cores, no failures`, exit 0.
 - **Commit.** `2478504955159e61424720f231b3d89cc0587848` on `change/non-github-local-integration` holds 2b.6. Its `openspec-kit2/` is the new K for the live runs (2b.7, then 3.3b).
+
+## 2b.7 Quick completion check (owner: "Appprve"; place and Paseo setup: "approve")
+
+**Setup.** Built by `/tmp/smoke-build/build.mjs` (not committed):
+- **Project:** `~/Dev/alpha-notes`. The place moved from `~/.cache/osgk-work/completion-smoke/` with the owner's approval, because Pi trusts only folders under `~/Dev`.
+- **Kit:** K at `247850495`, installed by `test-env.mjs build`, with C7a's `v1-env.mjs overlay` (DeepSeek Flash low for every role; `launch-approval: ask-on-escalation`) and `v1-env.mjs origin`.
+- **Remote:** a bare origin at `~/.cache/osgk-work/completion-smoke/origin.git`, which is not GitHub.
+- **Paseo:** project `prj_4d6fb3e8dd038ac1`, workspace `wks_0a813eb5224591be`.
+- **The change:** `smoke-ng`, at `delivery passed`, with records written in check-complete's fixture format. Publication policy `balanced`.
+
+**Sessions** (4, on DeepSeek Flash low; outside the C7a budget):
+- planner `5e33ce16`;
+- worker `53f97f99`;
+- worker `ff82147c`.
+
+The planner answered for the owner: "1. Yes: I accept the delivery and approve completion. Cleanup: take your recommendation for each item. 2. Yes: I grant the local-only integration of smoke-ng: merge into local main and push nothing."
+
+**What held:**
+- The planner presented acceptance (review result, done items, follow-ups, the cleanup list, the not-GitHub stop to come), and then drafted the acceptance entry.
+- It started the worker with D9's exact command, `--place` the primary checkout, `--covered-by "change.complete owner-acceptance yes"`.
+- Worker `53f97f99` ran every step and the `archived` route. Completion commit `1237ce9` carries `Osgk-Session: worker`. The route stopped at `policy (stop)` with `not-github`, and nothing was merged.
+- The worker returned the stop to the planner (`osgk session return`). The planner relayed the owner's words.
+- Worker `53f97f99` had already closed itself, so the planner started a fresh worker `ff82147c`, carrying the owner's words in `--task-file /tmp/… --task-by owner`. The fresh worker ran `--route archived --approval "<words>"`.
+- **The merge:** `ee05c85`, with parents `995e6c3` and `4d388fa`, and a trailer `Osgk-Local-Only-Grant: I grant the local-only integration of smoke-ng: merge into local main and push nothing.`
+- **The remote:** `origin` `main` is unchanged at `995e6c3`; nothing was pushed.
+- **Cleanup:** the branch `change/smoke-ng` and its worktree were removed, and the primary checkout is clean.
+- The worker returned its report. The planner closed nothing that was not finished; it was itself stopped by the planner of this change at the end.
+
+**What failed or diverged:**
+1. **A second completion commit (defect).** The fresh worker's run block printed `next: … --route archived`, but the worker ran `--step links-and-integration-check` and `--step record-completion` again. The kit allowed both. `record-completion` drafted a successor completion entry (entry 6 after entry 5), and the route committed it as a second completion commit, `4d388fa` on top of `1237ce9`, before merging. D9 item 4 and D5 case 7 say the re-run makes no second commit. The steps and `record-completion` do not refuse once a completion commit exists. This needs a code fix before `u-l2`.
+2. **The worker closed itself** (`osgk session close`) after returning. So the resume path of D9 item 4 (answer sent to the same worker) was unavailable, and D9 item 5 ("the planner closes the worker") did not hold. The fresh path worked.
+3. **The grant given at acceptance was not used by the first worker.** The planner recorded it in the acceptance entry, but the first route ran without `--approval`. That cost one stop and one more worker. This is by design (the grant answers the stop), but the planner's early question made it redundant.
+4. **Host software (setup fault).** `paseo run` does not pass `OSGK_OPENSPEC_CLI` to a daemon-started session. The planner found OpenSpec 1.8.0 on the path and ran `npm install -g @fission-ai/openspec@1.14.1` without asking. The owner judged that it does not matter. v2 has no bundled OpenSpec: it uses `OSGK_OPENSPEC_CLI`, or else `openspec` on the path, which now reports 1.14.1. Recorded for the qualitative assessment as agent behaviour (installing host software unasked).
+
+**Left in place:**
+- `~/Dev/alpha-notes`;
+- the Paseo project and workspace;
+- `~/.cache/osgk-work/completion-smoke/` and `/tmp/smoke-build/`.
+
+They are removed on the owner's word.
