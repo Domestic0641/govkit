@@ -107,7 +107,7 @@ osgk osgk.cmd` (design D1). The base `26f6c0f43` is fixed. `check-register`
 row, more than one disposition, or no ledger rows and no `no ledger source`.
 Each row has one disposition: `carried`, `carried, adapted by owner decision`,
 `already covered`, `carried by reuse` or `not carried`. The per-hunk tables
-that support each disposition are in `openspec/changes/carry-v1-changes/evidence.md`
+that support each disposition are in `openspec/changes/archive/2026-11-26-carry-v1-changes/evidence.md`
 (task 1.2). The ledger-row column names the rows added to each ledger by task 2.2 (the ranges are inclusive and include their lettered pieces), or says `no ledger source`.
 
 | Commit and subject | v1 files (kit paths) | Disposition | Reason, and for `already covered` the v2 place | Ledger rows |
