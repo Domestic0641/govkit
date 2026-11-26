@@ -6,6 +6,7 @@
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync, realpathSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
+import {qualifiedDefault as QD} from './lib/project.mjs';
 import {reviseObjectiveAt} from './lib/action-admission.mjs';
 import * as CR from './lib/complete-route.mjs';
 import {join, dirname} from 'node:path';
@@ -1319,6 +1320,13 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
   // C7a D11: with the operation's cleanup the remote change branch is deleted and read back, and the integrate report says so
   fx = pubFx('pb-del'); r = withEnv({OSGK_GH: gh}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, cleanup: I.operationCleanup({repo: fx.repo, name: fx.name, sessions: {inPlace: () => [], close: () => ({result: 'closed'})}})}));
   expect(p, r.status === 'integrated' && r.remoteBranch?.result === 'deleted' && Gsoft(fx.bare, ['rev-parse', '-q', '--verify', 'refs/heads/change/pb-del']) === null && /^remote origin change\/pb-del: deleted; /m.test(I.renderIntegrate(r)), `the remote change branch deleted by the cleanup: ${r.status} ${JSON.stringify(r.remoteBranch)} ${r.cleanup?.reason}`);
+  // C7a 8.4 (found in the v2 live run): with origin/HEAD set the qualified default is the full refs/remotes/origin/main, so integrate
+  // reads the remote's refs/heads/main and no longer refuses default-unavailable with refs/heads/origin/main
+  setGh({});
+  fx = pubFx('pb-oh'); G(fx.repo, ['fetch', '-q', 'origin']); G(fx.repo, ['remote', 'set-head', 'origin', 'main']);
+  expect(p, QD(fx.repo).ref === 'refs/remotes/origin/main' && QD(fx.repo).how === 'origin/HEAD', `qualifiedDefault with origin/HEAD set: ${JSON.stringify(QD(fx.repo))}`);
+  r = run(fx);
+  expect(p, r.code !== 'default-unavailable (stop)' && r.status === 'integrated' && r.defaultBranch === 'main' && remoteMain(fx) === r.merge, `integrate with origin/HEAD set reaches the policy read: ${r.status} ${r.code} ${r.reason}`);
   // the policy routes a pull request: nothing merged, nothing pushed
   setGh({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]});
   fx = pubFx('pb-pr'); r = run(fx);
