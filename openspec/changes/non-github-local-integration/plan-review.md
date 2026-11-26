@@ -190,3 +190,8 @@ All twelve findings are valid. Dispositions:
 
 - **Owner's words:** "approve", answering the planner's recommendation after the quick completion check (`evidence.md` 2b.7).
 - **Approved:** Opus 5.5 low fixes 2b.7's defects 1 and 2 within D9 (task 2b.8). Then the planner re-runs the quick check once in `~/Dev/alpha-notes`, which is rebuilt (task 2b.9). Defect 3 stays a note for the assessment.
+
+### The owner's answer after 2b.9 (2026-11-26)
+
+- **Owner's words:** "yes", answering the planner's recommendation to start the Sonnet 5.5 medium executor for 3.3b with K at `e47424943`.
+- 3.3b's K reference now names 2b.8's commit, which carries 2b.4 and 2b.6. This follows 2b.8's approved record and changes no other part of the plan.
