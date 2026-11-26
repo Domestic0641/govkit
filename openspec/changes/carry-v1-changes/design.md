@@ -174,7 +174,7 @@ The other sessions use the pairs in [`model-roles.yaml`](model-roles.yaml).
 
 | Host | Effect | Purpose | Limit | Stop condition |
 |---|---|---|---|---|
-| VPS | Edit, build and test under K, W's conversion, history and trace-related files named in D2 to D6, and `<C>`; commits on `change/carry-v1-changes`; merging `main` into it, never a rebase | Delivery | These paths only | Any other path |
+| VPS | Edit, build and test under K, the W files named in D2, D5, D6 and D8 (the register, the ledgers and their `sources.txt`, the adopted-draft mappings, `STATUS.md` and `W/bin/check-register.mjs`), and `<C>`; commits on `change/carry-v1-changes`; merging `main` into it, never a rebase | Delivery | These paths only | Any other path |
 | VPS | Temporary folders and exports under the OS temporary folder, including the K1-with-C7a budget check | No-model checks, D7 | Removed after each use; never a write to C7a's branch | — |
 | VPS | Build, reset and restore T with `test-env`; fixture commits in T; create T's Paseo project and one workspace, and remove them and T at the end | Live proof | T (`~/Dev/remote-exec-carry`) only; T has no remote | T gains a remote; Pi does not trust T |
 | VPS | Start, send to, stop and close Paseo sessions in T's workspace only | Live proof | At most 10 sessions; D9's time limits | Budget reached; a guarded-path flag |

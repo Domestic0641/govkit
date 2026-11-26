@@ -51,3 +51,27 @@ Twelve Review Findings (RF1 to RF12) and a Limitations section. The reviewer cou
 | RF12 the shared test checkout | Accepted. K1 builds its own T in a separate folder with its own Paseo project and workspace, inside the confirmed envelope ("the test checkouts and the Paseo test sessions and workspaces they need, removed afterwards"), and removes them at the end. | Plan correction within confirmed envelope | Change Update, bounded |
 
 No correction changes the outcome, requirements, boundaries, acceptance criteria or effect envelope. Expected coverage of the next round: `bounded`.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** return from Change Update (bounded corrections for RF1 to RF12), commit `d4548438e`, same planner session.
+- **Placement:** branch `change/carry-v1-changes`, base `26f6c0f43`, clean at `d4548438e`.
+- **Complete-plan readiness: ready.** `validate --strict` passes; `isPlanningComplete` true; task ledger 6 groups, 20 tasks (5.6 added).
+- **Practice archive:** `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (count 1, round 2). Every correction keeps the confirmed outcome, boundaries, acceptance and envelope. **Rigor:** Focused. **Stage 1:** context-integrated in this session, as a bounded return requires.
+
+### Stage 1 result (context-integrated)
+
+Each RF1 to RF12 correction was checked against the corrected proposal, design and tasks, and a search was made for leftovers of the old wording (three statements, the proposal line, `do-here` statement 2, the shared T). All corrections are carried. One defect was exposed:
+
+- **R2-1.** The effect envelope's delivery row allowed only "files named in D2 to D6" in W, but D8 names `W/bin/check-register.mjs`, and D6 names `STATUS.md` and the mappings by name only in passing. The executor could not write the register checker inside the envelope as written.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| R2-1 the envelope's W paths | Accepted. The row now lists the W files of D2, D5, D6 and D8 by name. The confirmed meaning already places these records in the conversion workspace (decision 3). | Plan correction within confirmed meaning | Change Update, bounded |
+
+Expected coverage of the next round: `bounded`.
