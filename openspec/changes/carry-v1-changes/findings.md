@@ -78,3 +78,24 @@ Scope: group 7's changed surfaces and their dependent proof.
 | R2-4 executor edits records by hand | Not a K1 defect. Recommended as an improvement for the owner to raise (Improvement Capture), not done here. | Owner |
 
 No item needs correction. Delivery is acceptance-ready, subject to the owner's Human Acceptance.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic return from Change Execute (task group 8, design D10) to this planner session, delivery `6486f9adf3ce184307b912c5b81d1c815b467e93`; previous reviewed commit `620a84f5f`; plan update `5aaea6fe6`, `f3250c358` (Plan Review round 6). Provenance: `automatic`.
+- **Placement:** branch `change/carry-v1-changes`, clean at the delivery commit; `main` has not moved.
+- **Coverage:** `bounded` (count 1, round 3). **Rigor:** Focused. **Stage 1:** context-integrated, over the group 8 diff and its dependent proof.
+- **Tasks:** 31 of 31.
+
+### Stage 1 result (context-integrated)
+
+- **The removal.** The `framework.md` diff changes exactly D10's four sentences and the rule's source note (R472 → R472a). `framework.md` no longer contains "review threshold" or "recorded reason". The rule, `plan-faithful` (k) and `review-delivery` (k) were read in full: no remaining sentence asks for a reason, a threshold or a threshold check. "A costlier level needs a stated reason" stays, as D10 says. The print line, cleanup, named claim, per-test criteria and large-test rule are unchanged.
+- **Records.** Ledger rows split into a carried piece and an `out-of-scope` piece citing D10 (change R472, execute R488, review R795 and R796); the register row for `ace1d384f` and the `STATUS.md` K1 entry record the divergence from v1.
+- **Note (nonblocking).** The register's Disposition cell for `ace1d384f` stays `carried`, and "Carried in part" is in its reason cell; the register checker accepts only its fixed disposition words. The meaning is recorded.
+- **Checks** (evidence 8.2): trace 0, `check-register` 0, `check-mapping` at the 7.8 results, `check-server` 0, sizes within limits, `validate --strict` valid. `check-all` 8 of 9 under host load; the execute checker took 65.7 s against its 60 s limit with 0 problems and passed alone in 53.9 s. Group 8 changed no checker or helper, so this is host load, not a K1 defect.
+- **Live proof:** waived by the owner for the removal (D10); recorded as waived.
+
+### Stage 2
+
+No item needs correction. Delivery is acceptance-ready, subject to the owner's Human Acceptance.

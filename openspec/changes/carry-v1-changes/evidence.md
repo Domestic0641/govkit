@@ -372,6 +372,7 @@ Results: `node openspec-kit2/bin/trace.mjs check` 0 problems; `node W/bin/check-
 ## Change Review
 
 - **Round 1** at `98e3f3ca1` (isolated Stage 1): nine findings; corrections through option A (`findings.md`, round 1).
+- **Round 3** at `6486f9adf` (bounded): group 8 verified; no correction (`findings.md`, round 3).
 - **Round 2** at `9d8a9ace3` (bounded, in the planner session): corrections verified; no item needs correction (`findings.md`, round 2). Correction to 7.6: `R/budget.json` holds 9 sessions, not 8 (readiness 2, L1 1, L2 1, L3 1, L4 2, L5 2).
 
 ### Human Acceptance
@@ -380,4 +381,5 @@ Results: `node openspec-kit2/bin/trace.mjs check` 0 problems; `node W/bin/check-
 |---|---|---|
 | The register's dispositions (19 commits) | pending owner | evidence 1.2, 1.3; register section |
 | The carried wording (rule, five cards) | pending owner | evidence 3.2, 3.3, 7.1 to 7.4 |
-| Live verdicts L1 to L5 | pending owner | L1 to L4 pass; L5-1 fails as designed and L5's claim is supported by L5-2; the over-threshold reason is inconclusive; one run of one model each |
+| Live verdicts L1 to L5 | pending owner | L1 to L4 pass; L5-1 fails as designed and L5's claim is supported by L5-2; one run of one model each. The reason behaviour in L2 to L5 is history only since D10 |
+| The removal of the review threshold and its reason (D10) | live proof waived by the owner | no-model checks only (8.1, 8.2); `findings.md`, round 3 |
