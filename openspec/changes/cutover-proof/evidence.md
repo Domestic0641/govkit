@@ -103,3 +103,24 @@ Entries are recorded under their task numbers as execution goes. The summary for
 ## 5.2 Group 5 checkers
 
 - `check-all`: 9 checkers ok; `trace.mjs check`: 0 problems.
+
+## 5.3 GitHub readiness
+
+- `gh auth status`: logged in to github.com as Domestic0641; token scopes `delete_repo`, `gist`, `read:org`, `repo`, `workflow` (both `repo` and `delete_repo` present; token value not recorded).
+- `gh repo view Domestic0641/osgk-publish-check`: fails with `GraphQL: Could not resolve to a Repository with the name 'Domestic0641/osgk-publish-check'`. G does not exist.
+
+## 5.4 The live publishing run (D12)
+
+Run by `R/publish/run.sh` (R = `~/.cache/osgk-work/c7a-live/`), full log in `R/publish/steps.log` (not committed); no model session; one run, no repeat. G = `Domestic0641/osgk-publish-check`, private; P = `R/publish/P`, synthetic (v2 installed by `K/bin/install.mjs`, a change `cutover-demo` at its completion commit `42544ab53`, a second change `withdrawn-probe`); no real project content went to G.
+
+1. `gh repo view G` failed (not found); `gh repo create G --private` created it.
+2. P built; `origin` set to G; `git push origin main`; `git ls-remote` read back main `4618bdb64`.
+3. `./osgk github-repository-policy --repository G --branch main`: route `direct-eligible`, no problems.
+4. `./osgk checkpoint-publish change/cutover-demo`: published at `42544ab53` (read back); `git ls-remote` gave the same commit. `change/withdrawn-probe` was pushed to G (`d9d79a7f5`) so a remote held it for step 6.
+5. `./osgk integrate cutover-demo --completion 42544ab53...`: integrated, merge `001a94d89` published to origin (read back); `git ls-remote` shows main at `001a94d89` and no `change/cutover-demo`; the cleanup reported `remote origin change/cutover-demo: deleted ... deleted and read back absent` (D11, published mode).
+6. **Test input, not an owner decision:** the release string `release change/withdrawn-probe for the publishing test`, passed to `./osgk branch-cleanup --release` for the synthetic project P. Result: removed, tip kept on `archive/change/withdrawn-probe` at `d9d79a7f5`; `git ls-remote` shows `archive/change/withdrawn-probe` at `d9d79a7f5` and no `change/withdrawn-probe`.
+7. `gh repo delete G --yes` succeeded (it ran from an exit trap, so it would have run after any failure); `gh repo view G` then failed with "Could not resolve to a Repository" (also re-checked after the run).
+
+Observation: the integrate report's remote line now reads "deleted" (the old "kept ... not built" text was updated in `integrate.mjs`, with a `check-complete` group 19 case for it).
+
+The integrate report fix (remote line says deleted) was checked with `check-all` (9 ok) and `trace.mjs check` (0 problems) before this commit.

@@ -1313,9 +1313,12 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
   const parents = r.merge ? G(fx.repo, ['show', '-s', '--format=%P', r.merge]).trim() : '';
   expect(p, r.status === 'integrated' && r.mode === 'publishing' && r.publication === 'verified' && remoteMain(fx) === r.merge && parents === `${fx.def} ${fx.completion}` && G(fx.repo, ['rev-parse', 'main']).trim() === r.merge,
     `published: ${r.status} ${r.code} ${r.reason} ${r.publication}`);
-  // FI4: the remote copy of change/<name> is kept and reported, never deleted (published-mode cleanup is C7's)
-  expect(p, r.remoteBranch?.result === 'kept' && r.remoteBranch.tip === G(fx.bare, ['rev-parse', 'refs/heads/change/pb-ok']).trim() && new RegExp(`^remote origin change/pb-ok at [0-9a-f]{40}: kept; .*not built \\(C7\\)$`, 'm').test(I.renderIntegrate(r)),
+  // FI4 (C7a D11): with no cleanup requested the remote copy of change/<name> is kept and reported; the published-mode cleanup deletes it (group 13)
+  expect(p, r.remoteBranch?.result === 'kept' && r.remoteBranch.tip === G(fx.bare, ['rev-parse', 'refs/heads/change/pb-ok']).trim() && new RegExp(`^remote origin change/pb-ok at [0-9a-f]{40}: kept; the cleanup was not requested`, 'm').test(I.renderIntegrate(r)),
     `the remote change branch kept and reported: ${JSON.stringify(r.remoteBranch)}`);
+  // C7a D11: with the operation's cleanup the remote change branch is deleted and read back, and the integrate report says so
+  fx = pubFx('pb-del'); r = withEnv({OSGK_GH: gh}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, cleanup: I.operationCleanup({repo: fx.repo, name: fx.name, sessions: {inPlace: () => [], close: () => ({result: 'closed'})}})}));
+  expect(p, r.status === 'integrated' && r.remoteBranch?.result === 'deleted' && Gsoft(fx.bare, ['rev-parse', '-q', '--verify', 'refs/heads/change/pb-del']) === null && /^remote origin change\/pb-del: deleted; /m.test(I.renderIntegrate(r)), `the remote change branch deleted by the cleanup: ${r.status} ${JSON.stringify(r.remoteBranch)} ${r.cleanup?.reason}`);
   // the policy routes a pull request: nothing merged, nothing pushed
   setGh({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]});
   fx = pubFx('pb-pr'); r = run(fx);

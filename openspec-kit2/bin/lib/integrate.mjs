@@ -191,9 +191,11 @@ export function integrate({repo, name, completion, env = process.env, remote = '
       if (pm.status !== 'integrated') return stop(r, pm.code, 'stop', pm.reason);
       Object.assign(r, {status: 'integrated', moved: pm.moved, holder: pm.holder, reason: `merged ${short(completion)} into ${r.defaultBranch} as ${short(pm.merge)} and published it to ${remote} (read back)${pm.note ? `; ${pm.note}` : ''}`});
       r.cleanup = cleanup(r);
-      // the remote copy of change/<name> is kept and reported: deleting it is branch-cleanup's published mode, not built (D4, C7)
+      // the remote copy of change/<name> after the cleanup: deleted and read back by branch-cleanup's published mode (D11), or kept with its reason
       let rb; try { rb = remoteTip(repo, remote, `refs/heads/change/${name}`); } catch (e) { rb = `unknown (${e.message.split('\n')[0]})`; }
-      if (rb) r.remoteBranch = {remote, branch: `change/${name}`, tip: rb, result: 'kept', reason: 'deleting the remote copy is branch-cleanup\'s published mode, which is not built (C7)'};
+      const rc = r.cleanup?.candidates?.find(c => c.branch === `change/${name}`)?.remote?.find(x => x.remote === remote);
+      if (rb) r.remoteBranch = {remote, branch: `change/${name}`, tip: rb, result: 'kept', reason: rc?.reason ?? (r.cleanup?.schema ? 'the remote copy was not deleted by the cleanup' : 'the cleanup was not requested, so the remote copy was not deleted')};
+      else if (rc?.result === 'deleted') r.remoteBranch = {remote, branch: `change/${name}`, tip: null, result: 'deleted', reason: rc.reason};
       return r;
     }
     const li = localIntegrate({repo, defaultBranch: r.defaultBranch, completion, expectedDefault: ce.checkedDefault, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}`});
@@ -210,5 +212,5 @@ export function renderIntegrate(r) {
     ...(r.defaultBranch ? [`default ${r.defaultBranch} at ${r.defaultTip}${r.checkedDefault ? ` (checked ${r.checkedDefault})` : ''}`] : []),
     ...(r.merge ? [`merge ${r.merge}${r.moved ? `, moved by ${r.moved}${r.holder ? ` in ${r.holder}` : ''}` : ''}`] : []),
     ...(r.paths.length ? [`paths (${r.paths.length}): ${r.paths.join(', ')}`] : []),
-    `publication: ${r.publication}`, ...(r.remoteBranch ? [`remote ${r.remoteBranch.remote} ${r.remoteBranch.branch} at ${r.remoteBranch.tip}: ${r.remoteBranch.result}; ${r.remoteBranch.reason}`] : []), ...(r.cleanup ? [r.cleanup.schema ? renderCleanup(r.cleanup) : `branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
+    `publication: ${r.publication}`, ...(r.remoteBranch ? [`remote ${r.remoteBranch.remote} ${r.remoteBranch.branch}${r.remoteBranch.tip ? ` at ${r.remoteBranch.tip}` : ''}: ${r.remoteBranch.result}; ${r.remoteBranch.reason}`] : []), ...(r.cleanup ? [r.cleanup.schema ? renderCleanup(r.cleanup) : `branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
 }

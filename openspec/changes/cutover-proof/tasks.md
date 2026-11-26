@@ -58,8 +58,8 @@ D11 and D12 are the specification.
 
 - [x] 5.1 `branch-cleanup`'s published mode (D11) in `K/bin/lib/branch-cleanup.mjs`, called on integrate's publishing path; F's `branch-cleanup` Definition and Effects, traced. Proof: `check-complete` cases with a local bare remote: a merged remote `change/<name>` deleted and read back; a remote tip not in the remote default kept and reported; a withdrawn change's `archive/change/<name>` published and read back before its remote branch is deleted; an unreachable remote removes nothing remote; `--local-only` and `--dry-run` unchanged (Automated Evidence 11). Depends on: 4.5.
 - [x] 5.2 Run the checkers. Commit this group.
-- [ ] 5.3 GitHub readiness: `gh auth status` shows Domestic0641 with the `repo` and `delete_repo` scopes, and `gh repo view Domestic0641/osgk-publish-check` fails. Proof: both outputs recorded. If either differs, stop and report to the planner. Depends on: 5.2.
-- [ ] 5.4 The live publishing run (D12, steps 1 to 7; Live proof, the live publishing run) on G with P under `R/publish/`. Proof: each step's command and read-back recorded; step 6's release recorded as labelled test input, not as an owner decision; G deleted and `gh repo view` failing at the end, whatever the earlier steps gave. Depends on: 5.3.
+- [x] 5.3 GitHub readiness: `gh auth status` shows Domestic0641 with the `repo` and `delete_repo` scopes, and `gh repo view Domestic0641/osgk-publish-check` fails. Proof: both outputs recorded. If either differs, stop and report to the planner. Depends on: 5.2.
+- [x] 5.4 The live publishing run (D12, steps 1 to 7; Live proof, the live publishing run) on G with P under `R/publish/`. Proof: each step's command and read-back recorded; step 6's release recorded as labelled test input, not as an owner decision; G deleted and `gh repo view` failing at the end, whatever the earlier steps gave. Depends on: 5.3.
 
 ## 6. The comparison tooling, rehearsed
 
