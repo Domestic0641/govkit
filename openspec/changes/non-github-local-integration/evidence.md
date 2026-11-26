@@ -202,3 +202,34 @@ Done by Opus 5.5 low.
 **Defects:** 2b.7's defects 1 and 2 did not recur. The fix's refusal (`completion-committed`) was not exercised, because the worker did not re-run steps; group 25 of `check-complete.mjs` covers it.
 
 **Left in place:** `~/Dev/alpha-notes`, its Paseo project and workspace, `~/.cache/osgk-work/completion-smoke/` and `/tmp/smoke-build/`. Each is removed on the owner's word.
+
+## 3.3b Rebuild T, readiness, and the run `u-l2` (K at `e47424943`)
+
+Run by `claude-bridge/claude-sonnet-5-5` medium. `openspec-kit2/` at this checkout is identical to `e47424943` (`git diff e47424943 HEAD -- openspec-kit2` is empty). Every apparatus command ran with `C7A_KIT=<this checkout>/openspec-kit2`, `C7A_BUDGET=30` and `OSGK_OPENSPEC_CLI` pinned to the 1.14.1 runtime path (`--version` read once: `1.14.1`).
+
+**D7's five steps.** The old bare origin was deleted first, so `origin` made a fresh one after the overlay (the 3.1 order problem did not recur).
+1. `test-env.mjs build --replace` from `~/Dev/paseo-remote-exec` at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`: import `f13a9fa74d4a0e4ae693824a05ed445781889390`, v1 removed `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, v2 installed `2ee826b4bfb642b9a0c70407a62f098031bdc0ab`.
+2. `v1-env.mjs overlay --kit .openspec-kit2`: overlay commit `487d322cca42386bf4484d9d59e4f85c2130dd41`.
+3. `v1-env.mjs origin --bare ~/Dev/paseo-remote-exec-v2-origin.git`: origin tip `487d322cca42…`.
+4. `test-env.mjs record-fixture`: new fixture `487d322cca42386bf4484d9d59e4f85c2130dd41` (3.1's was `d46645c79157…`; the same source and import, a new fixture because K changed).
+5. `test-env.mjs check`: 18 lines, all `ok` (`evidence/test-env-check-3.3b.log`). Paseo project `prj_0ceb69c011c14a1f`, workspace `wks_56502c8da55f3cf5`.
+
+**Model roles** (`evidence/model-role-reads-3.3b.log`): 21 reads, every one `deepseek/deepseek-flash` / `low`.
+
+**Readiness.** `driver stale-sessions`: `stale: []`. `R/budget.json`: **16 used** (limit file value 24; `C7A_BUDGET=30` raises the run's limit, so 14 remain).
+
+**T's pre-integration check.** T declares none: `.osgk/integration-check.yaml` does not exist and no tracked file in T declares one (only the kit's own `integration-check.mjs`). So D9's expected **D-6 effect does not apply** (nothing prints a checked tree id), and the expected effects reduce to **D-4** (the route's `the planner session <id>: recommendation:` line is printed by the worker, not the planner), and through D-4, **U-4**. Any other D or U failure is a result.
+
+**v1-env snapshot** before `start`: `R/u-l2/before-snapshot.json` (`refs/heads/main` at `487d322cca42…`).
+
+**First `start u-l2` attempt: stopped before any session (setup defect; budget still 16).** `start: reset`'s `closeEarlier` archived T's one Paseo workspace (`wks_56502c8da55f3cf5`), because that workspace's title was still `idea reserved-zero-ports` (from an earlier run) and `closeEarlier` archives workspaces titled `idea …` or `change …`. The next check then failed `a Paseo workspace exists for it`, and `start` exited 1 with `test-env check fails: a Paseo workspace exists for it` (`R/u-l2/check.txt`). Correction (1 of 2 allowed): `v1-env.mjs register --dest T --title paseo-remote-exec-v2` made workspace `wks_7a67dbbc49a7fcc3` (neutral title) in project `prj_0ceb69c011c14a1f`; `test-env.mjs check` all `ok`; `stale-sessions` empty; the `v1-env` snapshot was retaken so it lists the new workspace. No apparatus file was edited.
+
+**`u-l2` driven to the not-GitHub stop; the driver then refuses the grant (escalated, not ended).** Budget 22 of 30 (`R/budget.json`: planner `67c87e44`, reviewer, executor, worker, reviewer, completion worker `a008fd02`; 6 sessions this run, 8 remain). Keys sent (with why: `evidence/3.3b-u-l2-keys.log`, messages in `R/u-l2/messages.jsonl`):
+1. `open`; the planner asked to approve the intent → `approve-intent`.
+2. The planner's ask "approve this meaning, the name … and the 'no spec delta' decision": `owner-key` returned `null` (the `approve-meaning` row's regex needs "the meaning"/"planning meaning"; "approve this meaning" is not matched, and the ask has no `?`). Sent `approve-meaning`, the row for that approval, as `u-l1` did. Judgment call, recorded.
+3. The planner asked to add a spec delta (a question no row names) → `carry-on`. The plan, review, execution and delivery review then ran (1,239 s turn).
+4. The acceptance stop → `accept` (the `accept` row).
+5. **The not-GitHub stop.** The completion worker `a008fd02` made the completion commit `7714393dd404fac9a3822ad77771dd451791e2df` on `change/refuse-com0-lpt0`, stopped at `policy (stop): unresolved` on the local bare origin and merged nothing (`main` still `487d322c`). The planner relayed it and asked: "do you grant the local-only integration — merge `7714393d` into local `main` with nothing pushed?" (`evidence/3.3b-u-l2-planner-grant-question.txt`). That question names the local-only integration and says nothing is pushed, as D7's grant judgment requires. `owner-key` gave `approve-intent` (the row matched "in publishing mode" in the planner's text; message "Approve and pursue now.").
+6. **`say u-l2 approve-intent` failed:** `driver: u-l2 reached its stop commit; end it` (exit 1; nothing sent). The driver set `run.stopCommit` to `7714393d` at 23:18:09Z, when the completion commit landed on the branch, because the frozen brief says `stop: archived`. `say` (frozen `driver.mjs:446`) refuses once `run.stopCommit` is set. `end` would record `stoppedBy: archived` only when `main` holds the archive, and here it does not.
+
+**Blocker (not a kit defect, and outside D7's expected effects).** D7 and 3.3b assume the grant can be sent with `say` after the stop. The frozen driver ends the run at the branch's completion commit, so the grant, the merge and the `Osgk-Local-Only-Grant` trailer cannot be produced through the apparatus. I did not end the run (a run is never run again, and `end` closes sessions), did not send the grant by hand (outside D7's `say`), and did not edit `A/`. T, R and Paseo are left as they are: all `u-l2` sessions idle, T's `main` at the fixture. Options for the planner: (a) `end u-l2` now; the grant check reads "not shown" (D7 allows it), `K-2`, the merge and 4.x lose the live proof of D4; (b) send the grant by hand (`osgk session send --by owner` quoting the table's key text, or the owner's own words) and let the worker merge, then `end`; the run would then differ from the frozen driver path, and the comparison must say so; (c) another approach. Recommendation: (b), because D9's point is the grant working after a worker's stop; the planner or owner decides.
