@@ -160,3 +160,11 @@ Each departure names the schema rule it touches and the knock-on (conversion adj
   4. **Executor levels are a short ladder of named model and reasoning pairs**, mapped per host in `model-roles`. The plan names a level per task; escalation moves one rung once under `recovery.bounded`; a Haiku trial (rework rate and weighted cost against the standard level) settles the light level before it becomes a default. The example ladder for this host: light (Haiku 5.5, low or medium) for mechanical tasks with a written expected result; standard (Sonnet 5.5 low, the worker today) for ordinary, clearly specified implementation; careful (Sonnet 5.5 high, or Opus 5.5 low) for many connected steps, diagnosis or judgement-heavy documents; strong (Opus 5.5 medium or high) for orchestration, verification and anything close to design. Owner's amendment: Fable (Fable 5.1) is a level above strong, for extremely complex, ambiguous work requiring extraordinary discernment, judgement and nuance. Open for C1: whether escalation may reach Fable or only the plan names it.
 
   Owners: A4b applies points 1 to 3 at adoption, and the same pair change in `idea.research`; C1 owns the schema rule of point 2, the plan's marks in the tasks template (H-T3) and the `model-roles` levels of point 4.
+
+## Added by carry-v1-changes (03d40b79 → 26f6c0f43)
+
+Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit made after the conversion read it. The register is `conversion/drift/register.md`, section "Drift register: 03d40b79 → 26f6c0f43". Each line below was added to `openspec-kit2/framework.md` or its trace in that change, and the row names where it came from. The draft text above was not rewritten.
+
+| Added line | Where | New ledger rows (replaced rows) | Why |
+| --- | --- | --- | --- |
+| One sentence: apply the project's per-test criteria and large-test rule to every test added or changed | `change.execute`, step `do-here` | execute R488, R476c, R477a (no row replaced) | The one line D3 settles for the executor; the rule's full text reaches planners and reviewers (design D3, D4). |

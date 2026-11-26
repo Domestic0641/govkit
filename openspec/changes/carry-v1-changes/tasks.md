@@ -46,7 +46,7 @@ D3, D4, D6, D7 and D8 are the specification.
 
 D6 is the specification.
 
-- [ ] 4.1 Add the "Added by carry-v1-changes" sections to the affected mapping files in `W/history/adopted-drafts/`. Proof: each new card line and rule statement is traced to its ledger row; `check-mapping` still reports nothing beyond the baselines. Depends on: 3.3.
+- [x] 4.1 Add the "Added by carry-v1-changes" sections to the affected mapping files in `W/history/adopted-drafts/`. Proof: each new card line and rule statement is traced to its ledger row; `check-mapping` still reports nothing beyond the baselines. Depends on: 3.3.
 - [ ] 4.2 Add the `STATUS.md` decision-log entry and checkpoint sentence, and the `K/trace/README.md` paragraph. Proof: a walk from one superseded row and one v1 commit to the current v2 text, following only these files, recorded in evidence. Depends on: 4.1.
 
 ## 5. The live runs

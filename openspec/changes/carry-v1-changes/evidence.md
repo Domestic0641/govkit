@@ -177,3 +177,7 @@ Source notes: each of the four changed cards' Notes gained "Changed by change `c
 | static rule text | 36629 | 37110 | 40000 |
 
 All other elements are unchanged by this change and within their limits. The merge is clean in `framework.md`. One textual conflict: `openspec-kit2/trace/table/actions.md`, where both branches append lines at the end of the `change.execute` "New text" table (K1's `do-here` line; C7a's `are-the-tasks-done` and `verify-units` lines). The resolution is to keep both. This is for the owner's note on the order of the two merges (6.2). The static rule text rises from 36629 to 37110 on the merged tree; that comes from cutover-proof, not from K1.
+
+## 4.1 The mapping sections (D6)
+
+Each of `review`, `execute`, `complete` and `rules` in `W/history/adopted-drafts/*.mapping.md` gained a section "Added by carry-v1-changes (03d40b79 → 26f6c0f43)" with a table: the added line, its place, the new ledger rows (and the rows replaced), and why. Seven lines in all: `plan-faithful` (R796 review), `review-delivery` (R795 review), `do-here` (R488, R476c, R477a execute), `ready-to-archive` (R335a, R335b, R335d complete; R335c and R335e `out-of-scope`) and the four paragraphs of `verification.proportionate-tests` (change R472, R475c, R476a, R476c; execute R491, R477a). `check-mapping` after: change 0, complete 0, execute 0, review 0; `frame` 12 and the others at their baselines; `trace.mjs check` 0 problems. (The `change` mapping needed no section: no `change.write` text changed.)
