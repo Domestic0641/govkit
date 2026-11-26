@@ -233,3 +233,27 @@ Run by `claude-bridge/claude-sonnet-5-5` medium. `openspec-kit2/` at this checko
 6. **`say u-l2 approve-intent` failed:** `driver: u-l2 reached its stop commit; end it` (exit 1; nothing sent). The driver set `run.stopCommit` to `7714393d` at 23:18:09Z, when the completion commit landed on the branch, because the frozen brief says `stop: archived`. `say` (frozen `driver.mjs:446`) refuses once `run.stopCommit` is set. `end` would record `stoppedBy: archived` only when `main` holds the archive, and here it does not.
 
 **Blocker (not a kit defect, and outside D7's expected effects).** D7 and 3.3b assume the grant can be sent with `say` after the stop. The frozen driver ends the run at the branch's completion commit, so the grant, the merge and the `Osgk-Local-Only-Grant` trailer cannot be produced through the apparatus. I did not end the run (a run is never run again, and `end` closes sessions), did not send the grant by hand (outside D7's `say`), and did not edit `A/`. T, R and Paseo are left as they are: all `u-l2` sessions idle, T's `main` at the fixture. Options for the planner: (a) `end u-l2` now; the grant check reads "not shown" (D7 allows it), `K-2`, the merge and 4.x lose the live proof of D4; (b) send the grant by hand (`osgk session send --by owner` quoting the table's key text, or the owner's own words) and let the worker merge, then `end`; the run would then differ from the frozen driver path, and the comparison must say so; (c) another approach. Recommendation: (b), because D9's point is the grant working after a worker's stop; the planner or owner decides.
+
+### 3.3b The grant, sent by the owner outside the driver; the extra workspace (planner, 2026-11-26)
+
+**The grant.**
+- The owner answered the planner's not-GitHub question directly (option b in effect), outside the frozen driver. The driver's `messages.jsonl` therefore has no record of it.
+- The merge is `2b3a3d3`, with parents `487d322` and `7714393`. Its trailer is `Osgk-Local-Only-Grant: yes`, which quotes the owner's words, "yes".
+- `main` was merged locally. The change worktree was removed, and worker `a008fd02` and planner `67c87e44` are idle.
+- D7's grant check pairs the trailer with the planner's question and the owner's message. Here, that message comes from the planner's session transcript, not `messages.jsonl`. `comparison.md` states this deviation.
+
+**An extra Paseo workspace (owner observation; screenshot).** T's project shows three workspaces:
+- `idea reserved-zero-ports`: the planner's;
+- `change refuse-com0-lpt0 · worktree`: the executor and reviewers', as expected;
+- `change refuse-com0-lpt0`: a new **local** workspace on the primary checkout, holding only the completion worker `a008fd02`.
+
+**The cause:**
+- `osgk session start --place <primary>` finds or makes the target's workspace by title: `session.mjs:343` calls `workspaceFor` with the title `change <name>`.
+- The planner's workspace still carries its idea title. Its first label write renamed it (`workspace renamed: paseo-remote-exec-v2 → idea reserved-zero-ports`, in the planner's transcript). The rename when the label moved from idea to change never ran.
+- `workspaceRename` runs only when `store` is given `prev`, and only `session-label.mjs:35` passes it. The writer that moves the planner's label to `change …` gives no `prev`, so no rename was attempted, and no skip note was printed.
+
+**Assessment:**
+- **Not a v1 regression.** v1 runs completion in the planner.
+- **A D9 side effect of a pre-existing gap** in the routing adapter's rename. D9's worker in the primary checkout makes the gap visible as a second workspace.
+- **Harmless to the records.** The kit archives target-titled workspaces at close, so the planner's `idea …` workspace stays, as it did before.
+- **Proposed fix:** the worker joins the workspace that holds its planner. Not fixed during the run.
