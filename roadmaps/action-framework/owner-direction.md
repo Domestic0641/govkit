@@ -356,3 +356,19 @@ changes. It proposed three points:
 
 The owner answered "Add it." C7a was already in execution, so the
 dependency applies to C7a's comparison rather than to the whole of C7a.
+
+## Integrating on a non-GitHub origin (owner, 2026-11-26)
+
+C7a's v2 run reached the archive, then stopped at integration because
+v2 cannot read a GitHub policy for a local bare `origin`. v1 stopped at
+the same point but finished through an owner-approved local merge. The
+owner kept the v2 run as C7a's v2 result ("Approve"). Asked whether the
+fix should come before or after C7a, the owner chose Roadmap Develop now
+("Let's do roadmap develop now"), and approved ("Approve") the proposal:
+
+1. a new item K2, after C7a, that restores v1's owner-approved local-only
+   integration for a remote that is not a GitHub repository, and re-runs
+   the v2 side of C7a's comparison;
+2. the promotion decision taken at the end of K2 when C7a's comparison
+   does not show the promotion rule;
+3. C7b depending on K2.
