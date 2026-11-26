@@ -37,3 +37,7 @@ Added: `localOnlyGrant` (whitespace-collapsed, empty = none), D2's stop text for
 - `openspec-kit2/README.md`: the `integrate` row of the command list gains "or, on the owner's grant, locally when the remote is not GitHub". `change.complete`'s card text is unchanged.
 - **Trace placement.** `integrate` is a command (a `route` entry of the catalogue), not an action, rule, topic or fact. `trace/table/` holds sections for actions, rules, always-on topics and facts only (`grep '^## integrate' trace/table/*.md` finds none), so no "New text" row has a section to join; the sentence's source is cited in the command's own **Kit source** field, which is where the trace README's walk (link 5) sends a reader for a rule, topic or fact. No row was added.
 - `node openspec-kit2/bin/trace.mjs check`: `0 problems`. `node openspec-kit2/bin/render.mjs --sizes`: every card and reference `ok` (only the header line lacks `ok`). `node openspec-kit2/bin/check-all.mjs`: `total 498.6 s on 4 cores, no failures`, exit 0.
+
+## 2.2 The commit groups 1 and 2 (the K the live run tests)
+
+`eaa090ea9899b11e25726e4316aee981eb0f2a0b` on `change/non-github-local-integration`: `execute: integrate's local-only grant on a non-GitHub origin (groups 1 and 2)`. The kit source under `openspec-kit2/` is the same at every later commit of this change unless a note here says otherwise.

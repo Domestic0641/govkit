@@ -14,7 +14,7 @@
 ## 2. Kit text
 
 - [x] 2.1 Add D6's Definition sentence, Effects clause and Kit source sentence to `integrate` in `K/framework.md`, and change the `integrate` row in `K/README.md`. Do D6's trace steps in every case: placement, "New text" rows citing K2, this design, v1's local-only route and the owner decision. Proof: `trace.mjs check` reports 0 problems; `check-all` passes; `node K/bin/render.mjs --sizes` reports every card and reference `ok`. Depends on: 1.5.
-- [ ] 2.2 Commit groups 1 and 2 on `change/non-github-local-integration`. This commit is the K the live run tests. Record its hash. Depends on: 2.1.
+- [x] 2.2 Commit groups 1 and 2 on `change/non-github-local-integration`. This commit is the K the live run tests. Record its hash. Depends on: 2.1.
 
 ## 3. The v2 re-run `u-l1` (recorded as `v2-2`)
 
