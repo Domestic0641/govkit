@@ -102,7 +102,7 @@ D15 to D17 are the specification. A failed row is a result; a completed run is n
 
 D18 and D19 are the specification.
 
-- [ ] 9.1 `<C>/migration-rule.md` (D19), marked as a draft for C7b. Proof: each kind of work in flight has its rule, inventory, default, owner choices and trace; it cites roadmap C7b, the comparison and `K/docs/cutover-adapter.md` where that applies. Depends on: 8.3.
+- [x] 9.1 `<C>/migration-rule.md` (D19), marked as a draft for C7b. Proof: each kind of work in flight has its rule, inventory, default, owner choices and trace; it cites roadmap C7b, the comparison and `K/docs/cutover-adapter.md` where that applies. Depends on: 8.3.
 - [ ] 9.2 The summary at the head of `<C>/evidence.md`: what each Automated Evidence and Live proof item showed, the sessions used against 24, G's deletion, and the comparison's recommendation. Proof: each proposal item cited once. Depends on: 9.1.
 - [ ] 9.3 Run the checkers. Commit the records, and hand the delivery to Change Review.
 
