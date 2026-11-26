@@ -289,3 +289,9 @@ The integrate report fix (remote line says deleted) was checked with `check-all`
   - The stub's canned turns end at the `archived` route. With T's origin present they do not merge onto the default branch (the real models do, in 8.x); the origin case therefore checks the setup, the keys, the snapshots, `clean` and `reset`, and the stop commit on the change branch, and the stop-on-main case runs on a copy with the origin removed (`v2-local`). K-1 to K-3 and the other cmp rows cannot pass on the stub's records; `end` is read for having run and written `verify.json`, not for passing.
   - The v1 K-3 name pattern and the key-table words are matched on the stub's replies, not on real v1 replies; 8.1 is their first reading on real records (7.3 rechecked the v1 helper names).
   - `node A/rehearse.mjs` after these repairs: 27 checks `ok`, then the same `x1: start (at-ref)` failure as before 7.4a (a stale planner session kept by run u; runs x1 to x3 are R2b's). `verify.mjs`, `measure.mjs` and `command-scan.mjs` self-tests pass.
+
+## 7.6 The frozen sections of comparison.md (D14)
+
+- **File and commit:** `<C>/comparison.md`, committed in `ea0da969e5a8a8cd2648021daecfe7d517e363f5` (frozen from here; results go under "Results", task 8.3). It holds the claim, the setup (sweep commit `2f48d44b5`, the K1 D10 divergence, fixtures, bundle sha256, overlay hash, pair, briefs, budget and limits), the overlay, the measures, the rows with each locator, the apparatus limits of 7.4a to 7.4c and the 7.5 stub limit, and the terminal states with D18's rule.
+- **One apparatus repair found while freezing:** the driver's default run limit was 180 minutes while D15 says 240; `driver.mjs` now defaults to 240 (`C7A_RUN_MIN`). Same commit.
+- **Limit:** valid while `main` stays at `2f48d44b5` and T and V stay at their fixtures.
