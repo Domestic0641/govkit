@@ -124,3 +124,23 @@ All nine findings are valid; none needed the owner's choice beyond the divergenc
 ## Round 5
 
 - **Owner's decision:** "ok" (2026-11-26), approving a fifth round beyond the three-round limit, to check round 4's corrections. Stage 1 isolated, Fable 5.2 low, charge `evidence/round5-review-charge.md`.
+
+### Round 5 Stage 1 (Fable 5.2 low, isolated, session `1290cce9`)
+
+Report: `evidence/round5-stage1-review.md`. Direction: still a correction toward v1; the round-4 blocker is gone and the design is buildable. Five material findings and four minor.
+
+### Round 5 Stage 2 (presiding planner)
+
+All nine are valid. Dispositions, applied in this Change Update:
+
+1. **`sessions.planner-session` contradiction:** one exception added to "Where planner actions run" and to "Resume is the default"; audit row 14; folded into divergence 3.
+2. **Grant re-run loop on a second change:** a defect in delivered route A, corrected within D4 by new task 2b.1a with a two-change case. Not new scope.
+3. **The fresh worker's grant words:** the planner carries them word for word in the fresh worker's task text; case added.
+4. **Rows and commands:** `driver end` scores D and U, `cmp-v2` the comparison rows; `verify-end.json` keeps the first; expected D-4, D-6 and U-4 effects stated, with their bearing on promotion (none, as D8 treats K-2).
+5. **Proposal wording:** "one delegate step" replaced.
+6. **Launch act:** a `LAUNCH_ACTS` row plus one sentence in the rule; under `always-ask`, a separate launch yes as in v1; case added.
+7. **Other sessions' drafts:** defined by the stored session label; listed as divergence 6; case added.
+8. **Waiting:** the planner follows "A long session: end your turn" unchanged; no rule changes.
+9. **Stale text:** D6, D2, D5 case 7, Risks, proposal Files, `STARTERS`, step 1 in the worker and `not accepted` fixed.
+
+**Result:** stable in direction and shape. The remaining corrections are textual or bounded code within approved routes, and none changes D9's shape. No further review round is requested; the plan goes to the owner for the divergence approval (1–6).
