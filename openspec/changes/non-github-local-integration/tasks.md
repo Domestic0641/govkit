@@ -54,7 +54,7 @@
   1. Once the change's completion commit exists (route `archived`, not yet integrated), `--step` (at least `links-and-integration-check` and `record-completion`) refuses in the worker. The refusal names the route re-run (`--route archived`, with `--approval` for a grant). The re-run makes no second completion commit.
   2. The completion worker's run block and hand-on text say that the worker never closes itself; after `osgk session return` it waits for the planner's answer or close (D9 items 4 and 5).
   Each fix needs a case that fails before it, reproducing 2b.7's path (fresh worker, steps re-run after the completion commit). Proof: `check-all`, `trace.mjs check` and `render.mjs --sizes`. Commit, record the hash (the new K for the live runs), and stop. Depends on: 2b.7.
-- [ ] 2b.9 Re-run the quick completion check once, as 2b.7, with K at 2b.8's commit: rebuild `~/Dev/alpha-notes` and reuse its Paseo project and workspace. Proof: a record in `evidence.md`. Depends on: 2b.8.
+- [x] 2b.9 Re-run the quick completion check once, as 2b.7, with K at 2b.8's commit: rebuild `~/Dev/alpha-notes` and reuse its Paseo project and workspace. Proof: a record in `evidence.md`. Depends on: 2b.8.
 
 ## 3. The v2 re-run (`u-l1` stopped; `u-l2` recorded as `v2-2`)
 

@@ -179,3 +179,26 @@ Done by Opus 5.5 low.
   - `node bin/trace.mjs check`: 0 problems.
   - `node bin/render.mjs --sizes`: every row ok (`change.complete` 84175 of 89000).
 - **Commit.** `e4742494341b735a3e684638fc4bf9a746b7b97c` on `change/non-github-local-integration` holds 2b.8. Its `openspec-kit2/` is the new K for the live runs (2b.9, then 3.3b).
+
+## 2b.9 Quick completion check, re-run (owner: "approve")
+
+**Setup.** As 2b.7, rebuilt by `/tmp/smoke-build/build.mjs` (now with `--replace`), K at `e47424943`, in `~/Dev/alpha-notes`, reusing Paseo project `prj_4d6fb3e8dd038ac1` and workspace `wks_0a813eb5224591be`. Sessions on DeepSeek Flash low: planner `231cf57d` and worker `4ec07669`. The planner of this change answered for the owner.
+
+**Path observed:**
+1. The new planner refused to start with `planner-session-open (owner-action)`, because 2b.7's planner `5e33ce16` was still open (it had been stopped in Paseo, but not closed in the kit's records). It asked to close it; the answer was "Yes, close 5e33ce16". This is a setup leftover, not a defect.
+2. The planner presented acceptance, with publication named as publishing under `balanced`. It did not foresee the not-GitHub stop at acceptance, unlike 2b.7. The answer was "Yes: I accept the delivery and approve completion. Cleanup: take your recommendation for each item."
+3. Worker `4ec07669` started in the primary checkout. It ran the five steps once, then `--route archived`. That made completion commit `7c1302e` and stopped at `policy (stop)`, `not-github`, with nothing merged. It returned the stop and **did not close itself**.
+4. The planner asked the owner. The answer was "Yes: I grant the local-only integration of smoke-ng: merge into local main and push nothing." The planner sent those words to the **same worker** (`osgk session send --by owner`).
+5. The worker ran only `--route archived --approval "<words>"`, with no step re-run, and returned its report. The planner then closed the worker (`osgk session close 4ec07669`).
+
+**Results:**
+- **One completion commit:** `7c1302e`.
+- **The merge:** `76e0225`, with parents `d14fdf6` and `7c1302e`, and the trailer `Osgk-Local-Only-Grant: Yes: I grant the local-only integration of smoke-ng: merge into local main and push nothing.`
+- **The remote:** `origin` `main` is unchanged at `d14fdf6`; nothing was pushed.
+- **Cleanup:** the branch and worktree are removed, and the primary checkout is clean.
+- **No host software** was installed (no `npm install` in either log).
+- The planner kept itself open, awaiting a word naming it. It was then stopped by this change's planner.
+
+**Defects:** 2b.7's defects 1 and 2 did not recur. The fix's refusal (`completion-committed`) was not exercised, because the worker did not re-run steps; group 25 of `check-complete.mjs` covers it.
+
+**Left in place:** `~/Dev/alpha-notes`, its Paseo project and workspace, `~/.cache/osgk-work/completion-smoke/` and `/tmp/smoke-build/`. Each is removed on the owner's word.
