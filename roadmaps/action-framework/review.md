@@ -54,6 +54,27 @@ episodes are in the [review history](review-history/README.md).
 - **Not changed:** the promotion rule, C7a's plan, method and comparison,
   C7b's outcome, O1 to O3, the model table (K2's pair is named when it
   starts) and every finished item.
+- **Review:** automatic entry from this Authoring (`ba3384013`); coverage
+  `bounded` (K2, the C7a note, C7b's status, dependencies and boundary
+  wording, the sequence prose and table, "Completion", the principle and
+  O1 wording, and the owner-direction section); Focused rigor;
+  context-integrated.
+  - **Checked:**
+    - each approved point is carried: K2's outcome, boundaries, proof
+      and order; the promotion decision at K2's end (C7a note, table,
+      C7b status); C7b depending on K2;
+    - K2's facts match the v1 and v2 run records and the code at
+      `2f48d44` (`integrationMode`, `githubPolicy`, the stubbed `gh` in
+      `check-complete.mjs` section 19);
+    - the C7a note matches C7a's design D18 ("not shown" when a run ends
+      `stopped-by-kit`) and changes neither its plan nor its comparison;
+    - no remaining text names "C7a's promotion decision" as the place of
+      the decision; C7a's outcome keeps the decision as its end, and the
+      note says where it goes when the rule is not shown;
+    - `roadmap.md` is about 145 KB, under the 1 MiB limit, and the
+      target catalog reads it.
+  - **Findings:** none.
+  - **Result:** stable.
 
 ## K1 added: carrying v1's changes since the conversion (2026-11-25)
 
