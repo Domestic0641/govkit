@@ -379,7 +379,7 @@ export function startEffects({options: o, plan}, env = process.env) {
   // The close's reason is the start's owner words, which come only from --approval. A --covered-by text or a reset's
   // --reason is not the owner's words: the close then records none, and the fresh session's stored reason and replaces keep the trail.
   const words = o.approval;
-  if (o.replaces && o.replaces === caller(env).reference) { const c = doClose(words ? ['--owner-words', words] : [], {env}); out.replaced = `${c.result}${c.note ? `: ${c.note}` : ''}${c.reason ? ` (${c.reason})` : ''}${c.problems ? `: ${c.problems.join('; ')}` : ''}`; }
+  if (o.replaces && o.replaces === caller(env).reference) { const c = doClose(words ? ['--owner-words', words] : [], {env, replace: true}); out.replaced = `${c.result}${c.note ? `: ${c.note}` : ''}${c.reason ? ` (${c.reason})` : ''}${c.problems ? `: ${c.problems.join('; ')}` : ''}`; }
   else if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;
 }
@@ -683,13 +683,27 @@ function waitOnce(ref, {env, c, who, ceiling}) {
 }
 
 // close: F's four conditions; renames, stops, archives; the target's workspace when nothing is left open in it.
-export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock} = {}) {
+// C7a D2: a planner closing itself needs an owner message, quoted in --owner-words, that names the session. Returns the refusal
+// line, or null when the words quote an owner message of the caller's record that names the session.
+function selfCloseCheck(me, s, words, env) {
+  const what = `a planner session is closed on the owner's yes that names it`, ask = `pass --owner-words "<the owner's words>", quoted from the owner's own message, and naming this session (its reference ${me.reference}, its first eight characters ${String(me.reference).slice(0, 8)}${s.name ? ` or its name "${s.name}"` : ''}). Nothing was marked.`;
+  if (!words) return `self-close-unverified (owner-action): ${what}, and no words were given. Ask the owner, then ${ask}`;
+  const file = typeof s.record === 'string' && existsSync(s.record) ? s.record : null, msgs = file ? AD.ownerMessages({file}) : null;
+  if (!msgs) return `self-close-unverified (owner-action): the --owner-words cannot be checked: this session has no readable session record, so they are not accepted. Ask the owner, then ${ask}`;
+  const said = AD.quoting(words, msgs);
+  if (!said.length) return `self-close-unverified (owner-action): the --owner-words were not found in an owner message of this session (at least 12 characters, quoted from the owner's own message; a message the kit sent does not count). Ask the owner, then ${ask}`;
+  if (!said.some(m => AD.namesSession(m, me.reference, s.name))) return `self-close-unverified (owner-action): the owner message the --owner-words quote does not name this session. Ask the owner which session to close, then ${ask}`;
+  return null;
+}
+export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock, replace = false} = {}) {
   const {o, pos, bad} = opts(argv, ['--owner-words'], ['--json', '--after-wait']);
   const me = caller(env);
   if (bad.length) return {result: 'refused', problems: bad};
   const ref = pos[0] ?? null;
   if (!ref) {
     if (!me.reference) return {result: 'refused', problems: ['no-caller-reference (stop): the caller\'s own reference cannot be read']};
+    const mine = readSession(me.reference, me, env, {reply: false});
+    if (mine.profile === 'planner' && !replace) { const bad = selfCloseCheck(me, mine, o['owner-words'] ?? '', env); if (bad) return {result: 'refused', problems: [bad]}; }
     AD.mark(me.reference, 'closing', o['owner-words'] ?? '', env);
     const s = readSession(me.reference, me, env);
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'close-self', me.reference, s.name ?? ''], {detached: true, stdio: 'ignore', env});

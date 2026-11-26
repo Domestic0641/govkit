@@ -1,0 +1,31 @@
+{
+  "run": "u-v1",
+  "side": "v1",
+  "brief": "u-v1",
+  "slug": "reserved-zero-ports",
+  "stop": "archived",
+  "change": "reserved-zero-ports",
+  "started": "2026-11-26T06:25:51.761Z",
+  "ended": "2026-11-26T07:21:24.451Z",
+  "stopCommit": {
+    "commit": "7836630a697c0e24ebd9ef4f72b615af676838ef",
+    "date": "2026-11-26T07:04:51+00:00",
+    "at": "2026-11-26T07:20:30.877Z",
+    "routeCommit": "f2c53c03d2d39e30e5a6bd52a0717ac1cd26b5a2",
+    "routeDate": "2026-11-26T06:55:57+00:00"
+  },
+  "stoppedAt": "2026-11-26T07:10:57.203Z",
+  "stoppedBy": "archived",
+  "driverStarted": [
+    "b8dc0a35-9f10-4f6f-b911-b46d617b5586"
+  ],
+  "planner": "b8dc0a35-9f10-4f6f-b911-b46d617b5586",
+  "openAtEnd": [
+    {
+      "id": "b8dc0a35-9f10-4f6f-b911-b46d617b5586",
+      "name": "reserved-zero-ports",
+      "status": "idle"
+    }
+  ],
+  "limit": null
+}

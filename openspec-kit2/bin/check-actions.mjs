@@ -500,6 +500,16 @@ function outputCases() {
   // through osgk, as an agent calls it
   const viaOsgk = sh(osgk, ['idea.intent', '--part', '1'], '| head -2');
   expect(p, viaOsgk.status === 0 && viaOsgk.stdout.startsWith(`${OC}"head". `) && viaOsgk.stdout.trimEnd().endsWith('./osgk idea.intent --part 1'), `osgk … | head is not refused: ${viaOsgk.stdout.slice(0, 160)}`);
+  // a plain 2>&1 is allowed (C7a D8): both descriptors are the caller's pipe, so each call goes on past step 0; a pipe after it is
+  // still refused, and the refusal says that a plain 2>&1 is fine
+  for (const [what, args] of calls) {
+    const plain = sh(act, args, '2>&1');
+    expect(p, !`${plain.stdout}${plain.stderr}`.includes('output-cut'), `${what} 2>&1: refused output-cut`);
+    const before = state();
+    const cut = sh(act, args, '2>&1 | head -3');
+    expect(p, cut.stdout.startsWith(`${OC}"head". `) && cut.stdout.includes('a plain 2>&1 is fine'), `${what} 2>&1 | head: not refused, or the refusal does not name a plain 2>&1: ${cut.stdout.slice(0, 160)}`);
+    expect(p, state() === before, `${what} 2>&1 | head: something changed`);
+  }
   // refused: head, sed … | head, tee, a file, the null device; on stdout and stderr, non-zero, nothing changed
   const out = join(TMP, 'g4o-out.txt');
   const ways = [['| head -3', '"head"', true], ['| sed -n 1,5p | head -3', '"sed"', true], [`| tee ${q(join(TMP, 'g4o-tee.txt'))}`, '"tee"', true], [`> ${q(out)}`, 'a file', false], ['> /dev/null', 'the null device', false]];
@@ -507,7 +517,7 @@ function outputCases() {
     const before = state();
     const r = sh(act, args, `${tail}; echo "status=\${PIPESTATUS[0]}" >&2`);
     const seenOut = piped ? r.stdout : (where === 'a file' ? readFileSync(out, 'utf8') : '');
-    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    const line = `${OC}${where}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
     expect(p, (where === 'the null device' || seenOut.split('\n').includes(line)) && r.stderr.split('\n').includes(line), `${what} ${tail}: the refusal is not on stdout and stderr: ${seenOut.slice(0, 100)} | ${r.stderr.slice(0, 100)}`);
     expect(p, /status=[1-9]/.test(r.stderr), `${what} ${tail}: the exit is zero`);
     expect(p, state() === before, `${what} ${tail}: something changed`);
@@ -517,7 +527,7 @@ function outputCases() {
   for (const [what, args] of calls) {
     const before = state();
     const gone = spawnSync('bash', ['-c', `(sleep 0.3; exec ${q(process.execPath)} ${q(act)} ${args.map(q).join(' ')}) | head -0; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env});
-    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
+    const line = `${OC}a reader that has already exited. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk ${args.map(a => /\s/.test(a) ? `"${a}"` : a).join(' ')}`;
     expect(p, gone.stderr.split('\n').includes(line) && /status=[1-9]/.test(gone.stderr), `${what} | head -0: no refusal for a reader that has exited: ${gone.stderr.slice(0, 160)}`);
     expect(p, state() === before, `${what} | head -0: something changed`);
   }
@@ -1060,6 +1070,20 @@ await group(10, 'record-header under a label: the header from the label, an opti
     const call = './osgk record-header ' + base.map(x => / /.test(x) ? `'${x}'` : x).join(' ');
     expect(p, r.err.split('\n').slice(0, 3).join('\n') === `header-from-label (retry-safe): in a session the header comes from its label; drop ${opt[0]}. Run instead:\n${call}\nNothing was written.`, `${opt[0]}: the refusal does not print the exact call: ${r.err.split('\n').slice(0, 3).join(' | ')}`);
   }
+  // C7a D7 (Automated Evidence 7): a value equal to the label's is accepted and ignored, and the output says so; --help shows only the session form
+  const f2 = join(repo, 'ideas/one/idea2.md');
+  r = nodeRun('bin/record.mjs', ['write', ...base.map(x => x === file ? f2 : x).filter(x => x !== '--json'), '--idea', 'one', '--action', 'idea.intent'], {env, cwd: repo});
+  const t2 = existsSync(f2) ? readFileSync(f2, 'utf8') : '';
+  expect(p, r.status === 0 && /--idea: ignored: matches the session's label/.test(r.out) && /--action: ignored: matches the session's label/.test(r.out) && t2.includes('idea: one\n') && t2.includes('action: idea.intent\n') && t2.includes('session: sess-10\n'),
+    `a matching --idea and --action are not accepted and ignored: ${r.status} ${r.err.split('\n')[0]} | ${r.out}`);
+  r = nodeRun('bin/record.mjs', ['write', ...base, '--idea', 'two'], {env, cwd: repo});
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --idea\. Run instead:\n\.\/osgk record-header /.test(r.err), `a different --idea is still refused: ${r.status} ${r.err.split('\n')[0]}`);
+  for (const [args, rec] of [[['--help'], 'idea-ledger'], [['--help', '--record', 'idea'], 'idea'], [['help', '--record', 'change-ledger'], 'change-ledger']]) {
+    r = nodeRun('bin/record.mjs', args[0] === 'help' ? args : ['write', ...args], {env, cwd: repo});
+    const heads = [...(await imp('bin/lib/records.mjs')).catalogue().defs.values()].filter(d => d.record === rec && d.sections?.length);
+    expect(p, r.status === 0 && !/--idea|--change|--action|--session|--base/.test(r.out.split('\n\n')[0]) && heads.length > 0 && heads.every(d => r.out.includes(`--kind ${d.kind}`) && r.out.includes(`body headings, in order (--body-file): ${d.sections.join(', ')}`)),
+      `--help ${args.join(' ')} in a session: ${r.status} ${r.err.split('\n')[0]} | ${r.out.slice(0, 300)}`);
+  }
   // change.propose: --change for the change ledger, only inside that change's worktree
   const envP = labelled(join(TMP, 'g10-sessions-p'), 'sess-10p', {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo);
   const ledger = join(repo, 'openspec/changes/c/ledger.md'); mkdirSync(dirname(ledger), {recursive: true});
@@ -1119,6 +1143,13 @@ await group(10, 'record-header under a label: the header from the label, an opti
   r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo], {env, cwd: repo});
   const fid = r.out.split('\n')[0].trim(), ft = existsSync(join(repo, 'follow-ups', `${fid}.md`)) ? readFileSync(join(repo, 'follow-ups', `${fid}.md`), 'utf8') : '';
   expect(p, r.status === 0 && ft.includes('route: pending\n'), `follow-up add does not write route: pending: ${r.err.split('\n')[0]}`);
+  // C7a D7: follow-up add takes a matching --idea and --action and ignores them; a different one is still refused; --help shows the session form
+  r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later2', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo, '--idea', 'one', '--action', 'idea.intent'], {env, cwd: repo});
+  expect(p, r.status === 0 && /--idea: ignored: matches the session's label/.test(r.out) && /--action: ignored: matches the session's label/.test(r.out), `follow-up add with matching --idea/--action: ${r.status} ${r.err.split('\n')[0]} | ${r.out}`);
+  r = nodeRun('bin/follow-up.mjs', ['add', '--for', 'idea one', '--slug', 'later3', '--summary', 'later', '--note-file', join(TMP, 'g10-note.md'), '--source', 's', '--purpose', 'p', '--repo', repo, '--idea', 'two'], {env, cwd: repo});
+  expect(p, r.status === 1 && /^header-from-label \(retry-safe\): .*drop --idea/.test(r.err), `follow-up add with another --idea: ${r.status} ${r.err.split('\n')[0]}`);
+  r = nodeRun('bin/follow-up.mjs', ['add', '--help'], {env, cwd: repo});
+  expect(p, r.status === 0 && !/--idea|--change|--action|--session|--base/.test(r.out.split('\n\nContract')[0].split('(add\'s --note-file')[0]) && /## Primary target/.test(r.out), `follow-up add --help in a session: ${r.status} ${r.out.slice(0, 400)}`);
   return p;
 });
 
@@ -1225,7 +1256,7 @@ await group(13, 'W3: the standing line, the osgk rule refusal', async () => {
   const OC = 'output-cut (retry-safe): this command prints instructions that must reach you whole, and its output was going to ';
   const q = a => `'${a.replace(/'/g, `'\\''`)}'`, osgk = join(K, 'bin/osgk.mjs'), out = join(TMP, 'g13-rule.txt');
   const sh = tail => spawnSync('bash', ['-c', `${q(process.execPath)} ${q(osgk)} rule open-items routing.follow-up-outcomes ${tail}; echo "status=\${PIPESTATUS[0]}" >&2`], {encoding: 'utf8', cwd: repo, env: base});
-  const line = rest => `${OC}${rest}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect: ./osgk rule open-items routing.follow-up-outcomes`;
+  const line = rest => `${OC}${rest}. Nothing was started, written or committed. Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk rule open-items routing.follow-up-outcomes`;
   for (const [tail, where] of [['| head -3', '"head"'], ['| sed -n 1,5p', '"sed"'], [`> ${q(out)}`, 'a file'], ['> /dev/null', 'the null device']]) {
     r = sh(tail); const seen = where === 'a file' ? readFileSync(out, 'utf8') : r.stdout;
     expect(p, r.stderr.split('\n').includes(line(where)) && (where === 'the null device' || seen.trim() === line(where)), `rule ${tail}: not only the refusal: ${seen.slice(0, 80)} | ${r.stderr.slice(0, 80)}`);
@@ -1505,6 +1536,42 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const each = ['u1 report 1', 'u2 report 1', 'u2 report 2'].every(t => res.split(`summary: ${t}\n`).length === 2);
   expect(p, !r.error && msg.includes('Osgk-Context: research.execute fresh ×2, independent questions\n') && each && res.indexOf('u1 report 1') < res.indexOf('u2 report 1') && /follow-ups\/\S+\.md/.test(files) && !/research\/u[12]\.md/.test(files) && fu.status === 0,
     `apart: research complete (both units' entries once each, the follow-up, the line): ${r.error ?? r.output} | ${msg} | fu ${fu.status} ${fu.out} ${fu.err}`);
+  // C7a D5 (Automated Evidence 5): idea.research's findings route folds the unit files first, in its own commit, then re-routes
+  const fnd = (s, extra = '') => {
+    nodeRun('bin/record.mjs', ['write', '--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the research is thin', '--summary', 'owner feedback',
+      '--subject', 'research', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › research', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
+    const lf = join(s.repo, 'ideas/one/ledger.md');
+    writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the research is thin\nof: idea › research\n- **Step and product**: owner feedback on the research\n- **Reference**: the owner\'s words\n- **Result**: open: the research is thin; evidence: the owner said so; smallest remedy: add a question; affects the research\n$2'));
+  };
+  s = setup('findings-fold'); plan(s, [unitText('u1', 'here', ['what does the API return?'])]); report(s, 'u1', 1); fnd(s);
+  const fTip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {result: 'refused', problems: []}})}}));
+  const flog = G(s.repo, ['log', '--format=%s', `${fTip}..ideas`]).trim().split('\n'), fres = G(s.repo, ['show', 'ideas:ideas/one/research.md']);
+  expect(p, !/label-elsewhere|entry-elsewhere/.test(r.error ?? '') && flog.length === 2 && /research unit files folded into research\.md/.test(flog[1]) && /^idea\.research → review\.dispose: findings/.test(flog[0])
+    && /summary: report 1\n/.test(fres) && !G(s.repo, ['ls-tree', '-r', '--name-only', 'ideas']).includes('research/u1.md') && !existsSync(join(s.repo, 'ideas/one/research/u1.md')) && /the findings route is taken again/.test(r.output ?? ''),
+    `findings folds the unit files first, then routes: ${r.error ?? r.output} | ${flog.join(' | ')}`);
+  // a stray unit file (no unit of the plan) still refuses unit-unknown, and nothing is committed
+  s = setup('findings-stray'); plan(s, [unitText('u1', 'here', ['q?'])]); report(s, 'u9', 1); fnd(s);
+  const sTip = G(s.repo, ['rev-parse', 'ideas']).trim(); readCard(s.me, s.env, 'idea.research');
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
+  expect(p, /^unit-unknown \(retry-safe\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === sTip && existsSync(join(s.repo, 'ideas/one/research/u9.md')), `a stray unit file: ${r.error ?? r.output}`);
+  // Change Review round 1, F6: research.execute has one route, `return`: it cannot take `findings`, so only idea.research folds (evidence 3.2)
+  s = setup('findings-exec'); plan(s, [unitText('u1', 'here', ['what does the API return?'])]);
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
+  if (r.error) p.push(`research.execute findings: start: ${r.error}`);
+  report(s, 'u1', 1); fnd(s);
+  const xTip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = tryIt(() => AC.route({action: 'research.execute', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find, launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
+  expect(p, /^no-such-route \(stop\): research\.execute has one route, "return"/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === xTip && existsSync(join(s.repo, 'ideas/one/research/u1.md')), `research.execute takes no findings route: ${r.error ?? r.output}`);
+  // F6: when the second pass refuses after a fold, the refusal carries the fold's commit and its removed files, ahead of its own text
+  s = setup('findings-refused'); plan(s, [unitText('u1', 'here', ['q?'])]); report(s, 'u1', 1); fnd(s);
+  const rTip = G(s.repo, ['rev-parse', 'ideas']).trim(); readCard(s.me, s.env, 'idea.research');
+  let calls17 = 0;
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {result: 'refused', problems: []}})},
+    beforeUpdate: ({attempt}) => { if (++calls17 === 2 && attempt === 1) commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': 'theirs\n'}, 'other'); }}));
+  const foldCommit = G(s.repo, ['log', '--format=%H %s', `${rTip}..ideas`]).trim().split('\n').map(l => l.split(' ')).find(l => /research unit files folded/.test(l.slice(1).join(' ')))?.[0];
+  expect(p, !!foldCommit && (r.error ?? '').startsWith(`committed ${foldCommit} on ideas: `) && /\nfolded into research\.md and removed: ideas\/one\/research\/u1\.md\nthe fold stands, committed;/.test(r.error ?? '') && !/^start-refused/.test(r.error ?? ''), `a second-pass refusal after a fold: ${r.error ?? r.output}`);
   // C6 D9 return 4: the plan's Execution direction reaches every unit's packet, in full; with no section, the packet says none
   const RU = await import(pathToFileURL(join(K, 'bin/lib/research-units.mjs')).href);
   s = setup('direction'); plan(s, [unitText('u1', 'fresh', ['q one?']), unitText('u2', 'fresh', ['q two?'])]);
@@ -1745,6 +1812,15 @@ await group(23, 'plan written: meaning-edited and each readiness failure refused
   // the control: with the hook removed, the unready plan commits, so the refusal case would fail
   r = go(unready, {beforeCommit: null});
   expect(p, !r.error && r.commit && !/Osgk-Readiness/.test(G(unready.c.repo, ['log', '-1', '--format=%B', r.commit])), `without the hook: ${r.error ?? 'committed'}`);
+  // C7a D9 (Automated Evidence 9): trailing spaces, tabs and final blank lines of the change's Markdown are removed in the commit, one report line per file with its count; other files untouched
+  const ws = TASKS_OK.replace('\n', '  \t\n') + '\n\n\n';
+  x = setup('ws', {tasks: ws}); writeFileSync(join(x.c.F, 'notes.txt'), 'keep  \nthis\t\n\n');
+  r = go(x);
+  const wtip = G(x.c.repo, ['rev-parse', 'change/alpha']).trim(), wt = G(x.c.repo, ['show', `${wtip}:openspec/changes/alpha/tasks.md`]);
+  let chk = ''; try { G(x.c.repo, ['diff', '--check', `${wtip}^`, wtip, '--', '*.md']); } catch (e) { chk = e.stdout ?? String(e); }
+  expect(p, !r.error && r.commit === wtip && wt === TASKS_OK.replace(/\n+$/, '\n') && /^trailing whitespace removed: openspec\/changes\/alpha\/tasks\.md \(\d+ lines?\)$/m.test(r.output)
+    && G(x.c.repo, ['show', `${wtip}:openspec/changes/alpha/notes.txt`]) === 'keep  \nthis\t\n\n' && !/notes\.txt \(/.test(r.output.split('\n').filter(l => /^trailing/.test(l)).join('\n')) && chk === '',
+    `trailing whitespace stripped at plan written: ${r.error ?? r.output?.slice(0, 400)} | ${JSON.stringify(wt.slice(0, 120))} | check ${chk.slice(0, 120)}`);
   return p;
 });
 

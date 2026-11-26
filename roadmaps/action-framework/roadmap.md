@@ -2246,7 +2246,7 @@ the follow-up helper and cleanup.
 
 ### C7a. Cutover proof
 
-- **Status:** Proposed.
+- **Status:** Done; [cutover-proof](../../openspec/changes/archive/2026-11-26-cutover-proof/).
 - **Split from C7 (owner, 2026-11-25).** C7's Change Initiate found that
   C7 needs two changes in sequence: the owner's promotion decision is a
   real stop between proving v2 and replacing v1, and the spec rewrite

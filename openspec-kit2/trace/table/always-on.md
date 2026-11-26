@@ -56,6 +56,10 @@ Stays whole in the static text: every action writes an entry, and "A direction f
 |---|---|---|---|
 | 1.1–4.4 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "`--help` shows only the session form of the command, with each kind's required level-2 body headings in order; an `--idea`, `--change` or `--action` equal to the label's value is accepted and ignored, and the output says so, and a different value is refused." | A session sees the form it can use, and a flag that repeats the label is no error | change `cutover-proof` (C7a), design D7 |
+
 ## findings-route
 
 Stays whole in the static text: five sentences that every action with a review step needs, and that tell any session what an open line stops.
@@ -63,6 +67,10 @@ Stays whole in the static text: five sentences that every action with a review s
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–3.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Taken from `idea.research` while research unit files exist, the route folds them into `research.md` first, in its own commit, and then re-routes." | The findings route no longer leaves unit files unfolded, as `research complete` does not. Design D5 also named `research.execute`; that action has one route, `return`, and takes no `findings` route, so only `idea.research` folds (Change Review round 1, F6; evidence 3.2) | change `cutover-proof` (C7a), design D5 |
 
 ## how-to-work
 
