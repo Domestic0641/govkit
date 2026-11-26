@@ -36,7 +36,15 @@ Confirmed by the owner in source session `01a21820-b8fa-7797-9d03-7b04c0734dc5` 
 
 ### Added by the owner on 2026-11-26: completion in a fresh worker (design D9)
 
-The owner found that v2 runs completion in the planner's context, where v1 runs it in a fresh worker session after the owner's yes, and directed that it be corrected in this change, with a Fable review and an audit against the conversion record so that it corrects and does not invent (`plan-review.md`, "Round 3 input"). After the owner accepts in the planner session, the completion steps (guards, practice archive, archive, link rewrites, checks, the drafted completion entry) run in one fresh worker session, which returns to the planner. The planner then takes the `archived` route (one commit, `integrate`, cleanup) and asks the owner any not-GitHub grant as before. Files: `openspec-kit2/framework.md` (`change.complete`, a new worker action `complete.worker`, rule `sessions.context`), `openspec-kit2/bin/action.mjs` and the completion libraries, their no-model checks, and the trace tables.
+The owner found that v2 runs completion in the planner's context, where v1 runs it in a fresh worker session after the owner's yes. The owner directed that it be corrected in this change, with a Fable review and an audit against the conversion record, so that it corrects v2 and does not invent (`plan-review.md`, "Round 3 input"). After Plan Review round 3 the owner chose shape B, kept execution's simple-change exception, and raised the live run's limit to 30 sessions ("Round 3: the owner's choices").
+
+- `change.complete` stays one action (owner decision M14).
+- Acceptance stays in the planner session.
+- After the yes, the rest of the action runs in one fresh worker session: the guards, the archive, the commit, the merge and the cleanup.
+- A simple change may complete in the planner instead.
+- Questions for the owner come back through the planner, which asks and sends the answer back.
+
+Files: `openspec-kit2/framework.md` (`change.complete`, rules `sessions.context` and `sessions.cleanup`, the `worker` profile), `openspec-kit2/bin/action.mjs`, `session.mjs`, `lib/render.mjs` and the completion libraries, their no-model checks, and the trace tables.
 
 ## What does not change
 
@@ -46,8 +54,9 @@ v1 (`.openspec-kit/`, `.agents/skills/osgk-*`). C7a's archive (its apparatus, br
 
 - **Smallest outcome:** a stop that names the cause and an owner-granted local merge. Taking no fallback at all would leave the promotion decision blocked. Switching the whole project to `manual` would lose `balanced` publishing for every other step.
 - **Smallest plan:** the code fix, its no-model cases and the v2 re-run. The re-run is kept because the roadmap's proof and the promotion decision need v2 to reach the archive on the default branch. Re-running both sides against a GitHub origin was rejected (roadmap K2, "Why here"): it would hide the gap rather than close it.
+- **D9's baseline:** two actions (round 3's first design) were rejected because they change M14 and add steps. Leaving completion in the planner was rejected by the owner. Shape B adds one option (`--where`) on an existing route and no new action.
 - **Removed:** no new route name, no new owner stop kind and no ledger-format change. The grant reuses the existing `--approval` option and is recorded in the merge trailer.
 
 ## Acceptance
 
-The no-model cases pass. `check-all`, `trace.mjs check` and `check-server` pass, and every card stays within W1's budget. Run `u-l1` reaches the archive on T's default branch and is scored beside `u-v1` under C7a's frozen rows and D18's rule. The owner's promotion decision (promote; promote with a named premium, naming O1 and O2 as its paydown; or do not promote) is recorded in the owner's words.
+The no-model cases pass. `check-all`, `trace.mjs check` and `check-server` pass, and every card stays within W1's budget. Completion after the yes runs in a fresh worker, and D9's no-model cases and placement check pass. Run `u-l2` (`u-l1` was stopped by the owner) reaches the archive on T's default branch and is scored beside `u-v1` under C7a's frozen rows and D18's rule. The owner's promotion decision (promote; promote with a named premium, naming O1 and O2 as its paydown; or do not promote) is recorded in the owner's words.

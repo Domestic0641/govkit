@@ -78,3 +78,19 @@ Direction: D9 is a correction toward v1; no owner decision chose `same` for the 
 | 9 | Valid. | Add to Risks. |
 
 The plan is **not stable**. Three owner choices are needed before Change Update can correct it (see the owner briefing in the planner session, 2026-11-26).
+
+## Round 3: the owner's choices (2026-11-26)
+
+- **Owner's words:** "B. and was this fable's recommendation? choice 2 yes choice 3 riase to 30."
+- **Choice 1, B:** `change.complete` stays one action (M14 kept); after the yes, the rest of the action, commit, merge and cleanup included, runs in one fresh worker, as v1's completer did. This changes rule `sessions.cleanup` "From where", and owner questions are relayed through the planner.
+- **Choice 2, yes:** a simple change may complete in the planner, as with execution's exception.
+- **Choice 3:** the live run's session limit is raised from 24 to 30, the extra used only for one repeat after a setup fault.
+- **The owner's question answered:** B was the planner's recommendation, not Fable's. Fable recommended no shape. It flagged M14 (Finding 1) and noted that a one-action alternative under `work.handed-on` was not weighed (Finding 7); B is that alternative.
+
+### Change Update for round 3 (this session)
+
+D9 was rewritten for shape B. It has an audit table of ten rows, correcting Finding 2's locators and adding Finding 3's records and M14; a design of seven items; and five divergences for the owner's approval. D6, D7, D8, Risks, the Evidence and Documentation plans, the proposal and tasks group 2b, 3.3b–3.5 and 4.2 were reconciled with it (Findings 4–9). Every Stage 1 finding of round 3 is addressed in the text, and round 4 checks them.
+
+## Round 4
+
+- **Coverage / rigor:** `effectively-new` for D9 (shape B is a new design), on the owner's request for an isolated Fable review; Focused. Stage 1 **isolated, Fable 5.2 low**, with the same audit charge (`evidence/round3-review-charge.md`), plus: check that each round-3 finding is resolved, and that every new element is in D9's divergence list.
