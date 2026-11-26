@@ -39,3 +39,10 @@ All seven corrections realize the confirmed meaning (route A, proof option 1) an
 - **Before this:** the owner stopped executor `238ff1c8` during run `u-l1`; the owner's "1" approved closing that run (done, `evidence.md` 3.3).
 - **Stage 2 disposition (presiding planner):** plan-changing input; it widens K2's scope by the owner's explicit direction (completion's session context, `change.complete`'s card, rule `sessions.context`, a new worker action and its code). Classified **correction toward v1**, subject to the audit the owner required (design D9, "Audit"). Route: Change Update in this session, then Plan Review round 3, coverage `bounded`, Stage 1 **isolated on Fable 5.2 low** (owner-named), charged with the audit. Every divergence from v1 or from the conversion record that D9 lists goes to the owner for approval before execution resumes.
 - **Preserved:** route A (D1–D4b), done in groups 1 and 2, unchanged; proof option 1 (a full v2 re-run with C7a's frozen apparatus); the owner decides promotion at Change Review. The re-run becomes `u-l2`, recorded as `v2-2`, because `u-l1` was stopped by the owner.
+
+## Round 3
+
+- **Entry / base:** after Change Update `0c41821fa`; base `main@c2c5c5aa8`.
+- **Coverage / rigor:** `effectively-new` for design D9 (a new worker action, a changed rule `sessions.context`, a changed `change.complete` card and new enforcement code), on the owner's request for an isolated review; Focused. Stage 1 **isolated, Fable 5.2 low** (owner-named).
+- **`skip_specs`:** reassessed and kept. D9 changes `openspec-kit2/`, which is outside `openspec/specs/` and governs nothing in this repository; no accepted spec changes and no delta exists.
+- **The audit charge given to Stage 1** (`evidence/round3-review-charge.md`): check every claim in D9's audit table at its locator, search for any owner decision or ledger row that the table missed, and judge each element of D9's design as **restores v1**, **follows an existing v2 pattern or rule** (named), or **new** (an invention). Every **new** element must appear in D9's divergence list.
