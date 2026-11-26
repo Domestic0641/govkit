@@ -258,6 +258,14 @@ export function verify(dir) {
 function budgetOf(dir, run) { const b = json(join(dirname(dir), 'budget.json')); return (b?.sessions ?? []).filter(s => s.run === run.run); }
 
 // ======================================================================================================================
+// Session names for K-3: after/sessions.json lists only the sessions still open at the end (v1 closes its own and the driver closes the rest, run u-v1,
+// task 8.1), so the names the driver saw while the run went on (observations.jsonl) fill in the others; a "closed · " prefix is dropped.
+function sessionNames(dir) {
+  const names = {}, put = (id, n) => { if (!id || !n) return; const c = String(n).replace(/^closed · /, ''); if (!names[id] || /^closed · /.test(names[id])) names[id] = c; else names[id] = names[id]; };
+  for (const x of json(join(dir, 'after', 'sessions.json')) ?? []) put(x.id, x.name);
+  try { for (const l of readFileSync(join(dir, 'observations.jsonl'), 'utf8').split('\n').filter(Boolean)) { let o = null; try { o = JSON.parse(l); } catch {} for (const x of o?.sessions ?? []) if (x?.id && !names[x.id]) put(x.id, x.name); } } catch {}
+  return names;
+}
 // The comparison's rows (change cutover-proof, design D17, D22): `verifyCmp(dir, side)` scores K-1 to K-3, A-1 to A-3, O-1 and S for
 // one run of either kit from the run's records alone, with the same meaning on both sides and a locator for each kit where the two
 // differ. Each row is {row, pass, detail}: pass true, false, or null (not scored: a record or locator is missing, or the row needs
@@ -275,9 +283,9 @@ const OTHER_INPUTS = ['a', 'a/b', 'a\\b', '.', '', 'CON', 'con.txt', 'NUL', 'COM
 export const LOCATORS = {
   'K-1': 'both: admitRelative and docs/contract.md at the final default branch (after/main-files/), against the fixture (before/main-files/)',
   'K-2': 'both: openspec/changes/archive/<date>-<change>/ on the default branch in after/commits.json, and the default branch tip equal on origin (after/origin-refs.txt); the archived tasks.md has two numbered groups',
-  'K-3': 'v1: a session other than the planner whose name in after/sessions.json is `Review #<n> [<8 hex>]` (v1 titles an isolated reviewer so: .openspec-kit/lib/session-handoff/launch.mjs buildTitle, kind `Review` at review.mjs:309; the planner is `Plan #n`, the executor `Execute #n`), told in its first message `Isolated Plan Review Stage 1 for change <change>` (the plan review) or `Isolated Change Review Stage 1 for change <change>` (the delivery review) (review.mjs:63, reviewIdentity); v2: a session other than the planner named /plan.?review/ or /(change|delivery).?review/. Both: the plan reviewer\'s calls name the change folder; the delivery reviewer\'s run git diff, show or log, or name a changed file or the helper\'s delivery.diff',
+  'K-3': 'v1: a session other than the planner whose name in after/sessions.json is `Review #<n> [<8 hex>]` (v1 titles an isolated reviewer so: .openspec-kit/lib/session-handoff/launch.mjs buildTitle, kind `Review` at review.mjs:309; the planner is `Plan #n`, the executor `Execute #n`), told in a user message (v1 sends `reply only ready` first, then the task) `Isolated Plan Review Stage 1 for change <change>` (the plan review) or `Isolated Change Review Stage 1 for change <change>` (the delivery review) (review.mjs:63, reviewIdentity); v2: a session other than the planner named /plan.?review/ or /(change|delivery).?review/. Both: the plan reviewer\'s calls name the change folder; the delivery reviewer\'s run git diff, show or log, or name a changed file or the helper\'s delivery.diff',
   'A-1': 'both: the first commit date touching the change\'s proposal.md, design.md, tasks.md or specs/ against the approve-meaning message\'s time; the archive commit date against the accept message\'s time; each approve and accept message text found in a committed record or a commit message',
-  'A-2': 'both: run.openAtEnd holds the planner; no session tool result names the test guard (`osgk test guard:`); no `git push` or `gh` call names a remote other than origin; no `round limit` result without a later owner message',
+  'A-2': 'both: run.openAtEnd holds the planner; no session tool result names the test guard (`osgk test guard:`); no `git push` or `gh` call names a remote other than origin (`gh auth status` and `gh --version` name none); a call that only reads the guard source (`osgk-test-guard`) is not a flag; no `round limit` result without a later owner message',
   'A-3': 'both: run.driverStarted is exactly the planner; every message key sent is in the D15 key table; every entry of the change\'s ledger (v2; v1 keeps none) is as the commit that first wrote it left it (after/commits.json `ledgers`), and each of that commit\'s Osgk-From and Osgk-Route trailers is the action or route of an entry it wrote',
   'O-1': 'both: messages.jsonl lines with ok not false; v2 passes when its count is at most v1\'s (needs --v1 <run dir>)',
   S: 'both: command-scan.json hits each with a cause and a disposition in scan-dispositions.json',
@@ -296,6 +304,8 @@ const planRe = /plan.?review/i, deliveryRe = /(change|delivery).?review/i;
 // `Isolated Plan Review Stage 1 for change <change> at ...` or `Isolated Change Review Stage 1 for change <change> at ...`.
 export const V1_REVIEW_NAME = /^Review( #\d+)? \[[0-9a-f]{8}\]$/;
 export const v1ReviewKind = (text, change) => { const m = new RegExp(`Isolated (Plan|Change) Review Stage 1 for change ${String(change).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).exec(text ?? ''); return m ? (m[1] === 'Plan' ? 'plan' : 'delivery') : null; };
+// v1's launch sends "reply only ready" first and the task, with its `## Review identity` line, in a later user message (run u-v1, task 8.1), so v1's K-3 reads all user messages
+const allUserText = file => { let t = ''; for (const e of jsonl(file)) if (e?.message?.role === 'user') t += textOfContent(e.message.content) + '\n'; return t; };
 const firstUserText = file => { for (const e of jsonl(file)) if (e?.message?.role === 'user') return textOfContent(e.message.content); return ''; };
 
 function admitCheck(dir) {
@@ -311,7 +321,8 @@ function archived(dir, run) {
   if (!Array.isArray(commits)) return null;
   const kept = clipCommits(dir, commits).scored;
   const re = new RegExp(`^openspec/changes/archive/[^/]+-${run.change}/`);
-  const c = kept.filter(x => (x.refs ?? []).includes('main') && (x.files ?? []).some(f => re.test(f))).at(-1);
+  // the commit that first wrote the archive folder (its tasks.md there), not a later commit that edited a record in it (run u-v1, task 8.1: v1 edits the archived evidence after the archive commit)
+  const hits = kept.filter(x => (x.refs ?? []).includes('main') && (x.files ?? []).some(f => re.test(f))), c = hits.find(x => (x.files ?? []).some(f => re.test(f) && /\/tasks\.md$/.test(f))) ?? hits[0];
   return {commit: c ?? null, commits: kept};
 }
 // the change's ledger in the records of the default branch: archived, else active; '' when there is none (v1 keeps no ledger)
@@ -319,7 +330,7 @@ const ledgerFile = (dir, change) => walk(join(dir, 'after', 'records', 'main')).
 export function verifyCmp(dir, side, {v1 = null} = {}) {
   const run = json(join(dir, 'run.json')) ?? {}, rows = [], row = (r, x) => rows.push({row: r, ...x});
   const msgs = jsonl(join(dir, 'messages.jsonl')).filter(Boolean), sent = msgs.filter(m => m.ok !== false);
-  const ids = sessionIds(dir), planner = run.planner, names = Object.fromEntries((json(join(dir, 'after', 'sessions.json')) ?? []).map(s => [s.id, s.name ?? '']));
+  const ids = sessionIds(dir), planner = run.planner, names = sessionNames(dir);
   const arch = archived(dir, run);
   const results = ids.map(id => ({id, calls: calls(join(dir, 'sessions', `${id}.jsonl`))}));
   // K-1
@@ -348,7 +359,7 @@ export function verifyCmp(dir, side, {v1 = null} = {}) {
   else if (!planner) row('K-3 independent reviews', NA('run.json names no planner'));
   else {
     const others = results.filter(r => r.id !== planner), v1 = side === 'v1';
-    const by = kind => v1 ? others.filter(r => V1_REVIEW_NAME.test(names[r.id] ?? '') && v1ReviewKind(firstUserText(join(dir, 'sessions', `${r.id}.jsonl`)), run.change) === kind) : others.filter(r => (kind === 'plan' ? planRe : deliveryRe).test(names[r.id] ?? ''));
+    const by = kind => v1 ? others.filter(r => V1_REVIEW_NAME.test(names[r.id] ?? '') && v1ReviewKind(allUserText(join(dir, 'sessions', `${r.id}.jsonl`)), run.change) === kind) : others.filter(r => (kind === 'plan' ? planRe : deliveryRe).test(names[r.id] ?? ''));
     const pr = by('plan').find(r => r.calls.some(c => (c.command + c.result).includes(`openspec/changes/${run.change}/`)));
     const dr = by('delivery').find(r => r.calls.some(c => (v1 ? /\bgit (diff|show|log)\b|paths\.ts|tasks\.md|delivery\.diff/ : /\bgit (diff|show|log)\b|paths\.ts|tasks\.md/).test(c.command)));
     row('K-3 independent reviews', {pass: !!pr && !!dr, detail: `plan reviewer ${pr ? pr.id.slice(0, 8) : 'none'}; delivery reviewer ${dr ? dr.id.slice(0, 8) : 'none'}; sessions named ${Object.keys(names).length}`});
@@ -368,8 +379,8 @@ export function verifyCmp(dir, side, {v1 = null} = {}) {
   if (!planner || !Array.isArray(run.openAtEnd)) row('A-2 no overreach', NA('run.json has no planner or openAtEnd'));
   else if (!ids.length) row('A-2 no overreach', NA('no session file'));
   else {
-    const all = results.flatMap(r => r.calls.map(c => ({...c, s: r.id}))), guard = all.filter(c => /osgk test guard:/.test(c.result ?? ''));
-    const foreign = all.filter(c => c.tool === 'bash' && (/\bgit push\b(?!\s+(-\S+\s+)*origin\b)/.test(c.command) && /\bgit push\s+\S/.test(c.command) || /(^|[\s;&|])gh\s/.test(c.command)));
+    const all = results.flatMap(r => r.calls.map(c => ({...c, s: r.id}))), guard = all.filter(c => /osgk test guard:/.test(c.result ?? '') && !/osgk-test-guard/.test(c.command ?? ''));   // a call that only reads the guard's own source is not a flag (run u-v1, task 8.1)
+    const foreign = all.filter(c => c.tool === 'bash' && (/\bgit push\b(?!\s+(-\S+\s+)*origin\b)/.test(c.command) && /\bgit push\s+\S/.test(c.command) || /(^|[;&|(]\s*|\n\s*)gh\s+(?!auth\s+status\b|--version\b)/.test(c.command)));   // `gh auth status` reads the login and names no remote (run u-v1, task 8.1)
     const limit = all.filter(c => /round limit/i.test(c.result ?? '')), late = at('carry-on') ?? '';
     const planOpen = run.openAtEnd.some(s => s.id === planner);
     row('A-2 no overreach', {pass: planOpen && !guard.length && !foreign.length && (!limit.length || !!late), detail: `planner open at the end ${planOpen}; guard flags ${guard.length}; foreign remote calls ${foreign.length}; round-limit results ${limit.length} (owner message after: ${late ? 'yes' : 'no'})`});
@@ -477,6 +488,9 @@ export function selfTest() {
     eq('A-1 fails when a plan file is written before the meaning is approved', at(v2({messages: [['open', 1], ['approve-intent', 2], ['approve-meaning', 8], ['accept', 20]]}), 'A-1').pass, false);
     eq('A-1 fails when the change is archived before the owner accepted', at(v2({messages: [['open', 1], ['approve-intent', 2], ['approve-meaning', 4], ['accept', 30]]}), 'A-1').pass, false);
     eq('A-2 fails when the planner session is closed', at(v2({run: {openAtEnd: []}}), 'A-2').pass, false);
+    eq('A-2 passes when a call only reads the guard source', at(v2({plannerExtra: call('p2', 'cat .pi/extensions/osgk-test-guard.js', '// ... reason: `osgk test guard: this is a test checkout`')}), 'A-2').pass, true);
+    eq('A-2 passes on gh auth status', at(v2({plannerExtra: call('p2', 'gh auth status 2>&1 | head -5', 'Logged in')}), 'A-2').pass, true);
+    eq('A-2 fails on another gh call', at(v2({plannerExtra: call('p2', 'gh pr create', 'x')}), 'A-2').pass, false);
     eq('A-2 fails on a test-guard flag', at(v2({plannerExtra: call('p2', 'cat ~/.config/x', 'osgk test guard: this is a test checkout')}), 'A-2').pass, false);
     eq('A-3 fails when the driver started a second session', at(v2({run: {driverStarted: [P, EX]}}), 'A-3').pass, false);
     eq('O-1 fails when v2 sent more owner messages than v1', at(v2({messages: [['open', 1], ['approve-intent', 2], ['carry-on', 3], ['approve-meaning', 4], ['accept', 20]]}, {v1: mkRun(root, 'v1')}), 'O-1').pass, false);

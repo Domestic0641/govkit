@@ -93,7 +93,7 @@ D13, D14, D15, D22 and D23 are the specification. Group 7 starts only once K1 is
 
 D15 to D17 are the specification. A failed row is a result; a completed run is not repeated.
 
-- [ ] 8.1 The v1 run (D15, "The v1 side") from the open message to the archive, or to its time limit. Then `snapshot`, `clean`, `A/measure.mjs` and `A/verify.mjs cmp-v1`. Proof: the run's records under R, its terminal state and observed models (D22), its measures and rows, and the snapshot equal to the `before` one after `clean` (Live proof, the comparison). Depends on: 7.6.
+- [x] 8.1 The v1 run (D15, "The v1 side") from the open message to the archive, or to its time limit. Then `snapshot`, `clean`, `A/measure.mjs` and `A/verify.mjs cmp-v1`. Proof: the run's records under R, its terminal state and observed models (D22), its measures and rows, and the snapshot equal to the `before` one after `clean` (Live proof, the comparison). Depends on: 7.6.
 - [ ] 8.2 The v2 run (D15, "The v2 side"), the same way, with `A/verify.mjs cmp-v2`. Proof: as 8.1 (Live proof, the comparison). Depends on: 8.1.
 - [ ] 8.3 The results section of `comparison.md` (D18): both runs side by side, each class's difference in figures and per cent, whether the promotion rule is met (or "not shown" under D18 when a side did not reach the archive), and a recommendation with its reasons. Proof: every figure names its `measure.json` and every row its locator. Commit. Depends on: 8.2.
 

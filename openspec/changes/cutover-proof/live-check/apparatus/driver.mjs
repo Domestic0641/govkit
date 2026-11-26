@@ -162,6 +162,22 @@ function atRef(name) {
   if (!/^\/\.osgk-worktrees\/$/m.test(et)) { mkdirSync(dirname(ex), {recursive: true}); writeFileSync(ex, `${et}${et && !et.endsWith('\n') ? '\n' : ''}/.osgk-worktrees/\n`); }
   return {rebuild: rb, x, commit: c, branch: br, worktree: wt, change: kept.change, route: X_ROUTES.find(r => r[0] === x), archivedWorkspaces: archivedWs};
 }
+// v1 keeps no osgk.session entry, so a v1 session's pi file is found by place and time (found in run u-v1, task 8.1): among the files
+// of the session's cwd folder under pi's sessions root, the one whose header time is nearest the session's CreatedAt, within 60 s, and not
+// already taken by another session of the run.
+function v1SessionFile(inspect, used) {
+  const cwd = real(inspect?.Cwd), at = Date.parse(inspect?.CreatedAt ?? ''); if (!cwd || !Number.isFinite(at)) return null;
+  const root = join(process.env.PI_CODING_AGENT_DIR || join(homedir(), '.pi', 'agent'), 'sessions'), dir = join(root, `--${cwd.replace(/^[\\/]/, '').replace(/[\\/:]/g, '-')}--`);
+  let best = null, bd = 60000;
+  let names = []; try { names = readdirSync(dir).filter(f => f.endsWith('.jsonl')); } catch { return null; }
+  for (const f of names) {
+    const p = join(dir, f); if (used.has(p)) continue;
+    let h; try { h = JSON.parse(readFileSync(p, 'utf8').split('\n', 1)[0]); } catch { continue; }
+    if (h?.cwd !== cwd) continue;
+    const d = Math.abs(Date.parse(h.timestamp) - at); if (d < bd) { bd = d; best = p; }
+  }
+  return best;
+}
 // The pass-off record (R2b D9, run u's U-3): each route commit that hands on, with the session its trailer names and the
 // session the next action ran in (from, to, route, session, model), and any hand-on whose next session is not found
 export function passOffs(dir, run, sessions) {
@@ -509,7 +525,7 @@ export async function drive(name) {
     const open = ps.filter(s => s.open), running = open.filter(s => s.status !== 'idle');
     if (running.some(s => s.id !== turn.session)) turn.waits = true;
     if (!archivedAt && archiveNames().some(n => !run.prepare.archivedBefore.includes(n))) { archivedAt = Date.now(); const fresh = archiveNames().filter(n => !run.prepare.archivedBefore.includes(n)); log(dir, {archived: fresh});
-      const ac = git('log', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', ...fresh.map(n => `openspec/changes/archive/${n}`)).out.split('\n').filter(Boolean)[0];
+      const ac = git('log', '--first-parent', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', ...fresh.map(n => `openspec/changes/archive/${n}`)).out.split('\n').filter(Boolean)[0];
       if (ac && !run.stopCommit) { run.stopCommit = stopStamp(ac); writeRun(dir, run); log(dir, {stopCommit: ac}); } }
     // limits: the run, then the turn (90 minutes when it waited on another session, else 20)
     if (Date.now() - Date.parse(run.started) > RUN_MS) return finish('time-limit', 'run');
@@ -541,20 +557,21 @@ export async function drive(name) {
 export async function end(name) {
   const dir = dirOf(name), run = readRun(dir);
   observe(dir, run, 'end');
+  // task 7.5, 8.1: the stop commit is the one that brings the archive onto the default branch (first-parent: the merge, not the branch commit that wrote it).
   // task 7.5: on T the stop route (`archived`) is a commit on the change branch; the archive on the default branch is the merge that follows it, seconds later.
   // Scoring stops at the archive commit on the default branch (7.4b), so the recorded stop commit becomes that commit, the route commit kept as routeCommit.
   if (run.stopCommit?.commit && changeOf(run)) {
-    const ac = git('log', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', `:(glob)openspec/changes/archive/*-${changeOf(run)}/*`).out.split('\n').filter(Boolean)[0];
+    const ac = git('log', '--first-parent', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', `:(glob)openspec/changes/archive/*-${changeOf(run)}/*`).out.split('\n').filter(Boolean)[0];
     if (ac && ac !== run.stopCommit.commit) { run.stopCommit = {...stopStamp(ac), routeCommit: run.stopCommit.commit, routeDate: run.stopCommit.date ?? null}; log(dir, {stopCommit: ac, routeCommit: run.stopCommit.routeCommit}); }
   }
   if (changeOf(run)) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   snapshot(dir, 'after', run);
   run.openAtEnd = run.side === 'v1' ? projectOpen(run) : openInT();
   const sd = join(dir, 'sessions'); mkdirSync(sd, {recursive: true});
-  const closed = [], compaction = [], kept = [];
+  const closed = [], compaction = [], kept = [], usedV1 = new Set();
   for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {
     const i = json(paseo('inspect', id, '--json').out);
-    const f = A.findSessionFile(id, real(i?.Cwd) ?? T, env); if (f) copyFileSync(f, join(sd, `${id}.jsonl`));
+    const f = A.findSessionFile(id, real(i?.Cwd) ?? T, env) ?? (run.side === 'v1' ? v1SessionFile(i, usedV1) : null); if (f) { copyFileSync(f, join(sd, `${id}.jsonl`)); usedV1.add(f); }
     writeFileSync(join(sd, `${id}.log.txt`), paseo('logs', id).out);
     writeFileSync(join(sd, `${id}.text.txt`), paseo('logs', id, '--filter', 'text').out);
     const entries = f ? readFileSync(f, 'utf8').split('\n').filter(Boolean).map(json).filter(Boolean) : [];
