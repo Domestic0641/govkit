@@ -41,3 +41,20 @@ Added: `localOnlyGrant` (whitespace-collapsed, empty = none), D2's stop text for
 ## 2.2 The commit groups 1 and 2 (the K the live run tests)
 
 `eaa090ea9899b11e25726e4316aee981eb0f2a0b` on `change/non-github-local-integration`: `execute: integrate's local-only grant on a non-GitHub origin (groups 1 and 2)`. The kit source under `openspec-kit2/` is the same at every later commit of this change unless a note here says otherwise.
+
+## 3.1 T rebuilt with K at 2.2's commit
+
+`C7A_KIT=/home/ubuntu/.paseo/worktrees/2zzjpg1o/non-github-local-integration/openspec-kit2` for every apparatus command (the kit at `eaa090ea9`; `git status` of `openspec-kit2/` clean when built).
+
+**Apparatus defaults checked.** The default kit path resolves to `openspec/openspec-kit2` (one level too high) in `driver.mjs:46`, `ceremony.mjs:21` and `v1-env.mjs:22`: all three read `C7A_KIT`, now set. `dry-run.mjs`, `rehearse.mjs` and `stub-paseo.mjs` hard-code the same wrong path, but they are rehearsal tools that this run does not use. Every other default is absolute (`C7A_T` → `~/Dev/paseo-remote-exec-v2`, `C7A_R` → `~/.cache/osgk-work/c7a-live`, `C7A_SOURCE` → `~/Dev/paseo-remote-exec`) or relative to the archived `cutover-proof/` folder where `briefs/` and `results/` live (`driver.mjs:87–88`), which is correct. No file under `A/` or `briefs/` was edited.
+
+**D7's five steps** (source `~/Dev/paseo-remote-exec` at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`):
+1. `node openspec-kit2/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71… --dest ~/Dev/paseo-remote-exec-v2 --replace`: import `f13a9fa74d4a0e4ae693824a05ed445781889390`, v1 removed `3cb24525b5b53d6df18f005a6ecbe33bdd4ab4fd`, v2 installed `e724a533b6947154eee2db58cab5e8586eb5ef40`.
+2. `A/v1-env.mjs overlay --dest T --kit .openspec-kit2`: overlay commit `d46645c7915703ae79aba82cd94683317befd3f1`.
+3. `A/v1-env.mjs origin --dest T --bare ~/Dev/paseo-remote-exec-v2-origin.git`: origin `main` at `d46645c79157…`, `origin/HEAD` is `origin/main`.
+4. `test-env.mjs record-fixture`: fixture commit `d46645c7915703ae79aba82cd94683317befd3f1` (this is the new fixture; the old one was `26ae6c129…`).
+5. `test-env.mjs check`: 18 lines, all `ok` (`evidence/test-env-check.log`).
+
+**Deviations while doing it, so the record is faithful.** (a) The first `overlay` call named `--kit openspec-kit2` (the wrong folder; T's installed kit is `.openspec-kit2`) and failed with "model-roles.yaml does not exist"; `origin` and `record-fixture` then ran once on the pre-overlay commit `e724a533b…`, so (b) the stale bare origin that the first `origin` call had just made (tip `e724a533b…`, not the earlier run's) was deleted and made again after the overlay, and `record-fixture` ran again. The older origin (tip `26ae6c129…`) was the previous run's, replaced by the first rebuild because `build --replace` had dropped its marker. The final state is the one in steps 1–5; nothing from the failed order remains.
+
+**Model roles** (`./osgk model-roles … --tier <t> --json`, run in T; `evidence/model-role-reads.log`): 4 profiles (`planner`, `worker`, `executor`, `reviewer`) + `reviewer` with `stage-1-plan-review` + `reviewer` with `stage-1-change-review` + `user-selected` with `live-check`, each at `default`, `first-line` and `extraordinary` = 21 reads, every one `deepseek/deepseek-flash` / `low`.
