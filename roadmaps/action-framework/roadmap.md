@@ -430,9 +430,26 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
     (section 15.8, "Recurring patterns") and of R2b's deferred list (its
     `ceremony.md`), where a command, usage line or card wording fixes
     it.
+  - **The local checkout follows what is published (owner,
+    2026-11-26).** Agents sometimes cannot see the latest changes
+    because the main checkout stays behind the published default:
+    - after `integrate` publishes, the calling checkout is fast-forwarded
+      when it is the main checkout, has no uncommitted tracked changes,
+      no Git operation in progress, and no untracked file the update
+      would overwrite;
+    - at session start, the main checkout is fetched and fast-forwarded
+      under the same conditions; when it cannot be, the session says
+      why in one line;
+    - a step that needs the latest published state reads the remote's
+      default after a fetch, not the working files.
+    Local work is never forced or hidden, and change worktrees keep
+    their own base.
 - **Evidence:** in C6's run (e), about 85 to 90% of the executor's
   output tokens went on framework bookkeeping, about eight calls per
-  task.
+  task. For the local checkout: after K2's roadmap publication
+  (2026-11-26), `integrate` kept the main checkout one merge behind,
+  reporting "default held by the invoking checkout", and the owner had
+  seen agents miss the latest changes after integrations in v1.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
   any cost premium the owner accepts at the promotion decision.
@@ -444,6 +461,9 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   `check-execute` and `check-complete` cover each command. A live replay
   of an R2b single-session brief shows fewer calls in bootstrap and
   `change.complete` than C7a's v2 run, measured by W1's method.
+  A no-model case shows that a clean main checkout that called
+  `integrate` ends at the published tip, and that a checkout with
+  uncommitted tracked changes is kept and the reason reported.
 
 ### O2. Outcome-driven planning and single-action execution
 
