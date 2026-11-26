@@ -161,3 +161,19 @@ Four paragraphs were appended after "Fixtures and harnesses" (so no base sentenc
 | `change.complete`, `ready-to-archive` | observation clause (the `git diff --diff-filter=A` listing and the plan's allowed lines) and a Blocked-if condition | 82389 (89000) |
 
 Each has trace lines in `trace/table/actions.md` (a structural row for the Blocked-if condition; "New text" rows for the others), citing its ledger rows (A3, A4). Checks: group 21 passes; `check-all` all 9 ok (387 s); `check-server` 0 problems; `trace.mjs check` 0 problems.
+
+## 3.4 The budget (D7, A5)
+
+Source notes: each of the four changed cards' Notes gained "Changed by change `carry-v1-changes` (roadmap item K1), design D3 (and D4)." (D6).
+
+`render.mjs --sizes` on this branch, then on this branch merged with `change/cutover-proof` (52f602695) in a temporary clone (removed afterwards). Every element is within its limit in both.
+
+| Element | This branch | Merged with cutover-proof | Limit |
+|---|---|---|---|
+| change.execute | 72807 | 73935 | 75000 |
+| review.planning | 92218 | 92218 | 96000 |
+| review.delivery | 74161 | 74161 | 77000 |
+| change.complete | 82389 | 82389 | 89000 |
+| static rule text | 36629 | 37110 | 40000 |
+
+All other elements are unchanged by this change and within their limits. The merge is clean in `framework.md`. One textual conflict: `openspec-kit2/trace/table/actions.md`, where both branches append lines at the end of the `change.execute` "New text" table (K1's `do-here` line; C7a's `are-the-tasks-done` and `verify-units` lines). The resolution is to keep both. This is for the owner's note on the order of the two merges (6.2). The static rule text rises from 36629 to 37110 on the merged tree; that comes from cutover-proof, not from K1.
