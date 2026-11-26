@@ -8,6 +8,7 @@
 # `change.execute`) when the statement's work happens there; the headings below were chosen because each
 # carries at least one duty of the plan writer. The review's own judgments stay out and go to the review set.
 # Moved to 03d40b79 by change adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).
+# Moved to 26f6c0f43 by change carry-v1-changes (item K1; conversion/drift/register.md).
 #
 # The authoring skill for corrections: whole file. Its frame, authority and workspace sections are the
 # frame's (carry pointers to the frame ledger's harness and operations rows); its Procedure is the

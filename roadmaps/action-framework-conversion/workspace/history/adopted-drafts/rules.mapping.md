@@ -101,3 +101,11 @@ text was not rewritten.
 | --- | --- | --- | --- |
 | KM-12 | `review.isolation` | frame R2345a (frame R1755a), frame R2347, frame R2348 | `effectively new` coverage needs an explicit owner question, and a review-helper refusal never changes coverage. |
 | KM-13 | `owner.authority` | change R445 | A waiver of a failing pre-integration check names the change, the failing result, the checked tree id and the risk, and covers that result on that tree only. |
+
+## Added by carry-v1-changes (03d40b79 → 26f6c0f43)
+
+Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit made after the conversion read it. The register is `conversion/drift/register.md`, section "Drift register: 03d40b79 → 26f6c0f43". Each line below was added to `openspec-kit2/framework.md` or its trace in that change, and the row names where it came from. The draft text above was not rewritten.
+
+| Added line | Where | New ledger rows (replaced rows) | Why |
+| --- | --- | --- | --- |
+| Four paragraphs: The named claim; The project's criteria; Cleanup; Large tests | rule `verification.proportionate-tests` | change R472a, R475c, R476a, R476c; execute R491, R477a (change R450, by R472) | Carried from the original kit's `testing-and-evidence.md` (design D4); the large-test paragraph is adapted by owner decision (design D3). |

@@ -2161,8 +2161,7 @@ the follow-up helper and cleanup.
 
 ### K1. Carry v1's changes since the conversion
 
-- **Status:** Proposed. Added on 2026-11-25, while C7a was in execution
-  (owner: "Add it.").
+- **Status:** Done; [carry-v1-changes](../../openspec/changes/archive/2026-11-26-carry-v1-changes/).
 - **Why it is needed.** The conversion tracked v1 while it ran. Its last
   drift sweep, in A4b, brought every ledger to `main@03d40b79`
   (2026-11-17), and the conversion roadmap closed on 2026-11-18. Nothing

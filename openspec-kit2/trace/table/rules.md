@@ -516,13 +516,20 @@ Unchanged, and `pasted` as at the base: choosing the proof of a task is the ordi
 
 ## verification.proportionate-tests
 
-Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
+Unchanged but for words put back from before M1 (the `restored` rows) and four paragraphs added by change `carry-v1-changes` (item K1; "New text"), and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–2.2 | rule · kept |  |  |
 | 3.1 | rule · restored | Words put back from before M1: "no universal tier, and no change to every group of tests". | finding R2-21 of the independent reading (session 2) |
 | 3.2–6.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. … A costlier level needs a stated reason." | Carried from the original kit's test guidance so that every session that writes or judges a test applies it. The original's last sentence, the review-threshold reason as the only per-test record, is not carried (design D10) | change `carry-v1-changes` design D4 statement 1 and D10; change ledger R472a, R472b (`conversion/change/ledger.md`) |
+| "Read the project's testing guidance for its sizes and per-test criteria. … Apply the criteria to every test you add or change." | The per-test criteria become a kit duty; the project declares the terms and the sessions apply them. The review threshold and its recorded reason are not carried (design D10). The cards apply it at `plan-faithful`, `do-here` and `review-delivery` | change `carry-v1-changes` design D4 statement 2; change ledger R475c, execute ledger R476c |
+| "Each test removes every temporary folder, worktree or process it creates, including when it fails. … A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. … Such a guard proves only the entries it checks. … Do not rely on a file-level cleanup hook whose timing the runner does not guarantee." | The cleanup duty of the original kit's fixtures guidance, shortened by cutting only | change `carry-v1-changes` design D4 statement 3; execute ledger R491 |
+| "A change keeps only the large test its plan names with the line `Allowed large test: <path>` in its tasks; add no other." | The original kit deleted an unplanned large test at completion; v2 deletes nothing, so the rule is stated at writing and execution and an unplanned large test is a finding (the owner's decision of 2026-11-26) | change `carry-v1-changes` design D3 and D4 statement 4; change ledger R476a, R476c, execute ledger R477a |
 
 ## verification.observable-completion
 

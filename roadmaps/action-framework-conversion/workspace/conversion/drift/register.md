@@ -96,3 +96,57 @@ holds its added or removed lines; the hunk ids are those of
 Commits on `main` in the range that archive no change but hold attributed hunks:
 
 - `b057925c1` (“direct: cap execute progress lines under 100 characters (D12 from test-sonnet-progress-reporting-mechanisms)”): `osgk-change-execute` skill; HK-execute-1 to HK-execute-5
+
+# Drift register: 03d40b79 → 26f6c0f43 (change carry-v1-changes, item K1)
+
+This section covers the 19 non-merge commits of `03d40b79..26f6c0f43` that
+touch the kit's paths, listed with `git log --no-merges --format=%h
+03d40b79..26f6c0f43 -- .agents/skills .openspec-kit openspec/specs AGENTS.md
+osgk osgk.cmd` (design D1). The base `26f6c0f43` is fixed. `check-register`
+(`bin/check-register.mjs`) lists the range again and fails when a commit has no
+row, more than one disposition, or no ledger rows and no `no ledger source`.
+Each row has one disposition: `carried`, `carried, adapted by owner decision`,
+`already covered`, `carried by reuse` or `not carried`. The per-hunk tables
+that support each disposition are in `openspec/changes/archive/2026-11-26-carry-v1-changes/evidence.md`
+(task 1.2). The ledger-row column names the rows added to each ledger by task 2.2 (the ranges are inclusive and include their lettered pieces), or says `no ledger source`.
+
+| Commit and subject | v1 files (kit paths) | Disposition | Reason, and for `already covered` the v2 place | Ledger rows |
+|---|---|---|---|---|
+| `48d9a1978` execute: timeout-excludes-lock-waits delivery | `osgk-change-complete` and `osgk-change-execute` skills, `.openspec-kit/bin/integration-check.mjs`, `docs/pre-integration-check.md`, `lib/integration-check.mjs`, `standards/testing-and-evidence.md`; also `.osgk/integration-check.yaml`, `docs/testing.md`, `scripts/host-test-lock.mjs`, tests (outside the kit) | carried, adapted by owner decision | The large-test rule (Change Complete step 5, the standard's "Large-test disposal") becomes a finding, not a deletion (design D3, owner, 2026-11-26). The lock-wait part is already covered by C6: default 300 s and maximum 600 s, `OSGK_LOCK_WAIT_FILE`, `lockWaitSeconds` and the reason `timeout after <n> s` are in `bin/lib/integration-check.mjs`. | change R476–R485; complete R335–R338; execute R477–R487; frame R2477 |
+| `f5d1108d4` execute: Change Review round 1 corrections for timeout-excludes-lock-waits | `osgk-change-complete` skill, `docs/pre-integration-check.md`, `lib/integration-check.mjs`, `standards/testing-and-evidence.md`; `docs/testing.md`, tests | carried, adapted by owner decision | Same as `48d9a1978`: it words the large-test disposal and the lock wait. The lock-wait part is already covered (`bin/lib/integration-check.mjs`). | change R476–R485; complete R335–R338; execute R477–R487 |
+| `a093c0ee7` complete: archive timeout-excludes-lock-waits; Item 4b Done | specs `change-completion`, `project-integration-check`, `repository-test-limits`, `test-suite-contract`; `roadmaps/test-suite-standards/roadmap.md` | carried, adapted by owner decision | Its specification sync holds the large-test requirement (`test-suite-contract`, `change-completion`) that D3 adapts, and the lock-wait requirements that C6 already covers. `repository-test-limits` binds this repository only. | complete R339–R342, R345, R346 |
+| `ace1d384f` direct: per-test criteria and review threshold in the test-suite contract | `osgk-change-execute`, `osgk-change-review` and `osgk-plan-review` skills, `standards/testing-and-evidence.md` | carried | v2's `review.planning`, `change.execute` and `review.delivery` did not apply a project's per-test criteria, and `verification.proportionate-tests` lacked the named-claim sentence (design D4). Carried in part: the review threshold and its recorded reason are not carried, by owner decision of 2026-11-26 (design D10): v2 differs from v1 here until cutover. | change R472a, R472b, R475–R475c; execute R473, R474, R476–R476c, R488a, R488b; review R795a, R795b, R796a, R796b |
+| `203b6fcab` execute: fix-temp-directory-leaks stop test runs and integration leaving temporary folders | `lib/integrate.mjs`, `standards/testing-and-evidence.md`; `docs/testing.md`, `scripts/test-rules.mjs`, tests | carried | The standard's cleanup duty is carried into `verification.proportionate-tests` (design D4 statement 3). The `integrate` fix has nothing to carry: v2's `integrate` and `integrated-tree.mjs` create no temporary worktree for the merge. | execute R491 |
+| `6a1e3f979` execute: planner-return-delivery queued return delivery, self-return, one work planner | `bin/session-handoff.mjs`, `lib/session-handoff/` (`deferred-return.mjs`, `index.mjs`, `paseo.mjs`), `standards/harness-workspaces.md`; tests | already covered | Queued delivery, the self return and one planner per target are in `session`, `return` (`queued`, `self`, `started-fresh`, `left-in-records`; `bin/session.mjs` `returnTo`, `claimPlanner`; `bin/lib/session-adapter.mjs` `queueDelivery`; the extension in `pi/session-store.js`). v2 has no detached waiter: a harness-side queue delivers at the end of the turn. | frame R2479–R2486 |
+| `68dae4314` execute: Change Review round 1 corrections for planner-return-delivery (crash result, docs, E5 rerun) | `lib/session-handoff/deferred-return.mjs`, `standards/harness-workspaces.md`; tests | already covered | Same as `6a1e3f979`: the waiter's crash result has no v2 counterpart because v2 has no waiter; a failed send is put back (`session.mjs`, `deliverOrQueue`). | frame R2483 |
+| `22da9a2ba` complete: archive planner-return-delivery and sync governed-work spec | `openspec/specs/governed-work/spec.md` | already covered | The synced requirements are those of `6a1e3f979`. | frame R2487–R2490, R2492 |
+| `01b95db65` execute: executor return refusal, help text, skill and standard, tests, evidence for executor-blockers-reach-planner | `osgk-change-execute` skill, `bin/session-handoff.mjs`, `lib/session-handoff/` (`index.mjs`, `paseo.mjs`), `standards/harness-workspaces.md`; tests | already covered | v2 has no `return --work-id`. An executor never asks the owner and takes the blocked route to `review.dispose` (`sessions.owner-questions`; `change.execute`, `plan-executable`, Blocked if). | execute R489; frame R2479, R2485 |
+| `9b2508101` complete: archive executor-blockers-reach-planner | specs `change-execution`, `governed-work` | already covered | The synced requirements are those of `01b95db65`. | execute R490; frame R2490, R2491 |
+| `8b31629b0` execute: private repository for the temporary-store integration check | `bin/openspec-archive-rehearsal.mjs`, `docs/pre-integration-check.md`, `lib/integration-check.mjs`; tests | already covered | v2 builds the integrated tree in the real object store (`bin/lib/integrated-tree.mjs`) and runs the check in a linked worktree of the real repository (`bin/lib/integration-check.mjs`), so no temporary object store or private repository exists. | frame R2478 |
+| `cfd7238ee` execute: Change Review round 1 corrections (tasks 5.1-5.3, CR1-1..CR1-3) | `docs/pre-integration-check.md`, `lib/integration-check.mjs`; tests | already covered | Same as `8b31629b0`. | no ledger source |
+| `6f670a46a` complete: archive isolate-integration-check-git-env and synchronize accepted specs | specs `change-completion`, `project-integration-check` | already covered | Same as `8b31629b0`. | complete R343, R344 |
+| `001383614` docs: describe the Git environment of the declared check | `docs/pre-integration-check.md` | already covered | The quarantine variables the document describes do not exist in v2 (see `8b31629b0`). The document is in no `sources.txt`. | no ledger source |
+| `e9df4c493` docs: bash tool description says calls run one at a time | `pi/package/extensions/index.ts` | not carried | The line is in v1's Pi bash extension. v2 installs no bash tool (`pi/` holds `session-store.js` and `test-guard.js`; `install-manifest.txt` lists no tool). | no ledger source |
+| `690ae05a1` execute: report bash timeout limit and source; drop false no-default claim | `pi/package/extensions/index.ts`; tests | not carried | Same as `e9df4c493`. | no ledger source |
+| `c963dc701` execute: bash-timeout-diagnostics regenerate governance action catalog | `docs/generated/governance-actions.html` | not carried | The regenerated catalog holds the bash tool text of `690ae05a1`. | no ledger source |
+| `2dcb741e7` complete: archive bash-timeout-diagnostics and sync agent-action-runtime spec | `openspec/specs/agent-action-runtime/spec.md` | not carried | The synced requirement describes the bash tool (see `e9df4c493`). | no ledger source (the hunks lie outside the headings in `sources.txt`) |
+| `3c57469f6` direct: raise target marker size limit to 1 MiB | `lib/agent-action-runtime/targets.mjs` | not carried | v2 reads its targets with no file-size cap (none exists under `openspec-kit2/bin`), so `target-marker-too-large` on a roadmap over 128 KiB cannot occur. | no ledger source |
+
+Notes:
+
+- **`timed-out`.** v1's integration check reports `timed-out`. v2's reports
+  `fail` with the reason `timeout after <n> s` (C6's decision; five statuses
+  unchanged). This is a deliberate difference, recorded under `already
+  covered`.
+- **The marker limit** (`3c57469f6`). v1's limit sits in its target-title and
+  target-marker reads (`targets.mjs`). v2 has no file-size cap on a read, so
+  the failure the limit fixed cannot occur in v2.
+- **Ledgers left as they are.** `planning` was moved to `03d40b79` by A4b and
+  none of its sources changed in the range, so it gets the header line only.
+  `change-initiate` and `research` were never moved: `change-initiate` records
+  its own read point (`791b4317`) and its rows are carried forward by the
+  mapping, `research` has only a `sources.txt`, and none of their sources
+  changed in the range, so both stay unchanged (design D5).
+- **The bash tool** (`e9df4c493`, `690ae05a1`, `c963dc701`, `2dcb741e7`). v2
+  installs no bash tool. This is recorded for the cutover (C7b), so the loss
+  is visible there. K1 does not decide it.

@@ -176,3 +176,11 @@ Each is on `conversion/complete/for-owner.md` with a recommendation. The owner a
 - **O7 (for-owner Q6).** Decided, owner 2026-11-10: no helper inventories and rewrites archive links, and the steps carry the duty as text. The owner identifies it as a helper candidate for the tooling roadmap item ("ok - but i identify it as a helper candidate when we get to that roadmap item"); an `archive-links` helper is a proposed id, declared in no catalogue.
 - **O8 (for-owner Q7).** The acceptance results are worded "accepted on the evidence" and "what the owner observed" where the kit says `delegated` and `passed`.
 - **O9 (for-owner Q8).** Decided, owner 2026-11-10: the last pre-integration check covers everything that will be integrated except the change's ledger (D1's knock-on).
+
+## Added by carry-v1-changes (03d40b79 → 26f6c0f43)
+
+Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit made after the conversion read it. The register is `conversion/drift/register.md`, section "Drift register: 03d40b79 → 26f6c0f43". Each line below was added to `openspec-kit2/framework.md` or its trace in that change, and the row names where it came from. The draft text above was not rewritten.
+
+| Added line | Where | New ledger rows (replaced rows) | Why |
+| --- | --- | --- | --- |
+| The listing of tests the delivery added and the plan's allowed lines (observation); one Blocked-if condition for an added large test the plan does not allow | `change.complete`, step `ready-to-archive` | complete R335a, R335b, R335d (complete R55) | The original kit deleted the test at completion; v2 deletes nothing, so a test the plan does not allow is a review miss caught before anything is archived, routed to `review.dispose` (design D3). R335c and R335e are `out-of-scope`: no deletion, no record, no dangling reference. |
