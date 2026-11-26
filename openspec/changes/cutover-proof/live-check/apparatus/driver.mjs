@@ -311,7 +311,7 @@ export function snapshot(dir, name, run) {
   w('worktrees.txt', git('worktree', 'list', '--porcelain').out);
   w('commits.json', commitsSince(run).map(c => ({commit: c, parents: git('show', '-s', '--format=%P', c).out.trim().split(' ').filter(Boolean),
     refs: git('for-each-ref', '--contains', c, '--format=%(refname:short)', 'refs/heads').out.split('\n').filter(Boolean),
-    message: git('show', '-s', '--format=%B', c).out, files: git('diff-tree', '--no-commit-id', '--name-only', '-r', '--root', c).out.split('\n').filter(Boolean)})));
+    date: git('show', '-s', '--format=%cI', c).out.trim(), message: git('show', '-s', '--format=%B', c).out, files: git('diff-tree', '--no-commit-id', '--name-only', '-r', '--root', c).out.split('\n').filter(Boolean)})));
   // every record at each branch tip: the idea's records on `ideas`, and the change folder on each change branch
   const rec = join(s, 'records');
   for (const b of git('for-each-ref', '--format=%(refname:short)', 'refs/heads').out.split('\n').filter(x => x === 'ideas' || x === 'main' || x.startsWith('change/')))
@@ -323,6 +323,9 @@ export function snapshot(dir, name, run) {
   w('labelled.json', Object.fromEntries([...new Set([...changeNames(), ...(run.change ? [run.change] : [])])].map(n => [n, (json(paseo('ls', '--all', '-g', '--json', '--label', `osgk-target=change-${n}`).out) ?? []).map(x => x.id)])));
   w('primary.json', {head: git('rev-parse', 'HEAD').out.trim(), branch: git('symbolic-ref', '-q', '--short', 'HEAD').out.trim(), status: git('status', '--porcelain=v1', '--untracked-files=all').out});
   w('open-sessions.json', openInT());
+  // the comparison's records (verify.mjs cmp rows): the files K-1 reads at the default branch, and the origin's refs
+  for (const f of ['mcp/paths.ts', 'docs/contract.md']) { const t = git('show', `main:${f}`); if (t.ok) { const o = join(s, 'main-files', f); mkdirSync(dirname(o), {recursive: true}); writeFileSync(o, t.out); } }
+  const org = git('ls-remote', 'origin'); if (org.ok) w('origin-refs.txt', org.out.split('\n').filter(Boolean).map(l => l.replace('\t', ' ')).join('\n') + '\n');
   return s;
 }
 
