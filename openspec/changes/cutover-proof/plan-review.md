@@ -156,3 +156,26 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
   - No other proof uses run u's or run o's rehearsal.
   - New defects: none.
 - **Stage 2:** stable. Execution resumes at 6.1's tick under the new proof, then 6.2.
+
+## Execution return: groups 1 to 6 done (round 5)
+
+### Stage 2 disposition
+
+- **Return:** executor session `ab1f3893`, at `0ffcdb8ae`, with groups 1 to 6 done and three items.
+- **Item 1, task 7.1 blocked on K1:** as planned (D23). K1's change `change/carry-v1-changes` exists but is not archived on `main` (`origin/main@26f6c0f43`). No plan change.
+- **Item 2, no task builds the driver's v1 side:** a plan defect. D15 specifies the behaviour, the verifier's A-2, A-3 and terminal-state rows read its fields, and task 7.5 only dry-runs it. Bounded correction: new task 6.8 builds it, with rehearsal cases on the stub harness.
+- **Item 3, the v1 K-3 locator is assumed:** checking it only at 7.5 or 8.1 would mean changing a frozen locator after a scored run. Bounded correction: new task 6.9 checks it against v1's helpers before the freeze, and rechecks it at 7.3.
+- **Task 7.5** now depends on 6.8 and 6.9, and D22's "Before scoring" list names both.
+- **Protected meaning:** unchanged. Both tasks build what D15 and D17 already decide, inside the apparatus folder the envelope already allows. They use no model sessions, change no boundary and leave the budget alone.
+- **Files:** `tasks.md` (6.8, 6.9, 7.5) and `design.md` (D22).
+
+### Round 5
+
+- **Placement:** branch `change/cutover-proof`, clean at `0ffcdb8ae` before the update.
+- **Readiness:** strict validation and staged whitespace, re-run on the commit below. **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated, in this session.
+- **Stage 1:**
+  - 6.8's proof covers each D15 behaviour and each field the verifier reads.
+  - 6.9 has a clear stop if v1 gives no readable names.
+  - Neither task depends on K1, so both can run during the wait.
+  - New defects: none.
+- **Stage 2:** stable. Execution resumes at 6.8 and 6.9, then waits at 7.1 for K1.
