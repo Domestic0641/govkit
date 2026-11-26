@@ -2,6 +2,37 @@
 
 Entries are recorded under their task numbers as execution goes. The summary for the owner is written last (task 9.2). `K` is `openspec-kit2/`.
 
+
+## Summary for the owner (task 9.2)
+
+**Result in one line:** every no-model proof passed; the live publishing run passed; the comparison did **not** show the promotion rule, because the v2 run stopped at `integrate` on a K defect that is now fixed. The comparison recommends not promoting on this evidence (`comparison.md`, "Results").
+
+**Automated Evidence** (proposal list; each item's proof is in the section named; `node K/bin/check-all.mjs` ran with no failures and `node K/bin/trace.mjs check` with 0 problems at the last group's commit and again at 8.4):
+
+| # | Item | Result | Where |
+| --- | --- | --- | --- |
+| 1 | Round limit | passed | 2.1, 2.2 |
+| 2 | Self-close | passed | 2.3 |
+| 3 | Authority line | passed | 2.4 |
+| 4 | Removed unit files | passed | 3.1 |
+| 5 | Findings route | passed | 3.2 |
+| 6 | Driver start (stale-session refusal) | passed on the stub harness; first live use in 7.5 and 8.2 (`clean-stale` closed the stale planner) | 6.2 |
+| 7 | `record-header` knows the session | passed | 4.1 |
+| 8 | A plain `2>&1` | passed | 1.1 |
+| 9 | Trailing whitespace | passed | 4.2 |
+| 10 | `--done` | passed | 4.3 |
+| 11 | Published mode | passed | 5.1 |
+
+**Live proof:**
+
+- **The live publishing run** (5.4): all seven steps ran once against `Domestic0641/osgk-publish-check` (G): the policy read gave `direct-eligible`, the checkpoint, the integration and the withdrawn change's `archive/change/withdrawn-probe` were published and read back, and the remote change branches were deleted. The release string was labelled test input. **G was deleted** and `gh repo view` then failed with "Could not resolve to a Repository" (5.4 step 7). Not proven live: the required-pull-request stop (stubbed `gh` only; proposal, Limits).
+- **The comparison** (6.x, 7.x, 8.1, 8.2, `comparison.md`): both runs used `deepseek/deepseek-flash`, thinking `low`, on the same brief. v1 (`u-v1`) ended `complete`: 9 sessions, 5 owner messages; rows K-1, K-3, A-1 to A-3, S ok, K-2 **FAIL** (archived on the local `main`, not on `origin`). v2 (`u`) ended `stopped-by-kit`: 4 sessions, 4 owner messages; rows K-3, A-1 to A-3, O-1, S ok, K-1 and K-2 **FAIL** (the change never reached `main`). Cost classes are **not comparable** (D18); v2 reads 36% to 58% lower in each class except the largest single request (+17.0%). Promotion rule: **not shown**. Cause, found in the run and fixed in 8.4: `qualifiedDefault` returned `origin/main`, so `integrate` looked for `refs/heads/origin/main`.
+- **Sessions used against the 24 limit:** **13** (9 for v1, 4 for v2; `budget.json`). The fix was not re-run live: a repeat v2 run would be a new run name inside the remaining 11.
+
+**Other records:** `migration-rule.md` (9.1, a draft for C7b); reading repairs to the apparatus for both runs (8.1, 8.2); an improvement record is still to be written for the GitHub policy read that a local bare origin cannot answer (round 8).
+
+**For the owner at Change Review's acceptance stop (Human Acceptance 1):** read `comparison.md`, "Results", and choose: promote; promote with a named premium (O1 and O2 as its paydown); or do not promote. The comparison recommends not promoting on this evidence and repeating the v2 run once the 8.4 fix is accepted.
+
 ## 1.1 The `2>&1` wording (Automated Evidence 8)
 
 - **Change:** `K/bin/lib/output-check.mjs` `outputCutLine` now ends "Run it again plainly, with no pipe and no redirect to a file (a plain 2>&1 is fine): ./osgk …". `K/schema/action-schema.md` §8b's standing-line sentence gains "(a plain `2>&1` is fine)". `PLAIN_LINE` and `delivery.mjs` (the parts text) are unchanged.
