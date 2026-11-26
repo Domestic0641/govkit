@@ -159,7 +159,7 @@ The checkers run through `node K/bin/check-all.mjs` with `node K/bin/trace.mjs c
 
 ### Proof Method Gate
 
-The comparison is a controlled scored experiment, planned under the testing standard's [experiment method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment) (design D22).
+The comparison is a controlled scored experiment, planned under the testing standard's [experiment method](../../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment) (design D22).
 
 - **Claim and method:** roadmap C7a's promotion rule, decided by one v1 run and one v2 run of the same brief on the same models, measured and scored the same way.
 - **Cheaper faithful alternatives considered:** reusing R2b's run u-2 (no token figures, failed U-5, older kit); comparing v2 with W1's recorded baseline only (not the same work, so not like for like). Neither answers the rule, which asks about the same real work.

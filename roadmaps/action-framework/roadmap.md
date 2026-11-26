@@ -325,7 +325,7 @@ adopts that design.
   (owner, 2026-11-25).
   - K1 carries every v1 change from `main@03d40b79`, where the
     conversion's last drift sweep stopped, to its own base.
-  - From K1's acceptance until C7a's promotion decision, each change
+  - From K1's acceptance until the promotion decision, each change
     that alters v1 records, at its Change Initiate, whether v2 needs the
     same change. A DIRECT change records it in its commit message.
   - C7a sweeps once more, from K1's base, just before it freezes its
@@ -435,7 +435,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   task.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
-  any cost premium the owner accepts at C7a's promotion decision.
+  any cost premium the owner accepts at the promotion decision.
 - **Dependencies:** C7b; R2b's final deferred list, less what C7a
   fixes.
 - **Boundaries:** no action boundary, owner stop, review isolation rule
@@ -569,7 +569,7 @@ it means R2a and R2b.
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
 Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
-it runs alongside C7a and is accepted before C7a freezes its comparison. After C7b, O1, O2 and O3 run on v2 in that order (owner,
+it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. After C7b, O1, O2 and O3 run on v2 in that order (owner,
 2026-11-25):
 
 | Step | On the main line | Alongside |
@@ -580,10 +580,11 @@ it runs alongside C7a and is accepted before C7a freezes its comparison. After C
 | 4 | C6 | C7's preparation, during C5 and C6 |
 | 5 | R2b | |
 | 6 | C7a | K1, accepted before C7a freezes its comparison |
-| 7 | C7b, after the owner's promotion decision in C7a | |
-| 8 | O1, after cutover, on v2 | |
-| 9 | O2, after cutover, on v2 | |
-| 10 | O3, after cutover, on v2 | |
+| 7 | K2, after C7a; it ends with the owner's promotion decision | |
+| 8 | C7b, after the owner's promotion decision | |
+| 9 | O1, after cutover, on v2 | |
+| 10 | O2, after cutover, on v2 | |
+| 11 | O3, after cutover, on v2 | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -2224,7 +2225,7 @@ the follow-up helper and cleanup.
 
 ### C7a. Cutover proof
 
-- **Status:** Proposed.
+- **Status:** Done; [cutover-proof](../../openspec/changes/archive/2026-11-26-cutover-proof/).
 - **Split from C7 (owner, 2026-11-25).** C7's Change Initiate found that
   C7 needs two changes in sequence: the owner's promotion decision is a
   real stop between proving v2 and replacing v1, and the spec rewrite
@@ -2295,6 +2296,12 @@ the follow-up helper and cleanup.
   and C9. Its comparison also waits for K1's acceptance and runs the
   final sweep of the principle "Track v1 until cutover" before the
   comparison is frozen (added 2026-11-25, while C7a was in execution).
+- **When the promotion rule is not shown (added 2026-11-26).** C7a's
+  v2 run stopped before integration because v2 cannot integrate on an
+  origin that is not a GitHub repository (see K2). C7a's plan reports
+  the promotion rule as "not shown" in that case. The promotion decision
+  is then taken at the end of K2, after K2's re-run. C7a's plan, method
+  and frozen comparison are not changed.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
     worse than v1 on correctness and authority handling. On cost, it
@@ -2329,10 +2336,73 @@ the follow-up helper and cleanup.
     premium the owner accepts and its named benefit;
   - the owner's promotion decision is recorded.
 
+### K2. Integrate on a non-GitHub origin, as v1 does
+
+- **Status:** Proposed. Starts after C7a is accepted.
+- **Why it is needed.** In C7a's comparison, `origin` was a local bare
+  repository and the publication policy was `balanced`. Both kits
+  reached the archive, and both stopped at integration because neither
+  can read a GitHub repository policy for that remote:
+  - v1's `./osgk integrate` stopped with "GitHub policy repository
+    identity unavailable". Completion recorded a judged stop, and its
+    local-only route ("`manual` without a remote grant, or no compatible
+    remote") let the owner approve a local merge with no push. The
+    change reached `main`.
+  - v2's `integrate` stopped with `policy (stop)`. Its
+    `integrationMode` chooses publishing whenever a remote exists and
+    the policy is not `manual`, and no owner answer or flag selects
+    local-only. The only way out is to set the whole project to `manual`.
+    The run was recorded as `stopped-by-kit`, so C7a reports the
+    promotion rule as "not shown".
+  - v2's publishing cases had not shown this: they use a local bare
+    repository with a stubbed `gh` that reports a GitHub repository.
+    Any project whose remote is not on GitHub, such as a self-hosted
+    Git server, would meet the same stop. That case is inferred, not
+    tested.
+- **Outcome:**
+  - when the GitHub policy cannot be resolved because the remote is not
+    a GitHub repository, `change.complete` offers an owner-approved
+    local-only integration: it records the owner's words, merges
+    locally, pushes nothing and claims no publication;
+  - the stop names the cause and this route;
+  - the v2 side of C7a's comparison runs again on the same rebuilt
+    starting commit, with the same brief, live-check pair, frozen
+    verifier and scoring rules. C7a's v1 run is reused as it stands, and
+    the results are scored beside it;
+  - the owner's promotion decision is recorded at the end: promote;
+    promote with a named premium, naming O1 and O2 as its paydown; or
+    do not promote.
+- **Why here.** C7a's fixes may not add a route or an owner stop, and its
+  comparison was frozen before the gap showed. Accepting the gap at the
+  promotion decision is not open, because the promotion rule allows a
+  premium on cost only, not on correctness or authority handling.
+  Re-running both sides against a GitHub origin would hide the gap
+  rather than close it. K2 starts after C7a is accepted, because the
+  re-run needs C7a's fix for the short default ref (C7a's task 8.4).
+- **Dependencies:** C7a.
+- **Boundaries:**
+  - The route applies only when the policy is unresolved because the
+    remote is not a GitHub repository. A `pull-request` or `incompatible`
+    result still stops, with no fallback.
+  - It carries existing v1 behaviour, as K1 did: the trace rows point to
+    v1's local-only route. Publishing to a Git host other than GitHub is
+    not built; revisit if a real project on another host needs v2 to
+    publish.
+  - v1 is not changed, and no project's kit changes.
+  - Every card stays within W1's budget, and the front end keeps
+    working.
+- **Primary real-use proof:**
+  - a no-model case: a local bare origin under `balanced` stops, then
+    integrates locally on the owner's yes, with no push;
+  - the existing `pull-request` and `incompatible` cases still stop;
+  - `check-all`, `trace.mjs check` and `check-server` pass;
+  - the v2 re-run reaches the archive on the default branch;
+  - the owner's promotion decision is recorded.
+
 ### C7b. Governed cutover
 
-- **Status:** Proposed. Starts after the owner's promotion decision in
-  C7a.
+- **Status:** Proposed. Starts after the owner's promotion decision,
+  taken at the end of K2.
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
@@ -2358,11 +2428,11 @@ the follow-up helper and cleanup.
     sessions that today's helper left open are listed once for the
     owner's release.
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C7a and the owner's promotion decision; the whole
+- **Dependencies:** C7a, K2 and the owner's promotion decision; the whole
   conversion roadmap.
 - **Boundaries:**
   - There is no selector, so cutover is a straight replacement.
-  - What C7a's promotion decision accepted is what is cut over; a change
+  - What the promotion decision accepted is what is cut over; a change
     to v2 after that decision returns to C7a's comparison.
   - Windows support is not part of cutover (owner, 2026-11-25); it
     comes after.
@@ -2373,7 +2443,7 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when K1, C7a and C7b are accepted and O1, O2
+The roadmap is complete when K1, C7a, K2 and C7b are accepted and O1, O2
 and O3 are done.
 It grants no implementation, planning or publication authority. Each item
 before cutover starts only through Change Initiate; O1, O2 and O3 start

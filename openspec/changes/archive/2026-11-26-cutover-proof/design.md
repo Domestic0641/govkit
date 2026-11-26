@@ -228,7 +228,7 @@ Every changed sentence of F is traced in `K/trace/`, in the same commit, as R2b'
 
 ### D22. The comparison as an experiment
 
-The comparison follows the testing standard's [experiment method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment). What this adds to D13 to D18:
+The comparison follows the testing standard's [experiment method](../../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment). What this adds to D13 to D18:
 
 - **Before building:** T's and V's sources, K1's acceptance and the sweep (D23), the v1 bundle at the sweep commit, R2b's brief, the pair reachable under `pi`, and 24 sessions in the budget. Missing any, stop before building.
 - **Before scoring:** the measurer's and verifier's known-answer cases pass (below), the run u and run o stub rehearsals pass (task 6.7), the driver's v1 side passes its rehearsal cases (task 6.8), the v1 K-3 locator matches v1's review-session names (task 6.9), ledger routes are checked against their commits, scoring stops at the archive commit, and reads outside the checkouts are reported (tasks 7.4a to 7.4c), both dry runs pass (task 7.5), and `comparison.md`'s frozen sections are committed.
