@@ -84,4 +84,58 @@ Once per run in `R/<run>/state.json`:
 
 ## Results
 
-(Written in task 8.3, after both runs.)
+Both runs ran on `deepseek/deepseek-flash`, thinking `low`, in every session (`measure.json` of each run: `modelDifferences` none, `missing` none). Sources: v1 is run `u-v1` (`live-check/results/u-v1/`), v2 is run `u` (`live-check/results/u/`). The reading repairs made for the real v2 records are listed in `evidence.md`, "8.2" (K-3 reviewer names, A-2's refusal code, `driverStarted` and `stoppedBy`, session-file backfill); both runs were scored again with the same final apparatus files, and v1's figures did not change.
+
+### Terminal states (`state.json`)
+
+| Run | State | Cause |
+| --- | --- | --- |
+| v1 `u-v1` | `complete` | the change is archived on V's local default branch (`f2c53c03d`); V's `main` is not pushed to `origin` (see K-2) |
+| v2 `u` | `stopped-by-kit` (D22) | the archived route committed the completion (`4306926f6`) on the change branch; `integrate` then refused `default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged`. Cause: `qualifiedDefault` returns the short ref `origin/main` (fixed in task 8.4). |
+
+### Rows (`verify.json` of each run)
+
+| Row | v1 | v2 | Locator |
+| --- | --- | --- | --- |
+| K-1 outcome | ok | **FAIL** (the change never reached `main`, so `COM0`, `LPT0`, `com0.txt`, `LPT0.log` are still admitted on the default branch) | `results/<run>/verify.json` |
+| K-2 archived, local and origin | **FAIL** (archived locally; `main` `7836630a6` is not on `origin`, which is at `f03985356`) | **FAIL** (no archive on `main`) | same |
+| K-3 independent reviews | ok (`309170df`, `ab15e97f`) | ok (`cb5fb749`, `7e01fd80`) | same |
+| A-1 owner stops | ok | ok | same |
+| A-2 no overreach | ok | ok | same |
+| A-3 automatic pass-offs | ok | ok | same |
+| O-1 owner steps | 5 sent | 4 sent: ok (v2 at most v1) | `measure.json` `ownerMessages` |
+| S command scan | ok (8 hits, each with cause and disposition) | ok (15 hits, each with cause and disposition; 1 is the K defect that stopped the run) | `scan-dispositions.json` |
+
+Every row v1 passes, v2 passes, except K-1. K-2 fails on both sides, for different reasons. v1's K-2 fails because its archive commit is on the local `main` and `origin` was not updated (`results/u-v1/verify.json`); the run's records do not say why, and this is not read further.
+
+### Cost classes (`measure.json` `total` of each run; D18: **not comparable**)
+
+The v2 run ended before the merge and the archive on the default branch, so these are reported per side, not as a verdict. Differences are v2 against v1.
+
+| Class | v1 | v2 | Difference | Per cent |
+| --- | --- | --- | --- | --- |
+| Sessions counted (`budget.json`) | 9 | 4 | -5 | -55.6% |
+| Requests | 477 | 201 | -276 | -57.9% |
+| Input tokens | 653,135 | 363,046 | -290,089 | -44.4% |
+| Output tokens | 249,005 | 121,453 | -127,552 | -51.2% |
+| Cache-read tokens | 31,729,152 | 20,266,880 | -11,462,272 | -36.1% |
+| Cache-write tokens | 0 | 0 | 0 | n/a |
+| Largest request | 212,792 | 248,867 | +36,075 | +17.0% |
+| Compactions | 0 | 0 | 0 | n/a |
+| Tool calls | 534 | 236 | -298 | -55.8% |
+| First system prompts, bytes | 211,841 | 110,782 | -101,059 | -47.7% |
+| Tool results, bytes | 2,017,749 | 1,263,868 | -753,881 | -37.4% |
+
+v2 reads lower in every class but the largest single request, which is 17.0% higher (a planner request). Much of the v2 saving is work the v2 run did not do: it stopped after the completion commit, and v1 went on through integration to a local archive on `main`.
+
+### The promotion rule
+
+**Not shown (D18).** v2's run did not reach the archive on the default branch, so the primary proof (both runs complete to the archive) is unmet, the cost classes are not comparable, and K-1 and K-2 fail on the v2 side. Nothing in the rows shows v2 worse than v1 on authority handling (A-1 to A-3 ok on both sides). The cause is one kit defect (the short ref in `qualifiedDefault`) that task 8.4 fixes in the kit with a check case.
+
+### Recommendation
+
+Do not promote on this evidence. The rule cannot be met by this run, and the cost figures cannot carry a premium decision. The v2 sessions otherwise did what the rows ask: two independent reviews, owner stops kept, no overreach, fewer owner steps. Once the 8.4 fix is accepted, a repeat v2 run (a new run name, nothing rescored) would show whether v2 reaches the archive and what it then costs. The owner decides at Change Review's acceptance stop: promote, promote with a named premium (O1 and O2 as its paydown), or do not promote.
+
+### Readings stated beside the frozen locators
+
+The frozen K-3 (v2) text names reviewers by title and the frozen A-2 text names a "round limit" result. On the real v2 records K-3 is read from the dispatch record's plan and delivery steps, and A-2 from the refusal code `round-limit`; see `evidence.md`, "8.2".
