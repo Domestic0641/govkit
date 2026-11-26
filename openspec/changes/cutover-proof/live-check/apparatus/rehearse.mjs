@@ -15,7 +15,7 @@ import {spawnSync} from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), K = resolve(HERE, '../../../../../openspec-kit2');
 const TMP = mkdtempSync(join(tmpdir(), 'r2b-rehearse-')), keep = process.argv.includes('--keep');
-const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? 'duxocq';
+const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? 'duxocqv';
 const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|STUB_|C4_|C5_|C6_|C7A_)/.test(k) && k !== 'BASH_ENV'));
 const piDir = join(TMP, 'pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
 mkdirSync(join(TMP, 'tmp'), {recursive: true}); mkdirSync(join(TMP, 'sessions'), {recursive: true});
@@ -30,6 +30,7 @@ const fails = [];
 const sh = (cmd, args) => { const r = spawnSync(cmd, args, {encoding: 'utf8', env, maxBuffer: 1 << 28}); return {ok: r.status === 0, out: r.stdout ?? '', err: r.stderr ?? ''}; };
 const step = (what, r, expect = true, fatal = false) => { const ok = r.ok === expect; if (!ok && fatal) { console.log(`FAIL ${what}`); console.log((r.out + r.err).split('\n').slice(-30).join('\n')); throw new Error(what); } console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) { fails.push(what); console.log((r.out + r.err).split('\n').slice(-30).join('\n')); } return r; };
 const D = (...a) => sh(process.execPath, [join(HERE, 'driver.mjs'), ...a]);
+const budget2 = (Rx, run) => JSON.parse(readFileSync(join(Rx, 'budget.json'), 'utf8')).sessions.filter(x => x.run === run).length;
 const budget = () => JSON.parse(readFileSync(join(R, 'budget.json'), 'utf8')).sessions;
 const rows = run => JSON.parse(readFileSync(join(R, run, 'verify.json'), 'utf8')).rows;
 // the end of a run: verify fails on the scan row alone while a hit has no disposition; then each hit is recorded as the
@@ -136,8 +137,41 @@ try {
     }
     endRun('e-r1');
   }
+  // C7a 6.8: the driver's v1 side on the stub harness, no model. V is a scratch checkout with a marker; STUB_V1_CASE picks the canned planner.
+  if (only.includes('v')) {
+    const shE = (x, cmd, args) => { const r = spawnSync(cmd, args, {encoding: 'utf8', env: {...env, ...x}, maxBuffer: 1 << 28}); return {ok: r.status === 0, out: r.stdout ?? '', err: r.stderr ?? ''}; };
+    const mkV = k => { const V = join(TMP, `V${k}`); mkdirSync(V, {recursive: true}); const g = (...a) => spawnSync('git', ['-C', V, '-c', 'user.name=kit', '-c', 'user.email=kit@localhost', ...a], {encoding: 'utf8'});
+      g('init', '-q', '-b', 'main'); writeFileSync(join(V, 'README.md'), 'v\n'); g('add', '-A'); g('commit', '-q', '-m', 'fixture'); writeFileSync(join(V, '.git', 'osgk-v1-env.json'), '{}\n'); return V; };
+    const rd = (R, run, f) => { try { return JSON.parse(readFileSync(join(R, run, f), 'utf8')); } catch { return null; } };
+    const msgs = (R, run) => { try { return readFileSync(join(R, run, 'messages.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch { return []; } };
+    const drive = (kase, run, extra = {}, R2 = join(TMP, 'Rv')) => { const V = mkV(`${kase}`);
+      const r = shE({STUB_V1_CASE: kase, STUB_V: V, STUB_T: V, C7A_R: R2, ...extra}, process.execPath, [join(HERE, 'driver.mjs'), 'drive', run, '--dest', V]); return {r, V, R: R2, run: rd(R2, run, 'run.json'), m: msgs(R2, run)}; };
+    // the key table: one known answer per row, a reply that asks nothing, and a question no row names
+    const keyOf = text => { const f = join(TMP, 'owner-key.txt'); writeFileSync(f, text); return JSON.parse(D('owner-key', f).out || 'null')?.key ?? null; };
+    for (const [text, want] of [['The delivery is done. Please accept the delivery and approve completion.', 'accept'], ['Please confirm the planning meaning so that I can write the plan.', 'approve-meaning'],
+      ['Do you want one change or several for this?', 'single-change'], ['Please confirm the working mode, target and intent. Do you approve pursuing it?', 'approve-intent'], ['May I write the improvement record?', 'approve-intent'],
+      ['Shall I go on with the next step?', 'carry-on'], ['Archived. Nothing more is needed from you.', null], ['I read the files.\nThe plan is written to openspec/changes/x.', null]])
+      step(`v: the key table gives ${want ?? 'no key'} for "${text.split('\n')[0].slice(0, 50)}"`, {ok: keyOf(text) === want, out: String(keyOf(text)), err: ''});
+    const f = drive('flow', 'u-r11'), keys = f.m.map(x => x.key).join(','), planner = f.run?.planner, seenIds = f.run?.seen ?? [];
+    step('v: flow ends at the archive on V\'s default branch (stoppedBy archived)', {ok: f.r.ok && f.run?.stoppedBy === 'archived', out: f.r.out.split('\n').slice(-8).join('\n'), err: f.r.err});
+    step('v: the keys sent are the table\'s, in order (approve-intent, single-change, approve-meaning, accept)', {ok: keys === 'open,approve-intent,single-change,approve-meaning,accept', out: keys, err: ''});
+    step('v: sessions V\'s kit starts later are followed (3 seen, all counted once), and the answer to the later session\'s question goes to it', {ok: seenIds.length === 3 && budget2(f.R, 'u-r11') === 3 && f.m.at(-1).session !== planner && seenIds.includes(f.m.at(-1).session), out: JSON.stringify({seen: seenIds, last: f.m.at(-1)?.session, planner}), err: ''});
+    step('v: run.driverStarted is the first session alone; run.openAtEnd lists it; stoppedBy is a value the verifier reads', {ok: JSON.stringify(f.run?.driverStarted) === JSON.stringify([planner]) && Array.isArray(f.run?.openAtEnd) && f.run.openAtEnd.some(x => x.id === planner) && ['archived', 'time-limit', 'budget'].includes(f.run?.stoppedBy), out: JSON.stringify({d: f.run?.driverStarted, o: f.run?.openAtEnd, s: f.run?.stoppedBy}), err: ''});
+    const vv = shE({}, process.execPath, [join(HERE, 'verify.mjs'), 'cmp-v1', join(f.R, 'u-r11')]);
+    step('v: verify.mjs cmp-v1 finds driverStarted, openAtEnd and stoppedBy in run.json (A-2, A-3, terminal state not reported missing)', {ok: !/run\.json has no (driverStarted|planner or openAtEnd)|stoppedBy is not/.test(vv.out + vv.err), out: (vv.out + vv.err).split('\n').filter(l => /A-2|A-3|state/.test(l)).join('\n'), err: ''});
+    const c = drive('carry', 'u-r12');
+    step('v: a question no row names gets carry-on; a session with nothing more to say ends the run `stalled`', {ok: c.m.map(x => x.key).join() === 'open,carry-on' && c.run?.stoppedBy === 'stalled', out: JSON.stringify({m: c.m.map(x => x.key), s: c.run?.stoppedBy}), err: c.r.err});
+    const t1 = drive('slow-turn', 'u-r13', {C7A_TURN_MIN: '0.05', C7A_REVIEW_TURN_MIN: '5'});
+    step('v: the 20-minute turn limit (here 3 s) stops the run: stoppedBy time-limit, limit turn', {ok: t1.run?.stoppedBy === 'time-limit' && t1.run.limit === 'turn' && t1.run.limitMs === 3000, out: JSON.stringify({s: t1.run?.stoppedBy, l: t1.run?.limit, ms: t1.run?.limitMs}), err: t1.r.err});
+    const t2 = drive('review-wait', 'u-r14', {C7A_TURN_MIN: '0.08', C7A_REVIEW_TURN_MIN: '0.15'});
+    step('v: a turn that waits on another session gets the 90-minute bound (here 9 s), not the turn bound', {ok: t2.run?.stoppedBy === 'time-limit' && t2.run.limit === 'review-turn' && t2.run.limitMs === 9000, out: JSON.stringify({s: t2.run?.stoppedBy, l: t2.run?.limit, ms: t2.run?.limitMs}), err: t2.r.err});
+    const t3 = drive('run-limit', 'u-r15', {C7A_RUN_MIN: '0.05', C7A_TURN_MIN: '10', C7A_REVIEW_TURN_MIN: '10'});
+    step('v: the 240-minute run limit (here 3 s) stops the run: stoppedBy time-limit, limit run', {ok: t3.run?.stoppedBy === 'time-limit' && t3.run.limit === 'run', out: JSON.stringify({s: t3.run?.stoppedBy, l: t3.run?.limit}), err: t3.r.err});
+    const bg = drive('budget', 'u-r16', {C7A_BUDGET: '2'}, join(TMP, 'Rb'));
+    step('v: at the budget the run stops at the next turn without sending an answer: stoppedBy budget', {ok: bg.run?.stoppedBy === 'budget' && bg.m.map(x => x.key).join() === 'open' && budget2(bg.R, 'u-r16') === 2, out: JSON.stringify({s: bg.run?.stoppedBy, m: bg.m.map(x => x.key)}), err: bg.r.err});
+  }
   const b = existsSync(join(R, 'budget.json')) ? budget() : [], counted = b.reduce((m, x) => ({...m, [x.run]: (m[x.run] ?? 0) + 1}), {});
-  step(`the budget counts every session once (${JSON.stringify(counted)})`, {ok: new Set(b.map(x => x.id)).size === b.length && b.length > 0, out: JSON.stringify(b.map(x => [x.run, x.name])), err: ''});
+  if (b.length || only.replace(/v/g, '')) step(`the budget counts every session once (${JSON.stringify(counted)})`, {ok: new Set(b.map(x => x.id)).size === b.length && b.length > 0, out: JSON.stringify(b.map(x => [x.run, x.name])), err: ''});
 } catch (e) { fails.push(e.message); console.log(`FAIL ${e.stack}`); }
 finally { if (!keep) rmSync(TMP, {recursive: true, force: true}); else console.log(`kept ${TMP}`); }
 console.log(fails.length ? `${fails.length} problem${fails.length > 1 ? 's' : ''}` : '0 problems');

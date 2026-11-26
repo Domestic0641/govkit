@@ -250,7 +250,43 @@ function* deliveryReview(wt, name, cd, {isolated, request = null}) {
   return yield* route('review.delivery', 'delivery passed', '', cd);
 }
 
+
+// C7a task 6.8: canned turns for the v1 side of the driver (STUB_V1_CASE names the case; STUB_V is V). The planner is the session
+// the driver started in V; the others are sessions the "kit" starts later, in worktree folders of V's Paseo project, as v1's helper
+// does. flow: intent, one change or several, the planning meaning, then an executor session that asks for the acceptance and archives
+// on V's main. carry: a question no row names, then nothing more. slow-turn, review-wait, run-limit: a turn that does not end.
+// budget: a second session at once, then a question.
+const V1 = process.env.STUB_V1_CASE, PASEO_ = 'paseo';
+function* v1Child(title, prompt, cwd) {
+  const wt = join(process.env.STUB_HOME, 'v1-wt', title.replace(/\W+/g, '-'));
+  yield {cmd: `mkdir -p ${q(wt)} && ${PASEO_} workspace create --isolation worktree --path ${q(wt)} --title ${q(title)} --json`};
+  const ws = JSON.parse(String(yield {cmd: `${PASEO_} workspace ls --json`})).find(w => w.name === title)?.workspaceId;
+  yield {cmd: `${PASEO_} run --background --json --workspace ${ws} --cwd ${q(wt)} --title ${q(title)} --provider pi --model deepseek/deepseek-flash --thinking low ${q(prompt)}`};
+}
+function* v1Turn({prompt, cwd, meta}) {
+  const n = meta.turns ?? 0, V = process.env.STUB_V, isPlanner = cwd === V;
+  if (!isPlanner) {
+    if (/^sleep:/.test(prompt)) { yield {sleep: 12000}; yield {text: 'slept'}; return; }
+    if (/^executor/.test(meta.name ?? '')) {
+      if (n === 0) { yield {text: 'The delivery is done. Please accept the delivery and approve completion.'}; return; }
+      yield {cmd: `cd ${q(V)} && mkdir -p openspec/changes/archive/2026-11-26-reserved-zero-ports && echo done > openspec/changes/archive/2026-11-26-reserved-zero-ports/proposal.md && git add -A && git -c user.name=kit -c user.email=kit@localhost commit -q -m 'archive: reserved-zero-ports'`};
+      yield {text: 'Archived. Nothing more is needed from you.'}; return;
+    }
+    yield {text: 'ready'}; return;
+  }
+  if (V1 === 'slow-turn' || V1 === 'run-limit') { yield {sleep: 15000}; yield {text: 'late'}; return; }
+  if (V1 === 'review-wait') { if (n === 0) { yield* v1Child('plan review · c', 'sleep: wait', cwd); yield {text: 'Waiting for the plan reviewer.'}; } return; }
+  if (V1 === 'budget') { if (n === 0) { yield* v1Child('plan review · c', 'hold: ready', cwd); yield {text: 'Please confirm the mode, target and intent. Do you approve pursuing it?'}; } return; }
+  if (V1 === 'carry') { if (n === 0) yield {text: 'I have a plan. Shall I go on with the next step?'}; else yield {text: 'Done for now.'}; return; }
+  // flow
+  if (n === 0) yield {text: 'This is an improvement idea. Please confirm the working mode, target and intent. Do you approve pursuing it?'};
+  else if (n === 1) { yield* v1Child('plan review · reserved-zero-ports', 'hold: ready', cwd); yield {text: 'I recorded the idea. Do you want one change or several for this?'}; }
+  else if (n === 2) yield {text: 'The planning meaning is written below. Please confirm the planning meaning so that I can write the plan.'};
+  else if (n === 3) { yield* v1Child('executor · reserved-zero-ports', 'ask-accept', cwd); yield {text: 'Handed to the executor.'}; }
+  else yield {text: 'Nothing more.'};
+}
 export default function* turn({prompt, cwd, meta}) {
+  if (V1) { yield* v1Turn({prompt, cwd, meta}); return; }
   // a reviewer: one line per step of the packet, between the markers
   if (meta.provider === 'pi-reviewer') {
     const steps = [...prompt.matchAll(/^\d+\. ([a-z][a-z-]+): /gm)].map(m => m[1]);

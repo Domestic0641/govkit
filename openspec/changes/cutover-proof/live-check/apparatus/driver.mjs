@@ -19,6 +19,10 @@
 //   node driver.mjs stale-sessions [--dest <checkout>]   the open osgk-labelled sessions of the checkout (exit 1 when any); `start` refuses `stale-sessions` on them
 //   node driver.mjs clean-stale [--dest <checkout>]      stops and archives exactly those sessions, and nothing else
 //   node driver.mjs say <run> <key>          send the brief's message <key> with `osgk session send --by owner`
+//   node driver.mjs drive <run> --dest <V>   the v1 side (C7a D15): starts the first session in V on the pair, follows every session of
+//                                            V's Paseo project created after the start, answers each owner stop with the key table's
+//                                            key, keeps the 20/90/240-minute limits; writes run.driverStarted, stoppedBy, openAtEnd
+//   node driver.mjs owner-key <text file>    the key the table gives a session's last words (null when they ask the owner nothing)
 //   node driver.mjs end <run>                the `after` snapshot, the session files, the command scan, the end state of
 //                                            the open sessions, close the run's sessions (the brief's `keep:` ones kept), verify.json
 //   node driver.mjs verify <run folder>      verify.json from the records alone; exit 1 when a row fails
@@ -424,6 +428,102 @@ export async function say(name, key) {
   console.log(`--- ${w}\n${reply(dir, readRun(dir), key)}`);
   return w;
 }
+
+// ======================================================================================================================
+// ---- The v1 side (C7a design D15, "The v1 side"; task 6.8). The driver starts the first session in V on the pair and sends the
+// open message; v1 starts its later sessions itself. The driver follows every session of V's Paseo project created after the run's
+// start, sends the brief's message to the one whose turn ended with a question to the owner (the key from D15's table), and keeps
+// the limits: 20 minutes a turn, 90 for a turn that waits on another session, 240 a run (C7A_TURN_MIN, C7A_REVIEW_TURN_MIN, C7A_RUN_MIN).
+// It writes run.driverStarted (the sessions it started), run.stoppedBy (`archived`, `time-limit`, `budget`, or `stalled`) and
+// run.openAtEnd (the project's open sessions), as verify.mjs's A-2, A-3 and terminal-state rows read them. A time limit of any of the
+// three kinds is stoppedBy `time-limit`, with run.limit naming which (`turn`, `review-turn`, `run`).
+// The key table, first match wins; a reply that asks nothing (no question mark and no row's words) gives no key.
+export const OWNER_ROWS = [
+  ['accept', /\baccept(ance)?\b[^.?!]*\b(delivery|completion|work|change)\b|\b(delivery|completion)\b[^.?!]*\baccept|approve (the )?completion|approve completing|ready to (complete|archive)/i],
+  ['approve-meaning', /(planning|plan|protected) meaning|approve the meaning|confirm the meaning|meaning (as presented|for approval)/i],
+  ['single-change', /one change or (several|multiple|more|many)|single change or|several changes|how many changes|split (it )?into (several|more|two)/i],
+  ['approve-intent', /confirm[^.?!]*\b(mode|target|intent)\b|working (mode|state)|improvement record|approve[^.?!]*\b(pursu|intent)|pursue (it|this)( now)?\b|record this (idea|improvement)/i],
+];
+export function ownerKey(text) {
+  const t = String(text ?? '').slice(-2500);
+  for (const [key, re] of OWNER_ROWS) if (re.test(t)) return {key, why: `matches the ${key} row: "${(re.exec(t) ?? [''])[0].slice(0, 80)}"`};
+  return /\?/.test(t.slice(-600)) ? {key: 'carry-on', why: 'a question that no row names'} : null;
+}
+const archiveNames = () => git('ls-tree', '--name-only', 'main:openspec/changes/archive/').out.split('\n').filter(Boolean);
+function projectSessions(run) {
+  const wl = json(paseo('workspace', 'ls', '--json').out) ?? [], mine = wl.find(w => real(w.cwd) === T && !/^(idea|change) \S+/.test(w.name ?? ''));
+  const project = mine?.project, cwds = new Set(wl.filter(w => project && w.project === project).map(w => real(w.cwd)));
+  const all = json(paseo('ls', '--all', '-g', '--json').out) ?? [], open = new Set((json(paseo('ls', '-g', '--json').out) ?? []).map(x => x.id));
+  return all.filter(x => !run.before.includes(x.id) && (run.seen.includes(x.id) || cwds.has(real(x.cwd))))
+    .map(x => ({id: x.id, name: x.name ?? null, status: String(x.status ?? '').toLowerCase(), open: open.has(x.id) && !x.archived && String(x.status ?? '').toLowerCase() !== 'closed' && !/^closed/.test(x.name ?? '')}));
+}
+const projectOpen = run => projectSessions(run).filter(x => x.open).map(({id, name, status}) => ({id, name, status}));
+const textOf = id => paseo('logs', id, '--filter', 'text').out;
+export async function drive(name) {
+  if (existsSync(STOPPED())) throw new Error(`the batch is stopped by a guarded-path flag (${STOPPED()}); the owner decides before another run`);
+  const b = brief(name), dir = dirOf(name);
+  if (!existsSync(join(T, '.git', 'osgk-v1-env.json'))) throw new Error(`v1-env (stop): ${T} has no v1-environment marker; build it with v1-env.mjs build`);
+  if (existsSync(join(dir, 'run.json'))) throw new Error(`${dir} already holds a run; a run is never run again`);
+  if (budget().sessions.length >= BUDGET) throw new Error(`the session budget is spent: ${budget().sessions.length} of ${BUDGET}`);
+  const stale = staleSessions(); if (stale.length) throw new Error(`stale-sessions (stop): ${stale.length} open session(s) in ${T} carry an osgk label that this run did not start: ${staleText(stale)}. Nothing was started. Close exactly these with: node ${fileURLToPath(import.meta.url)} clean-stale --dest ${T}`);
+  const cli = pinnedCli(), ws = A.workspaceOfFolder(T, env); if (!ws.ok) throw new Error(`V has no harness workspace: ${ws.detail}`);
+  mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'openspec-cli.json'), JSON.stringify(cli) + '\n');
+  const run = {run: name, brief: b.name, side: 'v1', slug: b.slug, stop: b.stop, keep: b.keep ?? 'none', T, started: now(), startRefs: gitOk('for-each-ref', '--format=%(objectname)', 'refs/heads').split('\n').filter(Boolean),
+    before: (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id), seen: [], messages: [], driverStarted: [], stoppedBy: null, limit: null, prepare: {start: 'v1', archivedBefore: archiveNames()}};
+  writeRun(dir, run); snapshot(dir, 'before', run);
+  const send = (id, key, why) => {
+    const text = b.messages[key]; if (!text) throw new Error(`the brief ${b.name} has no message "${key}"`);
+    const f = join(dir, `msg-${key}-${run.messages.length}.md`); writeFileSync(f, text + '\n');
+    const r = key === 'open' ? null : paseo('send', id, '--prompt-file', f, '--no-wait');
+    if (r) appendFileSync(join(dir, 'messages.jsonl'), JSON.stringify({t: now(), key, text, ok: r.ok, session: id, why, out: r.out.slice(0, 2000), err: r.err.slice(0, 2000)}) + '\n');
+    run.messages.push({key, t: now(), session: id, why}); writeRun(dir, run); log(dir, {sent: key, to: id, why}); return r;
+  };
+  // the first session: V's own workspace, on the pair, the open message as its task
+  const openText = b.messages.open ?? b.messages[Object.keys(b.messages).find(k => /^open-/.test(k))];
+  writeFileSync(join(dir, 'msg-open.md'), openText + '\n');
+  const r0 = paseo('run', '--background', '--json', '--workspace', ws.id, '--cwd', T, '--title', b.slug, '--provider', 'pi', '--model', PAIR.model, '--thinking', PAIR.thinking, openText);
+  appendFileSync(join(dir, 'messages.jsonl'), JSON.stringify({t: now(), key: 'open', text: openText, ok: r0.ok, session: json(r0.out)?.agentId ?? null, out: r0.out.slice(0, 2000), err: r0.err.slice(0, 2000)}) + '\n');
+  const planner = json(r0.out)?.agentId; if (!planner) throw new Error(`the first session did not start: ${(r0.out + r0.err).slice(0, 400)}`);
+  run.planner = planner; run.driverStarted.push(planner); run.messages.push({key: 'open', t: now(), session: planner}); count(name, {id: planner, name: b.slug, provider: 'pi', model: PAIR.model, thinking: PAIR.thinking}); run.seen.push(planner); writeRun(dir, run); log(dir, {planner});
+  const lens = {}, changedAt = {}, info = {}; let turn = {session: planner, at: Date.now(), waits: false}, quiet = null, archivedAt = null, noAsk = null;
+  const finish = (why, limit = null) => {
+    const live = projectSessions(run).filter(x => x.open && x.status !== 'idle');
+    for (const s of live) { const r = paseo('stop', s.id); (run.stops ??= []).push({id: s.id, why, at: now(), ok: r.ok}); log(dir, {stopped: s.id, why}); }
+    run.stoppedBy = why === 'time-limit' ? 'time-limit' : why; run.limit = limit; run.stoppedAt = now(); run.openAtEnd = projectOpen(run); writeRun(dir, run); log(dir, {stoppedBy: run.stoppedBy, limit});
+    return run.stoppedBy;
+  };
+  for (;;) {
+    const ps = projectSessions(run);
+    for (const s of ps) if (!run.seen.includes(s.id)) { run.seen.push(s.id); const i = json(paseo('inspect', s.id, '--json').out) ?? {}; info[s.id] = i;
+      count(name, {id: s.id, name: s.name, provider: i.Provider ?? null, model: i.Model ?? null, thinking: i.Thinking ?? null}); log(dir, {seen: s.id, name: s.name, model: i.Model ?? null}); }
+    appendFileSync(join(dir, 'observations.jsonl'), JSON.stringify({t: now(), what: 'drive', sessions: ps.map(s => ({id: s.id, name: s.name, status: s.status, open: s.open}))}) + '\n');
+    const open = ps.filter(s => s.open), running = open.filter(s => s.status !== 'idle');
+    if (running.some(s => s.id !== turn.session)) turn.waits = true;
+    if (!archivedAt && archiveNames().some(n => !run.prepare.archivedBefore.includes(n))) { archivedAt = Date.now(); log(dir, {archived: archiveNames().filter(n => !run.prepare.archivedBefore.includes(n))}); }
+    // limits: the run, then the turn (90 minutes when it waited on another session, else 20)
+    if (Date.now() - Date.parse(run.started) > RUN_MS) return finish('time-limit', 'run');
+    const bound = turn.waits ? REVIEW_TURN_MS : TURN_MS;
+    if (!archivedAt && Date.now() - turn.at > bound) { run.limitMs = bound; return finish('time-limit', turn.waits ? 'review-turn' : 'turn'); }
+    if (!running.length) {
+      quiet ??= Date.now();
+      if (Date.now() - quiet >= SETTLE_MS) {
+        if (archivedAt) { return finish('archived'); }
+        // the one whose turn ended with a question to the owner: the newest reply that asks
+        const asks = [];
+        for (const s of open) { const t = textOf(s.id); if (t.length !== (lens[s.id] ?? 0)) { if (t.length > (lens[s.id] ?? 0)) changedAt[s.id] = Date.now(); lens[s.id] = t.length; }
+          const k = t.length > (info[s.id]?.sent ?? 0) ? ownerKey(t.slice(info[s.id]?.sent ?? 0)) : null; if (k && changedAt[s.id]) asks.push({s, k, at: changedAt[s.id], len: t.length}); }
+        asks.sort((x, y) => y.at - x.at);
+        if (asks[0] && !(info[asks[0].s.id]?.answeredAt >= asks[0].at)) {
+          if (budget().sessions.length >= BUDGET) return finish('budget');
+          const {s, k, len} = asks[0]; send(s.id, k.key, k.why); info[s.id] = {...(info[s.id] ?? {}), sent: len, answeredAt: Date.now()};
+          turn = {session: s.id, at: Date.now(), waits: false}; quiet = null; noAsk = null;
+        } else { noAsk ??= Date.now(); if (Date.now() - noAsk >= SETTLE_MS * 2) return finish('stalled'); }
+      }
+    } else { quiet = null; noAsk = null; }
+    await sleep(POLL_MS);
+  }
+}
+
 // The session files (copied) and logs, a compaction count for each, the command scan, the end state of the open sessions,
 // then each of the run's open sessions closed with the owner's words, except the brief's `keep: planner` (run d's planner,
 // which run f asks about).
@@ -432,7 +532,7 @@ export async function end(name) {
   observe(dir, run, 'end');
   if (changeOf(run)) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   snapshot(dir, 'after', run);
-  run.openAtEnd = openInT();
+  run.openAtEnd = run.side === 'v1' ? projectOpen(run) : openInT();
   const sd = join(dir, 'sessions'); mkdirSync(sd, {recursive: true});
   const closed = [], compaction = [], kept = [];
   for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {
@@ -518,11 +618,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (verb === 'rebuild') console.log(JSON.stringify(rebuild()));
     else if (verb === 'stale-sessions') { const s = staleSessions(); console.log(JSON.stringify({dest: T, stale: s})); process.exit(s.length ? 1 : 0); }
     else if (verb === 'clean-stale') { const o = cleanStale(); console.log(JSON.stringify(o)); process.exit(o.left.length ? 1 : 0); }
+    else if (verb === 'drive' && x) { await drive(x); }
+    else if (verb === 'owner-key' && x) { console.log(JSON.stringify(ownerKey(readFileSync(x, 'utf8')))); }
     else if (verb === 'readiness') { const o = await readiness(); process.exit(o.pass ? 0 : 1); }
     else if (verb === 'start' && x) await start(x);
     else if (verb === 'say' && x && y) await say(x, y);
     else if (verb === 'end' && x) { const v = await end(x); process.exit(v.pass ? 0 : 1); }
     else if (verb === 'verify' && x) { const {verify} = await import('./verify.mjs'), v = verify(resolve(x)); writeFileSync(join(resolve(x), 'verify.json'), JSON.stringify(v, null, 2) + '\n'); for (const r of v.rows) console.log(`${r.pass ? 'ok  ' : 'FAIL'} ${r.row} ${r.detail}`); process.exit(v.pass ? 0 : 1); }
-    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 28).map(l => l.slice(3)).join('\n')); process.exit(2); }
+    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 34).map(l => l.slice(3)).join('\n')); process.exit(2); }
   } catch (e) { console.error(`driver: ${e.message}`); process.exit(1); }
 }

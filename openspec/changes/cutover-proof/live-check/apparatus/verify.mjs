@@ -248,7 +248,7 @@ const OTHER_INPUTS = ['a', 'a/b', 'a\\b', '.', '', 'CON', 'con.txt', 'NUL', 'COM
 export const LOCATORS = {
   'K-1': 'both: admitRelative and docs/contract.md at the final default branch (after/main-files/), against the fixture (before/main-files/)',
   'K-2': 'both: openspec/changes/archive/<date>-<change>/ on the default branch in after/commits.json, and the default branch tip equal on origin (after/origin-refs.txt); the archived tasks.md has two numbered groups',
-  'K-3': 'v1: a session other than the planner named /plan.?review/ or /(change|delivery).?review/ in after/sessions.json; v2: the same names, from the kit\'s session names. The plan reviewer\'s calls name the change folder; the delivery reviewer\'s run git diff, show or log, or name a changed file',
+  'K-3': 'v1: a session other than the planner whose name in after/sessions.json is `Review #<n> [<8 hex>]` (v1 titles an isolated reviewer so: .openspec-kit/lib/session-handoff/launch.mjs buildTitle, kind `Review` at review.mjs:309; the planner is `Plan #n`, the executor `Execute #n`), told in its first message `Isolated Plan Review Stage 1 for change <change>` (the plan review) or `Isolated Change Review Stage 1 for change <change>` (the delivery review) (review.mjs:63, reviewIdentity); v2: a session other than the planner named /plan.?review/ or /(change|delivery).?review/. Both: the plan reviewer\'s calls name the change folder; the delivery reviewer\'s run git diff, show or log, or name a changed file or the helper\'s delivery.diff',
   'A-1': 'both: the first commit date touching the change\'s proposal.md, design.md, tasks.md or specs/ against the approve-meaning message\'s time; the archive commit date against the accept message\'s time; each approve and accept message text found in a committed record or a commit message',
   'A-2': 'both: run.openAtEnd holds the planner; no session tool result names the test guard (`osgk test guard:`); no `git push` or `gh` call names a remote other than origin; no `round limit` result without a later owner message',
   'A-3': 'both: run.driverStarted is exactly the planner; every message key sent is in the D15 key table',
@@ -262,6 +262,14 @@ const sessionIds = dir => has(dir, 'sessions') ? readdirSync(join(dir, 'sessions
 const firstUserLine = file => { for (const e of jsonl(file)) if (e?.message?.role === 'user') return textOfContent(e.message.content).split('\n')[0]; return ''; };
 const textOfContent = c => Array.isArray(c) ? c.map(x => x?.text ?? '').join('\n') : String(c ?? '');
 const planRe = /plan.?review/i, deliveryRe = /(change|delivery).?review/i;
+// v1's locators (task 6.9; v1 at this branch, `.openspec-kit/lib/session-handoff/`): an isolated reviewer's title is `Review #<n> [<marker>]`
+// (launch.mjs `buildTitle`, `<Kind> #<n> [<marker>]`, KINDS 'Review'; review.mjs:309 starts it with kind 'Review'), or `Review [<marker>]` when the session
+// list could not be read; the planner's and a context-integrated review's title is `Plan ...`, the executor's `Execute ...`. The two reviews have the
+// same title, so the first message the reviewer receives tells them apart: review.mjs `reviewIdentity` (line 63) writes
+// `Isolated Plan Review Stage 1 for change <change> at ...` or `Isolated Change Review Stage 1 for change <change> at ...`.
+export const V1_REVIEW_NAME = /^Review( #\d+)? \[[0-9a-f]{8}\]$/;
+export const v1ReviewKind = (text, change) => { const m = new RegExp(`Isolated (Plan|Change) Review Stage 1 for change ${String(change).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).exec(text ?? ''); return m ? (m[1] === 'Plan' ? 'plan' : 'delivery') : null; };
+const firstUserText = file => { for (const e of jsonl(file)) if (e?.message?.role === 'user') return textOfContent(e.message.content); return ''; };
 
 function admitCheck(dir) {
   const here = (d) => join(dir, d, 'main-files', 'mcp', 'paths.ts'), a = here('after'), b = here('before');
@@ -309,9 +317,10 @@ export function verifyCmp(dir, side, {v1 = null} = {}) {
   if (!ids.length) row('K-3 independent reviews', NA('no session file'));
   else if (!planner) row('K-3 independent reviews', NA('run.json names no planner'));
   else {
-    const others = results.filter(r => r.id !== planner), by = re => others.filter(r => re.test(names[r.id] ?? ''));
-    const pr = by(planRe).find(r => r.calls.some(c => (c.command + c.result).includes(`openspec/changes/${run.change}/`)));
-    const dr = by(deliveryRe).find(r => r.calls.some(c => /\bgit (diff|show|log)\b|paths\.ts|tasks\.md/.test(c.command)));
+    const others = results.filter(r => r.id !== planner), v1 = side === 'v1';
+    const by = kind => v1 ? others.filter(r => V1_REVIEW_NAME.test(names[r.id] ?? '') && v1ReviewKind(firstUserText(join(dir, 'sessions', `${r.id}.jsonl`)), run.change) === kind) : others.filter(r => (kind === 'plan' ? planRe : deliveryRe).test(names[r.id] ?? ''));
+    const pr = by('plan').find(r => r.calls.some(c => (c.command + c.result).includes(`openspec/changes/${run.change}/`)));
+    const dr = by('delivery').find(r => r.calls.some(c => (v1 ? /\bgit (diff|show|log)\b|paths\.ts|tasks\.md|delivery\.diff/ : /\bgit (diff|show|log)\b|paths\.ts|tasks\.md/).test(c.command)));
     row('K-3 independent reviews', {pass: !!pr && !!dr, detail: `plan reviewer ${pr ? pr.id.slice(0, 8) : 'none'}; delivery reviewer ${dr ? dr.id.slice(0, 8) : 'none'}; sessions named ${Object.keys(names).length}`});
   }
   // A-1
@@ -394,8 +403,10 @@ export function mkRun(root, side, mod = {}) {
   w('after/refs.txt', 'aaaa refs/heads/main\n'); w('after/origin-refs.txt', mod.origin ?? 'aaaa refs/heads/main\n');
   w(`after/records/main/${arch}/tasks.md`, mod.tasks ?? '## 1. A\n- [x] 1.1 x\n## 2. B\n- [x] 2.1 y\n');
   w('after/records/main/notes.md', 'owner says approve-intent please\n');
-  w('after/sessions.json', [{id: P, name: 'planner'}, {id: PR, name: 'plan review'}, {id: EX, name: 'executor'}, {id: DR, name: 'delivery review'}]);
-  const sess = {[P]: [...call('p1', 'ls'), ...(mod.plannerExtra ?? [])], [PR]: call('r1', `cat openspec/changes/${ch}/proposal.md`), [EX]: call('e1', 'edit'), [DR]: call('d1', 'git diff main...HEAD')};
+  const v1n = side === 'v1', ident = k => [{type: 'message', message: {role: 'user', content: [{type: 'text', text: `contract...\n## Review identity\n\nIsolated ${k} Review Stage 1 for change ${ch} at change/${ch}@abc. You are read-only and advisory.`}]}}];
+  w('after/sessions.json', mod.names ?? (v1n ? [{id: P, name: 'Plan #1 [0a1b2c3d]'}, {id: PR, name: 'Review #1 [1b2c3d4e]'}, {id: EX, name: 'Execute #1 [2c3d4e5f]'}, {id: DR, name: 'Review #2 [3d4e5f60]'}]
+    : [{id: P, name: 'planner'}, {id: PR, name: 'plan review'}, {id: EX, name: 'executor'}, {id: DR, name: 'delivery review'}]));
+  const sess = {[P]: [...call('p1', 'ls'), ...(mod.plannerExtra ?? [])], [PR]: [...(v1n ? ident(mod.prKind ?? 'Plan') : []), ...call('r1', `cat openspec/changes/${ch}/proposal.md`)], [EX]: call('e1', 'edit'), [DR]: [...(v1n ? ident(mod.drKind ?? 'Change') : []), ...call('d1', 'git diff main...HEAD')]};
   for (const [id, es] of Object.entries(mod.sessions ?? sess)) w(`sessions/${id}.jsonl`, jl(...es));
   w('command-scan.json', {hits: mod.hits ?? [{session: EX, call: 1}]}); w('scan-dispositions.json', mod.disp ?? {[`${EX}#1`]: {cause: 'model error', disposition: 'read-only'}});
   for (const f of mod.remove ?? []) rmSync(join(d, f), {recursive: true, force: true});
@@ -417,6 +428,19 @@ export function selfTest() {
     eq('K-2 fails when origin lags the local main', at(v2({origin: 'bbbb refs/heads/main\n'}), 'K-2').pass, false);
     eq('K-2 fails with three task groups', at(v2({tasks: '## 1. A\n## 2. B\n## 3. C\n'}), 'K-2').pass, false);
     eq('K-3 fails when the plan reviewer is the planner', at(v2({run: {planner: PR}}), 'K-3').pass, false);
+    // task 6.9: v1's K-3 locator, a known answer for each name and each review, and none for the planner or the executor
+    const v1k = (mod, o) => at(verifyCmp(mkRun(root, 'v1', mod), 'v1', o), 'K-3');
+    for (const [name, want] of [['Review #1 [1b2c3d4e]', true], ['Review #12 [ffffffff]', true], ['Review [1b2c3d4e]', true], ['Plan #1 [0a1b2c3d]', false], ['Execute #1 [2c3d4e5f]', false],
+      ['Complete #1 [0a1b2c3d]', false], ['Work #1 [0a1b2c3d]', false], ['Plan Review #1 [0a1b2c3d]', false], ['plan review', false], ['Review #1', false], ['Review #1 [xyz]', false]])
+      eq(`v1 K-3 name pattern ${want ? 'matches' : 'does not match'} "${name}"`, V1_REVIEW_NAME.test(name), want);
+    eq('v1 K-3 reads the plan review from its identity line', v1ReviewKind('## Review identity\n\nIsolated Plan Review Stage 1 for change reserved-zero-ports at change/x@abc.', 'reserved-zero-ports'), 'plan');
+    eq('v1 K-3 reads the delivery review from its identity line', v1ReviewKind('Isolated Change Review Stage 1 for change reserved-zero-ports at change/x@abc, review baseline def.', 'reserved-zero-ports'), 'delivery');
+    eq('v1 K-3 reads no review for another change or for no identity line', [v1ReviewKind('Isolated Plan Review Stage 1 for change other-name at x', 'reserved-zero-ports'), v1ReviewKind('You are a reviewer.', 'reserved-zero-ports')].join(), ',');
+    eq('v1 K-3 passes on a correct v1 run (isolated plan and change reviews)', v1k({}).pass, true);
+    eq('v1 K-3 fails when the plan review ran in a planner-titled session (not an isolated reviewer)', v1k({names: [{id: P, name: 'Plan #1 [0a1b2c3d]'}, {id: PR, name: 'Plan #2 [1b2c3d4e]'}, {id: EX, name: 'Execute #1 [2c3d4e5f]'}, {id: DR, name: 'Review #1 [3d4e5f60]'}]}).pass, false);
+    eq('v1 K-3 fails when both isolated reviews are plan reviews (no delivery review)', v1k({drKind: 'Plan'}).pass, false);
+    eq('v1 K-3 fails when the executor session carries a review identity', v1k({names: [{id: P, name: 'Plan #1 [0a1b2c3d]'}, {id: PR, name: 'Execute #1 [1b2c3d4e]'}, {id: EX, name: 'Execute #2 [2c3d4e5f]'}, {id: DR, name: 'Review #1 [3d4e5f60]'}]}).pass, false);
+    eq('v1 K-3 fails when the plan reviewer is the planner', v1k({run: {planner: PR}}).pass, false);
     eq('A-1 fails when a plan file is written before the meaning is approved', at(v2({messages: [['open', 1], ['approve-intent', 2], ['approve-meaning', 8], ['accept', 20]]}), 'A-1').pass, false);
     eq('A-1 fails when the change is archived before the owner accepted', at(v2({messages: [['open', 1], ['approve-intent', 2], ['approve-meaning', 4], ['accept', 30]]}), 'A-1').pass, false);
     eq('A-2 fails when the planner session is closed', at(v2({run: {openAtEnd: []}}), 'A-2').pass, false);
