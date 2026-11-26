@@ -201,3 +201,16 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
   - re-running a checker that failed only its time limit alone;
   - counting every session.
 - **Round 6:** coverage `bounded`, rigor Focused, Stage 1 in this session. No new defects, and the plan is stable. Execution resumes at task 7.1.
+
+## K1's live-run defects: three fixes before the freeze (round 7)
+
+- **Owner, 2026-11-26:** asked which of K1's handoff defects to address now, then approved the recommendation ("Please proceed"). The owner paused executor `d48b7f13` during task 7.1; executor `6defc818` finished 7.1 and stopped.
+- **Disposition:** a bounded correction. Three apparatus tasks come before the dry run (7.5): 7.4a checks ledger routes against their commits (K1 item 5), 7.4b scores up to the archive commit (K1 item 6), and 7.4c reports reads outside the checkouts (K1 item 7). D22's "Before scoring" list names them.
+- **Not taken now:**
+  - Items 1 and 2 are already covered by this change's tasks 4.1 and 1.1.
+  - Items 8 and 10 are working rules already given to the executor.
+  - Item 9 does not apply.
+  - Items 3 and 4 are measured by the comparison and may lead to follow-ups afterwards.
+  - A kit-side guard against hand-edited ledger fields would change a route, so it is outside this change's boundary and is left for an improvement record.
+- **Protected meaning:** unchanged. The tasks are inside the apparatus folder, use no model sessions, and change neither the method nor the promotion rule.
+- **Round 7:** coverage `bounded`, rigor Focused, Stage 1 in this session. Each task has a checkable negative case, its dependencies hold, and 7.5 waits for all three. New defects: none. The plan is stable.
