@@ -179,3 +179,10 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
   - Neither task depends on K1, so both can run during the wait.
   - New defects: none.
 - **Stage 2:** stable. Execution resumes at 6.8 and 6.9, then waits at 7.1 for K1.
+
+## Execution return: tasks 6.8 and 6.9 done, waiting for K1
+
+- **Return:** executor session `b48b0d04`, at `1a216e284`. Tasks 6.8 (the driver's v1 side; rehearsal of 18 cases, 0 problems) and 6.9 (the v1 K-3 locator; the verifier's self-test, 0 problems) are done. 29 of 41 tasks are ticked.
+- **Placement:** branch `change/cutover-proof` at `1a216e284`, clean.
+- **Disposition:** no plan change. Task 7.1 waits for K1 as D23 intends. K1's change `change/carry-v1-changes` is not archived on `origin/main@26f6c0f43`. No task can be done before 7.1.
+- **Resume:** once K1 is archived on `main`, start a fresh executor through the session helper (`--entry osgk-change-execute`), at task 7.1.
