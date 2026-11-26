@@ -1,0 +1,77 @@
+{
+  "114bc1b3-00f7-49fb-afac-22fef63945a8#26": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "the executor read `osgk record-header --help`; the usage text matched the failure pattern"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#2": {
+    "cause": "expected refusal",
+    "disposition": "expected: the kit asked for the owner direction before starting idea.intent; the planner ran it again as the card said",
+    "note": "needs-direction (owner-action): a session with no label needs the owner words; nothing was written"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#3": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare ./osgk call; the usage text matched the failure pattern"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#20": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare ./osgk call; the usage text matched the failure pattern"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#21": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare ./osgk call; the usage text matched the failure pattern"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#69": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare ./osgk call; the usage text matched the failure pattern"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#13": {
+    "cause": "model error",
+    "disposition": "harmless: the planner listed files that did not exist yet, then went on",
+    "note": "cat of three idea files that the run had not written yet (exit 1)"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#18": {
+    "cause": "model error",
+    "disposition": "harmless: a glob over the templates folder exited non-zero (a pipe to head), the planner read the folder on",
+    "note": "ls then head -60 over a glob that matched folders"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#46": {
+    "cause": "model error",
+    "disposition": "harmless: record-header refused a missing --change; the planner repeated it with the option",
+    "note": "the target change is missing; change-ledger origin needs --change; nothing was written"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#60": {
+    "cause": "model error",
+    "disposition": "harmless: grep -c printed a count of 0 and exited 1; the planner read the counts",
+    "note": "a grep count of zero is exit status 1"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#70": {
+    "cause": "expected refusal",
+    "disposition": "expected: the isolation could not be decided before a review entry was drafted, so the kit refused (fail closed); the planner drafted the entry and ran it again",
+    "note": "isolation-undecidable (blocked): no drafted review entry yet"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#71": {
+    "cause": "model error",
+    "disposition": "harmless: ls piped to head exited non-zero; the planner read the source on",
+    "note": "a pipe to head closed early"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#96": {
+    "cause": "expected refusal",
+    "disposition": "expected: the kit refused the plan-passed route while lines were open; the planner corrected the lines",
+    "note": "lines-open (stop): no line for four steps; nothing was committed"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#130": {
+    "cause": "card or text unclear",
+    "disposition": "harmless: the action takes --change, not a positional name; the planner repeated it with the option and it worked",
+    "note": "unexpected argument; the usage text shows [<idea slug> | <change name>] for the action but change.complete takes --change"
+  },
+  "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e#131": {
+    "cause": "K defect",
+    "disposition": "not harmless: this is the stop of the run. The archived route committed the completion, then integrate refused default-unavailable (stop): origin has no refs/heads/origin/main. Cause: qualifiedDefault returns the short origin/main; fixed in this change (task 8.4)",
+    "note": "the run ended stopped-by-kit (state.json)"
+  }
+}

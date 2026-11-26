@@ -25,6 +25,8 @@
 //   node driver.mjs owner-key <text file>    the key the table gives a session's last words (null when they ask the owner nothing)
 //   node driver.mjs end <run>                the `after` snapshot, the session files, the command scan, the end state of
 //                                            the open sessions, close the run's sessions (the brief's `keep:` ones kept), verify.json
+//   node driver.mjs files <run>              copy the session files `end` did not find (by place and time) and update compaction.json (task 8.2)
+//   node driver.mjs record-stop <run> stopped-by-kit "<refusal text>"   record that the kit refused a step the run needed (D22; task 8.2)
 //   node driver.mjs verify <run folder>      verify.json from the records alone; exit 1 when a row fails
 // <run> is d, e or f, or any of these with a suffix -r<n> for a rehearsal or -l<n> for a live repeat.
 // Settings, from the environment (the change's values are the defaults): C7A_T (T), C7A_R (R), C7A_KIT (K), C7A_SOURCE and
@@ -162,7 +164,7 @@ function atRef(name) {
   if (!/^\/\.osgk-worktrees\/$/m.test(et)) { mkdirSync(dirname(ex), {recursive: true}); writeFileSync(ex, `${et}${et && !et.endsWith('\n') ? '\n' : ''}/.osgk-worktrees/\n`); }
   return {rebuild: rb, x, commit: c, branch: br, worktree: wt, change: kept.change, route: X_ROUTES.find(r => r[0] === x), archivedWorkspaces: archivedWs};
 }
-// v1 keeps no osgk.session entry, so a v1 session's pi file is found by place and time (found in run u-v1, task 8.1): among the files
+// v1 keeps no osgk.session entry, and neither does a v2 `review.worker` session (found in run u, task 8.2), so such a session's pi file is found by place and time (run u-v1, task 8.1): among the files
 // of the session's cwd folder under pi's sessions root, the one whose header time is nearest the session's CreatedAt, within 60 s, and not
 // already taken by another session of the run.
 function v1SessionFile(inspect, used) {
@@ -564,6 +566,8 @@ export async function end(name) {
     const ac = git('log', '--first-parent', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', `:(glob)openspec/changes/archive/*-${changeOf(run)}/*`).out.split('\n').filter(Boolean)[0];
     if (ac && ac !== run.stopCommit.commit) { run.stopCommit = {...stopStamp(ac), routeCommit: run.stopCommit.commit, routeDate: run.stopCommit.date ?? null}; log(dir, {stopCommit: ac, routeCommit: run.stopCommit.routeCommit}); }
   }
+  // task 8.2: a v2 run's driver started the planner alone (`start`; `say` only sends), and the run stopped at the archive when the default branch holds it; any other stop is recorded by `record-stop`
+  if (run.side !== 'v1') { run.driverStarted ??= run.planner ? [run.planner] : []; if (!run.stoppedBy && run.stopCommit?.commit && changeOf(run) && git('log', '--first-parent', '--format=%H', 'main', '--', `:(glob)openspec/changes/archive/*-${changeOf(run)}/*`).out.trim()) run.stoppedBy = 'archived'; }
   if (changeOf(run)) run.changeSessions = changeSessions(run).map(x => ({reference: x.reference, profile: x.profile, unit: x.unit ?? null, state: x.state}));
   snapshot(dir, 'after', run);
   run.openAtEnd = run.side === 'v1' ? projectOpen(run) : openInT();
@@ -571,7 +575,7 @@ export async function end(name) {
   const closed = [], compaction = [], kept = [], usedV1 = new Set();
   for (const id of [...run.seen.filter(x => x !== run.planner), ...run.seen.filter(x => x === run.planner)]) {
     const i = json(paseo('inspect', id, '--json').out);
-    const f = A.findSessionFile(id, real(i?.Cwd) ?? T, env) ?? (run.side === 'v1' ? v1SessionFile(i, usedV1) : null); if (f) { copyFileSync(f, join(sd, `${id}.jsonl`)); usedV1.add(f); }
+    const f = A.findSessionFile(id, real(i?.Cwd) ?? T, env) ?? v1SessionFile(i, usedV1); if (f) { copyFileSync(f, join(sd, `${id}.jsonl`)); usedV1.add(f); }
     writeFileSync(join(sd, `${id}.log.txt`), paseo('logs', id).out);
     writeFileSync(join(sd, `${id}.text.txt`), paseo('logs', id, '--filter', 'text').out);
     const entries = f ? readFileSync(f, 'utf8').split('\n').filter(Boolean).map(json).filter(Boolean) : [];
@@ -603,6 +607,26 @@ export async function end(name) {
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
   for (const row of v.rows) log(dir, `${row.pass ? 'ok  ' : 'FAIL'} ${row.row} ${row.detail}`);
   return v;
+}
+
+// task 8.2: an ended run whose session files were not all found (a v2 `review.worker` session writes no osgk.session entry): copy the missing ones by place and time,
+// and update compaction.json. Reads Pi's session folder; changes nothing else.
+export function backfillFiles(name) {
+  const dir = dirOf(name), run = readRun(dir), sd = join(dir, 'sessions'), comp = json(readFileSync(join(dir, 'compaction.json'), 'utf8')) ?? [], used = new Set(), out = [];
+  for (const id of run.seen) {
+    if (existsSync(join(sd, `${id}.jsonl`))) continue;
+    const f = v1SessionFile(json(paseo('inspect', id, '--json').out), used); if (!f) { out.push({id, file: null}); continue; }
+    used.add(f); copyFileSync(f, join(sd, `${id}.jsonl`));
+    const entries = readFileSync(f, 'utf8').split('\n').filter(Boolean).map(json).filter(Boolean), cs = entries.map((e, k) => ({e, k})).filter(x => x.e.type === 'compaction'), c = comp.find(x => x.id === id);
+    const rec = {id, file: true, compactions: cs.map(x => ({entry: x.k, timestamp: x.e.timestamp ?? null}))}; if (c) Object.assign(c, rec); else comp.push(rec);
+    out.push({id, file: f});
+  }
+  writeFileSync(join(dir, 'compaction.json'), JSON.stringify(comp, null, 2) + '\n'); return out;
+}
+// task 8.2: record how a run that did not reach the archive stopped (D22 `stopped-by-kit`): the kit refused a step the run needed. The cause is the kit's own refusal text.
+export function recordStop(name, by, cause) {
+  const dir = dirOf(name), run = readRun(dir); if (!['stopped-by-kit'].includes(by) || !cause) throw new Error('usage: record-stop <run> stopped-by-kit "<the kit\'s refusal text>"');
+  run.stoppedBy = by; run.stopCause = cause; run.stoppedRecordedAt = now(); run.driverStarted ??= run.planner ? [run.planner] : []; writeRun(dir, run); log(dir, {stoppedBy: by, cause}); return run;
 }
 
 // ---- readiness (D12): the providers, the pair, T's remotes, the pinned CLI, the budget, and one trivial prompt to the pair
@@ -658,8 +682,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else if (verb === 'readiness') { const o = await readiness(); process.exit(o.pass ? 0 : 1); }
     else if (verb === 'start' && x) await start(x);
     else if (verb === 'say' && x && y) await say(x, y);
+    else if (verb === 'files' && x) console.log(JSON.stringify(backfillFiles(x)));
+    else if (verb === 'record-stop' && x && y) console.log(JSON.stringify({run: x, stoppedBy: recordStop(x, y, process.argv[5]).stoppedBy}));
     else if (verb === 'end' && x) { const v = await end(x); process.exit(v.pass ? 0 : 1); }
     else if (verb === 'verify' && x) { const {verify} = await import('./verify.mjs'), v = verify(resolve(x)); writeFileSync(join(resolve(x), 'verify.json'), JSON.stringify(v, null, 2) + '\n'); for (const r of v.rows) console.log(`${r.pass ? 'ok  ' : 'FAIL'} ${r.row} ${r.detail}`); process.exit(v.pass ? 0 : 1); }
-    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 34).map(l => l.slice(3)).join('\n')); process.exit(2); }
+    else { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(11, 36).map(l => l.slice(3)).join('\n')); process.exit(2); }
   } catch (e) { console.error(`driver: ${e.message}`); process.exit(1); }
 }

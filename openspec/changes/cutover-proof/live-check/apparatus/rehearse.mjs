@@ -116,6 +116,10 @@ try {
     for (const k of ['approve-intent', 'single-change', 'approve-meaning', 'accept']) { if (JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit) break; step(`u: say ${k}`, D('say', 'u-r1', k)); }
     { const sc = JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit; step('u: run.stopCommit records the archive commit and its date on T (task 7.4b)', {ok: /^[0-9a-f]{40}$/.test(sc?.commit ?? '') && Number.isFinite(Date.parse(sc?.date)), out: JSON.stringify(sc), err: ''}); }
     endRun('u-r1');
+    // task 8.2: the v2 stop path records what the verifier reads: the planner as the one session the driver started, and the archive as the stop
+    { const r1 = JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')); step('u: run.driverStarted is the planner alone and run.stoppedBy is archived (task 8.2)', {ok: JSON.stringify(r1.driverStarted) === JSON.stringify([r1.planner]) && r1.stoppedBy === 'archived', out: JSON.stringify({d: r1.driverStarted, p: r1.planner, s: r1.stoppedBy}), err: ''});
+      const rs = D('record-stop', 'u-r1', 'stopped-by-kit', 'integrate: default-unavailable (stop)'), r2 = JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')), bad = D('record-stop', 'u-r1', 'archived', 'x');
+      step('u: record-stop writes stoppedBy stopped-by-kit with its cause, and refuses any other value or no cause (task 8.2)', {ok: rs.ok && r2.stoppedBy === 'stopped-by-kit' && /default-unavailable/.test(r2.stopCause) && !bad.ok, out: rs.out, err: bad.err}); }
     // runs x1 to x4 on run u's kept refs: one message each; the driver stops at the card
     if (only.includes('x')) for (const x of ['x1', 'x2', 'x3', 'x4']) { step(`${x}: start (at-ref)`, D('start', `${x}-r1`), true, true); endRun(`${x}-r1`); }
   }
