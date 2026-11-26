@@ -189,3 +189,12 @@ Every item that changes a sentence of an action's Purpose or steps, of a rule's 
 5. **Run the check.** `check-framework` runs it, so a changed sentence without its row fails there.
 
 The reference copy is not replaced when a later item changes text: the rows always describe the walk from the text now to the text before M3.
+
+## After the conversion: changes the original kit made later
+
+The original kit kept changing after the conversion read it. Change `carry-v1-changes` (roadmap item K1) carried the changes of `03d40b79..26f6c0f43` and moved every ledger to `main@26f6c0f43`. Two files let you walk from the original kit's later text to the text now.
+
+- **The drift register**, `roadmaps/action-framework-conversion/workspace/conversion/drift/register.md`, section "Drift register: 03d40b79 → 26f6c0f43". It has one row for each commit of the range: its subject, its files, one disposition (`carried`, `carried, adapted by owner decision`, `already covered`, `carried by reuse` or `not carried`), the reason, and the ledger rows it created or superseded.
+- **The ledger rows.** A new or changed statement has a new row whose Note starts `T=26f6c0f43` and names a hunk (`K1-<ledger>-<n>`). The row it replaced says `superseded by R<n> (T=26f6c0f43)`.
+
+To walk from a commit of the original kit: find the commit in the register, take its ledger rows, and read each with `node openspec-kit2/bin/trace.mjs rows <ledger> <row>…`. A row whose destination is a rule, a card step or a command names where the text now lives; a section of `trace/table/` lists each sentence K1 added under "New text", citing the same row. To walk from a superseded row: read its Note for the new row (`superseded by R<n>`), then take that row's destination in the same way.
