@@ -212,3 +212,12 @@ The integrate report fix (remote line says deleted) was checked with `check-all`
 - **The locator** (`A/verify.mjs`, `V1_REVIEW_NAME`, `v1ReviewKind`; `--locators` prints it): a session other than the planner whose name in `after/sessions.json` matches `^Review( #\d+)? \[[0-9a-f]{8}\]$`, whose first user message names the change and says `Isolated Plan Review` (the plan review) or `Isolated Change Review` (the delivery review). The plan reviewer's calls name the change folder; the delivery reviewer's run `git diff/show/log` or name a changed file or the helper's `delivery.diff`. The v2 pattern is unchanged. A context-integrated review in the planner's own session is not independent and finds no such session, so K-3 fails.
 - **Proof** (`node A/verify.mjs --self-test`: `0 problems`; 20 v1 K-3 cases among them): the name pattern matches `Review #1 [1b2c3d4e]`, `Review #12 [ffffffff]` and `Review [1b2c3d4e]`; it matches none of `Plan #1 […]`, `Execute #1 […]`, `Complete #1 […]`, `Work #1 […]`, `Plan Review #1 […]`, `plan review`, `Review #1` (no marker) or `Review #1 [xyz]`. The identity reader gives `plan` for the plan identity line, `delivery` for the change one, and nothing for another change's line or no line. A correct v1 run passes K-3; it fails when the plan review ran in a `Plan`-titled session, when both isolated reviews are plan reviews, when the executor session carries a review identity, and when the planner is the plan reviewer. v1 gives the names a pattern can read, so there is no return to the planner.
 - **Limit:** a first reading of real v1 records happens at the 7.5 dry run and 8.1. If v1 at the sweep commit renamed the titles or the identity line, 7.3's recheck finds it before the freeze.
+
+## 7.1 Blocked: K1 is not archived on `main` (D23, "The wait")
+
+- **Blocker:** K1's change `change/carry-v1-changes` is not archived on `main`. Observed after `git fetch origin`: `origin/main` is `26f6c0f43`, `openspec/changes/archive/` has no `carry-v1-changes` entry on `origin/main` or the local `main`.
+- **Corrections tried:** none; the plan makes this a wait, not a defect (task 7.1: "If K1 is not yet accepted, stop here and report to the planner as blocked").
+- **Done before the stop:** all of groups 1 to 6 (29 of 41 tasks), including 6.8 and 6.9.
+- **Blocked:** 7.1 (K1), and 7.2 to 9.3, which depend on it in order. No safe in-scope task remains.
+- **Options:** (a) wait for K1's acceptance and archive, then resume at 7.1 with a fresh executor; (b) none inside this plan.
+- **Recommendation:** (a).
