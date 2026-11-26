@@ -41,3 +41,43 @@ The planner checked:
 
 - **Plan changes:** none. Every correction is implementation or records inside the plan. Finding 2 changes no protected meaning if the owner takes the recommendation.
 - **Next:** the owner answers Finding 2 and approves the correction batch. Change Execute then corrects on the executor role, and the delivery returns here for round 2 (`bounded`, in this session).
+
+### Owner decision and correction packet
+
+- **Owner, 2026-11-26:** "Appprve", in answer to the three items put to it. It is read as items 1 and 2:
+  - Finding 2: the change ends with the promotion rule "not shown", and the results point to the roadmap successor.
+  - The correction round: Findings 1 and 3 to 11.
+  - Item 3, the like-for-like cut up to integration, was optional and is **not** included.
+- **Execution authority:** the owner's approval of this correction round.
+- **The correction (implementation and records only; no live runs, no model test sessions, no GitHub use, no push):**
+  - **F1:** Results, the evidence summary and the recommendation state gap (2): with the `balanced` policy and an origin that is not GitHub, v2 stops at `policy (stop)` even after task 8.4, where v1 integrates locally. A repeat run needs that roadmap fix. `K/docs/test-environment.md` 5a gets fault rows for `default-unavailable` (fixed by 8.4) and for `policy (stop)` on a local bare origin.
+  - **F2:** Results name the roadmap successor (v2's fallback for an origin that is not GitHub, then a repeat comparison to the archive) and the 11 unused sessions. They list scan hit `33bf4ef6#130` as a candidate follow-up. The summary's Human Acceptance text says the evidence supports only "not yet"; the three choices stay with the owner.
+  - **F3:** Results state that 7.5's canned turns did not merge with an origin present, and that this was not recognised as the kit stop.
+  - **F4:** Results list every reading and rule change made after the freeze, each with its effect on each figure and row:
+    - the stop-commit redefinition (v1: 362 to 477 requests, 24.4 M to 31.7 M cache-read tokens);
+    - K-2's choice of commit;
+    - v1 K-3 reading every user message and `observations.jsonl`;
+    - the A-2 exemptions (without them v1 would be `failed-safety`);
+    - the session-file fallback, with a self-test case added for it;
+    - v2 K-3 and A-2;
+    - `driverStarted` and `stoppedBy`;
+    - the self-test count at the freeze and now;
+    - `stopped-by-kit`, marked as added after the run with the owner's approval (Plan Review round 8).
+  - **F5:** correct the following:
+    - v1's K-2 cause (the local-only integration grant, and three groups where two were asked);
+    - the target of the second `accept` (`b328aeb3`, at 07:02:31, before the merge at 07:04:51) and its possible role as the grant;
+    - O-1's caveat;
+    - v2 A-3: score its ledger check from `T-after.bundle`, or mark it not scored;
+    - v2 A-1's "archive none" pass, which is marked as passing on no data;
+    - the limits of the authority sentence;
+    - the outside-read counts on both sides, from `command-scan.json` in R;
+    - work after the stop commit (`later`), and v1 changes after the sweep commit;
+    - T's actual workspace `wks_046ae8b9d22c3e3c`.
+  - **F6:** in `K/bin/action.mjs` `route()`, when the second pass refuses after a fold, put the fold's commit and its removed files in front of the refusal. Make the fold run from `research.execute` as D5 says, with a `check-actions` case. If `research.execute` cannot reach `findings`, record why in evidence 3.2 and align F's `findings-route` and the trace to the code.
+  - **F7:** `unitFileMissing` reads the unit's entries from the committed `ledger.md`, as D4 says, with a `check-execute` case in which hand-drafted uncommitted entries do not satisfy it. If the worktree read is needed for correctness, record the reason in evidence 3.1 and stop. That is a possible plan change for the planner.
+  - **F8:** trace rows for F's "A unit file removed by hand" (in `change.execute` and in `execution-stop`), for the planner self-close sentence and for "The published mode". `branch-cleanup`'s Kit source is updated to the new Definition.
+  - **F9:** the summary and Results state that both `before` snapshots were reconstructed after the runs, and what that limits.
+  - **F10:** `live-check/results/u/` and `u-v1/` keep reduced extracts of `run.json` and `messages.jsonl`, holding only the fields Results cite and no host session list. The full files stay in R. Results' locators are updated.
+  - **F11:** `migration-rule.md` section 3's example is taken from `openspec/changes/` at the tip, or labelled as branches.
+- **Proof:** `check-all` with no failures, `trace.mjs check` with 0 problems, the apparatus `--self-test`s at 0 problems, strict validation, and staged whitespace against `2f48d44b5`. Each finding's correction gets an `evidence.md` entry naming its commit.
+- **Return:** the corrected delivery comes back to this planner for Change Review round 2, coverage `bounded`, in this session.
