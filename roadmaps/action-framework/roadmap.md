@@ -2278,9 +2278,9 @@ the follow-up helper and cleanup.
       required `##` body headings in order; an `--idea`, `--change` or
       `--action` flag whose value matches the label is accepted and
       ignored, and only a mismatch is refused;
-    - a card arrives in one part: a card within W1's budget renders in
-      one call, without a `--part 2` or `card-not-read` split; a plain
-      `2>&1` is accepted, and pipes that cut output off stay refused;
+    - a plain `2>&1` is accepted when a card is read, and pipes that cut
+      output off stay refused; cards still arrive in parts (the owner
+      removed one-part delivery at C7a's Plan Review, 2026-11-25);
     - whitespace in change records is caught or corrected when the plan
       or the tasks are written, not at `change.complete` (in R2b's run
       u-2, one trailing space cost a whole correction round);
@@ -2362,8 +2362,9 @@ the follow-up helper and cleanup.
 - **Status:** Proposed. Starts after C7a is accepted.
 - **Why it is needed.** In C7a's comparison, `origin` was a local bare
   repository and the publication policy was `balanced`. Both kits
-  reached the archive, and both stopped at integration because neither
-  can read a GitHub repository policy for that remote:
+  committed the archive on the change branch, and both stopped at
+  integration because neither can read a GitHub repository policy for
+  that remote:
   - v1's `./osgk integrate` stopped with "GitHub policy repository
     identity unavailable". Completion recorded a judged stop, and its
     local-only route ("`manual` without a remote grant, or no compatible
