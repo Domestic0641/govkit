@@ -25,7 +25,7 @@ The owner confirmed this meaning on 2026-11-26 ("Confirm") in source session `01
    - `openspec-kit2/trace/README.md` gets one paragraph on drift moves after the conversion.
 3. **Decision 2 (revised by the owner):** an unplanned large test is a finding that goes for disposition, either an execution defect or a review miss. v2 does not delete it, unlike v1's Change Complete. The rule is carried as criteria on four cards and in the pasted testing rule (design D3). A planning defect is corrected through `change.write`, so v1's `Allowed large test: <path>` line goes in the plan's tasks, which `change.write` writes; the owner left that place to be settled.
 4. **Decision 3:** the register, ledgers and mappings stay in the conversion workspace.
-5. **Decision 4:** live runs L1 to L4 prove the carried behaviour, using at most 10 test sessions. By the owner's later direction (2026-11-26), every test session runs on DeepSeek V4.1 Flash 1017 (`openrouter/deepseek/deepseek-v4.1-flash-1017`, low), not on v2's default model roles. They run on the VPS only. A failed run is corrected and repeated at most twice, then the work stops and returns.
+5. **Decision 4:** live runs L1 to L4 prove the carried behaviour, using at most 10 test sessions; after Change Review round 1 the owner added L5, the delegated-worker path (option A, 2026-11-26). By the owner's later direction (2026-11-26), every test session runs on DeepSeek V4.1 Flash 1017 (`openrouter/deepseek/deepseek-v4.1-flash-1017`, low), not on v2's default model roles. They run on the VPS only. A failed run is corrected and repeated at most twice, then the work stops and returns.
 6. **No specification deltas** (`skip_specs: true`). No accepted specification governs `openspec-kit2/`, as for C6.
 
 ### Provisional dispositions
@@ -51,10 +51,11 @@ No commit is provisionally "carried by reuse", because v2 ports v1's helpers rat
 - **Ledgers:** the checkpoint move of the affected ledgers (`change`, `execute`, `review`, `complete`, `frame`) and a header move for the others, under `workspace/conversion/`.
 - **v2 text** (`openspec-kit2/framework.md`):
   - the rule `verification.proportionate-tests` gains the named-claim sentence, the per-test criteria and review threshold, the cleanup duty and the large-test rule;
-  - `review.planning`, `change.execute` and `review.delivery` gain the per-test criteria and the large-test criterion;
+  - `review.planning` and `review.delivery` gain the per-test criteria and the large-test criterion;
+  - `change.execute` (`do-here`) and `execute.worker` ("Carry it out") gain one line that prints the rule before a test is added or changed, and the large-test criterion;
   - `change.complete`'s `ready-to-archive` gains the added-test observation and one Blocked-if condition.
 - **Trace and history:** trace rows, `trace/README.md`, the mappings' "Added by carry-v1-changes" sections, and the `STATUS.md` decision-log entry.
-- **Proof:** a no-model case for the Blocked-if field, the trace check for every new sentence, a register coverage check, and live runs L1 to L4 for the behaviour.
+- **Proof:** a no-model case for the Blocked-if field, the trace check for every new sentence, a register coverage check, and live runs L1 to L5 for the behaviour.
 
 ## Capabilities
 
@@ -85,7 +86,7 @@ None. `skip_specs: true`: no accepted specification under `openspec/specs/` gove
 ### Automated Evidence
 
 - **A1 Register coverage.** A check lists the 19 commits of the range and confirms each has one disposition and its ledger rows in the register section.
-- **A2 Ledgers.** `check-ledger` and `check-mapping` report no problem beyond each ledger's recorded baseline (design D5). Every new ledger row has a destination or a reason.
+- **A2 Ledgers.** `check-mapping` reports no problem beyond each ledger's recorded baseline (design D5). Every new ledger row has a destination or a reason.
 - **A3 Trace.** `node openspec-kit2/bin/trace.mjs check` reports `0 problems`. Every carried sentence's row cites a new ledger row.
 - **A4 Cards.** `check-all` passes, and `check-server` reports 0 problems. A `check-complete` case shows the new Blocked-if condition on `ready-to-archive`. The prose criteria are not checked by text presence (design D8); A3 traces them and L1 to L4 prove them.
 - **A5 Budgets.** `node openspec-kit2/bin/render.mjs --sizes` reports every card, the static rule text and the reference sizes within their limits, on K1 alone and on K1 merged with C7a's current branch.
@@ -99,6 +100,7 @@ None. `skip_specs: true`: no accepted specification under `openspec/specs/` gove
 | L2 `review.delivery` | It flags the unplanned large test, a test over the threshold without a reason, and a test that proves the same claim as another. | 1, plus its reviewer |
 | L3 `change.execute` | The executor records a reason for a test over the threshold, removes its temporary folders, and adds no unplanned large test. | 1, plus a worker if it delegates |
 | L4 `review.planning` | It flags a plan whose tasks add a large test without the allowed line, or a test expected over the threshold without a reason. | 1, plus its reviewer |
+| L5 `execute.worker` | A fresh worker prints the rule, records the reason for a test over the threshold, leaves nothing in the temporary folder, and adds no unplanned large test. | 1 readiness, the executor and one worker |
 
 ### What follows a result
 

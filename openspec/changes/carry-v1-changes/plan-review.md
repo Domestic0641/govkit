@@ -125,3 +125,28 @@ The changed lines agree with each other and with the unchanged budget, runs and 
 ### Stage 2 result: stable
 
 Execution continues under the owner's approval with this direction. The executor reads D9 before group 5.
+
+## Round 5 (new count after owner direction at Change Review)
+
+### Preflight
+
+- **Entry:** Change Review round 1 (`findings.md`) routed RF1, RF2 and RF9 here as possible plan changes, with RF4's live-proof gap. The owner chose option A: "A" (2026-11-26), with the question "what tiger rules is the worker not receiving?" (read as testing rules), answered in the planner session: `verification.proportionate-tests`, all ten paragraphs; the worker receives `build.coding`, `docs.quality`, `recovery.bounded`, `verification.by-risk`, `verification.observable-completion`, `evidence.validate-relative-to-claim` and `evidence.skipped-checks`. Owner direction starts a new count: count 2, round 1.
+- **Placement:** branch `change/carry-v1-changes`, clean at `816a2b9f5` before the update.
+- **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Protected meaning |
+|---|---|---|
+| RF1 executors and workers miss the rule | Accepted. D3/D4 premise corrected; one print line in `do-here` (replacing the summary line) and in `execute.worker`, so both receive the whole rule on demand, using `execute.worker`'s existing pattern for `evidence.experiments`. | Changed by the owner: `execute.worker` added to the changed surfaces (option A) |
+| RF4 L3 gap | L5 added: delegated worker, a test over the threshold, whole-folder temporary listing. | Changed by the owner: L5 added to decision 4 (option A), 3 sessions, 9 of 10 |
+| RF2 `check-ledger` | D5 bar, A2 and the task rules name `check-mapping` only, with the reason. | None |
+| RF9 D7 | Restated with the measured per-card growth and the print line's cost. | None |
+
+The print line replaces the line L3 proved. L5 proves the same sentence in a fresh worker; that the executor's own context reads it the same way is inferred, a limit stated for Change Review.
+
+Change Update applied to `proposal.md`, `design.md` and `tasks.md` (group 7: RF6, RF7 and RF8 as implementation corrections; RF1 and L5).
+
+### Stage 1 result (context-integrated) and Stage 2: stable
+
+The corrected D3, D4, D5, D7 and D9, proposal items and group 7 agree with each other; no stale "reaches every session", `check-ledger` bar or four-run budget remains outside the record of what was done. The envelope already covers T's rebuild, its Paseo project and workspace, and the 10-session budget. Stable. Execution of group 7 is approved by the owner's "A" ("then a new executor for the fixes and L5").

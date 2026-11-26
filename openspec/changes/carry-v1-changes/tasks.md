@@ -8,10 +8,10 @@ The short names are those in [`design.md`](design.md): **v1**, **K**, **F**, **W
 - **The checkers** are:
   - `check-framework`, `check-actions`, `check-records`, `check-session`, `check-interface`, `check-server`, `check-execute` and `check-complete`, run together by `node K/bin/check-all.mjs`;
   - `node K/bin/trace.mjs check`;
-  - from group 2 on, `node bin/check-ledger.mjs` and `node bin/check-mapping.mjs <ledger>` run from W, against D5's baselines;
+  - from group 2 on, `node bin/check-mapping.mjs <ledger>` run from W, against D5's baselines (`check-ledger` cannot run in W; D5);
   - in group 1, `node W/bin/check-register.mjs --pending`; from task 2.4 on, `node W/bin/check-register.mjs` (D8).
   Each group ends with all of them reporting no failure beyond the recorded baselines, then one commit.
-- Record each result in `<C>/evidence.md` under its task number. Where a result proves an Automated Evidence or Live item of [`proposal.md`](proposal.md), name that item (A1 to A6, L1 to L4).
+- Record each result in `<C>/evidence.md` under its task number. Where a result proves an Automated Evidence or Live item of [`proposal.md`](proposal.md), name that item (A1 to A6, L1 to L5).
 - The effect envelope is the one in [`design.md`](design.md), "Effect envelope". Commit no transcript, session file or raw run record; they stay in R. Count every test session against 10.
 - Trace each changed sentence of F in the same commit as the change (D6).
 - Incidental test, fixture and debugging choices are the executor's. Record any choice that is not obviously incidental in the task's evidence entry.
@@ -65,3 +65,16 @@ D9 is the specification.
 
 - [x] 6.1 Merge `main` into the branch if it has moved (never a rebase) and rerun every checker and 3.4's budget check. Proof: all pass, recorded. Depends on: 4.2, 5.6.
 - [x] 6.2 Complete `<C>/evidence.md`: A1 to A6 and L1 to L4 each with its result, and a note for the owner naming the two ordering actions (tell C7a's planner; Roadmap Develop for the roadmap line). Proof: every proposal item has an entry. Depends on: 6.1.
+
+## 7. Change Review round 1 corrections
+
+The owner chose option A (`findings.md`, round 1). D3, D4, D7 and D9 as corrected are the specification.
+
+- [ ] 7.1 Restore D4 statement 1's last sentence ("The project's review-threshold reason is the only per-test record.") in `verification.proportionate-tests`, with its trace line (RF7). Proof: `trace.mjs check` 0 problems; every citing card within its limit.
+- [ ] 7.2 Drop ", a review miss for `review.dispose`" from the new Blocked-if condition of `change.complete`'s `ready-to-archive`, and update its trace line if its wording is recorded (RF6). Proof: the `check-complete` case passes; `trace.mjs check` 0 problems.
+- [ ] 7.3 Correct `check-complete.mjs` group 21's comment and evidence 3.1 to say the case matches words inside the parsed Blocked-if field (RF8). Proof: the case passes; the text says what it checks.
+- [ ] 7.4 Replace the `do-here` line with D4's print line and add the same line to `execute.worker`'s "Carry it out" step, each with its trace line, its card's source-note sentence and a row in the `execute` mapping's "Added by carry-v1-changes" section citing its ledger rows (RF1, RF9). Proof: `check-all` and `check-server` pass; `trace.mjs check` and `check-mapping` at their 6.1 results; `render.mjs --sizes` within limits on this branch and merged with `change/cutover-proof` (as in 3.4). Depends on: 7.1.
+- [ ] 7.5 Adapt the apparatus for L5 (D9): a brief `run-l5.md`; a state from L3's with a task whose test is expected over the threshold; a whole-folder listing of T's temporary folder before and after the run, with no prefix filter; verify rows for the fresh worker session, its rule print, the reason, the threshold and no unplanned large test. Proof: `rehearse.mjs` plays L5 with no model, its negative cases fail their rows, and L1 to L4 still rehearse. Depends on: 7.4.
+- [ ] 7.6 Rebuild T and its Paseo project and workspace as in 5.2, record readiness, and run L5, counting every session in `R/budget.json` from its total of 6. Proof: readiness passes (else stop, D9); L5's verdict from `verify.mjs`; the count at most 9. A failed L5 is kept and returns to the planner (no repeat fits). Depends on: 7.5.
+- [ ] 7.7 Clean up T as in 5.6. Proof: as in 5.6. Depends on: 7.6.
+- [ ] 7.8 Merge `main` if it has moved, rerun every checker and the budget check, and update `<C>/evidence.md`: the corrections, L5, and the owner note (the L3 over-threshold reason now inconclusive and covered by L5). Proof: all pass; every proposal item, L5 included, has an entry. Depends on: 7.2, 7.3, 7.7.

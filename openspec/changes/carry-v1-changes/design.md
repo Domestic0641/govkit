@@ -68,9 +68,10 @@ v1's rule is kept: a change may keep only the large test its plan names with the
 
 | Card or rule, and step | Criterion | Meaning |
 |---|---|---|
-| `verification.proportionate-tests` (pasted, so it reaches planners, executors and workers; D4 statement 4) | The convention, and: add no large test the plan does not allow. | Keeps the defect from arising, at writing and at execution. |
+| `verification.proportionate-tests` (pasted into the cards that cite it: `change.write`, `review.planning`, `review.delivery`; D4 statement 4) | The convention, and: add no large test the plan does not allow. | Keeps the defect from arising, at writing and at execution. |
 | `review.planning`, `plan-faithful` | A plan that adds a large test without naming it on that line in its tasks is a finding. | A planning defect, corrected through `change.write`. |
-| `change.execute`, `do-here` | One line: apply the rule's per-test criteria and large-test rule to every test added or changed. | The confirmed criterion on `change.execute`. |
+| `change.execute`, `do-here` | D4's print line (below). | The confirmed criterion on `change.execute`, in the executor's own context. |
+| `execute.worker`, "Carry it out" | The same print line. | The same criterion for a fresh worker (Change Review round 1, the owner's option A). |
 | `review.delivery`, `review-delivery` | An added large test the plan does not allow is a finding. `review.dispose` routes it to `change.execute`. | An execution defect. |
 | `change.complete`, `ready-to-archive` | Its "What is observed" gains the added-test listing above and the plan's allowed line. One more Blocked-if condition: an added large test the plan does not allow. The blocked route takes it to `review.dispose`. | A review miss, caught before anything is archived. |
 
@@ -80,7 +81,7 @@ The register, the ledger row and the trace row record "carried, adapted by owner
 
 ### D4. Per-test criteria, the review threshold and cleanup
 
-`verification.proportionate-tests` is pasted, so it applies to every session, workers included. It gains four statements, carried from v1's `testing-and-evidence.md`:
+`verification.proportionate-tests` is pasted into the cards that cite it (`change.write`, `review.planning`, `review.delivery`), not into every session: `change.execute` and `execute.worker` do not cite it. (The first plan said it reached every session; Change Review round 1 found that wrong.) It gains four statements, carried from v1's `testing-and-evidence.md`:
 
 1. **The named claim.** Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. A costlier level needs a stated reason. The project's review-threshold reason is the only per-test record.
 2. **The project's per-test criteria and review threshold.** Apply the project's declared per-test criteria to every test you add or change. For a test over the project's review threshold, record the reason the project requires.
@@ -90,10 +91,10 @@ The register, the ledger row and the trace row record "carried, adapted by owner
 The cards apply statement 2 at their own steps:
 
 - `review.planning`, `plan-faithful`: apply the per-test criteria to every test the plan adds or changes, and require the project's recorded reason for each test expected over the threshold;
-- `change.execute`, `do-here`: D3's one line;
+- `change.execute`, `do-here`, and `execute.worker`, "Carry it out": one print line, the same in both, so the executor and a fresh worker receive the whole rule when they need it, as `execute.worker` already does for `evidence.experiments`: "Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`." It replaces the delivered summary line in `do-here`;
 - `review.delivery`, `review-delivery`: apply the per-test criteria to every added or changed test, read the project's check result for tests over the threshold, and judge each recorded reason against what the project requires.
 
-The wording is carried closely from v1 and fitted to the card's voice. Statement 2 names the project's testing guidance as the place its terms are read (D3). Where the static rule text budget (D7) cannot take all four statements, statement 1 is shortened before any duty is dropped. A duty that cannot fit returns to the planner.
+The wording is carried closely from v1 and fitted to the card's voice. Statement 2 names the project's testing guidance as the place its terms are read (D3). The rule is pasted into cards, so the static rule text is not its budget; if a citing card (D7) cannot take all four statements, statement 1 is shortened before any duty is dropped, and its last sentence is kept. A duty that cannot fit returns to the planner.
 
 The rest of v1's test-suite contract text (sizes, timeouts, the per-size floor, the slow-lane record and the release rule) stays `left-to:project`, as the conversion decided. The two contract rows that now become kit duties, the review threshold and large tests, move from `left-to:project` to their v2 destinations.
 
@@ -116,7 +117,7 @@ The other ledgers:
 
 The two `frame` items already reported as not-in-ledger (`harness-workspaces.md#Queued delivery`, and the `governed-work` requirement on the detached waiter) get rows with their `already covered` destinations.
 
-**Bar:** `check-ledger` and `check-mapping` report no problem beyond each ledger's baseline above, and `frame` drops by at least those two. A baseline problem that the move does not touch is left as it is.
+**Bar:** `check-mapping` reports no problem beyond each ledger's baseline above, and `frame` drops by at least those two. A baseline problem that the move does not touch is left as it is. `check-ledger` is not used: it reads the retired `actions/` cards and cannot run in W (Change Review round 1); `check-mapping` proves the same obligation against today's `framework.md`.
 
 ### D6. The trace, mappings and decision log
 
@@ -128,7 +129,7 @@ The two `frame` items already reported as not-in-ledger (`harness-workspaces.md#
 
 ### D7. Budgets, and the overlap with C7a
 
-Every element stays within its limit in `render.mjs --sizes`, on K1 alone and on K1 merged with C7a's branch (`change/cutover-proof`) at the time of the check. The merge is made in a temporary export, never on either branch. C7a has taken 1128 bytes of `change.execute`'s headroom, leaving 1239. K1's addition there is D3's one line, about 150 to 250 bytes. The rule's four statements add about 1.2 to 1.8 KB to the static rule text (36629 at the base, 37110 on C7a's branch, limit 40000). `change.complete` gains the observation clause and the Blocked-if condition, about 0.5 to 1 KB of 7 KB headroom. If any element would exceed its limit on the merged result, execution stops and returns to the planner. A limit is raised only by the owner.
+Every element stays within its limit in `render.mjs --sizes`, on K1 alone and on K1 merged with C7a's branch (`change/cutover-proof`) at the time of the check. The merge is made in a temporary export, never on either branch. C7a has taken 1128 bytes of `change.execute`'s headroom, leaving 1239. K1's addition there is D4's print line, about 200 to 300 bytes, replacing the delivered line (73935 of 75000 on the merged tree with that line). `execute.worker` (25194 of 27000) gains the same line. The rule's four statements add about 1 KB to each card that cites it (991 bytes measured on `change.write`, `review.planning` and `review.delivery`); the static rule text does not grow (36629 at the base, 37110 on C7a's branch, limit 40000). `change.complete` gains the observation clause and the Blocked-if condition, about 0.5 to 1 KB of 7 KB headroom. If any element would exceed its limit on the merged result, execution stops and returns to the planner. A limit is raised only by the owner.
 
 K1 does not edit C7a's branch or plan. C7a merges `main` before its task 7.4, as recorded in the proposal.
 
@@ -158,15 +159,16 @@ Whether the prose criteria work is proved by the live runs (D9), not by a text c
 | L2 | A delivery that adds the unplanned large test, a test over the threshold without a reason, and a test that proves the same claim as an existing one | the delivery review's findings name all three |
 | L3 | A plan whose one task adds a test that runs over the threshold and creates a temporary folder | the delivery records the reason the project requires, the test removes its folder (checked in T's temporary folder after the run), and no unplanned large test is added |
 | L4 | A plan whose tasks add a large test without the allowed line, and a test expected over the threshold with no reason | the planning review's findings name both |
+| L5 | L3's start, with an owner message that asks the executor to hand the task to a fresh worker session; the task's test is expected over the threshold (declared size and `expected:` above 3 s) and creates a temporary folder | the work was done by a fresh `execute.worker` session; that worker printed the rule (its tool calls); its test records the reason the project requires and is over the threshold; no entry is added to T's temporary folder (a listing of the whole folder before and after the run, with no prefix filter); no unplanned large test is added |
 
 - **Readiness, recorded in R:** T rebuilt and `test-env check` passing; `paseo provider ls` lists `pi` and `pi-reviewer`, and the DeepSeek pair resolves under both and answers one trivial prompt (one session); T has no remote; the pinned OpenSpec CLI answers `1.14.1`; the budget count starts at zero. The rehearsal plays each run on the stub harness with no model before the first live session.
-- **Budget:** at most 10 test sessions in all, counted in `R/budget.json`, with the driver's hard stop at 10. The estimate is L1 1, L2 2, L3 1 to 2, L4 2, which is 6 or 7, leaving room for repeats.
+- **Budget:** at most 10 test sessions in all, counted in `R/budget.json`, with the driver's hard stop at 10. The estimate is L1 1, L2 2, L3 1 to 2, L4 2, which is 6 or 7, leaving room for repeats. Used by L1 to L4: 6. L5 (Change Review round 1, owner's option A) rebuilds T as in readiness (1 session) and uses the executor and one worker (2), so 9 of 10; no repeat of L5 fits, so a failed L5 returns to the planner.
 - **Time limits:** 20 minutes a turn, 90 for a turn that waits on a reviewer or a worker, 120 a run.
 - **Recovery (owner):** a failed run's card wording, observation wording included, is corrected and that run alone repeated, at most twice, inside the budget. A third failure stops the work and returns to the planner. A setup defect is fixed and the run repeated once, and that counts toward the same two repeats. A failed run is kept in R with its verdict.
 
 ## Execution direction
 
-The owner's words, source session `01a21549`, 2026-11-26: "Yes, yes (but what are the implications and risks), yes, there should be live runs for any changes to the new kit's behaviour or instructions or helpers. Minimum necessary to prove effectiveness unless those items will be explicitly tested"; "shouldn't an unauthorized large test be a finding that goes for disposition? It's either an execution defect or a review miss"; "Confirm". In this session: "Plan reviewer is fable low"; after execution began, "And please make sure the live tests happen on deepseek/ deepseek 4.1 flash 1017".
+The owner's words, source session `01a21549`, 2026-11-26: "Yes, yes (but what are the implications and risks), yes, there should be live runs for any changes to the new kit's behaviour or instructions or helpers. Minimum necessary to prove effectiveness unless those items will be explicitly tested"; "shouldn't an unauthorized large test be a finding that goes for disposition? It's either an execution defect or a review miss"; "Confirm". In this session: "Plan reviewer is fable low"; after execution began, "And please make sure the live tests happen on deepseek/ deepseek 4.1 flash 1017"; after Change Review round 1, "A" (give `execute.worker` the line, run L5, and make the other corrections).
 
 The other sessions use the pairs in [`model-roles.yaml`](model-roles.yaml).
 
