@@ -144,3 +144,10 @@ All nine are valid. Dispositions, applied in this Change Update:
 9. **Stale text:** D6, D2, D5 case 7, Risks, proposal Files, `STARTERS`, step 1 in the worker and `not accepted` fixed.
 
 **Result:** stable in direction and shape. The remaining corrections are textual or bounded code within approved routes, and none changes D9's shape. No further review round is requested; the plan goes to the owner for the divergence approval (1–6).
+
+## The owner approves D9's divergences (2026-11-26)
+
+- **Owner's words:** "i agree. can we have opus low build this part. then have fable low review it before we go into the live tests?"
+- **Approved:** D9's divergences 1–6 as listed at `6b56e6117`. Execution may resume.
+- **Executor for group 2b (including 2b.1a):** `claude-bridge/claude-opus-5-5` low, in place of Sonnet 5.5 medium for this part.
+- **Checkpoint before the live tests:** after 2b.4 the executor stops and returns; Fable 5.2 low reviews group 2b's delivery (task 2b.5) before 3.3b starts. Sonnet 5.5 medium remains the executor for 3.3b onward unless the owner says otherwise.
