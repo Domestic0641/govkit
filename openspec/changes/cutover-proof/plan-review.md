@@ -95,3 +95,16 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
   - Human Acceptance 1: the owner's promotion decision at Change Review's acceptance stop. Not inferred here.
 - **Execution authority:** the proposal's "What confirming covered" says Change Execute starts once Plan Review returns the plan stable. The owner's round 1 answer did not withhold it.
 - **Next:** start Change Execute in a fresh session through the session helper, on the executor role (`claude-bridge/claude-sonnet-5-5`, medium).
+
+## Correction after round 2: the wait for K1 and the final sweep
+
+- **Source:** the roadmap update at `origin/main@26f6c0f43` (owner for the roadmap: "Add it." and "Approve"): new item K1, the principle "Track v1 until cutover", and C7a's Dependencies. The roadmap grants no change authority.
+- **Owner, 2026-11-26, planner session `2b11c179`:** "Approve". That covers the wait, the final sweep, recording the sweep commit in the frozen setup, and building V's v1 from the sweep commit.
+- **Timing:** applied after the executor's commit `80a08e6ef` (tasks 5.3 and 5.4), at a group boundary. Group 6 is unaffected.
+- **Change Update, in this session (bounded).** The changes:
+  - Design D23 added. D13's v1 install, D14's setup, D22's "before building" list and the effect envelope now name the sweep commit.
+  - Tasks: group 7 is renumbered. The new tasks are 7.1 (K1 accepted and merged) and 7.2 (the sweep in `<C>/v1-sweep.md`). The old tasks 7.1 to 7.4 become 7.3 to 7.6. Task 8.1 and the freeze line now depend on 7.6.
+  - Proposal: confirmation 4 added, and the comparison outcome names the wait and the sweep.
+- **Unchanged:** the fixes and their boundary, the comparison method, the promotion rule, the other D-numbered decisions, the session budget and C7b.
+- **Minimum-sufficiency check:** one wait and one register are added, and nothing else. Carrying is left to K1's follow-up.
+- **Return:** Plan Review round 3, coverage `bounded`, in this session.

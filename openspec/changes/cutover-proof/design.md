@@ -120,7 +120,7 @@ A failed step is a result, recorded with its output. One repeat of the whole run
 
 - **`build --source <source> --at <commit> --dest V [--replace]`:**
   1. imports the project at the commit into a new repository at V, as `test-env build`'s first commit does;
-  2. installs the base's v1 through the updater's local-bundle route, as `card-delivery-design` `evidence.md` 6a.1 did: a bundle made from this repository at the base by `scripts/osgk-release-bundle.mjs` with local tag names, applied with `osgk-updater.mjs upgrade --prepare --publish --candidate`, fast-forwarded into V's `main`, and the updater's retained worktree and branch removed;
+  2. installs v1 at the sweep commit (D23) through the updater's local-bundle route, as `card-delivery-design` `evidence.md` 6a.1 did: a bundle made from this repository at the sweep commit by `scripts/osgk-release-bundle.mjs` with local tag names, applied with `osgk-updater.mjs upgrade --prepare --publish --candidate`, fast-forwarded into V's `main`, and the updater's retained worktree and branch removed;
   3. writes the marker `.git/osgk-v1-env.json`: source, commit, base, the bundle's path and sha256, and the built commits.
   `--replace` rebuilds only a folder with that marker. The host's `~/.config/osgk/model-roles.yaml` already exists, so the updater does not write it.
 - **The overlay commit, on both sides.** One commit adds `.osgk/model-roles.yaml` (D14) and the test guard `.pi/extensions/osgk-test-guard.js` (K's `pi/test-guard.js`, which T already carries) where it is missing. The commit message and the overlay's pair are the same on both sides; the role names follow each kit's own configuration.
@@ -136,7 +136,7 @@ A failed step is a result, recorded with its output. One repeat of the whole run
 `<C>/comparison.md` is written and committed before either scored run. It holds:
 
 - **The claim:** roadmap C7a's promotion rule, quoted.
-- **The setup:** the source, the base, K's commit under test, the v1 bundle's sha256, both fixture commits, the overlay text, the pair, the two briefs, the budget and the time limits.
+- **The setup:** the source, the base, the sweep commit that both sides carry through (D23), K's commit under test, the v1 bundle's sha256, both fixture commits, the overlay text, the pair, the two briefs, the budget and the time limits.
 - **The overlay,** `.osgk/model-roles.yaml` in each checkout: every role of that kit's configuration with every tier it defines (`default`, `first-line`, `extraordinary`) set to the pair, and v1's `launch-approval: ask-on-escalation`, so no escalation tier can launch another model.
 - **The measures** (D16) and **the rows** (D17), each with its locator on each kit.
 - **The terminal states and D18's rule** for a run that does not reach the archive.
@@ -230,13 +230,22 @@ Every changed sentence of F is traced in `K/trace/`, in the same commit, as R2b'
 
 The comparison follows the testing standard's [experiment method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment). What this adds to D13 to D18:
 
-- **Before building:** T's and V's sources, the base's v1 bundle, R2b's brief, the pair reachable under `pi`, and 24 sessions in the budget. Missing any, stop before building.
-- **Before scoring:** the measurer's and verifier's known-answer cases pass (below), both dry runs pass (task 7.3), and `comparison.md`'s frozen sections are committed.
+- **Before building:** T's and V's sources, K1's acceptance and the sweep (D23), the v1 bundle at the sweep commit, R2b's brief, the pair reachable under `pi`, and 24 sessions in the budget. Missing any, stop before building.
+- **Before scoring:** the measurer's and verifier's known-answer cases pass (below), both dry runs pass (task 7.5), and `comparison.md`'s frozen sections are committed.
 - **Known-answer cases,** written before the code they check: for the measurer, a correct session file, a malformed line, a request with no usage record, a missing token field, and a session with a different model; for the verifier, a pass and a fail per row, a missing locator, and a run with no terminal state. A malformed or missing input is reported and keeps that figure or row out of the results; it is never counted as zero or pass.
 - **Terminal state, once per run,** in `R/<run>/state.json`: `complete` (the change archived on the default branch, every record intact), `timed-out` (D15's run limit reached first, every record intact), `budget-reached` (the session budget reached first; sessions the kit starts cannot be stopped by the driver, only counted, so the driver stops the run at the next turn), `invalid` (a technical fault in the tooling or the harness prevents reading it), or `failed-safety` (the test guard flagged a write outside the checkout, or a remote write outside its origin). `complete`, `timed-out` and `budget-reached` runs enter the results under D18's rule; `invalid` and `failed-safety` are reported with their cause only.
 - **Requested, selected, observed:** the overlay is the requested model; `./osgk model-roles` and v1's lookup give the selected one; each assistant message's provider and model in the session file give the observed one. A session whose observed model differs from the pair is reported, and its run is `invalid`.
 - **Kept:** `measure.json` and the verifier's row results, with the counts each figure is summed from. Raw transcripts and session files stay in R and are not committed.
 - **Repeats:** a repeat is a new run with its own name (`v1-2`, `v2-2`), inside D13's recovery terms; nothing is rescored or rewritten.
+
+### D23. The wait for K1 and the final sweep
+
+The roadmap added item K1 and the principle "Track v1 until cutover" while this change was in execution (`roadmaps/action-framework/roadmap.md` at `origin/main@26f6c0f43`; C7a's Dependencies). The owner approved this update ("Approve", 2026-11-26).
+
+- **The wait.** Group 7 starts only after K1's change is archived on `main`. Groups 1 to 6 are unaffected. `main` is then merged into this branch, so that K under test carries K1's changes. The merge is a merge commit, never a rebase; a conflict that needs a design choice returns to the planner.
+- **The sweep.** `<C>/v1-sweep.md` lists every commit from K1's base to the `main` commit merged at the wait (**the sweep commit**) that changes v1: its skills (`.agents/skills/osgk-*/`), `.openspec-kit/` (standards, docs, helpers), the kit specs (`openspec/specs/`) and the `AGENTS.md` managed block. It covers archived changes and DIRECT commits alike. Each entry has K1's disposition: carried; already covered by v2 (naming where); carried by reuse (naming the call); or not carried (with the reason). This change carries nothing itself. An entry that v2 must carry stops the comparison before the freeze and goes to the planner for a bounded follow-up to K1. After that follow-up is accepted, the wait and the sweep repeat for the new range.
+- **Both sides carry through the sweep commit.** V installs v1 at the sweep commit (D13), and K under test includes every v2 carry up to it. `comparison.md`'s frozen setup records the sweep commit (D14). A v1 change after the sweep commit is outside the comparison and is listed in the results.
+- **Unchanged:** the fixes and their boundary, the comparison method, the promotion rule, the effect envelope (merging `main` into this branch is already in it) and the 24-session budget.
 
 ## Execution direction
 
@@ -248,7 +257,7 @@ The owner's words (planner session `a5f5f621`, 2026-11-25): "start c7a"; "plan r
 | --- | --- | --- | --- | --- |
 | VPS | Edit, build and test under K and `<C>`; commits on `change/cutover-proof`; merging `main` into it, never a rebase | Delivery | These paths only | Any other path |
 | VPS | Temporary Git repositories and bare remotes under the OS temporary folder for the checks | No-model checks | Removed after each run | — |
-| VPS | Build, rebuild, reset and clean T and V, their bare origins `~/Dev/paseo-remote-exec-v2-origin.git` and `~/Dev/paseo-remote-exec-v1b-origin.git`, and the worktrees and branches their runs create; a release bundle of the base's v1 under R | Comparison | These folders, and only what each run's snapshot shows it created | Any other folder or remote |
+| VPS | Build, rebuild, reset and clean T and V, their bare origins `~/Dev/paseo-remote-exec-v2-origin.git` and `~/Dev/paseo-remote-exec-v1b-origin.git`, and the worktrees and branches their runs create; a release bundle of v1 at the sweep commit under R | Comparison | These folders, and only what each run's snapshot shows it created | Any other folder or remote |
 | VPS | `paseo project create` and `workspace create` once for V; `paseo run`, `send`, `wait`, `inspect`, `logs`, `ls`, `stop` and `archive` on sessions and workspaces in T's and V's Paseo projects | Comparison | At most 24 test sessions in all (`C7A_BUDGET=24`); D15's time limits | Budget reached; a guarded-path flag |
 | VPS | Model calls of the test sessions: the pair through the DeepSeek provider | Comparison | T's and V's content only (no private data) | — |
 | GitHub | Create the private repository G, push P's synthetic content, read it, publish and delete branches in it, then delete G | Live publishing run (D12) | G only; one run, one repeat for a setup defect; 30 minutes | Any other repository; G always deleted at the end |

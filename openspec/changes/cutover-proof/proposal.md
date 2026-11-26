@@ -34,6 +34,8 @@ The owner confirmed the meaning below on 2026-11-25 in planner session `a5f5f621
    It also sets plan review to Fable 5.2 low in place of the roadmap table's "Opus high".
 3. At Plan Review round 1, after reviewing the history of card delivery (`plan-review.md`, "Finding 7: the history of card delivery"), the owner approved removing one-part card delivery from this change and keeping the `2>&1` wording fix: "approve." W3's decision stands: cards arrive in parts.
 
+4. After the roadmap added item K1 and the principle "Track v1 until cutover" (`origin/main@26f6c0f43`; owner "Add it." and "Approve" for the roadmap), the owner approved this plan's update in planner session `2b11c179` ("Approve", 2026-11-26). The comparison waits for K1's acceptance. A final sweep of v1's changes runs before the freeze. Both sides carry through the sweep commit, and V's v1 is built from it (design D23).
+
 This plan was written in planner session `2b11c179`, which the session helper started from planner session `a5f5f621` for Change Initiate. The owner's confirmations above are in `a5f5f621`; the round 1 answer is in `2b11c179`.
 
 **Outcome, one change `cutover-proof`:** the fixes below land in K, then the comparison runs, and the change ends with the owner's promotion decision recorded at Change Review's acceptance stop. The decision is one of three: promote; promote with a named cost premium; or do not promote. v1 stays the kit in use, and no project changes.
@@ -53,7 +55,8 @@ This plan was written in planner session `2b11c179`, which the session helper st
 3. **From C6:** `branch-cleanup`'s published mode, and one live publishing run under the GitHub policy on the throwaway private repository.
 4. **v1 test tooling:** it builds V from the same project commit as T; both checkouts get a local bare `origin`, so that v1 can hand off; before each run it lists the test project's Paseo workspaces and worktrees, and afterwards it removes only those the run created. A rehearsal without a model comes first.
 5. **The comparison.**
-   - **Setup first:** the claim, the measures and the scoring rows are frozen before any scored run.
+   - **The wait and the sweep (design D23):** the comparison starts after K1 is accepted and merged. A final sweep lists every v1 change from K1's base to the sweep commit, each with K1's disposition. Anything v2 must carry goes to a bounded follow-up to K1 before the freeze, not into this change.
+   - **Setup first:** the claim, the measures and the scoring rows are frozen before any scored run, with the sweep commit that both sides carry through.
    - **The runs:** one v1 run and one fresh v2 run of R2b's unbroken-run brief, both from the owner's request to the archive, on the same models.
    - **Measures:** W1's method, class by class: requests; input, output, cache-read and cache-write tokens; the largest request; compactions. Each figure names the session data it is read from.
    - **Scoring:** both runs use the same correctness and authority rows, and both get the command-failure scan.

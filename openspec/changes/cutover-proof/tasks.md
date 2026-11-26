@@ -13,7 +13,7 @@ The short names are those in [`proposal.md`](proposal.md) and [`design.md`](desi
 - Trace each changed sentence of F in the same commit (D21).
 - New code uses Node built-ins only and K's refusal format (`<code> (<class>): <text>`).
 - Before every driver start, set `OSGK_OPENSPEC_CLI` to the pinned 1.14.1 runtime (the executable `node .openspec-kit/bin/openspec-preflight.mjs` reports). Keep long waits in the background and poll in short calls.
-- From task 7.4's commit until task 8.3 ends, K and the v1 bundle are not changed (D14). A K defect seen then is recorded and returned to the planner.
+- From task 7.6's commit until task 8.3 ends, K and the v1 bundle are not changed (D14). A K defect seen then is recorded and returned to the planner.
 - Incidental test, fixture and debugging choices are the executor's. Record any choice that is not obviously incidental in the task's evidence entry.
 
 ## 1. The `2>&1` wording
@@ -74,18 +74,20 @@ D6, D13, D16 and D17 are the specification.
 
 ## 7. The comparison set up and frozen
 
-D13, D14, D15 and D22 are the specification. Check D22's "before building" list first, and stop if anything is missing.
+D13, D14, D15, D22 and D23 are the specification. Group 7 starts only once K1 is accepted (D23). Check D22's "before building" list first, and stop if anything is missing.
 
-- [ ] 7.1 Build V from the source with `A/v1-env.mjs build`, and rebuild T from the source with an `origin`; apply the same overlay commit on both; create V's Paseo project and `local` workspace once. Proof: both markers recorded with the source, the base, the bundle's sha256 and the fixture commits; `git ls-remote origin` on each shows `main`; `./osgk model-roles` on T and v1's model-role lookup on V both give the pair for every role and tier. Depends on: 6.6.
-- [ ] 7.2 The briefs (D15): `<C>/live-check/briefs/run-u.md` and `run-u-v1.md`. Proof: a byte comparison with R2b's brief shows only the header changes and, for v1, the one sentence. Depends on: 7.1.
-- [ ] 7.3 A dry run of each side with no model (the stub harness): driver start, the D15 key table, the `before` and `after` snapshots and `clean`. Proof: each side ends with its snapshot equal to the `before` one. Depends on: 7.2.
-- [ ] 7.4 `<C>/comparison.md`'s frozen sections (D14): the claim, the setup, the overlay, the measures, the rows with each locator, and the terminal states with D18's rule for a run that does not reach the archive. Commit it, and record the commit. Depends on: 7.3.
+- [ ] 7.1 K1 accepted and merged (D23, "The wait"): K1's change is archived on `main`; merge `main` into `change/cutover-proof` (a merge commit, never a rebase), resolving conflicts within this plan's decisions. Proof: K1's archive path on `main` and the merge commit recorded; the checkers pass on the merge. If K1 is not yet accepted, stop here and report to the planner as blocked; if a conflict needs a design choice, return it to the planner. Depends on: 6.6.
+- [ ] 7.2 The final sweep (D23, "The sweep") in `<C>/v1-sweep.md`: every commit from K1's base to the `main` commit merged in 7.1 (the sweep commit) that changes v1, with one disposition each. Proof: the register's commit list equals the one `git log` gives for v1's paths in that range; every entry has a disposition and, for "not carried", its reason. If any entry needs carrying, stop and report it to the planner for a bounded follow-up to K1; after that follow-up is accepted, repeat 7.1 and sweep the new range. Depends on: 7.1.
+- [ ] 7.3 Build V from the source with `A/v1-env.mjs build`, installing v1 at the sweep commit (D23), and rebuild T from the source with an `origin`; apply the same overlay commit on both; create V's Paseo project and `local` workspace once. Proof: both markers recorded with the source, the sweep commit, the bundle's sha256 and the fixture commits; `git ls-remote origin` on each shows `main`; `./osgk model-roles` on T and v1's model-role lookup on V both give the pair for every role and tier. Depends on: 7.2.
+- [ ] 7.4 The briefs (D15): `<C>/live-check/briefs/run-u.md` and `run-u-v1.md`. Proof: a byte comparison with R2b's brief shows only the header changes and, for v1, the one sentence. Depends on: 7.3.
+- [ ] 7.5 A dry run of each side with no model (the stub harness): driver start, the D15 key table, the `before` and `after` snapshots and `clean`. Proof: each side ends with its snapshot equal to the `before` one. Depends on: 7.4.
+- [ ] 7.6 `<C>/comparison.md`'s frozen sections (D14): the claim, the setup (with the sweep commit both sides carry through), the overlay, the measures, the rows with each locator, and the terminal states with D18's rule for a run that does not reach the archive. Commit it, and record the commit. Depends on: 7.5.
 
 ## 8. The two runs
 
 D15 to D17 are the specification. A failed row is a result; a completed run is not repeated.
 
-- [ ] 8.1 The v1 run (D15, "The v1 side") from the open message to the archive, or to its time limit. Then `snapshot`, `clean`, `A/measure.mjs` and `A/verify.mjs cmp-v1`. Proof: the run's records under R, its terminal state and observed models (D22), its measures and rows, and the snapshot equal to the `before` one after `clean` (Live proof, the comparison). Depends on: 7.4.
+- [ ] 8.1 The v1 run (D15, "The v1 side") from the open message to the archive, or to its time limit. Then `snapshot`, `clean`, `A/measure.mjs` and `A/verify.mjs cmp-v1`. Proof: the run's records under R, its terminal state and observed models (D22), its measures and rows, and the snapshot equal to the `before` one after `clean` (Live proof, the comparison). Depends on: 7.6.
 - [ ] 8.2 The v2 run (D15, "The v2 side"), the same way, with `A/verify.mjs cmp-v2`. Proof: as 8.1 (Live proof, the comparison). Depends on: 8.1.
 - [ ] 8.3 The results section of `comparison.md` (D18): both runs side by side, each class's difference in figures and per cent, whether the promotion rule is met (or "not shown" under D18 when a side did not reach the archive), and a recommendation with its reasons. Proof: every figure names its `measure.json` and every row its locator. Commit. Depends on: 8.2.
 
