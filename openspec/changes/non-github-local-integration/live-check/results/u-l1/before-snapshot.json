@@ -1,0 +1,23 @@
+{
+  "dest": "/home/ubuntu/Dev/paseo-remote-exec-v2",
+  "taken": "reconstructed from before/ (refs.txt, worktrees.txt) and workspace-check.json",
+  "origin": "/home/ubuntu/Dev/paseo-remote-exec-v2-origin.git",
+  "workspaces": [
+    {
+      "id": "wks_56502c8da55f3cf5",
+      "name": "idea reserved-zero-ports",
+      "cwd": "/home/ubuntu/Dev/paseo-remote-exec-v2"
+    }
+  ],
+  "worktrees": [],
+  "branches": [
+    "main"
+  ],
+  "paseoFolders": [],
+  "originRefs": [
+    "refs/heads/main"
+  ],
+  "tips": {
+    "refs/heads/main": "d46645c7915703ae79aba82cd94683317befd3f1"
+  }
+}
