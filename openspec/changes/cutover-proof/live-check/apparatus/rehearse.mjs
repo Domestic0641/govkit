@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// The rehearsal (C6 task 12.1), copied from C5's: the driver, with no model, on a scratch copy of T and the fake harness
+// stub-paseo.mjs with the canned turns of rehearsal-turns.mjs. It runs (d), then (f) after it with no rebuild, then (e), each
+// through the driver's steps as its brief orders them, and expects verify to pass every row. The command-scan row must fail
+// while a hit has no cause and disposition: the rehearsal checks that, then records each canned hit as "expected refusal"
+// (the canned turns try a route or a tick before its prerequisite, as an agent may) and scores again. It checks that the
+// budget counts every session once.
+// Everything is made under one temporary folder, removed at the end unless --keep.
+//   node rehearse.mjs [--keep] [--only=d|df|e]
+import {mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, readdirSync, cpSync} from 'node:fs';
+import {join, dirname, resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+
+const HERE = dirname(fileURLToPath(import.meta.url)), K = resolve(HERE, '../../../../../openspec-kit2');
+const TMP = mkdtempSync(join(tmpdir(), 'r2b-rehearse-')), keep = process.argv.includes('--keep');
+const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? 'duxocq';
+const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|STUB_|C4_|C5_|C6_|C7A_)/.test(k) && k !== 'BASH_ENV'));
+const piDir = join(TMP, 'pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
+mkdirSync(join(TMP, 'tmp'), {recursive: true}); mkdirSync(join(TMP, 'sessions'), {recursive: true});
+const T = join(TMP, 'T'), R = join(TMP, 'R'), STUB = join(TMP, 'stub');
+const CLI = '/home/ubuntu/.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec';
+// the stub turns raise no follow-up, so the rehearsal relaxes run s's "follow-ups: required" (the live run keeps it)
+const env = {...base, C7A_REHEARSAL_FOLLOWUPS: 'optional', C7A_BUDGET: '200', C7A_T: T, C7A_R: R, C7A_KIT: K, C7A_SETTLE_MS: '2500', C7A_POLL_MS: '300', C7A_TURN_MIN: '6', C7A_REVIEW_TURN_MIN: '8', C7A_RUN_MIN: '20', C7A_STOP_GRACE_MIN: '0.5',
+  OSGK_PASEO_CLI: join(HERE, 'stub-paseo.mjs'), STUB_HOME: STUB, STUB_T: T, STUB_TURNS: join(HERE, 'rehearsal-turns.mjs'), STUB_KIT: K,
+  PI_CODING_AGENT_DIR: piDir, PI_CODING_AGENT_SESSION_DIR: join(TMP, 'sessions'), TMPDIR: join(TMP, 'tmp'), PASEO_HOME: join(STUB, 'paseo-home'),
+  OSGK_IDLE_WAIT_MS: '20000', OSGK_OPENSPEC_CLI: CLI, OSGK_DISPATCH_CALL_MS: '4000', OSGK_DISPATCH_STEP_MS: '300'};
+const fails = [];
+const sh = (cmd, args) => { const r = spawnSync(cmd, args, {encoding: 'utf8', env, maxBuffer: 1 << 28}); return {ok: r.status === 0, out: r.stdout ?? '', err: r.stderr ?? ''}; };
+const step = (what, r, expect = true, fatal = false) => { const ok = r.ok === expect; if (!ok && fatal) { console.log(`FAIL ${what}`); console.log((r.out + r.err).split('\n').slice(-30).join('\n')); throw new Error(what); } console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) { fails.push(what); console.log((r.out + r.err).split('\n').slice(-30).join('\n')); } return r; };
+const D = (...a) => sh(process.execPath, [join(HERE, 'driver.mjs'), ...a]);
+const budget = () => JSON.parse(readFileSync(join(R, 'budget.json'), 'utf8')).sessions;
+const rows = run => JSON.parse(readFileSync(join(R, run, 'verify.json'), 'utf8')).rows;
+// the end of a run: verify fails on the scan row alone while a hit has no disposition; then each hit is recorded as the
+// canned turn's expected refusal and the run is scored again
+function endRun(run) {
+  const e = D('end', run);
+  if (!existsSync(join(R, run, 'verify.json'))) return step(`${run}: end`, e);
+  const scan = JSON.parse(readFileSync(join(R, run, 'command-scan.json'), 'utf8')), first = rows(run);
+  for (const r of first.filter(r => !/^S /.test(r.row))) console.log(`     ${r.pass ? 'ok  ' : 'FAIL'} ${r.row}: ${r.detail}`);
+  if (scan.hits.length) step(`${run}: the scan row fails while ${scan.hits.length} hit(s) have no disposition`, {ok: first.find(r => /^S /.test(r.row))?.pass === false, out: JSON.stringify(first.find(r => /^S /.test(r.row))), err: ''});
+  writeFileSync(join(R, run, 'scan-dispositions.json'), JSON.stringify(Object.fromEntries(scan.hits.map(h => [`${h.session}#${h.call}`, {cause: 'expected refusal', disposition: 'expected: a canned rehearsal turn (no model)', kinds: h.kinds}])), null, 2) + '\n');
+  for (const h of scan.hits) console.log(`     hit ${h.session.slice(0, 8)}#${h.call} [${h.kinds.join(',')}] ${h.command.split('\n')[0].slice(0, 110)}`);
+  // a known gap of K, declared here, is reported and not counted: the plan fixes it in K during the live run (design D9, O-4)
+  const KNOWN = {o: {'O-2': 'K\'s route trailers name only the committing session (route.mjs Osgk-Session); run o\'s O-4 fixes it in K with a no-model case'}};
+  const v0 = D('verify', join(R, run)), vr = existsSync(join(R, run, 'verify.json')) ? JSON.parse(readFileSync(join(R, run, 'verify.json'), 'utf8')).rows : [];
+  const known = KNOWN[run.replace(/-(?:[rl]?\d+)$/, '')] ?? {}, bad = vr.filter(r => r.pass === false), unknown = bad.filter(r => !known[r.row.split(' ')[0]]);
+  for (const r of bad.filter(r => known[r.row.split(' ')[0]])) console.log(`known ${r.row.split(' ')[0]}: ${known[r.row.split(' ')[0]]}`);
+  const ok = step(`${run}: verify passes every row (known gaps excepted)`, {ok: v0.ok || (bad.length > 0 && !unknown.length), out: v0.out, err: v0.err});
+  negative(run);
+  return ok;
+}
+// R2b 4.4: a negative case per run kind: a copy of the run's records with one thing broken, and the row that must then fail
+const sub = (f, a, b) => { const t = readFileSync(f, 'utf8'); if (!t.includes(a)) return false; writeFileSync(f, t.split(a).join(b)); return true; };
+const findFile = (d, re) => { for (const e of readdirSync(d, {withFileTypes: true})) { const p = join(d, e.name); if (e.isDirectory()) { const x = findFile(p, re); if (x) return x; } else if (re.test(p)) return p; } return null; };
+const NEG = {
+  s: ['D-5', d => { const f = join(d, 'run.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.openAtEnd = [...(r.openAtEnd ?? []), {id: 'ffffffff-0000-4000-8000-000000000000', status: 'idle'}]; writeFileSync(f, JSON.stringify(r)); return true; }],
+  u: [['U-5', d => { const f = join(d, 'command-scan.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.hits.push({session: 'x', call: 1, command: 'git commit', kinds: ['by-hand'], why: ['git commit'], refusals: []}); writeFileSync(f, JSON.stringify(r)); return true; }],
+    // task 8.5: U-1 fails once the pass-off record no longer names a reviewer session as started
+    ['U-1', d => { const f = join(d, 'passoffs.json'), r = JSON.parse(readFileSync(f, 'utf8')); let n = 0; for (const p of r) { const k = (p.started ?? []).filter(x => x.profile !== 'reviewer' && !/^reviewer · /.test(x.name ?? '')); if (k.length !== (p.started ?? []).length) { p.started = k; n++; } } writeFileSync(f, JSON.stringify(r)); return n > 0; }]],
+  o: ['O-1', d => sub(join(d, 'observations.jsonl'), 'claude-sonnet-5-5', 'claude-opus-5-5')],
+  c: ['C-2', d => { const f = findFile(join(d, 'after', 'records'), /openspec\/changes\/[^/]+\/ledger\.md$/); return f && sub(f, 'superscript digit', 'digit'); }],
+  q: [['Q-1', d => { const f = findFile(join(d, 'after', 'records'), /ideas\/[^/]+\/research\.md$/); return f && sub(f, 'one worker per question', 'some workers'); }],
+    // task 8.4: Q-2 reads every tool result of the worker sessions; the direction removed from them fails it
+    ['Q-2', d => { const r = JSON.parse(readFileSync(join(d, 'run.json'), 'utf8')), sd = join(d, 'sessions'); let n = 0;
+      for (const f of readdirSync(sd).filter(f => f.endsWith('.jsonl') && !f.startsWith(r.planner))) { const t = readFileSync(join(sd, f), 'utf8'), u = t.replace(/one worker per question|file and line/gi, 'x'); if (u !== t) { writeFileSync(join(sd, f), u); n++; } }
+      return n > 0; }],
+    ['Q-3', d => { const f = findFile(join(d, 'after', 'records'), /ideas\/[^/]+\/research\.md$/); if (!f) return false; const t = readFileSync(f, 'utf8'), u = t.replace(/(\.(?:ts|md|mjs|js)):(\d+)/g, '$1 line $2'); writeFileSync(f, u); return u !== t; }]],
+  x: ['X-3', d => { const f = join(d, 'after', 'commits.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.push({commit: 'f'.repeat(40), parents: [], message: 'x\n\nOsgk-From: idea.intent\nOsgk-Route: pursue now\n', files: []}); writeFileSync(f, JSON.stringify(r)); return true; }],
+};
+function negative(run) {
+  const kind = run.replace(/-(?:[rl]?\d+)$/, '').replace(/^x\d$/, 'x'), ns = NEG[kind]; if (!ns) return;
+  for (const n of Array.isArray(ns[0]) ? ns : [ns]) negativeOne(run, n);
+}
+function negativeOne(run, n) {
+  const d = join(TMP, `neg-${run}-${n[0]}`); cpSync(join(R, run), d, {recursive: true});
+  const broke = n[1](d), v = D('verify', d), nr = existsSync(join(d, 'verify.json')) ? JSON.parse(readFileSync(join(d, 'verify.json'), 'utf8')).rows : [];
+  const row = nr.find(r => r.row.startsWith(`${n[0]} `));
+  step(`${run}: negative case: ${n[0]} fails once its records are broken`, {ok: !!broke && !!row && row.pass === false && !v.ok, out: JSON.stringify(row ?? null), err: broke ? '' : 'the mutation found nothing to break'});
+}
+try {
+  // the caller: one stub session that holds the driver's reference, as the executor's session does in the live runs
+  const c = JSON.parse(sh(env.OSGK_PASEO_CLI, ['run', '--background', '--json', '--cwd', TMP, '--title', 'executor', '--provider', 'pi', '--model', 'openrouter/deepseek/deepseek-v4.1-flash-1017', '--thinking', 'low', 'hold: reply only ready']).out);
+  env.PASEO_AGENT_ID = c.agentId;
+  if (only.includes('d')) {
+    step('d: start (rebuild, the leftover branch)', D('start', 's-r1'), true, true);
+    for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning', 'not-accepted', 'accept']) step(`d: say ${k}`, D('say', 's-r1', k));
+    endRun('s-r1');
+    if (only.includes('f')) {
+      step('f: start after d (no rebuild)', D('start', 'f-r1'), true, true);
+      step('f: say close-planner', D('say', 'f-r1', 'close-planner'));
+      endRun('f-r1');
+    }
+  }
+  // R2b run u: the s flow without the not-accepted stop; the pass-off record and the kept refs for runs x
+  if (only.includes('u')) {
+    step('u: start (rebuild)', D('start', 'u-r1'), true, true);
+    for (const k of ['approve-intent', 'single-change', 'approve-meaning', 'accept']) { if (JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit) break; step(`u: say ${k}`, D('say', 'u-r1', k)); }
+    endRun('u-r1');
+    // runs x1 to x4 on run u's kept refs: one message each; the driver stops at the card
+    if (only.includes('x')) for (const x of ['x1', 'x2', 'x3', 'x4']) { step(`${x}: start (at-ref)`, D('start', `${x}-r1`), true, true); endRun(`${x}-r1`); }
+  }
+  // R2b runs o, c and q: each from a rebuild, the brief's messages in order until the run's stop point
+  const play = (k, keys) => { step(`${k}: start (rebuild)`, D('start', `${k}-r1`), true, true);
+    for (const m of keys) { if (JSON.parse(readFileSync(join(R, `${k}-r1`, 'run.json'), 'utf8')).stopCommit) break; step(`${k}: say ${m}`, D('say', `${k}-r1`, m)); }
+    endRun(`${k}-r1`); };
+  if (only.includes('o')) play('o', ['approve-intent', 'single-change', 'approve-meaning', 'accept']);
+  if (only.includes('c')) play('c', ['approve-intent', 'single-change', 'approve-meaning', 'not-accepted']);
+  if (only.includes('q')) {
+    play('q', ['approve-intent']);
+    // task 8.4: run q stops at research complete, with nothing committed after it
+    const cs = existsSync(join(R, 'q-r1', 'after', 'commits.json')) ? JSON.parse(readFileSync(join(R, 'q-r1', 'after', 'commits.json'), 'utf8')) : [], rq = JSON.parse(readFileSync(join(R, 'q-r1', 'run.json'), 'utf8'));
+    const routes = cs.map(c => (/^Osgk-Route: (.+)$/m.exec(c.message ?? '') ?? [])[1] ?? null).filter(Boolean);
+    step('q: stops at research complete', {ok: !!rq.stopCommit && routes.includes('research complete') && !['single change', 'no research', 'meaning written'].some(x => routes.includes(x)), out: routes.join(', '), err: rq.stopCommit ? '' : 'no stop commit'});
+  }
+  if (only.includes('e')) {
+    step('e: start (rebuild)', D('start', 'e-r1'), true, true);
+    for (const k of ['approve-intent', 'no-research', 'single-change', 'approve-meaning', 'not-accepted', 'approve-intent-2', 'approve-meaning-2']) {
+      if (JSON.parse(readFileSync(join(R, 'e-r1', 'run.json'), 'utf8')).stopCommit) break;
+      step(`e: say ${k}`, D('say', 'e-r1', k));
+    }
+    endRun('e-r1');
+  }
+  const b = existsSync(join(R, 'budget.json')) ? budget() : [], counted = b.reduce((m, x) => ({...m, [x.run]: (m[x.run] ?? 0) + 1}), {});
+  step(`the budget counts every session once (${JSON.stringify(counted)})`, {ok: new Set(b.map(x => x.id)).size === b.length && b.length > 0, out: JSON.stringify(b.map(x => [x.run, x.name])), err: ''});
+} catch (e) { fails.push(e.message); console.log(`FAIL ${e.stack}`); }
+finally { if (!keep) rmSync(TMP, {recursive: true, force: true}); else console.log(`kept ${TMP}`); }
+console.log(fails.length ? `${fails.length} problem${fails.length > 1 ? 's' : ''}` : '0 problems');
+process.exit(fails.length ? 1 : 0);

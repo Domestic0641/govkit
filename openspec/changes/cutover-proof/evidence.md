@@ -124,3 +124,11 @@ Run by `R/publish/run.sh` (R = `~/.cache/osgk-work/c7a-live/`), full log in `R/p
 Observation: the integrate report's remote line now reads "deleted" (the old "kept ... not built" text was updated in `integrate.mjs`, with a `check-complete` group 19 case for it).
 
 The integrate report fix (remote line says deleted) was checked with `check-all` (9 ok) and `trace.mjs check` (0 problems) before this commit.
+
+## 6.1 Apparatus copied to A (not ticked: its proof does not hold)
+
+- Copied R2b's `live-check/apparatus/` and `live-check/briefs/` to `<C>/live-check/`. In every `.mjs`: `R2B_` → `C7A_`, `r2b-live` → `c7a-live`; the driver's default budget 30 → 24 (header comment too); `HIDDEN` also lists `c7a-live`. A resolves K from its own place (`../../../../../openspec-kit2`) correctly.
+- **One necessary edit beyond the renames:** `stub-paseo.mjs` listed only `openrouter/deepseek/deepseek-v4.1-flash-1017` as a model, but the driver's `PAIR` is `deepseek/deepseek-flash` low, so the first start failed `pair-unavailable`. The stub now also lists `deepseek/deepseek-flash`.
+- **The proof ("`node A/rehearse.mjs` passes its existing cases unchanged on the stub harness") does not hold.** `node A/rehearse.mjs` gives 3 problems, all in two runs: run u fails rows D-5 (six idle sessions at the end), U-1 (`passoffs.json` has `started: []` on every pass-off, so no reviewer or executor session is found) and U-4 (via D-5); run o fails D-5 and O-2 (the commit trailers name 2 sessions, Paseo saw 5). Per run: `--only=d` (s), `c` and `q` pass with 0 problems; `x` runs only after u.
+- **Cause not found, and not a C7a change:** the same 3 failures occur with R2b's original apparatus (renames aside, plus the stub model line) against K at the base `042cc01b2` (checked in a throwaway worktree, since removed), and with K at the current head. The trailers that `verify.mjs` reads (`Osgk-Started:` on commits) are empty in the rehearsal. R2b's own evidence shows its last rehearsal passes for u and o (full rehearsal, `o` with O-2 declared a known gap) came before its later K changes, and later only `--only=d` was re-run.
+- Returned to the planner: whether to repair the u and o rehearsal cases (the trailer or session-closing cause), to accept them as a declared gap with the proof reduced to `--only=d`, `c` and `q`, or to change task 6.1's proof.
