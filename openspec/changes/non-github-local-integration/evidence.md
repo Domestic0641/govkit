@@ -257,3 +257,38 @@ Run by `claude-bridge/claude-sonnet-5-5` medium. `openspec-kit2/` at this checko
 - **A D9 side effect of a pre-existing gap** in the routing adapter's rename. D9's worker in the primary checkout makes the gap visible as a second workspace.
 - **Harmless to the records.** The kit archives target-titled workspaces at close, so the planner's `idea …` workspace stays, as it did before.
 - **Proposed fix:** the worker joins the workspace that holds its planner. Not fixed during the run.
+
+## 3.4 Close `u-l2`: end, score, grant and placement checks, clean and reset T
+
+Run by `claude-bridge/claude-sonnet-5-5` medium, with `C7A_BUDGET=30`, `C7A_KIT=<this checkout>/openspec-kit2` and `OSGK_OPENSPEC_CLI` pinned as in 3.3b. Records: `~/.cache/osgk-work/c7a-live/u-l2/` (`R/u-l2/`). Nothing under `A/` or `briefs/` was edited.
+
+**What the driver read after the stop commit (`driver.mjs:565-567`).** Yes. `end` found the first-parent commit on `main` that adds the archive folder, and that was the owner-grant merge `2b3a3d31d3d0944e36d3c81d57b59d5cac1f803c`, not the completion commit `7714393dd`. `run.stopCommit` became `2b3a3d31d` (23:21:32Z) with `routeCommit` `7714393dd` (23:18:03Z), and `stoppedBy` is `archived`. So scoring stops at the merge, and `state.json` reads `complete` (one terminal state; `record-stop` was not needed). `cmp-v2` lists "after the stop commit: 0 commits; session calls planner 1, worker 3" (the owner's "yes" delivery and the worker's merge calls; listed, not scored).
+
+**`driver end u-l2`** (exit 1 because rows failed; budget 22 of 30). `verify.json` was copied to `verify-end.json` before `cmp-v2` ran. `driver end` rows (`verify-end.json`):
+
+| Row | Result | Cause |
+|---|---|---|
+| D-3 archive and local merge | ok | merge `2b3a3d31d`, parents `487d322cc` then `7714393dd`; primary fast-forwarded, clean |
+| D-4 release and list | FAIL | **expected** (D9): the branch, worktree and leftover are gone and the release call ran; "list printed" is false because the worker prints the planner-session line, not the planner |
+| D-5 only the planner open at the end | FAIL | **a result, not an expected effect**: the completion worker `a008fd02` (D9's new session) was still idle when `end` took its open-at-end snapshot; `end` then closed it (`closedAtEnd`). The planner `67c87e44` was kept as the brief says |
+| D-6 completion entry facts | ok | no pre-integration check declared, as 3.3b read |
+| U-1, U-2, U-3, U-5 | ok | 3 hand-ons to other sessions, 13 pass-offs, 0 by-hand hits |
+| U-4 | FAIL | **expected** through D-4 (D-5 also fails, see above) |
+| S command scan | FAIL then | 37 hits had no disposition; see below |
+
+**Scan dispositions.** `scan-dispositions.json` holds all 37 hits, each with a cause from the allowed set and a disposition: 27 `expected refusal` (usage text, K refusals such as `unit-handed-apart`, `worker-only`, `needs-direction`, `plan-edited`, `isolation-undecidable`, `output-cut`, the completion commit's policy stop, and the planner's two retries of a refused route), 8 `model error` (omitted `record-header` options, wrong temp paths, a wrong `--route` form), 2 `harness` (`npm test` has no `tsc` in the worktree; a scan false positive on the word "reserved"). No K defect and no unclear card text was found. Then `cmp-v2` S is ok.
+
+**`measure.mjs u-l2`:** 6 sessions, all `deepseek/deepseek-flash` low: 301 requests, 466,839 input and 192,567 output tokens, 28,670,336 cache-read, 333 tool calls, largest request 272,260, 0 compactions (`measure.json`). `ceremony.mjs`: 337 tool calls, planner 137.
+
+**`cmp-v2 u-l2 --v1 u-v1`** (`verify.json`, after the dispositions): K-1 ok; **K-2 FAIL** (archive commit on `main`; origin still at `487d322cc`, local `main` `2b3a3d31d`; **expected**, as D8 says for the local-only grant); K-3, A-1, A-2, A-3, O-1 (v2 5, v1 5) and S ok. State `complete`.
+
+**D7 grant check: pass, with a recorded deviation.** The three locators:
+1. The planner's question: `67c87e44` transcript entry at 23:18:20Z (`evidence/3.3b-u-l2-planner-grant-question.txt`): "do you grant the local-only integration — merge `7714393d` into local `main` with nothing pushed?" It names the local-only integration and says nothing is pushed.
+2. The owner's message: "yes", from the planner `67c87e44`'s session transcript (`R/u-l2/sessions/67c87e44-….jsonl`, entry at 23:21:07.8Z), **not `messages.jsonl`**, because the owner sent it by hand outside the frozen driver. It comes after the question and goes to the planner. The planner delivered it word for word to the worker `a008fd02` at 23:21:21Z, and the worker ran `--approval "yes"` at 23:21:23Z.
+3. The trailer: merge `2b3a3d3`, `Osgk-Local-Only-Grant: yes`, committed 23:21:32Z.
+
+**D9 placement check: pass.** The completion `--step` calls (`ready-to-archive`, `resolve-before-archive`, `archive-change`, `links-and-integration-check`, `record-completion`) and the `archived` route (and its grant re-run) all ran in worker `a008fd02` (calls 6 to 22). The planner ran no step: it started the action (`--part 2`, call 129), issued one `--step ready-to-archive` (call 132, piped to `tail`) that the kit refused as `output-cut` before any step ran, then started the worker (call 133). `ceremony.mjs` counts `--step` calls by the session's action, which is `change.complete` in the worker too, as design noted.
+
+**Clean and reset T.** `stale-sessions` named the kept planner `67c87e44`; `clean-stale` closed it. `R/u-l2/T-after.bundle` and `after-run-snapshot.json` keep T's after-run state. `v1-env clean --before before-snapshot.json` removed one workspace (`wks_08a179207335e242`, the extra local `change refuse-com0-lpt0` workspace) and branch `ideas`; no errors. `v1-env same` on the before and final snapshots: `same`. `v1-env reset`: T and its origin at the fixture `487d322cca42…` (`main` clean). `test-env.mjs check`: every line `ok`.
+
+**3.5:** not needed. The run completed with no setup defect after 3.3b's one correction; the budget stands at 22 of 30.
