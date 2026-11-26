@@ -120,3 +120,7 @@ All nine findings are valid; none needed the owner's choice beyond the divergenc
 9. **Stale text:** D7 budget, the proposal's confirmed meaning 1, 3 and 4, task 3.4's dependency, the divergence count, `card-weight.md:88`, and waiting in the turn are fixed.
 
 **Result:** not stable; D9 changed materially. A round 5 check of these corrections needs the owner's decision.
+
+## Round 5
+
+- **Owner's decision:** "ok" (2026-11-26), approving a fifth round beyond the three-round limit, to check round 4's corrections. Stage 1 isolated, Fable 5.2 low, charge `evidence/round5-review-charge.md`.
