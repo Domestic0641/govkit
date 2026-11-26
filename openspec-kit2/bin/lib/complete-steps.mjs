@@ -69,10 +69,10 @@ function deltaTable(wt, folder) {
   }
   return out.length ? out : ['deltas: none'];
 }
-const followUpRows = (repo, name, opts) => {
-  const raised = listFollowUps({repo, filters: {origin: `change ${name}`}, opts}).filter(x => x.status === 'unconfirmed');
-  const open = listFollowUps({repo, filters: {for: `change ${name}`}, opts});
-  return {raised, open};
+const followUpRows = (repo, name, opts) => {   // a draft (an answer not yet committed) counts over the committed copy (K2 D9 item 3)
+  const by = new Map(); for (const x of listFollowUps({repo, opts})) if (!by.has(x.id) || x.uncommitted) by.set(x.id, x);
+  const all = [...by.values()];
+  return {raised: all.filter(x => x.origin === `change ${name}` && x.status === 'unconfirmed'), open: all.filter(x => x.status === 'open' && x.for === `change ${name}`)};
 };
 const row = (guard, verdict, why) => `| ${guard} | ${verdict} | ${why} |`;
 

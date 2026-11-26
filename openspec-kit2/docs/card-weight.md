@@ -89,6 +89,9 @@ correction: eight cards in three sessions.
 | Executor | `change.execute` |
 | Worker | `execute.worker` |
 
+`change.complete` is listed as a planner card. Its acceptance runs in the planner session; its work after the owner's yes
+runs in a fresh completion worker (change `non-github-local-integration`, design D9). The table measures the card once.
+
 - **Designed total:** the static rule text once for each session, and each
   `pasted` rule in full once in each session.
 - **Full total:** the static rule text once for each session, and every

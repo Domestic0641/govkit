@@ -212,7 +212,7 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
   review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach
-  change.complete        accept, archive and integrate a reviewed delivery, from its worktree; --step <name> runs one step
+  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --step <name> runs one step there
 
 Commands:
   session-label          show, set or clear the session's label

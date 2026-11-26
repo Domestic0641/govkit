@@ -28,8 +28,8 @@ import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, quali
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
-import {runStep, archiveState, prepareArchivedBlocked} from './lib/complete-steps.mjs';
-import {archivedRoute, notAcceptedCheck} from './lib/complete-route.mjs';
+import {runStep, archiveState, prepareArchivedBlocked, acceptedYes} from './lib/complete-steps.mjs';
+import {archivedRoute, notAcceptedCheck, completionDefault} from './lib/complete-route.mjs';
 import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
 import {ledgerQuery} from './lib/ledger.mjs';
@@ -152,8 +152,11 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   // C5 D4: execute.worker's unit comes from --unit or the stored state; its packet from the worktree's plan, never reconstructed
   if (action === 'execute.worker' && state?.profile !== 'worker') throw new Refusal(workerOnly(name));   // R2b D4: in-session work stays in change.execute
   if (action === 'execute.worker') { unit = unit ?? state?.unit ?? null; if (!unit) throw new Refusal(unitTasks(null, name, '').message); }
+  const doneProfile = action === 'change.complete' ? (state?.profile ?? 'planner') : null;
   const ad = action === 'change.complete' ? admitComplete({place, name, env}) : admitChange({place, action, name, env, after: ['change.execute', 'execute.worker'].includes(action) ? o => admitExecute({...o, name}) : null});   // C6 D1
   if (!ad.ok) throw new Refusal(ad.message);
+  const acc = doneProfile === 'worker' ? acceptedYes(ad.wt, name, ad.delivery) : null;   // K2 D9 item 7: the worker only after the yes
+  if (doneProfile === 'worker' && !acc) throw new Refusal(`no-acceptance (retry-safe): this worker session runs change.complete only after the owner's yes: no acceptance entry with approved: yes names the delivery commit ${String(ad.delivery).slice(0, 9)}. Acceptance is the planner session's (owner-acceptance). Nothing was written.`);
   const dsp = action === 'review.dispose' ? admitDispose(place.primary, target) : null;   // C6 D6: no-open-lines
   if (dsp && !dsp.ok) throw new Refusal(dsp.message);
   const pk = action === 'execute.worker' ? unitPacket(ad.wt, name, unit) : null;
@@ -176,7 +179,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   let warning;
   try { ({warning} = profile === 'planner' ? claimPlanner(place.primary, target, claim, {env}) : claim()); }
   catch (e) { if (e instanceof TargetBusy) throw new Refusal(e.message); throw e; }
-  const repo = place.primary, def = qualifiedDefault(repo), base = ad.tip;
+  const repo = place.primary, def = action === 'change.complete' ? completionDefault(repo) : qualifiedDefault(repo), base = ad.tip;
   const held = givenFromFile(me.file);
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItemsChange(repo, {action, name, wt: ad.wt, tip: ad.tip});
@@ -188,7 +191,7 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\nnext: ./osgk change.complete ${name} --step ready-to-archive, after the owner's yes at owner-acceptance` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
+    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\n${acc ? `acceptance stop skipped in this worker session: acceptance entry ${numOf(acc)} records the owner's yes.\n${(st => st.archived ? `archived at ${st.archived}: the steps go on from links-and-integration-check.\nnext: ./osgk change.complete ${name} --step links-and-integration-check` : `next: ./osgk change.complete ${name} --step ready-to-archive`)(archiveState(ad.wt, name))}` : `after the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, repo)}\nthe worker runs the steps and the archived route; this session does not.`}` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -349,8 +352,11 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const done = action === 'change.complete';
+  const profile = state?.profile ?? 'planner';
+  if (done && r.name === 'archived' && profile !== 'worker') throw new Refusal(completionInWorker(name, "change.complete's archived route", place.primary));   // K2 D9 item 7
+  if (done && r.name === 'not accepted' && profile === 'worker') throw new Refusal(`planner-only (stop): the not accepted route belongs to the planner session, which keeps owner-acceptance; this worker session runs the work after the owner's yes. Nothing was committed.`);
   if (done && r.name === 'archived') {   // C6 D1: the archived route, under the completion lock
-    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find, ownerWords});
+    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find, ownerWords, profile});
     if (ar.refusal) throw new Refusal(ar.refusal);
     return ar;
   }
@@ -378,7 +384,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     const stripped = ['change.propose', 'change.write'].includes(action) || (action === 'change.execute' && r.name === 'tasks done') ? stripFiles(pc.files, name) : [];
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
-      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, started: startedUnnamed(ad.wt, `change ${name}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
+      const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, ...(done ? {profile} : {}), started: startedUnnamed(ad.wt, `change ${name}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
       try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive || !!ds?.stopped, exclude: afterArchive ? draftPaths(ad.wt) : []}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       out.push(...(ds?.lines ?? []), ...stripped, `committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
@@ -788,6 +794,9 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
 
 // R2b D4: execute.worker, start and return, runs only in a session with the profile worker; a unit kept in this session is done
 // under change.execute's do-here, with no execute.worker start or return.
+// K2 D9: change.complete's work after the owner's yes runs in a fresh worker session; the planner keeps acceptance.
+export const handOn = (name, primary) => `./osgk session start --profile worker --target "change ${name}" --action change.complete --place ${primary} --covered-by "change.complete owner-acceptance yes"`;
+const completionInWorker = (name, what, primary) => `completion-in-worker (stop): ${what} runs in the completion worker, never in the planner session. After the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, primary)}. Nothing was written.`;
 const workerOnly = name => `worker-only (retry-safe): ./osgk execute.worker runs only in a worker session that change.execute started apart. A unit kept in this session is done under change.execute's do-here: draft one evidence entry per task in openspec/changes/${name}/ledger.md under change.execute, with no execute.worker start or return. Nothing was written.`;
 // execute.worker's route `return` (C5 D4): each task of the unit has an evidence entry with an outcome, drafted in its unit file
 // by this worker session; nothing is committed, and `session return` hands back to change.execute.
@@ -910,9 +919,11 @@ export async function stepCommand({action, rest, si, env = process.env, cwd = pr
   const step = rest[si + 1], left = rest.filter((x, i) => i !== si && i !== si + 1), apply = left.includes('--apply'), names = left.filter(x => x !== '--apply');
   if (!step || step.startsWith('--') || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
   if (!names.length) names.push(nameFromLabel(action, env, usage, me));
-  const place = placement(cwd), ad = admitComplete({place, name: names[0], env});
+  const place = placement(cwd);
+  if (me.reference && (currentState(me, env).state?.profile ?? 'planner') !== 'worker') throw new Refusal(completionInWorker(names[0], `change.complete --step ${step}`, place.primary ?? cwd));   // K2 D9 item 7
+  const ad = admitComplete({place, name: names[0], env});
   if (!ad.ok) throw new Refusal(ad.message);
-  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: qualifiedDefault(place.primary).ref, env, session: me.reference ?? null});
+  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: completionDefault(place.primary).ref, env, session: me.reference ?? null});
   if (r.code) throw new Refusal(r.message);
   return {out: r.output, exit: r.exit ?? 0};
 }

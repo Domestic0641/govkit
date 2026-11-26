@@ -46,7 +46,8 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–3.2 | rule · kept |  |  |
+| 1.1 | rule · shortened | Word for word, with one exception added: the work of `change.complete` after the owner's yes runs in the completion worker. | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 3) |
+| 1.2–3.2 | rule · kept |  |  |
 | 4.1 | rule · shortened | "A session becomes a target's planner session when the owner directs it to the target", the case the owner decides. The cases a route decides are now the route command's (command `session-launch`, built by Sb): one new sentence says so, and the next keeps the words put back from before M1, "a fresh session, or a branch of the planner session, takes the work over" (finding R1-5 of the independent reading, session 1). | change `routes-that-start-sessions`, design D7 |
 | 4.2–4.3 | rule · kept |  |  |
 | 5.1–7.3 | rule · kept |  |  |
@@ -55,6 +56,7 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 |---|---|---|
 | "A session becomes a target's planner session when the owner directs it to the target; in every other case the route's command makes it one (command `session-launch`), and you start no planner session yourself." | The mark on 4.1 and 4.2–4.3: the ways a session becomes one, other than the owner's, are the route command's | change `routes-that-start-sessions`, design D7 |
 | "The command continues a planner session whose route leads to a target that has none open, or starts a fresh one because none is open or because the context is reset for a planner action (a fresh session, or a branch of the planner session, takes the work over), which happens only once the older planner session may be closed ("Taking over or replacing")." | The rest of the base 4.1, with the words put back from before M1 | The same |
+| ", except `change.complete`'s work after the owner's yes, which runs in the completion worker (`sessions.context`)" | Amends the owner rule for one action (divergence 3) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 
 ## sessions.route-kinds
 
@@ -72,11 +74,14 @@ The five tests: (1) the agent is about to start another session, which is a choi
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–8.1 | rule · kept |  |  |
+| 1.1 | rule · kept |  |  |
+| 1.2 | rule · shortened | Word for word, with the exception for completion added in parentheses: "and work" becomes "; work". | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 3) |
+| 1.3–8.1 | rule · kept |  |  |
 | 8.2 | rule · restored | Words put back from before M1: "in the route's commit, from what it settled or". | finding R1-6 of the independent reading (session 1) |
 | 8.3 | rule · kept |  |  |
 | 9.1 | rule · shortened | "Runs in a session of its own and never in the planner session" stays for a change that is not simple. For a simple change the owner lets execution run in the planner's session. "When work comes back to it, that session is resumed like any other" is now in "Handed-on work", for every such action. | owner 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
-| 9.2–9.3 | rule · kept |  |  |
+| 9.2 | rule · kept |  |  |
+| 9.3 | rule · shortened | "Do not choose otherwise" stays; "for either" goes, as the fixed contexts are now three. | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 1, 2, 5 and 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 3) |
 | 10.1–11.2 | rule · kept |  |  |
 
 | New text | Why | Source |
@@ -84,6 +89,9 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | "Where an action whose Context is `either` first runs is chosen when the work is handed on (`work.handed-on`). … That choice is not a reset and needs none of the reasons above." | The choice of the pattern is told apart from a reset, which needs a reason | owner, 2026-11-20; design D7 |
 | "of a change that is not simple (`work.handed-on`, "A simple change in one session")" | The fixed context is narrowed to the changes that are not simple | The same |
 | "When work comes back to such an action, the session that did it is resumed like any other." | The second half of base sentence 9.1, said for every action whose Context is `either` | The same |
+| "A change's completion after the owner's yes runs in a fresh worker." | The third fixed context, beside execution and isolated review (divergence 3); kept short so that `idea.intent` stays within its card limit | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 1, 2, 5 and 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
+| "(except completion, below)" | The same exception in "Resume is the default", pointing at the fixed context | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
+| "Three contexts are fixed." | The paragraph's lead, renamed from "Two contexts are fixed" | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 
 ## sessions.owner-questions
 
@@ -115,6 +123,7 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | New text | Why | Source |
 |---|---|---|
 | "A change's executor may be started again under the same `plan passed` only with `--restart-reason "<text>"`, which the start records and the run block prints; the start is refused while the earlier executor is in a turn, and otherwise closes it first, so one executor runs at a time." | Several executor starts under one `plan passed` (C5 return 1); `osgk session start` refuses `restart-reason-needed` and `executor-in-turn` | owner-approved C5 return 1; design D9 of change `change-complete-and-review-dispose` |
+| "The owner's yes at `change.complete`'s acceptance covers the launch of the completion worker." | Restores v1, where the completion approval is the launch provenance; the `LAUNCH_ACTS` row keeps v1's separate launch yes under `always-ask` (divergence 5) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 13; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 
 ## sessions.waiting
 
@@ -590,7 +599,9 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–3.2 | rule · kept |  |  |
+| 1.1–1.4 | rule · kept |  |  |
+| 2.1 | rule · shortened | Word for word for a route that integrates other than completion; a change's completion integrates and cleans up in the completion worker, from the primary checkout. | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 6 and 11; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 1) |
+| 2.2–3.2 | rule · kept |  |  |
 | 3.3 | rule · restored | Words put back from before M1: "the closing message reports both as kept". | finding R1-7 of the independent reading (session 1) |
 | 4.1–8.1 | rule · kept |  |  |
 | 8.2 | rule · restored | Words put back from before M1: "An item the owner does not answer stays, and is listed again at the next cleanup.". | finding R1-11 of the independent reading (session 1) |
@@ -599,6 +610,7 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | New text | Why | Source |
 |---|---|---|
 | "The owner may ask for the list at any time, outside an integration. … Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". … Nothing is removed without that answer, and no background process watches for leftovers." | The owner may ask for the leftover list outside an integration; `osgk cleanup list` takes it read-only. | change `change-complete-and-review-dispose` (item C6), design D5: the owner's confirmation of the paragraph as written |
+| "For a change's completion, the completion worker runs the integration and the cleanup from the project's primary checkout; for another route that integrates, the target's planner session runs them from there." | The completion worker, placed in the primary checkout by `--place`, integrates and cleans up (divergence 1) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 6 and 11; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 
 ## review.correction-routing
 

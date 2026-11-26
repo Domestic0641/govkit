@@ -28,6 +28,7 @@ export const LAUNCH_ACTS = `A launch rests on one owner act, and each act covers
 | An approved orchestration | every launch it names |
 | Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
 | A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
+| The owner's yes at \`change.complete\`'s acceptance | the completion worker for that change (\`--covered-by "change.complete owner-acceptance yes"\`); under always-ask its own launch yes is still asked |
 | A yes to a stated launch, or an approved escalation | that launch |`;
 export function launchDecision(setting, call) {
   const text = v => typeof v === 'string' && v.trim().length > 0;

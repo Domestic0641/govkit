@@ -1660,6 +1660,38 @@ await group(33, 'the owner-message reader: owner messages only, the bound, white
   return p;
 });
 
+// K2 design D9 item 7: the completion worker's start, after the owner's yes at change.complete's acceptance: placed in the primary
+// checkout by --place, accepted under the launch act (--covered-by under ask-on-escalation; under always-ask only with the owner's
+// launch yes as --approval), and a second overlapping start for the same change is refused.
+await group(34, 'the completion worker: session start --profile worker --action change.complete --place <primary>, the launch act, overlap', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g34'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const setting = v => { mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), `version: 1\nlaunch-approval: ${v}\nroles: {}\n`); };
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({boss: {id: 'boss', name: 'planner', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
+  mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  A.store({adapter: 'pi', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'planner'}, {name: 'planner', env});
+  const start = act => S.startRun(['--profile', 'worker', '--target', 'change alpha', '--action', 'change.complete', '--place', repo, ...act], {env, cwd: repo}).r;
+  const codes = r => (r.problems ?? []).map(x => x.code);
+  setting('always-ask');
+  let r = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved'), `always-ask, --covered-by: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
+  setting('ask-on-escalation');
+  r = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  const placed = (() => { try { return h.data().agents[r.reference]?.cwd; } catch { return null; } })();
+  expect(p, r.result === 'started' && realpathSync(placed ?? '/') === realpathSync(repo), `the completion worker's start in the primary checkout: ${r.result} ${JSON.stringify(r.problems ?? '')} ${placed}`);
+  const again = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  expect(p, again.result === 'refused' && codes(again).includes('overlap'), `a second overlapping start: ${again.result} ${JSON.stringify(again.problems ?? '')}`);
+  setting('always-ask');
+  const yes = start(['--approval', 'yes, start the completion worker']);
+  expect(p, yes.result === 'refused' && codes(yes).includes('overlap') && !codes(yes).includes('launch-not-approved'), `always-ask with the owner's launch yes is approved (and refused only for the overlap): ${yes.result} ${JSON.stringify(yes.problems ?? '')}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

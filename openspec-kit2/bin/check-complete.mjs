@@ -627,9 +627,9 @@ function fixtureSession(dir, {cwd, reference, states = []}) {
   return file;
 }
 let sessionsMade = 0;
-async function completeSession(fx, cli) {
+async function completeSession(fx, cli, profile = 'planner') {
   const A = await kmod('bin/lib/session-adapter.mjs'), ref = `sess-c-${++sessionsMade}`, dir = join(TMP, `sessions-${sessionsMade}`);
-  const env = cleanEnv({OSGK_OPENSPEC_CLI: cli, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile: 'planner'}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: cli, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile}]}), TMPDIR: join(TMP, 'labelled-tmp')});
   const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
   return {env, me: A.caller(env)};
 }
@@ -668,7 +668,7 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   const s = await completeSession(fx, real), st = AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})});
   await readCard(s, 'change.complete');
   const goRoute = (name, o = {}) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}, ...o}); } catch (e) { return {error: e.message}; } };
-  expect(p, st.output && /next: \.\/osgk change\.complete cs-ok --step ready-to-archive/.test(st.output), `the start: ${st.output?.slice(0, 300)}`);
+  expect(p, st.output && /start the completion worker: \.\/osgk session start --profile worker --target "change cs-ok" --action change\.complete/.test(readFileSync(join((await kmod('bin/lib/session-adapter.mjs')).requestDir(s.me.reference, s.env), (await kmod('bin/lib/delivery.mjs')).newestCard((await kmod('bin/lib/session-adapter.mjs')).requestDir(s.me.reference, s.env))), 'utf8')), `the planner's start names the hand-on (K2 D9 migration): ${st.output?.slice(0, 300)}`);
   // archive-change, twice (the second establishes it was archived and does not call openspec-archive again)
   r = await step(fx, 'archive-change');
   const arch = S.archiveState(fx.wt, fx.name).archived;
@@ -827,6 +827,12 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
   const s = await completeSession(fx, real);
   AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
+  // K2 D9 migration: the archived route runs in a worker session and not accepted in the planner session. The session's card is
+  // read as a planner (a worker starts only after the yes, and these cases test the route's own refusals before it), then its
+  // stored profile is switched for each route.
+  const SAd = await kmod('bin/lib/session-adapter.mjs'), rqd = SAd.requestDir(s.me.reference, s.env);
+  const asProfile = pr => { for (const sf of [s.env.PI_SESSION_FILE, ...readdirSync(rqd).filter(x => /^\d+\.json$/.test(x)).map(x => join(rqd, x))]) writeFileSync(sf, readFileSync(sf, 'utf8').replace(/"profile":"(planner|worker)"/g, `"profile":"${pr}"`)); };
+  asProfile('worker');
   const go = (name, find = () => ({planner: null, sessions: []})) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
   // every refusal leaves HEAD, the index, the refs and the session log unchanged (D11; Change Review round 1, RF1)
   const logOf = sx => readFileSync(sx.env.PI_SESSION_FILE, 'utf8');
@@ -841,8 +847,9 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   appendFileSync(L0, accE(6, 'yes', fx.delivery) + accE(7, 'no', fx.delivery)); refused(/^no-acceptance \(retry-safe\)/, 'archived with a yes before a later not accepted');
   appendFileSync(L0, accE(8, 'yes', fx.delivery.slice(0, 9))); fx.commit(fx.wt, {}, 'test: the acceptance entries');
   // not accepted with no drafted review entry: no-open-line, nothing committed
-  let head = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r = go('not accepted');
+  asProfile('planner'); let head = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r = go('not accepted');
   expect(p, /no-open-line \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `not accepted without an open line: ${r.error ?? r.output}`);
+  asProfile('worker');
   // archived before the archive: step-order
   refused(/^step-order/, 'archived before the archive');
   for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check']) { const x = await step(id); expect(p, x.ok, `${id}: ${x.message ?? x.refused}`); }
@@ -903,11 +910,11 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const nm = r.commit ? G(fn.wt, ['log', '-1', '--format=%B', r.commit]) : '';
   expect(p, r.commit && /\nOsgk-From: change\.complete\nOsgk-Route: not accepted\n/.test(nm) && /review\.dispose/.test(r.output ?? ''), `not accepted: ${r.error ?? r.output}`);
   // a moved default: the completion commit is made and integrate stops; the re-run names the steps to the successor commit
-  const fm = build('ca-mv', {branch: {'openspec/changes/ca-mv/design.md': DESIGN}}), sm = await completeSession(fm, real);
+  const fm = build('ca-mv', {branch: {'openspec/changes/ca-mv/design.md': DESIGN}}), sm = await completeSession(fm, real, 'worker');   // K2 D9 migration: a worker, after the yes
   const stepM = async id => { const a = M.admitComplete({place: fm.place, name: fm.name, env}); return a.ok ? await S.runStep({ad: a, repo: fm.repo, name: fm.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
-  AC.start({action: 'change.complete', slug: fm.name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []})}); await readCard(sm, 'change.complete');
   const goM = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
   appendFileSync(join(fm.wt, 'openspec/changes/ca-mv/ledger.md'), accE(4, 'yes', fm.delivery).replace(/ca-ok/g, 'ca-mv')); fm.commit(fm.wt, {}, 'test: the owner\'s yes');
+  AC.start({action: 'change.complete', slug: fm.name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []})}); await readCard(sm, 'change.complete');
   for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await stepM(id); expect(p, x.ok, `ca-mv ${id}: ${x.message ?? x.refused}`); }
   fm.commit(fm.repo, {'m.txt': 'm\n'}, 'the default moves');
   r = goM('archived'); const first = r.commit;
@@ -1474,7 +1481,7 @@ process.exit(r.status === null ? 1 : r.status);
     writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
     appendFileSync(join(fx.wt, `openspec/changes/${nm}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\n`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`);
     fx.commit(fx.wt, {}, "test: the owner's yes");
-    const s = await completeSession(fx, realOpenspecCli); s.env.OSGK_GH = gh;
+    const s = await completeSession(fx, realOpenspecCli, 'worker'); s.env.OSGK_GH = gh;   // K2 D9 migration: the archived route runs in a worker
     ACm.start({action: 'change.complete', slug: nm, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
     const step = async id => { const a = CP.admitComplete({place: fx.place, name: nm, env: s.env}); return a.ok ? await (await kmod('bin/lib/complete-steps.mjs')).runStep({ad: a, repo: fx.repo, name: nm, step: id, defaultRef: 'main', env: s.env}) : {refused: a.message}; };
     for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await step(id); expect(p, x.ok, `${nm} ${id}: ${x.message ?? x.refused}`); }
@@ -1560,6 +1567,184 @@ await group(21, 'ready-to-archive blocks on an added large test the plan does no
   if (!st) { p.push('change.complete has no ready-to-archive step'); return p; }
   const conds = st.blocked.split(';').map(c => c.trim()).filter(Boolean);
   expect(p, conds.some(c => /large test/.test(c) && /plan/.test(c) && /(added|adds)/.test(c)), `no Blocked-if condition names an added large test the plan does not allow; conditions: ${conds.length}`);
+  return p;
+});
+
+// ---- 22–23. K2 design D9: completion in a fresh worker (shape B). Acceptance stays in the planner session; after the yes a
+// worker session runs the steps and the archived route. The sessions are fixture session files placed in the primary checkout
+// (where `--place` puts the worker), so the cleanup may remove the change's worktree.
+const SA = await kmod('bin/lib/session-adapter.mjs');
+const D9 = (() => {
+  const dir = join(TMP, 'd9'); mkdirSync(dir, {recursive: true});
+  const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
+  writeFileSync(gh, `#!/usr/bin/env node
+const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
+if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
+const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
+if (ep === '/repos/o/r') out({full_name: 'o/r', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false});
+if (ep.startsWith('/repos/o/r/rules/branches/')) out([]);
+if (ep.endsWith('/protection')) out({});
+if (ep.startsWith('/repos/o/r/branches/')) out({name: 'main', protected: false});
+console.error('gh: unknown (HTTP 404)'); process.exit(1);
+`); chmodSync(gh, 0o755);
+  const setGh = st => writeFileSync(ghState, JSON.stringify(st));
+  const DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const yes = (nm, n, delivery) => `\n---\n\n${hd(n, 'acceptance', 'change.complete', 'archived', 'of: 3\napproved: yes\nrealized: not asked\n').replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`;
+  // remote: 'none' (local-only), 'github' or 'other' (a bare origin no gh names); head: set origin/HEAD
+  const fixture = (nm, {remote = 'none', head = false} = {}) => {
+    const fx = build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
+    if (remote !== 'none') {
+      fx.bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, fx.bare]); G(fx.repo, ['remote', 'add', 'origin', fx.bare]);
+      writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+      if (head) { G(fx.repo, ['fetch', '-q', 'origin']); G(fx.repo, ['remote', 'set-head', 'origin', 'main']); }
+    }
+    return fx;
+  };
+  // A second change in the same repository, from the local main, carried to delivery passed (2b.1a).
+  const addChange = (fx, nm) => {
+    const wt = join(fx.repo, '.osgk-worktrees', nm), C = `openspec/changes/${nm}`;
+    G(fx.repo, ['worktree', 'add', '-q', '-b', `change/${nm}`, wt, 'main']);
+    fx.commit(wt, {[`${C}/proposal.md`]: '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n', [`${C}/tasks.md`]: '- [x] 1.1 Done. Proof: here.\n', [`${C}/specs/alpha/spec.md`]: DELTA(' Again.'), [`${C}/ledger.md`]: ORIGIN(nm) + EVID(nm, 2)});
+    const delivery = fx.commit(wt, {[`c-${nm}.txt`]: 'c\n', [`${C}/design.md`]: DESIGN}, tr('change.execute', 'tasks done', nm));
+    appendFileSync(join(wt, C, 'ledger.md'), PASSED(nm, 3, delivery)); fx.commit(wt, {}, tr('review.delivery', 'delivery passed', nm));
+    return {...fx, name: nm, wt, delivery, place: {primary: fx.repo, top: wt, branch: `change/${nm}`}};
+  };
+  const accept = fx => { const L = `openspec/changes/${fx.name}/ledger.md`; appendFileSync(join(fx.wt, L), yes(fx.name, 4, fx.delivery)); G(fx.wt, ['add', '--', L]); G(fx.wt, ['commit', '-qm', "test: the owner's yes"]); };
+  let made = 0;
+  // A session of `profile` for the change, placed in the primary checkout (both the planner and the completion worker run there)
+  const session = (fx, profile, {gh: ghBin = gh} = {}) => {
+    const ref = `d9-${profile}-${++made}`, file = fixtureSession(join(dir, `s-${made}`), {cwd: fx.repo, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile}]});
+    const env = cleanEnv({OSGK_OPENSPEC_CLI: realOpenspec(), PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'labelled-tmp'), OSGK_GH: ghBin});
+    const rd = SA.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+    return {env, ref, profile, me: SA.caller(env)};
+  };
+  return {setGh, gh, fixture, addChange, accept, session, yes, DESIGN};
+})();
+const d9find = (fx, list) => () => ({planner: list.find(s => s.profile === 'planner' && s.state !== 'closed')?.ref ?? null,
+  sessions: list.map(s => ({reference: s.ref, profile: s.profile, state: s.state ?? 'idle', label: {target: `change ${fx.name}`, action: 'change.complete'}}))});
+const d9launch = {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}}), close: () => ({ok: true})};
+const d9 = {
+  start: async (AC, fx, s, find) => { try { AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find}); await readCard(s, 'change.complete');
+    const D = await kmod('bin/lib/delivery.mjs'), dir = SA.requestDir(s.me.reference, s.env); return {output: readFileSync(join(dir, D.newestCard(dir)), 'utf8')}; } catch (e) { return {error: e.message}; } },
+  step: async (AC, fx, s, id) => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me}); } catch (e) { return {error: e.message}; } },
+  route: (AC, fx, s, name, find, words = null) => { try { return AC.route({action: 'change.complete', routeName: name, ownerWords: words, cwd: fx.wt, env: s.env, me: s.me, find, launch: d9launch}); } catch (e) { return {error: e.message}; } },
+  steps: async (AC, fx, s, ids = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) => {
+    const bad = []; for (const id of ids) { const x = await d9.step(AC, fx, s, id); if (x.error || x.exit) bad.push(`${id}: ${x.error ?? x.out}`); } return bad; },
+};
+const msgOf = (repo, c) => c ? G(repo, ['show', '-s', '--format=%B', c]) : '';
+
+await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance, the worker runs the steps and the route', async () => {
+  const p = [], AC = await kmod('bin/action.mjs'), SO = await kmod('bin/lib/session-ops.mjs');
+  process.env.OSGK_GH = D9.gh;
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  // ---- a local-only fixture: the planner session's refusals, the worker's admission, not accepted, a guard that blocks
+  D9.setGh({noRepo: true});
+  let fx = D9.fixture('d9-local'); const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker');
+  let find = d9find(fx, [P, W]);
+  let r = await d9.start(AC, fx, P, find);
+  expect(p, r.output && /start the completion worker: \.\/osgk session start --profile worker --target "change d9-local" --action change\.complete --place \S+ --covered-by "change\.complete owner-acceptance yes"/.test(r.output), `the planner's start names the hand-on: ${r.error ?? r.output?.slice(-600)}`);
+  const snap0 = snapshot(fx.repo);
+  r = await d9.step(AC, fx, P, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap0, `a planner --step before the yes: ${r.error ?? r.out}`);
+  r = d9.route(AC, fx, P, 'archived', find);
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap0, `a planner --route archived before the yes: ${r.error ?? r.output}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, /^no-acceptance \(retry-safe\): .*worker/.test(r.error ?? ''), `a worker start before the yes: ${r.error ?? r.output?.slice(-300)}`);
+  D9.accept(fx);
+  const snap1 = snapshot(fx.repo);
+  r = await d9.step(AC, fx, P, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a planner --step after the yes: ${r.error ?? r.out}`);
+  r = d9.route(AC, fx, P, 'archived', find);
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a planner --route archived after the yes: ${r.error ?? r.output}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, r.output && /acceptance stop skipped in this worker session/.test(r.output) && /next: \.\/osgk change\.complete d9-local --step ready-to-archive/.test(r.output), `a worker start after the yes skips the acceptance stop: ${r.error ?? r.output?.slice(-600)}`);
+  r = d9.route(AC, fx, W, 'not accepted', find);
+  expect(p, /^planner-only \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a worker takes not accepted: ${r.error ?? r.output}`);
+  let bad = await d9.steps(AC, fx, W);
+  expect(p, !bad.length, `the worker's steps: ${bad.join(' | ')}`);
+  // a guard that blocks in the worker: follow-up-open, then the blocked route; the planner re-enters and hands on to a new worker
+  const FID = '2026-11-26-d9-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
+  r = d9.route(AC, fx, W, 'archived', find);
+  expect(p, /^follow-up-open \(stop\)/.test(r.error ?? ''), `the guard blocks in the worker: ${r.error ?? r.output?.slice(-300)}`);
+  r = d9.route(AC, fx, W, 'blocked', find);
+  expect(p, r.commit && /\nOsgk-Route: blocked\n/.test(msgOf(fx.wt, r.commit)) && /^Osgk-Session: worker d9-worker-/m.test(msgOf(fx.wt, r.commit)), `the worker's blocked route: ${r.error ?? r.output?.slice(-400)}`);
+  const W2 = D9.session(fx, 'worker'); find = d9find(fx, [P, {...W, state: 'closed'}, W2]);
+  r = await d9.start(AC, fx, P, find);
+  expect(p, r.output && !r.error, `the planner re-enters after the blocked route: ${r.error ?? ''}`);
+  r = await d9.start(AC, fx, W2, find);
+  expect(p, r.output && /acceptance stop skipped/.test(r.output), `a new worker after the planner's re-entry: ${r.error ?? r.output?.slice(-300)}`);
+
+  // ---- the full path on a GitHub fixture: the planner's yes and follow-up answers, the worker's steps and route, the cleanup
+  D9.setGh({});
+  fx = D9.fixture('d9-gh', {remote: 'github'});
+  const P0 = D9.session(fx, 'planner'), P1 = D9.session(fx, 'planner'), W3 = D9.session(fx, 'worker');
+  // two follow-ups for the change: one answered by a replaced planner session, one by the current planner at acceptance
+  const F1 = '2026-11-26-d9-a', F2 = '2026-11-26-d9-b'; commitIdeas(fx.repo, {[`follow-ups/${F1}.md`]: FU(F1, fx.name, 'open'), [`follow-ups/${F2}.md`]: FU(F2, fx.name, 'open')});
+  const answer = (s, id) => nodeRun('bin/follow-up.mjs', ['done', id, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...s.env, PI_SESSION_ID: s.ref}, cwd: fx.wt});
+  let a = answer(P0, F1); expect(p, a.status === 0, `the replaced planner's answer: ${a.err}`);
+  a = answer(P1, F2); expect(p, a.status === 0, `the planner's answer at acceptance: ${a.err}`);
+  D9.accept(fx);
+  find = d9find(fx, [{...P0, state: 'closed'}, P1, W3]);
+  r = await d9.start(AC, fx, W3, find); expect(p, r.output, `the GitHub worker's start: ${r.error}`);
+  bad = await d9.steps(AC, fx, W3); expect(p, !bad.length, `the GitHub worker's steps: ${bad.join(' | ')}`);
+  r = d9.route(AC, fx, W3, 'archived', find);
+  const m3 = msgOf(fx.repo, r.commit);
+  expect(p, r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === G(fx.repo, ['rev-parse', 'main']).trim(), `the GitHub full path: ${r.error ?? r.output?.slice(-900)}`);
+  expect(p, new RegExp(`^Osgk-Session: worker ${W3.ref}$`, 'm').test(m3) && !/^Osgk-Session: planner/m.test(m3), `the route commit names the worker: ${m3}`);
+  const ideasFu = id => Gsoft(fx.repo, ['show', `ideas:follow-ups/${id}.md`]) ?? '';
+  expect(p, /^status: done$/m.test(ideasFu(F2)), `the planner's follow-up answer at acceptance, committed by the worker's route: ${ideasFu(F2).slice(0, 300)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
+  expect(p, /^status: done$/m.test(ideasFu(F1)), `the replaced planner's follow-up answer, committed by the worker's route: ${ideasFu(F1).slice(0, 300)}`);
+  // the follow-up answer drafts stay in the worktree after the ideas commit, so cleanup keeps it (before D9 too; recorded for the planner)
+  expect(p, (!existsSync(fx.wt) || /^remains: kept by cleanup: change\/d9-gh \(dirty or recovery files present\)/m.test(r.output ?? '')) && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup and the report naming the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
+
+  // ---- not GitHub, fresh workers: one stops after the archive, a fresh one resumes, stops at the policy, and a third carries the grant
+  D9.setGh({noRepo: true});
+  fx = D9.fixture('d9-ng', {remote: 'other'});
+  const P2 = D9.session(fx, 'planner'), W4 = D9.session(fx, 'worker'); D9.accept(fx);
+  find = d9find(fx, [P2, W4]);
+  r = await d9.start(AC, fx, W4, find); bad = await d9.steps(AC, fx, W4, ['ready-to-archive', 'resolve-before-archive', 'archive-change']);
+  expect(p, r.output && !bad.length, `the first worker up to the archive: ${r.error ?? ''} ${bad.join(' | ')}`);
+  const W5 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W4, state: 'closed'}, W5]);
+  r = await d9.start(AC, fx, W5, find);
+  expect(p, r.output && /archived at openspec\/changes\/archive\//.test(r.output) && /acceptance stop skipped/.test(r.output), `a fresh worker after the archive (archived own-branch admission): ${r.error ?? (r.output ?? '').split('\n').filter(l => /archive|acceptance stop|^next:/i.test(l)).slice(0, 8).join(' / ')}`);
+  bad = await d9.steps(AC, fx, W5, ['links-and-integration-check', 'record-completion']); expect(p, !bad.length, `the fresh worker's steps: ${bad.join(' | ')}`);
+  r = d9.route(AC, fx, W5, 'archived', find); const made5 = r.commit;
+  expect(p, made5 && r.exit === 1 && /integration stopped \(policy/.test(r.output ?? '') && /is not a GitHub repository/.test(r.output ?? ''), `the not-GitHub stop in the worker: ${r.error ?? r.output?.slice(-500)}`);
+  const WORDS = 'yes, merge it locally and push nothing';
+  const W6 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W4, state: 'closed'}, {...W5, state: 'closed'}, W6]);
+  r = await d9.start(AC, fx, W6, find); expect(p, r.output, `the fresh worker for the grant: ${r.error}`);
+  r = d9.route(AC, fx, W6, 'archived', find, WORDS);
+  expect(p, !r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS}$`, 'm').test(msgOf(fx.repo, r.integrate?.merge)) && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === fx.def,
+    `the fresh worker's grant, the trailer the owner's words: ${r.error ?? r.output?.slice(-600)}`);
+
+  // ---- the launch act: the owner's acceptance yes covers the completion worker; under always-ask its own yes is needed
+  expect(p, /owner's yes at `change\.complete`'s acceptance/i.test(SO.LAUNCH_ACTS) && /completion worker/.test(SO.LAUNCH_ACTS), `LAUNCH_ACTS has no row for the completion worker:\n${SO.LAUNCH_ACTS}`);
+  const ask = SO.launchDecision('always-ask', {coveredBy: 'change.complete owner-acceptance yes'}), askYes = SO.launchDecision('always-ask', {approval: 'yes, start the completion worker'}), esc = SO.launchDecision('ask-on-escalation', {coveredBy: 'change.complete owner-acceptance yes'});
+  expect(p, !ask.start && ask.code === 'launch-not-approved' && askYes.start && esc.start, `the launch decision: ${JSON.stringify([ask, askYes, esc])}`);
+  return p;
+});
+
+// ---- 23. Route A's grant re-run (K2 D4; Plan Review round 5 Finding 2): two changes on one not-GitHub origin with origin/HEAD set,
+// each through the archived route in a worker session: the route stops, then the same worker re-runs it with the grant.
+await group(23, 'two granted changes in a row through the archived route, origin/HEAD set (D4, round 5 Finding 2)', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const f1 = D9.fixture('ra-one', {remote: 'other', head: true}), WORDS = 'yes, integrate locally';
+  const through = async (fx, what) => {
+    const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'), find = d9find(fx, [P, W]);
+    D9.accept(fx);
+    const st = await d9.start(AC, fx, W, find), bad = await d9.steps(AC, fx, W);
+    expect(p, st.output && !bad.length, `${what}: the start and steps: ${st.error ?? ''} ${bad.join(' | ')}`);
+    const stop = d9.route(AC, fx, W, 'archived', find);
+    expect(p, stop.commit && stop.exit === 1 && /integration stopped \(policy/.test(stop.output ?? ''), `${what}: the stop: ${stop.error ?? stop.output?.slice(-400)}`);
+    const go = d9.route(AC, fx, W, 'archived', find, WORDS);
+    expect(p, go.exit === 0 && go.integrate?.status === 'integrated' && G(fx.repo, ['rev-parse', 'main']).trim() === go.integrate?.merge && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
+      `${what}: the grant re-run: ${go.error ?? go.output?.slice(-500)}`);
+    return go;
+  };
+  await through(f1, 'the first change');
+  await through(D9.addChange(f1, 'ra-two'), 'the second change');
   return p;
 });
 

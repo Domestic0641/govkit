@@ -14,8 +14,9 @@ import {message, commitChange, prepare, commit} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
-import {qualifiedDefault} from './project.mjs';
 import {repositoryOf} from './publish.mjs';
+import {completionDefault} from './completion-default.mjs';
+export {completionDefault};
 import {listFollowUps} from './follow-ups.mjs';
 
 const short = c => (c ?? 'none').slice(0, 9);
@@ -45,12 +46,12 @@ export function draftedCompletion(wt, name) {
   return {number: numberOf(e), path: lp, integratedTree: it?.[1] ?? null, checkedTree: it?.[2] ?? null, record: it?.[3] ?? null, waiver: /\bwaive[rd]\b/i.test(pic)};
 }
 // Step 2: the follow-up answers and the idea-ledger drafts of this session, committed onto ideas (route.mjs prepare and commit).
-function ideasStep({wt, slug, me, dec, r, name}) {
+function ideasStep({wt, slug, me, dec, r, name, profile = 'planner', also = []}) {
   // a change without an idea lineage commits only follow-up answers; its label names the change
   const label = slug ? {action: 'change.complete', target: `idea ${slug}`} : {action: 'change.complete', target: `change ${name}`};
-  let prep; try { prep = prepare({repo: wt, slug: slug ?? name, label, me, routeName: r.name}); } catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
-  if (!prep.files.length) return {line: 'ideas: nothing to commit (no follow-up answer or idea-ledger draft of this session)'};
-  const msg = message({action: 'change.complete', route: r, decided: dec, slug: slug ?? name, reference: me, writes: prep.files.flatMap(f => f.added), target: slug ? `idea/${slug}` : `change/${name}`, context: `the follow-up answers and records of change ${name}'s completion`});
+  let prep; try { prep = prepare({repo: wt, slug: slug ?? name, label, me, routeName: r.name, also}); } catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
+  if (!prep.files.length) return {line: 'ideas: nothing to commit (no follow-up answer or idea-ledger draft of this change\'s sessions)'};
+  const msg = message({action: 'change.complete', route: r, decided: dec, slug: slug ?? name, reference: me, profile, writes: prep.files.flatMap(f => f.added), target: slug ? `idea/${slug}` : `change/${name}`, context: `the follow-up answers and records of change ${name}'s completion`});
   try { const c = commit({repo: wt, files: prep.files, msg}); return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`}; }
   catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
 }
@@ -73,11 +74,16 @@ function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = pro
 }
 
 // The archived route. opts: {place, name, slug, label, r, dec, me, env, defaultRefOf}.
-export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null}) {
+// The planner sessions of the change (K2 D9 item 3), by their stored label: profile planner, target this change, open or not.
+export function plannerRefs(find, target) {
+  try { return ((find ? find(target) : null)?.sessions ?? []).filter(s => s.profile === 'planner' && (s.label?.target ?? target) === target).map(s => s.reference).filter(Boolean); } catch { return []; }
+}
+export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null, profile = 'planner'}) {
+  const also = plannerRefs(find, label.target);
   const localOnlyGrant = String(ownerWords ?? '').replace(/\s+/g, ' ').trim();
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
-  const wt = ad.wt, def = qualifiedDefault(repo);
+  const wt = ad.wt, def = completionDefault(repo);
   // The planner is read before the integration: cleanup may remove the worktree the route runs in, and the lookup reads
   // the change's commits and labels from that place (a removed place found no planner: run (d) of the live proof).
   const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
@@ -92,8 +98,10 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
     // 2. the re-run after the completion commit: no second commit
     const tip = revParse(wt, 'HEAD'), drafted = draftedCompletion(wt, name);
     if (isCompletionCommit(repo, tip, name) && !drafted) {
-      const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
+      const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name, profile, also});
       if (ideas.refused) return refuse(/^follow-up-moved/.test(ideas.refused) ? 'follow-up-moved' : 'ideas-not-committed', 'retry-safe', `${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(tip)} is kept; run the route again.`);
+      // K2 D4 (Plan Review round 5 Finding 2): on a not-GitHub origin def is the local default the grant merges into, never the
+      // remote-tracking ref the grant leaves where it was (completionDefault)
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
       const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
@@ -111,10 +119,10 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       return refuse('no-check-record', 'retry-safe', `${!drafted ? 'no drafted completion entry (route pending) in the ledger' : !cr.ok ? cr.why : `the drafted completion entry ${drafted.number} records no pass, reused or waiver for the checked integrated tree ${short(cr.checked.integratedTree)}; its section "Pre-integration check" must keep the drafted line "Integrated tree ${cr.checked.integratedTree} (checked tree <tree>): pre-integration check: …" as record-completion wrote it (none declared counts as recorded)`}. Run ./osgk change.complete ${name} --step record-completion. Nothing was committed.`);
     const pc = prepareArchivedBlocked({wt, name, label, routeName: r.name});
     if (pc.refusal) return {refusal: pc.refusal.replace(/^scope \(stop\): after archive-change the blocked route/, 'scope (stop): the archived route')};
-    const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`});
+    const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, profile, writes: pc.files.flatMap(f => f.added), target: `change/${name}`});
     let made; try { made = commitChange({wt, name, files: pc.files, msg, all: true, exclude: draftPaths(wt)}); } catch (e) { if (e.refusal) return {refusal: e.message}; throw e; }
     const out = [`committed the completion commit ${made} on change/${name}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`];
-    const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
+    const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name, profile, also});
     if (ideas.refused) return {output: [...out, `${/^follow-up-moved/.test(ideas.refused) ? '' : 'ideas-not-committed (retry-safe): '}${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(made)} is kept; run ./osgk change.complete --route archived again: it resumes from the ideas commit.`].join('\n'), exit: 1, commit: made};
     const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
     out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env}));
