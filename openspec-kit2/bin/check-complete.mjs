@@ -1282,7 +1282,7 @@ await group(19, 'the publishing path: the policy, the guarded push and its read-
   const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
   writeFileSync(gh, `#!/usr/bin/env node
 const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
-if (a[0] === 'repo' && a[1] === 'view') { console.log('o/r'); process.exit(0); }
+if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
 const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
 if (s.missing) { console.error('gh: Not Found (HTTP 404)'); process.exit(1); }
 if (ep === '/repos/o/r') out({full_name: 'o/r', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false});
@@ -1362,6 +1362,146 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
   const before = G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim();
   c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
   expect(p, c.status === 'not-published' && /permits no remote effect/.test(c.reason) && G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim() === before, `a manual policy: ${JSON.stringify(c)}`);
+  // ---- K2 (design D5): an origin that is not a GitHub repository. The gh stub names no repository under `noRepo`:
+  // D1 needs both the URL and the gh read to say "not GitHub". Cases 1-9 of design D5, then the existing cases above.
+  const GRANT = 'yes, merge it locally and push nothing';
+  const ngRun = (fx, words, env = {}) => {
+    const modes = [], cleanup = r => { modes.push(r.mode); return I.cleanupStub(); };
+    const r = withEnv({OSGK_GH: gh, ...env}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, localOnlyGrant: words, cleanup}));
+    return {...r, cleanupModes: modes};
+  };
+  // A second change on the same checkout: its completion entry names `defaultTip` as the checked default and the
+  // completion's own tree as the checked and integrated tree (the ledger alone differs, as in completionFx).
+  const secondChange = (fx, name, defaultTip) => {
+    const arch = ARCH(name), wt = join(fx.dir, `wt-${name}`);
+    G(fx.repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, defaultTip]);
+    const put = (p, t) => { mkdirSync(dirname(join(wt, p)), {recursive: true}); writeFileSync(join(wt, p), t); };
+    put(`${arch}/proposal.md`, 'p\n'); put(`${arch}/ledger.md`, 'draft\n');
+    G(wt, ['add', '-A']); G(wt, ['commit', '-qm', 'archive']);
+    const checked = treeOf(fx.repo, G(wt, ['rev-parse', 'HEAD']).trim());
+    put(`${arch}/ledger.md`, ['entry: 1', 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: archived', '',
+      '## Binding and checkpoints', `Default tip read for the practice archive: ${defaultTip}; for the last pre-integration check: ${defaultTip}.`, '',
+      '## Pre-integration check', `Integrated tree ${checked} (checked tree ${checked}): pre-integration check: pass on tree ${checked}`, ''].join('\n'));
+    G(wt, ['add', '-A']); G(wt, ['commit', '-qm', 'completion']);
+    return {name, completion: G(wt, ['rev-parse', 'HEAD']).trim(), checked, wt};
+  };
+  // case 1: no grant — the stop names the cause and the route, and nothing moves (local or remote)
+  setGh({noRepo: true});
+  let nf = pubFx('pb-ng1'), nr = run(nf);
+  expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /is not a GitHub repository/.test(nr.reason) && /--route archived --approval/.test(nr.reason) && !/local-only grant: not used/.test(I.renderIntegrate(nr))
+    && remoteMain(nf) === nf.def && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def, `case 1, not GitHub with no grant: ${nr.code} ${nr.reason}`);
+  // case 2: the grant — the local merge with the owner's words in its trailer; nothing pushed; the cleanup ran local-only
+  nf = pubFx('pb-ng2'); nr = ngRun(nf, GRANT);
+  const ngParents = nr.merge ? G(nf.repo, ['show', '-s', '--format=%P', nr.merge]).trim() : '';
+  const ngMsg = nr.merge ? G(nf.repo, ['show', '-s', '--format=%B', nr.merge]) : '';
+  expect(p, nr.status === 'integrated' && nr.mode === 'local-only' && nr.publication === 'none (local-only, owner grant)' && ngParents === `${nf.def} ${nf.completion}`
+    && new RegExp(`^Osgk-Local-Only-Grant: ${GRANT}$`, 'm').test(ngMsg) && /^Osgk-From: integrate$/m.test(ngMsg) && new RegExp(`^Osgk-Completion: ${nf.completion}$`, 'm').test(ngMsg)
+    && remoteMain(nf) === nf.def && G(nf.repo, ['rev-parse', 'main']).trim() === nr.merge && nr.cleanupModes.join() === 'local-only' && /no remote verification is claimed/.test(nr.reason),
+    `case 2, the granted local merge: ${nr.status} ${nr.code} ${nr.reason} ${nr.publication} [${nr.cleanupModes}] ${ngParents}`);
+  // case 3: a grant that is empty or only whitespace is no grant
+  for (const words of ['', ' \t  ']) {
+    nf = pubFx(`pb-ng3-${words.trim().length}`); nr = ngRun(nf, words);
+    expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /is not a GitHub repository/.test(nr.reason) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+      `case 3, a blank grant ${JSON.stringify(words)}: ${nr.code} ${nr.reason}`);
+  }
+  // case 4: a grant never bypasses pull-request or incompatible
+  for (const [what, rules] of [['pull-request', [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]], ['incompatible', [{type: 'required_linear_history'}]]]) {
+    setGh({protected: true, rules});
+    nf = pubFx(`pb-ng4-${what === 'pull-request' ? 'pr' : 'inc'}`); nr = ngRun(nf, GRANT);
+    expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && new RegExp(what).test(nr.reason) && !/is not a GitHub repository/.test(nr.reason)
+      && /local-only grant: not used/.test(I.renderIntegrate(nr)) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+      `case 4, a grant with ${what}: ${nr.code} ${nr.reason} ${I.renderIntegrate(nr)}`);
+  }
+  // case 5: a github.com URL whose policy read fails is not the not-GitHub cause, grant or no grant. The URL forms
+  // D1 must match, and the local path no gh repository names. The remote is a local bare through a git wrapper, so the
+  // read and the policy lookup happen without network access.
+  setGh({missing: true});
+  nf = pubFx('pb-ng5');
+  G(nf.repo, ['remote', 'set-url', 'origin', 'https://github.com/o/r.git']);
+  const ngWrap = join(dir, 'ngwrap'); mkdirSync(ngWrap, {recursive: true});
+  // the network commands reach the local bare through an insteadOf rewrite; `remote get-url` is left alone, so
+  // repositoryOf still reads the github.com URL (a rewrite of that read would turn the case into the not-GitHub one)
+  writeFileSync(join(ngWrap, 'git'), `#!/usr/bin/env node
+const {spawnSync} = require('node:child_process');
+const a = process.argv.slice(2), net = a.includes('ls-remote') || a.includes('fetch');
+const extra = net ? ['-c', ${JSON.stringify(`url.${nf.bare}.insteadOf=https://github.com/o/r.git`)}] : [];
+const r = spawnSync(${JSON.stringify(realGit)}, [...extra, ...a], {stdio: 'inherit'});
+process.exit(r.status === null ? 1 : r.status);
+`); chmodSync(join(ngWrap, 'git'), 0o755);
+  expect(p, PB.repositoryOf(nf.repo, 'origin') === 'o/r', `case 5, the https URL: ${PB.repositoryOf(nf.repo, 'origin')}`);
+  nr = ngRun(nf, GRANT, {PATH: `${ngWrap}:${process.env.PATH}`});
+  expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /unresolved/.test(nr.reason) && !/is not a GitHub repository/.test(nr.reason)
+    && /local-only grant: not used/.test(I.renderIntegrate(nr)) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+    `case 5, a github.com URL with a failing read: ${nr.code} ${nr.reason}`);
+  nf = pubFx('pb-ng5f');
+  const formSeen = ['https://github.com/o/r.git', 'git@github.com:o/r.git', 'ssh://git@github.com/o/r.git'].map(u => { G(nf.repo, ['remote', 'set-url', 'origin', u]); return PB.repositoryOf(nf.repo, 'origin'); });
+  expect(p, JSON.stringify(formSeen) === JSON.stringify(['o/r', 'o/r', 'o/r']), `case 5, the github.com URL forms: ${JSON.stringify(formSeen)}`);
+  G(nf.repo, ['remote', 'set-url', 'origin', nf.bare]);
+  expect(p, PB.repositoryOf(nf.repo, 'origin') === null && PB.githubPolicy(nf.repo, 'origin', 'main').cause === 'not-github',
+    `case 5, a local URL no gh names: ${JSON.stringify(PB.githubPolicy(nf.repo, 'origin', 'main'))}`);
+  // case 6: a GitHub repository under direct-eligible publishes as today, and the grant is reported unused
+  setGh({});
+  nf = pubFx('pb-ng6'); nr = ngRun(nf, GRANT);
+  expect(p, nr.status === 'integrated' && nr.mode === 'publishing' && nr.publication === 'verified' && remoteMain(nf) === nr.merge && G(nf.repo, ['rev-parse', 'main']).trim() === nr.merge
+    && /local-only grant: not used/.test(I.renderIntegrate(nr)), `case 6, a grant with a GitHub repository: ${nr.status} ${nr.code} ${nr.reason} ${nr.publication}`);
+  // case 8: two granted changes in a row, then a repeat of the second (D4a keeps the second from stopping default-moved)
+  setGh({noRepo: true});
+  const nf8 = pubFx('pb-ng8');
+  G(nf8.repo, ['fetch', '-q', 'origin']); G(nf8.repo, ['remote', 'set-head', 'origin', 'main']);
+  expect(p, QD(nf8.repo).ref === 'refs/remotes/origin/main', `case 8, the qualified default with origin/HEAD set: ${QD(nf8.repo).ref}`);
+  const nr1 = ngRun(nf8, GRANT);
+  const CS = await kmod('bin/lib/complete-steps.mjs');
+  const rec8 = typeof CS.checkedDefaultOf === 'function' ? CS.checkedDefaultOf(nf8.repo, 'refs/remotes/origin/main') : null;
+  expect(p, nr1.status === 'integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr1.merge && remoteMain(nf8) === nf8.def && rec8 === nr1.merge,
+    `case 8, the first granted change and the checked default: ${nr1.status} ${nr1.code} ${nr1.reason} / checked ${rec8} not ${nr1.merge}`);
+  if (typeof CS.checkedDefaultOf === 'function') {
+    const nc2 = secondChange(nf8, 'ng-two', rec8);
+    const nr2 = ngRun({...nf8, name: nc2.name, completion: nc2.completion}, GRANT);
+    expect(p, nr2.status === 'integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr2.merge && remoteMain(nf8) === nf8.def,
+      `case 8, the second granted change: ${nr2.status} ${nr2.code} ${nr2.reason}`);
+    const nr3 = ngRun({...nf8, name: nc2.name, completion: nc2.completion}, GRANT);
+    expect(p, nr3.status === 'already-integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr2.merge, `case 8, the repeat after the merge: ${nr3.status} ${nr3.code} ${nr3.reason}`);
+  }
+  // cases 7 and 9 through the archived route: a full change.complete fixture on a not-GitHub origin
+  const CP = await kmod('bin/lib/complete.mjs'), ACm = await kmod('bin/action.mjs'), realOpenspecCli = realOpenspec();
+  if (!(CP && ACm && realOpenspecCli)) { pending.push('the K2 route cases (7, 9): change.complete needs the pinned OpenSpec 1.14.1 runtime'); return p; }
+  const DESIGNC = '# Design\n\n## Self-check\nChecked.\n';
+  const routeFixture = async nm => {
+    const fx = build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGNC}});
+    const bare = join(fx.dir, 'remote.git');
+    execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]);
+    G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+    appendFileSync(join(fx.wt, `openspec/changes/${nm}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\n`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`);
+    fx.commit(fx.wt, {}, "test: the owner's yes");
+    const s = await completeSession(fx, realOpenspecCli); s.env.OSGK_GH = gh;
+    ACm.start({action: 'change.complete', slug: nm, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
+    const step = async id => { const a = CP.admitComplete({place: fx.place, name: nm, env: s.env}); return a.ok ? await (await kmod('bin/lib/complete-steps.mjs')).runStep({ad: a, repo: fx.repo, name: nm, step: id, defaultRef: 'main', env: s.env}) : {refused: a.message}; };
+    for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await step(id); expect(p, x.ok, `${nm} ${id}: ${x.message ?? x.refused}`); }
+    const goArchived = words => { try { return ACm.route({action: 'change.complete', routeName: 'archived', ownerWords: words ?? null, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+    return {...fx, bare, goArchived};
+  };
+  // case 7: the CLI stops without the grant and integrates with it, making no second completion commit
+  setGh({noRepo: true});
+  const nf7 = await routeFixture('nl-ok');
+  let nr7 = nf7.goArchived();
+  const made7 = nr7.commit;
+  expect(p, made7 && nr7.exit === 1 && /integration stopped \(policy/.test(nr7.output ?? '') && /is not a GitHub repository/.test(nr7.output ?? '') && /--route archived --approval/.test(nr7.output ?? '')
+    && G(nf7.wt, ['rev-parse', 'HEAD']).trim() === made7 && G(nf7.repo, ['rev-parse', 'main']).trim() === nf7.def && G(nf7.bare, ['rev-parse', 'refs/heads/main']).trim() === nf7.def,
+    `case 7, the archived route without a grant: ${nr7.error ?? nr7.output}`);
+  nr7 = nf7.goArchived(GRANT);
+  expect(p, !nr7.commit && nr7.exit === 0 && /no second commit/.test(nr7.output ?? '') && nr7.integrate?.status === 'integrated' && G(nf7.wt, ['rev-parse', 'HEAD']).trim() === made7
+    && G(nf7.repo, ['rev-parse', 'main']).trim() === nr7.integrate?.merge && G(nf7.bare, ['rev-parse', 'refs/heads/main']).trim() === nf7.def
+    && made7 && new RegExp(`^Osgk-Local-Only-Grant: ${GRANT}$`, 'm').test(G(nf7.repo, ['show', '-s', '--format=%B', nr7.integrate?.merge ?? made7])),
+    `case 7, the grant through the archived route: ${nr7.error ?? nr7.output}`);
+  // case 9: a dirty primary with a grant and a not-GitHub remote is refused before the completion commit (D4b)
+  const nf9 = await routeFixture('nl-dirty');
+  const tracked9 = G(nf9.repo, ['ls-files']).trim().split('\n')[0], keep9 = readFileSync(join(nf9.repo, tracked9), 'utf8'), head9 = G(nf9.wt, ['rev-parse', 'HEAD']).trim(), status9 = G(nf9.wt, ['status', '--porcelain']);   // the steps' uncommitted results stand before the route
+  writeFileSync(join(nf9.repo, tracked9), keep9 + 'dirt\n');
+  const nr9 = nf9.goArchived(GRANT);
+  expect(p, /^primary-dirty \(stop\)/.test(nr9.error ?? '') && G(nf9.wt, ['rev-parse', 'HEAD']).trim() === head9 && G(nf9.repo, ['rev-parse', 'main']).trim() === nf9.def
+    && G(nf9.wt, ['status', '--porcelain']) === status9, `case 9, the grant with a dirty primary: ${nr9.error ?? nr9.output}`);
+  writeFileSync(join(nf9.repo, tracked9), keep9);
   return p;
 });
 

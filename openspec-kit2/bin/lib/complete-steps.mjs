@@ -19,6 +19,7 @@ import {archive as archiveChange, render as renderArchive} from '../openspec-arc
 import {inventoryAtHead} from '../link-inventory.mjs';
 import {readTasks} from './chain.mjs';
 import {spawnSync} from 'node:child_process';
+import {repositoryOf} from './publish.mjs';
 
 export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -34,7 +35,17 @@ export function archiveState(wt, name) {
   return {active, archived: !active && folders.length === 1 ? folders[0] : null, folders};
 }
 export const ledgerPath = (wt, name) => { const s = archiveState(wt, name); return s.active ? `openspec/changes/${name}/ledger.md` : s.archived ? `${s.archived}/ledger.md` : null; };
-const defaultTipOf = (repo, defaultRef) => revParse(repo, defaultRef);
+// K2 (design D4a): the default the check is made against and recorded. Normally the qualified default's tip. On a remote that is
+// not a GitHub repository (repositoryOf is null) nothing publishes, so a granted local merge leaves the local default ahead of
+// the remote-tracking one: then the local default is the checked default, when it contains the remote-tracking tip. A diverged
+// local default keeps today's record.
+export function checkedDefaultOf(repo, defaultRef, remote = 'origin') {
+  const tip = revParse(repo, defaultRef), m = new RegExp(`^refs/remotes/${remote}/(.+)$`).exec(defaultRef);
+  if (!m || !tip || repositoryOf(repo, remote) !== null) return tip;
+  const local = revParse(repo, `refs/heads/${m[1]}`);
+  return local && isAncestor(repo, tip, local) ? local : tip;
+}
+const defaultTipOf = (repo, defaultRef) => checkedDefaultOf(repo, defaultRef);
 // The saved practice result that stands for the current tips: the change's HEAD, the worktree's tree when it was checked and the default's tip.
 export function currentPractice(wt, name, defaultTip) {
   const p = Store.load(wt, name, 'practice');

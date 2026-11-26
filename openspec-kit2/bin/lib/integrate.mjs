@@ -144,8 +144,11 @@ const result = (o, extra = {}) => ({schema: SCHEMA, status: 'stopped', name: o.n
 const stop = (r, code, kind, reason) => Object.assign(r, {status: 'stopped', code: `${code} (${kind})`, reason});
 
 // osgk integrate <name> --completion <commit>. opts: {repo, name, completion, env, remote, cleanup}.
-export function integrate({repo, name, completion, env = process.env, remote = 'origin', me = null, protectedPaths = [], startup = true, sessions, cleanup = operationCleanup({repo, name, env, me, protectedPaths, startup, sessions, remote})}) {
+export function integrate({repo, name, completion, localOnlyGrant = null, env = process.env, remote = 'origin', me = null, protectedPaths = [], startup = true, sessions, cleanup = operationCleanup({repo, name, env, me, protectedPaths, startup, sessions, remote})}) {
   const r = result({name, completion});
+  // K2 (design D3): the owner's words, whitespace collapsed; empty is no grant. Used only on a not-GitHub remote.
+  const grant = typeof localOnlyGrant === 'string' ? localOnlyGrant.replace(/\s+/g, ' ').trim() : '';
+  if (grant) r.grant = {words: grant, used: false, why: 'the policy read found a GitHub repository that permits a direct publish'};
   try {
     if (!NAME.test(name ?? '')) return stop(r, 'usage', 'retry-safe', 'a change name is needed');
     if (!EXACT.test(completion ?? '') || revParse(repo, completion) !== completion) return stop(r, 'usage', 'retry-safe', 'the exact 40-character completion commit is needed');
@@ -153,6 +156,7 @@ export function integrate({repo, name, completion, env = process.env, remote = '
     // a repeat after the operation's cleanup removed change/<name>: only a completion already in the default passes (below)
     if (source !== completion && source !== null) return stop(r, 'source-moved', 'stop', `change/${name} is at ${short(source)}, not the completion commit ${short(completion)}; nothing was merged`);
     const md = integrationMode(repo, remote); r.mode = md.mode;
+    if (r.grant && md.mode !== 'publishing') r.grant.why = `the mode is local-only (${md.why})`;
     const def = qualifiedDefault(repo, {remote});
     if (md.mode === 'publishing') {   // task 10.1: the default is read from the remote, under the GitHub policy, before any effect
       r.defaultBranch = def.ref.replace(/^refs\/remotes\/[^/]+\/|^refs\/heads\//, '');
@@ -160,7 +164,15 @@ export function integrate({repo, name, completion, env = process.env, remote = '
       if (!r.defaultTip) return stop(r, 'default-unavailable', 'stop', `${remote} has no refs/heads/${r.defaultBranch}; nothing was merged`);
       git(repo, ['fetch', '-q', '--no-tags', remote, `+refs/heads/${r.defaultBranch}:refs/remotes/${remote}/${r.defaultBranch}`]);
       const pol = githubPolicy(repo, remote, r.defaultBranch);
-      if (pol.route !== 'direct-eligible') return stop(r, 'policy', 'stop', `github-repository-policy: ${pol.route}${pol.problems?.length ? ` (${pol.problems.join('; ')})` : ''}; nothing was merged`);
+      if (pol.route !== 'direct-eligible') {
+        const said = `github-repository-policy: ${pol.route}${pol.problems?.length ? ` (${pol.problems.join('; ')})` : ''}; nothing was merged`;
+        if (pol.cause !== 'not-github') { if (r.grant) r.grant.why = `the policy read is ${pol.route}, not a not-GitHub remote`; return stop(r, 'policy', 'stop', said); }
+        if (!grant) return stop(r, 'policy', 'stop', `${said}. The owner may grant a local-only integration: it merges into the local ${r.defaultBranch} and pushes nothing. Only on the owner's yes, run ./osgk change.complete --change ${name} --route archived --approval "<the owner's words>".`);
+        // D4: the grant applies. Every later read uses the local default, before the idempotent-repeat check.
+        r.mode = 'local-only'; r.grant.used = true; r.grant.why = `remote ${remote} is not a GitHub repository`;
+        r.defaultTip = revParse(repo, `refs/heads/${r.defaultBranch}`);
+        if (!r.defaultTip) return stop(r, 'default-unavailable', 'stop', `there is no local ${r.defaultBranch} to merge into; nothing was merged`);
+      }
     } else if (!def.ref.startsWith('refs/heads/')) return stop(r, 'default-unavailable', 'stop', `${md.why}, and the default ${def.ref} is not a local branch; nothing was merged`);
     else { r.defaultBranch = def.ref.slice(11); r.defaultTip = revParse(repo, def.ref); }
     // The idempotent repeat: the completion is already in the default.
@@ -185,7 +197,7 @@ export function integrate({repo, name, completion, env = process.env, remote = '
     const changedPaths = git(repo, ['diff', '--no-renames', '--name-only', '-z', r.defaultTip, it.tree, '--']).split('\0').filter(Boolean);
     const unlisted = changedPaths.filter(p => !ip.paths.includes(p));   // literal string comparison, never a pathspec
     if (unlisted.length) return stop(r, 'scope', 'stop', `paths the merge changes that integrate-paths does not report: ${unlisted.join(', ')}; nothing was merged`);
-    if (md.mode === 'publishing') {
+    if (r.mode === 'publishing') {
       const pm = publishMerge({repo, remote, defaultBranch: r.defaultBranch, completion, oldTip: r.defaultTip, tree: it.tree, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}`});
       Object.assign(r, {publication: pm.publication, merge: pm.merge ?? null});
       if (pm.status !== 'integrated') return stop(r, pm.code, 'stop', pm.reason);
@@ -198,10 +210,11 @@ export function integrate({repo, name, completion, env = process.env, remote = '
       else if (rc?.result === 'deleted') r.remoteBranch = {remote, branch: `change/${name}`, tip: null, result: 'deleted', reason: rc.reason};
       return r;
     }
-    const li = localIntegrate({repo, defaultBranch: r.defaultBranch, completion, expectedDefault: ce.checkedDefault, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}`});
+    const li = localIntegrate({repo, defaultBranch: r.defaultBranch, completion, expectedDefault: ce.checkedDefault, message: `Merge change/${name} (change.complete)\n\nOsgk-From: integrate\nOsgk-Completion: ${completion}${r.grant?.used ? `\nOsgk-Local-Only-Grant: ${r.grant.words}` : ''}`});
     if (li.status !== 'integrated') { const code = /^(primary-dirty|default-moved)/.exec(li.reason)?.[1] ?? 'not-merged'; return stop(r, code, 'stop', li.reason); }
     if (git(repo, ['rev-parse', `${li.merge}^{tree}`]).trim() !== it.tree) return stop(r, 'unverified', 'stop', `the merge ${short(li.merge)} has a tree other than the checked integrated tree; ${r.defaultBranch} was moved to it: inspect it`);
-    Object.assign(r, {status: 'integrated', merge: li.merge, moved: li.moved, holder: li.holder, publication: 'none (local-only)', reason: `merged ${short(completion)} into ${r.defaultBranch} as ${short(li.merge)} (parents ${short(li.before)} then ${short(completion)}); ${md.why}; no remote verification is claimed`});
+    Object.assign(r, {status: 'integrated', merge: li.merge, moved: li.moved, holder: li.holder, publication: r.grant?.used ? 'none (local-only, owner grant)' : 'none (local-only)',
+      reason: `merged ${short(completion)} into ${r.defaultBranch} as ${short(li.merge)} (parents ${short(li.before)} then ${short(completion)}); ${r.grant?.used ? `the owner's local-only grant (${r.grant.words}) on ${r.grant.why}` : md.why}; no remote verification is claimed`});
     r.cleanup = cleanup(r);
     return r;
   } catch (e) { return stop(r, 'error', 'stop', e.message.split('\n')[0]); }
@@ -212,5 +225,5 @@ export function renderIntegrate(r) {
     ...(r.defaultBranch ? [`default ${r.defaultBranch} at ${r.defaultTip}${r.checkedDefault ? ` (checked ${r.checkedDefault})` : ''}`] : []),
     ...(r.merge ? [`merge ${r.merge}${r.moved ? `, moved by ${r.moved}${r.holder ? ` in ${r.holder}` : ''}` : ''}`] : []),
     ...(r.paths.length ? [`paths (${r.paths.length}): ${r.paths.join(', ')}`] : []),
-    `publication: ${r.publication}`, ...(r.remoteBranch ? [`remote ${r.remoteBranch.remote} ${r.remoteBranch.branch}${r.remoteBranch.tip ? ` at ${r.remoteBranch.tip}` : ''}: ${r.remoteBranch.result}; ${r.remoteBranch.reason}`] : []), ...(r.cleanup ? [r.cleanup.schema ? renderCleanup(r.cleanup) : `branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
+    `publication: ${r.publication}`, ...(r.grant ? [`local-only grant: ${r.grant.used ? `used (${r.grant.why})` : `not used (${r.grant.why})`}`] : []), ...(r.remoteBranch ? [`remote ${r.remoteBranch.remote} ${r.remoteBranch.branch}${r.remoteBranch.tip ? ` at ${r.remoteBranch.tip}` : ''}: ${r.remoteBranch.result}; ${r.remoteBranch.reason}`] : []), ...(r.cleanup ? [r.cleanup.schema ? renderCleanup(r.cleanup) : `branch-cleanup: ${r.cleanup.status}${r.cleanup.reason ? ` (${r.cleanup.reason})` : ''}`] : [])].join('\n');
 }

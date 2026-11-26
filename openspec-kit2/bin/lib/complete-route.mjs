@@ -15,6 +15,7 @@ import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPasse
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
 import {qualifiedDefault} from './project.mjs';
+import {repositoryOf} from './publish.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 
 const short = c => (c ?? 'none').slice(0, 9);
@@ -72,7 +73,8 @@ function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = pro
 }
 
 // The archived route. opts: {place, name, slug, label, r, dec, me, env, defaultRefOf}.
-export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions}) {
+export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null}) {
+  const localOnlyGrant = String(ownerWords ?? '').replace(/\s+/g, ' ').trim();
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
   const wt = ad.wt, def = qualifiedDefault(repo);
@@ -94,12 +96,12 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       if (ideas.refused) return refuse(/^follow-up-moved/.test(ideas.refused) ? 'follow-up-moved' : 'ideas-not-committed', 'retry-safe', `${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(tip)} is kept; run the route again.`);
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
-      const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions});
+      const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
       return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
     }
     // 3. primary-dirty, under a local-only policy, before any commit (safeguard 3)
-    if (integrationMode(repo).mode === 'local-only') {
-      const h = holderOf(repo, def.ref.replace(/^refs\/heads\//, '')), dirty = h && holderUnclean(h);
+    if (integrationMode(repo).mode === 'local-only' || (localOnlyGrant && repositoryOf(repo, 'origin') === null)) {   // K2 D4b: a grant on a not-GitHub remote ends in the same fast-forward
+      const h = holderOf(repo, def.ref.replace(localOnlyGrant ? /^refs\/(?:heads|remotes\/[^/]+)\// : /^refs\/heads\//, '')), dirty = h && holderUnclean(h);
       if (dirty) return refuse('primary-dirty', 'stop', `${dirty}; under a local-only policy integration fast-forwards it, so it must be clean before the completion commit. Nothing was committed.`);
     }
     // 4. scope, then no-check-record
@@ -114,7 +116,7 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
     const out = [`committed the completion commit ${made} on change/${name}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`];
     const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
     if (ideas.refused) return {output: [...out, `${/^follow-up-moved/.test(ideas.refused) ? '' : 'ideas-not-committed (retry-safe): '}${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(made)} is kept; run ./osgk change.complete --route archived again: it resumes from the ideas commit.`].join('\n'), exit: 1, commit: made};
-    const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions});
+    const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
     out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env}));
     return {output: out.join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: made, integrate: ir};
   };

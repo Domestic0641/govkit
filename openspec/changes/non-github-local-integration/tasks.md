@@ -4,16 +4,16 @@
 
 ## 1. The fix and its no-model cases
 
-- [ ] 1.1 Write design D5's cases 1–9 in `K/bin/check-complete.mjs`, beside group 19's `pubFx` cases, with a stub `gh` (`OSGK_GH`). Run them against the unfixed code and record which fail. Proof: the run's output in evidence.
-- [ ] 1.2 Add D1's `cause: 'not-github'` to `githubPolicy` and the URL forms to `repositoryOf` (`K/bin/lib/publish.mjs`). Proof: D5 cases 1 and 5 distinguish the two causes. Depends on: 1.1.
-- [ ] 1.3 Add D2's stop text and D3/D4's grant to `integrate` (`K/bin/lib/integrate.mjs`): `localOnlyGrant`, the local default read, `localIntegrate` with the three trailers, `mode: 'local-only'`, the publication value and the "not used" report line. Proof: D5 cases 1–6 pass. Depends on: 1.2.
-- [ ] 1.3a Add D4a's checked default to `links-and-integration-check` (`K/bin/lib/complete-steps.mjs`) and D4b's primary-dirty condition to `archivedRoute`. Proof: D5 cases 8 and 9 pass. Depends on: 1.3.
-- [ ] 1.4 Pass `--approval` from `action.mjs` through `archivedRoute` (both of its `integrate` calls) as D3 says. Proof: D5 case 7 passes, with no second completion commit. Depends on: 1.3a.
-- [ ] 1.5 Run `node K/bin/check-complete.mjs` (every group, the existing `pull-request`, `incompatible` and 8.4 cases included), `node K/bin/check-all.mjs`, `node K/bin/check-server.mjs` and `node K/bin/trace.mjs check`. Proof: 0 problems in each. Depends on: 1.4.
+- [x] 1.1 Write design D5's cases 1–9 in `K/bin/check-complete.mjs`, beside group 19's `pubFx` cases, with a stub `gh` (`OSGK_GH`). Run them against the unfixed code and record which fail. Proof: the run's output in evidence.
+- [x] 1.2 Add D1's `cause: 'not-github'` to `githubPolicy` and the URL forms to `repositoryOf` (`K/bin/lib/publish.mjs`). Proof: D5 cases 1 and 5 distinguish the two causes. Depends on: 1.1.
+- [x] 1.3 Add D2's stop text and D3/D4's grant to `integrate` (`K/bin/lib/integrate.mjs`): `localOnlyGrant`, the local default read, `localIntegrate` with the three trailers, `mode: 'local-only'`, the publication value and the "not used" report line. Proof: D5 cases 1–6 pass. Depends on: 1.2.
+- [x] 1.3a Add D4a's checked default to `links-and-integration-check` (`K/bin/lib/complete-steps.mjs`) and D4b's primary-dirty condition to `archivedRoute`. Proof: D5 cases 8 and 9 pass. Depends on: 1.3.
+- [x] 1.4 Pass `--approval` from `action.mjs` through `archivedRoute` (both of its `integrate` calls) as D3 says. Proof: D5 case 7 passes, with no second completion commit. Depends on: 1.3a.
+- [x] 1.5 Run `node K/bin/check-complete.mjs` (every group, the existing `pull-request`, `incompatible` and 8.4 cases included), `node K/bin/check-all.mjs`, `node K/bin/check-server.mjs` and `node K/bin/trace.mjs check`. Proof: 0 problems in each. Depends on: 1.4.
 
 ## 2. Kit text
 
-- [ ] 2.1 Add D6's Definition sentence, Effects clause and Kit source sentence to `integrate` in `K/framework.md`, and change the `integrate` row in `K/README.md`. Do D6's trace steps in every case: placement, "New text" rows citing K2, this design, v1's local-only route and the owner decision. Proof: `trace.mjs check` reports 0 problems; `check-all` passes; `node K/bin/render.mjs --sizes` reports every card and reference `ok`. Depends on: 1.5.
+- [x] 2.1 Add D6's Definition sentence, Effects clause and Kit source sentence to `integrate` in `K/framework.md`, and change the `integrate` row in `K/README.md`. Do D6's trace steps in every case: placement, "New text" rows citing K2, this design, v1's local-only route and the owner decision. Proof: `trace.mjs check` reports 0 problems; `check-all` passes; `node K/bin/render.mjs --sizes` reports every card and reference `ok`. Depends on: 1.5.
 - [ ] 2.2 Commit groups 1 and 2 on `change/non-github-local-integration`. This commit is the K the live run tests. Record its hash. Depends on: 2.1.
 
 ## 3. The v2 re-run `u-l1` (recorded as `v2-2`)

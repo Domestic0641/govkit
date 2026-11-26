@@ -350,7 +350,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const done = action === 'change.complete';
   if (done && r.name === 'archived') {   // C6 D1: the archived route, under the completion lock
-    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find});
+    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find, ownerWords});
     if (ar.refusal) throw new Refusal(ar.refusal);
     return ar;
   }

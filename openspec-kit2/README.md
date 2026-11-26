@@ -243,7 +243,7 @@ Commands:
   integration-check      run the project's declared pre-integration check on one tree, or reuse a matching practice pass
   branch-cleanup         remove a merged branch and its worktree on the operation's or the owner's release, and list the rest; --dry-run is the inventory
   cleanup                list the leftovers (branches, worktrees, sessions of closed targets, orphaned follow-ups, proposed ideas) with one recommendation each; read-only
-  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout
+  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout or, on the owner's grant, locally when the remote is not GitHub
   checkpoint-publish     publish a topic checkpoint or the ideas branch under the publication policy and read it back
   github-repository-policy the GitHub repository's effective integration policy for a branch, through gh; read-only
   project-context        the project inventory and context

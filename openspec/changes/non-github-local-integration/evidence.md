@@ -1,0 +1,39 @@
+# Evidence: non-github-local-integration
+
+## 1.1 D5 cases 1–9 against the unfixed code
+
+Kept the partial work of the stopped executor 098321ad after review: it follows D5 (cases 1–9, stub `gh` via `OSGK_GH` with a `noRepo` switch, added at the end of group 19 in `openspec-kit2/bin/check-complete.mjs`). One detail beyond the design: case 8 reads the checked default through a new `checkedDefaultOf(repo, ref)` export of `complete-steps.mjs`, which task 1.3a must add.
+
+Command: `node openspec-kit2/bin/check-complete.mjs --only=19` on the unfixed code (re-run by this executor; matches `evidence/group19-before-fix.log`): `1 groups, 14 problems`.
+
+Failing before the fix (14 problem lines): cases 1, 2, 3 (both blank forms), 4 (pull-request, incompatible: the reason lacks the new "not used" line), 5 (the `ssh://` URL form gives null; a local URL has no `cause`), 6 (no `mode` field yet), 8 (no `checkedDefaultOf`), 7 and 9 (the route runs through to the unfixed stop).
+
+## 1.2 `cause: 'not-github'` and the URL forms (`publish.mjs`)
+
+`repositoryOf` now matches `ssh://git@github.com/…`; `githubPolicy` returns `cause: 'not-github'` only when `repositoryOf` is null and the URL does not contain `github.com`. Group 19 re-run: 14 → 10 problems. Case 5's URL-forms line and the local-URL cause line now pass; case 5's failing-read line still fails only for the missing "local-only grant: not used" report line (task 1.3).
+
+## 1.3 The stop text and the granted local merge (`integrate.mjs`)
+
+Added: `localOnlyGrant` (whitespace-collapsed, empty = none), D2's stop text for `cause: 'not-github'`, the switch to the local default before the repeat check, the `Osgk-Local-Only-Grant` trailer, `mode: 'local-only'`, `publication: 'none (local-only, owner grant)'`, and the report line `local-only grant: used|not used (why)`. Group 19 re-run: 10 → 3 problems; cases 1–6 pass; cases 7, 8, 9 remain (tasks 1.3a, 1.4).
+
+## 1.3a The checked default and the primary-dirty condition
+
+`complete-steps.mjs`: new export `checkedDefaultOf(repo, ref, remote)` (the local default when `repositoryOf` is null and the local default contains the remote-tracking tip, else the qualified default's tip); `defaultTipOf` now calls it, so the practice archive, the check step and the links step all use the same default (identical to before for every GitHub remote). `complete-route.mjs`: the pre-commit `primary-dirty` check also runs when a grant is given and `repositoryOf` is null; with a grant it strips a `refs/remotes/<remote>/` prefix to find the holder (without a grant the lookup is unchanged). Group 19 re-run: 3 → 2 problems; case 8 passes (first and second granted merge, then `already-integrated`). Cases 7 and 9 remain for 1.4 (the route has no words yet).
+
+## 1.4 `--approval` through the archived route (`action.mjs` line 353)
+
+`routeChange` now passes `ownerWords` to `archivedRoute`, which passes the collapsed words to both `integrate` calls. Two test corrections found while running cases 7 and 9 (both mine to fix, in the cases the previous executor wrote): case 7 read the grant trailer from the completion commit, but it is on the merge (`nr7.integrate.merge`); case 9 required the change's worktree to be clean, but the steps' uncommitted results stand there before the route, so it now requires the worktree status to be unchanged by the refused route. Group 19 re-run: `1 groups, 0 problems, 47.7 s` (cases 1–9 and every existing case).
+
+## 1.5 The full checks on the fixed code
+
+- `node openspec-kit2/bin/check-complete.mjs`: `21 groups, 0 problems, 337.2 s` (group 19 included, with the existing `pull-request`, `incompatible` and 8.4 cases).
+- `node openspec-kit2/bin/check-all.mjs`: `total 469.2 s on 4 cores, no failures`, exit 0 (every suite line `0 problems`).
+- `node openspec-kit2/bin/check-server.mjs`: `0 problems`.
+- `node openspec-kit2/bin/trace.mjs check`: `0 problems`.
+
+## 2.1 Kit text and trace
+
+- `openspec-kit2/framework.md`, `integrate`: the Definition "How it integrates" gains D6's sentence (not-GitHub cause, the owner's grant through `--approval`, the `Osgk-Local-Only-Grant` trailer, `pull-request` / `incompatible` / other unresolved still stop); **Effects** gains the local-grant clause; **Kit source** gains one sentence citing roadmap item K2, this change, v1's local-only route (the two v1 paths, at `main@c2c5c5aa8`) and the owner's launch approval "1" (source session `01a21820`).
+- `openspec-kit2/README.md`: the `integrate` row of the command list gains "or, on the owner's grant, locally when the remote is not GitHub". `change.complete`'s card text is unchanged.
+- **Trace placement.** `integrate` is a command (a `route` entry of the catalogue), not an action, rule, topic or fact. `trace/table/` holds sections for actions, rules, always-on topics and facts only (`grep '^## integrate' trace/table/*.md` finds none), so no "New text" row has a section to join; the sentence's source is cited in the command's own **Kit source** field, which is where the trace README's walk (link 5) sends a reader for a rule, topic or fact. No row was added.
+- `node openspec-kit2/bin/trace.mjs check`: `0 problems`. `node openspec-kit2/bin/render.mjs --sizes`: every card and reference `ok` (only the header line lacks `ok`). `node openspec-kit2/bin/check-all.mjs`: `total 498.6 s on 4 cores, no failures`, exit 0.
