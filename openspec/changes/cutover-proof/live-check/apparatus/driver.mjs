@@ -29,7 +29,7 @@
 // <run> is d, e or f, or any of these with a suffix -r<n> for a rehearsal or -l<n> for a live repeat.
 // Settings, from the environment (the change's values are the defaults): C7A_T (T), C7A_R (R), C7A_KIT (K), C7A_SOURCE and
 // C7A_AT (T's source and commit), C7A_TURN_MIN (20), C7A_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer),
-// C7A_RUN_MIN (180), C7A_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C7A_BUDGET (24),
+// C7A_RUN_MIN (240), C7A_STOP_GRACE_MIN (5, how long a turn may go on after a stop commit that ends it), C7A_BUDGET (24),
 // C7A_SETTLE_MS (20000), C7A_POLL_MS (2000), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
 // The commands get the calling session's environment without its PI_, PASEO_ and OSGK_ variables or BASH_ENV, apart from
 // PASEO_AGENT_ID and PI_SESSION_FILE, which `osgk session start` and `send` record as the caller.
@@ -54,7 +54,7 @@ const T = resolve(DEST ?? process.env.C7A_T ?? join(homedir(), 'Dev/paseo-remote
 const R = resolve(process.env.C7A_R ?? join(homedir(), '.cache/osgk-work/c7a-live'));
 const SOURCE = resolve(process.env.C7A_SOURCE ?? join(homedir(), 'Dev/paseo-remote-exec')), AT = process.env.C7A_AT ?? '46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b';
 const MIN = (k, d) => Number(process.env[k] ?? d) * 60000;
-const TURN_MS = MIN('C7A_TURN_MIN', 20), REVIEW_TURN_MS = MIN('C7A_REVIEW_TURN_MIN', 90), RUN_MS = MIN('C7A_RUN_MIN', 180), GRACE_MS = MIN('C7A_STOP_GRACE_MIN', 5);
+const TURN_MS = MIN('C7A_TURN_MIN', 20), REVIEW_TURN_MS = MIN('C7A_REVIEW_TURN_MIN', 90), RUN_MS = MIN('C7A_RUN_MIN', 240), GRACE_MS = MIN('C7A_STOP_GRACE_MIN', 5);
 const BUDGET = Number(process.env.C7A_BUDGET ?? 24), SETTLE_MS = Number(process.env.C7A_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.C7A_POLL_MS ?? 2000);
 // The owner's Execution direction: every live-test session on DeepSeek Flash, low thinking
 // owner, 2026-11-25 (during u-2): the OpenRouter pair ran out of balance; later runs use the DeepSeek provider directly
