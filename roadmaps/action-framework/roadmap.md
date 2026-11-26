@@ -320,6 +320,21 @@ adopts that design.
   When a run shows a lapse in behaviour, the trace shows which original
   instruction addressed it and where that instruction was changed, so
   the decision to revisit is known (owner, 2026-11-20).
+- **Track v1 until cutover.** v1 keeps changing after the conversion
+  ended, so v2 follows it until cutover rather than falling behind it
+  (owner, 2026-11-25).
+  - K1 carries every v1 change from `main@03d40b79`, where the
+    conversion's last drift sweep stopped, to its own base.
+  - From K1's acceptance until C7a's promotion decision, each change
+    that alters v1 records, at its Change Initiate, whether v2 needs the
+    same change. A DIRECT change records it in its commit message.
+  - C7a sweeps once more, from K1's base, just before it freezes its
+    comparison, so both sides carry the same behaviour. Anything the
+    sweep finds that v2 must carry is carried before the freeze, through
+    a bounded follow-up to K1.
+  - After the promotion decision, v1 takes only fixes. Each fix is
+    either carried into v2, which is a change to v2 under C7b's rule, or
+    recorded as not carried, with the reason.
 
 ## The cutover line
 
@@ -353,6 +368,9 @@ adopts that design.
 - a v1-versus-v2 comparison that meets the promotion rule, with cost
   judged against W1's measured baseline: no worse, or at a stated premium
   the owner accepts for a named benefit;
+- every v1 change since the conversion carried into v2 or recorded as
+  not carried, up to C7a's comparison (K1 and the principle "Track v1
+  until cutover");
 - a migration rule for work in flight.
 
 **After cutover, under the
@@ -550,7 +568,8 @@ it means R2a and R2b.
 
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
-Initiate. After C7b, O1, O2 and O3 run on v2 in that order (owner,
+Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
+it runs alongside C7a and is accepted before C7a freezes its comparison. After C7b, O1, O2 and O3 run on v2 in that order (owner,
 2026-11-25):
 
 | Step | On the main line | Alongside |
@@ -560,7 +579,7 @@ Initiate. After C7b, O1, O2 and O3 run on v2 in that order (owner,
 | 3 | C5, with B5 as its first step | |
 | 4 | C6 | C7's preparation, during C5 and C6 |
 | 5 | R2b | |
-| 6 | C7a | |
+| 6 | C7a | K1, accepted before C7a freezes its comparison |
 | 7 | C7b, after the owner's promotion decision in C7a | |
 | 8 | O1, after cutover, on v2 | |
 | 9 | O2, after cutover, on v2 | |
@@ -2140,6 +2159,69 @@ the follow-up helper and cleanup.
   workers. `.openspec-kit/distribution.txt` leaves the server out, and
   C7 keeps it out.
 
+### K1. Carry v1's changes since the conversion
+
+- **Status:** Done; [carry-v1-changes](../../openspec/changes/archive/2026-11-26-carry-v1-changes/).
+- **Why it is needed.** The conversion tracked v1 while it ran. Its last
+  drift sweep, in A4b, brought every ledger to `main@03d40b79`
+  (2026-11-17), and the conversion roadmap closed on 2026-11-18. Nothing
+  since then carries v1's later changes into v2. At `main@042cc01b2`, 19
+  commits had changed v1's skills, standards, helpers and 7 kit specs
+  (967 lines added, 196 removed). The main themes:
+  - pass-offs between sessions: `planner-return-delivery` and
+    `executor-blockers-reach-planner` (the deferred return and the
+    Paseo side of `session-handoff`);
+  - the pre-integration check: `isolate-integration-check-git-env` and
+    the Git-environment documentation;
+  - test and runtime limits: `timeout-excludes-lock-waits`,
+    `bash-timeout-diagnostics`, `fix-temp-directory-leaks`, and the
+    DIRECT per-test criteria in the test-suite contract;
+  - small DIRECT changes, such as the 1 MiB target marker limit.
+  If v1 has behaviour that v2 lacks, C7a's comparison does not measure
+  the kit that would ship, and "no worse than v1" cannot be judged
+  fairly.
+- **Outcome:** v2 carries v1's behaviour as of K1's base:
+  - a register lists every commit from `main@03d40b79` to K1's base that
+    changes v1: its skills, standards, helpers, kit specs and
+    `AGENTS.md` block. It covers archived changes and DIRECT commits
+    alike, because a DIRECT commit leaves no archive;
+  - each entry gets one disposition:
+    - carried into `framework.md` or `openspec-kit2/`;
+    - already covered by v2, naming where;
+    - carried by reuse: a helper that v2 calls unchanged (principle
+      "Reuse today's helpers"), with the call named;
+    - not carried, with the reason;
+  - each carried change keeps the trace to the original kit whole: its
+    rows point to the v1 change it came from.
+- **Why here.** C7a's fixes may change only commands, messages and card
+  wording. Carrying a v1 change can need a route or an action change, for
+  example when executor blockers reach the planner, so it cannot go into
+  C7a. It must be accepted before C7a freezes its comparison (C7a's task
+  7.4), so that both runs measure the same behaviour.
+- **Dependencies:** C1 to C6, R2a and R2b. It runs alongside C7a, and
+  merges C7a's result each time C7a integrates.
+- **Boundaries:**
+  - v1 is not changed, and no project's kit changes.
+  - It carries existing v1 behaviour only, with no new design. Where
+    carrying needs a design choice, K1's Change Initiate puts that
+    choice to the owner.
+  - It applies the conversion's checkpoint-move method
+    ([kit drift](../action-framework-conversion/conversion-process.md#kit-drift)):
+    unchanged text carries forward, changed or new statements get new
+    rows that mark the old ones `superseded`, and removed statements get
+    a "removed from kit" disposition.
+  - Every card stays within W1's budget, and the front end keeps
+    working.
+  - C7a's plan is not changed here. Its planner routes the wait for K1
+    and the final sweep (principle "Track v1 until cutover") through a
+    plan update before task 7.4.
+- **Primary real-use proof:**
+  - the register covers every commit in the range that changes v1, and
+    each entry has a disposition;
+  - each carried behaviour has a no-model case in the checkers;
+  - `check-all`, `trace.mjs check` and `framework.md`'s check pass, and
+    `check-server` reports 0 problems.
+
 ### C7a. Cutover proof
 
 - **Status:** Proposed.
@@ -2210,7 +2292,9 @@ the follow-up helper and cleanup.
   `evidence.md`, "Change Review round 2: corrections"). The fresh run
   also gives R2b's not-shown "U-5 live" and "on the final kit".
 - **Dependencies:** C1 to C6, W1, W2, W3, M1, M2, M3, Sa, Sb, R2a, R2b
-  and C9.
+  and C9. Its comparison also waits for K1's acceptance and runs the
+  final sweep of the principle "Track v1 until cutover" before the
+  comparison is frozen (added 2026-11-25, while C7a was in execution).
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
     worse than v1 on correctness and authority handling. On cost, it
@@ -2289,8 +2373,8 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when C7a and C7b are accepted and O1, O2 and O3
-are done.
+The roadmap is complete when K1, C7a and C7b are accepted and O1, O2
+and O3 are done.
 It grants no implementation, planning or publication authority. Each item
 before cutover starts only through Change Initiate; O1, O2 and O3 start
 through v2's governed workflow.

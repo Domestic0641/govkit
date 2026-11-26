@@ -187,3 +187,12 @@ From the kit's text, recorded per group in the distillation (`departure:`): the 
 - **Q4.** Whether `review.dispose` should `Ref` the `open-items` fact by id: the preamble declares it as a fact every command observes, but no Facts item carries it, so no step can cite it (tooling, for the frame or C1).
 - **Q5.** Whether the `resume` route's target can be expressed for the tool (D4; C1).
 - **Q6.** Whether `review.delivery` should also `Ref` `openspec-apply-instructions` as a helper on `read-delivery`; the command observes `plan.progress`, so the draft names the fact and not the helper.
+
+## Added by carry-v1-changes (03d40b79 → 26f6c0f43)
+
+Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit made after the conversion read it. The register is `conversion/drift/register.md`, section "Drift register: 03d40b79 → 26f6c0f43". Each line below was added to `openspec-kit2/framework.md` or its trace in that change, and the row names where it came from. The draft text above was not rewritten.
+
+| Added line | Where | New ledger rows (replaced rows) | Why |
+| --- | --- | --- | --- |
+| (k) per-test criteria, and the finding for a large test the tasks do not name | `review.planning`, step `plan-faithful` | review R796a; change R475c, R476c (no row replaced) | Carried from the original kit's test-suite contract, less the review threshold and its recorded reason (owner decision of 2026-11-26, design D10; review R796b); the `Allowed large test:` line is in the plan's tasks, adapted by owner decision of 2026-11-26 (design D3). |
+| (k) per-test criteria on every added or changed test, and the finding for an unplanned large test | `review.delivery`, step `review-delivery` | review R795a; execute R476c, R477a (no row replaced) | The review applies the project's criteria; the threshold and reasons are not carried (design D10; review R795b); `review.dispose` routes the finding to `change.execute`, so nothing is deleted (design D3, D4). |

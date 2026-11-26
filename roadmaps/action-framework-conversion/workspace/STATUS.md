@@ -16,6 +16,7 @@ The complete ledger (`conversion/complete/`, change `draft-complete-workflow`)
 reads the kit at `d359e0e3`; its kit sources are identical at the change's
 worktree tip `255b6185`.
 Since A4b (2026-11) every ledger is at `main@03d40b79`; see 'Remaining drafts adopted' below.
+Since K1 (2026-11-26, change `carry-v1-changes`) every ledger is at `main@26f6c0f43`: see the register section "03d40b79 → 26f6c0f43" in `conversion/drift/register.md` and the decision log below.
 Mode of this workspace: non-normative design; owner-approved on 2026-10-18 as a
 scratch workspace outside the kit repository. Not under OSGK governance: the
 plan of record is this file, one commit per sitting, checker at zero.
@@ -2241,6 +2242,25 @@ arrive.
   one-record form is A4a's schema wording); PA32 confirmed as drafted; PA33
   written into the design and tasks rules. (13) The three readings (#20,
   #21, #28) are A3's Human Acceptance. HANDOFF #14 stays with A1 and A4.
+- 2026-11-26 (owner; conversion roadmap item K1, change `carry-v1-changes`;
+  owner words in the change's `design.md`, "Execution direction"): **v1's
+  changes since the conversion are carried.** (1) The 19 commits of
+  `03d40b79..26f6c0f43` each have one disposition in the drift register; the
+  five ledgers whose sources changed (`change`, `complete`, `execute`, `frame`,
+  `review`) are moved, `planning` has its header line only, and `change-initiate`
+  and `research` stay unmoved. (2) An unplanned large test is a finding that
+  goes for disposition, not a deletion (an execution defect or a review miss):
+  the plan names its one allowed test with the line `Allowed large test:
+  <path>` in its tasks, and `change.complete` blocks at `ready-to-archive`.
+  (3) The per-test criteria and test cleanup become statements of
+  `verification.proportionate-tests`, applied at `plan-faithful`, `do-here` and
+  `review-delivery`. The review threshold and its recorded reason are not
+  carried (owner, 2026-11-26, after Change Review round 2; design D10): v2
+  differs from v1 here until cutover, as dagster-etl also removed its per-test
+  reason rule. (4) v1's `timed-out` status is v2's `fail`
+  with the reason `timeout after <n> s`. (5) The live runs of the carried behaviour use
+  the DeepSeek pair `openrouter/deepseek/deepseek-v4.1-flash-1017`.
+
 ## Open questions (asked 2026-10-18)
 
 Q1–Q10 below are answered in the decision log (2026-10-18 and
