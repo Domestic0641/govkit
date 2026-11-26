@@ -87,3 +87,56 @@ Disposition: `carried` (the testing rule). The helper hunk is recorded in the re
 ## Group 1 end checks
 
 `node openspec-kit2/bin/check-all.mjs`: all eight checkers `ok`, `total 464.2 s on 4 cores, no failures` (no K file changed in group 1, so this is also the base's baseline). `node openspec-kit2/bin/trace.mjs check`: `0 problems`. `check-register --pending`: `0 problems`. `openspec validate carry-v1-changes --strict` passes.
+
+## 2.1 Baselines at the base
+
+**`check-mapping`** (run from W, `node bin/check-mapping.mjs <ledger>`), at `26f6c0f43` with this branch's W unchanged but for the register: `change` 0 problems, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 14, `planning` 1, `review` 0. These equal D5's numbers. The `frame` 14 include the two not-in-ledger items D5 names: `.openspec-kit/standards/harness-workspaces.md#Queued delivery` and `openspec/specs/governed-work/spec.md#Requirement: A queued return is delivered once by a detached waiter`. `research` has a `sources.txt` and no ledger (as before; `check-mapping research` reports the missing ledger).
+
+**Source diffs** (`git diff --name-only 03d40b79 26f6c0f43 -- <the paths of each sources.txt>`, headings stripped):
+
+| Ledger | Changed sources |
+|---|---|
+| `change` | `.openspec-kit/standards/testing-and-evidence.md` |
+| `complete` | `osgk-change-complete/SKILL.md`, specs `agent-action-runtime`, `change-completion` |
+| `execute` | `osgk-change-execute/SKILL.md`, `testing-and-evidence.md`, specs `agent-action-runtime`, `change-execution` |
+| `frame` | `bin/integration-check.mjs`, `bin/openspec-archive-rehearsal.mjs`, `bin/session-handoff.mjs`, `standards/harness-workspaces.md`, spec `governed-work` |
+| `review` | `osgk-change-review/SKILL.md`, `osgk-plan-review/SKILL.md`, spec `agent-action-runtime` |
+| `change-initiate`, `planning`, `research` | none |
+
+The changed ledgers are exactly D5's five (`change`, `complete`, `execute`, `frame`, `review`); `planning`, `change-initiate` and `research` have empty source diffs. No ledger changed beyond D5's five, so nothing returns to the planner.
+
+**`check-ledger` (limitation, a replaced check method).** The task and A2 name `check-ledger`, but D5 gives baselines only for `check-mapping`. `check-ledger` cannot run in W: it reads `actions/<card-id>.md`, and the `actions/` folder was retired to history (`W/README.md`; the bootstrap change's evidence, "check-ledger limitation"). Supplied with the retired cards in a temporary copy (`openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/imported/actions`), it reports about one problem per ledger row, because the ledgers' destinations use today's vocabulary and the retired cards have none of it (for example `execute` × `change-execute.run`: 507 problem lines for 472 rows; `complete` × `change-complete.integrate`: 365 for 334; `review` × `change-review.review`: 827 for 794; `change` × `change-update.revise`: 502 for 471; `frame` × `change-execute.run`: 2522 for 2476; `planning` × `change-initiate.frame-objective`: 1223 for 1259). Such counts cannot be held "within a baseline" by any addition of rows, and no earlier sweep (A4b) used it. The obligation it would prove, that every ledger row's destination is in the vocabulary and resolves, is proved by `check-mapping`, which reads the current `framework.md`; D5's baselines and bar are written for it. I use `check-mapping` against D5's baselines as the check for A2, and record this as a replaced method that proves the same obligation (the Correction boundary). I also record the temporary-copy `check-ledger` counts for the five moved ledgers before and after 2.2, as information only. Change Review should see this entry.
+
+## 2.2 The five ledgers moved (checkpoint-move method)
+
+Hunks were taken with `git diff -U0 03d40b79 26f6c0f43 -- <the paths of sources.txt>` and then limited to the headings a `sources.txt` line names (a hunk outside every named heading is not a hunk of that ledger; for example the three `agent-action-runtime` hunks lie outside the two requirements `execute`, `review` and `complete` name, so the bash-tool commits have no ledger source). The tool that did the limiting is a one-off script outside the repository; the counts are below. Each hunk got an id `K1-<ledger>-<n>` (in file order), cited in the `T=26f6c0f43` Note of the row that carries it.
+
+| Ledger | In-source hunks | New rows (first to last) | Old rows marked `superseded by … (T=26f6c0f43)` | Hunks without a cite |
+|---|---|---|---|---|
+| `change` | 13 | R472 to R485 (R475 and R476 split into pieces) | R429, R430, R431, R435, R440, R442, R450, R452, R455 | none |
+| `complete` | 12 | R335 to R346 (R335 and R340 split) | R55, R73b, R163b, R212a, R215a, R328g, R329l, R332 | none |
+| `execute` | 19 | R473 to R491 (R476 and R477 split) | R240, R241, R242, R246, R251, R253, R446a, R448, R450, R453 | none |
+| `frame` | 28 | R2477 to R2492 (R2483 split) | R2295, R2414, R2416, R2419, R2420, R2423, R2466, R2467, R2474 | none |
+| `review` | 2 | R795, R796 | none | none |
+
+A script check found every id `K1-<ledger>-1` to `K1-<ledger>-<n>` in its ledger (none missing). Per-ledger lists of what the hunks are and where they went:
+
+- **`change`** (all in `.openspec-kit/standards/testing-and-evidence.md`): 1–2 the named-claim sentence and the review-threshold record (R472, rule `verification.proportionate-tests`, D4 statement 1); 3 the two exceptions to "no Kit workflow checks it" (R473); 4 the per-size floor (R474, `left-to:project`); 5 the review threshold (R475, split: two project pieces and the rule piece, D4 statement 2); 6 large-test disposal, slow-lane record, release rule (R476–R478; the disposal split into the rule piece, two "nothing is deleted" `out-of-scope` pieces and the `plan-faithful` piece for the `Allowed large test:` line); 7–10 timeout 300/600 s, `timeout-above-ceiling`, `lockWaitSeconds` and `OSGK_LOCK_WAIT_FILE` (R479–R482, `left-to:kit-mechanics` or `command:integration-check`, already covered by C6); 11 `timed-out` (R483, with the deliberate difference: v2 reports `fail`, reason `timeout after <n> s`); 12–13 failure routing (R484, R485, `route:blocked`). The two contract rows that become kit duties (D4) are R475 and R476; they leave `left-to:project` for `rule:verification.proportionate-tests` and `action:review.planning/step:plan-faithful`.
+- **`execute`**: 1–2 the pre-archive-failure row (R487); 3 `do-here` (R488, `action:change.execute/step:do-here`); 4 the escalation sentence (R489, already covered); 5–17 the same statements as `change` 1–13 (R473–R486); 18 the cleanup duty (R491, rule, D4 statement 3); 19 the spec scenario (R490, already covered).
+- **`complete`**: 1 the step 5 large-test disposal (R335, split: the listing is an observation of `ready-to-archive`, the deletion becomes a Blocked-if routed to `route:blocked`, the disposal commit and deleted-path record are `out-of-scope` because v2 deletes nothing, D3); 2–4 `timed-out` (R336–R338); 5–6 the spec's disposal wording and scenarios (R339, R340); 7–8, 11–12 `timed-out` (R341, R342, R345, R346); 9–10 the private-repository wording (R343, R344, `left-to:kit-mechanics`, already covered).
+- **`review`**: R795 (`review-delivery`) and R796 (`plan-faithful`), D4's two review lines.
+- **`frame`**: 1 the `lock wait:` output line; 2 a comment in the archive rehearsal (carry-forward, comment only); 3–6 the helper's usage text and `--replace` code; 7–8 the planner-return paragraphs; 9 the `Queued delivery` subsection (R2483 with five pieces: one of the two not-in-ledger items); 10–14 work sessions; 15–16 the escalation requirement; 17–21 the work-identity requirement; 22–27 the work-return requirement; 28 the executor scenarios and the `queued return is delivered once by a detached waiter` requirement (R2491, R2492: the other not-in-ledger item).
+
+The method's stated deviations: the new rows' `¶` locators are the best-effort numbers of the source's own blocks, with the exact lines in each Note (`L<range>`); some statements are shortened by cutting only, marked with `...`.
+
+**Checks after the move** (`check-mapping <ledger>` from W): `change` 0, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 12, `planning` 1, `review` 0. These are D5's baselines with `frame` lower by two (14 → 12; the two not-in-ledger items now have rows). The `review:` marker is used on no new row.
+
+## 2.3 `planning`, `change-initiate`, `research`
+
+`planning` got its header line only ("Moved to 26f6c0f43 by change carry-v1-changes (item K1): no source of this set changed …"); `change-initiate` and `research` are unchanged; the register's notes now state D5's reason (the section "Ledgers left as they are"). Their source diffs are empty (2.1), and their `check-mapping` results are `change-initiate` 436 and `planning` 1, equal to the baselines.
+
+## 2.4 The register's ledger-row column (A1, A2)
+
+All 14 `pending 2.x` cells now name the rows (or say `no ledger source`: `cfd7238ee` touches no source file; `2dcb741e7` touches `agent-action-runtime/spec.md` outside the named headings). `node W/bin/check-register.mjs` (without `--pending`): 19 commits, 19 rows, `0 problems` (A1). `check-mapping` reports nothing beyond the baselines and `frame` drops from 14 to 12 (A2). Every new row has a destination or an `out-of-scope:` reason. `check-ledger` is not usable (the 2.1 entry), so A2's `check-ledger` half is proved by `check-mapping` as recorded there.
+
+**Group 2 end checks:** `node openspec-kit2/bin/check-all.mjs`: all 9 ok (454 s); `node openspec-kit2/bin/trace.mjs check`: 0 problems; `openspec validate carry-v1-changes --strict`: valid; `check-register`: 0 problems.

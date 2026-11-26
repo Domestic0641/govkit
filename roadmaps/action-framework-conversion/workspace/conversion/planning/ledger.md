@@ -2,6 +2,8 @@
 
 Kit at the commit named in `STATUS.md` (skeleton generated against `fdc4dc43`). Source set: `conversion/planning/sources.txt`. Method and destination vocabulary: `docs/mapping-brief.md`. Rows are in source order and are never deleted or renumbered: a prefilled row that carries no duty is marked `out-of-scope:no duty`, a row merged into a neighbour is marked with the neighbour in its Note, and new rows are appended. Statements are near-verbatim, shortened by cutting only.
 
+Moved to 26f6c0f43 by change carry-v1-changes (item K1): no source of this set changed in `03d40b79..26f6c0f43`, so no row was added or changed; the drift register is `conversion/drift/register.md`.
+
 | Row | Source | Statement | Destination | Note |
 |---|---|---|---|---|
 | R1 | `.agents/skills/osgk-change-initiate/SKILL.md#Governed-frame input` | § Governed-frame input | `out-of-scope:no duty` | section heading; carry: change-initiate R1 → mechanics:invocation; change-initiate R2 → mechanics:invocation; change-initiate R3 → mechanics:record; change-initiate R4 → mechanics:invocation; change-initiate R5 → mechanics:invocation; change-initiate R6 → superseded:D7 |

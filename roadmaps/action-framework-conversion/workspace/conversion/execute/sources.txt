@@ -11,6 +11,7 @@
 # requirement headings.
 # Format: <kit path> (whole file) | <kit path>#<exact heading> (one section with its subsections).
 # Moved to 03d40b79 by change adopt-remaining-drafts (A4b sweep; conversion/adoption/sweep.md).
+# Moved to 26f6c0f43 by change carry-v1-changes (item K1; conversion/drift/register.md).
 #
 # The execute skill: whole file. Its frame, authority and workspace sections were read by the frame ledger
 # through the standards they cite; the skeleton's carry pointers show any earlier reading.

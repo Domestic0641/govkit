@@ -28,10 +28,10 @@ D1 and D2 are the specification.
 
 D5 is the specification.
 
-- [ ] 2.1 Record the `check-ledger` and `check-mapping` baselines at the base for every ledger, and `git diff --name-only 03d40b79 26f6c0f43 -- <sources>` for every `sources.txt`. Proof: the outputs in evidence, matching D5's numbers and source sets or with any difference explained; a ledger whose sources changed beyond D5's five returns to the planner. Depends on: none.
-- [ ] 2.2 Move `change`, `execute`, `review`, `complete` and `frame` by the checkpoint-move method: new rows with `T=26f6c0f43` Notes, superseded and removed markings, `review:` for unclear items, the header and `sources.txt` lines. The two contract rows that become kit duties (D4) get their v2 destinations. The `frame` not-in-ledger items get rows. Proof: each hunk of `git diff -U0 03d40b79 26f6c0f43 -- <sources>` is cited by a row or by the register, listed per ledger in evidence. Depends on: 1.2, 2.1.
-- [ ] 2.3 Give `planning` the header line only; leave `change-initiate` and `research` unchanged, with D5's reason in the register. Proof: their source diffs are empty (2.1) and their `check-mapping` results equal the baselines. Depends on: 2.1.
-- [ ] 2.4 Fill the register's ledger-row columns. Proof: `check-register` passes (A1); `check-ledger` and `check-mapping` report nothing beyond the baselines, and `frame` drops by at least two (A2); every new row has a destination or a reason. Depends on: 2.2, 2.3.
+- [x] 2.1 Record the `check-ledger` and `check-mapping` baselines at the base for every ledger, and `git diff --name-only 03d40b79 26f6c0f43 -- <sources>` for every `sources.txt`. Proof: the outputs in evidence, matching D5's numbers and source sets or with any difference explained; a ledger whose sources changed beyond D5's five returns to the planner. Depends on: none.
+- [x] 2.2 Move `change`, `execute`, `review`, `complete` and `frame` by the checkpoint-move method: new rows with `T=26f6c0f43` Notes, superseded and removed markings, `review:` for unclear items, the header and `sources.txt` lines. The two contract rows that become kit duties (D4) get their v2 destinations. The `frame` not-in-ledger items get rows. Proof: each hunk of `git diff -U0 03d40b79 26f6c0f43 -- <sources>` is cited by a row or by the register, listed per ledger in evidence. Depends on: 1.2, 2.1.
+- [x] 2.3 Give `planning` the header line only; leave `change-initiate` and `research` unchanged, with D5's reason in the register. Proof: their source diffs are empty (2.1) and their `check-mapping` results equal the baselines. Depends on: 2.1.
+- [x] 2.4 Fill the register's ledger-row columns. Proof: `check-register` passes (A1); `check-ledger` and `check-mapping` report nothing beyond the baselines, and `frame` drops by at least two (A2); every new row has a destination or a reason. Depends on: 2.2, 2.3.
 
 ## 3. The carried text
 
