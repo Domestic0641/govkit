@@ -1106,7 +1106,7 @@ by review.isolation
    - (h) The specs, tasks and drafts, as planning artifacts, meet the documentation requirements, neither assessment proving the other.
    - (i) A heading or label proves nothing about content.
    - (j) Every execution direction in the owner's words in the change's records, including the Owner direction sections of the disposition entries, and any given when execution is approved, appears in the Execution direction section of `design.md`, quoted and kept apart from the planner's realisation of it, which adds nothing that binds beyond the owner's words; the executor's pair is named only on its `Executor pair:` line. When this review runs in the planner's own context, the line says that the check is the planner checking its own plan. A direction given at `plan passed` that the plan does not hold is an open line reaching the plan: nothing is executed from words outside the plan.
-   - (k) Apply the project's per-test criteria to every test the plan adds or changes, and require the project's recorded reason for each test expected over its review threshold. A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`.
+   - (k) Apply the project's per-test criteria to every test the plan adds or changes. A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`.
    - Of: `read-plan`
    - Against: `change` › specs; `change` › tasks; `change` › drafts; `change` › design; `change` › proposal; `change-ledger` › review
    - Ref: rules `review.rigor`, `review.gate-scope`, `planning.protected-meaning`, `planning.minimum-sufficiency`, `planning.sufficiency-after-approval`, `work.task-size`, `docs.one-owner`, `docs.quality`, `planning.explore-stance`, `planning.explore-in-review`
@@ -1210,7 +1210,7 @@ by review.isolation
    - (h) For an archived change's correction, the diff since the recovery checkpoint touches implementation files only, and the evidence records a passing rerun of the failing part that change.complete's record names, or says that the record named none and records the tests run instead, with no test run here.
    - (i) In that correction, an edit to the project's integration-check declaration is an open line with the exact difference, unless the owner's approval of that edit is recorded.
    - (j) Intentional omissions (no delta where the design states every contract preserved, an optional design section) are respected, not invented.
-   - (k) Apply the project's per-test criteria to every added or changed test: read the project's check result for tests over its review threshold and judge each recorded reason against what the project requires. A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`.
+   - (k) Apply the project's per-test criteria to every added or changed test. A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`.
    - **Follow-ups for the change.** A follow-up for the change that the delivery carries out is verified with the delivery and settled with `osgk follow-up done`, naming the change and the delivery commit. One it does not carry out stays open for the acceptance stop.
    - **A sequence item.** When the change is an item of a sequence, print `./osgk rule roadmap.relationship` (run plainly: no pipe, head, tail or redirect) before you review the delivery.
    - Of: `read-delivery`
@@ -2840,9 +2840,9 @@ Keep a test, fixture or broad check only while it protects a named accepted beha
 
 **Fixtures and harnesses.** Retain a fixture tree or a temporary repository only when the behaviour depends on repository shape or lifecycle and no direct check, inline input or existing bounded environment is faithful, with its contents and lifetime at the minimum and its authoring, synchronization, diagnosis and cleanup counted in its burden. Decision-investigation apparatus is disposable unless its account supports promotion.
 
-**The named claim.** Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. A costlier level needs a stated reason. The project's review-threshold reason is the only per-test record.
+**The named claim.** Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. A costlier level needs a stated reason.
 
-**The project's criteria.** Read the project's testing guidance for its sizes, per-test criteria, review threshold and what a reason must contain. Apply the criteria to every test you add or change, and for a test over the threshold record the reason the project requires.
+**The project's criteria.** Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change.
 
 **Cleanup.** Each test removes every temporary folder, worktree or process it creates, including when it fails. A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. Such a guard proves only the entries it checks. Do not rely on a file-level cleanup hook whose timing the runner does not guarantee.
 
@@ -2850,7 +2850,7 @@ Keep a test, fixture or broad check only while it protects a named accepted beha
 
 **Kit source:**
 `conversion/planning/distillation.md` G64 (R48, R822, R902–R905); the first paragraph is the owner's wording, kept; applied at `change.write`, drafted by planning because the planning sources state it. No frame group. Restyled 2026-10-26 (rules merge). `conversion/change/distillation.md` G20 (R170, R171, R173, R175–R180, R182, R183, R188, R189): the last three paragraphs added 2026-10-27 (change pass 4b).
-`conversion/change/ledger.md` R472, R475c, R476a and `conversion/execute/ledger.md` R491: the last four paragraphs carried from the original kit's `testing-and-evidence.md` by change `carry-v1-changes` (item K1; design D4), the large-test line adapted by owner decision (D3).
+`conversion/change/ledger.md` R472a, R475c, R476a and `conversion/execute/ledger.md` R491: the last four paragraphs carried from the original kit's `testing-and-evidence.md` by change `carry-v1-changes` (item K1; design D4), the large-test line adapted by owner decision (D3).
 Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `verification.proportionate-tests`.
 
 ## verification.observable-completion · Observable completion

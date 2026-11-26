@@ -351,6 +351,24 @@ The L5 planner `3eeeea5d` was idle and was stopped (the worker `35d13257` was al
 - The L3 over-threshold reason is **not** made conclusive by L5: the test measured 2.0 s, under the 3 s threshold, so the executor removed its reason line as the rule requires. L3's two limits (prefix `paseo-paths-sweep-` instead of `k1-sweep-`, and a reason that says the test takes time) therefore stay recorded in 5.3 for the owner; L5 shows the whole temporary folder clean, not that an over-threshold reason is well written.
 - The executor ran past the brief's stop and hand-edited ledger `route:` values (call 77); this is for the owner to see.
 
+## Group 8 (the review threshold removed, D10)
+
+### 8.1 The removal
+
+Owner direction after Change Review round 2 (design D10, `plan-review.md` round 6). `framework.md` diff (`git diff -U0`): four sentences changed and nothing else, besides the source note's `R472` → `R472a`. Removed: "The project's review-threshold reason is the only per-test record." (`verification.proportionate-tests`, named claim); the review-threshold, "what a reason must contain" and "record the reason" wording of the criteria statement, which now reads "Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change."; the recorded-reason clause of `review.planning` (k); the check-result-and-reasons clause of `review.delivery` (k). Kept: "A costlier level needs a stated reason.", the print line, cleanup, the named claim, the per-test criteria and the large-test rule.
+
+Ledger rows split, each with the criteria piece still carried and the threshold or reason piece `out-of-scope` with D10 as the reason: change R472 → R472a, R472b; execute R488 → R488a, R488b; review R795 → R795a, R795b; review R796 → R796a, R796b. The notes of R475b and R476b no longer say the reviews read the project's result. The trace rows (`trace/table/actions.md`, `rules.md`), the `review.mapping.md`, `execute.mapping.md` and `rules.mapping.md` lines, the register row for `ace1d384f` (still `carried`, with "Carried in part" in its reason) and `STATUS.md`'s K1 entry (3) now say so, and that v2 differs from v1 here until cutover.
+
+Results: `node openspec-kit2/bin/trace.mjs check` 0 problems; `node W/bin/check-register.mjs` 19 commits, 19 rows, 0 problems; `check-mapping` per ledger `change` 0, `execute` 0, `review` 0, `complete` 0, `frame` 12, `planning` 1, `change-initiate` 436 (the 7.8 results; `check-ledger` still cannot run in W, see 2.1).
+
+### 8.2 Final checks
+
+- `node openspec-kit2/bin/check-all.mjs`: eight of nine ok; the `execute` checker failed only its 60 s limit (65.7 s, `0 problems` in its 16 case groups) while the host's load average was about 5 on 4 cores. Rerun alone, `check-execute.mjs` passed: 16 case groups, 0 problems, 53.9 s, and the earlier solo rerun was 62.7 s under the same load. No case failed in any run; the limit is a wall-clock bound, so this is recorded as a load effect, not a defect of the change (no code or card in `execute` changed in group 8).
+- `check-server.mjs`: 0 problems.
+- `node openspec-kit2/bin/render.mjs --sizes` (this branch): every element within its limit (`review.planning` 92 006 of 96 000; `review.delivery` 73 907 of 77 000; `change.execute` 72 862 of 75 000; static rule text 36 629 of 40 000).
+- `openspec validate carry-v1-changes --strict`: valid.
+- Live proof waived by the owner (D10). The live verdicts L2 to L5 on reason behaviour stay as history and no longer support an accepted duty.
+
 ## Change Review
 
 - **Round 1** at `98e3f3ca1` (isolated Stage 1): nine findings; corrections through option A (`findings.md`, round 1).

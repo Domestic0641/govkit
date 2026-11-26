@@ -108,4 +108,4 @@ Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit
 
 | Added line | Where | New ledger rows (replaced rows) | Why |
 | --- | --- | --- | --- |
-| Four paragraphs: The named claim; The project's criteria; Cleanup; Large tests | rule `verification.proportionate-tests` | change R472, R475c, R476a, R476c; execute R491, R477a (change R450, by R472) | Carried from the original kit's `testing-and-evidence.md` (design D4); the large-test paragraph is adapted by owner decision (design D3). |
+| Four paragraphs: The named claim; The project's criteria; Cleanup; Large tests | rule `verification.proportionate-tests` | change R472a, R475c, R476a, R476c; execute R491, R477a (change R450, by R472) | Carried from the original kit's `testing-and-evidence.md` (design D4); the large-test paragraph is adapted by owner decision (design D3). |

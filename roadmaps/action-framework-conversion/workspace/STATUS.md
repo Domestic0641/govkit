@@ -2252,9 +2252,12 @@ arrive.
   goes for disposition, not a deletion (an execution defect or a review miss):
   the plan names its one allowed test with the line `Allowed large test:
   <path>` in its tasks, and `change.complete` blocks at `ready-to-archive`.
-  (3) The review threshold, the per-test criteria and test cleanup become
-  statements of `verification.proportionate-tests`, applied at `plan-faithful`,
-  `do-here` and `review-delivery`. (4) v1's `timed-out` status is v2's `fail`
+  (3) The per-test criteria and test cleanup become statements of
+  `verification.proportionate-tests`, applied at `plan-faithful`, `do-here` and
+  `review-delivery`. The review threshold and its recorded reason are not
+  carried (owner, 2026-11-26, after Change Review round 2; design D10): v2
+  differs from v1 here until cutover, as dagster-etl also removed its per-test
+  reason rule. (4) v1's `timed-out` status is v2's `fail`
   with the reason `timeout after <n> s`. (5) The live runs of the carried behaviour use
   the DeepSeek pair `openrouter/deepseek/deepseek-v4.1-flash-1017`.
 
