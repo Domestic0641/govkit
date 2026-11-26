@@ -166,3 +166,16 @@ The planner answered for the owner: "1. Yes: I accept the delivery and approve c
 - `~/.cache/osgk-work/completion-smoke/` and `/tmp/smoke-build/`.
 
 They are removed on the owner's word.
+
+## 2b.8 Fix 2b.7's defects (owner: "approve"; `plan-review.md` "The owner's answer on 2b.7")
+
+Done by Opus 5.5 low.
+
+- **Defect 1 (the second completion commit).** `runStep` (`openspec-kit2/bin/lib/complete-steps.mjs`) refuses every `--step` with `completion-committed (retry-safe)` when the worktree tip is the change's completion commit, no successor entry is drafted, and the default has not moved past the entry's checked default. The refusal names the route re-run: `--route archived`, with `--approval "<the owner's words>"` for a grant. A moved default still allows the steps, so the successor path (`default-moved`) is unchanged.
+- **Defect 2 (the worker closed itself).** The worker's run block (`openspec-kit2/bin/action.mjs`) now says: "the worker never closes itself (no osgk session close): after osgk session return, wait for the planner's answer or close." The hand-on text in `framework.md` ("After the yes: the completion worker") says the same, and its last sentence now reads "The planner closes the worker when it has returned its report and no answer is due." (D9 items 4 and 5).
+- **The case.** Group 25 of `check-complete.mjs` reproduces 2b.7's path. On a not-GitHub origin, worker 1 runs the steps and the route to the policy stop. A fresh worker 2 then re-runs `--step links-and-integration-check` and `--step record-completion`, followed by `--route archived` with the grant. Before the fix the group had 5 problems: both steps ran, the route made a second completion commit (the merge's second parent was not the first commit), and neither text said the worker never closes itself. After the fix it has 0 problems. Groups 22 and 24 also pass.
+- **Proof.**
+  - `node bin/check-all.mjs`: no failures (716.8 s).
+  - `node bin/trace.mjs check`: 0 problems.
+  - `node bin/render.mjs --sizes`: every row ok (`change.complete` 84175 of 89000).
+- **Commit.** `e4742494341b735a3e684638fc4bf9a746b7b97c` on `change/non-github-local-integration` holds 2b.8. Its `openspec-kit2/` is the new K for the live runs (2b.9, then 3.3b).

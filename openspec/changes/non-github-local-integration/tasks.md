@@ -50,7 +50,7 @@
   - the planner closed the worker.
   It uses about 2–3 sessions, outside the C7a budget and T. Proof: a record in `evidence.md`. A failure goes to the owner before 3.3b. Depends on: 2b.6.
 
-- [ ] 2b.8 Fix 2b.7's defects (owner, "approve"; `evidence.md` 2b.7), by Opus 5.5 low:
+- [x] 2b.8 Fix 2b.7's defects (owner, "approve"; `evidence.md` 2b.7), by Opus 5.5 low:
   1. Once the change's completion commit exists (route `archived`, not yet integrated), `--step` (at least `links-and-integration-check` and `record-completion`) refuses in the worker. The refusal names the route re-run (`--route archived`, with `--approval` for a grant). The re-run makes no second completion commit.
   2. The completion worker's run block and hand-on text say that the worker never closes itself; after `osgk session return` it waits for the planner's answer or close (D9 items 4 and 5).
   Each fix needs a case that fails before it, reproducing 2b.7's path (fresh worker, steps re-run after the completion commit). Proof: `check-all`, `trace.mjs check` and `render.mjs --sizes`. Commit, record the hash (the new K for the live runs), and stop. Depends on: 2b.7.
