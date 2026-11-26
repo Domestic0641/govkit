@@ -36,12 +36,12 @@ Confirmed by the owner in source session `01a21820-b8fa-7797-9d03-7b04c0734dc5` 
 
 ### Added by the owner on 2026-11-26: completion in a fresh worker (design D9)
 
-The owner found that v2 runs completion in the planner's context, where v1 runs it in a fresh worker session after the owner's yes. The owner directed that it be corrected in this change, with a Fable review and an audit against the conversion record, so that it corrects v2 and does not invent (`plan-review.md`, "Round 3 input"). After Plan Review round 3 the owner chose shape B, kept execution's simple-change exception, and raised the live run's limit to 30 sessions ("Round 3: the owner's choices").
+The owner found that v2 runs completion in the planner's context, where v1 runs it in a fresh worker session after the owner's yes. The owner directed that it be corrected in this change, with a Fable review and an audit against the conversion record, so that it corrects v2 and does not invent (`plan-review.md`, "Round 3 input"). After Plan Review round 3 the owner chose shape B, dropped any simple-change exception, and raised the live run's limit to 30 sessions ("Round 3: the owner's choices").
 
 - `change.complete` stays one action (owner decision M14).
 - Acceptance stays in the planner session.
 - After the yes, the rest of the action runs in one fresh worker session: the guards, the archive, the commit, the merge and the cleanup.
-- A simple change may complete in the planner instead.
+- Every change completes this way; there is no simple-change exception.
 - Questions for the owner come back through the planner, which asks and sends the answer back.
 
 Files: `openspec-kit2/framework.md` (`change.complete`, rules `sessions.context` and `sessions.cleanup`, the `worker` profile), `openspec-kit2/bin/action.mjs`, `session.mjs`, `lib/render.mjs` and the completion libraries, their no-model checks, and the trace tables.
@@ -54,7 +54,7 @@ v1 (`.openspec-kit/`, `.agents/skills/osgk-*`). C7a's archive (its apparatus, br
 
 - **Smallest outcome:** a stop that names the cause and an owner-granted local merge. Taking no fallback at all would leave the promotion decision blocked. Switching the whole project to `manual` would lose `balanced` publishing for every other step.
 - **Smallest plan:** the code fix, its no-model cases and the v2 re-run. The re-run is kept because the roadmap's proof and the promotion decision need v2 to reach the archive on the default branch. Re-running both sides against a GitHub origin was rejected (roadmap K2, "Why here"): it would hide the gap rather than close it.
-- **D9's baseline:** two actions (round 3's first design) were rejected because they change M14 and add steps. Leaving completion in the planner was rejected by the owner. Shape B adds one option (`--where`) on an existing route and no new action.
+- **D9's baseline:** two actions (round 3's first design) were rejected because they change M14 and add steps. Leaving completion in the planner was rejected by the owner. Shape B adds one delegate step and no new action. A simple-change exception was weighed and dropped by the owner: completion is mechanical, so the planner's context never helps it.
 - **Removed:** no new route name, no new owner stop kind and no ledger-format change. The grant reuses the existing `--approval` option and is recorded in the merge trailer.
 
 ## Acceptance

@@ -19,15 +19,12 @@
 ## 2b. Completion in a fresh worker (design D9, shape B)
 
 - [ ] 2b.1 Write D9's no-model cases (in `K/bin/check-complete.mjs` beside group 19, or `check-actions.mjs`). Run them before the code and record the failures. The cases:
-  - the yes without `--where` refuses;
-  - `--where here` refuses for a change that is not simple;
-  - an `apart` completion refuses `--step` and `--route archived` in the planner session;
+  - after the yes, the planner session's `--step` and `--route archived` are refused (`completion-in-worker`);
   - a worker session admits `change.complete` only after the yes, and skips the acceptance stop;
   - the full path, planner yes → worker steps and route → return → planner closes the worker, passes on a GitHub fixture;
   - the full path passes on a not-GitHub fixture: the worker stops; the stop is returned to the planner; the worker is closed; a fresh worker re-runs `--approval "<words>"` and merges with the trailer;
-  - a simple change taken `here` completes in the planner, as today.
-- [ ] 2b.2 Implement D9 item 7 in `K/bin/action.mjs`, `K/bin/session.mjs`, `K/bin/lib/render.mjs` and `K/bin/lib/complete*.mjs`. Migrate the existing fixtures that run `--step` and `archived` in a planner session (to `--where here` or a worker fixture), and record each migration. Proof: 2b.1's cases pass; `check-complete`, `check-actions`, `check-session`, `check-interface` and `check-server` pass. Depends on: 2b.1.
-- [ ] 2b.3 Change `K/framework.md` by D9 item 6: `change.complete` (Purpose, Profile, Session context note, the `--where` line), `sessions.context`'s fixed contexts and Kit source, `sessions.cleanup` "From where", and the `worker` profile Definition. Update `K/README.md` where it says where completion runs. Do D6's trace steps for every changed sentence, citing K2, D9, its audit rows and the owner's 2026-11-26 words. Proof: `check-framework`, `trace.mjs check`, `check-server`, `render.mjs --sizes` and `check-all` pass. Depends on: 2b.2.
+- [ ] 2b.2 Implement D9 item 7 in `K/bin/action.mjs`, `K/bin/session.mjs` and `K/bin/lib/complete*.mjs`. Migrate the existing fixtures that run `--step` and `archived` in a planner session (to a worker fixture), and record each migration. Proof: 2b.1's cases pass; `check-complete`, `check-actions`, `check-session`, `check-interface` and `check-server` pass. Depends on: 2b.1.
+- [ ] 2b.3 Change `K/framework.md` by D9 item 6: `change.complete` (Purpose, Profile, the delegate step `hand-on-completion`, Session context note), `sessions.context`'s fixed contexts and Kit source, `sessions.cleanup` "From where", and the `worker` profile Definition. Update `K/README.md` where it says where completion runs. Do D6's trace steps for every changed sentence, citing K2, D9, its audit rows and the owner's 2026-11-26 words. Proof: `check-framework`, `trace.mjs check`, `check-server`, `render.mjs --sizes` and `check-all` pass. Depends on: 2b.2.
 - [ ] 2b.4 Commit 2b on `change/non-github-local-integration` and record its hash. This commit is the K the live run tests. Depends on: 2b.3.
 
 ## 3. The v2 re-run (`u-l1` stopped; `u-l2` recorded as `v2-2`)

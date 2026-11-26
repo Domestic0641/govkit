@@ -94,3 +94,9 @@ D9 was rewritten for shape B. It has an audit table of ten rows, correcting Find
 ## Round 4
 
 - **Coverage / rigor:** `effectively-new` for D9 (shape B is a new design), on the owner's request for an isolated Fable review; Focused. Stage 1 **isolated, Fable 5.2 low**, with the same audit charge (`evidence/round3-review-charge.md`), plus: check that each round-3 finding is resolved, and that every new element is in D9's divergence list.
+
+### The owner drops the simple-change exception (2026-11-26)
+
+- **Owner's question:** "when would it make sense for completion to run in the same context? for simple execution adn research i understnad .. but completion is always mechanical". The planner agreed that there is no case of substance and recommended dropping the exception.
+- **Owner's words:** "agre and approve." This drops choice 2's exception, so completion always runs in a fresh worker, as in v1. It also approves round 4 beyond the three-round limit; that approval is the `--owner-decision` for the round 4 start.
+- **Change Update:** D9 items 2, 6 and 7, the divergence list (now four), the proposal and tasks 2b.1–2b.3 were changed to match. The `--where` option was removed. The hand-on is now the delegate step `hand-on-completion`, listed as divergence 4.
