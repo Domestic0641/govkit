@@ -177,3 +177,11 @@ All twelve findings are valid. Dispositions:
   - Finding 12: the hand-on text names `osgk session send`, `--task-file <file> --task-by owner` outside the primary checkout, and `--approval`.
 - **Recorded by the planner:** Finding 4, this entry and D4a/D4b.
 - **For the owner:** Finding 10 (the shortened `sessions.context` wording, a change of approved words) and Finding 11 (the cost of the fourth session in the card-weight measure).
+
+### The owner's answer on 2b.5 (2026-11-26)
+
+- **Owner's words:** "approve", answering the planner's three recommendations together.
+- **Correction round:** approved, by `claude-bridge/claude-opus-5-5` low, for the executor dispositions above (Findings 1, 2, 3, 5, 6, 7, 8, 9, 12), within D9 and D4 (task 2b.6).
+- **Finding 10:** the shortened `sessions.context` wording is accepted as delivered.
+- **Finding 11, option a:** `K/docs/card-weight.md` states the real figure prominently, with the completion worker counted as a fourth session (about 585,238 against 483,000, from the executor's measure), and calls it the cost of restoring v1's fresh completer. The limit is unchanged.
+- **Then:** the quick completion check (task 2b.7), approved earlier ("Appprve"), runs before 3.3b.
