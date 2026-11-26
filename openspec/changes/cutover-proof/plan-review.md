@@ -108,3 +108,26 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
 - **Unchanged:** the fixes and their boundary, the comparison method, the promotion rule, the other D-numbered decisions, the session budget and C7b.
 - **Minimum-sufficiency check:** one wait and one register are added, and nothing else. Carrying is left to K1's follow-up.
 - **Return:** Plan Review round 3, coverage `bounded`, in this session.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, the Change Update return for the K1 correction, on `13840c3eb`.
+- **Placement:** branch `change/cutover-proof`. The executor's untracked `live-check/` (task 6.1, in progress) is the only dirt, and the correction did not touch it.
+- **Complete-plan readiness:** `isPlanningComplete: true`; strict validation valid; links resolve; staged whitespace clean.
+- **Practice archive:** in the worktree it returned `setup-failed` because of the executor's untracked `live-check/` files. On a temporary detached copy of `13840c3eb` (since removed) it gave `passed`, spec combination `passed`.
+- **Round count:** round 3. **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1 route:** context-integrated, in this session.
+
+### Stage 1
+
+- **The roadmap's three asks** are each in the plan: the wait (task 7.1, D23); the sweep with K1's four dispositions and carrying left to a K1 follow-up (task 7.2, D23); and the sweep commit in the frozen setup (task 7.6, D14).
+- **The owner's added item:** V's v1 is built from the sweep commit (D13, task 7.3, the envelope).
+- **Renumbering:** no reference to the old 7.1 to 7.4 is left in the proposal, the design or the tasks.
+- **The envelope** already allows "merging `main` into it, never a rebase", so the wait adds no effect.
+- **New defects:** none.
+
+### Stage 2
+
+- **Disposition:** no item needs correction. The plan is **stable**.
+- **Execution:** the running executor continues with group 6. Group 7 now starts with task 7.1, which stops the work as blocked until K1 is accepted.
