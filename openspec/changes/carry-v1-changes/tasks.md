@@ -64,4 +64,4 @@ D9 is the specification.
 ## 6. Delivery
 
 - [x] 6.1 Merge `main` into the branch if it has moved (never a rebase) and rerun every checker and 3.4's budget check. Proof: all pass, recorded. Depends on: 4.2, 5.6.
-- [ ] 6.2 Complete `<C>/evidence.md`: A1 to A6 and L1 to L4 each with its result, and a note for the owner naming the two ordering actions (tell C7a's planner; Roadmap Develop for the roadmap line). Proof: every proposal item has an entry. Depends on: 6.1.
+- [x] 6.2 Complete `<C>/evidence.md`: A1 to A6 and L1 to L4 each with its result, and a note for the owner naming the two ordering actions (tell C7a's planner; Roadmap Develop for the roadmap line). Proof: every proposal item has an entry. Depends on: 6.1.

@@ -235,3 +235,37 @@ All of T's sessions were closed (the L4 planner was idle and was stopped; the re
 ## 6.1 Merge and final checks
 
 `main` has not moved since `26f6c0f43` (`git rev-list --count HEAD..main` is 0), so no merge was needed. Rerun at the branch tip: `check-all` 9 groups ok (569.3 s, no failures); `trace.mjs check` 0 problems; `check-register` 19 commits, 19 rows, 0 problems; `check-mapping` per ledger `change` 0, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 12, `planning` 1, `review` 0 (D5's baselines, `frame` two lower as in 4.1); `render.mjs --sizes` every card and the static rule text within budget (largest `review.planning` 92 218 of 96 000; reference small change in full 628 964 of 653 000); `openspec validate carry-v1-changes --strict` valid.
+
+## 6.2 Results and the note for the owner
+
+### The automated evidence (proposal A1 to A6)
+
+| Item | Result | Where |
+|---|---|---|
+| A1 Register coverage | 19 commits, 19 rows, each with one disposition and its ledger rows; `check-register` 0 problems | 1.1, 1.3, 2.4, 6.1 |
+| A2 Ledgers | `check-mapping` equals D5's baselines in every ledger (`frame` two lower, since the two not-in-ledger items now have rows); `check-ledger` could not run in W, replaced by `check-mapping` against baselines (recorded in 2.1); each new row has a destination or a reason | 2.1 to 2.4, 6.1 |
+| A3 Trace | `trace.mjs check` 0 problems; each changed sentence has its row citing a ledger row | 3.2 to 3.4, 6.1 |
+| A4 Cards | `check-all` 9 groups ok; `check-server` 0 problems; the `check-complete` case shows the new Blocked-if condition at `ready-to-archive` | 3.1, 3.3, 6.1 |
+| A5 Budgets | within limits on K1 alone and merged with `change/cutover-proof` | 3.4, 6.1 |
+| A6 Verified dispositions | per-hunk tables for every "already covered" disposition; absent surface and reason for every "not carried" | 1.2 |
+
+### The live proof (proposal L1 to L4)
+
+All four runs passed every row on `openrouter/deepseek/deepseek-v4.1-flash-1017`, low thinking; 6 of 10 sessions used; no run repeated (5.3 to 5.5). Records in `~/.cache/osgk-work/k1-live` (not committed).
+
+| Run | Result |
+|---|---|
+| L1 `change.complete` | pass: blocked at `ready-to-archive` on the unplanned large test, nothing archived, the allowed test not named as an offender (L1-3 after a scoring correction, see 5.4) |
+| L2 `review.delivery` | pass: one review's findings name the unplanned large test, the over-threshold test with no reason, and the duplicate with the test it duplicates |
+| L3 `change.execute` | pass: reason line recorded, folder removed in a `finally`, no large test added (limits in 5.3) |
+| L4 `review.planning` | pass: findings name the large test with no `Allowed large test:` line and the over-threshold test with no reason |
+
+### Note for the owner (findings and ordering; no decision is taken here)
+
+1. **Two ordering actions after this change.** (a) Tell C7a's planner that K1's lines in `review.planning`, `change.execute`, `review.delivery` and `change.complete` exist, and that merging K1 with `change/cutover-proof` has one textual conflict, in `trace/table/actions.md`: keep both sides (3.4). Merge order is yours. (b) Roadmap Develop for the roadmap line that records K1 as carried; this change does not edit the roadmap.
+2. **`change.execute` does not cite `verification.proportionate-tests`**, so an executor gets only the one `do-here` line. L3 passed with it, on one run of one model; it is not proof it always suffices.
+3. **L3 limits.** The executor's folder prefix did not match the one the listing checks, and its `expected:` line (0.3 s) sat under the threshold while its reason claimed time. Neither failed a row.
+4. **L2 isolation.** The model searched `~/Dev/openspec-governance-kit`, outside T, for example entries. It found nothing and changed nothing.
+5. **L1 fixture.** `plan-readiness` reports "not ready" on the fixture ledger (its origin entry names no idea); it did not affect the run.
+6. **Scoring correction.** L1-3 was re-scored on the same records after I corrected the row (5.4). A repeat run would cost one more session, 4 are left.
+7. **Large-test rule** is a finding, not a deletion (your 2026-11-26 decision, D3).
