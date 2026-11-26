@@ -1,7 +1,8 @@
 // branch-cleanup (C6 design D5): v1's Git guards ported; the two releases (the operation's own, passed by `integrate`, and
 // the owner's words naming a branch exactly) and the session guard rebuilt on K's session interface. Every git call runs
-// with `-C <primary checkout>` except the read-only status of a worktree under assessment. The local-only path only: the
-// remote copy and the published local default are task 10.1's (the publishing route). Node built-ins only.
+// with `-C <primary checkout>` except the read-only status of a worktree under assessment. Published mode (C7a D11): the remote
+// copy of a merged change/<name> is deleted when its tip is in the remote default and read back; a withdrawn change's
+// archive/change/<name> is published and read back first. `--local-only` and `--dry-run` touch no remote. Node built-ins only.
 import {existsSync, realpathSync} from 'node:fs';
 import {resolve, sep, join} from 'node:path';
 import {git, listDrafts, listAt} from './git-store.mjs';
@@ -80,6 +81,50 @@ function publishedCopies(primary, branch) {
   }
   return out;
 }
+// ---- published mode (C7a D11). Each Git call on a remote is soft: a failure is reported, and nothing remote is removed on it.
+const remotesOf = (primary, o) => o.remote ? [o.remote] : (git(primary, ['remote'], {soft: true}) ?? '').split('\n').map(x => x.trim()).filter(Boolean);
+// The remote's own tip of refs/heads/<ref>: {ok: false} when the remote cannot be read, {ok: true, tip: null} when it holds no such branch.
+function remoteTip(primary, rm, ref) {
+  const out = git(primary, ['ls-remote', '--refs', rm, `refs/heads/${ref}`], {soft: true});
+  if (out === null) return {ok: false, tip: null};
+  const l = lines(out)[0];
+  return {ok: true, tip: l ? l.split(/\s/)[0] : null};
+}
+// Deletes the remote copy of a merged branch only when its remote tip is an ancestor of the remote's default branch, and reads the deletion back.
+function deleteRemoteBranch(primary, rm, branch, def) {
+  const st = remoteTip(primary, rm, branch);
+  if (!st.ok) return {remote: rm, result: 'unreachable', reason: `${rm} could not be read; nothing remote was removed`};
+  if (!st.tip) return {remote: rm, result: 'absent', reason: `${rm} holds no ${branch}`};
+  if (git(primary, ['fetch', '-q', '--no-tags', rm, `+refs/heads/${def}:refs/remotes/${rm}/${def}`, `+refs/heads/${branch}:refs/remotes/${rm}/${branch}`], {soft: true}) === null)
+    return {remote: rm, result: 'unreachable', reason: `${rm} could not be fetched; nothing remote was removed`};
+  const dtip = git(primary, ['rev-parse', '-q', '--verify', `refs/remotes/${rm}/${def}`], {soft: true})?.trim();
+  if (!dtip || !contains(primary, st.tip, dtip)) return {remote: rm, result: 'kept', reason: `${rm}/${branch} is at ${short(st.tip)}, which is not in ${rm}/${def}${dtip ? ` (${short(dtip)})` : ''}; the remote branch is kept`};
+  if (git(primary, ['push', '-q', `--force-with-lease=refs/heads/${branch}:${st.tip}`, rm, `:refs/heads/${branch}`], {soft: true}) === null)
+    return {remote: rm, result: 'kept', reason: `${rm} refused the deletion of ${branch}; the remote branch is kept`};
+  const back = remoteTip(primary, rm, branch);
+  if (!back.ok || back.tip) return {remote: rm, result: 'uncertain', reason: `the deletion of ${rm}/${branch} was not read back as absent (${back.ok ? short(back.tip) : 'unreadable'})`};
+  git(primary, ['update-ref', '-d', `refs/remotes/${rm}/${branch}`], {soft: true});
+  return {remote: rm, result: 'deleted', reason: `${rm}/${branch} at ${short(st.tip)} (in ${rm}/${def}) deleted and read back absent with git ls-remote`};
+}
+// A withdrawn change: publishes archive/change/<name> at the kept tip, reads it back (the same commit), and only then deletes the remote change/<name> and reads that back.
+// Returns {ok, steps, reason}; ok false means nothing was deleted, locally or remotely, after the failing step.
+function publishWithdrawn(primary, rm, branch, tip) {
+  const keep = `archive/${branch}`, st = remoteTip(primary, rm, branch);
+  if (!st.ok) return {ok: false, reason: `${rm} could not be read; nothing was removed`};
+  if (st.tip && st.tip !== tip) return {ok: false, reason: `${rm}/${branch} is at ${short(st.tip)}, not the kept tip ${short(tip)}; nothing was removed`};
+  const have = remoteTip(primary, rm, keep);
+  if (!have.ok) return {ok: false, reason: `${rm} could not be read; nothing was removed`};
+  if (have.tip && have.tip !== tip) return {ok: false, reason: `${rm}/${keep} is at ${short(have.tip)}, not the kept tip ${short(tip)}; nothing was removed`};
+  if (!have.tip && git(primary, ['push', '-q', rm, `${tip}:refs/heads/${keep}`], {soft: true}) === null) return {ok: false, reason: `${rm} refused ${keep}; nothing was removed`};
+  const back = remoteTip(primary, rm, keep);
+  if (back.tip !== tip) return {ok: false, reason: `${keep} was not read back at ${short(tip)} from ${rm} (${back.ok ? short(back.tip) : 'unreadable'}); nothing was removed`};
+  if (!st.tip) return {ok: true, reason: `${rm}/${keep} published and read back at ${short(tip)}; ${rm} held no ${branch}`};
+  if (git(primary, ['push', '-q', `--force-with-lease=refs/heads/${branch}:${tip}`, rm, `:refs/heads/${branch}`], {soft: true}) === null) return {ok: false, reason: `${rm} refused the deletion of ${branch}; ${keep} is published, and nothing was removed`};
+  const gone = remoteTip(primary, rm, branch);
+  if (!gone.ok || gone.tip) return {ok: false, uncertain: true, reason: `the deletion of ${rm}/${branch} was not read back as absent`};
+  git(primary, ['update-ref', '-d', `refs/remotes/${rm}/${branch}`], {soft: true});
+  return {ok: true, reason: `${rm}/${keep} published and read back at ${short(tip)}; ${rm}/${branch} deleted and read back absent`};
+}
 // A withdrawn change (D5): the branch is change/<name> and the default holds the change at its archive location
 // (openspec/changes/archive/<date>-<name>/). Returns that folder, or null.
 function withdrawnOf(primary, branch, target) {
@@ -92,14 +137,13 @@ function withdrawnOf(primary, branch, target) {
 // protectedPaths (the completing session's place), startup (false: do not also protect the command's own checkout), me (its
 // reference), sessions}. Returns the result object.
 export function cleanupBranches(o) {
-  const r = {schema: SCHEMA, mode: o.dryRun ? 'inventory' : o.localOnly ? 'local-only' : 'published', status: 'stopped', defaultBranch: o.defaultBranch ?? null, defaultTip: null, candidates: [], closed: [], localDefault: {status: 'not-applicable', reason: o.dryRun ? 'inventory mode' : 'local-only: integrate moved the default'}, reason: null};
+  const r = {schema: SCHEMA, mode: o.dryRun ? 'inventory' : o.localOnly ? 'local-only' : 'published', status: 'stopped', defaultBranch: o.defaultBranch ?? null, defaultTip: null, candidates: [], closed: [], localDefault: {status: 'not-applicable', reason: o.dryRun ? 'inventory mode' : o.localOnly ? 'local-only: integrate moved the default' : 'published: integrate moved and published the default'}, reason: null};
   try {
     const top = git(o.repo, ['rev-parse', '--show-toplevel']).trim(), all = worktrees(top), primary = real(all[0].path);
     const startup = (() => { try { return real(git(process.cwd(), ['rev-parse', '--show-toplevel']).trim()); } catch { return null; } })();
     // the command's own checkout is protected too, unless the caller names the session's place (o.startup false: change.complete's
     // archived route, D5 safeguard 4, protects the session's place from its session header, not where the command runs)
     const protectedPaths = [...(o.protectedPaths ?? []).map(real), ...(o.startup !== false && startup && startup !== primary ? [startup] : [])];
-    if (!o.localOnly && !o.dryRun) throw new Error('publishing-not-built (stop): branch-cleanup\'s published mode (the remote copy and the local default) is not built: integrate\'s publishing path runs the cleanup local-only (C6 task 10.1); run with --local-only, or --dry-run for the inventory');
     const def = o.defaultBranch ?? git(primary, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
     if (!def || git(primary, ['check-ref-format', `refs/heads/${def}`], {soft: true}) === null) throw new Error('usage (retry-safe): no qualified default branch');
     const target = git(primary, ['rev-parse', `refs/heads/${def}`]).trim();
@@ -123,7 +167,7 @@ export function cleanupBranches(o) {
         c.withdrawn = w;
         // while a remote holds change/<name>, nothing is removed: publishing archive/change/<name> first is C7's (D5)
         const pub = publishedCopies(primary, branch);
-        if (pub.length) { c.reason = `published-branch (stop): ${pub.join(', ')} ${pub.length === 1 ? 'holds' : 'hold'} ${branch}; publishing archive/${branch} before the remote copy is deleted is branch-cleanup's published mode, which is not built (C7). Nothing was removed; kept`; continue; }
+        if (pub.length && (o.localOnly || o.dryRun)) { c.reason = `published-branch (stop): ${pub.join(', ')} ${pub.length === 1 ? 'holds' : 'hold'} ${branch}; publishing archive/${branch} before the remote copy is deleted is branch-cleanup's published mode (run without --local-only). Nothing was removed; kept`; continue; }
         if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
         if (o.dryRun) { c.reason = 'inventory only (withdrawn change)'; continue; }
         const closed = [];
@@ -135,6 +179,13 @@ export function cleanupBranches(o) {
         if (!had && git(primary, ['update-ref', '-m', 'osgk branch-cleanup: withdrawn change kept', keep, tip, '0'.repeat(40)], {soft: true}) === null) { c.reason = `archive/${branch} could not be created; kept`; continue; }
         if (localRefs(primary).get(`archive/${branch}`) !== tip) { c.reason = `archive/${branch} was not verified at ${short(tip)}; kept`; continue; }
         c.archive = `archive/${branch}`;
+        // published mode: archive/<branch> is published and read back from each remote that holds the branch, and only then is the remote branch deleted; a failure stops before any deletion
+        if (pub.length && !o.localOnly) {
+          const rms = remotesOf(primary, o).filter(rm => pub.includes(`remote ${rm}`)); c.remote = [];
+          let stopped = null;
+          for (const rm of rms) { const w = publishWithdrawn(primary, rm, branch, tip); c.remote.push({remote: rm, result: w.ok ? 'published' : w.uncertain ? 'uncertain' : 'kept', reason: w.reason}); if (!w.ok) { stopped = w; break; } }
+          if (stopped) { c.reason = `${stopped.reason}; kept locally and remotely`; if (stopped.uncertain) r.status = 'partial'; continue; }
+        }
         // the removal boundary: every fact is observed again
         if ((localRefs(primary).get(branch) ?? null) !== tip || worktrees(primary).filter(t => t.branch === branch).length !== held.length) { c.reason = `facts changed before removal; archive/${branch} kept at ${short(tip)}`; continue; }
         try {
@@ -149,6 +200,11 @@ export function cleanupBranches(o) {
       if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
       if (!c.release) { c.reason = o.dryRun ? 'merged: remove on the owner\'s release' : 'no release names it: listed for the owner'; c.recommend = 'remove'; continue; }
       if (o.dryRun) { c.reason = 'inventory only'; continue; }
+      // published mode: the remote copy goes first when its tip is in the remote default branch; an unreachable remote loses nothing
+      if (!o.localOnly && /^change\//.test(branch)) {
+        c.remote = remotesOf(primary, o).map(rm => deleteRemoteBranch(primary, rm, branch, def)).filter(x => x.result !== 'absent');
+        if (c.remote.some(x => x.result === 'uncertain')) r.status = 'partial';
+      }
       const closed = [];
       const why = held[0] ? worktreeGuard({primary, tree: held[0], trees, protectedPaths, drafts, sessions, me: o.me, target: /^change\//.test(branch) ? `change ${branch.slice(7)}` : null, closed}) : null;
       r.closed.push(...closed);
@@ -171,7 +227,7 @@ export function cleanupBranches(o) {
 }
 export function renderCleanup(r) {
   const out = [`branch-cleanup: ${r.status} (${r.mode}) · ${r.reason ?? ''}`];
-  for (const c of r.candidates) out.push(`- ${c.branch} at ${short(c.tip)}${c.worktree ? ` · worktree ${c.worktree}` : ''}: ${c.result}, ${c.reason}`);
+  for (const c of r.candidates) out.push(`- ${c.branch} at ${short(c.tip)}${c.worktree ? ` · worktree ${c.worktree}` : ''}: ${c.result}, ${c.reason}${(c.remote ?? []).map(x => `; remote ${x.remote}: ${x.result}, ${x.reason}`).join('')}`);
   if (r.closed?.length) out.push(`closed sessions: ${r.closed.join(', ')}`);
   out.push(`local default: ${r.localDefault.status} (${r.localDefault.reason})`);
   return out.join('\n');

@@ -93,3 +93,13 @@ Entries are recorded under their task numbers as execution goes. The summary for
 ## 4.5 Group 4 checkers
 
 - `node openspec-kit2/bin/check-all.mjs`: all 9 checkers ok. `node openspec-kit2/bin/trace.mjs check`: 0 problems.
+
+## 5.1 `branch-cleanup` published mode (D11)
+
+- `K/bin/lib/branch-cleanup.mjs`: the `publishing-not-built` stop is gone. Without `--local-only` and `--dry-run`: a merged `change/<name>` held by a remote has the remote tip checked as an ancestor of the remote default (after a fetch), is deleted with `--force-with-lease` and read back with `git ls-remote` (`deleteRemoteBranch`); a tip not in the remote default is kept and reported. A withdrawn change's `archive/change/<name>` is pushed and read back at the same commit before the remote `change/<name>` is deleted and read back (`publishWithdrawn`); any failure stops before a deletion and keeps the local branch and worktree. An unreachable remote is reported, nothing remote is removed. `K/bin/lib/integrate.mjs` `operationCleanup` runs published mode when the integration mode is `publishing`, local-only otherwise. `--local-only`/`--dry-run` unchanged (the old withdrawn `published-branch (stop)` case still passes with `localOnly`).
+- **Proof:** `check-complete` group 13, with a local bare remote: merged remote branch deleted and read back; remote tip not in the remote default kept; unreachable remote removes nothing remote; withdrawn change's archive branch published and read back (same tip) before the remote branch goes; a pre-receive hook refusing `archive/*` stops before any deletion. Mutation: dropping the ancestor check made the "kept" case fail; restored. Group 13 passes.
+- F: `branch-cleanup` Definition and Effects no longer say the published mode is not built (a "The published mode." paragraph replaces the "Not built yet" one; the Effects tail now says "With `--local-only` or `--dry-run`"). It is a helper section, so `trace.mjs check` needed no row: 0 problems.
+
+## 5.2 Group 5 checkers
+
+- `check-all`: 9 checkers ok; `trace.mjs check`: 0 problems.

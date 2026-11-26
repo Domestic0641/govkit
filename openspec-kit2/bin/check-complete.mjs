@@ -988,8 +988,6 @@ await group(13, 'branch-cleanup', async () => {
   // the inventory changes nothing; the published mode stops until task 10.1; the CLI
   const snap = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, dryRun: true, ownerWords: 'change/bc-owner', sessions: fake()});
   expect(p, r.status === 'assessed' && snapshot(fx.repo) === snap && cand(r, 'change/bc-owner').reason === 'inventory only', `the inventory: ${JSON.stringify(r).slice(0, 400)}`);
-  r = B.cleanupBranches({repo: fx.repo, ownerWords: 'change/bc-owner', sessions: fake()});
-  expect(p, /^publishing-not-built/.test(r.reason) && snapshot(fx.repo) === snap, `the published mode: ${r.reason}`);
   const c = nodeRun('bin/branch-cleanup.mjs', ['--dry-run', '--repo', fx.repo]);
   expect(p, c.status === 0 && /branch-cleanup: assessed \(inventory\)/.test(c.out) && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.out}${c.err}`);
   // the startup checkout is never erased: the command run from inside the released worktree keeps it
@@ -1010,6 +1008,26 @@ await group(13, 'branch-cleanup', async () => {
     const snapP = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pub', sessions: fake()});
     expect(p, cand(r, 'change/bc-wd-pub').result === 'kept' && /^published-branch \(stop\): remote origin holds change\/bc-wd-pub/.test(cand(r, 'change/bc-wd-pub').reason) && snapshot(fx.repo) === snapP && existsSync(fx.wt) && G(bare, ['rev-parse', 'refs/heads/change/bc-wd-pub']).trim() === fx.tip,
       `a published withdrawn branch: ${JSON.stringify(cand(r, 'change/bc-wd-pub'))}`); }
+  // C7a D11 (Automated Evidence 11): the published mode with a local bare remote
+  const lsr = (bare, ref) => (Gsoft(bare, ['rev-parse', '-q', '--verify', ref]) ?? '').trim();
+  const pubRun = (fx, o = {}) => B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', operation: {branch: `change/${fx.name}`}, sessions: fake(), ...o});
+  fx = merged('bc-pm'); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    r = pubRun(fx); const c1 = cand(r, 'change/bc-pm');
+    expect(p, r.mode === 'published' && c1.result === 'removed' && c1.remote?.[0]?.result === 'deleted' && lsr(bare, 'refs/heads/change/bc-pm') === '' && !exists(fx, 'refs/heads/change/bc-pm') && /deleted and read back absent with git ls-remote/.test(c1.remote[0].reason), `a merged remote branch is deleted and read back: ${JSON.stringify(c1)}`); }
+  fx = merged('bc-pk'); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    const old = G(bare, ['rev-parse', 'refs/heads/main~1']).trim(); G(bare, ['update-ref', 'refs/heads/main', old]);
+    r = pubRun(fx); const c2 = cand(r, 'change/bc-pk');
+    expect(p, c2.remote?.[0]?.result === 'kept' && /is not in origin\/main/.test(c2.remote[0].reason) && lsr(bare, 'refs/heads/change/bc-pk') === fx.def, `a remote tip not in the remote default is kept and reported: ${JSON.stringify(c2)}`); }
+  fx = merged('bc-pu'); G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'nowhere.git')]);
+  r = pubRun(fx); { const c3 = cand(r, 'change/bc-pu');
+    expect(p, c3.remote?.[0]?.result === 'unreachable' && /nothing remote was removed/.test(c3.remote[0].reason), `an unreachable remote removes nothing remote and is reported: ${JSON.stringify(c3)}`); }
+  fx = withdrawn('bc-wd-pb', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pb', sessions: fake()}); const c4 = cand(r, 'change/bc-wd-pb');
+    expect(p, c4.result === 'removed' && lsr(bare, 'refs/heads/archive/change/bc-wd-pb') === fx.tip && lsr(bare, 'refs/heads/change/bc-wd-pb') === '' && !exists(fx, 'refs/heads/change/bc-wd-pb') && c4.remote?.[0]?.result === 'published', `a withdrawn change's archive branch is published and read back before the remote branch goes: ${JSON.stringify(c4)}`); }
+  fx = withdrawn('bc-wd-pf', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(bare, 'hooks', 'pre-receive'), '#!/bin/sh\nwhile read o n r; do case "$r" in refs/heads/archive/*) exit 1;; esac; done\n', {mode: 0o755});
+    const snapW = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pf', sessions: fake()}); const c5 = cand(r, 'change/bc-wd-pf');
+    expect(p, c5.result === 'kept' && lsr(bare, 'refs/heads/change/bc-wd-pf') === fx.tip && lsr(bare, 'refs/heads/archive/change/bc-wd-pf') === '' && exists(fx, 'refs/heads/change/bc-wd-pf') && existsSync(fx.wt), `a failed archive publication stops before any deletion: ${JSON.stringify(c5)}`); }
   fx = withdrawn('bc-wd-no', false);
   r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-no', sessions: fake()});
   expect(p, cand(r, 'change/bc-wd-no').result === 'kept' && /not at its archive location/.test(cand(r, 'change/bc-wd-no').reason) && exists(fx, 'refs/heads/change/bc-wd-no') && !exists(fx, 'refs/heads/archive/change/bc-wd-no') && existsSync(fx.wt),
