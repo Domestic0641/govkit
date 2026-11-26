@@ -232,3 +232,10 @@ The integrate report fix (remote line says deleted) was checked with `check-all`
   - `node openspec-kit2/bin/trace.mjs check`: `124 elements ... 0 problems`.
   - `node openspec-kit2/bin/render.mjs --sizes`: every card and the reference sizes `ok` within budget.
 - **Limit:** the sweep commit for 7.2 is `2f48d44b5`. If `main` moves again before the freeze, 7.1 is repeated (task 7.2).
+
+## 7.2 The final sweep (D23, "The sweep")
+
+- **Register:** [`v1-sweep.md`](v1-sweep.md), range `26f6c0f43..2f48d44b5` (the sweep commit is `2f48d44b5`).
+- **Proof:** the register's commit list equals `git log --format=%h 26f6c0f43..2f48d44b5 -- '.agents/skills/osgk-*' .openspec-kit openspec/specs AGENTS.md` (diff of the two sorted lists is empty; one commit, `7a1ef967b`). Its disposition is "not carried", with the reason in the register: a generated-catalog regeneration of v1, no behaviour change; `grep -rl governance-actions openspec-kit2` finds nothing, so K has no counterpart.
+- **Carry needed:** none; no follow-up to K1, and 7.1 is not repeated.
+- **Limit:** valid while `main` stays at `2f48d44b5`; if it moves before the freeze, 7.1 and this sweep repeat.
