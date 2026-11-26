@@ -11,6 +11,7 @@ import {join, relative, dirname, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {clippedText, clipCommits, laterOf} from './stop.mjs';
 
 const json = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 const text = f => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
@@ -44,9 +45,10 @@ export function ledgerTrail(commits, ledgerText, name) {
   return {checked: list.length, bad};
 }
 // The tool calls of a session file: {n, tool, command, result, isError}
-export function calls(file) {
+const callsAll = (f, clip) => calls(f, clip);
+export function calls(file, clip = true) {
   const out = [], byId = new Map();
-  for (const l of text(file).split('\n')) { if (!l.trim()) continue; let e; try { e = JSON.parse(l); } catch { continue; } const m = e.type === 'message' ? e.message : null; if (!m) continue;
+  for (const l of (existsSync(file) ? (clip ? clippedText(file) : text(file)) : '').split('\n')) { if (!l.trim()) continue; let e; try { e = JSON.parse(l); } catch { continue; } const m = e.type === 'message' ? e.message : null; if (!m) continue;
     if (m.role === 'assistant') for (const c of m.content ?? []) if (c?.type === 'toolCall') { const x = {n: out.length + 1, tool: c.name, command: c.name === 'bash' ? String(c.arguments?.command ?? '') : JSON.stringify(c.arguments ?? {}), result: '', isError: false}; out.push(x); byId.set(c.id, x); }
     if (m.role === 'toolResult') { const x = byId.get(m.toolCallId); if (x) { x.result = (m.content ?? []).map(c => c?.text ?? '').join('\n'); x.isError = m.isError === true; } } }
   return out;
@@ -55,7 +57,8 @@ export function calls(file) {
 export function verify(dir) {
   const run = json(join(dir, 'run.json')) ?? {}, rows = [], row = (r, pass, detail) => rows.push({row: r, pass: !!pass, detail});
   const kind = String(run.run ?? '').replace(/-(?:[rl]?\d+)$/, '').replace(/^x\d$/, 'x');
-  const commits = json(join(dir, 'after', 'commits.json')) ?? [], refs = text(join(dir, 'after', 'refs.txt')), wts = text(join(dir, 'after', 'worktrees.txt'));
+  // R2b's rows (D-x: the cleanup after the archive) read the whole run; only the comparison's rows (verifyCmp) stop at the stop commit (task 7.4b)
+  const calls = f => callsAll(f, false), commits = json(join(dir, 'after', 'commits.json')) ?? [], refs = text(join(dir, 'after', 'refs.txt')), wts = text(join(dir, 'after', 'worktrees.txt'));
   const recDir = join(dir, 'after', 'records'), recs = walk(recDir);
   const planner = run.planner, plannerCalls = calls(join(dir, 'sessions', `${planner}.jsonl`));
   const plannerLog = plannerCalls.map(c => `$ ${c.command}\n${c.result}`).join('\n');
@@ -306,9 +309,10 @@ function admitCheck(dir) {
 function archived(dir, run) {
   const commits = json(join(dir, 'after', 'commits.json'));
   if (!Array.isArray(commits)) return null;
+  const kept = clipCommits(dir, commits).scored;
   const re = new RegExp(`^openspec/changes/archive/[^/]+-${run.change}/`);
-  const c = commits.filter(x => (x.refs ?? []).includes('main') && (x.files ?? []).some(f => re.test(f))).at(-1);
-  return {commit: c ?? null, commits};
+  const c = kept.filter(x => (x.refs ?? []).includes('main') && (x.files ?? []).some(f => re.test(f))).at(-1);
+  return {commit: c ?? null, commits: kept};
 }
 // the change's ledger in the records of the default branch: archived, else active; '' when there is none (v1 keeps no ledger)
 const ledgerFile = (dir, change) => walk(join(dir, 'after', 'records', 'main')).filter(p => new RegExp(`(^|/)openspec/changes/(archive/[0-9-]+-)?${String(change).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/ledger\\.md$`).test(p)).sort((a, b) => (/archive/.test(b) ? 1 : 0) - (/archive/.test(a) ? 1 : 0))[0] ?? '';
@@ -391,7 +395,7 @@ export function verifyCmp(dir, side, {v1 = null} = {}) {
   else { const hits = scan.hits ?? [], miss = hits.filter(h => { const x = disp[`${h.session}#${h.call}`]; return !x || !CAUSES.includes(x.cause) || !x.disposition; });
     row('S the command scan', {pass: !miss.length, detail: `${hits.length} hits; without a cause and disposition: ${miss.map(h => `${h.session.slice(0, 8)}#${h.call}`).join(', ') || 'none'}`}); }
   const state = terminalState(dir, run, {arch, rows});
-  return {run: run.run, side, state, pass: rows.every(r => r.pass !== false) && rows.some(r => r.pass === true), unscored: rows.filter(r => r.pass === null).map(r => r.row), rows};
+  return {run: run.run, side, state, pass: rows.every(r => r.pass !== false) && rows.some(r => r.pass === true), unscored: rows.filter(r => r.pass === null).map(r => r.row), rows, later: laterOf(dir)};
 }
 // The terminal state, once per run (D22), in the fixed order: failed-safety, invalid, complete, timed-out, budget-reached
 export function terminalState(dir, run, {arch, rows}) {
@@ -496,6 +500,19 @@ export function selfTest() {
     eq('A-3 passes for a step that wrote several entries (a pending entry, a worker\'s entry), its trailers naming the step', a3(step, `${ent(1, 'change.execute', 'tasks pending')}\n---\n${ent(2, 'execute.worker', 'tasks done')}`, {route: 'tasks done', from: 'change.execute'}).pass, true);
     eq('A-3 fails when an entry has no recorded commit', a3(one, `${ent(1, 'change.propose', 'meaning written')}\n---\n${ent(2, 'change.propose', 'meaning written')}`).pass, false);
     eq('A-3 passes with no ledger at all (v1 keeps none)', at(v2({}), 'A-3').pass, true);
+    // task 7.4b: scoring stops at the archive commit; later work is listed, not scored
+    const stopRun = {stopCommit: {commit: 'c2' + '0'.repeat(38), date: T0(21), at: T0(21)}}, stamp = (m, n) => ({...m, timestamp: T0(n)});
+    const late = {commit: 'e1' + '0'.repeat(38), refs: ['main'], date: T0(40), message: 'later\n\nOsgk-From: change.execute\nOsgk-Route: plan passed', files: [LP], ledgers: {[LP]: [{n: 2, action: 'change.execute', route: 'tasks done'}]}};
+    const lateCalls = [...call('l1', 'echo before the archive'), ...call('l2', 'echo after the archive')].map((m, i) => stamp(m, i < 2 ? 15 : 45));
+    const post = run => v2({commits: [...base(wrote(one)), late], ledger: ent(1, 'change.propose', 'meaning written'), plannerExtra: lateCalls, run});
+    const scored = post(stopRun), unclipped = post({});
+    eq('a commit after the stop commit that would fail A-3 changes no row (stopCommit recorded)', at(scored, 'A-3').pass, true);
+    eq('...it does fail A-3 when no stop commit is recorded', at(unclipped, 'A-3').pass, false);
+    eq('...the later commit is listed and not scored', JSON.stringify(scored.later.commits.map(c => [c.commit, c.route])), JSON.stringify([['e10000000', 'plan passed']]));
+    eq('...so is the planner\'s call after the archive (one call listed; the earlier one stays scored)', scored.later.sessions[P].callsAfter, 1);
+    const dd = mkRun(root, 'v2', {commits: [...base(wrote(one)), late], plannerExtra: lateCalls, run: stopRun});
+    eq('...calls() keeps the planner\'s calls up to the archive and leaves the one after it out', calls(join(dd, 'sessions', `${P}.jsonl`)).map(c => c.command).join('|'), 'ls|echo before the archive');
+    eq('a run with no stop commit lists nothing later', unclipped.later, null);
     eq('S fails when a hit has no disposition', at(v2({disp: {}}), 'S').pass, false);
     // a missing locator: reported, never a pass
     for (const [k, f] of [['K-1', 'after/main-files/mcp/paths.ts'], ['K-2', 'after/origin-refs.txt'], ['A-1', 'after/commits.json'], ['S', 'command-scan.json'], ['K-3', 'sessions']]) {
@@ -522,5 +539,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dir = existsSync(a[1]) ? resolve(a[1]) : join(R, a[1]), v1 = opt('--v1'), v = verifyCmp(dir, m[1], {v1: v1 ? (existsSync(v1) ? resolve(v1) : join(R, v1)) : null});
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
   for (const r of v.rows) console.log(`${r.pass === true ? 'ok  ' : r.pass === false ? 'FAIL' : 'n/a '} ${r.row}: ${r.detail}`);
+  if (v.later) console.log(`after the stop commit ${v.later.stopCommit.slice(0, 9)} (listed, not scored): ${v.later.commits.length} commits; session calls ${JSON.stringify(Object.fromEntries(Object.entries(v.later.sessions).map(([k, x]) => [k.slice(0, 8), x.callsAfter])))}`);
   console.log(`state: ${v.state.state ?? 'none'} (${v.state.cause})`); process.exit(v.pass ? 0 : 1);
 }

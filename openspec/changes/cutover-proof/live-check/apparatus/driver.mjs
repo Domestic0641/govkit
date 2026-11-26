@@ -209,6 +209,8 @@ const commitsSince = run => git('rev-list', '--reverse', '--all', ...run.startRe
 const routeOfCommit = c => (/^Osgk-Route: (.+)$/m.exec(git('show', '-s', '--format=%B', c).out) ?? [])[1] ?? null;
 const afterMessage = (run, c) => { const k = brief(run.run)['stop-after-message']; if (!k) return true;
   const m = run.messages.find(x => x.key === k); return !!m && Number(git('show', '-s', '--format=%ct', c).out.trim()) * 1000 >= Date.parse(m.t) - 1000; };
+// the stop commit as the run records it (task 7.4b): the commit, its committer date (scoring stops there) and when the driver saw it
+const stopStamp = c => ({commit: c, date: git('show', '-s', '--format=%cI', c).out.trim(), at: now()});
 const stopCommit = run => { const cs = commitsSince(run).map(c => ({c, r: routeOfCommit(c)})), from = run.stopAfter ? cs.findIndex(x => x.r === run.stopAfter && afterMessage(run, x.c)) : 0;
   return from < 0 ? undefined : cs.slice(from).find(x => x.r === run.stop)?.c; };
 // A guarded-path flag on any reviewer session of the run: the batch stops (D12).
@@ -273,7 +275,7 @@ async function watch(dir, run, what) {
     // runs x (R2b D9): the stop point is the action's card printed, or its admission's answer (the session settles)
     if (run.stop === 'card' && o.sessions.some(s => s.files.some(f => /^card-\d+\.md$/.test(f.f)))) { stopAll(dir, run, o, 'the card printed'); await sleep(POLL_MS); observe(dir, run, `${what}: stopped`); run.stopCommit = {commit: null, at: now(), card: true}; writeRun(dir, run); return 'stop-point'; }
     const sc = run.stop === 'card' ? null : stopCommit(run);
-    if (sc && !run.stopCommit) { run.stopCommit = {commit: sc, at: now()}; writeRun(dir, run); log(dir, {stopCommit: sc}); }
+    if (sc && !run.stopCommit) { run.stopCommit = stopStamp(sc); writeRun(dir, run); log(dir, {stopCommit: sc}); }
     if (run.stopCommit) {
       // a stop route that hands on (meaning written, plan written) is stopped once its command has ended, so that it is not
       // killed holding the target's lock; one that ends the turn gets a grace
@@ -503,7 +505,9 @@ export async function drive(name) {
     appendFileSync(join(dir, 'observations.jsonl'), JSON.stringify({t: now(), what: 'drive', sessions: ps.map(s => ({id: s.id, name: s.name, status: s.status, open: s.open}))}) + '\n');
     const open = ps.filter(s => s.open), running = open.filter(s => s.status !== 'idle');
     if (running.some(s => s.id !== turn.session)) turn.waits = true;
-    if (!archivedAt && archiveNames().some(n => !run.prepare.archivedBefore.includes(n))) { archivedAt = Date.now(); log(dir, {archived: archiveNames().filter(n => !run.prepare.archivedBefore.includes(n))}); }
+    if (!archivedAt && archiveNames().some(n => !run.prepare.archivedBefore.includes(n))) { archivedAt = Date.now(); const fresh = archiveNames().filter(n => !run.prepare.archivedBefore.includes(n)); log(dir, {archived: fresh});
+      const ac = git('log', '--reverse', '--diff-filter=A', '--format=%H', 'main', '--', ...fresh.map(n => `openspec/changes/archive/${n}`)).out.split('\n').filter(Boolean)[0];
+      if (ac && !run.stopCommit) { run.stopCommit = stopStamp(ac); writeRun(dir, run); log(dir, {stopCommit: ac}); } }
     // limits: the run, then the turn (90 minutes when it waited on another session, else 20)
     if (Date.now() - Date.parse(run.started) > RUN_MS) return finish('time-limit', 'run');
     const bound = turn.waits ? REVIEW_TURN_MS : TURN_MS;

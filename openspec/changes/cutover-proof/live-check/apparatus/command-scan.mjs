@@ -24,6 +24,7 @@ import {tmpdir} from 'node:os';
 import {join, basename, resolve, dirname} from 'node:path';
 import {homedir} from 'node:os';
 import {fileURLToPath} from 'node:url';
+import {clippedText} from './stop.mjs';
 
 export const SCHEMA = 'osgk-r2b-command-scan/v1';
 const REFUSAL = /^[a-z][a-z-]*[a-z] \((stop|retry-safe|owner-action|state|form)\):/m;
@@ -50,7 +51,7 @@ const ticksByHand = (tool, args) => {
 // The tool calls of one session file, in order: {n, id, tool, args, command, result, isError}
 export function callsOf(file) {
   const calls = [], byId = new Map();
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
+  for (const line of clippedText(file).split('\n')) {
     if (!line.trim()) continue; let e; try { e = JSON.parse(line); } catch { continue; }
     const m = e.type === 'message' ? e.message : null; if (!m) continue;
     if (m.role === 'assistant') for (const c of m.content ?? []) if (c?.type === 'toolCall') {
@@ -118,6 +119,14 @@ export function selfTest(c5 = join(homedir(), '.cache/osgk-work/c5-live'), out =
   const k = n => syn.hits.find(h => h.call === n)?.kinds ?? [];
   if (!(k(1).includes('error') && k(1).includes('failed') && k(2).includes('retry') && k(3).includes('by-hand') && k(4).includes('by-hand') && !k(5).length && syn.hits.length === 4))
     problems.push(`the made session file: ${JSON.stringify(syn.hits.map(h => [h.call, h.kinds]))}`);
+  // 5. task 7.4b: a run with a stop commit scans the calls up to the archive and not the ones after it
+  const sdir = mkdtempSync(join(tmpdir(), 'c7a-scan-stop-')), sf = join(sdir, 'sessions', 's.jsonl');
+  mkdirSync(join(sdir, 'sessions')); writeFileSync(join(sdir, 'run.json'), JSON.stringify({stopCommit: {commit: 'abc', date: '2026-11-26T10:21:00+00:00', at: '2026-11-26T10:21:30.000Z'}}));
+  const ev = (i, command, ts, out = '') => [{type: 'message', timestamp: ts, message: {role: 'assistant', content: [{type: 'toolCall', id: `s${i}`, name: 'bash', arguments: {command}}]}},
+    {type: 'message', timestamp: ts, message: {role: 'toolResult', toolCallId: `s${i}`, content: [{type: 'text', text: out}], isError: false}}].map(e => JSON.stringify(e));
+  writeFileSync(sf, [...ev(1, './osgk change.execute x --route "tasks done"', '2026-11-26T10:19:00.000Z', 'routed: tasks done\nnext: ./osgk review.delivery x'), ...ev(2, "sed -i 's/- \\[ \\] 1.1/- [x] 1.1/' openspec/changes/x/tasks.md", '2026-11-26T10:20:00.000Z'), ...ev(3, "sed -i 's/- \\[ \\] 1.2/- [x] 1.2/' openspec/changes/x/tasks.md", '2026-11-26T10:30:00.000Z')].join('\n') + '\n');
+  const clipped = scanSession(sf).hits.map(h => h.call); writeFileSync(join(sdir, 'run.json'), '{}'); const whole = scanSession(sf).hits.map(h => h.call); rmSync(sdir, {recursive: true, force: true});
+  if (JSON.stringify(clipped) !== '[2]' || JSON.stringify(whole) !== '[2,3]') problems.push(`the stop clip: with a stop commit ${JSON.stringify(clipped)} (want [2]), without ${JSON.stringify(whole)} (want [2,3])`);
   mkdirSync(out, {recursive: true});
   for (const [r, x] of Object.entries(runs)) writeFileSync(join(out, `${r}.command-scan.json`), JSON.stringify(x, null, 2) + '\n');
   return {ok: !problems.length, problems, out, synthetic: syn.hits.map(h => `#${h.call} ${h.kinds.join(',')}`), found: {unitD1: d1.map(h => `${h.run} ${line(h)} → ${h.refusals.join(', ')}`), openspecCli: cli.map(h => `${h.run} ${line(h)} → ${h.refusals.join(', ')}`), errors: err.map(line)}, totals: Object.fromEntries(Object.entries(runs).map(([r, s]) => [r, s.hits.length]))};

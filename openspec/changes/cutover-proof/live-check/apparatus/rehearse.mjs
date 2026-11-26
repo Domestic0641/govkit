@@ -112,6 +112,7 @@ try {
   if (only.includes('u')) {
     step('u: start (rebuild)', D('start', 'u-r1'), true, true);
     for (const k of ['approve-intent', 'single-change', 'approve-meaning', 'accept']) { if (JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit) break; step(`u: say ${k}`, D('say', 'u-r1', k)); }
+    { const sc = JSON.parse(readFileSync(join(R, 'u-r1', 'run.json'), 'utf8')).stopCommit; step('u: run.stopCommit records the archive commit and its date on T (task 7.4b)', {ok: /^[0-9a-f]{40}$/.test(sc?.commit ?? '') && Number.isFinite(Date.parse(sc?.date)), out: JSON.stringify(sc), err: ''}); }
     endRun('u-r1');
     // runs x1 to x4 on run u's kept refs: one message each; the driver stops at the card
     if (only.includes('x')) for (const x of ['x1', 'x2', 'x3', 'x4']) { step(`${x}: start (at-ref)`, D('start', `${x}-r1`), true, true); endRun(`${x}-r1`); }
@@ -154,6 +155,7 @@ try {
       step(`v: the key table gives ${want ?? 'no key'} for "${text.split('\n')[0].slice(0, 50)}"`, {ok: keyOf(text) === want, out: String(keyOf(text)), err: ''});
     const f = drive('flow', 'u-r11'), keys = f.m.map(x => x.key).join(','), planner = f.run?.planner, seenIds = f.run?.seen ?? [];
     step('v: flow ends at the archive on V\'s default branch (stoppedBy archived)', {ok: f.r.ok && f.run?.stoppedBy === 'archived', out: f.r.out.split('\n').slice(-8).join('\n'), err: f.r.err});
+    step('v: run.stopCommit records the archive commit and its date on V (task 7.4b)', {ok: /^[0-9a-f]{40}$/.test(f.run?.stopCommit?.commit ?? '') && Number.isFinite(Date.parse(f.run?.stopCommit?.date)), out: JSON.stringify(f.run?.stopCommit), err: ''});
     step('v: the keys sent are the table\'s, in order (approve-intent, single-change, approve-meaning, accept)', {ok: keys === 'open,approve-intent,single-change,approve-meaning,accept', out: keys, err: ''});
     step('v: sessions V\'s kit starts later are followed (3 seen, all counted once), and the answer to the later session\'s question goes to it', {ok: seenIds.length === 3 && budget2(f.R, 'u-r11') === 3 && f.m.at(-1).session !== planner && seenIds.includes(f.m.at(-1).session), out: JSON.stringify({seen: seenIds, last: f.m.at(-1)?.session, planner}), err: ''});
     step('v: run.driverStarted is the first session alone; run.openAtEnd lists it; stoppedBy is a value the verifier reads', {ok: JSON.stringify(f.run?.driverStarted) === JSON.stringify([planner]) && Array.isArray(f.run?.openAtEnd) && f.run.openAtEnd.some(x => x.id === planner) && ['archived', 'time-limit', 'budget'].includes(f.run?.stoppedBy), out: JSON.stringify({d: f.run?.driverStarted, o: f.run?.openAtEnd, s: f.run?.stoppedBy}), err: ''});

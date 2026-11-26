@@ -16,6 +16,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdtempSync, mkdir
 import {join, resolve, basename} from 'node:path';
 import {tmpdir, homedir} from 'node:os';
 import {fileURLToPath} from 'node:url';
+import {clippedText, laterOf} from './stop.mjs';
 
 export const SCHEMA = 'osgk-c7a-measure/v1';
 export const FIELDS = ['input', 'output', 'cacheRead', 'cacheWrite'];
@@ -62,7 +63,7 @@ export function measureRun(dir, {pair = null, expected = []} = {}) {
   for (const id of [...ids].sort()) {
     const f = files.find(x => x === `${id}.jsonl`);
     if (!f) { missing.push({id, problem: 'no-session-file'}); continue; }
-    sessions[id] = measureText(readFileSync(join(sd, f), 'utf8'), join('sessions', f));
+    sessions[id] = measureText(clippedText(join(sd, f)), join('sessions', f));
   }
   const ok = Object.values(sessions), total = {requests: 0, tokens: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}, largestRequest: 0, compactions: 0, toolCalls: 0, bytes: {systemPrompt: 0, toolResults: 0}};
   for (const s of ok) {
@@ -73,7 +74,7 @@ export function measureRun(dir, {pair = null, expected = []} = {}) {
   const ref = pair ?? ok.find(s => s.model)?.model, modelDifferences = ok.filter(s => s.model && ref && s.model !== ref).map(s => ({session: basename(s.file, '.jsonl'), observed: s.model, expected: ref}));
   let owner = null; const mf = join(dir, 'messages.jsonl');
   if (existsSync(mf)) { const rows = readFileSync(mf, 'utf8').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }); owner = {sent: rows.filter(r => r && r.ok !== false).length, unreadable: rows.filter(r => !r).length}; }
-  return {schema: SCHEMA, run: basename(dir), sessions, missing, total, modelDifferences, ownerMessages: owner,
+  return {schema: SCHEMA, run: basename(dir), sessions, missing, total, modelDifferences, ownerMessages: owner, later: laterOf(dir),
     problems: ok.flatMap(s => s.problems.map(p => ({file: s.file, ...p}))), complete: !missing.length && !ok.some(s => s.problems.length)};
 }
 export function table(m) {
@@ -119,6 +120,15 @@ export function selfTest() {
     eq('owner messages: two read, one unreadable line reported', m.ownerMessages, {sent: 2, unreadable: 1});
     eq('an incomplete run says so', m.complete, false);
   } finally { rmSync(d, {recursive: true, force: true}); }
+  // 6. task 7.4b: a run with a stop commit measures the requests up to the archive and lists the rest; one without measures the whole file
+  const sd2 = mkdtempSync(join(tmpdir(), 'c7a-measure-stop-')), id2 = '44444444-4444-4444-8444-444444444444', stamped = (n, ts) => JSON.stringify({type: 'message', timestamp: ts, message: {role: 'assistant', content: [{type: 'toolCall', id: `t${n}`, name: 'bash', arguments: {command: 'x'}}], provider: 'deepseek', model: 'deepseek-flash', usage: U(n, 1, 0, 0)}});
+  try {
+    mkdirSync(join(sd2, 'sessions')); writeFileSync(join(sd2, 'sessions', `${id2}.jsonl`), [stamped(1, '2026-11-26T10:20:00.000Z'), stamped(2, '2026-11-26T10:30:00.000Z')].join('\n') + '\n');
+    const whole = measureRun(sd2); writeFileSync(join(sd2, 'run.json'), JSON.stringify({stopCommit: {commit: 'abc', date: '2026-11-26T10:21:00+00:00', at: '2026-11-26T10:21:30.000Z'}}));
+    const clip = measureRun(sd2);
+    eq('no stop commit: both requests counted, nothing listed as later', [whole.total.requests, whole.total.tokens.input, whole.later], [2, 3, null]);
+    eq('a stop commit: only the request up to the archive is counted, the other listed, not scored', [clip.total.requests, clip.total.tokens.input, clip.later.sessions[id2]], [1, 1, {linesAfter: 1, callsAfter: 1}]);
+  } finally { rmSync(sd2, {recursive: true, force: true}); }
   return out;
 }
 
