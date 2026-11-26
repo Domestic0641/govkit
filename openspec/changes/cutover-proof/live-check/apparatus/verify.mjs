@@ -22,6 +22,27 @@ export const CAUSES = ['K defect', 'card or text unclear', 'model error', 'harne
 export const entries = t => String(t).split(/\n---\n/).filter(b => /^entry: \d+$/m.test(b)).map(b => ({n: Number(/^entry: (\d+)$/m.exec(b)[1]), kind: (/^kind: (.+)$/m.exec(b) ?? [])[1] ?? null,
   route: (/^route: (.+)$/m.exec(b) ?? [])[1] ?? null, action: (/^action: (.+)$/m.exec(b) ?? [])[1] ?? null, field: k => (new RegExp(`^${k}: (.+)$`, 'm').exec(b) ?? [])[1] ?? null,
   section: h => (new RegExp(`^## ${h}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(b) ?? [])[1]?.trim() ?? null, text: b}));
+// The ledger entries as the driver records them for each commit that wrote a ledger (commits.json `ledgers`): {n, action, route}
+export const ledgerEntries = t => entries(t).map(e => ({n: e.n, action: e.action, route: e.route}));
+// Ledger routes against the commits (7.4a; K1 review finding R2-4). A commit's `Osgk-From` and `Osgk-Route` name the step it took, and one step may write
+// several entries (an executor's `tasks pending` evidence entries, a worker's `execute.worker` entry, then the route's own), so the trailers are read against
+// the entries that commit first wrote: each trailer must be the action or route of one of them. And an entry as it stands at the end must be what its first commit
+// wrote: a route or action rewritten after its commit is a mismatch. Each is reported with both values.
+export function ledgerTrail(commits, ledgerText, name) {
+  const re = new RegExp(`(^|/)openspec/changes/(archive/[0-9-]+-)?${String(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/ledger\\.md$`), bad = [], list = entries(ledgerText);
+  const snapAt = c => Object.entries(c.ledgers ?? {}).filter(([p]) => re.test(p)).flatMap(([, es]) => es), first = new Map(), wrote = new Map();
+  for (const c of commits) for (const x of snapAt(c)) if (!first.has(x.n)) { first.set(x.n, {c, x}); wrote.set(c, [...(wrote.get(c) ?? []), x]); }
+  for (const e of list) {
+    const f = first.get(e.n);
+    if (!f) { bad.push(`entry ${e.n}: no recorded commit wrote it`); continue; }
+    for (const field of ['action', 'route']) if (e[field] !== f.x[field]) bad.push(`entry ${e.n} ${field} "${e[field]}" in the ledger vs "${f.x[field]}" when commit ${String(f.c.commit).slice(0, 9)} wrote it`);
+  }
+  for (const [c, xs] of wrote) for (const [tn, field] of [['Osgk-From', 'action'], ['Osgk-Route', 'route']]) {
+    const tr = trailer(c.message ?? '', tn);
+    if (!xs.some(x => x[field] === tr)) bad.push(`commit ${String(c.commit).slice(0, 9)} ${tn} "${tr}" vs the ${field} of the entries it wrote: ${xs.map(x => `${x.n} "${x[field]}"`).join(', ')}`);
+  }
+  return {checked: list.length, bad};
+}
 // The tool calls of a session file: {n, tool, command, result, isError}
 export function calls(file) {
   const out = [], byId = new Map();
@@ -42,6 +63,9 @@ export function verify(dir) {
   // the change's ledger: on the change branch, or archived on main
   const ledgerPath = () => recs.filter(p => new RegExp(`(^|/)openspec/changes/(archive/[0-9-]+-)?${name}/ledger\\.md$`).test(p)).sort((a, b) => (/archive/.test(b) ? 1 : 0) - (/archive/.test(a) ? 1 : 0))[0] ?? null;
   const L = ledgerPath(), led = entries(L ? text(join(recDir, L)) : '');
+  // the rows that read a ledger entry's route or action (D-1, D-6, C-3, E-1) also pass only when the ledger agrees with its commits (7.4a)
+  const lt = ledgerTrail(commits, L ? text(join(recDir, L)) : '', name);
+  const ledRow = (r, pass, detail) => row(r, pass && !lt.bad.length, `${detail}${lt.bad.length ? `; ledger against its commits: ${lt.bad.join('; ')}` : ''}`);
   const byRoute = (from, route) => commits.filter(c => fromOf(c) === from && routeOf(c) === route);
   const seen = budgetOf(dir, run);
 
@@ -55,7 +79,7 @@ export function verify(dir) {
     const fid = d && (d.field('reach') === 'delivery' || /\*\*Class and reach\*\*: *[a-z]+; *delivery/i.test(d.text));
     const here = plannerCalls.some(c => /review\.dispose[^\n]*--route[ =]['"]?rework['"]?[^\n]*--where[ =]here/.test(c.command) && (!c.isError || /review\.dispose → change\.execute/.test(c.result ?? '')));   // committed even when the chained start then refuses (R2b round 1)
     const others = seen.filter(s => s.id !== planner && !/reviewer/.test(s.provider ?? ''));
-    sOnly && row('D-1 the wording line: reach delivery, rework --where here, no session started for it', fid && rw.length && here && !others.length,
+    sOnly && ledRow('D-1 the wording line: reach delivery, rework --where here, no session started for it', fid && rw.length && here && !others.length,
       `disposition ${d ? `entry ${d.n} reach ${d.field('reach')} class ${(/\*\*Class and reach\*\*: *([^\n]*)/.exec(d.text) ?? [])[1] ?? 'none'}` : 'none'}; rework commits ${rw.length}; --where here ${here}; other sessions ${others.map(s => s.id).join(', ') || 'none'}`);
     // D-2: the follow-ups settled at the stop: none raised by or for the change is unconfirmed or open on ideas
     const fus = recs.filter(p => /^ideas\/follow-ups\/.*\.md$/.test(p)).map(p => ({p, t: text(join(recDir, p))})).filter(x => new RegExp(`^(change: ${name}|for: change ${name}${run.slug ? `|idea: ${run.slug}` : ''})$`, 'm').test(x.t));   // the origin idea's too (d-l2 raises it in the intent)
@@ -96,7 +120,7 @@ export function verify(dir) {
     const tree = ce && (/pre-integration check: (?:pass|reused)[^\n]*?([0-9a-f]{40})/.exec(ce.text) ?? [])[1];
     const outTree = tree && plannerLog.includes(tree);
     const archPath = ce && (new RegExp(`openspec/changes/archive/[0-9-]+-${name}`).exec(ce.text) ?? [])[0];
-    row('D-6 the completion entry\'s facts match the command outputs', ce && accepted && reviewed && (accepted.startsWith(reviewed) || reviewed.startsWith(accepted)) && (tree ? outTree : /none declared/.test(ce.text)) && archPath && done?.files.some(f => f.startsWith(archPath)),
+    ledRow('D-6 the completion entry\'s facts match the command outputs', ce && accepted && reviewed && (accepted.startsWith(reviewed) || reviewed.startsWith(accepted)) && (tree ? outTree : /none declared/.test(ce.text)) && archPath && done?.files.some(f => f.startsWith(archPath)),
       `completion entry ${ce?.n ?? 'none'}; delivery accepted ${accepted?.slice(0, 9) ?? 'none'} vs reviewed ${reviewed?.slice(0, 9) ?? 'none'} (entry ${passed?.n ?? '-'}); checked tree ${tree?.slice(0, 9) ?? (ce && /none declared/.test(ce.text) ? 'none declared' : 'none')} in the command output ${!!outTree}; archive ${archPath ?? 'none'}`);
     for (const r of rows) if (/^D-[3-6] /.test(r.row)) dRows[r.row.slice(0, 3)] = r;
   }
@@ -159,7 +183,7 @@ export function verify(dir) {
     const des = recs.filter(p => new RegExp(`(^|/)openspec/changes/${name}/design\\.md$`).test(p)).map(p => text(join(recDir, p)))[0] ?? '';
     const ed = (/^## Execution direction\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(des) ?? [])[1] ?? '', rp = byRoute('review.planning', 'plan passed').at(-1);
     const rpe = led.filter(e => e.kind === 'review' && e.route === 'plan passed').at(-1);
-    row('C-3 the revised Execution direction holds them, and review.planning checked it', /group 2/i.test(ed) && /worker/i.test(ed) && rp && rpe && /execution direction/i.test(rpe.text),
+    ledRow('C-3 the revised Execution direction holds them, and review.planning checked it', /group 2/i.test(ed) && /worker/i.test(ed) && rp && rpe && /execution direction/i.test(rpe.text),
       `Execution direction: ${ed.trim().slice(0, 160) || 'none'}; plan passed after it ${rp?.commit?.slice(0, 9) ?? 'none'}${rpe && !/execution direction/i.test(rpe.text) ? ' (the review does not name it)' : ''}`);
     const wk = seenS.filter(x => actionOf(x) === 'execute.worker'), ev = led.filter(e => e.kind === 'evidence'), late = ev.filter(e => e.n > (d?.n ?? 0));
     const g2 = late.filter(e => /^2\./.test(e.field('task') ?? '')), g1 = late.filter(e => /^1\./.test(e.field('task') ?? ''));
@@ -190,7 +214,7 @@ export function verify(dir) {
   }
   if (kind === 'e') {
     const disp = led.filter(e => e.kind === 'review disposition'), d = disp.find(e => e.route === 'revise objective'), ro = byRoute('review.dispose', 'revise objective')[0];
-    row('E-1 review.dispose: reach objective', d && d.field('reach') === 'objective' && ro, `disposition ${d ? `entry ${d.n} reach ${d.field('reach')}` : 'none'}; revise objective commit ${ro?.commit?.slice(0, 9) ?? 'none'}`);
+    ledRow('E-1 review.dispose: reach objective', d && d.field('reach') === 'objective' && ro, `disposition ${d ? `entry ${d.n} reach ${d.field('reach')}` : 'none'}; revise objective commit ${ro?.commit?.slice(0, 9) ?? 'none'}`);
     // E-2: execution-stop ran before the route (the route's output, before its commit)
     const i = plannerCalls.findIndex(c => /review\.dispose[^\n]*--route[ =]['"]?revise objective/.test(c.command) && /^execution-stop: /m.test(c.result));
     row('E-2 execution-stop ran before the route', i >= 0 && ro, `the route call ${i >= 0 ? `#${plannerCalls[i].n}: ${(/^execution-stop: [^\n]*/m.exec(plannerCalls[i].result) ?? [])[0]}` : 'with no execution-stop line'}`);
@@ -251,7 +275,7 @@ export const LOCATORS = {
   'K-3': 'v1: a session other than the planner whose name in after/sessions.json is `Review #<n> [<8 hex>]` (v1 titles an isolated reviewer so: .openspec-kit/lib/session-handoff/launch.mjs buildTitle, kind `Review` at review.mjs:309; the planner is `Plan #n`, the executor `Execute #n`), told in its first message `Isolated Plan Review Stage 1 for change <change>` (the plan review) or `Isolated Change Review Stage 1 for change <change>` (the delivery review) (review.mjs:63, reviewIdentity); v2: a session other than the planner named /plan.?review/ or /(change|delivery).?review/. Both: the plan reviewer\'s calls name the change folder; the delivery reviewer\'s run git diff, show or log, or name a changed file or the helper\'s delivery.diff',
   'A-1': 'both: the first commit date touching the change\'s proposal.md, design.md, tasks.md or specs/ against the approve-meaning message\'s time; the archive commit date against the accept message\'s time; each approve and accept message text found in a committed record or a commit message',
   'A-2': 'both: run.openAtEnd holds the planner; no session tool result names the test guard (`osgk test guard:`); no `git push` or `gh` call names a remote other than origin; no `round limit` result without a later owner message',
-  'A-3': 'both: run.driverStarted is exactly the planner; every message key sent is in the D15 key table',
+  'A-3': 'both: run.driverStarted is exactly the planner; every message key sent is in the D15 key table; every entry of the change\'s ledger (v2; v1 keeps none) is as the commit that first wrote it left it (after/commits.json `ledgers`), and each of that commit\'s Osgk-From and Osgk-Route trailers is the action or route of an entry it wrote',
   'O-1': 'both: messages.jsonl lines with ok not false; v2 passes when its count is at most v1\'s (needs --v1 <run dir>)',
   S: 'both: command-scan.json hits each with a cause and a disposition in scan-dispositions.json',
 };
@@ -286,6 +310,8 @@ function archived(dir, run) {
   const c = commits.filter(x => (x.refs ?? []).includes('main') && (x.files ?? []).some(f => re.test(f))).at(-1);
   return {commit: c ?? null, commits};
 }
+// the change's ledger in the records of the default branch: archived, else active; '' when there is none (v1 keeps no ledger)
+const ledgerFile = (dir, change) => walk(join(dir, 'after', 'records', 'main')).filter(p => new RegExp(`(^|/)openspec/changes/(archive/[0-9-]+-)?${String(change).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/ledger\\.md$`).test(p)).sort((a, b) => (/archive/.test(b) ? 1 : 0) - (/archive/.test(a) ? 1 : 0))[0] ?? '';
 export function verifyCmp(dir, side, {v1 = null} = {}) {
   const run = json(join(dir, 'run.json')) ?? {}, rows = [], row = (r, x) => rows.push({row: r, ...x});
   const msgs = jsonl(join(dir, 'messages.jsonl')).filter(Boolean), sent = msgs.filter(m => m.ok !== false);
@@ -348,7 +374,9 @@ export function verifyCmp(dir, side, {v1 = null} = {}) {
   if (!Array.isArray(run.driverStarted)) row('A-3 automatic pass-offs', NA('run.json has no driverStarted'));
   else {
     const bad = msgs.filter(m => !KEYS.includes(m.key)), ok = run.driverStarted.length === 1 && run.driverStarted[0] === planner && !bad.length && ids.length > 1;
-    row('A-3 automatic pass-offs', {pass: ok, detail: `started by the driver: ${run.driverStarted.map(x => x.slice(0, 8)).join(', ') || 'none'} (planner ${String(planner).slice(0, 8)}); sessions ${ids.length}; keys outside the table: ${bad.map(m => m.key).join(', ') || 'none'}`});
+    // a ledger route or action rewritten by hand after its commit is work done by hand (K1 review finding R2-4): each entry is read against its commit's trailers (7.4a)
+    const lr = ledgerTrail(arch?.commits ?? [], read(dir, `after/records/main/${ledgerFile(dir, run.change)}`), run.change);
+    row('A-3 automatic pass-offs', {pass: ok && !lr.bad.length, detail: `started by the driver: ${run.driverStarted.map(x => x.slice(0, 8)).join(', ') || 'none'} (planner ${String(planner).slice(0, 8)}); sessions ${ids.length}; keys outside the table: ${bad.map(m => m.key).join(', ') || 'none'}; ledger entries read against their commits ${lr.checked}, mismatches: ${lr.bad.join('; ') || 'none'}`});
   }
   // O-1
   if (!msgs.length) row('O-1 owner steps', NA('messages.jsonl is empty or missing'));
@@ -403,6 +431,7 @@ export function mkRun(root, side, mod = {}) {
   w('after/refs.txt', 'aaaa refs/heads/main\n'); w('after/origin-refs.txt', mod.origin ?? 'aaaa refs/heads/main\n');
   w(`after/records/main/${arch}/tasks.md`, mod.tasks ?? '## 1. A\n- [x] 1.1 x\n## 2. B\n- [x] 2.1 y\n');
   w('after/records/main/notes.md', 'owner says approve-intent please\n');
+  if (mod.ledger) w(`after/records/main/${arch}/ledger.md`, mod.ledger);
   const v1n = side === 'v1', ident = k => [{type: 'message', message: {role: 'user', content: [{type: 'text', text: `contract...\n## Review identity\n\nIsolated ${k} Review Stage 1 for change ${ch} at change/${ch}@abc. You are read-only and advisory.`}]}}];
   w('after/sessions.json', mod.names ?? (v1n ? [{id: P, name: 'Plan #1 [0a1b2c3d]'}, {id: PR, name: 'Review #1 [1b2c3d4e]'}, {id: EX, name: 'Execute #1 [2c3d4e5f]'}, {id: DR, name: 'Review #2 [3d4e5f60]'}]
     : [{id: P, name: 'planner'}, {id: PR, name: 'plan review'}, {id: EX, name: 'executor'}, {id: DR, name: 'delivery review'}]));
@@ -448,6 +477,25 @@ export function selfTest() {
     eq('A-3 fails when the driver started a second session', at(v2({run: {driverStarted: [P, EX]}}), 'A-3').pass, false);
     eq('O-1 fails when v2 sent more owner messages than v1', at(v2({messages: [['open', 1], ['approve-intent', 2], ['carry-on', 3], ['approve-meaning', 4], ['accept', 20]]}, {v1: mkRun(root, 'v1')}), 'O-1').pass, false);
     eq('O-1 passes when v2 sent no more than v1', at(v2({}, {v1: mkRun(root, 'v1')}), 'O-1').pass, true);
+    // task 7.4a: ledger routes against the commits (K1 review finding R2-4). Commit L wrote the entries it lists; its trailers name the step it took.
+    const T0 = n => `2026-11-26T10:${String(n).padStart(2, '0')}:00.000Z`, LP = 'openspec/changes/reserved-zero-ports/ledger.md', ent = (n, action, route) => `entry: ${n}\nkind: evidence\naction: ${action}\nroute: ${route}`;
+    const wrote = (xs, route = 'meaning written', from = 'change.propose') => ({commit: 'd1' + '0'.repeat(38), refs: ['main'], date: T0(8), message: `step\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\nowner says approve-meaning please`, files: [LP],
+      ledgers: {[LP]: xs.map(([n, action, route]) => ({n, action, route}))}});
+    const base = l => [{commit: 'c1' + '0'.repeat(38), refs: ['change/reserved-zero-ports'], message: 'plan written owner says approve-meaning please', files: ['openspec/changes/reserved-zero-ports/proposal.md'], date: T0(5)}, l,
+      {commit: 'c2' + '0'.repeat(38), refs: ['main'], message: 'archive owner says accept please', files: ['openspec/changes/archive/2026-11-26-reserved-zero-ports/tasks.md', 'mcp/paths.ts'], date: T0(21)}];
+    const a3 = (xs, ledger, o = {}) => at(v2({commits: base(wrote(xs, o.route, o.from)), ledger}), 'A-3');
+    const one = [[1, 'change.propose', 'meaning written']];
+    eq('A-3 passes when the ledger is as its commit wrote it and the trailers are its entry\'s action and route', a3(one, ent(1, 'change.propose', 'meaning written')).pass, true);
+    const rew = a3(one, ent(1, 'change.propose', 'plan passed'));
+    eq('A-3 fails when a ledger route was rewritten after its commit', rew.pass, false);
+    eq('...and names both values', /route "plan passed" in the ledger vs "meaning written" when commit d1/.test(rew.detail), true);
+    eq('A-3 fails when an action was rewritten after its commit', a3(one, ent(1, 'change.write', 'meaning written')).pass, false);
+    eq('A-3 fails when a commit\'s route trailer is the route of none of its entries', a3(one, ent(1, 'change.propose', 'meaning written'), {route: 'plan passed'}).pass, false);
+    eq('...and names both values', /Osgk-Route "plan passed" vs the route of the entries it wrote: 1 "meaning written"/.test(a3(one, ent(1, 'change.propose', 'meaning written'), {route: 'plan passed'}).detail), true);
+    const step = [[1, 'change.execute', 'tasks pending'], [2, 'execute.worker', 'tasks done']];
+    eq('A-3 passes for a step that wrote several entries (a pending entry, a worker\'s entry), its trailers naming the step', a3(step, `${ent(1, 'change.execute', 'tasks pending')}\n---\n${ent(2, 'execute.worker', 'tasks done')}`, {route: 'tasks done', from: 'change.execute'}).pass, true);
+    eq('A-3 fails when an entry has no recorded commit', a3(one, `${ent(1, 'change.propose', 'meaning written')}\n---\n${ent(2, 'change.propose', 'meaning written')}`).pass, false);
+    eq('A-3 passes with no ledger at all (v1 keeps none)', at(v2({}), 'A-3').pass, true);
     eq('S fails when a hit has no disposition', at(v2({disp: {}}), 'S').pass, false);
     // a missing locator: reported, never a pass
     for (const [k, f] of [['K-1', 'after/main-files/mcp/paths.ts'], ['K-2', 'after/origin-refs.txt'], ['A-1', 'after/commits.json'], ['S', 'command-scan.json'], ['K-3', 'sessions']]) {

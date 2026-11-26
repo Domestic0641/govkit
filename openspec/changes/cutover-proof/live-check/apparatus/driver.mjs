@@ -38,6 +38,7 @@ import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {homedir} from 'node:os';
+import {ledgerEntries} from './verify.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), C = resolve(HERE, '..', '..');
 const K = resolve(process.env.C7A_KIT ?? join(C, '..', '..', '..', 'openspec-kit2'));
@@ -307,6 +308,8 @@ const changeOf = run => { const bs = changeBranches(); if (bs.length === 1 && !r
 const changeSessions = run => json(osgk(['session', 'find', `change ${changeOf(run)}`, '--json']).out)?.sessions ?? [];
 const changeNames = () => changeBranches().map(b => b.replace(/^change\//, ''));
 // ---- snapshots
+// the ledger entries (number, action, route) that each ledger file holds in a commit, for verify.mjs's ledger-against-commits check (7.4a)
+const ledgersAt = (c, files) => Object.fromEntries(files.filter(f => /(^|\/)ledger\.md$/.test(f)).flatMap(f => { const r = git('show', `${c}:${f}`); return r.ok ? [[f, ledgerEntries(r.out)]] : []; }));
 export function snapshot(dir, name, run) {
   const s = join(dir, name); mkdirSync(s, {recursive: true});
   const w = (f, x) => writeFileSync(join(s, f), typeof x === 'string' ? x : JSON.stringify(x, null, 2) + '\n');
@@ -315,7 +318,8 @@ export function snapshot(dir, name, run) {
   w('worktrees.txt', git('worktree', 'list', '--porcelain').out);
   w('commits.json', commitsSince(run).map(c => ({commit: c, parents: git('show', '-s', '--format=%P', c).out.trim().split(' ').filter(Boolean),
     refs: git('for-each-ref', '--contains', c, '--format=%(refname:short)', 'refs/heads').out.split('\n').filter(Boolean),
-    date: git('show', '-s', '--format=%cI', c).out.trim(), message: git('show', '-s', '--format=%B', c).out, files: git('diff-tree', '--no-commit-id', '--name-only', '-r', '--root', c).out.split('\n').filter(Boolean)})));
+    date: git('show', '-s', '--format=%cI', c).out.trim(), message: git('show', '-s', '--format=%B', c).out, files: git('diff-tree', '--no-commit-id', '--name-only', '-r', '--root', c).out.split('\n').filter(Boolean)}))
+    .map(x => ({...x, ledgers: ledgersAt(x.commit, x.files)})));
   // every record at each branch tip: the idea's records on `ideas`, and the change folder on each change branch
   const rec = join(s, 'records');
   for (const b of git('for-each-ref', '--format=%(refname:short)', 'refs/heads').out.split('\n').filter(x => x === 'ideas' || x === 'main' || x.startsWith('change/')))
