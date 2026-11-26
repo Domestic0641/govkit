@@ -1,0 +1,53 @@
+# Plan Review: carry-v1-changes
+
+## Round 1
+
+### Preflight
+
+- **Entry:** automatic, from Change Initiate in the planner session (Paseo agent `0048cb9d`), on 2026-11-26.
+- **Placement:** branch `change/carry-v1-changes`, base `26f6c0f43` (local `main` and `origin/main`), plan checkpoint `72374790a`, worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/carry-v1-changes`, clean.
+- **Complete-plan readiness: ready.**
+  - `openspec status`: proposal, design and tasks are done, specs skipped (`skip_specs: true`); `isPlanningComplete` true; `validate --strict` passes.
+  - One Evidence and Acceptance Plan (proposal: A1 to A6, L1 to L4, Human Acceptance) and one Documentation Plan (design).
+  - No delta. The range's v1 specifications are read as ledger sources only (design, "Specification impact").
+  - Task ledger: 6 groups, 19 tasks.
+- **Setup defect corrected before dispatch.** The first `start --kind plan` refused with `profile-invalid:duplicate-workflow`: the overlay mapped `osgk-change-execute` to `executor` while the kit's `worker` role still held it. Overlay layers replace a supplied role's workflow list only (`harness-workspaces.md`, "Merge and validate"). Commit `268cce140` (`update:`) adds `worker` with `osgk-change-complete` only and `change-reviewer` with Change Review on the kit's default planner pair, which the overlay already said Change Review and Change Complete keep. `profile` then resolved every role. No meaning changed.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change carry-v1-changes --target-ref main` returned `passed`, with no paths and no whitespace findings.
+- **Coverage:** `new`. **Rigor:** Focused. The change edits v2's card and rule text and runs up to 10 paid live sessions, only in a test checkout with no remote. K is not normative and is not installed in any project.
+- **Stage 1:** isolated, through `session-handoff.mjs start --kind plan --coverage new --round 1`, at `268cce140`.
+  - Pair from the change's `plan-reviewer` role (owner, "Plan reviewer is fable low"): requested and observed `claude-bridge/claude-fable-5-2`, `low`.
+  - `paseo-session: contained (pi-reviewer)`, session `a697fc7d`. Post-check `completed`. It cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash.
+
+### Stage 1 result
+
+Twelve Review Findings (RF1 to RF12) and a Limitations section. The reviewer could not run git or the checkers, and took the owner's words and measurements as recorded.
+
+### Stage 2 checks made in this session
+
+- F `change.write`, `write-plan` (`framework.md:691`): the proposal and design are frozen there (RF1).
+- `git diff --name-only 03d40b79 26f6c0f43 -- <sources>` for every `W/conversion/*/sources.txt`: changed sources only in `change`, `complete`, `execute`, `frame` and `review`; none in `planning`, `change-initiate` or `research`. `.agents/skills/openspec-*` and `AGENTS.md` are unchanged in the range. `change-initiate` and `research` carry no "Moved to 03d40b79" line; `planning` does (RF4).
+- `review.planning` and `review.delivery` already reference `verification.proportionate-tests` (`framework.md:1093`, `:1212`); the rule is pasted (RF2, RF5).
+- v1's limit (`3c57469f6`) is in `targets.mjs`, the target-title and target-marker reads. No file-size cap exists under `K/bin` (RF7).
+- The ordering is the "Order" bullet of the meaning the owner confirmed (source session `01a21549`, row 88, confirmed at row 120) (RF8).
+- `command-scan.mjs:65` imports `patterns.json`; `driver.mjs` runs `ceremony.mjs` (RF9).
+- `render.mjs --sizes` at the base: static rule text 36629 / 40000, `change.execute` 72633 / 75000 (RF11).
+- Spot check of RF6: the lock wait and ceiling are at `K/bin/lib/integration-check.mjs:15–16, 90–117`.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Class | Route |
+|---|---|---|---|
+| RF1 the allowed-line convention and its route | Accepted. The owner left the line's place in v2's plan to be settled and confirmed that a missing line is corrected through `change.write`. Settled: the line goes in the plan's tasks, which `change.write` writes, and the pasted rule states the convention. | Plan correction within confirmed meaning | Change Update, bounded |
+| RF2 workers get no large-test criterion | Accepted. The pasted rule carries the large-test sentence, so it reaches workers. | Plan correction | Change Update, bounded |
+| RF3 no observation for `ready-to-archive` and the criteria | Accepted. D3 names the comparison command and where the project's sizes and criteria are read; task 5.5 allows observation wording. | Plan correction | Change Update, bounded |
+| RF4 the ledger set | Accepted. D5 lists the verified source sets, leaves `change-initiate` and `research` unstamped with the reason, and task 2.1 records the per-set diff. D1's paths are the union of the source sets. | Plan correction | Change Update, bounded |
+| RF5 D8 contradicts the rule it edits | Accepted. The Blocked-if line gets a field case; the prose criteria and rule statements are proved by the trace check and the live runs, not by text presence. This applies the testing rule to the confirmed "a no-model case for each carried behaviour", proving the same obligation; the handoff names it for the owner. | Test-method correction within confirmed meaning | Change Update, bounded |
+| RF6 "already covered" verified without a standard | Accepted. Task 1.2 requires a per-hunk table, v1 statement to v2 location or gap. | Plan correction | Change Update, bounded |
+| RF7 the marker reason | Accepted. Reason: v2 reads its targets with no file-size cap, so the failure the limit fixed cannot occur. | Plan correction | Change Update, bounded |
+| RF8 the ordering | Partly accepted. Owner approval exists (row 88's "Order" bullet, confirmed at row 120); the proposal now cites it. No durable follow-up mechanism is authorized here, so the Change Review handoff and the completion report name both actions for the owner: tell C7a's planner, and a Roadmap Develop lane for the roadmap line. | Plan correction | Change Update, bounded |
+| RF9 the apparatus copy list | Accepted. `patterns.json` is copied; `ceremony.mjs` and the C6 calibration read are removed. The packet `live-check-design-lessons` stays advisory and unchanged. | Plan correction | Change Update, bounded |
+| RF10 group 1 cannot end clean | Accepted. `check-register --pending` is the group-1 bar; the full mode from task 2.4. | Plan correction | Change Update, bounded |
+| RF11 budget and applicability figures | Accepted. D7 restates the estimate with the base's static size; D3 says the rule applies to every project, and one that declares no sizes has no large test, as in v1. | Plan correction | Change Update, bounded |
+| RF12 the shared test checkout | Accepted. K1 builds its own T in a separate folder with its own Paseo project and workspace, inside the confirmed envelope ("the test checkouts and the Paseo test sessions and workspaces they need, removed afterwards"), and removes them at the end. | Plan correction within confirmed envelope | Change Update, bounded |
+
+No correction changes the outcome, requirements, boundaries, acceptance criteria or effect envelope. Expected coverage of the next round: `bounded`.
