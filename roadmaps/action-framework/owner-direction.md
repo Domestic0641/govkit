@@ -336,3 +336,23 @@ The owner confirmed this in C7's Change Initiate session (`a5f5f621`),
 which carried out the Roadmap Develop run after the launched roadmap
 session failed on the kit's 128 KiB roadmap-size limit (raised to 1 MiB
 by an owner-approved DIRECT change, `3c57469f6`).
+
+## Carrying v1's changes since the conversion (owner, 2026-11-25)
+
+The owner noticed that the roadmap had not considered auditing v1
+changes made after the conversion ended, or how to handle them. The
+session found that the conversion's last drift sweep stopped at
+`main@03d40b79` and that nothing in this roadmap covered v1's later
+changes. It proposed three points:
+
+1. a new item before C7a that carries v1's changes since that commit
+   into v2;
+2. C7a depending on it, because its fixes cannot change routes or
+   actions and its comparison must measure the kit that would ship;
+3. a standing rule until cutover: each v1 change records whether v2
+   needs it, C7a sweeps once more before its comparison, and after the
+   promotion decision v1 takes only fixes, each carried or recorded as
+   not carried.
+
+The owner answered "Add it." C7a was already in execution, so the
+dependency applies to C7a's comparison rather than to the whole of C7a.

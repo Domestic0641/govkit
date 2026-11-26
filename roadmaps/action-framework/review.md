@@ -5,6 +5,79 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## K1 added: carrying v1's changes since the conversion (2026-11-25)
+
+- **Source:** the owner, in a session on `main` at `042cc01b2`: "One
+  roadmap issue I didn't consider was to audit changes to osgk 1 since
+  conversion wrapped and how to address those". The session found that
+  the conversion's last drift sweep (A4b) stopped at `main@03d40b79`,
+  that this roadmap had no rule or item for v1's later changes, and that
+  19 commits had changed v1 since then.
+- **Owner confirmation:** the session proposed three points: a new item
+  before C7a, C7a depending on it, and a standing rule until cutover
+  (each v1 change records whether v2 needs it, C7a sweeps once more
+  before its comparison, and v1 takes only fixes after the promotion
+  decision). The owner answered "Add it."
+- **Authorized sequence:** C7a, with K1 alongside it and accepted before
+  C7a freezes its comparison; the promotion decision; C7b; O1, O2, O3.
+- **Fact found during Authoring:** `change/cutover-proof` (C7a) was in
+  execution, with task groups 1 to 3 committed. The dependency therefore
+  applies to C7a's comparison (task 7.4) rather than to the whole of
+  C7a. This keeps the proposal's purpose, a comparison on the kit that
+  would ship, and is disclosed in the return.
+- **Changes in `roadmap.md`:**
+  1. A principle, "Track v1 until cutover".
+  2. A cutover-line entry for carried v1 changes.
+  3. Item K1, placed before C7a.
+  4. C7a's dependencies name K1's acceptance and the final sweep before
+     the comparison is frozen.
+  5. The sequence prose and table show K1 alongside C7a.
+  6. "Completion" names K1.
+- **Changes in `owner-direction.md`:** a dated section records the
+  owner's question, the three points and the answer.
+- **Simpler sequences compared:**
+  - Put the audit inside C7a: rejected. C7a's fixes may change only
+    commands, messages and card wording, and C7a's reviewed plan is
+    already in execution.
+  - Leave it to C7b's migration rule: rejected. C7a's comparison would
+    then measure a v2 that lacks v1's newer behaviour.
+  - Audit only, with no standing rule: rejected. v1 keeps changing until
+    cutover, so the gap would reopen.
+- **Improvement scan:** all nine active packets were read at
+  `042cc01b2`. None is used and none is changed.
+  `persist-isolated-review-results` and `area-based-test-selection`
+  would fall under the standing rule if they were later fixed in v1.
+- **Cleanup inventory:** `change/cutover-proof` (active, in execution),
+  `change/pass-offs-proven-live` and `change/report-only-ci` (local and
+  remote tips differ) are kept by the command. Nothing was released.
+- **Not changed:** the promotion rule, C7a's fixes and comparison method,
+  C7b, O1 to O3, the model table (K1's pair is named when it starts) and
+  every finished item. C7a's change plan is not edited; its planner
+  routes the K1 wait and the final sweep through a plan update.
+- **Review:** automatic entry from this Authoring; coverage `bounded` (the
+  new principle, the cutover-line entry, K1, C7a's dependencies, the
+  sequence prose and table, "Completion" and the owner-direction
+  section); Focused rigor; context-integrated.
+  - **Checked:**
+    - each of the three confirmed points is carried: K1 (point 1), C7a's
+      dependency and K1's "Why here" (point 2), the principle (point 3);
+    - the principle agrees with C7b's boundary that a change to v2 after
+      the promotion decision returns to C7a's comparison;
+    - K1's figures match `git log` and `git diff --stat` from
+      `03d40b79` to `042cc01b2` over `.openspec-kit`, the `osgk-*`
+      skills, `openspec/specs` and `AGENTS.md`;
+    - every link resolves: `conversion-process.md#kit-drift` exists;
+    - C7a's task 7.4 is the comparison freeze in
+      `change/cutover-proof` at `2e7cc2517`;
+    - `roadmap.md` is about 141 KB, under the 1 MiB limit, and the
+      target catalog reads it.
+  - **Finding 1, corrected:** the final sweep did not say where it
+    starts, or who carries what it finds. It now starts from K1's base,
+    and anything found is carried before the freeze through a bounded
+    follow-up to K1. This completes point 3 and changes no strategy.
+  - **Recheck:** no new defect.
+  - **Result:** stable.
+
 ## C7 split into C7a and C7b (2026-11-25)
 
 - **Source:** C7's Change Initiate session (`a5f5f621`, Opus medium).
