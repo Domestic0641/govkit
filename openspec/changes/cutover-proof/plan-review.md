@@ -131,3 +131,28 @@ The planner read the correction diff (`2fdd69403..725d54518`) against the round 
 
 - **Disposition:** no item needs correction. The plan is **stable**.
 - **Execution:** the running executor continues with group 6. Group 7 now starts with task 7.1, which stops the work as blocked until K1 is accepted.
+
+## Execution escalation: task 6.1 (round 4)
+
+### Stage 2 disposition
+
+- **Escalation:** the executor's `evidence.md`, "Escalation to Plan Review Stage 2 (task 6.1)", at `066c35de2`. Task 6.1's proof cannot be met: on the stub harness run u fails D-5, U-1 and U-4, and run o fails D-5 and O-2 (O-2 is the declared known gap). The same failures occur with R2b's apparatus against K at the base.
+- **Assessment:** run u is the brief both comparison runs use, and D-5 and U-1 are scored rows. Declaring them a gap (option b alone) would leave the dry run and the freeze open to an unexplained fault. If the empty `Osgk-Started` trailers come from K, the fault would count against the v2 side. Making a full repair the condition for 6.1 (option a alone) would hold back 6.2 to 6.6, which need only the runs that pass.
+- **Decision:** a bounded correction (planner) that combines (b) for 6.1 with (a) as a new task:
+  - Task 6.1's proof is runs d, c and q unchanged.
+  - New task 6.7 finds the cause. If the cause is in the apparatus, the executor repairs it and runs u and o pass. If it is in K, the work returns to the planner without changing K.
+  - Task 7.5 (the dry run) depends on 6.7, and D22's "Before scoring" list names 6.7.
+- **Protected meaning:** unchanged. The proof is no weaker before scoring, and no boundary, model, effect or budget changes. The apparatus under `<C>/live-check/` is already in the envelope.
+- **Files:** `tasks.md` (6.1, 6.7, 7.5) and `design.md` (D22).
+
+### Round 4
+
+- **Placement:** branch `change/cutover-proof`, clean at `066c35de2` before the update.
+- **Readiness:** strict validation and staged whitespace, re-run on the commit below. **Coverage:** `bounded`. **Rigor:** Focused. **Stage 1:** context-integrated, in this session.
+- **Stage 1:**
+  - The new task's two outcomes are each concrete and checkable.
+  - Its dependency (6.1) and its consumer (7.5) are correct.
+  - Tasks 6.2 to 6.6 still depend only on 6.1.
+  - No other proof uses run u's or run o's rehearsal.
+  - New defects: none.
+- **Stage 2:** stable. Execution resumes at 6.1's tick under the new proof, then 6.2.
