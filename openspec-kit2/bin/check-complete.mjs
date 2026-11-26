@@ -1334,6 +1334,17 @@ await group(20, 'the default update, the test hook and the rework line token', a
   return p;
 });
 
+// K1 D8: change.complete's ready-to-archive step carries a Blocked-if condition for an added large test the plan does not allow
+// (a field of the parsed card, not a presence check on prose; the live run L1 proves the behaviour).
+await group(21, 'ready-to-archive blocks on an added large test the plan does not allow', async () => {
+  const p = [], FW = await kmod('bin/lib/framework.mjs');
+  const doc = FW.load(K), act = doc.actions.find(a => a.id === 'change.complete'), st = act?.steps.find(s => s.label === 'ready-to-archive');
+  if (!st) { p.push('change.complete has no ready-to-archive step'); return p; }
+  const conds = st.blocked.split(';').map(c => c.trim()).filter(Boolean);
+  expect(p, conds.some(c => /large test/.test(c) && /plan/.test(c) && /(added|adds)/.test(c)), `no Blocked-if condition names an added large test the plan does not allow; conditions: ${conds.length}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

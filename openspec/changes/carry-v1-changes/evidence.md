@@ -140,3 +140,24 @@ The method's stated deviations: the new rows' `¶` locators are the best-effort 
 All 14 `pending 2.x` cells now name the rows (or say `no ledger source`: `cfd7238ee` touches no source file; `2dcb741e7` touches `agent-action-runtime/spec.md` outside the named headings). `node W/bin/check-register.mjs` (without `--pending`): 19 commits, 19 rows, `0 problems` (A1). `check-mapping` reports nothing beyond the baselines and `frame` drops from 14 to 12 (A2). Every new row has a destination or an `out-of-scope:` reason. `check-ledger` is not usable (the 2.1 entry), so A2's `check-ledger` half is proved by `check-mapping` as recorded there.
 
 **Group 2 end checks:** `node openspec-kit2/bin/check-all.mjs`: all 9 ok (454 s); `node openspec-kit2/bin/trace.mjs check`: 0 problems; `openspec validate carry-v1-changes --strict`: valid; `check-register`: 0 problems.
+
+## 3.1 The failing-first case (D8)
+
+`openspec-kit2/bin/check-complete.mjs` group 21 loads the card (`FW.load`), takes `change.complete`'s `ready-to-archive` step and checks its parsed Blocked-if field for a condition that names an added large test the plan does not allow; it checks a field, not prose presence. On the base (before 3.3) it failed: `no Blocked-if condition names an added large test the plan does not allow; conditions: 12`. A first draft also asserted a `blocked` route on the card; that route is implicit in the Blocked-if fields (the card's routes are `archived` and `not accepted`), so the assertion was removed.
+
+## 3.2 `verification.proportionate-tests` (D4 statements 1 to 4)
+
+Four paragraphs were appended after "Fixtures and harnesses" (so no base sentence changed number): "The named claim", "The project's criteria", "Cleanup" and "Large tests". Statement 1 omits the original's last clause ("a costlier level needs a stated reason" stays; the project's review-threshold reason is the only per-test record is left to statement 2). Each paragraph is a line of "New text" in `trace/table/rules.md`, citing change R472, R475c, R476a/R476c and execute R491/R477a; the rule's Kit source field names them and design D3/D4. `trace.mjs check`: 0 problems. Static rule text: 36629 of 40000 (unchanged; the rule is pasted into cards, not in the static text). The rule grows `change.write` by 991 bytes, `review.planning` and `review.delivery` by 991 each.
+
+**Finding for the owner (not a decision):** `change.execute` does not cite this rule, so executors do not receive its paragraphs; D3 and D4 settle only one line for `do-here`. L3 (task 5.3) shows whether that suffices.
+
+## 3.3 Card lines (D3, D4)
+
+| Card, step | Added | Size after (limit) |
+|---|---|---|
+| `review.planning`, `plan-faithful` | (k): per-test criteria, recorded reason over the threshold, the `Allowed large test:` finding corrected through `change.write` | 92218 (96000) |
+| `change.execute`, `do-here` | one sentence: per-test criteria and the large-test rule | 72807 (75000) |
+| `review.delivery`, `review-delivery` | (k): criteria, the project's result and reasons, unplanned large test a finding routed by `review.dispose` | 74161 (77000) |
+| `change.complete`, `ready-to-archive` | observation clause (the `git diff --diff-filter=A` listing and the plan's allowed lines) and a Blocked-if condition | 82389 (89000) |
+
+Each has trace lines in `trace/table/actions.md` (a structural row for the Blocked-if condition; "New text" rows for the others), citing its ledger rows (A3, A4). Checks: group 21 passes; `check-all` all 9 ok (387 s); `check-server` 0 problems; `trace.mjs check` 0 problems.

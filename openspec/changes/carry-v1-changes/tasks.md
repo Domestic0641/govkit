@@ -37,9 +37,9 @@ D5 is the specification.
 
 D3, D4, D6, D7 and D8 are the specification.
 
-- [ ] 3.1 Write D8's `check-complete` case failing first: the Blocked-if condition on `ready-to-archive` as a field of the rendered card. No text-presence case is written for prose (D8). Proof: the case fails on the base. Depends on: none.
-- [ ] 3.2 Add D4's four statements to `verification.proportionate-tests`, with their trace rows and source-note sentence. Proof: `trace.mjs check` reports `0 problems`, each new row citing its ledger row; the static rule text is within its limit. Depends on: 2.4, 3.1.
-- [ ] 3.3 Add D3's and D4's lines to `review.planning`, `change.execute` and `review.delivery`, and the observation clause and Blocked-if condition to `change.complete`'s `ready-to-archive`, each with its trace rows and source-note sentence. Proof: the `check-complete` case passes; `check-all` passes; `check-server` reports 0 problems; `trace.mjs check` reports `0 problems`, and every new row cites a new ledger row (A3, A4). Depends on: 3.2.
+- [x] 3.1 Write D8's `check-complete` case failing first: the Blocked-if condition on `ready-to-archive` as a field of the rendered card. No text-presence case is written for prose (D8). Proof: the case fails on the base. Depends on: none.
+- [x] 3.2 Add D4's four statements to `verification.proportionate-tests`, with their trace rows and source-note sentence. Proof: `trace.mjs check` reports `0 problems`, each new row citing its ledger row; the static rule text is within its limit. Depends on: 2.4, 3.1.
+- [x] 3.3 Add D3's and D4's lines to `review.planning`, `change.execute` and `review.delivery`, and the observation clause and Blocked-if condition to `change.complete`'s `ready-to-archive`, each with its trace rows and source-note sentence. Proof: the `check-complete` case passes; `check-all` passes; `check-server` reports 0 problems; `trace.mjs check` reports `0 problems`, and every new row cites a new ledger row (A3, A4). Depends on: 3.2.
 - [ ] 3.4 The budget check of D7: `render.mjs --sizes` on this branch, and on this branch merged with `change/cutover-proof` in a temporary export. Proof: both outputs in evidence, every element within its limit (A5). If any element is over, stop and return to the planner. Depends on: 3.3.
 
 ## 4. History and the walk guide
