@@ -29,7 +29,7 @@ Confirmed by the owner in source session `01a21820-b8fa-7797-9d03-7b04c0734dc5` 
 
 ## What changes
 
-- `openspec-kit2/bin/lib/publish.mjs`, `integrate.mjs`, `complete-route.mjs`, `action.mjs`: the not-GitHub cause, the stop text, the grant (`--approval` on the archived route) and the granted local merge (design D1–D4).
+- `openspec-kit2/bin/lib/publish.mjs`, `integrate.mjs`, `complete-steps.mjs`, `complete-route.mjs`, `action.mjs`: the not-GitHub cause, the stop text, the grant (`--approval` on the archived route), the granted local merge, the checked default on a not-GitHub remote and the pre-commit dirty check (design D1–D4b).
 - `openspec-kit2/bin/check-complete.mjs`: no-model cases (design D5).
 - `openspec-kit2/framework.md`: `integrate`'s Definition and Kit source, plus any trace row `trace.mjs check` asks for (design D6).
 - This change's folder: the live re-run's results, `comparison.md` and the evidence (design D7, D8).

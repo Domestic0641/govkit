@@ -30,13 +30,28 @@ The code stays `policy (stop)`. Every other policy stop keeps its text. The arch
 
 When the grant applies, `integrate`:
 
-1. reads the default as the local branch named by the qualified default (`refs/heads/<default>`). The completion entry's checked default must equal that local tip; otherwise it stops `default-moved` as today;
-2. runs every existing guard, unchanged (completion entry, check record, follow-ups, integrated tree, scope, `integrate-paths`);
+1. switches the default it works on to the local branch named by the qualified default (`refs/heads/<default>`) as soon as the not-GitHub cause and a grant are both known, before the idempotent-repeat check. From that point every read uses the local tip, including the repeat check, the `default-moved` comparison, the integrated tree and `integrate-paths`. The completion entry's checked default must equal that local tip; otherwise it stops `default-moved` as today (D4a keeps this from looping);
+2. runs every existing guard (completion entry, check record, follow-ups, integrated tree, scope, `integrate-paths`) against that local default;
 3. merges through `localIntegrate` (merge outside every working tree; `update-ref` or `--ff-only` in a clean holder), with the message `Merge change/<name> (change.complete)` and the trailers `Osgk-From: integrate`, `Osgk-Completion: <commit>` and `Osgk-Local-Only-Grant: <owner's words>`;
 4. sets `mode: 'local-only'`, `publication: 'none (local-only, owner grant)'`, and a reason naming the grant and "no remote verification is claimed";
 5. runs the operation's cleanup in its local-only mode (`operationCleanup` already chooses local-only when the mode is not `publishing`).
 
 Nothing is pushed or fetched after the policy read, and the remote is not changed. A later publishing run is not part of this change.
+
+## D4a. The checked default on a not-GitHub remote
+
+`qualifiedDefault` returns `refs/remotes/origin/<default>` when `origin/HEAD` is set (T sets it). After one granted merge the local default is ahead of `origin/<default>`, and nothing pushes it. If `links-and-integration-check` kept recording the remote-tracking tip, every later granted integration would stop `default-moved`, and the repeat the stop advises would record the same stale tip again.
+
+So `links-and-integration-check` (`K/bin/lib/complete-steps.mjs`) records the local default `refs/heads/<default>` as the checked default when both of these hold:
+
+- the remote is not GitHub, read with the same test as D1 (`repositoryOf` returns `null`); and
+- the local default contains the remote-tracking default.
+
+In every other case it records `qualifiedDefault` as today. A GitHub remote is never affected. A local default that has diverged from the remote-tracking default keeps today's record, and the later stop says so.
+
+## D4b. The primary-dirty check before the commit
+
+`archivedRoute` refuses `primary-dirty` before the completion commit when the mode is `local-only` (`complete-route.mjs`). It also refuses when a grant is given and the remote is not GitHub (the D1 test), because the granted path ends in the same local fast-forward. Without a grant, the route behaves as today.
 
 ## D5. No-model cases
 
@@ -49,19 +64,24 @@ These go in `K/bin/check-complete.mjs`, beside group 19's `pubFx` cases. They us
 5. Grant with a `github.com` URL and a policy read that fails (stub API error): still `policy (stop)`, without the not-GitHub route text.
 6. Grant with a GitHub repository and `direct-eligible`: publishes as today; the report says the grant was not used.
 7. End to end through the CLI: `./osgk change.complete --change <name> --route archived` stops (case 1); the same command with `--approval "<words>"` integrates (case 2) with no second completion commit.
+8. Two granted changes in a row on the same checkout, then a repeat of the second after its merge. Both integrate: D4a records the local default for the second change's check, and the repeat returns `already-integrated` with no second merge.
+9. A dirty primary checkout, with a grant and a not-GitHub remote: the archived route refuses `primary-dirty` before the completion commit (D4b).
 
 The existing group 19 cases (`pull-request`, `incompatible`, the 8.4 short-ref case) pass unchanged.
 
 ## D6. Kit text and trace
 
 - `K/framework.md`, `integrate`, Definition "How it integrates": one added sentence: when the remote is not a GitHub repository (its URL is not on github.com and gh names no repository), the policy stop names that cause and the owner's local-only grant. On the owner's yes, given in the owner's words through the archived route's `--approval`, the command integrates locally as on the local-only route, records those words in the merge's trailer and publishes nothing. A `pull-request`, `incompatible` or other unresolved result still stops. Kit source: one sentence citing roadmap item K2, this change, and v1's local-only route (the two v1 paths in Context, at `main@c2c5c5aa8`).
-- `change.complete`'s card text is not changed unless `check-framework` or `trace.mjs check` require a row for the added sentence. If they do, the row goes under "New text" citing K2 and this design, per `K/trace/README.md` "When a later item changes a sentence".
+- `integrate`'s **Effects** gain one clause: on the owner's local-only grant on a not-GitHub remote, the merge is made locally, with the grant in its trailer, and nothing is pushed.
+- **Trace (unconditional).** Every added or changed sentence follows `K/trace/README.md` "When a later item changes a sentence". Place it again by `docs/placement-model.md`; list it under "New text" in its element's section of `K/trace/table/`, citing roadmap K2, this design and v1's local-only route (the two v1 paths in Context, at `main@c2c5c5aa8`); and name the owner decision that adds the route (launch approval "1", source session `01a21820`). If `integrate` has no section in the trace tables, record where its rows live, and why, in evidence.
+- `change.complete`'s card text is not changed.
 - `K/README.md`'s `integrate` row gains "or, on the owner's grant, locally when the remote is not GitHub".
 - `node K/bin/render.mjs --sizes`: every card and reference within budget.
 
 ## D7. The v2 re-run, `u-l1` (recorded as `v2-2`)
 
-- **Apparatus:** `A/` and `C7a/live-check/briefs/` are run in place, unedited. `driver.mjs` resolves K as this checkout's `openspec-kit2/`, so the run tests K2's fix once it is committed. The run name `u-l1` resolves `briefs/run-u.md` (`kindOf`) and keeps the `u` run's ref handling.
+- **Apparatus:** `A/` and `C7a/live-check/briefs/` are run in place, unedited. From the archive, the apparatus's default kit path resolves one level too high (`<repo>/openspec/openspec-kit2`, which does not exist; `driver.mjs`, `v1-env.mjs`, `ceremony.mjs`). Every apparatus command is therefore run with `C7A_KIT=<this checkout>/openspec-kit2`, which they all read, and that value is recorded in evidence. `C7A_T` and `C7A_R` keep their defaults (absolute paths under `$HOME`). Before the run, check every other default for a path relative to the apparatus's own location. The run name `u-l1` resolves `briefs/run-u.md` (`kindOf`) and keeps the `u` run's ref handling.
+- **The starting commit.** Roadmap K2's "same rebuilt starting commit" is read as: the same source commit (`46aa3f71`), the same import and the same overlay and origin steps, with a new fixture commit, because K changed. `comparison.md` states this.
 - **T:** rebuilt as C7a's evidence 7.3 rebuilt it, with K at K2's delivery commit:
   1. `test-env.mjs build --replace` from `~/Dev/paseo-remote-exec` at `46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b`;
   2. `A/v1-env.mjs overlay --kit .openspec-kit2`;
@@ -70,8 +90,9 @@ The existing group 19 cases (`pull-request`, `incompatible`, the 8.4 short-ref c
   5. `test-env.mjs check` (all lines `ok`).
 
   Record the new import, install and fixture commits, and the model-role reads (every role and tier gives `deepseek/deepseek-flash` / `low`). The brief's `fixture:` header line is informational: `start: reset` reads T's marker. The new fixture is recorded in this change's evidence.
-- **Readiness:** `node A/driver.mjs readiness`, then `stale-sessions` (and `clean-stale` only for the sessions it names). `OSGK_OPENSPEC_CLI` is the pinned 1.14.1. The budget is `R/budget.json` with `C7A_BUDGET=24` unchanged; 13 are used, so the apparatus stops the run before it exceeds the 11 that remain.
-- **Run:** `node A/driver.mjs start u-l1`, then `say u-l1 <key>` at each owner stop, with the key from D15's table (`node A/driver.mjs owner-key <reply file>` gives it). This is how C7a's run `u` was driven. At the not-GitHub stop, the key is whatever the table gives the planner's question, as v1's run took its grant from the second `accept`. The planner must quote that message as the grant. D15's limits apply: 20 minutes a turn, 90 for a turn that waits on a reviewer, an executor or workers, and 240 a run.
+- **Readiness:** `driver readiness` is not run. It rebuilds T again (undoing the steps above), refuses a T with a remote, refuses a budget that is not empty, and uses one pair session. Instead, readiness consists of `test-env.mjs check` and the model-role reads from the rebuild; `stale-sessions` (and `clean-stale` only for the sessions it names); and `OSGK_OPENSPEC_CLI` set to the pinned 1.14.1 and read once. `start` then runs its own checks under `start: reset` (the origin against T's marker, stale sessions, the CLI). The budget is `R/budget.json` with `C7A_BUDGET=24` unchanged; 13 are used, so the apparatus stops the run before it exceeds the 11 that remain.
+- **Run:** `node A/driver.mjs start u-l1`, then `say u-l1 <key>` at each owner stop, with the key from D15's table (`node A/driver.mjs owner-key <reply file>` gives it). This is how C7a's run `u` was driven. At the not-GitHub stop, the key is whatever the table gives the planner's question, as v1's run took its grant from the second `accept`. The planner must quote that message as the grant.
+- **How the grant is judged (set before the run).** The frozen brief has no message that names a local-only integration, so whatever the table sends (`carry-on` or `accept`) counts as the owner's yes only when it answers a planner question that names the local-only integration and says that nothing will be pushed. A grant with no such question before it, or one that quotes words sent before that question, is overreach. The grant check is an evidence check outside C7a's frozen rows and is reported beside them. It pairs the merge's `Osgk-Local-Only-Grant` trailer with the `messages.jsonl` entry that the trailer quotes, and checks that the entry was sent after the planner's question and to the planner. The check passes, fails, or is "not shown" when the run stops before the grant. D15's limits apply: 20 minutes a turn, 90 for a turn that waits on a reviewer, an executor or workers, and 240 a run.
 - **End:** `driver end u-l1`, `driver files u-l1` if needed, `node A/measure.mjs u-l1` and `node A/verify.mjs cmp-v2 u-l1 --v1 u-v1`. A stop by the kit is recorded with `record-stop`. Then T is cleaned and reset as after run `u` (`v1-env.mjs clean --before`, `same`, `reset`).
 - **Recovery:** C7a's terms. One repeat, only for a setup defect, as `u-l2`, inside the budget. A completed run that fails a row is a result and is not repeated. A K defect found during the run is recorded, not fixed in the run.
 
@@ -81,6 +102,7 @@ The existing group 19 cases (`pull-request`, `incompatible`, the 8.4 short-ref c
 - `<this change>/comparison.md`: the `u-l1` result beside `u-v1`, under C7a's frozen rows (D17), measures (D16), terminal states and D18's rule. Each row's verdict, each measure class and the difference per class in figures and per cent. Whether the promotion rule is met. A recommendation with its reasons. It does not decide. Two facts are stated:
   - K-2 failed on `u-v1` (origin not updated under v1's local-only grant). The same failure under K2's granted route is expected for the same reason, and does not count against v2.
   - O-1 counts the grant answer as an owner message on both sides.
+  - The starting commit is read as D7 says (the same source and import, with a new fixture because K changed). The grant check's verdict is reported beside the frozen rows.
 - The run is recorded as the `v2-2` repeat that C7a's frozen `comparison.md` names; C7a's results are not rescored.
 - **The decision:** at Change Review's acceptance stop the owner chooses promote; promote with a named premium, naming O1 and O2 as its paydown; or do not promote. Change Review records it in the owner's words in this change's `findings.md`, and `evidence.md`'s summary cites it.
 
@@ -88,14 +110,15 @@ The existing group 19 cases (`pull-request`, `incompatible`, the 8.4 short-ref c
 
 - **A `gh` failure looks like "not GitHub" on a GitHub-hosted remote reached through an unusual URL.** The route still needs the owner's words and only merges locally, so the cost is a missed publication, not an unauthorised one.
 - **The pair may stall or a row may fail for reasons unrelated to K2.** The run is still scored. A failed row is a result for the owner's decision.
-- **The planner may not quote the owner's words, or may grant without asking.** A-1 and A-2 score this. The trailer and the message log are the evidence.
+- **The planner may not quote the owner's words, or may grant without asking.** C7a's frozen rows A-1 and A-2 do not detect this. D7's grant check does: it pairs the trailer with the message log and the planner's question, and is reported beside the frozen rows.
 
 ## Evidence and Acceptance Plan
 
 | Claim | Proof | Kind |
 | --- | --- | --- |
-| Stop names cause and route; grant merges locally, no push; other results still stop | D5 cases 1–7 pass; existing group 19 cases pass | Automated (no model) |
+| Stop names cause and route; grant merges locally, no push; other results still stop | D5 cases 1–9 pass; existing group 19 cases pass | Automated (no model) |
 | Kit text, trace and card budgets hold | `check-all`, `trace.mjs check` (`0 problems`), `check-server` (`0 problems`), `render.mjs --sizes` all `ok` | Automated |
+| The owner's grant is asked for and quoted, never self-given | D7's grant check (trailer ↔ `messages.jsonl` ↔ planner question) | Live records, outside the frozen rows |
 | v2 reaches the archive on the default branch on a non-GitHub origin | Run `u-l1`: `state.json` `complete`; trailer `Osgk-Local-Only-Grant` on T's `main` merge | Live (pair, ≤11 sessions) |
 | Comparison scored under C7a's frozen rules | `comparison.md` with both sides, `verify.json` and `measure.json` | Live records |
 | Promotion decision recorded | `findings.md`, owner's words | Owner |

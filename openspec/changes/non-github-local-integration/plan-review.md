@@ -6,3 +6,28 @@
 - **Readiness:** `openspec validate --strict` valid; status `isPlanningComplete: true`; `skip_specs: true` (no accepted spec governs `openspec-kit2/`).
 - **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref refs/heads/main`: `passed`.
 - **Coverage / rigor:** `new` / Focused (kit code on the integration path, an owner-authority grant, and a scored live run). Stage 1 isolated, read-only.
+
+### Stage 1 (isolated, `pi-reviewer` claude-opus-5-5 medium, at `c17c5d754`)
+
+Seven findings; validation clean.
+
+### Stage 2 (presiding planner): each finding checked against the code
+
+| # | Finding | Assessment | Disposition |
+| --- | --- | --- | --- |
+| 1 | `driver readiness` rebuilds T, refuses a remote and a non-empty budget, and uses a session | Valid (`driver.mjs:633-671`) | Corrected: D7 "Readiness" and task 3.2 drop `driver readiness` and use `start`'s own checks plus the recorded reads |
+| 2 | From the archive, the apparatus resolves K to `openspec/openspec-kit2` | Valid (the path arithmetic checked) | Corrected: `C7A_KIT` is set and recorded for every apparatus command, and other location-relative defaults are checked (D7, task 3.1) |
+| 3 | The granted route checks the remote-tracking default, so a second granted change loops on `default-moved` | Valid (`qualifiedDefault` returns `refs/remotes/origin/<b>` when `origin/HEAD` is set) | Corrected: D4 step 1 uses the local default throughout; new D4a records the local default on a not-GitHub remote when it contains the remote-tracking one; D5 case 8; task 1.3a |
+| 4 | Frozen rows A-1 and A-2 cannot detect a grant the planner gave itself; the grant key is unsettled | Valid | Corrected: D7 sets the grant-judging rule before the run, plus a grant check outside the frozen rows; Risks, the evidence table and tasks 3.4 and 4.2 updated |
+| 5 | The trace row was conditional; Effects was left unchanged | Valid (`trace/README.md`) | Corrected: D6's trace steps are unconditional; an Effects clause is added; task 2.1 |
+| 6 | The pre-commit `primary-dirty` check is skipped on the granted path | Valid, low impact | Corrected: new D4b; D5 case 9 |
+| 7 | "Same starting commit" is reinterpreted without saying so | Valid, low impact | Corrected: D7 "The starting commit" and D8 state the interpretation |
+
+All seven corrections realize the confirmed meaning (route A, proof option 1) and add no new route, owner stop or scope. D4a keeps route A usable for more than one change, which the confirmed "as v1 does" implies. Round 2: `bounded`, context-integrated.
+
+## Round 2
+
+- **Coverage / rigor:** `bounded` / Verification, context-integrated (the Stage 2 corrections of round 1).
+- **Checked:** each correction against its finding and against the code: D4 step 1 and D4a agree on the local default (on the first granted change on T, the local and remote-tracking tips are equal, so D4a records the local one and D4 compares it); D4b uses D1's test; D5 cases 8 and 9 cover D4a and D4b; tasks 1.3a, 2.1, 3.1, 3.2, 3.4 and 4.2 carry the corrections; the proposal's file list names `complete-steps.mjs`. No new route, stop, owner decision or scope.
+- **Validation:** strict validation and the practice archive were rerun (results below).
+- **Result:** no open finding. The plan is **stable**.
