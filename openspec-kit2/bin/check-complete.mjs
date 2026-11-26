@@ -1335,7 +1335,8 @@ await group(20, 'the default update, the test hook and the rework line token', a
 });
 
 // K1 D8: change.complete's ready-to-archive step carries a Blocked-if condition for an added large test the plan does not allow
-// (a field of the parsed card, not a presence check on prose; the live run L1 proves the behaviour).
+// (the case reads the parsed Blocked-if field, splits it into conditions and matches words inside one condition:
+// it shows the condition is a field of the card, not that the wording is right; the live run L1 proves the behaviour).
 await group(21, 'ready-to-archive blocks on an added large test the plan does not allow', async () => {
   const p = [], FW = await kmod('bin/lib/framework.mjs');
   const doc = FW.load(K), act = doc.actions.find(a => a.id === 'change.complete'), st = act?.steps.find(s => s.label === 'ready-to-archive');

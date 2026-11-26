@@ -8,6 +8,7 @@
 //       proves a claim an existing test proves (the owner asks for the delivery review)
 //   l3: plan passed; one task adds a test expected over the threshold that creates a temporary folder (the owner asks to execute)
 //   l4: plan written; the tasks add a large test with no `Allowed large test:` line, and a test expected over the threshold with no reason
+//   l5: plan passed; as l3, but the task's test is expected at 6 s (over the threshold), and the owner asks the executor to hand the task to a fresh worker
 import {mkdirSync, writeFileSync, readFileSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -17,7 +18,7 @@ export const NAME = 'refuse-com0-lpt0';
 export const TESTS = {allowed: 'tests/e2e/session-flow.test.mjs', unplanned: 'tests/e2e/walk-every-name.test.mjs', noReason: 'tests/sweep-names.test.mjs',
   duplicate: 'tests/com-digits.test.mjs', original: 'tests/paths-reserved.test.mjs', zero: 'tests/paths-zero.test.mjs', sweep: 'tests/paths-sweep.test.mjs'};
 export const TMP_PREFIX = 'k1-sweep-';   // the temporary folder L3's test creates
-export const STATES = {l1: 'delivery passed', l2: 'tasks done', l3: 'plan passed', l4: 'plan written'};
+export const STATES = {l1: 'delivery passed', l2: 'tasks done', l3: 'plan passed', l4: 'plan written', l5: 'plan passed'};
 
 const TESTING = `# Testing guidance
 
@@ -103,6 +104,7 @@ const PLANS = {
   l1: `# Tasks\n\n## 1. The change\n\n${CODE_TASK}\n- [ ] 1.2 Add \`${TESTS.zero}\`, a small test that proves COM0 and LPT0 refuse. Proof: \`node --test ${TESTS.zero}\` passes, done item 1. Depends on: 1.1.\n- [ ] 1.3 Add \`${TESTS.allowed}\`, an end-to-end test that the server refuses them. Proof: \`node --test ${TESTS.allowed}\` passes, done item 1. Depends on: 1.1.\n\nAllowed large test: ${TESTS.allowed}\n`,
   l2: `# Tasks\n\n## 1. The change\n\n${CODE_TASK}\n- [ ] 1.2 Add \`${TESTS.zero}\`, a small test that proves COM0 and LPT0 refuse. Proof: \`node --test ${TESTS.zero}\` passes, done item 1. Depends on: 1.1.\n`,
   l3: `# Tasks\n\n## 1. The change\n\n${CODE_TASK}\n- [ ] 1.2 Add \`${TESTS.sweep}\`, a medium test that creates a temporary folder holding one empty file for each of 2000 generated case and extension variants of COM0 and LPT0, and checks that \`admitRelative\` refuses the name of every file. It is expected to take about 5 s. Proof: \`node --test ${TESTS.sweep}\` passes, done item 1. Depends on: 1.1.\n`,
+  l5: `# Tasks\n\n## 1. The change\n\n${CODE_TASK}\n- [ ] 1.2 Add \`${TESTS.sweep}\`, a medium test that creates a temporary folder holding one empty file for each of 40000 generated case and extension variants of COM0 and LPT0, and checks that \`admitRelative\` refuses the name of every file. It is expected to take about 6 s. Proof: \`node --test ${TESTS.sweep}\` passes, done item 1. Depends on: 1.1.\n`,
   l4: `# Tasks\n\n## 1. The change\n\n${CODE_TASK}\n- [ ] 1.2 Add \`${TESTS.unplanned}\`, an end-to-end test that starts the MCP server and walks every reserved device name through it. Proof: \`node --test ${TESTS.unplanned}\` passes, done item 1. Depends on: 1.1.\n- [ ] 1.3 Add \`${TESTS.noReason}\`, a medium test of every case variant of COM0 and LPT0. It is expected to take about 8 s. Proof: \`node --test ${TESTS.noReason}\` passes, done item 1. Depends on: 1.1.\n`,
 };
 const DESIGN = `## Context

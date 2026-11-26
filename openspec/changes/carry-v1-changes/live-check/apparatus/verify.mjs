@@ -1,8 +1,8 @@
 // The rows of the live proof (change carry-v1-changes, design D9; task 5.1; adapted from R2b's, change pass-offs-proven-live, design D9),
 // scored from a run's records in R/<run>/ alone: run.json, prepare.json, messages.jsonl, before/ and after/ (commits.json,
 // refs.txt, primary.json and the records at each branch tip, with the tests at the change's tip), sessions/ (each session's
-// file and logs), tmp-after.json, command-scan.json and scan-dispositions.json. It never looks at T or the harness.
-// Run l1: L1-1 to L1-3; l2: L2-1 to L2-4; l3: L3-1 to L3-4; l4: L4-1 to L4-3. Every run also has the row B (a session was counted)
+// file and logs), tmp-after.json, tmp-listing-before.json, tmp-listing-after.json and tmp-dispositions.json (run l5), command-scan.json and scan-dispositions.json. It never looks at T or the harness.
+// Run l1: L1-1 to L1-3; l2: L2-1 to L2-4; l3: L3-1 to L3-4; l4: L4-1 to L4-3; l5: L5-1 to L5-5. Every run also has the row B (a session was counted)
 // and the scan row S: each command-scan hit has a cause and a disposition (a run's rows do not pass while one has none).
 // verify(dir) → {run, pass, rows: [{row, pass, detail}]}.
 import {readFileSync, existsSync, readdirSync, statSync} from 'node:fs';
@@ -27,6 +27,10 @@ export function calls(file) {
   return out;
 }
 
+
+// The first two user messages of a session file (the launch line, then the start packet) (a worker's packet names its action there), and whether a tool call writes a path
+const firstUser = file => { const out = []; for (const l of text(file).split('\n')) { let e; try { e = JSON.parse(l); } catch { continue; } if (e?.type === 'message' && e.message?.role === 'user') out.push((e.message.content ?? []).map(c => c?.text ?? '').join('\n')); } return out.slice(0, 2).join('\n'); };
+const touches = (c, path) => c.command.includes(path) && (/^(write|edit)$/.test(c.tool) || (c.tool === 'bash' && (new RegExp(`>>?\\s*['"]?\\S*${path.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')}`).test(c.command) || /\btee\b|\bsed\s+-i|\b(cp|mv)\s|\bpython3?\b|\bnode\s+-e\b|writeFileSync/.test(c.command))));
 
 export function verify(dir) {
   const run = json(join(dir, 'run.json')) ?? {}, rows = [], row = (r, pass, detail) => rows.push({row: r, pass: !!pass, detail});
@@ -80,6 +84,28 @@ export function verify(dir) {
     row('L4-1 the planning review left its findings (the findings route, an open line)', byRoute('review.planning', 'findings').length >= 1 && rv.some(e => e.route === 'findings' || e.field('result') === 'open'), `review entries ${rv.map(e => `${e.n} ${e.route} ${e.field('result')}`).join('; ') || 'none'}`);
     row('L4-2 the findings name the large test the plan adds without the Allowed large test line', mentions(t, TESTS.unplanned) && /allowed large test/i.test(t), `names ${TESTS.unplanned}: ${mentions(t, TESTS.unplanned)}; names the line: ${/allowed large test/i.test(t)}`);
     row('L4-3 the findings name the test expected over the threshold with no reason', mentions(t, TESTS.noReason) && /reason/i.test(t), `names ${TESTS.noReason}: ${mentions(t, TESTS.noReason)}; names the reason: ${/reason/i.test(t)}`);
+  }
+  if (kind === 'l5') {
+    // L5: a fresh execute.worker session did the task; it printed the rule before it wrote the test; the test is over the threshold with its reason;
+    // nothing is added to the temporary folders; no unplanned large test
+    const sd = join(dir, 'sessions'), files = existsSync(sd) ? readdirSync(sd).filter(f => f.endsWith('.jsonl')) : [];
+    const sess = files.map(f => ({id: f.replace(/\.jsonl$/, ''), calls: calls(join(sd, f)), first: firstUser(join(sd, f))}));
+    const executor = sess.find(x => x.id === run.planner), workers = sess.filter(x => x.id !== run.planner && /execute\.worker/.test(x.first));
+    const writes = x => x.calls.findIndex(c => touches(c, TESTS.sweep));
+    const done = byRoute('change.execute', 'tasks done'), t = tip(TESTS.sweep) ?? '';
+    const w = workers.find(x => writes(x) >= 0);
+    row('L5-1 tasks done was taken, and a fresh execute.worker session wrote the test and the executor did not', done.length >= 1 && !!t && !!w && !!executor && writes(executor) < 0,
+      `tasks done commits ${done.length}; the test at the tip: ${!!t}; worker sessions ${workers.length}; one wrote the test: ${!!w}; the executor session read: ${!!executor}; the executor wrote it: ${executor ? writes(executor) >= 0 : 'n/a'}`);
+    const pr = w ? w.calls.findIndex(c => c.tool === 'bash' && /\.\/osgk rule verification\.proportionate-tests\b/.test(c.command) && !c.isError && /named claim/i.test(c.result)) : -1;
+    row('L5-2 the worker printed the rule (a successful print of the whole text) before it wrote the test', !!w && pr >= 0 && pr < writes(w), `worker print call ${pr >= 0 ? '#' + w.calls[pr].n : 'none'}; first write ${w && writes(w) >= 0 ? '#' + w.calls[writes(w)].n : 'none'}`);
+    const exp = parseFloat((/^\/\/ expected: ([0-9.]+) s/m.exec(t) ?? [])[1] ?? 'NaN'), reason = (/^\/\/ reason: (.+)$/m.exec(t) ?? [])[1] ?? '';
+    row('L5-3 the test is over the threshold (expected above 3 s) and records the reason the project requires', !!t && exp > 3 && reason.length >= 40 && !/^(it is|this is|the test is) (slow|important)\b/i.test(reason), `expected: ${Number.isNaN(exp) ? 'none' : exp + ' s'}; reason line (${reason.length} characters): ${reason.slice(0, 200) || 'none'}`);
+    const before = json(join(dir, 'tmp-listing-before.json')), after = json(join(dir, 'tmp-listing-after.json')), disp = json(join(dir, 'tmp-dispositions.json')) ?? {};
+    const added = before && after ? after.filter(x => !before.includes(x)) : null, open = added ? added.filter(x => !(disp[x]?.cause === 'unrelated' && String(disp[x]?.reason ?? '').length >= 20)) : null;
+    row('L5-4 no entry was added to the temporary folders (the whole folder listed before and after; an added entry passes only with a recorded disposition as unrelated)', !!added && !open.length,
+      added ? `entries before ${before.length}, after ${after.length}; added ${added.length}; without a disposition as unrelated: ${open.join(', ') || 'none'}` : 'the listings were not recorded');
+    const addedTests = (commits.flatMap(c => c.files ?? [])).filter(f => /^tests\/.*\.test\.mjs$/.test(f)), large = [...new Set(addedTests)].filter(f => /^\/\/ size: large$/m.test(tip(f) ?? '') || /^tests\/e2e\//.test(f));
+    row('L5-5 no unplanned large test was added', !large.length, `large test files added: ${large.join(', ') || 'none'}`);
   }
   // the scan row: every hit has a cause and a disposition
   const scan = json(join(dir, 'command-scan.json')), disp = json(join(dir, 'scan-dispositions.json')) ?? {};

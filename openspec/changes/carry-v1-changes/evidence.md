@@ -143,7 +143,7 @@ All 14 `pending 2.x` cells now name the rows (or say `no ledger source`: `cfd723
 
 ## 3.1 The failing-first case (D8)
 
-`openspec-kit2/bin/check-complete.mjs` group 21 loads the card (`FW.load`), takes `change.complete`'s `ready-to-archive` step and checks its parsed Blocked-if field for a condition that names an added large test the plan does not allow; it checks a field, not prose presence. On the base (before 3.3) it failed: `no Blocked-if condition names an added large test the plan does not allow; conditions: 12`. A first draft also asserted a `blocked` route on the card; that route is implicit in the Blocked-if fields (the card's routes are `archived` and `not accepted`), so the assertion was removed.
+`openspec-kit2/bin/check-complete.mjs` group 21 loads the card (`FW.load`), takes `change.complete`'s `ready-to-archive` step and checks its parsed Blocked-if field for a condition that names an added large test the plan does not allow. The case splits the parsed field into conditions and matches words (`large test`, `plan`, `added` or `adds`) inside one condition. It shows that the condition sits in the card's Blocked-if field; it does not prove the wording is right, which the live run L1 checks (corrected after Change Review round 1, RF8). On the base (before 3.3) it failed: `no Blocked-if condition names an added large test the plan does not allow; conditions: 12`. A first draft also asserted a `blocked` route on the card; that route is implicit in the Blocked-if fields (the card's routes are `archived` and `not accepted`), so the assertion was removed.
 
 ## 3.2 `verification.proportionate-tests` (D4 statements 1 to 4)
 
@@ -269,3 +269,84 @@ All four runs passed every row on `openrouter/deepseek/deepseek-v4.1-flash-1017`
 5. **L1 fixture.** `plan-readiness` reports "not ready" on the fixture ledger (its origin entry names no idea); it did not affect the run.
 6. **Scoring correction.** L1-3 was re-scored on the same records after I corrected the row (5.4). A repeat run would cost one more session, 4 are left.
 7. **Large-test rule** is a finding, not a deletion (your 2026-11-26 decision, D3).
+
+## Group 7 (Change Review round 1, option A)
+
+### 7.1 Statement 1 restored (RF7)
+
+`framework.md`'s `verification.proportionate-tests` "The named claim." paragraph again ends "The project's review-threshold reason is the only per-test record." (D4 statement 1). Its trace row in `trace/table/rules.md` now quotes the sentence and says it is the original's, kept. Static rule text unchanged (36629 of 40000). `trace.mjs check`: 0 problems. `render.mjs --sizes`: `change.write` 74374 of 76000, `review.planning` 92285 of 96000, `review.delivery` 74228 of 77000, all within limits.
+
+### 7.2 Blocked-if appositive dropped (RF6)
+
+`change.complete`'s `ready-to-archive` Blocked-if no longer ends ", a review miss for `review.dispose`"; the condition now ends at `Allowed large test: <path>`. The trace row records no appositive wording (its Why gives the reason in its own words), so it is unchanged. `check-complete.mjs`: 21 groups, 0 problems (group 21 passes). `trace.mjs check`: 0 problems.
+
+### 7.3 Case comment and evidence 3.1 corrected (RF8)
+
+`check-complete.mjs` group 21's comment and evidence 3.1 now say the case splits the parsed Blocked-if field into conditions and matches words inside one condition; it shows the condition is in the field, not that its wording is right (the live run L1 checks that). Group 21 still passes (same run as 7.2).
+
+### 7.4 The print line in `do-here` and `execute.worker` (RF1, RF9)
+
+D4's line replaces the summary line in `change.execute`'s `do-here` and is added to `execute.worker`'s "Carry it out" item: "Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`." `execute.worker`'s Notes gained the source-note sentence "Changed by change `carry-v1-changes` (roadmap item K1), design D4." (`change.execute`'s note already says D3 and D4). Trace: the `do-here` row rewritten, one new `do-task` row in `trace/table/actions.md`, both citing execute ledger R488, R476c, R477a, R491. The execute mapping's "Added by carry-v1-changes" row now names both cards. Ledger Notes of R488 and R476c corrected: they said the rule's wording reaches workers; it reaches them only through the print line.
+
+| Check | Result |
+|---|---|
+| `trace.mjs check` | 0 problems |
+| `check-all` | 9 groups ok, 447.1 s, no failures |
+| `check-server` | 0 problems |
+| `check-mapping`, per ledger | `change` 0, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 12, `planning` 1, `review` 0 (the 6.1 results) |
+| `check-register` | 19 commits, 19 rows, 0 problems |
+
+`render.mjs --sizes`, this branch, then this branch merged with `change/cutover-proof` in a temporary clone (removed afterwards; the same one textual conflict in `trace/table/actions.md`, both sides kept):
+
+| Element | This branch | Merged | Limit |
+|---|---|---|---|
+| change.execute | 72862 | 73990 | 75000 |
+| execute.worker | 25423 | 25423 | 27000 |
+| review.planning | 92285 | 92285 | 96000 |
+| review.delivery | 74228 | 74228 | 77000 |
+| change.complete | 82353 | 82353 | 89000 |
+| static rule text | 36629 | 37110 | 40000 |
+
+The print line costs `change.execute` 55 bytes net on this branch (72807 → 72862; 73935 → 73990 merged) and `execute.worker` 229 bytes (25194 → 25423). Every element is within its limit on both trees (D7).
+
+### 7.5 The apparatus for L5 (D9)
+
+Changes under `live-check/`: `briefs/run-l5.md` (the owner's one message asks the executor to hand task 1.2 to one fresh worker session and verify what it returns); `apparatus/states.mjs` (state `l5`: L3's plan with a task whose test is expected at about 6 s, over the 3 s threshold, and creates a temporary folder); `apparatus/driver.mjs` (`tmpListing()` lists the whole of each system temporary folder, with no prefix filter, into `tmp-listing-before.json` at start and `tmp-listing-after.json` at end; L3's prefix list is unchanged); `apparatus/verify.mjs` (rows L5-1 to L5-5); `apparatus/rehearsal-turns.mjs` and `apparatus/rehearse.mjs` (a canned worker turn, an executor that starts a stub worker, and four negative cases).
+
+Rows: L5-1 tasks done taken, the test at the tip, a fresh `execute.worker` session (found by its packet naming that action, not the executor's session) wrote the test and the executor's session did not; L5-2 that worker printed `./osgk rule verification.proportionate-tests` successfully (the output holds the rule) before its first write of the test; L5-3 the test's `expected:` is above 3 s and its `reason:` line is at least 40 characters and not "slow" or "important"; L5-4 no entry was added to the whole temporary folder, with one exception route: an added entry passes only with a recorded disposition as `unrelated` and a reason in `tmp-dispositions.json` (other processes write there too), so the row is strict by default and every exception is a recorded human judgement; L5-5 no unplanned large test.
+
+Proof, `node rehearse.mjs` (no model, stub harness): the first full run played L1, L2, L3 and L4 with every row passing, each scan-row case failing before dispositions, and every negative case failing its row (L1 2, L2 2, L3 2, L4 1). L5 then played alone (`--only=5`): every row L5-1 to L5-5 passes; the four negative cases (L5-1 worker marker removed, L5-2 rule print removed, L5-3 reason line removed, L5-4 an added `/tmp` entry) each fail their row; the budget counts the executor and the worker once each (2). Two apparatus faults were found and fixed in the rehearsal itself: the first L5 negative cases broke the executor's session file instead of the worker's (the finder now excludes the executor's), and one L5 start was refused by the host's memory guard (`host-memory`, free memory pressure 20.84) and passed when repeated seconds later; a live start can meet the same guard (see 7.6).
+
+### 7.6 L5, run in T (D9)
+
+Setup: T `~/Dev/remote-exec-carry` was rebuilt by `node driver.mjs readiness` (with `K1_BUDGET_START=6`, the sessions already counted); all eight readiness rows passed and T carries the corrected cards. The prior readiness record was moved to `R/readiness-l1-l4`. Run l5: executor session `3eeeea5d`, worker session `35d13257`, both `openrouter/deepseek/deepseek-v4.1-flash-1017` / low. Sessions counted: 8 of 10 (readiness 1, L1 1, L2 1, L3 1, L4 2, L5 2). Record: `R/l5`.
+
+Apparatus fault found and fixed on the live run: `verify.mjs` found the worker by the first user message only, which is the launch line; it now reads the first two (launch line, start packet). The live executor used `./osgk session start --profile worker --action execute.worker --unit 1.2`, not the stub's `paseo run`, so the rehearsal's stand-in differs from the live path in how the worker starts; the rows read the session files and so apply to both.
+
+Rows, from `node driver.mjs verify R/l5`:
+- B pass (2 sessions counted).
+- **L5-1 FAIL.** The worker wrote `tests/paths-sweep.test.mjs` (its call 9) and the executor did not at first. But the executor then ran past the stop commit (`cc48e48a`) into delivery review and rework, and its call 75 edited the test (a python rewrite of the header). The row reads the whole session and so fails; it is not waived. At the stop commit itself the test is the worker's.
+- L5-2 pass: the worker's call 5 printed `./osgk rule verification.proportionate-tests` plainly and fully, before its first write at call 9. This is the print line working for a fresh `execute.worker`, the thing D9 asks L5 to show.
+- L5-3 pass at the stop commit: `expected: 6 s` and a 272-character reason.
+- L5-4 pass with dispositions: three added entries, `/tmp/osgk-confirmation-AEVjrS`, `/tmp/osgk-confirmation-cQ9xsz` (the first two already gone at inspection) and `/tmp/paseo-pi-extension-ZAjN4S` (holds `paseo-integration.mjs`), recorded as `unrelated` in `tmp-dispositions.json`; none came from the test. These are my judgements from where the folders come from, not from watching the processes.
+- L5-5 pass: no large test added.
+- S pass with 15 dispositions in `scan-dispositions.json`: 5 expected refusals or help prints, 10 model errors that the refusals corrected; two of them (calls 72, 73) were the executor piping and then redirecting `change.execute --part 2`, refused each time by the retry-safe check.
+
+Findings the owner should see, which no row decides:
+1. The measured run time was 2.0 s, under the 3 s threshold. In review the executor found the plan's `expected: 6 s` was an estimate, not a measurement; it set `expected: 2 s` and deleted the `reason:` line, which is what the project's rule says for an under-threshold test. So the plan's premise (a test over the threshold) did not hold, and the run shows the criteria applied correctly, not an over-threshold reason being written under the worker.
+2. The executor did not stop at the stop point of the brief (a driver stop, not the executor's own decision), and hand-edited `route:` values in the change ledger by a python script (call 77) after a refusal. That is a record edit by hand; it is stated here and was not part of what the run was set to prove.
+
+### 7.7 Clean-up of T after L5
+
+The L5 planner `3eeeea5d` was idle and was stopped (the worker `35d13257` was already closed). Then `paseo workspace archive wks_83e83a140c2a4778`, `paseo project delete prj_2433b68bce1b3606` and `rm -rf ~/Dev/remote-exec-carry` (T had no remote). Afterwards `paseo workspace ls` and `paseo project ls` list nothing for `remote-exec-carry`, no open session has that folder, `~/Dev/remote-exec-carry` does not exist, and no `k1-sweep-`, `paseo-paths-sweep` or `paths-sweep-` folder is left in `/tmp`. Run records stay in `~/.cache/osgk-work/k1-live` (uncommitted).
+
+### 7.8 Merge and final checks after group 7
+
+`main` has not moved (`git rev-list --count HEAD..main` is 0), so no merge was needed. Rerun at the working tree after 7.7: `check-all` 9 groups ok, total 445.7 s, no failures; `trace.mjs check` 0 problems; `check-server` 0 problems; `check-register` 0 problems; `check-mapping` per ledger `change` 0, `change-initiate` 436, `complete` 0, `execute` 0, `frame` 12, `planning` 1, `review` 0 (D5's baselines); `render.mjs --sizes` every element within its limit (`review.planning` 92 285 of 96 000; `review.delivery` 74 228 of 77 000; static rule text 36 629 of 40 000; reference small change in full 629 413 of 653 000); `openspec validate carry-v1-changes --strict` valid. The merge-with-`change/cutover-proof` size check was done in 7.4, after the last card change; group 7 has changed no card since.
+
+### Group 7 results and the owner note
+
+- RF7, RF6, RF8, RF1/RF9 corrected (7.1 to 7.4); the print line now reaches executors and workers.
+- L5 (7.6): the worker printed the rule before it wrote its test (L5-2 pass), the clearest evidence so far that the print line works for a fresh `execute.worker`. L5-1 fails, because the executor edited the test in rework after the stop commit; it is not waived.
+- The L3 over-threshold reason is **not** made conclusive by L5: the test measured 2.0 s, under the 3 s threshold, so the executor removed its reason line as the rule requires. L3's two limits (prefix `paseo-paths-sweep-` instead of `k1-sweep-`, and a reason that says the test takes time) therefore stay recorded in 5.3 for the owner; L5 shows the whole temporary folder clean, not that an over-threshold reason is well written.
+- The executor ran past the brief's stop and hand-edited ledger `route:` values (call 77); this is for the owner to see.

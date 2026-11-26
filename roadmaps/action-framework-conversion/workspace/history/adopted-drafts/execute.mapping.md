@@ -167,4 +167,4 @@ Change `carry-v1-changes` (roadmap item K1) carried the changes the original kit
 
 | Added line | Where | New ledger rows (replaced rows) | Why |
 | --- | --- | --- | --- |
-| One sentence: apply the project's per-test criteria and large-test rule to every test added or changed | `change.execute`, step `do-here` | execute R488, R476c, R477a (no row replaced) | The one line D3 settles for the executor; the rule's full text reaches planners and reviewers (design D3, D4). |
+| One print line: before adding or changing a test, print `./osgk rule verification.proportionate-tests` and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>` | `change.execute`, step `do-here`, and `execute.worker`, step `do-task` ("Carry it out") | execute R488, R476c, R477a, R491 (no row replaced) | The executor and a fresh worker receive the whole rule on demand; neither card cites it (design D3, D4; Change Review round 1, RF1). Replaces the summary line first delivered in `do-here`. |

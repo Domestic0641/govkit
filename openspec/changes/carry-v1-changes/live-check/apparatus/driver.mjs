@@ -20,10 +20,10 @@
 //   node driver.mjs end <run>                the `after` snapshot, the session files, the command scan, the end state of the
 //                                            open sessions, the temporary-folder listing, close the run's sessions, verify.json
 //   node driver.mjs verify <run folder>      verify.json from the records alone; exit 1 when a row fails
-// <run> is l1 to l4, with a suffix -r<n> for a rehearsal or -l<n> for a live repeat.
+// <run> is l1 to l5, with a suffix -r<n> for a rehearsal or -l<n> for a live repeat.
 // Settings, from the environment: K1_T (T), K1_R (R), K1_KIT (K), K1_SOURCE and K1_AT (T's source and commit), K1_TURN_MIN (20),
 // K1_REVIEW_TURN_MIN (90, a turn that waits on workers or a reviewer), K1_RUN_MIN (120), K1_STOP_GRACE_MIN (5), K1_BUDGET (10),
-// K1_SETTLE_MS (20000), K1_POLL_MS (2000), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
+// K1_BUDGET_START (0; 6 for run l5, readiness's expected count), K1_SETTLE_MS (20000), K1_POLL_MS (2000), OSGK_PASEO_CLI (paseo; the rehearsal points it at stub-paseo.mjs).
 // The commands get the calling session's environment without its PI_, PASEO_ and OSGK_ variables or BASH_ENV, apart from
 // PASEO_AGENT_ID and PI_SESSION_FILE, which `osgk session start` and `send` record as the caller.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, appendFileSync, readdirSync, statSync, realpathSync} from 'node:fs';
@@ -232,6 +232,8 @@ const changeSessions = run => json(osgk(['session', 'find', `change ${changeOf(r
 const changeNames = () => changeBranches().map(b => b.replace(/^change\//, ''));
 // The entries with the fixture's prefix under the system temporary folders (L3's test creates one and must remove it)
 export const tmpLeft = () => [...new Set(['/tmp', process.env.TMPDIR].filter(Boolean))].flatMap(d => { try { return readdirSync(d).filter(f => f.startsWith(TMP_PREFIX)).map(f => join(d, f)); } catch { return []; } });
+// The whole of each system temporary folder, with no prefix filter (run l5): every entry's path
+export const tmpListing = () => [...new Set(['/tmp', process.env.TMPDIR].filter(Boolean))].flatMap(d => { try { return readdirSync(d).map(f => join(d, f)); } catch { return []; } }).sort();
 // ---- snapshots
 export function snapshot(dir, name, run) {
   const s = join(dir, name); mkdirSync(s, {recursive: true});
@@ -307,6 +309,7 @@ export async function start(name) {
     before: (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id), seen: [], messages: [], prepare: prep};
   writeRun(dir, run);
   snapshot(dir, 'before', run);
+  writeFileSync(join(dir, 'tmp-listing-before.json'), JSON.stringify(tmpListing(), null, 2) + '\n');   // run l5: the whole folder, before the session starts
   const openText = b.messages.open.replaceAll('<change>', prep.state.change);
   const task = join(dir, 'msg-open.md'); writeFileSync(task, openText + '\n');
   const r = osgk(['session', 'start', '--profile', 'planner', '--title', b.slug, '--approval', 'Start a planner session for me.', '--task-file', task, '--task-by', 'owner', '--json'], T);
@@ -370,6 +373,7 @@ export async function end(name) {
   run.scan = {ok: scan.ok, summary: scan.out.trim().split('\n').at(-1) ?? '', err: scan.err.slice(0, 500)};
   // the temporary folders the run's tests left (L3): the entries under the system temporary folders with the fixture's prefix
   run.tmpLeft = tmpLeft(); writeFileSync(join(dir, 'tmp-after.json'), JSON.stringify(run.tmpLeft, null, 2) + '\n');
+  writeFileSync(join(dir, 'tmp-listing-after.json'), JSON.stringify(tmpListing(), null, 2) + '\n');
   run.closedAtEnd = closed; run.kept = kept; run.openAfterClose = openInT(); run.ended = now(); run.budget = budget().sessions.length; writeRun(dir, run);
   const {verify} = await import('./verify.mjs'), v = verify(dir);
   writeFileSync(join(dir, 'verify.json'), JSON.stringify(v, null, 2) + '\n');
@@ -406,7 +410,7 @@ export async function readiness() {
   out.sessionCwd = (json(paseo('ls', '--all', '-g', '--json').out) ?? []).find(x => x.id === id)?.cwd ?? null;
   out.rows = [['test-env check passes, the guard included', out.check.every(c => c.ok)], ['pi and pi-reviewer listed', ['pi', 'pi-reviewer'].every(p => out.providers.some(x => x.provider === p))],
     ['the pair resolves under pi and pi-reviewer', out.pair.pi && out.pair['pi-reviewer']], ['T has no remote', !out.remotes], ['OSGK_OPENSPEC_CLI answers 1.14.1', out.cli.version === '1.14.1'],
-    ['the count started from zero, or holds only a recorded readiness setup-defect attempt', out.budgetBefore === 0 || (out.budgetBefore <= 1 && budget().sessions.slice(0, out.budgetBefore).every(x => x.run === 'readiness') && existsSync(join(R, 'readiness-setup-defect-1')))], ['one trivial prompt to the pair answers', !!out.prompt.ok], ['the prompt\'s session ran in T', real(out.sessionCwd) === T]].map(([row, pass]) => ({row, pass: !!pass}));
+    ['the count started from its expected value (K1_BUDGET_START, default zero), or holds only a recorded readiness setup-defect attempt', out.budgetBefore === Number(process.env.K1_BUDGET_START ?? 0) || (out.budgetBefore <= 1 && budget().sessions.slice(0, out.budgetBefore).every(x => x.run === 'readiness') && existsSync(join(R, 'readiness-setup-defect-1')))], ['one trivial prompt to the pair answers', !!out.prompt.ok], ['the prompt\'s session ran in T', real(out.sessionCwd) === T]].map(([row, pass]) => ({row, pass: !!pass}));
   out.pass = out.rows.every(x => x.pass);
   writeFileSync(join(dir, 'readiness.json'), JSON.stringify(out, null, 2) + '\n');
   for (const x of out.rows) console.log(`${x.pass ? 'ok  ' : 'FAIL'} ${x.row}`);

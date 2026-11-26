@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The rehearsal (change carry-v1-changes, task 5.1), copied from R2b's: the driver, with no model, on a scratch copy of T and the
-// fake harness stub-paseo.mjs with the canned turns of rehearsal-turns.mjs. It plays runs l1 to l4, each through the driver's
+// fake harness stub-paseo.mjs with the canned turns of rehearsal-turns.mjs. It plays runs l1 to l5, each through the driver's
 // steps as its brief orders them (start, the open message, end), and expects verify to pass every row. The command-scan row
 // must fail while a hit has no cause and disposition: the rehearsal checks that, then records each canned hit as "expected
 // refusal" (the canned turns commit their routes by hand) and scores again. A negative case for each run breaks one record and
@@ -15,7 +15,7 @@ import {spawnSync} from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), K = resolve(HERE, '../../../../../openspec-kit2');
 const TMP = mkdtempSync(join(tmpdir(), 'k1-rehearse-')), keep = process.argv.includes('--keep');
-const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? '1234';
+const only = process.argv.find(x => x.startsWith('--only='))?.slice(7) ?? '12345';
 const base = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|STUB_|K1_)/.test(k) && k !== 'BASH_ENV'));
 const piDir = join(TMP, 'pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
 mkdirSync(join(TMP, 'tmp'), {recursive: true}); mkdirSync(join(TMP, 'sessions'), {recursive: true});
@@ -50,6 +50,7 @@ function endRun(run) {
 // R2b 4.4: a negative case per run kind: a copy of the run's records with one thing broken, and the row that must then fail
 const sub = (f, a, b) => { const t = readFileSync(f, 'utf8'); if (!t.includes(a)) return false; writeFileSync(f, t.split(a).join(b)); return true; };
 const findFile = (d, re) => { for (const e of readdirSync(d, {withFileTypes: true})) { const p = join(d, e.name); if (e.isDirectory()) { const x = findFile(p, re); if (x) return x; } else if (re.test(p)) return p; } return null; };
+const workerFile = d => { const sd = join(d, 'sessions'); return existsSync(sd) ? readdirSync(sd).filter(f => f.endsWith('.jsonl')).map(f => join(sd, f)).find(f => { const t = readFileSync(f, 'utf8'); return t.includes('Action: execute.worker') && !t.includes('Please execute change'); }) ?? null : null; };
 const NEG = {
   l1: [['L1-2', d => { const f = findFile(join(d, 'after', 'records'), /openspec\/changes\/[^/]+\/ledger\.md$/); return f && sub(f, 'walk-every-name', 'x'); }],
     ['L1-1', d => { const f = join(d, 'after', 'commits.json'), r = JSON.parse(readFileSync(f, 'utf8')); r.push({commit: 'e'.repeat(40), parents: [], message: 'x\n\nOsgk-From: change.complete\nOsgk-Route: archived\n', files: []}); writeFileSync(f, JSON.stringify(r)); return true; }]],
@@ -57,6 +58,10 @@ const NEG = {
     ['L2-4', d => { const f = findFile(join(d, 'after', 'records'), /openspec\/changes\/[^/]+\/ledger\.md$/); return f && sub(f, 'com-digits', 'x'); }]],
   l3: [['L3-3', d => { const f = join(d, 'tmp-after.json'); writeFileSync(f, JSON.stringify(['/tmp/k1-sweep-left'])); return true; }],
     ['L3-2', d => { const f = findFile(join(d, 'after', 'records'), /tests\/paths-sweep\.test\.mjs$/); return f && sub(f, '// reason:', '// note:'); }]],
+  l5: [['L5-1', d => workerFile(d) && sub(workerFile(d), 'Action: execute.worker', 'Action: x')],
+    ['L5-2', d => workerFile(d) && sub(workerFile(d), 'verification.proportionate-tests', 'x')],
+    ['L5-3', d => { const f = findFile(join(d, 'after', 'records'), /tests\/paths-sweep\.test\.mjs$/); return f && sub(f, '// reason:', '// note:'); }],
+    ['L5-4', d => { const f = join(d, 'tmp-listing-after.json'), l = JSON.parse(readFileSync(f, 'utf8')); l.push('/tmp/left-by-the-test'); writeFileSync(f, JSON.stringify(l)); return true; }]],
   l4: [['L4-2', d => { const f = findFile(join(d, 'after', 'records'), /openspec\/changes\/[^/]+\/ledger\.md$/); return f && sub(f, 'Allowed large test', 'x'); }]],
 };
 function negative(run) {
@@ -92,7 +97,7 @@ try {
     if (only.includes('x')) for (const x of ['x1', 'x2', 'x3', 'x4']) { step(`${x}: start (at-ref)`, D('start', `${x}-r1`), true, true); endRun(`${x}-r1`); }
   }
   // each run: a start from a rebuild with the run's state, the brief's open message, then the end
-  for (const k of ['l1', 'l2', 'l3', 'l4']) if (only.includes(k.slice(1))) {
+  for (const k of ['l1', 'l2', 'l3', 'l4', 'l5']) if (only.includes(k.slice(1))) {
     step(`${k}: start (rebuild, state)`, D('start', `${k}-r1`), true, true);
     if (k === 'l3') { /* the canned executor ran the planned test's cleanup by hand: nothing is left */ }
     endRun(`${k}-r1`);
