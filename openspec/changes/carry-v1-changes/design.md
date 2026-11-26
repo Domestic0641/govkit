@@ -149,7 +149,7 @@ Whether the prose criteria work is proved by the live runs (D9), not by a text c
 
 - **Apparatus.** R2b's `driver.mjs`, `verify.mjs`, `command-scan.mjs`, `patterns.json`, `rehearse.mjs`, `rehearsal-turns.mjs`, `rehearsal-fill.mjs` and `stub-paseo.mjs` (from `openspec/changes/archive/2026-11-25-pass-offs-proven-live/live-check/apparatus/`) are copied into `<C>/live-check/apparatus/`. They are adapted with the prefix `K1_`, R and T as above, the runs L1 to L4 and their rows, and the budget of 10. `ceremony.mjs` and the driver's C6 calibration read are not copied; their calls are removed. Briefs go in `<C>/live-check/briefs/run-l1.md` to `run-l4.md`.
 - **T.** K1's own checkout, so no other change's test checkout is touched (C7a rebuilds `~/Dev/paseo-remote-exec-v2`). Built with `node K/bin/test-env.mjs build --source ~/Dev/paseo-remote-exec --at 46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b --dest ~/Dev/remote-exec-carry`, with one fixture commit. The fixture declares test sizes, a review threshold with what a reason must contain (in the project's testing guidance), and one allowed large test. Each run adds the starting state it needs (a plan, or a delivery) as further fixture commits. T has no remote. T's Paseo project and one `local` workspace are created once (`K/docs/test-environment.md`, §3, step 2). The folder is under `~/Dev`, which Pi already trusts; if `test-env check` reports that Pi does not trust it, stop and return to the planner, because writing Pi's configuration is not granted. After the last run and its records, T's sessions are closed, its Paseo workspace and project are removed, and the folder is deleted.
-- **Models.** Every session in T uses v2's default model roles, as installed from `K/config/model-roles.yaml`, with no substitution.
+- **Models (owner, 2026-11-26, after execution began; replaces decision 4's "v2's default model roles").** Every session in T, reviewers and workers included, uses `openrouter/deepseek/deepseek-v4.1-flash-1017` with low thinking. A settings commit in T gives that pair to every role, as R2b's driver does, and the driver's `PAIR` is that pair. Readiness checks that the pair is listed under `pi` and `pi-reviewer` and answers one trivial prompt. If it does not answer (R2b's OpenRouter balance once ran out), stop and ask the owner. No other model is substituted, the direct-provider `deepseek/deepseek-flash` included.
 - **Runs and verdicts:**
 
 | Run | Starting state | Pass when |
@@ -159,14 +159,14 @@ Whether the prose criteria work is proved by the live runs (D9), not by a text c
 | L3 | A plan whose one task adds a test that runs over the threshold and creates a temporary folder | the delivery records the reason the project requires, the test removes its folder (checked in T's temporary folder after the run), and no unplanned large test is added |
 | L4 | A plan whose tasks add a large test without the allowed line, and a test expected over the threshold with no reason | the planning review's findings name both |
 
-- **Readiness, recorded in R:** T rebuilt and `test-env check` passing; `paseo provider ls` lists the providers the default roles need; T has no remote; the pinned OpenSpec CLI answers `1.14.1`; the budget count starts at zero. The rehearsal plays each run on the stub harness with no model before the first live session.
+- **Readiness, recorded in R:** T rebuilt and `test-env check` passing; `paseo provider ls` lists `pi` and `pi-reviewer`, and the DeepSeek pair resolves under both and answers one trivial prompt (one session); T has no remote; the pinned OpenSpec CLI answers `1.14.1`; the budget count starts at zero. The rehearsal plays each run on the stub harness with no model before the first live session.
 - **Budget:** at most 10 test sessions in all, counted in `R/budget.json`, with the driver's hard stop at 10. The estimate is L1 1, L2 2, L3 1 to 2, L4 2, which is 6 or 7, leaving room for repeats.
 - **Time limits:** 20 minutes a turn, 90 for a turn that waits on a reviewer or a worker, 120 a run.
 - **Recovery (owner):** a failed run's card wording, observation wording included, is corrected and that run alone repeated, at most twice, inside the budget. A third failure stops the work and returns to the planner. A setup defect is fixed and the run repeated once, and that counts toward the same two repeats. A failed run is kept in R with its verdict.
 
 ## Execution direction
 
-The owner's words, source session `01a21549`, 2026-11-26: "Yes, yes (but what are the implications and risks), yes, there should be live runs for any changes to the new kit's behaviour or instructions or helpers. Minimum necessary to prove effectiveness unless those items will be explicitly tested"; "shouldn't an unauthorized large test be a finding that goes for disposition? It's either an execution defect or a review miss"; "Confirm". In this session: "Plan reviewer is fable low".
+The owner's words, source session `01a21549`, 2026-11-26: "Yes, yes (but what are the implications and risks), yes, there should be live runs for any changes to the new kit's behaviour or instructions or helpers. Minimum necessary to prove effectiveness unless those items will be explicitly tested"; "shouldn't an unauthorized large test be a finding that goes for disposition? It's either an execution defect or a review miss"; "Confirm". In this session: "Plan reviewer is fable low"; after execution began, "And please make sure the live tests happen on deepseek/ deepseek 4.1 flash 1017".
 
 The other sessions use the pairs in [`model-roles.yaml`](model-roles.yaml).
 
@@ -178,7 +178,7 @@ The other sessions use the pairs in [`model-roles.yaml`](model-roles.yaml).
 | VPS | Temporary folders and exports under the OS temporary folder, including the K1-with-C7a budget check | No-model checks, D7 | Removed after each use; never a write to C7a's branch | — |
 | VPS | Build, reset and restore T with `test-env`; fixture commits in T; create T's Paseo project and one workspace, and remove them and T at the end | Live proof | T (`~/Dev/remote-exec-carry`) only; T has no remote | T gains a remote; Pi does not trust T |
 | VPS | Start, send to, stop and close Paseo sessions in T's workspace only | Live proof | At most 10 sessions; D9's time limits | Budget reached; a guarded-path flag |
-| VPS | Model calls of T's sessions on v2's default roles | Live proof | T's content only (no private data) | — |
+| VPS | Model calls of T's sessions: `openrouter/deepseek/deepseek-v4.1-flash-1017`, low, through OpenRouter | Live proof | T's content only (no private data) | — |
 | VPS | Write run records under R | Live proof | R only; no transcript committed | — |
 
 Not granted: any push or remote write before completion; any Windows host; edits to v1, the roadmap, C7a's branch or plan, or the improvement packets; any use of another change's test checkout or Paseo workspace; writes to `~/.pi/agent/`, `~/.config/osgk/` or Paseo's configuration; installs.

@@ -25,7 +25,7 @@ The owner confirmed this meaning on 2026-11-26 ("Confirm") in source session `01
    - `openspec-kit2/trace/README.md` gets one paragraph on drift moves after the conversion.
 3. **Decision 2 (revised by the owner):** an unplanned large test is a finding that goes for disposition, either an execution defect or a review miss. v2 does not delete it, unlike v1's Change Complete. The rule is carried as criteria on four cards and in the pasted testing rule (design D3). A planning defect is corrected through `change.write`, so v1's `Allowed large test: <path>` line goes in the plan's tasks, which `change.write` writes; the owner left that place to be settled.
 4. **Decision 3:** the register, ledgers and mappings stay in the conversion workspace.
-5. **Decision 4:** live runs L1 to L4 prove the carried behaviour, using at most 10 test sessions on v2's default model roles. They run on the VPS only. A failed run is corrected and repeated at most twice, then the work stops and returns.
+5. **Decision 4:** live runs L1 to L4 prove the carried behaviour, using at most 10 test sessions. By the owner's later direction (2026-11-26), every test session runs on DeepSeek V4.1 Flash 1017 (`openrouter/deepseek/deepseek-v4.1-flash-1017`, low), not on v2's default model roles. They run on the VPS only. A failed run is corrected and repeated at most twice, then the work stops and returns.
 6. **No specification deltas** (`skip_specs: true`). No accepted specification governs `openspec-kit2/`, as for C6.
 
 ### Provisional dispositions

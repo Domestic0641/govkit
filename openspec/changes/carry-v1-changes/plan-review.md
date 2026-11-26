@@ -107,3 +107,21 @@ No item needs disposition or correction.
 ### Execution approval
 
 On 2026-11-26 the owner was told the plan is stable and asked whether to start Change Execute with Sonnet 5.5 medium. The owner asked whether DeepSeek would do as executor, was advised to keep Sonnet 5.5 medium, and replied "Approve". This approves Change Execute of this stable plan (`0c2b17e49`) on the overlay's `executor` pair, with the effect envelope and the live-run budget the design records.
+
+## Round 4
+
+### Preflight
+
+- **Entry:** owner direction during Change Execute (group 2 under way), 2026-11-26: "And please make sure the live tests happen on deepseek/ deepseek 4.1 flash 1017". Owner direction starts a new count.
+- **Placement:** branch `change/carry-v1-changes`, clean at the executor's last commit before this one.
+- **Correction:** protected meaning (decision 4's model choice for the live runs), made by the owner's own direction, applied as a bounded Change Update in the planner session: design D9 (Models, readiness), the effect envelope's model row, Execution direction, proposal item 5, task 5.2's proof, and the overlay's `live-check` role.
+- **Pair:** `openrouter/deepseek/deepseek-v4.1-flash-1017`, low, the exact model named; listed under `pi` (`paseo provider models pi`). Thinking low as in R2b, the owner naming none. The direct-provider `deepseek/deepseek-flash` is not substituted.
+- **Coverage:** `bounded` (count 1, round 1 of this count). **Rigor:** Verification. **Stage 1:** context-integrated.
+
+### Stage 1 result (context-integrated)
+
+The changed lines agree with each other and with the unchanged budget, runs and recovery terms. Groups 1 to 4 do not use the pair. No new defect.
+
+### Stage 2 result: stable
+
+Execution continues under the owner's approval with this direction. The executor reads D9 before group 5.

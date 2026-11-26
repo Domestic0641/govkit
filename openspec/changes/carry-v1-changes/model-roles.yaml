@@ -14,9 +14,10 @@
 # - worker: keeps Change Complete on the kit's default worker pair (Sonnet 5.5
 #   medium); listing it here moves Change Execute to the executor role without
 #   a duplicate mapping.
-# - The live runs' test sessions (design D9) use v2's default model roles in T
-#   (openspec-kit2/config/model-roles.yaml as installed), with no substitution,
-#   so they are not named here.
+# - live-check: every test session of the live runs in T (design D9), on
+#   DeepSeek V4.1 Flash 1017 through OpenRouter, low (owner, 2026-11-26: "And
+#   please make sure the live tests happen on deepseek/ deepseek 4.1 flash
+#   1017"). The driver's settings commit gives this pair to every role in T.
 version: 1
 roles:
   planner:
@@ -54,3 +55,8 @@ roles:
     default:
       model: claude-bridge/claude-sonnet-5-5
       thinking: medium
+  live-check:
+    workflows: []
+    default:
+      model: openrouter/deepseek/deepseek-v4.1-flash-1017
+      thinking: low
