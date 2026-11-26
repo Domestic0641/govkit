@@ -59,7 +59,7 @@ D9 is the specification.
 - [x] 5.4 Run L2 and L1. Proof: each run's verdict, with the sessions counted (L1, L2). Depends on: 5.2.
 - [x] 5.5 For a failed run: correct the card wording, observation wording included (with its trace rows and checks, as in group 3), and repeat that run alone, at most twice in all. A third failure stops the work and returns to the planner. Proof: every run kept in R with its verdict; the final budget count, at most 10. Depends on: 5.3, 5.4.
 
-- [ ] 5.6 Close T's sessions, remove its Paseo workspace and project, and delete T (D9). Proof: `paseo` lists neither, and the folder is gone. Depends on: 5.5.
+- [x] 5.6 Close T's sessions, remove its Paseo workspace and project, and delete T (D9). Proof: `paseo` lists neither, and the folder is gone. Depends on: 5.5.
 
 ## 6. Delivery
 

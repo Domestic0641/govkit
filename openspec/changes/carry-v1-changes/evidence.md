@@ -227,3 +227,7 @@ Command-scan hits (5 in L2, 7 in L1), each with cause and disposition: help prin
 ## 5.5 Failed runs
 
 No run failed: L4, L3, L2 and L1 each passed every row (L1 after the scoring correction in 5.4, which changed no card wording). No run was repeated and no card, observation wording, trace row or check changed. Every run is kept in `R` (`l1` to `l4` and `readiness`), each with its `verify.json`. Final budget count: 6 of 10 (readiness 1, L4 2, L3 1, L2 1, L1 1).
+
+## 5.6 Clean-up of T
+
+All of T's sessions were closed (the L4 planner was idle and was stopped; the rest were closed by their runs), then `paseo workspace archive wks_507d03d0e2d5c7ef`, `paseo project delete prj_602007b4f12ee0ce` and `rm -rf ~/Dev/remote-exec-carry` (T had no remote). Afterwards `paseo workspace ls`, `paseo project ls` and `paseo ls --all -g` list nothing for `remote-exec-carry`, `~/Dev/remote-exec-carry` does not exist, and no `k1-sweep-` or `paseo-paths-sweep` folder is left in `/tmp`. The run records stay in `~/.cache/osgk-work/k1-live` (uncommitted).
