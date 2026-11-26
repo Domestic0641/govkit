@@ -2109,3 +2109,13 @@ authority.
   `git diff --check`.
 
 This record grants no implementation, planning or other lifecycle authority.
+
+## Review: reconciliation after C7a's completion (2026-11-26)
+
+- **Entry:** automatic, from Change Complete of `cutover-proof` (archived; `main` merge `c2c5c5aa8`). Owner "Yes" to the two wording fixes. Owner "1": build on the pending O1 addition (`eca290158`, `bc65bdff9`) and publish it with these fixes.
+- **Coverage and rigor:** `bounded`, Verification, context-integrated. The target is commit `66da4f096` (after merging `main` at `f5e4ab7f4`).
+- **Checks:**
+  - C7a, Fixes group 2: the line now says that a plain `2>&1` is accepted and that cards stay in parts. This matches the archived design D8 and the owner's Plan Review round 1 decision.
+  - K2, "Why it is needed": now says that both kits committed the archive on the change branch before integration stopped. This matches the C7a results: v1's local merge came later, on the owner's grant.
+  - No priority, sequence, dependency, boundary or outcome changed. `git diff --check` is clean.
+- **Findings:** none. **Result:** stable.
