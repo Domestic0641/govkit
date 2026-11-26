@@ -292,3 +292,22 @@ Run by `claude-bridge/claude-sonnet-5-5` medium, with `C7A_BUDGET=30`, `C7A_KIT=
 **Clean and reset T.** `stale-sessions` named the kept planner `67c87e44`; `clean-stale` closed it. `R/u-l2/T-after.bundle` and `after-run-snapshot.json` keep T's after-run state. `v1-env clean --before before-snapshot.json` removed one workspace (`wks_08a179207335e242`, the extra local `change refuse-com0-lpt0` workspace) and branch `ideas`; no errors. `v1-env same` on the before and final snapshots: `same`. `v1-env reset`: T and its origin at the fixture `487d322cca42…` (`main` clean). `test-env.mjs check`: every line `ok`.
 
 **3.5:** not needed. The run completed with no setup defect after 3.3b's one correction; the budget stands at 22 of 30.
+
+## 3.6 Fix the workspace defect (executor, 2026-11-26)
+
+The fix is commit `8e074b5d9`. The cause is in 3.3b.
+
+**The two fixes:**
+1. `action.mjs` (`startChange`): the label write now passes `prev`. When a planner's label moves from `idea <slug>` to `change <name>`, `workspaceRename` now renames the planner's workspace. The write on the idea path (`start`) already passed `prev`.
+2. `session.mjs` (`startEffects`): a change session started with `--place <primary checkout>`, other than a planner (the completion worker), now joins the workspace that holds its planner. The planner is the one `findSessions` finds; when there is none, it is the caller, if its stored state is this target's planner. The planner's workspace comes from its Paseo agent record (`workspaceOfAgent`, new in `session-adapter.mjs`) and is used only if it is open. Otherwise the start finds or makes a workspace by title, as before.
+
+**Cases that failed before each fix:**
+- `check-actions` group 22: under a stub Paseo, the planner's move from `idea one` to `change alpha` renames its workspace. Before the fix, the workspace kept `idea one`.
+- `check-session` group 34: the completion worker starts in the planner's workspace (`idea alpha-idea`), and no `change alpha` workspace is made. Before the fix, it started in a new workspace (`{"ws":"wks_2","made":1}`).
+
+**Proof:**
+- `check-all`: no failures (756.4 s).
+- `trace.mjs check`: 0 problems.
+- `render.mjs --sizes`: every item ok.
+
+No live runs were made. Not done yet: Fable 5.2's read-only review and the planner's quick check in `~/Dev/alpha-notes`. Task 3.6 is not ticked.
