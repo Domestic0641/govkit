@@ -74,6 +74,9 @@ async function turn(id, prompt) {
   writeFileSync(join(bin, 'paseo'), `#!/bin/sh\nexec "${process.execPath}" "${SELF}" "$@"\n`, {mode: 0o755});
   const env = {...process.env, PASEO_AGENT_ID: id, PI_SESSION_FILE: m.file, PATH: `${bin}:${process.env.PATH}`};
   delete env.OSGK_PASEO_CLI; delete env.BASH_ENV;
+  // K reads Paseo's real agent store (~/.paseo/agents) whenever OSGK_PASEO_CLI is unset (session-adapter.mjs agentStore, R2b); point it at
+  // a folder that does not exist, so K asks the stub `paseo` on the PATH instead (C7a 6.7)
+  env.OSGK_PASEO_STORE = join(HOME, 'no-agent-store');
   const turns = (await import(pathToFileURL(process.env.STUB_TURNS).href)).default;
   const n = (m.turns ?? -1) + 1; setMeta(id, x => { x.turns = n; });
   const it = turns({n, prompt, id, cwd: m.cwd, meta: meta(id)});
