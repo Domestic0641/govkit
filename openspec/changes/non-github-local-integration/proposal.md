@@ -34,6 +34,10 @@ Confirmed by the owner in source session `01a21820-b8fa-7797-9d03-7b04c0734dc5` 
 - `openspec-kit2/framework.md`: `integrate`'s Definition and Kit source, plus any trace row `trace.mjs check` asks for (design D6).
 - This change's folder: the live re-run's results, `comparison.md` and the evidence (design D7, D8).
 
+### Added by the owner on 2026-11-26: completion in a fresh worker (design D9)
+
+The owner found that v2 runs completion in the planner's context, where v1 runs it in a fresh worker session after the owner's yes, and directed that it be corrected in this change, with a Fable review and an audit against the conversion record so that it corrects and does not invent (`plan-review.md`, "Round 3 input"). After the owner accepts in the planner session, the completion steps (guards, practice archive, archive, link rewrites, checks, the drafted completion entry) run in one fresh worker session, which returns to the planner. The planner then takes the `archived` route (one commit, `integrate`, cleanup) and asks the owner any not-GitHub grant as before. Files: `openspec-kit2/framework.md` (`change.complete`, a new worker action `complete.worker`, rule `sessions.context`), `openspec-kit2/bin/action.mjs` and the completion libraries, their no-model checks, and the trace tables.
+
 ## What does not change
 
 v1 (`.openspec-kit/`, `.agents/skills/osgk-*`). C7a's archive (its apparatus, briefs, frozen comparison and results). The roadmap. Publishing to Git hosts other than GitHub is not built; revisit if a real project on another host needs v2 to publish.

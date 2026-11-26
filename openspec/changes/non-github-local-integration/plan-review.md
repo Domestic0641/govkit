@@ -32,3 +32,10 @@ All seven corrections realize the confirmed meaning (route A, proof option 1) an
 - **Validation:** strict validation and the practice archive were rerun (results below).
 - **Result:** no open finding. The plan is **stable**.
 - **Validation results:** `openspec validate --strict`: valid. Practice archive (`--target-ref refs/heads/main`): `passed`.
+
+## Round 3 input: completion in a fresh worker (owner, during Change Execute)
+
+- **Owner's words (2026-11-26, planner session):** "also there is a big problem. completion should be happening in fresh context via worker session, not in main planning context. is the kit v2 not aligned with v1 kit in this regard?" After the explanation and the options: "1. and be sure to have fable low review the propsoed chnage to the card and agent instructions. this is delicate and there should be audit back to the original kit conversation ledger to ensure that we are CORRECTING and not INVENTING> and any divergences are intentional and approved."
+- **Before this:** the owner stopped executor `238ff1c8` during run `u-l1`; the owner's "1" approved closing that run (done, `evidence.md` 3.3).
+- **Stage 2 disposition (presiding planner):** plan-changing input; it widens K2's scope by the owner's explicit direction (completion's session context, `change.complete`'s card, rule `sessions.context`, a new worker action and its code). Classified **correction toward v1**, subject to the audit the owner required (design D9, "Audit"). Route: Change Update in this session, then Plan Review round 3, coverage `bounded`, Stage 1 **isolated on Fable 5.2 low** (owner-named), charged with the audit. Every divergence from v1 or from the conversion record that D9 lists goes to the owner for approval before execution resumes.
+- **Preserved:** route A (D1–D4b), done in groups 1 and 2, unchanged; proof option 1 (a full v2 re-run with C7a's frozen apparatus); the owner decides promotion at Change Review. The re-run becomes `u-l2`, recorded as `v2-2`, because `u-l1` was stopped by the owner.

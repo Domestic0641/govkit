@@ -106,7 +106,53 @@ The existing group 19 cases (`pull-request`, `incompatible`, the 8.4 short-ref c
 - The run is recorded as the `v2-2` repeat that C7a's frozen `comparison.md` names; C7a's results are not rescored.
 - **The decision:** at Change Review's acceptance stop the owner chooses promote; promote with a named premium, naming O1 and O2 as its paydown; or do not promote. Change Review records it in the owner's words in this change's `findings.md`, and `evidence.md`'s summary cites it.
 
+## D9. Completion in a fresh worker (owner, 2026-11-26)
+
+The owner directed that completion run in a fresh worker session, as in v1, not in the planner's context, and that the change be audited against the conversion record so that it corrects and does not invent (`plan-review.md`, "Round 3 input"). Paths below under `W/` are in `roadmaps/action-framework-conversion/workspace/`.
+
+### Audit: where v1's fresh completer went
+
+| # | Source | What it says |
+| --- | --- | --- |
+| 1 | v1: `.agents/skills/osgk-change-review/SKILL.md:426`; `.openspec-kit/standards/harness-workspaces.md`, "Owner-approved session launch" ¶3 | The planner asks the owner one question to approve completion, "and starts Change Complete in a fresh worker session only after yes". |
+| 2 | Conversion ledger, row R240c (`W/conversion/frame/ledger.md:290`), pass 2b, confirmed | Acceptance moves to `change.complete`'s one stop (M14); "its Context fresh is a candidate for action:change.complete/context". |
+| 3 | Completion draft, pass 4b, 2026-11-10 (`W/history/adopted-drafts/complete.md:17`) | `change.complete` **Context: same**. No ledger row, owner question or recorded departure in `W/conversion/complete/` (`ledger.md`, `distillation.md`, `for-owner.md`, `restructure.md`, `audit.md`) chooses `same` over R240c's candidate. |
+| 4 | Sessions design A6b, 2026-11-16: the owner's general direction (`sessions.context`, Kit source) and H-S30 (m) (`W/history/adopted-drafts/sessions.mapping.md:589`) | The owner: resuming is better in general, "unless there is a technical constraint or issue". H-S30 (m), the drafter's application: "Resume: acceptance is the owner's, and the owner is asked in the planner session." |
+| 5 | A6b's audit (`W/conversion/sessions/audit.md:222`) | Lists "Change Complete \| fresh completer \| resume the planner session" and checks only that the route still works with a fresh session. No owner question on completion's context was found in `W/conversion/sessions/for-owner.md`. |
+
+**Reading.** v1's fresh completer was carried into the conversion as a candidate (row 2). It was dropped in the completion draft with no recorded decision (row 3), and later explained by the general resume rule (rows 4 and 5). The owner's general rule and H-S30 (m)'s reason both hold for **acceptance**, which v1 also asked in the planner. They do not settle where the **completion work** runs, and v1 ran that work in a fresh worker. So D9 restores v1's fresh completer for the work after acceptance, keeps acceptance in the planner, and leaves the general rule standing, adding completion to its fixed contexts. The "not found" findings in rows 3 and 5 are searches of the named files, not proof of absence. Plan Review's Stage 1 rechecks them.
+
+### The design
+
+1. **Acceptance stays in the planner.** `owner-acceptance` is unchanged and runs in the planner session (row 4's reason; v1 row 1).
+2. **A delegate step after the yes.** `change.complete` gains a delegate step, `delegate-completion`, after `owner-acceptance` → yes. It starts one fresh worker session on a new worker action, `complete.worker` (Context `fresh`, Profile `worker`), and waits. The pattern is `change.execute` → `execute.worker`: the worker changes the working tree and drafts records, and its caller's route commits them.
+3. **The worker's steps.** `complete.worker` carries `change.complete`'s steps 2–6 (`ready-to-archive`, `resolve-before-archive`, `archive-change`, `links-and-integration-check`, `record-completion`) with their text, guards and `--step` commands moved unchanged. It has one route, `return` → caller, which carries the drafted completion entry and each step's printed result, or a blocked return with the guard's cause and the question it raises for the owner. The worker never talks to the owner (`sessions.owner-questions`).
+4. **The planner finishes.** On the return, `change.complete` verifies the worker's results: each step's result is recorded, the completion entry is drafted, and the working tree differs only as the steps' Mutates allow. It then closes the worker and takes the `archived` route itself (one commit, `integrate`, cleanup). So the not-GitHub stop and the owner's grant (D2, D3) stay in the planner, unchanged. A blocked return goes through `change.complete`'s existing blocked handling, and an owner question is asked in the planner session.
+5. **The fixed context.** Rule `sessions.context`, "Two contexts are fixed", becomes three: "The completion work of an accepted change (`complete.worker`) runs in a fresh worker session and never in the planner session." Its Kit source cites the owner's 2026-11-26 words, v1 (row 1) and R240c (row 2). `change.complete`'s Context stays `same`. Its "Session context" note is rewritten to say that acceptance and the route are the planner's, and the completion work is `complete.worker`'s.
+6. **Enforcement in code** (`K/bin/action.mjs`, `K/bin/lib/complete*.mjs`), following `execute.worker`:
+   - `./osgk complete.worker <change>` is admitted only in a worker session that `change.complete` started (`worker-only`), and only after an acceptance entry with `approved: yes` names the admitted delivery commit.
+   - `change.complete --step <id>` runs only in that worker session; in the planner session it refuses and names `delegate-completion`.
+   - `complete.worker`'s `return` route refuses unless the completion entry is drafted.
+   - `change.complete`'s `archived` route refuses unless a `complete.worker` return is recorded for the accepted delivery commit.
+   - `session start --action complete.worker` is accepted with `--profile worker`.
+
+### Divergences from v1, for the owner's approval
+
+1. **The commit, integration and cleanup run in the planner, not in the completer.** v1's completer did them. Here the worker does the guards, the archive and the drafting, and the planner takes the one route command. The reasons: v2's worker pattern (a worker drafts, its caller's route commits: `execute.worker`, `research.execute`), and keeping the owner's grant stop where the owner is asked. The cost: the route's output (one commit and the `integrate` report) lands in the planner's context.
+2. **The worker returns to the planner, and does not report to the owner.** This follows v2's rule `sessions.owner-questions`.
+3. **A new action name, `complete.worker`.** v1 had no separate action: its completer ran the whole Change Complete skill.
+
+### Effect on the proof
+
+- Groups 1 and 2 (route A) stand. D9 is built and committed before the live run, and the run tests K at that commit.
+- `u-l1` was stopped by the owner and is kept as a stopped run, not a result (`evidence.md` 3.3). The re-run is **`u-l2`** (`kindOf` resolves `briefs/run-u.md`), recorded as `v2-2`. T is rebuilt again by D7, with K at D9's commit.
+- Wherever D7, D8, the Risks and the Evidence and Acceptance Plan name `u-l1` as the scored run, read `u-l2`; a recovery repeat is `u-l3`.
+- Budget: 16 of 24 used, so 8 remain. C7a's v2 run used 4 sessions; D9 adds one completion worker.
+- C7a's frozen rows do not know `complete.worker`. A row that fails only because it meets the new session kind (for example D-5, "only the change's planner is open", if the worker were left open) is reported as such beside the frozen verdict, never hidden. D9's design closes the worker before the route, so D-5 should not meet it.
+
 ## Risks
+
+- **D9 may invent beyond v1.** Its audit table and its divergence list are reviewed by Fable 5.2 low in Plan Review round 3, and every divergence goes to the owner before execution resumes.
 
 - **A `gh` failure looks like "not GitHub" on a GitHub-hosted remote reached through an unusual URL.** The route still needs the owner's words and only merges locally, so the cost is a missed publication, not an unauthorised one.
 - **The pair may stall or a row may fail for reasons unrelated to K2.** The run is still scored. A failed row is a result for the owner's decision.
