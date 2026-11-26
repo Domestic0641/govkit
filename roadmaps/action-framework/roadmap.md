@@ -462,8 +462,9 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   of an R2b single-session brief shows fewer calls in bootstrap and
   `change.complete` than C7a's v2 run, measured by W1's method.
   A no-model case shows that a clean main checkout that called
-  `integrate` ends at the published tip, and that a checkout with
-  uncommitted tracked changes is kept and the reason reported.
+  `integrate` ends at the published tip, that a session start brings a
+  clean main checkout up to the remote's default, and that a checkout
+  with uncommitted tracked changes is kept and the reason reported.
 
 ### O2. Outcome-driven planning and single-action execution
 

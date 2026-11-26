@@ -34,6 +34,18 @@ episodes are in the [review history](review-history/README.md).
   C7b; every other item.
 - **Improvement scan:** the nine active packets were compared at
   `f42eb2dc4`; none overlaps, and none is used or changed.
+- **Review:** automatic entry from this Authoring (`eca290158`); coverage
+  `bounded` (O1's new outcome bullet, evidence sentence and proof case,
+  and the owner-direction section); Focused rigor; context-integrated.
+  - **Checked:** the bullet sits in O1's outcome list and keeps O1's
+    boundaries (no action boundary or owner stop changes); the evidence
+    matches K2's integrate result; the conditions match
+    `advanceLocalDefault`'s retain reasons.
+  - **Finding 1, corrected:** the proof covered the update after
+    `integrate` but not the catch-up at session start; a case for it was
+    added. This completes the approved outcome and changes no strategy.
+  - **Recheck:** no new defect.
+  - **Result:** stable.
 
 ## K2 added: integrating on a non-GitHub origin (2026-11-26)
 
