@@ -195,3 +195,12 @@ All twelve findings are valid. Dispositions:
 
 - **Owner's words:** "yes", answering the planner's recommendation to start the Sonnet 5.5 medium executor for 3.3b with K at `e47424943`.
 - 3.3b's K reference now names 2b.8's commit, which carries 2b.4 and 2b.6. This follows 2b.8's approved record and changes no other part of the plan.
+
+### The owner's answers on `u-l2`'s grant and the extra workspace (2026-11-26)
+
+- **The grant.** The owner sent it to `u-l2`'s planner by hand ("i sent it"), outside the frozen driver. 3.4 states this deviation.
+- **The workspace defect.** Owner's words: "ive never seen teh idea workspace get renamed. theres always two. so thats a defect." Then: "and agree with continueing 2". The planner reads this as approving the proposed fix and order:
+  - 3.4 for `u-l2` first;
+  - then task 3.6, which Opus 5.5 low builds;
+  - Fable 5.2 low reviews it;
+  - a quick check follows.

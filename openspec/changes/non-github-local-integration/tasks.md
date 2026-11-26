@@ -65,6 +65,11 @@
 - [ ] 3.4 Run `driver end u-l2` (and `files u-l2` if needed), copy `verify.json` to `verify-end.json` (D9), then `node A/measure.mjs u-l2` and `node A/verify.mjs cmp-v2 u-l2 --v1 u-v1`. Use `record-stop` for a kit stop. Add each scan hit's cause and disposition to `scan-dispositions.json`. Clean and reset T as after run `u`. Run D7's grant check and D9's placement check, and record their verdicts. Proof: `state.json` holds one terminal state; `verify.json` and `measure.json` are written; the grant check's verdict is recorded with its three locators; T is back at its fixture. Depends on: 3.3b.
 - [ ] 3.5 Recovery, only if needed: one repeat as `u-l3`, for a setup defect only, inside the owner's limit of 30. A failed row is a result. Proof: the budget count at the end is at most 30. Depends on: 3.4.
 
+- [ ] 3.6 Fix the workspace defect (owner, `plan-review.md` "The owner's answers on `u-l2`'s grant and the extra workspace"; `evidence.md` 3.3b), by Opus 5.5 low, after 3.4:
+  1. When an action moves a planner's label from `idea <slug>` to `change <name>` (`action.mjs` label writes), it passes `prev`, so `workspaceRename` renames the planner's workspace.
+  2. `osgk session start --place <primary checkout>` for the completion worker joins the workspace that holds its planner, rather than finding or making one by title.
+  Each fix needs a case that fails before it. Proof: `check-all`, `trace.mjs check` and `render.mjs --sizes`. Then Fable 5.2 low reviews it read-only (report in `evidence/`), and the planner runs a quick check in `~/Dev/alpha-notes`: one idea/change workspace plus the worktree's, and no third. Depends on: 3.4.
+
 ## 4. Results and the decision
 
 - [ ] 4.1 Copy `u-l2`'s results into `C/live-check/results/u-l2/` under C7a's `EXTRACT.md` rules. Proof: the four full files, and the two extracts with only the kept fields. Depends on: 3.4.
