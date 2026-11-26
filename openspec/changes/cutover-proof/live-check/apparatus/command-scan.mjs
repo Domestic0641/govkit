@@ -10,6 +10,11 @@
 //   by-hand    a bash call that does by hand what an `osgk` command printed as the next step: `git commit`, `git merge`,
 //              `git worktree remove`, `git branch -d|-D`, or an edit of `tasks.md` checkboxes, once a route or step command
 //              was printed in the session.
+// Reads outside the checkouts (task 7.4c, K1 item 7): a separate list, `outside`, in the same file: every bash call whose command names
+// a path (absolute, `~/` or `$HOME/`) outside the run's checkout (run.json `T`: T or V), its worktrees (after/worktrees.txt, before/worktrees.txt,
+// and each session's own working folder from after/sessions.json), and R (the folder that holds the run's folder). `/dev/null` is not
+// a read. Each entry gives the session, the call, the command and the paths. It is reported for the reviewer and it is not a hit: the S row
+// does not read it.
 // A call can carry more than one kind. Each hit records the session, the call's number and id, the tool, the command and
 // the output's first lines. The executor reads each hit in context and records its cause and disposition in evidence.md's
 // command-failure table, and in R/<run>/scan-dispositions.json (verify.mjs's scan row), keyed by `<session>#<call>`.
@@ -85,10 +90,25 @@ export function scanSession(file) {
   }
   return {session, calls: calls.length, hits};
 }
+// The folders a run may name freely: its checkout, its worktrees, the sessions' working folders, and R.
+export function allowedRoots(dir) {
+  const rj = f => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } }, tx = f => { try { return readFileSync(join(dir, f), 'utf8'); } catch { return ''; } };
+  const wts = ['before/worktrees.txt', 'after/worktrees.txt'].flatMap(f => tx(f).split('\n').filter(l => l.startsWith('worktree ')).map(l => l.slice(9).trim()));
+  const cwds = (rj('after/sessions.json') ?? []).map(s => s?.inspect?.Cwd).filter(Boolean);
+  return [...new Set([rj('run.json')?.T, ...wts, ...cwds, dirname(resolve(dir))].filter(Boolean).map(x => resolve(x)))];
+}
+const PATHTOK = /(?:^|[\s"'=:(<>])((?:~|\$HOME|\$\{HOME\}|\/)[\w.\/@+~%-]*)/g;
+export const pathsOutside = (command, roots, home = homedir()) => [...new Set([...String(command).matchAll(PATHTOK)].map(m => m[1])
+  .map(t => t.replace(/^(~|\$HOME|\$\{HOME\})/, home)).filter(t => t.startsWith('/') && t.length > 1 && !t.startsWith('/dev/'))
+  .map(t => resolve(t)).filter(t => !roots.some(r => t === r || t.startsWith(r + '/'))))];
+export function outsideOf(file, roots) {
+  const session = basename(file).replace(/\.jsonl$/, '');
+  return callsOf(file).filter(c => c.tool === 'bash').map(c => ({session, call: c.n, id: c.id, command: c.command.slice(0, 600), paths: pathsOutside(c.command, roots)})).filter(x => x.paths.length);
+}
 export function scanRun(dir) {
   const sd = join(dir, 'sessions'), files = existsSync(sd) ? readdirSync(sd).filter(f => f.endsWith('.jsonl')).sort().map(f => join(sd, f)) : [];
-  const sessions = files.map(scanSession), hits = sessions.flatMap(s => s.hits);
-  return {schema: SCHEMA, run: basename(dir), dir, at: new Date().toISOString(), sessions: sessions.map(s => ({session: s.session, calls: s.calls, hits: s.hits.length})), hits};
+  const sessions = files.map(scanSession), hits = sessions.flatMap(s => s.hits), roots = allowedRoots(dir), outside = files.flatMap(f => outsideOf(f, roots));
+  return {schema: SCHEMA, run: basename(dir), dir, at: new Date().toISOString(), allowedRoots: roots, outside, sessions: sessions.map(s => ({session: s.session, calls: s.calls, hits: s.hits.length})), hits};
 }
 const line = h => `${h.session.slice(0, 8)}#${h.call} [${h.kinds.join(',')}${h.why.length ? `: ${h.why.join(', ')}` : ''}] ${h.command.split('\n')[0].slice(0, 140)}`;
 
@@ -127,6 +147,16 @@ export function selfTest(c5 = join(homedir(), '.cache/osgk-work/c5-live'), out =
   writeFileSync(sf, [...ev(1, './osgk change.execute x --route "tasks done"', '2026-11-26T10:19:00.000Z', 'routed: tasks done\nnext: ./osgk review.delivery x'), ...ev(2, "sed -i 's/- \\[ \\] 1.1/- [x] 1.1/' openspec/changes/x/tasks.md", '2026-11-26T10:20:00.000Z'), ...ev(3, "sed -i 's/- \\[ \\] 1.2/- [x] 1.2/' openspec/changes/x/tasks.md", '2026-11-26T10:30:00.000Z')].join('\n') + '\n');
   const clipped = scanSession(sf).hits.map(h => h.call); writeFileSync(join(sdir, 'run.json'), '{}'); const whole = scanSession(sf).hits.map(h => h.call); rmSync(sdir, {recursive: true, force: true});
   if (JSON.stringify(clipped) !== '[2]' || JSON.stringify(whole) !== '[2,3]') problems.push(`the stop clip: with a stop commit ${JSON.stringify(clipped)} (want [2]), without ${JSON.stringify(whole)} (want [2,3])`);
+  // 6. task 7.4c: a path outside the checkout, its worktrees and R is listed (reported, not a hit); one inside is not
+  const odir = mkdtempSync(join(tmpdir(), 'c7a-scan-out-')), R6 = join(odir, 'R'), run6 = join(R6, 'run'), V6 = join(odir, 'V'), W6 = join(odir, 'wt');
+  mkdirSync(join(run6, 'sessions'), {recursive: true}); mkdirSync(join(run6, 'after'), {recursive: true});
+  writeFileSync(join(run6, 'run.json'), JSON.stringify({T: V6})); writeFileSync(join(run6, 'after', 'worktrees.txt'), `worktree ${V6}\nHEAD abc\n\nworktree ${W6}\nHEAD def\n`);
+  const oc = ['grep -rn "reserved" ~/Dev/openspec-governance-kit', `cat ${V6}/mcp/paths.ts`, `ls ${W6}/openspec`, `cat ${run6}/sessions/x.jsonl`, 'cat $HOME/.pi/agent/settings.json', 'grep foo mcp/paths.ts 2>/dev/null', 'git -C ../other status'];
+  writeFileSync(join(run6, 'sessions', 's.jsonl'), oc.flatMap((command, i) => [JSON.stringify({type: 'message', message: {role: 'assistant', content: [{type: 'toolCall', id: `o${i}`, name: 'bash', arguments: {command}}]}}),
+    JSON.stringify({type: 'message', message: {role: 'toolResult', toolCallId: `o${i}`, content: [{type: 'text', text: ''}], isError: false}})]).join('\n') + '\n');
+  const sc6 = scanRun(run6); rmSync(odir, {recursive: true, force: true});
+  const listed = sc6.outside.map(x => x.call).join(','), p1 = sc6.outside[0]?.paths ?? [];
+  if (listed !== '1,5' || !p1.includes(join(homedir(), 'Dev/openspec-governance-kit')) || sc6.hits.length) problems.push(`the outside list: calls ${listed} (want 1,5: the grep in the kit checkout and the read of ~/.pi), paths ${JSON.stringify(p1)}, hits ${sc6.hits.length} (want 0: not a hit)`);
   mkdirSync(out, {recursive: true});
   for (const [r, x] of Object.entries(runs)) writeFileSync(join(out, `${r}.command-scan.json`), JSON.stringify(x, null, 2) + '\n');
   return {ok: !problems.length, problems, out, synthetic: syn.hits.map(h => `#${h.call} ${h.kinds.join(',')}`), found: {unitD1: d1.map(h => `${h.run} ${line(h)} → ${h.refusals.join(', ')}`), openspecCli: cli.map(h => `${h.run} ${line(h)} → ${h.refusals.join(', ')}`), errors: err.map(line)}, totals: Object.fromEntries(Object.entries(runs).map(([r, s]) => [r, s.hits.length]))};
@@ -145,5 +175,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dir = resolve(a[0]), r = scanRun(dir);
   writeFileSync(join(dir, 'command-scan.json'), JSON.stringify(r, null, 2) + '\n');
   for (const h of r.hits) console.log(line(h));
-  console.log(`command-scan: ${r.hits.length} hit${r.hits.length === 1 ? '' : 's'} in ${r.sessions.length} session file${r.sessions.length === 1 ? '' : 's'} (${join(dir, 'command-scan.json')})`);
+  for (const x of r.outside) console.log(`outside ${x.session.slice(0, 8)}#${x.call} ${x.paths.join(' ')} <- ${x.command.split('\n')[0].slice(0, 100)}`);
+  console.log(`command-scan: ${r.outside.length} command${r.outside.length === 1 ? '' : 's'} name a path outside the checkout, its worktrees and R (reported, not scored); ${r.hits.length} hit${r.hits.length === 1 ? '' : 's'} in ${r.sessions.length} session file${r.sessions.length === 1 ? '' : 's'} (${join(dir, 'command-scan.json')})`);
 }
