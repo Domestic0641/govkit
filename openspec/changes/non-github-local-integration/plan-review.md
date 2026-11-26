@@ -31,3 +31,4 @@ All seven corrections realize the confirmed meaning (route A, proof option 1) an
 - **Checked:** each correction against its finding and against the code: D4 step 1 and D4a agree on the local default (on the first granted change on T, the local and remote-tracking tips are equal, so D4a records the local one and D4 compares it); D4b uses D1's test; D5 cases 8 and 9 cover D4a and D4b; tasks 1.3a, 2.1, 3.1, 3.2, 3.4 and 4.2 carry the corrections; the proposal's file list names `complete-steps.mjs`. No new route, stop, owner decision or scope.
 - **Validation:** strict validation and the practice archive were rerun (results below).
 - **Result:** no open finding. The plan is **stable**.
+- **Validation results:** `openspec validate --strict`: valid. Practice archive (`--target-ref refs/heads/main`): `passed`.
