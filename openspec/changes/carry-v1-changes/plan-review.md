@@ -103,3 +103,7 @@ No item needs disposition or correction.
 **For the owner.** Two corrections apply the confirmed meaning in a way worth seeing: the `Allowed large test: <path>` line goes in the plan's tasks, because v2 freezes the proposal before `change.write` (RF1); and the prose criteria are proved by the trace check and the live runs instead of text-presence cases, which the testing rule forbids (RF5).
 
 **Execution authority.** The confirmed meaning covers planning; no recorded owner direction yet approves starting Change Execute. The stable plan returns to the owner for that approval.
+
+### Execution approval
+
+On 2026-11-26 the owner was told the plan is stable and asked whether to start Change Execute with Sonnet 5.5 medium. The owner asked whether DeepSeek would do as executor, was advised to keep Sonnet 5.5 medium, and replied "Approve". This approves Change Execute of this stable plan (`0c2b17e49`) on the overlay's `executor` pair, with the effect envelope and the live-run budget the design records.
