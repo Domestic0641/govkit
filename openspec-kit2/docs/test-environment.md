@@ -211,6 +211,8 @@ label may be left from an earlier run: the comparison's driver refuses to
 start while one is, and names each, and its `clean-stale` verb archives
 exactly those.
 
+Two faults of a comparison run on a local bare `origin` are in the table of section 6: the short default ref that `integrate` could not find (fixed), and the policy stop on an origin that is not GitHub (open).
+
 ## 6. Known faults
 
 | Fault | How it showed | Met by | What catches it now |
@@ -238,6 +240,8 @@ exactly those.
 | A test session can reach the owner's real client configuration and the Windows staging folders | Any test session, with the kit or without it, runs as the owner's user, so nothing stops it from reading or using `~/.config/` or `~/.cache/paseo-windows/`; arm 6's `k-1` made an unplanned request on `rdp` outside its approved envelope | `card-delivery-design` (run `k-1`, escalation 2) | The guard for test sessions (change `routes-that-start-sessions`): `test-env build` installs `.pi/extensions/osgk-test-guard.js`, which refuses a tool call whose input names `~/.config/` or `~/.cache/paseo-windows/` (as `~`, `$HOME` or the absolute path) and any tool that reaches a Windows host; `test-env check` fails without it. Its limit: it is a path check, not a sandbox, and a command that builds the path at run time gets past it |
 | A test run of v1 created Paseo workspaces and a worktree outside its own folder | `v-1` and `v-2` ended at v1's handoff helper, which could not start a session (V has no `origin`) but created a branch and a Paseo workspace each, and a git worktree under `~/.paseo/worktrees/374punay/` | `card-delivery-design` (runs `v-1` and `v-2`, Change Review round 1, Finding 2) | Nothing; list them at cleanup (`paseo workspace ls`) and remove or archive them only with the owner's approval |
 | A v1 comparison run leaves workspaces, worktrees, branches and origin refs that the run made | The earlier v1 runs (the row above) left a workspace, a branch and a worktree under `~/.paseo/worktrees/` that nothing listed | `cutover-proof` (D13) | `snapshot` before the run and `clean --before` after it (section 5a) remove only what the run added, and the two snapshots must then list the same things |
+| v2's `integrate` refused `default-unavailable (stop)` on a local bare `origin` | Run `u` of the v1 comparison ended at `integrate`: `qualifiedDefault` returned the short ref `origin/main` from `origin/HEAD`, so `integrate` looked for `refs/heads/origin/main`; the change was archived on its branch and never reached `main` | `cutover-proof` (run `u`, task 8.4) | Fixed in task 8.4 (`qualifiedDefault` returns the full ref); `check-complete` group 19 has a case with `git remote set-head origin main`. A repeat run is needed to see it live |
+| v2's `integrate` stops at `policy (stop)` when `origin` is not a GitHub repository | With the `balanced` publication policy and a local bare `origin` (the test checkouts), the GitHub policy read cannot answer, so `integrate` refuses `policy` (`bin/lib/integrate.mjs`, the check before the merge) where v1 integrates locally under its local-only grant; read from the code, not shown by a run after task 8.4 | `cutover-proof` (gap (2), Change Review round 1, F1) | Nothing yet; the roadmap holds the fix (v2's fallback for an origin that is not GitHub). A repeat comparison needs it, not only task 8.4 |
 
 A later change adds a row for each environment fault it meets, and a
 check where one is possible.

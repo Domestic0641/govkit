@@ -650,7 +650,7 @@ await group(17, 'unit-file-missing: tasks done and execution-stop name a removed
   const prep = () => { const fc = scratchExecution({tasks: SIX}), pl = session(fc, {label: EX, profile: 'planner'}), sr = startExec(fc, pl); if (sr.error) p.push(`start: ${sr.error}`); else readAll(pl, 'change.execute'); return {fc, pl}; };
   const snap = fc => G(fc.wt, ['rev-parse', 'HEAD']) + G(fc.wt, ['status', '--porcelain=v1', '--untracked-files=all']);
   const go = (x, state = 'closed') => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fc.wt, env: x.pl.env, me: x.pl.me, find: () => ({planner: x.pl.me.reference, sessions: [{reference: 'w-m', profile: 'worker', unit: '1.2', state}]}), launch: {doReturn: () => ({result: 'delivered'})}}); } catch (e) { return {error: e.message}; } };
-  const U = 'openspec/changes/alpha/units/1.2.md', MISSING = /^unit-file-missing \(stop\): unit 1\.2 \(worker session w-m\) has no unit file openspec\/changes\/alpha\/units\/1\.2\.md and no entry in the change ledger/;
+  const U = 'openspec/changes/alpha/units/1.2.md', MISSING = /^unit-file-missing \(stop\): unit 1\.2 \(worker session w-m\) has no unit file openspec\/changes\/alpha\/units\/1\.2\.md and no entry in the committed change ledger/;
   // one fixture for the four tasks-done cases: a refusal leaves nothing changed, so each case builds on the last
   let x = prep(), b = snap(x.fc), r = go(x);
   expect(p, MISSING.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error) && snap(x.fc) === b, `no file, no entries: ${r.error ?? r.output}`);
@@ -661,7 +661,13 @@ await group(17, 'unit-file-missing: tasks done and execution-stop name a removed
   // the file restored, or the unit's entries already in the ledger: not this refusal
   G(x.fc.wt, ['checkout', '--', U]); r = go(x); expect(p, !/unit-file-missing/.test(r.error ?? ''), `the file present: ${r.error ?? r.output}`);
   G(x.fc.wt, ['rm', '-qf', '--', U]); appendFileSync(join(x.fc.F, 'ledger.md'), x.fc.evidence('1.2', {action: 'change.execute', route: 'pending'}));
-  r = go(x); expect(p, !/unit-file-missing/.test(r.error ?? ''), `the unit's entries in the ledger: ${r.error ?? r.output}`);
+  // F7 (Change Review round 1): entries drafted by hand in the worktree's ledger, uncommitted, do not satisfy D4 (called directly:
+  // through the route, unit-taken-by-caller refuses such a draft first); committed, they do
+  const EU = await imp('bin/lib/execute.mjs'), W17 = [{profile: 'worker', unit: '1.2', reference: 'w-m'}];
+  b = snap(x.fc);
+  expect(p, MISSING.test(EU.unitFileMissing(x.fc.wt, 'alpha', W17) ?? '') && snap(x.fc) === b, `the unit's entries only drafted in the worktree ledger: ${EU.unitFileMissing(x.fc.wt, 'alpha', W17)}`);
+  x.fc.commit({[x.fc.rel('ledger.md')]: readFileSync(join(x.fc.F, 'ledger.md'), 'utf8')}, 'the unit entries, committed');
+  expect(p, EU.unitFileMissing(x.fc.wt, 'alpha', W17) === null, `the unit's entries in the committed ledger: ${EU.unitFileMissing(x.fc.wt, 'alpha', W17)}`);
   // execution-stop: the same check before anything is closed; a worker that has written nothing is not stopped from stopping
   const stopFx = () => { const fx = scratchExecution({tasks: SIX}); const n = Math.max(...[...readFileSync(join(fx.F, 'ledger.md'), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
     appendFileSync(join(fx.F, 'ledger.md'), `\n---\n\nentry: ${n}\nkind: review disposition\naction: review.dispose\nroute: correct plan\n\n## Disposition\n\nRevise task 1.2.\n`); return {fx, n}; };

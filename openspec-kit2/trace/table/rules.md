@@ -42,7 +42,7 @@ The rule keeps "Proposed ideas", the judgment that five cards share. Its closing
 
 ## sessions.planner-session
 
-Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: steps of five later actions cite it. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: steps of five later actions cite it. **The Summary's sentence on a planner's self-close** ("A planner session closes itself only with `--owner-words` quoted from an owner message of its own session that names it …") is new text of change `cutover-proof` (C7a), design D2: a planner closes itself only on an owner yes that names it, checked against the owner messages of its own session. The trace check reads the Statement only, so the sentence has no row in the table below. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|

@@ -167,7 +167,7 @@ function atRef(name) {
 // v1 keeps no osgk.session entry, and neither does a v2 `review.worker` session (found in run u, task 8.2), so such a session's pi file is found by place and time (run u-v1, task 8.1): among the files
 // of the session's cwd folder under pi's sessions root, the one whose header time is nearest the session's CreatedAt, within 60 s, and not
 // already taken by another session of the run.
-function v1SessionFile(inspect, used) {
+export function v1SessionFile(inspect, used) {
   const cwd = real(inspect?.Cwd), at = Date.parse(inspect?.CreatedAt ?? ''); if (!cwd || !Number.isFinite(at)) return null;
   const root = join(process.env.PI_CODING_AGENT_DIR || join(homedir(), '.pi', 'agent'), 'sessions'), dir = join(root, `--${cwd.replace(/^[\\/]/, '').replace(/[\\/:]/g, '-')}--`);
   let best = null, bd = 60000;

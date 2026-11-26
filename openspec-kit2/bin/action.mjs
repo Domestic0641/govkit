@@ -478,7 +478,8 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
   // C7a D5: idea.research's findings route folds the research unit files into research.md first, in its own commit, as `research
-  // complete` does, and then takes the route again; a stray unit file still refuses unit-unknown.
+  // complete` does, and then takes the route again; a stray unit file still refuses unit-unknown. research.execute has one route,
+  // `return`, so it never takes `findings` (Change Review round 1, F6; evidence 3.2).
   if (action === 'idea.research' && r.name === 'findings' && !unitsFolded) {
     let fz = null; try { fz = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     if (fz) {
@@ -487,8 +488,12 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       const msg = message({action, route: {name: 'research units folded', to: action}, decided: [], slug, reference: me.reference, writes: files.flatMap(f => f.added)}).replace(/^[^\n]*/, `${action}: research unit files folded into research.md (research.execute ${fz.choice})`);
       let c; try { c = commit({repo, files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       for (const f of fz.files) rmSync(join(repo, f), {force: true});
-      const again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cont, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true});
-      return {...again, output: [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`, `the findings route is taken again:`, again.output].join('\n')};
+      const done = [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`];
+      let again;
+      // Change Review round 1, F6: a refusal of the second pass leaves the fold committed; its "Nothing was committed" does not cover it
+      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cont, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true}); }
+      catch (e) { if (e instanceof Refusal) throw new Refusal([...done, `the fold stands, committed; the findings route was then refused, and its "nothing was committed" does not cover the fold:`, e.message].join('\n'), e.exit); throw e; }
+      return {...again, output: [...done, `the findings route is taken again:`, again.output].join('\n')};
     }
   }
   // Sb D2: research complete folds the unit files into research.md (in memory; the unit files are removed after the commit)

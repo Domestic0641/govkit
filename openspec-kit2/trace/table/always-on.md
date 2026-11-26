@@ -70,7 +70,7 @@ Stays whole in the static text: five sentences that every action with a review s
 
 | New text | Why | Source |
 |---|---|---|
-| "Taken from `idea.research` or `research.execute` while research unit files exist, the route folds them into `research.md` first, in its own commit, and then re-routes." | The findings route no longer leaves unit files unfolded, as `research complete` does not | change `cutover-proof` (C7a), design D5 |
+| "Taken from `idea.research` while research unit files exist, the route folds them into `research.md` first, in its own commit, and then re-routes." | The findings route no longer leaves unit files unfolded, as `research complete` does not. Design D5 also named `research.execute`; that action has one route, `return`, and takes no `findings` route, so only `idea.research` folds (Change Review round 1, F6; evidence 3.2) | change `cutover-proof` (C7a), design D5 |
 
 ## how-to-work
 

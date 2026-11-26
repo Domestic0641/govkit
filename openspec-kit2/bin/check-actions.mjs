@@ -1556,6 +1556,22 @@ await group(17, 'research.execute: packet-missing, the packet on the card, a ret
   const sTip = G(s.repo, ['rev-parse', 'ideas']).trim(); readCard(s.me, s.env, 'idea.research');
   r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
   expect(p, /^unit-unknown \(retry-safe\)/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === sTip && existsSync(join(s.repo, 'ideas/one/research/u9.md')), `a stray unit file: ${r.error ?? r.output}`);
+  // Change Review round 1, F6: research.execute has one route, `return`: it cannot take `findings`, so only idea.research folds (evidence 3.2)
+  s = setup('findings-exec'); plan(s, [unitText('u1', 'here', ['what does the API return?'])]);
+  r = tryIt(() => AC.start({action: 'research.execute', slug: 'one', unit: 'u1', owner: 'the owner words', cwd: s.repo, env: s.env, me: s.me, find}));
+  if (r.error) p.push(`research.execute findings: start: ${r.error}`);
+  report(s, 'u1', 1); fnd(s);
+  const xTip = G(s.repo, ['rev-parse', 'ideas']).trim();
+  r = tryIt(() => AC.route({action: 'research.execute', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find, launch: {doReturn: () => ({}), startRun: () => ({r: {}})}}));
+  expect(p, /^no-such-route \(stop\): research\.execute has one route, "return"/.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === xTip && existsSync(join(s.repo, 'ideas/one/research/u1.md')), `research.execute takes no findings route: ${r.error ?? r.output}`);
+  // F6: when the second pass refuses after a fold, the refusal carries the fold's commit and its removed files, ahead of its own text
+  s = setup('findings-refused'); plan(s, [unitText('u1', 'here', ['q?'])]); report(s, 'u1', 1); fnd(s);
+  const rTip = G(s.repo, ['rev-parse', 'ideas']).trim(); readCard(s.me, s.env, 'idea.research');
+  let calls17 = 0;
+  r = tryIt(() => AC.route({action: 'idea.research', routeName: 'findings', cwd: s.repo, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({}), startRun: () => ({r: {result: 'refused', problems: []}})},
+    beforeUpdate: ({attempt}) => { if (++calls17 === 2 && attempt === 1) commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': 'theirs\n'}, 'other'); }}));
+  const foldCommit = G(s.repo, ['log', '--format=%H %s', `${rTip}..ideas`]).trim().split('\n').map(l => l.split(' ')).find(l => /research unit files folded/.test(l.slice(1).join(' ')))?.[0];
+  expect(p, !!foldCommit && (r.error ?? '').startsWith(`committed ${foldCommit} on ideas: `) && /\nfolded into research\.md and removed: ideas\/one\/research\/u1\.md\nthe fold stands, committed;/.test(r.error ?? '') && !/^start-refused/.test(r.error ?? ''), `a second-pass refusal after a fold: ${r.error ?? r.output}`);
   // C6 D9 return 4: the plan's Execution direction reaches every unit's packet, in full; with no section, the packet says none
   const RU = await import(pathToFileURL(join(K, 'bin/lib/research-units.mjs')).href);
   s = setup('direction'); plan(s, [unitText('u1', 'fresh', ['q one?']), unitText('u2', 'fresh', ['q two?'])]);

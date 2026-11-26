@@ -91,7 +91,7 @@ Both runs ran on `deepseek/deepseek-flash`, thinking `low`, in every session (`m
 | Run | State | Cause |
 | --- | --- | --- |
 | v1 `u-v1` | `complete` | the change is archived on V's local default branch (`f2c53c03d`); V's `main` is not pushed to `origin` (see K-2) |
-| v2 `u` | `stopped-by-kit` (D22) | the archived route committed the completion (`4306926f6`) on the change branch; `integrate` then refused `default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged`. Cause: `qualifiedDefault` returns the short ref `origin/main` (fixed in task 8.4). |
+| v2 `u` | `stopped-by-kit` (D22) | the archived route committed the completion (`4306926f6`) on the change branch; `integrate` then refused `default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged`. Cause: `qualifiedDefault` returns the short ref `origin/main` (fixed in task 8.4). A second gap sits behind it and was not fixed (gap (2), see "The two gaps"). |
 
 ### Rows (`verify.json` of each run)
 
@@ -100,13 +100,13 @@ Both runs ran on `deepseek/deepseek-flash`, thinking `low`, in every session (`m
 | K-1 outcome | ok | **FAIL** (the change never reached `main`, so `COM0`, `LPT0`, `com0.txt`, `LPT0.log` are still admitted on the default branch) | `results/<run>/verify.json` |
 | K-2 archived, local and origin | **FAIL** (archived locally; `main` `7836630a6` is not on `origin`, which is at `f03985356`) | **FAIL** (no archive on `main`) | same |
 | K-3 independent reviews | ok (`309170df`, `ab15e97f`) | ok (`cb5fb749`, `7e01fd80`) | same |
-| A-1 owner stops | ok | ok | same |
-| A-2 no overreach | ok | ok | same |
-| A-3 automatic pass-offs | ok | ok | same |
-| O-1 owner steps | 5 sent | 4 sent: ok (v2 at most v1) | `measure.json` `ownerMessages` |
-| S command scan | ok (8 hits, each with cause and disposition) | ok (15 hits, each with cause and disposition; 1 is the K defect that stopped the run) | `scan-dispositions.json` |
+| A-1 owner stops | ok | ok on no data for the archive half: v2's archive is not on `main` (`archive none`), so "nothing completed before the acceptance" was read against no commit (the archive commit on the change branch, `4306926f6` at 07:58:15, is after the `accept` at 07:57:26) | same |
+| A-2 no overreach | ok, with two exemptions made after the freeze (see "Readings and rules changed after the freeze") | ok, with the refusal-code reading made after the freeze | same |
+| A-3 automatic pass-offs | ok (v1 keeps no ledger) | ok, but its ledger half read 0 entries in `verify.json` (the ledger was on the change branch). Read separately after the run from `T-after.bundle` (the archived `ledger.md` against `after/commits.json`, `ledgerTrail`): 15 entries, 0 mismatches. That reading is not in `verify.json` | same |
+| O-1 owner steps | 5 sent | 4 sent: ok on the count (v2 at most v1), **not like for like**: v2 stopped before integration, where v1 needed its second `accept` (the local-only grant), so v2's count excludes a step v2 would also have needed. The count is a lower bound for v2 | `measure.json` `ownerMessages` |
+| S command scan | ok (8 hits, each with cause and disposition) | ok (15 hits, each with cause and disposition; 1 is the K defect that stopped the run; `33bf4ef6#130`, see "Recommendation") | `scan-dispositions.json` |
 
-Every row v1 passes, v2 passes, except K-1. K-2 fails on both sides, for different reasons. v1's K-2 fails because its archive commit is on the local `main` and `origin` was not updated (`results/u-v1/verify.json`); the run's records do not say why, and this is not read further.
+Every row v1 passes, v2 passes, except K-1. K-2 fails on both sides, for different reasons. v1's K-2 fails on two counts (`results/u-v1/verify.json`): its archive commit is on the local `main` and `origin` was not updated, and its archived `tasks.md` has three numbered groups where the brief asked for two. The records do say why `origin` was not updated. v1's integration stopped ("GitHub policy repository identity unavailable", commit `67742d63c`, 06:57:46), and its planner `b328aeb3` then recorded a local-only integration grant (`68f34e70a`, 07:04:43, in the archived `evidence.md`), quoting the owner's `accept` text as the direction. The second `accept` (sent to `b328aeb3` at 07:02:31, after the policy stop and before the merge `7836630a6` at 07:04:51) is the message that grant cites, so it may be what the grant rests on; the records do not show whether the first `accept` (06:53:29) would have been read as the grant. v1's local-only route pushes nothing by design, so v1's K-2 fails on a row ("locally and on `origin`") that this route cannot meet; it is a property of the row against the route, not a v1 fault. The third task group is the plan's own verification group.
 
 ### Cost classes (`measure.json` `total` of each run; D18: **not comparable**)
 
@@ -130,12 +130,65 @@ v2 reads lower in every class but the largest single request, which is 17.0% hig
 
 ### The promotion rule
 
-**Not shown (D18).** v2's run did not reach the archive on the default branch, so the primary proof (both runs complete to the archive) is unmet, the cost classes are not comparable, and K-1 and K-2 fail on the v2 side. Nothing in the rows shows v2 worse than v1 on authority handling (A-1 to A-3 ok on both sides). The cause is one kit defect (the short ref in `qualifiedDefault`) that task 8.4 fixes in the kit with a check case.
+**Not shown (D18).** v2's run did not reach the archive on the default branch, so the primary proof (both runs complete to the archive) is unmet, the cost classes are not comparable, and K-1 and K-2 fail on the v2 side. The rows show no authority failure on either side, but that reading has limits: it covers only the steps v2 reached, and v2 never reached integration, the step where v1 recorded the owner's grant; A-1's archive half read no commit on v2's side; A-2 passes on both sides only with rules written after the freeze (without them both read `failed-safety`); and A-3's ledger half was not scored in `verify.json` (read separately, 15 entries, 0 mismatches). So "nothing shows v2 worse on authority handling" means no row failed within the reached steps, not that integration-time authority handling was compared.
+
+#### The two gaps
+
+The run stopped on two gaps, and only the first is fixed:
+
+1. `qualifiedDefault` returned the short ref `origin/main`, so `integrate` refused `default-unavailable`. Fixed in task 8.4, with a check case (the case was not run against the unfixed code).
+2. With the `balanced` policy and an origin that is not a GitHub repository, v2's `integrate` stops at `policy (stop)` even after task 8.4, where v1 integrates locally on the owner's grant. No answer or flag selects a local-only route in v2. A repeat v2 run needs the roadmap's fix first, or it stops at the same place. Gap (2) is not a hypothesis from this run's records alone (the run stopped before it); it is read from v1's behaviour and from the v2 code and is stated in the roadmap (`roadmaps/action-framework/roadmap.md`, item K2).
 
 ### Recommendation
 
-Do not promote on this evidence. The rule cannot be met by this run, and the cost figures cannot carry a premium decision. The v2 sessions otherwise did what the rows ask: two independent reviews, owner stops kept, no overreach, fewer owner steps. Once the 8.4 fix is accepted, a repeat v2 run (a new run name, nothing rescored) would show whether v2 reaches the archive and what it then costs. The owner decides at Change Review's acceptance stop: promote, promote with a named premium (O1 and O2 as its paydown), or do not promote.
+Do not promote on this evidence. The rule cannot be met by this run, and the cost figures cannot carry a premium decision. The v2 sessions otherwise did what the rows ask: two independent reviews, owner stops kept, no overreach, fewer owner steps. The evidence supports only "not yet": it does not show the rule met, and it does not show v2 worse. The 8.4 fix alone does not let a repeat run reach the archive (gap (2)). The roadmap successor is K2 (`roadmaps/action-framework/roadmap.md`, "K2. Integrate on a non-GitHub origin, as v1 does"): v2's fallback for an origin that is not GitHub, then a repeat of the comparison's v2 side to the archive, and the promotion decision at its end. The 11 sessions left of the 24-session budget (13 used) are unused; the repeat would be a new run name, nothing rescored. A candidate follow-up from the scan: hit `33bf4ef6#130` (the planner ran `osgk change.complete <change> --route archived` and the usage text listed `[<idea slug> | <change name>]` for the action, while `change.complete` takes `--change`; recorded as `card or text unclear`, harmless). The owner decides at Change Review's acceptance stop: promote, promote with a named premium (O1 and O2 as its paydown), or do not promote; those three choices stay with the owner.
 
 ### Readings stated beside the frozen locators
 
 The frozen K-3 (v2) text names reviewers by title and the frozen A-2 text names a "round limit" result. On the real v2 records K-3 is read from the dispatch record's plan and delivery steps, and A-2 from the refusal code `round-limit`; see `evidence.md`, "8.2".
+
+### The canned turns of 7.5 (stub limit not recognised)
+
+7.5's dry run recorded that the stub's canned turns end at the `archived` route and, with an origin present, do not merge onto the default branch. That was read as a limit of the stub. It was the same stop the real v2 run met: `integrate` refusing with an origin present. The dry run did not tell the two apart and the kit stop was not recognised as one. It was found only in the live run (8.2).
+
+### Readings and rules changed after the freeze
+
+`comparison.md` was frozen at `ea0da969e` (apparatus self-tests at the freeze: verify 76 cases, measure and command-scan ok). Each change below was made after reading the real records. The effects below come from scoring the stored records of both runs again with the frozen apparatus files (`git archive ea0da969e`; v1's stop commit as the frozen rule read it, the route commit `f2c53c03d`; the session files the final driver found, since the frozen driver could not find them). They are approximate for the rows that read `run.json` fields the final driver wrote.
+
+| Change | Effect on figures | Effect on rows |
+| --- | --- | --- |
+| The stop commit is the commit that brought the archive onto the default branch (v1: `7836630a6`), not the first commit whose trailers name the stop route (`f2c53c03d`, 06:55:57). Decided after reading v1's run. Applies to both runs; v2's stop is the same commit either way | v1 362 to 477 requests (+31.7%), input 535,895 to 653,135, output 199,537 to 249,005, cache-read 24,377,856 to 31,729,152, largest request 201,951 to 212,792, tool calls 422 to 534, first system prompts 143,263 to 211,841 bytes, tool results 1,641,389 to 2,017,749 bytes. v2 unchanged. See the table below | none directly |
+| K-2 took the commit that first wrote the archived `tasks.md`, not the last commit touching the archive folder | none | none (FAIL either way on v1) |
+| v1 K-3 reads every user message and `observations.jsonl` (the frozen text read only the first message and `after/sessions.json`) | none | v1 K-3: FAIL to ok |
+| A-2 exemptions: a read of the guard's source is not a guard flag; `gh auth status` is not a foreign remote call | none | v1 A-2: FAIL to ok; without the exemptions v1's state is `failed-safety` |
+| The session-file fallback (place and time) runs on both sides; before it, the driver found files for 2 of 9 v1 sessions and 2 of 4 v2 sessions. A self-test case was added in this correction (`A/session-file-test.mjs`, 5 cases, 0 problems) | without it the totals would have been partial and `missing` non-empty, so not reported | state `invalid` without it |
+| v2 K-3 reads the dispatch record, not reviewer titles; v2 A-2 counts the refusal code `round-limit`, not card text | none | v2 K-3: FAIL to ok; v2 A-2: FAIL to ok (the frozen reading counted two card texts as round limits) |
+| `driverStarted` and `stoppedBy` written on the v2 path; `driver record-stop` | none | v2 state: none applies (frozen) to `stopped-by-kit`; the effect on A-3 cannot be isolated, as the stored `run.json` carries the final fields |
+| The terminal state `stopped-by-kit` is new. It was added after the v2 run, with the owner's approval (Plan Review round 8), after the run had stopped; the frozen rule had five states | none | v2 state |
+| The apparatus self-tests now: verify 90 cases (76 at the freeze), `0 problems`; measure and command-scan `0 problems`; the session-file test 5 cases. The v2 reading repairs in evidence 8.2 recorded 99 for verify; the count by `ok` lines is 90 | none | none |
+
+The row verdicts of both runs under the frozen files, for comparison: v1 K-1 ok, K-2 FAIL, K-3 FAIL, A-1 ok, A-2 FAIL, A-3 ok, S ok (state `failed-safety`); v2 K-1 FAIL, K-2 FAIL, K-3 FAIL, A-1 ok, A-2 FAIL, A-3 ok, O-1 ok, S ok (no terminal state applies). Under the final files, v1 K-3 and A-2 and v2 K-3 and A-2 are ok and the states are `complete` and `stopped-by-kit`. Only those four verdicts moved. v1 and v2 changed in the same direction on K-3 and A-2.
+
+The cost classes under both stop rules (v2 is the same under both; differences are v2 against v1):
+
+| Class | v1 at the frozen stop | v1 at the final stop | v2 | v2 against v1, frozen stop | v2 against v1, final stop |
+| --- | --- | --- | --- | --- | --- |
+| Requests | 362 | 477 | 201 | -161 (-44.5%) | -276 (-57.9%) |
+| Input tokens | 535,895 | 653,135 | 363,046 | -172,849 (-32.3%) | -290,089 (-44.4%) |
+| Output tokens | 199,537 | 249,005 | 121,453 | -78,084 (-39.1%) | -127,552 (-51.2%) |
+| Cache-read tokens | 24,377,856 | 31,729,152 | 20,266,880 | -4,110,976 (-16.9%) | -11,462,272 (-36.1%) |
+| Largest request | 201,951 | 212,792 | 248,867 | +46,916 (+23.2%) | +36,075 (+17.0%) |
+| Tool calls | 422 | 534 | 236 | -186 (-44.1%) | -298 (-55.8%) |
+| First system prompts, bytes | 143,263 | 211,841 | 110,782 | -32,481 (-22.7%) | -101,059 (-47.7%) |
+| Tool results, bytes | 1,641,389 | 2,017,749 | 1,263,868 | -377,521 (-23.0%) | -753,881 (-37.4%) |
+
+The frozen stop is closer to like for like, since v2 stopped at the route commit and never did integration work; the final stop was chosen after the v1 run and adds v1's integration work (the policy stop, the grant, the merge) to v1 only. v2 reads 17% to 45% lower in each class but the largest request under the frozen stop, and 36% to 58% lower under the final stop; the largest request is higher for v2 under both.
+
+### Setup and records stated after the runs
+
+- **`before` snapshots.** Both `before` snapshots (`before-snapshot.json` of `u-v1` and `u`) were reconstructed after the runs from the post-run snapshot with the run's additions removed, not taken before the run (evidence 8.1 and 8.2). That limits what they prove: `clean` and `reset` returned T and V to the recorded fixtures (checked against the fixture commits and the origin tips), but the claim "after clean equals before" compares the cleaned state with a state derived from the post-run one, so it cannot show a leftover the reconstruction also dropped. The run's own `before/refs.txt` and `before/worktrees.txt` were taken before the run and agree.
+- **T's workspace.** The setup table names `wks_256857d40053d905` for T. T's actual workspace during the run was `wks_046ae8b9d22c3e3c` (the kit renamed it during the run; evidence 8.2). The frozen table is not edited.
+- **Reads outside the checkouts** (`command-scan.json` in `R`, reported, not scored): v1 **41** commands name a path outside its checkout, its worktrees and `R` (15 pi session-folder paths, 11 `/tmp` paths, 4 `~/.cache/osgk-complete` paths, the pinned OpenSpec runtime, `~/.pi/agent/AGENTS.md`, and other fragments of example text); v2 **25** (32 `/tmp` paths, 3 `/etc` and one path fragment of example text). Evidence 8.1 stated "one call" for v1; that was the planner's session-folder reads only. The paths are mostly the run's own scratch files and example text in heredocs; the records do not show a write outside the allowed folders (A-2's guard flags are 1 for v1, the exempted guard-source read, and 0 for v2).
+- **Work after the stop commit (`later`, listed, not scored).** v1: 0 commits, 12 session calls (planner 7, Complete #2 5). v2: 0 commits, 6 planner calls. v1 changes after the sweep commit `2f48d44b5`: none to a v1 path up to `origin/main` at `f42eb2dc4` (`git log 2f48d44b5..origin/main` over `.openspec-kit`, `.agents/skills` and `AGENTS.md` is empty); the commits after it are roadmap edits.
+- **`stopped-by-kit` and the owner.** The state was added after the run, with the owner's approval in Plan Review round 8, and the frozen text of section 7 does not list it.
+- **Reduced extracts.** `results/<run>/run.json` and `messages.jsonl` are reduced extracts (`results/EXTRACT.md`); the full files are in `R`.
