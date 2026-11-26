@@ -81,3 +81,32 @@ The planner checked:
   - **F11:** `migration-rule.md` section 3's example is taken from `openspec/changes/` at the tip, or labelled as branches.
 - **Proof:** `check-all` with no failures, `trace.mjs check` with 0 problems, the apparatus `--self-test`s at 0 problems, strict validation, and staged whitespace against `2f48d44b5`. Each finding's correction gets an `evidence.md` entry naming its commit.
 - **Return:** the corrected delivery comes back to this planner for Change Review round 2, coverage `bounded`, in this session.
+
+## Round 2
+
+- **Coverage:** `bounded`, reviewed in the planner session as the packet says; nothing dispatched. The target is correction commit `c81830537`, on top of `169014933`, against the round 1 correction packet (F1 to F11).
+- **Placement:** branch `change/cutover-proof`, tip `c81830537`, clean.
+- **Planner re-ran:**
+  - `node openspec-kit2/bin/check-all.mjs`: 9 checkers, no failures, 426.7 s.
+  - `node openspec-kit2/bin/trace.mjs check`: 0 problems.
+  - `check-execute` group 17 and `check-actions` group 17: ok.
+  - `openspec validate cutover-proof --strict`: valid.
+  - Apparatus self-tests (`ceremony`, `command-scan`, `measure`, `session-file-test`, `verify`): ok, 0 problems.
+  - The reduced `run.json` extracts carry no `before` session list.
+
+| Finding | Check | Result |
+| --- | --- | --- |
+| F1 | Results, the summary and `test-environment.md` (5a, and two fault rows in section 6) state gap (2) as open, with the roadmap's fix as the successor (item K2) | Resolved |
+| F2 | The successor, the 11 unused sessions and scan hit `33bf4ef6#130` are named; the summary says "not yet" and leaves the three choices to the owner | Resolved |
+| F3 | 7.5 and Results state the unrecognised stop | Resolved |
+| F4 | Results list the readings and rules changed after the freeze, rescored with the frozen apparatus under both stop rules. `stopped-by-kit` is marked as a post-run, owner-approved addition. The self-test count is corrected to 90. | Resolved |
+| F5 | Each item corrected. v2 A-3's ledger half is read from `T-after.bundle` (15 entries, 0 mismatches) and marked as outside `verify.json`. Outside reads: v1 41, v2 25. Workspace corrected. | Resolved |
+| F6 | `route()` puts the fold's commit and its removed files before a second-pass refusal; `check-actions` has the case. `research.execute` has only the `return` route, so D5's "or `research.execute`" cannot occur. F, the trace row and a case now say `idea.research`. | Resolved. D5's wording names a route the action does not have; the planner accepts it as a wording variance with no change of meaning, to be noted at Change Complete. |
+| F7 | `unitFileMissing` reads `HEAD:` (the committed ledger); `check-execute` group 17 covers drafted (refused) and committed (passes) entries, and execution-stop's cases still pass | Resolved |
+| F8 | The `tasks done` sentence has a row in `actions.md`. The self-close sentence has a note in `rules.md`. `branch-cleanup`'s and `execution-stop`'s Kit source paragraphs are updated. The trace tables cover only actions, always-on text, facts and rules, so the helper definitions ("The published mode", `execution-stop`'s sentence) are traced through their Kit source, which the Documentation Plan allows. | Resolved. The evidence's "rows or notes … and the published mode" is loosely worded; this table records the reading. |
+| F9 | The summary and Results state the reconstructed snapshots and what that limits | Resolved |
+| F10 | Extracts with `EXTRACT.md`; the full files stay in R | Resolved |
+| F11 | Corrected from `openspec/changes/` at the tip; the others are listed as branches | Resolved |
+
+- **New findings:** none.
+- **Acceptance readiness:** ready for the owner's acceptance (Human Acceptance 1, the promotion decision). The evidence supports "not yet".
