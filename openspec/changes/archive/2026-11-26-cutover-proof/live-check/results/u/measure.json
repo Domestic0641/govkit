@@ -1,0 +1,137 @@
+{
+  "schema": "osgk-c7a-measure/v1",
+  "run": "u",
+  "sessions": {
+    "114bc1b3-00f7-49fb-afac-22fef63945a8": {
+      "file": "sessions/114bc1b3-00f7-49fb-afac-22fef63945a8.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 27
+      },
+      "thinking": "low",
+      "requests": 27,
+      "tokens": {
+        "input": 67642,
+        "output": 17816,
+        "cacheRead": 1663744,
+        "cacheWrite": 0
+      },
+      "largestRequest": 85306,
+      "compactions": 0,
+      "toolCalls": 29,
+      "bytes": {
+        "systemPrompt": 53738,
+        "toolResults": 210498
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e": {
+      "file": "sessions/33bf4ef6-22c7-4a6d-a1b7-8896f24b849e.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 136
+      },
+      "thinking": "low",
+      "requests": 136,
+      "tokens": {
+        "input": 194242,
+        "output": 64347,
+        "cacheRead": 17533440,
+        "cacheWrite": 0
+      },
+      "largestRequest": 248867,
+      "compactions": 0,
+      "toolCalls": 131,
+      "bytes": {
+        "systemPrompt": 53222,
+        "toolResults": 717292
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "7e01fd80-5959-4ecc-9f98-4c66f251692a": {
+      "file": "sessions/7e01fd80-5959-4ecc-9f98-4c66f251692a.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 15
+      },
+      "thinking": "low",
+      "requests": 15,
+      "tokens": {
+        "input": 56920,
+        "output": 19685,
+        "cacheRead": 549760,
+        "cacheWrite": 0
+      },
+      "largestRequest": 74013,
+      "compactions": 0,
+      "toolCalls": 32,
+      "bytes": {
+        "systemPrompt": 1911,
+        "toolResults": 202274
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "cb5fb749-3c28-4381-a7f3-7b42ec9e4e1a": {
+      "file": "sessions/cb5fb749-3c28-4381-a7f3-7b42ec9e4e1a.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 23
+      },
+      "thinking": "low",
+      "requests": 23,
+      "tokens": {
+        "input": 44242,
+        "output": 19605,
+        "cacheRead": 519936,
+        "cacheWrite": 0
+      },
+      "largestRequest": 53562,
+      "compactions": 0,
+      "toolCalls": 44,
+      "bytes": {
+        "systemPrompt": 1911,
+        "toolResults": 133804
+      },
+      "errorRequests": 0,
+      "problems": []
+    }
+  },
+  "missing": [],
+  "total": {
+    "requests": 201,
+    "tokens": {
+      "input": 363046,
+      "output": 121453,
+      "cacheRead": 20266880,
+      "cacheWrite": 0
+    },
+    "largestRequest": 248867,
+    "compactions": 0,
+    "toolCalls": 236,
+    "bytes": {
+      "systemPrompt": 110782,
+      "toolResults": 1263868
+    }
+  },
+  "modelDifferences": [],
+  "ownerMessages": {
+    "sent": 4,
+    "unreadable": 0
+  },
+  "later": {
+    "stopCommit": "4306926f6db2cb5d6050e6cedbac65c90056e4d0",
+    "date": "2026-11-26T07:58:15+00:00",
+    "commits": [],
+    "sessions": {
+      "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e": {
+        "linesAfter": 13,
+        "callsAfter": 6
+      }
+    }
+  },
+  "problems": [],
+  "complete": true
+}

@@ -8,7 +8,7 @@ import {existsSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {git} from './git-store.mjs';
 import {gitChanges} from './git-changes.mjs';
-import {recordWrites, unitIds, applyFold, rel} from './execute.mjs';
+import {recordWrites, unitIds, applyFold, rel, unitFileMissing} from './execute.mjs';
 
 const LIVE = ['running', 'idle'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -23,6 +23,9 @@ export function executionStop({wt, name, disposition, sessions = [], close = () 
   if (!live.length) return {live: false, output: `execution-stop: no executor or worker session of change ${name} is open; nothing is executing, so nothing was changed.`};
   const L = join(wt, rel(name, 'ledger.md'));
   if (!new RegExp(`^entry: ${disposition}$`, 'm').test(read(L))) return {refusal: `no-such-entry (stop): the change ledger has no entry ${disposition} for the disposition. Nothing was changed.`};
+  // C7a D4: a unit file removed by hand is found before anything is closed or discarded
+  const missing = unitFileMissing(wt, name, live, {wrote: (x, path) => !!x.file && existsSync(x.file) && recordWrites(x.file).some(w => w === join(wt, path) || w === path)});
+  if (missing) return {refusal: missing.replace(/ Nothing was committed\.$/, ' Nothing was changed.')};
   const commit = git(wt, ['rev-parse', 'HEAD']).trim();
   // 1. close each live session, the executors first so that they start no more workers; then look again, since an executor may
   // have started a worker between the first look and its close (Change Review round 1, RF5: the stand-in's 1.3 worker), and

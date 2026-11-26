@@ -3,7 +3,7 @@
 // (OSGK_PASEO_CLI) that logs each call in order, Pi's API a stand-in, and time is passed in. Every file is made in a
 // temporary folder that is removed at the end.
 // Usage: node bin/check-interface.mjs [<group number>…]   Exit 1 on any problem.
-import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync, readdirSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync, readdirSync, appendFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -626,7 +626,25 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   expect(p, r.out.startsWith('closed') && /planner session the owner's words name/.test(r.out) && /workspace: kept: /.test(r.out), `condition 3, workspace kept while me-1 is open: ${r.out.split('\n').join(' | ')}`);
   // the caller itself: closed once its turn ends, by a process that outlives the call; then the workspace is archived.
   set('k-err', {archived: true});
-  r = w.op('me-1', ['close'], w.repo.primary);
+  // C7a D2 (Automated Evidence 2): a planner closes itself only on --owner-words quoted from an owner message that names it.
+  const rec = join(w.sess, w.repo.primary.replace(/[/]/g, '-'), 'x_me-1.jsonl'), say = text => { const ls = readFileSync(rec, 'utf8').trimEnd().split('\n'); appendFileSync(rec, JSON.stringify({type: 'message', id: `m${ls.length}`, parentId: JSON.parse(ls.at(-1)).id, message: {role: 'user', content: [{type: 'text', text}]}}) + '\n'); };
+  const refusedSelf = (what, args) => { const q = w.op('me-1', args, w.repo.primary); expect(p, q.out.startsWith('refused') && /self-close-unverified \(owner-action\)/.test(q.out) && !A.marked('me-1', 'closing', E) && !w.stub.data().agents['me-1'].archived, `self-close ${what}: ${first(q)}`); };
+  // the name and the first eight characters also name the session (D2); each closes its own planner
+  for (const [id, said] of [['planner-long-ref-9', 'Yes, close planner-l please'], ['me-4', 'Yes, close planner · review.delivery · change add-x please']]) {
+    w.agent(id, {state: planner('change add-x')});
+    const f = join(w.sess, w.repo.primary.replace(/[/]/g, '-'), `x_${id}.jsonl`), n = readFileSync(f, 'utf8').trimEnd().split('\n').length;
+    appendFileSync(f, JSON.stringify({type: 'message', id: `q${n}`, parentId: 'e2', message: {role: 'user', content: [{type: 'text', text: said}]}}) + '\n');
+    const q = w.op(id, ['close', '--owner-words', said.replace(/^Yes, /, '').replace(/ please$/, '')], w.repo.primary);
+    expect(p, q.out.startsWith('closed') && /once this turn ends/.test(q.out), `self-close naming ${id} by ${id === 'me-4' ? 'its name' : 'its first eight characters'}: ${first(q)}`);
+  }
+  refusedSelf('with no words', ['close']);
+  say('please wrap up and close the planner session');
+  refusedSelf('with words that quote a message not naming it', ['close', '--owner-words', 'wrap up and close the planner session']);
+  refusedSelf('with words in no owner message', ['close', '--owner-words', 'yes close me-1 now please']);
+  say('[osgk session ab12cd34 from executor] yes close me-1 now please');
+  refusedSelf('with words only in a packet', ['close', '--owner-words', 'yes close me-1 now please']);
+  say('Yes, close me-1 now.');
+  r = w.op('me-1', ['close', '--owner-words', 'Yes, close me-1 now'], w.repo.primary);
   let closedSelf = false;
   for (let i = 0; i < 40 && !closedSelf; i++) { spawnSync('sleep', ['0.25']); closedSelf = !!w.stub.data().agents['me-1'].archived; }
   expect(p, r.out.startsWith('closed') && /once this turn ends/.test(r.out) && closedSelf && A.marked('me-1', 'closing', E), `the caller itself: ${first(r)} ${closedSelf}`);

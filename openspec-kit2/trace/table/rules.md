@@ -42,7 +42,7 @@ The rule keeps "Proposed ideas", the judgment that five cards share. Its closing
 
 ## sessions.planner-session
 
-Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: steps of five later actions cite it. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
+Unchanged but for words put back from before M1 (the `restored` rows), and `pasted` as at the base: steps of five later actions cite it. **The Summary's sentence on a planner's self-close** ("A planner session closes itself only with `--owner-words` quoted from an owner message of its own session that names it …") is new text of change `cutover-proof` (C7a), design D2: a planner closes itself only on an owner yes that names it, checked against the owner messages of its own session. The trace check reads the Statement only, so the sentence has no row in the table below. No step of the four built actions cites it now. `read-context` of `idea.intent` is gone, and `write-meaning` of `change.propose` holds the one paragraph it used; the "Structural changes" of those two actions say what holds the rest on their cards.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
@@ -95,6 +95,7 @@ Unchanged, and `pasted` as at the base: steps of five later actions cite it. Exa
 
 | New text | Why | Source |
 |---|---|---|
+| "In `review.dispose` the disposition entry's `authority` line quotes the words its Owner direction section quotes." | `review.dispose`'s entry is named beside the asking action's, so the line is not read as binding only on the action that asked (D3) | change `cutover-proof`, design D1 and D3 |
 | "When an action that does handed-on work runs in the target's planner session (`work.handed-on`, "Here or apart"), that session still talks with the owner as the planner. … The action gains no stop: a decision that only the owner can make goes back with its result, and the calling action asks it at its own stop or takes the blocked route." | In the same context the session that does the work is the session the owner works in, so "a worker never asks the owner" needs its exception said | owner, 2026-11-20; example D, reading 2 |
 
 ## sessions.launches

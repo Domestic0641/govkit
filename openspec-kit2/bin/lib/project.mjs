@@ -14,7 +14,7 @@ export const primaryOf = repo => {
 
 // The qualified default (D5): origin/HEAD when it is set; with no remote, the branch the primary checkout has checked out.
 export function qualifiedDefault(repo, {remote = 'origin'} = {}) {
-  const head = git(repo, ['symbolic-ref', '--short', `refs/remotes/${remote}/HEAD`], {soft: true})?.trim();
+  const head = git(repo, ['symbolic-ref', `refs/remotes/${remote}/HEAD`], {soft: true})?.trim();   // the full refs/remotes/<remote>/<branch>, as the callers expect
   if (head && revParse(repo, head)) return {ref: head, how: `${remote}/HEAD`, note: null};
   const primary = primaryOf(repo), branch = git(primary, ['symbolic-ref', '--short', 'HEAD'], {soft: true})?.trim();
   if (!branch) throw new Error(`default branch unknown: ${remote}/HEAD is not set and the primary checkout ${primary} has no branch checked out`);

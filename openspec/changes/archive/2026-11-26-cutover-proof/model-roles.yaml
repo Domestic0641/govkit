@@ -1,0 +1,60 @@
+# Change overlay for cutover-proof (roadmap action-framework, item C7a).
+# The owner confirmed C7a's meaning on 2026-11-25 in planner session a5f5f621
+# (Pi 01a2147a-cd2e-74c3-b5c4-645ec9e98cd3): "plan review should go to fable low.
+# but otherwise good." Every Claude model uses the claude-bridge provider.
+# - planner: the planner session, which also presides at Plan Review. Opus 5.5
+#   medium, as roadmap C7a's model table names it.
+# - plan-reviewer: the isolated Stage 1 plan reviewer. Fable 5.2 low, by the
+#   owner's override of the table's "Opus high" (read as R2b read the same column).
+# - executor: Change Execute. Sonnet 5.5 medium (roadmap table; source preview).
+# - change-reviewer: the delivery review, on the planner's model one thinking level
+#   up (Opus 5.5 high), as the roadmap's "Delivery reviews" line says, unless the
+#   owner says otherwise: the presiding and the isolated Stage 1 sessions.
+# - worker: Change Complete on the kit's default pair, as in C5's, C6's and R2b's
+#   overlays.
+# - live-check: every test session of this change, both comparison runs included.
+#   DeepSeek V4.1 Flash on the DeepSeek provider, low, under pi (owner decision 3).
+#   The test checkouts get the same pair for every role through their own project
+#   overlay (design D14), not through this file.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  executor:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  change-reviewer:
+    workflows:
+      - osgk-change-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
+  worker:
+    workflows:
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  live-check:
+    workflows: []
+    default:
+      model: deepseek/deepseek-flash
+      thinking: low

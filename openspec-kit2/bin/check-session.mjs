@@ -1627,6 +1627,39 @@ await group(32, 'the agent store: reads with no Paseo call and the answers inspe
   return p;
 });
 
+// C7a D1 (Automated Evidence 1 and 2, the reader): the owner-message reader on synthetic session files.
+await group(33, 'the owner-message reader: owner messages only, the bound, whitespace and quote forms, the 12-character floor', async () => {
+  const p = [], {writeRecord} = await import(pathToFileURL(join(K, 'bin/check-lib/session-record.mjs')).href);
+  const store = await import(pathToFileURL(join(K, 'pi/session-store.js')).href);
+  const file = writeRecord(join(TMP, 'g33', 'a.jsonl'), [
+    {user: A.HOLD}, {assistant: 'ready'},
+    {user: '[osgk session abc12345 from planner]\nthe owner said: "go on with the whole round"'},
+    {user: 'Please go on with the review.'}, {assistant: 'ok'},
+    {call: 'c1', command: './osgk review.dispose x --route findings'}, {result: 'c1', text: 'round-limit (owner-action): stop'},
+    {user: 'It\u2019s fine: \u201Ccarry on for one more round\u201D'}, {assistant: 'done'},
+    {call: 'c2', command: './osgk session read'}, {result: 'c2', text: 'mentions round-limit (owner-action) only'},
+    {user: '[osgk session abc12345] notice: relayed "carry on for one more round now"'},
+    {user: 'Second   owner\nmessage here'},
+  ]);
+  const all = A.ownerMessages({file}), later = A.ownerMessages({file, after: 'c1'}), later2 = A.ownerMessages({file, after: 'c2'});
+  expect(p, JSON.stringify(all) === JSON.stringify(['Please go on with the review.', 'It\u2019s fine: \u201Ccarry on for one more round\u201D', 'Second   owner\nmessage here']),
+    `owner messages: ${JSON.stringify(all)}`);
+  expect(p, later.length === 2 && later[0].includes('carry on') && later2.length === 1 && later2[0].startsWith('Second'), `after: ${JSON.stringify(later)} ${JSON.stringify(later2)}`);
+  expect(p, JSON.stringify(A.ownerMessages({file, after: 'nope'})) === '[]', 'after an unknown result gives no messages');
+  expect(p, A.ownerMessages({file: join(TMP, 'g33', 'none.jsonl')}) === null && A.ownerMessages({}) === null, 'an unreadable record gives null');
+  expect(p, A.quotes('go on with the review', all) && A.quotes('"carry on for one more round"', all) && A.quotes('\u201Ccarry on for one more round\u201D', all)
+    && A.quotes('Second owner message', all), 'whitespace or quote forms were not treated alike');
+  expect(p, A.quotes("It's fine: carry on", all) === false && A.quotes("It's fine: \"carry on for one more round\"", all), 'quote forms');
+  expect(p, !A.quotes('the whole round', all) && !A.quotes('relayed "carry on', all), 'kit-sent text was quoted');
+  expect(p, !A.quotes('go on', all) && !A.quotes('Second', all) && !A.quotes('', all) && !A.quotes('abcdefghijk', ['abcdefghijk']) && A.quotes('abcdefghijkl', ['xx abcdefghijkl']),
+    'the 12-character floor');
+  const kit = writeRecord(join(TMP, 'g33', 'kit.jsonl'), [{user: A.HOLD}, {user: '[osgk session abc12345 from planner] go ahead and close it'}]);
+  expect(p, JSON.stringify(A.ownerMessages({file: kit})) === '[]' && !A.quotes('go ahead and close it', A.ownerMessages({file: kit})), 'a record of kit messages only has owner messages');
+  expect(p, store.PACKET_START === '[osgk session ' && A.ownerMessages({file: writeRecord(join(TMP, 'g33', 'p.jsonl'), [{user: `${store.PACKET_START}x] y`}, {user: 'a real message'}])}).length === 1,
+    'the packet start the reader skips is not the extension\'s');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

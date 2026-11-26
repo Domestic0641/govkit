@@ -1,0 +1,33 @@
+{
+  "run": "u",
+  "brief": "u",
+  "slug": "reserved-zero-ports",
+  "stop": "archived",
+  "change": "refuse-reserved-zero-ports",
+  "started": "2026-11-26T07:31:20.720Z",
+  "ended": "2026-11-26T08:07:06.596Z",
+  "stopCommit": {
+    "commit": "4306926f6db2cb5d6050e6cedbac65c90056e4d0",
+    "date": "2026-11-26T07:58:15+00:00",
+    "at": "2026-11-26T07:58:22.430Z"
+  },
+  "stoppedBy": "stopped-by-kit",
+  "stopCause": "default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged (integrate, after the archived route committed the completion at 4306926f6; qualifiedDefault returns the short origin/main)",
+  "stoppedRecordedAt": "2026-11-26T11:58:15.974Z",
+  "driverStarted": [
+    "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e"
+  ],
+  "planner": "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e",
+  "openAtEnd": [
+    {
+      "id": "114bc1b3-00f7-49fb-afac-22fef63945a8",
+      "name": "executor \u00b7 change.execute \u00b7 change refuse-reserved-zero-ports",
+      "status": "idle"
+    },
+    {
+      "id": "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e",
+      "name": "planner \u00b7 change.complete \u00b7 change refuse-reserved-zero-ports",
+      "status": "idle"
+    }
+  ]
+}

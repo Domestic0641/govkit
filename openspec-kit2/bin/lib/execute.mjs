@@ -9,6 +9,7 @@ import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 import {planProgress} from './change-start.mjs';
 import * as O from './openspec.mjs';
+import {stripTrailing} from './whitespace.mjs';
 
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
@@ -123,12 +124,13 @@ export function tick({wt, name, task, profile, env = process.env}) {
   const v = ds.filter(verified).at(-1);
   if (!v) return refuse('not-verified', 'retry-safe', `the evidence entry ${ds.at(-1).number} for task ${task} has no Verification section beginning with "pass". verify-units writes it before the tick. Nothing was written.`);
   const esc = task.replace(/\./g, '\\.');
-  writeFileSync(p, text.replace(new RegExp(`^(\\s*- \\[) (\\] ${esc}\\.?\\s)`, 'm'), '$1x$2'));
+  const sw = stripTrailing(text.replace(new RegExp(`^(\\s*- \\[) (\\] ${esc}\\.?\\s)`, 'm'), '$1x$2'));   // C7a D9: tasks.md leaves with no trailing whitespace
+  writeFileSync(p, sw.text);
   const ts = readTasks(readFileSync(p, 'utf8')), ai = O.applyInstructions(name, {cwd: wt, env}), g = ai.ok ? ai.data.progress ?? null : null;
   const n = ts.filter(x => x.done).length, m = ts.length, blocked = draftedEntries(wt, name).filter(d => /^(blocked|partly done)$/.test(d.outcome) && !ts.find(x => x.id === d.task)?.done).map(d => d.task);
   return {ok: true, task, entry: v.number, counts: {done: n, total: m}, cli: g,
     line: `✓ ${task} (${n}/${m}): ${blocked.length ? ` · blocked: ${[...new Set(blocked)].join(', ')}` : ''}`,
-    output: [`ticked ${task} in ${p} (evidence entry ${v.number}, ${v.where}); nothing committed`, `plan.progress: ${n} of ${m} ticked${g ? `; total ${g.total}, complete ${g.complete}, remaining ${g.remaining} (openspec instructions apply)` : `; the CLI's counts could not be read: ${ai.failure}`}`,
+    output: [...(sw.lines ? [`trailing whitespace removed: ${rel(name, 'tasks.md')} (${sw.lines} line${sw.lines === 1 ? '' : 's'})`] : []), `ticked ${task} in ${p} (evidence entry ${v.number}, ${v.where}); nothing committed`, `plan.progress: ${n} of ${m} ticked${g ? `; total ${g.total}, complete ${g.complete}, remaining ${g.remaining} (openspec instructions apply)` : `; the CLI's counts could not be read: ${ai.failure}`}`,
       `completion line (post it, the result in a few words after the colon): ✓ ${task} (${n}/${m}): ${blocked.length ? ` · blocked: ${[...new Set(blocked)].join(', ')} (<condition>)` : ''}`].join('\n')};
 }
 
@@ -257,6 +259,24 @@ export function renderRecordCheck(r) {
     `- claimed by its entries (Path or commit): ${r.claimed.join(', ') || 'none'}`,
     ...(r.written ? [`- written, not claimed: ${r.unclaimed.join(', ') || 'none'}`, `- claimed, not written: ${r.unwritten.join(', ') || 'none'}`] : []),
     r.stoppedWithoutReturn.length ? `- stopped without returning: task ${r.stoppedWithoutReturn.join(', ')} has no entry with an outcome; a blocked return. After a temporary cause (a rate limit) hand the unit to one fresh worker; take the blocked route only if that fails` : '- returned: every task of the unit has an entry with an outcome'].join('\n');
+}
+
+// ---- C7a D4: a unit file removed by hand. For each unit handed apart to a started worker session, the unit file is in the
+// worktree, or the unit's entries are already in the committed change ledger (D4; a hand-drafted, uncommitted entry does not count). `wrote(s)` is for execution-stop, where a worker that has written nothing yet has no file to miss: it
+// narrows the check to a unit whose file is committed (and so deleted) or that the worker's record shows it wrote. Returns the
+// refusal text, or null.
+export function unitFileMissing(wt, name, sessions = [], {wrote = null} = {}) {
+  let ledger = []; try { ledger = parseRecord(git(wt, ['show', `HEAD:${rel(name, 'ledger.md')}`], {soft: true}) ?? '').entries; } catch { /* none */ }
+  const bad = [];
+  for (const s of sessions.filter(x => x.profile === 'worker' && x.unit)) {
+    const ids = unitIds(s.unit), path = unitFileOf(name, s.unit);
+    if (existsSync(join(wt, path))) continue;
+    if (ids.every(i => ledger.some(e => String(get(e, 'task') ?? '').trim() === i))) continue;
+    const committed = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true}) !== null;
+    if (wrote && !committed && !wrote(s, path)) continue;
+    bad.push(`unit ${ids.join(',')} (worker session ${s.reference}) has no unit file ${path} and no entry in the committed change ledger; ${committed ? `restore the committed file with: git checkout -- ${path}` : `its entries are not recorded; read the worker's record (osgk session read ${s.reference}) and draft them again, or take the unit back`}`);
+  }
+  return bad.length ? `unit-file-missing (stop): ${bad.join('; ')}. Nothing was committed.` : null;
 }
 
 // ---- the fold (D4): every unit file into the change ledger, units in task order and entries in file order, numbered on from

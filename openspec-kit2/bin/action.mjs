@@ -6,7 +6,7 @@
 // Exit codes: 0 done; 1 refused (one line: code (recovery class): what and how to fix); 2 bad usage.
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {realpathSync, writeSync, rmSync, mkdtempSync, writeFileSync, existsSync, readFileSync} from 'node:fs';
+import {realpathSync, writeSync, rmSync, mkdtempSync, writeFileSync, existsSync, readFileSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
@@ -21,7 +21,8 @@ import {ACTIONS, CHANGE_ACTIONS, DISPATCHED, labelCheck, admit, plannerLookup, p
 import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
-import {admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
+import {stripFiles} from './lib/whitespace.mjs';
+import {unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -47,10 +48,12 @@ import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
+import {headerFromLabel} from './record.mjs';
+import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> --tick <task> | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
 const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--continue', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
@@ -265,6 +268,8 @@ export function unitTakenCheck(wt, name, sessions = []) {
 export function tasksDoneCheck(wt, name, sessions = []) {
   const taken = unitTakenCheck(wt, name, sessions);
   if (taken) return taken;
+  const gone = unitFileMissing(wt, name, sessions);
+  if (gone) return gone;
   const F = join(wt, `openspec/changes/${name}`);
   let t = ''; try { t = readFileSync(join(F, 'tasks.md'), 'utf8'); } catch { /* none */ }
   const open = readTasks(t).filter(x => !x.done).map(x => x.id);
@@ -315,7 +320,7 @@ export const RELAY_LAST = {
 function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, launch, cont}) {
   const ol = openLines(place.primary, target), file = ledgerFile(wt, name);
   const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '';
-  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, continueWords: cont, ask});
+  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, continueWords: cont, ask, record: {file: me.file}});
   if (!dc.ok) throw new Refusal(dc.message);
   if (r.name === 'rework') {
     let v = null; try { v = ledgerQuery(place.primary, 'execution-approval', {target, defaultRef: qualifiedDefault(place.primary).ref}).value; } catch { /* none */ }
@@ -369,11 +374,13 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const go = () => {
     const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
     const out = []; let made = null;
+    // C7a D9: the plan's routes and `tasks done` strip trailing whitespace from the change's Markdown they commit, and report each file
+    const stripped = ['change.propose', 'change.write'].includes(action) || (action === 'change.execute' && r.name === 'tasks done') ? stripFiles(pc.files, name) : [];
     if (!pc.files.length) out.push(`nothing committed: route "${r.name}" has no file of openspec/changes/${name}/ to commit in ${ad.wt}.`);
     else {
       const msg = message({action, route: r, decided: dec, slug: name, reference: me.reference, started: startedUnnamed(ad.wt, `change ${name}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${name}`, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null}).trimEnd() + (checked?.trailer ? `\n${checked.trailer}` : '') + '\n';
       try { made = commitChange({wt: ad.wt, name, files: pc.files, msg, all: exec || afterArchive || !!ds?.stopped, exclude: afterArchive ? draftPaths(ad.wt) : []}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
-      out.push(...(ds?.lines ?? []), `committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
+      out.push(...(ds?.lines ?? []), ...stripped, `committed ${made} on change/${name} in ${ad.wt}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`, ...(folded ? [`folded: ${folded.added} unit entr${folded.added === 1 ? 'y' : 'ies'} into the change ledger; the unit files are removed`] : []));
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
     if (checked?.lines) out.push(...checked.lines);
@@ -425,7 +432,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -470,6 +477,25 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const ad0 = admit({cwd, action, slug, change, route: r.name, routes: routes.map(x => x.name)});
   if (!ad0.ok) throw new Refusal(ad0.message);
   const repo = ad0.place.primary;
+  // C7a D5: idea.research's findings route folds the research unit files into research.md first, in its own commit, as `research
+  // complete` does, and then takes the route again; a stray unit file still refuses unit-unknown. research.execute has one route,
+  // `return`, so it never takes `findings` (Change Review round 1, F6; evidence 3.2).
+  if (action === 'idea.research' && r.name === 'findings' && !unitsFolded) {
+    let fz = null; try { fz = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+    if (fz) {
+      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      const files = fp.files.filter(f => f.path === `ideas/${slug}/research.md`);
+      const msg = message({action, route: {name: 'research units folded', to: action}, decided: [], slug, reference: me.reference, writes: files.flatMap(f => f.added)}).replace(/^[^\n]*/, `${action}: research unit files folded into research.md (research.execute ${fz.choice})`);
+      let c; try { c = commit({repo, files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      for (const f of fz.files) rmSync(join(repo, f), {force: true});
+      const done = [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`];
+      let again;
+      // Change Review round 1, F6: a refusal of the second pass leaves the fold committed; its "Nothing was committed" does not cover it
+      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cont, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true}); }
+      catch (e) { if (e instanceof Refusal) throw new Refusal([...done, `the fold stands, committed; the findings route was then refused, and its "nothing was committed" does not cover the fold:`, e.message].join('\n'), e.exit); throw e; }
+      return {...again, output: [...done, `the findings route is taken again:`, again.output].join('\n')};
+    }
+  }
   // Sb D2: research complete folds the unit files into research.md (in memory; the unit files are removed after the commit)
   let folded = null;
   if (action === 'idea.research' && r.name === 'research complete') { try { folded = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; } }
@@ -481,7 +507,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   // C6 D6: review.dispose for an idea: the disposition, the reach and the round, resume's raising action (no execution to stop)
   if (action === 'review.dispose') {
     const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '', file = join(repo, `ideas/${slug}/ledger.md`), ir0 = ideasRead(repo);
-    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), continueWords: cont, ask});
+    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), continueWords: cont, ask, record: {file: me.file}});
     if (!dc.ok) throw new Refusal(dc.message);
     if (r.name === 'resume') { if (!dc.raising) throw new Refusal(`no-raising-action (retry-safe): resume hands back to the action that raised the lines, and the drafted entry ${dc.number}'s of names no review or blocker entry of the idea ledger with an action. Nothing was committed.`); r = {...r, to: dc.raising}; }
     if (dc.continued) recordContinue(file, dc.number, dc.continued);
@@ -602,6 +628,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
+      out.push(...stripFiles(pc.files, change));   // C7a D9
       const msg1 = message({action, route: r, decided: dec, slug, reference: me.reference, started: startedUnnamed(wt.path, `change ${change}`, me, env, action), writes: pc.files.flatMap(f => f.added), target: `change/${change}`, direction: state?.pendingDirection ?? null, context: [state?.pendingContext, plan.line].filter(Boolean).join('; ') || null});
       try { made1 = commitChange({wt: wt.path, name: change, files: pc.files, msg: msg1}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       approval = made1;
@@ -841,6 +868,41 @@ export function tickCommand({action, rest, ti, env = process.env, cwd = process.
   return {out: r.output};
 }
 
+// C7a D10: `osgk change.execute [<name>] --done <task> --body-file <path|->`: one call writes the task's evidence entry (outcome done,
+// the header from the session's label), checks its Verification as `verify-units` does, and ticks the task as `--tick` does. Everything
+// is checked before anything is written; the ledger goes back if the tick is refused.
+export function doneCommand({action, rest, di, env = process.env, cwd = process.cwd(), me = caller(env), find = null}) {
+  const usage = 'usage: osgk change.execute [<change name>] --done <task> --body-file <path|->';
+  if (action !== 'change.execute') throw new Refusal(`--done belongs to change.execute\n${USAGE}`, 2);
+  const task = rest[di + 1], bi = rest.indexOf('--body-file'), bodyArg = bi >= 0 ? rest[bi + 1] : null;
+  const names = rest.filter((x, i) => i !== di && i !== di + 1 && i !== bi && i !== bi + 1);
+  if (!task || task.startsWith('--') || !bodyArg || (bodyArg.startsWith('--') && bodyArg !== '-') || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
+  if (!names.length) names.push(nameFromLabel(action, env, usage, me));
+  const name = names[0], state = me.reference ? currentState(me, env).state : null, profile = state?.profile ?? null, label = state?.label ?? null;
+  if (profile === 'worker') { const r = tick({profile}); throw new Refusal(r.message.replace('ticks a task', 'ticks or marks a task done')); }
+  if (!label || label.target !== `change ${name}` || label.action !== 'change.execute') throw new Refusal(`label-elsewhere (owner-action): --done is made by the session in change.execute for change ${name}; this session is ${label ? `in ${label.action} for ${label.target}` : 'not labelled'}. Nothing was written.`);
+  let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, name).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
+  let sessions = []; try { sessions = (find ?? (t => findSessions(t, cwd, me, env)))(label.target).sessions ?? []; } catch { /* none */ }
+  const apart = sessions.find(x => x.profile === 'worker' && x.unit && String(x.unit).split(',').map(y => y.trim()).includes(task));
+  if (apart) throw new Refusal(`unit-handed-apart (stop): task ${task} belongs to a unit handed to worker session ${apart.reference}; the worker drafts its entry and returns it, and this session ticks it with --tick ${task} after verify-units. Nothing was written.`);
+  const tf = join(wt, 'openspec/changes', name, 'tasks.md'), t = readTasks(existsSync(tf) ? readFileSync(tf, 'utf8') : '').find(x => x.id === task);
+  if (!t) throw new Refusal(`no-such-task (retry-safe): tasks.md of change ${name} has no task ${task}. Nothing was written.`);
+  if (t.done) throw new Refusal(`already-ticked (stop): task ${task} is already ticked; a tick is never removed or repeated. Nothing was written.`);
+  let text; try { text = bodyArg === '-' ? readFileSync(0, 'utf8') : readFileSync(bodyArg, 'utf8'); } catch (e) { throw new Refusal(`body-unreadable (retry-safe): ${e.message.split('\n')[0]}. Nothing was written.`); }
+  const ledger = join(wt, 'openspec/changes', name, 'ledger.md'), before = existsSync(ledger) ? readFileSync(ledger, 'utf8') : null;
+  const flags = {file: ledger, record: 'change-ledger', kind: 'evidence'};
+  try { headerFromLabel(flags, {env, me, cwd: wt}); } catch (e) { throw new Refusal(e.message); }
+  const claim = (sectionLines(text, 'Claim').join(' ').replace(/\s+/g, ' ').trim() || `task ${task}`).slice(0, 120);
+  const fields = {action: flags.action, route: flags.route, session: flags.session, source: `task ${task} of tasks.md, its proof and the delivered work`, purpose: `record task ${task} as done, with its verification`, authority: 'none needed', base: flags.base, summary: `task ${task} done: ${claim}`, date: flags.date};
+  let made; try { made = appendEntry(catalogue(), before, {record: 'change-ledger', kind: 'evidence', target: {change: name}, fields, props: {task, outcome: 'done'}, body: text}); } catch (e) { throw new Refusal(e.message.split('\n')[0].replace(/^(?!body-form)/, 'entry-refused (retry-safe): ') + (/Nothing was written/.test(e.message) ? '' : ' Nothing was written.')); }
+  const entry = parseRecord(made.text).entries.at(-1);
+  if (!/^pass\b/i.test(sectionLines(bodyOf(entry), 'Verification').join('\n').trim())) throw new Refusal(`not-verified (retry-safe): the body's Verification section does not begin with "pass"; verify the task's result against its task and the proof it names, and rework it first. Nothing was written.`);
+  mkdirSync(dirname(ledger), {recursive: true}); writeFileSync(ledger, made.text);
+  const r = tick({wt, name, task, profile, env});
+  if (!r.ok) { if (before === null) rmSync(ledger, {force: true}); else writeFileSync(ledger, before); throw new Refusal(r.message); }
+  return {out: [`wrote evidence entry ${made.number} (change-ledger › evidence, task ${task}, outcome done) in ${ledger}`, ...(flags.ignored?.length ? [] : []), r.output].join('\n')};
+}
+
 // C6 D1: `osgk change.complete [<name>] --step <id> [--apply]`. Returns a promise of {out, exit}.
 export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env)}) {
   const usage = 'usage: osgk change.complete [<change name>] --step <ready-to-archive | resolve-before-archive | archive-change | links-and-integration-check | record-completion> [--apply]';
@@ -876,6 +938,8 @@ function mainNow(argv, env) {
   if (si >= 0) return stepCommand({action, rest, si, env});
   const ti = rest.indexOf('--tick');
   if (ti >= 0) return tickCommand({action, rest, ti, env});
+  const di = rest.indexOf('--done');
+  if (di >= 0) return doneCommand({action, rest, di, env});
   const ri = rest.indexOf('--route');
   if (ri >= 0) {
     const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null;
