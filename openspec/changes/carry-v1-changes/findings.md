@@ -45,3 +45,36 @@ Nine Review Findings, RF1 to RF9 (kept in the helper's output for this round). T
 **Owner decision needed.** RF1 adds `execute.worker` to the changed surfaces and adds a live run L5 to decision 4's L1 to L4, so the correction changes protected meaning. Proposed L5: T rebuilt, readiness 1 session, L5 the executor plus one fresh worker (2), so 3 of the 4 sessions left (9 of 10), on the same DeepSeek pair, no repeat possible within budget.
 
 **Delivery status:** not acceptance-ready until RF1, RF2, RF6, RF7, RF8 and RF9 are corrected and reviewed. Next round coverage: `bounded`.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic return from Change Execute (task group 7) to this planner session, delivery `9d8a9ace3b9672ab5463fb038b948976e1462816`; previous reviewed commit `816a2b9f5`, plan update `0c956f311` (Plan Review round 5). Provenance: `automatic`.
+- **Placement:** branch `change/carry-v1-changes`, clean at the delivery commit; `main` has not moved.
+- **Coverage:** `bounded` (a delivery returned after review corrections; count 1, round 2). **Rigor:** Standard. **Stage 1:** context-integrated in this session.
+- **Tasks:** 29 of 29 (CLI); `validate --strict` valid.
+
+### Stage 1 result (context-integrated)
+
+Scope: group 7's changed surfaces and their dependent proof.
+
+- **RF7, RF6, RF8:** the `framework.md` diff shows the restored sentence, the dropped appositive and nothing else in those places; evidence 7.1 to 7.3 match. Corrected.
+- **RF1, RF9:** the print line appears in `do-here` and `execute.worker` "Carry it out" (2 hits), with the large-test criterion; source note on `execute.worker`; sizes within limits on both trees (evidence 7.4). Corrected.
+- **L5, read from the records** (`~/.cache/osgk-work/k1-live/l5/sessions`): worker `35d13257` ran `./osgk rule verification.proportionate-tests` at call 5, wrote `tests/paths-sweep.test.mjs` at call 9, ran it at call 10 and listed `/tmp` at call 11. Executor `3eeeea5d` first edited the test at call 75, during rework after the stop commit. The verdicts in evidence 7.6 agree with the records.
+- **R2-1 (evidence defect).** `R/budget.json` holds 9 sessions; the evidence says 8. The second readiness prompt (`63033aae`, 03:35:58) is not counted in 7.6. Still within 10. One session is left, so a repeat of L5 (readiness plus two) does not fit.
+- **R2-2 (live result).** L5-1 fails as designed: the row reads the whole executor session, and the driver did not stop the executor at the brief's stop point. At the stop commit the test is the worker's. The claim L5 exists for, that a fresh worker receives and applies the rule, is supported by L5-2 and the record above.
+- **R2-3 (live result).** The over-threshold reason is still not shown being written: L5's test measured 2.0 s, and the executor correctly removed the reason line. L3 and L5 together leave it inconclusive. L2 and L4 show reviewers finding a missing reason.
+- **R2-4 (outside K1).** In T, the L5 executor ran its own delivery review, reworked, and hand-edited `route:` values in the change ledger with a script after a refusal (call 77). This is v2 executor behaviour that K1 did not change and did not set out to prove.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Route |
+|---|---|---|
+| RF1, RF6, RF7, RF8, RF9 | Corrected and verified. | None |
+| R2-1 session count | Accepted. The correct count (9 of 10) is recorded in evidence.md, "Change Review round 2"; the executor's entry is kept. | Record only |
+| R2-2 L5-1 fail | Kept as a failed row, not waived and not re-scored. Verdict on L5's claim: supported within tested conditions (one run, one model) by L5-2 and the records. No repeat fits the budget. | Owner Human Acceptance |
+| R2-3 over-threshold reason | Inconclusive; a stated limit. | Owner Human Acceptance |
+| R2-4 executor edits records by hand | Not a K1 defect. Recommended as an improvement for the owner to raise (Improvement Capture), not done here. | Owner |
+
+No item needs correction. Delivery is acceptance-ready, subject to the owner's Human Acceptance.

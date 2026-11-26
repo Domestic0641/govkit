@@ -350,3 +350,16 @@ The L5 planner `3eeeea5d` was idle and was stopped (the worker `35d13257` was al
 - L5 (7.6): the worker printed the rule before it wrote its test (L5-2 pass), the clearest evidence so far that the print line works for a fresh `execute.worker`. L5-1 fails, because the executor edited the test in rework after the stop commit; it is not waived.
 - The L3 over-threshold reason is **not** made conclusive by L5: the test measured 2.0 s, under the 3 s threshold, so the executor removed its reason line as the rule requires. L3's two limits (prefix `paseo-paths-sweep-` instead of `k1-sweep-`, and a reason that says the test takes time) therefore stay recorded in 5.3 for the owner; L5 shows the whole temporary folder clean, not that an over-threshold reason is well written.
 - The executor ran past the brief's stop and hand-edited ledger `route:` values (call 77); this is for the owner to see.
+
+## Change Review
+
+- **Round 1** at `98e3f3ca1` (isolated Stage 1): nine findings; corrections through option A (`findings.md`, round 1).
+- **Round 2** at `9d8a9ace3` (bounded, in the planner session): corrections verified; no item needs correction (`findings.md`, round 2). Correction to 7.6: `R/budget.json` holds 9 sessions, not 8 (readiness 2, L1 1, L2 1, L3 1, L4 2, L5 2).
+
+### Human Acceptance
+
+| Item | Result | Source and limitation |
+|---|---|---|
+| The register's dispositions (19 commits) | pending owner | evidence 1.2, 1.3; register section |
+| The carried wording (rule, five cards) | pending owner | evidence 3.2, 3.3, 7.1 to 7.4 |
+| Live verdicts L1 to L5 | pending owner | L1 to L4 pass; L5-1 fails as designed and L5's claim is supported by L5-2; the over-threshold reason is inconclusive; one run of one model each |
