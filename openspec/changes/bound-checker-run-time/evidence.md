@@ -348,3 +348,15 @@ Re-run against the corrected code, one run at a time:
 
 The full declared pre-integration check was not run here: Change Complete runs
 it.
+
+## Change Complete
+
+- **Accepted checkpoint A:** 3b909a889 (owner: "Accept and complete", 2026-11-27).
+- **Target T:** origin/main 8cbafd554aca7d55f45bde80d951af00d38aa264. T is an ancestor of A.
+- **Roadmap status:** none written. The change is standalone, so this step is a no-op.
+- **Large tests:** none. The change added no test files.
+- **Links:** the change files contain no repository-relative links.
+- **Practice archive** (`openspec-archive-rehearsal.mjs --run-integration-check`):
+  - Status: passed.
+  - Pre-integration check: pass on checked tree 9e57faab1f32e0bbd085bc13b598af7d2fa23f26.
+  - Saved rehearsal JSON: `~/.cache/osgk-complete/bound-checker-run-time-rehearsal.json`.
