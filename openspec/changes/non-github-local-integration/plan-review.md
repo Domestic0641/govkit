@@ -204,3 +204,26 @@ All twelve findings are valid. Dispositions:
   - then task 3.6, which Opus 5.5 low builds;
   - Fable 5.2 low reviews it;
   - a quick check follows.
+
+### The owner's answers on the 3.6 review (2026-11-27)
+
+The review report is `evidence/3.6-stage1-review.md` (Fable 5.2 low, session `1d5f3885`).
+
+The owner's words, in order:
+- "A". This chose option A, rename the workspace, over C (no rename) and B (hand the session over to a new one).
+- "A - I suppose there shoukd only be one planning session per idea and all my other random sessions dab be in the main branch workspace ?"
+- "Ok approve". This answered the recommendation to make corrections 1–5 now, with the early-workspace move as a follow-up.
+
+**Task 3.6a, by Opus 5.5 low:**
+1. When the planner moves from idea to change, the workspace that holds it is renamed from `idea <slug>` to `change <name>`. This holds whatever other workspaces or sessions share the folder. The rename still never takes a title that another workspace already has.
+2. The completion worker joins the planner's workspace only when that workspace's `cwd` is the place and its project is the checkout's. Otherwise it falls back to the title.
+3. On `startChange`, the rename runs only for the planner's move from idea to change (Review Finding 2).
+4. The missing cases are added: a planner found by its label copy, and a fallback. The evidence corrections from Review Finding 3 are made.
+5. The kit never renames or archives the folder's own workspace, meaning any workspace on the primary checkout that is not titled for a target. This applies to both the first-write rename and the archive at close.
+
+The quick check follows, in `~/Dev/alpha-notes`. It checks:
+- one idea/change workspace beside the worktree's, and no third;
+- a second session in the idea workspace, which the rename leaves untouched and which keeps the workspace from being archived while it is open;
+- the main workspace, unchanged throughout.
+
+**Follow-up (not this change).** An idea that starts in the main workspace hands over to a planner in its own `idea <slug>` workspace when its first action starts.
