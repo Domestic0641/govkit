@@ -236,3 +236,14 @@ The quick check follows, in `~/Dev/alpha-notes`. It checks:
   2. **Completion.** The worker joins the planner's workspace, with no third workspace. The workspace is archived only once every session in it is closed.
   3. **The folder's own workspace.** A session alone in the folder's own workspace takes an idea, and that workspace is neither renamed nor archived.
 - A failure goes to the owner before Change Review. The full scored comparison is not repeated.
+
+### The owner's answer on the 3.6a design review (2026-11-27)
+
+The design review is `evidence/3.6a-design-review.md` (Fable 5.2 low, session `e458463d`). The planner asked three questions:
+1. Should the first-label rename be dropped?
+2. May the test repository's main workspace be renamed back?
+3. Should the early-workspace move stay (a) a follow-up, or (b) come into this change?
+
+**Owner's words:** "b".
+- **Decision 3:** the move of an idea into its own workspace at its first action comes into this change. It needs a design entry, tasks, a review and live tests.
+- **Decisions 1 and 2:** not yet answered.
