@@ -616,3 +616,11 @@ T (default tip) at the start: `08f59f082`, equal to `origin/main` and to the loc
 - **Link effects: none**, as precomputed in 5.1: no relative link or image destination exists in the archived folder, and no reference elsewhere resolves to the retired active path.
 - **Roadmap effect: none**, as recorded in 5.1.
 - **Final-tree policy:** the shared `checkTree` final-tree policy passed on the prepared completion tree, with accepted checkpoint `1a96567d4` as the evidence baseline, this actual archive destination and the same 7 preserved-evidence sources; it was rerun after this line was added with the same result (the rerun is reported in the completion report, which never creates a second post-merge evidence successor).
+
+## 5.4 The pre-integration gate on the integrated tree
+
+- **Accepted A:** `1a96567d4`. **Completion tip C at the gate:** `ec5e6b6b7`. **Qualified default T:** `08f59f082`, equal to `origin/main` as freshly read with `git ls-remote` and to the local `main`. **Planning base B:** `c2c5c5aa8`.
+- **Integrated tree I:** `fcc570991f64d8ca3bba8a68dd833c0ce9598708`, computed with `git merge-tree --write-tree T C`, because T is not an ancestor of C. It was wrapped in the throwaway two-parent commit `25eceb8bc` with no ref.
+- **Command:** `./osgk integration-check run --ref 25eceb8bc --practice /tmp/osgk-nongh/practice-3.json`. Exit 0.
+- **Result: `pre-integration check: reused from 396abb01925eb96346e3a23d73daa592113e255d`** (the practice tree X), reason `only-evidence-differs`: I differs from X only in this change's archived `evidence.md`, and the declaration `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a` from `08f59f082` is unchanged. This is a reuse, not an independent pass.
+- **Declared check:** `node scripts/pre-integration-check.mjs`, `mode=full` (as in 5.2), which passed in the practice run. No owner waiver is needed or recorded.
