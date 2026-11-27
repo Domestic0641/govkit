@@ -39,7 +39,11 @@ Observed on 2026-11-27:
   run has ended. A second `--detach` while a run is going reports that run and
   starts nothing.
 - check-all holds the shared host test lock for the whole run, so a second
-  heavy run waits instead of competing for the cores.
+  OSGK heavy run waits instead of competing for the cores. Each unit is
+  stopped after 600 s and the whole run after 15 minutes; either limit
+  releases the lock. The owner approved this departure from the kit's
+  "releases the lock between groups" rule on 2026-11-27 (Plan Review round 1,
+  decision A), because check-all's units run at the same time.
 - `complete:<groups>` passes `--only=<groups>`, so the named groups are the
   only ones that run.
 - One short guidance paragraph in `openspec-kit2/README.md` and
@@ -52,10 +56,16 @@ and must print its result line.
 
 ## Outcome
 
-check-all stays a complete check but finishes in about 2 minutes on a quiet
-4-core host, can be started and followed within the agent tool-call limit, and
-does not run at the same time as other heavy test runs. K2 can then merge
-`main` and finish.
+check-all stays a complete check but finishes in about 3 minutes on a quiet
+4-core host (the parallel phase plus check-execute's alone time). It can be
+started and followed within the agent tool-call limit. It does not run at the
+same time as other OSGK heavy runs that take the host test lock. Runs from
+other projects (for example dagster pytest or pbi-tools) are not coordinated
+by the lock; for those, the existing rule to check the load first still
+applies. K2 can then merge `main` and finish.
+
+Owner decisions B and D of Plan Review round 1 (2026-11-27) set this wording,
+replacing "about 2 minutes" and "other heavy test runs".
 
 ## Capabilities
 
@@ -111,5 +121,8 @@ accepted requirement or scenario changes (`skip_specs: true`).
 - Larger (budgets, testing rules, area selection): rejected for now. These need
   roadmap decisions and would delay K2.
 - Retained complexity: per-group processes fix the serial run time; `--detach`
-  fixes the tool-call cut-off; the host lock fixes the stacked heavy runs. Each
-  answers one observed cause.
+  fixes the tool-call cut-off; the host lock (with its time limits) fixes
+  stacked OSGK heavy runs. Each answers one observed cause. check-interface
+  runs whole because its group 9 checks the output of the other groups.
+  Plan Review round 1 added no new work, apart from the guidance live check
+  (decision C).

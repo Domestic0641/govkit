@@ -25,4 +25,11 @@ Expected Change Update coverage: bounded, in this session.
 
 ### Pending owner decision
 
-Questions A–D were put to the owner on 2026-11-27. Plan Review is not stable until the owner answers.
+Questions A–D were put to the owner on 2026-11-27, with these recommendations:
+
+- **A.** Hold the lock for the whole run, with a 600 s limit per unit and a 15-minute limit per run. Either limit releases the lock.
+- **B.** Narrow the outcome to OSGK heavy runs, and keep the load check for every other run.
+- **C.** One short live check of the guidance.
+- **D.** A target of about 3 minutes on a quiet host. A run over 4 minutes triggers the reconsideration note.
+
+Owner answer: "Ok appprve" (2026-11-27). This approves all four recommendations as stated and keeps execution approved. Correction route: Change Update, bounded, in this session.
