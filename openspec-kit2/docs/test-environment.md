@@ -94,8 +94,11 @@ Run these from `openspec-kit2/`. `<T>` is the destination folder.
 Climb this ladder in order, and do not start a step until the one before
 it passes:
 
-1. K's checkers: `node bin/check-all.mjs` (every checker, in parallel; the
-   rule for running only some is in K's `README.md`, "Which checkers to run").
+1. K's checkers: `node bin/check-all.mjs --detach`, then `node bin/check-all.mjs
+   --status` until it prints the summary (every checker, every group in
+   parallel; the rule for running only some is in K's `README.md`, "Which
+   checkers to run"). Run one at a time: it holds the host test lock, but
+   other projects' runs do not take it, so check `uptime` first.
 2. `node bin/test-env.mjs check --dest <T>`.
 3. A rehearsal of the driver with no model, against a stand-in for
    `paseo` and a scratch test environment. It must write every record the
