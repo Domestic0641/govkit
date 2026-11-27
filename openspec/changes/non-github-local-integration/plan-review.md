@@ -275,3 +275,15 @@ The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef1
 - **"A".** When the owner names the target outright, the session asks no question. It hands off and then tells the owner in one line which session and workspace it started.
 - When the session had to ask which target, that question names the new session, its workspace and its pair, and the yes covers the launch.
 - This confirms D10 as amended (amendment 4 from review 3.7r2). Task 3.7 may start.
+
+### The owner's answer on the live proof (2026-11-27)
+
+- **"A".** First, Fable 5.2 low reviews the build read-only (task 3.7b). Then one end-to-end live run replaces the three live tests.
+- **The run:** in `~/Dev/alpha-notes`, an idea is started in the project's own workspace and carried through to a merged change. It checks:
+  - the hand-off to `idea <slug>`;
+  - the rename to `change <name>`;
+  - the worker joining the planner's workspace, with no third;
+  - the archive at close;
+  - the project's own workspace unchanged;
+  - exactly one labelled planner.
+- **Dropped,** unless 3.7b finds the no-model cases too weak there: the separate tests for a second session in the idea workspace, and for both close orders.
