@@ -1,5 +1,7 @@
-# measured at 55f283067 (2026-11-27): 88 portable
-# actions:7 and complete:15 were tried and taken out again: they fail in a real run (task 4.1's record)
+# measured at f1fae98 (2026-11-27): 112 portable
+# 88 were measured at 55f283067 by task 3.2’s four-run parity; the other 22 groups and the two whole units (check-interface,
+# check-execute) were measured again after task 5.2 gave the laptop copy a repository and task 5.3 fixed the fixtures that
+# needed this host: two passes on each host, all passing. actions:7 and complete:15 were tried and taken out once (task 4.1).
 actions:1
 actions:10
 actions:11
@@ -14,17 +16,33 @@ actions:19
 actions:2
 actions:20
 actions:21
+actions:22
+actions:23
 actions:24
+actions:25
+actions:26
+actions:27
+actions:28
 actions:29
+actions:3
+actions:30
+actions:31
+actions:4
 actions:5
 actions:6
+actions:7
 actions:8
+actions:9
 complete:1
 complete:10
 complete:11
 complete:12
 complete:13
 complete:14
+complete:15
+complete:16
+complete:17
+complete:18
 complete:19
 complete:2
 complete:20
@@ -41,6 +59,8 @@ complete:6
 complete:7
 complete:8
 complete:9
+execute
+interface
 records:1
 records:10
 records:11
@@ -57,8 +77,11 @@ records:42
 records:5
 records:6
 records:7
+records:8
 records:9
+session:1
 session:10
+session:11
 session:12
 session:13
 session:14
@@ -77,8 +100,11 @@ session:25
 session:26
 session:27
 session:28
+session:29
 session:3
 session:30
+session:31
+session:32
 session:33
 session:34
 session:35

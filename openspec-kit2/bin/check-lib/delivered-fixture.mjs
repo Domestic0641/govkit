@@ -8,6 +8,10 @@ import * as A from '../lib/session-adapter.mjs';
 import * as D from '../lib/delivery.mjs';
 import * as AC from '../action.mjs';
 
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group builds what
+// it reads). A shebang that asked `env` for node broke wherever node is installed outside the default PATH.
+const SHEBANG = `#!${process.execPath}`;
+
 export function deliveredFixtures(TMP) {
   const GENV = {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
   const G = (repo, args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: GENV});
@@ -17,7 +21,7 @@ export function deliveredFixtures(TMP) {
     mkdirSync(dir, {recursive: true});
     const data = join(dir, 'openspec.json'), bin = join(dir, 'openspec'), log = join(dir, 'calls.log');
     writeFileSync(data, JSON.stringify({version: '1.14.1', status: {}, list: {changes: []}, apply: {}, fail: {}, ...cfg}));
-    writeFileSync(bin, `#!/usr/bin/env node
+    writeFileSync(bin, `${SHEBANG}
   const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
   fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
   if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}

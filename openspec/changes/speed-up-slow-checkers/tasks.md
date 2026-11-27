@@ -125,14 +125,14 @@ remote-test is read, not edited. Runs go one at a time (design D5).
 
 ## 5. Change Review round 1 corrections and phase 2 completion (design D3, D4, D6)
 
-- [ ] 5.1 In `check-all.mjs`, print when each part ended (D3) and return
+- [x] 5.1 In `check-all.mjs`, print when each part ended (D3) and return
   each laptop unit's real result line, matched here (Finding 5). Correct
   `evidence.md` 4.1: the laptop part sets the length (Finding 1).
   Proof: a run summary with both end times in `evidence.md`.
-- [ ] 5.2 Add the git bundle (D6). Prove it: an offloaded run of records:8
+- [x] 5.2 Add the git bundle (D6). Prove it: an offloaded run of records:8
   passes on the laptop, and `.offload/` is gone afterwards.
   Proof: output in `evidence.md`.
-- [ ] 5.3 Make every group portable (D4). For each group not on the list:
+- [x] 5.3 Make every group portable (D4). For each group not on the list:
   the diagnostic laptop run and its cause, the before-inventory, the fix,
   the after-inventory and diff review, then two passes on each host and its
   line added. A group whose claim needs this host is escalated to Plan
@@ -143,7 +143,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   each with its cause, inventories and diff review, until D4's done rule
   holds. Record the alone times before and after, and per-part end times.
   Proof: `evidence.md`.
-- [ ] 5.5 Two offloaded full runs as in task 3.5. Record every eligible
+- [x] 5.5 Two offloaded full runs as in task 3.5. Record every eligible
   attempt and its outcome beside the claim; an eligible failure counts
   against it and is diagnosed (including `interface 3` at load 2.92).
   Proof: all attempts and both passing summaries in `evidence.md`.
@@ -151,7 +151,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
   pass rule. A failure goes to Plan Review.
   Proof: transcript and commands in `evidence.md`.
-- [ ] 5.7 Remove `~/work/s7clone`, `~/work/s7stale` and `~/work/s8clone` on
+- [x] 5.7 Remove `~/work/s7clone`, `~/work/s7stale` and `~/work/s8clone` on
   the laptop, and any scratch folder 5.2–5.6 create, through remote-test's
   SSH host.
   Proof: a listing in `evidence.md`.

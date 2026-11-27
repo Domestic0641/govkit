@@ -13,6 +13,9 @@ import {spawnSync, spawn} from 'node:child_process';
   writeFileSync(f, testActionSection(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'framework.md'), 'utf8'))); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
   process.on('exit', () => rmSync(d, {recursive: true, force: true})); }
 
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
+// builds what it reads).
+const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-session-'));
@@ -49,7 +52,7 @@ export function stubPaseo(dir, agents = {}) {
   mkdirSync(dir, {recursive: true});
   const data = join(dir, 'agents.json'), log = join(dir, 'calls.log'), bin = join(dir, 'paseo');
   writeFileSync(data, JSON.stringify(agents));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);fs.appendFileSync(${JSON.stringify(log)},JSON.stringify(a)+'\\n');
 const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
 if(d.__fail&&a[0]===d.__fail){console.error('stub failure');process.exit(1)}
@@ -470,7 +473,7 @@ await group(8, 'test-env: the three commits, its own checks, the same ids in ano
   const at = g(src, 'rev-parse', 'HEAD').stdout.trim(), srcStatus = () => g(src, 'status', '--porcelain').stdout + g(src, 'rev-parse', 'HEAD').stdout;
   const before = srcStatus();
   const piDir = join(TMP, 'g8-pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
-  const stub = join(TMP, 'g8-paseo'); writeFileSync(stub, `#!/usr/bin/env node
+  const stub = join(TMP, 'g8-paseo'); writeFileSync(stub, `${SHEBANG}
 const a=process.argv.slice(2).join(' ');
 if(a==='project ls --json'){console.log(JSON.stringify([{projectId:'prj_t',path:${JSON.stringify(dests[0])}}]));process.exit(0)}
 if(a==='workspace ls --json'){console.log(JSON.stringify([{workspaceId:'wks_t',cwd:${JSON.stringify(dests[0])}}]));process.exit(0)}
@@ -631,7 +634,7 @@ export function raceHarness(dir, {delayMs = 150, providers = [{provider: 'pi', s
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'data.json'), bin = join(dir, 'paseo');
   writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers, models: RACE_MODELS}));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs'),path=require('path');const a=process.argv.slice(2);const F=${JSON.stringify(file)},LK=F+'.lock';
 const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
 if(a[0]==='run'||(a[0]==='ls'&&a.includes('--label')))nap(${delayMs});
@@ -1056,7 +1059,7 @@ export function dispatchHarness(dir) {
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'state.json'), calls = join(dir, 'calls.jsonl'), bin = join(dir, 'paseo');
   writeFileSync(file, JSON.stringify({agents: {}})); writeFileSync(calls, '');
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));
 fs.appendFileSync(${JSON.stringify(calls)},JSON.stringify({a,result:!!process.env.DISPATCH_RESULT&&fs.existsSync(process.env.DISPATCH_RESULT)})+'\\n');
 const save=()=>fs.writeFileSync(F,JSON.stringify(d));const out=x=>console.log(typeof x==='string'?x:JSON.stringify(x));const ag=Object.values(d.agents);
@@ -1531,7 +1534,11 @@ await group(29, 'the default branch: no remote, a remote with no HEAD, the prima
   expect(p, r.ref === 'main' && r.from === `the primary checkout ${a}`, `no remote, from a worktree on change/x: ${JSON.stringify(r)}`);
   expect(p, GS.defaultRef(a) === 'main', 'defaultRef does not give the same answer');
   // a remote with no HEAD ref: the same; once the remote HEAD is set, it wins
-  const b = mk('nohead'), bare = join(TMP, 'g29-bare.git'); g(TMP, 'init', '-q', '--bare', bare); g(b, 'remote', 'add', 'origin', bare); g(b, 'push', '-q', 'origin', 'main'); g(b, 'fetch', '-q', 'origin');
+  const b = mk('nohead'), bare = join(TMP, 'g29-bare.git'); g(TMP, 'init', '-q', '--bare', bare);
+  // The case is "a remote with no HEAD ref": the bare repository's HEAD names a branch it does not have, so the case holds
+  // whatever the host's init.defaultBranch is (with `main` as the default, pushing main would give it a HEAD).
+  g(bare, 'symbolic-ref', 'HEAD', 'refs/heads/no-such-default');
+  g(b, 'remote', 'add', 'origin', bare); g(b, 'push', '-q', 'origin', 'main'); g(b, 'fetch', '-q', 'origin');
   r = take(b);
   expect(p, r.ref === 'main' && r.from === `the primary checkout ${b}`, `a remote with no HEAD: ${JSON.stringify(r)}`);
   g(b, 'remote', 'set-head', 'origin', 'main'); r = take(b);

@@ -11,6 +11,9 @@ import {spawnSync} from 'node:child_process';
 import {format} from 'node:util';
 import * as SO from './lib/session-ops.mjs';
 
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
+// builds what it reads).
+const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-interface-'));
@@ -38,7 +41,7 @@ export function stubPaseo(dir, data = {}) {
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'data.json'), log = join(dir, 'calls.log'), bin = join(dir, 'paseo');
   writeFileSync(file, JSON.stringify({agents: {}, projects: [], workspaces: [], providers: [{provider: 'pi', status: 'available'}], models: MODELS, runs: 0, ...data}));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);fs.appendFileSync(${JSON.stringify(log)},JSON.stringify(a)+'\\n');
 const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));const save=()=>fs.writeFileSync(F,JSON.stringify(d));
 const AD=require('path').join(require('path').join(process.env.HOME||'/nonexistent','.paseo'),'agents','stub');const files=()=>{if(!process.env.HOME||process.env.HOME===${JSON.stringify(REAL_HOME)}||process.env.PASEO_HOME)return;try{fs.mkdirSync(AD,{recursive:true});for(const x of Object.values(d.agents))fs.writeFileSync(require('path').join(AD,x.id+'.json'),JSON.stringify({id:x.id,workspaceId:x.workspace||null,archivedAt:x.archived?'2026-01-01T00:00:00Z':null}))}catch{}};files();process.on('exit',files);
@@ -691,6 +694,9 @@ await group(8, 'the overview: two ideas and two changes, the status from the led
     props: Object.fromEntries(cat.def(record, kind).props.map(q => [q.name, q.values[0] ?? 'v'])), ...extra});
   const put = (branch, path, text) => { g(repo, 'checkout', '-q', branch); mkdirSync(join(repo, dirname(path)), {recursive: true}); writeFileSync(join(repo, path), text); g(repo, 'add', '.'); g(repo, 'commit', '-qm', `add ${path}`); g(repo, 'checkout', '-q', 'main'); };
   g(repo, 'worktree', 'remove', '--force', w.repo.wt);
+  // "no default branch" needs no origin/HEAD either: a host whose init.defaultBranch is main gives the bare remote a HEAD
+  // of its own, and the fetch then records origin/HEAD (design D4: the group builds the state it reads).
+  if (spawnSync('git', ['-C', repo, 'symbolic-ref', '-q', 'refs/remotes/origin/HEAD']).status === 0) g(repo, 'remote', 'set-head', 'origin', '--delete');
   const onBranch = g(repo, 'symbolic-ref', '--short', 'HEAD').stdout.trim(); g(repo, 'checkout', '-q', '--detach');   // R2b D2.9: a detached primary checkout gives no default
   let r = w.op('anyone', ['find'], repo);
   expect(p, r.status === 1 && /^records-unreadable \(stop\): .*default branch unknown/.test(r.err), `no default branch: ${first(r)}`);

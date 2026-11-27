@@ -12,14 +12,17 @@
 //   One run at a time: the run holds the host test lock, a unit is stopped after 600 s and the run after 15 minutes
 //   of holding it (waiting for the lock is not counted); a limit stops the unit and the processes it started.
 //   --offload runs the units listed in bin/check-all-portable.txt on the home laptop through remote-test, at the same
-//   time as the rest here, and prints `[laptop]` and the counts for each host (design D2, D3). It is opt-in: without it
+//   time as the rest here, and prints `[laptop]`, the counts for each host and when each part ended (design D2, D3).
+//   A laptop unit's result line is the laptop's own, matched here by the same rule as a local one. It is opt-in: without it
 //   nothing changes, and it never covers the release or integration checks. A laptop that is asleep, busy or broken
 //   falls back to this host with a `note:` line; a unit that fails on the laptop is rerun here, and its local result
 //   counts. The list is taken from this worktree by task 3.2's parity runs, so a group missing from it runs here.
-//   --offload-child, --offload-nonce and --offload-run-limit are the remote half, passed by the parent; they are not
-//   for direct use.
+//   --offload-child, --offload-nonce, --offload-run-limit, --offload-bundle and --offload-branch are the remote half,
+//   passed by the parent; they are not for direct use. The bundle gives the laptop's copy a repository: remote-test
+//   copies `.git` only when it is a folder, and a worktree's is a file, so the child builds one from the parent's bundle,
+//   with this branch checked out and `main` beside it (design D6).
 import {readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync, openSync, closeSync, rmSync} from 'node:fs';
-import {join, dirname, relative} from 'node:path';
+import {join, dirname, relative, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn, execFileSync} from 'node:child_process';
 import {cpus, availableParallelism, loadavg, homedir, hostname} from 'node:os';
@@ -41,6 +44,10 @@ const REPO = dirname(KIT);
 const PORTABLE = join(bin, 'check-all-portable.txt');
 const OFFLOAD_DIR = join(REPO, '.remote-test');
 const OFFLOAD_FILE = join(OFFLOAD_DIR, 'check-all.json');
+// The git bundle that gives the laptop's copy a repository (design D6). `.offload/` is deliberately not ignored: it has
+// to be an untracked file for remote-test to copy it.
+const OFFLOAD_BUNDLE_DIR = join(REPO, '.offload');
+const OFFLOAD_BUNDLE = join(OFFLOAD_BUNDLE_DIR, 'kit.bundle');
 // remote-test's own host, in its default, needed only for the run limit's pkill (design D3).
 const LAPTOP = process.env.REMOTE_TEST_HOST || 'runner@jonathon-wsl';
 // The name for the laptop: its copy of the checkout sits at another path and has its own node, so the child is named by
@@ -74,6 +81,8 @@ checkers.push({name: 'trace', args: [join(bin, 'trace.mjs'), 'check']});
 const byName = new Map(checkers.map(c => [c.name, c]));
 
 function refuse(msg) { console.error(`check-all: ${msg}`); process.exit(2); }
+// A unit's result line: `ok  12. …` or `FAIL 12. …`. One pattern decides for a line from either host (design D3).
+const RESULT_LINE = /^(ok  |FAIL) +(\d+)\. /;
 
 function readStatus() {
   try { return JSON.parse(readFileSync(STATUS, 'utf8')); } catch { return null; }
@@ -111,7 +120,7 @@ function printStatus() {
 
 const argv = process.argv.slice(2);
 let jobs = null, detach = false, status = false, offload = false;
-let offloadChild = null, offloadNonce = null, offloadRunLimit = null;
+let offloadChild = null, offloadNonce = null, offloadRunLimit = null, offloadBundle = null, offloadBranch = null;
 const wanted = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--jobs') {
@@ -125,6 +134,8 @@ for (let i = 0; i < argv.length; i++) {
   if (argv[i].startsWith('--offload-child=')) { offloadChild = argv[i].slice(16); continue; }
   if (argv[i].startsWith('--offload-nonce=')) { offloadNonce = argv[i].slice(16); continue; }
   if (argv[i].startsWith('--offload-run-limit=')) { offloadRunLimit = Number(argv[i].slice(20)); continue; }
+  if (argv[i].startsWith('--offload-bundle=')) { offloadBundle = argv[i].slice(17); continue; }
+  if (argv[i].startsWith('--offload-branch=')) { offloadBranch = argv[i].slice(17); continue; }
   const [name, list] = argv[i].split(':');
   const c = byName.get(name);
   if (!c) refuse(`no checker named "${name}" (have: ${[...byName.keys()].join(', ')})`);
@@ -176,6 +187,42 @@ if (offloadChild) {
   if (hostname() === offloadChild) { console.log('offload-child: not on the laptop'); process.exit(75); }
   offload = false;
   if (Number.isFinite(offloadRunLimit) && offloadRunLimit > 0) RUN_LIMIT_MS = offloadRunLimit * 1000;
+  if (offloadBundle) ensureOffloadRepo(offloadBundle, offloadBranch);
+}
+
+// --offload-bundle gives the laptop's copy a repository (design D6): remote-test copies `.git` only when it is a
+// folder, and a worktree's is a file, so the copy arrives without one. The repository is built only when it is missing
+// or at another commit than the bundle's. It is left in place: the next run finds it at the same commit.
+function ensureOffloadRepo(bundleRel, branch) {
+  const bundle = join(REPO, bundleRel);
+  let heads = [];
+  try {
+    heads = execFileSync('git', ['bundle', 'list-heads', bundle], {cwd: REPO, encoding: 'utf8'}).split('\n')
+      .map(l => l.trim().split(/\s+/)).filter(p => p[1]?.startsWith('refs/heads/'));
+  } catch { console.log('offload-child: no readable bundle; the laptop copy keeps whatever repository it has'); return; }
+  const own = heads.find(([, ref]) => ref === `refs/heads/${branch}`);
+  if (!own) return;
+  const local = ref => { try { return execFileSync('git', ['rev-parse', ref], {cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); } catch { return null; } };
+  const fresh = !local('HEAD');
+  // Nothing to do when every head in the bundle is already this copy's, and HEAD is this branch (the next run's common case).
+  if (!fresh && local(own[1]) === own[0] && heads.every(([sha, ref]) => local(ref) === sha)) return;
+  const git = args => execFileSync('git', args, {cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+  try {
+    if (fresh) git(['init', '-q']);
+    // Each head is fetched to a side ref and moved with update-ref: a fetch straight into the checked-out branch is refused.
+    for (const [sha, ref] of heads) {
+      const side = `refs/offload/${ref.slice('refs/heads/'.length)}`;
+      git(['fetch', '-q', '--no-tags', bundle, `+${ref}:${side}`]);
+      git(['update-ref', ref, sha]);
+      git(['update-ref', '-d', side]);
+    }
+    git(['symbolic-ref', 'HEAD', own[1]]);
+    // The index is filled from HEAD, so the synced files show the same changes here as in this checkout.
+    git(['read-tree', 'HEAD']);
+    console.log(`offload-child: the laptop copy is a repository at ${own[0].slice(0, 12)} (${own[1]}${fresh ? ', built from the bundle' : ', updated'})`);
+  } catch (e) {
+    console.log(`offload-child: could not build a repository from the bundle: ${String(e.message).split('\n')[0]}`);
+  }
 }
 
 // --jitless keeps the checker's own memory small (about 130 MB against 210 MB), and every git or node it spawns forks from that
@@ -206,7 +253,7 @@ function runUnit(u) {
       let nl;
       while ((nl = buf.indexOf('\n')) >= 0) {
         const text = buf.slice(0, nl); buf = buf.slice(nl + 1);
-        const m = /^(ok  |FAIL) +(\d+)\. /.exec(text);
+        const m = RESULT_LINE.exec(text);
         const now = Date.now();
         lines.push({text, group: m ? Number(m[2]) : null, secs: m ? (now - last) / 1000 : null});
         if (m) last = now;
@@ -266,6 +313,9 @@ const results = [];
 // --offload's state: the units for the laptop, the child's process, the nonce its result file must carry, and the notes
 // the summary prints afterwards (design D2, D3).
 let remoteUnits = [], localUnits = units, nonce = null, remoteChild = null;
+// When each part ended, counted from the run's start (design D3): this host's part after its last unit, the laptop's
+// when remote-test returned, so its sync and start-up are included. The summary prints them.
+let hereEndedAt = null, laptopEndedAt = null;
 const notes = [];
 
 // --offload splits the units by the measured list and clears the laptop's result file here first, so the file read back
@@ -356,20 +406,49 @@ if (offload && remoteUnits.length) {
   // The child's own limit is what is left of this run, so an orphan cannot outlive the parent even if the pkill below
   // never lands (design D3). It is never rounded up.
   const remaining = Math.max(1, Math.round((RUN_LIMIT_MS - (Date.now() - limitStartedAt)) / 1000));
+  // A git bundle of this checkout's HEAD, so the laptop's copy has a repository (design D6). A checkout that cannot
+  // write one still offloads; the units that need git then fall back through the laptop-only rerun.
+  let bundleArgs = [];
+  try {
+    const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {cwd: REPO, encoding: 'utf8'}).trim();
+    const head = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: REPO, encoding: 'utf8'}).trim();
+    // The bundle is 60 MB and remote-test copies it whole, so it is written and sent only when the laptop's copy is not
+    // already at this commit (design D6). One cheap ssh asks; a copy that cannot answer gets the bundle.
+    let remoteHead = '';
+    try {
+      remoteHead = execFileSync('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', LAPTOP,
+        `git -C ~/work/${basename(REPO)} rev-parse HEAD 2>/dev/null`], {timeout: 10000, encoding: 'utf8'}).trim();
+    } catch { /* no answer: send the bundle */ }
+    if (remoteHead === head) {
+      bundleArgs = [`--offload-branch=${branch}`];
+    } else {
+      // The branch's head, and `main` when this checkout has one: a group may compare a file with main's copy.
+      const refs = [`refs/heads/${branch}`];
+      try { execFileSync('git', ['rev-parse', '--verify', '--quiet', 'refs/heads/main'], {cwd: REPO, stdio: 'ignore'}); refs.push('refs/heads/main'); } catch { /* no main here */ }
+      mkdirSync(OFFLOAD_BUNDLE_DIR, {recursive: true});
+      execFileSync('git', ['bundle', 'create', OFFLOAD_BUNDLE, ...refs], {cwd: REPO, stdio: 'ignore'});
+      bundleArgs = [`--offload-bundle=${relative(REPO, OFFLOAD_BUNDLE)}`, `--offload-branch=${branch}`];
+    }
+  } catch (e) {
+    notes.push(`note: the git bundle for the laptop's copy could not be written (${String(e.message).split('\n')[0]})`);
+    try { rmSync(OFFLOAD_BUNDLE_DIR, {recursive: true, force: true}); } catch { /* nothing to delete */ }
+  }
   const kid = spawn('remote-test',
-    ['--cmd', 'node', SELF_REL, `--offload-child=${hostname()}`, `--offload-nonce=${nonce}`, `--offload-run-limit=${remaining}`, '--jobs', '16', ...remoteUnits.map(u => u.key)],
+    ['--cmd', 'node', SELF_REL, `--offload-child=${hostname()}`, `--offload-nonce=${nonce}`, `--offload-run-limit=${remaining}`, ...bundleArgs,
+      '--jobs', '16', ...remoteUnits.map(u => u.key)],
     {cwd: REPO, env: {...process.env, REMOTE_TEST_FORCE: '1'}, detached: true, stdio: ['ignore', 'pipe', 'pipe']});
   remoteChild = kid;
   // remote-test's own output goes into this run's log, so a fallback's reason is visible there.
   kid.stdout.on('data', c => process.stderr.write(c));
   kid.stderr.on('data', c => process.stderr.write(c));
   remoteDone = new Promise(resolve => {
-    const settle = (code, signal) => resolve({code, signal});
+    const settle = (code, signal) => { laptopEndedAt = Date.now(); resolve({code, signal}); };
     kid.on('close', settle);
     kid.on('error', e => { process.stderr.write(`FAIL could not start remote-test: ${e.message}\n`); settle(null, 'spawn-error'); });
   });
 }
 await drain();
+if (localUnits.length) hereEndedAt = Date.now();
 
 // The laptop's part is read back from its own file, never from its output (design D2): remote-test's exit 0 or 1 and
 // the file's nonce are the whole validity rule. Anything else is a fallback, including a stale file left there.
@@ -384,6 +463,8 @@ if (offload && remoteUnits.length) {
   }
   if (!reason && (!file || file.nonce !== nonce)) reason = 'the result file is stale: its nonce is not this run\'s';
   try { rmSync(OFFLOAD_FILE, {force: true}); } catch { /* nothing to delete */ }
+  // The bundle has done its work once the laptop's answer is back (design D6).
+  try { rmSync(OFFLOAD_BUNDLE_DIR, {recursive: true, force: true}); } catch { /* nothing to delete */ }
   const rerun = [];
   if (reason) {
     notes.push(`note: offload fell back to this host (${reason})`);
@@ -394,8 +475,10 @@ if (offload && remoteUnits.length) {
     for (const u of remoteUnits) {
       const e = byKey.get(u.key);
       const lines = (e?.failLines ?? []).map(f => ({text: f.text, group: null, secs: null}));
-      // A laptop unit's result line carries the unit's own time, so it prints like a local one with its `[laptop]` mark.
-      if (e && e.resultLine && e.group !== null) lines.push({text: `ok  ${e.group}.`, group: e.group, secs: e.secs ?? null});
+      // The laptop returns its unit's own result line. It is matched here with the rule every local unit's line gets
+      // (design D3): a group unit passes only when a returned line names that group. It prints with the unit's time.
+      const m = typeof e?.resultLine === 'string' ? RESULT_LINE.exec(e.resultLine) : null;
+      if (m) lines.push({text: e.resultLine, group: Number(m[2]), secs: e.secs ?? null});
       finished.push({unit: u, code: e ? e.code : 1, lines, secs: e ? e.secs : 0, host: 'laptop'});
     }
     for (const r of finished) printResult(r);
@@ -406,6 +489,7 @@ if (offload && remoteUnits.length) {
   if (rerun.length && !runTimedOut) {
     queue.push(...rerun);
     await drain();
+    hereEndedAt = Date.now();
     if (!reason) {
       for (const u of rerun) {
         const here = results.filter(r => r.unit === u);
@@ -450,6 +534,10 @@ for (const [name, list] of [...byChecker].sort((a, b) => a[0].localeCompare(b[0]
 if (offload) {
   const onLaptop = results.filter(r => r.host === 'laptop').length;
   out.push(`hosts: ${results.length - onLaptop} unit(s) here, ${onLaptop} on the laptop`);
+  // When each part ended, from the run's start; the laptop's includes remote-test's sync and start-up (design D3).
+  const ended = t => `${((t - t0) / 1000).toFixed(1)} s`;
+  out.push(`parts: ${hereEndedAt ? `here ended at ${ended(hereEndedAt)}` : 'here had no units'}, `
+    + `${laptopEndedAt ? `laptop ended at ${ended(laptopEndedAt)}` : 'no remote part ran'}`);
 }
 // The slowest five units, then the total wall time, the core count and the load average at the start (D5).
 const slowest = [...results].sort((a, b) => b.secs - a.secs).slice(0, 5);
@@ -480,7 +568,8 @@ if (offloadChild) {
       group: r.unit.group,
       secs: Math.round(r.secs * 10) / 10,
       code: r.code,
-      resultLine: r.unit.group === null || r.lines.some(l => l.group === r.unit.group),
+      // The unit's own result line, verbatim: the parent matches it here with the same rule as its own units (D3).
+      resultLine: r.lines.find(l => l.group !== null && l.group === r.unit.group)?.text ?? null,
       failLines: r.lines.filter(l => l.text.startsWith('FAIL')).map(l => ({text: l.text})),
     })),
   };

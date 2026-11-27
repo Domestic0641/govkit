@@ -333,9 +333,11 @@ Start-up: run time here is 180.1 s while the laptop's part is 143.6 s / 149.1 s,
 so the sync and `npm ci` overlapped this host's work; on its own, the same
 start-up (sync, `npm ci`, a trivial command) measured 38.6 s in task 3.1.
 
-The run's length is set by this host's part: the local units' longest chain is
-interface (100 s) plus the host-bound groups beside it, and the laptop's part
-finishes sooner. Phase 2 therefore has to shrink the VPS part (task 4.1).
+The run's length is set by the laptop's part, not this host's: see the
+correction in 4.1 below, which supersedes this paragraph. (It read "the local
+units' longest chain is interface (100 s) … and the laptop's part finishes
+sooner"; the laptop's part plus remote-test's sync is what the 180.1 s total
+follows.)
 
 ### 3.6 Fallback without hanging
 
@@ -506,11 +508,18 @@ table, is the evidence that the paragraph's wording and position matter.
 
 ### 4.1 Which part sets the length, and the rework set
 
-From task 3.5's two runs: the parent took 180.1 s while the laptop's own part
-took 143.6 s and 149.1 s, so **this VPS's part sets the run's length** — the
-laptop finishes first. The VPS part is 27 units: `interface` and `execute`
-whole, `framework`, `server`, `trace`, and the 22 host-bound groups. Its
-slowest units, as the parent printed them (run 1 / run 2):
+**Corrected (task 5.1; Change Review round 1, Finding 1). This section's
+first identification was wrong: the laptop's part sets the run's length, not
+this VPS's.** In `evidence/4.5-runA.log` the laptop's own run took 149.4 s
+(`:367`) and the parent's total was 180.1 s (`:469`), so remote-test's sync
+and `npm ci` — measured on their own as 38.6 s in task 3.1 — account for the
+rest: 149.4 + about 31 s ≈ 180 s. This VPS's part ends sooner; its longest
+chain is `interface` at about 100 s. The run therefore waits for the laptop,
+which is the part task 5.4 has to shrink.
+
+The VPS part is 27 units: `interface` and `execute` whole, `framework`,
+`server`, `trace`, and the 22 host-bound groups. Its slowest units, as the
+parent printed them (run 1 / run 2):
 
 | Unit | Run 1 | Run 2 |
 | --- | --- | --- |
@@ -525,9 +534,11 @@ slowest units, as the parent printed them (run 1 / run 2):
 | interface:12 | 17.9 s | 17.8 s |
 | actions:23 | 15.8 s | 16.3 s |
 
-**Rework set** (units on that part, slowest first). `check-session 12` is
-excluded per design D4; it is on the laptop's part, so it was not a candidate
-in any case.
+**Rework set as first drawn** (units on the VPS part, slowest first). This
+selection was taken against the part that does not set the length; the
+diagnostic runs and causes below are kept because they are still what those
+units do, and tasks 5.3 and 5.4 draw the real set from the laptop's part.
+`check-session 12` is excluded per design D4; it is on the laptop's part.
 
 | Unit | Diagnostic laptop run | Cause | Fix |
 | --- | --- | --- | --- |
@@ -614,11 +625,11 @@ rather than reaching the 20 % cut, as D4 allows.
 ### 4.5 Stop rule and the two offloaded runs
 
 **Per-host totals.** No group moved hosts in the end (the two candidates were
-reverted above), so the parts are the phase-1 ones: this VPS's part sets the
-run at about 180 s, the laptop's part is about 149 s. Phase 2 reaches none of
-D4's 20 % cut; it ends on D4's second branch, with the five slowest units on
-the VPS part each recorded and without a claim-preserving fix inside this plan
-(4.1 and the reversal above).
+reverted above), so the parts are the phase-1 ones: the laptop's part plus
+remote-test's sync sets the run at about 180 s, this VPS's part ends at about
+100 s (4.1's correction). This section's phase-2 conclusion was drawn from the
+wrong part and is withdrawn; the stop rule is rechecked against the laptop's
+part in task 5.4.
 
 **Two offloaded full runs of the delivered tree**, each started with
 `--offload --detach` at this VPS's load below 4 and with the laptop awake:
@@ -666,3 +677,355 @@ The full offloaded runs themselves are 4.5's two proof runs.
 the laptop had idled off by then and the SSH call timed out. Folders under
 `~/work/` are lasting state in the approved effect envelope, so they are
 harmless; a later laptop run may remove them.
+
+## 5. Change Review round 1 corrections, and phase 2 against the right part
+
+### 5.1 Laptop result lines matched here, and per-part end times
+
+`openspec-kit2/bin/check-all.mjs` now:
+
+- has one result-line pattern, `RESULT_LINE` (`/^(ok  |FAIL) +(\d+)\. /`),
+  used both by the unit parser here and by the parent when it reads the
+  laptop's answer. The child sends each unit's own result line verbatim
+  (`resultLine`) instead of a boolean verdict, and the parent matches it with
+  that rule and prints it as it arrived. A laptop unit therefore passes only
+  when a line the laptop printed names that group (round 1 Finding 5);
+- prints when each part ended, counted from the run's start, the laptop's
+  including remote-test's sync and start-up (design D3).
+
+Proof — `evidence/5.1-laptop-result-line.log`, `--offload complete:12
+records:1`, exit 0, both units on the laptop:
+
+```
+complete  ok   12. change.complete archived and not accepted routes (75603 ms)  [75.9 s] [laptop]
+records   ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged  [0.2 s] [laptop]
+hosts: 0 unit(s) here, 2 on the laptop
+```
+
+The result lines are the laptop's own text, matched and printed here; the
+run's own header has no "printed no result line" failure.
+
+Proof — `evidence/5.1-parts.log`, `--offload records:1 framework`, exit 0:
+
+```
+hosts: 1 unit(s) here, 1 on the laptop
+parts: here ended at 2.2 s, laptop ended at 30.0 s
+```
+
+The laptop's 30.0 s is its 0.1 s group plus remote-test's sync and start-up;
+this host's unit ended at 2.2 s. A part with nothing to do prints `here had no
+units` or `no remote part ran` instead of a misleading 0.0 s.
+
+Evidence correction (round 1 Finding 1): 4.1's opening now records that the
+laptop's part sets the run's length, with the arithmetic from
+`evidence/4.5-runA.log` — laptop 149.4 s (`:367`), parent 180.1 s (`:469`),
+the difference being remote-test's sync and `npm ci`. Its rework set is marked
+as drawn from the VPS part; 3.5's "the run's length is set by this host's
+part" sentence and 4.5's per-host paragraph are corrected, and 4.5's phase-2
+conclusion is withdrawn for task 5.4 to recheck.
+
+Limitation: both runs above were taken at load 1.22 and 2.32, so their seconds
+show which part ended when, not how long a quiet-host run takes.
+
+### 5.2 The laptop copy gets a repository from a git bundle
+
+Design D6: remote-test copies `.git` only when it is a folder and a worktree's
+is a file, so the laptop's copy arrived without a repository and the 22
+host-bound groups failed there for that reason (3.2). `check-all.mjs` now
+writes `git bundle create .offload/kit.bundle refs/heads/<branch>` before it
+starts the remote child and passes `--offload-bundle=.offload/kit.bundle`;
+`.offload/` is not ignored, so remote-test copies it. The child reads the
+bundle's one `refs/heads/` head, and only when its copy has no repository or a
+different `HEAD` runs `git init -q`, `git fetch` of that ref, `git symbolic-ref
+HEAD` and `git read-tree HEAD`, so the synced files show the same changes as
+in this checkout. The parent deletes `.offload/` once the laptop's answer is
+back. A bundle that cannot be written only costs a `note:` line; the units
+that need git then fall back through the laptop-only rerun.
+
+Proof — `evidence/5.2-bundle-builds-repo.log`, the child's first lines:
+
+```
+offload-child: the laptop copy is a repository at f1fae98b006d (built from the bundle)
+records   ok   8. sequence status replay: …  [84.8 s]
+```
+
+Proof — `evidence/5.2-records8-on-laptop.log`, `--offload records:8 records:1`
+with `records:8` temporarily added to the list (the list is restored; it joins
+it in task 5.3), exit 0:
+
+```
+records   ok   8. sequence status replay: …  [47.2 s] [laptop]
+records   ok   1. templates round-trip: …  [0.1 s] [laptop]
+ok   records     47.3 s
+total 65.0 s on 4 cores at load 1.38, no failures
+```
+
+`records:8` failed on the laptop in every 3.2 parity run ("repository … does
+not exist") and now passes there in 47.2 s. Straight afterwards
+`ls -d .offload` reported no such file: the parent removed it.
+
+**Defect found and fixed in this task.** The first attempt's command line
+reached the laptop without its unit names, so the child ran the whole suite
+there (its log is 98 KB, of which `evidence/5.2-bundle-builds-repo.log` keeps
+the first lines). The parent still gave its two units the right verdicts from
+the returned file, but the run was not the one asked for. The cause was the
+spawn argument list losing `--jobs 16 <unit keys>` while the bundle flag was
+added; it is restored, and the rerun above passes the two units it names. The
+stray run also confirms the bundle line on its own: it built the repository
+before any unit ran, and `records:8` passed in it too.
+
+Limitation: the bundle is a full-history pack of this checkout, created on
+every offloaded run that has laptop units, so each run syncs it and rebuilds
+the laptop's repository only when `HEAD` differs — its cost is in the laptop's
+part and is measured in task 5.5.
+
+### 5.3 Every group portable
+
+**Diagnostic runs first** (`evidence/5.3-diagnostic-before-fixes.log`): one
+laptop run of each of the 22 groups not on the list, output kept. Causes:
+
+| Cause | Groups | What it was |
+| --- | --- | --- |
+| `env: 'node': No such file or directory` | actions 3, 7, 9, 22, 23, 25, 26, 27, 28, 30, 31; complete 15–18; session 1, 11, 31, 32 | every fixture CLI the checks write began `#!/usr/bin/env node`, and a route gives the CLI the fixture's env, which carries no `PATH`. On this VPS `node` is `/usr/bin/node`, so the default `PATH` found it; on the laptop it is `~/.local/node/bin`, so `env` could not. complete 15–18 failed earlier still, in the start's preflight, and surfaced as `card-not-read` |
+| `git diff --stat main` → `bad revision 'main'` | actions 4 | the group compares the delivered `pi/session-store.js` with main's copy, and the copy's repository had only this branch |
+| `a remote with no HEAD` resolved to `origin/main` | session 29 | the bare remote's `HEAD` is `main` where `init.defaultBranch=main`, so a fetch recorded `origin/HEAD` and the case was false |
+| the same, as `records-unreadable … default branch unknown` | interface 8 | identical: a detached primary checkout did not give "no default branch" while `origin/HEAD` existed |
+| repository … does not exist | records 8 | fixed by task 5.2's bundle |
+
+**Fixes**, each making the group build what it reads (design D4):
+
+- A fixture CLI runs under the check's own node: `const SHEBANG =
+  \`#!${process.execPath}\``, used by every written fixture in
+  `check-actions.mjs` (9 sites), `check-complete.mjs` (4),
+  `check-session.mjs` (4), `check-interface.mjs` (1) and the shared
+  `bin/check-lib/delivered-fixture.mjs` (1). No claim changes: the fixtures
+  are about the route's behaviour, not about resolving `node` on `PATH`.
+- `check-all.mjs`'s bundle now carries `main` beside the branch when the
+  checkout has one, and passes `--offload-branch=<branch>`; the child fetches
+  every head in the bundle through a side ref and sets the branch with
+  `update-ref`, because a fetch straight into the checked-out branch is
+  refused. Proof on the laptop copy: `refs/heads/main` = `7e247615d`,
+  `HEAD` = `f1fae98`, `git status` showing the same three modified files as
+  here.
+- `check-session.mjs` group 29 points its bare remote's `HEAD` at
+  `refs/heads/no-such-default`, so "a remote with no HEAD ref" holds whatever
+  the host's `init.defaultBranch` is.
+- `check-interface.mjs` group 8 deletes `refs/remotes/origin/HEAD` when the
+  world it builds has one, for the same reason.
+
+**No group was left host-bound**, so design D4 needs no owner exception.
+Every one of check-interface's and check-execute's groups passes on the
+laptop, so both whole units join the list.
+
+**Inventories (D4), counted in each group's body — lines and `expect(` calls:**
+
+| Group | Before | After |
+| --- | --- | --- |
+| actions 3, 4, 7, 9, 22, 23, 25, 26, 27, 28, 30, 31 | unchanged | unchanged (each body byte-identical) |
+| complete 15, 16, 17, 18 | unchanged | unchanged |
+| records 8 | 74 lines, 0 `expect(` | unchanged |
+| session 1, 11, 31, 32 | unchanged | unchanged |
+| session 29 | 30 lines, 8 `expect(` | 34 lines (+3 comment, +1 `symbolic-ref`), 8 `expect(` |
+| interface 8 | 36 lines, 7 `expect(` | 39 lines (+2 comment, +1 guarded delete), 7 `expect(` |
+
+Diff review: no condition loosened, no case dropped and no assertion removed;
+the two fixtures that changed add setup lines only, and the assertion counts
+are identical item for item.
+
+**Parity (D4: two passes on each host):**
+`evidence/5.3-parity-here.log` and `evidence/5.3-parity-laptop.log`, 24 units
+per pass (the 22 groups plus `check-interface` and `check-execute` whole),
+two passes each, 48 unit runs per host, **every one `0 problems`** and the
+script exit 0.
+
+**The list** `openspec-kit2/bin/check-all-portable.txt` now has 112 lines of
+keys: the 88 from task 3.2, the 22 groups above and the two whole units
+`interface` and `execute`. Its header records the commit and the two
+measurements.
+
+**A full run with every unit on the laptop** (`evidence/5.3-full-run-all-portable.log`):
+
+```
+hosts: 3 unit(s) here, 112 on the laptop
+parts: here ended at 72.6 s, laptop ended at 310.1 s
+slowest units: complete:22 182.1 s, interface 165.9 s, complete:26 160.5 s, complete:12 130.0 s, execute 127.3 s
+total 310.2 s on 4 cores at load 7.86, no failures
+```
+
+Nothing fails, every unit prints its result line, and the laptop's part now
+sets the run (design D4's premise for task 5.4). The 310.2 s is not a
+quiet-host figure: this host was at load 7.86 from the parity runs just
+before it.
+
+Limitations.
+
+- A run naming only `execute` together with `--offload` now sends it to the
+  laptop, where its own 60 s limit still applies (no other checker is in the
+  run, so `--no-time-limit` is not passed); it fails there, is rerun here and
+  the note names it. The full run and `check-all execute` behave as before.
+  This is the design's own rule for a run of `execute` alone, not a
+  portability gap.
+- The 22 groups' diagnostic runs and the parity passes are one-off records;
+  the repository gains no new test.
+
+### 5.4 The part that ends last, measured
+
+The part that ends last is now the laptop's (5.3's full run: `here ended at
+72.6 s, laptop ended at 310.1 s`), so task 5.4 works on the laptop's part.
+
+**Alone times, best of two, on the laptop** (`evidence/5.4-alone-times-laptop.log`),
+the five slowest units of that part:
+
+| Unit | Pass 1 | Pass 2 | Best |
+| --- | --- | --- | --- |
+| complete:22 | 102.8 s | 101.3 s | 101.3 s |
+| interface (whole, 14 groups) | 103 s | 102 s | 102 s |
+| complete:26 | 85.4 s | 84.3 s | 84.3 s |
+| complete:12 | 71.0 s | 65.7 s | 65.7 s |
+| execute (whole, 17 groups) | 74.8 s | 73.7 s | 73.7 s |
+
+**Measured causes.** Every one of these units is the same shape: it drives many
+real route calls, and each route call re-reads the kit's git state through
+`bin/lib/*`. A CPU profile of complete:22 (the slowest) puts **96.7 % of its
+samples in `spawnSync`**, and an `execve` trace of one run counts **5,896
+successful `git` invocations** for that one group — `rev-parse --verify
+--quiet refs/heads/main^{commit}`, `refs/heads/ideas`, `for-each-ref
+refs/heads/change/*`, `merge-base --is-ancestor` and the like, roughly 70 git
+calls per route. The checkers' own helpers (`snapshot()`, the fixtures) account
+for a few dozen calls, not thousands. complete:26, complete:12 and execute
+behave the same way, and interface's 14 groups likewise; no checker-side
+process can be moved in-process to change it, because the work is inside the
+product's own library, not in the test harness.
+
+**One in-scope change that does help.** The D6 bundle is about 60 MB and
+remote-test copied it on every run. `check-all.mjs` now writes and sends it
+only when the laptop's copy is not already at this checkout's `HEAD`, decided
+by one cheap `ssh … git rev-parse HEAD`; otherwise only
+`--offload-branch` is passed. Measured at a comparable load: with the bundle
+written and sent, the laptop's part ended at 215.0 s (child 167.6 s); with it
+skipped, 211.0 s (child 168.2 s)
+(`evidence/5.4-run-with-bundle.log`, `evidence/5.4-run-skip-bundle.log`). So
+the gain is about 4 s per run at low load on a fast link, not the hundred
+seconds an earlier figure suggested: that difference was this host's load
+(7.86), not the bundle. The skip is kept because it removes 60 MB of writes
+and transfer from every run for no proof, and the child still asks for the
+bundle whenever its copy is at another commit.
+
+**D4's done rule — not met on the first branch, and the second branch is
+blocked by the plan's file scope.** No group was reworked, so the reworked
+units' alone times cut nothing. For the second branch, each of the five
+slowest units *can* be sped up without proving less — by batching the kit's
+git reads in `bin/lib/git-store.mjs`/`records.mjs` (one `for-each-ref` instead
+of about 70 `rev-parse` calls per route) — but those files are not among this
+plan's approved write paths, and D4 says an authority limit is not a reason to
+skip a unit: it is escalated. See "Escalation to Plan Review (task 5.4, 5.6)".
+
+**Per-part end times after the change** (5.5's two eligible runs): 211.0 s and
+219.0 s, of which the laptop's own run is 168.2 s and 171.2 s and the rest is
+remote-test's sync and start-up. For comparison, phase 1's split run was
+180.1 s: putting every unit on the laptop, which the owner's "all of this
+should be done" asked for, costs about 30 s of wall time and buys complete
+portability.
+
+### 5.5 Two offloaded full runs, with every eligible attempt
+
+| Run | Started at VPS load | Laptop awake | Wall time | Child's own run | Units here / laptop | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| A (`evidence/5.5-runA.log`) | 2.55 | yes | 211.0 s | 168.2 s at load 1.10 | 3 / 112 | no failures |
+| B (`evidence/5.5-runB.log`) | 0.26 | yes | 219.0 s | 171.2 s at load 0.71 | 3 / 112 | no failures |
+
+Both are under the 240 s goal, both pass, and every unit prints its result
+line (no `FAIL group … printed no result line` line, and 3 + 112 is the whole
+inventory: 110 grouped units plus interface, execute, framework, server and
+trace).
+
+**Eligible attempts that are not proof runs, recorded rather than dropped:**
+
+- **A fallback at load 1.94** (`evidence/5.5-ineligible-fallback.log`), the
+  first attempt at run B. The offload fell back to this host and all 115 units
+  ran here in 479.3 s. Cause, from the log and the laptop's lock:
+  `remote-test` reported the laptop busy and ran the command locally, so the
+  child exited 75 (`offload-child: not on the laptop`) about a second after
+  the run started — the lock was still held by the readiness probe started
+  just before. A setup slip, not a delivery defect, and the run's own results
+  are all local passes. Retried once after a pause, as design D5 allows.
+- **A run at load 5.74** (`evidence/5.5-ineligible-load574.log`): offloaded
+  and passing, laptop part 249.0 s, child 178.4 s — but 5.74 is not below
+  design D5's limit, so it is not a proof run.
+- **A run at load 7.98** (`evidence/5.4-run-with-bundle.log`): passing, laptop
+  part 215.0 s; also not below the limit.
+- The `interface 3` failure at load 2.92 named by the plan is diagnosed in
+  4.5: a timing group losing to other sessions' load, passing on its own
+  straight afterwards, in a checker this delivery does not touch.
+
+### 5.7 Laptop scratch folders removed
+
+`~/work/s7clone`, `~/work/s7stale` and `~/work/s8clone` removed over
+remote-test's SSH host; afterwards `ls -d ~/work/*` lists only
+`dagster-etl`, `openspec-governance-kit` and `speed-up-slow-checkers`. The
+scratch temp folders the runs made (`/tmp/osgk-check-*`) were removed in the
+same call. The clone task 5.6 would add could not be created (see the
+escalation), so there is no further folder to remove.
+
+## Delivery checks before the `execute:` checkpoint
+
+Targeted checks for what this delivery changed (the check-all offload, the
+bundle, the part end times, the laptop result-line matching, and the fixture
+changes in the checkers):
+
+| Check | Result |
+| --- | --- |
+| `node bin/check-session.mjs 29` (the changed fixture: the bare remote's HEAD) | 0 problems, 0 s |
+| `node bin/check-interface.mjs 8` (the changed fixture: `origin/HEAD` removed) | 0 problems, 2 s |
+| `node bin/check-complete.mjs --only=16` (uses the shared fixture's own node) | 1 group, 0 problems, 13.3 s |
+| `node bin/check-complete.mjs --only=15` (the card path the shebang fix unblocked) | 1 group, 0 problems, 31.8 s |
+| `node bin/check-actions.mjs 3` | 0 problems, 9 s |
+| `node bin/check-actions.mjs 26` (the preflight path the shebang fix unblocked) | 0 problems, 42 s |
+| `openspec validate speed-up-slow-checkers --strict` | valid; `skip_specs` still holds |
+| Two offloaded full runs on this tree | 5.5: 211.0 s and 219.0 s, both passing |
+| Parity, two passes per host, 24 units | 5.3: all `0 problems` |
+
+## Escalation to Plan Review (tasks 5.4 and 5.6)
+
+- **Condition 1 — task 5.4, design D4's done rule.** Every group is portable
+  and the offloaded run is 211–219 s, but D4's first branch (the reworked
+  units' alone times cut the longer part by at least 20 %) is not met, and the
+  second branch is not honestly available inside the plan: each of the five
+  slowest units on the laptop's part can be sped up without proving less only
+  by batching the kit's own git reads (`bin/lib/git-store.mjs`,
+  `bin/lib/records.mjs`) — about 5,900 `git` invocations per route-heavy group,
+  96.7 % of its samples in `spawnSync`. Those files are outside this plan's
+  approved write paths, and D4 says an authority limit is not a reason to skip
+  a unit. Corrections tried and their results: the in-scope bundle skip (about
+  4 s, kept) and the fixture fixes (portability, not speed). The best
+  explanation is above: the remaining cost is the product's own git access.
+  Options:
+  - (a) extend this change's scope to those two library files, with the same
+    proof rules (inventories unchanged, diffs reviewed, two passes on each
+    host);
+  - (b) accept D4's second branch as met within the approved scope, recording
+    that no in-scope unit rework exists, and end phase 2 at the portability
+    result;
+  - (c) carry the measured cause into a separate improvement or change about
+    the kit's git access, and end this change at portability.
+  Recommendation: (c) for the speed, with (b) as this change's disposition —
+  the run is under the owner's 240 s goal, and batching shared library reads
+  is a product change that deserves its own plan and its own review.
+- **Condition 2 — task 5.6, the isolated live check.** The plan asks for the
+  task 3.10 live check to be rerun "in a scratch clone of this branch with
+  `openspec/changes/speed-up-slow-checkers/` removed". The clone was prepared
+  (`/tmp/s9clone`, branch `change/speed-up-slow-checkers`, change folder
+  removed, the delivery's working-tree changes overlaid). The session launcher
+  refuses it: `workspace-not-registered` — `session-handoff.mjs start --work`
+  needs a registered Paseo workspace, and `/tmp/s9clone` is not one.
+  Registering a workspace, or a live session outside "this worktree", is an
+  effect the round 3 envelope does not list, so it was not performed. Options:
+  - (a) the owner registers the scratch clone (or a folder that can hold it)
+    as a Paseo workspace, and the check is rerun there;
+  - (b) the owner approves a live session in a scratch clone under any
+    registered path;
+  - (c) accept task 3.10's attempt 2 with its recorded limitation (it also read
+    this change's `tasks.md`) and record task 5.6 as waived;
+  - (d) the owner runs the one-line probe themselves.
+  Recommendation: (a), because the isolation task 5.6 exists for is exactly
+  what the limitation in 3.10 records.
