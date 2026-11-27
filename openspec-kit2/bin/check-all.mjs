@@ -1,27 +1,95 @@
-// Runs the framework's checkers in parallel and reports each group's time. Exit 0 only when every selected checker
-// exits 0 and every requested group printed its result line.
+// Runs every group of every checker as its own process, in parallel, and reports each group's time. Exit 0 only when
+// every selected group exits 0 and prints its result line.
 // `execute` runs alone, after the others, when it is in a run with other checkers.
-// Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>]
-//   <checker> is the short name: actions, records, session, interface, execute, framework, server, trace (every
-//   bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a checker with
-//   a group subset (not framework, server or trace).
-import {readdirSync} from 'node:fs';
+// Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>] [--detach] [--status]
+//   <checker> is the short name: actions, complete, records, session, interface, execute, framework, server, trace
+//   (every bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a
+//   checker that runs its groups separately (not framework, server, trace, interface or execute).
+//   --jobs is the most units at once, by default the number of cores; units start longest first by the times the
+//   previous run saved. --detach starts the run in the background and returns at once, its log and status file in
+//   ~/.cache/osgk-check-all/<key>/; --status prints its progress, or its final summary after it ends.
+//   One run at a time: the run holds the host test lock, a unit is stopped after 600 s and the run after 15 minutes.
+import {readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync, openSync, closeSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
-import {cpus} from 'node:os';
+import {cpus, availableParallelism, loadavg, homedir} from 'node:os';
+import {createHash} from 'node:crypto';
 
 const bin = dirname(fileURLToPath(import.meta.url));
+const KIT = dirname(bin);
+// The seconds each unit took last time, so the longest start first (design D2). It lives outside the repository and is
+// never committed; a subset run merges its own units into it and keeps the others.
+const CACHE = join(process.env.XDG_CACHE_HOME || join(homedir(), '.cache'), 'osgk-check-all');
+const TIMINGS = join(CACHE, 'timings.json');
+// The detached run's own folder, one per checkout so two checkouts never share a run (design D3). Outside the
+// repository, like the cache.
+const SELF = fileURLToPath(import.meta.url);
+const STATE = join(CACHE, createHash('sha1').update(KIT).digest('hex').slice(0, 12));
+const STATUS = join(STATE, 'status.json');
+const LOG = join(STATE, 'run.log');
+// The bounds on one run (design D6): 600 s per unit, matching docs/testing.md's check timeout, and 15 minutes for the
+// whole run. Either limit ends the run and releases the lock. The two variables exist only so the limits can be
+// checked without waiting for them (task 2.4).
+const UNIT_LIMIT_MS = Number(process.env.OSGK_CHECK_ALL_UNIT_LIMIT ?? 600) * 1000;
+const RUN_LIMIT_MS = Number(process.env.OSGK_CHECK_ALL_RUN_LIMIT ?? 900) * 1000;
+
+function readTimings() {
+  try {
+    const parsed = JSON.parse(readFileSync(TIMINGS, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch { return {}; }
+}
+const timings = readTimings();
 // How each checker takes a group number; `null` means it has no subset.
-const SUBSET = {records: n => `--section=${n}`, framework: null, server: null, trace: null};
+const SUBSET = {complete: n => `--only=${n}`, records: n => `--section=${n}`, framework: null, server: null, trace: null};
+// A checker whose groups share state runs whole (design D1). check-interface's group 9 checks OUTPUTS, which every
+// other group fills, and its guard is off under any subset (check-interface.mjs:18, :882): alone it would pass while
+// checking nothing. check-execute is the other exception: one whole unit, alone after everything else (D8).
+const NO_SPLIT = new Set(['interface', 'execute']);
 const checkers = readdirSync(bin).filter(f => /^check-.+\.mjs$/.test(f) && f !== 'check-all.mjs').sort()
   .map(f => ({name: f.slice(6, -4), args: [join(bin, f)]}));
 checkers.push({name: 'trace', args: [join(bin, 'trace.mjs'), 'check']});
 const byName = new Map(checkers.map(c => [c.name, c]));
 
 function refuse(msg) { console.error(`check-all: ${msg}`); process.exit(2); }
+
+function readStatus() {
+  try { return JSON.parse(readFileSync(STATUS, 'utf8')); } catch { return null; }
+}
+// A finished run is `ended`; it stays in the file so --status can print its summary.
+function writeStatus(patch) {
+  try {
+    const next = {...(readStatus() ?? {}), ...patch, updatedAt: new Date().toISOString()};
+    mkdirSync(STATE, {recursive: true});
+    const tmp = `${STATUS}.${process.pid}.tmp`;
+    writeFileSync(tmp, `${JSON.stringify(next, null, 2)}\n`);
+    renameSync(tmp, STATUS);
+  } catch { /* a status file that cannot be written only costs --status */ }
+}
+function alive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+function statusLine(s) {
+  const secs = Math.round((Date.now() - Date.parse(s.startedAt)) / 1000);
+  return `${s.state} ${s.finished}/${s.total} units, ${s.failed} failed, ${secs} s`;
+}
+// --status prints one progress line while the run is going, or the final summary and exit code (D3).
+function printStatus() {
+  const s = readStatus();
+  if (!s) { console.log(`check-all: no run recorded for this checkout; start one with --detach`); process.exit(2); }
+  if (s.state === 'ended') {
+    console.log(s.summary || `check-all: the run ended without a summary; see ${LOG}`);
+    process.exit(s.exitCode ? 1 : 0);
+  }
+  if (alive(s.pid)) { console.log(statusLine(s)); process.exit(0); }
+  console.log(`check-all: the run ended without a summary (pid ${s.pid} is gone); see ${LOG}`);
+  process.exit(1);
+}
+
 const argv = process.argv.slice(2);
-let jobs = Infinity;
+let jobs = null, detach = false, status = false;
 const wanted = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--jobs') {
@@ -29,32 +97,66 @@ for (let i = 0; i < argv.length; i++) {
     if (!Number.isInteger(jobs) || jobs < 1) refuse('--jobs needs a whole number of at least 1');
     continue;
   }
+  if (argv[i] === '--detach') { detach = true; continue; }
+  if (argv[i] === '--status') { status = true; continue; }
   const [name, list] = argv[i].split(':');
   const c = byName.get(name);
   if (!c) refuse(`no checker named "${name}" (have: ${[...byName.keys()].join(', ')})`);
   let groups = null;
   if (list !== undefined) {
     if (c.name in SUBSET && SUBSET[c.name] === null) refuse(`${name} has no group subset; run it whole`);
+    if (NO_SPLIT.has(c.name)) refuse(`${name} runs whole${c.name === 'interface' ? ': its group 9 checks the output of every other group' : ': its own limit is "alone"'}`);
     groups = list.split(',');
     for (const g of groups) if (!/^[1-9]\d*$/.test(g)) refuse(`group "${g}" of ${name} is not a number`);
     groups = groups.map(Number);
   }
   wanted.push({...c, groups});
 }
+if (status) printStatus();
 const selected = wanted.length ? wanted : checkers.map(c => ({...c, groups: null}));
+
+// The groups a checker declares in its own source, in order: `await group(N, …)` or `section(N, …)` at the start of a line.
+function groupsIn(file) {
+  let text = '';
+  try { text = readFileSync(file, 'utf8'); } catch { return []; }
+  const found = new Set();
+  for (const m of text.matchAll(/^[ \t]*(?:await[ \t]+)?(?:group|section)\((\d+)\b/gm)) found.add(Number(m[1]));
+  return [...found].sort((a, b) => a - b);
+}
+
+// One unit per group; a checker that has no groups, or that is in NO_SPLIT, is one whole unit.
+function unitsFor(c) {
+  const whole = {name: c.name, checker: c, group: null, key: c.name};
+  if (NO_SPLIT.has(c.name) || SUBSET[c.name] === null) return [whole];
+  const groups = c.groups ?? groupsIn(c.args[0]);
+  if (!groups.length) return [whole];
+  return groups.map(g => ({name: c.name, checker: c, group: g, key: `${c.name}:${g}`}));
+}
+// Longest first, a unit with no recorded time before all of them (D2).
+const units = selected.flatMap(unitsFor).sort((a, b) => {
+  const ta = timings[a.key], tb = timings[b.key];
+  if (ta === undefined && tb === undefined) return 0;
+  if (ta === undefined) return -1;
+  if (tb === undefined) return 1;
+  return tb - ta;
+});
 
 // --jitless keeps the checker's own memory small (about 130 MB against 210 MB), and every git or node it spawns forks from that
 // image: measured 30% less wall time for check-actions and check-execute 5 (the processes they spawn are not affected). It is
 // left off where it measured no gain (the CPU-bound groups) and where the checker needs WebAssembly (check-server uses fetch).
 const JITLESS = new Set(['actions', 'execute']);
-function run(c) {
-  const args = [...c.args];
-  if (c.groups) for (const g of c.groups) { const f = SUBSET[c.name] ?? (n => String(n)); args.push(f(g)); }
+const running = new Set(); // the units' processes, so the run limit can stop them
+function runUnit(u) {
+  const args = [...u.checker.args];
+  if (u.group !== null) args.push((SUBSET[u.checker.name] ?? (n => String(n)))(u.group));
   return new Promise(resolve => {
     const start = Date.now();
     let last = start, buf = '';
-    const lines = []; // {text, secs} — secs is set on a result line: time since the previous result line
-    const p = spawn(process.execPath, [...(JITLESS.has(c.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: dirname(bin)});
+    const lines = []; // {text, group, secs} — secs is set on a result line: time since the previous result line
+    const p = spawn(process.execPath, [...(JITLESS.has(u.checker.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: KIT});
+    running.add(p);
+    let timedOut = false;
+    const timer = setTimeout(() => { timedOut = true; try { p.kill('SIGKILL'); } catch { /* already gone */ } }, UNIT_LIMIT_MS);
     const take = chunk => {
       buf += chunk;
       let nl;
@@ -67,49 +169,148 @@ function run(c) {
       }
     };
     p.stdout.on('data', take); p.stderr.on('data', take);
-    p.on('error', e => { lines.push({text: `FAIL could not start: ${e.message}`}); finish(1); });
-    p.on('close', code => finish(code));
+    p.on('error', e => { lines.push({text: `FAIL could not start: ${e.message}`, group: null, secs: null}); finish(1); });
+    p.on('close', (code, signal) => finish(code, signal));
     let done = false;
-    function finish(code) {
+    function finish(code, signal) {
       if (done) return; done = true;
-      if (buf) lines.push({text: buf});
-      resolve({c, code, lines, secs: (Date.now() - start) / 1000});
+      clearTimeout(timer);
+      running.delete(p);
+      if (buf) lines.push({text: buf, group: null, secs: null});
+      if (timedOut) {
+        lines.push({text: `FAIL timed out after ${Math.round(UNIT_LIMIT_MS / 1000)} s`, group: null, secs: null});
+        code = 1;
+      } else if (signal) {
+        lines.push({text: `FAIL killed by ${signal}`, group: null, secs: null});
+        code = 1;
+      }
+      resolve({unit: u, code, lines, secs: (Date.now() - start) / 1000});
     }
   });
 }
 
+// --detach starts the same command without --detach in the background, its output to the log, and returns at once
+// (design D3). A second --detach while that run is alive reports it and starts nothing.
+if (detach) {
+  const prev = readStatus();
+  if (prev && prev.state !== 'ended' && alive(prev.pid)) {
+    console.log(`check-all: a run is already going (pid ${prev.pid}); started nothing`);
+    console.log(statusLine(prev));
+    process.exit(0);
+  }
+  const rest = argv.filter(a => a !== '--detach');
+  mkdirSync(STATE, {recursive: true});
+  const log = openSync(LOG, 'w');
+  const child = spawn(process.execPath, [SELF, ...rest], {detached: true, stdio: ['ignore', log, log], cwd: process.cwd(), env: {...process.env, OSGK_CHECK_ALL_STATE: '1'}});
+  closeSync(log);
+  child.unref();
+  writeStatus({state: 'running', pid: child.pid, startedAt: new Date().toISOString(), args: rest, total: units.length, finished: 0, failed: 0, endedAt: null, exitCode: null, summary: ''});
+  console.log(`check-all: started in the background (pid ${child.pid})`);
+  console.log(`  log:    ${LOG}`);
+  console.log(`  follow: node ${SELF} --status`);
+  process.exit(0);
+}
+// The detached child updates the status file after every unit; a foreground run does not.
+const reporting = process.env.OSGK_CHECK_ALL_STATE === '1';
+if (reporting) writeStatus({state: 'running', pid: process.pid, startedAt: new Date().toISOString(), args: argv, total: units.length, finished: 0, failed: 0});
+
 const t0 = Date.now();
+const cores = typeof availableParallelism === 'function' ? availableParallelism() : cpus().length;
+const load = loadavg()[0];
+const workers = jobs ?? cores;
 const results = [];
 // check-execute's own claim is "runs alone in under 60 seconds", so when it runs with other checkers it starts only after
 // the parallel set has finished (design D8). A run naming only `execute` is unchanged.
 const ALONE = 'execute';
-const parallel = selected.filter(c => c.name !== ALONE || selected.length === 1);
-const alone = selected.filter(c => !parallel.includes(c));
-async function runAndPrint(c) {
-  const r = await run(c);
-  results.push(r);
+const parallel = units.filter(u => u.name !== ALONE || units.length === 1);
+const alone = units.filter(u => !parallel.includes(u));
+function printResult(r) {
   for (const l of r.lines) {
     const tail = l.secs !== null ? `  [${l.secs.toFixed(1)} s]` : '';
-    console.log(`${c.name.padEnd(9)} ${l.text}${tail}`);
+    console.log(`${r.unit.name.padEnd(9)} ${l.text}${tail}`);
   }
 }
-let next = 0;
-await Promise.all(Array.from({length: Math.min(jobs, parallel.length)}, async () => {
-  while (next < parallel.length) await runAndPrint(parallel[next++]);
-}));
-for (const c of alone) await runAndPrint(c);
-
-console.log('\n--- summary');
-let bad = 0;
-for (const r of results.sort((a, b) => a.c.name.localeCompare(b.c.name))) {
-  const reported = new Set(r.lines.filter(l => l.group !== null).map(l => l.group));
-  const missing = (r.c.groups ?? []).filter(g => !reported.has(g));
-  const failing = r.lines.filter(l => l.text.startsWith('FAIL'));
-  const ok = r.code === 0 && !missing.length && !failing.length;
-  if (!ok) bad++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${r.c.name.padEnd(9)} ${r.secs.toFixed(1).padStart(6)} s${r.code !== 0 ? `  exit ${r.code}` : ''}`);
-  for (const l of failing) console.log(`       ${l.text.slice(0, 160)}`);
-  for (const g of missing) console.log(`       FAIL group ${g} of ${r.c.name} printed no result line (mistyped or removed?)`);
+// A unit passes when it exited 0, printed no FAIL line, and (for a group unit) printed that group's result line (D5).
+const unitOk = r => r.code === 0 && !r.lines.some(l => l.text.startsWith('FAIL'))
+  && (r.unit.group === null || r.lines.some(l => l.group === r.unit.group));
+function progress() {
+  if (reporting) writeStatus({state: 'running', finished: results.length, failed: results.filter(r => !unitOk(r)).length});
 }
-console.log(`total ${((Date.now() - t0) / 1000).toFixed(1)} s on ${cpus().length} cores, ${bad ? `${bad} checker(s) failed` : 'no failures'}`);
+// One OSGK heavy run at a time on this host (design D6): the lock is taken before the first unit starts and released
+// after the summary. The detached child takes it, not the parent.
+let acquireHostTestLock = null;
+try { ({acquireHostTestLock} = await import(new URL('../../scripts/host-test-lock.mjs', import.meta.url).href)); }
+catch { console.error('check-all: warning: the host test lock helper was not found; running without it'); }
+let releaseLock = () => {};
+let runTimedOut = false;
+const runTimer = setTimeout(() => {
+  runTimedOut = true;
+  for (const p of running) { try { p.kill('SIGKILL'); } catch { /* already gone */ } }
+}, RUN_LIMIT_MS);
+if (acquireHostTestLock) {
+  if (reporting) writeStatus({state: 'waiting for lock'});
+  const lock = await acquireHostTestLock({cwd: KIT});
+  releaseLock = () => lock.release();
+  if (reporting) writeStatus({state: 'running'});
+}
+
+let next = 0;
+await Promise.all(Array.from({length: Math.min(workers, parallel.length)}, async () => {
+  while (next < parallel.length && !runTimedOut) {
+    const r = await runUnit(parallel[next++]);
+    results.push(r);
+    printResult(r);
+    progress();
+  }
+}));
+for (const u of alone) {
+  if (runTimedOut) break;
+  const r = await runUnit(u);
+  results.push(r);
+  printResult(r);
+  progress();
+}
+
+// Merge this run's unit times into the cache; the units a subset run did not touch keep their times (D2).
+const merged = {...timings};
+for (const r of results) merged[r.unit.key] = Math.round(r.secs * 10) / 10;
+try {
+  mkdirSync(CACHE, {recursive: true});
+  const tmp = `${TIMINGS}.${process.pid}.tmp`;
+  writeFileSync(tmp, `${JSON.stringify(Object.fromEntries(Object.entries(merged).sort(([a], [b]) => a.localeCompare(b))), null, 2)}\n`);
+  renameSync(tmp, TIMINGS);
+} catch { /* a cache that cannot be written only costs the longest-first order */ }
+
+clearTimeout(runTimer);
+releaseLock();
+const out = ['', '--- summary'];
+let bad = 0;
+const byChecker = new Map();
+for (const r of results) {
+  const list = byChecker.get(r.unit.name) ?? [];
+  list.push(r);
+  byChecker.set(r.unit.name, list);
+}
+for (const [name, list] of [...byChecker].sort((a, b) => a[0].localeCompare(b[0]))) {
+  const secs = list.reduce((t, r) => t + r.secs, 0);
+  const failing = list.flatMap(r => r.lines.filter(l => l.text.startsWith('FAIL')));
+  const missing = list.filter(r => r.unit.group !== null && !r.lines.some(l => l.group === r.unit.group));
+  const code = list.find(r => r.code !== 0)?.code;
+  const ok = list.every(unitOk);
+  if (!ok) bad++;
+  out.push(`${ok ? 'ok  ' : 'FAIL'} ${name.padEnd(9)} ${secs.toFixed(1).padStart(6)} s${code !== undefined ? `  exit ${code}` : ''}`);
+  for (const l of failing) out.push(`       ${l.text.slice(0, 160)}`);
+  for (const r of missing) out.push(`       FAIL group ${r.unit.group} of ${name} printed no result line (mistyped or removed?)`);
+}
+// The slowest five units, then the total wall time, the core count and the load average at the start (D5).
+const slowest = [...results].sort((a, b) => b.secs - a.secs).slice(0, 5);
+if (slowest.length) out.push(`slowest units: ${slowest.map(r => `${r.unit.key} ${r.secs.toFixed(1)} s`).join(', ')}`);
+if (runTimedOut) {
+  bad = Math.max(bad, 1);
+  for (const u of units.filter(x => !results.some(r => r.unit === x))) out.push(`       FAIL ${u.key} did not run (the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s)`);
+  out.push(`FAIL the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s; the lock was released`);
+}
+out.push(`total ${((Date.now() - t0) / 1000).toFixed(1)} s on ${cores} cores at load ${load.toFixed(2)}, ${bad ? `${bad} checker(s) failed` : 'no failures'}`);
+console.log(out.join('\n'));
+if (reporting) writeStatus({state: 'ended', endedAt: new Date().toISOString(), exitCode: bad ? 1 : 0, summary: out.join('\n'), finished: results.length, failed: bad});
 process.exit(bad ? 1 : 0);

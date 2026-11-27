@@ -1,0 +1,3 @@
+check-all: started in the background (pid 2012023)
+  log:    /home/ubuntu/.cache/osgk-check-all/445d0155a8dc/run.log
+  follow: node /home/ubuntu/.paseo/worktrees/2zzjpg1o/bound-checker-run-time/openspec-kit2/bin/check-all.mjs --status

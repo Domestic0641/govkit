@@ -1,0 +1,8 @@
+no-run --status exit 2
+first --detach exit 0
+status while waiting exit 0
+second --detach exit 0
+foreground waiter exit 0
+holder exit 0
+status after the end exit 0
+DONE

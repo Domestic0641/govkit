@@ -1,0 +1,29 @@
+Warning: No models match pattern "openai-codex/gpt-6.1-sol"
+Warning: No models match pattern "openai-codex/gpt-6-luna"
+Warning: No models match pattern "openai-codex/gpt-6-astra"
+The full openspec-kit2 check passed. I ran it with `node bin/check-all.mjs --detach` from `openspec-kit2/` and read the result with `--status`. All 107 units passed, with no failures, in 496.6 s on 4 cores.
+
+| Checker | Result | Time |
+|---|---|---|
+| actions | ok | 497.9 s |
+| complete | ok | 653.2 s |
+| execute | ok | 52.8 s |
+| framework | ok | 4.1 s |
+| interface | ok | 144.7 s |
+| records | ok | 194.3 s |
+| server | ok | 0.6 s |
+| session | ok | 279.2 s |
+| trace | ok | 0.7 s |
+
+Per-checker times are the sum of their units' times, so they add up to more than the wall time. `check-all` runs units in parallel and runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm`. A failure that only shows with JIT or Wasm enabled would not appear in this run.
+
+I only read files and ran the checker. The one change was the `check-all` log and timings under `~/.cache/osgk-check-all/`, which is outside the repository.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner asked to run the check and report the result; mode established with `governance.confirm-frame`.
+- **Branch:** bound-checker-run-time (worktree)
+- **Next recommended action:** None
+
+**Control returned because:** Complete — the full check ran and passed.

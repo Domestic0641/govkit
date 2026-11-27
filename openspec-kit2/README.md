@@ -74,7 +74,7 @@ read-only.
 | `bin/check-complete.mjs` | Checks `change.complete`, `review.dispose` and their helpers with scratch Git repositories, a stubbed OpenSpec CLI and a stubbed `gh`, without a model or a Paseo daemon (`--only=<groups>`). |
 | `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
 | `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
-| `bin/check-all.mjs` | Runs the checkers in parallel (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n]`; every `check-*.mjs` found except itself, plus `trace.mjs check`), starts `check-execute` alone after the others have finished when it is in a run with them (its own limit is "alone"), runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a requested group that printed no result line. |
+| `bin/check-all.mjs` | Runs every group of every grouped checker as its own process, at most `--jobs` at once (default: the number of cores), starting the longest first from the times the previous run saved in `~/.cache/osgk-check-all/timings.json` (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n] [--detach] [--status]`; every `check-*.mjs` found except itself, plus `trace.mjs check`). `complete:<groups>` passes `--only=<groups>` and `records:<groups>` passes `--section=<groups>`. A checker without groups runs whole, as do `check-interface` (its group 9 checks the output of every other group) and `check-execute`, which still runs alone after the others have finished when it is in a run with them (its own limit is "alone"). Holds the host test lock for the whole run, so a second OSGK heavy run waits; a unit is stopped after 600 s and the run after 15 minutes, and either limit releases the lock. `--detach` starts the run in the background with a log and a status file outside the repository and returns at once; `--status` prints its progress or its final summary. Runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a selected group that printed no result line. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -309,7 +309,20 @@ node bin/check-actions.mjs                                      # the action com
 node bin/check-execute.mjs                                      # execution and delivery review; exit 1 on any problem
 ```
 
-**Which checkers to run.** After each task group, run `node bin/check-all.mjs` with only the checkers (or groups) that cover the files the group changed; the bin table above says what each checker covers (for example `node bin/check-all.mjs records session:21`). Run the full set, `node bin/check-all.mjs` with no arguments, before the delivery handoff and again after the merge with `main`. A plan names the affected checkers per task group, or points to this rule.
+**Which checkers to run.** While you work, run only the checkers (or groups) that cover the files you changed; the bin table above says what each one covers (for example `node bin/check-all.mjs records session:21`). Before the delivery handoff, and again after the merge with `main`, run the full set.
+
+Start the full set with `--detach`, which returns at once, and follow it with `--status`:
+
+```
+node bin/check-all.mjs --detach
+node bin/check-all.mjs --status
+```
+
+`--status` prints one progress line while the run is going and the final summary after it ends. It exits 0 for a passing or still-running run, 1 for a failing one and 2 when there is no run.
+
+Run one check-all at a time. The run holds the host test lock, so a second OSGK run waits for it, but other projects' runs do not take that lock: check `uptime` first and wait while the 1-minute load is above the number of cores.
+
+A plan names the affected checkers per task group, or points to this rule.
 
 
 ## Actions

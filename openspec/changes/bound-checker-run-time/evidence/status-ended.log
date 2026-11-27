@@ -1,0 +1,5 @@
+
+--- summary
+ok   trace        0.6 s
+slowest units: trace 0.6 s
+total 42.4 s on 4 cores at load 3.58, no failures
