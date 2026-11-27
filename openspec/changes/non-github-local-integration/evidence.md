@@ -486,3 +486,36 @@ The review is `evidence/3.7b-build-review.md` (Fable 5.2 low, commit `8ebca3781`
 - **What happened.** The local-only grant (D3) was taken from the acceptance yes by the planner, not asked of the owner after the `not-github` stop. The code accepted it, because `--approval` takes any owner words.
 - **Earlier runs differed.** In 2b.7 and 2b.9 the planner asked. In `u-l2` the owner gave the grant by hand.
 - **Disposition.** Taken to the owner before Change Review, as 3.8 requires.
+
+## 3.9 Build D12: the local-only grant asked at acceptance (Opus 5.5 low, 2026-11-27; owner "A")
+
+**What was built.**
+- **The question** (D12 item 1). `completeBlock` (`openspec-kit2/bin/lib/complete.mjs`) prints a `local-only grant (design D12)` line when origin is not GitHub (D1's `notGitHub` test). The line gives the sentence the planner puts in the acceptance question as written: "A yes also grants a local-only integration: change/<name> is merged into the local <default> branch and nothing is pushed, since remote origin (<url>) is not a GitHub repository." The line is not printed on a GitHub remote or when there is no remote. The helper is `localOnlyAsk`.
+- **The record** (item 2). The acceptance entry gets the declared property `local-only-grant: asked | not asked`. It is added to `framework.md`'s change-ledger Properties line and write rule, and to `templates/change-ledger/acceptance.md`.
+- **The route** (item 3). `archivedRoute` (`complete-route.mjs`) runs before any commit. When `--approval` words are given on a not-GitHub remote and the acceptance entry does not record `local-only-grant: asked`, it refuses `grant-not-asked (owner-action)`. The refusal names the sentence to ask and says that the answer goes in a new acceptance entry. A GitHub remote, or a cause other than not-GitHub, is unchanged (item 5).
+- **The stop** (item 4). `integrate`'s not-GitHub stop text now says that the acceptance yes is the grant when it was recorded. The `Osgk-Local-Only-Grant` trailer is unchanged.
+- **The rule text.** In `change.complete` `owner-acceptance`: a new bullet "A remote that is not GitHub", the Ask, and the "After the yes" relay sentence, which replaces D3's separate owner stop. The `integrate` command text also changed. Trace rows are in `trace/table/actions.md` (one Structural change and two New text rows).
+
+**D12's cases** (`check-complete.mjs` group 26, new):
+- the card names the grant on a not-GitHub remote, and not on a GitHub remote or with no remote;
+- the template declares the property;
+- the archived route with the acceptance words and a recorded grant merges, with the trailer, and pushes nothing;
+- with no recorded grant, it is refused `grant-not-asked` and nothing is merged.
+
+The existing grant fixtures (group 19's `routeFixture` and `D9.yes`/`D9.accept`) now record `local-only-grant: asked`. `D9.accept(fx, {grant: false})` leaves it out.
+
+**Failing first.** Group 26 was run against the libraries at `706b7d056`, with only the test file changed. It gave 6 problems (`/tmp/cc-26-before.log`):
+- the card named no grant;
+- the template had no property;
+- the undeclared key was refused;
+- with no recorded grant, the words were taken and the merge was made.
+
+**Proof** (the owner's split rule: no full `check-all`, and `check-complete` never run whole):
+- `check-complete.mjs --only=<g>`, run in parallel for groups 9, 10, 11, 12, 19, 22, 23, 24, 25 and 26: each `ok`, 0 problems. These are the groups that touch the start, the integrate stop, the archived route and the grant, and they count as the touched groups' coverage. The run took about 5 minutes on 4 cores under a load average of 8 to 11. The host load is why groups 12 and 22 took 231 s and 301 s.
+- `check-all records:1,2,3,41 framework`: 0 problems.
+- `trace.mjs check`: 0 problems.
+- `render.mjs --sizes`: every item ok (`change.complete` 85439 of 89000).
+
+No live run was made, nothing ran on Windows, and `~/Dev/alpha-notes` was not touched.
+
+**Commit:** (recorded below)

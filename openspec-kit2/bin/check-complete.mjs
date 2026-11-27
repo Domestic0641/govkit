@@ -1479,7 +1479,7 @@ process.exit(r.status === null ? 1 : r.status);
     execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]);
     G(fx.repo, ['remote', 'add', 'origin', bare]);
     writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
-    appendFileSync(join(fx.wt, `openspec/changes/${nm}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\n`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`);
+    appendFileSync(join(fx.wt, `openspec/changes/${nm}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\nlocal-only-grant: asked\n`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`);
     fx.commit(fx.wt, {}, "test: the owner's yes");
     const s = await completeSession(fx, realOpenspecCli, 'worker'); s.env.OSGK_GH = gh;   // K2 D9 migration: the archived route runs in a worker
     ACm.start({action: 'change.complete', slug: nm, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
@@ -1589,7 +1589,8 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
 `); chmodSync(gh, 0o755);
   const setGh = st => writeFileSync(ghState, JSON.stringify(st));
   const DESIGN = '# Design\n\n## Self-check\nChecked.\n';
-  const yes = (nm, n, delivery) => `\n---\n\n${hd(n, 'acceptance', 'change.complete', 'archived', 'of: 3\napproved: yes\nrealized: not asked\n').replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`;
+  // K2 D12: the entry records the local-only grant as asked unless `grant` is false
+  const yes = (nm, n, delivery, grant = true) => `\n---\n\n${hd(n, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\n${grant ? 'local-only-grant: asked\n' : ''}`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${delivery}, entry 3.\n\n## Approval\nyes.\n\n## Realized\nnot asked.\n`;
   // remote: 'none' (local-only), 'github' or 'other' (a bare origin no gh names); head: set origin/HEAD
   const fixture = (nm, {remote = 'none', head = false} = {}) => {
     const fx = build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
@@ -1609,7 +1610,7 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
     appendFileSync(join(wt, C, 'ledger.md'), PASSED(nm, 3, delivery)); fx.commit(wt, {}, tr('review.delivery', 'delivery passed', nm));
     return {...fx, name: nm, wt, delivery, place: {primary: fx.repo, top: wt, branch: `change/${nm}`}};
   };
-  const accept = fx => { const L = `openspec/changes/${fx.name}/ledger.md`; appendFileSync(join(fx.wt, L), yes(fx.name, 4, fx.delivery)); G(fx.wt, ['add', '--', L]); G(fx.wt, ['commit', '-qm', "test: the owner's yes"]); };
+  const accept = (fx, {grant = true} = {}) => { const L = `openspec/changes/${fx.name}/ledger.md`; appendFileSync(join(fx.wt, L), yes(fx.name, 4, fx.delivery, grant)); G(fx.wt, ['add', '--', L]); G(fx.wt, ['commit', '-qm', "test: the owner's yes"]); };
   let made = 0;
   // A session of `profile` for the change, placed in the primary checkout (both the planner and the completion worker run there)
   const session = (fx, profile, {gh: ghBin = gh} = {}) => {
@@ -1841,6 +1842,47 @@ await group(25, '2b.7 defects: the steps refuse after the completion commit; the
   return p;
 });
 
+// ---- 26. K2 design D12: the local-only grant is asked at acceptance (3.8's live failure)
+await group(26, 'D12: the local-only grant asked at acceptance: the card, the entry, the route', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const WORDS = 'Yes: I accept the delivery and approve completion.';
+  const card = async (fx, what, named) => {
+    const P = D9.session(fx, 'planner'), st = await d9.start(AC, fx, P, d9find(fx, [P])), o = st.output ?? '';
+    const has = /local-only grant \(design D12\)/.test(o) && new RegExp(`A yes also grants a local-only integration: change/${fx.name} is merged into the local main branch and nothing is pushed`).test(o) && /local-only-grant: asked/.test(o);
+    expect(p, st.output && has === named && (named || !/A yes also grants a local-only/.test(o)), `${what}: the acceptance card ${named ? 'names' : 'does not name'} the grant: ${st.error ?? o.slice(0, 1500)}`);
+  };
+  // the card names the grant on a not-GitHub remote, and not on a GitHub one or with no remote
+  await card(D9.fixture('d12-card-ng', {remote: 'other'}), 'a not-GitHub remote', true);
+  const gfx = D9.fixture('d12-card-gh', {remote: 'other'}); G(gfx.repo, ['remote', 'set-url', 'origin', 'https://github.com/o/r.git']);
+  await card(gfx, 'a GitHub remote', false);
+  await card(D9.fixture('d12-card-none'), 'no remote', false);
+  // the entry records it: the template declares the property, and the route reads it from the acceptance entry
+  const tmpl = readFileSync(join(K, 'templates/change-ledger/acceptance.md'), 'utf8');
+  expect(p, /^local-only-grant: asked \| not asked$/m.test(tmpl), 'the acceptance template declares local-only-grant: asked | not asked');
+  const through = async (fx, grant) => {
+    const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'), find = d9find(fx, [P, W]);
+    D9.accept(fx, {grant});
+    const st = await d9.start(AC, fx, W, find), bad = await d9.steps(AC, fx, W);
+    expect(p, st.output && !bad.length, `grant ${grant}: the start and steps: ${st.error ?? ''} ${bad.join(' | ')}`);
+    const stop = d9.route(AC, fx, W, 'archived', find);
+    expect(p, stop.commit && stop.exit === 1 && /integration stopped \(policy/.test(stop.output ?? '') && /local-only-grant: asked/.test(stop.output ?? ''), `grant ${grant}: the not-github stop: ${stop.error ?? stop.output?.slice(-600)}`);
+    return {go: d9.route(AC, fx, W, 'archived', find, WORDS), made: stop.commit};
+  };
+  // the archived route with the acceptance words and a recorded grant merges, with the trailer
+  const f1 = D9.fixture('d12-asked', {remote: 'other'}), r1 = await through(f1, true);
+  const m1 = r1.go.integrate?.merge ? msgOf(f1.repo, r1.go.integrate.merge) : '';
+  expect(p, r1.go.exit === 0 && r1.go.integrate?.status === 'integrated' && G(f1.repo, ['rev-parse', 'main']).trim() === r1.go.integrate?.merge
+    && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS}$`, 'm').test(m1) && G(f1.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
+    `a recorded grant: ${r1.go.error ?? r1.go.output?.slice(-600)}`);
+  // the archived route with the acceptance words and no recorded grant is refused grant-not-asked; nothing merged
+  const f2 = D9.fixture('d12-not-asked', {remote: 'other'}), r2 = await through(f2, false);
+  expect(p, /^grant-not-asked \(owner-action\)/.test(r2.go.error ?? '') && /A yes also grants a local-only integration/.test(r2.go.error ?? '') && G(f2.repo, ['rev-parse', 'main']).trim() === f2.def
+    && G(f2.wt, ['rev-parse', 'HEAD']).trim() === r2.made && G(f2.bare, ['rev-parse', 'refs/heads/main']).trim() === f2.def,
+    `no recorded grant: ${r2.go.error ?? r2.go.output?.slice(-600)}`);
+  return p;
+});
 rmSync(TMP, {recursive: true, force: true});
 for (const x of pending) console.log(`pending ${x}`);
 console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);

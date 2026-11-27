@@ -3,7 +3,7 @@
 // the one completion commit, commits the follow-up answers and the realized disposition onto `ideas`, runs `integrate` and
 // prints the report. A re-run after its commit makes no second commit. Returns {refusal} or {output, exit, commit}; the
 // caller (action.mjs) turns a refusal into its Refusal. Node built-ins only.
-import {cleanupLine} from './complete.mjs';
+import {cleanupLine, localOnlyAsk} from './complete.mjs';
 import {readFileSync, rmSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
@@ -96,6 +96,11 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
   const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
   // 0. no-acceptance: the owner's yes names the admitted delivery commit, later than the latest not accepted (FI2)
   if (!acceptedYes(wt, name, ad.delivery)) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
+  // K2 D12: on a not-GitHub remote the owner's words are the local-only grant only when the acceptance question named it
+  if (localOnlyGrant && get(acceptedYes(wt, name, ad.delivery), 'local-only-grant') !== 'asked') {
+    const lo = localOnlyAsk(repo, name, def.ref);
+    if (lo) return refuse('grant-not-asked', 'owner-action', `the acceptance entry does not record local-only-grant: asked, so the words given are not the local-only grant, which is never inferred. Ask the owner: "${lo.sentence}" On the owner's yes, draft a new acceptance entry with local-only-grant: asked and their words, then run the route again with --approval "<the owner's words>". Nothing was committed.`);
+  }
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});
