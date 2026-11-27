@@ -425,7 +425,7 @@ The review is `evidence/3.7b-build-review.md` (Fable 5.2 low, commit `8ebca3781`
 - A second full check-all was stopped while it was running `check-complete`. It is not counted, and its log was removed.
 - Final checks at `645b1b85b` (`evidence/3.7b-final-checks.log`) record **equivalent coverage, not a single check-all run**:
   - `check-all actions records session interface execute framework server trace --jobs 2`: no failures, 361.5 s.
-  - `check-complete` split by group into five parallel runs (`--only=10`, `12`, `17`, `15,6` and the other 16 groups). All 21 groups print `ok`, with 0 problems. Groups 10, 12 and 17 took 82–107 s each; the reason is host load.
+  - `check-complete` split by group into five parallel runs (`--only=10`, `12`, `17`, `15,6` and the other 16 groups). Groups 1–21 print `ok`, with 0 problems. The checker then had 25 groups: groups 22–25 (D9 and the grant) were not run here; they and group 26 were run in 3.9 (corrected in 3.10, Change Review round 1 Finding 5). Groups 10, 12 and 17 took 82–107 s each; the reason is host load.
   - `trace.mjs check`: 0 problems.
   - `render.mjs --sizes`: every item is within its limit.
 - Nothing else was done for this task: no live runs, nothing in `~/Dev/alpha-notes` or T, and no Windows.
@@ -519,6 +519,18 @@ The existing grant fixtures (group 19's `routeFixture` and `D9.yes`/`D9.accept`)
 No live run was made, nothing ran on Windows, and `~/Dev/alpha-notes` was not touched.
 
 **Commit:** `5fa1d170a` (build, tests, rule text and trace; this record follows in the next commit).
+
+## 3.10 Change Review round 1 corrections, code (executor, Opus 5.5 low, 2026-11-27; owner "Appprve", design D12a)
+
+- **D12a item 1, the words.** On a not-GitHub remote (`localOnlyAsk`, which uses D1's `notGitHub`), when the acceptance entry records `local-only-grant: asked`, `archivedRoute` takes the grant from the entry: the first quoted passage of its Approval section, else the whole section (`grantWords`, `bin/lib/complete-route.mjs`). A `--approval` that differs is refused `grant-mismatch (stop)`; an equal one is accepted. The hand-on (`framework.md`, `owner-acceptance`), `integrate`'s definition and policy stop text, the steps' `completion-committed` refusal and the re-run next line no longer relay `--approval`. The acceptance template says to put the owner's words first, in quotes.
+- **D12a item 2, the recovery.** Words given without the record still refuse `grant-not-asked`, whose text now says to draft a new acceptance entry and re-run with no `--approval`. On the re-run after the completion commit the route commits an acceptance entry not yet in HEAD as a record commit on `change/<name>` (same trailers as the completion commit, `Osgk-Context` naming the entry), then integrates that commit.
+- **D12a item 3.** `complete-route.mjs` (the primary-dirty check) and `checkedDefaultOf` (`complete-steps.mjs`) use `notGitHub`.
+- **D12a item 4.** The start prints "local-only grant:" without "(design D12)"; the acceptance template cites no change-local design.
+- **Records.** 3.7b's coverage sentence corrected (groups 1–21 only). D10's owner date in `trace/table/always-on.md` corrected to 2026-11-27 (two rows). The `owner-acceptance` row in `trace/table/actions.md` carries the new hand-on text.
+- **Cases (fail before).** Group 26 gained: the card without "(design D12)"; the template without the change-local citation; a differing `--approval` refused `grant-mismatch`; the first run with no `--approval` merges with the entry's words in the trailer; `checkedDefaultOf` on a github.com URL gh does not name; the not-GitHub stop naming no `--approval "<…>"`; the recovery through to the merge, with the new entry in the merged ledger and the worktree removed; a github.com path gh does not name with a dirty primary is not refused `primary-dirty`. `evidence/3.10-before-fix.log`: 9 problems on the code before the fix. Groups 19, 22–25 were updated to the D12a flow (the stop-then-`--approval` re-runs became a first-run merge or the recovery entry; group 24 F12 now requires "the worker passes no `--approval`"; group 25 checks the record commit's parent is the completion commit and it touches only the ledger).
+- **Proof** (owner's rule: no full `check-all`, no whole `check-complete`). `check-complete --only=` 12, 16, 19, 22, 23, 24, 25, 26 in parallel: each `1 groups, 0 problems` (`evidence/3.10-check-complete-<g>.log`; group 24 re-run after the F12 update). `check-all server`: no failures (`evidence/3.10-check-all-server.log`). `trace.mjs check`: 0 problems; `render.mjs --sizes`: every item `ok` (`evidence/3.10-trace-sizes.log`).
+- **Not done here.** 3.11 (records). Groups 1–11, 13–15, 17, 18, 20, 21 were not re-run.
+- **Remaining limit (D12a item 5).** The planner still writes `asked`; the code cannot prove the question was put to the owner.
 
 ## 4.1 `u-l2`'s results copied (executor, Sonnet 5.5 medium, 2026-11-27)
 

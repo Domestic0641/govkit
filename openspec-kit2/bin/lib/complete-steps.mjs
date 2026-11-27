@@ -19,7 +19,7 @@ import {archive as archiveChange, render as renderArchive} from '../openspec-arc
 import {inventoryAtHead} from '../link-inventory.mjs';
 import {readTasks} from './chain.mjs';
 import {spawnSync} from 'node:child_process';
-import {repositoryOf} from './publish.mjs';
+import {notGitHub} from './publish.mjs';
 import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
 import {completionEntryAt} from './integrate.mjs';
 
@@ -38,12 +38,12 @@ export function archiveState(wt, name) {
 }
 export const ledgerPath = (wt, name) => { const s = archiveState(wt, name); return s.active ? `openspec/changes/${name}/ledger.md` : s.archived ? `${s.archived}/ledger.md` : null; };
 // K2 (design D4a): the default the check is made against and recorded. Normally the qualified default's tip. On a remote that is
-// not a GitHub repository (repositoryOf is null) nothing publishes, so a granted local merge leaves the local default ahead of
+// not a GitHub repository (D1's notGitHub) nothing publishes, so a granted local merge leaves the local default ahead of
 // the remote-tracking one: then the local default is the checked default, when it contains the remote-tracking tip. A diverged
 // local default keeps today's record.
 export function checkedDefaultOf(repo, defaultRef, remote = 'origin') {
   const tip = revParse(repo, defaultRef), m = new RegExp(`^refs/remotes/${remote}/(.+)$`).exec(defaultRef);
-  if (!m || !tip || repositoryOf(repo, remote) !== null) return tip;
+  if (!m || !tip || !notGitHub(repo, remote)) return tip;
   const local = revParse(repo, `refs/heads/${m[1]}`);
   return local && isAncestor(repo, tip, local) ? local : tip;
 }
@@ -331,7 +331,7 @@ export async function runStep({ad, repo, name, step, apply = false, defaultRef, 
   if (isCompletionCommit(repo, tip, name) && !draftedCompletion(ad.wt, name)) {
     const ce = completionEntryAt(repo, tip, name), dt = defaultRef ? revParse(repo, defaultRef) : null;
     const moved = ce.ok && ce.checkedDefault && dt && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt);
-    if (!moved) return refusal('completion-committed', 'retry-safe', `change/${name} is at its completion commit ${short(tip)}: the steps are done and are not rerun. Re-run the route: ./osgk change.complete ${name} --route archived (with the owner's local-only grant: add --approval "<the owner's words>"); it makes no second completion commit. Nothing was written.`);
+    if (!moved) return refusal('completion-committed', 'retry-safe', `change/${name} is at its completion commit ${short(tip)}: the steps are done and are not rerun. Re-run the route: ./osgk change.complete ${name} --route archived (on a remote that is not GitHub it takes the local-only grant from the acceptance entry, with no --approval); it makes no second completion commit. Nothing was written.`);
   }
   const o = {repo, wt: ad.wt, name, ad, defaultRef, env, apply, session, sessions};
   const r = await ({'ready-to-archive': readyToArchive, 'resolve-before-archive': resolveBeforeArchive, 'archive-change': archiveStep, 'links-and-integration-check': linksStep, 'record-completion': recordStep})[step](o);

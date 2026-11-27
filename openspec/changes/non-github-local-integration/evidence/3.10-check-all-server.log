@@ -1,0 +1,14 @@
+server    /: 200, 47495 bytes
+server    /api/data: 200, 13 actions, 0 problems reported
+server    /kit?path=AGENTS.md: 200, 18175 bytes
+server    /drafts: 404 (retired)
+server    /api/drafts: 404 (retired)
+server    PUT, POST, DELETE on /api/data, /api/action/x and /: 405 checked; HEAD /: 200 checked; framework.md bytes unchanged
+server    outside URLs and Content-Security-Policy checked on / and /kit; 2 /vendor/ file(s) named: /vendor/marked.min.js, /vendor/mermaid.min.js
+server    workers: 4 edges, 4 flowchart lines
+server    distribution.txt and install-manifest.txt leave out the server, bin/server/ and vendor/ (checked)
+server    0 problems
+
+--- summary
+ok   server       0.4 s
+total 0.4 s on 4 cores, no failures

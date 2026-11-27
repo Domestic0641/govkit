@@ -98,7 +98,7 @@ export function completeBlock({repo, wt, name, ad, defaultRef = null, env = proc
   out.push(`ledger-query acceptance:\n${safe(() => renderResult(ledgerQuery(repo, 'acceptance', {target: `change ${name}`, ...opts})))}`);
   out.push(`project-context (the publication policy says what a yes sets going):\n${safe(() => renderContext(projectContext(repo, {env})))}`);
   const lo = safe(() => localOnlyAsk(repo, name, defaultRef));
-  if (lo && typeof lo === 'object') out.push(`local-only grant (design D12): remote origin (${lo.url}) is not a GitHub repository. Put this sentence in the acceptance question as written: "${lo.sentence}" On the yes, the acceptance entry records local-only-grant: asked; the owner's words are then the grant the archived route takes.`);
+  if (lo && typeof lo === 'object') out.push(`local-only grant: remote origin (${lo.url}) is not a GitHub repository. Put this sentence in the acceptance question as written: "${lo.sentence}" On the yes, the acceptance entry records local-only-grant: asked; the archived route then takes the grant from that entry's Approval section: the owner's words, in quotes.`);
   for (const [flag, what, rec] of [['--origin', 'the follow-ups the change raised', 'recommendation: confirm each for its target or drop it, in one question'],
     ['--for', 'the open follow-ups for the change', 'recommendation: drop each in the owner\'s words, point it at another target, or answer "not accepted"'],
     ['--orphaned', 'the orphaned follow-ups', 'recommendation: drop each, or point it at a target that will take it']])

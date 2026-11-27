@@ -1,0 +1,2 @@
+ok   16. D8: a delivery wording fix from rework --where here through change.execute, review.delivery and delivery passed to change.complete's start, in one session (27127 ms)
+1 groups, 0 problems, 27.2 s

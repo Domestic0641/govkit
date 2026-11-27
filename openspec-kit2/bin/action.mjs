@@ -836,7 +836,7 @@ function workerNext(wt, name, repo) {
   const st = archiveState(wt, name);
   if (!st.archived) return `next: ./osgk change.complete ${name} --step ready-to-archive`;
   const tip = revParse(wt, 'HEAD');
-  if (isCompletionCommit(repo, tip, name) && !draftedCompletion(wt, name)) return `completion commit ${String(tip).slice(0, 9)} is made: the route is re-run, with no second commit.\nnext: ./osgk change.complete ${name} --route archived (with the owner's local-only grant: add --approval "<the owner's words>")`;
+  if (isCompletionCommit(repo, tip, name) && !draftedCompletion(wt, name)) return `completion commit ${String(tip).slice(0, 9)} is made: the route is re-run, with no second commit.\nnext: ./osgk change.complete ${name} --route archived (on a remote that is not GitHub the route takes the local-only grant from the acceptance entry, with no --approval)`;
   return `archived at ${st.archived}: the steps go on from links-and-integration-check.\nnext: ./osgk change.complete ${name} --step links-and-integration-check`;
 }
 export const handOn = (name, primary) => `./osgk session start --profile worker --target "change ${name}" --action change.complete --place ${primary} --covered-by "change.complete owner-acceptance yes"`;

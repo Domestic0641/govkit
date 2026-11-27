@@ -14,12 +14,24 @@ import {message, commitChange, prepare, commit} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
-import {repositoryOf} from './publish.mjs';
+import {notGitHub} from './publish.mjs';
 import {completionDefault} from './completion-default.mjs';
 export {completionDefault};
 import {listFollowUps} from './follow-ups.mjs';
 
 const short = c => (c ?? 'none').slice(0, 9);
+const norm = w => String(w ?? '').replace(/\s+/g, ' ').trim();
+// K2 D12a: the owner's words an acceptance entry records: the first quoted passage of its Approval section, else the section
+export function grantWords(entry) {
+  const t = norm(sectionLines(body(entry), 'Approval').join('\n')), q = /["\u201c]([^"\u201d]+)["\u201d]/.exec(t);
+  return norm(q ? q[1] : t);
+}
+// The ledger path when `acc` is an acceptance entry in the worktree's ledger and not in HEAD's, else null.
+function draftedAcceptance(wt, name, acc) {
+  const lp = ledgerPath(wt, name); if (!lp || !acc) return null;
+  let old; try { old = new Set(parseRecord(readAt(wt, 'HEAD', lp) ?? '').entries.map(e => `${numberOf(e)}`)); } catch { old = new Set(); }
+  return old.has(`${numberOf(acc)}`) ? null : lp;
+}
 const refuse = (code, kind, text) => ({refusal: `${code} (${kind}): ${text}`});
 // The completing session's place (D5 safeguard 4): its session file header's cwd, where T's planners run (the primary
 // checkout), or null without a readable session file. Where the command itself runs does not decide it.
@@ -87,7 +99,7 @@ export function plannerRefs(find, target) {
 }
 export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null, profile = 'planner'}) {
   const also = plannerRefs(find, label.target);
-  const localOnlyGrant = String(ownerWords ?? '').replace(/\s+/g, ' ').trim();
+  const given = norm(ownerWords);
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
   const wt = ad.wt, def = completionDefault(repo);
@@ -95,12 +107,17 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
   // the change's commits and labels from that place (a removed place found no planner: run (d) of the live proof).
   const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
   // 0. no-acceptance: the owner's yes names the admitted delivery commit, later than the latest not accepted (FI2)
-  if (!acceptedYes(wt, name, ad.delivery)) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
-  // K2 D12: on a not-GitHub remote the owner's words are the local-only grant only when the acceptance question named it
-  if (localOnlyGrant && get(acceptedYes(wt, name, ad.delivery), 'local-only-grant') !== 'asked') {
-    const lo = localOnlyAsk(repo, name, def.ref);
-    if (lo) return refuse('grant-not-asked', 'owner-action', `the acceptance entry does not record local-only-grant: asked, so the words given are not the local-only grant, which is never inferred. Ask the owner: "${lo.sentence}" On the owner's yes, draft a new acceptance entry with local-only-grant: asked and their words, then run the route again with --approval "<the owner's words>". Nothing was committed.`);
-  }
+  const acc = acceptedYes(wt, name, ad.delivery);
+  if (!acc) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
+  // K2 D12a: on a not-GitHub remote (D1's notGitHub, through localOnlyAsk), when the acceptance entry records
+  // local-only-grant: asked, the grant is that entry's owner words; a --approval that differs is refused. Without the record,
+  // words given are refused grant-not-asked. On a GitHub remote the words pass on as before (integrate does not use them).
+  const lo = localOnlyAsk(repo, name, def.ref);
+  let localOnlyGrant = given;
+  if (lo && get(acc, 'local-only-grant') === 'asked') {
+    localOnlyGrant = grantWords(acc);
+    if (given && given !== localOnlyGrant) return refuse('grant-mismatch', 'stop', `--approval "${given}" differs from the owner's words that acceptance entry ${numberOf(acc)} records ("${localOnlyGrant}"). The route takes the local-only grant from that entry, so run it again without --approval. Nothing was committed.`);
+  } else if (lo && given) return refuse('grant-not-asked', 'owner-action', `the acceptance entry does not record local-only-grant: asked, so the words given are not the local-only grant, which is never inferred. Ask the owner: "${lo.sentence}" On the owner's yes, draft a new acceptance entry with local-only-grant: asked and their words in quotes in its Approval section, then run the route again with no --approval: it commits that entry on change/${name} and takes the grant from it. Nothing was committed.`);
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});
@@ -116,11 +133,20 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       // remote-tracking ref the grant leaves where it was (completionDefault)
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
-      const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
-      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
+      // K2 D12a item 2: an acceptance entry drafted after the completion commit (the grant-not-asked recovery) is committed
+      // on change/<name> as a record commit before integrating, so the merged ledger holds the record the trailer relies on
+      let at = tip, rec = '';
+      const fresh = draftedAcceptance(wt, name, acc);
+      if (fresh) {
+        const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, profile, writes: [fresh], target: `change/${name}`, context: `acceptance entry ${numberOf(acc)}, drafted after the completion commit ${short(tip)}`});
+        try { git(wt, ['add', '--', fresh]); git(wt, ['commit', '-q', '-m', msg, '--', fresh]); at = revParse(wt, 'HEAD'); rec = ` committed acceptance entry ${numberOf(acc)} as the record commit ${short(at)}.`; }
+        catch (e) { git(wt, ['reset', '-q', '--', fresh], {soft: true}); return refuse('commit-failed', 'stop', `the record commit of acceptance entry ${numberOf(acc)} on change/${name} failed: ${e.message.split('\n')[0]}. Nothing was committed.`); }
+      }
+      const ir = integrate({repo, name, completion: at, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
+      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.${rec}`, report({name, made: at, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
     }
     // 3. primary-dirty, under a local-only policy, before any commit (safeguard 3)
-    if (integrationMode(repo).mode === 'local-only' || (localOnlyGrant && repositoryOf(repo, 'origin') === null)) {   // K2 D4b: a grant on a not-GitHub remote ends in the same fast-forward
+    if (integrationMode(repo).mode === 'local-only' || (localOnlyGrant && notGitHub(repo, 'origin'))) {   // K2 D4b: a grant on a not-GitHub remote ends in the same fast-forward
       const h = holderOf(repo, def.ref.replace(localOnlyGrant ? /^refs\/(?:heads|remotes\/[^/]+)\// : /^refs\/heads\//, '')), dirty = h && holderUnclean(h);
       if (dirty) return refuse('primary-dirty', 'stop', `${dirty}; under a local-only policy integration fast-forwards it, so it must be clean before the completion commit. Nothing was committed.`);
     }

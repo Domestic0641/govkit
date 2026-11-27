@@ -167,7 +167,7 @@ export function integrate({repo, name, completion, localOnlyGrant = null, env = 
       if (pol.route !== 'direct-eligible') {
         const said = `github-repository-policy: ${pol.route}${pol.problems?.length ? ` (${pol.problems.join('; ')})` : ''}; nothing was merged`;
         if (pol.cause !== 'not-github') { if (r.grant) r.grant.why = `the policy read is ${pol.route}, not a not-GitHub remote`; return stop(r, 'policy', 'stop', said); }
-        if (!grant) return stop(r, 'policy', 'stop', `${said}. A local-only integration merges into the local ${r.defaultBranch} and pushes nothing. When the acceptance entry records local-only-grant: asked, the acceptance yes is the grant: run ./osgk change.complete --change ${name} --route archived --approval "<the owner's acceptance words>"; otherwise the route refuses grant-not-asked and the owner is asked.`);
+        if (!grant) return stop(r, 'policy', 'stop', `${said}. A local-only integration merges into the local ${r.defaultBranch} and pushes nothing. The acceptance entry records no local-only-grant: asked (with it, the archived route takes the grant from that entry's owner words). Ask the owner the sentence change.complete's start prints, draft a new acceptance entry with local-only-grant: asked and their words in quotes, and run ./osgk change.complete --change ${name} --route archived again, with no --approval; it commits that entry and integrates.`);
         // D4: the grant applies. Every later read uses the local default, before the idempotent-repeat check.
         r.mode = 'local-only'; r.grant.used = true; r.grant.why = `remote ${remote} is not a GitHub repository`;
         r.defaultTip = revParse(repo, `refs/heads/${r.defaultBranch}`);
