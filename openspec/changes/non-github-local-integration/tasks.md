@@ -70,7 +70,7 @@
   2. `osgk session start --place <primary checkout>` for the completion worker joins the workspace that holds its planner, rather than finding or making one by title.
   Each fix needs a case that fails before it. Proof: `check-all`, `trace.mjs check` and `render.mjs --sizes`. Then Fable 5.2 low reviews it read-only (report in `evidence/`), and the planner runs a quick check in `~/Dev/alpha-notes`: one idea/change workspace plus the worktree's, and no third. Depends on: 3.4.
 
-- [ ] 3.6a Correct 3.6 after its review (owner "Ok approve"; `plan-review.md` "The owner's answers on the 3.6 review"), by Opus 5.5 low: corrections 1–5 as recorded there, each behaviour change with a case that fails before it; `check-all`, `trace.mjs check`, `render.mjs --sizes`; `framework.md` and `evidence.md` updated where they state the behaviour. Then the planner's quick check in `~/Dev/alpha-notes` (as recorded), and 3.6 and 3.6a are ticked. Depends on: 3.6.
+- [ ] 3.6a Correct 3.6 after its review (owner "Ok approve"; `plan-review.md` "The owner's answers on the 3.6 review"), by Opus 5.5 low: corrections 1–5 as recorded there, each behaviour change with a case that fails before it; `check-all`, `trace.mjs check`, `render.mjs --sizes`; `framework.md` and `evidence.md` updated where they state the behaviour. Then the planner's three live tests in `~/Dev/alpha-notes` (`plan-review.md` "The owner's answer on the live tests for 3.6a"), and 3.6 and 3.6a are ticked. Depends on: 3.6.
 
 ## 4. Results and the decision
 

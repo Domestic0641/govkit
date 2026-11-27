@@ -227,3 +227,12 @@ The quick check follows, in `~/Dev/alpha-notes`. It checks:
 - the main workspace, unchanged throughout.
 
 **Follow-up (not this change).** An idea that starts in the main workspace hands over to a planner in its own `idea <slug>` workspace when its first action starts.
+
+### The owner's answer on the live tests for 3.6a (2026-11-27)
+
+- **Owner's words:** "Approve", answering the planner's proposal of three live tests after 3.6a in `~/Dev/alpha-notes` (DeepSeek Flash low; about 6–8 short sessions, outside the C7a budget).
+- **The tests:**
+  1. **Idea to change.** The planner moves from idea to change, with a second session in the idea workspace. It stops after the change starts.
+  2. **Completion.** The worker joins the planner's workspace, with no third workspace. The workspace is archived only once every session in it is closed.
+  3. **The folder's own workspace.** A session alone in the folder's own workspace takes an idea, and that workspace is neither renamed nor archived.
+- A failure goes to the owner before Change Review. The full scored comparison is not repeated.

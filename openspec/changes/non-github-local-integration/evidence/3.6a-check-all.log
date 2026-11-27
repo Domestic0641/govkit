@@ -1,0 +1,136 @@
+trace     124 elements: 13 actions, 58 rules, 8 topics, 45 facts; 1654 sentences; 531 rows
+trace     placements: card · kept: 279; card · restored: 1; card · shortened: 58; code: 28; fact · kept: 38; fact · shortened: 12; removed · held: 42; removed · repeats: 53; rule · kept: 1059; rule · restored: 54; rule · shortened: 25; template: 5
+trace     removed because a capable model does it unprompted: 0
+trace     always-on sentences removed whose carrier is on one card: 1 (follow-ups 12.1–12.3 (change.execute))
+trace     0 problems
+server    /: 200, 47495 bytes
+server    /api/data: 200, 13 actions, 0 problems reported
+server    /kit?path=AGENTS.md: 200, 18175 bytes
+server    /drafts: 404 (retired)
+server    /api/drafts: 404 (retired)
+server    PUT, POST, DELETE on /api/data, /api/action/x and /: 405 checked; HEAD /: 200 checked; framework.md bytes unchanged
+server    outside URLs and Content-Security-Policy checked on / and /kit; 2 /vendor/ file(s) named: /vendor/marked.min.js, /vendor/mermaid.min.js
+server    workers: 4 edges, 4 flowchart lines
+server    distribution.txt and install-manifest.txt leave out the server, bin/server/ and vendor/ (checked)
+server    0 problems
+framework ok   round trip keeps every word in every unit
+framework ok   reparsing the serialized text gives the same parse
+framework ok   CR LF text parses like LF text
+framework ok   parser forms: route Command round-trips between Decided by and Information
+framework ok   parser forms: two-record contingency
+framework ok   parser forms: property values
+framework ok   parser forms: preamble topics
+framework ok   check() reports no problem on framework.md
+framework ok   invariant 1 is enforced: has Options but decides no route/…
+framework ok   invariant 2 is enforced: is used twice/…
+framework ok   invariant 3 is enforced: has no producing step/…
+framework ok   invariant 4 is enforced: written by no step on route/…
+framework ok   invariant 4 is enforced: written by no step on route/…
+framework ok   invariant 5 is enforced: is decided by `no-such-step`, which is not one …
+framework ok   invariant 5a is enforced: sets `change`.*not one of the action's Records/…
+framework ok   invariant 6 is enforced: an action that returns has exactly one route/…
+framework ok   invariant 7 is enforced: invokes .* which has no return route/…
+framework ok   invariant 8 is enforced: has Blocked if, but the action has no blocked r…
+framework ok   invariant 9 is enforced: cites rule `no.such.rule`, which is not in the …
+framework ok   invariant 10 is enforced: cites always fact `project.context`, but its co…
+framework ok   invariant 12 is enforced: maps coverage value "effectively new" 0 times/…
+framework ok   invariant 12 is enforced: reads `no-such-ledger` › review, which is not a…
+framework ok   invariant 13 is enforced: no Context/…
+framework ok   invariant 14 is enforced: produces no `review` entry line \(schema invari…
+framework ok   invariant 16 is enforced: has Isolation but no review step to isolate/…
+framework ok   invariant D8 is enforced: owner\.requests: Summary is empty/…
+framework ok   invariant 17 is enforced: whose Kind is helper; a route command is Kind: …
+framework ok   invariant 7 is enforced: invokes research\.execute, whose Context is sam…
+framework ok   invariant 9 is enforced: cites `owner\.clear-communication`, which is fe…
+framework ok   invariant 18 is enforced: sessions\.cleanup: Applies is fetched, but no s…
+framework ok   invariant 18 is enforced: idea\.intent: step `[a-z-]+` names `no\.such-ru…
+framework ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+framework ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+framework ok   invariant 19 is enforced: fact project\.inventory: the Definition is 3\d\…
+framework ok   invariants 7, 9, 13 and 18 accept Context: either on an invoked action and a fetched rule that a step names
+framework ok   a fetched rule named by a preamble topic with its situation is cited; a planted fetched rule named nowhere is reported
+framework ok   invariant 17 accepts a Kind: route command
+framework ok   invariant 6 accepts a return route that drafts the preamble topic follow-ups
+framework ok   invariant 6 still reports a drafted record that is no topic and that no caller commits
+framework ok   linked rules: a copy with all three parts right raises no problem
+framework ok   linked rules: a linked rule that no command delivers is reported
+framework ok   linked rules: a linked rule whose "What carries it." paragraph does not name the command is reported
+framework ok   linked rules: a "Delivers." paragraph that names a rule that is not linked is reported
+framework ok   render: every action renders
+framework ok   render: no comment outside a slot
+framework ok   render: code fences are balanced
+framework ok   render: no Profile, Context or Kit source
+framework ok   render: no Notes text
+framework ok   render: each cited pasted rule has its heading once, in full
+framework ok   render: no Statement of a static item is on the card
+framework ok   render: the always-on section lists no item: no line of the list, and no static item's id
+framework ok   render: each rule a rendered template names, and that is not static, has its heading once
+framework ok   render: --given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given
+framework ok   render: --given refuses an id that is no rule, and ignores a rule the card does not show
+framework ok   render: a fetched rule is pasted on no card, also when a template names it
+framework ok   render: a linked rule is one line under "Rules delivered by a command", naming the command
+framework ok   render: each route command is shown once, in route order, under its Command heading
+framework ok   render: a built command shows its first paragraph; a command not built (kit-update) shows its whole Definition, or with asBuilt the paragraph after the mark
+framework ok   render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else
+framework ok   rule: prints a named rule or topic in full, refuses an unknown id, and with no id prints its usage and its Definition without the mark
+framework ok   render: the idea.research card shows review.isolation, named by a template
+framework ok   render: open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card
+framework ok   render: the always-on section is the heading and the one sentence, before the procedure
+framework ok   render: the run block slot, and a fact slot for exactly the printed facts
+framework ok   invariant 10: the start command of each built action observes every printed fact its steps cite
+framework ok   invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported
+framework ok   render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other
+framework ok   render: an action with Records shows the templates of its Records, not of every entry its steps Produce
+framework ok   render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section
+framework ok   render: each Template field shows as the entry says
+framework ok   render: change.propose shows its openspec templates as text; change.write shows none for drafts
+framework ok   render: --json parses and carries the same action as parse()
+framework ok   budget: every card, the static rule text and the reference small change are within the limits of card-weight.md
+framework ok   budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits
+framework ok   budget: a missing card-weight.md, a missing limit row and a missing table are each reported (never passes by finding nothing)
+framework ok   adapters: both documents serialize back to their own text and every reference resolves in framework.md
+framework      references: cutover-adapter.md 41, harness-adapters.md 12
+framework ok   adapters: the references found in each document (recorded, not a limit)
+framework ok   adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing
+framework ok   adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file
+framework ok   reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs
+framework ok   reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported
+framework ok   placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)
+framework ok   placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)
+framework ok   placement tables: a copy of framework.md in which one kept sentence is changed is reported
+framework ok   render: a step line that prints a rule says "run plainly"
+framework ok   render: write-plan lists the readiness checks; change.execute names the tests entry before tasks done
+framework ok   render: each route that takes --where shows `--where here|apart`
+interface ok   1. usage and help: model-roles and session  [7.7 s]
+interface ok   2. start: refusals, the corrected call, derived values, the packet, the order of effects, the workspaces  [13.8 s]
+interface ok   3. start: a hung, killed or noisy launch, uncertain with the marker, two attempts at most  [6.8 s]
+interface ok   4. return: each row of the table, across worktrees, to the starter, to another repository, the four steps  [14.5 s]
+interface ok   6. the extension: first state, busy, deliveries once and in order, the interleavings, the notice and its suppressions  [3.3 s]
+interface ok   7. send, wait (each result, two calls, the ceiling), close (each condition and result), branch  [43.8 s]
+interface ok   8. the overview: two ideas and two changes, the status from the ledger, the planner session, nothing stored  [3.9 s]
+interface ok   5. model-roles and the launch decision: layers, tiers, references, refusals, settings, v1 shapes  [0.5 s]
+interface ok   10. the install: the new paths in the manifest, and session help, model-roles and a refused start from an installed copy  [10.4 s]
+interface ok   9. no harness name: F outside its Kit source, the checked scripts, and every operation's output  [0.0 s]
+interface ok   11. osgk help prints the entry table of A2, each action marked built or not built  [0.1 s]
+interface ok   12. --help and help on every command and action; "did you mean" for an unknown command and an unknown option  [21.0 s]
+interface ok   13. usage lines: every option that takes a value shows its form  [7.5 s]
+interface 0 problems
+records   ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged  [0.3 s]
+records   ok   2. examples round-trip: every example entry parses, validates and writes back unchanged  [0.0 s]
+records   ok   3. refusals: a duplicate key, an undeclared property, the old report kind and a duplicate item field are refused, each naming the key  [0.0 s]
+records   ok   4. numbering and versions: ledger entries get 1, 2, 3; the next idea artifact entry is version 4; refusals  [0.0 s]
+records   ok   5. change branch read: ledgers on unmerged local and published-only branches are read without a checkout  [3.1 s]
+records   ok   6. guarded commit: a moved tip is retried, a same-path write is a conflict, a clone with only origin/ideas starts no new root, a checked-out branch is refused  [1.6 s]
+records   ok   7. publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, hook refusals and outside remotes stop  [2.2 s]
+records   ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)  [58.0 s]
+records   ok   9. grouped view: every row of D8's table holds for the examples; the of: grammar; unresolved and external references  [0.0 s]
+records   ok   10. follow-ups: add in a worktree, commit with commitFiles, list from main and a second clone, every filter, every verb changes only its header lines  [37.9 s]
+records   ok   11. derived states: every row of D6 has a fixture, and every undetermined result names a gap listed in design-gaps.md  [0.3 s]
+records   ok   12. contract printing and F edits: each command prints its Definition after the first paragraph at use; the six commands are marked built  [5.8 s]
+records   ok   13. ledger query: target resolution, both ledgers, --at, the order rule (G14), the seven queries and the refusals  [24.0 s]
+records   ok   14. chain reader: idea records, change records, the approval commit, proposal and design with changedSince, delivered work, and the contract  [5.4 s]
+records   ok   15. idea state: each row of D6 through the command, undetermined with its gap, the entries the state rests on, and the contract  [6.3 s]
+records   ok   40. the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step  [0.0 s]
+records   ok   41. record-header --help --record <id>: each kind of the record with its declared properties and body headings in order; an unknown record named  [3.4 s]
+records   ok   42. record-header --body-file: one call, a review entry with ### lines, a missing, extra or misordered heading refused, the call without it unchanged  [1.9 s]
+records   0 problems

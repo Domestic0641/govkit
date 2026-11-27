@@ -250,12 +250,12 @@ Run by `claude-bridge/claude-sonnet-5-5` medium. `openspec-kit2/` at this checko
 **The cause:**
 - `osgk session start --place <primary>` finds or makes the target's workspace by title: `session.mjs:343` calls `workspaceFor` with the title `change <name>`.
 - The planner's workspace still carries its idea title. Its first label write renamed it (`workspace renamed: paseo-remote-exec-v2 → idea reserved-zero-ports`, in the planner's transcript). The rename when the label moved from idea to change never ran.
-- `workspaceRename` runs only when `store` is given `prev`, and only `session-label.mjs:35` passes it. The writer that moves the planner's label to `change …` gives no `prev`, so no rename was attempted, and no skip note was printed.
+- `workspaceRename` runs only when `store` is given `prev`, and only `session-label.mjs:35` passes it. The writer that moves the planner's label to `change …` gives no `prev`, so no rename was attempted, and no skip note was printed. *(Corrected by the 3.6 review: `action.mjs` `start`, on the idea path, also passed `prev`; the writer that gave none was `startChange`.)*
 
 **Assessment:**
 - **Not a v1 regression.** v1 runs completion in the planner.
 - **A D9 side effect of a pre-existing gap** in the routing adapter's rename. D9's worker in the primary checkout makes the gap visible as a second workspace.
-- **Harmless to the records.** The kit archives target-titled workspaces at close, so the planner's `idea …` workspace stays, as it did before.
+- **Harmless to the records.** The kit archives target-titled workspaces at close, so the planner's `idea …` workspace stays, as it did before. *(Out of date after 3.6: once the planner's workspace is renamed `change <name>` it is archived at the planner's close. 3.6a keeps the folder's own workspace; see 3.6a.)*
 - **Proposed fix:** the worker joins the workspace that holds its planner. Not fixed during the run.
 
 ## 3.4 Close `u-l2`: end, score, grant and placement checks, clean and reset T
@@ -311,3 +311,30 @@ The fix is commit `8e074b5d9`. The cause is in 3.3b.
 - `render.mjs --sizes`: every item ok.
 
 No live runs were made. Not done yet: Fable 5.2's read-only review and the planner's quick check in `~/Dev/alpha-notes`. Task 3.6 is not ticked.
+
+**Corrections from the review** (`evidence/3.6-stage1-review.md`, Review Finding 3):
+- **The wider placement change.** Fix 2 applies to every change session other than a planner whose place is the primary checkout, not only the completion worker: an executor, worker or reviewer given `--place <primary>`, or placed there because the primary checkout is on `change/<name>`.
+- **The close effect.** After fix 1, a renamed `change <name>` workspace matches the archive at the planner's close (`archiveTargetWorkspaces`). When the renamed workspace was the folder's own (as in `u-l2`), the kit would archive the primary checkout's only workspace. 3.6a stops this.
+- **Group 34 covered only the caller branch.** The planner was not found by `findSessions`; the caller supplied it. 3.6a adds the label-copy case and a fallback.
+- **Fix 1 was wider than the move.** `startChange` passed `prev` for every call, so an unlabelled session's first change action took the first-write rename (Review Finding 2). 3.6a limits it.
+
+## 3.6a Correct 3.6 after its review (executor, Opus 5.5 low, 2026-11-27)
+
+The owner approved corrections 1–5 ("Ok approve"; `plan-review.md`, "The owner's answers on the 3.6 review"). The commit is recorded below.
+
+**The corrections** (`session-adapter.mjs`, `session.mjs`, `action.mjs`):
+1. **The rename on the move from idea to change** renames the workspace that holds the planner and is titled `idea <slug>`: the one its Paseo agent record names, else the one such workspace on its folder. It no longer skips for other workspaces or sessions on the folder. It still skips when another workspace of the project has the title.
+2. **The join** (`workspaceOfAgent`, called with the primary checkout and its project) accepts the planner's workspace only when its `cwd` is the place and its project is the checkout's. Otherwise the start falls back to the title.
+3. **`startChange`** passes `prev` only for a planner whose label moves from an idea, so only that move renames.
+4. **The missing cases** (below), and the evidence corrections above.
+5. **The folder's own workspace** (`isPrimaryCheckout`: a folder whose `.git` is a directory) is never renamed or archived. The first-write rename does nothing on the primary checkout. The archive at close keeps a target-titled workspace that is the only one on the primary checkout, since an earlier kit may have renamed the folder's own, and gives the reason.
+
+**Cases**, each failing on the code at `468b0dfc2` (`evidence/3.6a-before-fix.log`):
+- `check-session` group 24: the follow renames `idea one` beside the folder's own workspace and another session (before: `rename-skipped: 2 workspaces are on …`); the first write on a primary checkout leaves `primary` (before: `workspace renamed: primary → idea one`).
+- `check-session` group 34: a planner workspace on the worktree folder is not joined, and `change alpha` is made by title (before: joined `wks_away`). Also new, for coverage: the planner found by its label copy, with another session as the caller, is joined. The fixture workspaces now carry the harness project's name (`primary`), which the project check needs.
+- `check-actions` group 22: an unlabelled session's `change.write` leaves its workspace `alpha` (before: `workspace renamed: alpha → change alpha`).
+- `check-interface` group 7: the only workspace on the primary checkout, titled `change add-x`, is kept (before: archived). The earlier archive cases now have the folder's own workspace beside the target's.
+
+**Documentation:** `framework.md`, the session command's step 2 (the join and its limit) and its source paragraph; `docs/harness-adapters.md`, rows L3 (the rename) and L7 (the archive).
+
+**Proof:** see below. No live runs were made. Not done: the planner's quick check in `~/Dev/alpha-notes`. Tasks 3.6 and 3.6a are not ticked.
