@@ -3,8 +3,8 @@
 // the one completion commit, commits the follow-up answers and the realized disposition onto `ideas`, runs `integrate` and
 // prints the report. A re-run after its commit makes no second commit. Returns {refusal} or {output, exit, commit}; the
 // caller (action.mjs) turns a refusal into its Refusal. Node built-ins only.
-import {cleanupLine} from './complete.mjs';
-import {readFileSync} from 'node:fs';
+import {cleanupLine, localOnlyAsk} from './complete.mjs';
+import {readFileSync, rmSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines, readLines} from './records.mjs';
@@ -14,10 +14,24 @@ import {message, commitChange, prepare, commit} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
-import {qualifiedDefault} from './project.mjs';
+import {notGitHub} from './publish.mjs';
+import {completionDefault} from './completion-default.mjs';
+export {completionDefault};
 import {listFollowUps} from './follow-ups.mjs';
 
 const short = c => (c ?? 'none').slice(0, 9);
+const norm = w => String(w ?? '').replace(/\s+/g, ' ').trim();
+// K2 D12a: the owner's words an acceptance entry records: the first quoted passage of its Approval section, else the section
+export function grantWords(entry) {
+  const t = norm(sectionLines(body(entry), 'Approval').join('\n')), q = /["\u201c]([^"\u201d]+)["\u201d]/.exec(t);
+  return norm(q ? q[1] : t);
+}
+// The ledger path when `acc` is an acceptance entry in the worktree's ledger and not in HEAD's, else null.
+function draftedAcceptance(wt, name, acc) {
+  const lp = ledgerPath(wt, name); if (!lp || !acc) return null;
+  let old; try { old = new Set(parseRecord(readAt(wt, 'HEAD', lp) ?? '').entries.map(e => `${numberOf(e)}`)); } catch { old = new Set(); }
+  return old.has(`${numberOf(acc)}`) ? null : lp;
+}
 const refuse = (code, kind, text) => ({refusal: `${code} (${kind}): ${text}`});
 // The completing session's place (D5 safeguard 4): its session file header's cwd, where T's planners run (the primary
 // checkout), or null without a readable session file. Where the command itself runs does not decide it.
@@ -44,13 +58,20 @@ export function draftedCompletion(wt, name) {
   return {number: numberOf(e), path: lp, integratedTree: it?.[1] ?? null, checkedTree: it?.[2] ?? null, record: it?.[3] ?? null, waiver: /\bwaive[rd]\b/i.test(pic)};
 }
 // Step 2: the follow-up answers and the idea-ledger drafts of this session, committed onto ideas (route.mjs prepare and commit).
-function ideasStep({wt, slug, me, dec, r, name}) {
+function ideasStep({wt, slug, me, dec, r, name, profile = 'planner', also = []}) {
   // a change without an idea lineage commits only follow-up answers; its label names the change
   const label = slug ? {action: 'change.complete', target: `idea ${slug}`} : {action: 'change.complete', target: `change ${name}`};
-  let prep; try { prep = prepare({repo: wt, slug: slug ?? name, label, me, routeName: r.name}); } catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
-  if (!prep.files.length) return {line: 'ideas: nothing to commit (no follow-up answer or idea-ledger draft of this session)'};
-  const msg = message({action: 'change.complete', route: r, decided: dec, slug: slug ?? name, reference: me, writes: prep.files.flatMap(f => f.added), target: slug ? `idea/${slug}` : `change/${name}`, context: `the follow-up answers and records of change ${name}'s completion`});
-  try { const c = commit({repo: wt, files: prep.files, msg}); return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`}; }
+  let prep; try { prep = prepare({repo: wt, slug: slug ?? name, label, me, routeName: r.name, also}); } catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
+  if (!prep.files.length) return {line: 'ideas: nothing to commit (no follow-up answer or idea-ledger draft of this change\'s sessions)'};
+  const msg = message({action: 'change.complete', route: r, decided: dec, slug: slug ?? name, reference: me, profile, writes: prep.files.flatMap(f => f.added), target: slug ? `idea/${slug}` : `change/${name}`, context: `the follow-up answers and records of change ${name}'s completion`});
+  try {
+    const c = commit({repo: wt, files: prep.files, msg});
+    // 2b.5 Finding 8: the follow-up drafts now committed onto ideas are removed from the change's worktree, so they do not keep
+    // it from cleanup (a draft that differs from what was committed, or another checkout's, stays)
+    for (const f of prep.files) if (f.path.startsWith('follow-ups/') && f.abs.startsWith(wt)) { try { if (readFileSync(f.abs, 'utf8') === f.after) rmSync(f.abs); } catch { /* kept */ } }
+    try { const d = join(wt, 'follow-ups'); if (existsSync(d) && !readdirSync(d).length) rmSync(d, {recursive: true}); } catch { /* kept */ }
+    return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})`};
+  }
   catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
 }
 function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = process.env}) {
@@ -72,15 +93,31 @@ function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = pro
 }
 
 // The archived route. opts: {place, name, slug, label, r, dec, me, env, defaultRefOf}.
-export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions}) {
+// The planner sessions of the change (K2 D9 item 3), by their stored label: profile planner, target this change, open or not.
+export function plannerRefs(find, target) {
+  try { return ((find ? find(target) : null)?.sessions ?? []).filter(s => s.profile === 'planner' && (s.label?.target ?? target) === target).map(s => s.reference).filter(Boolean); } catch { return []; }
+}
+export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null, profile = 'planner'}) {
+  const also = plannerRefs(find, label.target);
+  const given = norm(ownerWords);
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
-  const wt = ad.wt, def = qualifiedDefault(repo);
+  const wt = ad.wt, def = completionDefault(repo);
   // The planner is read before the integration: cleanup may remove the worktree the route runs in, and the lookup reads
   // the change's commits and labels from that place (a removed place found no planner: run (d) of the live proof).
   const plannerOf = (() => { let v; return () => v !== undefined ? v : (v = (() => { try { return (find ? find(label.target) : null)?.planner ?? null; } catch { return null; } })()); })();
   // 0. no-acceptance: the owner's yes names the admitted delivery commit, later than the latest not accepted (FI2)
-  if (!acceptedYes(wt, name, ad.delivery)) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
+  const acc = acceptedYes(wt, name, ad.delivery);
+  if (!acc) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
+  // K2 D12a: on a not-GitHub remote (D1's notGitHub, through localOnlyAsk), when the acceptance entry records
+  // local-only-grant: asked, the grant is that entry's owner words; a --approval that differs is refused. Without the record,
+  // words given are refused grant-not-asked. On a GitHub remote the words pass on as before (integrate does not use them).
+  const lo = localOnlyAsk(repo, name, def.ref);
+  let localOnlyGrant = given;
+  if (lo && get(acc, 'local-only-grant') === 'asked') {
+    localOnlyGrant = grantWords(acc);
+    if (given && given !== localOnlyGrant) return refuse('grant-mismatch', 'stop', `--approval "${given}" differs from the owner's words that acceptance entry ${numberOf(acc)} records ("${localOnlyGrant}"). The route takes the local-only grant from that entry, so run it again without --approval. Nothing was committed.`);
+  } else if (lo && given) return refuse('grant-not-asked', 'owner-action', `the acceptance entry does not record local-only-grant: asked, so the words given are not the local-only grant, which is never inferred. Ask the owner: "${lo.sentence}" On the owner's yes, draft a new acceptance entry with local-only-grant: asked and their words in quotes in its Approval section, then run the route again with no --approval: it commits that entry on change/${name} and takes the grant from it. Nothing was committed.`);
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});
@@ -90,16 +127,27 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
     // 2. the re-run after the completion commit: no second commit
     const tip = revParse(wt, 'HEAD'), drafted = draftedCompletion(wt, name);
     if (isCompletionCommit(repo, tip, name) && !drafted) {
-      const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
+      const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name, profile, also});
       if (ideas.refused) return refuse(/^follow-up-moved/.test(ideas.refused) ? 'follow-up-moved' : 'ideas-not-committed', 'retry-safe', `${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(tip)} is kept; run the route again.`);
+      // K2 D4 (Plan Review round 5 Finding 2): on a not-GitHub origin def is the local default the grant merges into, never the
+      // remote-tracking ref the grant leaves where it was (completionDefault)
       const ce = completionEntryAt(repo, tip, name), dt = revParse(repo, def.ref);
       if (ce.ok && ce.checkedDefault && dt !== ce.checkedDefault && !isAncestor(repo, tip, dt)) return refuse('default-moved', 'stop', `the default ${def.ref} is at ${short(dt)}, past the checked default ${short(ce.checkedDefault)} of completion commit ${short(tip)}. Repeat ${STEPS_AGAIN(name)}: they check the new integrated tree and draft a successor completion entry; the next --route archived makes a successor completion commit and integrates it. Nothing earlier is rewritten (recovery.archived-change). ${ideas.line}.`);
-      const ir = integrate({repo, name, completion: tip, env, me: me.reference, ...guarded(me, place, wt), sessions});
-      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.`, report({name, made: tip, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
+      // K2 D12a item 2: an acceptance entry drafted after the completion commit (the grant-not-asked recovery) is committed
+      // on change/<name> as a record commit before integrating, so the merged ledger holds the record the trailer relies on
+      let at = tip, rec = '';
+      const fresh = draftedAcceptance(wt, name, acc);
+      if (fresh) {
+        const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, profile, writes: [fresh], target: `change/${name}`, context: `acceptance entry ${numberOf(acc)}, drafted after the completion commit ${short(tip)}`});
+        try { git(wt, ['add', '--', fresh]); git(wt, ['commit', '-q', '-m', msg, '--', fresh]); at = revParse(wt, 'HEAD'); rec = ` committed acceptance entry ${numberOf(acc)} as the record commit ${short(at)}.`; }
+        catch (e) { git(wt, ['reset', '-q', '--', fresh], {soft: true}); return refuse('commit-failed', 'stop', `the record commit of acceptance entry ${numberOf(acc)} on change/${name} failed: ${e.message.split('\n')[0]}. Nothing was committed.`); }
+      }
+      const ir = integrate({repo, name, completion: at, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
+      return {output: [`re-run: change/${name} is at its completion commit ${short(tip)}; no second commit is made.${rec}`, report({name, made: at, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env})].join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: null, integrate: ir};
     }
     // 3. primary-dirty, under a local-only policy, before any commit (safeguard 3)
-    if (integrationMode(repo).mode === 'local-only') {
-      const h = holderOf(repo, def.ref.replace(/^refs\/heads\//, '')), dirty = h && holderUnclean(h);
+    if (integrationMode(repo).mode === 'local-only' || (localOnlyGrant && notGitHub(repo, 'origin'))) {   // K2 D4b: a grant on a not-GitHub remote ends in the same fast-forward
+      const h = holderOf(repo, def.ref.replace(localOnlyGrant ? /^refs\/(?:heads|remotes\/[^/]+)\// : /^refs\/heads\//, '')), dirty = h && holderUnclean(h);
       if (dirty) return refuse('primary-dirty', 'stop', `${dirty}; under a local-only policy integration fast-forwards it, so it must be clean before the completion commit. Nothing was committed.`);
     }
     // 4. scope, then no-check-record
@@ -109,12 +157,12 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       return refuse('no-check-record', 'retry-safe', `${!drafted ? 'no drafted completion entry (route pending) in the ledger' : !cr.ok ? cr.why : `the drafted completion entry ${drafted.number} records no pass, reused or waiver for the checked integrated tree ${short(cr.checked.integratedTree)}; its section "Pre-integration check" must keep the drafted line "Integrated tree ${cr.checked.integratedTree} (checked tree <tree>): pre-integration check: …" as record-completion wrote it (none declared counts as recorded)`}. Run ./osgk change.complete ${name} --step record-completion. Nothing was committed.`);
     const pc = prepareArchivedBlocked({wt, name, label, routeName: r.name});
     if (pc.refusal) return {refusal: pc.refusal.replace(/^scope \(stop\): after archive-change the blocked route/, 'scope (stop): the archived route')};
-    const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, writes: pc.files.flatMap(f => f.added), target: `change/${name}`});
+    const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, profile, writes: pc.files.flatMap(f => f.added), target: `change/${name}`});
     let made; try { made = commitChange({wt, name, files: pc.files, msg, all: true, exclude: draftPaths(wt)}); } catch (e) { if (e.refusal) return {refusal: e.message}; throw e; }
     const out = [`committed the completion commit ${made} on change/${name}: ${msg.split('\n')[0]}`, `files: ${pc.files.map(f => f.path).join(', ')}`];
-    const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name});
+    const ideas = ideasStep({wt, slug, me: me.reference, dec, r, name, profile, also});
     if (ideas.refused) return {output: [...out, `${/^follow-up-moved/.test(ideas.refused) ? '' : 'ideas-not-committed (retry-safe): '}${ideas.refused.replace(/ Nothing was committed\.?$/, '')} The completion commit ${short(made)} is kept; run ./osgk change.complete --route archived again: it resumes from the ideas commit.`].join('\n'), exit: 1, commit: made};
-    const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions});
+    const ir = integrate({repo, name, completion: made, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});
     out.push(report({name, made, ideas: ideas.line, ir, wt, repo, defaultRef: def.ref, planner: plannerOf(), env}));
     return {output: out.join('\n'), exit: ['integrated', 'already-integrated'].includes(ir.status) ? 0 : 1, commit: made, integrate: ir};
   };

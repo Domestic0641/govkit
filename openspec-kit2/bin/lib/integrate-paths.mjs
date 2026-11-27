@@ -4,7 +4,7 @@
 // Read-only: no fetch, no write. Node built-ins only.
 import {posix} from 'node:path';
 import {git, isAncestor, revParse} from './git-store.mjs';
-import {qualifiedDefault} from './project.mjs';
+import {completionDefault} from './completion-default.mjs';
 
 export const SCHEMA = 'osgk-integrate-paths/v1';
 const EXACT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
@@ -42,14 +42,14 @@ export function touchedCapabilities(paths, name) {
   for (const p of paths) { const m = delta.exec(p) ?? /^openspec\/specs\/([^/]+)\//.exec(p); if (m) caps.add(m[1]); }
   return [...caps].sort();
 }
-// opts: {repo, tip, base, expectedDefault?, since?, name?}. The default is the qualified default (its tip read here) unless
+// opts: {repo, tip, base, expectedDefault?, since?, name?}. The default is the completion default (completion-default.mjs; its tip read here) unless
 // expectedDefault is given; expectedDefault is then the commit the paths are computed against, as in v1.
 export function integratePaths({repo, tip, base, expectedDefault, since, name}) {
   const result = {schema: SCHEMA, status: 'stopped', paths: [], reason: null, defaultRef: null, defaultTip: null, defaultIsAncestor: null};
   try {
     for (const [k, v] of Object.entries({tip, base, ...(expectedDefault ? {'expected-default': expectedDefault} : {}), ...(since ? {since} : {})}))
       if (!EXACT.test(v ?? '') || revParse(repo, v) !== v) throw new Error(`exact ${k} commit required`);
-    const def = qualifiedDefault(repo);
+    const def = completionDefault(repo);   // K2 D4: the local default on a not-GitHub origin
     result.defaultRef = def.ref; result.defaultTip = revParse(repo, def.ref);
     const target = expectedDefault ?? result.defaultTip;
     result.defaultIsAncestor = isAncestor(repo, result.defaultTip, tip);

@@ -398,13 +398,11 @@ No step cites it. The next action reads the files; the fetched rule `sessions.fr
 
 ## project.launch-approval
 
-No step cites it. Read by the fetched rule `sessions.launches`.
+Removed with the setting by change `non-github-local-integration` (design D11): v2 has one fixed launch rule (`sessions.launches`, "Launches start by themselves"). v1 still reads the setting.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | fact · kept |  |  |
-| 1.2 | removed · held | A cross-reference for maintainers, not what the value means. The head of this section says what reads the fact. | change `weight-design-catalogue`, design D6 (row FN29 of `conversion/mechanics/facts-needed.md`) |
-| 1.3 | removed · repeats | `sessions.launches`, "The launch setting": no setting covers authority. | change `weight-design-catalogue`, design D6 (row FN29 of `conversion/mechanics/facts-needed.md`) |
+| 1.1–1.3 | removed · held | The setting is removed; a layer that still sets the key is read and the key ignored (command `model-roles`). | change `non-github-local-integration` (roadmap item K2) design D11; owner, 2026-11-27 ("2 remove it now") |
 
 ## project.publication-policy
 

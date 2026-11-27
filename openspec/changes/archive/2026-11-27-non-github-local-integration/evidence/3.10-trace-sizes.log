@@ -1,0 +1,22 @@
+124 elements: 13 actions, 58 rules, 8 topics, 45 facts; 1654 sentences; 534 rows
+placements: card · kept: 279; card · restored: 1; card · shortened: 58; code: 28; fact · kept: 37; fact · shortened: 12; removed · held: 45; removed · repeats: 52; rule · kept: 1048; rule · restored: 54; rule · shortened: 35; template: 5
+removed because a capable model does it unprompted: 0
+always-on sentences removed whose carrier is on one card: 1 (follow-ups 12.1–12.3 (change.execute))
+0 problems
+item | bytes (as built) | limit | status
+idea.intent | 39979 | 40000 | ok
+idea.research | 30568 | 33000 | ok
+research.execute | 11370 | 12000 | ok
+idea.propose-sequence | 42765 | 43000 | ok
+change.propose | 58186 | 64000 | ok
+change.write | 74952 | 76000 | ok
+change.execute | 74082 | 75000 | ok
+execute.worker | 25423 | 27000 | ok
+change.complete | 85676 | 89000 | ok
+review.planning | 92537 | 96000 | ok
+review.delivery | 74438 | 77000 | ok
+review.worker | 19277 | 21000 | ok
+review.dispose | 78091 | 82000 | ok
+static rule text | 37596 | 40000 | ok
+reference small change, designed | 467474 | 483000 | ok
+reference small change, in full | 638061 | 653000 | ok

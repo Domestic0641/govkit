@@ -1,0 +1,60 @@
+FAIL 19. the publishing path: the policy, the guarded push and its read-back, checkpoint-publish (45647 ms) (14)
+       case 1, not GitHub with no grant: policy (stop) github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+       case 2, the granted local merge: stopped policy (stop) github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged not-attempted [] 
+       case 3, a blank grant "": policy (stop) github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+       case 3, a blank grant " \t  ": policy (stop) github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+       case 4, a grant with pull-request: policy (stop) github-repository-policy: pull-request; nothing was merged policy (stop): github-repository-policy: pull-request; nothing was merged
+change pb-ng4-pr · completion a90e0f2c278ac33d08926b4924d1d4bacf0d6e0f · mode publishing
+default main at 98a4e50d1c80ba8ba0f4d545c9cd5a2631791e47
+publication: not-attempted
+       case 4, a grant with incompatible: policy (stop) github-repository-policy: incompatible; nothing was merged policy (stop): github-repository-policy: incompatible; nothing was merged
+change pb-ng4-inc · completion b56a27f8f4a30e26df16e8cfcf817f83c1e8e892 · mode publishing
+default main at 579f5fba8d1cf06547e6459cab635fb19bc0d4a9
+publication: not-attempted
+       case 5, a github.com URL with a failing read: policy (stop) github-repository-policy: unresolved (repository metadata unavailable (HTTP 404); active branch rules unavailable (HTTP 404); branch metadata unavailable (HTTP 404)); nothing was merged
+       case 5, the github.com URL forms: ["o/r","o/r",null]
+       case 5, a local URL no gh names: {"route":"unresolved","problems":["the GitHub repository of remote origin is not known"]}
+       case 6, a grant with a GitHub repository: integrated null merged a630d54f0 into main as a12e55da2 and published it to origin (read back) verified
+       case 8, the first granted change and the checked default: stopped policy (stop) github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged / checked null not null
+       case 7, the archived route without a grant: committed the completion commit 1a0d8047caacf5d8d855be980c058713d8c92b30 on change/nl-ok: change.complete → archived: yes
+files: openspec/changes/archive/2026-11-26-nl-ok/ledger.md, docs/index.md, openspec/changes/nl-ok/design.md, openspec/changes/nl-ok/ledger.md, openspec/changes/nl-ok/proposal.md, openspec/changes/nl-ok/specs/alpha/spec.md, openspec/changes/nl-ok/tasks.md, openspec/specs/alpha/spec.md, openspec/changes/archive/2026-11-26-nl-ok/design.md, openspec/changes/archive/2026-11-26-nl-ok/proposal.md, openspec/changes/archive/2026-11-26-nl-ok/specs/alpha/spec.md, openspec/changes/archive/2026-11-26-nl-ok/tasks.md
+result: change nl-ok is archived and committed; integration stopped (policy (stop)).
+completion commit: 1a0d8047caacf5d8d855be980c058713d8c92b30
+ideas: nothing to commit (no follow-up answer or idea-ledger draft of this session)
+policy (stop): github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+change nl-ok · completion 1a0d8047caacf5d8d855be980c058713d8c92b30 · mode publishing
+default main at 66180d33d40ef7cc05fd1f09b4ab6fc9cef64b4a
+publication: not-attempted
+archive: openspec/changes/archive/2026-11-26-nl-ok
+follow-ups the change raised: none
+sessions closed: none
+the planner session: none found open
+remains: integration: github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged.
+       case 7, the grant through the archived route: re-run: change/nl-ok is at its completion commit 1a0d8047c; no second commit is made.
+result: change nl-ok is archived and committed; integration stopped (policy (stop)).
+completion commit: 1a0d8047caacf5d8d855be980c058713d8c92b30
+ideas: nothing to commit (no follow-up answer or idea-ledger draft of this session)
+policy (stop): github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+change nl-ok · completion 1a0d8047caacf5d8d855be980c058713d8c92b30 · mode publishing
+default main at 66180d33d40ef7cc05fd1f09b4ab6fc9cef64b4a
+publication: not-attempted
+archive: openspec/changes/archive/2026-11-26-nl-ok
+follow-ups the change raised: none
+sessions closed: none
+the planner session: none found open
+remains: integration: github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged.
+       case 9, the grant with a dirty primary: committed the completion commit 7f2c7328d9435de1a8752ba906901008f57d3a05 on change/nl-dirty: change.complete → archived: yes
+files: openspec/changes/archive/2026-11-26-nl-dirty/ledger.md, docs/index.md, openspec/changes/nl-dirty/design.md, openspec/changes/nl-dirty/ledger.md, openspec/changes/nl-dirty/proposal.md, openspec/changes/nl-dirty/specs/alpha/spec.md, openspec/changes/nl-dirty/tasks.md, openspec/specs/alpha/spec.md, openspec/changes/archive/2026-11-26-nl-dirty/design.md, openspec/changes/archive/2026-11-26-nl-dirty/proposal.md, openspec/changes/archive/2026-11-26-nl-dirty/specs/alpha/spec.md, openspec/changes/archive/2026-11-26-nl-dirty/tasks.md
+result: change nl-dirty is archived and committed; integration stopped (policy (stop)).
+completion commit: 7f2c7328d9435de1a8752ba906901008f57d3a05
+ideas: nothing to commit (no follow-up answer or idea-ledger draft of this session)
+policy (stop): github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged
+change nl-dirty · completion 7f2c7328d9435de1a8752ba906901008f57d3a05 · mode publishing
+default main at 2c69da4888dd45bb8c05973f7eb8399a951dd8c0
+publication: not-attempted
+archive: openspec/changes/archive/2026-11-26-nl-dirty
+follow-ups the change raised: none
+sessions closed: none
+the planner session: none found open
+remains: integration: github-repository-policy: unresolved (the GitHub repository of remote origin is not known); nothing was merged.
+1 groups, 14 problems, 45.9 s

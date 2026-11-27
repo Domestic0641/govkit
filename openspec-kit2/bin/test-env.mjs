@@ -15,7 +15,7 @@ import {homedir} from 'node:os';
 import {install, manifest, DIR, WRAPPER, EXTENSION, GUARD, IGNORED} from './install.mjs';
 import {check as blockCheck} from './agents-block.mjs';
 import {paseo, sessionsRoot, readEntries, requestDir, ENTRY_TYPE} from './lib/session-adapter.mjs';
-import {loadRoles} from './lib/model-roles.mjs';
+import {loadRoles, IGNORED_KEY_NOTE} from './lib/model-roles.mjs';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MARKER = 'osgk-test-env.json';
@@ -158,7 +158,8 @@ export function check(dest, {kit = K, env = process.env} = {}) {
   add('the guard for test sessions is installed', guard === GUARD && guardCode === kitGuard, guard === null ? `${GUARD_PATH} is missing` : guard !== GUARD ? `${GUARD_PATH} differs from the kit's` : `${DIR}/pi/test-guard.js is missing or differs from the kit's`);
   const roles = loadRoles({kit: join(dest, DIR), repo: dest, env});
   const set = roles.settings ?? {};
-  add('the settings file reads', roles.usable, roles.usable ? `launch-approval ${set['launch-approval']?.value} (${set['launch-approval']?.layer ?? 'default'}), session-adapter ${set['session-adapter']?.value ?? 'detected'}` : roles.reason);
+  add('the settings file reads', roles.usable, roles.usable ? `session-adapter ${set['session-adapter']?.value ?? 'detected'}` : roles.reason);
+  if (roles.ignored?.length) console.error(`${IGNORED_KEY_NOTE}: set in the ${roles.ignored.join(', ')} layer`);   // K2 D11
   const trust = piTrusts(dest, env);
   add('Pi trusts the folder (read from its saved decisions)', trust.ok, trust.detail);
   const list = args => { const r = paseo([...args, '--json'], env); try { return r.ok ? JSON.parse(r.out) : null; } catch { return null; } };

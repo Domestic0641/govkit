@@ -39,7 +39,10 @@ function newEntries(text, before) {
 // folded (Sb D2, idea.research's research complete): {text, files} from research-units' fold: research.md's text with the unit
 // files' entries, and the unit files, which are left out of the commit; the unit files' and the workers' follow-up files'
 // research.execute entries for the same idea are accepted.
-export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null}) {
+// also: other sessions whose drafts the route commits as its own (K2 D9 item 3: change.complete's worker takes the drafts of
+// the change's planner sessions, open, replaced or closed).
+export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = []}) {
+  const ours = s => s === me || also.includes(s);
   const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
   const {drafts} = listDrafts({repo, remote});
   const mine = [], others = [], researchPath = `ideas/${slug}/research.md`;
@@ -51,7 +54,7 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text, ...(folded && d.path === researchPath ? {text: folded.text, original: text} : {})}); continue; }
     const m = text.match(DRAFT_LINE), first = d.committed === 'new' ? (() => { try { return parseRecord(text).entries[0] ?? null; } catch { return null; } })() : null;
     const workers = folded && first && get(first, 'action') === 'research.execute' && get(first, 'idea') === slug;
-    if (workers || (d.committed === 'changed' ? m?.[2] === me : get(parseRecord(text).entries[0] ?? {header: []}, 'session') === me)) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
+    if (workers || (d.committed === 'changed' ? ours(m?.[2]) : ours(get(parseRecord(text).entries[0] ?? {header: []}, 'session')))) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
     else others.push(d);
   }
   const [kind, name] = label.target.split(' '), files = [];
@@ -89,9 +92,9 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
 // started: the sessions the committing session started for the target that no commit names yet (R2b O-2), each an
 // Osgk-Started trailer, so that every session of a run is found from the commits.
 // context: the Osgk-Context line's value when the route settled a reset (Sb D1; S §7), else null.
-export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null, direction = null, destination = null, started = []}) {
+export function message({action, route, decided, slug, reference, writes, target = `idea/${slug}`, context = null, direction = null, destination = null, started = [], profile = 'planner'}) {
   const head = `${action} → ${route.to}: ${decided.at(-1)?.answer ?? route.name}`;
-  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: planner ${reference}`, ...started.map(x => `Osgk-Started: ${x.profile ?? 'session'} ${x.reference}`), ...(direction ? [`Osgk-Direction: ${direction}`] : []), ...(destination ? [`Osgk-Destination: ${destination}`] : []), ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
+  const t = [`Osgk-From: ${action}`, `Osgk-Route: ${route.name}`, ...decided.map(d => `Osgk-Decided: ${d.step}=${d.answer}`), `Osgk-To: ${route.to}`, `Osgk-Target: ${target}`, `Osgk-Session: ${profile} ${reference}`, ...started.map(x => `Osgk-Started: ${x.profile ?? 'session'} ${x.reference}`), ...(direction ? [`Osgk-Direction: ${direction}`] : []), ...(destination ? [`Osgk-Destination: ${destination}`] : []), ...(context ? [`Osgk-Context: ${context}`] : []), ...(writes.length ? [`Osgk-Writes: ${[...new Set(writes)].join(', ')}`] : [])];
   return `${head}\n\n${t.join('\n')}\n`;
 }
 

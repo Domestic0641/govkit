@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {load} from './framework.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {lineageOf} from './action-admission.mjs';
+import {worktreePlace} from './change-place.mjs';
 export {TargetBusy};
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -16,7 +17,7 @@ export const PROFILES = doc().profiles.map(p => p.id);
 export const actionIds = () => doc().actions.map(a => a.id);
 
 // The launch decision (design D3's table). `call`: {approval, coveredBy, escalationApproval, tier, pairSource, stronger}.
-// Returns {start: true} or {start: false, code, fix}. `launch-external` returns the packet for the owner.
+// Returns {start: true} or {start: false, code, fix}. One fixed rule (K2 D11): a covered launch starts; an escalation asks.
 export const THINKING_ORDER = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
 // The owner acts and the launches each covers (moved from F's rule `sessions.launches`, Sb D7), printed when a launch that
 // none of them covers is refused.
@@ -28,20 +29,15 @@ export const LAUNCH_ACTS = `A launch rests on one owner act, and each act covers
 | An approved orchestration | every launch it names |
 | Entering an action, or approving a route into one | that action's session, and the workers and reviewers its steps start |
 | A request to start a session ("start a session for X") | that launch, with the task text the agent writes from the request |
+| The owner's yes at \`change.complete\`'s acceptance | the completion worker for that change (\`--covered-by "change.complete owner-acceptance yes"\`) |
 | A yes to a stated launch, or an approved escalation | that launch |`;
-export function launchDecision(setting, call) {
+export function launchDecision(call) {
   const text = v => typeof v === 'string' && v.trim().length > 0;
-  if (setting === 'always-external') return {start: false, code: 'launch-external', fix: 'the setting is always-external: give the owner the packet below to start the session'};
   if (((call.tier ?? 'default') !== 'default' || call.stronger) && !text(call.escalationApproval)) {
     return {start: false, code: 'escalation-not-approved', fix: 'a tier above default, or a pair stronger than the one named, needs --escalation-approval "<owner\'s words>"'};
   }
   if (call.pairSource === 'owner' && !text(call.approval)) return {start: false, code: 'launch-not-approved', fix: 'an owner-named pair needs --approval "<owner\'s words>": the owner\'s words are the approval'};
-  if (setting === 'always-ask') {
-    if (text(call.approval)) return {start: true};
-    if (text(call.coveredBy)) return {start: false, code: 'launch-not-approved', fix: 'the setting is always-ask: state the launch and its pair to the owner, then pass their yes as --approval "<owner\'s words>"'};
-    return {start: false, code: 'launch-not-approved', fix: 'the setting is always-ask: pass the owner\'s yes to this launch as --approval "<owner\'s words>"'};
-  }
-  if (setting === 'ask-on-escalation' && (text(call.approval) || text(call.coveredBy))) return {start: true};
+  if (text(call.approval) || text(call.coveredBy)) return {start: true};
   return {start: false, code: 'launch-not-approved', fix: `pass --approval "<owner's words>" or --covered-by "<owner act>", naming one act of this table:\n${LAUNCH_ACTS}`};
 }
 // Whether a named pair is stronger than the role's: only judged for the same model, by its thinking level.
@@ -66,7 +62,7 @@ export const PAIR_SOURCES = ['plan', 'orchestration', 'owner'];
 const RECOVERY = {form: 'retry-safe', approval: 'owner-action', state: 'stop'};
 const CLASS = {'unknown-option': 'form', 'bad-target': 'form', 'bad-profile': 'form', 'bad-action': 'form', 'missing-option': 'form',
   'pair-unavailable': 'state', 'no-profile': 'state', 'launch-not-approved': 'approval', 'escalation-not-approved': 'approval',
-  'launch-external': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
+  'roles-unreadable': 'approval', 'label-names-another-change': 'state', overlap: 'state', 'place-missing': 'state',
   'place-not-registered': 'state', 'place-ambiguous': 'state', 'no-caller-reference': 'state', 'host-memory': 'state',
   'default-branch-unknown': 'state', 'adapter-not-built': 'state', 'not-built': 'state', 'target-busy': 'form',
   'bad-option': 'form', 'not-committed': 'form', 'no-such-follow-up': 'form', unconfirmed: 'approval', 'not-open': 'state', 'no-such-task': 'form', 'already-ticked': 'state', 'no-unit': 'form',
@@ -190,7 +186,7 @@ import {realpathSync} from 'node:fs';
 const realOr = p => { try { return realpathSync(p); } catch { return p; } };
 
 // ---- start: the packet (design D4, "The packet") ----
-// kind: start | send | return | notice. f: {from, target, action, repo, branch, commit, approval, coveredBy, setting, pair,
+// kind: start | send | return | notice. f: {from, target, action, repo, branch, commit, approval, coveredBy, pair,
 // pairSource, place, task, taskBy, title, commitOfResult, note, unit}. With a unit, the packet names it and the entry line
 // runs the action for that unit. A packet with no task text names the command that enters
 // the action on its last line.
@@ -204,7 +200,7 @@ export function composePacket(kind, f) {
   if (f.commit) lines.push(`commit: ${f.commit}`);
   if (f.place) lines.push(`place: ${f.place}`);
   if (f.approval) lines.push(`approval: the owner's words: "${f.approval}"`);
-  else if (f.coveredBy) lines.push(`approval: the setting (${f.setting}) needed none; covered by: ${f.coveredBy}`);
+  else if (f.coveredBy) lines.push(`covered by: ${f.coveredBy}`);
   if (f.escalationApproval) lines.push(`escalation approval: the owner's words: "${f.escalationApproval}"`);
   if (f.pair) lines.push(`pair: ${f.pair.model} ${f.pair.thinking} (from ${f.pairSource})`);
   if (f.commitOfResult) lines.push(`result: commit ${f.commitOfResult}`);
@@ -212,6 +208,8 @@ export function composePacket(kind, f) {
   if (f.task) lines.push(`task (written by the ${f.taskBy === 'owner' ? 'owner' : 'agent'}):`, f.task.trimEnd());
   else if (f.action && f.unit && /^idea \S+$/.test(f.target ?? '')) lines.push(`enter the action: ./osgk ${f.action} ${f.target.split(' ')[1]} --unit ${f.unit}`);
   else if (f.action && f.unit && /^change \S+$/.test(f.target ?? '')) lines.push(...(f.unitPacket ? ['', f.unitPacket, ''] : []), `enter the action: ./osgk ${f.action} ${f.target.slice(7)} --unit ${f.unit}`);
+  // K2 D9 (2b.5 Finding 1): the completion worker enters the action itself, from the change's worktree, not the static card
+  else if (f.action === 'change.complete' && /^change \S+$/.test(f.target ?? '') && f.repo) lines.push(`enter the action: cd ${worktreePlace(f.repo, f.target.slice(7))} && ./osgk change.complete ${f.target.slice(7)}`);
   else if (f.action) lines.push(`enter the action: ./osgk rule ${f.action}`);
   return lines.join('\n');
 }
