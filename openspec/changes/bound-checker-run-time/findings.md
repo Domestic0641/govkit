@@ -53,3 +53,9 @@ Not checked in this round: the README wording was reviewed only through the roun
 ### Acceptance readiness
 
 The change is ready except for one decision. The owner must decide whether to accept finding 4, the time outcome that was only partly met.
+
+## Owner acceptance
+
+The owner replied "Accept and complete" on 2026-11-27. This accepts the delivery as it stands.
+
+Finding 4 is accepted as partly met. The full run took 325.1 s against a target of about 3 minutes, and the plan says to reconsider above 240 s. The owner gave this answer after the Stage 2 explanation of the cost of a faster checker and the follow-up options. No follow-up was authorized.
