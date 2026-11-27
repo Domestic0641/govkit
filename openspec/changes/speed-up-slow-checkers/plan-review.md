@@ -42,3 +42,32 @@ Not stable. Expected Change Update coverage: bounded, in this session.
   the end, costs about 45 s of the target.
 - **C. The quiet-host condition.** Recommended: start each timed run only
   when the 1-minute load is below 1, and record the load.
+
+### Owner decision
+
+"Approve" (2026-11-27): decisions A, B and C as recommended.
+
+### Change Update (bounded, this session)
+
+- Proposal: Why, What Changes, Outcome, Impact, Baselines and origin rewritten
+  for decisions A–C. The Outcome discloses the check-execute exception.
+- Design: rewritten. D1 profile-led rework of total work (target about 900 s
+  of unit time), check-interface stays whole; D2 check-execute in the parallel
+  set with a time note, `check-all execute` keeps the limit; D3 K2 overlap; D4
+  inventory; D5 load below 1.
+- Tasks: rewritten to match. Findings 6 and 7 folded in (check-execute
+  comments, the `execute` refusal text; no flag stripping). Findings 3 and the
+  check-interface parts of 6 fall away with the dropped split.
+
+## Round 2
+
+- **Entry:** automatic, from Change Update. **Coverage:** bounded.
+  **Rigor:** Verification. **Stage 1:** context-integrated.
+- **Stage 1 check:** every round 1 finding is closed in the artifacts:
+  1 (D1 total-work model, baselines), 2 (proposal Outcome, D2), 3 (split
+  dropped), 4 (editable files in proposal Impact and tasks scope), 5 (D5,
+  Outcome), 6 (tasks 1.1, 1.2), 7 (D2, no stripping; "alone" wording gone).
+  No new finding. `isPlanningComplete` true; `skip_specs: true` still holds
+  (no accepted behaviour contract changes); strict validation passes.
+- **Practice archive:** `passed` on the round 2 checkpoint.
+- **Result:** stable.

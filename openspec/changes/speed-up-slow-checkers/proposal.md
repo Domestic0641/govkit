@@ -21,37 +21,39 @@ The slowest units in that run:
 | check-complete 10 | 55 s | Not yet profiled |
 | check-complete 15 | 53 s | Not yet profiled |
 
-Two of these costs come from how the run is arranged, not from the tests.
-check-interface cannot be split while group 9 reads a list that other groups
-fill. check-execute adds its whole time to the end of the run. The rest come
-from single check-complete groups.
+The unit times of that run add up to 1,122.6 s on 4 workers. The run is
+limited by its total work, not by its slowest unit: 1,063.4 s without
+check-execute, divided by 4, is about 266 s, and check-execute alone adds
+59 s. Plan Review round 1 (Finding 1) found this; the owner approved the
+corrections below on 2026-11-27 (decisions A, B and C).
 
 ## What Changes
 
-1. **check-interface split.** `node()` scans each captured output of
-   `session`, `model-roles` and `osgk` for harness names when it captures it,
-   and the group that ran the command reports the finding. Every operation is
-   still checked. Group 9 keeps its `framework.md` and checked-script checks
-   and gains a planted-name test of the output scan. check-all removes
-   `interface` from `NO_SPLIT`.
-2. **check-execute in the parallel set.** check-all runs check-execute with
-   the other units, with its 60 s wall self-check switched off for that run.
-   A direct run of `check-execute.mjs` keeps the 60 s check.
-3. **check-complete groups 12, 17, 10 and 15**, plus any other group over
-   40 s found when profiling (check-session 12 excepted). Each group is
-   profiled first and its measured cause recorded. Then the technique that
-   removes that cause is applied, using the method of the 2026-11-24 change
+1. **Cut total work.** Profile every group of every checker. Rework the
+   groups that save the most total time until the projected total unit time
+   is about 900 s or less, starting with check-complete 12, 17, 10 and 15.
+   check-session 12 is excluded. Each group is profiled first and its
+   measured cause recorded. Then the technique that removes that cause is
+   applied, using the method of the 2026-11-24 change
    speed-up-framework-test-scripts: fixture templates copied for each case;
    a fake clock or short `OSGK_*_MS` limits instead of real waits; in-process
-   calls where a case need not prove the separate command.
-4. **Proof.** An assertion inventory before and after; each reworked group's
-   time alone, before and after; two full detached runs on a quiet host.
+   calls where a case need not prove the separate command. check-interface
+   still runs whole; its groups may be reworked in place.
+2. **check-execute in the parallel set of a full run.** In a run with other
+   checkers, check-all runs check-execute alongside them with its 60 s limit
+   off, and prints its time as a note. `check-all execute` and a direct run of
+   `check-execute.mjs` keep the 60 s limit.
+3. **Proof.** An assertion inventory before and after; each reworked group's
+   time alone, before and after; two full detached runs on a quiet host
+   (1-minute load below 1 at the start).
 
 ## Outcome
 
-A full check-all run on a quiet host (1-minute load below 4 at the start)
+A full check-all run on a quiet host (1-minute load below 1 at the start)
 takes 240 s or less, down from 325 s. Every group of every checker still
-runs, and none proves less than it does now.
+runs, and none proves less than it does now, with one disclosed exception
+the owner accepted (decision B): a full run no longer enforces
+check-execute's 60 s limit. `check-all execute` and a direct run still do.
 
 ## Capabilities
 
@@ -67,11 +69,12 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
 
 ## Impact
 
-- Code: `openspec-kit2/bin/check-interface.mjs`, `check-complete.mjs`,
-  `check-execute.mjs` (only the switch for the 60 s self-check) and
-  `check-all.mjs`.
-- Docs: the `bin/check-all.mjs`, `bin/check-interface.mjs` and
-  `bin/check-execute.mjs` rows in `openspec-kit2/README.md`.
+- Code: `openspec-kit2/bin/check-all.mjs`; `check-execute.mjs` (the
+  `--no-time-limit` switch and its comments); the reworked groups in
+  `check-complete.mjs`, `check-actions.mjs`, `check-records.mjs`,
+  `check-session.mjs` (not group 12) and `check-interface.mjs`.
+- Docs: the `bin/check-all.mjs` and `bin/check-execute.mjs` rows in
+  `openspec-kit2/README.md`.
 - No production command changes. No `tests/`, `scripts/` or release-payload
   change.
 
@@ -84,10 +87,10 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
   scope or order. No roadmap status or link is written.
 - **Owner confirmation:** "Approve" (2026-11-27, Pi session 01a21b41). It
   approves this plan, the standalone route and Change Execute of the stable
-  reviewed plan.
+  reviewed plan. "Approve" (2026-11-27) of Plan Review round 1 decisions A, B
+  and C, recorded in `plan-review.md`.
 - **Overlap:** K2 is active. Its branch adds check-complete groups 22–26 and
-  edits 65 lines of `check-interface.mjs`, but not `node()`, `OUTPUTS` or
-  group 9. Merge `main` before Change Complete. Ask the owner before
+  edits 65 lines of `check-interface.mjs`. Merge `main` before Change Complete. Ask the owner before
   reworking any group that K2 changed.
 - **Base:** `main` at `08f59f082b6ddec749258b04aaad6f4ce8237f8f`.
 - **Publication policy:** the recorded `balanced` policy applies.
@@ -110,8 +113,11 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
 
 ### Baselines
 
-- **Smaller (steps 1 and 2 only):** about 190–230 s, which meets the target
-  only narrowly.
-- **Larger (cutting session 12, adding budgets):** rejected. It weakens a
+- **Smaller (only check-execute in parallel, or the check-interface split):**
+  about 280 s. It misses the target, because neither removes work.
+- **Larger (cutting check-session 12, budgets):** rejected. It weakens a
   deliberate claim and needs roadmap decisions.
-- **Retained complexity:** each step removes one measured cost.
+- **Dropped:** the check-interface split (decision A). It removed no work and
+  added start-up per group.
+- **Retained complexity:** each reworked group removes a measured cost;
+  check-execute in parallel removes its 59 s tail.
