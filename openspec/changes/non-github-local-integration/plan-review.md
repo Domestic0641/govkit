@@ -254,3 +254,11 @@ The design review is `evidence/3.6a-design-review.md` (Fable 5.2 low, session `e
 - **What it answers:** the planner's walkthrough of the layers, and its proposed design for the early move: a hand-off at the planner's first action through the general launcher, with the first-label rename dropped, and an optional `planner-workspace` setting.
 - **Approved:** the design without the setting, built into the Paseo adapter. It is written as design D10, with tasks 3.7, 3.7r, 3.7b and 3.8.
 - **Still open:** renaming the test repository's main workspace back to `paseo-remote-exec-v2`.
+
+### The owner's answers on the D10 plan review (2026-11-27)
+
+The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef19db`). The owner answered in four lines:
+1. **"Can we get rid of that setting in kit v2. It shoukd auto orchestrate sessions wirhjn approved model selections."** This answers decision 1, the `always-external` dead end. The owner wants `launch-approval` removed from v2: launches are automatic, within the approved model pairs (`model-roles.yaml`). Where that removal is done (this change or its own) is put to the owner.
+2. **"Explain first label rename issue?"** This answers decision 2. The planner owes an explanation; the rename's removal is not yet confirmed.
+3. **"Yes".** This answers decision 3. The test repository's main workspace `wks_7a67dbbc49a7fcc3` was renamed back from `idea reserved-zero-ports` to `paseo-remote-exec-v2` by the planner (`paseo workspace rename`), on 2026-11-27.
+4. **"And fable low doesn't need to rereview unless the plan is substantially different."** D10's revision for the review's detail findings goes to the build without a re-review, unless it changes substantially.
