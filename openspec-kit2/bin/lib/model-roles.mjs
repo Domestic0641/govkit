@@ -2,8 +2,8 @@
 // lib/session-handoff/profiles.mjs. Four layers, lowest first: the kit's config/model-roles.yaml, the host file, the
 // project's .osgk/model-roles.yaml and a change's openspec/changes/<name>/model-roles.yaml at the tip of change/<name>.
 // Each layer replaces a named tier whole. Only the kit's file maps a profile or key to a role (its `workflows` lists); a
-// role a higher layer alone defines serves nothing. The same layers give `launch-approval` (always-ask when no layer sets
-// it, or a layer cannot be read) and `session-adapter` (detected when none sets it). Read-only; names no harness: the
+// role a higher layer alone defines serves nothing. The same layers give `session-adapter` (detected when none sets it);
+// a layer's old `launch-approval` key is ignored and listed in `ignored` (K2 D11). Read-only; names no harness: the
 // live inventory is asked by the caller through the adapter.
 import {readFileSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
@@ -12,7 +12,8 @@ import {git} from './git-store.mjs';
 import {ADAPTERS} from './session-adapter.mjs';
 
 export const TIERS = ['default', 'first-line', 'extraordinary'];
-export const SETTINGS = ['always-ask', 'ask-on-escalation', 'always-external'];
+// K2 D11: the key v1 reads and v2 ignores, and the note `osgk model-roles` and `test-env check` print for it.
+export const IGNORED_KEY_NOTE = 'launch-approval is ignored by v2 (v1 still reads it)';
 export const KEYS = ['stage-1-plan-review', 'stage-1-change-review', 'live-check'];
 const map = v => v && typeof v === 'object' && !Array.isArray(v);
 const text = v => typeof v === 'string' && v.trim().length > 0;
@@ -58,10 +59,11 @@ export function layerTexts({kit, repo, change, env = process.env, read = p => re
   return out;
 }
 
-// Merge the layers. Returns {usable, roles, origins, serves, settings: {launch-approval, session-adapter}, layers, reason}.
+// Merge the layers. Returns {usable, roles, origins, serves, settings: {session-adapter}, ignored, layers, reason}; `ignored` names
+// each layer that still sets the old launch-approval key (K2 D11).
 export function loadRoles(opts = {}) {
   const texts = opts.layers ?? layerTexts(opts);
-  const settings = {'launch-approval': {value: 'always-ask', layer: null}, 'session-adapter': {value: null, layer: null}};
+  const settings = {'session-adapter': {value: null, layer: null}}, ignored = [];
   const roles = {}, origins = {}, serves = {}, layers = [];
   let reason = null;
   for (const l of texts) {
@@ -70,8 +72,7 @@ export function loadRoles(opts = {}) {
     let file;
     try { file = parseReadableYaml(l.text); checkFile(file, l.layer === 'kit'); }
     catch (e) { reason ??= `layer-malformed:${l.layer}:${e.message}`; continue; }
-    if (Object.hasOwn(file, 'launch-approval')) settings['launch-approval'] = SETTINGS.includes(file['launch-approval'])
-      ? {value: file['launch-approval'], layer: l.layer} : (reason ??= `setting-invalid:${l.layer}:launch-approval`, settings['launch-approval']);
+    if (Object.hasOwn(file, 'launch-approval')) ignored.push(l.layer);   // any value: ignored
     if (Object.hasOwn(file, 'session-adapter')) settings['session-adapter'] = ADAPTERS.includes(file['session-adapter'])
       ? {value: file['session-adapter'], layer: l.layer} : (reason ??= `setting-invalid:${l.layer}:session-adapter`, settings['session-adapter']);
     for (const [name, value] of Object.entries(file.roles)) {
@@ -84,9 +85,7 @@ export function loadRoles(opts = {}) {
       origins[name] = {...origins[name], ...Object.fromEntries(Object.keys(tiers).map(k => [k, l.layer]))};
     }
   }
-  // A layer that cannot be read leaves the setting at always-ask (framework.md, model-roles).
-  if (reason) settings['launch-approval'] = {value: 'always-ask', layer: null};
-  return {usable: !reason, roles, origins, serves, settings, layers, reason};
+  return {usable: !reason, roles, origins, serves, settings, ignored, layers, reason};
 }
 
 // The role a profile or key resolves to: the role whose kit list names it.

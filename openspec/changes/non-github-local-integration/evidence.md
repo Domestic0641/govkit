@@ -366,3 +366,35 @@ Built on 3.6a's `59380ac42` and `8a42449c5`, as D10 and its 3.7r2 amendments set
 - `check-all`: every checker ok except `session` group 9 (937.7 s; `evidence/3.7-d10-check-all.log`). Group 9 found "Paseo" in `session-label`'s "Who writes it"; the sentence was reworded, and `check-session` then passed whole (0 problems; `evidence/3.7-d10-check-session-rerun.log`). The full `check-all` after D11 covers both commits.
 - `trace.mjs check`: 0 problems.
 - `render.mjs --sizes`: every item ok.
+
+### D11: the launch setting removed (commit recorded below)
+
+Its own commit on top of D10, so it can be reverted alone (amendment 8).
+
+**The code:**
+- `lib/model-roles.mjs`: `SETTINGS` and the `launch-approval` setting are gone. A layer that still sets the key, with any value, is read and named in `ignored`. A layer that cannot be read or is malformed leaves the roles unusable, as before.
+- `lib/session-ops.mjs`: `launchDecision(call)` has one rule. A covered launch (`--covered-by` or `--approval`) starts; an escalation, an owner-named pair without the owner's words, or an uncovered launch is refused. `launch-external` and the `always-ask` branches are gone, and so is the `LAUNCH_ACTS` row's "under always-ask" clause (divergence 5). The packet's line is now `covered by: <act>`. New code `roles-unreadable` (owner-action).
+- `session.mjs`: no `setting`. An unusable roles layer refuses every launch with `roles-unreadable` (amendment 1).
+- `model-roles.mjs` and `test-env.mjs` alone print "launch-approval is ignored by v2 (v1 still reads it)", on standard error. `test-env`'s settings line drops the setting (amendment 3).
+- `action.mjs`: the always-ask comment is gone. `config/model-roles.yaml`'s header is updated.
+
+**Cases**, each failing on the D10 commit (`evidence/3.7-d11-before-build.log`):
+- `check-interface` group 1: `--json` has no launch setting, and the ignored-key note goes to standard error.
+- `check-interface` group 2: the no-key default, and `always-external`, `always-ask` and an unknown value, each covered launch not stopped and no note from `session`; a malformed layer refuses with `roles-unreadable`.
+- `check-interface` group 5: the decision table with one rule; the old key is ignored by its layer; an unknown value is ignored.
+- `check-interface` group 10: `test-env check`'s settings line, and the note.
+- `check-session` groups 13, 23 and 34: route launches covered; `--from-follow-up`'s default act starts with no key; the completion worker under `--covered-by`.
+- `check-complete` group 22: `LAUNCH_ACTS` names no always-ask, and the acceptance yes starts the worker.
+
+**Rule text, with trace rows:**
+- `framework.md`: "The launch setting" becomes "Launches start by themselves". Also edited: `change.complete`'s worker step (`:957`), "The model", "The owner's "now" is the approval", "A fresh session is a transition", command `model-roles`, the launch-statement paragraph, `session start`'s approval line and `reviewer-dispatch`'s pair sentence. The fact `project.launch-approval` is removed, and its trace section records the removal.
+- Trace: `sessions.launches`, `sessions.from-a-follow-up` and `owner.continue-or-stop` rows; row `rules.md:130`.
+- `README.md:40` and `:290`, and `runtime.md:92`.
+- v1 (`.openspec-kit/`) is not changed.
+
+**Wording search** (`launch-approval`, `always-ask`, `always-external`, `launch-external`, "launch setting", outside `reference/` and `vendor/`): left only in the ignored-key code and its cases (`lib/model-roles.mjs`, `model-roles.mjs`, `check-interface`), `check-complete`'s check that `LAUNCH_ACTS` names no always-ask, and trace rows that record the removal (`trace/table/rules.md`, `trace/table/facts.md`, and the M1 history table `trace/m1/table/04-sessions.md:93`).
+
+**Proof (both commits, at the D11 commit):**
+- `check-all`: no failures (765.6 s; `evidence/3.7-d11-check-all.log`).
+- `trace.mjs check`: 0 problems.
+- `render.mjs --sizes`: every item ok.

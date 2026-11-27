@@ -269,8 +269,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd(), owner
   if (pair) { const inv = AD.inventoryHas(pair, env, AD.providerFor(o.profile));
     if (!inv.ok && o.profile === 'reviewer' && inv.reason === 'provider-unavailable') add('reviewer-provider-missing', AD.providerMissing(inv.provider));
     else if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
-  const setting = loaded.settings['launch-approval'].value;
-  const decision = launchDecision(setting, {approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
+  // K2 D11: one fixed rule; a roles layer that cannot be read refuses every launch
+  if (!loaded.usable) add('roles-unreadable', `a model-roles layer cannot be read or is malformed (${loaded.reason}); correct the file, then start again`);
+  const decision = launchDecision({approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
     pairSource: o['pair-source'], stronger: pair && rolePair?.ok && o.model ? stronger(pair, rolePair.pair) : false});
   if (!decision.start) add(decision.code, decision.fix, decision.code === 'launch-not-approved' ? {add: ['--approval', '"<owner\'s words>"']} : decision.code === 'escalation-not-approved' ? {add: ['--escalation-approval', '"<owner\'s words>"']} : null);
   // The adapter, the caller and its label.
@@ -324,10 +325,10 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd(), owner
     else if (where.place) { const pk = EX.unitPacket(where.place, target.slice(7), o.unit); if (!pk.ok) add(pk.code, pk.message.replace(/^[^:]*: /, '')); else unitPacketText = EX.renderPacket(pk, {name: target.slice(7), here: false}); }
   }
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
-    commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
+    commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'],
     pair, pairSource, task, taskBy: o['task-by'], unit: o.unit, unitPacket: unitPacketText,
     ...(ownerDirection && target ? {note: `handed on by ${me.reference}, which has no label; enter the action first: ./osgk ${o.action} ${o.action === 'review.dispose' && target.startsWith('idea ') ? '--idea ' : ''}${target.split(' ')[1]}`} : {})});
-  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet, restart, handedOff: !!ownerDirection,
+  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, me, d, where, task, adapter, packet, restart, handedOff: !!ownerDirection,
     name: label ? sessionName(label, o.profile) : o.title?.trim().slice(0, 120)}};
 }
 

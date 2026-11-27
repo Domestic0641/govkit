@@ -153,7 +153,12 @@ await group(1, 'usage and help: model-roles and session', async () => {
   expect(p, r.status === 1 && /no \(model-unavailable\)/.test(r.out) && /no-such-model/.test(r.out), `an unavailable named pair: ${r.status}`);
   r = node('bin/model-roles.mjs', ['--profile', 'worker', '--json'], {env});
   let j = null; try { j = JSON.parse(r.out); } catch {}
-  expect(p, j?.pair?.thinking === 'medium' && j.settings.launchApproval.value === 'always-ask', '--json does not give the pair and the setting');
+  expect(p, j?.pair?.thinking === 'medium' && j.settings.adapter && !('launchApproval' in j.settings) && !/launch-approval/.test(r.out + r.err), '--json does not give the pair and the adapter setting, or names launch-approval');
+  // K2 D11, amendment 3: a layer with the old key is read; model-roles names it on standard error only
+  { const xdg = join(TMP, 'g2-xdg'); mkdirSync(join(xdg, 'osgk'), {recursive: true});
+    writeFileSync(join(xdg, 'osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: always-ask\nroles: {}\n');
+    const o = node('bin/model-roles.mjs', ['--profile', 'worker'], {env: {...env, XDG_CONFIG_HOME: xdg}});
+    expect(p, o.status === 0 && o.err.includes('launch-approval is ignored by v2 (v1 still reads it): set in the host layer') && !/launch-approval/.test(o.out), `the ignored-key note: ${o.status} ${o.err} ${o.out}`); }
   r = node('bin/session.mjs', ['start', '--help'], {env});
   expect(p, r.status === 0 && r.out.startsWith('usage: ') && r.out.includes('--covered-by'), `session start --help: ${r.status}`);
   for (const op of ['send', 'return', 'wait', 'close', 'branch', 'read', 'find']) {
@@ -202,14 +207,19 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   const ff = start([...ok, '--from-follow-up', 'f1']);
   expect(p, ff.status === 1 && has(ff, 'bad-option'), `--from-follow-up with --target: ${ff.status} ${first(ff)}`);
   expect(p, !stub.calls().some(c => ['run', 'send', 'workspace'].includes(c[0]) && c[1] !== 'ls'), 'a refused call made an effect');
-  // no-profile: a role with no usable tier, from the project layer; launch-external; adapter-not-built.
+  // no-profile: a role with no usable tier, from the project layer; the old key ignored, a broken layer (K2 D11); adapter-not-built.
   mkdirSync(join(wt, '.osgk'), {recursive: true});
   const layer = t => writeFileSync(join(wt, '.osgk', 'model-roles.yaml'), t);
   layer('version: 1\nroles:\n  worker:\n    default:\n      role: ghost\n');
   expect(p, has(start(ok, {}, wt), 'no-profile'), 'no-profile');
-  layer('version: 1\nlaunch-approval: always-external\nroles: {}\n');
-  let r = start(ok, {}, wt);
-  expect(p, has(r, 'launch-external') && /\[osgk session start\] from caller-1/.test(r.out), 'launch-external gives the packet');
+  let r;
+  for (const v of [null, 'always-external', 'always-ask', 'sometimes']) {   // null: the no-key default, a covered launch starts
+    layer(`version: 1\n${v ? `launch-approval: ${v}\n` : ''}roles: {}\n`); r = start([...ok.slice(0, 6), '--covered-by', 'the approved meaning of change add-x', '--place', join(dir, 'nowhere')], {}, wt);   // refused only for the place: nothing made
+    expect(p, has(r, 'place-missing') && !has(r, 'launch-external') && !has(r, 'launch-not-approved') && !has(r, 'roles-unreadable') && !/launch-approval/.test(r.out + r.err), `the old key (${v ?? 'none'}) is ignored, with no note from session: ${first(r)}`);
+  }
+  layer('version: 1\nroles:\n  worker:\n    default:\n      model: only\n');
+  r = start([...ok, '--model', 'claude-bridge/claude-sonnet-5-5', '--thinking', 'medium', '--pair-source', 'plan'], {}, wt);
+  expect(p, /^roles-unreadable \(owner-action\): .*layer-malformed/m.test(r.out), `a malformed layer refuses the launch: ${first(r)}`);
   layer('version: 1\nsession-adapter: pi\nroles: {}\n');
   expect(p, has(start(ok, {}, wt), 'adapter-not-built'), 'adapter-not-built');
   rmSync(join(wt, '.osgk'), {recursive: true});
@@ -723,7 +733,7 @@ await group(5, 'model-roles and the launch decision: layers, tiers, references, 
   expect(p, pair(l, 'planner', 'first-line').pair?.thinking === 'medium' && pair(l, 'worker', 'first-line').pair?.model.includes('opus'), 'first-line tiers');
   const ex = pair(l, 'worker', 'extraordinary');
   expect(p, ex.ok && ex.role === 'planner' && ex.pair.thinking === 'low', `extraordinary is not the planner's pair: ${JSON.stringify(ex)}`);
-  expect(p, l.settings['launch-approval'].value === 'always-ask' && l.settings['session-adapter'].value === null, 'the defaults of the two settings');
+  expect(p, !('launch-approval' in l.settings) && l.settings['session-adapter'].value === null && !l.ignored.length, 'the default of the adapter setting; no launch setting');
   // Each layer overrides the one below, by whole tier.
   const host = {layer: 'host', where: 'h', text: 'version: 1\nlaunch-approval: ask-on-escalation\nroles:\n  worker:\n    default:\n      model: m/host\n      thinking: low\n'};
   const proj = {layer: 'project', where: 'p', text: 'version: 1\nroles:\n  worker:\n    default:\n      model: m/project\n      thinking: high\n'};
@@ -733,7 +743,7 @@ await group(5, 'model-roles and the launch decision: layers, tiers, references, 
   l = L(host, proj, chg);
   expect(p, pair(l, 'worker').pair?.model === 'm/change' && pair(l, 'worker').layer === 'change', 'the change layer does not override the project');
   expect(p, pair(l, 'worker', 'first-line').pair?.model.includes('opus') && pair(l, 'worker', 'first-line').layer === 'kit', 'another tier is replaced');
-  expect(p, l.settings['launch-approval'].value === 'ask-on-escalation' && l.settings['launch-approval'].layer === 'host', 'launch-approval is not read from its layer');
+  expect(p, l.usable && l.ignored.join() === 'host', `the old key is ignored and named by its layer: ${l.ignored}`);
   expect(p, M.adapterSetting(l, 'paseo').adapter === 'pi' && /set \(change\)/.test(M.adapterSetting(l, 'paseo').how), 'the adapter setting is not read from the layers');
   expect(p, M.adapterSetting(L(), 'paseo').how === 'detected' && A.detectedAdapter({PASEO_AGENT_ID: 'x'}) === 'paseo' && A.detectedAdapter({}) === null, 'the adapter is not detected when no layer sets it');
   // Refusals: a missing role, a cycle, a malformed layer, an unreadable layer, a bad setting.
@@ -741,10 +751,10 @@ await group(5, 'model-roles and the launch decision: layers, tiers, references, 
   expect(p, /cyclic/.test(pair(L(cyc), 'worker').detail ?? ''), 'a cycle is not refused');
   expect(p, pair(L(), 'user-selected').reason === 'no-profile' && M.resolvePair(L(), 'ghost').reason === 'no-profile', 'a missing role is not refused');
   const bad = L({layer: 'project', where: 'p', text: 'version: 1\nroles:\n  worker:\n    default:\n      model: only\n'});
-  expect(p, !bad.usable && pair(bad, 'worker').reason === 'no-profile' && bad.settings['launch-approval'].value === 'always-ask', 'a malformed layer is not refused');
+  expect(p, !bad.usable && pair(bad, 'worker').reason === 'no-profile', 'a malformed layer is not refused');
   const unread = L(host, {layer: 'project', where: 'p', error: 'EACCES'});
-  expect(p, !unread.usable && unread.settings['launch-approval'].value === 'always-ask', 'an unreadable layer does not give always-ask');
-  expect(p, !L({layer: 'host', where: 'h', text: 'version: 1\nlaunch-approval: sometimes\nroles: {}\n'}).usable, 'a bad setting value is accepted');
+  expect(p, !unread.usable, 'an unreadable layer is usable');
+  expect(p, L({layer: 'host', where: 'h', text: 'version: 1\nlaunch-approval: sometimes\nroles: {}\n'}).usable, 'an unknown value of the old key is not ignored');
   // The layers read from disk: a missing optional file is no fault; the change layer is read at the branch tip.
   const home = join(TMP, 'g5-home'); mkdirSync(join(home, '.config', 'osgk'), {recursive: true});
   writeFileSync(join(home, '.config', 'osgk', 'model-roles.yaml'), host.text);
@@ -769,23 +779,20 @@ await group(5, 'model-roles and the launch decision: layers, tiers, references, 
   expect(p, A.inventoryHas({model: 'x', thinking: 'low'}, {...env, OSGK_PASEO_CLI: broken.bin}).reason === 'inventory-unreadable', 'an unreadable inventory');
   // Each row of D3's table, and the owner-named pair.
   const D = O.launchDecision;
+  // K2 D11: one fixed rule
   const rows = [
-    ['always-external', {approval: 'yes'}, 'launch-external'],
-    ['ask-on-escalation', {coveredBy: 'plan', tier: 'first-line'}, 'escalation-not-approved'],
-    ['always-ask', {approval: 'yes', stronger: true}, 'escalation-not-approved'],
-    ['always-ask', {approval: 'yes', tier: 'first-line', escalationApproval: 'go'}, true],
-    ['always-ask', {approval: 'yes'}, true],
-    ['always-ask', {coveredBy: 'plan'}, 'launch-not-approved'],
-    ['ask-on-escalation', {coveredBy: 'plan'}, true],
-    ['ask-on-escalation', {approval: 'yes'}, true],
-    ['ask-on-escalation', {}, 'launch-not-approved'],
-    ['always-ask', {}, 'launch-not-approved'],
-    ['ask-on-escalation', {coveredBy: 'plan', pairSource: 'owner'}, 'launch-not-approved'],
-    ['ask-on-escalation', {approval: 'use opus', pairSource: 'owner'}, true],
+    [{coveredBy: 'plan', tier: 'first-line'}, 'escalation-not-approved'],
+    [{approval: 'yes', stronger: true}, 'escalation-not-approved'],
+    [{approval: 'yes', tier: 'first-line', escalationApproval: 'go'}, true],
+    [{approval: 'yes'}, true],
+    [{coveredBy: 'plan'}, true],
+    [{}, 'launch-not-approved'],
+    [{coveredBy: 'plan', pairSource: 'owner'}, 'launch-not-approved'],
+    [{approval: 'use opus', pairSource: 'owner'}, true],
   ];
-  for (const [s, call, want] of rows) {
-    const r = D(s, call);
-    expect(p, want === true ? r.start === true : r.start === false && r.code === want && r.fix, `${s} ${JSON.stringify(call)}: ${JSON.stringify(r)}`);
+  for (const [call, want] of rows) {
+    const r = D(call);
+    expect(p, want === true ? r.start === true : r.start === false && r.code === want && r.fix && !/setting/.test(r.fix), `${JSON.stringify(call)}: ${JSON.stringify(r)}`);
   }
   expect(p, O.stronger({model: 'a', thinking: 'high'}, {model: 'a', thinking: 'low'}) && !O.stronger({model: 'b', thinking: 'max'}, {model: 'a', thinking: 'low'}), 'stronger');
   return p;
@@ -828,7 +835,7 @@ await group(10, 'the install: the new paths in the manifest, and session help, m
   const fx = (() => { try { return JSON.parse(r.out); } catch { return null; } })();
   expect(p, r.status === 0 && fx?.commit === g(dest, 'rev-parse', 'HEAD').stdout.trim() && fx.remote?.url === origin, `record-fixture: ${first(r)}`);
   r = te('check', '--dest', dest);
-  expect(p, r.status === 0 && /ok   the checkout is at its fixture commit/.test(r.out) && /ok   only the fixture's remote/.test(r.out) && /ok   the settings file reads \(launch-approval ask-on-escalation \(project\), session-adapter paseo\)/.test(r.out), `check at the fixture: ${r.out.split('\n').filter(l => /FAIL|settings/.test(l)).join(' / ')}`);
+  expect(p, r.status === 0 && /ok   the checkout is at its fixture commit/.test(r.out) && /ok   only the fixture's remote/.test(r.out) && /ok   the settings file reads \(session-adapter paseo\)/.test(r.out) && r.err.includes('launch-approval is ignored by v2 (v1 still reads it)') && !/launch-approval/.test(r.out), `check at the fixture: ${r.out.split('\n').filter(l => /FAIL|settings/.test(l)).join(' / ')}`);
   writeFileSync(join(dest, 'later.txt'), 'x'); g(dest, 'add', '-A'); g(dest, 'commit', '-qm', 'one later');
   r = te('check', '--dest', dest);
   expect(p, r.status === 1 && /FAIL the checkout is at its fixture commit/.test(r.out), 'check passes one commit after the fixture');

@@ -117,17 +117,19 @@ The five tests: (1) the agent is about to start another session, which is a choi
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–2.6 | rule · kept |  |  |
+| 1.1–2.5 | rule · kept |  |  |
+| 2.6 | rule · shortened | "under every setting" is dropped with the launch setting: an escalation needs the owner's approval. | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("2 remove it now") |
 | 3.1 | rule · shortened | One clause is added: `osgk session start` prints the table of owner acts when it refuses a launch that none of them covers. | change `routes-that-start-sessions`, design D7 |
 | 4.1–4.8 | code | Command `session-launch` (`osgk session start`) prints the table with its refusal `launch-not-approved` for a launch that no act covers (command candidate 4 of item M1). | change `routes-that-start-sessions`, design D7 |
 | 5.1 | rule · kept |  |  |
 | 5.2 | rule · shortened | Gains the exception: the hand-off's planner session is the action's own session (amendment 9). | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
-| 6.1–15.2 | rule · kept |  |  |
+| 6.1–8.1 | rule · shortened | The launch setting is removed: only its `ask-on-escalation` behaviour stays, as one fixed rule, "Launches start by themselves"; no launch implies authority. | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
+| 9.1–15.2 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
 | "A change's executor may be started again under the same `plan passed` only with `--restart-reason "<text>"`, which the start records and the run block prints; the start is refused while the earlier executor is in a turn, and otherwise closes it first, so one executor runs at a time." | Several executor starts under one `plan passed` (C5 return 1); `osgk session start` refuses `restart-reason-needed` and `executor-in-turn` | owner-approved C5 return 1; design D9 of change `change-complete-and-review-dispose` |
-| "The owner's yes at `change.complete`'s acceptance covers the launch of the completion worker." | Restores v1, where the completion approval is the launch provenance; the `LAUNCH_ACTS` row keeps v1's separate launch yes under `always-ask` (divergence 5) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 13; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
+| "The owner's yes at `change.complete`'s acceptance covers the launch of the completion worker." | Restores v1, where the completion approval is the launch provenance; the separate launch yes v1 asked under its launch approval setting is gone with that setting (design D11) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 13; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 | "Entering an action, or approving a route into one, never covers such a session, except the hand-off's planner session, which is that action's own session ("The hand-off")." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "Under Paseo, an unlabelled session whose workspace is not titled for the target or its lineage, in the target's project, does not label itself when it enters a planner action." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "After admission and the planner lookup, the action command starts the target's planner session in the target's workspace, with the owner's message as its task (`--owner-message-file`, a file the session writes under `~/.cache/osgk/handoff/`) and the owner's words as its label's direction; the calling session is its starter, stores nothing, prints one line, and its turn ends." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
@@ -137,6 +139,9 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | "A session whose own workspace cannot be read is refused `workspace-unknown`." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "Inside the target's or its lineage's workspace, or under another adapter, the session becomes the planner in place." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "`osgk session-label set` always labels in place." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
+| "Start a launch that an owner act above covers, without asking." | The one fixed rule that replaces the launch setting (D11) | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
+| "Ask only before an escalation." | The one fixed rule that replaces the launch setting (D11) | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
+| "No launch implies an approval of meaning, an acceptance or a publication." | The one fixed rule that replaces the launch setting (D11) | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
 
 ## sessions.waiting
 
@@ -472,7 +477,8 @@ Applies: `pasted` at the base, `fetched` now. Whole rule, now `fetched`. Named b
 |---|---|---|---|
 | 1.1 | rule · kept |  |  |
 | 1.2 | rule · shortened | The call now names `--action` and `--slug`, which the call needs for a follow-up for an existing target and for a new idea. | change `routing-adapter` (roadmap item R2a), design D4 |
-| 1.3–4.2 | rule · kept |  |  |
+| 1.3–4.1 | rule · kept |  |  |
+| 4.2 | removed · held | The always-ask step went with the launch setting. | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
 | 5.1 | rule · shortened | The call now returns `exists` when the destination has a planner session; the sentence names that result. | change `routing-adapter` (roadmap item R2a), design D4 |
 | 5.2 | rule · kept |  |  |
 
@@ -671,7 +677,8 @@ Unchanged, and `pasted` as at the base: `correction-reach` of `review.dispose` h
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.2 | rule · kept |  |  |
+| 1.1–5.1 | rule · kept |  |  |
+| 5.2 | rule · shortened | The launch setting is gone: where the launch asks the owner a question (an escalation), that question is part of the transition. | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
 
 ## docs.agent-instructions
 

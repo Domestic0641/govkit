@@ -1721,10 +1721,10 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
     `the fresh worker's grant, the trailer the owner's words: ${r.error ?? r.output?.slice(-600)}`);
   expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? ''), `2b.5 Finding 8: the worktree is removed after the granted integration (no follow-up drafts): ${existsSync(fx.wt)} ${r.output?.match(/^remains: .*$/m)?.[0]}`);
 
-  // ---- the launch act: the owner's acceptance yes covers the completion worker; under always-ask its own yes is needed
-  expect(p, /owner's yes at `change\.complete`'s acceptance/i.test(SO.LAUNCH_ACTS) && /completion worker/.test(SO.LAUNCH_ACTS), `LAUNCH_ACTS has no row for the completion worker:\n${SO.LAUNCH_ACTS}`);
-  const ask = SO.launchDecision('always-ask', {coveredBy: 'change.complete owner-acceptance yes'}), askYes = SO.launchDecision('always-ask', {approval: 'yes, start the completion worker'}), esc = SO.launchDecision('ask-on-escalation', {coveredBy: 'change.complete owner-acceptance yes'});
-  expect(p, !ask.start && ask.code === 'launch-not-approved' && askYes.start && esc.start, `the launch decision: ${JSON.stringify([ask, askYes, esc])}`);
+  // ---- the launch act: the owner's acceptance yes covers the completion worker, which starts with no further yes (K2 D11)
+  expect(p, /owner's yes at `change\.complete`'s acceptance/i.test(SO.LAUNCH_ACTS) && /completion worker/.test(SO.LAUNCH_ACTS) && !/always-ask/.test(SO.LAUNCH_ACTS), `LAUNCH_ACTS has no row for the completion worker, or names always-ask:\n${SO.LAUNCH_ACTS}`);
+  const cov = SO.launchDecision({coveredBy: 'change.complete owner-acceptance yes'});
+  expect(p, cov.start, `the launch decision: ${JSON.stringify(cov)}`);
   return p;
 });
 

@@ -823,7 +823,7 @@ await group(12, `the 50-start check: ten pairs of claimants (a route, a nested c
 });
 
 // Group 13: the smaller decisions (Sb D6) and the launch table (D7), with the launch decision for each route launch of D1.
-await group(13, 'the default branch, read\'s order, the table of owner acts, --from-follow-up, and the route launches under both settings', async () => {
+await group(13, 'the default branch, read\'s order, the table of owner acts, --from-follow-up, and the route launches, each covered', async () => {
   const p = [], SO = await import(pathToFileURL(join(K, 'bin/lib/session-ops.mjs')).href);
   const gitRun = (c, a) => { const r = spawnSync('git', ['-C', c, ...a], {encoding: 'utf8'}); return r.status === 0 ? r.stdout : null; };
   // 5.1: no remote, so the primary checkout's branch; a detached primary HEAD gives none
@@ -842,11 +842,11 @@ await group(13, 'the default branch, read\'s order, the table of owner acts, --f
   const lines = r.out.trimEnd().split('\n'), at = lines.findIndex(l => l.startsWith('reference: '));
   expect(p, r.status === 0 && at > 0 && lines.slice(-12).some(l => l.startsWith('reference: plan-r')) && lines.slice(-12).some(l => l.startsWith('record: ')), `read: the fields are not last: ${lines.slice(0, 2).join(' | ')} … ${lines.slice(-2).join(' | ')}`);
   // 5.3: an uncovered launch prints the table of owner acts; --from-follow-up is no longer refused as not built
-  const un = SO.launchDecision('ask-on-escalation', {pairSource: 'role'});
+  const un = SO.launchDecision({pairSource: 'role'});
   expect(p, !un.start && un.code === 'launch-not-approved' && un.fix.includes('| Owner act | Launches it covers |') && un.fix.includes('| A yes to a stated launch, or an approved escalation | that launch |'), `an uncovered launch does not print the table: ${un.fix}`);
   const f = node('bin/session.mjs', ['start', '--from-follow-up', 'x', '--profile', 'planner'], {cwd: repo, env: {TMPDIR: join(TMP, 'g13-tmp')}});
   expect(p, /no-such-follow-up \(retry-safe\)/.test(f.out + f.err) && !/R2a/.test(f.out + f.err), `--from-follow-up with no such follow-up: ${(f.out + f.err).slice(0, 300)}`);
-  // Automated Evidence 7: each route launch passes D1's owner act; it starts under ask-on-escalation; a covered-by launch stops under always-ask
+  // Automated Evidence 7: each route launch passes D1's owner act and starts (K2 D11: one fixed rule)
   const launches = [
     ['research worker', {coveredBy: 'idea.research entered for idea one, step delegate-research'}],
     ['return\'s fresh start', {coveredBy: 'route return of research.execute for idea one'}],
@@ -854,9 +854,8 @@ await group(13, 'the default branch, read\'s order, the table of owner acts, --f
     ['reset', {coveredBy: 'route correct plan of review.dispose for change two, reset: the context is spent'}],
     ['effectively new correction', {approval: 'yes, start a new planner session for change two'}]];
   for (const [what, call] of launches) {
-    const a = SO.launchDecision('ask-on-escalation', {pairSource: 'role', ...call}), b = SO.launchDecision('always-ask', {pairSource: 'role', ...call});
-    expect(p, a.start, `${what}: refused under ask-on-escalation: ${a.code}`);
-    expect(p, call.approval ? b.start : !b.start && b.code === 'launch-not-approved', `${what}: under always-ask: ${JSON.stringify(b)}`);
+    const a = SO.launchDecision({pairSource: 'role', ...call});
+    expect(p, a.start, `${what}: refused: ${a.code}`);
   }
   return p;
 });
@@ -981,7 +980,7 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
   // RN1: a --covered-by text and a reset's --reason are not owner words; the close records none
   // (under ask-on-escalation, where a covered-by launch starts; each on its own target, so no open session overlaps)
   mkdirSync(join(repo, '.osgk'), {recursive: true});
-  writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nroles: {}\n');
   const others = [['old2', 'idea two', ['--covered-by', 'route idea.intent of idea two for idea.research']],
     ['old3', 'idea three', ['--covered-by', 'route correct plan of review.dispose for idea three, reset: the context is spent', '--reason', 'reset fresh: the context is spent']]];
   for (const [id, target, extra] of others) {
@@ -1289,10 +1288,7 @@ await group(23, 'start --from-follow-up: its refusals, a new idea, an entry acti
   expect(p, r.result === 'exists' && r.state === 'closed' && agents().length === 1, `a closed planner: ${JSON.stringify(r)}`);
   r = run(['--from-follow-up', '2026-11-10-open', '--action', 'idea.intent', ...act]);
   expect(p, r.result === 'started' && agents().length === 2, `an existing target: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
-  r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent']);
-  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved') && agents().length === 2, `no launch act under always-ask: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
-  // under ask-on-escalation the call's default launch act, `follow-up <id> taken now`, starts it (D4, RF6)
-  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  // the call's default launch act, `follow-up <id> taken now`, starts it (D4, RF6; K2 D11: no setting stops it)
   r = run(['--from-follow-up', '2026-11-10-two', '--action', 'idea.intent']);
   expect(p, r.result === 'started' && agents().length === 3, `idea two, default launch act: ${r.result} ${codes(r).join(',')} ${r.out ?? ''}`);
   // branch: the same resolution, then the adapter that cannot copy says so
@@ -1381,8 +1377,8 @@ await group(25, 'execute.worker apart: two parallel units, overlap on a shared t
   const p = [], root = join(TMP, 'g25'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
-  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
-  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n'); }
+  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nroles: {}\n');
+  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nroles: {}\n'); }
   const F = join(wt, 'openspec/changes/alpha'); mkdirSync(join(F, 'drafts'), {recursive: true});
   writeFileSync(join(F, 'tasks.md'), '# Tasks\n\n## 1. Work\n\n- [ ] 1.1 Apply drafts/guide.md to docs. Proof: node -e 1. Independent: yes.\n- [ ] 1.2 Change b. Proof: node -e 2. Independent: yes.\n- [ ] 1.3 Change c. Proof: node -e 3.\n');
   writeFileSync(join(F, 'drafts/guide.md'), '# Guide\nDRAFT BODY\n');
@@ -1421,7 +1417,7 @@ await group(27, 'executor restarts under one plan passed: restart-reason-needed,
   const p = [], root = join(TMP, 'g27'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
-  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n'); }
+  for (const r of [repo, wt]) { mkdirSync(join(r, '.osgk'), {recursive: true}); writeFileSync(join(r, '.osgk', 'model-roles.yaml'), 'version: 1\nroles: {}\n'); }
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0}), data = join(root, 'paseo', 'data.json');
   h.add({boss: {id: 'boss', name: 'planner', cwd: wt, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
@@ -1661,14 +1657,13 @@ await group(33, 'the owner-message reader: owner messages only, the bound, white
 });
 
 // K2 design D9 item 7: the completion worker's start, after the owner's yes at change.complete's acceptance: placed in the primary
-// checkout by --place, accepted under the launch act (--covered-by under ask-on-escalation; under always-ask only with the owner's
-// launch yes as --approval), and a second overlapping start for the same change is refused.
+// checkout by --place, accepted under the launch act (--covered-by; K2 D11 removed the extra launch yes), and a second overlapping
+// start for the same change is refused.
 await group(34, 'the completion worker: session start --profile worker --action change.complete --place <primary>, the launch act, overlap', async () => {
   const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
   const p = [], root = join(TMP, 'g34'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
   spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
-  const setting = v => { mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), `version: 1\nlaunch-approval: ${v}\nroles: {}\n`); };
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
   h.add({boss: {id: 'boss', name: 'planner', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
@@ -1677,10 +1672,7 @@ await group(34, 'the completion worker: session start --profile worker --action 
   A.store({adapter: 'pi', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'planner'}, {name: 'planner', env});
   const start = act => S.startRun(['--profile', 'worker', '--target', 'change alpha', '--action', 'change.complete', '--place', repo, ...act], {env, cwd: repo}).r;
   const codes = r => (r.problems ?? []).map(x => x.code);
-  setting('always-ask');
-  let r = start(['--covered-by', 'change.complete owner-acceptance yes']);
-  expect(p, r.result === 'refused' && codes(r).includes('launch-not-approved'), `always-ask, --covered-by: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
-  setting('ask-on-escalation');
+  let r;
   // 2b.6 (2b.5 Finding 7): the start reads the acceptance entry; before the owner's yes it is refused
   r = start(['--covered-by', 'change.complete owner-acceptance yes']);
   expect(p, r.result === 'refused' && codes(r).includes('no-acceptance'), `the completion worker before the owner's yes: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
@@ -1712,9 +1704,6 @@ await group(34, 'the completion worker: session start --profile worker --action 
   expect(p, r.result === 'started' && realpathSync(placed ?? '/') === realpathSync(repo), `the completion worker's start in the primary checkout: ${r.result} ${JSON.stringify(r.problems ?? '')} ${placed}`);
   const again = start(['--covered-by', 'change.complete owner-acceptance yes']);
   expect(p, again.result === 'refused' && codes(again).includes('overlap'), `a second overlapping start: ${again.result} ${JSON.stringify(again.problems ?? '')}`);
-  setting('always-ask');
-  const yes = start(['--approval', 'yes, start the completion worker']);
-  expect(p, yes.result === 'refused' && codes(yes).includes('overlap') && !codes(yes).includes('launch-not-approved'), `always-ask with the owner's launch yes is approved (and refused only for the overlap): ${yes.result} ${JSON.stringify(yes.problems ?? '')}`);
   return p;
 });
 
@@ -1725,7 +1714,7 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
   const p = [], root = join(TMP, 'g35'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess');
   for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
-  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nlaunch-approval: ask-on-escalation\nroles: {}\n');
+  mkdirSync(join(repo, '.osgk'), {recursive: true}); writeFileSync(join(repo, '.osgk', 'model-roles.yaml'), 'version: 1\nroles: {}\n');
   const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
   h.add({caller: {id: 'caller', name: 'owner chat', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {}}});
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',

@@ -2,8 +2,8 @@
 # ($XDG_CONFIG_HOME/osgk/model-roles.yaml or ~/.config/osgk/model-roles.yaml), the project's .osgk/model-roles.yaml and a
 # change's openspec/changes/<name>/model-roles.yaml (read at the tip of change/<name>) override it, in that order. Each
 # layer replaces a named tier whole. Only this file maps profiles and keys to roles: a `workflows` list in a higher layer
-# is ignored. The same file may set `launch-approval` and `session-adapter`; with no layer setting `launch-approval` it is
-# always-ask, and with none setting `session-adapter` the adapter is detected.
+# is ignored. The same file may set `session-adapter`; with no layer setting it the adapter is detected. v2 ignores v1's
+# launch approval key.
 version: 1
 roles:
   planner:

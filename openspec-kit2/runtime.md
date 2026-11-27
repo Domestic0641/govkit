@@ -89,6 +89,6 @@ are drafted; the write route and record location are undecided.
 
 ## What exists today vs proposed
 - Exists: action definitions, routes, facts, rules, effects, `osgk.action`
-  recording, launch helper with a text packet header, model roles, launch-approval.
+  recording, launch helper with a text packet header, model roles.
 - Proposed: the packet as a typed contract for all edges; a transition command
   that delivers it (same or fresh); session parent metadata; owner-request payload.

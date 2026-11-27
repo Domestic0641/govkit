@@ -886,7 +886,7 @@ export function settleRoute({doc, action, r, slug, target, change, me, find, rep
       return {kind: 'fresh', line: `fresh, effectively new correction, review disposition ${ctx.entry.n}`, replaces: older?.reference ?? null,
         args: [...base, '--fresh-for', ctx.entry.key, '--approval', words || `the owner's yes recorded in ${ctx.entry.key}`]};
     }
-    return {kind: 'fresh', line: `fresh, ${reset.reason.trim()}`, replaces: older?.reference ?? null, args: [...base, '--reason', reset.reason.trim(), ...(String(ownerWords ?? '').trim() ? ['--approval', ownerWords.trim()] : ['--covered-by', `${via}, reset: ${reset.reason.trim()}`])]};   // always-ask refuses covered-by: the owner's words go as --approval
+    return {kind: 'fresh', line: `fresh, ${reset.reason.trim()}`, replaces: older?.reference ?? null, args: [...base, '--reason', reset.reason.trim(), ...(String(ownerWords ?? '').trim() ? ['--approval', ownerWords.trim()] : ['--covered-by', `${via}, reset: ${reset.reason.trim()}`])]};   // the owner's words, when given, go as --approval so the packet prints them
   }
   if (f.planner === me.reference || (!f.planner && !closed.length)) return {kind: 'here'};
   return {kind: 'return', to: older.reference, toState: f.planner ? 'open' : 'closed', coveredBy: via};
