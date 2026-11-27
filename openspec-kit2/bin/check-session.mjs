@@ -1752,6 +1752,16 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   let entered; try { AC.start({action: 'idea.intent', slug: 'solo', owner: 'take idea solo', cwd: repo, env: env2, me: {adapter: 'paseo', reference: 'ho-2', file: file2}}); entered = 'ok'; } catch (e) { entered = e.message.slice(0, 200); }
   const rr2 = S.doReturn(['--text-file', join(root, 'ret.md'), '--by', 'agent'], {env: env2, cwd: repo});
   expect(p, entered === 'ok' && rr2.result === 'refused' && /^return-target-needed \(retry-safe\)/.test(String(rr2.problems?.[0] ?? '')), `after idea.intent, return with no target: ${entered} ${JSON.stringify(rr2).slice(0, 300)}`);
+  // 3.7b Review Finding 3: the real hand-off through the default launcher, from the unlabelled caller (its agent record is in idea lone)
+  const omsg = join(root, 'owner3.md'); writeFileSync(omsg, 'Start idea third.\n');
+  const call = () => { try { return {ok: AC.start({action: 'idea.intent', slug: 'third', owner: 'take idea third', ownerMessageFile: omsg, cwd: repo, env, me: {adapter: 'paseo', reference: 'caller', file: null}})}; } catch (e) { return {err: e.message}; } };
+  const h1 = call(), d3 = h.data(), w3 = d3.workspaces.filter(w => w.name === 'idea third' && !w.archived);
+  const pl3 = Object.values(d3.agents).filter(x => w3.some(w => w.workspaceId === x.workspace));
+  expect(p, h1.ok?.handoff?.result === 'started' && /^handed on: idea\.intent for idea third continues in planner session /.test(h1.ok.output ?? '') && w3.length === 1 && pl3.length === 1
+    && pl3[0].labels?.['osgk-profile'] === 'planner' && !Object.keys(d3.agents.caller.labels ?? {}).length, `the real hand-off: ${JSON.stringify(h1).slice(0, 400)} ${w3.length} ${pl3.length} ${JSON.stringify(d3.agents.caller.labels)}`);
+  const h2 = call();
+  const pid = Object.keys(h.data().agents).find(k => h.data().agents[k] === pl3[0] || JSON.stringify(h.data().agents[k]) === JSON.stringify(pl3[0]));
+  expect(p, !h2.ok && /^handoff-refused \(stop\)/.test(h2.err ?? '') && (h2.err ?? '').includes(`overlap (stop): session ${pid} (`) && Object.values(h.data().agents).filter(x => w3.some(w => w.workspaceId === x.workspace)).length === 1, `a second call: ${JSON.stringify(h2).slice(0, 300)}`);
   return p;
 });
 
