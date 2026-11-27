@@ -78,6 +78,8 @@
 - [x] 3.7b Fable 5.2 low reviews 3.6a and 3.7's commits read-only (the archive guard and the hand-off first); findings corrected before 3.8. Depends on: 3.7's build commit.
 - [ ] 3.8 One end-to-end live run in `~/Dev/alpha-notes` (owner "A", `plan-review.md` "The owner's answer on the live proof"), replacing the three live tests: an idea started in the project's own workspace hands over, runs to its change and through completion; the checks named there. A failure goes to the owner before Change Review. Ticks 3.6 and 3.6a, and records the live proof for 3.7. Depends on: 3.7b.
 
+- [ ] 3.9 Build D12 (owner "A" after 3.8's failure), by Opus 5.5 low: the acceptance card names the local-only grant on a not-GitHub remote; the acceptance entry records it; the archived route takes the acceptance words as the grant only when recorded, otherwise `grant-not-asked`; the rule text and trace; D12's cases, each failing before. Proof: only the touched groups, split by group (`check-complete.mjs --only=<g>` in parallel; other checkers by `check-all <checker>:<groups>`), `trace.mjs check`, `render.mjs --sizes`; no full check-all. Commit and record the hash. Depends on: 3.8.
+
 ## 4. Results and the decision
 
 - [ ] 4.1 Copy `u-l2`'s results into `C/live-check/results/u-l2/` under C7a's `EXTRACT.md` rules. Proof: the four full files, and the two extracts with only the kept fields. Depends on: 3.4.

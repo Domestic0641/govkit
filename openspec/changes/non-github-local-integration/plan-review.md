@@ -295,3 +295,8 @@ The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef1
   2. build each kind of fixture repository once and copy it;
   3. a quick mode that runs only the groups touching the changed files.
 - **Not in this change.** It is recorded here as a follow-up for a new change. Until then, builders run only the affected groups while working, and the full `check-all` once before each commit.
+
+### The owner's answer on 3.8's failure (2026-11-27)
+
+- **"A".** The local-only grant is asked at acceptance: the kit's acceptance card names it on a not-GitHub remote, and the archived route takes the acceptance words as the grant only when that was recorded. This is written as design D12 and task 3.9.
+- **The proof** is the touched test groups only, with no full run and no repeat of the live run, under the owner's direction on slow tests.

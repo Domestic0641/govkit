@@ -370,6 +370,29 @@ These are taken by the planner within the owner's decisions. Each amendment is n
 - **Case 13's expected result.** A title-only start after the removal, with a lone `idea x` workspace on the folder, joins only a workspace that `workspaceOfAgent`'s project and folder test accepts. A lone target-titled workspace is not taken as the folder's own.
 - **A recorded limit.** `osgk session-label set` with a GOVERNED label still labels in place, with no hand-off.
 
+## D12. The local-only grant is asked at acceptance (owner "A", 2026-11-27)
+
+**Source.** 3.8's live run failed one check (`evidence.md` 3.8). At the `not-github` stop, the planner took the acceptance yes as the local-only grant and passed it to the worker. The code accepted it, because `--approval` takes any owner words. The owner chose option "A": ask for the grant up front, at acceptance.
+
+**The behaviour.**
+1. **The question.** At `change.complete`'s acceptance stop (part 2), the kit checks the remote with the same "not GitHub" test as D1: the URL is not on github.com, and `gh` names no repository. When the remote is not GitHub, the acceptance card itself states that the yes also grants a local-only merge into the local default branch, with nothing pushed. The planner puts this sentence in the acceptance question; the agent does not compose it.
+2. **The record.** The acceptance entry records that the grant was asked, for example `local-only grant: asked`, alongside the owner's words.
+3. **The route.** At the `not-github` stop, the worker's `--route archived` takes the acceptance words as the grant **only** when the acceptance entry records the grant as asked. Otherwise it refuses with `grant-not-asked (owner-action)`: the stop goes to the owner, naming the question to ask.
+4. **The order.** The `not-github` stop remains as the point where the grant is used, so the trailer `Osgk-Local-Only-Grant` still carries the owner's words. When the grant was asked at acceptance, the planner passes those words with no second owner stop.
+5. **A remote that becomes GitHub,** or a cause other than `not-github`, is unchanged: the route stops as D2 says.
+
+**What changes from D3.** The grant is no longer a separate owner stop after the `not-github` stop. It is a stated part of the acceptance question whenever the remote is not GitHub. A grant that the acceptance question did not name is never inferred.
+
+**Rule text.** The rule text for `change.complete`'s acceptance and its worker step, the D3 grant sentence, and their trace rows.
+
+**Cases (no model), each failing before the build:**
+- the card names the grant on a not-GitHub remote, and does not name it on a GitHub one;
+- the entry records it;
+- the archived route with acceptance words and a recorded grant merges, with the trailer;
+- the archived route with acceptance words and no recorded grant is refused `grant-not-asked`.
+
+**Proof.** Only the touched test groups are run, split by group. There is no full `check-all` (owner, 2026-11-27). The live proof is not repeated, unless the owner asks for it.
+
 ## Risks
 
 - **D10 and D11 change session behaviour for every v2 project.** The hand-off leaves an idle, unlabelled calling session open each time. D11 removes the stop for projects that relied on `always-ask`. Both are the owner's direction, and D11 is a separate commit.
