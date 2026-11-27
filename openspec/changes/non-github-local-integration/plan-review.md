@@ -269,3 +269,9 @@ The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef1
 - **"2 remove it now".** The `launch-approval` setting is removed from v2 in this change, as design D11.
 - **The owner's questions,** answered in the reply: how the agent tells a new idea from an existing one, and whether it asks before it creates sessions or workspaces. The answer adds to D10 that the yes to take on the target names the new session and its workspace.
 - **Review.** D11 makes the plan substantially different, so Fable 5.2 low re-reviews D10 and D11 (task 3.7r2), under the owner's rule given in the answers on the D10 plan review.
+
+### The owner's answer on the hand-off's approval (2026-11-27)
+
+- **"A".** When the owner names the target outright, the session asks no question. It hands off and then tells the owner in one line which session and workspace it started.
+- When the session had to ask which target, that question names the new session, its workspace and its pair, and the yes covers the launch.
+- This confirms D10 as amended (amendment 4 from review 3.7r2). Task 3.7 may start.
