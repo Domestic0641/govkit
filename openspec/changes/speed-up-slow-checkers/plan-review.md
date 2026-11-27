@@ -104,3 +104,24 @@ runs must be on a tree with `main` merged.
   every few minutes and may spread waits across sessions. If no window below
   load 1 opens within 6 hours of trying, it escalates again with its load
   record. It never lowers the condition.
+
+### Owner direction (2026-11-27)
+
+After the escalation the owner asked to add offloading to the laptop, then:
+"obviously we are going to offload right away and that is the focus now" and
+"offload and then optimize once it is offloaded". This replaces the
+escalation's decisions A and B and the local-only outcome.
+
+### Change Update (this session)
+
+- Proposal, design and tasks rewritten: phase 1 offloads the portable units
+  through remote-test (`--offload`, design D1–D3); phase 2 optimises the
+  offloaded run (D4). Tasks 1.1–1.3 and 2.1 stay done.
+- Coverage: effectively new (the outcome and framing are replaced), on the
+  owner's direction above.
+
+## Round 3
+
+- **Entry:** automatic, from Change Update. **Coverage:** effectively new,
+  owner decision: the 2026-11-27 owner direction above.
+- **Stage 1:** isolated (result below).

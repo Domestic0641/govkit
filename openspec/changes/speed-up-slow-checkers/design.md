@@ -1,134 +1,146 @@
-# Design: speed up the slowest checkers
+# Design: offload check-all, then optimise the offloaded run
 
-Short names follow [`proposal.md`](proposal.md). Line numbers are at the base
-`08f59f082`. Plan Review round 1 decisions A, B and C (owner, 2026-11-27)
-set this design; see [`plan-review.md`](plan-review.md).
+Short names follow [`proposal.md`](proposal.md). Owner direction at Execute
+escalation 1 (2026-11-27, [`plan-review.md`](plan-review.md)) sets this
+design: offload first, then optimise once offloaded. Already delivered and
+kept: check-execute's `--no-time-limit` and its place in the parallel set
+(round 1 decision B; tasks 1.1–1.3) and the alone profile (task 2.1).
 
 ## Context
 
-check-all (`openspec-kit2/bin/check-all.mjs`) runs one process per group, at
-most `--jobs` at once (default: the core count), longest first. In the
-predecessor's full run the units added up to 1,122.6 s on 4 workers:
-
-| Checker | Total unit time |
-| --- | --- |
-| complete | 385.7 s |
-| actions | 250.3 s |
-| session | 176.5 s |
-| interface (whole) | 132.0 s |
-| records | 115.0 s |
-| execute (alone) | 59.2 s |
-| framework, server, trace | 3.9 s |
-
-The parallel phase took about 266 s, close to its total divided by 4, so it
-is limited by total work. check-execute then ran alone for 59 s, because its
-last line (`check-execute.mjs:692`) fails a run over 60 s.
+- check-all (`openspec-kit2/bin/check-all.mjs`) runs one process per group,
+  at most `--jobs` at once, and holds the host test lock
+  (`/tmp/host-test.lock`) for the whole run. It has a 600 s unit limit, a
+  15-minute run limit and the result-line rule (a unit with a group passes
+  only if it printed that group's `ok  N.` line).
+- remote-test (`~/Dev/test-offload/bin/remote-test`, owner's tool, read
+  only) syncs the checkout to `runner@jonathon-wsl:~/work/<repo>`, runs
+  `--cmd …` there with live output, copies back `.remote-test/*`, and exits
+  with the command's code. It takes the laptop lock
+  `/tmp/remote-test-jonathon.lock`. **When the laptop is busy, unreachable,
+  or `REMOTE_TEST_LOCAL=1`, or when its history says the suite is small, it
+  runs the command on this VPS instead** (`local_run`).
+- Parity at `7e247615d`: 110 portable groups, 30 host-bound, 0 flaky.
 
 ## Goals and non-goals
 
-Goals: a full run of 240 s or less on a quiet host (1-minute load below 1 at
-the start); every group still runs; no group proves less, except the
-disclosed check-execute limit (D2).
+Goals (phase 1): `check-all --offload` passes, prints a result line for every
+unit, and takes 240 s or less from a start at load below 4; nothing proves
+less; a laptop problem never fails or hangs the run. Goals (phase 2): a
+shorter offloaded run, with no group proving less.
 
-Non-goals: changing check-session 12; splitting check-interface; per-checker
-budgets; v2 testing rules; area-based selection; any production command
-change; any group K2 changed, without asking the owner first.
+Non-goals: offloading release or integration checks; offloading by default;
+editing remote-test; using Windows host tools; check-session 12's race.
 
 ## Decisions
 
-### D1. Cut total work, chosen by profile
+### D1. The portable list
 
-- Profile every group of every checker alone (best of two, D5). check-interface
-  and the checkers without groups are timed whole; check-interface's groups are
-  also timed with its plain group argument (`node bin/check-interface.mjs <n>`)
-  to find where its time goes.
-- Target: projected total unit time about 900 s or less. With 4 workers that
-  gives about 225 s plus scheduling slack.
-- Rework set: start with check-complete 12, 17, 10 and 15. Add the next
-  largest groups from any checker until the projected total meets the target.
-  Projection: the measured total minus each reworked group's expected saving,
-  recalculated from the measured after-time as each group is done. Exclude
-  check-session 12.
-- For each group in the set, record the measured cause beside its time:
-  process starts (how many and of what), git fixture builds, real waits and
-  where they come from, or computation.
-- Apply the technique that removes that cause, following the 2026-11-24
-  change `speed-up-framework-test-scripts`
-  (`openspec/changes/archive/2026-11-24-speed-up-framework-test-scripts/design.md`,
-  D2–D4):
-  - **Fixture templates:** build one repository template per group and give
-    each case a fresh copy. Never reset a shared fixture with `git reset` or
-    `git clean`. A linked worktree is added per case, or repaired in the
-    copy, and must resolve inside its own copy.
-  - **No real waits:** a fake clock, or short `OSGK_*_MS` limits that already
-    exist, instead of sleeps and real timeouts.
-  - **In-process calls:** only where a case's claim concerns the logic, not
-    the separate command. Each move is listed in `evidence.md` with the case
-    and the reason.
-- check-interface stays whole (`NO_SPLIT` unchanged): group 9 reads `OUTPUTS`,
-  which every other group fills. Its groups may be reworked in place; when one
-  is, the D4 inventory also records the set of calls captured in `OUTPUTS`,
-  which must not shrink.
-- A group whose cause has no claim-preserving technique is recorded and left
-  unchanged; the next largest group is taken instead.
+- `openspec-kit2/bin/check-all-portable.txt`: a header line
+  `# measured at <commit> (<date>): <n> portable` and one `<checker>:<group>`
+  per line, copied from the parity file's `portable` section.
+- A unit is offloaded only when it is listed. check-interface and
+  check-execute run here whole (each has a host-bound group: interface 8;
+  execute 5, 6, 8, 9, 12, 13, 15–17), so their lines are left out. Checkers
+  without groups (framework, server, trace) run here.
+- A group missing from the list (new, renamed, or unlisted) runs here. A
+  listed group that no longer exists is reported as a `note:` line and
+  ignored.
 
-### D2. check-execute in the parallel set of a full run
+### D2. `--offload` in check-all
 
-- check-execute accepts `--no-time-limit`. With it, the 60 s check at `:692`
-  is skipped and the summary line still prints the seconds. Group parsing
-  already ignores non-numeric arguments (`:21`), and the respawn at `:10`
-  passes the flag on.
-- check-all, when the run has units other than check-execute, passes
-  `--no-time-limit` to check-execute's unit and runs it in the parallel set.
-  It prints a note after the summary:
-  `note: execute took <s> s in the parallel set (its 60 s limit is checked by
-  "check-all execute" or a direct run)`. The note never fails the run.
-  The 600 s unit limit still applies.
-- `check-all execute` (only that checker) and a direct
-  `node bin/check-execute.mjs` keep the limit.
-- Owner decision B accepts that a full run no longer enforces the 60 s limit.
-- Update the comments at `check-all.mjs:3`, `:46–49`, `:229–230`, the
-  `execute` refusal text (`:109`), and `check-execute.mjs:4` and `:7`.
+- Opt-in flag. Without it, nothing changes.
+- Split the units into `remote` (listed) and `local` (the rest). Start the
+  local units in the existing pool here, and at the same time start one
+  remote child:
+  `REMOTE_TEST_FORCE=1 remote-test --cmd node openspec-kit2/bin/check-all.mjs --offload-child=<vps hostname> --jobs 16 <checker:group,…>`
+  (`REMOTE_TEST_FORCE=1` skips remote-test's small-suite shortcut).
+- The remote child is check-all itself in a child mode. With
+  `--offload-child=<h>` it first compares `os.hostname()` with `<h>`. If
+  they match, remote-test has fallen back to this VPS: it prints
+  `offload-child: not on the laptop` and exits 75, running nothing (a local
+  check-all inside the parent would wait for the parent's lock forever).
+  Otherwise it runs the named units with its own lock and limits, and writes
+  `.remote-test/check-all.json` (one entry per unit: name, group, seconds,
+  exit code, result-line found, FAIL lines, output tail), which remote-test
+  copies back.
+- Exit 75, any other remote-test failure, or a missing or unreadable
+  `check-all.json`: the parent runs every remote unit here in the local pool
+  after the units already queued, and prints
+  `note: offload fell back to this host (<reason>)`.
+- Laptop-only failure: a remote unit that failed or lacks its result line is
+  rerun here in the local pool; the local result counts, and the summary
+  prints `note: <unit> failed on the laptop and passed here` (or failed
+  here too). A unit that passes here after failing there is a candidate to
+  drop from the list (reported, not edited by check-all).
+- The parent deletes `.remote-test/check-all.json` before starting and
+  after reading it. `.remote-test/` is added to `.gitignore`.
 
-### D3. Overlap with K2
+### D3. Guards
 
-K2 (non-github-local-integration) adds check-complete groups 22–26 and edits
-check-interface. Before reworking a group, compare it with K2's branch
-(`git diff main...change/non-github-local-integration -- <file>`). If K2
-changed that group, ask the owner first. Merge `main` before Change Complete.
+- **Host lock:** the parent holds `/tmp/host-test.lock` for the whole run,
+  as now. The remote child takes the laptop's own `/tmp/host-test.lock`;
+  remote-test holds the laptop lock.
+- **Unit limit:** 600 s, enforced by the child on the laptop and by the
+  parent here.
+- **Run limit:** 15 minutes, enforced by the parent over the whole run. It
+  kills the remote-test process group with the local units; remote-test's
+  trap releases the laptop lock. The child also has its own 15-minute limit
+  on the laptop.
+- **Result-line rule:** applied by the parent to every unit, remote or
+  local, from `check-all.json` or local output.
+- **Summary:** the existing shape, plus `[laptop]` after a remote unit's
+  time, the count of units per host, and the notes from D2.
+- `--detach` and `--status` work with `--offload` unchanged (status counts
+  units from both hosts as the parent records them).
 
-### D4. The assertion inventory proves nothing is lost
+### D4. Phase 2: optimise the offloaded run
 
-- Before editing a group, record in `evidence.md`: group number and name, each
-  case label or failure message, and the count of assertion sites (`expect(...)`,
-  `eq(...)`, `refused(...)` and direct `p.push`/`problems.push`; list any other
-  helper form found).
-- After the rework the inventory must match item for item. A renamed message
-  is listed as a rename with old and new text.
-- The executor reviews each reworked group's diff and confirms that no
-  condition is loosened, no case is dropped, and no case whose claim is about
-  the separate command becomes in-process.
-- The inventory is a one-off record, not a durable test.
+- Start from the slowest units and the per-host totals of the phase 1
+  offloaded runs, which are measured on merged `main`.
+- The run's length is the larger of the two hosts' parts. Rework what sets
+  it:
+  - **Making host-bound groups portable** (when the VPS part is longer):
+    diagnose each group with one laptop run that keeps its output, then make
+    it build what it reads (temporary `HOME` and `XDG_*` folders, a fixed git
+    configuration, fakes found on a controlled `PATH`). Known leaks:
+    `check-actions.mjs:1692` reads the real runtime store;
+    `check-session.mjs:278`, `:288`, `:731` pass the host `PATH`. A group
+    joins the list only after passing on both hosts in two runs each.
+  - **Making the slowest units cheaper** (either host), using the method of
+    the 2026-11-24 change speed-up-framework-test-scripts (its design D2–D4):
+    fixture templates copied per case, a fake clock or short `OSGK_*_MS`
+    limits, in-process calls only where the claim concerns the logic.
+- Each reworked group: profile and record the measured cause first; take the
+  assertion inventory before and after, which must match item for item;
+  review the diff (no condition loosened, no case dropped, no
+  separate-command claim made in-process).
+- check-session 12 is excluded. Phase 2 stops when the offloaded run is
+  shorter than phase 1's and no further unit's rework is worth its risk, or
+  when the next rework would change a claim; then it records the rest.
 
 ### D5. Run discipline
 
-Every timing runs one at a time, and only when the 1-minute load is below 1
-(`uptime` first; wait otherwise). Record the load. Each group's before and
-after time is the best of two runs alone. Full runs use `check-all --detach`
-and `--status`.
+Runs go one at a time. The offloaded runs start only when this VPS's
+1-minute load is below 4. A laptop that is offline or busy is waited for (up
+to 2 hours, checked every few minutes) before a proof run is taken; past
+that, the executor escalates with its record. The fallback proof runs with
+`REMOTE_TEST_LOCAL=1`.
 
 ## Risks
 
-- **Rework weakens a group.** Covered by D4's inventory and diff review.
-- **Fixture copies change what a case sees.** Covered by D1's copy rules.
-- **The profile target is not reachable without weakening a claim.** Then the
-  reconsideration note applies.
-- **K2 overlap.** D3.
-- **A load below 1 is rare on this host.** Waiting may be long; the executor
-  polls `uptime` and does not lower the condition.
+- **A group becomes host-bound unnoticed.** The laptop-only rerun keeps the
+  run correct, and the note names the group.
+- **Syncing sends the tree to another host.** remote-test leaves out
+  `.env*`, keys and `secret(s)/`; the laptop is the owner's machine on the
+  tailnet. Laptop results are not release evidence.
+- **Nested check-all on fallback.** Prevented by the hostname check (D2).
+- **The laptop part can lag behind** (sync and `npm ci` time). Measured in
+  the proof runs.
 
 ## Reconsideration
 
-If both full runs take over 240 s after this change, record the slowest units
-and the total. Do not widen scope. Per-group budgets, or a change to the
-check-session 12 claim, go to the action-framework roadmap.
+If an offloaded run takes over 240 s, record both hosts' parts and the
+slowest units, and continue with phase 2 on the larger part. If the laptop
+is unavailable for the proof, escalate rather than reporting fallback runs
+as the outcome.

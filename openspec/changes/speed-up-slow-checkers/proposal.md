@@ -27,33 +27,54 @@ check-execute, divided by 4, is about 266 s, and check-execute alone adds
 59 s. Plan Review round 1 (Finding 1) found this; the owner approved the
 corrections below on 2026-11-27 (decisions A, B and C).
 
+Change Execute then measured every group alone at 862.6 s of unit time
+(`evidence.md` 2.1). On 2026-11-27 the owner redirected the change (Execute
+escalation 1, `plan-review.md`): "we are going to offload right away and that
+is the focus now", then "offload and then optimize once it is offloaded".
+A parity run at `main` `7e247615d` (K2 merged) found 110 of 140 groups pass
+on the home laptop as well as here, 30 host-bound, 0 flaky
+(`~/Dev/test-offload/parity/openspec-governance-kit-kit2.txt`). The laptop ran
+the whole set in 180.4 s and 178.8 s; this VPS took 441.7 s.
+
 ## What Changes
 
-1. **Cut total work.** Profile every group of every checker. Rework the
-   groups that save the most total time until the projected total unit time
-   is about 900 s or less, starting with check-complete 12, 17, 10 and 15.
-   check-session 12 is excluded. Each group is profiled first and its
-   measured cause recorded. Then the technique that removes that cause is
-   applied, using the method of the 2026-11-24 change
-   speed-up-framework-test-scripts: fixture templates copied for each case;
-   a fake clock or short `OSGK_*_MS` limits instead of real waits; in-process
-   calls where a case need not prove the separate command. check-interface
-   still runs whole; its groups may be reworked in place.
-2. **check-execute in the parallel set of a full run.** In a run with other
-   checkers, check-all runs check-execute alongside them with its 60 s limit
-   off, and prints its time as a note. `check-all execute` and a direct run of
-   `check-execute.mjs` keep the 60 s limit.
-3. **Proof.** An assertion inventory before and after; each reworked group's
-   time alone, before and after; two full detached runs on a quiet host
-   (1-minute load below 1 at the start).
+**Phase 1: offload.**
+
+1. Merge `main` (`7e247615d` or later) into the change branch.
+2. Copy the parity list into `openspec-kit2/bin/check-all-portable.txt` with
+   the commit it was measured at. A group not on the list runs here.
+   check-interface and check-execute run here whole, because each holds a
+   host-bound group.
+3. `check-all --offload` sends the portable units to the laptop in one
+   `remote-test --cmd` call (check-all there, 16 jobs) while the host-bound
+   units run here at the same time, and merges the results into one summary
+   that marks each unit's host. If the laptop is unreachable or busy, every
+   unit runs here and the summary says so. A plain `check-all` is unchanged.
+   Release and integration checks never offload.
+4. Guards: this VPS holds the host test lock for the whole run (remote-test
+   takes the laptop's lock); the 600 s unit limit holds on both hosts; the
+   15-minute run limit holds here and also stops the remote call; the
+   result-line rule is checked here on the merged output; a unit that fails
+   only on the laptop is rerun here, and the result here counts.
+5. README: the `bin/check-all.mjs` row and the "Which checkers to run"
+   paragraph recommend `check-all --offload --detach` for a full run.
+
+**Phase 2: optimise the offloaded run.** From the offloaded run's own
+timings, rework the units that set its length: make host-bound groups
+portable (each builds what it reads: temporary home and data folders, a fixed
+git configuration, fakes on a controlled `PATH`) and make the slowest units
+cheaper, using the method of the 2026-11-24 change
+speed-up-framework-test-scripts. check-session 12 is excluded.
 
 ## Outcome
 
-A full check-all run on a quiet host (1-minute load below 1 at the start)
-takes 240 s or less, down from 325 s. Every group of every checker still
-runs, and none proves less than it does now, with one disclosed exception
-the owner accepted (decision B): a full run no longer enforces
-check-execute's 60 s limit. `check-all execute` and a direct run still do.
+- Phase 1: `check-all --offload` passes, prints a result line for every unit,
+  and takes 240 s or less from a start at a 1-minute load below 4 on this
+  VPS. Every group of every checker still runs, and none proves less, except
+  the disclosed check-execute limit (decision B, round 1).
+- Phase 2: the offloaded run is shorter than its phase 1 time, each reworked
+  group proves exactly what it did, and any group made portable is moved to
+  the portable list after it passes on both hosts twice.
 
 ## Capabilities
 
@@ -69,12 +90,19 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
 
 ## Impact
 
-- Code: `openspec-kit2/bin/check-all.mjs`; `check-execute.mjs` (the
+- Code: `openspec-kit2/bin/check-all.mjs` and the new
+  `openspec-kit2/bin/check-all-portable.txt`; a `.remote-test/` line in
+  `.gitignore`; `check-execute.mjs` (the
   `--no-time-limit` switch and its comments); the reworked groups in
   `check-complete.mjs`, `check-actions.mjs`, `check-records.mjs`,
   `check-session.mjs` (not group 12) and `check-interface.mjs`.
-- Docs: the `bin/check-all.mjs` and `bin/check-execute.mjs` rows in
-  `openspec-kit2/README.md`.
+- Docs: the `bin/check-all.mjs` and `bin/check-execute.mjs` rows and the
+  "Which checkers to run" paragraph in `openspec-kit2/README.md`.
+- Other hosts: remote-test (`~/Dev/test-offload`, read, not edited) copies
+  the working tree (tracked and untracked files, without `.env*`, keys and
+  `secret(s)/`) to the home laptop's WSL over Tailscale and runs the
+  portable units there. No Windows host tool is used. Laptop results are not
+  release evidence.
 - No production command changes. No `tests/`, `scripts/` or release-payload
   change.
 
@@ -88,16 +116,18 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
 - **Owner confirmation:** "Approve" (2026-11-27, Pi session 01a21b41). It
   approves this plan, the standalone route and Change Execute of the stable
   reviewed plan. "Approve" (2026-11-27) of Plan Review round 1 decisions A, B
-  and C, recorded in `plan-review.md`.
-- **Overlap:** K2 is active. Its branch adds check-complete groups 22–26 and
-  edits 65 lines of `check-interface.mjs`. Merge `main` before Change Complete. Ask the owner before
-  reworking any group that K2 changed.
+  and C, recorded in `plan-review.md`. Owner direction (2026-11-27, Execute
+  escalation 1): offload first, then optimise the offloaded run; it replaces
+  the local-only outcome and the quiet-host (load below 1) condition.
+- **Overlap:** K2 (non-github-local-integration) is merged into `main` at
+  `7e4ecedcb`. Phase 1 merges `main` first, so all work builds on K2's code.
 - **Base:** `main` at `08f59f082b6ddec749258b04aaad6f4ce8237f8f`.
 - **Publication policy:** the recorded `balanced` policy applies.
 - **Predecessor evidence:** the 325.1 s run and per-unit times above come from
   `openspec/changes/archive/2026-11-27-bound-checker-run-time/evidence.md`.
-  They are the before figures for the whole run only. Per-group before times
-  are measured again in this change (task 3.1).
+  They are the before figures for the whole run only. The alone profile
+  (`evidence.md` 2.1) was taken before the `main` merge; phase 2 uses the
+  offloaded run's own timings.
 - **Improvement packets:** scanned `improvements/features/` and
   `improvements/bugs/`. None is adopted. `area-based-test-selection` is
   related (choosing tests by changed area) but is a separate, larger decision
@@ -113,11 +143,14 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
 
 ### Baselines
 
-- **Smaller (only check-execute in parallel, or the check-interface split):**
-  about 280 s. It misses the target, because neither removes work.
-- **Larger (cutting check-session 12, budgets):** rejected. It weakens a
-  deliberate claim and needs roadmap decisions.
-- **Dropped:** the check-interface split (decision A). It removed no work and
-  added start-up per group.
-- **Retained complexity:** each reworked group removes a measured cost;
-  check-execute in parallel removes its 59 s tail.
+- **Smaller (local rework only):** the measured 862.6 s of unit time gives
+  about 216 s across 4 workers at best; it depends on a quiet host, which
+  this shared VPS rarely is.
+- **Larger (all 140 groups portable before offloading):** deferred to phase
+  2. It needs a diagnosis of each of the 30 host-bound groups first.
+- **Dropped:** the check-interface split (round 1 decision A); the
+  profile-led local rework and its quiet-host runs (owner direction,
+  Execute escalation 1).
+- **Retained complexity:** the portable list (removed group by group as phase
+  2 makes groups portable), the fallback (the laptop may be offline) and the
+  laptop-only rerun (a group can become host-bound unnoticed).
