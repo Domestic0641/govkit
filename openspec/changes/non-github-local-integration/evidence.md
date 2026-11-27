@@ -568,3 +568,40 @@ Read `comparison.md`. In short:
   1. promote;
   2. promote with a named premium, naming O1 and O2 as the paydown;
   3. do not promote.
+
+## 5.1 Completion guards and the promotion decision (Change Complete, 2026-11-27)
+
+- **Accepted delivery A:** `1a96567d4`. Acceptance record: `0ffaf25f2` (`findings.md`, "Human Acceptance (2026-11-27)"), the owner's words "Accept and complete".
+- **Review coverage:** `findings.md` rounds 1–3. Round 2's Stage 2 is stable with no correction remaining; its limits (no live run of D12/D12a, the planner writing `local-only-grant: asked` itself, `grantWords` taking the first quoted passage) are recorded there and carried into this completion unchanged. No review blocker is open.
+- **Promotion decision (D8), recorded and not acted on:** **do not promote.** v2's outputs were judged worse than v1's in round 3, and O-1 is unmet as run. No roadmap text is edited for it.
+- **Feature policy:** `skip_specs: true` in `.openspec.yaml`; the change's `specs` artifact is `skipped` and no delta file exists. `openspec status` reports `isPlanningComplete: true` and `isComplete: true`; `instructions apply` reports 37 of 37 tasks complete, nested tasks included, and `openspec validate --strict` is valid (it reports the `skip_specs` note only).
+- **Roadmap effect: none.** `proposal.md` "Boundaries" says "No roadmap writes", and the owner repeated "do not edit roadmaps" for this completion. Item K2 of `roadmaps/action-framework/roadmap.md` is therefore not touched: no origin-item Status edit is prepared or rehearsed. The prospective merge touches no path outside `openspec-kit2/` and this change's folder, so the historical-roadmap prospective-tree guard admits no roadmap difference at all.
+- **Material Roadmap Develop input, not written here:** K2's entry says the item "carries existing v1 behaviour" and that "no project's kit changes", which D10 and D11 outgrew (they are new behaviour for every v2 project). K2's work is delivered and the promotion decision is "do not promote". Reported to the planner for a separate Roadmap Develop entry; this completion writes no strategy.
+- **Large tests:** none. No test file was added by this change (every changed path is under `openspec-kit2/` or this change's folder), and `docs/testing.md` declares no `large` test and no list of them. Nothing was deleted, committed or recorded under the large-test disposal rule.
+- **Links:** this change's Markdown holds no relative link or image destination (records cite files in backticks), so no archive-link rewrite is precomputed. No file elsewhere in the repository links to `openspec/changes/non-github-local-integration/`; the references to the change by name in `openspec-kit2/docs/` and `openspec-kit2/trace/table/` are prose, not links or executable inputs, and stay as they are.
+
+## 5.2 Practice archive and the pre-integration check
+
+T (default tip) at the start: `08f59f082`, equal to `origin/main` and to the local `main`; planning base B: `c2c5c5aa8`, the merge base, so `B..A` is this change's own history.
+
+**First rehearsal** (`--target-ref 08f59f082 --run-integration-check`): `whitespace-failed`, with 7 paths, all under the archived `evidence/` folder. The `prospective-integration` check is `status 2`; `synchronized-specs` is `status 0`; no merge conflict arose. Every finding is trailing whitespace in a captured output or in a review record:
+
+| Path | Line | Bytes |
+| --- | --- | --- |
+| `evidence/3.7-d11-before-build.log` | 19 | two spaces after the refusal text |
+| `evidence/3.7b-check-all.log` | 197 | one space after a wrapped line |
+| `evidence/cr1-stage1-review.md` | 120 | a line of two spaces (Stage 1 report) |
+| `evidence/d9-before-fix.log` | 197, 217 | one space after `note:` |
+| `evidence/group19-before-fix.log` | 3 | one space after the case's summary |
+| `evidence/model-role-reads-3.3b.log` | 1–19 | one space after each read |
+| `evidence/model-role-reads.log` | several | one space after each read |
+
+**Disposition (policy, not `passed`):** all seven are immutable captured outputs of the reviewed evidence role, or, for `cr1-stage1-review.md`, a review record that Completion may not edit. They are qualified as preserved evidence and the files are not trimmed; evidence is never an eligible correction. The original `whitespace-failed` result and these bytes stand as recorded; only the qualified rerun reports `passed`.
+
+**Second rehearsal** (same target, the same 7 `--preserved-evidence` arguments): `passed`.
+
+- `integrationCheck`: `pass`, tree `549da801034a89e63cc66fc0d84ce46c82c603a1`, target commit `08f59f082`. One run, declaration from `08f59f082` itself (the change branch declares the same command and digest), `declarationDigest` `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`, exit 0, 134.3 s.
+- The declared check (`node scripts/pre-integration-check.mjs`) ran in `mode=full`, because `openspec-kit2/config/model-roles.yaml` is a changed path and the script treats that file as a kit-behaviour change; it passed, with the full suite lane reported at 121.3 s of a 120 s budget. The project's own verdict is `pass`; the over-budget note is recorded here as reported, not as a waiver.
+- `specCombination`: `passed`, no comparisons (no delta specs).
+- The saved passing rehearsal JSON is outside the repository at `/tmp/osgk-nongh/practice-2.json`; it is used for the post-archive `--compare-synced` comparison and as the `--practice` input of the integration check.
+- The owner's instruction not to run the full `check-all` or `check-complete` is respected: neither ran during completion, and no test beyond the declared pre-integration check ran.
