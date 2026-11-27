@@ -320,7 +320,7 @@ No live runs were made. Not done yet: Fable 5.2's read-only review and the plann
 
 ## 3.6a Correct 3.6 after its review (executor, Opus 5.5 low, 2026-11-27)
 
-The owner approved corrections 1–5 ("Ok approve"; `plan-review.md`, "The owner's answers on the 3.6 review"). The commit is recorded below.
+The owner approved corrections 1–5 ("Ok approve"; `plan-review.md`, "The owner's answers on the 3.6 review"). The code, cases and documentation are commit `59380ac42`. Drafts of this section and the two logs were committed earlier by the planner's commits `d39fe5962` and `301fde154`, which picked up the uncommitted files.
 
 **The corrections** (`session-adapter.mjs`, `session.mjs`, `action.mjs`):
 1. **The rename on the move from idea to change** renames the workspace that holds the planner and is titled `idea <slug>`: the one its Paseo agent record names, else the one such workspace on its folder. It no longer skips for other workspaces or sessions on the folder. It still skips when another workspace of the project has the title.
