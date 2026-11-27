@@ -113,36 +113,63 @@ editing remote-test; using Windows host tools; check-session 12's race.
 - **Result-line rule:** applied by the parent to every unit, remote or
   local, from `check-all.json` or local output.
 - **Summary:** the existing shape, plus `[laptop]` after a remote unit's
-  time, the count of units per host, and the notes from D2.
+  time, the count of units per host, the notes from D2, and when each part
+  ended (`here ended at <s> s, laptop ended at <s> s`, counted from the
+  run's start, the laptop's including remote-test's sync and start-up).
+- **Result lines from the laptop:** the child returns each unit's actual
+  result line text; the parent matches it with the same rule it uses here
+  (round 1 Finding 5).
 - `--detach` and `--status` work with `--offload` unchanged (status counts
   units from both hosts as the parent records them).
 
-### D4. Phase 2: optimise the offloaded run
+### D4. Phase 2: every group portable, then optimise
 
-- Start from the slowest units and the per-host totals of the phase 1
-  offloaded runs, which are measured on merged `main`.
-- The run's length is the larger of the two hosts' parts. Rework what sets
-  it:
-  - **Making host-bound groups portable** (when the VPS part is longer):
-    diagnose each group with one laptop run that keeps its output, then make
-    it build what it reads (temporary `HOME` and `XDG_*` folders, a fixed git
-    configuration, fakes found on a controlled `PATH`). Known leaks:
-    `check-actions.mjs:1692` reads the real runtime store;
-    `check-session.mjs:278`, `:288`, `:731` pass the host `PATH`. A group
-    joins the list only after passing on both hosts in two runs each.
-  - **Making the slowest units cheaper** (either host), using the method of
-    the 2026-11-24 change speed-up-framework-test-scripts (its design D2–D4):
-    fixture templates copied per case, a fake clock or short `OSGK_*_MS`
-    limits, in-process calls only where the claim concerns the logic.
-- Each reworked group: profile and record the measured cause first; take the
+Owner direction (2026-11-27): every test should be portable or rebuilt to be
+portable ("all of this should be done"), and the laptop copy gets a git
+repository ("yes"). Change Review round 1 (`findings.md`) found that the
+laptop part sets the run's length.
+
+- **Git bundle (D6)** first, so groups that read the kit's own git (for
+  example records:8) can pass on the laptop.
+- **Every group portable.** For each group that is not on the list, take one
+  diagnostic laptop run that keeps its output, record the cause, and make
+  the group build what it reads: temporary `HOME` and `XDG_*` folders, a
+  fixed git configuration, fakes found on a controlled `PATH`, and its own
+  copy of anything it now takes from this host (for example complete:17's
+  card from the OSGK Pi extension). Known leaks: `check-actions.mjs:1692`
+  reads the real runtime store; `check-session.mjs:278`, `:288`, `:731` pass
+  the host `PATH`. check-interface and check-execute become portable when
+  all their groups are. A group joins the list only after passing on both
+  hosts in two runs each.
+- **Exceptions only with the owner's yes.** If a group's claim truly needs
+  this host, the executor escalates with the reason; it stays host-bound
+  only if the owner agrees.
+- **Then optimise the part that sets the length.** Record when each part
+  ends (D3). Rework the slowest units on the part that ends last, slowest
+  first, using the method of the 2026-11-24 change
+  speed-up-framework-test-scripts (its design D2–D4). check-session 12 is
+  excluded.
+- **Every rework:** profile and record the measured cause first; take the
   assertion inventory before and after, which must match item for item;
   review the diff (no condition loosened, no case dropped, no
   separate-command claim made in-process).
-- check-session 12 is excluded.
-- Phase 2 is judged by the reworked groups' alone times (best of two) and
-  the per-host totals, not by one full run's wall time. It is done when the
-  reworked groups cut the slower host's share by at least 20 %, or when none
-  of the next five slowest groups on that host has a claim-preserving fix.
+- **Done** when every group is portable (or an owner-approved exception),
+  and the reworked units' alone times (best of two) cut the longer part by
+  at least 20 %, or none of the next five slowest units on that part can be
+  sped up without proving less. An authority limit is not a reason to skip a
+  unit; it is escalated.
+
+### D6. A git repository for the laptop copy
+
+remote-test copies `.git` only when it is a folder, and a worktree's is a
+file. With `--offload`, the parent writes `git bundle create
+.offload/kit.bundle HEAD` (`.offload/` is not ignored, so remote-test copies
+it) and passes `--offload-bundle=.offload/kit.bundle`. The child, when the
+copy has no usable repository or its `HEAD` differs from the bundle's, runs
+`git init -q`, fetches the bundle into the branch's name, points `HEAD` at
+it and runs `git read-tree HEAD`, so `git status` shows the same changes as
+here. The parent deletes `.offload/` after the run. The bundle holds this
+branch's full history, which the round 3 envelope already allows.
 
 ### D5. Run discipline
 

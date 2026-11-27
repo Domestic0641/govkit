@@ -123,6 +123,39 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   Proof: per-host totals before and after and both summaries in
   `evidence.md`.
 
+## 5. Change Review round 1 corrections and phase 2 completion (design D3, D4, D6)
+
+- [ ] 5.1 In `check-all.mjs`, print when each part ended (D3) and return
+  each laptop unit's real result line, matched here (Finding 5). Correct
+  `evidence.md` 4.1: the laptop part sets the length (Finding 1).
+  Proof: a run summary with both end times in `evidence.md`.
+- [ ] 5.2 Add the git bundle (D6). Prove it: an offloaded run of records:8
+  passes on the laptop, and `.offload/` is gone afterwards.
+  Proof: output in `evidence.md`.
+- [ ] 5.3 Make every group portable (D4). For each group not on the list:
+  the diagnostic laptop run and its cause, the before-inventory, the fix,
+  the after-inventory and diff review, then two passes on each host and its
+  line added. A group whose claim needs this host is escalated to Plan
+  Review with the reason. When all of check-interface's or check-execute's
+  groups are portable, add the whole unit.
+  Proof: per-group records in `evidence.md`; the list's new header.
+- [ ] 5.4 Optimise the part that ends last (D4): its slowest units first,
+  each with its cause, inventories and diff review, until D4's done rule
+  holds. Record the alone times before and after, and per-part end times.
+  Proof: `evidence.md`.
+- [ ] 5.5 Two offloaded full runs as in task 3.5. Record every eligible
+  attempt and its outcome beside the claim; an eligible failure counts
+  against it and is diagnosed (including `interface 3` at load 2.92).
+  Proof: all attempts and both passing summaries in `evidence.md`.
+- [ ] 5.6 Rerun the task 3.10 live check in a scratch clone of this branch
+  with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
+  pass rule. A failure goes to Plan Review.
+  Proof: transcript and commands in `evidence.md`.
+- [ ] 5.7 Remove `~/work/s7clone`, `~/work/s7stale` and `~/work/s8clone` on
+  the laptop, and any scratch folder 5.2–5.6 create, through remote-test's
+  SSH host.
+  Proof: a listing in `evidence.md`.
+
 ## Evidence and Acceptance Plan
 
 | Claim | Proof |
@@ -133,7 +166,11 @@ remote-test is read, not edited. Runs go one at a time (design D5).
 | Unlisted groups run here; stale lines are reported | task 3.8 |
 | The guidance leads an agent to run `--offload --detach` and poll | task 3.10 live check |
 | Reworked groups prove what they proved; made-portable groups pass on both hosts | tasks 4.2–4.4 |
-| Phase 2 meets its stop rule; the offloaded run still passes | task 4.5 |
+| Every group portable, or an owner-approved exception | task 5.3 |
+| The part that ends last is optimised to D4's done rule | task 5.4 |
+| Two offloaded runs pass; every eligible attempt recorded | task 5.5 |
+| The README alone leads an agent to `--offload --detach` | task 5.6 |
+| Laptop result lines are matched here; the bundle gives the laptop a repository | tasks 5.1, 5.2 |
 | A stale laptop result is never used; the run limit ends the laptop child | tasks 3.7, 3.8 |
 | check-execute's 60 s limit holds for a direct run and `check-all execute` | tasks 1.1–1.3 (done) |
 

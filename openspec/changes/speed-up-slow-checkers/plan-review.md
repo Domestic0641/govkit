@@ -186,3 +186,18 @@ a scratch git clone and prove the stale file and the kill; numbering note in
   new finding. `isPlanningComplete` true; `skip_specs: true` holds; strict
   validation passes.
 - **Result:** stable.
+
+## Change Review round 1 plan input (Plan Review Stage 2, this session)
+
+- **Entry:** from Change Review round 1 (`findings.md`), Finding 2 and the
+  owner's approved phase 2 change.
+- **Owner authority:** "all of this should be done" (every group portable)
+  and "yes" (parallel parity, git bundle, every group portable), 2026-11-27.
+  Parallel parity is moot: task 3.2's runs are done.
+- **Change Update (bounded):** design D4 rewritten (every group portable,
+  then optimise the part that ends last), D6 added (git bundle), D3 adds
+  per-part end times and laptop result-line matching; tasks 5.1–5.7 added.
+- **Round 5 (bounded, Verification, context-integrated):** every Change
+  Review round 1 finding has a task; the D4 done rule can be checked; the
+  effect envelope covers the bundle (full history to the laptop) and the
+  clean-up. `isPlanningComplete` true; strict validation passes. Stable.
