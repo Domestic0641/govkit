@@ -360,3 +360,6 @@ it.
   - Status: passed.
   - Pre-integration check: pass on checked tree 9e57faab1f32e0bbd085bc13b598af7d2fa23f26.
   - Saved rehearsal JSON: `~/.cache/osgk-complete/bound-checker-run-time-rehearsal.json`.
+- **Real archive:** `openspec-native.mjs archive --yes` archived the change to `openspec/changes/archive/2026-11-27-bound-checker-run-time`. No specs were updated (`skip_specs`).
+- **Comparison with the practice archive:** `--compare-synced` passed. `openspec validate --specs --strict` passed 29 of 29.
+- **Paseo workspace:** wks_a965362e6243e036 and its worktree are kept.
