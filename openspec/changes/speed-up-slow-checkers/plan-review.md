@@ -125,3 +125,39 @@ escalation's decisions A and B and the local-only outcome.
 - **Entry:** automatic, from Change Update. **Coverage:** effectively new,
   owner decision: the 2026-11-27 owner direction above.
 - **Stage 1:** isolated (result below).
+- **Reviewed commit:** b0818547aeacd9b845165275559846563e8a57b7.
+  **Practice archive:** `passed`.
+- **Stage 1:** isolated, pi-reviewer, claude-bridge/claude-opus-5-5 at medium
+  (requested and observed); validation passed with no problems.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Class | Route |
+| --- | --- | --- | --- |
+| 1. A worktree's `.git` is a file, so remote-test copies no repository | Confirmed: this worktree's `.git` is `gitdir: …`; remote-test copies `.git/` only when it is a directory (`remote-test:83`). Parity was taken from the main checkout. | Bounded: add a readiness task that re-takes parity from this worktree (two laptop runs) and writes the list from that result. remote-test stays unedited. | Change Update. |
+| 2. A stale `check-all.json` can be read as current | Accepted: the child deletes the file first; the parent passes a run nonce and the tree's commit, and accepts the file only when both match; child exit 0 or 1 with a matching file means valid results, anything else means fallback; add a stale-file proof. | Bounded. | Change Update. |
+| 3. The run-limit kill is not designed or proven for the laptop | Accepted: the child gets its run limit from the parent's remaining time; the parent's kill is followed by one `ssh` call that kills the child by the nonce; add a lowered-limit proof. | Bounded. | Change Update. |
+| 4. No effect envelope; no laptop readiness task | Accepted: add a design `## Effect envelope` and the readiness task (with Finding 1). | Envelope needs owner confirmation (question 1). | Owner, then Change Update. |
+| 5. Protected choices not approved by the owner | Accepted: load below 4, the 240 s target, phase 2's scope and stop rule, and the README advice were planner choices. | Protected meaning (questions 1–3). | Owner, then Change Update. |
+| 6. Timing proofs unreliable at load below 4; laptop start-up not modelled | Accepted: phase 2 judged by reworked units' alone times (best of two) and per-host totals; a checkable stop rule; 3.5 starts with the laptop awake and records start-up separately. | Partly protected (question 2). | Owner, then Change Update. |
+| 7. README check-execute row and the check-all row's execute sentence stale | Accepted. | Bounded. | Change Update. |
+| 8. Task 3.7's plain copy cannot reach the laptop; stale references | Accepted: use a scratch git clone; add a numbering map in `evidence.md`; update the Why table. | Bounded. | Change Update. |
+
+Not stable.
+
+### Pending owner decision
+
+1. **Effect envelope.** remote-test copies this worktree, including
+   untracked files but without `.env*`, keys or `secret(s)/`, to the laptop;
+   the parity re-take copies a git clone with full history. `npm ci` and
+   folders under `~/work/` on the laptop persist. One live agent session.
+   Each proof may be rerun twice after a setup slip; the laptop is waited for
+   up to 2 hours, then escalate.
+2. **Acceptance.** Phase 1: two offloaded runs of 240 s or less, each started
+   at VPS load below 4 with the laptop awake. Phase 2: done when the
+   reworked units' alone times (best of two) cut the larger host part by at
+   least 20 %, or when the next five slowest units on that part have no
+   claim-preserving fix.
+3. **README advice.** Recommend `--offload --detach` for the full run before
+   the delivery handoff and after a merge with `main`; while working, still
+   run only the affected checkers.
