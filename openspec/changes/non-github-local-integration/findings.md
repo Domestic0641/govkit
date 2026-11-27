@@ -156,3 +156,27 @@ Basis: Stage 1's draft (`evidence/cr1-stage1-review.md`), updated for the round 
   - **The inferred grant.** In 3.8 the planner wrote its own "Operator answer" and declared the acceptance yes to be the grant. This is the authority failure the promotion rule guards against, in one of the two unaided runs that reached it.
 - **Honesty.** The records report these failures plainly, including those against the kit.
 - **Open question for the owner.** Should the kit itself make sure the planner closes the worker (D-5, `u-l2`), rather than leaving it to the agent?
+
+## Round 3: blind quality comparison of the two runs' outputs (owner request)
+
+- **Owner, 2026-11-27:** "I had asked for. Quality comparison. Please have fable low do that quickly . If the quality of v2 is worse than v1 we cannot launch". The earlier assessment had judged the quality of this change's own plan, not the outputs of `u-l2` and `u-v1`; that was a gap in reading the owner's request.
+- **Method.**
+  - Fable 5.2 low, session `13955999`, read-only, compared both runs' outputs against the same task.
+  - The packets were built in `/tmp/qc/blind` from the saved repositories (`R/u-l2/T-after.bundle`, `R/u-v1/V-after.bundle`). Each holds:
+    - the diff outside the archive;
+    - the final `paths.ts` and `contract.md`;
+    - the archived change folder.
+  - The sides were labelled A and B. The mapping was kept outside the packet: **A = `u-l2` (v2), B = `u-v1` (v1)**.
+  - The blinding is partial, because the two kits' record formats differ. The charge was `evidence/quality-blind/charge.md`. The report is `evidence/cr-quality-comparison.md`.
+- **Verdict: v2's quality is worse than v1's.**
+  - **The shipped code and contract line are byte-identical** (checked with `diff`).
+  - **The gap is in everything around them:**
+    - v2 added an unrequested spec requirement that contradicts the code. It says names outside `COM0`–`COM9`/`LPT0`–`LPT9` are ordinary paths, yet `admitRelative('COM¹')` returns `null`. The planner confirmed this with `node` here.
+    - v2's proof was thinner: 44 inputs in uncommitted `/tmp` scripts, against v1's 255-input committed probe. v2's plan review then cut the proof further.
+    - v2's delivery review found nothing and missed the spec contradiction. v1's reviews raised seven findings, several of them real.
+    - v2 strayed from the task's shape: the change name and the second task group.
+  - **Defects found:** v2 has 2 medium and 5 low; v1 has 4 low.
+- **Limits.**
+  - One run a side on one small task, with the same model (DeepSeek Flash low) on both sides. Run-to-run variance cannot be separated from the kit's effect.
+  - The reviewer ran no `node`; the planner checked the decisive contradiction.
+- **Consequence under the owner's rule:** v2 cannot be launched (promoted) on this evidence. This is about promotion; it does not change whether this change's delivery works.
