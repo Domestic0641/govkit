@@ -42,3 +42,7 @@ Recorded when Change Review starts, as the owner asked (2026-11-26, restated in 
 | 10. Edges of the not-GitHub test | low | **Recorded as limits.** Each edge errs toward stopping. | No change |
 
 **The assessment draft** in the report is adopted as the basis for this file's qualitative assessment. It is finalised after the corrections, so that its figures match the corrected `comparison.md`.
+
+### Owner decision (2026-11-27): "Appprve"
+
+The owner approved the correction batch in full, including the merge step taking the grant words from the acceptance entry. This is written as design D12a and as tasks 3.10 (code) and 3.11 (records). Proof covers the touched groups only. Neither the full suite nor a live repeat is run. The next round rechecks only what changed (bounded).

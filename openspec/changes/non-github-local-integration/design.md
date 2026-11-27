@@ -393,6 +393,14 @@ These are taken by the planner within the owner's decisions. Each amendment is n
 
 **Proof.** Only the touched test groups are run, split by group. There is no full `check-all` (owner, 2026-11-27). The live proof is not repeated, unless the owner asks for it.
 
+## D12a. The route reads the grant from the acceptance entry (Change Review round 1, Findings 3, 4 and 8; owner "Appprve", 2026-11-27)
+
+1. **The words.** On a remote that is not GitHub, when the acceptance entry that names the delivery commit records `local-only-grant: asked`, the archived route takes the grant words from that entry's owner words. The worker passes no `--approval` for the grant, and the planner relays nothing. A `--approval` that differs from the entry's words is refused (`grant-mismatch (stop)`); none is needed.
+2. **The recovery.** When `local-only-grant: asked` is not recorded, the refusal `grant-not-asked` stays. The recovery is a new acceptance entry recording it. The route commits that entry as a record commit on `change/<name>` before integrating, so the merged ledger holds the record that the trailer relies on. A case runs this recovery through to the merge and checks the entry in the merged ledger and that the worktree is removed.
+3. **One test.** Every not-GitHub decision in the route uses D1's `notGitHub`.
+4. **Installed text** cites no change-local design.
+5. **The limit that remains.** The planner still writes `asked` into the entry. The kit prints the sentence it must ask, and the owner's words now come from the entry, but the code cannot prove the question was put to the owner.
+
 ## Risks
 
 - **D10 and D11 change session behaviour for every v2 project.** The hand-off leaves an idle, unlabelled calling session open each time. D11 removes the stop for projects that relied on `always-ask`. Both are the owner's direction, and D11 is a separate commit.
