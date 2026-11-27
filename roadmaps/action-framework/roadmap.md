@@ -365,6 +365,7 @@ adopts that design.
   to the original kit, with the original kit's text, the conversion's
   ledgers and the reference copies still reachable after v1 is removed;
 - B1, B2, B3 and B5 passed;
+- the quality and authority gaps found after K2's comparison fixed (K3);
 - a v1-versus-v2 comparison that meets the promotion rule, with cost
   judged against W1's measured baseline: no worse, or at a stated premium
   the owner accepts for a named benefit. It runs on the kit that would
@@ -403,8 +404,8 @@ the three step savings that R2b builds (see R2b's "Fixes first") and
 the four savings that C7a pulls forward from O1 (owner, 2026-11-25; see
 C7a's "Fixes, group 2").
 
-The letters O1 to O3 were chosen on 2026-11-25, and O4 added on 2026-11-27, because item P and R2b's
-recurring patterns (P1 to P17 in its ceremony record) already use P.
+The letters O1 to O3 were chosen on 2026-11-25 because item P and R2b's
+recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was added on 2026-11-27.
 
 ### O1. Mechanical command and card ergonomics
 
@@ -461,8 +462,8 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   seen agents miss the latest changes after integrations in v1. In K2's
   `u-l2` run, the planner session made 146 of the run's 301 requests,
   read about two thirds of the run's cached input and peaked at 272,260
-  tokens; 36 of its calls were in the two review actions, at 180,000 to
-  270,000 tokens of context. The completion worker took 24 requests for
+  tokens. An external review counted 36 of its calls in the two review
+  actions, at 180,000 to 270,000 tokens of context. The completion worker took 24 requests for
   `change.complete`'s mechanical steps.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
