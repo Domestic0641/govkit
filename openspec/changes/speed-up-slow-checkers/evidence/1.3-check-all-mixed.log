@@ -1,0 +1,31 @@
+trace     124 elements: 13 actions, 58 rules, 8 topics, 45 facts; 1654 sentences; 525 rows
+trace     placements: card · kept: 279; card · restored: 1; card · shortened: 58; code: 28; fact · kept: 38; fact · shortened: 12; removed · held: 42; removed · repeats: 53; rule · kept: 1063; rule · restored: 54; rule · shortened: 21; template: 5
+trace     removed because a capable model does it unprompted: 0
+trace     always-on sentences removed whose carrier is on one card: 1 (follow-ups 12.1–12.3 (change.execute))
+trace     0 problems
+execute   ok   1. the fixture: a change at plan passed with its plan commit, review entry and a fake OpenSpec CLI  [0.4 s]
+execute   ok   2. git-changes: porcelain paths with their statuses, untracked files listed one by one, nothing written  [0.4 s]
+execute   ok   3. review-baseline: the plan commit for a first delivery, the changed paths, recordsOnly, nothing written  [1.1 s]
+execute   ok   4. review-baseline: a mid-run plan revision keeps the earliest plan passed's plan commit; a correction uses the last reviewed delivery  [0.5 s]
+execute   ok   5. change.execute admission: no-change, no-plan-passed, plan-moved, preflight-failed, status-unreadable, wrong-checkout; the label moves, profile kept; nothing written on refusal  [4.0 s]
+execute   ok   6. the run block: the re-entry reading for each state; the tasks' notes; the chain, plan.progress, git-changes and follow-ups; the change's workers waited for or collected  [7.0 s]
+execute   ok   7. --tick: worker-cannot-tick, no-evidence, not-verified, already-ticked leave tasks.md unchanged; a success ticks one box, prints the counts, commits nothing  [0.5 s]
+execute   ok   8. the in-session worker path: worker-only for start and return outside a worker session, unit-elsewhere, unit-taken-by-caller (C-4), nothing written  [1.8 s]
+execute   ok   9. execute.worker apart: entries in the unit file, the return to change.execute; the record check's lines; a worker stopped without returning is blocked  [2.0 s]
+execute   ok   10. the fold: two unit files into the change ledger in task order, numbered on from the ledger, removed; check-records parses the result  [0.1 s]
+execute   ok   11. execution-stop: sessions closed; a stopped unit's own edits discarded and nothing else; shared and shell-written paths kept and listed; ticks and entries stand; superseded; the disposition line; nothing live, nothing changed; clean after the transition commit  [0.3 s]
+execute   ok   12. review.delivery: no-delivery, tasks-open, delivery-moved, dirty-worktree refused with nothing changed; a drafted review entry admitted; the run block for an apart and a here delivery  [3.2 s]
+execute   ok   13. the routes: tasks done (tasks-open, no-tests-entry; here continues to review.delivery; apart returns with the direction), blocked here hands to review.dispose and apart returns (C6 D7), delivery passed, findings and blocked hand to review.dispose (C6 D7)  [17.2 s]
+execute   ok   14. the Execution direction: the run block prints the section in full, or "Execution direction: none"; a unit packet carries it  [1.1 s]
+execute   ok   15. no worker ritual: a single-session execution, an apart unit unchanged, a mixed execution, the worker card's conditions in do-here  [5.9 s]
+execute   ok   16. follow-ups once: tasks done refuses follow-up-new with a new open follow-up, nothing committed; passes with none, and with one a disposition entry names  [4.2 s]
+execute   ok   17. unit-file-missing: tasks done and execution-stop name a removed unit file and the restore command, and commit nothing  [2.0 s]
+execute   17 case groups, 0 problems, 51.9 s
+
+--- summary
+ok   execute     52.0 s
+ok   trace        0.5 s
+slowest units: execute 52.0 s, trace 0.5 s
+total 52.0 s on 4 cores at load 0.33, no failures
+note: execute took 52.0 s in the parallel set (its 60 s limit is checked by "check-all execute" or a direct run)
+exit=0

@@ -1,6 +1,7 @@
 // Runs every group of every checker as its own process, in parallel, and reports each group's time. Exit 0 only when
 // every selected group exits 0 and prints its result line.
-// `execute` runs alone, after the others, when it is in a run with other checkers.
+// `execute` runs in the parallel set when the run has other checkers, with its 60 s limit off: the summary then prints
+// its time as a note. A run naming only `execute`, and a direct `check-execute.mjs`, keep the limit.
 // Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>] [--detach] [--status]
 //   <checker> is the short name: actions, complete, records, session, interface, execute, framework, server, trace
 //   (every bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a
@@ -46,7 +47,8 @@ const timings = readTimings();
 const SUBSET = {complete: n => `--only=${n}`, records: n => `--section=${n}`, framework: null, server: null, trace: null};
 // A checker whose groups share state runs whole (design D1). check-interface's group 9 checks OUTPUTS, which every
 // other group fills, and its guard is off under any subset (check-interface.mjs:18, :882): alone it would pass while
-// checking nothing. check-execute is the other exception: one whole unit, alone after everything else (D8).
+// checking nothing. check-execute is the other exception: one whole unit, whose 60 s limit is checked by a run naming
+// only `execute` or by a direct run (design D2).
 const NO_SPLIT = new Set(['interface', 'execute']);
 const checkers = readdirSync(bin).filter(f => /^check-.+\.mjs$/.test(f) && f !== 'check-all.mjs').sort()
   .map(f => ({name: f.slice(6, -4), args: [join(bin, f)]}));
@@ -106,7 +108,7 @@ for (let i = 0; i < argv.length; i++) {
   let groups = null;
   if (list !== undefined) {
     if (c.name in SUBSET && SUBSET[c.name] === null) refuse(`${name} has no group subset; run it whole`);
-    if (NO_SPLIT.has(c.name)) refuse(`${name} runs whole${c.name === 'interface' ? ': its group 9 checks the output of every other group' : ': its own limit is "alone"'}`);
+    if (NO_SPLIT.has(c.name)) refuse(`${name} runs whole${c.name === 'interface' ? ': its group 9 checks the output of every other group' : ': one unit, and its 60 s limit is checked only by a run of it alone'}`);
     groups = list.split(',');
     for (const g of groups) if (!/^[1-9]\d*$/.test(g)) refuse(`group "${g}" of ${name} is not a number`);
     groups = groups.map(Number);
@@ -155,6 +157,7 @@ function killUnit(p) {
 }
 function runUnit(u) {
   const args = [...u.checker.args];
+  if (u.name === 'execute' && withOthers) args.push('--no-time-limit');
   if (u.group !== null) args.push((SUBSET[u.checker.name] ?? (n => String(n)))(u.group));
   return new Promise(resolve => {
     const start = Date.now();
@@ -226,11 +229,10 @@ const cores = typeof availableParallelism === 'function' ? availableParallelism(
 const load = loadavg()[0];
 const workers = jobs ?? cores;
 const results = [];
-// check-execute's own claim is "runs alone in under 60 seconds", so when it runs with other checkers it starts only after
-// the parallel set has finished (design D8). A run naming only `execute` is unchanged.
-const ALONE = 'execute';
-const parallel = units.filter(u => u.name !== ALONE || units.length === 1);
-const alone = units.filter(u => !parallel.includes(u));
+// check-execute's own claim is "runs alone in under 60 seconds". In a run with other checkers it joins the parallel set
+// with that limit off, and the summary prints its time as a note; a run naming only `execute` keeps the limit, and the
+// 600 s unit limit always applies (design D2).
+const withOthers = units.some(u => u.name !== 'execute');
 function printResult(r) {
   for (const l of r.lines) {
     const tail = l.secs !== null ? `  [${l.secs.toFixed(1)} s]` : '';
@@ -269,21 +271,14 @@ const runTimer = setTimeout(() => {
 }, RUN_LIMIT_MS);
 
 let next = 0;
-await Promise.all(Array.from({length: Math.min(workers, parallel.length)}, async () => {
-  while (next < parallel.length && !runTimedOut) {
-    const r = await runUnit(parallel[next++]);
+await Promise.all(Array.from({length: Math.min(workers, units.length)}, async () => {
+  while (next < units.length && !runTimedOut) {
+    const r = await runUnit(units[next++]);
     results.push(r);
     printResult(r);
     progress();
   }
 }));
-for (const u of alone) {
-  if (runTimedOut) break;
-  const r = await runUnit(u);
-  results.push(r);
-  printResult(r);
-  progress();
-}
 
 // Merge this run's unit times into the cache; the units a subset run did not touch keep their times (D2).
 const merged = {...timings};
@@ -325,6 +320,9 @@ if (runTimedOut) {
   out.push(`FAIL the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s; the lock was released`);
 }
 out.push(`total ${((Date.now() - t0) / 1000).toFixed(1)} s on ${cores} cores at load ${load.toFixed(2)}, ${bad ? `${bad} checker(s) failed` : 'no failures'}`);
+// The limit check-execute gave up here is reported, never enforced: the note cannot fail the run (design D2).
+const exUnit = results.find(r => r.unit.name === 'execute');
+if (withOthers && exUnit) out.push(`note: execute took ${exUnit.secs.toFixed(1)} s in the parallel set (its 60 s limit is checked by "check-all execute" or a direct run)`);
 console.log(out.join('\n'));
 // `failed` counts units throughout, as it does while the run goes (design D3); `bad` counts checkers (the summary above).
 const failedUnits = results.filter(r => !unitOk(r)).length

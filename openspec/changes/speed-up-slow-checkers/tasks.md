@@ -10,16 +10,16 @@ reworking any group that K2 changed (design D3).
 
 ## 1. check-execute in the parallel set (design D2)
 
-- [ ] 1.1 In `check-execute.mjs`, accept `--no-time-limit` and skip the 60 s
+- [x] 1.1 In `check-execute.mjs`, accept `--no-time-limit` and skip the 60 s
   check at `:692` when it is set. Update the comments at `:4` and `:7`.
   Proof: task 1.3.
-- [ ] 1.2 In `check-all.mjs`, when the run has other units, pass
+- [x] 1.2 In `check-all.mjs`, when the run has other units, pass
   `--no-time-limit` to check-execute's unit, run it in the parallel set, and
   print the D2 note after the summary. Keep `check-all execute` unchanged.
   Remove the alone phase. Update the comments at `:3`, `:46–49`, `:229–230`
   and the `execute` refusal text.
   Proof: task 1.3 and task 4.2 output.
-- [ ] 1.3 Check both paths with a scratch copy of check-execute whose limit is
+- [x] 1.3 Check both paths with a scratch copy of check-execute whose limit is
   lowered (not committed): a direct run prints
   `FAIL the run took more than 60 seconds`; with `--no-time-limit` it passes.
   Also show `check-all execute` still runs check-execute without the flag.
@@ -27,7 +27,7 @@ reworking any group that K2 changed (design D3).
 
 ## 2. Profile (design D1)
 
-- [ ] 2.1 Time every group of every checker alone, best of two, load noted.
+- [x] 2.1 Time every group of every checker alone, best of two, load noted.
   Time check-interface whole and each of its groups by plain group argument.
   Record the table and the total in `evidence.md`.
 - [ ] 2.2 Choose the rework set: check-complete 12, 17, 10 and 15, then the
