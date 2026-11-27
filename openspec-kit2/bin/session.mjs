@@ -42,7 +42,7 @@ export function readSession(reference, me = caller(), env = process.env, {reply 
     name: h.state === 'missing' ? null : hostName(reference, env), place: h.place ?? null,
     startedBy: state?.startedBy ?? h.parent ?? null, pair: h.pair ?? null, ...(state?.unit !== undefined ? {unit: state.unit} : {}),
     ...(state?.freshFor ? {freshFor: state.freshFor} : {}), ...(state?.replaces ? {replaces: state.replaces} : {}),
-    ...(state?.coveredBy ? {coveredBy: state.coveredBy} : {}), ...(state?.restartReason ? {restartReason: state.restartReason} : {}),
+    ...(state?.coveredBy ? {coveredBy: state.coveredBy} : {}), ...(state?.restartReason ? {restartReason: state.restartReason} : {}), ...(state?.handedOff ? {handedOff: true} : {}),
     ...(reply ? {lastReply: h.state === 'idle' || h.state === 'closed' ? hostLastReply(reference, file, env) : null} : {}),
     record: reviewer ? REVIEWER_RECORD : file && (self || state) ? file : NO_RECORD,
   };
@@ -212,12 +212,15 @@ import * as AD from './lib/session-adapter.mjs';
 import {sessionName} from './lib/label.mjs';
 import {withTargetLock} from './lib/target-lock.mjs';
 import * as EX from './lib/execute.mjs';
+import {acceptanceStands} from './lib/complete-steps.mjs';
+import {worktreePlace} from './lib/change-place.mjs';
 
 const gitRun = (dir, args) => git(dir, args, {soft: true});
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Every check of `start`, in one pass, before any effect. Returns {problems, plan} where plan holds what the effects need.
-export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {}) {
+// `ownerDirection` (D10, internal, never a CLI option): the owner's words a hand-off records as the new planner's label direction.
+export function startChecks(argv, {env = process.env, cwd = process.cwd(), ownerDirection = null} = {}) {
   const {items, options: o, problems} = parseStart(argv);
   const add = (code, fix, correct) => problems.push({code, fix, ...(correct ? {correct} : {})});
   if (o['from-follow-up'] !== undefined) add('bad-option', '--from-follow-up is resolved by `start` before its checks; this call reached them with it still given', {remove: '--from-follow-up'});
@@ -266,8 +269,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   if (pair) { const inv = AD.inventoryHas(pair, env, AD.providerFor(o.profile));
     if (!inv.ok && o.profile === 'reviewer' && inv.reason === 'provider-unavailable') add('reviewer-provider-missing', AD.providerMissing(inv.provider));
     else if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
-  const setting = loaded.settings['launch-approval'].value;
-  const decision = launchDecision(setting, {approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
+  // K2 D11: one fixed rule; a roles layer that cannot be read refuses every launch
+  if (!loaded.usable) add('roles-unreadable', `a model-roles layer cannot be read or is malformed (${loaded.reason}); correct the file, then start again`);
+  const decision = launchDecision({approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
     pairSource: o['pair-source'], stronger: pair && rolePair?.ok && o.model ? stronger(pair, rolePair.pair) : false});
   if (!decision.start) add(decision.code, decision.fix, decision.code === 'launch-not-approved' ? {add: ['--approval', '"<owner\'s words>"']} : decision.code === 'escalation-not-approved' ? {add: ['--escalation-approval', '"<owner\'s words>"']} : null);
   // The adapter, the caller and its label.
@@ -285,6 +289,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     if (!d.defaultBranch) add('default-branch-unknown', 'origin/HEAD is not set and the primary checkout has a detached HEAD; check out the default branch in the primary checkout, or give the repository a remote with a default branch');
     where = placeFor({profile: o.profile, target, place: o.place && resolvePath(cwd, o.place)}, d, gitRun, existsSync);
     for (const p of where.problems) add(p.code, p.fix);
+    // K2 D9 item 7 (2b.5 Finding 7): the completion worker starts only on the owner's recorded yes
+    if (o.action === 'change.complete' && o.profile === 'worker' && target?.startsWith('change ') && !acceptanceStands(worktreePlace(d.repo, target.slice(7)), target.slice(7)))
+      add('no-acceptance', `the completion worker of ${target} starts only after the owner's yes: the change's ledger in ${worktreePlace(d.repo, target.slice(7))} records no acceptance entry with approved: yes later than a no. Ask the owner at owner-acceptance first`);
   }
   // The overlap check, among the target's sessions as `find` lists them.
   let restart = null;
@@ -310,7 +317,7 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
   if (adm.status === 'refused') add('host-memory', adm.reason === 'host-memory'
     ? `free memory ${adm.measured.memAvailableMib} MiB, pressure ${adm.measured.pressure}: not enough for one more session (${adm.failed.join(', ')}); close a session or wait` : `the admission settings cannot be read (${adm.detail})`);
   if (o.direction !== undefined && !(target && /^(route [0-9a-f]{7,40}|follow-up \S+)$/.test(o.direction))) add('bad-option', '--direction is "route <commit>" or "follow-up <id>", with --target (routes and follow-ups set it)');
-  const label = target ? {mode: 'GOVERNED', target, action: o.action, ...(o.direction !== undefined ? {direction: o.direction} : {})} : null;
+  const label = target ? {mode: 'GOVERNED', target, action: o.action, ...(ownerDirection ? {direction: ownerDirection} : o.direction !== undefined ? {direction: o.direction} : {})} : null;
   // C5 D4: an execute.worker start composes the unit's packet from the plan's structured fields only, read in the worktree
   let unitPacketText = null;
   if (o.action === 'execute.worker' && target?.startsWith('change ')) {
@@ -318,9 +325,10 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd()} = {})
     else if (where.place) { const pk = EX.unitPacket(where.place, target.slice(7), o.unit); if (!pk.ok) add(pk.code, pk.message.replace(/^[^:]*: /, '')); else unitPacketText = EX.renderPacket(pk, {name: target.slice(7), here: false}); }
   }
   const packet = composePacket('start', {from: me.reference, target, action: o.action, title: target ? null : o.title, repo: d.repo, branch: where.branch,
-    commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], setting, escalationApproval: o['escalation-approval'],
-    pair, pairSource, task, taskBy: o['task-by'], unit: o.unit, unitPacket: unitPacketText});
-  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, setting, me, d, where, task, adapter, packet, restart,
+    commit: where.commit, place: where.place, approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'],
+    pair, pairSource, task, taskBy: o['task-by'], unit: o.unit, unitPacket: unitPacketText,
+    ...(ownerDirection && target ? {note: `handed on by ${me.reference}, which has no label; enter the action first: ./osgk ${o.action} ${o.action === 'review.dispose' && target.startsWith('idea ') ? '--idea ' : ''}${target.split(' ')[1]}`} : {})});
+  return {problems, items, options: o, plan: {target, label, pair, pairSource, tier, me, d, where, task, adapter, packet, restart, handedOff: !!ownerDirection,
     name: label ? sessionName(label, o.profile) : o.title?.trim().slice(0, 120)}};
 }
 
@@ -334,13 +342,20 @@ export function startEffects({options: o, plan}, env = process.env) {
     if (!project.ok) return {result: 'refused', problems: [{code: 'place-not-registered', fix: `the harness project cannot be found or made: ${project.detail}`}], packet};
     const worktree = target.startsWith('change ') && where.place !== d.primary;
     // under the target lock (re-entered when a planner claim holds it): two starts at once find or make one workspace
-    let ws;
-    try { ws = withTargetLock(d.primary, target, () => AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env), {env}); }
+    // task 3.6: a change's session on the primary checkout (the completion worker) joins the workspace that holds its planner
+    const planner = !worktree && target.startsWith('change ') && o.profile !== 'planner' ? (findSessions(target, d.repo, me, env).planner
+      ?? (me.reference && (({state: st}) => st?.profile === 'planner' && st?.label?.target === target)(currentState(me, env)) ? me.reference : null)) : null;
+    const joined = planner ? AD.workspaceOfAgent(planner, env, {folder: d.primary, project: project.name}) : null;   // task 3.6a item 2: only on the place, in its project
+    let ws = joined?.ok ? {ok: true, id: joined.id, made: false} : null;
+    if (!ws) try { ws = withTargetLock(d.primary, target, () => AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env), {env}); }
     catch (e) { if (!(e instanceof TargetBusy)) throw e; ws = {ok: false, code: 'target-busy', detail: e.message}; }
     if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : ws.code === 'target-busy' ? 'target-busy' : 'place-not-registered', fix: ws.detail}], packet};
     workspace = ws.id;
   } else {
-    const ws = AD.workspaceOfFolder(where.place, env);
+    // D10 (3.7r2 case 13): the caller's own workspace on the place, in the checkout's project, else the folder's own
+    const prj = me.reference ? AD.projectFor(d.primary, env, {make: false}) : null;
+    const mine = prj?.ok ? AD.workspaceOfAgent(me.reference, env, {folder: where.place, project: prj.name}) : null;
+    const ws = mine?.ok ? mine : AD.workspaceOfFolder(where.place, env);
     if (!ws.ok) return {result: 'refused', problems: [{code: ws.code === 'workspace-ambiguous' ? 'place-ambiguous' : 'place-not-registered', fix: ws.detail}], packet};
     workspace = ws.id;
   }
@@ -348,7 +363,7 @@ export function startEffects({options: o, plan}, env = process.env) {
     ...(o.unit !== undefined ? {unit: o.unit} : {}), ...(o.reason !== undefined ? {reason: o.reason} : {}),
     ...(o.ceiling !== undefined ? {ceiling: Number(o.ceiling)} : {}), ...(o.replaces !== undefined ? {replaces: o.replaces} : {}),
     ...(o['fresh-for'] !== undefined ? {freshFor: o['fresh-for']} : {}), ...(o.pendingContext ? {pendingContext: o.pendingContext} : {}),
-    ...(o.direction !== undefined ? {pendingDirection: o.direction, directionToCheck: true} : {}),
+    ...(o.direction !== undefined && !plan.handedOff ? {pendingDirection: o.direction, directionToCheck: true} : {}), ...(plan.handedOff ? {handedOff: true} : {}),
     ...(plan.restart && o['covered-by'] !== undefined ? {coveredBy: o['covered-by']} : {}), ...(plan.restart && o['restart-reason'] !== undefined ? {restartReason: o['restart-reason']} : {})};
   // C6 D9 return 1: the change's open idle or stopped executor is closed first, so only one executor runs at a time
   const closedFirst = [];
@@ -445,7 +460,7 @@ function resolveFollowUp(argv, {env, cwd}) {
   const act = o.approval === undefined && o['covered-by'] === undefined ? ['--covered-by', `follow-up ${id} taken now`] : [];
   return {target, file, dir, repo, me, argv: ['--profile', 'planner', '--target', target, '--action', action, '--direction', `follow-up ${id}`, '--task-file', file, '--task-by', 'agent', ...act, ...rest]};
 }
-export function startRun(argv, {env = process.env, cwd = process.cwd()} = {}) {
+export function startRun(argv, {env = process.env, cwd = process.cwd(), ownerDirection = null} = {}) {
   if (parseStart(argv).options['from-follow-up'] !== undefined) {
     const x = resolveFollowUp(argv, {env, cwd});
     if (x.r) return {c: {items: [], options: {}, plan: {}}, r: x.r};
@@ -460,7 +475,7 @@ export function startRun(argv, {env = process.env, cwd = process.cwd()} = {}) {
       return {c: {items: [], options: {}, plan: {}}, r: {result: 'refused', problems: [{code: 'target-busy', fix: e.message.replace(/^target-busy \(retry-safe\): /, '')}]}};
     } finally { rmSync(x.dir, {recursive: true, force: true}); }
   }
-  const once = () => { const c = startChecks(argv, {env, cwd}); return {c, r: c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c, env)}; };
+  const once = () => { const c = startChecks(argv, {env, cwd, ownerDirection}); return {c, r: c.problems.length ? {result: 'refused', problems: c.problems, packet: c.plan.packet} : startEffects(c, env)}; };
   const {options: o, items} = parseStart(argv);
   const repo = o.profile === 'planner' && /^(change|idea) \S+$/.test(o.target ?? '') ? gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() : null;
   if (!repo) return once();
@@ -555,6 +570,8 @@ function returnTo({o, me, repo, packet, done, env, cwd, c, compose}) {
     dest = open[0].reference;
   } else {
     const mine = readSession(me.reference, me, env);
+    // D10 (3.7r2 amendment 5): a handed-off planner was started by the unlabelled session the owner spoke to; a return names its target
+    if (mine.handedOff) return {result: 'refused', problems: ['return-target-needed (retry-safe): this planner session was handed the work by an unlabelled session, so a return with no target has no planner to go to; pass --target "<idea <slug>|change <name>>" (and --action) for the session it returns to'], packet};
     dest = mine.startedBy ?? null;
     // Sb D2: a target-less return whose destination is closed or missing goes to the planner of the caller's label's target
     const t = mine.label?.target ?? null;
@@ -719,7 +736,7 @@ export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock
   const myTarget = me.reference ? readSession(me.reference, me, env).label?.target ?? null : null;
   const ofMine = myTarget && s.label?.target === myTarget && ['worker', 'executor'].includes(s.profile)
     && findSessions(myTarget, repo, me, env).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
-  const mineStarted = s.startedBy && s.startedBy === me.reference;
+  const mineStarted = s.startedBy && s.startedBy === me.reference && !s.handedOff;   // 3.7b Finding 6: a planner handed the work by an unlabelled session closes on the owner's words
   const why = mineStarted && (s.state === 'idle' || o['after-wait']) ? 'the caller started it' : ofMine && s.state === 'idle' ? 'a finished session of the caller\'s target'
     : named ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
   if (s.state === 'running' && !(mineStarted && o['after-wait'])) return {result: 'refused', problems: [`running (stop): ${ref} is in a turn; close it when its turn ends, or pass --after-wait for a session you started whose wait ended badly`]};

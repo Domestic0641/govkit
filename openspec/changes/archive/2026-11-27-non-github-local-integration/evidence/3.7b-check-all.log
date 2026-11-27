@@ -1,0 +1,300 @@
+trace     124 elements: 13 actions, 58 rules, 8 topics, 45 facts; 1654 sentences; 534 rows
+trace     placements: card · kept: 279; card · restored: 1; card · shortened: 58; code: 28; fact · kept: 37; fact · shortened: 12; removed · held: 45; removed · repeats: 52; rule · kept: 1048; rule · restored: 54; rule · shortened: 35; template: 5
+trace     removed because a capable model does it unprompted: 0
+trace     always-on sentences removed whose carrier is on one card: 1 (follow-ups 12.1–12.3 (change.execute))
+trace     0 problems
+server    /: 200, 47495 bytes
+server    /api/data: 200, 13 actions, 0 problems reported
+server    /kit?path=AGENTS.md: 200, 18175 bytes
+server    /drafts: 404 (retired)
+server    /api/drafts: 404 (retired)
+server    PUT, POST, DELETE on /api/data, /api/action/x and /: 405 checked; HEAD /: 200 checked; framework.md bytes unchanged
+server    outside URLs and Content-Security-Policy checked on / and /kit; 2 /vendor/ file(s) named: /vendor/marked.min.js, /vendor/mermaid.min.js
+server    workers: 4 edges, 4 flowchart lines
+server    distribution.txt and install-manifest.txt leave out the server, bin/server/ and vendor/ (checked)
+server    0 problems
+framework ok   round trip keeps every word in every unit
+framework ok   reparsing the serialized text gives the same parse
+framework ok   CR LF text parses like LF text
+framework ok   parser forms: route Command round-trips between Decided by and Information
+framework ok   parser forms: two-record contingency
+framework ok   parser forms: property values
+framework ok   parser forms: preamble topics
+framework ok   check() reports no problem on framework.md
+framework ok   invariant 1 is enforced: has Options but decides no route/…
+framework ok   invariant 2 is enforced: is used twice/…
+framework ok   invariant 3 is enforced: has no producing step/…
+framework ok   invariant 4 is enforced: written by no step on route/…
+framework ok   invariant 4 is enforced: written by no step on route/…
+framework ok   invariant 5 is enforced: is decided by `no-such-step`, which is not one …
+framework ok   invariant 5a is enforced: sets `change`.*not one of the action's Records/…
+framework ok   invariant 6 is enforced: an action that returns has exactly one route/…
+framework ok   invariant 7 is enforced: invokes .* which has no return route/…
+framework ok   invariant 8 is enforced: has Blocked if, but the action has no blocked r…
+framework ok   invariant 9 is enforced: cites rule `no.such.rule`, which is not in the …
+framework ok   invariant 10 is enforced: cites always fact `project.context`, but its co…
+framework ok   invariant 12 is enforced: maps coverage value "effectively new" 0 times/…
+framework ok   invariant 12 is enforced: reads `no-such-ledger` › review, which is not a…
+framework ok   invariant 13 is enforced: no Context/…
+framework ok   invariant 14 is enforced: produces no `review` entry line \(schema invari…
+framework ok   invariant 16 is enforced: has Isolation but no review step to isolate/…
+framework ok   invariant D8 is enforced: owner\.requests: Summary is empty/…
+framework ok   invariant 17 is enforced: whose Kind is helper; a route command is Kind: …
+framework ok   invariant 7 is enforced: invokes research\.execute, whose Context is sam…
+framework ok   invariant 9 is enforced: cites `owner\.clear-communication`, which is fe…
+framework ok   invariant 18 is enforced: sessions\.cleanup: Applies is fetched, but no s…
+framework ok   invariant 18 is enforced: idea\.intent: step `[a-z-]+` names `no\.such-ru…
+framework ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+framework ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+framework ok   invariant 19 is enforced: fact project\.inventory: the Definition is 3\d\…
+framework ok   invariants 7, 9, 13 and 18 accept Context: either on an invoked action and a fetched rule that a step names
+framework ok   a fetched rule named by a preamble topic with its situation is cited; a planted fetched rule named nowhere is reported
+framework ok   invariant 17 accepts a Kind: route command
+framework ok   invariant 6 accepts a return route that drafts the preamble topic follow-ups
+framework ok   invariant 6 still reports a drafted record that is no topic and that no caller commits
+framework ok   linked rules: a copy with all three parts right raises no problem
+framework ok   linked rules: a linked rule that no command delivers is reported
+framework ok   linked rules: a linked rule whose "What carries it." paragraph does not name the command is reported
+framework ok   linked rules: a "Delivers." paragraph that names a rule that is not linked is reported
+framework ok   render: every action renders
+framework ok   render: no comment outside a slot
+framework ok   render: code fences are balanced
+framework ok   render: no Profile, Context or Kit source
+framework ok   render: no Notes text
+framework ok   render: each cited pasted rule has its heading once, in full
+framework ok   render: no Statement of a static item is on the card
+framework ok   render: the always-on section lists no item: no line of the list, and no static item's id
+framework ok   render: each rule a rendered template names, and that is not static, has its heading once
+framework ok   render: --given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given
+framework ok   render: --given refuses an id that is no rule, and ignores a rule the card does not show
+framework ok   render: a fetched rule is pasted on no card, also when a template names it
+framework ok   render: a linked rule is one line under "Rules delivered by a command", naming the command
+framework ok   render: each route command is shown once, in route order, under its Command heading
+framework ok   render: a built command shows its first paragraph; a command not built (kit-update) shows its whole Definition, or with asBuilt the paragraph after the mark
+framework ok   render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else
+framework ok   rule: prints a named rule or topic in full, refuses an unknown id, and with no id prints its usage and its Definition without the mark
+framework ok   render: the idea.research card shows review.isolation, named by a template
+framework ok   render: open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card
+framework ok   render: the always-on section is the heading and the one sentence, before the procedure
+framework ok   render: the run block slot, and a fact slot for exactly the printed facts
+framework ok   invariant 10: the start command of each built action observes every printed fact its steps cite
+framework ok   invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported
+framework ok   render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other
+framework ok   render: an action with Records shows the templates of its Records, not of every entry its steps Produce
+framework ok   render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section
+framework ok   render: each Template field shows as the entry says
+framework ok   render: change.propose shows its openspec templates as text; change.write shows none for drafts
+framework ok   render: --json parses and carries the same action as parse()
+framework ok   budget: every card, the static rule text and the reference small change are within the limits of card-weight.md
+framework ok   budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits
+framework ok   budget: a missing card-weight.md, a missing limit row and a missing table are each reported (never passes by finding nothing)
+framework ok   adapters: both documents serialize back to their own text and every reference resolves in framework.md
+framework      references: cutover-adapter.md 41, harness-adapters.md 12
+framework ok   adapters: the references found in each document (recorded, not a limit)
+framework ok   adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing
+framework ok   adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file
+framework ok   reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs
+framework ok   reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported
+framework ok   placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)
+framework ok   placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)
+framework ok   placement tables: a copy of framework.md in which one kept sentence is changed is reported
+framework ok   render: a step line that prints a rule says "run plainly"
+framework ok   render: write-plan lists the readiness checks; change.execute names the tests entry before tasks done
+framework ok   render: each route that takes --where shows `--where here|apart`
+interface ok   1. usage and help: model-roles and session  [8.2 s]
+interface ok   2. start: refusals, the corrected call, derived values, the packet, the order of effects, the workspaces  [19.4 s]
+interface ok   3. start: a hung, killed or noisy launch, uncertain with the marker, two attempts at most  [8.2 s]
+interface ok   4. return: each row of the table, across worktrees, to the starter, to another repository, the four steps  [17.2 s]
+interface ok   6. the extension: first state, busy, deliveries once and in order, the interleavings, the notice and its suppressions  [4.8 s]
+interface ok   7. send, wait (each result, two calls, the ceiling), close (each condition and result), branch  [66.1 s]
+interface ok   8. the overview: two ideas and two changes, the status from the ledger, the planner session, nothing stored  [4.9 s]
+interface ok   5. model-roles and the launch decision: layers, tiers, references, refusals, settings, v1 shapes  [0.4 s]
+interface ok   10. the install: the new paths in the manifest, and session help, model-roles and a refused start from an installed copy  [6.1 s]
+interface ok   9. no harness name: F outside its Kit source, the checked scripts, and every operation's output  [0.1 s]
+interface ok   11. osgk help prints the entry table of A2, each action marked built or not built  [0.1 s]
+interface ok   12. --help and help on every command and action; "did you mean" for an unknown command and an unknown option  [26.5 s]
+interface ok   13. usage lines: every option that takes a value shows its form  [9.1 s]
+interface 0 problems
+records   ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged  [0.3 s]
+records   ok   2. examples round-trip: every example entry parses, validates and writes back unchanged  [0.0 s]
+records   ok   3. refusals: a duplicate key, an undeclared property, the old report kind and a duplicate item field are refused, each naming the key  [0.0 s]
+records   ok   4. numbering and versions: ledger entries get 1, 2, 3; the next idea artifact entry is version 4; refusals  [0.0 s]
+records   ok   5. change branch read: ledgers on unmerged local and published-only branches are read without a checkout  [3.1 s]
+records   ok   6. guarded commit: a moved tip is retried, a same-path write is a conflict, a clone with only origin/ideas starts no new root, a checked-out branch is refused  [1.7 s]
+records   ok   7. publish retry: a rejected push is fetched, rebuilt and pushed without force; conflicts, hook refusals and outside remotes stop  [2.1 s]
+records   ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)  [68.4 s]
+records   ok   9. grouped view: every row of D8's table holds for the examples; the of: grammar; unresolved and external references  [0.0 s]
+records   ok   10. follow-ups: add in a worktree, commit with commitFiles, list from main and a second clone, every filter, every verb changes only its header lines  [47.4 s]
+records   ok   11. derived states: every row of D6 has a fixture, and every undetermined result names a gap listed in design-gaps.md  [0.5 s]
+records   ok   12. contract printing and F edits: each command prints its Definition after the first paragraph at use; the six commands are marked built  [6.0 s]
+records   ok   13. ledger query: target resolution, both ledgers, --at, the order rule (G14), the seven queries and the refusals  [32.6 s]
+records   ok   14. chain reader: idea records, change records, the approval commit, proposal and design with changedSince, delivered work, and the contract  [9.9 s]
+records   ok   15. idea state: each row of D6 through the command, undetermined with its gap, the entries the state rests on, and the contract  [8.5 s]
+records   ok   40. the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step  [0.0 s]
+records   ok   41. record-header --help --record <id>: each kind of the record with its declared properties and body headings in order; an unknown record named  [4.6 s]
+records   ok   42. record-header --body-file: one call, a review entry with ### lines, a missing, extra or misordered heading refused, the call without it unchanged  [2.6 s]
+records   0 problems
+session   ok   1. the label: shape, name, show, set and clear against a fixture session file and a request folder  [3.9 s]
+session   ok   2. the extension: requests applied in order, entry and name set, a failed request reported, nothing else called  [0.0 s]
+session   ok   3. read and find against a stub paseo, fixture session files and a scratch repository: one planner, none, two  [3.7 s]
+session   ok   4. given: W2's known answers, a cut tool result, and a tool result holding the static block  [0.2 s]
+session   ok   5. the entry point: every command of the table answers, and the three refusals  [2.4 s]
+session   ok   6. follow-up add in each of the four cases: GOVERNED label, DIRECT label, no label, outside a session  [1.7 s]
+session   ok   7. agents-block: equal, edited, one marker missing, two blocks, over the limit, no block, text outside unchanged  [1.5 s]
+session   ok   8. install: the four kinds of path, every command from the installed copy, the refusals  [9.6 s]
+session   ok   8. test-env: the three commits, its own checks, the same ids in another folder, the refusals, check and its four faults, reset  [8.8 s]
+session   ok   9. no harness name in the command scripts, the modules other than the adapter, and F's three commands  [0.0 s]
+session   ok   10. the target lock: take, wait, timeout, stale removal and re-entry  [4.6 s]
+session   ok   11. a claim not yet applied: find needs both the pending request and the harness's label copy  [1.2 s]
+session          rounds: 5 for each of 10 pairs; bypassed copy, rounds with two winners: {"start × start":10,"action × action":10}
+session   ok   12. the 50-start check: ten pairs of claimants (a route, a nested call and a change target against its idea among them), 5 rounds each, one winner a round, no lock left; bypassed, two winners  [82.5 s]
+session   ok   13. the default branch, read's order, the table of owner acts, --from-follow-up, and the route launches, each covered  [1.1 s]
+session   ok   14. the guard: each pattern refused as ~, $HOME and the absolute path; Windows tools refused; an ordinary call let through  [0.0 s]
+session   ok   15. a title-only start: the folder's existing workspace named, a target's workspace on the folder passed over; none, refused place-not-registered with nothing made  [1.1 s]
+session   ok   16. a start packet with a unit: a unit line and the entry line ./osgk research.execute <slug> --unit <name>; without one, the rule line  [0.0 s]
+session   ok   17. two worker starts at once for one target: one workspace made, both started in it  [2.4 s]
+session   ok   18. replacing the caller: no mark after a refused or uncertain start; after a start, marked closing with the owner's words (from --approval only) and closed at turn end  [11.3 s]
+session   ok   19. the reviewer profile: pi-reviewer, the packet as the first prompt, no request, read from Paseo's copy; pi for the rest; reviewer-provider-missing  [5.7 s]
+session   ok   20. reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only  [4.1 s]
+session   ok   21. reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails  [52.9 s]
+session   ok   22. session start --direction: a bad value is refused bad-option and starts nothing; a good one starts  [2.3 s]
+session   ok   23. start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it  [18.5 s]
+session   ok   24. the workspace rename: none at the first write or from session-label set (D10), the idea-to-change follow, its guards, a failure, no folder fallback  [2.0 s]
+session   ok   25. execute.worker apart: two parallel units, overlap on a shared task, the packet's fields only, the worker role's default pair, no pair from the plan  [5.1 s]
+session   ok   27. executor restarts under one plan passed: restart-reason-needed, executor-in-turn, the earlier executor closed with the reason, the reason recorded  [6.1 s]
+session   ok   28. an executor's return and its blocked route reach the planner with no work id  [1.9 s]
+session   ok   26. reviewer-dispatch for review.delivery: isolated with the three delivery criteria and the diff at the delivery commit; in context; reviewed commit not the delivery commit  [3.5 s]
+session   ok   29. the default branch: no remote, a remote with no HEAD, the primary checkout on change/* (refused), neither  [1.0 s]
+session   ok   30. the paseo cache: one lookup asks each list once; a change or a sleep clears it; nothing cached outside  [0.1 s]
+session   ok   31. the lookup: no log, the right session files; no Paseo call with the store; each list once and one inspect a session without  [0.9 s]
+session   ok   32. the agent store: reads with no Paseo call and the answers inspect gives; odd files skipped; no store, the CLI  [0.1 s]
+session   ok   33. the owner-message reader: owner messages only, the bound, whitespace and quote forms, the 12-character floor  [0.0 s]
+session   ok   34. the completion worker: session start --profile worker --action change.complete --place <primary>, the launch act, overlap  [8.0 s]
+session   ok   35. the hand-off's launch: idea <slug> workspace, the owner's words as task and label direction, startedBy the caller, return-target-needed  [12.4 s]
+session   0 problems
+actions   ok   1. the label check and admission: each row of D3's two tables; a refusal leaves refs, status and the request folder unchanged  [2.5 s]
+actions   ok   2. the planner-session lookup through C3a's find: none, this session, another open session  [1.1 s]
+actions   ok   3. the card: run block, open items on a first run and a re-entry, fact slots, one-line and full rules, refusals  [7.9 s]
+actions   ok   4. delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as on main  [15.2 s]
+actions   ok   8. the helpers: active-changes, project-context, active-change-paths, openspec-show, target-creation-check and worktree on a scratch repository  [4.4 s]
+actions   ok   5. a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no commit, a moved tip, a clash, refusals  [12.9 s]
+actions   ok   14. the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table  [15.4 s]
+actions   ok   6. the follow-up draft line: written by point, done and drop when they copy a committed file  [5.0 s]
+actions   ok   7. change.propose's route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged  [58.7 s]
+actions   ok   10. record-header under a label: the header from the label, an option the label supplies refused, route pending, --change in the worktree; the approval commit read by chain-reader; outside a session as before  [8.3 s]
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+actions   ok   11. the install and the test environment: .gitignore lines, reset removing worktrees, branches and .osgk-worktrees/, the three lines of check  [3.3 s]
+actions   ok   9. one whole pass: idea.intent, idea.research, idea.propose-sequence and change.propose on a built project; four transitions, five commits, D9's placement  [8.3 s]
+actions   FAIL 12. no harness name in the new scripts and modules (1)  [0.0 s]
+actions          bin/action.mjs:217 names a harness: if (own.unknown) throw new Refusal(`workspace-unknown (owner-action): ${own.unknown}. An unlabelled 
+actions   ok   13. W3: the standing line, the osgk rule refusal  [1.5 s]
+actions   ok   15. the Context: the disposition routed to the target, the change ledger at the change's tip, fresh used up by freshFor  [0.3 s]
+actions   ok   16. the route kinds: here, not-built, return, the effectively new path for both ledgers, owner words, a refused fresh start, --reset  [21.9 s]
+actions   ok   17. research.execute: packet-missing, the packet on the card, a return that commits nothing, the fold of units here and apart  [12.1 s]
+actions   ok   18. openspec-preflight: a wrong version refuses naming both; bootstrap refuses an existing folder; ordinary returns the status fields; nothing is written  [0.9 s]
+actions   ok   19. worktree create: the bootstrap preflight decides whether the line that makes the change folder is printed  [2.9 s]
+actions   ok   20. plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready  [4.7 s]
+actions   ok   21. the archive rehearsal: a dropped scenario and a repeated name fail; skip_specs with no deltas passes; drafts/ changes nothing; no copy left  [5.5 s]
+actions   ok   22. change.write: no-change, no-approval, preflight-failed, status-unreadable, wrong-checkout; the label moves; a change-label route commits the drafts  [6.9 s]
+actions   ok   23. plan written: meaning-edited and each readiness failure refused with nothing committed; a ready plan committed with Osgk-Readiness; without the hook an unready plan commits  [17.6 s]
+actions   ok   24. review.worker by hand: reviewer-only (stop) naming reviewer-dispatch, from the entry point, start and route  [0.5 s]
+actions   ok   25. review.planning start: no-plan, no-readiness, plan-moved, dirty-worktree; a drafted review entry admitted; the printed block  [21.7 s]
+actions   ok   26. plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, apart starts the executor, and held  [83.9 s]
+actions   ok   27. the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route  [35.4 s]
+actions   ok   28. B2 change.propose case 1–3 and B2 change.write case 1–3: the start pastes the open items, overtaken included, and the newer record; other records stay byte-identical  [28.4 s]
+actions   ok   29. the owner's direction: required from no label, written to the label and the first route commit only, verified for a route or follow-up at the first labelled start  [8.8 s]
+actions   ok   30. the direction across the lineage: kept from a change label at an idea start, carried to the change label at a change start, none from an unrelated target  [4.4 s]
+actions   ok   31. the hand-off: launched from the project's workspace, in place in the target's, never for a labelled or Pi session; workspace-unknown, planner-session-open, inadmissible, each refusal, uncertain then retry, change actions from both checkouts  [15.8 s]
+actions   1 problem
+complete  ok   1. failing-first (1864 ms)  [2.1 s]
+complete  ok   2. integrated-tree (531 ms)  [0.5 s]
+complete  ok   3. practice-store (168 ms)  [0.2 s]
+complete  ok   4. integrate-paths (1644 ms)  [1.6 s]
+complete  ok   5. integration-check (14341 ms)  [14.3 s]
+complete  ok   6. archive rehearsal (18804 ms)  [18.8 s]
+complete  ok   7. openspec-archive (10741 ms)  [10.7 s]
+complete  ok   8. link-inventory (1968 ms)  [2.0 s]
+complete  ok   9. change.complete admission and start (16203 ms)  [16.2 s]
+complete  ok   10. change.complete steps and the blocked route (94255 ms)  [94.3 s]
+complete  ok   11. integrate (7850 ms)  [7.8 s]
+complete  ok   12. change.complete archived and not accepted routes (148896 ms)  [148.9 s]
+complete  ok   13. branch-cleanup (18745 ms)  [18.7 s]
+complete  ok   14. cleanup list (11895 ms)  [11.9 s]
+complete  ok   15. review.dispose: the start, no-disposition, the reach, the round count, execution-stop, rework's approval and --where, resume (80973 ms)  [81.0 s]
+complete  ok   17. review.dispose round count: owner direction opens a new count; the third unattended round and a returning finding stop; --continue continues the count (77554 ms)  [77.6 s]
+complete  ok   16. D8: a delivery wording fix from rework --where here through change.execute, review.delivery and delivery passed to change.complete's start, in one session (11093 ms)  [11.1 s]
+complete  ok   18. change.write's start prints the latest disposition's Owner direction (7563 ms)  [7.6 s]
+complete  ok   19. the publishing path: the policy, the guarded push and its read-back, checkpoint-publish (60141 ms)  [60.1 s]
+complete  ok   20. the default update, the test hook and the rework line token (8286 ms)  [8.3 s]
+complete  ok   21. ready-to-archive blocks on an added large test the plan does not allow (15 ms)  [0.0 s]
+complete  ok   22. D9: completion in a fresh worker: the planner keeps acceptance, the worker runs the steps and the route (138168 ms)  [138.2 s]
+complete  ok   23. two granted changes in a row through the archived route, origin/HEAD set (D4, round 5 Finding 2) (54328 ms)  [54.3 s]
+complete  ok   24. 2b.5 corrections: the worker entry, the re-run next line, D1 test, draft override, --step and start admission, hand-on (57184 ms)  [57.2 s]
+complete  ok   25. 2b.7 defects: the steps refuse after the completion commit; the worker never closes itself (83631 ms)  [83.6 s]
+complete  25 groups, 0 problems, 928.7 s
+execute   ok   1. the fixture: a change at plan passed with its plan commit, review entry and a fake OpenSpec CLI  [0.8 s]
+execute   ok   2. git-changes: porcelain paths with their statuses, untracked files listed one by one, nothing written  [0.8 s]
+execute   ok   3. review-baseline: the plan commit for a first delivery, the changed paths, recordsOnly, nothing written  [2.3 s]
+execute   ok   4. review-baseline: a mid-run plan revision keeps the earliest plan passed's plan commit; a correction uses the last reviewed delivery  [1.7 s]
+execute   ok   5. change.execute admission: no-change, no-plan-passed, plan-moved, preflight-failed, status-unreadable, wrong-checkout; the label moves, profile kept; nothing written on refusal  [8.2 s]
+execute   ok   6. the run block: the re-entry reading for each state; the tasks' notes; the chain, plan.progress, git-changes and follow-ups; the change's workers waited for or collected  [8.1 s]
+execute   ok   7. --tick: worker-cannot-tick, no-evidence, not-verified, already-ticked leave tasks.md unchanged; a success ticks one box, prints the counts, commits nothing  [0.7 s]
+execute   ok   8. the in-session worker path: worker-only for start and return outside a worker session, unit-elsewhere, unit-taken-by-caller (C-4), nothing written  [2.0 s]
+execute   ok   9. execute.worker apart: entries in the unit file, the return to change.execute; the record check's lines; a worker stopped without returning is blocked  [2.2 s]
+execute   ok   10. the fold: two unit files into the change ledger in task order, numbered on from the ledger, removed; check-records parses the result  [0.1 s]
+execute   ok   11. execution-stop: sessions closed; a stopped unit's own edits discarded and nothing else; shared and shell-written paths kept and listed; ticks and entries stand; superseded; the disposition line; nothing live, nothing changed; clean after the transition commit  [0.3 s]
+execute   ok   12. review.delivery: no-delivery, tasks-open, delivery-moved, dirty-worktree refused with nothing changed; a drafted review entry admitted; the run block for an apart and a here delivery  [3.8 s]
+execute   ok   13. the routes: tasks done (tasks-open, no-tests-entry; here continues to review.delivery; apart returns with the direction), blocked here hands to review.dispose and apart returns (C6 D7), delivery passed, findings and blocked hand to review.dispose (C6 D7)  [18.6 s]
+execute   ok   14. the Execution direction: the run block prints the section in full, or "Execution direction: none"; a unit packet carries it  [1.4 s]
+execute   ok   15. no worker ritual: a single-session execution, an apart unit unchanged, a mixed execution, the worker card's conditions in do-here  [7.0 s]
+execute   ok   16. follow-ups once: tasks done refuses follow-up-new with a new open follow-up, nothing committed; passes with none, and with one a disposition entry names  [4.7 s]
+execute   ok   17. unit-file-missing: tasks done and execution-stop name a removed unit file and the restore command, and commit nothing  [2.3 s]
+execute   17 case groups, 0 problems, 65.2 s
+execute   FAIL the run took more than 60 seconds
+
+--- summary
+FAIL actions    418.1 s  exit 1
+       FAIL 12. no harness name in the new scripts and modules (1)
+ok   complete   929.0 s
+FAIL execute     65.3 s  exit 1
+       FAIL the run took more than 60 seconds
+ok   framework    4.4 s
+ok   interface  171.3 s
+ok   records    188.7 s
+ok   server       1.3 s
+ok   session    262.3 s
+ok   trace        1.2 s
+total 994.3 s on 4 cores, 2 checker(s) failed
+exit 1
+124 elements: 13 actions, 58 rules, 8 topics, 45 facts; 1654 sentences; 534 rows
+placements: card · kept: 279; card · restored: 1; card · shortened: 58; code: 28; fact · kept: 37; fact · shortened: 12; removed · held: 45; removed · repeats: 52; rule · kept: 1048; rule · restored: 54; rule · shortened: 35; template: 5
+removed because a capable model does it unprompted: 0
+always-on sentences removed whose carrier is on one card: 1 (follow-ups 12.1–12.3 (change.execute))
+0 problems
+exit 0
+item | bytes (as built) | limit | status
+idea.intent | 39979 | 40000 | ok
+idea.research | 30568 | 33000 | ok
+research.execute | 11370 | 12000 | ok
+idea.propose-sequence | 42765 | 43000 | ok
+change.propose | 58186 | 64000 | ok
+change.write | 74952 | 76000 | ok
+change.execute | 74082 | 75000 | ok
+execute.worker | 25423 | 27000 | ok
+change.complete | 84410 | 89000 | ok
+review.planning | 92537 | 96000 | ok
+review.delivery | 74438 | 77000 | ok
+review.worker | 19277 | 21000 | ok
+review.dispose | 78091 | 82000 | ok
+static rule text | 37596 | 40000 | ok
+reference small change, designed | 466208 | 483000 | ok
+reference small change, in full | 636795 | 653000 | ok
+exit 0

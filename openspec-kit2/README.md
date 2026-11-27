@@ -37,7 +37,7 @@ read-only.
 | `bin/install.mjs` | Installs the kit into a project: the runtime, the framework text, the templates, the `osgk` wrapper, the session extension and the static rule block. |
 | `bin/test-env.mjs` | Builds a test checkout from a snapshot of a hosted project (imports it, removes v1, installs v2), checks that one is fit for a live run, and resets it between runs (see `docs/test-environment.md`). |
 | `bin/check-session.mjs` | Checks all of the above without a model or a Paseo daemon. |
-| `bin/model-roles.mjs` | Resolves the model and reasoning pair of a profile, the launch setting and the adapter setting (helper `model-roles`). |
+| `bin/model-roles.mjs` | Resolves the model and reasoning pair of a profile and the adapter setting (helper `model-roles`). |
 | `bin/check-interface.mjs` | Checks the session interface without a model or a Paseo daemon. |
 | `config/` | The kit's default model roles and the thresholds of the host memory check. |
 | `pi/session-store.js` | The kit's Pi extension. It stores a session's state in the Pi session, delivers a packet left for the session when its turn ends, and reports a turn that ended without a return. |
@@ -212,7 +212,7 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
   review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach
-  change.complete        accept, archive and integrate a reviewed delivery, from its worktree; --step <name> runs one step
+  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --step <name> runs one step there
 
 Commands:
   session-label          show, set or clear the session's label
@@ -243,7 +243,7 @@ Commands:
   integration-check      run the project's declared pre-integration check on one tree, or reuse a matching practice pass
   branch-cleanup         remove a merged branch and its worktree on the operation's or the owner's release, and list the rest; --dry-run is the inventory
   cleanup                list the leftovers (branches, worktrees, sessions of closed targets, orphaned follow-ups, proposed ideas) with one recommendation each; read-only
-  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout
+  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout or, on the owner's grant, locally when the remote is not GitHub
   checkpoint-publish     publish a topic checkpoint or the ideas branch under the publication policy and read it back
   github-repository-policy the GitHub repository's effective integration policy for a branch, through gh; read-only
   project-context        the project inventory and context
@@ -287,7 +287,7 @@ overview.
 `osgk session` also starts sessions (`start`, `branch`), reaches them
 (`send`, `return`, `wait`) and closes them (`close`); `framework.md`, command
 `session`, is the contract, and `docs/harness-adapters.md` says how the Paseo
-adapter meets it. The model pair of each profile, the launch setting and the
+adapter meets it. The model pair of each profile and the
 adapter setting come from the layered settings that `bin/model-roles.mjs`
 reads: the kit's `config/`, the host's `~/.config/osgk/`, the project's
 `.osgk/` and a change's own. The failure catalogue of change

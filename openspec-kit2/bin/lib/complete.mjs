@@ -14,6 +14,7 @@ import {listFollowUps, renderList} from './follow-ups.mjs';
 import {sequenceStatus} from './state.mjs';
 import {render as renderSequence} from '../sequence-status.mjs';
 import {cleanupList, renderCleanupList} from './cleanup-list.mjs';
+import {notGitHub} from './publish.mjs';
 
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
@@ -73,6 +74,14 @@ export function admitComplete({place, name, env = process.env}) {
 // The cleanup inventory (D5): `osgk cleanup list --for <name>`, read-only. Built in this process: after the archived route's
 // cleanup has removed the change's worktree, the kit files the command was started from may be gone with it.
 export const cleanupLine = (repo, name, env) => `cleanup list (osgk cleanup list --for ${name}):\n${renderCleanupList(cleanupList({repo, for: name, env}))}`;
+// K2 design D12: on a remote that is not GitHub (D1's test), the sentence the acceptance question carries, so that the yes
+// is also the local-only grant; null on a GitHub remote or with no remote. The planner puts it in the question as written.
+export function localOnlyAsk(repo, name, defaultRef = null, remote = 'origin') {
+  const url = git(repo, ['remote', 'get-url', remote], {soft: true})?.trim();
+  if (!url || !notGitHub(repo, remote)) return null;
+  const def = String(defaultRef ?? '').replace(/^refs\/(?:heads|remotes\/[^/]+)\//, '') || 'default';
+  return {url, sentence: `A yes also grants a local-only integration: change/${name} is merged into the local ${def} branch and nothing is pushed, since remote ${remote} (${url}) is not a GitHub repository.`};
+}
 // The start's block (owner-acceptance; D1): reads only.
 export function completeBlock({repo, wt, name, ad, defaultRef = null, env = process.env}) {
   const out = [`delivery review: change ledger entry ${ad.review.number} (review.delivery, route delivery passed) at the delivery commit ${short(ad.delivery)}${ad.archived ? `; the change is archived at ${ad.folder}/ (recovery.archived-change)` : ''}`];
@@ -88,6 +97,8 @@ export function completeBlock({repo, wt, name, ad, defaultRef = null, env = proc
   const opts = defaultRef ? {defaultRef} : {}, safe = f => { try { return f(); } catch (e) { return `could not be read: ${e.message.split('\n')[0]}`; } };
   out.push(`ledger-query acceptance:\n${safe(() => renderResult(ledgerQuery(repo, 'acceptance', {target: `change ${name}`, ...opts})))}`);
   out.push(`project-context (the publication policy says what a yes sets going):\n${safe(() => renderContext(projectContext(repo, {env})))}`);
+  const lo = safe(() => localOnlyAsk(repo, name, defaultRef));
+  if (lo && typeof lo === 'object') out.push(`local-only grant: remote origin (${lo.url}) is not a GitHub repository. Put this sentence in the acceptance question as written: "${lo.sentence}" On the yes, the acceptance entry records local-only-grant: asked; the archived route then takes the grant from that entry's Approval section: the owner's words, in quotes.`);
   for (const [flag, what, rec] of [['--origin', 'the follow-ups the change raised', 'recommendation: confirm each for its target or drop it, in one question'],
     ['--for', 'the open follow-ups for the change', 'recommendation: drop each in the owner\'s words, point it at another target, or answer "not accepted"'],
     ['--orphaned', 'the orphaned follow-ups', 'recommendation: drop each, or point it at a target that will take it']])

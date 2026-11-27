@@ -24,16 +24,26 @@ export function remoteTip(repo, remote, ref) {
 // The GitHub repository a remote names: from its URL, else from `gh repo view` in the repository.
 export function repositoryOf(repo, remote, {gh = process.env.OSGK_GH ?? 'gh'} = {}) {
   const url = git(repo, ['remote', 'get-url', remote], {soft: true})?.trim() ?? '';
-  const m = url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
+  const m = url.match(/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
   if (m) return m[1];
   const r = spawnSync(gh, ['repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner'], {cwd: repo, encoding: 'utf8'});
   const id = r.status === 0 ? r.stdout.trim() : '';
   return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(id) ? id : null;
 }
+// D1's full "not GitHub" test: gh names no repository for the remote and its URL is not on github.com.
+export function notGitHub(repo, remote = 'origin', opts = {}) {
+  if (repositoryOf(repo, remote, opts) !== null) return false;
+  return !/github\.com/i.test(git(repo, ['remote', 'get-url', remote], {soft: true})?.trim() ?? '');
+}
 // The repository's effective integration policy for the default branch (github-repository-policy): its route and problems.
 export function githubPolicy(repo, remote, branch, {gh = process.env.OSGK_GH ?? 'gh'} = {}) {
   const repository = repositoryOf(repo, remote, {gh});
-  if (!repository) return {route: 'unresolved', problems: [`the GitHub repository of remote ${remote} is not known`]};
+  if (!repository) {
+    // K2 (design D1): `cause: 'not-github'` only when the URL is not on github.com and gh names no repository.
+    const url = git(repo, ['remote', 'get-url', remote], {soft: true})?.trim() ?? '';
+    if (/github\.com/i.test(url)) return {route: 'unresolved', problems: [`the GitHub repository of remote ${remote} is not known`]};
+    return {route: 'unresolved', cause: 'not-github', url, problems: [`remote ${remote} (${url}) is not a GitHub repository: its URL is not on github.com and gh names no repository`]};
+  }
   try { return inspectGitHubRepositoryPolicy({repository, branch, request: createGhApiReader({executable: gh, cwd: repo})}); }
   catch (e) { return {route: 'unresolved', problems: [e.message]}; }
 }

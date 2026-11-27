@@ -382,3 +382,51 @@ when the integration ran from that checkout, and in a few other cases.
 Asked whether the fix belongs in K2 or after cutover, the owner approved
 ("Ok approve") adding it to O1: K2 carries only v1 behaviour that
 promotion needs, and v1 and v2 behave the same here.
+
+## After "do not promote": fix, then compare again (owner, 2026-11-27)
+
+K2 ended with the promotion decision "do not promote". The owner asked
+for a deeper analysis of v1 and v2 quality across every comparable run,
+with an independent opinion, and for the next steps toward cutover,
+which of K2's leftover items can come later, and whether the gaps are
+deal-breakers. The owner chose two independent reviewers ("One fable
+meidum . The other will be an external reviewer (neon medium)"). Both
+found v2 worse than v1 on quality and on authority handling, with gaps
+that are each fixable but bear on the promotion rule.
+
+The owner said the proposed sequence "loooks good" and asked for an
+external review's advice on post-cutover optimization to be considered.
+The owner then confirmed ("Confirm.") the combined sequence:
+
+1. the change `speed-up-slow-checkers` is integrated first;
+2. a new item K3 fixes v2's quality and authority gaps, including the
+   kit making sure the planner closes the completion worker;
+3. a new item K4 runs a scored comparison on the delivered kit: six runs
+   first, a second task and a stronger model if they pass, blind
+   scoring by two reviewers, and the promotion decision at its end. It
+   proves D10, D11 and D12/D12a live; D10 is reverted for cutover if the
+   driver cannot follow it;
+4. C7b after the promotion decision, adding a guard that the main
+   checkout's kit governs any change to the kit, and a one-time listing
+   of workspace titles;
+5. after cutover: O1 gains a helper for a review's mechanics; O2 sends
+   rules only when needed, with the rules on the owner's authority always printed, and
+   keeps old records readable; O1 and O2 each end by repeating K4's
+   comparison; O3 is unchanged; a new O4 makes the kit write the grant
+   question itself and strengthens the archive guard.
+
+The external review's projected savings are recorded as unsupported, not
+as a target.
+
+## K3 and K4 merged, with focused live tests first (owner, 2026-11-27)
+
+Before publication, the owner asked: "Can we merge k3 and K4 into one
+chnage . And for each behavioural fix in k3 can we do a focused live
+test to ensure it is working before doing the full runs ?" The proposal
+was one change in four phases: fix, focused live tests (three times each,
+on the scored runs' small model, with a stand-in `npm` for the install
+test), freeze, then the scored comparison as confirmed above, returning
+to the fixes under the same change if the comparison fails. The owner
+answered "Approve this …". The merged item keeps the letter K3; the
+promotion decision is taken at its end, and O1 and O2 repeat its
+comparison.
