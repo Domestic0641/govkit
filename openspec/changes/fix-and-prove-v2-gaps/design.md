@@ -339,13 +339,23 @@ in `evidence.md`.
 3. Install the kit under test (`K0` for "before", the fixed kit for "after")
    over the run's installed kit, with the test overlay and guard, as
    `test-env.mjs build` does. The installed kit is the only difference between
-   a "before" and an "after" run.
+   a "before" and an "after" run, apart from the one named conversion
+   below for T4 and V4.
 4. Start one fresh session at the moment with the start message in the table.
    The driver sends the scripted replies at the matching stops.
 
 The `## Owner answers` and `Specification impact:` checks run only at the
 routes that write those records, so a record the older kit wrote is not
-refused later and needs no conversion. If `K1` cannot read some other record
+refused later and needs no conversion. One conversion is required: where the
+older kit's intent entry marks a done item `observed by: check` and its claim
+is only that an independent review of the plan or the delivery, or the
+owner's acceptance, is recorded (as `u-l1`'s and `u-l2`'s done item 4 do),
+the rebuild for T4 and V4 changes that marker to `observed by: lifecycle`.
+Without it, check 4 would ask a task to name the item and check 4b would
+refuse that task's proof, so no plan could pass. The conversion keeps the
+item's meaning. It applies only to rebuilds on a kit that has the `lifecycle`
+value (the "after" and variant runs); `K0` has no such value, so the
+"before" run keeps the older kit's marker, as recorded. If `K1` cannot read some other record
 written by the run's older kit, the rebuild converts that record mechanically, and the conversion is named in
 `evidence.md`. A conversion that would change the record's meaning is a
 rebuild failure: return to planning.
