@@ -81,6 +81,31 @@ episodes are in the [review history](review-history/README.md).
   they are kept. `speed-up-slow-checkers` is active.
 - **Not changed:** the promotion rule; C7a; K2's outcome and boundaries;
   O3; the model table; every finished item.
+- **Review:** automatic entry from this Authoring (`bec48ceac`);
+  coverage `bounded` (K2's status, K3, K4, C7b's edits, the cutover
+  line, O1, O2, O4, the "Not yet assigned" note, the sequence prose and
+  table, "Completion", and the owner-direction section); Focused rigor;
+  context-integrated.
+  - **Checked:**
+    - each confirmed point is carried: the test-speed change first; K3's
+      seven fixes, including the worker close; K4's apparatus, first
+      round, conditional second round, two-stage scoring, live proofs,
+      D10 fallback and decision rule; C7b's guard and workspace listing;
+      O1's review helper; O2's rule delivery with authority rules kept
+      printed and readable old records; the repeated comparison after O1
+      and O2; O4; the projection recorded as unsupported;
+    - dependencies run K2, then `speed-up-slow-checkers`, K3, K4, C7b, O1
+      to O4, and the sequence table matches;
+    - no text still places the promotion decision at K2's end except
+      C7a's and K2's historical text, which K2's status now resolves;
+    - every relative link resolves; `roadmap.md` is about 158 KB.
+  - **Findings, corrected in `fcd27c2a5`:**
+    1. O1's evidence stated the external review's count of 36 review
+       calls as a host fact; it now names its source;
+    2. the note on item letters made O4's date part of the reason for
+       the letter choice; it is now a separate sentence;
+    3. the cutover line's list did not name K3's fixes; it now does.
+  - **Result:** stable after one correction batch.
 
 ## O1 extended: the local checkout follows what is published (2026-11-26)
 
