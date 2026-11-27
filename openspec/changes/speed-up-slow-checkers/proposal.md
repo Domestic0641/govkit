@@ -14,12 +14,12 @@ The slowest units in that run:
 | Unit | Time | Why it is slow |
 | --- | --- | --- |
 | check-interface (whole) | 132 s | Runs whole: group 9 checks the output of every other group |
-| check-complete 12 | 93 s | Not yet profiled |
-| check-complete 17 | 90 s | Not yet profiled |
+| check-complete 12 | 93 s | Profiled alone in `evidence.md` 2.1 |
+| check-complete 17 | 90 s | Profiled alone in `evidence.md` 2.1 |
 | check-session 12 | 64 s | Real concurrent processes; this is its claim |
 | check-execute (alone) | 59 s | Runs alone after everything else for its 60 s self-check |
-| check-complete 10 | 55 s | Not yet profiled |
-| check-complete 15 | 53 s | Not yet profiled |
+| check-complete 10 | 55 s | Profiled alone in `evidence.md` 2.1 |
+| check-complete 15 | 53 s | Profiled alone in `evidence.md` 2.1 |
 
 The unit times of that run add up to 1,122.6 s on 4 workers. The run is
 limited by its total work, not by its slowest unit: 1,063.4 s without
@@ -68,13 +68,16 @@ speed-up-framework-test-scripts. check-session 12 is excluded.
 
 ## Outcome
 
-- Phase 1: `check-all --offload` passes, prints a result line for every unit,
-  and takes 240 s or less from a start at a 1-minute load below 4 on this
-  VPS. Every group of every checker still runs, and none proves less, except
-  the disclosed check-execute limit (decision B, round 1).
-- Phase 2: the offloaded run is shorter than its phase 1 time, each reworked
-  group proves exactly what it did, and any group made portable is moved to
-  the portable list after it passes on both hosts twice.
+- Phase 1: two `check-all --offload` full runs pass, each printing a result
+  line for every unit, in 240 s or less. Each starts with this VPS's
+  1-minute load below 4 and the laptop already awake. Every group of every
+  checker still runs, and none proves less, except the disclosed
+  check-execute limit (decision B, round 1).
+- Phase 2: done when the reworked groups, timed alone (best of two), cut the
+  slower host's share of the run by at least 20 %, or when none of the next
+  five slowest groups on that host can be sped up without proving less. Each
+  reworked group proves exactly what it did; a group made portable joins the
+  list only after passing on both hosts in two runs each.
 
 ## Capabilities
 
@@ -118,7 +121,9 @@ accepted requirement or scenario changes, so `.openspec.yaml` sets
   reviewed plan. "Approve" (2026-11-27) of Plan Review round 1 decisions A, B
   and C, recorded in `plan-review.md`. Owner direction (2026-11-27, Execute
   escalation 1): offload first, then optimise the offloaded run; it replaces
-  the local-only outcome and the quiet-host (load below 1) condition.
+  the local-only outcome. "confirm" (2026-11-27, round 3): the effect
+  envelope, the acceptance conditions above (which replace the load-below-1
+  condition) and the README advice.
 - **Overlap:** K2 (non-github-local-integration) is merged into `main` at
   `7e4ecedcb`. Phase 1 merges `main` first, so all work builds on K2's code.
 - **Base:** `main` at `08f59f082b6ddec749258b04aaad6f4ce8237f8f`.

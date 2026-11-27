@@ -161,3 +161,28 @@ Not stable.
 3. **README advice.** Recommend `--offload --detach` for the full run before
    the delivery handoff and after a merge with `main`; while working, still
    run only the affected checkers.
+
+### Owner decision
+
+"confirm" (2026-11-27): choices 1–3 as written above.
+
+### Change Update (bounded, this session)
+
+Findings 1–8 applied: D1 parity re-taken from this worktree (task 3.2) with a
+git-call grep; D2 run nonce, child deletes its file, validity rule (a commit
+check is impossible without a laptop `.git`, so the nonce alone is used); D3
+kill by nonce over SSH and a child run limit; design `## Effect envelope`
+(choice 1); laptop readiness in task 3.1; Outcome and D4 stop rule (choice
+2); task 3.9 README rows and advice (choice 3, Finding 7); tasks 3.7–3.8 use
+a scratch git clone and prove the stale file and the kill; numbering note in
+`evidence.md`; Why table updated.
+
+## Round 4
+
+- **Entry:** automatic, from Change Update. **Coverage:** bounded (a new
+  count after the owner's "confirm"). **Rigor:** Verification. **Stage 1:**
+  context-integrated.
+- **Check:** each round 3 finding is closed in the artifacts named above. No
+  new finding. `isPlanningComplete` true; `skip_specs: true` holds; strict
+  validation passes.
+- **Result:** stable.

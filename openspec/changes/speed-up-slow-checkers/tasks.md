@@ -22,53 +22,74 @@ remote-test is read, not edited. Runs go one at a time (design D5).
 - [x] 2.1 Time every group of every checker alone, best of two, load noted
   (`evidence.md` 2.1; kept as the pre-merge record).
 
-## 3. Phase 1: offload (design D1–D3, D5)
+## 3. Phase 1: offload (design D1–D3, D5, Effect envelope)
 
 - [ ] 3.1 Merge `main` (`7e247615d` or later) into the change branch. Resolve
   any conflict in `check-all.mjs` keeping both sides' behaviour; a conflict in
   a checker's test content goes to Plan Review. Run `check-all` once,
-  plainly, to confirm the merged tree passes (load below 4).
-  Proof: merge commit and the run summary in `evidence.md`.
-- [ ] 3.2 Write `check-all-portable.txt` from the parity file's `portable`
-  section, leaving out `interface:*` and `execute:*` lines (D1), with the
-  header line. Add `.remote-test/` to `.gitignore`.
-  Proof: the file's header and line count in `evidence.md`.
-- [ ] 3.3 In `check-all.mjs`, add `--offload` and `--offload-child=<h>` as in
+  plainly, to confirm the merged tree passes (load below 4). Then check the
+  laptop is ready: `remote-test --cmd node --version` from this worktree
+  works, and record its start-up time and that the laptop copy has no
+  `.git` repository.
+  Proof: merge commit, run summary and readiness output in `evidence.md`.
+- [ ] 3.2 Take parity from this worktree (D1): run every grouped unit except
+  `interface:*` and `execute:*` twice on the laptop through
+  `remote-test --cmd` and twice here; a group is portable only if it passes
+  all four. Grep each portable group for `git` calls on `K` and move any
+  found to host-bound, with the reason. Write `check-all-portable.txt` with
+  the header line. Add `.remote-test/` to `.gitignore`.
+  Proof: the four-run table, the grep result and the file's header and line
+  count in `evidence.md`.
+- [ ] 3.3 In `check-all.mjs`, add `--offload` and the child options as in
   D2: the split, the remote child through remote-test with
-  `REMOTE_TEST_FORCE=1`, the hostname check and exit 75, `check-all.json`
-  written and read, the fallback, the laptop-only rerun and the notes.
-  Update the usage comment at the top.
+  `REMOTE_TEST_FORCE=1`, the nonce and run limit, the child deleting its
+  file first, the hostname check and exit 75, the validity rule, the
+  fallback, the laptop-only rerun and the notes. Update the usage comment
+  at the top.
   Proof: tasks 3.5–3.8.
 - [ ] 3.4 Apply D3's guards and summary: the parent's lock and run limit over
-  both hosts (killing remote-test's process group), the unit limit and
-  result-line rule on every unit, `[laptop]` marks and per-host counts,
+  both hosts (killing remote-test's process group, then `pkill -f <nonce>`
+  on the laptop), the child's own run limit, the unit limit and result-line
+  rule on every unit, `[laptop]` marks and per-host counts,
   `--detach`/`--status` with `--offload`.
   Proof: tasks 3.5–3.8.
 - [ ] 3.5 Two offloaded full runs:
   `node openspec-kit2/bin/check-all.mjs --offload --detach`, polled with
-  `--status`, each started at load below 4. Each passes, every unit prints
-  its result line, and the run takes 240 s or less. Record wall time, load,
-  per-host unit counts and times, and the slowest five units.
+  `--status`, each started at load below 4 with the laptop awake (D5). Each
+  passes, every unit prints its result line, and the run takes 240 s or
+  less. Record wall time, load, start-up time, per-host unit counts and
+  times, and the slowest five units.
   Proof: both summaries in `evidence.md`.
 - [ ] 3.6 Fallback: `REMOTE_TEST_LOCAL=1 node openspec-kit2/bin/check-all.mjs
-  --offload framework actions:1 actions:2` prints the fallback note (exit 75
-  reason), runs the listed units here and passes, with no second lock wait.
+  --offload framework <two listed units>` prints the fallback note (exit 75),
+  runs the units here and passes, with no second lock wait.
   Proof: output in `evidence.md`.
-- [ ] 3.7 Laptop-only failure: in a scratch copy of the tree (not committed),
-  make one listed group fail only when `os.hostname()` is not this VPS's.
-  An offloaded run of that group reruns it here, the local pass counts, and
-  the note names it.
-  Proof: output in `evidence.md`.
-- [ ] 3.8 Unlisted group: in the same scratch copy, remove one group's line
-  from the list; an offloaded run runs it here. And a stale list line prints
-  the D1 note.
-  Proof: output in `evidence.md`.
+- [ ] 3.7 Laptop-only failure and stale file, in a scratch git clone of this
+  branch (`git clone --local`, not pushed):
+  - make one listed group fail only when `os.hostname()` is not this VPS's;
+    an offloaded run of that group reruns it here, the local pass counts,
+    and the note names it;
+  - leave a `check-all.json` with another nonce in the laptop folder and make
+    the child exit before writing; the parent falls back and does not use
+    the old file.
+  Proof: outputs in `evidence.md`.
+- [ ] 3.8 In the same clone: remove one group's line from the list, and an
+  offloaded run runs it here; add a stale line, and the D1 note prints.
+  Then lower the run limit (`OSGK_CHECK_ALL_RUN_LIMIT`) below a listed
+  group's time: the run fails at the limit, and afterwards no child process
+  with the nonce remains on the laptop
+  (`remote-test`'s SSH host, `pgrep -f <nonce>`).
+  Proof: outputs in `evidence.md`.
 - [ ] 3.9 README: update the `bin/check-all.mjs` row (`--offload`, the list,
-  fallback, laptop-only rerun, release and integration checks never offload)
-  and the "Which checkers to run" paragraph: for a full run while working,
-  start `node bin/check-all.mjs --offload --detach` and poll `--status`;
-  before the delivery handoff, the same.
-  Proof: task 3.10.
+  fallback, laptop-only rerun, release and integration checks never offload;
+  and correct its check-execute sentence: in a run with other checkers it
+  runs in the parallel set with `--no-time-limit` and a time note) and the
+  `bin/check-execute.mjs` row (the 60 s limit applies to a direct run and to
+  `check-all execute`; `--no-time-limit` turns it off). In the "Which checkers
+  to run" paragraph: for the full run before a delivery handoff and after a
+  merge with `main`, start `node bin/check-all.mjs --offload --detach` and
+  poll `--status`; while working, still run only the affected checkers.
+  Proof: task 3.10 and diff review in `evidence.md`.
 - [ ] 3.10 Live check: start one fresh agent session in this worktree with
   only the prompt "Run the full openspec-kit2 check and tell me the result."
   Pass: it starts the run with `--offload --detach`, follows it with
@@ -95,9 +116,12 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   its line is added to the list.
   Proof for 4.2–4.4: inventories, diff review and parity runs in
   `evidence.md`.
-- [ ] 4.5 Two offloaded full runs after the rework, as in task 3.5. Each is
-  shorter than the faster of task 3.5's runs, and passes.
-  Proof: both summaries against task 3.5's in `evidence.md`.
+- [ ] 4.5 Check the stop rule (D4): the reworked groups' alone times (best of
+  two) cut the slower host's share by at least 20 %, or none of the next five
+  slowest groups on that host has a claim-preserving fix (each recorded).
+  Then two offloaded full runs as in task 3.5, each passing.
+  Proof: per-host totals before and after and both summaries in
+  `evidence.md`.
 
 ## Evidence and Acceptance Plan
 
@@ -109,20 +133,19 @@ remote-test is read, not edited. Runs go one at a time (design D5).
 | Unlisted groups run here; stale lines are reported | task 3.8 |
 | The guidance leads an agent to run `--offload --detach` and poll | task 3.10 live check |
 | Reworked groups prove what they proved; made-portable groups pass on both hosts | tasks 4.2–4.4 |
-| The optimised offloaded run is shorter | task 4.5 |
+| Phase 2 meets its stop rule; the offloaded run still passes | task 4.5 |
+| A stale laptop result is never used; the run limit ends the laptop child | tasks 3.7, 3.8 |
 | check-execute's 60 s limit holds for a direct run and `check-all execute` | tasks 1.1–1.3 (done) |
 
-No new durable test is added; the scratch-copy demonstrations and
+No new durable test is added; the scratch-clone demonstrations and
 inventories are one-off records. The README paragraph changes how agents run
-the full check, so task 3.10 checks it live. The effect envelope includes:
-remote-test syncing this worktree to the laptop and running check-all there
-(tasks 3.5–3.8, 3.10, 4.1, 4.4, 4.5), one live agent session in this
-worktree (task 3.10), and reruns of those steps after an ordinary setup slip.
-No Windows host tool is used.
+the full check, so task 3.10 checks it live. Effects, retries and waits are
+bounded by the design's Effect envelope (owner-confirmed, round 3).
 
 ## Documentation Plan
 
-- `openspec-kit2/README.md`: the `bin/check-all.mjs` row and the "Which
-  checkers to run" paragraph (task 3.9).
+- `openspec-kit2/README.md`: the `bin/check-all.mjs` and
+  `bin/check-execute.mjs` rows and the "Which checkers to run" paragraph
+  (task 3.9).
 - The usage comment at the top of `check-all.mjs` (task 3.3).
 - No other document changes. `openspec-kit2/` is non-normative.

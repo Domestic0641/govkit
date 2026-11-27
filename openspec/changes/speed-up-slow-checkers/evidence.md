@@ -8,6 +8,13 @@ bound-checker-run-time). The change branch does not contain
 `change/non-github-local-integration` (K2); K2 is already merged into `main`,
 and Change Complete merges `main` before completion (design D3).
 
+> **Numbering note (2026-11-27, Plan Review round 3).** The plan was rewritten
+> after Execute escalation 1. Sections 1 and 2 below use the earlier numbers:
+> "design D2" is now the check-execute decision kept in the design's
+> preamble; "D3" (the K2 ask) and "D5" (load below 1) are withdrawn; "task
+> 4.1" and "task 4.2" are now tasks 3.9 and 3.5. Sections 2.2 onwards
+> record the escalation and are kept as written.
+
 ## 1. check-execute in the parallel set (design D2)
 
 ### 1.1 `--no-time-limit` in `check-execute.mjs`

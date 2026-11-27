@@ -20,7 +20,13 @@ kept: check-execute's `--no-time-limit` and its place in the parallel set
   `/tmp/remote-test-jonathon.lock`. **When the laptop is busy, unreachable,
   or `REMOTE_TEST_LOCAL=1`, or when its history says the suite is small, it
   runs the command on this VPS instead** (`local_run`).
-- Parity at `7e247615d`: 110 portable groups, 30 host-bound, 0 flaky.
+- Parity at `7e247615d`: 110 portable groups, 30 host-bound, 0 flaky. It was
+  taken from the main checkout, whose `.git` is a folder. In a worktree
+  `.git` is a file (`gitdir: …`), and remote-test copies `.git/` only when it
+  is a folder (`remote-test:83`), so a worktree's laptop copy has no git
+  repository. Groups that read the kit's own git (for example
+  `test-env.mjs:25–26`, `check-complete.mjs:258`) can behave differently
+  there.
 
 ## Goals and non-goals
 
@@ -36,9 +42,17 @@ editing remote-test; using Windows host tools; check-session 12's race.
 
 ### D1. The portable list
 
+- The list is taken from this worktree, not copied from the main checkout's
+  parity file: task 3.2 runs every grouped unit on the laptop twice through
+  `remote-test` from this worktree (after the `main` merge) and twice here.
+  A group is portable only when it passes in all four runs. A group that
+  passes on the laptop only because a git check was skipped is a known gap;
+  task 3.2 also greps each portable group for `git` calls on `K` and records
+  any it finds as host-bound.
+
 - `openspec-kit2/bin/check-all-portable.txt`: a header line
   `# measured at <commit> (<date>): <n> portable` and one `<checker>:<group>`
-  per line, copied from the parity file's `portable` section.
+  per line, from task 3.2's result.
 - A unit is offloaded only when it is listed. check-interface and
   check-execute run here whole (each has a host-bound group: interface 8;
   execute 5, 6, 8, 9, 12, 13, 15–17), so their lines are left out. Checkers
@@ -55,15 +69,22 @@ editing remote-test; using Windows host tools; check-session 12's race.
   remote child:
   `REMOTE_TEST_FORCE=1 remote-test --cmd node openspec-kit2/bin/check-all.mjs --offload-child=<vps hostname> --jobs 16 <checker:group,…>`
   (`REMOTE_TEST_FORCE=1` skips remote-test's small-suite shortcut).
-- The remote child is check-all itself in a child mode. With
-  `--offload-child=<h>` it first compares `os.hostname()` with `<h>`. If
+- The parent creates a random run nonce and passes it, with the remaining
+  run time, as `--offload-nonce=<n> --offload-run-limit=<s>`. (A commit
+  check is not possible: a worktree's laptop copy has no git.)
+- The remote child is check-all itself in a child mode. It first deletes its
+  own `.remote-test/check-all.json`. With `--offload-child=<h>` it then
+  compares `os.hostname()` with `<h>`. If
   they match, remote-test has fallen back to this VPS: it prints
   `offload-child: not on the laptop` and exits 75, running nothing (a local
   check-all inside the parent would wait for the parent's lock forever).
   Otherwise it runs the named units with its own lock and limits, and writes
-  `.remote-test/check-all.json` (one entry per unit: name, group, seconds,
-  exit code, result-line found, FAIL lines, output tail), which remote-test
-  copies back.
+  `.remote-test/check-all.json` (the nonce and one entry per
+  unit: name, group, seconds, exit code, result-line found, FAIL lines,
+  output tail), which remote-test copies back.
+- Results are valid only when remote-test exits 0 or 1 and the file's nonce
+  matches. Anything else is a fallback, including a stale file
+  left on the laptop (ignored files are never deleted there by the copy).
 - Exit 75, any other remote-test failure, or a missing or unreadable
   `check-all.json`: the parent runs every remote unit here in the local pool
   after the units already queued, and prints
@@ -84,9 +105,11 @@ editing remote-test; using Windows host tools; check-session 12's race.
 - **Unit limit:** 600 s, enforced by the child on the laptop and by the
   parent here.
 - **Run limit:** 15 minutes, enforced by the parent over the whole run. It
-  kills the remote-test process group with the local units; remote-test's
-  trap releases the laptop lock. The child also has its own 15-minute limit
-  on the laptop.
+  kills the remote-test process group with the local units, then makes one
+  `ssh <REMOTE_TEST_HOST> pkill -f <nonce>` call (10 s limit) to end the
+  child on the laptop, since killing the local `ssh` may not. remote-test's
+  trap releases the laptop lock file here. The child also stops itself at
+  `--offload-run-limit`, so an orphan cannot outlive the parent's limit.
 - **Result-line rule:** applied by the parent to every unit, remote or
   local, from `check-all.json` or local output.
 - **Summary:** the existing shape, plus `[laptop]` after a remote unit's
@@ -115,17 +138,36 @@ editing remote-test; using Windows host tools; check-session 12's race.
   assertion inventory before and after, which must match item for item;
   review the diff (no condition loosened, no case dropped, no
   separate-command claim made in-process).
-- check-session 12 is excluded. Phase 2 stops when the offloaded run is
-  shorter than phase 1's and no further unit's rework is worth its risk, or
-  when the next rework would change a claim; then it records the rest.
+- check-session 12 is excluded.
+- Phase 2 is judged by the reworked groups' alone times (best of two) and
+  the per-host totals, not by one full run's wall time. It is done when the
+  reworked groups cut the slower host's share by at least 20 %, or when none
+  of the next five slowest groups on that host has a claim-preserving fix.
 
 ### D5. Run discipline
 
-Runs go one at a time. The offloaded runs start only when this VPS's
-1-minute load is below 4. A laptop that is offline or busy is waited for (up
-to 2 hours, checked every few minutes) before a proof run is taken; past
-that, the executor escalates with its record. The fallback proof runs with
-`REMOTE_TEST_LOCAL=1`.
+Runs go one at a time. The offloaded proof runs start only when this VPS's
+1-minute load is below 4 and the laptop is awake (one `remote-test --cmd
+true` first; its time is recorded as start-up, not run time). The fallback
+proof runs with `REMOTE_TEST_LOCAL=1`.
+
+## Effect envelope
+
+Owner-confirmed 2026-11-27 (round 3, choice 1).
+
+| Effect | Kind and bound |
+| --- | --- |
+| Copy this worktree to the laptop | remote-test rsync over Tailscale to `runner@jonathon-wsl:~/work/<name>`: tracked and untracked files, without `.env*`, `*.pem/key/pfx` and `secret(s)/`. |
+| Copy a git clone with full history to the laptop | Only if task 3.2 needs a repository on the laptop to take parity; same route. |
+| Lasting state on the laptop | `npm ci` and folders under `~/work/`; not removed by this change. |
+| Runs on the laptop | check-all and single checkers through remote-test's SSH: tasks 3.1–3.8, 3.10, 4.1, 4.4, 4.5. |
+| A live agent session | One fresh session in this worktree (task 3.10). |
+| Local runs | check-all and checkers on this VPS, under the host test lock. |
+| Retries | Each proof may be rerun up to twice after an ordinary setup slip (wrong argument, laptop asleep, a stale lock). A third failure, or one with no clear cause, escalates. |
+| Waiting for the laptop | Checked every few minutes for up to 2 hours; then escalate with the record. |
+
+No Windows host tool is used. remote-test is read, not edited. Laptop
+results are not release evidence.
 
 ## Risks
 
