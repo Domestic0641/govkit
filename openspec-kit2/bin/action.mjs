@@ -118,7 +118,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
       if (ho) return {handoff: ho};
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
-    return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
+    return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}), ...(state?.handedOff ? {handedOff: true} : {}),   // 3.7b Finding 2
       ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
   };
   let warning, handoff;

@@ -1744,6 +1744,14 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   writeFileSync(join(root, 'ret.md'), 'done\n');
   const rr = S.doReturn(['--text-file', join(root, 'ret.md'), '--by', 'agent'], {env: {...env, PASEO_AGENT_ID: 'ho-1', PI_SESSION_FILE: file}, cwd: repo});
   expect(p, rr.result === 'refused' && /^return-target-needed \(retry-safe\)/.test(String(rr.problems?.[0] ?? '')) && !(h.data().agents.caller.sent ?? []).length, `return with no target: ${JSON.stringify(rr).slice(0, 300)}`);
+  // 3.7b Review Finding 2: the handed-off planner enters its action first; the flag survives that store, so a return with no target is still refused
+  const AC = await import(pathToFileURL(join(K, 'bin/action.mjs')).href);
+  const file2 = fixtureSession(join(root, 'ho2'), {cwd: repo, reference: 'ho-2', id: 'ho-2', states: [{label: {mode: 'GOVERNED', target: 'idea solo', action: 'idea.intent', direction: 'take idea solo'}, profile: 'planner', startedBy: 'caller', handedOff: true}]});
+  const env2 = {...env, PASEO_AGENT_ID: 'ho-2', PI_SESSION_FILE: file2};
+  mkdirSync(A.requestDir('ho-2', env2), {recursive: true}); writeFileSync(join(A.requestDir('ho-2', env2), 'ready'), 'x');
+  let entered; try { AC.start({action: 'idea.intent', slug: 'solo', owner: 'take idea solo', cwd: repo, env: env2, me: {adapter: 'paseo', reference: 'ho-2', file: file2}}); entered = 'ok'; } catch (e) { entered = e.message.slice(0, 200); }
+  const rr2 = S.doReturn(['--text-file', join(root, 'ret.md'), '--by', 'agent'], {env: env2, cwd: repo});
+  expect(p, entered === 'ok' && rr2.result === 'refused' && /^return-target-needed \(retry-safe\)/.test(String(rr2.problems?.[0] ?? '')), `after idea.intent, return with no target: ${entered} ${JSON.stringify(rr2).slice(0, 300)}`);
   return p;
 });
 

@@ -30,7 +30,7 @@ if (verb === 'set') {
   if (r.error) refuse(`bad-label (retry-safe): ${r.error}: ${r.line}; write the label as its key: value lines`);
   label = r.label;
 }
-const next = {label, profile: state?.profile ?? null, startedBy: state?.startedBy ?? null};
+const next = {label, profile: state?.profile ?? null, startedBy: state?.startedBy ?? null, ...(state?.handedOff ? {handedOff: true} : {})};   // 3.7b Finding 2
 const name = label ? sessionName(label, next.profile) : null;   // after clear the name is not changed
 const {warning} = store(me, {...next, name: name ?? state?.name ?? null}, {name});
 const out = ['replaced:', labelText(current), ...(verb === 'set' ? ['now:', labelText(label)] : [])];
