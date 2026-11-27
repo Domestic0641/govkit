@@ -32,7 +32,7 @@ if (verb === 'set') {
 }
 const next = {label, profile: state?.profile ?? null, startedBy: state?.startedBy ?? null};
 const name = label ? sessionName(label, next.profile) : null;   // after clear the name is not changed
-const {warning} = store(me, {...next, name: name ?? state?.name ?? null}, {name, prev: state?.label ?? null});
+const {warning} = store(me, {...next, name: name ?? state?.name ?? null}, {name});
 const out = ['replaced:', labelText(current), ...(verb === 'set' ? ['now:', labelText(label)] : [])];
 if (warning) out.push(warning);
 console.log(withContract(out.join('\n'), 'session-label'));

@@ -343,3 +343,26 @@ The owner approved corrections 1–5 ("Ok approve"; `plan-review.md`, "The owner
 - `render.mjs --sizes`: every item ok.
 
 No live runs were made. Not done: the planner's quick check in `~/Dev/alpha-notes`. Tasks 3.6 and 3.6a are not ticked.
+
+## 3.7 Build D10 and D11 (executor, Opus 5.5 low, 2026-11-27)
+
+### D10: the hand-off (commit recorded below)
+
+Built on 3.6a's `59380ac42` and `8a42449c5`, as D10 and its 3.7r2 amendments set it.
+
+**The code:**
+- `session-adapter.mjs`: `workspaceRename` renames only a planner's move from `idea <slug>` to `change <name>`; the first-label rename and its `prev` passing are removed. `workspaceOfFolder` no longer takes a lone target-titled workspace as the folder's own (3.7r2, case 13). New `ownWorkspace` (the caller's workspace, and whether it is the target's own or its lineage's) and `handsOff`.
+- `action.mjs`: `handOff`, called inside the claim after the planner lookup, for an unlabelled session's planner action under Paseo outside the target's workspace. It launches `session start --profile planner` with `--owner-message-file` as the task, prints one line, and stores nothing. Refusals: `workspace-unknown`, `missing-option`, `launch-uncertain`, `handoff-refused` (each cause and fix, retry the same message, no packet).
+- `session.mjs`: an internal owner direction writes `label.direction` and `handedOff`, and the packet tells the planner to enter the action. A return with no target from a handed-off planner is refused `return-target-needed`. A title-only start joins the caller's own workspace first.
+- `session-label.mjs` and `action.mjs` no longer pass `prev`.
+
+**Cases** (`check-actions` group 31 and changed group 22; `check-session` groups 24 and 35, and group 12's harness now places claimants in the target's workspace). Each fails on the code at `58a84bfaf` (`evidence/3.7-d10-before-build.log`), except two in group 31 that check unchanged behaviour: case 10 (a Pi session labels in place) and case 11 (a non-planner action does not hand off).
+
+**Rule text, with trace rows:** `framework.md`: "How a session becomes one" and the fresh-context sentence (`sessions.planner-session`); "Who approves which launch" gains the exception and the new paragraph "The hand-off" (`sessions.launches`); "Check before acting" gains the trigger and the owner's question (`routing.focus`, amendment 4); `session start` step 2's placement; a session's reference; `session-label`'s "Who writes it". `docs/harness-adapters.md` L3 and L7.
+
+**Wording search** ("first written", "opened by hand", "takes the target's title", outside `reference/`): left only in `pi/session-store.js:53` (a comment; check-interface group 4 holds that file as on main), the M1 history table `trace/m1/table/04-sessions.md:19`, and the check files' own case names.
+
+**Proof:**
+- `check-all`: every checker ok except `session` group 9 (937.7 s; `evidence/3.7-d10-check-all.log`). Group 9 found "Paseo" in `session-label`'s "Who writes it"; the sentence was reworded, and `check-session` then passed whole (0 problems; `evidence/3.7-d10-check-session-rerun.log`). The full `check-all` after D11 covers both commits.
+- `trace.mjs check`: 0 problems.
+- `render.mjs --sizes`: every item ok.

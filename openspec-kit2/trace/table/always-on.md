@@ -168,6 +168,11 @@ Stays whole: the label and the check before acting hold in every session, at eve
 | 5.3 | rule · restored | Words put back from before M1: "the label it replaces". | finding R1-4 of the independent reading (session 1) |
 | 5.4–9.3 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "Under Paseo, when the session is unlabelled and its workspace is not titled for the target or its lineage, a planner action hands off (command `session-launch`, "The hand-off"): write the owner's message to a file under `~/.cache/osgk/handoff/` and pass it as `--owner-message-file`." | The trigger of the hand-off, in words a session can apply (amendment 4) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
+| "If you ask the owner to confirm the target, name the new planner session, its workspace and its pair in the question; if the owner named the target outright, ask nothing and enter the action, whose one line tells the owner." | The owner's question names the new session; none when the target is named outright (amendment 4) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
+
 ## routing.progress
 
 Stays whole: three sentences that apply during any longer tool work.

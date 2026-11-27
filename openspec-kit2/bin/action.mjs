@@ -12,7 +12,7 @@ import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
-import {caller, currentState, isReady, store, withHostCache} from './lib/session-adapter.mjs';
+import {caller, currentState, isReady, store, withHostCache, handsOff, ownWorkspace, projectFor} from './lib/session-adapter.mjs';
 import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
@@ -37,7 +37,7 @@ import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
 import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed} from './lib/route.mjs';
-import {worktreeVerify} from './lib/change-place.mjs';
+import {worktreeVerify, worktreePlace} from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
@@ -53,7 +53,7 @@ import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] [--owner-message-file <file>] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
 const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--continue', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
@@ -70,11 +70,11 @@ export function routesOf(a) {
 // C4 D7: review.worker runs in a reviewer session, which has no shell; its card is the packet's first part, and the dispatch
 // takes its return route on the worker's behalf.
 export const reviewerOnly = action => `reviewer-only (stop): ${action} is worked only inside an isolated reviewer session, which has no shell and runs no command. Its card is the first part of the packet that osgk ${DISPATCHED[action]} builds, and the dispatch takes its return route when it collects the result. Run osgk ${DISPATCHED[action]} <name> from review.planning instead.`;
-export function start({action, slug, target: given = null, full = false, unit = null, owner = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
+export function start({action, slug, target: given = null, full = false, unit = null, owner = null, ownerMessageFile = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me), launch = {startRun}}) {
   // C4 D1: the target is `idea <slug>` or `change <name>`; an action of CHANGE_ACTIONS takes a change
   if (DISPATCHED[action]) throw new Refusal(reviewerOnly(action));
   const tg = given ?? (CHANGE_ACTIONS.includes(action) || action === 'review.dispose' ? `change ${slug}` : `idea ${slug}`);   // C6 D6: review.dispose takes a change, or an idea by --idea
-  if (tg.startsWith('change ')) return startChange({action, name: tg.slice(7), full, unit, cwd, env, me, find});
+  if (tg.startsWith('change ')) return startChange({action, name: tg.slice(7), full, unit, owner, ownerMessageFile, cwd, env, me, find, launch});
   if (tg.startsWith('idea ')) slug = tg.slice(5);   // C6 D6: a route from a change to an idea action names the origin idea by its target
   // 1. the caller
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
@@ -114,14 +114,17 @@ export function start({action, slug, target: given = null, full = false, unit = 
     if (isPlannerAction) {   // Sb D2: an action whose Profile is not planner skips the planner lookup and the target lock
       const pl = plannerLookup(target, me.reference, find, {lineage: lin});
       if (!pl.ok) throw new Refusal(pl.message);
+      const ho = !label && profile === 'planner' ? handOff({action, target, me, env, cwd, primary: ad.place.primary, lin, words: direction, ownerMessageFile, launch}) : null;
+      if (ho) return {handoff: ho};
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     return store(me, {label: next, profile, startedBy: state?.startedBy ?? null, name, ...(state?.replaces ? {replaces: state.replaces} : {}), ...(state?.freshFor ? {freshFor: state.freshFor} : {}),
-      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env, prev: state?.label ?? null});
+      ...(state?.pendingContext ? {pendingContext: state.pendingContext} : {}), ...(direction && !(label?.direction) ? {pendingDirection: direction} : state?.pendingDirection ? {pendingDirection: state.pendingDirection} : {}), ...(unit ? {unit} : state?.unit !== undefined ? {unit: state.unit} : {})}, {name, env});
   };
-  let warning;
-  try { ({warning} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
+  let warning, handoff;
+  try { ({warning, handoff} = profile === 'planner' && isPlannerAction ? claimPlanner(ad.place.primary, target, claim, {env}) : claim()); }
   catch (e) { if (e instanceof TargetBusy) throw new Refusal(e.message); throw e; }
+  if (handoff) return handoff;
   // 6. the helpers
   const repo = ad.place.primary, def = qualifiedDefault(repo), base = baseOf(repo, def.ref);
   const held = givenFromFile(me.file);
@@ -141,7 +144,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
 
 // A change target's start (C4 D1): the lineage's label check, D1's admission, the lookup and the label under the lineage's
 // lock, then the card with the change's run block, open items and facts. Commits nothing (G4).
-export function startChange({action, name, full = false, unit = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me)}) {
+export function startChange({action, name, full = false, unit = null, owner = null, ownerMessageFile = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me), launch = {startRun}}) {
   if (!me.reference) throw new Refusal(`no-session (stop): ${action} runs inside an agent session, because an action needs a label and a label needs a session. To print a card outside a session use node bin/render.mjs ${action}.`);
   const doc = load(KIT), a = doc.actions.find(x => x.id === action), target = `change ${name}`;
   const place = placement(cwd);
@@ -171,14 +174,17 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
     if (profile === 'planner') {   // C5 D2: an executor or worker session runs beside the open planner session
       const pl = plannerLookup(target, me.reference, find, {lineage: lin});
       if (!pl.ok) throw new Refusal(pl.message);
+      const ho = !label ? handOff({action, target, me, env, cwd, primary: place.primary, lin, words: owner, ownerMessageFile, launch}) : null;
+      if (ho) return {handoff: ho};
     }
     if (!isReady(me.reference, env)) throw new Refusal('session-store-missing (stop): the session has no label store loaded (no ready file); start the session in a project where the kit is installed');
     const {label: _l, name: _n, ...kept} = state ?? {};   // the profile and the stored state stay (G8)
     return store(me, {...kept, label: next, profile, startedBy: state?.startedBy ?? null, name: sname, ...(pk ? {unit: pk.ids.join(',')} : {})}, {name: sname, env, ...(profile === 'planner' && label?.target?.startsWith('idea ') ? {prev: label} : {})});   // task 3.6a item 3: prev only for a planner's idea-to-change move, which renames its workspace
   };
-  let warning;
-  try { ({warning} = profile === 'planner' ? claimPlanner(place.primary, target, claim, {env}) : claim()); }
+  let warning, handoff;
+  try { ({warning, handoff} = profile === 'planner' ? claimPlanner(place.primary, target, claim, {env}) : claim()); }
   catch (e) { if (e instanceof TargetBusy) throw new Refusal(e.message); throw e; }
+  if (handoff) return handoff;
   const repo = place.primary, def = action === 'change.complete' ? completionDefault(repo) : qualifiedDefault(repo), base = ad.tip;
   const held = givenFromFile(me.file);
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
@@ -195,6 +201,31 @@ export function startChange({action, name, full = false, unit = null, cwd = proc
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
+}
+
+// D10: under the adapter that hands off, an unlabelled session's planner action runs in a planner session in the target's own workspace. Called under
+// the target lock after the planner lookup, in place of the label store. Returns null (the caller's workspace is the target's own:
+// it becomes the planner in place, or another adapter) or {output, handoff} (the planner was launched; the caller stores nothing).
+// Refuses, writing nothing, when the workspace cannot be told, the message file is missing, or the launch is refused or uncertain.
+export function handOff({action, target, me, env, cwd, primary, lin, words, ownerMessageFile, launch}) {
+  if (!handsOff(me)) return null;
+  const titles = lin.names.flatMap(n => n.startsWith('change ') ? [n, `${n} · worktree`] : [n]);
+  const folders = [primary, ...lin.names.filter(n => n.startsWith('change ')).map(n => worktreePlace(primary, n.slice(7)))];
+  const prj = projectFor(primary, env, {make: false});
+  const own = ownWorkspace(me.reference, {titles, folders, project: prj.ok ? prj.name : null}, env);   // no project: no workspace is the target's own
+  if (own.unknown) throw new Refusal(`workspace-unknown (owner-action): ${own.unknown}. An unlabelled session hands ${action} for ${target} to a planner session in the target's own workspace, and this session's workspace cannot be told. Nothing was written.`);
+  if (own.own) return null;
+  const retry = 'Nothing was written; retry with the same owner message.';
+  if (!ownerMessageFile) throw new Refusal(`missing-option (retry-safe): this session's workspace (${own.workspace.name ?? own.workspace.id}) is not ${target}'s own, so ${action} is handed to a new planner session, which needs the owner's message word for word: write it to a file under ~/.cache/osgk/handoff/ and pass --owner-message-file <file>. ${retry}`);
+  let text; try { text = readFileSync(resolve(cwd, ownerMessageFile), 'utf8'); } catch { throw new Refusal(`missing-option (retry-safe): --owner-message-file ${ownerMessageFile} cannot be read. ${retry}`); }
+  if (!text.trim()) throw new Refusal(`missing-option (retry-safe): --owner-message-file ${ownerMessageFile} is empty. ${retry}`);
+  const direction = String(words ?? '').trim() || text.replace(/\s+/g, ' ').trim();
+  const {r} = launch.startRun(['--profile', 'planner', '--target', target, '--action', action, '--task-file', resolve(cwd, ownerMessageFile), '--task-by', 'owner',
+    '--covered-by', `${action} entered for ${target}`], {env, cwd, ownerDirection: direction});
+  if (r.result === 'uncertain') throw new Refusal(`launch-uncertain (stop): the planner session for ${target} may have started (marker ${r.marker ?? 'none'}, reference ${r.reference ?? 'unknown'}): ${r.detail ?? ''}. Do not retry: check it with osgk session read ${r.reference ?? '<reference>'}; a later start finds it through the planner lookup. Nothing was written here.`);
+  if (r.result !== 'started') throw new Refusal([`handoff-refused (stop): the planner session for ${target} was not started (${r.result}). ${retry}`,
+    ...(r.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code} (${recoveryOf(x.code)}): ${x.fix}`), ...(r.result === 'exists' ? [`${target} already has a planner session: ${r.reference}`] : [])].join('\n'));
+  return {output: `handed on: ${action} for ${target} continues in planner session ${r.reference} (${r.name}) in workspace ${target} (${r.workspace}), on ${r.pair}. Your turn ends: tell the owner, and do not start it here.`, handoff: r, label: null};
 }
 
 // The checks a route runs after its drafts are prepared and before any write (C4 D2): `<action>/<route>` → fn({repo, wt, name,
@@ -993,19 +1024,21 @@ function mainNow(argv, env) {
   const ii = rest.indexOf('--idea'), ideaSlug = ii >= 0 ? rest[ii + 1] ?? null : null;   // C6 D6: review.dispose --idea <slug>
   if (ii >= 0 && (action !== 'review.dispose' || !ideaSlug || ideaSlug.startsWith('--'))) throw new Refusal(`--idea <slug> belongs to review.dispose\n${USAGE}`, 2);
   const oi = rest.indexOf('--owner'), owner = oi >= 0 ? rest[oi + 1] ?? null : null;
+  const mi = rest.indexOf('--owner-message-file'), ownerMessageFile = mi >= 0 ? rest[mi + 1] ?? null : null;   // D10: the hand-off's task
+  if (mi >= 0 && (!ownerMessageFile || ownerMessageFile.startsWith('--'))) throw new Refusal(`missing-option (retry-safe): --owner-message-file needs a file\n${USAGE}`, 2);
   if (oi >= 0) {   // R2a D3: one line, no control characters, no Osgk- prefix
     const bad = ownerProblem(owner);
     if (bad) throw new Refusal(`bad-option (retry-safe): --owner ${bad}. Nothing was written.`);
   }
-  const drop = new Set([...(ui >= 0 ? [ui, ui + 1] : []), ...(oi >= 0 ? [oi, oi + 1] : []), ...(ii >= 0 ? [ii, ii + 1] : [])]);
+  const drop = new Set([...(ui >= 0 ? [ui, ui + 1] : []), ...(oi >= 0 ? [oi, oi + 1] : []), ...(mi >= 0 ? [mi, mi + 1] : []), ...(ii >= 0 ? [ii, ii + 1] : [])]);
   const left = rest.filter((_, i) => !drop.has(i));
   const unknown = left.find(x => x.startsWith('--') && x !== '--full');
   if (unknown) throw new Refusal(`unknown option "${unknown}"${didYouMean(unknown, USAGE)}\n${USAGE}`, 2);
   const slugs = left.filter(x => !x.startsWith('--'));
-  if (ideaSlug) { if (slugs.length) throw new Refusal(`review.dispose takes a change name or --idea <slug>, not both\n${USAGE}`, 2); return {out: start({action, slug: ideaSlug, target: `idea ${ideaSlug}`, full: left.includes('--full'), owner, env}).output}; }
+  if (ideaSlug) { if (slugs.length) throw new Refusal(`review.dispose takes a change name or --idea <slug>, not both\n${USAGE}`, 2); return {out: start({action, slug: ideaSlug, target: `idea ${ideaSlug}`, full: left.includes('--full'), owner, ownerMessageFile, env}).output}; }
   if (!slugs.length && LABEL_NAMED.includes(action)) slugs.push(nameFromLabel(action, env, USAGE));
   if (slugs.length !== 1) throw new Refusal(`${action} needs one ${CHANGE_ACTIONS.includes(action) ? 'change name' : 'idea slug'}\n${USAGE}`, 2);
-  return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, owner, env}).output};
+  return {out: start({action, slug: slugs[0], full: left.includes('--full'), unit, owner, ownerMessageFile, env}).output};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {

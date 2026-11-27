@@ -1,0 +1,39 @@
+ok   1. the label: shape, name, show, set and clear against a fixture session file and a request folder
+ok   2. the extension: requests applied in order, entry and name set, a failed request reported, nothing else called
+ok   3. read and find against a stub paseo, fixture session files and a scratch repository: one planner, none, two
+ok   4. given: W2's known answers, a cut tool result, and a tool result holding the static block
+ok   5. the entry point: every command of the table answers, and the three refusals
+ok   6. follow-up add in each of the four cases: GOVERNED label, DIRECT label, no label, outside a session
+ok   7. agents-block: equal, edited, one marker missing, two blocks, over the limit, no block, text outside unchanged
+ok   8. install: the four kinds of path, every command from the installed copy, the refusals
+ok   8. test-env: the three commits, its own checks, the same ids in another folder, the refusals, check and its four faults, reset
+ok   9. no harness name in the command scripts, the modules other than the adapter, and F's three commands
+ok   10. the target lock: take, wait, timeout, stale removal and re-entry
+ok   11. a claim not yet applied: find needs both the pending request and the harness's label copy
+       rounds: 5 for each of 10 pairs; bypassed copy, rounds with two winners: {"start × start":9,"action × action":10}
+ok   12. the 50-start check: ten pairs of claimants (a route, a nested call and a change target against its idea among them), 5 rounds each, one winner a round, no lock left; bypassed, two winners
+ok   13. the default branch, read's order, the table of owner acts, --from-follow-up, and the route launches under both settings
+ok   14. the guard: each pattern refused as ~, $HOME and the absolute path; Windows tools refused; an ordinary call let through
+ok   15. a title-only start: the folder's existing workspace named, a target's workspace on the folder passed over; none, refused place-not-registered with nothing made
+ok   16. a start packet with a unit: a unit line and the entry line ./osgk research.execute <slug> --unit <name>; without one, the rule line
+ok   17. two worker starts at once for one target: one workspace made, both started in it
+ok   18. replacing the caller: no mark after a refused or uncertain start; after a start, marked closing with the owner's words (from --approval only) and closed at turn end
+ok   19. the reviewer profile: pi-reviewer, the packet as the first prompt, no request, read from Paseo's copy; pi for the rest; reviewer-provider-missing
+ok   20. reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only
+ok   21. reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails
+ok   22. session start --direction: a bad value is refused bad-option and starts nothing; a good one starts
+ok   23. start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it
+ok   24. the workspace rename: none at the first write or from session-label set (D10), the idea-to-change follow, its guards, a failure, no folder fallback
+ok   25. execute.worker apart: two parallel units, overlap on a shared task, the packet's fields only, the worker role's default pair, no pair from the plan
+ok   27. executor restarts under one plan passed: restart-reason-needed, executor-in-turn, the earlier executor closed with the reason, the reason recorded
+ok   28. an executor's return and its blocked route reach the planner with no work id
+ok   26. reviewer-dispatch for review.delivery: isolated with the three delivery criteria and the diff at the delivery commit; in context; reviewed commit not the delivery commit
+ok   29. the default branch: no remote, a remote with no HEAD, the primary checkout on change/* (refused), neither
+ok   30. the paseo cache: one lookup asks each list once; a change or a sleep clears it; nothing cached outside
+ok   31. the lookup: no log, the right session files; no Paseo call with the store; each list once and one inspect a session without
+ok   32. the agent store: reads with no Paseo call and the answers inspect gives; odd files skipped; no store, the CLI
+ok   33. the owner-message reader: owner messages only, the bound, whitespace and quote forms, the 12-character floor
+ok   34. the completion worker: session start --profile worker --action change.complete --place <primary>, the launch act, overlap
+ok   35. the hand-off's launch: idea <slug> workspace, the owner's words as task and label direction, startedBy the caller, return-target-needed
+0 problems
+EXIT 0
