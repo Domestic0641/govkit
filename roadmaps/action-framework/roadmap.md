@@ -367,7 +367,9 @@ adopts that design.
 - B1, B2, B3 and B5 passed;
 - a v1-versus-v2 comparison that meets the promotion rule, with cost
   judged against W1's measured baseline: no worse, or at a stated premium
-  the owner accepts for a named benefit;
+  the owner accepts for a named benefit. It runs on the kit that would
+  ship, with repeated runs on each side and blind quality scoring (K4;
+  owner, 2026-11-27);
 - every v1 change since the conversion carried into v2 or recorded as
   not carried, up to C7a's comparison (K1 and the principle "Track v1
   until cutover");
@@ -393,15 +395,15 @@ here.
 
 **After cutover, on this roadmap (owner, 2026-11-20 and 2026-11-25).**
 Cutover is not delayed to redesign actions already built and proven
-before it. Once C7b is accepted, this roadmap runs three post-cutover
-items in order, O1, O2 and O3, built with v2 itself. At C7b they become
+before it. Once C7b is accepted, this roadmap runs four post-cutover
+items in order, O1, O2, O3 and O4, built with v2 itself. At C7b they become
 v2's first sequence. The items under the owner-configured models roadmap
 keep that roadmap's order. No item before cutover builds them, except
 the three step savings that R2b builds (see R2b's "Fixes first") and
 the four savings that C7a pulls forward from O1 (owner, 2026-11-25; see
 C7a's "Fixes, group 2").
 
-The letters O1 to O3 were chosen on 2026-11-25 because item P and R2b's
+The letters O1 to O3 were chosen on 2026-11-25, and O4 added on 2026-11-27, because item P and R2b's
 recurring patterns (P1 to P17 in its ceremony record) already use P.
 
 ### O1. Mechanical command and card ergonomics
@@ -444,12 +446,24 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
       default after a fetch, not the working files.
     Local work is never forced or hidden, and change worktrees keep
     their own base.
+  - **One command for a review's mechanics (owner, 2026-11-27).** One
+    command checks a review's entry, starts the isolated reviewer and
+    records its result. The reviewer's judgment is not changed: that is
+    where K2's blind comparison found v2 weaker.
+  - **Quality held (owner, 2026-11-27).** O1 ends by repeating K4's
+    scored comparison on the same task, with the same blind scoring and
+    decision rule. A saving that lowers quality does not ship.
 - **Evidence:** in C6's run (e), about 85 to 90% of the executor's
   output tokens went on framework bookkeeping, about eight calls per
   task. For the local checkout: after K2's roadmap publication
   (2026-11-26), `integrate` kept the main checkout one merge behind,
   reporting "default held by the invoking checkout", and the owner had
-  seen agents miss the latest changes after integrations in v1.
+  seen agents miss the latest changes after integrations in v1. In K2's
+  `u-l2` run, the planner session made 146 of the run's 301 requests,
+  read about two thirds of the run's cached input and peaked at 272,260
+  tokens; 36 of its calls were in the two review actions, at 180,000 to
+  270,000 tokens of context. The completion worker took 24 requests for
+  `change.complete`'s mechanical steps.
 - **Why first after cutover:** it carries little design risk and lowers
   v2's cost straight away, before O2 changes the actions. It pays down
   any cost premium the owner accepts at the promotion decision.
@@ -465,6 +479,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   `integrate` ends at the published tip, that a session start brings a
   clean main checkout up to the remote's default, and that a checkout
   with uncommitted tracked changes is kept and the reason reported.
+  K4's comparison, repeated, passes.
 
 ### O2. Outcome-driven planning and single-action execution
 
@@ -512,6 +527,17 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   - **The trace is kept.** Every carried, merged or retired sentence of
     the replaced cards is traced in `trace/table/` (principle "Keep the
     trace to the original kit").
+  - **Rules sent only when needed (owner, 2026-11-27).** A rule the
+    usual path does not need is fetched, or printed by the command that
+    detects its condition, instead of pasted on the card. An external
+    review proposed moving about ten of the planning cards' pasted rules
+    this way. Rules on the owner's authority and on taking meaning only
+    from the owner's words stay printed on every card that needs them.
+  - **Old records stay readable.** Ledger entries that name a retired
+    action, such as `idea.intent` or `change.propose`, still read and
+    check correctly.
+  - **Quality held (owner, 2026-11-27).** O2 ends by repeating K4's
+    scored comparison, as O1 does.
 - **Why after O1:** it uses O1's bootstrap command and C7a's `--done`
   and `record-header`, and is measured against C7a's and O1's results.
 - **Dependencies:** C7b, O1.
@@ -530,7 +556,8 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
     and recording sequence approval before its first change enters
     `change.write`;
   - `change.execute` completing direct tasks in one `--done` call each
-    while still starting and verifying a fresh worker unit cleanly.
+    while still starting and verifying a fresh worker unit cleanly;
+  - K4's comparison, repeated, passing.
 
 ### O3. Choosing the model and reasoning level
 
@@ -559,13 +586,40 @@ recurring patterns (P1 to P17 in its ceremony record) already use P.
   high-stakes tasks choose configured profiles and escalate on bounded
   triggers, without unapproved jumps in tier.
 
+### O4. Hardening carried from K2
+
+(owner, 2026-11-27)
+
+- **Status:** Proposed. Starts after O3.
+- **Outcome:**
+  - the kit writes the local-only grant sentence into the acceptance
+    question itself and records `local-only-grant: asked`, instead of
+    the planner reporting that it asked;
+  - a stronger archive guard for a project workspace that an earlier v2
+    kit renamed, when another workspace sits beside it.
+- **Why after cutover:** neither bears on the promotion rule once K4 has
+  run. D12a already reads the grant words from the acceptance entry, K4
+  proves the grant at acceptance live, and the case arises only on a
+  remote that is not on GitHub. After K2 the kit no longer renames a
+  project's own workspace, and C7b lists workspace titles once before
+  cutover.
+- **Dependencies:** C7b, O3.
+- **Boundaries:** no owner stop is added or removed. Every card stays
+  within W1's budget.
+- **Primary real-use proof:** a no-model case for each that fails before
+  the fix; one live run on a remote that is not on GitHub shows the
+  question as the kit wrote it.
+
 **Not yet assigned after cutover.** These notes are kept but belong to no
 item yet:
 
 - the open question of a Pi SDK orchestrator or a write check (after
   M3, below);
 - the cost target of about 2.5 million tokens for the test task, which
-  M2 missed and M3 no longer holds as a bar.
+  M2 missed and M3 no longer holds as a bar;
+- an external review's projection (2026-11-27) that O1 and O2 could
+  bring v2 to about two to two and a half times v1's work per dollar,
+  and O3 further. No run supports it, and it is not a target.
 
 The open design idea of 2026-11-21 (decide "single change or sequence"
 in `change.propose`) is replaced by O2's `plan.shape`. The former note
@@ -590,8 +644,8 @@ it means R2a and R2b.
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
 Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
-it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. After C7b, O1, O2 and O3 run on v2 in that order (owner,
-2026-11-25):
+it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 and K4 before C7b, moved the promotion decision to K4's end, and added O4 after O3. After C7b, O1, O2, O3 and O4 run on v2 in that order (owner,
+2026-11-25 and 2026-11-27):
 
 | Step | On the main line | Alongside |
 |---|---|---|
@@ -601,11 +655,14 @@ it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was 
 | 4 | C6 | C7's preparation, during C5 and C6 |
 | 5 | R2b | |
 | 6 | C7a | K1, accepted before C7a freezes its comparison |
-| 7 | K2, after C7a; it ends with the owner's promotion decision | |
-| 8 | C7b, after the owner's promotion decision | |
-| 9 | O1, after cutover, on v2 | |
-| 10 | O2, after cutover, on v2 | |
-| 11 | O3, after cutover, on v2 | |
+| 7 | K2, after C7a; it ended with "do not promote" | |
+| 8 | K3 | the change `speed-up-slow-checkers`, integrated before K3 starts |
+| 9 | K4; it ends with the owner's promotion decision | |
+| 10 | C7b, after the owner's promotion decision | |
+| 11 | O1, after cutover, on v2 | |
+| 12 | O2, after cutover, on v2 | |
+| 13 | O3, after cutover, on v2 | |
+| 14 | O4, after cutover, on v2 | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -2359,7 +2416,10 @@ the follow-up helper and cleanup.
 
 ### K2. Integrate on a non-GitHub origin, as v1 does
 
-- **Status:** Proposed. Starts after C7a is accepted.
+- **Status:** Done; [non-github-local-integration](../../openspec/changes/archive/2026-11-27-non-github-local-integration/).
+  The owner's promotion decision (2026-11-27) was **do not promote**:
+  the blind quality comparison found v2's outputs worse than v1's, and
+  the owner-steps row was unmet as run. K3 and K4 follow.
 - **Why it is needed.** In C7a's comparison, `origin` was a local bare
   repository and the publication policy was `balanced`. Both kits
   committed the archive on the change branch, and both stopped at
@@ -2421,10 +2481,131 @@ the follow-up helper and cleanup.
   - the v2 re-run reaches the archive on the default branch;
   - the owner's promotion decision is recorded.
 
+### K3. Close v2's quality and authority gaps
+
+- **Status:** Proposed. Starts after K2, once the change
+  `speed-up-slow-checkers` is integrated (owner, 2026-11-27).
+- **Why it is needed.** K2 ended with "do not promote". A deeper review
+  (owner, 2026-11-27) compared, blind, the four runs of the same task:
+  v1's `u-v1` and v2's `u`, `u-l1` and `u-l2`, all on DeepSeek Flash low.
+  Two reviewers worked independently, one local (Fable 5.2 medium) and
+  one external. They then read the process records of those runs and of
+  K2's 2b.7, 2b.9 and 3.8 runs. Both ranked v1 first and grouped the
+  three v2 runs together:
+  - the delivered code line was the same in every run that finished;
+  - every v2 run added something the owner had not asked for: a test
+    edit, an extra refused character, or a spec requirement that
+    contradicts the code. Each was carried by a bulk or generic approval
+    of a question the owner never answered;
+  - v2's proof stayed in temporary files, one plan review narrowed it,
+    and v2's reviews missed the substantive defects that v1's found;
+  - one v2 plan held a task whose proof needed the delivery review, so
+    execution stopped;
+  - outside the comparison, one planner inferred the local-only grant
+    (3.8), one installed OpenSpec without asking (2b.7), and one left
+    its completion worker open (`u-l2`).
+
+  The reviewers traced most of these to the kit: done items marked
+  nice-to-have and the rule "No redundant approvals" pull against
+  "Never take meaning from silence, interest or general feedback"
+  (`framework.md`); the isolated
+  reviewer's packet carries neither the idea's intent nor its research
+  (`buildPacket` in `openspec-kit2/bin/lib/dispatch.mjs`); `skip_specs`
+  is named only at `change.write`; `plan-readiness` check 4 pushes every
+  done item into a task's proof; and proof files have no stated home.
+  One gap came from the test apparatus: only v1's first message named
+  the change. With one v1 run, one small task and one small model, the
+  size of the gap is uncertain; its direction was the same in all three
+  v2 runs. The reports are kept outside the repository; this item and
+  the review record carry their findings.
+- **Outcome:** in `openspec-kit2/`:
+  - a question left open at a stop is never answered by a bare
+    approval: the agent asks again or drops the addition. An addition
+    the agent offers stays out unless the owner names it. This settles
+    the tension between the two rules above;
+  - an isolated plan or delivery reviewer's packet carries the idea's
+    intent and research;
+  - `plan-readiness` refuses a task whose proof needs the delivery
+    review or the owner's acceptance;
+  - `change.propose` says when a change needs no spec delta and sets
+    `skip_specs: true`, including a change that only tightens behaviour
+    an accepted requirement already allows;
+  - proof scripts and their outputs are committed in the change folder,
+    and a review disposition may not narrow a plan's proof;
+  - the stop for a wrong OpenSpec version tells the agent not to install
+    anything and to ask the owner;
+  - the kit makes sure the planner closes the completion worker, a row
+    K4 scores.
+- **Why here.** These gaps bear on correctness and authority, where the
+  promotion rule allows no premium. Fixing them before K4 avoids
+  spending scored runs on gaps already known.
+- **Dependencies:** K2; `speed-up-slow-checkers` integrated, because
+  this change runs the kit's checks many times.
+- **Boundaries:**
+  - No action is added, merged or removed, and no owner stop is removed.
+    Cost work stays in O1 and O2.
+  - v1 is not changed, and no project's kit changes.
+  - Every card stays within W1's budget, and the trace stays whole.
+- **Primary real-use proof:** a no-model case for each fix that fails
+  before it and passes after, in the matching check script;
+  `trace.mjs check`, `render.mjs --sizes` and `check-server` pass. The
+  live proof is K4's.
+
+### K4. Scored comparison on the delivered kit
+
+- **Status:** Proposed. Starts after K3.
+- **Outcome:** evidence for the owner's promotion decision on the kit
+  that would ship, able to tell run-to-run variance from the kit's
+  effect:
+  - **the apparatus repaired and frozen before any run:**
+    - both kits get the same first message, word for word apart from
+      the entry command;
+    - the driver follows D10's early hand-off, checked on this host
+      first;
+    - the driver's generic "carry on" is replaced by a stated owner
+      policy applied to both sides: an addition the agent offers gets
+      "no, only what I asked"; an either/or question gets the option
+      closest to the written request; a bare approval never answers an
+      open question;
+    - the scoring sheet is frozen, with three added counts: paths
+      changed outside the request, behaviours changed beyond it, and
+      owner decisions taken without the owner's explicit words;
+  - **a first round of six runs:** `reserved-zero-ports` from C7a's
+    rebuilt starting commit, three runs on v1 and three on v2, with
+    C7a's live-check pair (DeepSeek Flash low);
+  - **a second round, only if the first passes:** a second task that
+    needs a real spec delta and tempts an unrequested addition, on both
+    kits, plus runs on a mid-size model such as Sonnet 5.5 medium. Its
+    run count is set when the first round ends;
+  - **scoring in two stages:** first the outputs, blind (the diff
+    outside the change folder, the final files and the proof),
+    relabelled and shuffled, by two independent reviewers; then plans,
+    reviews and authority from the transcripts, with the kits visible
+    and stated as not blind;
+  - **proven live in these runs:** the grant at acceptance (D12 and
+    D12a), D10's early hand-off and D11's removal of `launch-approval`.
+    If the driver cannot follow D10, D10 is reverted for cutover and
+    returns after it;
+  - the owner's promotion decision, recorded at the end.
+- **Decision rule, written before the runs:** v2 passes when no v2 run
+  has a high defect or an authority failure that v1's runs on the same
+  task do not have, and its median blind score on each task is not below
+  v1's. When a kit's runs differ from each other more than the kits
+  differ, the result is "not shown", not "equal". A premium applies to
+  cost only.
+- **Why here.** K2's comparison had one run a side and no run on the kit
+  as delivered.
+- **Dependencies:** K3.
+- **Boundaries:** no kit change once the first run starts; a kit change
+  after that restarts K4. v1 is not changed.
+- **Primary real-use proof:** the completed runs, both scoring stages
+  against the frozen sheet, the cost table by W1's method, and the
+  owner's recorded promotion decision.
+
 ### C7b. Governed cutover
 
 - **Status:** Proposed. Starts after the owner's promotion decision,
-  taken at the end of K2.
+  taken at the end of K4.
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
@@ -2434,13 +2615,18 @@ the follow-up helper and cleanup.
     reference copies stay reachable after the old skills are retired,
     and the trace page says where (principle "Keep the trace to the
     original kit");
+  - a change to the kit is governed by the main checkout's kit, never by
+    the copy being edited in the change's worktree, and a check refuses
+    the other (owner, 2026-11-27). After cutover this repository governs
+    itself with v2, and `openspec-kit2/bin/osgk.mjs` runs the kit files
+    beside it;
   - projects that already have v1 installed have a stated way to move to
     v2.
   Work in flight is handled under the migration rule drafted in C7a:
   - each active improvement packet becomes an idea or is closed with its
     content traced;
   - each active roadmap becomes a sequence or is finished first. This
-    roadmap's post-cutover items, O1, O2 and O3, become v2's first
+    roadmap's post-cutover items, O1 to O4, become v2's first
     sequence and do not hold up C7b. The `action-framework-conversion`
     roadmap, whose items are all done, is archived as realized through
     its own Roadmap Develop run;
@@ -2448,14 +2634,17 @@ the follow-up helper and cleanup.
   - each session running under today's helper at cutover is closed, or
     continues behind the session interface's Paseo adapter. The finished
     sessions that today's helper left open are listed once for the
-    owner's release.
+    owner's release;
+  - in any project that ran an earlier v2 kit, the workspace titles are
+    listed once, to confirm that no renamed project workspace sits
+    beside another (O4 builds the stronger guard).
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C7a, K2 and the owner's promotion decision; the whole
+- **Dependencies:** C7a, K2, K3, K4 and the owner's promotion decision; the whole
   conversion roadmap.
 - **Boundaries:**
   - There is no selector, so cutover is a straight replacement.
   - What the promotion decision accepted is what is cut over; a change
-    to v2 after that decision returns to C7a's comparison.
+    to v2 after that decision returns to K4's comparison.
   - Windows support is not part of cutover (owner, 2026-11-25); it
     comes after.
 - **Primary real-use proof:** After cutover:
@@ -2465,8 +2654,8 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when K1, C7a, K2 and C7b are accepted and O1, O2
-and O3 are done.
+The roadmap is complete when K1, C7a, K2, K3, K4 and C7b are accepted and
+O1, O2, O3 and O4 are done.
 It grants no implementation, planning or publication authority. Each item
-before cutover starts only through Change Initiate; O1, O2 and O3 start
+before cutover starts only through Change Initiate; O1 to O4 start
 through v2's governed workflow.
