@@ -346,7 +346,7 @@ No live runs were made. Not done: the planner's quick check in `~/Dev/alpha-note
 
 ## 3.7 Build D10 and D11 (executor, Opus 5.5 low, 2026-11-27)
 
-### D10: the hand-off (commit recorded below)
+### D10: the hand-off (commit `d7c7b77c1`)
 
 Built on 3.6a's `59380ac42` and `8a42449c5`, as D10 and its 3.7r2 amendments set it.
 
@@ -367,7 +367,7 @@ Built on 3.6a's `59380ac42` and `8a42449c5`, as D10 and its 3.7r2 amendments set
 - `trace.mjs check`: 0 problems.
 - `render.mjs --sizes`: every item ok.
 
-### D11: the launch setting removed (commit recorded below)
+### D11: the launch setting removed (commit `e6f34a70b`)
 
 Its own commit on top of D10, so it can be reverted alone (amendment 8).
 
@@ -398,3 +398,5 @@ Its own commit on top of D10, so it can be reverted alone (amendment 8).
 - `check-all`: no failures (765.6 s; `evidence/3.7-d11-check-all.log`).
 - `trace.mjs check`: 0 problems.
 - `render.mjs --sizes`: every item ok.
+
+**Commits:** D10 `d7c7b77c1`, D11 `e6f34a70b` (on 3.6a's `59380ac42` and `8a42449c5`). No live runs were made, and nothing ran on Windows. Task 3.7 is ticked at the build (amendment 7); 3.8 records its live proof. Not started: 3.7b and 3.8.
