@@ -519,3 +519,25 @@ The existing grant fixtures (group 19's `routeFixture` and `D9.yes`/`D9.accept`)
 No live run was made, nothing ran on Windows, and `~/Dev/alpha-notes` was not touched.
 
 **Commit:** `5fa1d170a` (build, tests, rule text and trace; this record follows in the next commit).
+
+## 4.1 `u-l2`'s results copied (executor, Sonnet 5.5 medium, 2026-11-27)
+
+`live-check/results/u-l2/` holds `measure.json`, `verify.json`, `state.json` and `scan-dispositions.json` in full, copied from `~/.cache/osgk-work/c7a-live/u-l2/`, and reduced extracts of `run.json` and `messages.jsonl` under C7a's `results/EXTRACT.md` rules.
+- `run.json` keeps the run name, brief, slug, stop mode, change name, start and end times, the stop commit, `stoppedBy`, `driverStarted`, the planner, the sessions open at the end (id, name, status) and the limit. The source has no `stopCause`; `side` (`v2`, from `verify.json`) and `limit` (`null`, as in `u-v1`) were added to match `u-v1`'s extract.
+- `messages.jsonl` keeps time, key, `ok` and the text sent. The source records no `session` or `why` for `u-l2`, so those are absent. It holds five messages; the owner's hand-sent grant "yes" is not in it (`comparison.md`, Deviation 1).
+- No check-all or check-complete was run (documents only). No live run, nothing on Windows.
+
+## 4.2 `comparison.md` written
+
+`comparison.md` sets `u-l2` beside `u-v1` under C7a's frozen rows and measures, with every number tied to a file. Token figures give uncached, cached and total input separately. It states the two deviations: the grant was sent by the owner by hand outside the driver, and the workspace fixes (3.6 to 3.9) came after scoring and the scored run was not repeated.
+
+## 4.3 Summary for the owner (decides nothing)
+
+Read `comparison.md`. In short:
+- **Rows.** `u-l2` passes every row `u-v1` passes (K-1, K-3, A-1, A-2, A-3, S). K-2 fails on both sides and is the expected local-only effect. The grant check and D9's placement check pass.
+- **Cost.** Total input is 29,137,175 against 32,382,287 (-10.0%): uncached 466,839 against 653,135 (-28.5%), cached 28,670,336 against 31,729,152 (-9.6%). Higher on two classes: largest request +27.9%, first system prompts +2.6%.
+- **Open points.** O-1 reads 5 against 5 as scored, and 6 against 5 if the hand-sent grant is counted. D-5 failed (the completion worker was still idle at the end). The run scored K at `e47424943`; the later fixes were not run live in the comparison.
+- **The decision is the owner's, at Change Review's acceptance stop (D8), recorded in the owner's words in `findings.md`.** The three choices:
+  1. promote;
+  2. promote with a named premium, naming O1 and O2 as the paydown;
+  3. do not promote.

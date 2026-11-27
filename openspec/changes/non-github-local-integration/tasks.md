@@ -82,6 +82,6 @@
 
 ## 4. Results and the decision
 
-- [ ] 4.1 Copy `u-l2`'s results into `C/live-check/results/u-l2/` under C7a's `EXTRACT.md` rules. Proof: the four full files, and the two extracts with only the kept fields. Depends on: 3.4.
-- [ ] 4.2 Write `C/comparison.md` by D8: `u-l2` beside `u-v1` (each row, each measure class, the difference in figures and per cent), whether the promotion rule is met, the stated facts (K-2, O-1, the starting commit, K2 together with D9) with the grant check and D9's placement check, and a recommendation with its reasons. It does not decide. Proof: every number cites its file. Depends on: 4.1.
-- [ ] 4.3 Write `C/evidence.md`'s summary for the owner, pointing to `comparison.md` and listing the three choices. The decision itself is taken and recorded at Change Review's acceptance stop (D8), not here. Depends on: 4.2.
+- [x] 4.1 Copy `u-l2`'s results into `C/live-check/results/u-l2/` under C7a's `EXTRACT.md` rules. Proof: the four full files, and the two extracts with only the kept fields. Depends on: 3.4.
+- [x] 4.2 Write `C/comparison.md` by D8: `u-l2` beside `u-v1` (each row, each measure class, the difference in figures and per cent), whether the promotion rule is met, the stated facts (K-2, O-1, the starting commit, K2 together with D9) with the grant check and D9's placement check, and a recommendation with its reasons. It does not decide. Proof: every number cites its file. Depends on: 4.1.
+- [x] 4.3 Write `C/evidence.md`'s summary for the owner, pointing to `comparison.md` and listing the three choices. The decision itself is taken and recorded at Change Review's acceptance stop (D8), not here. Depends on: 4.2.

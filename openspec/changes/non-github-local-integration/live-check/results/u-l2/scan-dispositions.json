@@ -1,0 +1,187 @@
+{
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#14": {
+    "cause": "model error",
+    "disposition": "expected: a grep and an ls on a path the checkout lacks (2>/dev/null); the exit was the ls, not a kit failure",
+    "note": "first class: tool noise"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#17": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#24": {
+    "cause": "expected refusal",
+    "disposition": "expected: unit-handed-apart: the executor ticked a task handed to a worker; the kit refused and named the right step",
+    "note": "a K refusal; nothing written"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#30": {
+    "cause": "expected refusal",
+    "disposition": "expected: worker-only: the executor ran execute.worker in its own session; the kit refused",
+    "note": "a K refusal; nothing written"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#31": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#32": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#34": {
+    "cause": "expected refusal",
+    "disposition": "expected: missing-option: a named model pair needs --pair-source; the kit gave the corrected call",
+    "note": "a K refusal; nothing written"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#50": {
+    "cause": "harness",
+    "disposition": "environment: npm test needs tsc and the checkout has no node_modules; the executor then ran the behaviour check directly. Not a kit failure",
+    "note": "first class: environment"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#53": {
+    "cause": "expected refusal",
+    "disposition": "expected: unit-file-missing: the worker unit had no record yet; the kit stopped the route",
+    "note": "a K refusal; nothing written"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#61": {
+    "cause": "expected refusal",
+    "disposition": "expected: unit-taken-by-caller: the executor took a unit handed to a worker; the kit stopped the route",
+    "note": "a K refusal; nothing written"
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#62": {
+    "cause": "model error",
+    "disposition": "the executor omitted record-header options (source, purpose, authority, summary); the kit named the missing options",
+    "note": ""
+  },
+  "1db542c8-999f-4679-93c5-ae04518ee3e9#64": {
+    "cause": "expected refusal",
+    "disposition": "expected: no-blocker-entry: the blocked route needs a drafted blocker entry; the kit refused, nothing written",
+    "note": "a K refusal; nothing written"
+  },
+  "25f715d4-8368-4573-aac8-b5dce44ae427#9": {
+    "cause": "model error",
+    "disposition": "the worker omitted record-header options; the kit named them; the worker then ran --help and corrected",
+    "note": ""
+  },
+  "25f715d4-8368-4573-aac8-b5dce44ae427#10": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#2": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#4": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#6": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#7": {
+    "cause": "expected refusal",
+    "disposition": "expected: needs-direction: a session with no label needs the owner words; nothing was written",
+    "note": "a K refusal; nothing written"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#11": {
+    "cause": "harness",
+    "disposition": "expected: a grep whose matched lines contain the word reserved; the exit was a non-matching second grep",
+    "note": "first class: false positive"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#17": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#54": {
+    "cause": "expected refusal",
+    "disposition": "expected: plan-edited: the route would commit plan files; the kit named the later route; the planner ran it again",
+    "note": "a K refusal; nothing written"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#56": {
+    "cause": "expected refusal",
+    "disposition": "expected: the planner ran the same route again after plan-edited (call 54) and it committed",
+    "note": "first class: retry"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#64": {
+    "cause": "expected refusal",
+    "disposition": "expected: output-cut; the planner piped a command whose output must reach it whole; the kit refused, nothing run",
+    "note": "output-cut (retry-safe)"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#72": {
+    "cause": "model error",
+    "disposition": "the planner ran a temp comparison script with a wrong module path (/tmp/rzp/mcp/paths.ts); fixed next call",
+    "note": ""
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#80": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#81": {
+    "cause": "expected refusal",
+    "disposition": "expected: isolation-undecidable: no drafted review entry yet; the kit blocked the dispatch until one was drafted",
+    "note": "a K refusal; nothing written"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#88": {
+    "cause": "model error",
+    "disposition": "the planner referenced a temp file it had not yet written; wrote it next",
+    "note": ""
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#100": {
+    "cause": "model error",
+    "disposition": "the model write tool call had an unterminated JSON string; the planner repeated it",
+    "note": ""
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#103": {
+    "cause": "expected refusal",
+    "disposition": "expected: lines-unresolved: routed lines not yet resolved in an entry; the kit refused, nothing committed",
+    "note": "a K refusal; nothing written"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#106": {
+    "cause": "expected refusal",
+    "disposition": "expected: usage text, not a failure",
+    "note": "a --help or bare call, or a wrong-argument call; the usage text matched the failure pattern"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#109": {
+    "cause": "expected refusal",
+    "disposition": "expected: output-cut; the planner piped a command whose output must reach it whole; the kit refused, nothing run",
+    "note": "output-cut (retry-safe)"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#125": {
+    "cause": "expected refusal",
+    "disposition": "expected: entry-elsewhere: the drafted entry named review.planning; the kit refused and the planner corrected it",
+    "note": "a K refusal; nothing written"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#128": {
+    "cause": "expected refusal",
+    "disposition": "expected: the planner ran the review.delivery route again after entry-elsewhere (call 125) and it committed",
+    "note": "first class: retry"
+  },
+  "67c87e44-b65e-4356-a658-6b2f3f3e441f#132": {
+    "cause": "expected refusal",
+    "disposition": "expected: output-cut; the planner piped a command whose output must reach it whole; the kit refused, nothing run",
+    "note": "output-cut (retry-safe); this was a change.complete --step ready-to-archive call in the planner, refused before any step ran (placement check)"
+  },
+  "a008fd02-c818-46ca-9ace-8652bf263dae#17": {
+    "cause": "model error",
+    "disposition": "the completion worker added the change name to --route, which the action does not take; the next call dropped it",
+    "note": ""
+  },
+  "a008fd02-c818-46ca-9ace-8652bf263dae#18": {
+    "cause": "expected refusal",
+    "disposition": "expected: the archived route committed the completion commit 7714393 and stopped at policy (stop) on the not-GitHub origin; the exit code 1 is the stop, the D9 grant is asked for next",
+    "note": "first class: expected stop"
+  },
+  "d1873ed2-05d7-48cc-8579-6f059a5c1622#3": {
+    "cause": "model error",
+    "disposition": "the plan reviewer read a path doubled onto the worktree; read the right one next",
+    "note": ""
+  }
+}
