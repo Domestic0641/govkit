@@ -262,3 +262,10 @@ The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef1
 2. **"Explain first label rename issue?"** This answers decision 2. The planner owes an explanation; the rename's removal is not yet confirmed.
 3. **"Yes".** This answers decision 3. The test repository's main workspace `wks_7a67dbbc49a7fcc3` was renamed back from `idea reserved-zero-ports` to `paseo-remote-exec-v2` by the planner (`paseo workspace rename`), on 2026-11-27.
 4. **"And fable low doesn't need to rereview unless the plan is substantially different."** D10's revision for the review's detail findings goes to the build without a re-review, unless it changes substantially.
+
+### The owner's answers on the rename and the launch setting (2026-11-27)
+
+- **"1 yes".** Dropping the first-label rename (routing-adapter D5 (a)) is confirmed. This closes review 3.7r's Review Finding 10.
+- **"2 remove it now".** The `launch-approval` setting is removed from v2 in this change, as design D11.
+- **The owner's questions,** answered in the reply: how the agent tells a new idea from an existing one, and whether it asks before it creates sessions or workspaces. The answer adds to D10 that the yes to take on the target names the new session and its workspace.
+- **Review.** D11 makes the plan substantially different, so Fable 5.2 low re-reviews D10 and D11 (task 3.7r2), under the owner's rule given in the answers on the D10 plan review.

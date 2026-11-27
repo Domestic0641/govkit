@@ -193,53 +193,144 @@ Restorations of v1 that are not listed as divergences: the `worker` profile Defi
 
 ## D10. The planner starts in its target's own workspace (owner, 2026-11-27)
 
-**Source.** The owner's answers are in `plan-review.md`:
-- "b", in "The owner's answer on the 3.6a design review", brings the move into this change.
-- "No need to have the setting. This can be hardwired into the paseo adaptor", in "The owner's answers on D10".
+**Source.** The owner's answers in `plan-review.md`:
+- "b" brings the move into this change;
+- "No need to have the setting. This can be hardwired into the paseo adaptor";
+- "1 yes" drops the first-label rename;
+- "2 remove it now" removes the launch setting (D11).
+
+This D10 is revised for review 3.7r (`evidence/3.7r-plan-review.md`).
 
 **The intent.**
 - There is one planner session per idea or change, in a workspace the kit made for that target.
 - The owner's other sessions stay in the project's own workspace, which the kit never renames or archives.
 - Work reaches its workspace before anything is written.
 
-**The boundary.** The moment a session would become a target's planner (`sessions.planner-session`, "How a session becomes one") when the owner directs it to the target. That is the first planner action's start, before its label is stored and before any record is written: for example, `idea.intent` on a new idea, or `change.initiate` started directly.
+**How the target is chosen (unchanged, `routing.target`).**
+- An unlabelled session is READ-ONLY (`routing.focus`).
+- It takes a named target. Otherwise it reads the target from the conversation, or from the repository when there is one candidate. When the target is still ambiguous, it lists the candidates and recommends one.
+- It suggests an existing idea or change first, and never writes a competing one ("Existing target first").
+- A new target is created only after `target-creation-check`.
+- It takes a target only on the owner's yes (`routing.focus`, "Check before acting").
+- **New:** when the hand-off below will happen, the question that asks for that yes also says that the work will continue in a new planner session in the workspace `idea <slug>` (or `change <name>`), on the planner role's pair. The yes covers the launch (D11), and nothing else is asked.
+
+**The boundary.** The hand-off happens inside the action command of a planner action, started by a session that has no label. The order:
+1. the label check;
+2. the owner's direction;
+3. admission;
+4. the planner lookup under `claimPlanner`;
+5. the hand-off, in place of the label store.
+
+So an inadmissible action launches nothing, an open planner is refused with `planner-session-open` naming it, and nothing is written before the hand-off.
+
+The entry points are:
+- `start()` (`action.mjs:73`), for idea actions: `idea.intent`, `idea.research`, `idea.propose-sequence`, `change.propose` and `review.dispose --idea`;
+- `startChange()` (`action.mjs:150`), for change actions, including a planner replacement opened by hand.
 
 **The behaviour (Paseo adapter only).**
-1. The adapter decides whether the calling session's workspace is the target's own. That means a workspace the kit made for the target (`idea <slug>` or `change <name>`, or the target's `· worktree` workspace), found by the session's agent record.
-2. If it is, nothing changes: the session becomes the planner there.
-3. If it is not (normally the project's own workspace), the action does not store the label. Instead:
-   - It starts the planner with the general launcher: `osgk session start --profile planner --target "<target>"`. The launcher finds or makes the target's workspace, as today.
-   - The owner's message goes to the new planner word for word (`--task-file … --task-by owner`), with the action to run.
-   - The calling session prints one plain line to the owner, naming the new session, and stays where it is, with no label.
-   - Nothing is closed or moved.
-4. Launch approval follows `project.launch-approval`, as every launch does. Under `ask-on-escalation` none is needed. Under `always-ask` the session asks the owner first.
-5. There is no project setting. Another adapter (none is built) keeps today's behaviour: the session becomes the planner where it stands.
+1. **Only an unlabelled caller is tested.** A session whose label already names the target or its lineage never hands off. The launched planner therefore runs the action in place.
+2. **The own-workspace test.** The caller's workspace is the target's own when all of these hold:
+   - its agent record names a workspace;
+   - the workspace's project and `cwd` match the checkout or the change's worktree;
+   - its title is in the target's lineage: `idea <slug>`, `change <name>` or `change <name> · worktree`, for any name in `lineageOf`.
+3. **When it cannot be told.** If the agent record is unreadable, has no `workspaceId`, or the workspace list is unreadable, the command refuses with `workspace-unknown (owner-action)`, names the reason, and writes nothing.
+4. **The hand-off.** When the workspace is not the target's own, the command calls `launch.startRun` in-process (as `settleDestination` does, `action.mjs:748`):
+   - **Who and where:** profile `planner`, the target, the action, and the place from the target as today.
+   - **What it carries:** the owner's message, word for word, as the task (`--task-by owner`), taken from a new action option `--owner-message-file <f>`. It also records the owner's words as the planner label's direction (the new planner's first label write takes them from the packet), and `startedBy` is the calling session.
+   - **The launch's cover:** `--covered-by "<action> entered for <target>"`, the "Entering an action" act (D11).
+   - **Afterwards:** the caller prints one line naming the new session and its workspace, and says its turn ends. It stores no label and produces no card, facts or run block.
+5. **A refused or uncertain launch.** Each refusal is printed with its cause and its fix, and nothing is written:
+   - `host-memory`;
+   - `pair-unavailable` and `no-profile`;
+   - `place-not-registered`;
+   - `place-missing`.
 
-**What this replaces.**
-- The first-label rename (routing-adapter D5 (a): renaming the folder's workspace at a session's first label) is removed. The kit renames only a workspace it made: `idea <slug>` becomes `change <name>` at the planner's move (3.6a, correction 1).
-- Archive at close is unchanged from 3.6a. It covers only target-titled workspaces, never the folder's own workspace, and only when no agent record names the workspace.
+   An `uncertain` launch is reported as uncertain and never retried. A retry finds the planner through the lookup (step 4 of the boundary) and is refused, not duplicated.
+6. **Other adapters** (none is built) keep today's behaviour: the session becomes the planner where it stands.
 
-**Rule text.** `sessions.planner-session` "How a session becomes one" gains the exception. `session start`'s placement sentence (`framework.md:5215`) is corrected as 3.6a's design review found. Trace rows are added for both.
+**Removed:**
+- **The first-label rename** (routing-adapter D5 (a)): `workspaceRename`'s first-write branch, its cases, and the `prev` passing that only the first write used.
+- **`workspaceOfFolder`'s fallback** for a lone target-titled workspace stays only to tolerate workspaces an earlier kit renamed. It is documented as such.
+- **What remains:** the kit renames only a workspace it made, from `idea <slug>` to `change <name>` at the planner's move (3.6a, correction 1). Archive at close is unchanged from 3.6a.
+
+**Rule text, all corrected with trace rows:**
+- `sessions.planner-session`: "How a session becomes one", and the sentence on a session the owner opens for a fresh context (`framework.md:1897`), which gains the exception;
+- `session start`'s placement sentence (`:5215`), and the sentence on a hand-opened session's reference (`:5179`);
+- `session-label`: "An action command writes the GOVERNED label when admission passes" (`:5344`);
+- the "Entering an action" row (`:2031`);
+- `docs/harness-adapters.md` L3 and L7, and the adapter's code comments.
+
+3.7's proof includes a search for "first written", "opened by hand" and "takes the target's title".
 
 **Cases (no model), each failing before the build:**
-- a session in the folder's own workspace that starts `idea.intent` launches a planner in `idea <slug>` and stores no label of its own;
-- a session already in the target's workspace becomes the planner in place;
-- `always-ask` asks before the launch;
-- a launch failure leaves nothing written and names the cause;
-- the first-label rename no longer happens.
+1. A caller in the project's own workspace starting `idea.intent` launches a planner in `idea <slug>`, with the owner's words, and stores no label.
+2. A caller already in the target's workspace, or in its lineage's, becomes the planner in place.
+3. A labelled planner never hands off.
+4. An unreadable or missing agent record or `workspaceId` gives `workspace-unknown`.
+5. An open planner gives `planner-session-open` and launches nothing.
+6. An inadmissible action launches nothing.
+7. Each launch refusal writes nothing.
+8. An `uncertain` launch followed by a retry gives no second planner.
+9. A change action from an unlabelled session, both from the primary checkout and from the worktree.
+10. Another adapter labels in place.
+11. A non-planner action, and `session-label set`, rename nothing.
+12. The first-label rename no longer happens.
+13. A title-only start after the removal.
 
-**Known limits, recorded rather than built:**
-- The owner moves to another session at the first action. The hand-off carries only the owner's words, and the new planner reads everything else from the repository.
-- A workspace kept at the planner's close stays until the owner archives it (3.6a design review, Review Finding 3).
-- Kit-made workspaces are recognised by title. A lasting identity for them is new scope (Review Finding 2).
+**Known limits (recorded):**
+- **Context.** Only the owner's last message crosses at the hand-off. Earlier conversation in the calling session is not carried.
+- **Model.** The new planner runs on the planner role's pair, not the calling session's model.
+- **Kept workspaces.** A workspace kept at the planner's close stays until the owner archives it.
+- **Identity by title.** Kit-made workspaces are identified by title, project and folder. A workspace an earlier kit renamed must be renamed back by hand, as was done for T's main workspace on 2026-11-27.
+- **Non-planner actions** in the project's own workspace label in place.
 
-**Live proof (amends "The owner's answer on the live tests for 3.6a"):**
-- **Test 3 becomes:** an idea started in the project's own workspace hands over to `idea <slug>`, and then runs to its change and through completion. The project's own workspace is unchanged throughout, and no stray workspace appears.
-- **Tests 1 and 2 stay,** with the design review's additions:
+**Live proof (amends "The owner's answer on the live tests for 3.6a").** First, check that `~/Dev/alpha-notes`'s own workspace carries no target title.
+- **Test 3:** an idea started in the project's own workspace hands over to `idea <slug>` after the yes. It then runs to its change and through completion. Check that:
+  - exactly one labelled planner exists for the target;
+  - the calling session stays unlabelled;
+  - a second "start this idea" from the calling session is refused with the planner named;
+  - the project's own workspace id and title are unchanged;
+  - no stray workspace appears.
+- **Tests 1 and 2 keep their checks**, with the 3.6a design review's additions:
   - test 2 fixes the close order and covers both orders;
-  - the project's own workspace id and title are checked at the end;
-  - a title-only start runs after the rename;
-  - the workspaces are counted after the planner's close.
+  - the workspace count is checked after the planner's close;
+  - a title-only start is made after the rename;
+  - a planner replacement opened by hand for a change after its planner closed.
+
+## D11. Launches are automatic within the approved pairs: the `launch-approval` setting is removed (owner, 2026-11-27)
+
+**Source.** The owner's words: "Can we get rid of that setting in kit v2. It shoukd auto orchestrate sessions wirhjn approved model selections". Then: "2 remove it now".
+
+**The behaviour.** v2 keeps only today's `ask-on-escalation` behaviour, as the one fixed rule:
+- **A covered launch starts without asking.** It is covered by an owner act in the table (`sessions.launches`, "Who approves which launch"; `LAUNCH_ACTS`), such as a route, an action entered, the acceptance yes or a plan.
+- **The pair comes from the plan, the orchestration, the owner's words or the role** in `model-roles.yaml`, unchanged. An unavailable pair still stops the launch and is never substituted.
+- **The owner is asked only before an escalation:**
+  - a stronger pair than the one named;
+  - a session outside any route that no request, plan or orchestration names.
+- **When a limit stops a start** (memory, an unavailable pair, a place), it is reported with the packet, as today.
+
+**Removed:**
+- the setting `launch-approval` and its values `always-ask` and `always-external`;
+- the fact `project.launch-approval` (`framework.md:4434`);
+- the "launch setting" paragraph (`:2035-2041`);
+- `launch-external`;
+- `launchDecision`'s branches for the removed values;
+- `model-roles` reading and printing of the key;
+- the cases for the removed values.
+
+The files: `bin/lib/session-ops.mjs`, `bin/lib/model-roles.mjs`, `bin/model-roles.mjs`, `bin/session.mjs`, `bin/action.mjs`, `bin/test-env.mjs` and the checks. The approval line in packets and records says what covered the launch: `covered by: <act>`.
+
+**An existing project's file.** A `model-roles.yaml` that still has `launch-approval` is accepted. The key is ignored, with one printed note ("launch-approval is no longer used; launches follow the owner acts"), so existing projects and C7a's frozen overlay keep working.
+
+**Rule text:** the paragraph and the fact are removed, and the rows that cite them are corrected (`sessions.launches`, "Record the approval once" and its trace). `--approval` stays, for an escalation's yes and a session outside a route.
+
+**Cases:**
+- a covered launch starts without an approval;
+- an escalation is refused without one;
+- a file with the old key loads with the note;
+- `always-external` and `always-ask` no longer exist (an unknown value is ignored with the same note).
+
+**Not changed:** authority. No launch implies an approval of meaning, an acceptance or a publication.
 
 ## Risks
 
