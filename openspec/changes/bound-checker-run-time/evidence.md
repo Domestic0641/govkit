@@ -3,6 +3,49 @@
 Recorded by Change Execute against the stable reviewed plan (Plan Review round
 2, commit 32923daa5). Acceptance stays with Change Review and the owner.
 
+## Change Review round 1 corrections (findings 1–5)
+
+Round 1 (recorded at commit 0c67bd993, reviewing delivery f69effddc) returned
+five findings. All five are corrected here inside the reviewed plan; the
+sections below carry the new proof, and Change Review round 2 decides whether
+the delivery is stable.
+
+- **Finding 1 — the task 2.3 evidence did not match its logs.** Re-recorded on
+  a two-unit detached run (`evidence/detach-status-progress.log`). The old
+  `status-ended.log`, `detach-second.log`, `detach-start.log`,
+  `status-waiting.log` and `detach-status-notes.txt` recorded a one-unit
+  `trace` run and are deleted; `status-waiting.log` is re-recorded from the
+  new run that proves the waiting state.
+- **Finding 2 — time spent waiting for the lock counted against the 15-minute
+  run limit.** `runTimer` is now armed after `acquireHostTestLock()` returns,
+  so the bound covers the hold only (`openspec-kit2/bin/check-all.mjs`). Proof:
+  `evidence/run-limit-vs-wait.log`. Design D6, the usage comment and the README
+  bin row now say the wait is not counted and has no limit of its own.
+- **Finding 3 — the limits killed only the direct child.** Every unit now runs
+  in its own process group (`spawn(..., {detached: true})`), and both limits —
+  and SIGINT/SIGTERM — kill the group (`killUnit`). The task 2.4 stub now
+  starts a grandchild; both limits leave it gone
+  (`evidence/limits-grandchild.log`).
+- **Finding 4 — the run-time target was missed.** Re-measured once after the
+  fixes on a quiet host: 325.1 s at load 2.39, still over the 240 s threshold.
+  The reconsideration note applies and the owner decides at acceptance.
+- **Finding 5 — `failed` changed meaning at the end.** The final `status.json`
+  write now records the failed-unit count, as the running updates do, and
+  counts the units a timeout left unrun. Proof:
+  `evidence/failed-unit-count.log` — two failing units of one checker leave
+  the summary at "1 checker(s) failed" and the status at `"failed": 2`, and a
+  timed-out run with one killed and two unrun units records `"failed": 3`.
+
+The text this round revised went through the same-context rewrite before
+validation: design D6, tasks 2.4, the README bin row, the usage comment at the
+top of `check-all.mjs`, and this evidence file. Reader: a maintainer or an
+agent deciding what to run and what the records prove. Design D6 and tasks 2.4
+are materially simplified — the 15-minute bound now says what it covers, and
+the stub's job is one sentence. The README bin row and the usage comment are
+substantially retained: they must stay exact about flags, limits, process
+groups, exit codes and exceptions, so the new clauses are the only change. No
+target is unresolved.
+
 ## Task 1.1 — unit boundary and the D1 audit
 
 Checkers with groups, from their own source (`await group(N, …)` or
@@ -61,64 +104,90 @@ ends: `test-rules: waiting for the host test lock held by … (change/bound-chec
 then `test-rules: waited 40 s for the host test lock`
 (`evidence/lock-waiter.log`).
 
-Unit limit, with a stub checker copied to a temporary directory (never
-committed) and the limit lowered through `OSGK_CHECK_ALL_UNIT_LIMIT`:
+Each unit leads its own process group, so a limit ends the unit and the
+processes it started, and the run limit starts when the lock is taken, so the
+wait for the lock is not part of the 15 minutes (findings 2 and 3, Change
+Review round 1).
+
+Unit limit, with a stub checker in a temporary kit copy (never committed) that
+starts a grandchild and sleeps, and the limit lowered through
+`OSGK_CHECK_ALL_UNIT_LIMIT` (`evidence/limits-grandchild.log`):
 
 ```
-FAIL stub         2.0 s  exit 1
-       FAIL timed out after 1 s
-       FAIL timed out after 1 s
+stub      ok  1. stub start; grandchild 2365421
+stub      FAIL timed out after 5 s
+
+--- summary
+FAIL stub         5.0 s  exit 1
+       FAIL timed out after 5 s
        FAIL group 1 of stub printed no result line (mistyped or removed?)
-       FAIL group 2 of stub printed no result line (mistyped or removed?)
-exit 1
-LOCK_FREE
+slowest units: stub:1 5.0 s
+total 5.0 s on 4 cores at load 0.57, 1 checker(s) failed
 ```
 
-Run limit, same stub with `OSGK_CHECK_ALL_RUN_LIMIT=2` and the unit limit left
-at 600 s:
+After the run grandchild 2365421 was gone (`kill -0`) and
+`flock -n /tmp/host-test.lock true` succeeded.
+
+Run limit, the same stub with `OSGK_CHECK_ALL_RUN_LIMIT=2` and the unit limit
+left at 600 s:
 
 ```
-       FAIL killed by SIGKILL
+stub      ok  1. stub start; grandchild 2365517
+stub      FAIL killed by SIGKILL
 FAIL the run timed out after 2 s; the lock was released
-exit 1
-LOCK_FREE
+total 2.0 s on 4 cores at load 0.55, 1 checker(s) failed
 ```
 
-`LOCK_FREE` is `flock -n /tmp/host-test.lock true` straight after each run: both
-limits release the lock. The stub and the kit copy were removed afterwards.
+Grandchild 2365517 was gone afterwards and the lock was free.
 
 ## Task 2.3 — detach and status
 
-While the detached `complete:10,12` run was waiting on the host lock, a second
-`--detach` reported it and started nothing:
+Re-recorded on a two-unit run (Change Review round 1 finding 1: the earlier
+record showed a one-unit `trace` summary). While the detached `complete:10,12`
+run was going, `--status` reported progress, a second `--detach` reported it
+and started nothing, and the run then ended with its summary
+(`evidence/detach-status-progress.log`):
 
 ```
-check-all: a run is already going (pid 2012023); started nothing
-waiting for lock 0/1 units, 0 failed, 2 s
-```
+check-all: started in the background (pid 2374856)
+  log:    /home/ubuntu/.cache/osgk-check-all/445d0155a8dc/run.log
+  follow: …/openspec-kit2/bin/check-all.mjs --status
+running 1/2 units, 0 failed, 56 s
+check-all: a run is already going (pid 2374856); started nothing
+running 1/2 units, 0 failed, 56 s
 
-`--status` showed progress and then the final summary
-(`evidence/status-waiting.log`, `evidence/status-ended.log`):
-
-```
-running 0/2 units, 0 failed, 20 s
-running 1/2 units, 0 failed, 60 s
 --- summary
-ok   complete   131.8 s
-slowest units: complete:12 80.0 s, complete:10 51.7 s
-total 80.1 s on 4 cores at load 3.09, no failures
+ok   complete   134.5 s
+slowest units: complete:12 79.9 s, complete:10 54.7 s
+total 79.9 s on 4 cores at load 1.65, no failures
 ```
+
+Both `--status` calls and the second `--detach` exited 0. `0/2` is the line
+before the first unit finished, `1/2` the progress line the finding asked
+for, and the summary is the one that run printed.
 
 ## Task 2.4 — the lock, both limits
 
-Recorded under task 2.2: the waiting line and the 40 s wait, `waiting for lock`
-in `--status` while the detached run waited, the unit limit's `timed out after
-1 s` line, the run limit's `timed out after 2 s`, and `LOCK_FREE` after each.
-Limitations: the limits were checked at 1 s and 2 s, not at 600 s and 15
-minutes; the paths are the same ones the real limits use.
+Recorded under task 2.2: the waiting line and the 40 s wait
+(`evidence/lock-waiter.log`), the unit limit's `timed out after 5 s` with the
+unit's grandchild gone, the run limit's `timed out after 2 s` with its
+grandchild gone, and the lock free after each
+(`evidence/limits-grandchild.log`). A detached run waiting for the lock shows
+`waiting for lock 0/1 units, 0 failed, 0 s` in `--status`
+(`evidence/status-waiting.log`); it waited 20 s and then passed in 22.0 s in
+all.
+
+Limitations: the limits were checked at 5 s and 2 s, not at 600 s and 15
+minutes; the code paths are the same ones the real limits use.
+
+Finding 2's proof that the wait is not counted is
+`evidence/run-limit-vs-wait.log`: a 7 s wait followed by a 2.2 s `framework`
+unit under a 4 s run limit passed, and with the limit at 2 s the unit was
+stopped after the wait instead.
 
 ## Task 3.1 — the full run
 
+First measurement, at the delivery and before the round 1 corrections:
 `node openspec-kit2/bin/check-all.mjs --detach`, followed with `--status`, on
 a quiet host (load 2.82 at the start, 4 cores). 107 units, no failures,
 405.3 s wall (`evidence/full-run.log`):
@@ -137,19 +206,40 @@ slowest units: interface 145.8 s, complete:17 86.2 s, complete:12 84.7 s, sessio
 total 405.3 s on 4 cores at load 2.82, no failures
 ```
 
-Against the baseline: 519 s before, 405 s now, and it is startable and
-followable from an agent session.
+Re-measured once after the corrections, as Change Review round 1 finding 4
+asks: load 2.39 at the start, 4 cores, 107 units, no failures, 325.1 s wall
+(`evidence/full-run-after-fixes.log`):
+
+```
+ok   actions    250.3 s
+ok   complete   385.7 s
+ok   execute     59.2 s
+ok   framework    2.7 s
+ok   interface  132.0 s
+ok   records    115.0 s
+ok   server       0.6 s
+ok   session    176.5 s
+ok   trace        0.6 s
+slowest units: interface 132.0 s, complete:12 93.3 s, complete:17 90.7 s, session:12 63.6 s, execute 59.2 s
+total 325.1 s on 4 cores at load 2.39, no failures
+```
+
+Against the baseline: 519 s before the change, 405 s at the delivery, 325 s
+after the corrections, and it is startable and followable from an agent
+session.
 
 **Over the 240 s target.** The design's reconsideration note applies, and it
 sends the remaining cost to the roadmap decision named in the proposal
-(per-group budgets or cheaper single groups); it is not widened here. Two
+(per-group budgets or cheaper single groups); it is not widened here, and the
+owner decides at acceptance whether the partial time outcome is enough. Two
 observed causes are recorded for that decision:
 
-- Single groups are still long: check-complete 17 (86 s), 12 (85 s), the
-  whole `interface` unit (146 s) and `session:12` (78 s) set the floor.
-- The load at the start was 2.82, but the host carried other agent sessions
-  during the run (load 3.99 when it ended), so some unit times are inflated
-  against the 2026-11-27 planning figures.
+- Single groups are still long: the whole `interface` unit (132 s),
+  check-complete 12 (93 s) and 17 (91 s) and `session:12` (64 s) set the
+  floor.
+- Even at load 2.39 at the start, the host carried other agent sessions during
+  the run, so some unit times are inflated against the 2026-11-27 planning
+  figures.
 
 ## Task 1.1 — proof: one result line per group
 
@@ -241,13 +331,19 @@ as the task describes.
 The plan adds no new tests: check-all is the runner, and the runs recorded
 above exercise every new path. Run against the delivery:
 
+Re-run against the corrected code, one run at a time:
+
 | Check | Command | Result |
 | --- | --- | --- |
-| whole units still run, and the runner end to end | `node openspec-kit2/bin/check-all.mjs trace framework` | `ok framework 2.5 s`, `ok trace 0.5 s`, `total 2.6 s on 4 cores at load 2.41, no failures` |
-| per-group units of other grouped checkers, `--jobs` taken | `node openspec-kit2/bin/check-all.mjs actions:12 session:22 --jobs 1` | `ok actions 0.2 s`, `ok session 2.1 s`, no failures |
+| whole units still run, and the runner end to end | `node openspec-kit2/bin/check-all.mjs trace framework` | `ok framework 2.2 s`, `ok trace 0.5 s`, `total 2.2 s on 4 cores at load 1.56, no failures` |
+| per-group units of other grouped checkers, `--jobs` taken | `node openspec-kit2/bin/check-all.mjs actions:12 session:22 --jobs 1` | `ok actions 0.2 s`, `ok session 2.0 s`, no failures |
 | a group list on a whole-only checker is refused | `check-all interface:2` | exit 2, `interface runs whole: its group 9 checks the output of every other group` |
 | a group list on a checker without groups is refused | `check-all framework:1` | exit 2, `framework has no group subset; run it whole` |
 | an unknown checker and a bad `--jobs` are refused | `check-all nope`, `check-all --jobs 0` | exit 2 each, naming the checkers or the flag |
+| the unit limit ends the unit and its grandchild | `OSGK_CHECK_ALL_UNIT_LIMIT=5 node bin/check-all.mjs stub` (temporary kit copy) | `FAIL timed out after 5 s`; grandchild gone; lock free |
+| the run limit ends the unit and its grandchild | `OSGK_CHECK_ALL_RUN_LIMIT=2 node bin/check-all.mjs stub` | `FAIL killed by SIGKILL`, `FAIL the run timed out after 2 s`; grandchild gone; lock free |
+| the lock wait is outside the run limit | 7 s held lock, then `OSGK_CHECK_ALL_RUN_LIMIT=4 node bin/check-all.mjs framework` | `waited 7 s for the host test lock`, then `ok framework 2.2 s`, `total 9.6 s`, no failures |
+| the full set passes after the corrections | `node bin/check-all.mjs --detach` on a quiet host | 107 units, no failures, `total 325.1 s on 4 cores at load 2.39` |
 | the change validates | `openspec validate bound-checker-run-time --strict` | `Change 'bound-checker-run-time' is valid` |
 
 The full declared pre-integration check was not run here: Change Complete runs

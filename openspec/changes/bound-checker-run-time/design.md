@@ -126,7 +126,11 @@ Bounds (owner decision A, Plan Review round 1): each unit is killed after
 600 s, which matches the 600 s check timeout in `docs/testing.md`, and is
 reported as `FAIL ... timed out after 600 s`. The whole run is stopped after
 15 minutes: running units are killed and the summary is printed. In both
-cases the lock is released and the run fails. Holding one lock across
+cases the lock is released and the run fails. Each unit leads its own process
+group, so a limit ends the unit and the processes it started, not only the
+direct child; stopping the runner ends them the same way. The 15-minute bound
+covers the hold: it starts when the lock is taken, so the wait for the lock is
+not counted against it and has no limit of its own. Holding one lock across
 concurrent units departs from the kit's "releases the lock between groups"
 rule. The owner approved that departure because the units run at the same
 time and the limits keep the hold bounded. A second run

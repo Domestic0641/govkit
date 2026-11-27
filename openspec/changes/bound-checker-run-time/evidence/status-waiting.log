@@ -1,1 +1,12 @@
-waiting for lock 0/1 units, 0 failed, 2 s
+check-all: started in the background (pid 2524416)
+  log:    /home/ubuntu/.cache/osgk-check-all/445d0155a8dc/run.log
+  follow: node /home/ubuntu/.paseo/worktrees/2zzjpg1o/bound-checker-run-time/openspec-kit2/bin/check-all.mjs --status
+detach exit 0
+--- status while waiting ---
+waiting for lock 0/1 units, 0 failed, 0 s
+--- status at the end ---
+
+--- summary
+ok   framework    2.6 s
+slowest units: framework 2.6 s
+total 22.0 s on 4 cores at load 3.39, no failures

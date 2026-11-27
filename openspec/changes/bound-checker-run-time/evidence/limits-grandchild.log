@@ -1,0 +1,25 @@
+# Unit limit: the stub unit starts a grandchild and sleeps past a 5 s limit.
+# command: STUB_GRANDCHILD_FILE=… OSGK_CHECK_ALL_UNIT_LIMIT=5 node bin/check-all.mjs stub
+stub      ok  1. stub start; grandchild 2365421
+stub      FAIL timed out after 5 s
+
+--- summary
+FAIL stub         5.0 s  exit 1
+       FAIL timed out after 5 s
+       FAIL group 1 of stub printed no result line (mistyped or removed?)
+slowest units: stub:1 5.0 s
+total 5.0 s on 4 cores at load 0.57, 1 checker(s) failed
+# grandchild 2365421 gone after the run: GRANDCHILD_GONE; flock -n /tmp/host-test.lock true: LOCK_FREE
+
+# Run limit: the same stub with the unit limit left at 600 s and OSGK_CHECK_ALL_RUN_LIMIT=2
+stub      ok  1. stub start; grandchild 2365517
+stub      FAIL killed by SIGKILL
+
+--- summary
+FAIL stub         2.0 s  exit 1
+       FAIL killed by SIGKILL
+       FAIL group 1 of stub printed no result line (mistyped or removed?)
+slowest units: stub:1 2.0 s
+FAIL the run timed out after 2 s; the lock was released
+total 2.0 s on 4 cores at load 0.55, 1 checker(s) failed
+# grandchild 2365517 gone after the run: GRANDCHILD_GONE; flock -n /tmp/host-test.lock true: LOCK_FREE

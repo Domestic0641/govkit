@@ -47,9 +47,10 @@ core count).
   `check-all framework` prints the waiting line and starts only after the
   first ends, and `--status` of a detached waiting run shows
   `waiting for lock`. The unit time limit is shown with a stub checker
-  copied to a temporary directory (not committed) that sleeps past a limit
-  lowered through an environment variable used only for this proof; record
-  the `timed out` line and that the lock was released.
+  copied to a temporary directory (not committed) that starts a grandchild
+  and sleeps past a limit lowered through an environment variable used only
+  for this proof; record the `timed out` line, that the grandchild is gone
+  and that the lock was released.
 
 ## 3. Full run (outcome)
 

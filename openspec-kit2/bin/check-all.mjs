@@ -8,7 +8,8 @@
 //   --jobs is the most units at once, by default the number of cores; units start longest first by the times the
 //   previous run saved. --detach starts the run in the background and returns at once, its log and status file in
 //   ~/.cache/osgk-check-all/<key>/; --status prints its progress, or its final summary after it ends.
-//   One run at a time: the run holds the host test lock, a unit is stopped after 600 s and the run after 15 minutes.
+//   One run at a time: the run holds the host test lock, a unit is stopped after 600 s and the run after 15 minutes
+//   of holding it (waiting for the lock is not counted); a limit stops the unit and the processes it started.
 import {readdirSync, readFileSync, writeFileSync, mkdirSync, renameSync, openSync, closeSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -146,6 +147,12 @@ const units = selected.flatMap(unitsFor).sort((a, b) => {
 // left off where it measured no gain (the CPU-bound groups) and where the checker needs WebAssembly (check-server uses fetch).
 const JITLESS = new Set(['actions', 'execute']);
 const running = new Set(); // the units' processes, so the run limit can stop them
+// Each unit runs in its own process group (spawn's `detached`), so a limit kills the unit and everything it started,
+// not just the direct child (design D6).
+function killUnit(p) {
+  try { process.kill(-p.pid, 'SIGKILL'); }
+  catch { try { p.kill('SIGKILL'); } catch { /* already gone */ } }
+}
 function runUnit(u) {
   const args = [...u.checker.args];
   if (u.group !== null) args.push((SUBSET[u.checker.name] ?? (n => String(n)))(u.group));
@@ -153,10 +160,10 @@ function runUnit(u) {
     const start = Date.now();
     let last = start, buf = '';
     const lines = []; // {text, group, secs} — secs is set on a result line: time since the previous result line
-    const p = spawn(process.execPath, [...(JITLESS.has(u.checker.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: KIT});
+    const p = spawn(process.execPath, [...(JITLESS.has(u.checker.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: KIT, detached: true});
     running.add(p);
     let timedOut = false;
-    const timer = setTimeout(() => { timedOut = true; try { p.kill('SIGKILL'); } catch { /* already gone */ } }, UNIT_LIMIT_MS);
+    const timer = setTimeout(() => { timedOut = true; killUnit(p); }, UNIT_LIMIT_MS);
     const take = chunk => {
       buf += chunk;
       let nl;
@@ -243,16 +250,23 @@ try { ({acquireHostTestLock} = await import(new URL('../../scripts/host-test-loc
 catch { console.error('check-all: warning: the host test lock helper was not found; running without it'); }
 let releaseLock = () => {};
 let runTimedOut = false;
-const runTimer = setTimeout(() => {
-  runTimedOut = true;
-  for (const p of running) { try { p.kill('SIGKILL'); } catch { /* already gone */ } }
-}, RUN_LIMIT_MS);
 if (acquireHostTestLock) {
   if (reporting) writeStatus({state: 'waiting for lock'});
   const lock = await acquireHostTestLock({cwd: KIT});
   releaseLock = () => lock.release();
   if (reporting) writeStatus({state: 'running'});
 }
+// A unit leads its own process group (spawn's `detached`), so stopping the runner also stops its units.
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => {
+  for (const p of running) killUnit(p);
+  releaseLock();
+  process.exit(130);
+});
+// The run limit starts when the hold does (design D6): waiting for the lock is not part of the 15 minutes.
+const runTimer = setTimeout(() => {
+  runTimedOut = true;
+  for (const p of running) killUnit(p);
+}, RUN_LIMIT_MS);
 
 let next = 0;
 await Promise.all(Array.from({length: Math.min(workers, parallel.length)}, async () => {
@@ -312,5 +326,8 @@ if (runTimedOut) {
 }
 out.push(`total ${((Date.now() - t0) / 1000).toFixed(1)} s on ${cores} cores at load ${load.toFixed(2)}, ${bad ? `${bad} checker(s) failed` : 'no failures'}`);
 console.log(out.join('\n'));
-if (reporting) writeStatus({state: 'ended', endedAt: new Date().toISOString(), exitCode: bad ? 1 : 0, summary: out.join('\n'), finished: results.length, failed: bad});
+// `failed` counts units throughout, as it does while the run goes (design D3); `bad` counts checkers (the summary above).
+const failedUnits = results.filter(r => !unitOk(r)).length
+  + (runTimedOut ? units.filter(x => !results.some(r => r.unit === x)).length : 0);
+if (reporting) writeStatus({state: 'ended', endedAt: new Date().toISOString(), exitCode: bad ? 1 : 0, summary: out.join('\n'), finished: results.length, failed: failedUnits});
 process.exit(bad ? 1 : 0);
