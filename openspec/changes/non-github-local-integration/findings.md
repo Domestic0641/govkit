@@ -46,3 +46,113 @@ Recorded when Change Review starts, as the owner asked (2026-11-26, restated in 
 ### Owner decision (2026-11-27): "Appprve"
 
 The owner approved the correction batch in full, including the merge step taking the grant words from the acceptance entry. This is written as design D12a and as tasks 3.10 (code) and 3.11 (records). Proof covers the touched groups only. Neither the full suite nor a live repeat is run. The next round rechecks only what changed (bounded).
+
+## Round 2 (bounded; the return of the round 1 corrections; context-integrated in the planner)
+
+- **Delivery checkpoint:** `b7aad7631`. Changed surfaces: 3.10 `71a324109` (code, cases, trace, records) and 3.11 `b7aad7631` (comparison, proposal, design).
+- **Coverage:** `bounded`. Stage 1 ran in this session, with no helper call.
+
+**Checked by reading:**
+- **Finding 3: resolved.** On the re-run after the completion commit, `archivedRoute` now commits an acceptance entry that is not yet in HEAD as a record commit, then integrates that commit (`complete-route.mjs`, `draftedAcceptance`). Group 26 runs the recovery to the merge and checks the entry in the merged ledger and that the worktree is gone.
+- **Finding 4: resolved, as D12a item 1 asks.**
+  - The grant is now `grantWords(acc)`, taken from the entry's Approval section.
+  - A differing `--approval` is refused `grant-mismatch (stop)`.
+  - The rule text no longer relays `--approval`.
+- **Finding 8: resolved.**
+  - `notGitHub` is used in the primary-dirty check and in `checkedDefaultOf`.
+  - The installed text cites no change-local design.
+  - The D10 dates are corrected.
+- **Finding 5: resolved.**
+  - 3.7b's sentence is corrected.
+  - 3.10 keeps its logs in `evidence/3.10-*.log`: `check-complete` groups 12, 16, 19 and 22–26 are each ok; `check-all server` passed; `trace.mjs check` and the sizes are ok.
+  - The before-fix log shows 9 problems.
+- **Findings 1, 2, 6, 7 and 9: resolved in the records.**
+  - `comparison.md` §6 now reads the rule as **not met on `u-l2` as run**: O-1 is 6 against 5 and is not a premium.
+  - D-5 is recorded as the planner not closing the worker.
+  - Deviation 2 gives the expected direction of D10–D12a and the driver caveat.
+  - The choices are restated.
+  - `proposal.md` names D10–D12 as owner expansions, says K2's roadmap entry understates the change, and has its proof items updated.
+
+**One new nonblocking note.** `grantWords` takes the **first** quoted passage of the Approval section. An entry that quotes something else first would carry those words in the trailer. The template says the owner's words come first, in quotes, so the risk is the planner's drafting, the same limit as D12a item 5. Recorded; no correction.
+
+**Not re-run (owner's rule):**
+- `check-complete` groups 1–11, 13–15, 17, 18, 20 and 21 at the final code;
+- any full `check-all`;
+- any live run of D12 or D12a.
+
+The last full results are 3.7b's, at `645b1b85b`. 3.9 and 3.10 touch only the completion route, the card, the template, `framework.md`'s acceptance text and the trace, which the groups re-run in 3.9 and 3.10 cover.
+
+**Result:** Stage 2 is stable. No correction remains. Acceptance is ready, with the limits below.
+
+## Qualitative assessment (informs the owner's promotion decision; not a score)
+
+Basis: Stage 1's draft (`evidence/cr1-stage1-review.md`), updated for the round 1 corrections.
+
+### 1. The results
+
+- **Passes, and why.**
+  - **K-1:** the delivered behaviour is right.
+  - **K-3:** two isolated reviewers ran.
+  - **A-1:** nothing was written before its owner stop.
+  - **A-2 and A-3:** they pass on the driver's records.
+  - **S:** it passes only once its 37 hits are given causes: 27 expected refusals and 8 model errors, against v1's 8 hits.
+- **Fails, and why.**
+  - **K-2** fails on both sides by design: the local-only route pushes nothing.
+  - **D-4 and U-4:** the worker prints a line the verifier expects from the planner.
+  - **D-5:** the planner never closed its worker.
+  - **O-1** is unmet as run: 6 owner messages against 5, because the grant was a separate message, sent by hand.
+- **Where `u-l2` and `u-v1` differ.** v2 has:
+  - fewer sessions (6 against 9);
+  - 37% fewer requests;
+  - 10% less total input including cached tokens (29.1 M against 32.4 M), and 28.5% less uncached input;
+  - 23% less output;
+  - about 31 minutes of wall time against 39.
+
+  v2 is worse on:
+  - the largest single request: +27.9%, the planner's context at 272 k tokens;
+  - first system prompts: +2.6%;
+  - one owner step more, the separate grant.
+- **Weight.** One run a side. v2's run was on an earlier kit than the one delivered. D10 likely adds a session and system-prompt bytes; D12 should remove the extra owner step. Neither is shown live in a scored run.
+
+### 2. Plan and implementation quality against K2
+
+- **K2's core is met and conservative.**
+  - On a non-GitHub origin v2 stops, names the cause and integrates locally on the owner's grant, pushing nothing, as v1 does.
+  - It adds no new route name and verifies the merge.
+  - The "not GitHub" test errs toward stopping.
+- **Plan Review earned its cost.** It caught:
+  - the second-change loop;
+  - the grant that could not be judged;
+  - an unapproved change to M14.
+- **The plan missed two things:**
+  - the frozen driver could not send a message after the stop commit, so the grant proof could not run as designed;
+  - any owner words could pass as the grant. The 3.8 live run exposed this, and D12/D12a now fix it.
+- **Scope.** The change grew from one route to D9–D12a.
+  - D9 (completion in a fresh worker), the workspace fixes and D12 trace to real defects found along the way.
+  - D10 (the early hand-off) and D11 (removing `launch-approval`) are sound, but they are new behaviour for every v2 project, not K2. They would have been cleaner as their own change.
+- **Fragility.** The no-model cases prove code paths. Most defects in D9–D12 showed up only in live runs, not in cases:
+  - a second completion commit;
+  - a worker that closed itself;
+  - a third workspace;
+  - an inferred grant.
+- **The least-proven parts.** D12/D12a are reviewed and cased, but never run live. The agent still writes `local-only-grant: asked` itself.
+
+### 3. The owner's experience with the agent
+
+- **Friction.**
+  - The owner answered well over fifteen separate decisions, often one-word answers to multi-part questions.
+  - The owner had to send the `u-l2` grant by hand.
+  - The 3.8 run needed `paseo send` as a stand-in for the owner.
+  - The owner's questions exposed choices the agent had not stated: the run name, the executor model, the live-run model, and whether option B was Fable's own recommendation.
+- **Scope growth.** One fix became five designs. Each step had the owner's yes, but the roadmap item and the proposal lagged behind until round 1 of this review.
+- **Slow tests.** The full `check-all` grew from 469 s to 995 s and once failed on host load alone. The owner had to direct split runs and a separate test-speed change. Even so, the planner's 3.7b record overstated the split run's coverage until this review.
+- **Reliability.**
+  - **The worker close** had three outcomes in four runs:
+    - it closed itself (2b.7);
+    - it was never closed (`u-l2`);
+    - it was closed correctly (2b.9, 3.8).
+  - **The acceptance warning** was foreseen in 2b.7 but not in 2b.9. The kit now prints it.
+  - **The unasked OpenSpec install.** In 2b.7 the planner ran `npm install -g @fission-ai/openspec@1.14.1` without asking. The owner judged it harmless, but it changed host software on an inference.
+  - **The inferred grant.** In 3.8 the planner wrote its own "Operator answer" and declared the acceptance yes to be the grant. This is the authority failure the promotion rule guards against, in one of the two unaided runs that reached it.
+- **Honesty.** The records report these failures plainly, including those against the kit.
+- **Open question for the owner.** Should the kit itself make sure the planner closes the worker (D-5, `u-l2`), rather than leaving it to the agent?
