@@ -71,3 +71,36 @@ Not stable. Expected Change Update coverage: bounded, in this session.
   (no accepted behaviour contract changes); strict validation passes.
 - **Practice archive:** `passed` on the round 2 checkpoint.
 - **Result:** stable.
+
+## Change Execute escalation 1 (checkpoint 99e70fd5b)
+
+- **Entry:** automatic return from Change Execute; tasks 1.1–1.3 and 2.1 done,
+  2.2 blocked. Escalation sections are not counted as review rounds.
+- **Blockers:** new (first escalation). Detail in `evidence.md` sections 2.2
+  and "Escalation to Plan Review".
+
+### Stage 2 dispositions
+
+| Blocker | Assessment | Class | Route |
+| --- | --- | --- | --- |
+| 1. D3 cannot be answered: K2 is merged into `main` (7e4ecedcb) | Confirmed. D3's ask protected K2 while it was active; it is no longer active. The real risk is that this branch's base lacks K2, which changed complete 10 and 12 and added groups (complete 22–26, session 34–35, actions 31). | Protected meaning: D3 and the order of work (question A). | Owner, then Change Update. |
+| 2. The measured total (862.6 s alone) already meets D1's ~900 s target | Confirmed. 862.6 s / 4 ≈ 216 s before scheduling; the longest unit is 77.8 s. The total was measured on the pre-K2 base, so it understates `main`'s total. "Start with 12, 17, 10, 15" no longer follows from the evidence. | Protected meaning: the rework set (question A). | Owner, then Change Update. |
+| 3. No window below load 1 for 40 minutes | Confirmed as a host condition, not a plan defect. The condition stays (decision C, round 1); the plan lacked a waiting and stop rule. | Bounded inside the envelope: add a waiting rule (question B asks for its limit). | Change Update. |
+
+The executor's option (a) is right in direction but incomplete: the deciding
+runs must be on a tree with `main` merged.
+
+### Pending owner decision
+
+- **A. Order and rework set.** Recommended: merge `main` into the change
+  branch first. Re-time only the groups K2 changed or added, best of two,
+  load below 1, and update the total. Then take task 4.2's two quiet-host full
+  runs. If both runs are 240 s or less, rework nothing: tasks 3.1–3.4 are
+  recorded as not needed, and the step 2 profile and the full runs are the
+  proof. If either run is over 240 s, rework the largest groups first under
+  D1 and D4 until the projected total is low enough, then repeat the two runs.
+  D3's owner ask is removed; the work builds on K2's merged code.
+- **B. Waiting for a quiet host.** Recommended: the executor polls the load
+  every few minutes and may spread waits across sessions. If no window below
+  load 1 opens within 6 hours of trying, it escalates again with its load
+  record. It never lowers the condition.
