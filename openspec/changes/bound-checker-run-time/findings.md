@@ -17,3 +17,15 @@
 | 5. `failed` in `status.json` changes meaning at the end | Confirmed. The final write at `:315` uses `bad`, the number of failed checkers. | Accepted. | Change Execute: the final write uses the failed-unit count. |
 
 Correction class: bounded, inside protected meaning. These are implementation and evidence corrections to the reviewed plan, so no owner question is needed for the fixes. The return is Change Review round 2.
+
+### Owner direction for the correction return
+
+Owner, 2026-11-27: "Route to sonnet if the correction is poor."
+
+When the round 1 correction returns, Change Review round 2 judges its quality. The correction is poor if any of the following holds:
+
+- a fix is missing or wrong;
+- the evidence does not match its logs;
+- a claim is unsupported.
+
+If it is poor, the next Change Execute runs on `claude-bridge/claude-sonnet-5-5`, started with `--model claude-bridge/claude-sonnet-5-5`, not on the role default.
