@@ -281,7 +281,7 @@ The entry points are:
 - **Context.** Only the owner's last message crosses at the hand-off. Earlier conversation in the calling session is not carried.
 - **Model.** The new planner runs on the planner role's pair, not the calling session's model.
 - **Kept workspaces.** A workspace kept at the planner's close stays until the owner archives it.
-- **Identity by title.** Kit-made workspaces are identified by title, project and folder. A workspace an earlier kit renamed must be renamed back by hand, as was done for T's main workspace on 2026-11-27.
+- **Identity by title.** Kit-made workspaces are identified by title, project and folder. A workspace an earlier kit renamed must be renamed back by hand, as was done for T's main workspace on 2026-11-27. The close's "folder's own workspace" guard protects only a target-titled workspace that is alone on the primary checkout. Beside any other workspace, which is the normal case since every target makes its own there, a renamed project workspace is archived at that target's planner close when no open agent is in it; it must be renamed back before then. A kit-made workspace alone on the primary checkout is kept, with that reason (task 3.7b, Review Finding 1).
 - **Non-planner actions** in the project's own workspace label in place.
 
 **Live proof (amends "The owner's answer on the live tests for 3.6a").** First, check that `~/Dev/alpha-notes`'s own workspace carries no target title.
