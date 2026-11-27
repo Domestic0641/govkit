@@ -33,3 +33,21 @@ Questions A–D were put to the owner on 2026-11-27, with these recommendations:
 - **D.** A target of about 3 minutes on a quiet host. A run over 4 minutes triggers the reconsideration note.
 
 Owner answer: "Ok appprve" (2026-11-27). This approves all four recommendations as stated and keeps execution approved. Correction route: Change Update, bounded, in this session.
+
+## Round 2
+
+- **Entry:** Change Update return, commit 0da2554e0.
+- **Coverage:** bounded.
+- **Stage 1:** in the presiding session.
+- **Result:** each round 1 finding is corrected as its disposition says:
+  - Finding 1: D1 adds `NO_SPLIT` for `interface`, and task 1.1 adds the audit.
+  - Finding 2: D6 adds the limits, the `waiting for lock` state and the recorded departure. Tasks 2.2 and 2.4 cover them.
+  - Finding 3: the Outcome is narrowed to OSGK heavy runs.
+  - Finding 4: task 4.3 is a live check with retry and stop terms.
+  - Finding 5: the target is about 3 minutes, and a run over 240 s means reconsider.
+  - Finding 6: the cache is merged.
+  - Minor points: the usage header is in task 4.1, and D5 has the group 8 note.
+- **Checks:** owner decisions A–D are reflected word for word. No other meaning changed. Every task has a Proof. `openspec validate --strict` passes, and `isPlanningComplete` is true.
+- **Not checked by a run:** the limit-lowering environment variable in task 2.4 is a proof-only test method, and design D6 does not name it. This does not block.
+- **Acceptance preview:** Automated Evidence is tasks 1.4, 2.3, 2.4, 3.1 and 4.3, recorded in `evidence.md`. Human Acceptance: Change Review, then the owner's acceptance at Change Complete. Acceptance is not inferred.
+- **Result:** stable. Execution is approved by the owner's "Appprve" and the round 1 decision "Ok appprve".
