@@ -5,6 +5,148 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## K3 and K4 merged, with focused live tests (2026-11-27)
+
+- **Source:** the owner, before publication of the entry below: merge K3
+  and K4 into one change, and test each behavioural fix live before the
+  full runs.
+- **Owner confirmation:** "Approve this …" for the four-phase change
+  recorded in `owner-direction.md` ("K3 and K4 merged").
+- **Changes in `roadmap.md`:** K3 renamed "Fix v2's gaps and prove them"
+  and given K4's content as phase 4, with the focused-test table, the
+  freeze and the failure route; K4 removed; references to K4 in the
+  cutover line, O1, O2, O4, C7b, the sequence prose and table and
+  "Completion" now name K3; the table's later steps renumbered.
+- **Simpler options compared:**
+  - Keep two items: not chosen. One change gives one plan review and no
+    hand-off between them; the freeze in phase 3 keeps the comparison on
+    a fixed kit.
+  - Skip the focused tests: rejected. A fix that does not work would
+    then show only in the scored runs, at their cost.
+  - One focused run per fix: rejected. The small model's failures were
+    inconsistent, so one pass can be luck.
+- **Not changed:** the seven fixes, the comparison design and decision
+  rule, the post-cutover items' content, C7b's added outcomes, and every
+  finished item.
+- **Review:** automatic entry from this Authoring; coverage `bounded`
+  (K3, the renamed references, the sequence table and prose, and the
+  owner-direction section); Focused rigor; context-integrated.
+  - **Checked:**
+    - the four phases, the six focused tests, the two fixes proven by
+      no-model cases alone, the freeze, the failure route and the
+      approval boundary for live sessions are all in K3;
+    - no `K4` remains in `roadmap.md`; the earlier review entry and
+      owner-direction section keep it as history;
+    - the nested lists under phase 4 render as one list, and the
+      decision rule sits inside it;
+    - the sequence table runs 1 to 13 with no gap, and every relative
+      link resolves.
+  - **Findings:** none after the Authoring fixes to list nesting and to
+    phase 3, which now says the driver is repaired before the freeze.
+  - **Result:** stable.
+
+## K3, K4 and O4 added after "do not promote" (2026-11-27)
+
+- **Source:** the owner, in a session handed off for Roadmap Develop after
+  K2's acceptance: a deeper analysis of v1 against v2 across every
+  comparable run, with an independent opinion; the next steps toward
+  cutover; which K2 leftovers can come later; and whether the gaps are
+  deal-breakers.
+- **Evidence (read-only, `main` at `7e4ecedcb`):**
+  - the four same-task runs (`u-v1`, `u`, `u-l1`, `u-l2`) from the run
+    records in the owner's cache, and the 2b.7, 2b.9 and 3.8 transcripts;
+  - a blind packet of the four outputs under new labels, with the mapping
+    sealed apart, reviewed independently by Fable 5.2 medium (local,
+    through the session helper) and by an external reviewer (an External
+    Governed Work Packet against `7e4ecedcb`). One owner email address
+    was removed from a transcript before the packet left the host;
+  - both reviewers ranked v1 first, then `u`, `u-l2` and `u-l1`, and
+    grouped the three v2 runs together before seeing the mapping;
+  - checked on the host: `buildPacket` (`openspec-kit2/bin/lib/dispatch.mjs`)
+    carries no intent or research; `skip_specs` appears only at
+    `change.write` (`framework.md` line 697); done items marked
+    nice-to-have (line 265), "No redundant approvals" (line 3229) and
+    "Never take meaning from silence, interest or general feedback"
+    (line 2363) exist; the wording "an unclear answer is asked again",
+    quoted in a transcript, was not found in the kit; only v1's first message named the change
+    (`messages.jsonl` line 1 of each run); the brief forbids adding a
+    test file, not editing one; the `u-l2` session figures in O1's
+    evidence match its `measure.json`; `osgk.mjs` resolves the kit next
+    to itself. The external reviewer's locator for the version-mismatch
+    text in `openspec.mjs` was not confirmed.
+- **Where the reviewers differed, and what was taken:**
+  - the change name: Fable's reading (a test-apparatus artefact) over
+    the external one (a kit structure gap);
+  - the cause of the scope additions: Fable's (kit rules first), which
+    the host check supports;
+  - run design: Fable's three runs a cell over two;
+  - the worker close: the external reviewer's "before cutover", because
+    K4 scores that row;
+  - the item structure: the external reviewer's.
+- **Post-cutover advice (an external review, supplied by the owner):**
+  taken: a review-mechanics helper (O1); rules sent only when needed,
+  with authority rules kept printed (O2); old records readable (O2); the
+  self-governing guard (C7b). Not taken: the savings projections as
+  targets (no run behind them); "no profile-scoped rule loading" (no
+  item proposes it); a thin worker card (O2 already has it); moving
+  one-command completion before cutover (K4 would measure a new flow).
+- **Owner confirmation:** "Confirm." for the sequence recorded in
+  `owner-direction.md` ("After 'do not promote'").
+- **Changes in `roadmap.md`:** K2's status and promotion decision; new
+  K3 and K4 before C7b; C7b's status, outcome (self-governing guard,
+  workspace-title listing), dependencies and boundary; the cutover line's
+  comparison bullet and post-cutover paragraph; O1's outcome, evidence
+  and proof; O2's outcome and proof; new O4; a note on the projection
+  under "Not yet assigned after cutover"; the sequence prose and table;
+  "Completion".
+- **Changes in `owner-direction.md`:** a dated section.
+- **Simpler sequences compared:**
+  - Cut over now and fix after: rejected. The gaps bear on correctness
+    and authority, where the promotion rule allows no premium.
+  - Re-run the comparison without fixing first: rejected. It spends runs
+    re-finding known gaps.
+  - One item for fixes and comparison: rejected. The comparison must
+    start on a frozen kit, and a fix found during it restarts it.
+  - Sixteen runs at once: not chosen. Six runs first tell whether the
+    fixes worked before a second task is built.
+- **Improvement scan:** the active packets were compared at `7e4ecedcb`.
+  `features/live-check-design-lessons`, `features/area-based-test-selection`,
+  `features/title-close-and-resume-job-workers` and
+  `bugs/persist-isolated-review-results` touch nearby ground; none is
+  used or changed, and K4's apparatus work may read the first.
+- **Cleanup inventory:** `bound-checker-run-time`, `carry-v1-changes`,
+  `cutover-proof`, `non-github-local-integration`, `pass-offs-proven-live`
+  and `report-only-ci` (the last two with local and remote tips that
+  differ) were listed for release; the owner has not released them, so
+  they are kept. `speed-up-slow-checkers` is active.
+- **Not changed:** the promotion rule; C7a; K2's outcome and boundaries;
+  O3; the model table; every finished item.
+- **Review:** automatic entry from this Authoring (`bec48ceac`);
+  coverage `bounded` (K2's status, K3, K4, C7b's edits, the cutover
+  line, O1, O2, O4, the "Not yet assigned" note, the sequence prose and
+  table, "Completion", and the owner-direction section); Focused rigor;
+  context-integrated.
+  - **Checked:**
+    - each confirmed point is carried: the test-speed change first; K3's
+      seven fixes, including the worker close; K4's apparatus, first
+      round, conditional second round, two-stage scoring, live proofs,
+      D10 fallback and decision rule; C7b's guard and workspace listing;
+      O1's review helper; O2's rule delivery with authority rules kept
+      printed and readable old records; the repeated comparison after O1
+      and O2; O4; the projection recorded as unsupported;
+    - dependencies run K2, then `speed-up-slow-checkers`, K3, K4, C7b, O1
+      to O4, and the sequence table matches;
+    - no text still places the promotion decision at K2's end except
+      C7a's and K2's historical text, which K2's status now resolves;
+    - every relative link resolves; `roadmap.md` is about 158 KB.
+  - **Findings, corrected in `fcd27c2a5`:**
+    1. O1's evidence stated the external review's count of 36 review
+       calls as a host fact; it now names its source;
+    2. the note on item letters made O4's date part of the reason for
+       the letter choice; it is now a separate sentence;
+    3. the cutover line's list did not name K3's fixes; it now does.
+  - **Result:** stable after one correction batch.
+
 ## O1 extended: the local checkout follows what is published (2026-11-26)
 
 - **Source:** the owner, after K2's publication: how can the local
