@@ -532,6 +532,21 @@ No live run was made, nothing ran on Windows, and `~/Dev/alpha-notes` was not to
 - **Not done here.** 3.11 (records). Groups 1–11, 13–15, 17, 18, 20, 21 were not re-run.
 - **Remaining limit (D12a item 5).** The planner still writes `asked`; the code cannot prove the question was put to the owner.
 
+## 3.11 Change Review round 1 corrections, records (executor, Sonnet 5.5 medium, 2026-11-27; owner "Appprve")
+
+Sources: `findings.md` round 1 dispositions; `evidence/cr1-stage1-review.md` Findings 1, 2, 6, 7, 9; design D12a. Records only: no code, no tests, no live run, nothing on Windows, no `check-all` or `check-complete`.
+
+- **`comparison.md`.**
+  - O-1 is unmet on `u-l2` as run (6 against 5 with the hand-sent grant; 5 against 5 only as `messages.jsonl` scores it). It is its own clause in C7a's rule, not a cost premium. D12 and D12a are the intended cure, unproven live. Sections 3, 6 and 7 and choices 1 to 3 restated to match.
+  - D-5 is the planner not closing worker `a008fd02` (D9 says it does), not a wording gap. Section 3 and choice 1 corrected.
+  - Deviation 2 now gives the expected direction of D10 (one more session, about 53 KB more first system prompts, an idle caller), D11 (none expected, not measured) and D12/D12a (O-1 at 5 against 5), and the caveat that the frozen driver may not follow its first session's hand-off, so a `u-l3` would first need that checked. Section 5 notes that the grant check passed on substituted evidence and under the earlier flow.
+  - Figures still cite their files; token figures include cached input. No figure in section 4 changed. The "about 53 KB" and the "roughly +28%" are estimates from `U2/measure.json` `bytes.systemPrompt`, labelled as expectations.
+- **`proposal.md`.** Confirmed meaning 1 and 3, a new section naming D10, D11 and D12 as owner expansions of 2026-11-27 and D12a as the Change Review round 1 correction, the K2 roadmap entry understated (roadmap not edited; the owner is told at acceptance), baselines, Acceptance.
+- **`design.md`.** D2, D3, D7 "How the grant is judged", D9 item 4, Risks (new boundary risk; "The relay adds a hop"; the grant risk) and the Evidence Plan grant row reconciled with D10 to D12a, with D12 and D12a evidence added.
+- **Same-context rewrite.** The revised passages were drafted in this conversation for the owner as reader, one decision per passage; no necessary condition or identifier was dropped. No meaning change to D10 to D12a was made; the earlier designs are marked superseded in part with pointers.
+- **Superseded wording left as history.** 4.3's summary ("O-1 reads 5 against 5 as scored" with three unrevised choices) is an earlier record; `comparison.md` sections 6 to 8 now state the position that stands.
+- **Check:** `openspec validate non-github-local-integration --strict` and the staged whitespace check (results below the commit).
+
 ## 4.1 `u-l2`'s results copied (executor, Sonnet 5.5 medium, 2026-11-27)
 
 `live-check/results/u-l2/` holds `measure.json`, `verify.json`, `state.json` and `scan-dispositions.json` in full, copied from `~/.cache/osgk-work/c7a-live/u-l2/`, and reduced extracts of `run.json` and `messages.jsonl` under C7a's `results/EXTRACT.md` rules.
