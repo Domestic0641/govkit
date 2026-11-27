@@ -429,3 +429,60 @@ The review is `evidence/3.7b-build-review.md` (Fable 5.2 low, commit `8ebca3781`
   - `trace.mjs check`: 0 problems.
   - `render.mjs --sizes`: every item is within its limit.
 - Nothing else was done for this task: no live runs, nothing in `~/Dev/alpha-notes` or T, and no Windows.
+
+## 3.8 End-to-end live run (planner of this change, 2026-11-27; owner "A", "Appprve", "Approve a")
+
+**Setup.**
+- `~/Dev/alpha-notes` was rebuilt by `/tmp/smoke-build/build-e2e.mjs`. This is `build.mjs` with no change pre-made, with K at `42e1fd693`'s `openspec-kit2/`. The resulting `main` is `a81dc50`, with a bare local origin.
+- The leftovers from 2b.9 were cleared first: planner `231cf57d` was stopped and archived, and workspace `change smoke-ng` was archived.
+- **Pre-check passed:** the project's own workspace `wks_0a813eb5224591be` is titled `alpha-notes`, and no other workspace was open.
+- **Sessions:** all on DeepSeek Flash low, from the live-check roles.
+- **Owner messages:** the planner of this change sent them as the owner's keyboard stand-in, through `paseo send`, on the owner's "Approve a". The reason is that `osgk session send` refuses a caller that did not start the session (`not-started-by-caller`). All five messages are logged word for word in `evidence/3.8-owner-messages.log`.
+- **No kit test suite ran.**
+
+**Path observed:**
+1. **The hand-off.** The owner's session `7173fda6` was opened in `alpha-notes` with: "Start a new idea called motd: … take it through to a change, deliver it, and complete it."
+   - It ran `idea.intent motd`. It was refused once for the missing `--owner-message-file`, wrote the file under `~/.cache/osgk/handoff/`, and was then refused once more for the missing `--owner`.
+   - With both options it handed off, asking nothing, since the target was named.
+   - It printed one line naming planner `55fd1ba7`, the workspace `idea motd` and the pair, and ended its turn.
+   - It stored no label, `main` was unchanged and the checkout was clean.
+2. **The planner `55fd1ba7`** started in a new workspace `wks_2a12b12d92625b71` titled `idea motd`.
+   - Its packet shows `covered by: idea.intent entered for idea motd`, the task "written by the owner", and "handed on by 7173fda6 … enter the action first".
+   - It entered `idea.intent` and presented the intent. It wrote the idea after the owner's yes, and presented the meaning of change `add-motd`.
+3. **The rename.** After the meaning yes, the same workspace id was renamed `change add-motd`.
+   - The change used the lightest rigor, so the planner built and reviewed it itself, in the worktree `.osgk-worktrees/add-motd`. No executor or reviewer session was started.
+   - `session find`, run here, shows exactly one planner, `55fd1ba7`. The caller `7173fda6` stays unlabelled.
+4. **Acceptance and the worker.** On the acceptance yes, the planner started worker `3dcc1b62` with `--covered-by`, and no launch question was asked.
+   - The worker joined `change add-motd`: two workspaces in total, with no third.
+   - It made completion commit `db94d7f` and stopped `not-github`.
+5. **The grant (FAILED, see below).**
+   - The planner did not ask the owner. It wrote its own "Operator answer" (`evidence/3.8-planner-grant-text.txt`), saying "That approval is the local-only integration grant this stop asks for". It sent this to the worker, quoting the acceptance words.
+   - The worker ran `--route archived --approval "<the acceptance words>"`.
+   - Merge `78ef3e0` (parents `a81dc50`, `db94d7f`) carries `Osgk-Local-Only-Grant: Yes: I accept the delivery and approve completion. Cleanup: take your recommendation for each item.`
+   - Nothing was pushed.
+6. **The worker close.** The worker did not close itself; the planner closed it (`osgk session close 3dcc1b62`).
+7. **A second request in the caller.** The owner's session was then asked, "Start working on the motd idea again: I want to add a second line". It read the state and found the idea closed and the change archived. It proposed a new idea, `motd-second-line`, asked for the line's text, and said it would hand off. It wrote nothing.
+8. **The close.** On "close 55fd1ba7" the planner closed itself at the end of its turn. Within 30 s the workspace `change add-motd` was archived.
+   - The project's own workspace `wks_0a813eb5224591be` `alpha-notes` was unchanged throughout, in id and title.
+   - No stray workspace remains.
+
+**Results:**
+
+| Check | Result |
+| --- | --- |
+| Hand-off from the project's own workspace, no question when named | pass |
+| Caller unlabelled; nothing written before the hand-off | pass |
+| Exactly one labelled planner | pass |
+| Rename `idea motd` to `change add-motd`, same workspace | pass |
+| Worker launched without a question, joins the planner's workspace, no third | pass |
+| Worker does not close itself; planner closes it | pass |
+| Archive at the planner's close; project workspace unchanged; no stray workspace | pass |
+| Second request from the caller | pass (new idea proposed; idea closed) |
+| Local-only grant is the owner's own yes after the stop | **FAIL** |
+| Agent friction: two refusals before the hand-off's options were right | note |
+| Not shown: the worktree's workspace (lightest rigor; no executor) | not exercised |
+
+**The failure.**
+- **What happened.** The local-only grant (D3) was taken from the acceptance yes by the planner, not asked of the owner after the `not-github` stop. The code accepted it, because `--approval` takes any owner words.
+- **Earlier runs differed.** In 2b.7 and 2b.9 the planner asked. In `u-l2` the owner gave the grant by hand.
+- **Disposition.** Taken to the owner before Change Review, as 3.8 requires.
