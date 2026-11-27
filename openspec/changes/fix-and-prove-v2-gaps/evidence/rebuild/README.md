@@ -16,12 +16,13 @@ without `/tmp`. They were copied on 2026-11-27, during planning, from
 The transcripts were checked for email addresses before the copy. The one
 author line in `runs/2b.7/worker-2.text.txt` was already redacted.
 
-## What is kept outside the repository, and why
+## The run repositories
 
-The three run repositories are kept as git bundles in
-`~/.cache/osgk-work/k3-rebuild/`. They are not committed here because their
-commits carry the owner's personal email as author, and this branch may be
-published under the `balanced` policy.
+The three run repositories are in `bundles/` as git bundles. Their commits
+carry only the author address already on this repository's own commits, and a
+`localhost` address, so committing them publishes nothing new (checked in
+Plan Review round 1, finding 8). A copy is also kept in
+`~/.cache/osgk-work/k3-rebuild/`.
 
 | Bundle | sha256 | Heads |
 |---|---|---|
@@ -36,7 +37,7 @@ it needs the import commit `f13a9fa74d4a0e4ae693824a05ed445781889390` first.
 (K2 `evidence.md`, "Two builds, same commits"). The v1-removal commit
 `3cb2452` is common to all three runs.
 
-If a bundle is missing or its hash differs when phase 2 starts, the focused
+If a bundle in `bundles/` is missing or its hash differs when phase 2 starts, the focused
 tests stop and the change returns to planning.
 
 ## Captured outputs
@@ -44,4 +45,4 @@ tests stop and the change returns to planning.
 Everything under `runs/` is captured output: exact copies of the run
 transcripts and driver records. Its bytes are the evidence, so it is never
 edited or trimmed, including trailing whitespace. The checkpoint whitespace
-check excludes `runs/`.
+check excludes `runs/`. The bundles in `bundles/` are binary captured outputs too.

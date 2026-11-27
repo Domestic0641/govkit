@@ -132,15 +132,14 @@ this plan there; and, once Plan Review finds the plan stable, running it, but
 only after `speed-up-slow-checkers` is integrated and with each live session
 still asked for.
 
-### One storage detail settled during planning
+### Where the rebuild sources are kept
 
-The confirmed meaning puts the rebuild sources in the change's `evidence/`
-folder. During planning, the transcripts and driver records were copied there
-(`evidence/rebuild/`). The three run repositories were not: their commits carry
-the owner's personal email as author, and this branch may be published. They
-are kept as git bundles in `~/.cache/osgk-work/k3-rebuild/`, outside `/tmp`,
-with their hashes in `evidence/rebuild/README.md`. Plan Review should confirm
-this reading or return it to the owner.
+As the confirmed meaning says, the rebuild sources are in the change's
+`evidence/` folder (`evidence/rebuild/`): the transcripts and driver records,
+and the three run repositories as git bundles under `bundles/`, with their
+hashes in `evidence/rebuild/README.md`. The bundles' commits carry only the
+author address already on this repository's own commits, and a `localhost`
+address, so committing them publishes nothing new.
 
 ## What changes
 

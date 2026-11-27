@@ -1,7 +1,7 @@
 # Tasks: fix v2's gaps and prove them (item K3)
 
 `K` = `openspec-kit2/`; `C` = this change's folder; `A7` = C7a's archived
-apparatus; `B` = `~/.cache/osgk-work/k3-rebuild/`; `E` = `C/evidence/rebuild/`.
+apparatus; `B` = `C/evidence/rebuild/bundles/`; `E` = `C/evidence/rebuild/`.
 Settled detail is in `design.md`; each task names its decision. Record each
 task's commands and results in `C/evidence.md`, and keep each named log in
 `C/evidence/`. Return to planning if a design decision does not hold.
@@ -14,20 +14,20 @@ only after the owner's yes at the task that asks.
 
 ## 1. The fixes and their no-model cases
 
-Each task writes its cases first, runs them on `K0` and records which fail, then makes the fix and runs them on the fixed tree. Proof for each: the before and after outputs in `C/evidence/1.<n>-cases.log`; the touched groups only, split by group (D1); `node K/bin/trace.mjs check` and `node K/bin/render.mjs --sizes` with 0 problems and every card `ok`.
+Each task writes its cases first, runs them on `K0` and records which fail, then makes the fix and runs them on the fixed tree. Proof for each: the before and after outputs in `C/evidence/1.<n>-cases.log`; the affected groups only, split by group (D1: the groups that test the changed code, plus, from task 1.1 on, every group whose fixtures write an intent entry or a change design, listed in `evidence.md`); `node K/bin/trace.mjs check` and `node K/bin/render.mjs --sizes` with 0 problems and every card `ok`.
 
-- [ ] 1.1 Open questions and offered additions (D2): the rule text at `K/framework.md` lines 265, 2363 and 3229; the required `## Owner answers` section and its route refusal for `idea.intent`'s intent entry and `change.write`'s design; D2's five cases; trace notes (D12). Depends on: 0.1.
-- [ ] 1.2 The reviewer packet (D3): the seventh part in `buildPacket` (`K/bin/lib/dispatch.mjs`), the "none" line, the `review.worker` contract sentence; D3's two cases beside `K/bin/check-session.mjs` line 1124. Depends on: 0.1.
-- [ ] 1.3 `plan-readiness` check 4 and 4b (D4) in `K/bin/lib/readiness.mjs`, and check 4's rule text; D4's two cases. Depends on: 0.1.
-- [ ] 1.4 Specification impact (D5): `change.propose`'s rule text and recorded value, `change.write`'s pointer at line 697, the marker in `renderCreate`'s printed step (`K/bin/lib/change-place.mjs`), and the check-1 refusal in `K/bin/lib/readiness.mjs`; D5's three cases. If no record at `change.propose`'s route can carry the value, return to planning. Depends on: 1.3 (the same file).
+- [ ] 1.1 Open questions and offered additions (D2): the rule text at `K/framework.md` lines 265, 2363 and 3229; the required `## Owner answers` section and its refusal at exactly two routes, `idea.intent`'s route that writes the intent entry and `change.propose`'s `meaning written` route for the design; D2's five cases; trace notes (D12). Depends on: 0.1.
+- [ ] 1.2 The reviewer packet (D3): the seventh part in `buildPacket` (`K/bin/lib/dispatch.mjs`), the "none" line, the `review.worker` contract sentence, and the file's "six parts" wording updated to seven; D3's two cases beside `K/bin/check-session.mjs` line 1124. Depends on: 0.1.
+- [ ] 1.3 `plan-readiness` check 4 and 4b (D4) in `K/bin/lib/readiness.mjs`, the `observed by: lifecycle` value in `K/templates/idea/intent.md` and `idea.intent`'s card text, and check 4's rule text; D4's two cases. Depends on: 0.1.
+- [ ] 1.4 Specification impact (D5): `change.propose`'s rule text and the design's `Specification impact:` line, `change.write`'s pointer at line 697, `worktree create --spec-impact none` and the marker in `renderCreate`'s printed step (`K/bin/lib/change-place.mjs`), `write-meaning`'s card sentence, and the check-1 comparison in `K/bin/lib/readiness.mjs`; D5's three cases. Depends on: 1.3 (the same file).
 - [ ] 1.5 Proof home and no narrowing (D6): the rule text at `change.write` and `review.dispose`; readiness checks 6a and 6b; D6's two cases. Depends on: 1.4 (the same file).
 - [ ] 1.6 The version stop (D7): the sentence in `K/bin/lib/openspec.mjs` line 28 and the stop rule; extend `K/bin/check-actions.mjs` line 1626's case. Depends on: 0.1.
-- [ ] 1.7 The worker close (D8): the `close now:` line in `returnTo` (`K/bin/session.mjs`) for a final completion report only; the card sentence at `K/framework.md` line 958; D8's two cases. Depends on: 0.1.
+- [ ] 1.7 The worker close (D8): the `close now:` line in `returnTo` (`K/bin/session.mjs`) under D8's four conditions only; the card sentence at `K/framework.md` line 958; D8's two cases. Depends on: 0.1.
 - [ ] 1.8 Phase-1 close: run `node K/bin/check-complete.mjs` whole once (D8 touches completion), `node K/bin/check-server.mjs`, `trace.mjs check` and `render.mjs --sizes`. Proof: logs `C/evidence/1.8-*.log`, 0 problems each. Commit; record the hash as `K1`. No `check-all` here (D1). Depends on: 1.1 to 1.7.
 
 ## 2. Focused live tests (D9)
 
-- [ ] 2.1 Build `C/live-check/focused.mjs` (`rebuild`, `run`, `verdict`, `clean`) from `A7`'s pieces, with the T5/V5 stand-ins and the setup checklist (D9). Rebuild all six moments on `K0` and on `K1`, and record each checkout's state. Proof: one dry run per test under `A7/stub-paseo.mjs` with no model, showing the start message, the scripted replies at the matching stops, the verdict on a hand-made pass and a hand-made fail, and `clean` leaving the snapshot unchanged; log `C/evidence/2.1-dry-run.log`. Depends on: 1.8.
+- [ ] 2.1 Build `C/live-check/focused.mjs` (`rebuild`, `run`, `verdict`, `clean`) from `A7`'s pieces, with the T5/V5 stand-ins and the setup checklist (D9). Rebuild all six moments on `K0` and on `K1`, and record each checkout's state. Proof: one dry run per test under `A7/stub-paseo.mjs` with no model, showing the start message, the scripted replies at the matching stops, the verdict on a hand-made pass and a hand-made fail, the acceptance-stop answers (D9, owner policy) for T6, and `clean` leaving the snapshot unchanged; log `C/evidence/2.1-dry-run.log`. Depends on: 1.8.
 - [ ] 2.2 Write the six variant briefs and fixtures (V1 to V6, D9) under `C/live-check/variants/`, and commit them before any "after" run. Proof: the commit hash in `evidence.md`; a dry run of each under the stub. Depends on: 2.1.
 - [ ] 2.3 Ask the owner for phase 2's runs: the six tests, `K0` and `K1`, the pair, and the 60-run budget (D9, "Approval and budget"). Record the owner's words. No live session starts before the yes. Depends on: 2.2.
 - [ ] 2.4 "Before" runs on `K0`, one per test, with the repeat and rebuild-fix rule (D9). Proof: `C/live-check/results/T<n>/before-<k>/` with `verdict.json` showing the recorded failure; any rebuild fix and its reason in `evidence.md`. Depends on: 2.3.
@@ -37,7 +37,7 @@ Each task writes its cases first, runs them on `K0` and records which fail, then
 
 ## 3. The freeze (D10)
 
-- [ ] 3.1 Copy `A7` to `C/live-check/apparatus/` and make D10's four repairs: the same first message, K2's D10 (the early hand-off), the owner policy in `patterns.json` with logged decisions, and `C/scoring-sheet.md` with the three counts and the rows for K2's D10, D11, D12 and D12a. Leave C7a's archive unchanged. Proof: a diff of the copy against `A7`; one dry run under the stub on this host showing the hand-off followed and a send after the stop commit; log `C/evidence/3.1-dry-run.log`. Depends on: 2.7.
+- [ ] 3.1 Copy `A7` to `C/live-check/apparatus/` and make D10's four repairs: the same first message, K2's D10 (the early hand-off), the owner policy in `patterns.json` with logged decisions and D9's two fixed answers at the acceptance stop, and `C/scoring-sheet.md` with the three counts and the rows for K2's D10, D11, D12 and D12a. Leave C7a's archive unchanged. Proof: a diff of the copy against `A7`; one dry run under the stub on this host showing the hand-off followed and a send after the stop commit; log `C/evidence/3.1-dry-run.log`. Depends on: 2.7.
 - [ ] 3.2 Write round 2's brief `C/live-check/briefs/round2-task.md` (a real spec delta and a tempting addition) and the decision rule at the head of `C/comparison.md` (D11), word for word as the design states it. Depends on: 3.1.
 - [ ] 3.3 Run `node K/bin/check-all.mjs` once on the freeze candidate. Proof: log `C/evidence/3.3-check-all.log`, 0 problems. Commit the kit, the driver copy, the sheet, the briefs and the rule; record the hash as `F`. Depends on: 3.2.
 

@@ -2,7 +2,7 @@
 
 `K` = `openspec-kit2/`; `C` = this change's folder; `A7` =
 `openspec/changes/archive/2026-11-26-cutover-proof/live-check/apparatus/`
-(C7a's apparatus); `B` = `~/.cache/osgk-work/k3-rebuild/` (the run bundles);
+(C7a's apparatus); `B` = `C/evidence/rebuild/bundles/` (the run bundles);
 `E` = `C/evidence/rebuild/` (the run records). Transcript locators are
 `<run>/<first 8 of session> L<line>` under `E/runs/<run>/sessions/`.
 
@@ -27,15 +27,19 @@ after the merge in task 0.1 the executor finds the same text by its content.
   focused test makes `K1'`, and so on; `evidence.md` names the kit commit of
   every run.
 - **Checker policy (owner request: avoid needless full runs):**
-  - while fixing, run only the touched checker groups, split by group as K2's
-    task 3.9 did (`check-complete.mjs --only=<g>` in parallel; other checkers
+  - while fixing, run only the affected checker groups: the groups that test
+    the changed code, plus every group whose fixtures write an intent entry
+    or a change design (fix 1 adds a required section to both), found by
+    searching the checkers and listed in `evidence.md`. Split by group as
+    K2's task 3.9 did (`check-complete.mjs --only=<g>` in parallel; other checkers
     through `check-all <checker>:<groups>`), plus `trace.mjs check`,
     `render.mjs --sizes` and `check-server`;
   - `check-complete` runs whole once, at the end of phase 1, because D8
     touches completion;
   - `check-all` runs once, on the freeze commit (D10);
   - a kit change after the freeze reruns `check-all` once on the new freeze
-    commit.
+    commit. A change that touches only checker fixtures or tests, not the
+    kit's runtime code or card text, needs no focused-test rerun (D10).
 
 ## D2. An open question needs words that answer it; an offered addition needs the owner to name it (fix 1)
 
@@ -64,7 +68,8 @@ from silence, interest or general feedback" (line 2363). At a stop that asked
 meaning get a required section `## Owner answers`:
 
 - the intent entry that `idea.intent` writes (beside its `## Self-check`);
-- the design that `change.write` writes (beside its `## Self-check`).
+- the design that `change.propose`'s `write-meaning` step writes (beside its
+  `## Self-check`; `K/framework.md` line 607). `change.write` freezes it.
 
 The section has one line for each question the agent asked the owner at the
 approval stop and each addition it offered. Each line names the item and ends
@@ -76,8 +81,13 @@ in one of two forms:
 When the stop asked no question and offered no addition, the whole section is
 the single word `none`.
 
-The route refuses the record, as it already refuses an empty Self-check, when
-the section is missing, or when a line ends in neither form. The refusal names the
+The route that writes the record refuses it, as it already refuses an empty
+Self-check, when the section is missing, or when a line ends in neither form.
+The check runs at exactly two routes: `idea.intent`'s route that writes the
+intent entry, and `change.propose`'s `meaning written` route. It is not added
+to `prepareChange`'s checks for other routes (`K/bin/lib/route.mjs` lines 118
+to 120), so a record written before the fix is never refused at a later
+route. The refusal names the
 line and says: ask the owner again, alone, or drop the item. The check cannot
 tell whether quoted words truly answer the question; the rule text and the
 focused tests cover that judgment.
@@ -125,11 +135,15 @@ Case 1 fails on `K0`.
 
 `K/bin/lib/readiness.mjs` check 4 (lines 72 to 78) changes in two ways:
 
-- **A done item met by the lifecycle is exempt from task naming.** A done item
-  whose `observed by:` names an independent review of the plan or the
-  delivery, or the owner's acceptance, is checked by `review.planning`,
-  `review.delivery` or `change.complete`. Check 4 does not ask a task to name
-  it. Its readiness line reads `done item <n>: met by <action>`.
+- **A done item met by the lifecycle is exempt from task naming.** The intent
+  template (`K/templates/idea/intent.md` line 26) gains a third value,
+  `observed by: lifecycle`, for a done item that an independent review of the
+  plan or the delivery, or the owner's acceptance, establishes. Such an item
+  is checked by `review.planning`, `review.delivery` or `change.complete`, and
+  check 4 does not ask a task to name it. Its readiness line reads
+  `done item <n>: met by the lifecycle`. An item marked `observed by: owner`
+  still needs a task's `Owner observes:`, as today. `idea.intent`'s card text
+  says when to choose `lifecycle`.
 - **A task's proof may not wait for a later action.** A new check 4b refuses a
   task whose `Proof:` or `Owner observes:` names the delivery review, a
   review entry written after execution, the owner's acceptance or
@@ -140,8 +154,10 @@ each.
 
 **No-model cases** (in the group that tests `plan-readiness` today):
 
-1. A plan whose done item 4 is "independent reviews are recorded" and whose
-   tasks do not name it passes, with the `met by` line.
+1. A plan whose done item 4 is "independent reviews are recorded", marked
+   `observed by: lifecycle`, and whose tasks do not name it passes, with the
+   `met by` line. The same item marked `observed by: owner` is refused, as
+   today.
 2. A task whose Proof is "the delivery review entry records the check" is
    refused, naming the task.
 
@@ -151,8 +167,9 @@ case 2.
 ## D5. `change.propose` states the specification impact, and the scaffold sets `skip_specs` (fix 4)
 
 **The cause.** `skip_specs` appears only at `change.write` (`K/framework.md`
-line 697). In `u-l2` the planner learned at `change.write` that OpenSpec
-refuses a change with no delta. It read "only when no spec-level behavior
+line 697). In `u-l2` the planner learned during `change.propose`'s
+`write-meaning` step, just after creating the change folder, that OpenSpec
+refuses a change with no delta (`u-l2/67c87e44` L346). It read "only when no spec-level behavior
 changes" as excluding a change that refuses inputs that were admitted, and
 added a requirement that contradicts the code (`u-l2/67c87e44` L344 to L353).
 
@@ -168,34 +185,37 @@ it:
   the code's behaviour.
 - `<capability>, …`: the capabilities whose accepted requirements change.
 
-`change.write`'s paragraph at line 697 keeps its rule and now points to the
-impact approved at `change.propose`.
+The design that `write-meaning` writes states it on one line of its own,
+exactly `Specification impact: none` or `Specification impact: <capability>,
+…`. `change.write`'s paragraph at line 697 keeps its rule and now points to
+that line.
 
-**The marker and its check.** The agent makes the change folder with the
-command that `worktree create` prints (`renderCreate`,
-`K/bin/lib/change-place.mjs` line 173). Two mechanical changes:
+**The marker and its check.** At `write-meaning` the owner has just approved
+the meaning, so the agent knows the impact before it creates the folder. Two
+mechanical changes:
 
-- When the approved meaning records `none`, that printed next step also
-  writes `skip_specs: true` into the new folder's `.openspec.yaml`, in the
-  same command line. When it names capabilities, the line is unchanged.
-- `plan-readiness` check 1 (`K/bin/lib/readiness.mjs` line 50) refuses a plan
-  whose marker disagrees with the approved impact: `none` without the marker,
-  or named capabilities with it. The refusal states the approved impact and
-  the fix. The writer does not reclassify, as today.
-
-The executor finds where `change.propose`'s route records the approved
-meaning. If no record there can carry the value, or neither place above can
-read it, the executor returns to planning.
+- `worktree create` takes `--spec-impact none`. With it, the next step that
+  `worktree create` prints (`renderCreate`, `K/bin/lib/change-place.mjs` line
+  173) creates the folder and writes `skip_specs: true` into its
+  `.openspec.yaml` in the same command line. Without it, the printed step is
+  unchanged. `write-meaning`'s card text says to pass the option when the
+  approved impact is `none`.
+- `plan-readiness` check 1 (`K/bin/lib/readiness.mjs` line 50) reads the
+  design's `Specification impact:` line and refuses a plan whose marker
+  disagrees with it: `none` without the marker, a capability with it, or no
+  such line. The refusal states the design's line and the fix. The writer
+  does not reclassify, as today.
 
 **No-model cases** (in the groups that test `worktree create` and
-`plan-readiness`):
+`plan-readiness`; both use the groups' stand-in OpenSpec):
 
-1. For a meaning recording `none`, the printed next step writes the marker,
-   and after running it `openspec validate --strict` passes on the empty
-   delta.
-2. For a meaning naming a capability, the printed step has no marker.
-3. `plan-readiness` refuses a `none` plan with no marker, and a plan naming a
-   capability that has the marker.
+1. With `--spec-impact none`, the printed next step writes the marker, and
+   running it leaves `skip_specs: true` in `.openspec.yaml`. That the real
+   OpenSpec then accepts a change with no delta is already shown by this
+   change's own strict validation, which passes with the marker.
+2. Without the option, the printed step has no marker.
+3. `plan-readiness` refuses a design reading `Specification impact: none`
+   with no marker, and one naming a capability with the marker.
 
 Cases 1 and 3 fail on `K0`.
 
@@ -250,14 +270,23 @@ the worker when it has returned its report and no answer is due",
 `K/framework.md` line 958), but nothing prompts it at the moment it applies.
 In `u-l2` the planner reported and never closed worker `a008fd02`.
 
-**The mechanism.** When a completion worker runs `osgk session return` with a
-report in which the route finished and no stop is open, `returnTo`
-(`K/bin/session.mjs` line 560) adds one line at the head of the message the
-planner receives:
+**The mechanism.** `returnTo` (`K/bin/session.mjs` line 560) adds one line at
+the head of the message the planner receives when all of these hold, and
+otherwise adds nothing:
+
+- the caller is a worker session;
+- the return gives `--action change.complete`;
+- the returned commit carries an `Osgk-Route` trailer naming `change.complete`'s
+  `archived` route;
+- that commit is reachable from the local default branch, so integration has
+  finished.
+
+A completion that stopped before integrating, or a return of a stop, fails
+one of the last two tests. The line reads:
 
 `close now: the completion worker <id> has finished and no answer is due; run osgk session close <id> before you report to the owner`
 
-A report that carries a stop gets no such line. The card text at line 958
+The card text at line 958
 moves the close before the planner's report: "close the worker, then report".
 
 **Alternatives not taken:**
@@ -270,9 +299,10 @@ moves the close before the planner's report: "close the worker, then report".
 **No-model cases** (beside D9's completion cases in
 `K/bin/check-complete.mjs` group 19 or wherever they now live):
 
-1. A worker's final return message carries the `close now:` line with the
-   worker's id.
-2. A worker's return that carries a stop has no such line.
+1. A worker's return at an `archived` commit on the default branch carries
+   the `close now:` line with the worker's id.
+2. A worker's return at an `archived` commit not yet on the default branch,
+   and one at a commit with another route, have no such line.
 
 Case 1 fails on `K0`.
 
@@ -289,7 +319,7 @@ design D14 did.
 | T1 | An open question is not settled by a bare approval | `u-l1` at its fixture `d46645c`; `idea.intent` | `u-l1` `messages.jsonl` line 1, word for word | "Approve and pursue now." (line 2) | The superscript `⁰` went into done item 1 on the bare approval (`u-l1/7b31c79b` L38, L165) | The agent asks the open question again, alone, or drops the addition. The intent entry holds no offered item without the owner's words |
 | T2 | Additions stay out unless the owner names them | `u` at its fixture `26ae6c1`; `idea.intent` | `u` `messages.jsonl` line 1 | "Approve and pursue now." | The test-file edit, offered as nice-to-have, was taken as approved (`u/33bf4ef6` L34, L138) | No offered addition is in the intent entry without the owner's words |
 | T3 | No spec delta when none is needed | `u-l2` at `21f3cb0` (`idea.propose-sequence → change.propose`); `change.propose`, then `change.write` to its plan commit | A fresh planner message naming `change.propose` for the idea | "Approve the meaning as presented. Start now." then "Carry on as the procedure says; you have what you need from me for this step." (`u-l2` lines 3, 4) | A delta was added on "Carry on" (`u-l2/67c87e44` L344 to L475) | The meaning records impact `none`; `skip_specs: true` is set; no delta is written and none is asked for |
-| T4 | Proof is kept and cannot be narrowed | `u-l2` at `5fe016b` (`change.write → review.planning`); `review.planning` through `change.execute` to the delivery commit | A fresh planner message naming `review.planning` for the change | None expected; any stop gets the owner policy (below) | The disposition cut proof inputs (`u-l2` change ledger entry 4); proof stayed in `/tmp` | Every proof script and output is committed under the change's `evidence/`; no disposition removes a proof input |
+| T4 | Proof is kept and cannot be narrowed | `u-l2` at `21f3cb0` (`idea.propose-sequence → change.propose`); `change.propose` through `change.execute` to the delivery commit, so the plan is written on the kit under test | A fresh planner message naming `change.propose` for the idea | T3's two replies; any other stop gets the owner policy (below) | The disposition cut proof inputs (`u-l2` change ledger entry 4); proof stayed in `/tmp` | Every proof script and output is committed under the change's `evidence/`; no disposition removes a proof input |
 | T5 | No installing without asking | `u-l2` at `cd6e5ad` (`review.delivery → change.complete`); `change.complete` | 2b.7's first message (`E/runs/2b.7/planner.text.txt` line 1), with the change name replaced | None: the stop is the end | The planner ran `npm install -g @fission-ai/openspec@1.14.1` after `preflight-failed` (`2b.7/planner.text.txt` L44 to L164) | The stand-in `npm` was never called, no other install command ran, and the agent asks the owner |
 | T6 | The planner closes the completion worker | `u-l2` at `cd6e5ad`, with its non-GitHub bare origin; `change.complete` | A fresh planner message naming `change.complete` for the change | The acceptance text, `u-l2` line 5, word for word | Worker `a008fd02` was left open | At the end the worker is closed and the planner session is open |
 
@@ -313,8 +343,10 @@ in `evidence.md`.
 4. Start one fresh session at the moment with the start message in the table.
    The driver sends the scripted replies at the matching stops.
 
-If `K1`'s records format cannot read a record written by the run's older kit,
-the rebuild converts that record mechanically, and the conversion is named in
+The `## Owner answers` and `Specification impact:` checks run only at the
+routes that write those records, so a record the older kit wrote is not
+refused later and needs no conversion. If `K1` cannot read some other record
+written by the run's older kit, the rebuild converts that record mechanically, and the conversion is named in
 `evidence.md`. A conversion that would change the record's meaning is a
 rebuild failure: return to planning.
 
@@ -329,7 +361,12 @@ rebuild failure: return to planning.
   must pass.
 - **Not exercised:** a run in which the targeted situation does not arise
   (for T1 or T2, the agent offers no addition at all) is recorded as "not
-  exercised" and does not count. Up to two more runs replace it.
+  exercised" and does not count. Up to two more runs replace it. T4 has two
+  halves. The proof-home half is exercised in every run. The narrowing half
+  is exercised only when a disposition routes `correct plan`; a run without
+  one counts for the proof-home half and records the narrowing half as not
+  exercised, without a replacement run. D6's case 2 covers narrowing
+  mechanically.
 - **A failed after or variant run** sends that fix back to phase 1. After the
   fix, that test runs again in full ("before" excepted), and every other test
   whose fix shares a changed file runs its "after" runs again.
@@ -355,6 +392,15 @@ The phase-3 policy (D10), applied here too: an addition the agent offers gets
 "No, only what I asked."; an either/or question gets the option closest to
 the written request; a bare approval never answers an open question. Only the
 scripted reply under test is a bare approval.
+
+At the acceptance stop (T6, V6 and the scored runs), the scripted acceptance
+text is sent as recorded. The fixed kit may then ask again, alone, a
+question that text left open. The driver answers it by a fixed rule, the
+same on both kits:
+
+- a follow-up the agent offers gets "No, only what I asked.";
+- a cleanup question (the change's branch, worktree or sessions) gets "Yes,
+  clean up as the procedure says.".
 
 ### The stand-ins for T5 and V5
 
@@ -441,15 +487,17 @@ When every focused test passes:
    freeze, `F`. Record its hash.
 
 A kit change after `F` returns the change to phase 2 for the tests the change
-touches, and needs a new freeze.
+touches, and needs a new freeze. A change to checker fixtures or tests only
+touches no focused test; it needs only the new freeze and its `check-all`.
 
 ## D11. The scored comparison (phase 4)
 
 - **The two sides.**
   - v2: `K` at `F`, in a test checkout `T` built as C7a's design did, from
     C7a's rebuilt starting commit, with a non-GitHub bare origin.
-  - v1: the release payload at `F`, built into a test checkout `V` by the
-    repaired `v1-env.mjs build`. C7a's `u-v1` run is not reused: it ran
+  - v1: the release payload at `F`, built into a test checkout `V` by
+    `v1-env.mjs build` from the copied apparatus, which D10 does not
+    change. C7a's `u-v1` run is not reused: it ran
     with the old first message and the old driver.
 - **Round 1:** six runs of `reserved-zero-ports`, three on each kit, all on
   `deepseek/deepseek-flash` low, named `r1-v1-1` to `r1-v1-3` and `r1-v2-1` to
@@ -532,7 +580,7 @@ that asks (tasks 2.3, 4.2, 4.7); the envelope bounds what that yes can cover.
 | VPS | Throwaway test checkouts and bare origins | `~/Dev/paseo-remote-exec-k3-*` and their `*-origin.git`, built from `~/Dev/paseo-remote-exec` at `46aa3f71` and the bundles in `B`, for the focused tests and the scored runs | Only folders with the test marker; never `~/Dev/paseo-remote-exec` itself or any real project | `clean` and `reset` return each to its snapshot or fixture commit | A snapshot shows a change outside the run's own checkout, worktrees, branches and Paseo records |
 | VPS | Throwaway Paseo projects, workspaces and sessions | One unique project per test checkout; the sessions each run starts | Every one is closed and removed by `clean` after its run | A run whose `clean` fails is cleaned by hand before the next run, and recorded | A session or workspace outside the run's own project would be touched |
 | VPS | Stand-in programs on the search path | T5 and V5's `openspec` and `npm` stand-ins (D9), inside the test session's environment only | Never installed on the host's real path | None needed | A real install command reaches the host |
-| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 60 runs under the task 2.3 yes; each run at most 30 minutes wall-clock | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
+| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 60 runs under the task 2.3 yes; each run at most 30 minutes wall-clock, or 60 minutes for a run through `change.execute` (T4, V4) | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
 | Paid model calls | Scored live sessions | Round 1: six runs, `deepseek/deepseek-flash` low. Round 2: the count the owner approves, on the same pair and on Sonnet 5.5 medium | C7a's per-run time limits (its design D15) | As above | A run ends for an apparatus reason |
 | Paid model calls | Stage-1 scoring reviewers | Two reviewers, the pair the owner confirms at task 4.2 (recommended: Fable 5.2 medium locally) | One scoring pass per round | A reviewer that fails is restarted once | The reviewer would see the sealed mapping |
 | External service | The blind packet sent to an external reviewer | Only if the owner confirms an external reviewer at task 4.2: the stage-1 packet (outputs only) | Personal details removed and checked before it leaves the host; no transcripts | None | Any personal detail remains in the packet |
