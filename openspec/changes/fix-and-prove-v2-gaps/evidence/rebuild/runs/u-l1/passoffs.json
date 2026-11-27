@@ -1,0 +1,189 @@
+[
+  {
+    "commit": "bc6c0c6fa",
+    "from": "idea.intent",
+    "route": "pursue now",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "idea.research",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "285d79ec0",
+    "from": "idea.research",
+    "route": "no research",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "idea.propose-sequence",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "81119fb3b",
+    "from": "idea.propose-sequence",
+    "route": "single change",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.propose",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "f88dc2d60",
+    "from": "change.propose",
+    "route": "meaning written",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.propose",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "0231b4bbb",
+    "from": "change.propose",
+    "route": "meaning written",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "c90e6761b",
+    "from": "change.write",
+    "route": "plan written",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.planning",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "1904a7862",
+    "from": "review.planning",
+    "route": "findings",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.dispose",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": [
+      {
+        "profile": "reviewer",
+        "session": "55f7a440-0eaf-4227-b11b-f66d36a2adb1",
+        "name": "closed · reviewer · review.worker · change refuse-reserved-zero-ports [68e4dd2e]",
+        "model": "deepseek/deepseek-flash low"
+      }
+    ]
+  },
+  {
+    "commit": "d44f7aef6",
+    "from": "review.dispose",
+    "route": "correct plan",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "2471c9cb5",
+    "from": "change.write",
+    "route": "findings",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "8052214be",
+    "from": "change.write",
+    "route": "findings",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.dispose",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "844e2efee",
+    "from": "review.dispose",
+    "route": "revise meaning",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.propose",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "a138d917c",
+    "from": "change.propose",
+    "route": "meaning written",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "e4000eba7",
+    "from": "change.write",
+    "route": "plan written",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.planning",
+    "toSession": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "47de17b77",
+    "from": "review.planning",
+    "route": "plan passed",
+    "session": "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.execute",
+    "toSession": "03a1192a-1438-4967-9f44-627b172a937f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "d5f23ba80",
+    "from": "change.execute",
+    "route": "blocked",
+    "session": "03a1192a-1438-4967-9f44-627b172a937f",
+    "model": "deepseek/deepseek-flash low",
+    "to": null,
+    "toSession": null,
+    "toModel": null,
+    "failed": false,
+    "started": []
+  }
+]
