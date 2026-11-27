@@ -287,3 +287,11 @@ The plan review is `evidence/3.7r-plan-review.md` (Fable 5.2 low, session `d0ef1
   - the project's own workspace unchanged;
   - exactly one labelled planner.
 - **Dropped,** unless 3.7b finds the no-model cases too weak there: the separate tests for a second session in the idea workspace, and for both close orders.
+
+### The owner's answer on test speed (2026-11-27)
+
+- **"Approve".** The test-speed work becomes its own change, started after this change's build, with three steps:
+  1. split the slow checkers' groups across parallel processes, bounded by the cores;
+  2. build each kind of fixture repository once and copy it;
+  3. a quick mode that runs only the groups touching the changed files.
+- **Not in this change.** It is recorded here as a follow-up for a new change. Until then, builders run only the affected groups while working, and the full `check-all` once before each commit.
