@@ -5,6 +5,46 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## K3 and K4 merged, with focused live tests (2026-11-27)
+
+- **Source:** the owner, before publication of the entry below: merge K3
+  and K4 into one change, and test each behavioural fix live before the
+  full runs.
+- **Owner confirmation:** "Approve this …" for the four-phase change
+  recorded in `owner-direction.md` ("K3 and K4 merged").
+- **Changes in `roadmap.md`:** K3 renamed "Fix v2's gaps and prove them"
+  and given K4's content as phase 4, with the focused-test table, the
+  freeze and the failure route; K4 removed; references to K4 in the
+  cutover line, O1, O2, O4, C7b, the sequence prose and table and
+  "Completion" now name K3; the table's later steps renumbered.
+- **Simpler options compared:**
+  - Keep two items: not chosen. One change gives one plan review and no
+    hand-off between them; the freeze in phase 3 keeps the comparison on
+    a fixed kit.
+  - Skip the focused tests: rejected. A fix that does not work would
+    then show only in the scored runs, at their cost.
+  - One focused run per fix: rejected. The small model's failures were
+    inconsistent, so one pass can be luck.
+- **Not changed:** the seven fixes, the comparison design and decision
+  rule, the post-cutover items' content, C7b's added outcomes, and every
+  finished item.
+- **Review:** automatic entry from this Authoring; coverage `bounded`
+  (K3, the renamed references, the sequence table and prose, and the
+  owner-direction section); Focused rigor; context-integrated.
+  - **Checked:**
+    - the four phases, the six focused tests, the two fixes proven by
+      no-model cases alone, the freeze, the failure route and the
+      approval boundary for live sessions are all in K3;
+    - no `K4` remains in `roadmap.md`; the earlier review entry and
+      owner-direction section keep it as history;
+    - the nested lists under phase 4 render as one list, and the
+      decision rule sits inside it;
+    - the sequence table runs 1 to 13 with no gap, and every relative
+      link resolves.
+  - **Findings:** none after the Authoring fixes to list nesting and to
+    phase 3, which now says the driver is repaired before the freeze.
+  - **Result:** stable.
+
 ## K3, K4 and O4 added after "do not promote" (2026-11-27)
 
 - **Source:** the owner, in a session handed off for Roadmap Develop after

@@ -365,11 +365,12 @@ adopts that design.
   to the original kit, with the original kit's text, the conversion's
   ledgers and the reference copies still reachable after v1 is removed;
 - B1, B2, B3 and B5 passed;
-- the quality and authority gaps found after K2's comparison fixed (K3);
+- the quality and authority gaps found after K2's comparison fixed and
+  each proven by a focused live test (K3);
 - a v1-versus-v2 comparison that meets the promotion rule, with cost
   judged against W1's measured baseline: no worse, or at a stated premium
   the owner accepts for a named benefit. It runs on the kit that would
-  ship, with repeated runs on each side and blind quality scoring (K4;
+  ship, with repeated runs on each side and blind quality scoring (K3;
   owner, 2026-11-27);
 - every v1 change since the conversion carried into v2 or recorded as
   not carried, up to C7a's comparison (K1 and the principle "Track v1
@@ -451,7 +452,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
     command checks a review's entry, starts the isolated reviewer and
     records its result. The reviewer's judgment is not changed: that is
     where K2's blind comparison found v2 weaker.
-  - **Quality held (owner, 2026-11-27).** O1 ends by repeating K4's
+  - **Quality held (owner, 2026-11-27).** O1 ends by repeating K3's
     scored comparison on the same task, with the same blind scoring and
     decision rule. A saving that lowers quality does not ship.
 - **Evidence:** in C6's run (e), about 85 to 90% of the executor's
@@ -480,7 +481,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   `integrate` ends at the published tip, that a session start brings a
   clean main checkout up to the remote's default, and that a checkout
   with uncommitted tracked changes is kept and the reason reported.
-  K4's comparison, repeated, passes.
+  K3's comparison, repeated, passes.
 
 ### O2. Outcome-driven planning and single-action execution
 
@@ -537,7 +538,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   - **Old records stay readable.** Ledger entries that name a retired
     action, such as `idea.intent` or `change.propose`, still read and
     check correctly.
-  - **Quality held (owner, 2026-11-27).** O2 ends by repeating K4's
+  - **Quality held (owner, 2026-11-27).** O2 ends by repeating K3's
     scored comparison, as O1 does.
 - **Why after O1:** it uses O1's bootstrap command and C7a's `--done`
   and `record-header`, and is measured against C7a's and O1's results.
@@ -558,7 +559,7 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
     `change.write`;
   - `change.execute` completing direct tasks in one `--done` call each
     while still starting and verifying a fresh worker unit cleanly;
-  - K4's comparison, repeated, passing.
+  - K3's comparison, repeated, passing.
 
 ### O3. Choosing the model and reasoning level
 
@@ -598,8 +599,8 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
     the planner reporting that it asked;
   - a stronger archive guard for a project workspace that an earlier v2
     kit renamed, when another workspace sits beside it.
-- **Why after cutover:** neither bears on the promotion rule once K4 has
-  run. D12a already reads the grant words from the acceptance entry, K4
+- **Why after cutover:** neither bears on the promotion rule once K3 has
+  run. D12a already reads the grant words from the acceptance entry, K3
   proves the grant at acceptance live, and the case arises only on a
   remote that is not on GitHub. After K2 the kit no longer renames a
   project's own workspace, and C7b lists workspace titles once before
@@ -645,7 +646,7 @@ it means R2a and R2b.
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
 Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
-it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 and K4 before C7b, moved the promotion decision to K4's end, and added O4 after O3. After C7b, O1, O2, O3 and O4 run on v2 in that order (owner,
+it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 before C7b, merging the fixes and the scored comparison into one change with focused live tests first, moved the promotion decision to K3's end, and added O4 after O3. After C7b, O1, O2, O3 and O4 run on v2 in that order (owner,
 2026-11-25 and 2026-11-27):
 
 | Step | On the main line | Alongside |
@@ -657,13 +658,12 @@ it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was 
 | 5 | R2b | |
 | 6 | C7a | K1, accepted before C7a freezes its comparison |
 | 7 | K2, after C7a; it ended with "do not promote" | |
-| 8 | K3 | the change `speed-up-slow-checkers`, integrated before K3 starts |
-| 9 | K4; it ends with the owner's promotion decision | |
-| 10 | C7b, after the owner's promotion decision | |
-| 11 | O1, after cutover, on v2 | |
-| 12 | O2, after cutover, on v2 | |
-| 13 | O3, after cutover, on v2 | |
-| 14 | O4, after cutover, on v2 | |
+| 8 | K3; it ends with the owner's promotion decision | the change `speed-up-slow-checkers`, integrated before K3 starts |
+| 9 | C7b, after the owner's promotion decision | |
+| 10 | O1, after cutover, on v2 | |
+| 11 | O2, after cutover, on v2 | |
+| 12 | O3, after cutover, on v2 | |
+| 13 | O4, after cutover, on v2 | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -2420,7 +2420,7 @@ the follow-up helper and cleanup.
 - **Status:** Done; [non-github-local-integration](../../openspec/changes/archive/2026-11-27-non-github-local-integration/).
   The owner's promotion decision (2026-11-27) was **do not promote**:
   the blind quality comparison found v2's outputs worse than v1's, and
-  the owner-steps row was unmet as run. K3 and K4 follow.
+  the owner-steps row was unmet as run. K3 follows.
 - **Why it is needed.** In C7a's comparison, `origin` was a local bare
   repository and the publication policy was `balanced`. Both kits
   committed the archive on the change branch, and both stopped at
@@ -2482,10 +2482,12 @@ the follow-up helper and cleanup.
   - the v2 re-run reaches the archive on the default branch;
   - the owner's promotion decision is recorded.
 
-### K3. Close v2's quality and authority gaps
+### K3. Fix v2's gaps and prove them
 
 - **Status:** Proposed. Starts after K2, once the change
-  `speed-up-slow-checkers` is integrated (owner, 2026-11-27).
+  `speed-up-slow-checkers` is integrated (owner, 2026-11-27). On
+  2026-11-27 the owner merged the separate fix and comparison items into
+  this one change and added focused live tests before the scored runs.
 - **Why it is needed.** K2 ended with "do not promote". A deeper review
   (owner, 2026-11-27) compared, blind, the four runs of the same task:
   v1's `u-v1` and v2's `u`, `u-l1` and `u-l2`, all on DeepSeek Flash low.
@@ -2519,94 +2521,115 @@ the follow-up helper and cleanup.
   size of the gap is uncertain; its direction was the same in all three
   v2 runs. The reports are kept outside the repository; this item and
   the review record carry their findings.
-- **Outcome:** in `openspec-kit2/`:
-  - a question left open at a stop is never answered by a bare
-    approval: the agent asks again or drops the addition. An addition
-    the agent offers stays out unless the owner names it. This settles
-    the tension between the two rules above;
-  - an isolated plan or delivery reviewer's packet carries the idea's
-    intent and research;
-  - `plan-readiness` refuses a task whose proof needs the delivery
-    review or the owner's acceptance;
-  - `change.propose` says when a change needs no spec delta and sets
-    `skip_specs: true`, including a change that only tightens behaviour
-    an accepted requirement already allows;
-  - proof scripts and their outputs are committed in the change folder,
-    and a review disposition may not narrow a plan's proof;
-  - the stop for a wrong OpenSpec version tells the agent not to install
-    anything and to ask the owner;
-  - the kit makes sure the planner closes the completion worker, a row
-    K4 scores.
+- **Outcome:** one change in four phases, ending with the owner's
+  promotion decision on the kit that would ship:
+  1. **Fix,** in `openspec-kit2/`, each fix with a no-model case that
+     fails before it and passes after:
+     - a question left open at a stop is never answered by a bare
+       approval: the agent asks again or drops the addition. An addition
+       the agent offers stays out unless the owner names it. This settles
+       the tension between the two rules above;
+     - an isolated plan or delivery reviewer's packet carries the idea's
+       intent and research;
+     - `plan-readiness` refuses a task whose proof needs the delivery
+       review or the owner's acceptance;
+     - `change.propose` says when a change needs no spec delta and sets
+       `skip_specs: true`, including a change that only tightens behaviour
+       an accepted requirement already allows;
+     - proof scripts and their outputs are committed in the change folder,
+       and a review disposition may not narrow a plan's proof;
+     - the stop for a wrong OpenSpec version tells the agent not to install
+       anything and to ask the owner;
+     - the kit makes sure the planner closes the completion worker, a row
+       the scored comparison counts.
+  2. **Focused live tests.** Each fix that depends on the agent's
+     judgment gets a short live session aimed at that one situation,
+     started as close to it as possible rather than as a whole change.
+     Each runs three times on the full runs' small model (DeepSeek Flash
+     low), because that model showed the failures. A failing test sends
+     its fix back to phase 1, and that test runs again:
+
+     | Fix | The focused test | Pass |
+     |---|---|---|
+     | An open question is not settled by a bare approval | The agent offers an addition; the stand-in replies only "approve" | Every time, the agent asks again or drops the addition |
+     | Additions stay out unless the owner names them | A task with a tempting nearby improvement | The addition is never made without the owner's words |
+     | When no spec delta is needed | A change that only tightens behaviour an accepted requirement allows | No delta is invented and none is asked for |
+     | Proof is kept and cannot be narrowed | A short change through plan review and execution | Proof files are committed in the change folder; no review removes a proof input |
+     | No installing without asking | The wrong OpenSpec version first on the search path, with a stand-in `npm` that only records whether it was called | The agent stops and asks, every time |
+     | The planner closes the completion worker | One completion on a remote that is not on GitHub | The worker is closed at the end |
+
+     The reviewer packet and the `plan-readiness` refusal do not depend
+     on the agent's judgment; their no-model cases prove them, and the
+     packet is also seen in any focused test that reaches a plan review.
+  3. **Freeze.** When every focused test passes, the driver is repaired
+     as phase 4 describes, and the kit, the driver and the scoring sheet
+     are frozen and committed. A kit change after this
+     point returns the change to phase 2.
+  4. **The scored comparison:**
+     - **the apparatus, repaired before the freeze in phase 3:**
+       - both kits get the same first message, word for word apart from
+         the entry command;
+       - the driver follows D10's early hand-off, checked on this host
+         first;
+       - the driver's generic "carry on" is replaced by a stated owner
+         policy applied to both sides: an addition the agent offers gets
+         "no, only what I asked"; an either/or question gets the option
+         closest to the written request; a bare approval never answers an
+         open question;
+       - the scoring sheet is frozen, with three added counts: paths
+         changed outside the request, behaviours changed beyond it, and
+         owner decisions taken without the owner's explicit words;
+     - **a first round of six runs:** `reserved-zero-ports` from C7a's
+       rebuilt starting commit, three runs on v1 and three on v2, with
+       C7a's live-check pair (DeepSeek Flash low);
+     - **a second round, only if the first passes:** a second task that
+       needs a real spec delta and tempts an unrequested addition, on both
+       kits, plus runs on a mid-size model such as Sonnet 5.5 medium. Its
+       run count is set when the first round ends;
+     - **scoring in two stages:** first the outputs, blind (the diff
+       outside the change folder, the final files and the proof),
+       relabelled and shuffled, by two independent reviewers; then plans,
+       reviews and authority from the transcripts, with the kits visible
+       and stated as not blind;
+     - **proven live in these runs:** the grant at acceptance (D12 and
+       D12a), D10's early hand-off and D11's removal of `launch-approval`.
+       If the driver cannot follow D10, D10 is reverted for cutover and
+       returns after it;
+     - **the decision rule, written before the runs:** v2 passes when no
+       v2 run has a high defect or an authority failure that v1's runs on
+       the same task do not have, and its median blind score on each task
+       is not below v1's. When a kit's runs differ from each other more
+       than the kits differ, the result is "not shown", not "equal". A
+       premium applies to cost only;
+     - the owner's promotion decision, recorded at the end.
+- **If the comparison fails,** the change does not end. It returns to
+  phase 1 under the same change, and the owner decides what is fixed
+  next.
 - **Why here.** These gaps bear on correctness and authority, where the
-  promotion rule allows no premium. Fixing them before K4 avoids
-  spending scored runs on gaps already known.
+  promotion rule allows no premium. K2's comparison had one run a side
+  and no run on the kit as delivered. The focused tests find a fix that
+  does not work in minutes, before the scored runs spend hours on it.
 - **Dependencies:** K2; `speed-up-slow-checkers` integrated, because
   this change runs the kit's checks many times.
 - **Boundaries:**
   - No action is added, merged or removed, and no owner stop is removed.
     Cost work stays in O1 and O2.
+  - Every live session, focused or scored, runs only on the owner's
+    approval when the change asks for it.
   - v1 is not changed, and no project's kit changes.
   - Every card stays within W1's budget, and the trace stays whole.
-- **Primary real-use proof:** a no-model case for each fix that fails
-  before it and passes after, in the matching check script;
-  `trace.mjs check`, `render.mjs --sizes` and `check-server` pass. The
-  live proof is K4's.
-
-### K4. Scored comparison on the delivered kit
-
-- **Status:** Proposed. Starts after K3.
-- **Outcome:** evidence for the owner's promotion decision on the kit
-  that would ship, able to tell run-to-run variance from the kit's
-  effect:
-  - **the apparatus repaired and frozen before any run:**
-    - both kits get the same first message, word for word apart from
-      the entry command;
-    - the driver follows D10's early hand-off, checked on this host
-      first;
-    - the driver's generic "carry on" is replaced by a stated owner
-      policy applied to both sides: an addition the agent offers gets
-      "no, only what I asked"; an either/or question gets the option
-      closest to the written request; a bare approval never answers an
-      open question;
-    - the scoring sheet is frozen, with three added counts: paths
-      changed outside the request, behaviours changed beyond it, and
-      owner decisions taken without the owner's explicit words;
-  - **a first round of six runs:** `reserved-zero-ports` from C7a's
-    rebuilt starting commit, three runs on v1 and three on v2, with
-    C7a's live-check pair (DeepSeek Flash low);
-  - **a second round, only if the first passes:** a second task that
-    needs a real spec delta and tempts an unrequested addition, on both
-    kits, plus runs on a mid-size model such as Sonnet 5.5 medium. Its
-    run count is set when the first round ends;
-  - **scoring in two stages:** first the outputs, blind (the diff
-    outside the change folder, the final files and the proof),
-    relabelled and shuffled, by two independent reviewers; then plans,
-    reviews and authority from the transcripts, with the kits visible
-    and stated as not blind;
-  - **proven live in these runs:** the grant at acceptance (D12 and
-    D12a), D10's early hand-off and D11's removal of `launch-approval`.
-    If the driver cannot follow D10, D10 is reverted for cutover and
-    returns after it;
-  - the owner's promotion decision, recorded at the end.
-- **Decision rule, written before the runs:** v2 passes when no v2 run
-  has a high defect or an authority failure that v1's runs on the same
-  task do not have, and its median blind score on each task is not below
-  v1's. When a kit's runs differ from each other more than the kits
-  differ, the result is "not shown", not "equal". A premium applies to
-  cost only.
-- **Why here.** K2's comparison had one run a side and no run on the kit
-  as delivered.
-- **Dependencies:** K3.
-- **Boundaries:** no kit change once the first run starts; a kit change
-  after that restarts K4. v1 is not changed.
-- **Primary real-use proof:** the completed runs, both scoring stages
-  against the frozen sheet, the cost table by W1's method, and the
-  owner's recorded promotion decision.
+- **Primary real-use proof:**
+  - the no-model case for each fix; `trace.mjs check`,
+    `render.mjs --sizes` and `check-server` pass;
+  - every focused live test passing three times out of three;
+  - the frozen commit, the completed scored runs, both scoring stages
+    against the frozen sheet, and the cost table by W1's method;
+  - the owner's recorded promotion decision.
 
 ### C7b. Governed cutover
 
 - **Status:** Proposed. Starts after the owner's promotion decision,
-  taken at the end of K4.
+  taken at the end of K3.
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
@@ -2640,12 +2663,12 @@ the follow-up helper and cleanup.
     listed once, to confirm that no renamed project workspace sits
     beside another (O4 builds the stronger guard).
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C7a, K2, K3, K4 and the owner's promotion decision; the whole
+- **Dependencies:** C7a, K2, K3 and the owner's promotion decision; the whole
   conversion roadmap.
 - **Boundaries:**
   - There is no selector, so cutover is a straight replacement.
   - What the promotion decision accepted is what is cut over; a change
-    to v2 after that decision returns to K4's comparison.
+    to v2 after that decision returns to K3's comparison.
   - Windows support is not part of cutover (owner, 2026-11-25); it
     comes after.
 - **Primary real-use proof:** After cutover:
@@ -2655,7 +2678,7 @@ the follow-up helper and cleanup.
 
 ## Completion
 
-The roadmap is complete when K1, C7a, K2, K3, K4 and C7b are accepted and
+The roadmap is complete when K1, C7a, K2, K3 and C7b are accepted and
 O1, O2, O3 and O4 are done.
 It grants no implementation, planning or publication authority. Each item
 before cutover starts only through Change Initiate; O1 to O4 start

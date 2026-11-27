@@ -417,3 +417,16 @@ The owner then confirmed ("Confirm.") the combined sequence:
 
 The external review's projected savings are recorded as unsupported, not
 as a target.
+
+## K3 and K4 merged, with focused live tests first (owner, 2026-11-27)
+
+Before publication, the owner asked: "Can we merge k3 and K4 into one
+chnage . And for each behavioural fix in k3 can we do a focused live
+test to ensure it is working before doing the full runs ?" The proposal
+was one change in four phases: fix, focused live tests (three times each,
+on the scored runs' small model, with a stand-in `npm` for the install
+test), freeze, then the scored comparison as confirmed above, returning
+to the fixes under the same change if the comparison fails. The owner
+answered "Approve this …". The merged item keeps the letter K3; the
+promotion decision is taken at its end, and O1 and O2 repeat its
+comparison.
