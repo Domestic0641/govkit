@@ -201,3 +201,14 @@ a scratch git clone and prove the stale file and the kill; numbering note in
   Review round 1 finding has a task; the D4 done rule can be checked; the
   effect envelope covers the bundle (full history to the laptop) and the
   clean-up. `isPlanningComplete` true; strict validation passes. Stable.
+
+## Execute escalation 2 (tasks 5.4, 5.6)
+
+- **Owner decision (2026-11-27):** "Widen to include the two files"
+  (`bin/lib/git-store.mjs`, `bin/lib/records.mjs`). Task 5.6: pending; the
+  owner asked whether it belongs to remote-test-ergonomics. It does not:
+  the blocker is the session launcher's registered-workspace rule.
+- **Change Update (bounded):** design D4 widened scope; task 5.8 added.
+- **Round 6 (bounded, Verification, context-integrated):** the widened scope
+  has byte-for-byte output proof and two-host passes; 5.4's done rule now has
+  an in-scope path. Strict validation passes. Stable apart from task 5.6.

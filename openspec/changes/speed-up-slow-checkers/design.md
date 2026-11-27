@@ -149,6 +149,15 @@ laptop part sets the run's length.
   first, using the method of the 2026-11-24 change
   speed-up-framework-test-scripts (its design D2–D4). check-session 12 is
   excluded.
+- **Widened scope (owner, Execute escalation 2):** the slowest laptop-part
+  units spend their time in the kit's own git reads, so the rework may
+  change `openspec-kit2/bin/lib/git-store.mjs` and
+  `openspec-kit2/bin/lib/records.mjs` to batch those reads (for example one
+  `git cat-file --batch` or `ls-tree -r` per call site instead of one process
+  per object). Behaviour must not change: every checker that uses them
+  passes on both hosts, their outputs on the kit's own repository match
+  before and after byte for byte, and the diff is reviewed for error paths
+  kept.
 - **Every rework:** profile and record the measured cause first; take the
   assertion inventory before and after, which must match item for item;
   review the diff (no condition loosened, no case dropped, no

@@ -147,6 +147,13 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   attempt and its outcome beside the claim; an eligible failure counts
   against it and is diagnosed (including `interface 3` at load 2.92).
   Proof: all attempts and both passing summaries in `evidence.md`.
+- [ ] 5.8 Batch the git reads in `bin/lib/git-store.mjs` and
+  `bin/lib/records.mjs` (D4 widened scope), profiling first. Prove: the
+  outputs of their callers on this repository match before and after byte
+  for byte; every checker passes on both hosts; the five slowest laptop-part
+  units' alone times before and after; then task 5.4's done rule and task
+  5.5's two runs again.
+  Proof: `evidence.md`.
 - [ ] 5.6 Rerun the task 3.10 live check in a scratch clone of this branch
   with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
   pass rule. A failure goes to Plan Review.
