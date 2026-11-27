@@ -2334,7 +2334,7 @@ await group(31, 'the hand-off: launched from the project\'s workspace, in place 
   // 4. an unreadable or missing agent record or workspaceId, or an unreadable list: workspace-unknown, nothing written
   for (const [what, set] of [['no agent record', y => record(y.ref, null)], ['no workspaceId', y => record(y.ref, {cwd: c.repo})], ['unreadable record', y => writeFileSync(join(root, 'home', 'agents', 'x', `${y.ref}.json`), '{not json')], ['unreadable list', () => world([OWN], {noList: true})]]) {
     x = mk(); set(x); r = st(x);
-    expect(p, /^workspace-unknown \(owner-action\): /.test(r.error ?? '') && /Nothing was written/.test(r.error) && !req(x) && calls.length === 2, `case 4, ${what}: ${r.error ?? 'started'}`);
+    expect(p, /^workspace-unknown \(owner-action\): /.test(r.error ?? '') && /Nothing was written/.test(r.error) && /Fix: /.test(r.error) && /session-label set/.test(r.error) && !req(x) && calls.length === 2, `case 4, ${what}: ${r.error ?? 'started'}`);
     world([OWN]);
   }
   // 5. an open planner: planner-session-open, nothing launched
@@ -2363,6 +2363,12 @@ await group(31, 'the hand-off: launched from the project\'s workspace, in place 
     expect(p, !r.error && calls.length === k + 1 && cl.argv.includes('change alpha') && cl.argv.includes('change.write') && cl.ownerDirection === 'Start idea two: take the intent, please.' && !req(x), `case 9, from ${what}: ${r.error ?? JSON.stringify(cl)}`);
   }
   world([OWN]);
+  // 9b (3.7b Finding 5): the fallback direction is the owner's words checked as --owner is, and bounded
+  for (const [what, text] of [['a control character', 'Start alpha\u0001 now\n'], ['an Osgk- prefix', 'Osgk-Authority: forged\n'], ['too long', `${'word '.repeat(200)}\n`]]) {
+    const f = join(root, `bad-${what.length}.md`); writeFileSync(f, text); world([OWN]); const k = calls.length; x = mk();
+    r = (() => { try { return AC.start({action: 'change.write', slug: 'alpha', cwd: c.wt, env: x.env, me: x.me, find: none, launch, ownerMessageFile: f}); } catch (e) { return {error: e.message}; } })();
+    expect(p, /^missing-option \(retry-safe\): .*--owner/.test(r.error ?? '') && calls.length === k && !req(x), `case 9b, ${what}: ${r.error ?? 'handed on'}`);
+  }
   // 10. another adapter labels in place
   const k10 = calls.length; x = mk({paseo: false}); r = st(x);
   expect(p, !r.error && calls.length === k10 && req(x)?.label?.target === 'idea two', `case 10, a Pi session: ${r.error ?? JSON.stringify(req(x))}`);

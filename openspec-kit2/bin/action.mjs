@@ -207,19 +207,23 @@ export function startChange({action, name, full = false, unit = null, owner = nu
 // the target lock after the planner lookup, in place of the label store. Returns null (the caller's workspace is the target's own:
 // it becomes the planner in place, or another adapter) or {output, handoff} (the planner was launched; the caller stores nothing).
 // Refuses, writing nothing, when the workspace cannot be told, the message file is missing, or the launch is refused or uncertain.
+export const HANDOFF_DIRECTION_LIMIT = 300;   // 3.7b Finding 5: the bound on a direction taken from the owner's message
 export function handOff({action, target, me, env, cwd, primary, lin, words, ownerMessageFile, launch}) {
   if (!handsOff(me)) return null;
   const titles = lin.names.flatMap(n => n.startsWith('change ') ? [n, `${n} · worktree`] : [n]);
   const folders = [primary, ...lin.names.filter(n => n.startsWith('change ')).map(n => worktreePlace(primary, n.slice(7)))];
   const prj = projectFor(primary, env, {make: false});
   const own = ownWorkspace(me.reference, {titles, folders, project: prj.ok ? prj.name : null}, env);   // no project: no workspace is the target's own
-  if (own.unknown) throw new Refusal(`workspace-unknown (owner-action): ${own.unknown}. An unlabelled session hands ${action} for ${target} to a planner session in the target's own workspace, and this session's workspace cannot be told. Nothing was written.`);
+  if (own.unknown) throw new Refusal(`workspace-unknown (owner-action): ${own.unknown}. An unlabelled session hands ${action} for ${target} to a planner session in the target's own workspace, and this session's workspace cannot be told. Nothing was written. Fix: run ${action} from a session that Paseo lists in a workspace (one the owner opened in Paseo), or, after the owner's yes, label this session in place with osgk session-label set and run it again.`);   // 3.7b Finding 4
   if (own.own) return null;
   const retry = 'Nothing was written; retry with the same owner message.';
   if (!ownerMessageFile) throw new Refusal(`missing-option (retry-safe): this session's workspace (${own.workspace.name ?? own.workspace.id}) is not ${target}'s own, so ${action} is handed to a new planner session, which needs the owner's message word for word: write it to a file under ~/.cache/osgk/handoff/ and pass --owner-message-file <file>. ${retry}`);
   let text; try { text = readFileSync(resolve(cwd, ownerMessageFile), 'utf8'); } catch { throw new Refusal(`missing-option (retry-safe): --owner-message-file ${ownerMessageFile} cannot be read. ${retry}`); }
   if (!text.trim()) throw new Refusal(`missing-option (retry-safe): --owner-message-file ${ownerMessageFile} is empty. ${retry}`);
   const direction = String(words ?? '').trim() || text.replace(/\s+/g, ' ').trim();
+  // 3.7b Finding 5: a direction taken from the message is the owner's words, checked as --owner is and bounded
+  if (!String(words ?? '').trim()) { const bad = ownerProblem(direction) ?? (direction.length > HANDOFF_DIRECTION_LIMIT ? `is longer than ${HANDOFF_DIRECTION_LIMIT} characters` : null);
+    if (bad) throw new Refusal(`missing-option (retry-safe): the owner's message, taken as the planner's direction, ${bad}; pass --owner "<the owner's words, one line>" as well. ${retry}`); }
   const {r} = launch.startRun(['--profile', 'planner', '--target', target, '--action', action, '--task-file', resolve(cwd, ownerMessageFile), '--task-by', 'owner',
     '--covered-by', `${action} entered for ${target}`], {env, cwd, ownerDirection: direction});
   if (r.result === 'uncertain') throw new Refusal(`launch-uncertain (stop): the planner session for ${target} may have started (marker ${r.marker ?? 'none'}, reference ${r.reference ?? 'unknown'}): ${r.detail ?? ''}. Do not retry: check it with osgk session read ${r.reference ?? '<reference>'}; a later start finds it through the planner lookup. Nothing was written here.`);
