@@ -518,4 +518,4 @@ The existing grant fixtures (group 19's `routeFixture` and `D9.yes`/`D9.accept`)
 
 No live run was made, nothing ran on Windows, and `~/Dev/alpha-notes` was not touched.
 
-**Commit:** (recorded below)
+**Commit:** `5fa1d170a` (build, tests, rule text and trace; this record follows in the next commit).
