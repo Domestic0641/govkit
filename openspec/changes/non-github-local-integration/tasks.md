@@ -73,10 +73,10 @@
 - [ ] 3.6a Correct 3.6 after its review (owner "Ok approve"; `plan-review.md` "The owner's answers on the 3.6 review"), by Opus 5.5 low: corrections 1–5 as recorded there, each behaviour change with a case that fails before it; `check-all`, `trace.mjs check`, `render.mjs --sizes`; `framework.md` and `evidence.md` updated where they state the behaviour. Its live proof is 3.8. Depends on: 3.6.
 
 - [x] 3.7r Fable 5.2 low reviewed D10's first form (`evidence/3.7r-plan-review.md`); its findings are taken into D10's revision (owner's answers on the D10 plan review and on the rename and the launch setting).
-- [ ] 3.7r2 Fable 5.2 low re-reviews D10 (revised) and D11 read-only, because D11 makes the plan substantially different (owner's rule); findings disposed in `plan-review.md`. Depends on: 3.6a's build commit `59380ac42`.
-- [ ] 3.7 Build D10 and D11 (owner "b", "No need to have the setting…", "1 yes", "2 remove it now"), by Opus 5.5 low, on 3.6a's commits: D10's hand-off in the Paseo adapter and the action start, the first-label rename removed; D11's setting removed; the rule text and trace as both list; every listed case, each failing before. Proof: `check-all`, `trace.mjs check`, `render.mjs --sizes`, and the wording search; commit and record the hash. Depends on: 3.7r2.
-- [ ] 3.7b Fable 5.2 low reviews 3.6a and 3.7's commits read-only (the archive guard and the hand-off first); findings corrected before 3.8. Depends on: 3.7.
-- [ ] 3.8 The planner's live tests in `~/Dev/alpha-notes` (D10 "Live proof"); a failure goes to the owner before Change Review. Ticks 3.6, 3.6a, 3.7. Depends on: 3.7b.
+- [x] 3.7r2 Fable 5.2 low re-reviewed D10 (revised) and D11 (`evidence/3.7r2-plan-review.md`); its findings are taken in design "D10 and D11: amendments from review 3.7r2".
+- [ ] 3.7 Build D10 and D11 (owner "b", "No need to have the setting…", "1 yes", "2 remove it now"), by Opus 5.5 low, on 3.6a's commits: D10's hand-off in the Paseo adapter and the action start, the first-label rename removed; D11's setting removed; the rule text and trace as both list; every listed case, each failing before. Proof: `check-all`, `trace.mjs check`, `render.mjs --sizes`, and the wording search; D11 in its own commit; commit, record the hashes, and tick 3.7 at the build. Depends on: 3.7r2, and the owner's answer on the hand-off's approval.
+- [ ] 3.7b Fable 5.2 low reviews 3.6a and 3.7's commits read-only (the archive guard and the hand-off first); findings corrected before 3.8. Depends on: 3.7's build commit.
+- [ ] 3.8 The planner's live tests in `~/Dev/alpha-notes` (D10 "Live proof"); a failure goes to the owner before Change Review. Ticks 3.6 and 3.6a, and records the live proof for 3.7. Depends on: 3.7b.
 
 ## 4. Results and the decision
 

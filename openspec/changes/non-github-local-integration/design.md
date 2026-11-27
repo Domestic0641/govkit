@@ -332,7 +332,47 @@ The files: `bin/lib/session-ops.mjs`, `bin/lib/model-roles.mjs`, `bin/model-role
 
 **Not changed:** authority. No launch implies an approval of meaning, an acceptance or a publication.
 
+### D10 and D11: amendments from review 3.7r2 (`evidence/3.7r2-plan-review.md`)
+
+These are taken by the planner within the owner's decisions. Each amendment is numbered by the review finding it answers.
+
+1. **The default changes.** Today, v2 with no key uses `always-ask`. After D11, every project launches covered work automatically. A project that set `always-ask` or `always-external` loses that stop. This is the owner's intent ("auto orchestrate"). An unreadable or malformed roles layer now refuses every launch with `roles-unreadable (owner-action)`, instead of falling back to asking. Cases: the no-key default, and the broken layer.
+2. **Every use is removed**, including all of these:
+   - D9's divergence 5 (the completion worker's separate launch yes under `always-ask`), which D11 supersedes: `framework.md:957`, the `LAUNCH_ACTS` row at `session-ops.mjs:32`, `trace/table/rules.md:126`, `check-complete.mjs:1724-1726`, and check-session group 34's part;
+   - `framework.md:2027`, `:2058`, `:2079`, `:3260`, `:4934` and `:5507`;
+   - `README.md:40` and `:290`, `runtime.md:92`, `config/model-roles.yaml:5-6`, and `trace/table/facts.md:399-407`;
+   - `SETTINGS`, `launch-external`, the `setting` passed in `session.mjs:326-328`, `settings.launchApproval`, and `action.mjs:858`;
+   - the checks the review lists.
+
+   3.7's proof includes a search for `launch-approval`, `always-ask`, `always-external`, `launch-external` and "launch setting". Matches may remain only under `reference/`, in the ignored-key code, and in its case. v1 (`.openspec-kit/`) is not changed.
+3. **The ignored-key note.** Only `osgk model-roles` and `test-env check` print it, on standard error, worded "launch-approval is ignored by v2 (v1 still reads it)". Session and action commands never print it. `test-env`'s settings line drops the setting, and its case is updated.
+4. **The owner's question.**
+   - The trigger, in words a session can apply: under Paseo, an unlabelled session whose workspace is not titled for the target or its lineage.
+   - When the session asks the owner to confirm the target, the question also names the new session, its workspace and its pair.
+   - When the owner names the target outright, the session asks no question and hands off. The caller's one line tells the owner.
+   - `routing.focus` "Check before acting" gains this, with a trace row, and live test 3 checks the wording.
+5. **The direction, the return and the message file.**
+   - The launcher writes the owner's words to the new planner's `label.direction`, through a new internal field. The CLI's `--direction` is unchanged.
+   - `startedBy` is the calling session. A `session return` with no target from a handed-off planner is refused with `return-target-needed`, instead of going to the unlabelled caller.
+   - `--owner-message-file` is required for a hand-off. Without it the command refuses with `missing-option`. The file is written under the kit's cache (`~/.cache/osgk/handoff/`), not in the repository, so a READ-ONLY session may write it.
+   - `--owner` remains the short form recorded as the direction.
+   - Each of these has a case.
+6. **A refused hand-off.** Every `session start` refusal, not only the four listed, prints its cause and its fix and tells the owner to retry the same message. No packet is printed for a hand-off. One case covers this.
+7. **The task order.** 3.7b depends on 3.7's build commit. 3.7's build is ticked at its commit, and 3.8 ticks only the live proof.
+8. **Plan sections.**
+   - The evidence rows, documentation lines and risks are added below.
+   - The intent line holds for a project's own workspace that carries no target title.
+   - D11 is built as its own commit, so it can be reverted without D10.
+9. **Small inaccuracies.**
+   - The "Entering an action" row is `LAUNCH_ACTS` (`session-ops.mjs:30`), and the sentence that limits it is `framework.md:2033`. That sentence gains the hand-off as that action's own session.
+   - A launch made with `--approval` still prints the owner's words.
+   - A session outside a route is its own case, not an escalation.
+- **Case 13's expected result.** A title-only start after the removal, with a lone `idea x` workspace on the folder, joins only a workspace that `workspaceOfAgent`'s project and folder test accepts. A lone target-titled workspace is not taken as the folder's own.
+- **A recorded limit.** `osgk session-label set` with a GOVERNED label still labels in place, with no hand-off.
+
 ## Risks
+
+- **D10 and D11 change session behaviour for every v2 project.** The hand-off leaves an idle, unlabelled calling session open each time. D11 removes the stop for projects that relied on `always-ask`. Both are the owner's direction, and D11 is a separate commit.
 
 - **D9 may invent beyond v1.** Its audit table and divergence list are reviewed by Fable 5.2 low in Plan Review rounds 4 and 5, and every divergence goes to the owner before execution resumes.
 - **The completion worker runs on the worker role and lacks the planner's context** when it drafts the completion entry's success measures and dispositions. v1 accepted this. The planner reads the entry in the worker's report.
@@ -359,6 +399,8 @@ The files: `bin/lib/session-ops.mjs`, `bin/lib/model-roles.mjs`, `bin/model-role
 
 **Tests retained:** the D5 cases join `check-complete` group 19. They are cheap and fixture-based and protect a named repository-level behaviour (local integration on a non-GitHub origin), so no testing-guide update is needed. The live apparatus stays in C7a's archive and is not promoted to durable verification.
 
+- **D10 and D11 evidence:** 3.7's cases and searches (`check-all`, `trace.mjs check`); 3.7b's review; and 3.8's live tests 1–3, recorded in `evidence.md`.
+
 ## Documentation Plan
 
 - `K/framework.md`, `integrate`: one Definition sentence and one Kit source sentence (D6).
@@ -367,6 +409,8 @@ The files: `bin/lib/session-ops.mjs`, `bin/lib/model-roles.mjs`, `bin/model-role
 - `K/docs/card-weight.md:88`, which lists `change.complete` as a planner card: a note that its work after the yes runs in the completion worker.
 - `K/docs/test-environment.md`: no change expected. If T's rebuild steps differ from its text, record the difference in evidence; do not edit it.
 - This change's `evidence.md`, `comparison.md`, `findings.md`.
+
+- **D10 and D11 documents:** `docs/harness-adapters.md` L3 and L7, `README.md`, `runtime.md`, `config/model-roles.yaml`, and the `sessions.launches`, `sessions.planner-session`, `routing.focus` and `session-label` text.
 
 ## Specification impact
 
