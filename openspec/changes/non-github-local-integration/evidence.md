@@ -400,3 +400,32 @@ Its own commit on top of D10, so it can be reverted alone (amendment 8).
 - `render.mjs --sizes`: every item ok.
 
 **Commits:** D10 `d7c7b77c1`, D11 `e6f34a70b` (on 3.6a's `59380ac42` and `8a42449c5`). No live runs were made, and nothing ran on Windows. Task 3.7 is ticked at the build (amendment 7); 3.8 records its live proof. Not started: 3.7b and 3.8.
+
+## 3.7b Correct the 3.6a and 3.7 build after its review (executor, Opus 5.5 low, 2026-11-27)
+
+The review is `evidence/3.7b-build-review.md` (Fable 5.2 low, commit `8ebca3781`). Each finding below has its correction and its commit. Every new case was run before its fix. Cases that pass at once close a proof gap, not a defect, and the table says which.
+
+| Finding | Disposition | Commit |
+| --- | --- | --- |
+| Review Finding 1: the archive guard keeps only a lone workspace (medium) | Smallest remedy only, as the owner directed. Design D10 "Identity by title" and `harness-adapters.md` L7 now state the limit: the guard protects only a lone target-titled workspace, and a renamed project workspace must be renamed back before that target's planner closes. No stronger guard. 3.8's pre-check that no project workspace carries a target title stands. | `362852b48` |
+| Review Finding 2: `handedOff` was lost on the planner's first action (high) | Corrected. `start()`'s store and `session-label set` now carry `handedOff`. `check-session` group 35 now enters `idea.intent` as the handed-off planner and then returns with no target. Before the fix the return was delivered to the caller; after it, the return is refused with `return-target-needed`. | `f75fa21a0` |
+| Review Finding 3: no case ran the real hand-off (medium) | Proof added. A group 35 case calls `AC.start` from the unlabelled caller with the default launcher and the fake Paseo. It checks the "handed on" line, exactly one planner in `idea third`, no label on the caller, and a refused second call (`handoff-refused`, naming the planner through the launcher's overlap check). The case passed at once, so no defect was behind the gap. A temporary break of the hand-off made it fail. | `8c524f946` |
+| Review Finding 4: `workspace-unknown` named no fix (low to medium) | Corrected. The refusal now ends with a fix: run the action from a session the harness lists in a workspace, or, after the owner's yes, run `session-label set`. `check-actions` group 31 case 4 now requires the fix. It failed before the change. My first wording named Paseo, which `check-actions` group 12 refuses in `action.mjs`; it was reworded. | `89fd569fd`, `645b1b85b` |
+| Review Finding 5: the fallback direction skipped `--owner`'s checks (low) | Corrected. A direction taken from the owner's message now goes through `ownerProblem` and is limited to 300 characters (`HANDOFF_DIRECTION_LIMIT`). A message that fails either check is refused with `missing-option`, asking for `--owner`. The new group 31 case 9b covers a control character, an `Osgk-` prefix and an over-long message. It failed before the change. | `89fd569fd` |
+| Review Finding 6: the caller could close a handed-off planner (low) | Corrected. "The caller started it" no longer applies to a `handedOff` planner. Group 35 now checks two closes: without the owner's words the close is refused `not-closable`; with words that name the planner it closes. Before the fix the caller closed the planner. | `3ab097dbf` |
+| Review Finding 7: the rename's agent-record branch had no case (medium) | Proof added. `check-session` group 24 now writes agent records in two cases. From the idea workspace, the workspace is renamed. From the plain workspace beside `idea one`, nothing is renamed; the folder fallback would have renamed `idea one` here, so this case proves the record path. Both passed at once. | `467551abe` |
+| Review Finding 8: `harness-adapters.md` L2 was stale (low) | Corrected. L2 now says that a session with no target joins the calling session's own workspace, and that a target-titled workspace is never the folder's own. | `362852b48` |
+
+### Checks
+
+- While working, only the affected groups were run: `check-session` 24 and 35, `check-actions` 12 and 31.
+- The first full check-all (`evidence/3.7b-check-all.log`, at `362852b48`) found two failures:
+  - `check-actions` group 12 failed because of Review Finding 4's first wording. It was fixed in `645b1b85b`, and `actions:12,31` then passed.
+  - `execute` ran in 65.3 s against its 60 s bound, because of load from other suites running on the host. Run alone it took 57.6 s.
+- A second full check-all was stopped while it was running `check-complete`. It is not counted, and its log was removed.
+- Final checks at `645b1b85b` (`evidence/3.7b-final-checks.log`) record **equivalent coverage, not a single check-all run**:
+  - `check-all actions records session interface execute framework server trace --jobs 2`: no failures, 361.5 s.
+  - `check-complete` split by group into five parallel runs (`--only=10`, `12`, `17`, `15,6` and the other 16 groups). All 21 groups print `ok`, with 0 problems. Groups 10, 12 and 17 took 82–107 s each; the reason is host load.
+  - `trace.mjs check`: 0 problems.
+  - `render.mjs --sizes`: every item is within its limit.
+- Nothing else was done for this task: no live runs, nothing in `~/Dev/alpha-notes` or T, and no Windows.
