@@ -1337,6 +1337,15 @@ await group(24, 'the workspace rename: first write, the idea-to-change follow, e
   expect(p, n === null && wsOf(w.h, 'w1').name === 'idea one', `a worker does not follow: ${n}`);
   n = AD.workspaceRename('me', gov('change add-x'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
   expect(p, /→ change add-x/.test(n ?? '') && wsOf(w.h, 'w1').name === 'change add-x', `the follow: ${n}`);
+  // task 3.6a item 1: the follow renames the planner's idea workspace whatever other workspaces and sessions share the folder
+  w = world('b2', {ws: [plain, {workspaceId: 'w5', project: 'prj', name: 'idea one', cwd: dir}], agents: {me: agent('me', dir), other: agent('other', dir)}});
+  n = AD.workspaceRename('me', gov('change add-x'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
+  expect(p, /idea one → change add-x/.test(n ?? '') && wsOf(w.h, 'w5').name === 'change add-x' && wsOf(w.h, 'w1').name === 'folder', `the follow beside the folder's own workspace and another session: ${n}`);
+  // task 3.6a item 5: on the primary checkout the first write never renames the folder's own workspace
+  const prim = join(root, 'primary'); mkdirSync(join(prim, '.git'), {recursive: true});
+  w = world('p5', {ws: [{workspaceId: 'w6', project: 'prj', name: 'primary', cwd: prim}], agents: {me: agent('me', prim)}});
+  n = AD.workspaceRename('me', gov('idea one'), null, w.env);
+  expect(p, n === null && wsOf(w.h, 'w6').name === 'primary', `the folder's own workspace on the primary checkout: ${n} ${wsOf(w.h, 'w6').name}`);
   // not GOVERNED, no target, a clear
   n = AD.workspaceRename('me', {label: {mode: 'DIRECT', scope: 'x'}, profile: 'planner'}, null, w.env);
   expect(p, n === null, `a DIRECT label: ${n}`);
@@ -1686,12 +1695,27 @@ await group(34, 'the completion worker: session start --profile worker --action 
   expect(p, r.result === 'refused' && codes(r).includes('no-acceptance'), `the completion worker before the owner's yes: ${r.result} ${JSON.stringify(r.problems ?? '')}`);
   mkdirSync(join(wt, 'openspec/changes/alpha'), {recursive: true});
   writeFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), '# 4 · acceptance · change.complete / pending\n\nentry: 4\nkind: acceptance\nrecord: change-ledger\nchange: alpha\napproved: yes\n\n## Approval\nyes.\n');
-  // task 3.6: the planner's workspace still carries its idea title; the worker joins it rather than making `change alpha`
-  h.addWorkspaces([{workspaceId: 'wks_planner', project: 'repo', name: 'idea alpha-idea', isolation: 'local', cwd: repo}]);
+  const drop = ref => { const d = h.data(); if (d.agents[ref]) d.agents[ref].archived = true; d.workspaces.forEach(w => { if (w.name === 'change alpha') w.archived = true; }); writeFileSync(join(root, 'paseo', 'data.json'), JSON.stringify(d)); };
+  const made = () => h.data().workspaces.filter(w => w.name === 'change alpha' && !w.archived);
   mkdirSync(join(root, '.paseo', 'agents', 'p'), {recursive: true});
-  writeFileSync(join(root, '.paseo', 'agents', 'p', 'boss.json'), JSON.stringify({id: 'boss', cwd: repo, workspaceId: 'wks_planner', archivedAt: null}));
+  // task 3.6a item 2: a planner workspace on another folder is not joined; the start falls back to `change alpha` by title
+  h.addWorkspaces([{workspaceId: 'wks_away', project: 'primary', name: 'idea alpha-idea', isolation: 'local', cwd: wt}]);
+  writeFileSync(join(root, '.paseo', 'agents', 'p', 'boss.json'), JSON.stringify({id: 'boss', cwd: wt, workspaceId: 'wks_away', archivedAt: null}));
   r = start(['--covered-by', 'change.complete owner-acceptance yes']);
-  const joined = (() => { try { const d = h.data(); return {ws: d.agents[r.reference]?.workspace, made: d.workspaces.filter(w => w.name === 'change alpha').length}; } catch { return {}; } })();
+  let fell = (() => { try { const m = made(); return {ws: h.data().agents[r.reference]?.workspace, made: m.map(w => w.workspaceId)}; } catch { return {}; } })();
+  expect(p, r.result === 'started' && fell.made.length === 1 && fell.ws === fell.made[0], `a planner workspace on another folder falls back by title: ${r.result} ${JSON.stringify(fell)}`);
+  drop(r.reference);
+  // task 3.6a item 4: the planner found by its label copy (the caller is another session) has its workspace joined
+  h.addWorkspaces([{workspaceId: 'wks_planner', project: 'primary', name: 'idea alpha-idea', isolation: 'local', cwd: repo}]);
+  writeFileSync(join(root, '.paseo', 'agents', 'p', 'boss.json'), JSON.stringify({id: 'boss', cwd: repo, workspaceId: 'wks_planner', archivedAt: null}));
+  A.store({adapter: 'paseo', reference: 'boss'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'planner'}, {name: 'planner', env});
+  r = S.startRun(['--profile', 'worker', '--target', 'change alpha', '--action', 'change.complete', '--place', repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: {...env, PASEO_AGENT_ID: 'owner-1'}, cwd: repo}).r;
+  fell = (() => { try { return {ws: h.data().agents[r.reference]?.workspace, made: made().length}; } catch { return {}; } })();
+  expect(p, r.result === 'started' && fell.ws === 'wks_planner' && fell.made === 0, `the planner found by its label copy: ${r.result} ${JSON.stringify(r.problems ?? '')} ${JSON.stringify(fell)}`);
+  drop(r.reference);
+  // task 3.6: the planner's workspace still carries its idea title; the worker joins it rather than making `change alpha`
+  r = start(['--covered-by', 'change.complete owner-acceptance yes']);
+  const joined = (() => { try { const d = h.data(); return {ws: d.agents[r.reference]?.workspace, made: made().length}; } catch { return {}; } })();
   expect(p, joined.ws === 'wks_planner' && joined.made === 0, `the completion worker joins its planner's workspace: ${JSON.stringify(joined)}`);
   const placed = (() => { try { return h.data().agents[r.reference]?.cwd; } catch { return null; } })();
   expect(p, r.result === 'started' && realpathSync(placed ?? '/') === realpathSync(repo), `the completion worker's start in the primary checkout: ${r.result} ${JSON.stringify(r.problems ?? '')} ${placed}`);

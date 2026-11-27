@@ -337,4 +337,9 @@ The owner approved corrections 1–5 ("Ok approve"; `plan-review.md`, "The owner
 
 **Documentation:** `framework.md`, the session command's step 2 (the join and its limit) and its source paragraph; `docs/harness-adapters.md`, rows L3 (the rename) and L7 (the archive).
 
-**Proof:** see below. No live runs were made. Not done: the planner's quick check in `~/Dev/alpha-notes`. Tasks 3.6 and 3.6a are not ticked.
+**Proof:**
+- `check-all`: no failures (677.7 s; `evidence/3.6a-check-all.log`).
+- `trace.mjs check`: 0 problems.
+- `render.mjs --sizes`: every item ok.
+
+No live runs were made. Not done: the planner's quick check in `~/Dev/alpha-notes`. Tasks 3.6 and 3.6a are not ticked.

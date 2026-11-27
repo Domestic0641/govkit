@@ -1753,6 +1753,20 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
     A.store(sw.me, {label: {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, profile: 'planner'}, {env});
     const rw = st(cw, sw), named = JSON.parse(readFileSync(F, 'utf8')).ws[0].name;
     expect(p, !rw.error && named === 'change alpha' && /workspace renamed: idea one → change alpha/.test(rw.output ?? ''), `the planner's workspace follows its label to the change: ${rw.error ?? named} ${rw.output?.slice(0, 300)}`); }
+  // task 3.6a item 3: an unlabelled session's first change action does not rename its folder's workspace (only the planner's idea-to-change move does)
+  { const cw = scratchChange(join(TMP, 'g22-nl'), {design}), ref = 'sess-22-nl', dir = join(TMP, 'g22-nl-paseo'); mkdirSync(dir, {recursive: true});
+    const F = join(dir, 'data.json'), bin = join(dir, 'paseo');
+    writeFileSync(F, JSON.stringify({ws: [{workspaceId: 'w1', project: 'prj', name: 'alpha', cwd: cw.wt}]}));
+    writeFileSync(bin, `#!/usr/bin/env node\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
+      + `if(a[0]==='inspect')o=JSON.stringify({Id:a[1],Cwd:${JSON.stringify(cw.wt)}});else if(a[0]==='workspace'&&a[1]==='ls')o=JSON.stringify(d.ws);`
+      + `else if(a[0]==='workspace'&&a[1]==='rename'){d.ws.find(w=>w.workspaceId===a[2]).name=a[3];fs.writeFileSync(F,JSON.stringify(d))}`
+      + `else if(a[0]==='ls')o=JSON.stringify([{id:${JSON.stringify(ref)},cwd:${JSON.stringify(cw.wt)}}]);\nif(o)console.log(o);\n`);
+    chmodSync(bin, 0o755);
+    const env = {OSGK_OPENSPEC_CLI: cw.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(join(TMP, 'g22-s-nl'), {cwd: cw.wt, reference: ref, id: ref, states: []}), TMPDIR: join(TMP, 'labelled-tmp'), PASEO_AGENT_ID: ref, OSGK_PASEO_CLI: bin, OSGK_PASEO_TIMEOUT_MS: '20000'};
+    const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+    const sw = {env, me: A.caller(env)};
+    const rw = st(cw, sw), named = JSON.parse(readFileSync(F, 'utf8')).ws[0].name;
+    expect(p, !rw.error && named === 'alpha' && !/workspace renamed/.test(rw.output ?? ''), `an unlabelled session's change action leaves its workspace: ${rw.error ?? named} ${rw.output?.slice(0, 300)}`); }
   // task 3.3: the run block (the chain at the tip, the artifact paths), the two facts, the open items; the list of what to read is gone
   const card = A0 => readFileSync(join(A.requestDir(s.me.reference, s.env), D.newestCard(A.requestDir(s.me.reference, s.env))), 'utf8');
   let k = card();

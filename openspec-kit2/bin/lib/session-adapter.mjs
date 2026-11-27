@@ -265,11 +265,30 @@ export function store({reference, adapter}, state, {name, env = process.env, ...
   return {request, warning};
 }
 const TARGET_TITLE = /^(idea|change) \S+( · worktree)?$/;
-// `paseo workspace rename <id> <title>` (routing-adapter D5). Called by `store` when the label is GOVERNED and either (a) this is
-// the label's first write and the session's workspace is not already titled for a target, or (b) a planner's target moves from
-// `idea <slug>` to `change <name>`. Guards: exactly one workspace holds the session's folder; no other workspace has the title;
-// no other session is in the workspace. Returns null (nothing to do, or done: "workspace renamed: …") or a printed note;
-// a skip or a failure never fails the call.
+const home = f => real(String(f ?? '').replace(/^~(?=\/)/, homedir()));
+// The primary checkout: a folder whose `.git` is a directory (a linked worktree's `.git` is a file). Its workspaces that are not
+// titled for a target are the folder's own, which the kit never renames or archives (task 3.6a item 5).
+export const isPrimaryCheckout = folder => { try { return statSync(join(folder, '.git')).isDirectory(); } catch { return false; } };
+// The workspace id Paseo's agent record of a session names (open records only), or null.
+function agentWorkspaceId(reference, env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
+  try {
+    for (const folder of readdirSync(root, {withFileTypes: true})) {
+      if (!folder.isDirectory()) continue;
+      try { const a = JSON.parse(readFileSync(join(root, folder.name, `${reference}.json`), 'utf8')); if (a.id === reference && !a.archivedAt) return a.workspaceId ?? null; } catch {}
+    }
+  } catch {}
+  return null;
+}
+// `paseo workspace rename <id> <title>` (routing-adapter D5, task 3.6a). Called by `store` when the label is GOVERNED and either
+// (a) this is the label's first write and the session's workspace is not already titled for a target, or (b) a planner's target
+// moves from `idea <slug>` to `change <name>`.
+// (a) never renames on the primary checkout, where such a workspace is the folder's own; elsewhere its guards are: exactly one
+// workspace holds the session's folder, and no other session is in that folder.
+// (b) renames the workspace that holds the planner and is titled for its idea (by the agent record, else the one such workspace
+// on its folder), whatever other workspaces or sessions share the folder.
+// Both: no other workspace of the project has the title. Returns null (nothing to do, or done: "workspace renamed: …") or a
+// printed note; a skip or a failure never fails the call.
 export function workspaceRename(reference, state, prev, env = process.env) {
   const label = state?.label, target = label?.target;
   if (label?.mode !== 'GOVERNED' || !/^(idea|change) \S+$/.test(target ?? '')) return null;
@@ -277,19 +296,28 @@ export function workspaceRename(reference, state, prev, env = process.env) {
   if (!first && !follow) return null;
   const me = json(paseo(['inspect', reference, '--json'], env));
   if (!me?.Cwd) return 'rename-skipped: the session\'s folder cannot be read';
-  const folder = real(String(me.Cwd).replace(/^~(?=\/)/, homedir()));
+  const folder = home(me.Cwd);
+  if (first && isPrimaryCheckout(folder)) return null;
   const list = json(paseo(['workspace', 'ls', '--json'], env));
   if (!Array.isArray(list)) return 'rename-skipped: the workspace list cannot be read';
-  const here = list.filter(w => real(String(w.cwd ?? '').replace(/^~(?=\/)/, homedir())) === folder);
-  if (here.length !== 1) return `rename-skipped: ${here.length ? `${here.length} workspaces are on ${folder}` : `no workspace is on ${folder}`}`;
-  const ws = here[0];
-  if (ws.name === target) return null;
-  if (first && TARGET_TITLE.test(ws.name ?? '')) return null;
+  const here = list.filter(w => home(w.cwd) === folder);
+  let ws;
+  if (follow) {
+    const held = agentWorkspaceId(reference, env), idea = here.filter(w => w.name === prev.target);
+    ws = held ? list.find(w => w.workspaceId === held && w.name === prev.target) : idea.length === 1 ? idea[0] : null;
+    if (!ws) return list.some(w => w.name === target && (held ? w.workspaceId === held : here.includes(w))) ? null : `rename-skipped: no workspace titled "${prev.target}" holds the session`;
+  } else {
+    if (here.length !== 1) return `rename-skipped: ${here.length ? `${here.length} workspaces are on ${folder}` : `no workspace is on ${folder}`}`;
+    ws = here[0];
+    if (ws.name === target || TARGET_TITLE.test(ws.name ?? '')) return null;
+  }
   if (list.some(w => w.workspaceId !== ws.workspaceId && w.project === ws.project && w.name === target)) return `rename-skipped: another workspace is already titled "${target}"`;
-  const agents = json(paseo(['ls', '--json'], env));
-  if (!Array.isArray(agents)) return 'rename-skipped: the session list cannot be read';
-  const others = agents.filter(a => a.id !== reference && real(String(a.cwd ?? '').replace(/^~(?=\/)/, homedir())) === folder);
-  if (others.length) return `rename-skipped: ${others.length} other session${others.length > 1 ? 's are' : ' is'} in the workspace`;
+  if (first) {
+    const agents = json(paseo(['ls', '--json'], env));
+    if (!Array.isArray(agents)) return 'rename-skipped: the session list cannot be read';
+    const others = agents.filter(a => a.id !== reference && home(a.cwd) === folder);
+    if (others.length) return `rename-skipped: ${others.length} other session${others.length > 1 ? 's are' : ' is'} in the workspace`;
+  }
   const r = paseo(['workspace', 'rename', ws.workspaceId, target], env);
   return r.ok ? `workspace renamed: ${ws.name} → ${target}` : `rename-failed: ${r.err.split('\n')[0] || 'paseo failed'}`;
 }
@@ -356,20 +384,17 @@ export function workspaceFor({project, folder, title}, env = process.env, {make 
   return w?.workspaceId ? {ok: true, id: w.workspaceId, made: true} : {ok: false, code: 'workspace-create-failed', detail: r.err.split('\n')[0] || 'workspace create failed'};
 }
 // The open workspace that holds a session, from Paseo's agent record (task 3.6: the completion worker joins its planner's
-// workspace, whatever its title). {ok, id} or {ok: false, detail}; found, never made.
-export function workspaceOfAgent(reference, env = process.env) {
-  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
-  let id = null;
-  try {
-    for (const folder of readdirSync(root, {withFileTypes: true})) {
-      if (!folder.isDirectory()) continue;
-      try { const a = JSON.parse(readFileSync(join(root, folder.name, `${reference}.json`), 'utf8')); if (a.id === reference && !a.archivedAt) { id = a.workspaceId ?? null; break; } } catch {}
-    }
-  } catch {}
+// workspace, whatever its title). With `folder` and `project` (task 3.6a item 2) the workspace is accepted only when its cwd is
+// that folder and its project is that one. {ok, id} or {ok: false, detail}; found, never made.
+export function workspaceOfAgent(reference, env = process.env, {folder = null, project = null} = {}) {
+  const id = agentWorkspaceId(reference, env);
   if (!id) return {ok: false, detail: `no open agent record of ${reference} names a workspace`};
   const list = json(paseo(['workspace', 'ls', '--json'], env));
   if (!Array.isArray(list)) return {ok: false, detail: 'the workspace list cannot be read'};
-  return list.some(w => w.workspaceId === id) ? {ok: true, id} : {ok: false, detail: `the workspace ${id} of ${reference} is not open`};
+  const w = list.find(x => x.workspaceId === id);
+  if (!w) return {ok: false, detail: `the workspace ${id} of ${reference} is not open`};
+  if ((folder && home(w.cwd) !== home(folder)) || (project && w.project !== project)) return {ok: false, detail: `the workspace ${id} of ${reference} is not on ${folder ?? 'the place'} in project ${project ?? '?'}`};
+  return {ok: true, id};
 }
 // The existing workspace of a folder, for a title-only start (no target): found, never made. Paseo puts a session
 // started with no --workspace in the caller's workspace, so a title-only start names the folder's own.
@@ -533,6 +558,8 @@ export function archiveTargetWorkspaces(target, primary, env = process.env) {
   const mine = list.filter(w => w.project === project.name && (w.name === target || w.name === `${target} · worktree`));
   const archived = [], left = [];
   for (const w of mine) {
+    // task 3.6a item 5: the only workspace on the primary checkout is the folder's own (an earlier kit renamed it), so it stays
+    if (isPrimaryCheckout(home(w.cwd)) && list.filter(x => home(x.cwd) === home(w.cwd)).length === 1) { left.push(`${w.workspaceId}: the folder's own workspace (the only one on ${w.cwd}) is never archived`); continue; }
     const here = openAgentsIn([w.workspaceId], env);
     if (!here.ok) { left.push(`${w.workspaceId}: ${here.detail}`); continue; }
     if (here.ids.length) { left.push(`${w.workspaceId}: open agent${here.ids.length > 1 ? 's' : ''} ${here.ids.join(', ')} still in it`); continue; }

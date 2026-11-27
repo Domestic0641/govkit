@@ -342,7 +342,7 @@ export function startEffects({options: o, plan}, env = process.env) {
     // task 3.6: a change's session on the primary checkout (the completion worker) joins the workspace that holds its planner
     const planner = !worktree && target.startsWith('change ') && o.profile !== 'planner' ? (findSessions(target, d.repo, me, env).planner
       ?? (me.reference && (({state: st}) => st?.profile === 'planner' && st?.label?.target === target)(currentState(me, env)) ? me.reference : null)) : null;
-    const joined = planner ? AD.workspaceOfAgent(planner, env) : null;
+    const joined = planner ? AD.workspaceOfAgent(planner, env, {folder: d.primary, project: project.name}) : null;   // task 3.6a item 2: only on the place, in its project
     let ws = joined?.ok ? {ok: true, id: joined.id, made: false} : null;
     if (!ws) try { ws = withTargetLock(d.primary, target, () => AD.workspaceFor({project, folder: worktree ? where.place : d.primary, title: worktree ? `${target} · worktree` : target}, env), {env}); }
     catch (e) { if (!(e instanceof TargetBusy)) throw e; ws = {ok: false, code: 'target-busy', detail: e.message}; }

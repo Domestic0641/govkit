@@ -621,7 +621,7 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   expect(p, w.op('me-1', ['close', 'stray'], w.repo.primary).out.startsWith('refused'), 'no condition holds');
   r = w.op('me-1', ['close', 'stray', '--owner-words', 'yes close stray'], w.repo.primary);
   expect(p, r.out.startsWith('closed') && /owner's words name it/.test(r.out), `condition 4: ${first(r)}`);
-  w.stub.set({workspaces: [{workspaceId: 'wks_t', project: 'primary', name: 'change add-x', cwd: w.repo.primary}], projects: [{projectId: 'prj_1', name: 'primary', path: w.repo.primary}]});
+  w.stub.set({workspaces: [{workspaceId: 'wks_t', project: 'primary', name: 'change add-x', cwd: w.repo.primary}, {workspaceId: 'wks_main', project: 'primary', name: 'primary', cwd: w.repo.primary}], projects: [{projectId: 'prj_1', name: 'primary', path: w.repo.primary}]});
   r = w.op('me-1', ['close', 'plan-x', '--owner-words', 'close plan-x, the old planner'], w.repo.primary);
   expect(p, r.out.startsWith('closed') && /planner session the owner's words name/.test(r.out) && /workspace: kept: /.test(r.out), `condition 3, workspace kept while me-1 is open: ${r.out.split('\n').join(' | ')}`);
   // the caller itself: closed once its turn ends, by a process that outlives the call; then the workspace is archived.
@@ -659,6 +659,10 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   set('loose', {archived: true});
   ar = A.archiveTargetWorkspaces('change add-x', w.repo.primary, w.env);
   expect(p, ar.archived.includes('wks_t') && !ar.left, `archived once the agent is closed: ${JSON.stringify(ar)}`);
+  // task 3.6a item 5: the only workspace on the primary checkout is the folder's own (renamed by an earlier kit); it is never archived
+  w.stub.set({workspaces: [{workspaceId: 'wks_t', project: 'primary', name: 'change add-x', cwd: w.repo.primary}]});
+  ar = A.archiveTargetWorkspaces('change add-x', w.repo.primary, w.env);
+  expect(p, ar.archived.length === 0 && /folder's own workspace/.test(ar.left ?? '') && !w.stub.data().workspaces[0].archived, `the folder's own workspace: ${JSON.stringify(ar)}`);
   // branch: start's refusals first; then cannot-branch with the packet.
   w.agent('b-1', {cwd: w.repo.wt, state: execState('change add-x', 'boss')});
   r = w.op('boss', ['branch', 'b-1', '--target', 'change add-x', '--action', 'change.execute']);
