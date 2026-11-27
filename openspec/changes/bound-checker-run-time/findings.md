@@ -29,3 +29,27 @@ When the round 1 correction returns, Change Review round 2 judges its quality. T
 - a claim is unsupported.
 
 If it is poor, the next Change Execute runs on `claude-bridge/claude-sonnet-5-5`, started with `--model claude-bridge/claude-sonnet-5-5`, not on the role default.
+
+## Round 2
+
+- **Reviewed commit:** 6766e6d3b9a72f6fd722c4eb0e56c0546589020a.
+- **Coverage:** bounded.
+- **Stage 1:** in this session (presiding planner).
+
+### Findings
+
+| Round 1 finding | Check | Result |
+| --- | --- | --- |
+| 1. Task 2.3 evidence | `detach-status-progress.log` shows `running 1/2 units`, the second `--detach` exiting 0 with "started nothing", and the final summary. `status-waiting.log` shows `waiting for lock`. Three stale logs were removed. | Corrected. |
+| 2. The run limit counts the lock wait | `runTimer` is now armed after the lock (`check-all.mjs:255`, then `:266`). `run-limit-vs-wait.log`: after a 7 s wait, a 2.2 s unit under a 4 s limit passes, and a 2 s limit stops the run after the wait with "the lock was released". | Corrected. |
+| 3. A kill leaves the unit's children | Units are spawned `detached` and the limits run `process.kill(-pid)` (`:153`, `:163`). SIGINT and SIGTERM do the same (`:260`). `limits-grandchild.log` shows GRANDCHILD_GONE and LOCK_FREE. | Corrected. |
+| 4. Time target | A re-measured full run (`full-run-after-fixes.log`) took 325.1 s at load 2.39, with 107 units, 133 result lines and 0 FAIL. The slowest units were interface 132.0 s and execute 59.2 s, which sit after the parallel set. That is still above 240 s. | Still above 240 s. The owner decides at acceptance. |
+| 5. Meaning of `failed` | The final write uses `failedUnits` (`:332`). `failed-unit-count.log` shows 2 failed units against 1 failed checker. | Corrected. |
+
+`openspec validate --strict` passes. Every fix and its evidence agree, so the owner direction "Route to sonnet if the correction is poor" does not apply.
+
+Not checked in this round: the README wording was reviewed only through the round 1 live guidance check, which passed (`live-guidance-check.log`).
+
+### Acceptance readiness
+
+The change is ready except for one decision. The owner must decide whether to accept finding 4, the time outcome that was only partly met.
