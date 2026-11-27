@@ -191,6 +191,56 @@ Restorations of v1 that are not listed as divergences: the `worker` profile Defi
   - `ceremony.mjs:54` classes `--step` calls by the session's action, which is `change.complete` in the worker too. Check it in the measures.
 - **A placement check outside the frozen rows**, set before the run: from the session records, every completion `--step` call and the `archived` route ran in the completion worker, and the planner ran none. It passes, fails, or is "not shown" when the run stops before completion.
 
+## D10. The planner starts in its target's own workspace (owner, 2026-11-27)
+
+**Source.** The owner's answers are in `plan-review.md`:
+- "b", in "The owner's answer on the 3.6a design review", brings the move into this change.
+- "No need to have the setting. This can be hardwired into the paseo adaptor", in "The owner's answers on D10".
+
+**The intent.**
+- There is one planner session per idea or change, in a workspace the kit made for that target.
+- The owner's other sessions stay in the project's own workspace, which the kit never renames or archives.
+- Work reaches its workspace before anything is written.
+
+**The boundary.** The moment a session would become a target's planner (`sessions.planner-session`, "How a session becomes one") when the owner directs it to the target. That is the first planner action's start, before its label is stored and before any record is written: for example, `idea.intent` on a new idea, or `change.initiate` started directly.
+
+**The behaviour (Paseo adapter only).**
+1. The adapter decides whether the calling session's workspace is the target's own. That means a workspace the kit made for the target (`idea <slug>` or `change <name>`, or the target's `· worktree` workspace), found by the session's agent record.
+2. If it is, nothing changes: the session becomes the planner there.
+3. If it is not (normally the project's own workspace), the action does not store the label. Instead:
+   - It starts the planner with the general launcher: `osgk session start --profile planner --target "<target>"`. The launcher finds or makes the target's workspace, as today.
+   - The owner's message goes to the new planner word for word (`--task-file … --task-by owner`), with the action to run.
+   - The calling session prints one plain line to the owner, naming the new session, and stays where it is, with no label.
+   - Nothing is closed or moved.
+4. Launch approval follows `project.launch-approval`, as every launch does. Under `ask-on-escalation` none is needed. Under `always-ask` the session asks the owner first.
+5. There is no project setting. Another adapter (none is built) keeps today's behaviour: the session becomes the planner where it stands.
+
+**What this replaces.**
+- The first-label rename (routing-adapter D5 (a): renaming the folder's workspace at a session's first label) is removed. The kit renames only a workspace it made: `idea <slug>` becomes `change <name>` at the planner's move (3.6a, correction 1).
+- Archive at close is unchanged from 3.6a. It covers only target-titled workspaces, never the folder's own workspace, and only when no agent record names the workspace.
+
+**Rule text.** `sessions.planner-session` "How a session becomes one" gains the exception. `session start`'s placement sentence (`framework.md:5215`) is corrected as 3.6a's design review found. Trace rows are added for both.
+
+**Cases (no model), each failing before the build:**
+- a session in the folder's own workspace that starts `idea.intent` launches a planner in `idea <slug>` and stores no label of its own;
+- a session already in the target's workspace becomes the planner in place;
+- `always-ask` asks before the launch;
+- a launch failure leaves nothing written and names the cause;
+- the first-label rename no longer happens.
+
+**Known limits, recorded rather than built:**
+- The owner moves to another session at the first action. The hand-off carries only the owner's words, and the new planner reads everything else from the repository.
+- A workspace kept at the planner's close stays until the owner archives it (3.6a design review, Review Finding 3).
+- Kit-made workspaces are recognised by title. A lasting identity for them is new scope (Review Finding 2).
+
+**Live proof (amends "The owner's answer on the live tests for 3.6a"):**
+- **Test 3 becomes:** an idea started in the project's own workspace hands over to `idea <slug>`, and then runs to its change and through completion. The project's own workspace is unchanged throughout, and no stray workspace appears.
+- **Tests 1 and 2 stay,** with the design review's additions:
+  - test 2 fixes the close order and covers both orders;
+  - the project's own workspace id and title are checked at the end;
+  - a title-only start runs after the rename;
+  - the workspaces are counted after the planner's close.
+
 ## Risks
 
 - **D9 may invent beyond v1.** Its audit table and divergence list are reviewed by Fable 5.2 low in Plan Review rounds 4 and 5, and every divergence goes to the owner before execution resumes.

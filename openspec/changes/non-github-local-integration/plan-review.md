@@ -247,3 +247,10 @@ The design review is `evidence/3.6a-design-review.md` (Fable 5.2 low, session `e
 **Owner's words:** "b".
 - **Decision 3:** the move of an idea into its own workspace at its first action comes into this change. It needs a design entry, tasks, a review and live tests.
 - **Decisions 1 and 2:** not yet answered.
+
+### The owner's answers on D10 (2026-11-27)
+
+- **Owner's words:** "No need to have the setting. This can be hardwired into the paseo adaptor."
+- **What it answers:** the planner's walkthrough of the layers, and its proposed design for the early move: a hand-off at the planner's first action through the general launcher, with the first-label rename dropped, and an optional `planner-workspace` setting.
+- **Approved:** the design without the setting, built into the Paseo adapter. It is written as design D10, with tasks 3.7, 3.7r, 3.7b and 3.8.
+- **Still open:** renaming the test repository's main workspace back to `paseo-remote-exec-v2`.
