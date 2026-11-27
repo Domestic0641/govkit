@@ -180,3 +180,17 @@ Basis: Stage 1's draft (`evidence/cr1-stage1-review.md`), updated for the round 
   - One run a side on one small task, with the same model (DeepSeek Flash low) on both sides. Run-to-run variance cannot be separated from the kit's effect.
   - The reviewer ran no `node`; the planner checked the decisive contradiction.
 - **Consequence under the owner's rule:** v2 cannot be launched (promoted) on this evidence. This is about promotion; it does not change whether this change's delivery works.
+
+## Human Acceptance (2026-11-27)
+
+- **The owner's words:** "Accept and complete". They answer the question: "Accept this change's delivery and approve completion, with the promotion decision recorded as 'do not promote'?"
+- **Delivery:** accepted at `1a96567d4`. Completion is approved, and runs in a fresh worker session.
+- **The promotion decision (D8):** **do not promote.** v2 is not launched in place of v1. The reasons:
+  - the blind quality comparison (round 3) found v2's outputs worse than v1's;
+  - O-1 is unmet as run.
+- **Acceptance results:**
+  - **The local-only integration on a non-GitHub origin:** passed. The evidence is the cases, `u-l2`, the 2b.7, 2b.9 and 3.8 runs, and rounds 1–2.
+  - **The workspace and hand-off behaviour:** passed (3.8).
+  - **The D12/D12a grant at acceptance:** passed on the cases, with no live run, which is a stated limit.
+  - **The promotion comparison:** the rule is not met, and promotion is declined.
+- **Not yet answered:** whether to capture an improvement on v2's output quality. It is to be asked after completion.
