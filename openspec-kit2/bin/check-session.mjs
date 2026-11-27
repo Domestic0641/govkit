@@ -1339,6 +1339,15 @@ await group(24, 'the workspace rename: none at the first write or from session-l
   w = world('b2', {ws: [plain, {workspaceId: 'w5', project: 'prj', name: 'idea one', cwd: dir}], agents: {me: agent('me', dir), other: agent('other', dir)}});
   n = AD.workspaceRename('me', gov('change add-x'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
   expect(p, /idea one → change add-x/.test(n ?? '') && wsOf(w.h, 'w5').name === 'change add-x' && wsOf(w.h, 'w1').name === 'folder', `the follow beside the folder's own workspace and another session: ${n}`);
+  // 3.7b Review Finding 7: with an agent record (always so live) the workspace is the record's: renamed in the idea workspace, nothing from the plain one
+  const rec = ws => { const d = join(root, '.paseo', 'agents', 'x'); mkdirSync(d, {recursive: true}); writeFileSync(join(d, 'me.json'), JSON.stringify({id: 'me', cwd: dir, workspaceId: ws, archivedAt: null})); };
+  for (const [what, ws, renamed] of [['in the idea workspace', 'w5', true], ['in the plain workspace beside idea one', 'w1', false]]) {
+    w = world(`r-${ws}`, {ws: [plain, {workspaceId: 'w5', project: 'prj', name: 'idea one', cwd: dir}], agents: {me: agent('me', dir), other: agent('other', dir)}}); rec(ws);
+    n = AD.workspaceRename('me', gov('change add-x'), {mode: 'GOVERNED', target: 'idea one'}, w.env);
+    expect(p, renamed ? /idea one → change add-x/.test(n ?? '') && wsOf(w.h, 'w5').name === 'change add-x' && wsOf(w.h, 'w1').name === 'folder'
+      : !/→/.test(n ?? '') && wsOf(w.h, 'w5').name === 'idea one' && wsOf(w.h, 'w1').name === 'folder', `the follow by agent record, ${what}: ${n} ${wsOf(w.h, 'w1').name} ${wsOf(w.h, 'w5').name}`);
+  }
+  rmSync(join(root, '.paseo'), {recursive: true, force: true});
   // not GOVERNED
   n = AD.workspaceRename('me', {label: {mode: 'DIRECT', scope: 'x'}, profile: 'planner'}, null, w.env);
   expect(p, n === null, `a DIRECT label: ${n}`);
