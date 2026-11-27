@@ -736,7 +736,7 @@ export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock
   const myTarget = me.reference ? readSession(me.reference, me, env).label?.target ?? null : null;
   const ofMine = myTarget && s.label?.target === myTarget && ['worker', 'executor'].includes(s.profile)
     && findSessions(myTarget, repo, me, env).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
-  const mineStarted = s.startedBy && s.startedBy === me.reference;
+  const mineStarted = s.startedBy && s.startedBy === me.reference && !s.handedOff;   // 3.7b Finding 6: a planner handed the work by an unlabelled session closes on the owner's words
   const why = mineStarted && (s.state === 'idle' || o['after-wait']) ? 'the caller started it' : ofMine && s.state === 'idle' ? 'a finished session of the caller\'s target'
     : named ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
   if (s.state === 'running' && !(mineStarted && o['after-wait'])) return {result: 'refused', problems: [`running (stop): ${ref} is in a turn; close it when its turn ends, or pass --after-wait for a session you started whose wait ended badly`]};

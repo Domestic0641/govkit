@@ -1762,6 +1762,11 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   const h2 = call();
   const pid = Object.keys(h.data().agents).find(k => h.data().agents[k] === pl3[0] || JSON.stringify(h.data().agents[k]) === JSON.stringify(pl3[0]));
   expect(p, !h2.ok && /^handoff-refused \(stop\)/.test(h2.err ?? '') && (h2.err ?? '').includes(`overlap (stop): session ${pid} (`) && Object.values(h.data().agents).filter(x => w3.some(w => w.workspaceId === x.workspace)).length === 1, `a second call: ${JSON.stringify(h2).slice(0, 300)}`);
+  // 3.7b Review Finding 6: the unlabelled caller cannot close the planner it handed off to without the owner's words
+  const cl1 = S.doClose([pid], {env, cwd: repo});
+  expect(p, cl1.result === 'refused' && /^not-closable \(owner-action\)/.test(String(cl1.problems?.[0] ?? '')) && !h.data().agents[pid].archived, `close without the owner's words: ${JSON.stringify(cl1).slice(0, 300)}`);
+  const cl2 = S.doClose([pid, '--owner-words', `close ${pid}`], {env, cwd: repo});
+  expect(p, cl2.result !== 'refused' && cl2.reason === 'a planner session the owner\'s words name', `close with the owner's words: ${JSON.stringify(cl2).slice(0, 300)}`);
   return p;
 });
 
