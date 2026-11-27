@@ -8,3 +8,4 @@ dist/osgk-release.tar.gz
 
 # Raw live-run output is summarised in evidence.md, never committed
 openspec/changes/*/evidence/live/
+.remote-test/

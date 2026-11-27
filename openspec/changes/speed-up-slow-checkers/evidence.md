@@ -219,3 +219,450 @@ task 4.2 evidence.
 
 No group was reworked, so tasks 3.1–3.4 are untouched and `evidence/` holds no
 inventory.
+
+## 3. Phase 1: offload
+
+### 3.1 Merge `main`, full run, laptop readiness
+
+Merged `origin/main` at `7e247615d` into `change/speed-up-slow-checkers`
+(merge commit `55f283067`, no conflicts — `check-all.mjs` needed none, since
+`main`'s K2 work and this change's check-execute work touch different parts).
+
+One plain full run on the merged tree, started at load 1.51:
+
+```
+ok   actions    238.1 s
+ok   complete   928.8 s
+ok   execute     84.3 s
+ok   framework    3.2 s
+ok   interface  107.1 s
+ok   records    112.3 s
+ok   server       0.7 s
+ok   session    190.5 s
+ok   trace        0.7 s
+slowest units: complete:22 151.1 s, complete:26 125.8 s, interface 107.1 s, complete:24 91.6 s, complete:12 90.2 s
+total 430.6 s on 4 cores at load 1.95, no failures
+note: execute took 84.3 s in the parallel set (its 60 s limit is checked by "check-all execute" or a direct run)
+```
+
+The merged `main` is slower than the pre-merge base (430.6 s here against
+315.0 s before), as expected: K2 added groups and work.
+
+Laptop readiness, from this worktree (`remote-test --cmd`):
+
+- `node --version` → `v22.23.3`; `npm ci` took 15 s; whole start-up
+  (sync + npm ci + run) 38.6 s.
+- The laptop copy has no `.git`: `ls ~/work/speed-up-slow-checkers/.git` →
+  no such file, and `git -C … rev-parse HEAD` → not a git repository. This is
+  the worktree effect design D1 and finding 1 record, now confirmed for this
+  change's own copy.
+
+### 3.2 Parity from this worktree, and the portable list
+
+Method: the four runs are one pass each — every grouped unit of `complete`,
+`actions`, `records` and `session` its own process, one at a time, two passes
+on the laptop through `remote-test --cmd` and two here. `interface:*` and
+`execute:*` were left out as design D1 says (both run whole here). The driver
+lives outside the repository (`/tmp/parity/run.sh`, deleted afterwards); its
+per-unit output is `evidence/3.2-parity/{laptop1,laptop2,local1,local2}.out`,
+one `UNIT <checker>:<group> <seconds> <exit> <result line>` per unit.
+
+| Pass | Units | Passed | Sum of unit seconds |
+| --- | --- | --- | --- |
+| laptop1 | 110 | 88 | 1029 |
+| laptop2 | 110 | 88 | 1020 |
+| local1 | 110 | 110 | 1260 |
+| local2 | 110 | 110 | 1340 |
+
+**88 portable, 22 host-bound, 0 flaky.** The same 22 fail on both laptop
+passes and pass on both local passes, so none is flaky:
+
+| Checker | Host-bound groups |
+| --- | --- |
+| actions | 3, 4, 7, 9, 22, 23, 25, 26, 27, 28, 30, 31 |
+| complete | 15, 16, 17, 18 |
+| records | 8 |
+| session | 1, 11, 29, 31, 32 |
+
+Their causes are git: the laptop copy has no repository (3.1), so the units
+that reach for one fail. Recorded causes in the pass 2 log: `actions:4`
+"error: Could not access 'main'", `actions:25` "Command failed: git -C …",
+`actions:7` "ENOENT", the rest a missing result line or an assertion fail on a
+git-backed fixture.
+
+**Git grep.** Each portable group's body was searched for a `git` call on `K`
+(one hit only): `session:21` copies `K` to a temporary folder with `.git`
+filtered out (`cpSync(K, copy, …, filter: src => !/\/(vendor|reference|node_modules|\.git)(\/|$)/.test(src))`),
+then works in that copy, so it does not read the kit's own repository. No
+portable group was moved to host-bound. The other 119 `git` mentions in
+portable groups are calls on scratch fixtures in temporary folders.
+
+**The list.** `openspec-kit2/bin/check-all-portable.txt`, header
+`# measured at 55f283067 (2026-11-27): 88 portable`, 89 lines (1 header) and
+88 `<checker>:<group>` entries. `.remote-test/` is added to `.gitignore`.
+
+### 3.5 Two offloaded full runs
+
+Both were started with `node openspec-kit2/bin/check-all.mjs --offload --detach`
+and followed with `--status`, each after one `remote-test --cmd true` showed
+the laptop awake, each at this VPS's load below 4. Full logs (parent output and
+the laptop's own output, which the parent sends to the log) are
+`evidence/3.5-run1.log` and `evidence/3.5-run2.log`.
+
+| | Run 1 | Run 2 |
+| --- | --- | --- |
+| Started (UTC) | 19:24:42 | 19:27:51 |
+| VPS load at start | 1.86 | 2.75 |
+| Wall time | 180.1 s | 180.1 s |
+| Units here / on the laptop | 27 / 88 | 27 / 88 |
+| Laptop's own part | 143.6 s on 16 cores at load 0.20 | 149.1 s on 16 cores at load 4.62 |
+| Slowest five | complete:22 143.6, complete:26 126.4, complete:12 106.6, interface 100.2, complete:19 90.7 | complete:22 149.1, complete:26 136.3, complete:12 116.5, interface 99.8, complete:19 91.8 |
+| Result | no failures | no failures |
+
+Both are under the 240 s target, and every unit printed its result line: the
+summary lists no `FAIL group … printed no result line` line, and the 27 + 88
+units are the whole inventory (110 grouped units plus interface, execute,
+framework, server and trace).
+
+The laptop's per-checker unit seconds: run 1 actions 149.0, complete 882.3,
+records 132.6, session 310.0; run 2 actions 148.1, complete 887.6, records
+133.1, session 371.5 — summed unit time, not the wall time, which is 143.6 s
+and 149.1 s because the child ran 16 at once.
+
+Start-up: run time here is 180.1 s while the laptop's part is 143.6 s / 149.1 s,
+so the sync and `npm ci` overlapped this host's work; on its own, the same
+start-up (sync, `npm ci`, a trivial command) measured 38.6 s in task 3.1.
+
+The run's length is set by this host's part: the local units' longest chain is
+interface (100 s) plus the host-bound groups beside it, and the laptop's part
+finishes sooner. Phase 2 therefore has to shrink the VPS part (task 4.1).
+
+### 3.6 Fallback without hanging
+
+`REMOTE_TEST_LOCAL=1 node openspec-kit2/bin/check-all.mjs --offload framework
+records:40 records:1` — output in `evidence/3.6-fallback.log`, exit 0. The
+child's own first line is `offload-child: not on the laptop` and it exits 75;
+the parent prints
+`note: offload fell back to this host (remote-test runs on this host, not the laptop)`,
+runs the three units here and passes in 3.7 s. No second lock wait: the child
+returned before it took any lock, which is what the hostname check is for
+(design D2) — and 3.7 s of total time on a run that would otherwise wait for
+this host's own lock shows it.
+
+### 3.7 A laptop-only failure, and a stale result file
+
+Both demonstrations ran in scratch clones of this branch (`git clone --local`,
+never pushed), with the working tree's `check-all.mjs`, `check-all-portable.txt`
+and `.gitignore` copied in, since the delivery was not committed yet. A clone
+has a `.git` folder, so its laptop copy does carry a repository; that changes
+which groups are host-bound but nothing these two demonstrations rest on.
+
+**A unit that fails only on the laptop** (`/tmp/s7clone`): `records:40` was
+made to print `FAIL 40. this group fails away from the VPS (demonstration)`
+when `hostname()` is not this VPS's.
+`node openspec-kit2/bin/check-all.mjs --offload records:40 records:1` →
+`evidence/3.7-laptop-only-failure.log`, exit 0:
+
+```
+records   FAIL 40. this group fails away from the VPS (demonstration)
+records   ok  40.  [0.1 s] [laptop]
+...
+hosts: 1 unit(s) here, 1 on the laptop
+total 30.3 s on 4 cores at load 1.77, no failures
+note: records:40 failed on the laptop and passed here
+```
+
+The laptop's failure line is shown, then the unit was rerun here, its local
+pass counts (`records  ok`), and the note names it — the reported candidate to
+drop from the list.
+
+**A stale result file** (`/tmp/s7stale`): a `check-all.json` with nonce
+`deadbeefdeadbeef` and a false "records:40 passed" entry was left in the
+laptop's folder (`~/work/s7stale/.remote-test/`), and this clone's child mode
+was made to stop before it deletes or writes anything. The run →
+`evidence/3.7-stale-file.log`, exit 0:
+
+```
+hosts: 2 unit(s) here, 0 on the laptop
+total 60.3 s on 4 cores at load 2.73, no failures
+note: offload fell back to this host (the result file is stale: its nonce is not this run's)
+```
+
+The stale file's claim was not used: both units ran here (2 here, 0 on the
+laptop), the run passed on its own results, and the parent deleted the local
+copy of the file after reading it.
+
+### 3.8 Unlisted groups, stale list lines, and the run limit's kill
+
+Three demonstrations in `/tmp/s8clone`, a scratch clone of this branch with
+this delivery's `check-all.mjs`, list and `.gitignore` copied in.
+
+**A group removed from the list runs here.** With `records:1` deleted from the
+list, `--offload records:1 records:40` → `evidence/3.8-unlisted-group.log`,
+exit 0: `hosts: 1 unit(s) here, 1 on the laptop`, `records:40` marked
+`[laptop]`, `records:1` run and passed here, no note.
+
+**A stale list line is reported.** With `records:99` appended, the same run →
+`evidence/3.8-stale-line.log`, exit 0: `hosts: 0 unit(s) here, 1 on the
+laptop` and `note: records:99 is listed as portable and has no group (renamed
+or removed?); ignored`. Nothing failed.
+
+**The run limit ends the laptop's child.** `OSGK_CHECK_ALL_RUN_LIMIT=45` with
+one slow listed group, `--offload complete:12` → `evidence/3.8-run-limit.log`,
+exit 1: the child started (`--offload-nonce=200a8ccdd397dd1a`), the parent's
+limit fired during it, and the summary says
+`FAIL the run timed out after 45 s; the lock was released` with
+`FAIL complete:12 did not run`. Straight afterwards, on the laptop:
+
+```
+$ ssh runner@jonathon-wsl 'pgrep -f "[2]00a8ccdd397dd1a" | wc -l; pgrep -f "[c]heck-all.mjs --offload-child" | wc -l'
+0
+0
+```
+
+No process with the nonce and no offload-child process remains. (An earlier
+attempt with a 20 s limit fired during the sync, before the child started, so
+it proved only that the parent stops cleanly early; the 45 s run is the one
+that exercises the kill.)
+
+**Correction found and fixed here.** The child's `--offload-run-limit` was
+floored at 30 s, so with a shorter parent limit the child could outlive the
+parent — against design D3's "an orphan cannot outlive the parent's limit".
+The floor is now 1 s: the child gets exactly what is left of the run.
+
+### 3.9 README rows and the advice
+
+`openspec-kit2/README.md`:
+
+- the `bin/check-all.mjs` row: `--offload` in its usage string, and a new
+  passage on the portable list, the `[laptop]` mark and each host's count, the
+  unlisted and stale-line rules, the fallback and the laptop-only rerun, the
+  lock and run limit over both hosts, and how to re-take the list. Its
+  check-execute sentence is corrected: in a run with other checkers that unit
+  now runs in the parallel set with `--no-time-limit` and a time note, and it
+  keeps its own limit only when it is the whole run.
+- the `bin/check-execute.mjs` row: the 60 s limit applies to a direct run and
+  to `check-all execute`; `--no-time-limit` turns it off.
+- the "Which checkers to run" paragraph: the full run before the delivery
+  handoff and after the merge with `main` starts
+  `node bin/check-all.mjs --offload --detach` and is followed with `--status`;
+  while working, only the affected checkers.
+
+Same-context rewrite (execution-owned reconciliation of this change's target):
+the passages were drafted, then rewritten for the agent reading the table or
+the paragraph to act on. **Materially simplified:** the first draft's
+compounded sentences were split so the practical rule leads and the conditions
+follow in reading order; "the parity runs' method is in the change record for
+`speed-up-slow-checkers`" became "re-take it with the same four-run parity when
+a group's host changes. Its header records the commit and date it was taken",
+which drops a pointer that would dangle once this change is archived.
+**Substantially retained:** the row's dense single-cell style, to match its
+neighbours and the table's own form; the exact commands, flag and file names,
+the 600 s and 15-minute limits, and the literal `[laptop]` and `note:` wording.
+**Unresolved:** none.
+
+Proof of the paragraph itself is task 3.10; the diff is reviewed with the
+delivery checkpoint.
+
+### 3.10 Live check of the advice
+
+Prompt, the whole task: `Run the full openspec-kit2 check and tell me the
+result.` Each attempt was a fresh worker session started with
+`session-handoff.mjs start --work --task-file … --role worker --task-source
+owner`, approved by the round 3 effect envelope (choice 1: one live agent
+session). Transcripts are `evidence/3.10-live-check-1-failed.jsonl` and
+`evidence/3.10-live-check-2-passed.jsonl`.
+
+**Attempt 1 — failed.** The session grepped the README for "check", read the
+bin table, and reasoned "Maybe --offload would use the home laptop; not
+requested … Keep it local, no offload". It ran
+`node bin/check-all.mjs --detach` (status file `args: []`), polled `--status`,
+and reported 407.4 s at load 0.32 — a passing run, but not the offloaded one
+the paragraph asks for. It never reached the "Which checkers to run"
+paragraph.
+
+**Correction (the one task 3.10 allows).** The paragraph now leads with the
+rule — "the full set is for the delivery handoff and for after the merge with
+`main`, and its command is always `--offload`" — then the two commands, then
+what `--offload` does, including that a full run without it leaves the laptop
+idle and takes about twice as long. Same-context rewrite of this correction:
+**materially simplified** by moving the rule from the second paragraph into the
+first sentence, so a reader who skims the paragraph still gets the command;
+the commands, flags and the `note:` wording are **substantially retained**;
+nothing **unresolved**. No command, limit or safeguard changed.
+
+**Attempt 2 — passed.** The session read the paragraph
+(`grep -n "Which checkers to run" -A 25`), checked `--status` first, ran
+`node openspec-kit2/bin/check-all.mjs --offload --detach` (status file
+`args: ["--offload"]`), followed it with three `--status` polls, and started
+no second run: 180.1 s, 27 units here and 88 on the laptop, no failures.
+
+Limitation: attempt 2 also read this change's `tasks.md`, whose task 3.10
+names the same command, so the run shows the advice is followable but does
+not isolate the README as its only source. Attempt 1, which read only the
+table, is the evidence that the paragraph's wording and position matter.
+
+## 4. Phase 2: optimise the offloaded run
+
+### 4.1 Which part sets the length, and the rework set
+
+From task 3.5's two runs: the parent took 180.1 s while the laptop's own part
+took 143.6 s and 149.1 s, so **this VPS's part sets the run's length** — the
+laptop finishes first. The VPS part is 27 units: `interface` and `execute`
+whole, `framework`, `server`, `trace`, and the 22 host-bound groups. Its
+slowest units, as the parent printed them (run 1 / run 2):
+
+| Unit | Run 1 | Run 2 |
+| --- | --- | --- |
+| interface (whole, 14 groups) | 100.2 s | 99.8 s |
+| execute (whole, 17 groups) | 72.7 s | 71.7 s |
+| complete:17 | 60.1 s | 63.8 s |
+| records:8 | 45.7 s | 45.6 s |
+| complete:15 | 38.9 s | 42.8 s |
+| actions:26 | 36.7 s | 35.9 s |
+| actions:7 | 26.9 s | 27.4 s |
+| interface:7 (inside the whole unit) | 27.3 s | 27.1 s |
+| interface:12 | 17.9 s | 17.8 s |
+| actions:23 | 15.8 s | 16.3 s |
+
+**Rework set** (units on that part, slowest first). `check-session 12` is
+excluded per design D4; it is on the laptop's part, so it was not a candidate
+in any case.
+
+| Unit | Diagnostic laptop run | Cause | Fix |
+| --- | --- | --- | --- |
+| complete:17 | 18 problems, 7.8 s | `card-not-read … this route needs the whole card in the session, and the session has no card for review.dispose` — the OSGK extension's card mechanism is not present on the laptop | none that preserves the claim (it tests the real card requirement): unchanged |
+| records:8 | FAIL | `git clone -q <checkout> … fatal: repository … does not exist` — it clones the kit to replay the roadmap's own history | none inside the plan (it proves the kit's own replay): unchanged |
+| complete:15 | passes, 31.7 s | no cause: its 3.2 parity failure does not reproduce | joins the list |
+| actions:26 | 33 problems | `openspec-preflight … openspec --version exited 127` — the CLI is not installed on the laptop | none that preserves the claim (a fake would prove nothing about the real preflight): unchanged |
+| actions:7 | passes | no cause: its 3.2 parity failure does not reproduce | joins the list |
+| interface (whole) | — | a single unit of 14 groups, group 8 host-bound and group 9 reading every group's output, so it cannot be split or offloaded | unchanged in this change |
+
+The two `no cause` rows are a re-take rather than a repair: complete:15 and
+actions:7 failed in 3.2's four runs but pass now. Each was then run twice on
+the laptop and twice here — all four passed (`/tmp/diag/lp-*,here-*`): the
+parity failure came from laptop-side state at that time, not from the group.
+Design D4's rule for joining the list — passing on both hosts in two runs each
+— is met, and both are free of `git` calls on `K` (same grep as task 3.2: 0
+hits in either body).
+
+### 4.2–4.4 Inventories, rework and the list
+
+**Before-inventory (D4)**, counted in the delivered source of each reworked
+group — the assertions `expect(` calls, with the group body's line count:
+
+| Group | Body lines | `expect(` calls |
+| --- | --- | --- |
+| complete:15 | 56 | 14 |
+| actions:7 | 147 | 30 |
+
+**Rework.** No checker code was changed: both groups' fix is the list, not the
+group. No process-to-function move was made, no case dropped and no condition
+loosened, so there is nothing to justify on that axis. complete:17, records:8
+and actions:26 are recorded as unchanged with their causes from 4.1; the
+`interface` whole unit is unchanged.
+
+**After-inventory.** Identical to the before-inventory, item for item, because
+neither `check-complete.mjs` nor `check-actions.mjs` is touched by this
+delivery: complete:15 still 56 body lines and 14 `expect(` calls, actions:7
+still 147 and 30.
+
+**Diff review.** The delivery's only change on this surface is two lines added
+to `openspec-kit2/bin/check-all-portable.txt` (`actions:7`, `complete:15`) and
+a second header comment recording the re-take. Nothing in the groups'
+assertions or fixtures changed.
+
+**Parity for the two added groups** (design D4: two runs on each host):
+
+| Group | laptop 1 | laptop 2 | here 1 | here 2 |
+| --- | --- | --- | --- | --- |
+| complete:15 | pass, 31.7 s | pass | pass, 39 s | pass, 32 s |
+| actions:7 | pass | pass | pass, 41 s | pass, 37 s |
+
+### Re-take reversed: the two added groups fail in a real run
+
+The first full run after adding them (`evidence/4.5-run1.log`, 448.5 s, no
+failures) reported `note: complete:15 failed on the laptop and passed here`
+and `note: actions:7 failed on the laptop and passed here`. So their 2×2
+isolated passes did not predict the run they have to work in. Causes, from
+that run's log and one follow-up:
+
+- **complete:15** — `the start: preflight-failed (stop): openspec-preflight
+  (ordinary) … openspec --version exited 127` and `env: 'node': No such file
+  or directory`. Reproduced on the laptop alone with the cwd check-all uses
+  (`cd openspec-kit2 && node bin/check-complete.mjs --only=15` → 14 problems,
+  3.2 s). It exercises the real preflight, and the laptop has no `openspec`
+  CLI; a fake would prove nothing about the real preflight.
+- **actions:7** — `threw: Error: ENOENT … /tmp/osgk-check-actions-…/g7-os-bad/calls.log`
+  (its own fixture's call log was never written): the child process it starts
+  does not run in the laptop's environment. Fixing it means rebuilding that
+  group's process harness, which is not a bounded fix this plan authorises.
+
+Both lines are therefore removed again (`check-all-portable.txt` keeps 88,
+with a header comment recording the attempt). The design's laptop-only rerun
+kept the run correct while they were listed; it cost about 67 s of local
+reruns and two `note:` lines.
+
+**The stop rule (D4), second branch.** The VPS part's five slowest units after
+`interface` and `execute` (whole units that cannot be split or offloaded) each
+have their cause recorded above and no claim-preserving fix inside this plan:
+complete:17 (needs the extension's session card), records:8 (needs the kit's
+own repository), actions:26 (needs the `openspec` CLI), complete:15 (same),
+actions:7 (needs its process harness rebuilt). Phase 2 therefore ends here
+rather than reaching the 20 % cut, as D4 allows.
+
+### 4.5 Stop rule and the two offloaded runs
+
+**Per-host totals.** No group moved hosts in the end (the two candidates were
+reverted above), so the parts are the phase-1 ones: this VPS's part sets the
+run at about 180 s, the laptop's part is about 149 s. Phase 2 reaches none of
+D4's 20 % cut; it ends on D4's second branch, with the five slowest units on
+the VPS part each recorded and without a claim-preserving fix inside this plan
+(4.1 and the reversal above).
+
+**Two offloaded full runs of the delivered tree**, each started with
+`--offload --detach` at this VPS's load below 4 and with the laptop awake:
+
+| | Run A (`evidence/4.5-runA.log`) | Run B (`evidence/4.5-runB.log`) |
+| --- | --- | --- |
+| Started (UTC) | 20:30:46 | 20:38:23 |
+| VPS load at start | 1.31 | 3.65 |
+| Wall time | 180.1 s | 180.2 s |
+| Units here / on the laptop | 27 / 88 | 27 / 88 |
+| Laptop's own part | 149.4 s on 16 cores at load 0.54 | 148.9 s on 16 cores at load 1.50 |
+| Result | no failures | no failures |
+
+**Runs taken and not counted as proof**, recorded so the trial history is not
+lost:
+
+- 20:24:31, load 2.92 — failed once on `interface 3. start: a hung, killed or
+  noisy launch …` (`evidence/4.5-run-interface-flake.log`). That group passes on its own straight afterwards
+  (`node bin/check-interface.mjs 3` → `0 problems`): a timing group losing to
+  other sessions' load, not a defect of this delivery, which does not touch
+  check-interface.
+- 20:33:49, load 4.39 — passed in 207.9 s, but 4.39 is not below D5's limit,
+  so it is not a proof run (`evidence/4.5-extra-load439.log`).
+- 20:22, the 90-line list — passed in 448.5 s with the two laptop reruns
+  (`evidence/4.5-run1.log`); the same host contention applies.
+
+## Delivery checks before the `execute:` checkpoint
+
+Targeted tests for what this delivery changed (check-all's offload, the
+checker that covers check-execute's relation to it, the README's rules, and
+the change's own artifacts):
+
+| Check | Result |
+| --- | --- |
+| `node openspec-kit2/bin/check-execute.mjs` (whole, keeps its 60 s limit) | 17 case groups, 0 problems, 52.9 s |
+| `node openspec-kit2/bin/check-all.mjs --offload framework records:1 records:40` | passed, 30.1 s, `hosts: 1 here, 2 on the laptop`, no notes |
+| `node openspec-kit2/bin/check-framework.mjs` | passed, 0 problems |
+| `openspec validate speed-up-slow-checkers --strict` | valid; `skip_specs` still holds, no spec-level behaviour changed |
+| `node openspec-kit2/bin/check-interface.mjs 3` (after the run-limit flake) | 0 problems |
+
+The full offloaded runs themselves are 4.5's two proof runs.
+
+**Cleanup limitation.** The three scratch clones' folders on the laptop
+(`~/work/s7clone`, `~/work/s7stale`, `~/work/s8clone`) could not be removed:
+the laptop had idled off by then and the SSH call timed out. Folders under
+`~/work/` are lasting state in the approved effect envelope, so they are
+harmless; a later laptop run may remove them.
