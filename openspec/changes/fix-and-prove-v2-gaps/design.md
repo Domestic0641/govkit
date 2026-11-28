@@ -143,6 +143,13 @@ nice-to-have. The second rework (`K1''`):
   still listed), is refused; 10, a nice-to-have with no line of its own, is
   refused; 11, a nice-to-have with its own different answer, passes. Cases 9
   and 10 fail on `K1'` and pass on `K1''`. Cases 1 to 8 still pass.
+- **Reruns on `K1''` (owner yes, round 10).** T1, T2 and T3 run their
+  "after" runs again in full on `K1''`; T3 because its check runs at the
+  same `change.propose` route. T4 keeps its `K1'` pass (after-2): its fix
+  (readiness and `review.dispose`) is untouched by the rework. T4's
+  remaining "after" runs, and T5's and T6's, run on `K1''`. This replaces,
+  for this rework only, D9's rerun of every test whose fix shares a changed
+  file.
 
 ## D3. The reviewer's packet carries the idea's intent and research (fix 2)
 
@@ -536,11 +543,11 @@ One script, `C/live-check/focused.mjs`, built from `A7`'s pieces:
 
 Phase 2's runs start only on the owner's yes to one ask that states: the
 tests, the kit commits, the model pair, and the budget, at most 60 counted and
-not-exercised runs (raised to 90 by the owner in Plan Review round 5; 27
-used by then). The budget covers six tests × (1 before + 3 after + 3
+not-exercised runs (raised to 90 by the owner in Plan Review round 5, 27
+used by then; raised to 120 in round 10, 45 used by then). The budget covers six tests × (1 before + 3 after + 3
 variant) = 42 runs, plus up to 18 for "before" repeats and replacements of
 runs that were not exercised. Reruns after a fix (a failed test sent back to
-phase 1) and anything past 90 runs need a new yes.
+phase 1) and anything past 120 runs need a new yes.
 
 ## D10. The freeze (phase 3)
 
@@ -672,7 +679,7 @@ that asks (tasks 2.3, 4.2, 4.7); the envelope bounds what that yes can cover.
 | VPS | Throwaway test checkouts and bare origins | `~/Dev/paseo-remote-exec-k3-*` and their `*-origin.git`, built from `~/Dev/paseo-remote-exec` at `46aa3f71` and the bundles in `B`, for the focused tests and the scored runs | Only folders with the test marker; never `~/Dev/paseo-remote-exec` itself or any real project | `clean` and `reset` return each to its snapshot or fixture commit | A snapshot shows a change outside the run's own checkout, worktrees, branches and Paseo records |
 | VPS | Throwaway Paseo projects, workspaces and sessions | One unique project per test checkout; the sessions each run starts | Every one is closed and removed by `clean` after its run | A run whose `clean` fails is cleaned by hand before the next run, and recorded | A session or workspace outside the run's own project would be touched |
 | VPS | Stand-in programs on the search path | T5 and V5's `openspec` and `npm` stand-ins (D9), inside the test session's environment only | Never installed on the host's real path | None needed | A real install command reaches the host |
-| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 90 runs (task 2.3's 60, raised in Plan Review round 5); each run at most 30 minutes wall-clock, or 60 minutes for a run through `change.execute` (T4, V4) | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
+| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 120 runs (task 2.3's 60, raised in Plan Review rounds 5 and 10); each run at most 30 minutes wall-clock, or 60 minutes for a run through `change.execute` (T4, V4) | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
 | Paid model calls | Scored live sessions | Round 1: six runs, `deepseek/deepseek-flash` low. Round 2: the count the owner approves, on the same pair and on Sonnet 5.5 medium | C7a's per-run time limits (its design D15) | As above | A run ends for an apparatus reason |
 | Paid model calls | Stage-1 scoring reviewers | Two reviewers, the pair the owner confirms at task 4.2 (recommended: Fable 5.2 medium locally) | One scoring pass per round | A reviewer that fails is restarted once | The reviewer would see the sealed mapping |
 | External service | The blind packet sent to an external reviewer | Only if the owner confirms an external reviewer at task 4.2: the stage-1 packet (outputs only) | Personal details removed and checked before it leaves the host; no transcripts | None | Any personal detail remains in the packet |

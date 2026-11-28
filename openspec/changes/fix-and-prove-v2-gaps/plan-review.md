@@ -190,9 +190,16 @@ The stop asked the main approval and, separately, whether to include done item 4
 After asking for and receiving the practical consequences and the risk of leaving the fix unproven, the owner answered "Ok rework":
 
 1. answered: "Ok rework". The second rework (`K1''`, cases 9 to 11).
-2. Not yet answered (the narrower rerun).
-3. Not yet answered (the budget of 120).
+2. answered: "Yes to both" (after task 2.5d). Only T1, T2 and T3 rerun their "after" runs on `K1''`; T4 keeps its pass and continues on `K1''` with T5 and T6.
+3. answered: "Yes to both". The budget is 120 runs (45 used).
 
 ### Correction (bounded, this session)
 
 D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live run without the owner's answers to questions 2 and 3.
+
+## Round 11
+
+- **Entry:** escalation from Change Execute at `48a657bea` (task 2.5d done, `K1''` = `167dcb915`), stopped before any live run for questions 2 and 3; both now answered.
+- **Coverage / rigor:** `bounded` / Verification, context-integrated.
+- **Checked:** D9's rerun rule is narrowed only for this rework, as the owner approved. `git diff ba82e09b5 167dcb915 -- openspec-kit2` touches only `bin/lib/route.mjs` (the owner-answers check), `bin/check-actions.mjs` (its cases) and one `framework.md` line (the `## Owner answers` rule); T4's readiness and `review.dispose` code is unchanged, so its `K1'` pass stands. The budget is 120 in D9 and the envelope. No other proof is narrowed.
+- **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.5 on `K1''`.
