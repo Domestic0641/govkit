@@ -1416,3 +1416,41 @@ Pre-archive checks, run in this session on `bd4711f37` (accepted delivery).
   covers the checkpoint that carries it.
 - **Used packets:** the proposal adopts no improvement packet; no packet path
   or planning base is used, so there is no used-packet drift to check.
+- **Integration: stopped (default drift; owner decision needed).** Route:
+  publishing, policy `balanced`. First invocation failed because of this
+  session's own argument construction (a trailing newline left on the last
+  `--path` value), so `./osgk integrate` parsed it as unsafe; that was a
+  Completion invocation error, corrected by rebuilding the same 117 paths
+  from the `integrate-paths` output. The corrected invocation then returned
+  `stopped` with `reason: default differs from caller-qualified expected tip`:
+  - **C** `be8e84d7a98fd48bf299cac54b334d759d80d7f5` (unchanged).
+  - **B** `08f59f082b6ddec749258b04aaad6f4ce8237f8f`.
+  - Expected/qualified **T** `5d0317e101f421908b185f9633992fd92a997b3a`
+    (local `main`).
+  - Observed published default `7e247615d21c0b44774d614f9b3964487cb0b33c`
+    (`origin/main`, GitHub).
+  - `mergeTip: null`, `publication: not-attempted`,
+    `recoverableWorktree: null`. Nothing was merged, published or deleted;
+    local `main` and `origin/main` are unchanged, and no new ref or worktree
+    was created.
+  - Cause: local `main` carries two unpublished owner DIRECT commits on top of
+    `origin/main` — `36da57c28` ("kit2 docs: one full check-all per change …")
+    and `5d0317e10` ("docs: interim test-run budget guardrails"). This
+    change's plan, rehearsal and pre-integration check were run against that
+    local `main` tip, which the branch merged at `ef959cdf2`.
+  - Judgement: this does **not** change accepted meaning; the delivery,
+    evidence and review are unaffected. It is a repository-state prerequisite.
+    Both available continuations are effects outside this change's authority:
+    publishing the integrated default necessarily publishes those two owner
+    DIRECT commits, and a local-only merge is not the qualified route while a
+    compatible GitHub remote exists under `balanced` policy.
+  - Options for the owner: (1) publish the two DIRECT commits (fast-forward
+    push of `main`) and let completion integrate against the new default —
+    recommended, one owner push and then this session's remaining steps;
+    (2) grant a local-only merge in the form of an exact owner override,
+    which leaves GitHub behind and claims no publication; (3) record those two
+    commits as intended to be published as part of this completion's default
+    publication.
+  - Retained residue (not this session's): detached worktrees
+    `/tmp/osgk-integration-check-64506594-…` and
+    `/tmp/osgk-integration-check-b3c4f599-…` from 2026-11-26 runs.
