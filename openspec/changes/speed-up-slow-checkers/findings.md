@@ -48,3 +48,12 @@ Not ready for acceptance.
 - Task 5.6, the isolated live check: waived, not passed.
 - The owner's round 3 choice 3 (full run before the delivery handoff and
   after a `main` merge) is replaced by the owner's later test-run budget.
+
+### Owner decision and correction
+
+- **Owner (2026-11-28):** "Just fix it in this session and then complete":
+  the executor route for Finding 1 is waived, and completion is approved.
+- **Correction:** `openspec-kit2/README.md:77` now reads "When a group's host
+  changes, add or remove its line after one pass on each host." Docs only;
+  no checker run under the test-run budget. Finding 1 closed.
+- **Result:** ready; Human Acceptance given with the waivers above.
