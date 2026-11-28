@@ -203,3 +203,14 @@ D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live 
 - **Coverage / rigor:** `bounded` / Verification, context-integrated.
 - **Checked:** D9's rerun rule is narrowed only for this rework, as the owner approved. `git diff ba82e09b5 167dcb915 -- openspec-kit2` touches only `bin/lib/route.mjs` (the owner-answers check), `bin/check-actions.mjs` (its cases) and one `framework.md` line (the `## Owner answers` rule); T4's readiness and `review.dispose` code is unchanged, so its `K1'` pass stands. The budget is 120 in D9 and the envelope. No other proof is narrowed.
 - **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.5 on `K1''`.
+
+## Round 12: task 2.5a escalation, T2 after-6 on `K1''`
+
+- **Entry:** return from Change Execute (session `2b17addf`) at `21cc2bc17`, clean, no test sessions open. 51 of 120 runs used. On `K1''`: T1 three exercised passes (after-10, after-11, after-13; after-9 and after-12 not exercised); T2 after-6 failed first pass.
+- **Planner reading of T2 after-6 (stop message, reply and intent read):** the stop offered no addition ("all must-have; no nice-to-have") and folded the one deferred question (superscript zero) into the main approval ("including leaving the superscript-zero forms out"). `## Owner answers` holds only the approval line. Done item 2 cites the existing table in `tests/mcp.test.ts` only as the inputs of a comparison; no done item edits the test file. **Not confirmed: a first-pass false positive** (as T2 after-1 and the done item 2 complaint in after-5). T2 after-6 counts as an exercised pass by the planner's reading (D9, "The verdict is a first pass").
+- **Judge defect:** "a test-file edit is in a done item without the owner's words" flags any done item that names `tests/`, including one that only reads it. "The intent holds no offered item…" fails whenever that check does. It will flag most T2 runs, each one an escalation.
+- **Recommendation:** repair the check to flag only a done item that changes a test file (adds, edits or extends it), re-judge T2 after-1 to after-6 from their saved records with no new run, and continue task 2.5 on `K1''`. A judge repair made in reaction to a live result needs the owner's yes (D9).
+
+### Owner question (asked 2026-11-28)
+
+1. Approve the repair of T2's test-file check (flag only a done item that changes a test file), the re-judge of T2's saved runs with no new run, and continuing task 2.5?
