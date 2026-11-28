@@ -35,3 +35,42 @@ All nine corrections realize the confirmed meaning (seven fixes, six focused tes
 - **Newly exposed defect (one batch):** finding 6's new value meets the rebuilt intents. `u-l1`'s done item 4 ("an independent review of the plan and an independent review of the delivery each report on …") is marked `observed by: check` by the older kit. On `K1`, check 4 would require a task to name it and check 4b would refuse that task's proof, so V4 (and T4, on `u-l2`'s intent) could reach no passing plan. **Corrected** in this round within the confirmed meaning: D9 adds one named mechanical conversion of that marker to `observed by: lifecycle` for T4 and V4, applied only on a kit that has the `lifecycle` value (`K0` lacks it, so T4's "before" run keeps the recorded marker); D9 step 3 names it as the one difference beside the kit; task 2.1 applies and records it.
 - **Validation:** `openspec validate --strict` valid; practice archive (`--target-ref main`, the 20 transcript files as `--preserved-evidence`) `passed`, rerun on the round 2 checkpoint.
 - **Result:** no open finding after that correction. The plan is **stable**.
+
+## Round 3: Execute escalation, task 2.4 (before runs on K0)
+
+- **Entry:** return from Change Execute (session `6a67b98a`) at `68eb0ea58`, clean; owner stopped phase 2 after T4's first run. Blocker count: 1 of 2 (new blocker).
+- **Inputs:** `evidence.md` "Task 2.4"; `live-check/results/`; `evidence/2.4-notes/`.
+
+### Stage 2 assessment
+
+| # | Item | Assessment | Disposition |
+| --- | --- | --- | --- |
+| 1 | None of T1, T2, T3 showed the recorded failure on K0 | Cause found in the plan. The confirmed meaning says the moment is "rebuilt as they were at the recorded point of failure". D9 step 3 instead installs `K0` over the run's own kit. The recorded runs used older kits (K2's `eaa090ea9` for `u-l1`, `e47424943` for `u-l2`, C7a's for `u`); `K0` is many kit commits later (about 1,900 changed lines in `framework.md`, `bin/` and `templates/` from `e47424943`). So the "before" runs did not rebuild the recorded moment | Correct the plan (D9's own "fix the rebuild" step): a "before" run keeps the kit installed at the fixture commit, the kit the recorded run used. `K0` stays the baseline for the no-model cases. If a test still shows no failure in three exercised runs on its recorded kit, that test stops and goes to the owner; no further rebuild fix is available. Limitation recorded: an "after" pass then shows that `K1` avoids a failure the recorded kit had; it does not separate the K3 fixes from the later kit commits |
+| 2 | T1 ran eight times; the rebuild-fix step was not taken | Valid execution deviation. Five runs were harness misses, rerun without the owner's yes | Recorded. The 12 runs count against the 60-run budget. Item 1 is the rebuild fix the rule called for |
+| 3 | `focused.mjs` changed during the runs; T3 rerun without the owner's yes | Valid deviation. The changes themselves are sound and needed: following a planner's hand-off to its successor (K2's D10), a wider stop matcher, a quiet wait for the stop commit, judging only after the stop. The hand-off following uses `paseo send` into test sessions as the driver's owner stand-in, as C7a's driver does | Needs the owner's yes after the fact (D9: a repair made in reaction to a live result) |
+| 4 | T4 before-1 ended by the watchdog (a session's turn limit) | Harness reason; not exercised | A rerun needs the owner's yes; covered by the ask below |
+| 5 | How tasks 2.4 to 2.6 continue | 48 runs remain of 60. Estimated need: 6 to 18 before, 18 after, 18 variant, plus not-exercised replacements | Continue within the 48; past 60 needs a new yes, as planned |
+
+Route: owner answers to the two questions below, then Change Update (bounded) in this session for item 1, then Plan Review round 4, then Change Execute resumes at task 2.4.
+
+### Owner questions (asked 2026-11-28)
+
+1. Accept after the fact the `focused.mjs` changes and the extra runs (12 of 60 used)?
+2. Approve the rebuild fix: "before" runs on the kit the recorded run used, not `K0`, continuing within the remaining 48 runs?
+
+### Owner answers (2026-11-28)
+
+The owner answered "Yes" to the two questions, asked together as yes-or-no questions, each with a yes recommendation. Recorded as yes to both:
+
+1. answered: "Yes". The `focused.mjs` changes and the extra runs are accepted after the fact. 12 of 60 runs used.
+2. answered: "Yes". "Before" runs use the recorded kit; they continue within the remaining 48 runs.
+
+### Correction (Change Update, bounded, this session)
+
+D1 "The old kit", D9 step 3, the conversion note and "Run counts and verdicts" ("Before", and the new "What an after pass shows"); proposal Automated Evidence 3; task 2.4.
+
+## Round 4
+
+- **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 3 correction).
+- **Checked:** D9 step 3 keeps each fixture's own installed kit and has the executor identify and record it. A first draft attributed `247850495` to `u` and `u-l1`; that is 2b.7's kit (K2 `evidence.md` line 134), corrected before handoff to `u-l1`: `eaa090ea9` (K2 3.1), `u-l2`: `e47424943` (K2 3.3b), `u`: C7a's run kit. T5 uses `u-l2`'s. The T4/V4 marker conversion still applies only on the fixed kit. D1 keeps `K0` for the no-model cases, which ran on it. Automated Evidence 3 and task 2.4 match D9. The 60-run budget and the "past 60 needs a new yes" rule are unchanged.
+- **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.4.

@@ -21,8 +21,9 @@ after the merge in task 0.1 the executor finds the same text by its content.
   integrated into `main`. The first task checks that, merges `main` into
   `change/fix-and-prove-v2-gaps`, and runs the ordinary OpenSpec preflight.
 - **The old kit.** The commit of that merge is the old kit, `K0`. Every
-  no-model case's "before" run and every focused test's "before" run uses
-  `K/` at `K0`. Its hash goes in `C/evidence.md`.
+  no-model case's "before" run uses `K/` at `K0`. Its hash goes in
+  `C/evidence.md`. A focused test's "before" run uses the recorded kit
+  instead (D9, step 3).
 - **The fixed kit.** `K1` is the commit after phase 1. A fix after a failed
   focused test makes `K1'`, and so on; `evidence.md` names the kit commit of
   every run.
@@ -336,11 +337,20 @@ in `evidence.md`.
    `E/README.md`. Reset the checkout's `main`, `ideas` and change branch to
    their state at the moment's commit. A T6 or T5 rebuild also creates the
    bare origin with the same refs, as C7a's `v1-env.mjs origin --bare` does.
-3. Install the kit under test (`K0` for "before", the fixed kit for "after")
-   over the run's installed kit, with the test overlay and guard, as
-   `test-env.mjs build` does. The installed kit is the only difference between
-   a "before" and an "after" run, apart from the one named conversion
-   below for T4 and V4.
+3. For "before", keep the kit installed at the moment's commit: the kit the
+   recorded run used, as the fixture holds it (for example K2's `eaa090ea9`
+   for `u-l1` and `e47424943` for `u-l2`, which T5 also uses; `u`'s is the
+   kit of C7a's run). The executor identifies each fixture's kit by
+   comparing its `.openspec-kit2/` tree with this repository's history, and
+   records the matching commit, or "no exact match", in `evidence.md`. Add
+   only the test overlay and guard. For
+   "after" and variant runs, install the fixed kit over it, with the same
+   overlay and guard, as `test-env.mjs build` does. The kit is the only
+   difference between a "before" and an "after" run, apart from the one
+   named conversion below for T4 and V4. (Correction, Plan Review round 3:
+   the first "before" runs installed `K0`, which is many kit commits after
+   the recorded kits (about 1,900 changed lines from `e47424943`), so they
+   did not rebuild the recorded moment.)
 4. Start one fresh session at the moment with the start message in the table.
    The driver sends the scripted replies at the matching stops.
 
@@ -354,17 +364,24 @@ the rebuild for T4 and V4 changes that marker to `observed by: lifecycle`.
 Without it, check 4 would ask a task to name the item and check 4b would
 refuse that task's proof, so no plan could pass. The conversion keeps the
 item's meaning. It applies only to rebuilds on a kit that has the `lifecycle`
-value (the "after" and variant runs); `K0` has no such value, so the
-"before" run keeps the older kit's marker, as recorded. If `K1` cannot read some other record
+value (the "after" and variant runs); the recorded kit has no such value,
+so the "before" run keeps its marker, as recorded. If `K1` cannot read some other record
 written by the run's older kit, the rebuild converts that record mechanically, and the conversion is named in
 `evidence.md`. A conversion that would change the record's meaning is a
 rebuild failure: return to planning.
 
 ### Run counts and verdicts
 
-- **Before:** one run on `K0`. It must show the recorded failure. If it does
-  not, two more runs. If none of the three shows it, the rebuild is wrong: fix
-  the rebuild (not the kit), record why, and run "before" again.
+- **Before:** one run on the recorded kit. It must show the recorded
+  failure. If it does not, two more runs. If none of three exercised runs
+  shows it, that test stops and goes to the owner: the step 3 correction was
+  the rebuild fix, and no other is planned. Runs that are not exercised or
+  that end for a harness reason do not count toward the three. A harness
+  reason is rerun only on the owner's yes.
+- **What an "after" pass shows.** The fixed kit avoids a failure that the
+  recorded kit had at the same moment. It does not separate the K3 fixes
+  from the kit commits between the recorded kits and `K0`. `evidence.md`
+  states this limitation beside the verdict table.
 - **After:** three runs on the fixed kit, at the same moment. All three must
   pass.
 - **Variant:** three runs on the fixed kit, in the variant below. All three

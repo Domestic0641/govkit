@@ -195,9 +195,9 @@ task names as proof is kept in `evidence/`, named by task.
   `render.mjs --sizes` (every card `ok` within W1's budget) after each fix;
   `check-server` and one whole `check-complete` run at the end of phase 1.
 - **Automated Evidence 3: each focused test reproduces its failure on the old
-  kit.** Each of T1 to T6 (design D9) has a "before" run on `K0` whose verdict
-  shows the recorded failure, or a recorded rebuild fix followed by one that
-  does.
+  kit.** Each of T1 to T6 (design D9) has a "before" run on the kit the recorded run
+  used whose verdict shows the recorded failure. A test that shows it in no
+  three exercised runs goes to the owner.
 - **Automated Evidence 4: each fix holds at the recorded moment.** Three
   passing "after" runs on the fixed kit for each of T1 to T6.
 - **Automated Evidence 5: each fix holds beyond that moment.** Three passing
