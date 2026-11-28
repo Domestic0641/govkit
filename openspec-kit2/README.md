@@ -309,7 +309,7 @@ node bin/check-actions.mjs                                      # the action com
 node bin/check-execute.mjs                                      # execution and delivery review; exit 1 on any problem
 ```
 
-**Which checkers to run.** While you work, run only the checkers (or groups) that cover the files you changed; the bin table above says what each one covers (for example `node bin/check-all.mjs records session:21`). The full set is for the delivery handoff and for after the merge with `main`, and its command is always `--offload`:
+**Which checkers to run.** While you work, run only the checkers (or groups) that cover the files you changed; the bin table above says what each one covers (for example `node bin/check-all.mjs records session:21`). Run the full set once per change, just before integration. Don't run it before the delivery handoff, after a merge with `main`, or in a review fix round. Those run only the checkers that cover the files they changed, and a merge reruns only the checkers that cover the files the merge changed. A failing unit is a defect to fix, never a run to repeat until it passes. A failure seen only on the laptop is rerun here once before anyone acts on it. The full set's command is always `--offload`:
 
 ```
 node bin/check-all.mjs --offload --detach
@@ -320,7 +320,7 @@ node bin/check-all.mjs --status
 
 `--status` prints one progress line while the run is going and the final summary after it ends. It exits 0 for a passing or still-running run, 1 for a failing one and 2 when there is no run.
 
-Run one check-all at a time. The run holds the host test lock, so a second OSGK run waits for it, but other projects' runs do not take that lock: check `uptime` first and wait while the 1-minute load is above the number of cores.
+Run one check-all at a time. Start it with `--detach` and don't wait on it; carry on with other work and read `--status` when it finishes. The run holds the host test lock, so a second OSGK run waits for it, but other projects' runs do not take that lock: check `uptime` first and wait while the 1-minute load is above the number of cores.
 
 A plan names the affected checkers per task group, or points to this rule.
 
