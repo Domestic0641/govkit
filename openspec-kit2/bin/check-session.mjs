@@ -1509,6 +1509,39 @@ await group(28, 'an executor\'s return and its blocked route reach the planner w
   return p;
 });
 
+// K3 D8: the completion worker's return tells the planner to close it, under four conditions only.
+await group(36, 'a completion worker\'s return at an archived commit on the default branch carries the close now line; not before integration, not for another route', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g36'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({plan: {id: 'plan', name: 'planner', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'planner'}},
+    wk: {id: 'wk', name: 'worker', cwd: wt, status: 'running', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'worker'}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'wk'});
+  for (const ref of ['plan', 'wk']) { mkdirSync(A.requestDir(ref, env), {recursive: true}); writeFileSync(join(A.requestDir(ref, env), 'ready'), ''); }
+  A.store({adapter: 'pi', reference: 'plan'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.planning'}, profile: 'planner'}, {name: 'planner', env});
+  A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'worker', startedBy: 'plan'}, {name: 'worker', env});
+  const ge = {GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
+  const mk = (dir, route) => { spawnSync('git', ['-C', dir, 'commit', '-q', '--allow-empty', '-m', `done\n\nOsgk-From: change.complete\nOsgk-Route: ${route}\nOsgk-Target: change/alpha`], {env: cleanEnv(ge)}); return spawnSync('git', ['-C', dir, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).stdout.trim(); };
+  const ret = commit => { h.add({plan: {...h.data().agents.plan, status: 'idle'}}); const r = S.doReturn(['--target', 'change alpha', '--action', 'change.complete', '--commit', commit], {env, cwd: wt}); return {r, last: (h.data().agents.plan?.sent ?? []).at(-1) ?? ''}; };
+  const want = 'close now: the completion worker wk has finished and no answer is due; run osgk session close wk before you report to the owner';
+  // 2a: an archived commit on the change branch only (integration has not finished)
+  const onBranch = mk(wt, 'archived'); let x = ret(onBranch);
+  expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `not yet on the default branch: ${JSON.stringify(x.r).slice(0, 200)} ${x.last.slice(0, 300)}`);
+  // 2b: another route, on the default branch
+  const other = mk(repo, 'blocked'); x = ret(other);
+  expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `another route: ${x.last.slice(0, 300)}`);
+  // 1: an archived commit on the default branch
+  const done = mk(repo, 'archived'); x = ret(done);
+  expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `the close now line at the head: ${x.last.slice(0, 400)}`);
+  // the same return from an executor (not a worker) has no such line
+  A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'executor', startedBy: 'plan'}, {name: 'worker', env});
+  x = ret(done); expect(p, !x.last.includes('close now:'), `a non-worker caller: ${x.last.slice(0, 300)}`);
+  return p;
+});
+
 // Group 26 (C5 task 8.2, design D8): reviewer-dispatch for review.delivery: isolated (the first delivery review at Focused) with
 // its three criteria and the diff from the baseline at the delivery commit; in context at Verification; a reviewed commit that is
 // not the delivery commit is undecidable.

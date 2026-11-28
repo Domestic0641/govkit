@@ -37,3 +37,10 @@
 
 - Whole `check-actions`, `check-session` and `check-framework` on the fixed tree: `evidence/1.1-1.7-after-*.log`, 0 problems each. These cover every group that writes an intent entry or design (actions 7, 14, 20 and the groups that use `INTENT`, session 20).
 - `node bin/trace.mjs check`: 0 problems. `node bin/render.mjs --sizes`: no card over.
+
+## 1.7 The worker close (D8)
+
+- `K/bin/session.mjs` `doReturn`: a return adds `close now: the completion worker <id> has finished and no answer is due; run osgk session close <id> before you report to the owner` as the first line of the packet only when the caller is a worker, `--action` is `change.complete`, the returned commit carries `Osgk-From: change.complete` and `Osgk-Route: archived`, and that commit is reachable from the local default branch. `K/framework.md` (the completion worker bullet) now says the planner closes the worker, then reports.
+- `K/bin/check-session.mjs` group 36: an archived commit on the default branch gives the line first in the packet; an archived commit only on the change branch, a commit with another route, and a non-worker caller give none.
+- Before: `evidence/1.7-before.log`, group 36 fails on K0 (1 problem). After: `evidence/1.7-after-session.log`, whole `check-session` 0 problems. `trace.mjs check` 0 problems; `render.mjs --sizes` no card over.
+- `check-complete` was also run whole on this tree (26 groups, 0 problems, 555.8 s); task 1.8 runs it again at the phase close.
