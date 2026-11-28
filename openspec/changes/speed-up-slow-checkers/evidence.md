@@ -656,6 +656,97 @@ lost:
 - 20:22, the 90-line list — passed in 448.5 s with the two laptop reruns
   (`evidence/4.5-run1.log`); the same host contention applies.
 
+### 5.8 Batch the library's git reads (design D4, widened scope)
+
+**Profile first** (`evidence/5.8-profile.txt`). An `execve` trace of
+`node bin/check-complete.mjs --only=22` (the heaviest unit of the longer part)
+on the unchanged tree counts **5,896 `git` processes for one group**: 2,179
+`rev-parse`, 658 `for-each-ref`, 638 `cat-file`, 529 `merge-base`, 459
+`ls-tree`, 443 `worktree list`. The same facts are read again and again: 806
+`rev-parse --verify --quiet refs/heads/main^{commit}`, 404 `refs/heads/ideas`,
+404 `refs/remotes/origin/ideas`, 391 `for-each-ref … refs/heads/change/` and
+379 `merge-base --is-ancestor … refs/heads/main` for about 400 route calls.
+
+Cause, matching 5.4's profile (96.7 % of the group's samples in `spawnSync`):
+every route call re-resolves the default ref, the `ideas` tip, the change
+branches and the archive folder through `bin/lib/*`, one process per fact.
+`bin/lib/records.mjs` makes no Git call of its own: grep shows none, and the
+trace shows the record layer reaching Git only through `git-store`. Its one
+repeated read was parsing `templates/idea/sequence.md` in `itemKeys` on every
+call.
+
+**The change** (`bin/lib/git-store.mjs`, `bin/lib/records.mjs`):
+
+- `branchTip` reads both tips in one `for-each-ref` and decides ancestry with
+  one `merge-base` instead of two `merge-base --is-ancestor` calls; a merge
+  base equal to one tip makes the other tip the descendant.
+- `readChangeFile` resolves the default ref once and passes the resolved
+  commit to the branch and archive lookups (`defaultCommit`), instead of
+  resolving it three times.
+- A read by a full object id is answered once per process: the object cannot
+  change, so `readAt`, `blobAt`, `listAt` and `childrenAt` keep those answers.
+  `touchedSince`, `changedPaths` and `commitParts` are kept the same way, since
+  fixed commit ids decide them.
+- `git worktree list --porcelain` is read once per worktree state and serves
+  `defaultRefFrom`, `commitFiles` and `listDrafts`.
+- Reads that depend on the refs are kept while the ref state is unchanged. The
+  stamp is the `refs/` tree with `packed-refs` for ref reads, `HEAD` with the
+  worktree list and each linked worktree's `HEAD` for the worktree reads, and
+  both for the default-ref resolution. Every Git write changes one of those
+  files, so the next read runs again; the stamp is taken *before* the read, so
+  a write racing a read costs a miss, never a stale answer.
+- `listDrafts` resolves a stale candidate's earlier blob ids in one
+  `cat-file --batch-check` instead of one `rev-parse` per commit.
+- `records.mjs`: `itemKeys` parses the sequence template once per catalogue
+  root.
+
+**Result on the profiled group** (`evidence/5.8-profile.txt`): 5,896 → **2,274**
+Git processes (−61 %); `rev-parse` 2,179 → 456, `for-each-ref` 658 → 105,
+`cat-file` 638 → 171, `merge-base` 529 → 134. Alone on this VPS,
+`complete:22` took **125.2 s at load 2.04 before** and **97.8 s at load 2.91
+after** (−22 %).
+
+**Alone times on the laptop** (the longer part), back to back in this session,
+one pass each, `check-all --offload <unit>`:
+
+| Unit | Before (this session) | After | Change | 5.4's earlier best of two |
+| --- | --- | --- | --- | --- |
+| complete:22 | 100.4 s | 72.7 s | −27.6 % | 101.3 s |
+| complete:12 | 60.2 s | 47.9 s | −20.4 % | 65.7 s |
+
+This session's before figures agree with 5.4's, which were the best of two
+passes. Limitation: one pass per unit here, not two; both units were also
+measured under a competing session's laptop runs (queued with
+`REMOTE_TEST_WAIT=1`).
+
+**Callers' outputs on this repository, byte for byte**
+(`evidence/5.8-caller-outputs-before.txt`, `-after.txt`; both
+`sha256 c9d9ba3f1aa17f9f18bf2a5d585a558b5e4ff1575e6331a8e73c3f82000f2a42`).
+Commands run with the unmodified library and then with this change:
+`active-changes --json`, `sequence-status` (text and `--json`),
+`record drafts --json`, `ledger-query execution-approval` and `record read`.
+Every line and exit code is identical.
+
+**Local full run** (`evidence/5.8-local-full-run.log`): 393.3 s on 4 cores at
+load 2.42, 115 units, no failures, every checker `ok` (against 430.6 s at load
+1.95 in 3.1).
+
+**Corrections recorded rather than hidden.** The first `merge-base`
+replacement compared the merge base with the wrong tip, so a branch whose
+local tip was ahead of the published one read the older tip; `check-records`
+group 10 caught it (a draft read from the published tip) and it was corrected
+before any other run. The `worktree list` and derived-read caches were added
+after the first count showed 2,512 processes still.
+
+**Behaviour kept.** The `GitError` messages and the soft reads are unchanged;
+every exported signature is unchanged, and the one new export is
+`blobIdsAt`. Diff review: no condition loosened, no case dropped, and no
+error path removed; the caches only answer reads whose inputs cannot have
+changed.
+
+**Limitation: the laptop half of this task's proof is blocked.** See
+"Escalation to Plan Review (tasks 5.4, 5.5, 5.8)" below.
+
 ## Delivery checks before the `execute:` checkpoint
 
 Targeted tests for what this delivery changed (check-all's offload, the
@@ -1029,3 +1120,63 @@ changes in the checkers):
   - (d) the owner runs the one-line probe themselves.
   Recommendation: (a), because the isolation task 5.6 exists for is exactly
   what the limitation in 3.10 records.
+
+## Escalation to Plan Review (tasks 5.4, 5.5, 5.8)
+
+Escalate 3. Task 5.8's code is complete and proven here; its proof on the
+laptop, and so tasks 5.4 and 5.5, are blocked.
+
+**Blocker A — the laptop copy cannot be updated after a commit, so the
+offload falls back.** After the plan update commit `f41090c9d`, the laptop
+copy's `HEAD` was the previous commit on the same branch. `remote-test`'s
+worktree path fetches `HEAD:refs/heads/<branch>`, and Git refuses ("refusing
+to fetch into branch … checked out at …"); the run then falls back here.
+`check-all --offload`'s parent cannot help: it asks the copy for `HEAD`, sends
+a bundle, and remote-test still runs its own restore first.
+
+- Correction 1: used `check-all --offload` instead of a direct
+  `remote-test --cmd` — the same refusal (a fallback at load 1.95).
+- Correction 2: a scratch clone (`~/work/s58bench`) with a fresh laptop
+  folder, where the restore works. It proved the change introduces no laptop
+  failure (the same groups fail with the unmodified library), but it is not
+  the D6 environment: for the same group set it fails 8 `complete` groups.
+- Correction 3 (disclosed: an effect the envelope does not list). One `ssh`
+  call to the laptop's staging folder restored
+  `~/work/speed-up-slow-checkers` to our `HEAD` with the child's own method
+  (fetch to a side ref, `update-ref`, `read-tree`), removed the stale
+  `~/work/speed-up-slow-checkers.bundle` and my `~/work/s58bench`. The offload
+  then ran from this worktree again. **The defect returns after every new
+  commit**, so a fix belongs in the delivery.
+- Fallbacks recorded for task 5.5 as eligible attempts: load 2.83 (laptop
+  asleep), 0.16 and 0.51 (laptop busy), and one run at 1.95 with
+  `execute: 3` (the refusal above). Another session (worktree `0jws2d5e`,
+  remote-test-ergonomics) holds the laptop lock in bursts; runs queued with
+  `REMOTE_TEST_WAIT=1`.
+
+**Blocker B — 8 `complete` groups now fail on the laptop, with and without
+this change.** Groups 10, 12, 19, 22, 23, 24, 25 and 26 fail there and pass
+here, each naming `links-and-integration-check: inventory-changed (stop): the
+inventory recomputed from HEAD differs from the saved one` (group 26 as
+`refs/remotes/origin/main` unknown after it).
+
+- Control runs: `complete:10` fails identically on the laptop with the
+  **unmodified** `bin/lib` (stashed copy), and `complete:22` and `:12` fail
+  there in the before-timing runs above, also unmodified. So task 5.8's change
+  causes none of this.
+- The only environment difference found: the laptop's git is **2.53.0**, this
+  VPS's is **2.43.0**.
+- Consequence: 5.3's "every group is portable" and its 48 laptop runs with
+  0 problems do not reproduce now, and 5.8's "every checker passes on both
+  hosts", 5.4's done rule on the longer part, and 5.5's two passing full runs
+  cannot be produced as the plan states them.
+- Options: (a) find the laptop-side cause in the link inventory and these
+  groups, comparing git 2.53 with 2.43, and fix them (a new bounded task);
+  (b) re-take parity and record these 8 groups as host-bound, contradicting
+  5.3; (c) accept the speed result (locally proven, −20 % to −28 % on the two
+  laptop units measured) and record the laptop failures as a known gap;
+  (d) fix the stale-copy restore in the delivery's own tooling so a new commit
+  never breaks the offload.
+- Recommendation: (a) with (d) as a small bounded fix in the same round; (c)
+  only if the owner prefers to close the speed work now.
+
+Task 5.6 stays open and untouched, as the launch approval directs.

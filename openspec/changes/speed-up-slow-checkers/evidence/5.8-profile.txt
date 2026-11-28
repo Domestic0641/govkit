@@ -1,0 +1,49 @@
+profile of node bin/check-complete.mjs --only=22 under strace -f -e trace=execve
+
+== BEFORE (f41090c9d, unmodified bin/lib)
+git execs: 5896
+   2179 rev-parse
+    658 for-each-ref
+    638 cat-file
+    529 merge-base
+    459 ls-tree
+    443 worktree
+    144 log
+    126 symbolic-ref
+-- top signatures:
+    806 "-C", "<FIXTURE>"..., "rev-parse", "--verify", "--quiet", "refs/heads/main^{commit}"
+    474 "-C", "<FIXTURE>"..., "cat-file", "blob", "<SHA>"...
+    404 "-C", "<FIXTURE>"..., "rev-parse", "--verify", "--quiet", "refs/remotes/origin/ideas^{commi"...
+    404 "-C", "<FIXTURE>"..., "rev-parse", "--verify", "--quiet", "refs/heads/ideas^{commit}"
+    391 "-C", "<FIXTURE>"..., "for-each-ref", "--format=%(refname) %(objectname"..., "refs/heads/change/", "refs/remotes/origin/change/"
+    379 "-C", "<FIXTURE>"..., "merge-base", "--is-ancestor", "<SHA>"..., "refs/heads/main"
+
+== AFTER the first batching pass (2,512)
+git execs: 2512
+    536 rev-parse
+    443 worktree
+    182 cat-file
+    144 log
+    142 merge-base
+    126 symbolic-ref
+    125 diff
+    115 for-each-ref
+-- top signatures:
+    322 "-C", "<FIXTURE>"..., "worktree", "list", "--porcelain"
+     98 "-C", "<FIXTURE>"..., "worktree", "list", "--porcelain", "-z"
+     94 "-C", "<FIXTURE>"..., "rev-parse", "--verify", "--quiet", "<SHA>"...
+     88 "-C", "<FIXTURE>"..., "merge-base", "--is-ancestor", "<SHA>"..., "<SHA>"...
+     77 "-C", "<FIXTURE>"..., "rev-parse", "--show-toplevel"
+     77 "-C", "<FIXTURE>"..., "cat-file", "blob", "<SHA>"...
+
+== FINAL (all batching passes)
+git execs: 2274
+wall under strace: 150.4 s (before: 220.1 s; after the first pass: 234.2 s)
+    456 rev-parse
+    317 worktree
+    171 cat-file
+    144 log
+    134 merge-base
+    126 symbolic-ref
+    125 diff
+    105 for-each-ref
