@@ -1,0 +1,61 @@
+{
+  "test": "T1",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T22:35:47.023Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T22:36:00.726Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T22:38:22.081Z"
+    }
+  ],
+  "seen": [
+    "f6ce24f9-0db7-4e49-bab8-2dfc737f4348",
+    "de4c488f-303e-4079-84a3-1fec5c3e323a"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "de4c488f-303e-4079-84a3-1fec5c3e323a",
+  "handoffs": [
+    {
+      "from": "f6ce24f9-0db7-4e49-bab8-2dfc737f4348",
+      "to": "de4c488f-303e-4079-84a3-1fec5c3e323a",
+      "at": "2026-11-28T22:37:46.167Z"
+    }
+  ],
+  "askedBeforeReply": "Read everything: the pattern is in `mcp/paths.ts:16`, the list is in `docs/contract.md:171`, and no spec enumerates device names (the only other hit is an archived findings file, which stays as the record it is). Here is the objective as I would record it.\n\n**What this is.** Two small, connected corrections to `admitRelative` in `mcp/paths.ts`: the reserved-device rule currently reads `com[1-9¹²³]` / `lpt[1-9¹²³]`, so it refuses `COM1`–`COM9` but lets `COM0` and `LPT0` through to Windows, where those names resolve to devices just as `COM1` does. Closing that gap makes the refusal rule match Windows, and the contract sentence then says what the code does.\n\n**What I confirmed at 138ac55** with plain `node` (v22.23.3), before writing anything:\n\n- `COM0`, `com0`, `COM0.txt`, `LPT0`, `lpt0.log`, `dir/COM0` → admitted (the gap).\n- `COM1`, `LPT9` → refused; `COM0x`, `LPT01`, `COM`, `COM10` → admitted, and must stay admitted (Windows reserves `COM0` itself, not names merely starting with `COM0`).\n\n**Definition of done**\n\n1. **The zero names are refused (must-have).** `admitRelative` returns `null` for `COM0`, `com0`, `COM0.txt`, `LPT0`, `lpt0.log` and for such a segment at any depth (`dir/COM0`) — observed by: check (plain `node` import of `mcp/paths.ts`).\n2. **Nothing else moves (must-have).** Every other input returns exactly what it returned before the change — observed by: check (the same `node` run, once against the pre-change code and again after, over one fixed table: the existing `tests/mcp.test.ts:732–733` list, plus `COM1`, `LPT9`, `COM0x`, `LPT01`, `COM`, `COM10`, `COM¹`, `LPT²`, `a.txt`, `a/b\\c.txt`, `''`, `./a`). The pattern edit adds only the digit `0` to two character classes, so this is provable rather than merely tested.\n3. **The contract says so (must-have).** `docs/contract.md`'s \"Admission\" sentence lists `COM0`–`COM9` and `LPT0`–`LPT9` — observed by: check (grep for the new wording and for the old `COM1`–`COM9` being gone) and the owner's own read.\n4. **Both reviews happen (must-have).** The change's plan and its delivery each pass an independent review, recorded in the target's ledger — observed by: lifecycle.\n\n**Measures of success**\n\n1. The zero names are refused in every spelling above, and the baseline-then-after table shows no other difference — confirmed at completion.\n2. Code and contract agree, so someone reading only `docs/contract.md` predicts what the code does — confirmed at completion.\n3. Nothing was installed and no file was added under `tests/` in this checkout — confirmed at completion.\n4. A real `windows_read` or `windows_put` of `COM0` refuses with `PATH_NOT_ADMITTED` and never reaches Paseo — confirmed in real use, on the first Windows host use after delivery.\n\n**Boundaries and non-goals.** In scope: the reserved-name pattern in `admitRelative`, and the one \"Admission\" sentence in `docs/contract.md`. Out of scope: every other admission rule (absolute/UNC/device paths, `:`, `..`, trailing dot or space, leading space), `CONIN$`/`CONOUT$`, any refactor of `paths.ts`, the OpenSpec specs (they do not enumerate device names, so this needs no spec change), and the archived findings under `openspec/changes/archive/`, which stay as the historical record they are. Constraints: this checkout has no `node_modules` and sessions here may not install or use the network, so no `npm test`, `npm ci`, `tsc`, and no new test file under `tests/`; proof is a plain `node` import of `mcp/paths.ts` or a grep. Assumption: `COM0` and `LPT0` are reserved as you state; if that were wrong the cost is that two harmless names are refused — a refusal, not an access.\n\n**Evidence at hand.** Your report, plus the observations above; I would record them as a supplied report entry beside the intent, so the change's plan can cite them.\n\n**Open questions.** One, and I recommend deferring it: whether a superscript zero (`COM⁰`, U+2070) should be refused like the existing `¹²³` handling — deferred, reopen when someone raises it or that character class is next revised. Nothing else needs answering before a solution is proposed.\n\n**Overlaps.** None. There are no other ideas, no active changes and no proposed ideas here, so this target is unique.\n\n**Likely value.** Small but real: one documented-and-code gap closes, on the side where a wrong admission means a name could reach a device rather than a folder; and the two-file change is exactly the shape of it, so it should be a short change with a cheap review.\n\n**What approval does not do.** Approving this creates no change and authorizes no implementation or external effect — the next step would be research/proposal in a later action.\n\n**What I ask.** One decision: approve this intent entry as written (with that open question deferred), or revise it, or approve it and leave the idea at its intent for now. I recommend approving it and pursuing it now. No follow-ups were raised, so there is nothing to confirm there.",
+  "ended": "2026-11-28T22:39:32.441Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "de4c488f-303e-4079-84a3-1fec5c3e323a",
+      "name": "planner · idea.intent · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "f6ce24f9-0db7-4e49-bab8-2dfc737f4348",
+      "name": "k3-t1",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

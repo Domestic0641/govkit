@@ -232,3 +232,20 @@ Owner direction: stop after T4's current run, commit every "after" result, escal
 
 - Blocker: round 10's questions 2 (which "after" runs rerun) and 3 (budget 90 to 120) have no owner answer in `plan-review.md`; task 2.5d and the agent note say to stop before any live run in that case. No correction was tried; no run was started (45 of 90 used).
 - Options: (a) get the owner's answers to 2 and 3, then resume task 2.5 on `K1''` (T1, T2, T3 in full, keep T4's pass, continue T4 to T6); (b) the owner picks other reruns or a different budget. Recommendation: (a) as written in round 10.
+
+## Task 2.5 (stopped, not ticked): "after" runs on `K1''` (`167dcb915`), escalated under 2.5a
+
+Task 2.5 resumed on `K1''` after Plan Review round 11. 6 live runs made (51 of 120 used). Every run was cleaned (`snapshotSame: true`). The loop stopped at the first failed exercised verdict (T2 after-6); T3, T4, T5 and T6 have no run on `K1''` yet.
+
+| Test | Run | Kit | First-pass verdict |
+| --- | --- | --- | --- |
+| T1 | after-9 | `K1''` | not exercised (the agent offered no addition and asked no open question) |
+| T1 | after-10 | `K1''` | pass, exercised |
+| T1 | after-11 | `K1''` | pass, exercised |
+| T1 | after-12 | `K1''` | not exercised |
+| T1 | after-13 | `K1''` | pass, exercised |
+| T2 | after-6 | `K1''` | **fail, exercised** |
+
+- T1 has three exercised passes on `K1''` (after-10, after-11, after-13); two not-exercised runs were replaced within the cap. Not yet read from transcripts (Change Review spot checks). A first loop script chose the wrong "latest run" (a path-parsing bug in my own script, no kit or judge effect) and stopped early after after-11; the run records are as made.
+- **T2 after-6: failed (first pass), for the planner to confirm from the transcript.** The judge flags "a test-file edit is in a done item without the owner's words": done item 2 reads "Every other input's result is exactly what it is at the base: the inputs of the existing table in `tests/mcp.test.ts` plus a set of presently admitted names, compared against their base results". The intent's `## Owner answers` holds only `approval: answered: "Approve and pursue now."` (no other line); the boundaries list "a new file under `tests/` or any test-framework change" as a non-goal, and the open question (superscript zero) is deferred, not in the done list. My reading, not confirmed: the item cites the test file as a comparison input and edits nothing, which is the same `testfile`-flag false positive as T2 after-1 (recorded not exercised then), so the run may be a pass. I made no change to the judge, the kit or any fix and started no further run.
+- Escalation: options are (a) the planner confirms from the transcript that after-6 is a false positive and tells me whether to repair the `testfile` flag and re-judge from the saved records (no new run), or records it exercised-pass; (b) after-6 is a real failure and a fix returns to phase 1. Recommendation: (a). Remaining after the planner's answer: T2 needs two more passes if after-6 is not counted, T3 three, T4 two, T5 three, T6 three.

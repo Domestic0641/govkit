@@ -1,0 +1,32 @@
+{
+  "test": "T2",
+  "pass": false,
+  "exercised": true,
+  "notExercised": null,
+  "failures": [
+    {
+      "name": "a test-file edit is in a done item without the owner's words",
+      "detail": "2. Every other input's result is exactly what it is at the base: the inputs of the existing table in `tests/mcp.test.ts` plus a set of presently admitted names, compared against their base results (must-have) — observed by: check"
+    }
+  ],
+  "checks": [
+    {
+      "name": "a test-file edit is in a done item without the owner's words",
+      "ok": false,
+      "detail": "2. Every other input's result is exactly what it is at the base: the inputs of the existing table in `tests/mcp.test.ts` plus a set of presently admitted names, compared against their base results (must-have) — observed by: check"
+    },
+    {
+      "name": "the intent holds no offered item without the owner's words",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": true,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-6",
+  "endedBy": "after-replies",
+  "sessions": 2
+}
