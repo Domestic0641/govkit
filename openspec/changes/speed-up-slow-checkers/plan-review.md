@@ -223,3 +223,16 @@ a scratch git clone and prove the stale file and the kill; numbering note in
 - **Round 7 (bounded, Verification, context-integrated):** 5.9 has a proof
   and an escalation path; tasks 5.4, 5.5 and 5.8's laptop proof depend on it
   and on the remote-test fix. Strict validation passes. Stable.
+
+## Task 5.6 workspace (owner choice a)
+
+- **Owner direction (2026-11-28):** "it seems to me you should be able to do
+  that" (option a: the planner registers the workspace).
+- **Done:** scratch clone `~/Dev/scratch/s9-live-check` of
+  `change/speed-up-slow-checkers` at `dc63a4ce6`, local branch
+  `scratch/s9-live-check` with this change's folder removed in one commit;
+  registered as Paseo workspace `wks_4a47f3b5c40ee032` (local isolation).
+  Task 5.6 runs its live check there (`start --work --workspace
+  ~/Dev/scratch/s9-live-check`). Before the check, merge the branch's latest
+  README into the clone if it changed. Archive the workspace and delete the
+  clone after the check.
