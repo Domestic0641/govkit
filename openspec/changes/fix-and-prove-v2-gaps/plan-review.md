@@ -184,3 +184,15 @@ The stop asked the main approval and, separately, whether to include done item 4
 1. Approve the second rework of the owner-answers fix (`K1''`, cases 9 to 11)?
 2. Approve rerunning only T1, T2 and T3's "after" runs on `K1''`, keeping T4's pass, and continuing T4 to T6 on `K1''`?
 3. Raise the run budget from 90 to 120?
+
+### Owner answers (2026-11-28)
+
+After asking for and receiving the practical consequences and the risk of leaving the fix unproven, the owner answered "Ok rework":
+
+1. answered: "Ok rework". The second rework (`K1''`, cases 9 to 11).
+2. Not yet answered (the narrower rerun).
+3. Not yet answered (the budget of 120).
+
+### Correction (bounded, this session)
+
+D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live run without the owner's answers to questions 2 and 3.

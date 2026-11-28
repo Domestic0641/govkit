@@ -127,6 +127,23 @@ offered item's answer. The rework:
   item `dropped` passes; 8, an entry whose item line quotes different words
   passes. Case 6 fails on `K1` and passes on `K1'`.
 
+**Second rework after T2 after-5 (Plan Review round 10).** On `K1'`, the
+record called done item 4 `dropped` while the done list still held it as a
+nice-to-have. The second rework (`K1''`):
+
+- **Rule text:** `dropped` means the item is removed from the done list and
+  the record; an item still listed is not dropped.
+- **The record.** A line about a done item names it as `done item <n>`. The
+  route refuses a `done item <n>: … dropped` line while done item `<n>` is
+  still in the list, and refuses a nice-to-have done item with no
+  `done item <n>: … answered: "<words>"` line whose words differ from the
+  approval line's. The refusal says: ask the owner again, alone, or remove
+  the item.
+- **No-model cases 9 to 11:** 9, T2 after-5's record (an item `dropped` but
+  still listed), is refused; 10, a nice-to-have with no line of its own, is
+  refused; 11, a nice-to-have with its own different answer, passes. Cases 9
+  and 10 fail on `K1'` and pass on `K1''`. Cases 1 to 8 still pass.
+
 ## D3. The reviewer's packet carries the idea's intent and research (fix 2)
 
 `buildPacket` (`K/bin/lib/dispatch.mjs` line 104) gets a seventh part, "The
