@@ -1241,3 +1241,106 @@ inventory recomputed from HEAD differs from the saved one` (group 26 as
   only if the owner prefers to close the speed work now.
 
 Task 5.6 stays open and untouched, as the launch approval directs.
+
+## 6. Trimmed finish (design D5a)
+
+### 5.10 One offloaded full run
+
+Start-up check first, as D5 asks: `remote-test --cmd true` — the laptop was
+awake; 60.1 s including its `npm ci` (start-up, not run time). This VPS's
+1-minute load was 1.25 on 4 cores, below D5's 4.
+
+Command: `node openspec-kit2/bin/check-all.mjs --offload --detach`, then
+`--status` polls; no second run. Whole log:
+`evidence/5.10-full-run.log`.
+
+| Host | Units | Result |
+| --- | --- | --- |
+| Here (4 cores, git 2.43.0) | 3 | `actions 296.9 s`, `complete 899.6 s`, `execute 84.0 s`, `framework 2.6 s`, `interface 150.7 s`, `records 102.2 s`, `server 0.7 s`, `session 293.7 s`, `trace 0.7 s`; all `ok` |
+| Laptop (16 cores, git 2.53.0) | 112 | every checker `ok`; its own summary reads `total 150.7 s on 16 cores at load 1.02, no failures` |
+
+Per-part end times: here ended at 8.0 s, the laptop ended at 185.4 s; total
+185.4 s on 4 cores at load 1.25, no failures — inside the 240 s goal.
+
+Slowest units: `interface 150.7 s`, `complete:22 124.4 s`, `complete:26
+117.2 s`, `complete:12 102.8 s`, `complete:19 85.5 s`.
+
+Notes: one `note:` line — `execute took 84.0 s in the parallel set (its 60 s
+limit is checked by "check-all execute" or a direct run)` — which is task
+1.2's intended arrangement, not a failure. No unit failed, so no defect fix
+and no rerun were needed, and the eight laptop-only `complete` failures of
+task 5.9 did not recur on either host.
+
+### 5.11 Laptop clean-up
+
+`remote-test --clean speed-up-slow-checkers`, `--clean s59b`,
+`--clean s59b-baffcac3` (the folder remote-test gave the fresh scratch clone)
+and `--clean wt59-64912950`, all reached the laptop and removed the folder.
+Output in `evidence/5.11-clean.log`; the listing after them keeps only the
+other active changes' folders and this checkout's own
+`speed-up-slow-checkers-aa69be3f`.
+
+Not removed, because task 5.11 names folders and `--clean` removes only
+folders: `~/work/speed-up-slow-checkers.bundle` (63 MB, left by the earlier
+Blocker A repair; check-all sends a fresh bundle each run, so it is stale but
+harmless) and two `.pgid` files. `speed-clone-82a76d18`,
+`repo-929c615a`, `snap-a69fcfd9` and `remote-test-ergonomics-f3fa3670` belong
+to other changes and were left alone.
+
+### 5.6 Live check — blocked at launch (escalation)
+
+The check itself never ran: the fresh worker session could not be created in
+the registered workspace.
+
+Steps taken, in order:
+
+1. Prepared the workspace as plan-review.md's "Task 5.6 workspace" says: the
+   clone `~/Dev/scratch/s9-live-check` (`scratch/s9-live-check`) had this
+   branch's README from the merge (`5ac672f8d`) missing, so
+   `git fetch` from this worktree + `git checkout FETCH_HEAD --
+   openspec-kit2/README.md` + one commit, `881eccc3e`, "scratch: merge the
+   branch's latest README into the live check clone". Working tree clean;
+   `openspec/changes/speed-up-slow-checkers/` still absent, as task 5.6 wants.
+2. `session-handoff.mjs start --work --task-file … --role worker
+   --task-source owner --workspace /home/ubuntu/Dev/scratch/s9-live-check`
+   with the task-3.10 prompt. Refused once for a missing `--approval` (this
+   checkout has no `launch-approval` setting recorded); rerun with the
+   owner's launch words. The launch then failed: `AGENT_CREATE_FAILED` —
+   `Failed to load extension ".../.pi/extensions/osgk.ts": Failed to load
+   extension: source-checkout-identity-unqualified`.
+3. **Correction 1.** The clone's `origin` was the local path
+   `/home/ubuntu/Dev/openspec-governance-kit`; the kit's source guard accepts
+   only the canonical GitHub URL for a checkout with no install state. Set
+   the clone's origin to `https://github.com/Domestic0641/openspec-governance-kit.git`
+   and confirmed the guard now passes:
+   `inspectBundledSource('/home/ubuntu/Dev/scratch/s9-live-check')` returns
+   `{"kind":"source-development","checkpoint":"881eccc3e…"}`. The launch
+   failed again with the identical error.
+4. **Correction 2 (diagnosis).** Ran the same `pi` command the launcher uses,
+   by hand, in the clone: `pi -p`, `pi --mode rpc`, and `pi --mode rpc
+   --extension <paseo extension> --model … --thinking low` all load the
+   extension and start. A temporary stderr marker at the top of the clone's
+   `.openspec-kit/lib/pi-bundled-source.mjs` printed nothing in three further
+   `paseo run --workspace wks_4a47f3b5c40ee032` attempts while the same
+   identity error persisted, and the paseo daemon wrote no new entry for
+   them: the daemon is answering from the provider state it cached when the
+   workspace was registered (02:28, when the clone's origin was still the
+   local path). Both scratch changes (the marker and the origin URL) were
+   reverted afterwards; only `881eccc3e` remains.
+
+Best explanation: a stale cached provider/agent-creation state in the
+running paseo daemon for workspace `wks_4a47f3b5c40ee032`, not the clone and
+not the kit. Clearing it needs a daemon restart or a newly registered
+workspace — both outside this plan's effect envelope ("One fresh session in
+this worktree") and both owner effects.
+
+Limitation: the README paragraph's live followability is therefore again
+unproven beyond task 3.10's attempt 2 and its recorded limitation (that
+session also read `tasks.md`).
+
+Task 5.6 stays open. Options: (a) the owner restarts the paseo daemon and
+this session (or Plan Review) retries the same launch once; (b) the owner
+registers a fresh clone as a workspace and the check runs there; (c) accept
+task 3.10's attempt 2 with its limitation and record 5.6 as waived.
+Recommendation: (a) — it is one retry of an unchanged, already-prepared
+workspace.

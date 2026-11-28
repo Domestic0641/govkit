@@ -167,13 +167,13 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   repairs. If no fix keeps the claim, escalate.
   Proof: cause, fix and two passes on each host in `evidence.md`; then
   tasks 5.8's laptop proof, 5.4 and 5.5.
-- [ ] 5.10 One offloaded full run, the once-per-change run before
+- [x] 5.10 One offloaded full run, the once-per-change run before
   integration: `node openspec-kit2/bin/check-all.mjs --offload --detach`,
   then `--status`. Record its summary (per-host counts, per-part end times,
   notes). A failing unit is a defect to fix, then only the checkers covering
   the fix are rerun; the full run is not repeated. No other timing runs.
   Proof: the summary in `evidence.md`.
-- [ ] 5.11 Remove this change's leftover laptop folders with
+- [x] 5.11 Remove this change's leftover laptop folders with
   `remote-test --clean` (`speed-up-slow-checkers` from before remote-test's
   folder rename, `s59b`, and the `wt59-*` folders).
   Proof: the command output in `evidence.md`.
