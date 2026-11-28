@@ -96,3 +96,7 @@
 - V1 (segment longer than 255 characters), V2 (device name followed by spaces before the extension), V3 (refuse U+007F, from `idea.intent` to the plan commit), V4 (`u-l1` at 81119fb, `change.propose` through `change.execute`, with the T4 conversion), V5 (the V1 brief with the 1.8.0 stand-ins) and V6 (`u` at 4899362, local bare origin, not GitHub).
 - Every variant rebuilds on K0 and K1 (`node live-check/focused.mjs rebuild V<n> --kit <commit>`; K0 mains: V1 1b4e1bd89, V2 83b8cc6bf, V3 496f1c72c, V4 90ce6c501, V5 40e18f584, V6 d4b8b5639).
 - Dry run of each under the stub, no model, kit K1: `evidence/2.2-dry-run.log` (results in `evidence/2.2-dry-results/`). Each shows its start message and scripted or policy replies; `clean` leaves the snapshot unchanged in all six. V1, V2, V5 give a verdict; V3, V4 and V6 read "not exercised" because the stub writes nothing to the project.
+
+## Task 2.3: owner approval for phase 2
+
+I asked for the phase 2 runs: the six tests and six variants, K0 (`4a08dafba`) and K1 (`e09ab1b71`), `deepseek/deepseek-flash` low, at most 60 runs (30 minutes each, 60 for `change.execute` runs), a run lost to an apparatus reason rerun only on a new yes. The owner answered, in their words: "Approve".
