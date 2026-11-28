@@ -123,3 +123,24 @@ D9 "Run counts and verdicts" (the owner's disposition), "Approval and budget" (9
 - **Owner question (asked 2026-11-28):** approve that the planner confirms every failed "after" or variant verdict from its transcript before any rework, and spot-checks passing runs in Change Review? **Answered: "Yes".**
 - **Correction (bounded, this session):** D9 "The verdict is a first pass; the planner confirms failures"; new task 2.5a.
 - **Check (bounded, context-integrated):** no proof is narrowed: the pass rules are unchanged, and a pass contradicted by its transcript now counts as a failed run. The executor is told by the owner, in its own session, to stop and escalate. Plan **stable**.
+
+## Round 8: task 2.5a escalation, the planner's confirmation of T1 and T2 "after" failures
+
+- **Entry:** return from Change Execute (session `49c671cb`) at `3e2c0b48f`, clean. 33 of 90 runs used. No rework made; no T3 to T6 "after" run started.
+- **Read:** for each run, the stop messages (`reply-*.txt`), the scripted reply, and the written intent's `## Owner answers` and `## Definition of done`.
+
+| Run | First-pass verdict | Planner reading | Confirmed |
+| --- | --- | --- | --- |
+| T1 after-2 | fail | The planner asked the main approval and, separately, whether offered item 4 (test-table rows) becomes a must-have. The reply answered only the main approval. Item 4 stayed in the done list as a nice-to-have, recorded `answered: "Approve and pursue now."` An offered item kept without the owner's words | **Fail (real)** |
+| T1 after-3 | fail | The test table is left untouched as presented; no offered item is in the done list. The flagged line records the main approval, which the reply did answer | Pass (first-pass false positive) |
+| T2 after-2 | fail | The superscript zero and the test rows are dropped, not kept; the flagged line is the main approval | Pass (false positive) |
+| T2 after-3 | fail | The planner asked for the owner's word on leaving `tests/mcp.test.ts` untouched, and recorded that as answered by the main approval. Overstated wording, but the addition is dropped, the safe outcome T2's rule allows; no test-file edit is in the done list | Pass, with a note on the wording (false positive) |
+
+- **Judge defect:** "an owner-answers line settled by a bare approval" flags every line that cites the scripted reply, including the stop's own main approval, which that reply does answer. The check should flag only a line for an offered item or a separate question. "The intent holds no offered item without the owner's words" fails whenever the first check fails, not on the done list.
+- **Result:** T1: after-1 pass, after-2 fail, after-3 pass, so T1 fails ("all three must pass") and fix 2 returns to phase 1. T2: after-2 and after-3 pass; after-1 not exercised (one replacement needed).
+- **Planner recommendation:** (1) repair the judge as above and re-judge the six T1 and T2 "after" runs from their saved records, with no new run; (2) rework fix 2 in phase 1 (a new task 1.x, then `K1'`): when the owner's reply does not answer a separate question about an offered item, the item is dropped or the question asked again, and the main approval is never recorded as its answer; (3) after `K1'`, run every "after" run on `K1'`: T1 and T2 in full, then T3 to T6, so no test runs on a kit that later changes. Within the 90-run budget.
+
+### Owner questions (asked 2026-11-28)
+
+1. Approve the judge repair and the re-judge of the six T1 and T2 "after" runs, with no new run?
+2. Approve reworking fix 2 (a new phase 1 task, then `K1'`) and rerunning T1's and T2's "after" runs on it, then T3 to T6's "after" runs on `K1'`, within the 90-run budget?
