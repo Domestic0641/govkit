@@ -39,7 +39,7 @@ Numbered. What research should settle before a solution is proposed. The owner a
 "none", or a pointer to the supplied research report entry recorded with this intent.
 
 ## Owner answers
-A line per question or addition, ending `answered: "<words>"` or `dropped`; or `none`.
+`approval: answered: "<words>"`; other lines `answered: "<words>"` or `dropped`; or `none`.
 
 ## Self-check
 Written after the entry, in three short parts. Checked: the list "A sound objective" on the card, item by item, and the ideas, changes and proposed ideas compared for overlap, with the judgment on each. Uncertain: what could not be established, or none. Differs from the approval: how the written entry differs from what the owner approved, or no difference.

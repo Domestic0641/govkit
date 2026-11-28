@@ -26,8 +26,8 @@ export function decide(route, given = {}) {
 // The trial's refusal of an empty Self-check section (trial design D5, item 1): the section is there and holds no line of text.
 const emptySelfCheck = (where, what = '') => refuse('self-check-empty', 'retry-safe', `${where} has an empty "## Self-check" section${what}. Write what you checked, what is uncertain, and how the result differs from what the owner approved, under that heading. Nothing was committed.`);
 const hasText = lines => lines.some(l => l.trim() !== '');
-// K3 D2: the "## Owner answers" section of the record that carries approved meaning. One line for each question asked at the approval
-// stop and each addition offered, ending in `answered: "<the owner's words>"` or `dropped`; the single word `none` when there was none.
+// K3 D2: the "## Owner answers" section of the record that carries approved meaning. The first line is the stop's main approval
+// (`approval: answered: "<words>"`); then one line for each question asked at the approval stop and each addition offered, ending in `answered: "<the owner's words>"` or `dropped`; the single word `none` when there was none.
 // Returns the refusal's reason, or null when the section is good. It cannot tell whether the quoted words truly answer the question.
 const ownerAnswersProblem = lines => {
   if (lines === null) return 'has no "## Owner answers" section';
@@ -35,9 +35,13 @@ const ownerAnswersProblem = lines => {
   if (!used.length) return 'has an empty "## Owner answers" section';
   if (used.length === 1 && used[0] === 'none') return null;
   const bad = used.find(l => !/(?:answered: "[^"\n]+"|dropped)$/.test(l));
-  return bad ? `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}` : null;
+  if (bad) return `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}`;
+  // K3 D2 rework: the first line is the stop's main approval; its words never answer another line (form only: the words are compared, not judged)
+  if (!/^approval: answered: "[^"\n]+"$/.test(used[0])) return `has a first line in "## Owner answers" that is not the main approval, written \`approval: answered: "<the owner's words>"\`: ${used[0].slice(0, 160)}`;
+  const quoted = l => (/answered: "([^"\n]+)"$/.exec(l) ?? [])[1]?.trim().toLowerCase(), approval = quoted(used[0]), same = used.slice(1).find(l => quoted(l) === approval);
+  return same ? `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}` : null;
 };
-const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. Ask the owner again, alone, or drop the item. Nothing was committed.`);
+const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write first the main approval as approval: answered: "<the owner's words>", then one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. The main approval's words never answer another line: ask the owner again, alone, or drop the item. Nothing was committed.`);
 const sectionOrNull = (text, name) => new RegExp(`^## ${name}\\s*$`, 'm').test(text) ? sectionLines(text, name) : null;
 
 const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;

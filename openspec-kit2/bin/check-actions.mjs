@@ -840,9 +840,18 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
       expect(p, snap(s) === before, `(D2 case ${n}) ${what}: the refusal changed a ref or a draft`);
       const r2 = route(s, 'idea.intent', 'pursue now'); expect(p, OWNER.test(r2.error ?? ''), `(D2 case ${n}) ${what}: the pursue now route did not refuse: ${r2.error ?? r2.output}`);
     }
-    let s = setup('d2-3', 'idea.intent'); put(s, 'a deferred open question: dropped\nsuperscript zero: answered: "ASCII zero only"');
+    const APPR = 'approval: answered: "Approve and pursue now."';   // K3 D2 rework: the first line is the stop's main approval
+    let s = setup('d2-3', 'idea.intent'); put(s, `${APPR}\na deferred open question: dropped\nsuperscript zero: answered: "ASCII zero only"`);
     let r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) dropped and answered lines: ${r.error ?? r.output}`);
-    s = setup('d2-3c', 'idea.intent'); put(s, 'superscript zero: answered: "ASCII zero only"'); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) an answered line: ${r.error ?? r.output}`);
+    s = setup('d2-3c', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "ASCII zero only"`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) an answered line: ${r.error ?? r.output}`);
+    // K3 D2 rework, cases 6 to 8: the main approval's words never answer another line
+    s = setup('d2-6', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "approve and pursue now."`);
+    const b6 = snap(s); r = route(s, 'idea.intent', 'left for now');
+    expect(p, OWNER.test(r.error ?? '') && /quotes the main approval's words/.test(r.error ?? '') && /superscript zero/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(D2 case 6) an item line quoting the approval's words: not refused with owner-answers: ${r.error ?? r.output}`);
+    expect(p, snap(s) === b6, `(D2 case 6) the refusal changed a ref or a draft`);
+    s = setup('d2-7', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: dropped`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 7) the item dropped: ${r.error ?? r.output}`);
+    s = setup('d2-8', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "Plain zero only."`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 8) the item answered in different words: ${r.error ?? r.output}`);
+    s = setup('d2-6b', 'idea.intent'); put(s, 'superscript zero: answered: "ASCII zero only"'); r = route(s, 'idea.intent', 'left for now'); expect(p, OWNER.test(r.error ?? '') && /not the main approval/.test(r.error ?? ''), `(D2 rework) a section whose first line is not the approval: ${r.error ?? r.output}`);
     s = setup('d2-3b', 'idea.intent'); put(s, 'none'); r = route(s, 'idea.intent', 'pursue now'); expect(p, !r.error && r.commit, `(D2 case 3) the word none: ${r.error ?? r.output}`);
   }
   // (b) withdraw with committed records and no disposition entry prints the rule and commits nothing; with the entry drafted it commits

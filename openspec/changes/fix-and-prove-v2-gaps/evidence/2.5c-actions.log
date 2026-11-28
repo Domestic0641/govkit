@@ -1,0 +1,3 @@
+ok   14. the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table
+ok   7. change.propose's route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged
+0 problems
