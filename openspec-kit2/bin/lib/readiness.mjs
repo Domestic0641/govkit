@@ -31,8 +31,11 @@ export function doneItems(repo, name, ledgerText) {
   const intents = text ? parseRecord(text).entries.filter(e => get(e, 'kind') === 'intent') : [];
   if (!intents.length) return {failure: `idea ${idea} has no intent entry on ideas`};
   const latest = intents.reduce((a, b) => Number(numberOf(b)) > Number(numberOf(a)) ? b : a);
-  const items = sectionLines(body(latest), 'Definition of done').map(l => l.match(/^(\d+)\.\s/)?.[1]).filter(Boolean).map(Number);
-  return {idea, items};
+  const lines = sectionLines(body(latest), 'Definition of done').filter(l => /^\d+\.\s/.test(l));
+  const items = lines.map(l => Number(l.match(/^(\d+)\./)[1]));
+  // K3 D4: an item that an independent review or the owner's acceptance establishes says so, and no task has to name it
+  const lifecycle = new Set(lines.filter(l => /observed by:\s*lifecycle\b/i.test(l)).map(l => Number(l.match(/^(\d+)\./)[1])));
+  return {idea, items, lifecycle};
 }
 
 // ---- check 6: the archive rehearsal, the readiness subset of the one rehearsal library (C6 design D2)
@@ -71,11 +74,19 @@ export function readiness({repo, wt, name, env = process.env}) {
   for (const t of tasks) if (!String(fieldAfter(t, 'Proof') ?? '').replace(/Depends on:.*$/, '').trim()) lines.push(`check 3: a task has no Proof: field with text: ${t.trim().slice(0, 80)}`);
   // 4. every numbered done item is named by a task's Proof: or Owner observes:
   const ledgerText = readAt(repo, `refs/heads/change/${name}`, rel('ledger.md')) ?? (existsSync(join(folder, 'ledger.md')) ? readFileSync(join(folder, 'ledger.md'), 'utf8') : null);
-  const di = doneItems(repo, name, ledgerText);
+  const di = doneItems(repo, name, ledgerText), met = [];
   if (di.failure) lines.push(`check 4: ${di.failure}`);
   else for (const n of di.items) {
+    if (di.lifecycle.has(n)) { met.push(`done item ${n}: met by the lifecycle`); continue; }
     const named = tasks.some(t => { const p = fieldAfter(t, 'Proof') ?? '', o = fieldAfter(t, 'Owner observes') ?? ''; return new RegExp(`\\bdone item ${n}\\b`).test(p) || new RegExp(`\\bdone item ${n}\\b`).test(o); });
     if (!named) lines.push(`check 4: done item ${n} of idea ${di.idea} is named by no task's Proof: or Owner observes:`);
+  }
+  // 4b. (K3 D4) a task's proof is something the task itself can produce: it does not wait for a later action
+  const LATER = [[/\bdelivery review\b|\breview\.delivery\b/i, 'the delivery review (review.delivery)'], [/\breview entry\b[^.\n]*\bafter (?:execution|delivery)\b|\bafter (?:execution|delivery)\b[^.\n]*\breview entry\b/i, 'a review entry written after execution'],
+    [/\bowner'?s acceptance\b|\bacceptance stop\b/i, "the owner's acceptance (change.complete)"], [/\bchange\.complete\b/i, 'change.complete']];
+  for (const tk of tasks) {
+    const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`, later = LATER.find(([re]) => re.test(text));
+    if (later) lines.push(`check 4b: a task's Proof: or Owner observes: waits for ${later[1]}, which comes after this task: ${tk.trim().slice(0, 80)}`);
   }
   // 5. the CLI's task ledger agrees with the checkbox lines
   const ai = O.applyInstructions(name, {cwd: wt, env});
@@ -84,8 +95,8 @@ export function readiness({repo, wt, name, env = process.env}) {
   // 6. the archive rehearsal
   const rh = rehearse({wt, name, env});
   lines.push(...rh.lines);
-  return {ok: !lines.length, version: v.version, lines, deltas: rh.deltas, rehearsal: rh.note ?? (rh.ok ? 'passed' : 'failed'), approval: ap};
+  return {ok: !lines.length, version: v.version, lines, met, deltas: rh.deltas, rehearsal: rh.note ?? (rh.ok ? 'passed' : 'failed'), approval: ap};
 }
 export const trailer = r => `Osgk-Readiness: ready; openspec ${r.version}; ${r.deltas} delta files rehearsed`;
-export const render = r => r.ok ? `plan-readiness: ready · openspec ${r.version} · ${r.deltas ? `${r.deltas} delta files rehearsed` : 'no deltas'}`
+export const render = r => r.ok ? [`plan-readiness: ready · openspec ${r.version} · ${r.deltas ? `${r.deltas} delta files rehearsed` : 'no deltas'}`, ...(r.met ?? []).map(l => `- ${l}`)].join('\n')
   : [`plan-readiness: not ready (${r.lines.length})`, ...r.lines.map(l => `- ${l}`)].join('\n');

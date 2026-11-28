@@ -203,4 +203,9 @@ Stays whole: how to ask the owner applies at any step, and in conversation befor
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · kept |  |  |
+| 1.1–4.1 | rule · kept |  |  |
+| 5.1–5.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Asking again an unanswered question is never redundant." | A bare approval left the stop's other questions open, and "no redundant approvals" read as a reason not to ask them again | change `fix-and-prove-v2-gaps` (roadmap item K3) design D2; owner, 2026-11-27 (confirmation of the fixes) |

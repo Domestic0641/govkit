@@ -1,0 +1,34 @@
+# 1.1 cases: before on K0 (4a08dafba), the new cases of check-actions groups 14 and 7
+== K0 (4a08dafba) with the new cases: check-actions group 14
+FAIL 14. the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table (6)
+       (D2 case 1) no section: not refused with owner-answers: committed 92d0af60be9e8798f8cede924409f44279e01153 on ideas: idea.intent → left at its intent: approve and leave for now
+       (D2 case 1) no section: the refusal changed a ref or a draft
+       (D2 case 1) no section: the pursue now route did not refuse: nothing committed: route "pursue now" has no draft to commit.
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the select
+       (D2 case 2) a line with no answer: not refused with owner-answers: committed f3364fa489e144bc55774f7badf93e36fa079ac7 on ideas: idea.intent → left at its intent: approve and leave for now
+       (D2 case 2) a line with no answer: the refusal changed a ref or a draft
+       (D2 case 2) a line with no answer: the pursue now route did not refuse: nothing committed: route "pursue now" has no draft to commit.
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the select
+6 problems
+== K0 (4a08dafba) with the new cases: check-actions group 7
+FAIL 7. change.propose's route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged (4)
+       (D2) design with no section: trailing whitespace removed: openspec/changes/alpha/ledger.md (1 line)
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the select
+       (D2) design with no section: a branch moved
+       (D2) design with an offered test edit with no owner words: trailing whitespace removed: openspec/changes/alpha/ledger.md (1 line)
+Whether this action's review steps ran isolated in review.worker (the action's Isolation field, rule review.isolation; only review.planning and review.delivery carry it, and a self-check entry says none). When they did: the select
+       (D2) design with an offered test edit with no owner words: a branch moved
+4 problems
+
+# 1.1 cases: after, on the fixed tree (K0 plus the 1.1 edits, uncommitted at this point)
+== check-actions group 14
+ok   14. the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table
+0 problems
+== check-actions group 7
+ok   7. change.propose's route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged
+0 problems
+
+== trace.mjs check
+0 problems
+== render.mjs --sizes (idea.intent)
+idea.intent | 40447 | 40000 | OVER

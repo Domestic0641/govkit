@@ -1081,7 +1081,7 @@ export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += 
 
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
-export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false} = {}) {
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false, idea = null} = {}) {
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   mkdirSync(repo, {recursive: true}); dir = repo;
@@ -1089,7 +1089,7 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
   writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n'); g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
   dir = wt; mkdirSync(F, {recursive: true});
   const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
-  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
+  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve', extra: idea ? `idea: ${idea}\nitem: none\n` : ''}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
   writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
   const plan = g('rev-parse', 'HEAD').stdout.trim();
   if (delivery) {   // C5 D8: plan passed, then a tasks done commit, then the drafted review.delivery entry
@@ -1107,7 +1107,7 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
       extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
   return {repo, wt, F, plan, name};
 }
-await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only', async () => {
+await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its seven parts only', async () => {
   const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
   const root = join(TMP, 'g20'), h = dispatchHarness(join(root, 'paseo'));
   const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
@@ -1121,12 +1121,25 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
   expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
   const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
   const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
-  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
-  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 6\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', "The idea's intent and research", 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
+  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 7\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  // K3 D3: the seventh part. With no source idea it is the one "none" line; with one, it holds the intent's objective line and each research entry's path.
+  expect(p, pk.includes("# 3. The idea's intent and research\n\nnone: this change has no source idea\n\n# 4. The review steps"), `D3 case 2: the none line: ${pk.slice(0, 1500)}`);
+  {
+    const ic = dispatchRepo(join(root, 'idea'), {name: 'withidea', idea: 'one'}), g = (...a) => spawnSync('git', ['-C', ic.repo, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+    const rec = (n, kind, rcd, tail) => `${n}\nkind: ${kind}\nrecord: ${rcd}\nidea: one\naction: x\nroute: x\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\n${tail}`;
+    const files = {'ideas/one/idea.md': `# Idea one\n\n---\n\n${rec('version: 1', 'intent', 'idea', 'summary: the intent\n\n## Objective\nThe objective line of idea one.\n')}`,
+      'ideas/one/research.md': `# Research\n\n---\n\n${rec('entry: 1', 'report', 'research', 'summary: the first report summary\nbasis: supplied\n\n## Answers\nx\n')}\n\n---\n\n${rec('entry: 2', 'report', 'research', 'summary: the second report summary\nbasis: supplied\n\n## Answers\ny\n')}`};
+    g('checkout', '-q', '--orphan', 'ideas-tmp'); g('rm', '-rfq', '--cached', '.');
+    for (const [f, x] of Object.entries(files)) { mkdirSync(join(ic.repo, dirname(f)), {recursive: true}); writeFileSync(join(ic.repo, f), x); }
+    g('add', 'ideas'); g('commit', '-qm', 'ideas'); g('branch', '-M', 'ideas'); g('checkout', '-qf', 'main'); g('clean', '-fdq', '--', 'ideas');
+    const ip = DPm.buildPacket({repo: ic.repo, name: ic.name, d: DPm.decide({repo: ic.repo, wt: ic.wt, name: ic.name})}).text;
+    expect(p, /# 3\. The idea's intent and research\n\nsource idea: one /.test(ip) && ip.includes('The objective line of idea one.') && (ip.match(/\(ideas\/one\/research\.md\)/g) ?? []).length === 2 && ip.includes('the first report summary') && ip.includes('the second report summary'), `D3 case 1: the packet with a source idea: ${ip.slice(0, 2500)}`);
+  }
   // nothing but the structured fields: the same fields rebuild the same bytes
   const again = DPm.buildPacket({repo: c.repo, name: c.name, d: DPm.decide({repo: c.repo, wt: c.wt, name: c.name})}).text;
-  expect(p, again === pk, 'the packet is not the six parts built from the structured fields');
-  // nothing outside the six parts: the text before part 1 is empty, and every line belongs to a part
+  expect(p, again === pk, 'the packet is not the seven parts built from the structured fields');
+  // nothing outside the seven parts: the text before part 1 is empty, and every line belongs to a part
   expect(p, pk.startsWith('# 1. The review contract\n'), 'text before the first part');
   // reviewer-exists for the same baseline, while the dispatch is open
   r = run(c); expect(p, r.result === 'refused' && /^reviewer-exists \(stop\): dispatch rev-1 for baseline /.test(r.lines[0]), `a second dispatch: ${JSON.stringify(r)}`);

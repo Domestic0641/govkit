@@ -26,6 +26,19 @@ export function decide(route, given = {}) {
 // The trial's refusal of an empty Self-check section (trial design D5, item 1): the section is there and holds no line of text.
 const emptySelfCheck = (where, what = '') => refuse('self-check-empty', 'retry-safe', `${where} has an empty "## Self-check" section${what}. Write what you checked, what is uncertain, and how the result differs from what the owner approved, under that heading. Nothing was committed.`);
 const hasText = lines => lines.some(l => l.trim() !== '');
+// K3 D2: the "## Owner answers" section of the record that carries approved meaning. One line for each question asked at the approval
+// stop and each addition offered, ending in `answered: "<the owner's words>"` or `dropped`; the single word `none` when there was none.
+// Returns the refusal's reason, or null when the section is good. It cannot tell whether the quoted words truly answer the question.
+const ownerAnswersProblem = lines => {
+  if (lines === null) return 'has no "## Owner answers" section';
+  const used = lines.map(l => l.trim()).filter(Boolean);
+  if (!used.length) return 'has an empty "## Owner answers" section';
+  if (used.length === 1 && used[0] === 'none') return null;
+  const bad = used.find(l => !/(?:answered: "[^"\n]+"|dropped)$/.test(l));
+  return bad ? `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}` : null;
+};
+const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. Ask the owner again, alone, or drop the item. Nothing was committed.`);
+const sectionOrNull = (text, name) => new RegExp(`^## ${name}\\s*$`, 'm').test(text) ? sectionLines(text, name) : null;
 
 const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
 // The entries of `text` that are added or rewritten compared with `before` (null: every entry).
@@ -74,6 +87,11 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     const added = newEntries(body, before);
     if (d.kind === 'idea') for (const e of added) if (cat.def(get(e, 'record'), get(e, 'kind'))?.sections.includes('## Self-check') && !hasText(sectionLines(bodyOf(e), 'Self-check')))
       throw emptySelfCheck(`${d.path} entry ${numberOf(e)} (${get(e, 'record')} ${get(e, 'kind')})`);
+    // K3 D2: the intent entry that idea.intent writes carries its Owner answers section (only the two routes that write it)
+    if (d.kind === 'idea' && label.action === 'idea.intent' && ['pursue now', 'left for now'].includes(routeName)) for (const e of added) if (get(e, 'record') === 'idea' && get(e, 'kind') === 'intent') {
+      const why = ownerAnswersProblem(sectionOrNull(bodyOf(e), 'Owner answers'));
+      if (why) throw ownerAnswersRefusal(`${d.path} entry ${numberOf(e)} (idea intent)`, why);
+    }
     if (d.kind === 'idea') for (const e of added) {
       if (folded && get(e, 'action') === 'research.execute' && get(e, kind) === name) continue;
       if (get(e, 'action') !== label.action || get(e, kind) !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.path} entry ${numberOf(e)} names action ${get(e, 'action')} and ${kind} ${get(e, kind) ?? 'none'}, not this label's ${label.action} and ${label.target}. Nothing was committed.`);
@@ -109,7 +127,7 @@ export function commit({repo, files, msg, remote = 'origin', beforeUpdate}) {
 // The change folder's uncommitted files in the worktree, checked and filled in memory. Refuses when the worktree holds another
 // change's files. Returns {files: [{path, abs, original, after, added}], dirty}.
 // all (C5 D9: change.execute's routes): the delivered work outside the change folder is committed with it.
-export function prepareChange({wt, name, label, routeName, all = false}) {
+export function prepareChange({wt, name, label, routeName, all = false, ownerAnswers = false}) {
   const st = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3));
   const folder = `openspec/changes/${name}/`, cat = catalogue();
   const foreign = st.filter(p => p.startsWith('openspec/changes/') && !p.startsWith(folder));
@@ -118,6 +136,7 @@ export function prepareChange({wt, name, label, routeName, all = false}) {
   // the design of the change holds a Self-check section with text (trial design D5, item 1)
   let design = null; try { design = readFileSync(join(wt, folder, 'design.md'), 'utf8'); } catch {}
   if (design === null || !hasText(sectionLines(design, 'Self-check'))) throw emptySelfCheck(`${folder}design.md in ${wt}`, design === null ? ' (the file is missing)' : '');
+  if (ownerAnswers) { const why = ownerAnswersProblem(sectionOrNull(design, 'Owner answers')); if (why) throw ownerAnswersRefusal(`${folder}design.md in ${wt}`, why); }   // K3 D2: change.propose's route meaning written only
   for (const path of st.filter(p => p.startsWith(folder))) {
     const abs = join(wt, path); let text; try { text = readFileSync(abs, 'utf8'); } catch { files.push({path, abs, deleted: true, added: []}); continue; }
     if (path !== `${folder}ledger.md`) { files.push({path, abs, original: text, after: text, added: []}); continue; }

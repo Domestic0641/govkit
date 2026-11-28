@@ -69,7 +69,8 @@ const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.en
 // The trial: a route refuses an empty Self-check section, so a fixture that writes a record with `record.mjs write` also writes
 // the section's text, as the agent does after the helper.
 const SELF_CHECK = 'Checked: the list. Uncertain: none. Differs from the approval: no difference.';
-const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); } catch {} };
+// K3 D2: the intent entry also needs its Owner answers section; a fixture that writes one says `none`.
+const fillSelfCheck = file => { try { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`).replace(/^## Owner answers\n(?=\n)/gm, '## Owner answers\nnone\n')); } catch {} };
 // `inProc` (D7): bin/record.mjs's `run` called in this process with the same env, working directory and arguments, for a case whose
 // claim is the record or the route (not the command's own argv, exit code or output handling, which a process case still covers).
 const REC = await imp('bin/record.mjs');
@@ -143,12 +144,12 @@ const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.
 // ---- C4: a scratch change at "meaning written" with its worktree, built straight with git (no route): `ideas` holds idea one's
 // intent (two numbered done items) and a became disposition; change/<name> holds the approval commit (proposal, design, origin
 // entry) and the plan files written in the worktree. Returns {repo, wt, F (the change folder), ap (the approval commit), os}.
-const INTENT = n => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: check`).join('\n')}\n`;
+const INTENT = (n, by = {}) => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: ${by[i + 1] ?? 'check'}`).join('\n')}\n`;
 const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: none\n\n${planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
 const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
-function scratchChange(dir, {name = 'alpha', done = 2, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n'} = {}) {
-  const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done), 'ideas/one/ledger.md': BECAME(name)}}]);
+function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n'} = {}) {
+  const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done, by), 'ideas/one/ledger.md': BECAME(name)}}]);
   writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n/.osgk-worktrees/\n');
   const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
@@ -800,7 +801,7 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   const dispArgs = (s, outcome) => ['--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', `the idea is ${outcome}`, '--outcome', outcome, '--target', 'none'];
   const msgOf = (s, c) => G(s.repo, ['log', '-1', '--format=%B', c]);
   const AWAY = {to: 'idea two', entry: 'idea.intent'};   // route elsewhere names the target that takes the content and the action that starts there
-  const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
+  const fill = file => { const t = readFileSync(file, 'utf8'); writeFileSync(file, t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`).replace(/^## Owner answers\n(?=\n)/gm, '## Owner answers\nnone\n')); };
   // routing-adapter D2: the disposition's trace table and "Other open items", written as the agent writes them under the headings
   const trace = (s, rows, items = 'none') => { const t = readFileSync(s.f('ledger.md'), 'utf8'), tab = ['| Part | Where it now lives |', '|---|---|', ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join('\n');
     writeFileSync(s.f('ledger.md'), t.replace(/^## Trace\n/m, `## Trace\n${tab}\n`).replace(/^## Other open items\n/m, `## Other open items\n${items}\n`)); };
@@ -818,6 +819,26 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
     fill(s.f(file));
     const r2 = route(s, action, name);
     expect(p, !r2.error && r2.commit && G(s.repo, ['rev-parse', 'ideas']).trim() === r2.commit, `(a) ${what}: the route did not commit once the section had text: ${r2.error ?? r2.output}`);
+  }
+  // K3 D2, cases 1 to 3: the intent entry's `## Owner answers` section. Nothing is committed on a refusal; the same route commits once a good section is written.
+  {
+    const OWNER = /^owner-answers \(retry-safe\): ideas\/one\/idea\.md entry \d+ \(idea intent\) /, put = (s, section) => {   // the draft with Self-check text and the given section (null: no section at all)
+      const w = empty(s, intentArgs(s)); expect(p, w.status === 0, `(D2) the intent draft was not written: ${w.err.split('\n')[0]}`);
+      let x = readFileSync(s.f('idea.md'), 'utf8').replace(/^## Self-check\n(?=\n)/m, `## Self-check\n${SELF_CHECK}\n`);
+      x = section === null ? x.replace(/^## Owner answers\n\n/m, '') : x.replace(/^## Owner answers\n(?=\n)/m, `## Owner answers\n${section}\n`);
+      writeFileSync(s.f('idea.md'), x);
+    };
+    for (const [n, what, section, why] of [['1', 'no section', null, /has no "## Owner answers" section\./], ['2', 'a line with no answer', 'superscript zero: recommended default', /ends in neither .*superscript zero: recommended default/]]) {
+      const s = setup(`d2-${n}`, 'idea.intent'); put(s, section);
+      const before = snap(s), r = route(s, 'idea.intent', 'left for now');
+      expect(p, OWNER.test(r.error ?? '') && why.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(D2 case ${n}) ${what}: not refused with owner-answers: ${r.error ?? r.output}`);
+      expect(p, snap(s) === before, `(D2 case ${n}) ${what}: the refusal changed a ref or a draft`);
+      const r2 = route(s, 'idea.intent', 'pursue now'); expect(p, OWNER.test(r2.error ?? ''), `(D2 case ${n}) ${what}: the pursue now route did not refuse: ${r2.error ?? r2.output}`);
+    }
+    let s = setup('d2-3', 'idea.intent'); put(s, 'a deferred open question: dropped\nsuperscript zero: answered: "ASCII zero only"');
+    let r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) dropped and answered lines: ${r.error ?? r.output}`);
+    s = setup('d2-3c', 'idea.intent'); put(s, 'superscript zero: answered: "ASCII zero only"'); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) an answered line: ${r.error ?? r.output}`);
+    s = setup('d2-3b', 'idea.intent'); put(s, 'none'); r = route(s, 'idea.intent', 'pursue now'); expect(p, !r.error && r.commit, `(D2 case 3) the word none: ${r.error ?? r.output}`);
   }
   // (b) withdraw with committed records and no disposition entry prints the rule and commits nothing; with the entry drafted it commits
   let s = setup('b', 'idea.intent'); filled(s, intentArgs(s));
@@ -931,7 +952,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const primarySnap = s => [G(s.repo, ['rev-parse', 'main']), G(s.repo, ['symbolic-ref', 'HEAD']), G(s.repo, ['ls-files', '-s']), G(s.repo, ['status', '--porcelain'])].join('\n--\n');
   const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
     const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
-    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
+    mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`);
     const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
     const d = rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha'], {env: s.env, cwd: s.repo});
     return {wt, ok: w.ok && o.status === 0 && d.status === 0, err: `${o.err}${d.err}`.split('\n')[0]};
@@ -972,7 +993,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const drafts = (s, wt) => [G(s.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8'), existsSync(join(wt, 'openspec/changes/alpha/ledger.md')) ? readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8') : null, G(wt, ['status', '--porcelain', '--untracked-files=all'])].join('\n--\n');
   const origin = (s, wt) => rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
   const disposition = (s, target = ['--target', 'change alpha'], proc = false) => rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', ...target], {env: s.env, cwd: s.repo, inProc: !proc});
-  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`); return w.path; };
+  const folder = s => { const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), F = join(w.path, 'openspec/changes/alpha'); mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`); return w.path; };
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
   r = route(s);
@@ -1002,6 +1023,18 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   }
   writeFileSync(dsg, good); r = route(s);
   expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `design with text: ${r.error ?? r.output}`);
+  // K3 D2, cases 4 and 5: the design's `## Owner answers` section at meaning written; a design whose section lists an offered edit with no owner words is refused
+  let dsgOA;
+  const DOA = x => `# Design\n\n${x}\n\n## Self-check\n${SELF_CHECK}\n`;
+  for (const [what, text, why] of [['no section', '# Design\n\n## Self-check\n' + SELF_CHECK + '\n', /has no "## Owner answers" section/], ['an offered test edit with no owner words', DOA('## Owner answers\nan extra case for the old test file: recommended'), /ends in neither .*an extra case for the old test file: recommended/]]) {
+    s = setup(`d2-${what.length}`); w = write(s); dsgOA = join(w.wt, 'openspec/changes/alpha/design.md'); writeFileSync(dsgOA, text);   // a fresh change for each case, so one case's commit never reaches the next
+    const a0 = G(s.repo, ['rev-parse', 'change/alpha']).trim(), i0 = G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim();
+    r = route(s);
+    expect(p, /^owner-answers \(retry-safe\): openspec\/changes\/alpha\/design\.md in \S+ /.test(r.error ?? '') && why.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(D2) design with ${what}: ${r.error ?? r.output}`);
+    expect(p, G(s.repo, ['rev-parse', 'change/alpha']).trim() === a0 && G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() === i0, `(D2) design with ${what}: a branch moved`);
+  }
+  s = setup('d2-ok'); w = write(s); writeFileSync(join(w.wt, 'openspec/changes/alpha/design.md'), DOA('## Owner answers\nnone')); r = route(s);
+  expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `(D2 case 4) a design with Owner answers none: ${r.error ?? r.output}`);
   // refusals: no --change; no worktree; another change's files in the worktree; an origin entry for another change; another checkout
   s = setup('refuse');
   r = route(s, {change: null});
@@ -1210,7 +1243,7 @@ if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spe
   // 4. change.propose → change.write: the worktree, the change folder, the origin entry, the became disposition, the route
   const wc = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one'], {cwd: dest, env});
   const wt = join(dest, '.osgk-worktrees/alpha'), F = join(wt, 'openspec/changes/alpha');
-  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Self-check\n${SELF_CHECK}\n`);
+  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`);
   const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], wt);
   w = rec(['--file', f('ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha']);
   r = go('change.propose', 'meaning written', {change: 'alpha', decided: {'single-change-or-sequence': 'single change'}});
@@ -1330,7 +1363,7 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
     return out;
   };
   const decision = s => { nodeRun('bin/record.mjs', ['write', '--file', s.f('ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--summary', 'one change', '--decision', 'single change', '--of', 'none', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {env: s.env, cwd: s.repo, inProc: inProcOf()});
-    const t = readFileSync(s.f('ledger.md'), 'utf8'); writeFileSync(s.f('ledger.md'), t.replace(/^## Self-check\n(?=\n)/gm, `## Self-check\n${SELF_CHECK}\n`)); };
+    const t = readFileSync(s.f('ledger.md'), 'utf8'); writeFileSync(s.f('ledger.md'), t.replace(/^## Self-check\n(?=\n)/gm, `## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`)); };
   const calls = [];
   const launch = (startResult = 'started') => ({doReturn: (argv) => { calls.push(['return', argv]); return {result: 'delivered', reference: 'old-p'}; },
     startRun: (argv) => { calls.push(['start', argv]); return {r: startResult === 'started' ? {result: 'started', reference: 'fresh-p', name: 'fresh'} : {result: 'refused', problems: [{code: 'overlap', fix: 'x'}]}}; }});
@@ -1610,7 +1643,7 @@ await group(18, 'openspec-preflight: a wrong version refuses naming both; bootst
   os.set({version: '1.13.0'});
   for (const args of [['--change', 'one'], ['--bootstrap', '--change', 'two']]) {
     r = nodeRun('bin/openspec-preflight.mjs', [...args, '--repo', repo], {env});
-    expect(p, r.status === 1 && /^preflight-failed \(stop\)/.test(r.err) && r.err.includes('1.13.0') && r.err.includes('1.14.1'), `wrong version (${args.join(' ')}): ${r.err}`);
+    expect(p, r.status === 1 && /^preflight-failed \(stop\)/.test(r.err) && r.err.includes('1.13.0') && r.err.includes('1.14.1') && r.err.includes('Do not install, upgrade or change any software to fix this; ask the owner.'), `wrong version (${args.join(' ')}): ${r.err}`);
   }
   os.set({version: '1.14.1', fail: {status: 'Error: no openspec directory'}});
   r = nodeRun('bin/openspec-preflight.mjs', ['--change', 'one', '--repo', repo], {env});
@@ -1683,6 +1716,15 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   // 4. a done item no task names
   c = scratchChange(join(TMP, 'g20-4'), {done: 3});
   one('check 4', run(c), /^check 4: done item 3 of idea one is named by no task's Proof: or Owner observes:$/);
+  // K3 D4, case 1: a done item met by the lifecycle needs no task to name it; the same item observed by the owner still does
+  c = scratchChange(join(TMP, 'g20-4l'), {done: 4, by: {4: 'lifecycle'}, tasks: TASKS_OK.replace('done item 1.', 'done item 1, done item 3.')});
+  r = run(c); expect(p, r.ok && JSON.stringify(r.met) === JSON.stringify(['done item 4: met by the lifecycle']) && /^plan-readiness: ready .*\n- done item 4: met by the lifecycle$/.test(RD.render(r)), `check 4, a lifecycle item: ${JSON.stringify(r.lines)} ${JSON.stringify(r.met)}`);
+  c = scratchChange(join(TMP, 'g20-4o'), {done: 4, by: {4: 'owner'}, tasks: TASKS_OK.replace('done item 1.', 'done item 1, done item 3.')});
+  one('check 4, the same item observed by the owner', run(c), /^check 4: done item 4 of idea one is named by no task's Proof: or Owner observes:$/);
+  // K3 D4, case 2: a task whose proof waits for a later action is refused, naming the task and the action
+  c = scratchChange(join(TMP, 'g20-4b'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the delivery review entry records the check. Depends on: none.\n'});
+  c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  one('check 4b', run(c), /^check 4b: a task's Proof: or Owner observes: waits for the delivery review \(review\.delivery\), which comes after this task: - \[ \] 1\.3 Record it\./);
   // 5. the CLI's ledger disagrees with the checkbox lines
   c = scratchChange(join(TMP, 'g20-5')); c.os.set({apply: {alpha: {progress: {total: 3}}}});
   one('check 5', run(c), /^check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
@@ -1733,7 +1775,7 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
     return {env, me: A.caller(env)};
   };
   const st = (c, s, o = {}) => { try { return AC.start({action: 'change.write', slug: c.name, cwd: c.wt, env: s.env, me: s.me, find: none, ...o}); } catch (e) { return {error: e.message}; } };
-  const design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   // the label move: both labels printed; the profile and the stored state kept
   let c = scratchChange(join(TMP, 'g22-ok'), {design}), s = session(c, 'ok');
   A.store(s.me, {label: {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, profile: 'planner', startedBy: 'boss-1', freshFor: 'idea-ledger #4'}, {env: s.env});
@@ -1808,7 +1850,7 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
 
 // Group 23: the route `plan written` checks readiness before the commit (C4 task 4.1, design D2; Automated Evidence 2).
 await group(23, 'plan written: meaning-edited and each readiness failure refused with nothing committed; a ready plan committed with Osgk-Readiness; without the hook an unready plan commits', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, o = {}) => {
     const c = scratchChange(join(TMP, `g23-${n}`), {design, ...o}), ref = `sess-23-${n}`;
     const env = {...labelled(join(TMP, `g23-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
@@ -1872,7 +1914,7 @@ await group(24, 'review.worker by hand: reviewer-only (stop) naming reviewer-dis
 // Group 25: review.planning's start (C4 task 6.1, design D5): no-plan, no-readiness, plan-moved, dirty-worktree; a second start
 // with this action's drafted review entry admitted; the printed block; the list of what to read is gone.
 await group(25, 'review.planning start: no-plan, no-readiness, plan-moved, dirty-worktree; a drafted review entry admitted; the printed block', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, {write = true, hook} = {}) => {
     const c = scratchChange(join(TMP, `g25-${n}`), {design}), ref = `sess-25-${n}`;
     const env = {...labelled(join(TMP, `g25-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
@@ -1913,7 +1955,7 @@ await group(25, 'review.planning start: no-plan, no-readiness, plan-moved, dirty
 // Group 26: review.planning's routes plan passed and hold (C4 task 6.2, design D9): lines-open, no-approval, the trailer
 // Osgk-Authority, the acceptance preview; plan passed apart starts the executor (C5 D9); hold is held until the owner starts it.
 await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, apart starts the executor, and held', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
   const setup = (n, o = {}) => {
     const c = scratchChange(join(TMP, `g26-${n}`), {design: o.design ?? design, authority: 'Approve the meaning', planOnly: o.planOnly, planForm: o.planForm}), ref = `sess-26-${n}`;
@@ -1951,10 +1993,10 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   // the executor's pair starts it on that pair with --pair-source plan
   const named = a => [a[a.indexOf('--model') + 1], a[a.indexOf('--thinking') + 1], a[a.indexOf('--pair-source') + 1]].join(' ');
   expect(p, starts.length === 1 && !starts[0].includes('--model') && !starts[0].includes('--pair-source'), `plan passed with no Execution direction names a pair: ${JSON.stringify(starts)}`);
-  x = setup('pd', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "execute apart, two workers in parallel; the executor on claude-bridge/claude-opus-5-5 low".\nExecutor pair: claude-bridge/claude-opus-5-5 low\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
+  x = setup('pd', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "execute apart, two workers in parallel; the executor on claude-bridge/claude-opus-5-5 low".\nExecutor pair: claude-bridge/claude-opus-5-5 low\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
   expect(p, r.commit && starts.length === 2 && named(starts[1]) === 'claude-bridge/claude-opus-5-5 low plan' && /session start [^\n]*--model claude-bridge\/claude-opus-5-5 --thinking low --pair-source plan/.test(r.output ?? ''), `plan passed with an executor pair in the Execution direction: ${r.error ?? JSON.stringify(starts.at(-1))}`);
   // Change Review round 1 (RF8): a line naming a model for workers, with the word executor, does not move the executor
-  x = setup('pw', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "Workers on claude-bridge/claude-haiku-5-5 low; the executor keeps its default".\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
+  x = setup('pw', {design: `# Design\n\n## Execution direction\n\nOwner's words (origin entry 1): "Workers on claude-bridge/claude-haiku-5-5 low; the executor keeps its default".\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`}); draft(x, all()); r = go(x, 'plan passed');
   expect(p, r.commit && starts.length === 3 && !starts[2].includes('--model') && !starts[2].includes('--pair-source'), `plan passed with a worker-only model line moved the executor: ${r.error ?? JSON.stringify(starts.at(-1))}`);
   // C5 D14: the design template has the Execution direction section, reading "none" by default
   const dt = readFileSync(join(K, 'templates/change/design.md'), 'utf8');
@@ -2002,7 +2044,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
 // meaning written → change.write (group 9's whole pass, the "run the next commands from" line), plan written → review.planning
 // (group 22), the review steps → review.worker (check-session groups 20 and 21), plan passed and hold (group 26).
 await group(27, 'the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, written = true) => {
     const c = scratchChange(join(TMP, `g27-${n}`), {design}), ref = `sess-27-${n}`;
     const env = {...labelled(join(TMP, `g27-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};
@@ -2035,7 +2077,7 @@ await group(27, 'the handoffs: findings and blocked continue to review.dispose h
 // Case 2's disposition entries are staged from the review-disposition templates, with `source: staged by the C4 test driver`.
 const CSm = await imp('bin/lib/change-start.mjs');
 await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: the start pastes the open items, overtaken included, and the newer record; other records stay byte-identical', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   // a staged review disposition entry, from the template's header, with one `### ` section per line
   const staged = (record, target, n, route, reach, lines) => {
     const t = readFileSync(join(K, `templates/${record}/review-disposition.md`), 'utf8');
@@ -2247,7 +2289,7 @@ await group(29, 'the owner\'s direction: required from no label, written to the 
 // C4 D1). A label for any target of the lineage keeps its direction at a start of the other target's action, and the R2a D3
 // check of a route-started direction still applies; a label for an unrelated target yields no direction and writes nothing.
 await group(30, 'the direction across the lineage: kept from a change label at an idea start, carried to the change label at a change start, none from an unrelated target', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const SEQ = 'entry: 1\nkind: sequencing decision\nrecord: idea-ledger\nidea: one\naction: idea.propose-sequence\nroute: single change\ndate: 2026-11-20\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: single change\ndecision: single change\nof: idea › intent v1\n';
   const c = scratchChange(join(TMP, 'g30'), {design}), tip = G(c.repo, ['rev-parse', 'ideas']).trim();
   commitOn(c.repo, 'ideas', {'ideas/one/ledger.md': SEQ + '\n---\n\n' + BECAME('alpha').replace(/^entry: 1\n/, 'entry: 2\n').replace('base: abc1234', `base: ${tip}`)}, 'the became disposition at a real base');
@@ -2285,7 +2327,7 @@ await group(30, 'the direction across the lineage: kept from a change label at a
 // session in the target's own workspace. The harness is a stub (workspace and project lists, an agent record); the launch is a
 // recorded stand-in for `session start`, whose own refusals are proved by check-session.
 await group(31, 'the hand-off: launched from the project\'s workspace, in place in the target\'s, never for a labelled or Pi session; workspace-unknown, planner-session-open, inadmissible, each refusal, uncertain then retry, change actions from both checkouts', async () => {
-  const p = [], c = scratchChange(join(TMP, 'g31'), {design: `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`}), root = join(TMP, 'g31-h');
+  const p = [], c = scratchChange(join(TMP, 'g31'), {design: `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`}), root = join(TMP, 'g31-h');
   mkdirSync(root, {recursive: true});
   const F = join(root, 'data.json'), bin = join(root, 'paseo');
   writeFileSync(bin, `${SHEBANG}\nconst fs=require('fs'),a=process.argv.slice(2),d=JSON.parse(fs.readFileSync(${JSON.stringify(F)},'utf8'));let o='';\n`

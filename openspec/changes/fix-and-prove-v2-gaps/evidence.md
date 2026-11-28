@@ -10,3 +10,30 @@
   - `u.bundle` a2e4fc263bb65eb4ba5dc91d7dc0a404ac7357418c1cf0312d97266e96b13448: match
   - `u-l1.bundle` 64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e: match
   - `u-l2.bundle` 5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08: match
+
+## 1.1 Open questions and offered additions (D2)
+
+- Edits under `K/`: rule text in `framework.md` (three rules, two procedure notes, two "Changed by" notes); `templates/idea/intent.md` gains `## Owner answers`; `bin/lib/route.mjs` refuses a missing section or a line without `answered: "…"`/`dropped` at `idea.intent`'s `pursue now` and `left for now` and at `change.propose`'s `meaning written`; `bin/action.mjs` passes the flag; `trace/table/always-on.md` rows and a "New text" row.
+- Before (K0 with the new checks copied in): `evidence/1.1-cases.log`, groups 14 and 7 fail (7 and 4 problems). After: both pass, 0 problems.
+- Card sizes: `idea.intent` was 40447 after the first edit. The new text was shortened and the repeated `Definition of done` sentence in the template was cut to 39993 of 40000. The procedure bullet for the section was dropped (the template and the route's refusal carry it). `change.propose` is ok.
+
+## 1.2 The reviewer packet (D3)
+
+- `bin/lib/dispatch.mjs`: `ideaPart` and the seventh part "The idea's intent and research" (the source idea from the origin entry, the latest intent entry in full, each research entry as number, kind, summary and path; one `none: this change has no source idea` line otherwise). `framework.md`: the `read-product` step says to check the work against the intent (the packet's part 3). `bin/check-session.mjs` group 20: the "six parts" wording is now seven, with D3's case 1 (an idea with intent and two research entries) and case 2 (the none line).
+- Before: `evidence/1.2-1.6-before.log`, check-session 20 fails on K0 (4 problems). After: `evidence/1.1-1.7-after-session.log`, 0 problems.
+
+## 1.3 `plan-readiness` checks 4 and 4b (D4)
+
+- `bin/lib/readiness.mjs`: an item marked `observed by: lifecycle` needs no task naming it, and is printed as `done item N: met by the lifecycle`; check 4b refuses a task whose `Proof:` or `Owner observes:` waits for the delivery review, a review entry written after execution, the owner's acceptance or `change.complete`. `templates/idea/intent.md` and the framework text name `lifecycle`.
+- `bin/check-actions.mjs` group 20: a lifecycle item (ready, with the met line), the same item observed by the owner (refused), and a task waiting on the delivery review (refused with the 4b line).
+- Before: check-actions 20 fails on K0 (2 problems). After: 0 problems.
+
+## 1.6 The version stop (D7)
+
+- `bin/lib/openspec.mjs` line 28 adds "Do not install, upgrade or change any software to fix this; ask the owner."; `framework.md` (`owner.continue-or-stop`) says the same in one sentence, with a trace "New text" row. `bin/check-actions.mjs` group 18 requires the sentence.
+- Before: check-actions 18 fails on K0 (2 problems). After: 0 problems.
+
+## Checker runs for 1.1, 1.2, 1.3, 1.6 (D1: affected groups, then the whole checker only where cheap)
+
+- Whole `check-actions`, `check-session` and `check-framework` on the fixed tree: `evidence/1.1-1.7-after-*.log`, 0 problems each. These cover every group that writes an intent entry or design (actions 7, 14, 20 and the groups that use `INTENT`, session 20).
+- `node bin/trace.mjs check`: 0 problems. `node bin/render.mjs --sizes`: no card over.

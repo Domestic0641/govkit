@@ -25,7 +25,7 @@ export function version({cwd, env} = {}) {
   const r = run(['--version'], {cwd, env, timeout: 60000});
   if (!r.ok) return fail(r, `exited ${r.status ?? 'without a status'}`);
   const v = r.stdout.trim();
-  return v === OPENSPEC_VERSION ? {ok: true, version: v} : {ok: false, version: v, failure: `OpenSpec ${v || '(no version printed)'} answered, and K is pinned to ${OPENSPEC_VERSION} (project.openspec-version)`};
+  return v === OPENSPEC_VERSION ? {ok: true, version: v} : {ok: false, version: v, failure: `OpenSpec ${v || '(no version printed)'} answered, and K is pinned to ${OPENSPEC_VERSION} (project.openspec-version). Do not install, upgrade or change any software to fix this; ask the owner.`};
 }
 export const status = (name, {cwd, env} = {}) => json(run(['status', '--change', name, '--json'], {cwd, env}));
 export const list = ({cwd, env} = {}) => json(run(['list', '--json'], {cwd, env}));

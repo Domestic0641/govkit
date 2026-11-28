@@ -595,7 +595,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   let wt = null, pc = null, approval = null;
   if (mw) {
     try { wt = worktreeVerify(repo, change); } catch (e) { throw new Refusal(`no-worktree (stop): ${e.message}. Run ./osgk worktree create ${change} first. Nothing was committed.`); }
-    try { pc = prepareChange({wt: wt.path, name: change, label, routeName: r.name}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+    try { pc = prepareChange({wt: wt.path, name: change, label, routeName: r.name, ownerAnswers: true}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     approval = approvalCommit(repo, change, `refs/heads/change/${change}`);
     if (!pc.files.length && !approval) throw new Refusal(`no-change-folder (stop): openspec/changes/${change}/ in ${wt.path} has nothing to commit and change/${change} has no approval commit. Write the change folder first. Nothing was committed.`);
     // C4 D16 item 4: the plan is change.write's; item 3: each pasted line resolved on re-entry

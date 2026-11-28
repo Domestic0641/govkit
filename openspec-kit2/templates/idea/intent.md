@@ -21,9 +21,9 @@ The outcome the owner wants, in their terms, and who it is for. One or two sente
 What is deliberately out, non-goals, and the constraints and assumptions the objective rests on.
 
 ## Definition of done
-Numbered. Each item one observable claim about what will be true when the change is complete, and who observes it: the owner, or a check that a task will name. Each item is marked must-have, when the objective is not achieved without it, or nice-to-have, which a solution may leave out for a stated reason. Only the owner adds to or changes this list, through this entry.
+Numbered. Each item one observable claim about what will be true when the change is complete, and who observes it: the owner, or a check that a task will name. Each item is marked must-have or nice-to-have. Only the owner adds to or changes this list, through this entry.
 
-1. Done 1 (must-have | nice-to-have): <claim> — observed by: owner | check
+1. Done 1 (must-have | nice-to-have): <claim> — observed by: owner | check | lifecycle
 
 ## Measures of success
 Numbered. How we will know the objective was achieved. Say for each whether it can be confirmed at completion or only in real use afterwards; the latter are recorded pending at completion and confirmed or reopened later.
@@ -37,6 +37,9 @@ Numbered. What research should settle before a solution is proposed. The owner a
 
 ## Evidence at hand
 "none", or a pointer to the supplied research report entry recorded with this intent.
+
+## Owner answers
+A line per question or addition, ending `answered: "<words>"` or `dropped`; or `none`.
 
 ## Self-check
 Written after the entry, in three short parts. Checked: the list "A sound objective" on the card, item by item, and the ideas, changes and proposed ideas compared for overlap, with the judgment on each. Uncertain: what could not be established, or none. Differs from the approval: how the written entry differs from what the owner approved, or no difference.

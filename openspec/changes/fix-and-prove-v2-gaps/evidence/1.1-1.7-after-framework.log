@@ -1,0 +1,88 @@
+ok   round trip keeps every word in every unit
+ok   reparsing the serialized text gives the same parse
+ok   CR LF text parses like LF text
+ok   parser forms: route Command round-trips between Decided by and Information
+ok   parser forms: two-record contingency
+ok   parser forms: property values
+ok   parser forms: preamble topics
+ok   check() reports no problem on framework.md
+ok   invariant 1 is enforced: has Options but decides no route/…
+ok   invariant 2 is enforced: is used twice/…
+ok   invariant 3 is enforced: has no producing step/…
+ok   invariant 4 is enforced: written by no step on route/…
+ok   invariant 4 is enforced: written by no step on route/…
+ok   invariant 5 is enforced: is decided by `no-such-step`, which is not one …
+ok   invariant 5a is enforced: sets `change`.*not one of the action's Records/…
+ok   invariant 6 is enforced: an action that returns has exactly one route/…
+ok   invariant 7 is enforced: invokes .* which has no return route/…
+ok   invariant 8 is enforced: has Blocked if, but the action has no blocked r…
+ok   invariant 9 is enforced: cites rule `no.such.rule`, which is not in the …
+ok   invariant 10 is enforced: cites always fact `project.context`, but its co…
+ok   invariant 12 is enforced: maps coverage value "effectively new" 0 times/…
+ok   invariant 12 is enforced: reads `no-such-ledger` › review, which is not a…
+ok   invariant 13 is enforced: no Context/…
+ok   invariant 14 is enforced: produces no `review` entry line \(schema invari…
+ok   invariant 16 is enforced: has Isolation but no review step to isolate/…
+ok   invariant D8 is enforced: owner\.requests: Summary is empty/…
+ok   invariant 17 is enforced: whose Kind is helper; a route command is Kind: …
+ok   invariant 7 is enforced: invokes research\.execute, whose Context is sam…
+ok   invariant 9 is enforced: cites `owner\.clear-communication`, which is fe…
+ok   invariant 18 is enforced: sessions\.cleanup: Applies is fetched, but no s…
+ok   invariant 18 is enforced: idea\.intent: step `[a-z-]+` names `no\.such-ru…
+ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+ok   invariant 19 is enforced: idea\.intent: step `develop-objective` lists th…
+ok   invariant 19 is enforced: fact project\.inventory: the Definition is 3\d\…
+ok   invariants 7, 9, 13 and 18 accept Context: either on an invoked action and a fetched rule that a step names
+ok   a fetched rule named by a preamble topic with its situation is cited; a planted fetched rule named nowhere is reported
+ok   invariant 17 accepts a Kind: route command
+ok   invariant 6 accepts a return route that drafts the preamble topic follow-ups
+ok   invariant 6 still reports a drafted record that is no topic and that no caller commits
+ok   linked rules: a copy with all three parts right raises no problem
+ok   linked rules: a linked rule that no command delivers is reported
+ok   linked rules: a linked rule whose "What carries it." paragraph does not name the command is reported
+ok   linked rules: a "Delivers." paragraph that names a rule that is not linked is reported
+ok   render: every action renders
+ok   render: no comment outside a slot
+ok   render: code fences are balanced
+ok   render: no Profile, Context or Kit source
+ok   render: no Notes text
+ok   render: each cited pasted rule has its heading once, in full
+ok   render: no Statement of a static item is on the card
+ok   render: the always-on section lists no item: no line of the list, and no static item's id
+ok   render: each rule a rendered template names, and that is not static, has its heading once
+ok   render: --given: a given pasted rule is one line under "Rules given in full earlier in this session", not a heading; --full ignores --given
+ok   render: --given refuses an id that is no rule, and ignores a rule the card does not show
+ok   render: a fetched rule is pasted on no card, also when a template names it
+ok   render: a linked rule is one line under "Rules delivered by a command", naming the command
+ok   render: each route command is shown once, in route order, under its Command heading
+ok   render: a built command shows its first paragraph; a command not built (kit-update) shows its whole Definition, or with asBuilt the paragraph after the mark
+ok   render: the static text holds the seventeen static items once each, topics then always-on rules, and nothing else
+ok   rule: prints a named rule or topic in full, refuses an unknown id, and with no id prints its usage and its Definition without the mark
+ok   render: the idea.research card shows review.isolation, named by a template
+ok   render: open items sit under How to work this action: the slot, the Summary and the pointer, once; the Statement is not on the card
+ok   render: the always-on section is the heading and the one sentence, before the procedure
+ok   render: the run block slot, and a fact slot for exactly the printed facts
+ok   invariant 10: the start command of each built action observes every printed fact its steps cite
+ok   invariant 10 is enforced: a built action that cites a printed fact the start command does not observe is reported
+ok   render: the card of research.execute shows the report template, once, and pastes the four rules its steps cite and no other
+ok   render: an action with Records shows the templates of its Records, not of every entry its steps Produce
+ok   render: a fact made fetched in a copy loses its slot, and an action left with no printed fact has no Facts section
+ok   render: each Template field shows as the entry says
+ok   render: change.propose shows its openspec templates as text; change.write shows none for drafts
+ok   render: --json parses and carries the same action as parse()
+ok   budget: every card, the static rule text and the reference small change are within the limits of card-weight.md
+ok   budget: a rule made 200,000 bytes longer puts idea.intent, the designed total and the full total over their limits
+ok   budget: a missing card-weight.md, a missing limit row and a missing table are each reported (never passes by finding nothing)
+ok   adapters: both documents serialize back to their own text and every reference resolves in framework.md
+     references: cutover-adapter.md 41, harness-adapters.md 12
+ok   adapters: the references found in each document (recorded, not a limit)
+ok   adapters: a dotted id, a rule name and a command name that framework.md lacks are each reported; "the RPC command `clone`" raises nothing
+ok   adapters: a framework path whose docs/ lacks one adapter document reports it as not beside the framework file
+ok   reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs
+ok   reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported
+ok   placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)
+ok   placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)
+ok   placement tables: a copy of framework.md in which one kept sentence is changed is reported
+ok   render: a step line that prints a rule says "run plainly"
+ok   render: write-plan lists the readiness checks; change.execute names the tests entry before tasks done
+ok   render: each route that takes --where shows `--where here|apart`

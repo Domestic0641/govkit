@@ -1,0 +1,41 @@
+ok   1. the label check and admission: each row of D3's two tables; a refusal leaves refs, status and the request folder unchanged
+ok   2. the planner-session lookup through C3a's find: none, this session, another open session
+ok   3. the card: run block, open items on a first run and a re-entry, fact slots, one-line and full rules, refusals
+ok   4. delivery: parts within limits, part lines, rejoined byte for byte, no rule split; pi/session-store.js as on main
+ok   8. the helpers: active-changes, project-context, active-change-paths, openspec-show, target-creation-check and worktree on a scratch repository
+ok   5. a route: one commit for each route kind, trailers, Osgk-Writes, the fill, no draft no commit, a moved tip, a clash, refusals
+ok   14. the trial: an empty Self-check is refused, withdraw without its disposition is refused and prints the rule, route elsewhere without a disposition is never refused, a closing disposition needs its trace table
+ok   6. the follow-up draft line: written by point, done and drop when they copy a committed file
+ok   7. change.propose's route: two commits, the became target filled, a second run, from either checkout, refusals, the primary checkout unchanged
+ok   10. record-header under a label: the header from the label, an option the label supplies refused, route pending, --change in the worktree; the approval commit read by chain-reader; outside a session as before
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+launch-approval is ignored by v2 (v1 still reads it): set in the host layer
+ok   11. the install and the test environment: .gitignore lines, reset removing worktrees, branches and .osgk-worktrees/, the three lines of check
+ok   9. one whole pass: idea.intent, idea.research, idea.propose-sequence and change.propose on a built project; four transitions, five commits, D9's placement
+ok   12. no harness name in the new scripts and modules
+ok   13. W3: the standing line, the osgk rule refusal
+ok   15. the Context: the disposition routed to the target, the change ledger at the change's tip, fresh used up by freshFor
+ok   16. the route kinds: here, not-built, return, the effectively new path for both ledgers, owner words, a refused fresh start, --reset
+ok   17. research.execute: packet-missing, the packet on the card, a return that commits nothing, the fold of units here and apart
+ok   18. openspec-preflight: a wrong version refuses naming both; bootstrap refuses an existing folder; ordinary returns the status fields; nothing is written
+ok   19. worktree create: the bootstrap preflight decides whether the line that makes the change folder is printed
+ok   20. plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready
+ok   21. the archive rehearsal: a dropped scenario and a repeated name fail; skip_specs with no deltas passes; drafts/ changes nothing; no copy left
+ok   22. change.write: no-change, no-approval, preflight-failed, status-unreadable, wrong-checkout; the label moves; a change-label route commits the drafts
+ok   23. plan written: meaning-edited and each readiness failure refused with nothing committed; a ready plan committed with Osgk-Readiness; without the hook an unready plan commits
+ok   24. review.worker by hand: reviewer-only (stop) naming reviewer-dispatch, from the entry point, start and route
+ok   25. review.planning start: no-plan, no-readiness, plan-moved, dirty-worktree; a drafted review entry admitted; the printed block
+ok   26. plan passed and hold: lines-open, no-approval, Osgk-Authority, the acceptance preview, apart starts the executor, and held
+ok   27. the handoffs: findings and blocked continue to review.dispose here (C6 D7); a planner elsewhere takes the return route
+ok   28. B2 change.propose case 1–3 and B2 change.write case 1–3: the start pastes the open items, overtaken included, and the newer record; other records stay byte-identical
+ok   29. the owner's direction: required from no label, written to the label and the first route commit only, verified for a route or follow-up at the first labelled start
+ok   30. the direction across the lineage: kept from a change label at an idea start, carried to the change label at a change start, none from an unrelated target
+ok   31. the hand-off: launched from the project's workspace, in place in the target's, never for a labelled or Pi session; workspace-unknown, planner-session-open, inadmissible, each refusal, uncertain then retry, change actions from both checkouts
+0 problems
