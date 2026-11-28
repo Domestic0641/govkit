@@ -35,6 +35,11 @@ Orient before acting:
   kit guidance, OpenSpec changes, and roadmaps, read
   `docs/README.md`.
 
+**Test-run budget.** Before planning or executing work that runs tests, read
+[Test-run budget](docs/testing.md#test-run-budget-interim-guardrails). Its
+limits bind every plan and session in this repository until the v2 kit
+replaces them.
+
 ## Repository publication policy
 
 Policy: balanced

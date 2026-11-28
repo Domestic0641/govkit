@@ -309,7 +309,7 @@ node bin/check-actions.mjs                                      # the action com
 node bin/check-execute.mjs                                      # execution and delivery review; exit 1 on any problem
 ```
 
-**Which checkers to run.** While you work, run only the checkers (or groups) that cover the files you changed; the bin table above says what each one covers (for example `node bin/check-all.mjs records session:21`). Run the full set once per change, just before integration. Don't run it before the delivery handoff, after a merge with `main`, or in a review fix round. Those run only the checkers that cover the files they changed, and a merge reruns only the checkers that cover the files the merge changed. A failing unit is a defect to fix, never a run to repeat until it passes. A failure seen only on the laptop is rerun here once before anyone acts on it.
+**Which checkers to run.** While you work, run only the checkers (or groups) that cover the files you changed; the bin table above says what each one covers (for example `node bin/check-all.mjs records session:21`). Don't run the full set as a routine step, and stay within the [test-run budget](../docs/testing.md#test-run-budget-interim-guardrails); after a merge with `main`, run only the checkers that cover the files the merge changed. If you do run the full set, start it with `--detach`. A failing unit is a defect to fix, never a run to repeat until it passes. A failure seen only on the laptop is rerun here once before anyone acts on it.
 
 Start the full set with `--detach`, which returns at once, and follow it with `--status`:
 
