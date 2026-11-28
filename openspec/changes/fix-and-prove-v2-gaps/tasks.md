@@ -23,7 +23,7 @@ Each task writes its cases first, runs them on `K0` and records which fail, then
 - [x] 1.5 Proof home and no narrowing (D6): the rule text at `change.write` and `review.dispose`; readiness checks 6a and 6b; D6's two cases. Depends on: 1.4 (the same file).
 - [x] 1.6 The version stop (D7): the sentence in `K/bin/lib/openspec.mjs` line 28 and the stop rule; extend `K/bin/check-actions.mjs` line 1626's case. Depends on: 0.1.
 - [x] 1.7 The worker close (D8): the `close now:` line in `returnTo` (`K/bin/session.mjs`) under D8's four conditions only; the card sentence at `K/framework.md` line 958; D8's two cases. Depends on: 0.1.
-- [ ] 1.8 Phase-1 close: run `node K/bin/check-complete.mjs` whole once (D8 touches completion), `node K/bin/check-server.mjs`, `trace.mjs check` and `render.mjs --sizes`. Proof: logs `C/evidence/1.8-*.log`, 0 problems each. Commit; record the hash as `K1`. No `check-all` here (D1). Depends on: 1.1 to 1.7.
+- [x] 1.8 Phase-1 close: run `node K/bin/check-complete.mjs` whole once (D8 touches completion), `node K/bin/check-server.mjs`, `trace.mjs check` and `render.mjs --sizes`. Proof: logs `C/evidence/1.8-*.log`, 0 problems each. Commit; record the hash as `K1`. No `check-all` here (D1). Depends on: 1.1 to 1.7.
 
 ## 2. Focused live tests (D9)
 

@@ -60,3 +60,11 @@
 - `K/bin/lib/readiness.mjs`: 6a refuses a task `Proof:` that names `/tmp` or any absolute path outside the repository; 6b, after the latest `correct plan` disposition, reads the reviewed commit from the review entry the disposition's `of:` names and refuses (`proof-narrowed`) a backticked `Proof:` item that the reviewed plan's task had and the current one lacks, unless the disposition's `## Owner direction` contains it.
 - `K/bin/check-actions.mjs` group 20: case 1 (a `/tmp` proof refused with the 6a line; the same proof under `openspec/changes/alpha/evidence/` ready); case 2 (a dropped item refused with the 6b line; an added item ready; a dropped item with the owner's words ready).
 - Before: `evidence/1.5-before.log`, group 20 fails on K0 (7 problems). After: `evidence/1.5-after-actions.log` and `1.5-after-framework.log`, 0 problems; no card over.
+
+## 1.8 Phase-1 close
+
+- `node K/bin/check-complete.mjs` whole: 26 groups, 0 problems, 572.8 s (`evidence/1.8-complete.log`).
+- `node K/bin/check-server.mjs`: 0 problems (`evidence/1.8-server.log`).
+- `node K/bin/trace.mjs check`: 0 problems (`evidence/1.8-trace.log`). `node K/bin/render.mjs --sizes`: no card over (`evidence/1.8-render.log`).
+- `check-all` was not run here (D1); it runs once on the freeze commit.
+- K1 is the commit that ticks 1.8; it is recorded in the next line.
