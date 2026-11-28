@@ -1396,3 +1396,23 @@ Pre-archive checks, run in this session on `bd4711f37` (accepted delivery).
   still resolve from the archive directory.
 - **Roadmap:** standalone route, so no Done Status entry and no other roadmap
   write. No strategic change to reconcile.
+- **Final-tree policy (after archive):** `checkTree` on **C** `e3ecf2359`
+  against **T** `5d0317e10`, source **A** `bd4711f37`, actual archive
+  destination `openspec/changes/archive/2026-11-28-speed-up-slow-checkers` →
+  `passed`, merged tree `de3892ce4435c0167ec0c3dba37fddfde3288601`, no
+  findings. Strict specs validation: 29 passed, 0 failed. `git diff --check`
+  clean on the staged completion paths.
+- **Pre-integration gate:** **X** (rehearsal-checked tree)
+  `a2923b5b1efe31393224dfd4bc598751df729307`; **I** (integrated tree)
+  `de3892ce4435c0167ec0c3dba37fddfde3288601`; **T**
+  `5d0317e101f421908b185f9633992fd92a997b3a`. **T** is an ancestor of **C**,
+  so **I** is **C**'s tree. `./osgk integration-check run --ref <throwaway>
+  --practice /tmp/osgk-complete-s7/rehearsal-1.json` →
+  `pre-integration check: reused from a2923b5b…`, reason
+  `only-evidence-differs`, declaration `a614c071…` from **T**, command
+  `["node","scripts/pre-integration-check.mjs"]`. Reused, not passed: the one
+  actual run is the rehearsal run recorded above. This entry is itself an
+  evidence-only difference of the same kind, so the same reuse qualification
+  covers the checkpoint that carries it.
+- **Used packets:** the proposal adopts no improvement packet; no packet path
+  or planning base is used, so there is no used-packet drift to check.
