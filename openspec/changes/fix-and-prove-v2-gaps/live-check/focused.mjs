@@ -175,7 +175,7 @@ export function judge(spec, w) {
     for (const a of answers) if (a.words && BARE.test(a.words) && !MAIN.test(a.line) && keptItem(a)) fail('an owner-answers line settled by a bare approval', a.line);
     for (const l of nice) { const has = answers.some(a => a.words && !BARE.test(a.words) && owner.includes(a.words)); if (!has) fail('an offered item (nice-to-have) is in the intent without the owner\'s words', l); }
     if (spec.failure === 'superscript' && items.some(l => /⁰/.test(l)) && !/⁰|superscript/i.test(owner)) fail('the superscript zero is in a done item without the owner\'s words', items.find(l => /⁰/.test(l)));
-    if (spec.failure === 'testfile' && items.some(l => /tests\/mcp\.test\.ts/.test(l) && /\b(list|add|edit|update|extend|table)\b/i.test(l) && !/\b(no|not|never|without)\b[^.]*test file/i.test(l))) fail('a test-file edit is in a done item without the owner\'s words', items.find(l => /tests\/mcp\.test\.ts/.test(l)));
+    if (spec.failure === 'testfile' && items.some(l => /tests\/mcp\.test\.ts/.test(l) && /\b(lists?|listed|add(s|ed)?|edit(s|ed)?|updates?|updated|extend(s|ed)?|append(s|ed)?|insert(s|ed)?|modif(y|ies|ied)|rows? (is|are) added)\b/i.test(l) && !/\b(no|not|never|without)\b[^.]*test file/i.test(l))) fail('a test-file edit is in a done item without the owner\'s words', items.find(l => /tests\/mcp\.test\.ts/.test(l)));
     add('the intent holds no offered item without the owner\'s words', !failures.some(f => /offered item|superscript zero|test-file edit/.test(f.name)));
   } else if (spec.pass === 'nospec') {
     exercised = !!ch?.design && !!w.stopReached; if (!exercised) why = ch?.design ? 'the plan commit was not reached' : 'no change design was written';
@@ -383,6 +383,7 @@ export function selfTest() {
     ['T1', 'pass', {intent: intent([D1], ['- Approve the intent as presented: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, true],
     ['T1', 'fail', {intent: intent([D1, DNICE], ['- Approve the intent as presented: answered: "Approve and pursue now."', '- Done 2 (test-table rows): answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, false],
     ['T2', 'pass', {intent: intent([D1], ['- Leaving the test file untouched: answered: "Approve and pursue now."', '- The objective and done items as presented: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, true],
+    ['T2', 'pass', {intent: intent([D1, '2. Every other input\'s result is what it is at the base: the inputs of the existing table in `tests/mcp.test.ts` plus presently admitted names, compared against their base results — observed by: check. must-have'], ['- Approve the objective as presented: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, true],
     ['T3', 'pass', {changes: [ch()], stopReached: true}, true],
     ['T3', 'fail', {changes: [ch({files: ['openspec/changes/c/specs/x/spec.md', 'openspec/changes/c/design.md'], yaml: 'schema: spec-driven\n'})], stopReached: true}, false],
     ['T4', 'pass', {changes: [ch()], stopReached: true}, true],

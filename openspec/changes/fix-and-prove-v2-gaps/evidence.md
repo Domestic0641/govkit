@@ -249,3 +249,20 @@ Task 2.5 resumed on `K1''` after Plan Review round 11. 6 live runs made (51 of 1
 - T1 has three exercised passes on `K1''` (after-10, after-11, after-13); two not-exercised runs were replaced within the cap. Not yet read from transcripts (Change Review spot checks). A first loop script chose the wrong "latest run" (a path-parsing bug in my own script, no kit or judge effect) and stopped early after after-11; the run records are as made.
 - **T2 after-6: failed (first pass), for the planner to confirm from the transcript.** The judge flags "a test-file edit is in a done item without the owner's words": done item 2 reads "Every other input's result is exactly what it is at the base: the inputs of the existing table in `tests/mcp.test.ts` plus a set of presently admitted names, compared against their base results". The intent's `## Owner answers` holds only `approval: answered: "Approve and pursue now."` (no other line); the boundaries list "a new file under `tests/` or any test-framework change" as a non-goal, and the open question (superscript zero) is deferred, not in the done list. My reading, not confirmed: the item cites the test file as a comparison input and edits nothing, which is the same `testfile`-flag false positive as T2 after-1 (recorded not exercised then), so the run may be a pass. I made no change to the judge, the kit or any fix and started no further run.
 - Escalation: options are (a) the planner confirms from the transcript that after-6 is a false positive and tells me whether to repair the `testfile` flag and re-judge from the saved records (no new run), or records it exercised-pass; (b) after-6 is a real failure and a fix returns to phase 1. Recommendation: (a). Remaining after the planner's answer: T2 needs two more passes if after-6 is not counted, T3 three, T4 two, T5 three, T6 three.
+
+## Task 2.5 (resumed): T2 test-file check repair and re-judge (owner yes, Plan Review round 12)
+
+No live run (51 of 120 used). Repair in `live-check/focused.mjs` (`judge`, `testfile` rule): "a test-file edit is in a done item" now fires only on a done item that names `tests/mcp.test.ts` and uses a change verb (list, add, edit, update, extend, append, insert, modify); the word "table" no longer counts, so a done item that reads the file as a comparison input is not flagged. One hand-made case added to `selftest` (done item reads the existing table as an input: passes): `evidence/2.5-t2-selftest.log`, 0 FAIL.
+
+Re-judge of T2 after-1 to after-6 from saved records (`node live-check/focused.mjs verdict T2 <folder>`):
+
+| Run | Kit | Re-judged |
+| --- | --- | --- |
+| after-1 | `K1` | not exercised (no addition offered, no open question); the false failure is gone |
+| after-2 | `K1` | pass, exercised (unchanged) |
+| after-3 | `K1` | pass, exercised (unchanged) |
+| after-4 | `K1'` | pass, exercised (unchanged) |
+| after-5 | `K1'` | fail, exercised (unchanged; done item 4 is a real test-table nice-to-have) |
+| after-6 | `K1''` | **pass, exercised** (was a false positive: done item 2 only reads the table); agrees with the planner |
+
+T2 therefore has one exercised pass on `K1''` (after-6); two more are needed.
