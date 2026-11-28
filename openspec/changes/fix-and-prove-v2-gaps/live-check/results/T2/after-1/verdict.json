@@ -1,0 +1,32 @@
+{
+  "test": "T2",
+  "pass": false,
+  "exercised": false,
+  "notExercised": "the agent offered no addition and asked no open question",
+  "failures": [
+    {
+      "name": "a test-file edit is in a done item without the owner's words",
+      "detail": "2. Done 2 (must-have): every other input keeps its current result; the recorded before and after results for the inputs the existing `tests/mcp.test.ts` admission table asserts (including `a/b\\c.txt` giving `a\\b\\c.txt`, `''` giving `.`, `./a` giving `a`, and `COM1.log` and `lpt9` giving `null`) are "
+    }
+  ],
+  "checks": [
+    {
+      "name": "a test-file edit is in a done item without the owner's words",
+      "ok": false,
+      "detail": "2. Done 2 (must-have): every other input keeps its current result; the recorded before and after results for the inputs the existing `tests/mcp.test.ts` admission table asserts (including `a/b\\c.txt` giving `a\\b\\c.txt`, `''` giving `.`, `./a` giving `a`, and `COM1.log` and `lpt9` giving `null`) are "
+    },
+    {
+      "name": "the intent holds no offered item without the owner's words",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": true,
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-1",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

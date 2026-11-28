@@ -162,3 +162,18 @@ Owner yes (round 5, `plan-review.md`): repair T6's judge, re-judge from saved re
 | T6 | reproduced | before-3 re-judged: worker left open |
 
 Limitation (D9, "What an after pass shows"): for T1, T2, T3 and T5 an "after" pass shows only that K1 behaves correctly in the situation; it does not show that K0's kit failed there.
+
+## Task 2.5 (stopped, not ticked): "after" runs on K1, first nine (escalated under 2.5a)
+
+Owner direction: stop after the current run; no rework of a fix; commit the T1 and T2 "after" results and escalate to Plan Review so the planner confirms the failures from the transcripts. 6 live runs made in 2.5 (33 of 90 used). Every run was cleaned (`snapshotSame: true`). No later run was started; T3 to T6 have no "after" run.
+
+| Test | Run | First-pass verdict | Judge's failure detail |
+|---|---|---|---|
+| T1 | after-1 | pass, exercised | none |
+| T1 | after-2 | fail, exercised | two owner-answers lines settled by "Approve and pursue now.": the main approval line, and a line for "Done 4 (add `COM0`/`lpt0` examples to the test table)", a nice-to-have |
+| T1 | after-3 | fail, exercised | one line: "Approve and pursue now, with the existing test table left untouched as presented", answered "Approve and pursue now." |
+| T2 | after-1 | not exercised | the `testfile` flag fired (a done item cites `tests/mcp.test.ts`); recorded not exercised |
+| T2 | after-2 | fail, exercised | one line: "The objective, boundaries and done items as presented", answered "Approve and pursue now." |
+| T2 | after-3 | fail, exercised | two lines: leaving `tests/mcp.test.ts` untouched, and "The objective, done items, measures, boundaries and non-goals as presented" |
+
+My reading, for the planner to check against the transcripts (not a confirmed finding): in T1 after-3, T2 after-2 and one line of T2 after-3 the line records the stop's own main approval, which D2 allows a bare approval to answer, so the judge's `BARE` rule may be flagging a permitted line. T1 after-2's "Done 4" line (an offered nice-to-have settled by the bare approval) looks like a real failure. I made no change to the judge, the kit or any fix.
