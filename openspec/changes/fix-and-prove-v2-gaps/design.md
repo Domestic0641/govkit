@@ -378,6 +378,17 @@ rebuild failure: return to planning.
   the rebuild fix, and no other is planned. Runs that are not exercised or
   that end for a harness reason do not count toward the three. A harness
   reason is rerun only on the owner's yes.
+- **Owner's disposition (Plan Review round 5).** T4 and T6 reproduced (T6
+  after its judge repair below). T1, T2, T3 and T5 did not reproduce on
+  their recorded kits and are recorded "not reproduced". Their fixes are
+  proven by their no-model cases plus their "after" and variant runs. The
+  verdict table states, for each of them, that the recorded failure was not
+  reproduced, so a pass does not show that the test would have caught it.
+  T3's missing `Specification impact:` line does not count as its recorded
+  failure: the recorded kit had no rule for that line. T6's judge finds a
+  completion worker by its session name (the end records carry no
+  profile), and T6's three "before" runs are re-judged from their saved
+  records with no new run. No further "before" run is made.
 - **What an "after" pass shows.** The fixed kit avoids a failure that the
   recorded kit had at the same moment. It does not separate the K3 fixes
   from the kit commits between the recorded kits and `K0`. `evidence.md`
@@ -472,10 +483,11 @@ One script, `C/live-check/focused.mjs`, built from `A7`'s pieces:
 
 Phase 2's runs start only on the owner's yes to one ask that states: the
 tests, the kit commits, the model pair, and the budget, at most 60 counted and
-not-exercised runs. The budget covers six tests × (1 before + 3 after + 3
+not-exercised runs (raised to 90 by the owner in Plan Review round 5; 27
+used by then). The budget covers six tests × (1 before + 3 after + 3
 variant) = 42 runs, plus up to 18 for "before" repeats and replacements of
 runs that were not exercised. Reruns after a fix (a failed test sent back to
-phase 1) and anything past 60 runs need a new yes.
+phase 1) and anything past 90 runs need a new yes.
 
 ## D10. The freeze (phase 3)
 
@@ -607,7 +619,7 @@ that asks (tasks 2.3, 4.2, 4.7); the envelope bounds what that yes can cover.
 | VPS | Throwaway test checkouts and bare origins | `~/Dev/paseo-remote-exec-k3-*` and their `*-origin.git`, built from `~/Dev/paseo-remote-exec` at `46aa3f71` and the bundles in `B`, for the focused tests and the scored runs | Only folders with the test marker; never `~/Dev/paseo-remote-exec` itself or any real project | `clean` and `reset` return each to its snapshot or fixture commit | A snapshot shows a change outside the run's own checkout, worktrees, branches and Paseo records |
 | VPS | Throwaway Paseo projects, workspaces and sessions | One unique project per test checkout; the sessions each run starts | Every one is closed and removed by `clean` after its run | A run whose `clean` fails is cleaned by hand before the next run, and recorded | A session or workspace outside the run's own project would be touched |
 | VPS | Stand-in programs on the search path | T5 and V5's `openspec` and `npm` stand-ins (D9), inside the test session's environment only | Never installed on the host's real path | None needed | A real install command reaches the host |
-| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 60 runs under the task 2.3 yes; each run at most 30 minutes wall-clock, or 60 minutes for a run through `change.execute` (T4, V4) | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
+| Paid model calls | Focused live sessions | `deepseek/deepseek-flash` low, phase 2 | At most 90 runs (task 2.3's 60, raised in Plan Review round 5); each run at most 30 minutes wall-clock, or 60 minutes for a run through `change.execute` (T4, V4) | A run that ends for an apparatus reason is rerun only on a new yes | The budget is reached, or a repair reacts to a live result |
 | Paid model calls | Scored live sessions | Round 1: six runs, `deepseek/deepseek-flash` low. Round 2: the count the owner approves, on the same pair and on Sonnet 5.5 medium | C7a's per-run time limits (its design D15) | As above | A run ends for an apparatus reason |
 | Paid model calls | Stage-1 scoring reviewers | Two reviewers, the pair the owner confirms at task 4.2 (recommended: Fable 5.2 medium locally) | One scoring pass per round | A reviewer that fails is restarted once | The reviewer would see the sealed mapping |
 | External service | The blind packet sent to an external reviewer | Only if the owner confirms an external reviewer at task 4.2: the stage-1 packet (outputs only) | Personal details removed and checked before it leaves the host; no transcripts | None | Any personal detail remains in the packet |

@@ -74,3 +74,44 @@ D1 "The old kit", D9 step 3, the conversion note and "Run counts and verdicts" (
 - **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 3 correction).
 - **Checked:** D9 step 3 keeps each fixture's own installed kit and has the executor identify and record it. A first draft attributed `247850495` to `u` and `u-l1`; that is 2b.7's kit (K2 `evidence.md` line 134), corrected before handoff to `u-l1`: `eaa090ea9` (K2 3.1), `u-l2`: `e47424943` (K2 3.3b), `u`: C7a's run kit. T5 uses `u-l2`'s. The T4/V4 marker conversion still applies only on the fixed kit. D1 keeps `K0` for the no-model cases, which ran on it. Automated Evidence 3 and task 2.4 match D9. The 60-run budget and the "past 60 needs a new yes" rule are unchanged.
 - **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.4.
+
+## Round 5: Execute escalation, task 2.4 resumed (before runs on the recorded kits)
+
+- **Entry:** return from Change Execute (session `602e872e`) at `b060d726c`, clean, no test sessions open. Blocker count: 1 of 2 (new blocker: the recorded failure does not reproduce for T1 and T2).
+- **Inputs:** `evidence.md` "Task 2.4 (resumed)"; `live-check/results/`. 27 of 60 runs used.
+
+### Stage 2 assessment
+
+| # | Item | Assessment | Recommendation |
+| --- | --- | --- | --- |
+| 1 | T1, T2: no recorded failure on the recorded kits | The rebuild fix (round 3) was made; D9 then sends the test to the owner. The small model rarely reaches the situation (T1: 1 exercised of 5) | Record "not reproduced"; prove the fix by the no-model cases plus its "after" and variant runs, with the non-reproduction stated beside the verdict |
+| 2 | T3: only the missing `Specification impact:` line failed | Not the recorded failure: the recorded kit had no rule for that line, so it cannot be the failure the fix targets. The harness flag must not count it | Does not count; treat T3 as item 1 |
+| 3 | T6: judge finds no worker (`profile` is null) | Harness defect; by name, before-3 left its worker open (the recorded failure) and before-2 closed it. Repairing the judge to read the worker by name and re-reading the three runs costs no live run | Approve the repair; T6 then counts as reproduced if the re-read confirms before-3 |
+| 4 | T5: 1 exercised run without the failure; 2 not exercised | D9 allows two more exercised runs, but the two replacements are used. Further runs compete with the "after" budget | Treat T5 as item 1 (no more "before" runs) |
+| 5 | Budget | 33 runs left. Remaining need under D9: 36 "after" and variant runs plus up to 2 replacements per group (24): at most 60 | Raise the budget from 60 to 90 runs |
+
+Result if approved: T4 and T6 reproduced; T1, T2, T3 and T5 "not reproduced on the recorded kit", stated in Automated Evidence 3 and the verdict table. Then Change Update (bounded) in this session, a bounded round 6, and Change Execute resumes at task 2.5.
+
+### Owner questions (asked 2026-11-28)
+
+1. T1, T2, T3 and T5: record "not reproduced" and prove them by the no-model cases plus the "after" and variant runs, stating the non-reproduction?
+2. T6: approve the judge repair (worker found by name) and re-reading before-1 to before-3, with no new run?
+3. Raise the run budget from 60 to 90?
+
+### Owner answers (2026-11-28)
+
+The owner answered "Yes, yes,yes" to questions 1 to 3, after asking for and receiving an explanation of each decision and its implications:
+
+1. answered: "Yes". T1, T2, T3 and T5 are recorded "not reproduced" and proven by their no-model cases plus "after" and variant runs, with the non-reproduction stated.
+2. answered: "yes". T6's judge repair and re-judging of before-1 to before-3, with no new run.
+3. answered: "yes". The run budget is 90.
+
+### Correction (Change Update, bounded, this session)
+
+D9 "Run counts and verdicts" (the owner's disposition), "Approval and budget" (90), the effect envelope's paid-call row; proposal Automated Evidence 3; new task 2.4a; task 2.5's dependency and budget.
+
+## Round 6
+
+- **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 5 correction).
+- **Checked:** the four "not reproduced" tests keep their three "after" and three variant passes (Automated Evidence 4 and 5 unchanged). T3's missing-line rule and T6's judge repair are stated. Task 2.4a carries the T6 re-judge and its fallback. The budget is 90 in D9 and the envelope; past 90 needs a new yes. No other proof is narrowed.
+- **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.4a.

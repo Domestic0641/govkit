@@ -197,7 +197,10 @@ task names as proof is kept in `evidence/`, named by task.
 - **Automated Evidence 3: each focused test reproduces its failure on the old
   kit.** Each of T1 to T6 (design D9) has a "before" run on the kit the recorded run
   used whose verdict shows the recorded failure. A test that shows it in no
-  three exercised runs goes to the owner.
+  three exercised runs goes to the owner. The owner's disposition (round 5):
+  T4 and T6 reproduced; T1, T2, T3 and T5 are recorded "not reproduced" and
+  proven by their no-model cases and Automated Evidence 4 and 5, with the
+  non-reproduction stated in the verdict table.
 - **Automated Evidence 4: each fix holds at the recorded moment.** Three
   passing "after" runs on the fixed kit for each of T1 to T6.
 - **Automated Evidence 5: each fix holds beyond that moment.** Three passing
