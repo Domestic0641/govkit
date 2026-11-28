@@ -286,6 +286,33 @@ split of the 175 s figure from 2026-11-02. The per-file tables and raw output
 are in the `test-rules` change's `evidence.md` and `evidence/measurement/`,
 which move with the change when it is archived.
 
+## Test-run budget (interim guardrails)
+
+These limits hold until the v2 kit's test framework replaces them. A plan or
+session may exceed one only with the owner's yes, naming the limit.
+
+1. **Targeted runs only.** Each task names the checkers or groups that cover
+   its files, and runs those once after its edit. A failure is fixed, then
+   only those checkers are rerun. Never rerun a failure to see if it passes.
+   No plan or session requires a full run of every checker.
+2. **Time limit per run.** A single test command runs for at most 10
+   minutes. A command that would take longer is split, or narrowed to the
+   groups that cover the change.
+3. **Time limit per execution session.** When an Execute session's test time
+   adds up to 45 minutes, it stops starting new runs, checkpoints and
+   escalates to Plan Review with what it has measured.
+4. **A run budget in every plan.** The plan's tasks file states the targeted
+   checkers per task group and an estimated total test time. An estimate
+   over 30 minutes needs the owner's yes.
+5. **No multiplying proof rules.** A plan may not require "best of N",
+   repeated passes per host, serial one-at-a-time sweeps or before-and-after
+   timing of many units. Plan Review flags any such rule as a finding.
+6. **Timing work is opt-in.** Speed measurements happen only in a change
+   whose outcome is speed, and use one timed run per unit.
+
+These rules cover the development loop. The kit's own pre-integration check
+at completion is unchanged.
+
 ## Pre-integration check selection
 
 [`scripts/pre-integration-check.mjs`](../scripts/pre-integration-check.mjs) owns the skip list and the tests that still run when the suite is skipped. When every changed path, compared with the default branch's merge base, is in the skip list, it runs only those tests and the generated-catalog check; otherwise it runs the full suite. Any uncertainty (an unresolved default branch, a failed git step, an empty diff, a changed `model-roles.yaml`) also runs the full suite. The script prints the chosen mode and ends with a `mode=… base=…` summary line.

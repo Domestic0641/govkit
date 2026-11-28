@@ -14,6 +14,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
   writeFileSync(f, testActionSection(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'framework.md'), 'utf8'))); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
   process.on('exit', () => rmSync(d, {recursive: true, force: true})); }
 
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
+// builds what it reads).
+const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-actions-'));
@@ -50,7 +53,7 @@ function stubPaseo(dir, agents = {}) {
   mkdirSync(dir, {recursive: true});
   const data = join(dir, 'agents.json'), bin = join(dir, 'paseo');
   writeFileSync(data, JSON.stringify(agents));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
 const ag=Object.values(d).filter(x=>x&&x.id);
 if(a[0]==='inspect'){const x=d[a[1]];if(!x){process.exit(1)}console.log(JSON.stringify({Id:x.id,Name:x.name,Provider:'pi',Model:'m',Thinking:'low',Status:x.status||'idle',Archived:!!x.archived,Cwd:x.cwd}));process.exit(0)}
@@ -119,7 +122,7 @@ function fakeOpenspec(dir, cfg = {}) {
   mkdirSync(dir, {recursive: true});
   const data = join(dir, 'openspec.json'), bin = join(dir, 'openspec'), log = join(dir, 'calls.log');
   writeFileSync(data, JSON.stringify({version: '1.14.1', status: {}, list: {changes: []}, apply: {}, fail: {}, ...cfg}));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
 fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
 if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}
@@ -272,7 +275,7 @@ const AC = await imp('bin/action.mjs');
 const FW = await imp('bin/lib/framework.mjs');
 await group(3, 'the card: run block, open items on a first run and a re-entry, fact slots, one-line and full rules, refusals', async () => {
   const p = [], doc = FW.load(K), env = {TMPDIR: join(TMP, 'g3-tmp'), OSGK_OPENSPEC_CLI: join(TMP, 'g3-openspec')};
-  writeFileSync(env.OSGK_OPENSPEC_CLI, `#!/usr/bin/env node
+  writeFileSync(env.OSGK_OPENSPEC_CLI, `${SHEBANG}
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'}]}));process.exit(0)}
 if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 if(a==='--version'){console.log('1.14.1');process.exit(0)}
@@ -567,7 +570,7 @@ await group(8, 'the helpers: active-changes, project-context, active-change-path
   // project-context
   const stubDir = join(TMP, 'g8-openspec'); mkdirSync(stubDir, {recursive: true});
   const stub = join(stubDir, 'openspec');
-  writeFileSync(stub, `#!/usr/bin/env node
+  writeFileSync(stub, `${SHEBANG}
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[{id:'alpha'},{id:'beta'}]}));process.exit(0)}
 if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 if(a==='--version'){console.log('1.14.1');process.exit(0)}
@@ -591,7 +594,7 @@ if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spe
   expect(p, ap.shared.map(x => `${x.path}:${x.changes.join('+')}`).join() === 'src/app.js:open,docs/guide.md:open,openspec/changes/open/proposal.md:open', `shared paths: ${JSON.stringify(ap.shared)}`);
   // openspec-show: each option and the CLI version
   const show = join(stubDir, 'openspec-show');
-  writeFileSync(show, `#!/usr/bin/env node
+  writeFileSync(show, `${SHEBANG}
 const a=process.argv.slice(2);if(a[0]==='--version'){console.log('1.2.3');process.exit(0)}
 if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}console.log(JSON.stringify({args:a,cwd:process.cwd()}));process.exit(0)}process.exit(3);
 `); chmodSync(show, 0o755);
@@ -1179,7 +1182,7 @@ await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequenc
   const p = [], TE = await imp('bin/test-env.mjs');
   const src = scratchRepo(join(TMP, 'g9-src')), dest = join(TMP, 'g9-dest');
   TE.build({source: src, at: G(src, ['rev-parse', 'main']).trim(), dest});
-  const stub = join(TMP, 'g9-openspec'); writeFileSync(stub, `#!/usr/bin/env node
+  const stub = join(TMP, 'g9-openspec'); writeFileSync(stub, `${SHEBANG}
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[]}));process.exit(0)}
 if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 if(a==='--version'){console.log('1.14.1');process.exit(0)}
@@ -1742,7 +1745,7 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
   { const cw = scratchChange(join(TMP, 'g22-ws'), {design}), ref = 'sess-22-ws', dir = join(TMP, 'g22-ws-paseo'); mkdirSync(dir, {recursive: true});
     const F = join(dir, 'data.json'), bin = join(dir, 'paseo');
     writeFileSync(F, JSON.stringify({ws: [{workspaceId: 'w1', project: 'prj', name: 'idea one', cwd: cw.wt}]}));
-    writeFileSync(bin, `#!/usr/bin/env node\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
+    writeFileSync(bin, `${SHEBANG}\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
       + `if(a[0]==='inspect')o=JSON.stringify({Id:a[1],Cwd:${JSON.stringify(cw.wt)}});else if(a[0]==='workspace'&&a[1]==='ls')o=JSON.stringify(d.ws);`
       + `else if(a[0]==='workspace'&&a[1]==='rename'){d.ws.find(w=>w.workspaceId===a[2]).name=a[3];fs.writeFileSync(F,JSON.stringify(d))}`
       + `else if(a[0]==='ls')o=JSON.stringify([{id:${JSON.stringify(ref)},cwd:${JSON.stringify(cw.wt)}}]);\nif(o)console.log(o);\n`);
@@ -1757,7 +1760,7 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
   { const cw = scratchChange(join(TMP, 'g22-nl'), {design}), ref = 'sess-22-nl', dir = join(TMP, 'g22-nl-paseo'); mkdirSync(dir, {recursive: true});
     const F = join(dir, 'data.json'), bin = join(dir, 'paseo');
     writeFileSync(F, JSON.stringify({ws: [{workspaceId: 'w1', project: 'prj', name: 'alpha', cwd: cw.wt}]}));
-    writeFileSync(bin, `#!/usr/bin/env node\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
+    writeFileSync(bin, `${SHEBANG}\nconst fs=require('fs'),a=process.argv.slice(2),F=${JSON.stringify(F)},d=JSON.parse(fs.readFileSync(F,'utf8'));let o='';\n`
       + `if(a[0]==='inspect')o=JSON.stringify({Id:a[1],Cwd:${JSON.stringify(cw.wt)}});else if(a[0]==='workspace'&&a[1]==='ls')o=JSON.stringify(d.ws);else if(a[0]==='project'&&a[1]==='ls')o=JSON.stringify([{projectId:'p1',name:'prj',path:${JSON.stringify(cw.repo)}}]);`
       + `else if(a[0]==='workspace'&&a[1]==='rename'){d.ws.find(w=>w.workspaceId===a[2]).name=a[3];fs.writeFileSync(F,JSON.stringify(d))}`
       + `else if(a[0]==='ls')o=JSON.stringify([{id:${JSON.stringify(ref)},cwd:${JSON.stringify(cw.wt)}}]);\nif(o)console.log(o);\n`);
@@ -2285,7 +2288,7 @@ await group(31, 'the hand-off: launched from the project\'s workspace, in place 
   const p = [], c = scratchChange(join(TMP, 'g31'), {design: `# Design\n\n## Execution direction\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`}), root = join(TMP, 'g31-h');
   mkdirSync(root, {recursive: true});
   const F = join(root, 'data.json'), bin = join(root, 'paseo');
-  writeFileSync(bin, `#!/usr/bin/env node\nconst fs=require('fs'),a=process.argv.slice(2),d=JSON.parse(fs.readFileSync(${JSON.stringify(F)},'utf8'));let o='';\n`
+  writeFileSync(bin, `${SHEBANG}\nconst fs=require('fs'),a=process.argv.slice(2),d=JSON.parse(fs.readFileSync(${JSON.stringify(F)},'utf8'));let o='';\n`
     + `if(a[0]==='workspace'&&a[1]==='ls'){if(d.noList)process.exit(1);o=JSON.stringify(d.ws)}else if(a[0]==='project'&&a[1]==='ls')o=JSON.stringify([{projectId:'p1',name:'prj',path:${JSON.stringify(c.repo)}}]);`
     + `else if(a[0]==='workspace'&&a[1]==='rename'){d.ws.find(w=>w.workspaceId===a[2]).name=a[3];fs.writeFileSync(${JSON.stringify(F)},JSON.stringify(d))}`
     + `else if(a[0]==='ls')o='[]';\nif(o)console.log(o);\n`);

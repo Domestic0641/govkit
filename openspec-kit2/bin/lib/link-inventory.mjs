@@ -119,7 +119,9 @@ export function classify(dest, angle = false) {
 }
 const folderOf = name => `openspec/changes/${name}`;
 export const archivedFolder = (name, date) => `openspec/changes/archive/${date}-${name}`;
-const today = () => new Date().toISOString().slice(0, 10);
+// The archive folder is named by openspec archive with the local date (formatLocalDate in its utils/date.mjs), so the
+// inventory predicts it from the same clock: a UTC date would name yesterday's folder on a host behind UTC.
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const relLink = (fromFile, target) => { const r = posix.relative(posix.dirname(fromFile), target); return r === '' ? posix.basename(target) : r; };
 // One destination's entry. `source` and every path are repository-relative.
 function entry(repo, source, text, f, {name, archived, exists}) {

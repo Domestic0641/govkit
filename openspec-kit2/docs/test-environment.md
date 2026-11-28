@@ -99,6 +99,8 @@ it passes:
    parallel; the rule for running only some is in K's `README.md`, "Which
    checkers to run"). Run one at a time: it holds the host test lock, but
    other projects' runs do not take it, so check `uptime` first.
+   Skip this step when no file under `openspec-kit2/` has changed since the
+   last passing full run; record that run's commit instead.
 2. `node bin/test-env.mjs check --dest <T>`.
 3. A rehearsal of the driver with no model, against a stand-in for
    `paseo` and a scratch test environment. It must write every record the

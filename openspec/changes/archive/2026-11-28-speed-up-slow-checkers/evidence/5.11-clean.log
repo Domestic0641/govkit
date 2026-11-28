@@ -1,0 +1,16 @@
+remote-test: removed ~/work/speed-up-slow-checkers
+remote-test: removed ~/work/s59b
+remote-test: removed ~/work/s59b-baffcac3
+remote-test: removed ~/work/wt59-64912950
+
+# after the removals, `remote-test --ssh bash -c 'ls -la ~/work'`:
+drwxrwxr-x dagster-etl
+drwxrwxr-x openspec-governance-kit
+drwxrwxr-x remote-test-ergonomics-f3fa3670
+drwxrwxr-x repo-929c615a
+drwxrwxr-x snap-a69fcfd9
+drwxrwxr-x speed-clone-82a76d18
+drwxrwxr-x speed-up-slow-checkers-aa69be3f        (this checkout's own folder)
+-rw-rw-r-- speed-up-slow-checkers-aa69be3f.pgid
+-rw-rw-r-- speed-up-slow-checkers.bundle           (stale file from the Blocker A repair; check-all writes a fresh one per run)
+-rw-rw-r-- wt59-64912950.pgid

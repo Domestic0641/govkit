@@ -1,0 +1,9 @@
+remote-test: syncing to runner@jonathon-wsl:~/work/s8clone
+remote-test: running on runner@jonathon-wsl: node openspec-kit2/bin/check-all.mjs --offload-child=instance-20260507-2257 --offload-nonce=200a8ccdd397dd1a --offload-run-limit=45 --jobs 16 complete:12
+
+--- summary
+hosts: 0 unit(s) here, 0 on the laptop
+       FAIL complete:12 did not run (the run timed out after 45 s)
+FAIL the run timed out after 45 s; the lock was released
+total 46.6 s on 4 cores at load 0.27, 1 checker(s) failed
+note: offload fell back to this host (remote-test exited SIGKILL)
