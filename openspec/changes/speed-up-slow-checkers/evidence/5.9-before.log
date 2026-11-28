@@ -1,0 +1,36 @@
+remote-test: syncing to runner@jonathon-wsl:~/work/s59b
+remote-test: running on runner@jonathon-wsl: node openspec-kit2/bin/check-complete.mjs --only=10,26
+FAIL 10. change.complete steps and the blocked route (44649 ms) (4)
+       links-and-integration-check: inventory-changed (stop): the inventory recomputed from HEAD differs from the saved one (/tmp/osgk-check-complete-XzTI5d/fx-1/repo/.git/osgk/complete/cs-ok/links.json); the saved rewrites no longer describe the files. Nothing was rewritten. Take the blocked route.
+       docs/index.md was not rewritten to the archive: # Index
+
+See [the proposal](../openspec/changes/cs-ok/proposal.md).
+
+       links rerun: inventory-changed (stop): the inventory recomputed from HEAD differs from the saved one (/tmp/osgk-check-complete-XzTI5d/fx-1/repo/.git/osgk/complete/cs-ok/links.json); the saved rewrites no longer describe the files. Nothing was rewritten. Take the blocked route.
+       links with no saved inventory: change.complete --step links-and-integration-check · change cs-ok
+no saved link inventory: it was recomputed from HEAD, the pre-archive state
+link rewrites: applied docs/index.md (1)
+link-inventory --archived: verified (1 repository-local links)
+strict validation (openspec validate --specs --strict): 1 of 1 specs valid
+git diff --check: clean
+the whole diff this action made (HEAD → worktree):
+docs/index.md                                                          | 2 +-
+ openspec/changes/{cs-ok => archive/2026-11-27-cs-ok}/design.md         | 0
+ openspec/changes/{cs-ok => archive/2026-11-27-cs-ok}/ledger.md         | 0
+ openspec/changes/{cs-ok => archive/2026-11-27-cs-ok}/proposal.md       | 0
+ .../changes/{cs-ok => archive/2026-11-27-cs-ok}/specs/alpha/spec.md    | 0
+ openspec/changes/{cs-ok => archive/2026-11-27-cs-ok}/tasks.md          | 0
+ openspec/specs/alpha/spec.md                                           | 3 ++-
+ 7 files changed, 3 insertions(+), 2 deletions(-)
+default: 62bb4438f; unchanged since the practice archive
+spec drift since the practice archive: none
+checked tree: 7f3103c111b322954d423a4cc5b1d22dcbb78e63; integrated tree: 7f3103c111b322954d423a4cc5b1d22dcbb78e63
+pre-integration check: pass
+tree: 7f3103c111b322954d423a4cc5b1d22dcbb78e63
+default: 62bb4438fa581af41871faeb2080ceda7f3150ae
+run (default declaration c7adaa65a2ff): pass, exit 0, 52 ms
+reuse: not applied (tree-differs:docs/index.md)
+next: ./osgk change.complete cs-ok --step record-completion
+FAIL 26. D12: the local-only grant asked at acceptance: the card, the entry, the route (36025 ms) (1)
+       threw: Error: Command failed: git -C /tmp/osgk-check-complete-XzTI5d/fx-7/repo rev-parse refs/remotes/origin/main | fatal: ambiguous argument 'refs/remotes/origin/main': unknown revision or path not in the working tree. | Use '--' to separate paths from revisions, like this:
+2 groups, 5 problems, 80.7 s

@@ -1058,6 +1058,67 @@ scratch temp folders the runs made (`/tmp/osgk-check-*`) were removed in the
 same call. The clone task 5.6 would add could not be created (see the
 escalation), so there is no further folder to remove.
 
+### 5.9 The eight `complete` groups that failed on the laptop
+
+**Cause: the archive folder's date.** `link-inventory.mjs` predicted the
+archive folder as `openspec/changes/archive/<date>-<name>` from
+`new Date().toISOString().slice(0, 10)` — the **UTC** date — while the folder
+is named by `openspec archive`, which uses `formatLocalDate`
+(`utils/date.mjs`, `getFullYear`/`getMonth`/`getDate`): the **local** date.
+This VPS runs in `Etc/UTC`, so the two agree here and the groups pass; the
+laptop is behind UTC, so at 02:11 UTC its `ready-to-archive` saved an
+inventory naming `archive/2026-11-28-…` and `links-and-integration-check`
+recomputed `archive/2026-11-27-…`. `sameInventory` compares the whole
+inventory, so the day difference alone gave `inventory-changed (stop)` in
+groups 10, 12, 19, 22, 23, 24, 25 and 26. Group 26's separate
+`refs/remotes/origin/main` unknown was a cascade of the same refusal: the
+route stopped before the step that fetches the remote-tracking default, so
+the assertion that reads it threw.
+
+Not the two hypotheses in the task: the laptop's copy is a full clone here
+(its refs and `origin/main` are intact), and the failure is independent of
+git 2.53 vs 2.43 — the fixtures make their own repositories and the only
+version-sensitive command in the failing path names no missing ref.
+
+**Diagnosis method.** A scratch git clone of this branch at
+`dc63a4ce6` under `/tmp/s59/s59b` (fresh laptop folder `~/work/s59b`,
+`.git` a directory, so remote-test's stale-copy restore is not involved),
+with two scratch-only probes in the clone: a dump of `{saved, recomputed}`
+on that refusal, and a dump of the fixture's git version and refs before the
+group-26 read. Reproduced before the fix (`evidence/5.9-before.log`: group 10
+four problems, group 26 the throw, laptop git 2.53.0); the dump showed the
+saved and recomputed inventories differing only in `date` and `archived`
+(`2026-11-28` against `2026-11-27`). Both probes were removed with the clone;
+nothing of them reached this worktree.
+
+**Fix (0.1 % of the file, one line plus comment),
+`openspec-kit2/bin/lib/link-inventory.mjs`:** `today()` now formats the local
+date with the same `getFullYear`/`getMonth`/`getDate` construction as
+openspec's `formatLocalDate`, so the prediction and the folder agree on any
+host. No other behaviour changes: on this UTC host the value is identical,
+explicit `--date` paths are untouched, and the links, rewrites, incoming
+entries and dependencies are computed exactly as before. Diff reviewed: the
+one function and a two-line comment; no fixture, checker or spec text
+changed, so the inventories are unchanged item for item by construction (the
+run below re-derives them and finds them equal).
+
+**Proof — two passes of the eight groups on each host, after the fix:**
+
+| Host | Pass 1 | Pass 2 |
+| --- | --- | --- |
+| Laptop (git 2.53.0, fresh folder `~/work/s59b`) | 10,26: 0 problems; 12,19,22,23,24,25: 0 problems | all eight: `8 groups, 0 problems, 435.1 s` |
+| This VPS (git 2.43.0) | `8 groups, 0 problems, 465.3 s` | `8 groups, 0 problems, 476.4 s` |
+
+Limitations: the local clock is used on both sides, so a host whose time zone
+or clock changes between `ready-to-archive` and the archive moving could
+still name two different days — the pre-existing instance of that risk, not
+widened. The stale-copy restore refusal (Blocker A) is untouched and still
+belongs to the test-offload change `remote-test-ergonomics` (owner choice
+A2), so the worktree's own `~/work/speed-up-slow-checkers` folder is not used
+by these runs and no `ssh` repair was made. The scratch clone and folder
+`~/work/s59b` stay only until the 5.8 and 5.4 runs through them finish, then
+are removed.
+
 ## Delivery checks before the `execute:` checkpoint
 
 Targeted checks for what this delivery changed (the check-all offload, the

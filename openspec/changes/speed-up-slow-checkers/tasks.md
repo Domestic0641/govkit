@@ -154,7 +154,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   units' alone times before and after; then task 5.4's done rule and task
   5.5's two runs again.
   Proof: `evidence.md`.
-- [ ] 5.9 Find why complete groups 10, 12, 19, 22, 23, 24, 25 and 26 fail
+- [x] 5.9 Find why complete groups 10, 12, 19, 22, 23, 24, 25 and 26 fail
   on the laptop ("inventory-changed"; group 26: `refs/remotes/origin/main`
   unknown) and fix it so they pass on both hosts without proving less.
   Check first whether the laptop's bundle-built repository lacks refs the
