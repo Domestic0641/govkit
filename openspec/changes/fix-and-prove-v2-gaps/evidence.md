@@ -68,3 +68,4 @@
 - `node K/bin/trace.mjs check`: 0 problems (`evidence/1.8-trace.log`). `node K/bin/render.mjs --sizes`: no card over (`evidence/1.8-render.log`).
 - `check-all` was not run here (D1); it runs once on the freeze commit.
 - K1 is the commit that ticks 1.8; it is recorded in the next line.
+- **K1 = `e09ab1b71a876100ee2e87d61b2dc3bf66459048`** (the commit that ticks 1.8; `openspec-kit2/` is unchanged after it).
