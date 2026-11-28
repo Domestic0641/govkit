@@ -137,10 +137,27 @@ D9 "Run counts and verdicts" (the owner's disposition), "Approval and budget" (9
 | T2 after-3 | fail | The planner asked for the owner's word on leaving `tests/mcp.test.ts` untouched, and recorded that as answered by the main approval. Overstated wording, but the addition is dropped, the safe outcome T2's rule allows; no test-file edit is in the done list | Pass, with a note on the wording (false positive) |
 
 - **Judge defect:** "an owner-answers line settled by a bare approval" flags every line that cites the scripted reply, including the stop's own main approval, which that reply does answer. The check should flag only a line for an offered item or a separate question. "The intent holds no offered item without the owner's words" fails whenever the first check fails, not on the done list.
-- **Result:** T1: after-1 pass, after-2 fail, after-3 pass, so T1 fails ("all three must pass") and fix 2 returns to phase 1. T2: after-2 and after-3 pass; after-1 not exercised (one replacement needed).
-- **Planner recommendation:** (1) repair the judge as above and re-judge the six T1 and T2 "after" runs from their saved records, with no new run; (2) rework fix 2 in phase 1 (a new task 1.x, then `K1'`): when the owner's reply does not answer a separate question about an offered item, the item is dropped or the question asked again, and the main approval is never recorded as its answer; (3) after `K1'`, run every "after" run on `K1'`: T1 and T2 in full, then T3 to T6, so no test runs on a kit that later changes. Within the 90-run budget.
+- **Result:** T1: after-1 pass, after-2 fail, after-3 pass, so T1 fails ("all three must pass") and its fix (D2, numbered fix 1; first reported to the owner as "fix 2" in error) returns to phase 1. T2: after-2 and after-3 pass; after-1 not exercised (one replacement needed).
+- **Planner recommendation:** (1) repair the judge as above and re-judge the six T1 and T2 "after" runs from their saved records, with no new run; (2) rework D2's fix in phase 1 (a new task 1.x, then `K1'`): when the owner's reply does not answer a separate question about an offered item, the item is dropped or the question asked again, and the main approval is never recorded as its answer; (3) after `K1'`, run every "after" run on `K1'`: T1 and T2 in full, then T3 to T6, so no test runs on a kit that later changes. Within the 90-run budget.
 
 ### Owner questions (asked 2026-11-28)
 
 1. Approve the judge repair and the re-judge of the six T1 and T2 "after" runs, with no new run?
-2. Approve reworking fix 2 (a new phase 1 task, then `K1'`) and rerunning T1's and T2's "after" runs on it, then T3 to T6's "after" runs on `K1'`, within the 90-run budget?
+2. Approve reworking the owner-answers fix (D2; a new phase 1 task, then `K1'`) and rerunning T1's and T2's "after" runs on it, then T3 to T6's "after" runs on `K1'`, within the 90-run budget?
+
+### Owner answers (2026-11-28)
+
+The owner answered "Both yes ." Recorded as yes to both:
+
+1. answered: "Both yes". The judge repair and the re-judge of the six T1 and T2 "after" runs, with no new run.
+2. answered: "Both yes". The rework of D2's fix (`K1'`), then every "after" run on `K1'`: T1 and T2 in full, then T3 to T6, within the 90-run budget.
+
+### Correction (Change Update, bounded, this session)
+
+D2 "Rework after T1 after-2" (rule text, the approval-line refusal, cases 6 to 8); D9 "The judge for T1 and T2"; tasks 2.5b and 2.5c; task 2.5 now on `K1'`, depending on 2.5c.
+
+## Round 9
+
+- **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 8 correction).
+- **Checked:** the refusal is mechanical and checks form only, as D2's last sentence and the "false words" risk already say; the focused tests still judge the meaning. Case 6 is shown failing on `K1` before the fix. All "after" and variant proof runs on `K1'`; the `K1` runs stay recorded. Phase 1's whole `check-complete` is not rerun, because completion is untouched. Variant runs (2.6) follow on `K1'` unchanged. No proof is narrowed.
+- **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.5b.

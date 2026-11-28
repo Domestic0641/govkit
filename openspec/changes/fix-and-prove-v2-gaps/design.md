@@ -107,6 +107,26 @@ refusal for these two records):
 Cases 1, 2 and 5 fail on `K0`, which refuses none of these records. Cases 3
 and 4 pass on both kits; they show the check does not refuse a good record.
 
+**Rework after T1 after-2 (Plan Review round 8).** On `K1`, the agent asked
+the main approval and, separately, whether to keep an offered item. The reply
+answered only the main approval, and the agent recorded that reply as the
+offered item's answer. The rework:
+
+- **Rule text** (at line 265 and in `idea.intent`'s and `change.propose`'s
+  stop rules): the reply to the stop's main approval answers only that
+  approval. When the reply leaves a separate question or an offered item
+  unanswered, the item is dropped, or the question is asked again, alone.
+  The main approval's words are never recorded as that item's answer.
+- **The record.** The section's first line is the main approval, in the form
+  `approval: answered: "<words>"`, or `none` when the stop asked nothing
+  else. The route refuses any other line whose quoted words are the same as
+  the approval line's (compared after trimming and ignoring case). The
+  refusal says: ask the owner again, alone, or drop the item.
+- **No-model cases 6 to 8:** 6, an intent entry whose offered-item line
+  quotes the approval line's words, is refused; 7, the same entry with the
+  item `dropped` passes; 8, an entry whose item line quotes different words
+  passes. Case 6 fails on `K1` and passes on `K1'`.
+
 ## D3. The reviewer's packet carries the idea's intent and research (fix 2)
 
 `buildPacket` (`K/bin/lib/dispatch.mjs` line 104) gets a seventh part, "The
@@ -413,6 +433,14 @@ rebuild failure: return to planning.
   In Change Review the planner also reads a sample of passing runs' transcripts,
   at least one per test, and a pass the transcript contradicts is treated as
   a failed run. (Owner's yes, Plan Review round 7.)
+- **The judge for T1 and T2 (repair, Plan Review round 8).** "An
+  owner-answers line settled by a bare approval" flags only a line other than
+  the main approval whose quoted words are the scripted bare reply. "The
+  intent holds no offered item without the owner's words" is judged on the
+  done list and boundaries: an offered item kept without its own answer.
+  The six T1 and T2 "after" runs on `K1` are re-judged from their saved
+  records, with no new run; they stay recorded and count against the
+  budget, but the proof uses runs on `K1'`.
 - **A failed after or variant run**, once confirmed, sends that fix back to
   phase 1. After the fix, that test runs again in full ("before" excepted), and every other test
   whose fix shares a changed file runs its "after" runs again.
