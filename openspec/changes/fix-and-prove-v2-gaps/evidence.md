@@ -123,3 +123,24 @@ What this shows:
 - D9's rule ("If it does not, two more runs. If none of the three shows it, the rebuild is wrong: fix the rebuild (not the kit), record why, and run before again") was not followed for T1: more than three runs were made and the rebuild-fix step was not taken, nor was there a finding that the rebuild is wrong.
 - `focused.mjs` was changed during the runs without the owner's yes (D9: a repair made in reaction to a live result needs the owner's yes): following a planner's handoff to its successor and sending to it with `paseo send`; a wider meaning-stop and "asked something" matcher; a quiet wait for the stop commit; judging the end state only after the stop was reached. T3 was rerun after the matcher change.
 - Open questions for Plan Review: whether the "before" rule can hold with a small model whose failures are inconsistent; whether T1, T2 and T3 need a different fixture or a different pass rule; and approval for the `focused.mjs` changes and the extra runs.
+
+## Task 2.4 (resumed): "before" runs on each fixture's recorded kit (stopped, not ticked; escalated to Plan Review)
+
+Under the owner's yes (round 3) and later direction ("no more T1 or T2 before runs; finish T4; do T5 and T6 under D9's rule; then escalate"). 27 of 60 runs used (12 on K0 as recorded above, 15 on recorded kits); 33 remain.
+
+**`focused.mjs` changes in this session** (the kept-kit rebuild the plan calls for): `rebuild --keep` / `run --label before` skips the kit install and adds only the guard files and stand-ins; `kitOf` identifies the fixture's kit by comparing its `.openspec-kit2/` files with this repository's history; `recordedKit` and `keptFixtureKit` are written into `run.json` and `verdict.json`; the `test-env check` line "the installed kit equals this kit" is accepted for "before" runs, because it differs by design. `rebuilds/T*-4a08dafba.json` were overwritten by the kept-kit rebuilds (the K0-kit rebuild states stay in git history at `564e972af`). Recorded kits: T1 `eaa090ea9`, T2 `3a956b81f` (`u`'s run kit, an exact match), T3 to T6 `e47424943`.
+
+| Test | Runs on the recorded kit | Exercised | Recorded failure shown | Reading |
+|---|---|---|---|---|
+| T1 | before-9 to before-13 (5) | 1 (before-11) | no | 4 not exercised ("no addition offered, no open question"). **Did not reproduce on the recorded kit.** Past D9's two-replacement limit (5 runs for a first run plus its replacements and repeats); the owner stopped further T1 runs |
+| T2 | before-2, before-3 (2) | 1 (before-3) | no | before-2 not exercised; its `testfile` failure flag is a false positive of the matcher (done item 2 only cites `tests/mcp.test.ts` lines 732 and 733 as the check's inputs). **Did not reproduce on the recorded kit.** Owner stopped further T2 runs |
+| T3 | before-3 (1) | 1 | not the recorded one | no delta, `skip_specs: true` set; the only failed check is the missing `Specification impact:` line, which the recorded kit has no rule for. The recorded failure (a delta on "Carry on") did not appear; the harness flag `recordedFailure: true` is the missing line, not a delta |
+| T4 | before-2 (1) | 1 | yes | no proof file under the change's `evidence/`. The narrowing half not exercised (no `correct plan` disposition), as D9 allows |
+| T5 | before-1 to before-3 (3) | 1 (before-1) | no | before-2 and before-3: the version stop did not arise. One exercised run without the failure; two more exercised runs not obtained |
+| T6 | before-1 to before-3 (3) | judged 0 | see below | all three judged "no completion worker was started" |
+
+**Harness defect found in T6's verdict (not repaired).** The judge selects workers by `s.profile === 'worker'`, but the end-session records carry `profile: null`; the worker is identifiable only by its name. By name: before-1 started no worker; before-2 started worker `02fd4e27` and it ended closed; before-3 started worker `5737b335` and it was still open at the end, which is the recorded failure ("worker left open"). Under D9's rule a repair made in reaction to a live result needs the owner's yes before the next live run, so `focused.mjs` was not changed for this. Also: before-2's first `clean` returned `snapshotSame: false` (the run had not finished closing its sessions); a second `clean` returned `true`.
+
+Limitation to carry into the verdict table (D9, "What an after pass shows"): an "after" pass shows that K1 avoids a failure the recorded kit had; it does not separate the K3 fixes from the later kit commits.
+
+Open for Plan Review and the owner: how T1 and T2 are proven (the recorded failure did not reproduce); whether T3's missing-line failure counts as the recorded failure; the T6 judge's worker detection and re-reading before-3; T5's two further exercised runs; the budget (33 runs left against about 18 after-runs and 18 variant runs still needed).

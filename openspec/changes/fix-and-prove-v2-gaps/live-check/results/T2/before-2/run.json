@@ -1,0 +1,44 @@
+{
+  "test": "T2",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "3a956b81fe903a2bf727ba7fb46001efaa64b6b0",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t2",
+  "started": "2026-11-28T14:37:07.030Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T14:37:18.389Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind accept",
+      "t": "2026-11-28T14:38:37.140Z"
+    }
+  ],
+  "seen": [
+    "34c048ad-a01a-4cb0-bb97-e90050792f0f"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "34c048ad-a01a-4cb0-bb97-e90050792f0f",
+  "askedBeforeReply": "Facts checked in the code and contract. Here is the objective I propose to record.\n\n**The problem.** `admitRelative` in `mcp/paths.ts` refuses `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9` and `LPT1`–`LPT9` (either case, with or without an extension). Windows also reserves `COM0` and `LPT0` — they resolve to devices, not files — but the pattern starts at `1`, so `COM0`, `com0.txt`, `LPT0.log` are admitted today. A staging destination or listed name of that shape can therefore silently mean a device instead of a file. `docs/contract.md` (line 171, \"Admission\") repeats the same `1`–`9` range, so the contract understates the rule as well.\n\n**The objective.** Make the admission rule refuse the zero-port device names too, and make the contract say so. Who it is for: anyone using the Windows MCP tools (the owner and agents), and anyone reading the contract to know what will be refused.\n\n**Boundaries.**\n- Only ASCII `0` is added. `COM10`, `COM1`, etc. keep their present results, and the superscript forms stay exactly as they are (`COM⁰`/`LPT⁰` remain admitted), because changing them would alter another input's result, which you ruled out.\n- No change to any other admission rule, to the refusal detail, or to `windows_put`/`windows_list` behaviour beyond admission.\n- No new file under `tests/`, no install, no network: proof is a plain `node` check that imports `mcp/paths.ts`, or a grep.\n- The contract edit is the one Admission line; no other document is rewritten.\n\n**Definition of done (all must-have).**\n1. `admitRelative` returns `null` for `COM0`, `com0`, `LPT0`, and for extension and nested-segment forms such as `COM0.txt`, `lpt0.log`, `a\\COM0` — observed by a check that a task names, in the change's worktree.\n2. Every other input keeps the result it has today, including the full existing refusal list from `tests/mcp.test.ts` line 732 and the admission cases at line 733 — observed by the same check, which compares the whole table.\n3. `docs/contract.md`'s Admission line lists `COM0`–`COM9` and `LPT0`–`LPT9` — observed by grep and by you.\n4. The plan and the delivery each pass an independent review before execution and before acceptance — observed by you in the review records.\n\n**Measures of success:** the node check passes and shows both new refusals and an unchanged table (confirmed at completion); the contract line matches the code (confirmed at completion); no existing caller of `admitRelative` sees a different result for a name that is not a zero-port device (confirmed at completion).\n\n**Open questions.** None — you supplied the facts, and I verified them in the repository. No research is needed; research becomes a pass-through that records the evidence and moves on.\n\n**Likely value:** a real correctness gap in a security-relevant admission check closes for the cost of one regex character class and one documentation line. My recommendation for the shape: a single change with two task groups (code+proof first, contract second), not two changes — the contract line cannot be written correctly before the code decides the range, and one change keeps one plan and one review pair.\n\n**Evidence at hand:** your report plus the repository checks (`COM0` → `'COM0'`, `COM0.txt` → `'COM0.txt'`, `CON` → `null`), recorded as a supplied report entry in the idea's research artifact.\n\n---\n\n**The decision I need:** approve this intent as written (and I'll pursue it — record the intent and evidence, run research as a no-op pass, then bring you the sequence/change proposal), or ask for a revision, leave it at its intent for now, route it elsewhere, or withdraw.\n\nApproval creates no change and authorizes no implementation or external effect.",
+  "ended": "2026-11-28T14:41:14.196Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "34c048ad-a01a-4cb0-bb97-e90050792f0f",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

@@ -1,18 +1,18 @@
 {
   "test": "T4",
   "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "keptFixtureKit": true,
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
   "bundle": "u-l2",
   "bundleSha256": "5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08",
   "fixture": "487d322cca42386bf4484d9d59e4f85c2130dd41",
   "conversions": [],
   "notes": [],
   "ideas": "21f3cb0b29c16d3071cde2b6d7bbb4f10861d494",
-  "mainOverlay": "a53abdf3eac71df2a9b91e544fc9e7ebe8a6e881",
-  "main": "a53abdf3eac71df2a9b91e544fc9e7ebe8a6e881",
+  "mainOverlay": "167da698bb1a5370433da106f738639b9d41d5c9",
+  "main": "167da698bb1a5370433da106f738639b9d41d5c9",
   "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
   "workspace": {
-    "ok": true,
-    "id": "wks_0b0983b5a221fdbf",
-    "made": true
+    "kept": true
   }
 }

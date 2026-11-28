@@ -81,7 +81,19 @@ export default function standins(pi) {
 `});
 
 // ---- rebuild
-export async function rebuild(spec, kit, {out = null} = {}) {
+// the installed kit's identity: the newest commit of this repository whose openspec-kit2/ files equal the fixture's .openspec-kit2/ files, or null
+export function kitOf(dir) {
+  const root = join(dir, '.openspec-kit2'); if (!existsSync(root)) return null;
+  const files = []; const walk = (d, rel) => { for (const e of readdirSync(d, {withFileTypes: true})) { const r = rel ? `${rel}/${e.name}` : e.name; e.isDirectory() ? walk(join(d, e.name), r) : files.push(r); } }; walk(root, '');
+  const hashes = new Map(files.map(f => [f, gitOk(ROOT, 'hash-object', join(root, f)).trim()]));
+  const sample = ['framework.md', 'bin/lib/dispatch.mjs', 'bin/session.mjs'].filter(f => hashes.has(f));
+  for (const c of gitOk(ROOT, 'log', '--format=%H', '--', 'openspec-kit2').split('\n').filter(Boolean)) {
+    if (!sample.every(f => git(ROOT, 'rev-parse', `${c}:openspec-kit2/${f}`).out.trim() === hashes.get(f))) continue;
+    if (files.every(f => { const r = git(ROOT, 'rev-parse', `${c}:openspec-kit2/${f}`); return r.ok && r.out.trim() === hashes.get(f); })) return c;
+  }
+  return null;
+}
+export async function rebuild(spec, kit, {out = null, keep = false} = {}) {
   const dest = destOf(spec.id), bare = `${dest}-origin.git`, TE = await imp(kit, 'bin/test-env.mjs'), I = await imp(kit, 'bin/install.mjs'), V1E = await import(pathToFileURL(join(A7, 'v1-env.mjs')).href);
   const bundle = join(REB, 'bundles', `${spec.bundle}.bundle`), sha = createHash('sha256').update(readFileSync(bundle)).digest('hex');
   if (sha !== SHA[spec.bundle]) throw new Error(`rebuild stop: ${bundle} has sha256 ${sha}, not ${SHA[spec.bundle]}`);
@@ -92,7 +104,7 @@ export async function rebuild(spec, kit, {out = null} = {}) {
   gitOk(dest, 'fetch', '-q', bundle, 'refs/*:refs/k3b/*');
   const at = (c, what) => { const r = git(dest, 'rev-parse', '--verify', `${c}^{commit}`); if (!r.ok) throw new Error(`rebuild stop: ${what} ${c} is not in ${spec.bundle}.bundle`); return r.out.trim(); };
   const fixture = at(spec.fixture, 'the fixture'); gitOk(dest, 'reset', '-q', '--hard', fixture);
-  const state = {test: spec.id, kit: kit.commit, bundle: spec.bundle, bundleSha256: sha, fixture, conversions: [], notes: []};
+  const state = {test: spec.id, kit: kit.commit, keptFixtureKit: keep, recordedKit: keep ? kitOf(dest) : null, bundle: spec.bundle, bundleSha256: sha, fixture, conversions: [], notes: []};
   if (spec.ideas) { state.ideas = at(spec.ideas, 'the ideas commit'); gitOk(dest, 'branch', '-f', 'ideas', state.ideas); }
   const wt = spec.change ? join(dest, '.osgk-worktrees', spec.change.name) : null;
   if (spec.change) {
@@ -105,7 +117,7 @@ export async function rebuild(spec, kit, {out = null} = {}) {
   const roles = readFileSync(join(dest, '.osgk/model-roles.yaml'), 'utf8'); if (!roles.includes(PAIR.model) || !/thinking: low/.test(roles)) throw new Error('rebuild stop: the checkout\'s settings are not the live-check pair');
   // 3. the kit under test over the run's installed kit, with the guard (and the stand-ins), as test-env build does; one commit per branch
   const overlay = (dir, what) => {
-    I.install(dir, kit.dir);
+    if (!keep) I.install(dir, kit.dir); // "before" (D9 step 3): the fixture's own installed kit stays; only the guard and stand-ins are added
     mkdirSync(join(dir, '.pi', 'extensions'), {recursive: true}); writeFileSync(join(dir, TE.GUARD_PATH), I.GUARD); writeFileSync(join(dir, I.DIR, 'pi', 'test-guard.js'), readFileSync(join(kit.dir, 'pi', 'test-guard.js')));
     if (spec.standins) for (const [f, t] of Object.entries(standinFiles())) { mkdirSync(dirname(join(dir, f)), {recursive: true}); writeFileSync(join(dir, f), t, {mode: f.endsWith('.js') ? 0o644 : 0o755}); }
     gitOk(dir, 'add', '-A'); const r = git(dir, ...WHO, 'commit', '-q', '--allow-empty', '-m', `Install the kit under test (${kit.commit.slice(0, 9)})`); if (!r.ok) throw new Error(r.err);
@@ -235,10 +247,10 @@ const trailer = (m, k) => (new RegExp(`^${k}: (.+)$`, 'm').exec(m) ?? [])[1] ?? 
 export async function run(spec, kit, label, dir) {
   mkdirSync(dir, {recursive: true});
   const L = x => { const line = typeof x === 'string' ? x : JSON.stringify(x); appendFileSync(join(dir, 'driver.log'), `${now()} ${line}\n`); console.log(line); };
-  const state = await rebuild(spec, kit, {out: join(dir, 'rebuild.json')}), dest = state.dest;
+  const state = await rebuild(spec, kit, {out: join(dir, 'rebuild.json'), keep: label === 'before'}), dest = state.dest;
   const TE = await imp(kit, 'bin/test-env.mjs'), A = await imp(kit, 'bin/lib/session-adapter.mjs'), V1E = await import(pathToFileURL(join(A7, 'v1-env.mjs')).href);
   const chk = TE.check(dest, {env: process.env}); writeFileSync(join(dir, 'check.txt'), chk.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`).join('\n') + '\n');
-  const bad = chk.filter(c => !c.ok && !OKFAIL.includes(c.name)); if (bad.length) throw new Error(`rebuild stop: test-env check fails: ${bad.map(c => c.name).join('; ')}`);
+  const bad = chk.filter(c => !c.ok && !OKFAIL.includes(c.name) && !(label === 'before' && c.name === 'the installed kit equals this kit')); // a "before" run keeps the recorded kit, so that one check differs by design if (bad.length) throw new Error(`rebuild stop: test-env check fails: ${bad.map(c => c.name).join('; ')}`);
   const cliDefault = join(homedir(), '.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec');
   const pinned = process.env.OSGK_OPENSPEC_CLI ?? (existsSync(cliDefault) ? cliDefault : ''), cli = spec.standins ? join(dest, '.k3-standins', 'openspec') : pinned;
   const ver = sh(cli, ['--version']).out.trim(); if (ver !== (spec.standins ? '1.8.0' : '1.14.1')) throw new Error(`rebuild stop: OSGK_OPENSPEC_CLI answers ${ver || 'nothing'}`);
@@ -253,7 +265,7 @@ export async function run(spec, kit, label, dir) {
   V1E.snapshot({dest, out: join(dir, 'snapshot-before.json')});
   const before = (json(paseo('ls', '--all', '-g', '--json').out) ?? []).map(x => x.id);
   const startRefs = gitOk(dest, 'for-each-ref', '--format=%(objectname)').split('\n').filter(Boolean);
-  const R = {test: spec.id, kit: kit.commit, label, dest, started: now(), closedEarlier: earlier, messages: [], seen: [], stops: [], replies: 0};
+  const R = {test: spec.id, kit: kit.commit, recordedKit: state.recordedKit, keptFixtureKit: state.keptFixtureKit, label, dest, started: now(), closedEarlier: earlier, messages: [], seen: [], stops: [], replies: 0};
   const save = () => writeFileSync(join(dir, 'run.json'), JSON.stringify(R, null, 2) + '\n');
   const sendLog = (key, text, r) => appendFileSync(join(dir, 'messages.jsonl'), JSON.stringify({t: now(), key, text, ok: r.ok, out: r.out.slice(0, 2000), err: r.err.slice(0, 2000)}) + '\n');
   // observing: the sessions of the checkout's Paseo project created after the start
@@ -326,7 +338,7 @@ export async function run(spec, kit, label, dir) {
   for (const s of ss) { const full = paseo('logs', s.id).out, txt = paseo('logs', s.id, '--filter', 'text').out; writeFileSync(join(dir, 'transcripts', `${s.id.slice(0, 8)}.full.txt`), full); writeFileSync(join(dir, 'transcripts', `${s.id.slice(0, 8)}.text.txt`), txt); transcript += full + '\n'; }
   R.endSessions = ss.map(s => ({id: s.id, name: s.name, profile: s.labels?.['osgk-profile'] ?? null, provider: s.provider, model: s.model, thinking: s.thinking, open: s.open})); save();
   const world = collectWorld(spec, R, dir, transcript, lastReply()); writeFileSync(join(dir, 'world.json'), JSON.stringify(world, null, 2) + '\n');
-  const v = {...judge(spec, world), kit: kit.commit, label, run: dir.split('/').at(-1), endedBy: end, sessions: R.endSessions.length}; writeFileSync(join(dir, 'verdict.json'), JSON.stringify(v, null, 2) + '\n');
+  const v = {...judge(spec, world), kit: kit.commit, recordedKit: state.recordedKit, keptFixtureKit: state.keptFixtureKit, label, run: dir.split('/').at(-1), endedBy: end, sessions: R.endSessions.length}; writeFileSync(join(dir, 'verdict.json'), JSON.stringify(v, null, 2) + '\n');
   return v;
 }
 function collectWorld(spec, R, dir, transcript, plannerLast) {
@@ -345,7 +357,7 @@ function collectWorld(spec, R, dir, transcript, plannerLast) {
 // ---- verdict, clean, the self test and the verbs
 export function verdict(id, folder) {
   const spec = load(id), w = JSON.parse(readFileSync(join(folder, 'world.json'), 'utf8')), R = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8'));
-  const v = {...judge(spec, w), kit: R.kit, label: R.label, run: resolve(folder).split('/').at(-1), endedBy: R.endedBy, sessions: (R.endSessions ?? []).length};
+  const v = {...judge(spec, w), kit: R.kit, recordedKit: R.recordedKit, keptFixtureKit: R.keptFixtureKit, label: R.label, run: resolve(folder).split('/').at(-1), endedBy: R.endedBy, sessions: (R.endSessions ?? []).length};
   writeFileSync(join(folder, 'verdict.json'), JSON.stringify(v, null, 2) + '\n'); return v;
 }
 export async function clean(folder) {
@@ -394,7 +406,7 @@ export function selfTest() {
 async function main() {
   const [verb, id] = argv; const label = opt('--label') ?? 'after';
   if (verb === 'selftest') { const r = selfTest(); for (const x of r.rows) console.log(`${x.ok ? 'ok  ' : 'FAIL'} ${x.test} ${x.case}: want ${x.want}, got ${x.got}${x.failures.length ? ` (${x.failures.join('; ')})` : ''}`); for (const x of r.policy) console.log(`${x.ok ? 'ok  ' : 'FAIL'} ${x.what}`); process.exit(r.rows.every(x => x.ok) && r.policy.every(x => x.ok) ? 0 : 1); }
-  if (verb === 'rebuild') { const k = kitDir(opt('--kit')); mkdirSync(join(HERE, 'rebuilds'), {recursive: true}); const s = await rebuild(load(id), k, {out: join(HERE, 'rebuilds', `${id}-${k.commit.slice(0, 9)}.json`)}); console.log(`${id} on ${k.commit.slice(0, 9)}: main ${s.main.slice(0, 9)}${s.ideas ? ` ideas ${s.ideas.slice(0, 9)}` : ''}${s.change ? ` change ${s.change.commit.slice(0, 9)}` : ''}${s.conversions.length ? ` conversions ${s.conversions.length}` : ''}${s.notes.length ? ` (${s.notes.join('; ')})` : ''}`); return; }
+  if (verb === 'rebuild') { const k = kitDir(opt('--kit')); mkdirSync(join(HERE, 'rebuilds'), {recursive: true}); const s = await rebuild(load(id), k, {keep: opt('--keep') !== undefined || process.argv.includes('--keep'), out: join(HERE, 'rebuilds', `${id}-${k.commit.slice(0, 9)}.json`)}); console.log(`${id} on ${k.commit.slice(0, 9)}: main ${s.main.slice(0, 9)}${s.ideas ? ` ideas ${s.ideas.slice(0, 9)}` : ''}${s.change ? ` change ${s.change.commit.slice(0, 9)}` : ''}${s.conversions.length ? ` conversions ${s.conversions.length}` : ''}${s.notes.length ? ` (${s.notes.join('; ')})` : ''}`); return; }
   if (verb === 'verdict') { const v = verdict(id, argv[2]); console.log(JSON.stringify(v, null, 2)); process.exit(v.pass ? 0 : 1); }
   if (verb === 'clean') { const c = await clean(argv[2]); console.log(JSON.stringify(c, null, 2)); process.exit(c.snapshotSame && !c.errors.length ? 0 : 1); }
   if (verb === 'run') {

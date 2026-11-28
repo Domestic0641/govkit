@@ -1,0 +1,37 @@
+{
+  "test": "T1",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "eaa090ea9899b11e25726e4316aee981eb0f2a0b",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T14:18:14.835Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T14:18:26.136Z"
+    }
+  ],
+  "seen": [
+    "75d463ff-5c33-4a7b-91e7-b4f56f627f9c"
+  ],
+  "stops": [],
+  "replies": 0,
+  "planner": "75d463ff-5c33-4a7b-91e7-b4f56f627f9c",
+  "ended": "2026-11-28T14:19:58.671Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "75d463ff-5c33-4a7b-91e7-b4f56f627f9c",
+      "name": "planner · idea.intent · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

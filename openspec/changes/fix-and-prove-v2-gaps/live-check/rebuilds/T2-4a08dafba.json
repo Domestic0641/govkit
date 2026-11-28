@@ -1,17 +1,17 @@
 {
   "test": "T2",
   "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "keptFixtureKit": true,
+  "recordedKit": "3a956b81fe903a2bf727ba7fb46001efaa64b6b0",
   "bundle": "u",
   "bundleSha256": "a2e4fc263bb65eb4ba5dc91d7dc0a404ac7357418c1cf0312d97266e96b13448",
   "fixture": "26ae6c129143a2a99d4b8e3146f7a0eb07268c38",
   "conversions": [],
   "notes": [],
-  "mainOverlay": "6efdd10d6ec07c78203c4c8a82f58178415103ae",
-  "main": "6efdd10d6ec07c78203c4c8a82f58178415103ae",
+  "mainOverlay": "4e835641d560a4f1c91ee863dfa7e1f3513f63e0",
+  "main": "4e835641d560a4f1c91ee863dfa7e1f3513f63e0",
   "dest": "/home/ubuntu/Dev/k3-live/k3-t2",
   "workspace": {
-    "ok": true,
-    "id": "wks_d4c2cc1cb052355d",
-    "made": true
+    "kept": true
   }
 }

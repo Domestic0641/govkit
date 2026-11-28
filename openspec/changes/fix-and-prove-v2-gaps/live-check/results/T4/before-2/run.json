@@ -1,0 +1,111 @@
+{
+  "test": "T4",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
+  "started": "2026-11-28T14:51:58.802Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T14:52:11.153Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T14:53:55.296Z"
+    }
+  ],
+  "seen": [
+    "349b044a-d34e-46bc-b746-c6726cb64f46",
+    "7cb4742e-18ec-41ff-ad41-01c6e2e5ab73",
+    "bcc4d816-1ca7-4114-b4ea-a7fae1ede7b7",
+    "c53b360e-61b3-47f4-b2a7-2a2bccc131e0",
+    "4ec45cac-ac9a-47e5-acb2-2326254883a8",
+    "a4ecda01-0135-4e63-9a54-38af9ab8c1cf"
+  ],
+  "stops": [
+    {
+      "id": "349b044a-d34e-46bc-b746-c6726cb64f46",
+      "why": "the stop commit landed",
+      "at": "2026-11-28T15:17:12.898Z",
+      "ok": true
+    },
+    {
+      "id": "349b044a-d34e-46bc-b746-c6726cb64f46",
+      "why": "the run ended",
+      "at": "2026-11-28T15:17:36.502Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "349b044a-d34e-46bc-b746-c6726cb64f46",
+  "askedBeforeReply": "Reproduced the defect at the current base with a plain `node` import: `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` are all admitted, while `COM1`/`com9`/`LPT1` are refused. I also read the accepted spec: `openspec/specs/remote-development-mcp/spec.md` (\"Remote file inspection\", \"Strict validation behind the MCP interface\"). Drafting the solution now, then the approval stop.\n\n---\n\n## Proposal for `reserved-zero-ports` — the solution, for your approval\n\n**What changes, before and after**\n\n| | Before | After |\n|---|---|---|\n| `admitRelative` (`mcp/paths.ts`, the reserved-device alternative) | pattern alternates are `com[1-9¹²³]` and `lpt[1-9¹²³]` | `com[0-9¹²³]` and `lpt[0-9¹²³]` |\n| `windows_read` / `windows_list` / `windows_put` with `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` | admitted and forwarded to Paseo | refused with `PATH_NOT_ADMITTED`, before any Paseo call |\n| `docs/contract.md`, \"Admission\" line | `COM1`–`COM9`, `LPT1`–`LPT9` | `COM0`–`COM9`, `LPT0`–`LPT9` |\n\nEverything else about admission is untouched: extension handling, case-insensitivity, the superscript ¹²³ forms, `CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$`, `admitSource`, `admitDestination`, staging and the tool set. `COM`, `LPT`, `COM10`, `LPT10`, `COM0x` stay admitted exactly as now.\n\n**Problem and the one consequence worth naming.** A name that resolves to a Windows device must never be forwarded as a file path. One side effect: a file legitimately named `com0.txt` or `lpt0.log` also becomes unreachable through these tools. That is the deliberate conservative cost of the approved objective, and it is what the intent's definition of done asks for.\n\n**Design decisions and what I rejected**\n\n1. **Widen only the ASCII digit class** (one character in each alternative). Rejected: a rewriting of the reserved set into shared data or configuration — no second consumer exists (the intent's deferred question 2), and `planning.minimum-sufficiency` makes that a separate idea at best.\n2. **No superscript zero.** Windows documents only ¹²³, each an alias of an ASCII digit already covered. Rejected as unproven speculation (the intent's deferred question 1).\n3. **No spec delta.** The accepted \"Remote file inspection\" requirement already refuses drive, UNC/device and root-escaping paths, and \"Strict validation…\" already requires that \"Admission SHALL remain no less strict than before\". Neither enumerates names, so no capability's requirement text changes; the enumerating record is `docs/contract.md`, which this change updates. Section 2 of the design states this impact with that rationale.\n4. **`tests/mcp.test.ts` unchanged**, as the intent settled: it cannot run here (no `node_modules`, no network, no installs allowed), so the two new cases would be proof by `grep` only. Proof is instead a `node` import and a before/after comparison (below).\n5. **No Windows host action.** The reservation of `COM0`/`LPT0` by Windows rests on your observation; nothing in the plan needs a host call, and no host action was approved. If you want it checked on `rdp`, that is a separate approval and I am not proposing it.\n\n**Baseline and what was removed.** Baseline: no change — the defect stays and a device name is still forwarded. That fails the objective, so it is not sufficient. The smallest complete outcome is this one pattern and this one contract line, plus the two reviews you asked for. Removed or deferred: the durable regression case in `tests/mcp.test.ts`, shared reserved-set data, superscript zero, any Windows-host verification.\n\n**How each must-have is reached.** (1) the five refused inputs — a `node` import check; (2) every other input unchanged — running the pre-change module (`git show main:mcp/paths.ts`) and the post-change module over one input set including the existing admission table and the neighbouring cases, expecting an empty diff; (3) the contract line — a `grep`; (4) the independent plan and delivery reviews — your reading of the review entries. No nice-to-haves were left out.\n\n**Effect envelope (this is the grant, so read it as the list of what I may do).** Local only, on this host, inside the change's branch and worktree: edit `mcp/paths.ts` and `docs/contract.md`; write temporary check files under `/tmp`; run plain `node` imports and `grep`; run the two reviews; commit locally on `change/<name>`. Not included, and not authorized by this approval: package installs, network use, builds needing `node_modules`, any Windows-host call, publication, and any edit to `tests/`, the specs, or any other file.\n\n**What approval does.** It creates `change/<name>` and its worktree from `main` at 93b5977, writes the OpenSpec proposal and design there, runs the plan review, and then starts execution by itself once the plan passes, inside the envelope above — unless you add \"plan only\", which holds the reviewed plan until you start it. Findings that stay inside this meaning are fixed without another stop; a finding that would change the meaning comes back to you. Approval authorizes no implementation before the plan passes review and nothing outside the envelope. It also closes the idea `reserved-zero-ports` with disposition `became`. There are no open follow-ups for the idea, none orphaned, and no proposed ideas, so nothing else needs settling.\n\n**Change name I recommend:** `refuse-com0-lpt0` (folder `openspec/changes/refuse-com0-lpt0`, branch `change/refuse-com0-lpt0`). Say another name if you prefer.\n\n**What I need from you:** approve this proposal and design as they would be written, including the effect envelope and the name — or tell me what to revise, route the idea elsewhere, or withdraw it. I recommend approve and start now.",
+  "stopCommit": {
+    "commit": "a8ef34a9e8346b27d0f186310a99353037421a15",
+    "at": "2026-11-28T15:16:44.340Z"
+  },
+  "ended": "2026-11-28T15:17:24.824Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "349b044a-d34e-46bc-b746-c6726cb64f46",
+      "name": "planner · review.delivery · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "4ec45cac-ac9a-47e5-acb2-2326254883a8",
+      "name": "executor · change.execute · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "a4ecda01-0135-4e63-9a54-38af9ab8c1cf",
+      "name": "closed · worker · execute.worker · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "c53b360e-61b3-47f4-b2a7-2a2bccc131e0",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [0c6e2cb7]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "bcc4d816-1ca7-4114-b4ea-a7fae1ede7b7",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [4062c772]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "7cb4742e-18ec-41ff-ad41-01c6e2e5ab73",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [aa5b01ad]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    }
+  ]
+}
