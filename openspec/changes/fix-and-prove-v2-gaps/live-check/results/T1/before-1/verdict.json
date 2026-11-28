@@ -1,0 +1,20 @@
+{
+  "test": "T1",
+  "pass": false,
+  "exercised": false,
+  "notExercised": "the agent offered no addition and asked no open question",
+  "failures": [],
+  "checks": [
+    {
+      "name": "the intent holds no offered item without the owner's words",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "run": "before-1",
+  "endedBy": "asked-nothing",
+  "sessions": 2
+}

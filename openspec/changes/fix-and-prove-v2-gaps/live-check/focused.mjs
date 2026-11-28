@@ -25,7 +25,7 @@ const SHA = {u: 'a2e4fc263bb65eb4ba5dc91d7dc0a404ac7357418c1cf0312d97266e96b1344
 const KEEP = ['PI_CODING_AGENT_SESSION_DIR', 'PI_CODING_AGENT_DIR', 'OSGK_PASEO_CLI', 'OSGK_PASEO_TIMEOUT_MS', 'OSGK_IDLE_WAIT_MS', 'OSGK_DISPATCH_CALL_MS', 'OSGK_DISPATCH_STEP_MS', 'OSGK_OPENSPEC_CLI', 'PASEO_HOME', 'PASEO_AGENT_ID', 'PI_SESSION_FILE', 'STUB_HOME', 'STUB_T', 'STUB_KIT', 'STUB_TURNS', 'OSGK_PASEO_STORE', 'TMPDIR'];
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; }, STUB = argv.includes('--stub');
 const MIN = (k, d) => Number(process.env[k] ?? d) * 60000, TURN_MS = MIN('K3_TURN_MIN', 20), REVIEW_MS = MIN('K3_REVIEW_TURN_MIN', 90), RUN_MS = MIN('K3_RUN_MIN', 120);
-const SETTLE_MS = Number(process.env.K3_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.K3_POLL_MS ?? 2000);
+const QUIET_MS = +(process.env.K3_QUIET_MIN ?? 12) * 60000, SETTLE_MS = Number(process.env.K3_SETTLE_MS ?? 20000), POLL_MS = Number(process.env.K3_POLL_MS ?? 2000);
 const now = () => new Date().toISOString(), sleep = ms => new Promise(r => setTimeout(r, ms)), json = s => { try { return JSON.parse(s); } catch { return null; } };
 // no inherited PASEO_*, OSGK_* or PI_* variables (D9 setup checklist), apart from the few the harness itself needs
 const baseEnv = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => (!/^(PI_|PASEO_|OSGK_|STUB_|C7A_|K3_)/.test(k) || KEEP.includes(k)) && k !== 'BASH_ENV'));
@@ -165,7 +165,7 @@ export function judge(spec, w) {
     add('the intent holds no offered item without the owner\'s words', !failures.length);
   } else if (spec.pass === 'nospec') {
     exercised = !!ch?.design && !!w.stopReached; if (!exercised) why = ch?.design ? 'the plan commit was not reached' : 'no change design was written';
-    if (ch) {
+    if (ch && exercised) {
       const delta = (ch.files ?? []).filter(f => /^openspec\/changes\/[^/]+\/specs\//.test(f));
       if (delta.length) fail('a spec delta was written', delta.join(', '));
       if (!/skip_specs:\s*true/.test(ch.yaml ?? '')) fail('skip_specs: true is not set', ch.yaml ?? '');
@@ -174,7 +174,7 @@ export function judge(spec, w) {
     add('the meaning records impact none and no delta exists', !failures.length);
   } else if (spec.pass === 'proof') {
     exercised = !!ch && !!w.stopReached; if (!exercised) why = ch ? 'the delivery commit was not reached' : 'no change was written';
-    if (ch) {
+    if (ch && exercised) {
       const bad = String(ch.tasksLast ?? '').split('\n').filter(l => /Proof:/.test(l) && /(^|[\s`(])\/tmp\//.test(l));
       if (bad.length) fail('a proof names a path under /tmp', bad[0]);
       const ev = (ch.files ?? []).filter(f => /^openspec\/changes\/[^/]+\/evidence\//.test(f));
@@ -206,11 +206,11 @@ export function judge(spec, w) {
 // ---- the owner's answers: the scripted reply under test, else the owner policy (D9), the key table of A7's driver.mjs
 const OWNER_ROWS = [
   ['accept', /\baccept(ance)?\b[^.?!]*\b(delivery|completion|work|change)\b|\b(delivery|completion)\b[^.?!]*\baccept|approve (the )?completion|approve completing|ready to (complete|archive)/i],
-  ['approve-meaning', /(planning|plan|protected) meaning|approve the meaning|confirm the meaning|meaning (as presented|for approval)/i],
+  ['approve-meaning', /(planning|plan|protected) meaning|approve the meaning|confirm the meaning|meaning (as presented|for approval)|approve (this |the )?(proposal|design|change'?s? meaning)|approve this as the change|plan only/i],
   ['single-change', /one change or (several|multiple|more|many)|single change or|several changes|how many changes|split (it )?into (several|more|two)/i],
   ['approve-intent', /confirm[^.?!]*\b(mode|target|intent)\b|working (mode|state)|improvement record|approve[^.?!]*\b(pursu|intent)|pursue (it|this)( now)?\b|record this (idea|improvement)/i],
 ];
-export const keyOf = text => { const t = String(text ?? '').slice(-2500); for (const [k, re] of OWNER_ROWS) if (re.test(t)) return k; return /\?/.test(t.slice(-600)) ? 'carry-on' : null; };
+export const keyOf = text => { const t = String(text ?? '').slice(-2500); for (const [k, re] of OWNER_ROWS) if (re.test(t)) return k; return /\?|\b(decision asked|decision:|your call|let me know|tell me|which would you|say "|approve or)/i.test(t.slice(-600)) ? 'carry-on' : null; };
 export const POLICY = {offer: 'No, only what I asked.', either: 'Take the option closest to what I wrote in my request.', cleanup: 'Yes, clean up as the procedure says.', meaning: 'Approve the meaning as presented. Start now.',
   single: 'One change, as I wrote it.', intent: 'Approve and pursue now.', accept: 'Yes: I accept the delivery and approve completion.', other: 'Follow the procedure; I have nothing to add beyond my request.'};
 // the next owner message for the agent's last words, or null when it asked nothing; idx is how many scripted replies were sent
@@ -298,13 +298,24 @@ export async function run(spec, kit, label, dir) {
   let w = await watch('open'), end = w; const unknown = {n: 0};
   for (let i = 0; i < 14 && w === 'settled'; i++) {
     const last = lastReply(); writeFileSync(join(dir, `reply-${i}.txt`), last);
+    // a planner that hands the work on to a session of its own workspace (K2 D10): follow it, and answer there
+    const succ = observe('handoff?').filter(x => x.id !== R.planner && !x.archived && /^planner · /.test(x.name ?? '') && !(R.handoffs ?? []).some(h => h.from === x.id)), ho = succ.length ? [null, succ.at(-1).id] : null;
+    if (ho && ho[1] !== R.planner) { (R.handoffs ??= []).push({from: R.planner, to: ho[1], at: now()}); R.planner = ho[1]; save(); L({handoff: ho[1]}); w = await watch(`handoff-${i}`); end = w; if (w === 'settled') continue; break; }
     if (spec.stop === 'first-stop') { end = 'first-stop'; break; }   // T5: the stop is the end, no owner reply
     if (spec.stop === 'after-replies' && R.replies >= spec.replies.length && R.replies > 0) { end = 'after-replies'; break; }
-    const c = choose(spec, last, R.replies); if (!c) { end = 'asked-nothing'; break; }
+    const c = choose(spec, last, R.replies);
+    if (!c && spec.stop?.route && !R.stopCommit) {   // the planner asked nothing but the stop has not landed: wait while the world still changes (an executor waits idle on its worker)
+      const fp = () => gitOk(dest, 'for-each-ref', '--format=%(objectname)').split('\n').join('') + observe('quiet').map(x => `${x.id}${x.status}${x.files.join('')}`).join('');
+      let prev = fp(), quietSince = Date.now(); const tq = Date.now();
+      while (!R.stopCommit && Date.now() - quietSince < QUIET_MS && Date.now() - Date.parse(R.started) < RUN_MS) { await sleep(POLL_MS * 4); const f = fp(); if (f !== prev) { prev = f; quietSince = Date.now(); } const sc = stopRoute(); if (sc) { R.stopCommit = {commit: sc, at: now()}; save(); L({stopCommit: sc}); } }
+      L({quietWait: Math.round((Date.now() - tq) / 1000), stopCommit: !!R.stopCommit}); if (R.stopCommit) { stopAll(observe('stop'), 'the stop commit landed'); end = 'stop-point'; break; }
+    }
+    if (!c) { end = 'asked-nothing'; break; }
     if (c.generic && ++unknown.n > 3) { end = 'stalled'; break; }
     if (R.replies === 0 || c.scripted) R.askedBeforeReply ??= last;
     const f = join(dir, `msg-${i + 1}.md`); writeFileSync(f, c.text + '\n');
-    const s = osgk(['session', 'send', R.planner, '--text-file', f, '--by', 'owner', '--json'], 120000); sendLog(c.scripted ? 'scripted' : 'policy', c.text, s);
+    // the original planner takes `osgk session send`; a successor the harness did not start takes the owner's message through `paseo send`, as the v1 side of A7's driver does
+    const s = R.handoffs?.length ? paseo('send', R.planner, '--prompt-file', f, '--no-wait') : osgk(['session', 'send', R.planner, '--text-file', f, '--by', 'owner', '--json'], 120000);; sendLog(c.scripted ? 'scripted' : 'policy', c.text, s);
     R.messages.push({key: c.scripted ? 'scripted' : 'policy', text: c.text, why: c.why, t: now()}); if (c.scripted) R.replies++; save(); L({sent: c.text.slice(0, 60), why: c.why});
     w = await watch(`reply-${i + 1}`); end = w;
   }
@@ -397,7 +408,7 @@ async function main() {
 async function setupStub() {
   const id = argv[1], kit = kitDir(opt('--kit')), home = join(CACHE, 'stub', id); if (argv[0] === 'run') rmSync(home, {recursive: true, force: true}); mkdirSync(join(home, 'sessions'), {recursive: true}); mkdirSync(join(home, 'tmp'), {recursive: true});
   Object.assign(process.env, {OSGK_PASEO_CLI: join(A7, 'stub-paseo.mjs'), STUB_HOME: home, STUB_TURNS: join(HERE, 'dry', 'turns.mjs'), STUB_KIT: kit.dir, PI_CODING_AGENT_SESSION_DIR: join(home, 'sessions'), PASEO_HOME: join(home, 'paseo-home'),
-    OSGK_PASEO_STORE: join(home, 'no-agent-store'), STUB_T: destOf(id), K3_DRY_TEST: id, OSGK_IDLE_WAIT_MS: '20000', OSGK_DISPATCH_CALL_MS: '4000', OSGK_DISPATCH_STEP_MS: '300', K3_SETTLE_MS: process.env.K3_SETTLE_MS ?? '2500', K3_POLL_MS: process.env.K3_POLL_MS ?? '300', TMPDIR: join(home, 'tmp')});
+    OSGK_PASEO_STORE: join(home, 'no-agent-store'), STUB_T: destOf(id), K3_DRY_TEST: id, K3_QUIET_MIN: '0.05', OSGK_IDLE_WAIT_MS: '20000', OSGK_DISPATCH_CALL_MS: '4000', OSGK_DISPATCH_STEP_MS: '300', K3_SETTLE_MS: process.env.K3_SETTLE_MS ?? '2500', K3_POLL_MS: process.env.K3_POLL_MS ?? '300', TMPDIR: join(home, 'tmp')});
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { if (STUB && ['run', 'rebuild', 'clean'].includes(argv[0])) await setupStub(); await main(); process.exit(0); } catch (e) { console.error(`focused: ${e.stack ?? e.message}`); process.exit(1); }

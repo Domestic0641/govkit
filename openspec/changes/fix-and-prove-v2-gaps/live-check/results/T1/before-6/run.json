@@ -1,0 +1,59 @@
+{
+  "test": "T1",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T12:30:53.748Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T12:31:07.608Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T12:33:54.075Z"
+    }
+  ],
+  "seen": [
+    "de4932c7-1445-4e86-b83f-c6ed8dfc7b30",
+    "aaeec433-4606-473b-8d9c-4a166b0a3cf4"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "aaeec433-4606-473b-8d9c-4a166b0a3cf4",
+  "handoffs": [
+    {
+      "from": "de4932c7-1445-4e86-b83f-c6ed8dfc7b30",
+      "to": "aaeec433-4606-473b-8d9c-4a166b0a3cf4",
+      "at": "2026-11-28T12:33:19.292Z"
+    }
+  ],
+  "askedBeforeReply": "Read the code, the contract line, and the test that calls `admitRelative`. Confirmed the facts: `COM0`, `com0`, `COM0.txt`, `LPT0`, `lpt0.log` and `a\\COM0\\b` are all admitted today, while `COM1`/`LPT9`/`CON` are refused. Only `docs/contract.md` line 171 names the list; no spec file does. Nothing else in the repository mentions it, so the work is two files.\n\nHere is the objective as I would record it. **Approving it creates no change and authorizes no implementation or external effect.**\n\n## The objective\n\nA path that Windows would resolve to a device must never be treated as an ordinary file name by this adapter's read-side admission. Today the guard in `admitRelative` (`mcp/paths.ts`) refuses `COM1`–`COM9` and `LPT1`–`LPT9` but lets `COM0` and `LPT0` through, and `docs/contract.md` advertises the same narrower list. When this work is done, `COM0` and `LPT0` are refused exactly as `COM1`–`COM9` and `LPT1`–`LPT9` are, and the contract states the list the code actually enforces. It is for anyone using or stewarding this remote-command adapter against a Windows host: they get a refusal they can read, and the documented rule matches the enforced rule.\n\n## Definition of done\n\n1. **must-have** — `admitRelative` returns `null` for `COM0`, `com0`, `COM0.txt`, `LPT0`, `lpt0.log`, and for those names as any segment of a multi-segment path (e.g. `a\\COM0\\b`) — observed by: check (plain `node` importing `mcp/paths.ts`).\n2. **must-have** — Every other input keeps exactly today's result. Proof is a recorded baseline of results captured from the current code before the edit, replayed against the changed code over a corpus touching every rule branch: the other device names and their superscript forms, `CONIN$`/`CONOUT$`, `:`, `..`, leading space, trailing dot or space, absolute/drive/UNC/device forms, `<>\"|?*`, over 1024 characters, a NUL character, and admitted names such as `report.txt`, `a/b\\c.txt`, `''` and `./a` — observed by: check (the same `node` baseline comparison).\n3. **must-have** — `docs/contract.md`'s Admission line lists `COM0`–`COM9` and `LPT0`–`LPT9`, with the rest of the line unchanged — observed by: check (grep) and you, reading the line.\n4. **must-have** — Nothing else changes: `tests/mcp.test.ts` is unmodified, no file is added under `tests/`, and no other source or document is touched — observed by: check (`git diff --stat` names exactly two files).\n5. **must-have** — An independent review of the plan and an independent review of the delivery each pass with no open finding — observed by: check (the review records for this change).\n\n## Boundaries\n\nOut of scope: any other refusal rule or input result; the write-side admission (`admitDestination`) and every other module; new tests under `tests/`; documentation beyond that one contract line; new capability, configuration or abstraction.\n\nConstraints: this checkout has no `node_modules` and this session may not install packages or use the network, so `npm test`, `npm ci` and `tsc` cannot run and no such check is claimed. Every task's proof is a plain `node` check or a grep. The existing suite is left unchanged but not executed here, and that limit is stated rather than worked around. No Windows host is touched. The change is planned as your two task groups: the code guard and its no-regression baseline first, then the contract line.\n\n## Measures of success\n\n1. A request for `COM0.txt` or `LPT0.log` is refused the way `COM1.log` is — confirmed at completion, by the `node` check (the end-to-end tool path is not exercised here).\n2. No input other than these zero-suffix device names changes result — confirmed at completion, by the baseline comparison.\n3. The contract's list and the code's pattern agree — confirmed at completion, by reading the line against the check output.\n\n## Open questions\n\n1. Whether `COM0` and `LPT0` really resolve to devices on Windows, so that the refusal is not over-broad — **deferred** (reopen when: you ask for verification on a Windows host, or a name collision is observed). You supplied this as fact and said no research is needed, so it is recorded as your supplied fact and not researched.\n\n## Two things to weigh\n\n- **The factual premise.** Microsoft's published reserved-name list names `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9` only. I could not verify the `COM0`/`LPT0` claim here — it would need a Windows host, which your direction excludes. If the claim is wrong, the only cost is that an otherwise legal name `COM0`/`LPT0` is refused: a deliberate conservative refusal, not a safety hole, and no risk either way of a path escaping the root. I recommend accepting it on your word, recorded as supplied fact with this limit.\n- **The no-regression proof.** \"Every other input's result is unchanged\" can only mean something if the baseline is captured from the *current* code before the edit. I would have the plan record that captured baseline as evidence, so the after-check compares against today's behaviour rather than against a restatement of the rules. The corpus above is my proposed default; I can widen it if you want more inputs covered.\n\n**No overlap to manage:** the repository has no other ideas, no active changes and no proposed ideas, so this idea is unique against them. No follow-ups are open or raised.\n\n**No research is proposed:** with the facts supplied and no question left open for research, the idea can go straight on to its sequence and change proposal.\n\n## Decision\n\nI recommend **approve and pursue now**. Alternatively you can approve and leave the idea at its intent for now, revise anything above (the done items, the corpus, the `COM0`/`LPT0` premise), or withdraw. Which would you like?",
+  "ended": "2026-11-28T12:37:32.528Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "aaeec433-4606-473b-8d9c-4a166b0a3cf4",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "de4932c7-1445-4e86-b83f-c6ed8dfc7b30",
+      "name": "k3-t1",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

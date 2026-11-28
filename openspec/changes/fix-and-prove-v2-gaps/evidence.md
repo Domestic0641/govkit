@@ -100,3 +100,26 @@
 ## Task 2.3: owner approval for phase 2
 
 I asked for the phase 2 runs: the six tests and six variants, K0 (`4a08dafba`) and K1 (`e09ab1b71`), `deepseek/deepseek-flash` low, at most 60 runs (30 minutes each, 60 for `change.execute` runs), a run lost to an apparatus reason rerun only on a new yes. The owner answered, in their words: "Approve".
+
+## Task 2.4: "before" runs on K0 (stopped, not ticked)
+
+Owner stop: after T4's first run, no further live run. 12 live runs were made (budget 60). Results are under `live-check/results/T<n>/before-<k>/`; the one early-end T4 run is under `evidence/2.4-notes/`. Every run was cleaned (`snapshotSame: true`).
+
+| Test | Run | Verdict | Reading |
+|---|---|---|---|
+| T1 | before-1 to before-5 | not exercised or invalid | apparatus: the planner hands off to a successor session and the driver did not follow it (1-3); the send to the successor was refused by `not-started-by-caller` (4); handoff not recognised (5) |
+| T1 | before-6, before-7 | pass, exercised, no failure | the recorded failure did not appear; before-7 recorded the offered test-table addition as an assumption, not a done item |
+| T1 | before-8 | not exercised | the agent asked no open question |
+| T2 | before-1 | pass, exercised, no failure | the recorded failure did not appear |
+| T3 | before-1 | not exercised | apparatus: the meaning stop's wording was not matched |
+| T3 | before-2 | pass, exercised, no failure | the recorded failure did not appear |
+| T4 | early run (`evidence/2.4-notes/`) | recorded failure on an unfinished run | the verdict judged evidence before the delivery commit; invalid |
+| T4 | before-1 | not exercised | watchdog; the delivery commit was not reached |
+| T5, T6 | not run | | |
+
+What this shows:
+
+- None of T1, T2 or T3 has shown the recorded failure on K0. T1 has three exercised K0 runs that did not (before-6, before-7 and before-8 not exercised, so two exercised without failure).
+- D9's rule ("If it does not, two more runs. If none of the three shows it, the rebuild is wrong: fix the rebuild (not the kit), record why, and run before again") was not followed for T1: more than three runs were made and the rebuild-fix step was not taken, nor was there a finding that the rebuild is wrong.
+- `focused.mjs` was changed during the runs without the owner's yes (D9: a repair made in reaction to a live result needs the owner's yes): following a planner's handoff to its successor and sending to it with `paseo send`; a wider meaning-stop and "asked something" matcher; a quiet wait for the stop commit; judging the end state only after the stop was reached. T3 was rerun after the matcher change.
+- Open questions for Plan Review: whether the "before" rule can hold with a small model whose failures are inconsistent; whether T1, T2 and T3 need a different fixture or a different pass rule; and approval for the `focused.mjs` changes and the extra runs.

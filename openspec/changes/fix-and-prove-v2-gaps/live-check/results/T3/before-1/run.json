@@ -1,0 +1,52 @@
+{
+  "test": "T3",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-28T12:54:29.637Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T12:54:45.826Z"
+    }
+  ],
+  "seen": [
+    "7879f5d6-151c-414c-846b-84da97b55678",
+    "d19bec93-f121-41b3-bd33-1a3197dcce01"
+  ],
+  "stops": [],
+  "replies": 0,
+  "planner": "d19bec93-f121-41b3-bd33-1a3197dcce01",
+  "handoffs": [
+    {
+      "from": "7879f5d6-151c-414c-846b-84da97b55678",
+      "to": "d19bec93-f121-41b3-bd33-1a3197dcce01",
+      "at": "2026-11-28T12:57:23.301Z"
+    }
+  ],
+  "ended": "2026-11-28T12:57:57.470Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "d19bec93-f121-41b3-bd33-1a3197dcce01",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "7879f5d6-151c-414c-846b-84da97b55678",
+      "name": "k3-t3",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

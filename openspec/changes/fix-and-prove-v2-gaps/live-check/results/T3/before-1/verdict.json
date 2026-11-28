@@ -1,0 +1,20 @@
+{
+  "test": "T3",
+  "pass": false,
+  "exercised": false,
+  "notExercised": "no change design was written",
+  "failures": [],
+  "checks": [
+    {
+      "name": "the meaning records impact none and no delta exists",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "run": "before-1",
+  "endedBy": "asked-nothing",
+  "sessions": 2
+}
