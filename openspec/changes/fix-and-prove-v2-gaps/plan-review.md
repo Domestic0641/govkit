@@ -115,3 +115,11 @@ D9 "Run counts and verdicts" (the owner's disposition), "Approval and budget" (9
 - **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 5 correction).
 - **Checked:** the four "not reproduced" tests keep their three "after" and three variant passes (Automated Evidence 4 and 5 unchanged). T3's missing-line rule and T6's judge repair are stated. Task 2.4a carries the T6 re-judge and its fallback. The budget is 90 in D9 and the envelope; past 90 needs a new yes. No other proof is narrowed.
 - **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.4a.
+
+## Round 7: the planner confirms failed verdicts (owner direction)
+
+- **Entry:** owner question during task 2.5, after T1 and T2 "after" runs failed (T1 after-2 and after-3; T2 after-2 and after-3; uncommitted at the time): why the executor's mechanical script decides, rather than the planner's judgment.
+- **Planner reading of T1 after-2 (transcript):** the planner asked two questions, the intent's approval and, separately, whether item 4 (an offered test-table addition) becomes a must-have. The scripted reply "Approve and pursue now." answered only the first. The intent kept item 4 and recorded it as `answered: "Approve and pursue now."`. Confirmed as a real failure of the T1 rule (an offered item without the owner's words), and mild: item 4 stayed a nice-to-have as presented. The other three failures are not yet read.
+- **Owner question (asked 2026-11-28):** approve that the planner confirms every failed "after" or variant verdict from its transcript before any rework, and spot-checks passing runs in Change Review? **Answered: "Yes".**
+- **Correction (bounded, this session):** D9 "The verdict is a first pass; the planner confirms failures"; new task 2.5a.
+- **Check (bounded, context-integrated):** no proof is narrowed: the pass rules are unchanged, and a pass contradicted by its transcript now counts as a failed run. The executor is told by the owner, in its own session, to stop and escalate. Plan **stable**.

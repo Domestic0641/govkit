@@ -405,8 +405,16 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
-- **A failed after or variant run** sends that fix back to phase 1. After the
-  fix, that test runs again in full ("before" excepted), and every other test
+- **The verdict is a first pass; the planner confirms failures.** The
+  scoring script's verdict is the first pass. A failed "after" or variant
+  verdict is final only after the planner has read that run's transcript
+  and confirmed the failure. The executor makes no rework on an
+  unconfirmed failure: it commits the results and escalates to Plan Review.
+  In Change Review the planner also reads a sample of passing runs' transcripts,
+  at least one per test, and a pass the transcript contradicts is treated as
+  a failed run. (Owner's yes, Plan Review round 7.)
+- **A failed after or variant run**, once confirmed, sends that fix back to
+  phase 1. After the fix, that test runs again in full ("before" excepted), and every other test
   whose fix shares a changed file runs its "after" runs again.
 
 ### The variants
