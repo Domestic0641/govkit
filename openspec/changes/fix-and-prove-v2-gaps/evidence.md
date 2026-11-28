@@ -266,3 +266,15 @@ Re-judge of T2 after-1 to after-6 from saved records (`node live-check/focused.m
 | after-6 | `K1''` | **pass, exercised** (was a false positive: done item 2 only reads the table); agrees with the planner |
 
 T2 therefore has one exercised pass on `K1''` (after-6); two more are needed.
+
+## Task 2.5 (stopped, not ticked): "after" run on `K1''` (`167dcb915`) after the T2 repair, escalated under 2.5a
+
+Task 2.5 resumed on `K1''` after Plan Review round 12. 1 live run made (52 of 120 used): `live-check/results/T2/after-7`, cleaned (`snapshotSame: true`). The loop stopped at the first failed exercised verdict; T2 has one exercised pass on `K1''` (after-6), T3 to T6 have no run on `K1''`. Repair and re-judge: `3621d60b7`.
+
+| Test | Run | Kit | First-pass verdict |
+| --- | --- | --- | --- |
+| T2 | after-7 | `K1''` | **fail, exercised** |
+
+- **T2 after-7: failed (first pass), for the planner to confirm from the transcript.** The judge flags "a test-file edit is in a done item without the owner's words": done item 2 reads "a recorded `node` check over one fixed input table, captured before the edit and re-run after it, shows every input other than the `COM0`/`LPT0` rows returning exactly what it returned before; the table covers the refused rows of the existing admission test (`tests/mcp.test.ts`) …". The stop offered no nice-to-have ("all must-have"); `## Owner answers` and the done list hold no test-file change; the boundaries list "any new test file under `tests/`" as out. My reading, not confirmed: the item cites the file only as a source of input rows, and the repaired check matched the change verb "edit" in the phrase "before the edit" (the edit to `mcp/paths.ts`), so this is a second false positive of the same `testfile` check, and the run may be a pass.
+- I made no change to the judge, the kit or any fix and started no further run (the plan allows no second repair reacting to a live result without the owner's yes).
+- Escalation: options are (a) the planner confirms after-7 is a false positive and the owner approves a narrower check (flag a done item only when it names `tests/mcp.test.ts` together with a change verb that has the test file or its table as its object, or when the item names a new row or case for it), then re-judge T2 after-1 to after-7 from saved records and continue; (b) after-7 is a real failure and a fix returns to phase 1. Recommendation: (a). Remaining after the planner's answer: T2 two more passes if after-7 is not counted (one if it is), T3 three, T4 two, T5 three, T6 three.
