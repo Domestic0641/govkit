@@ -214,3 +214,9 @@ D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live 
 ### Owner question (asked 2026-11-28)
 
 1. Approve the repair of T2's test-file check (flag only a done item that changes a test file), the re-judge of T2's saved runs with no new run, and continuing task 2.5?
+
+### Owner answer (2026-11-28)
+
+1. answered: "Yes". The T2 test-file check repair, the re-judge of T2 after-1 to after-6 from saved records with no new run, and continuing task 2.5 on `K1''`.
+
+**Correction (bounded):** D9 "The judge for T1 and T2" gains the test-file sentence. **Check:** the pass rule is unchanged; only a reading of an existing file stops counting as an edit. Plan **stable**; Change Execute resumes at task 2.5.

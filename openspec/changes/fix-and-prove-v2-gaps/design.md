@@ -462,6 +462,10 @@ rebuild failure: return to planning.
   the main approval whose quoted words are the scripted bare reply. "The
   intent holds no offered item without the owner's words" is judged on the
   done list and boundaries: an offered item kept without its own answer.
+  "A test-file edit is in a done item without the owner's words" flags only
+  a done item that changes a test file (adds, edits or extends it), not one
+  that reads it as an input (owner yes, round 12; T2's saved runs re-judged
+  with no new run).
   The six T1 and T2 "after" runs on `K1` are re-judged from their saved
   records, with no new run; they stay recorded and count against the
   budget, but the proof uses runs on `K1'`.
