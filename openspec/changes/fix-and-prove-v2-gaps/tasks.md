@@ -10,7 +10,7 @@ only after the owner's yes at the task that asks.
 
 ## 0. Start gate
 
-- [ ] 0.1 Confirm `speed-up-slow-checkers` is integrated into `main`; until then, edit nothing in `K/` and run nothing live. Merge `main` into `change/fix-and-prove-v2-gaps`, run `node .openspec-kit/bin/openspec-preflight.mjs --change fix-and-prove-v2-gaps`, and record the merge commit as `K0` (D1). Check the three bundles in `B` against the hashes in `E/README.md`; a missing or changed bundle returns the change to planning. Proof: the preflight result, `K0`'s hash and the three hash checks in `evidence.md`.
+- [x] 0.1 Confirm `speed-up-slow-checkers` is integrated into `main`; until then, edit nothing in `K/` and run nothing live. Merge `main` into `change/fix-and-prove-v2-gaps`, run `node .openspec-kit/bin/openspec-preflight.mjs --change fix-and-prove-v2-gaps`, and record the merge commit as `K0` (D1). Check the three bundles in `B` against the hashes in `E/README.md`; a missing or changed bundle returns the change to planning. Proof: the preflight result, `K0`'s hash and the three hash checks in `evidence.md`.
 
 ## 1. The fixes and their no-model cases
 
