@@ -1,0 +1,17 @@
+{
+  "test": "T1",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "bundle": "u-l1",
+  "bundleSha256": "64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e",
+  "fixture": "d46645c7915703ae79aba82cd94683317befd3f1",
+  "conversions": [],
+  "notes": [],
+  "mainOverlay": "73c39f4b512c85d41e112693015a7a3cd537bfbe",
+  "main": "73c39f4b512c85d41e112693015a7a3cd537bfbe",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "workspace": {
+    "ok": true,
+    "id": "wks_765f7650c3b21cf3",
+    "made": true
+  }
+}

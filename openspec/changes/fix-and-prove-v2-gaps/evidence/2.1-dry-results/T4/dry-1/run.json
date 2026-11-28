@@ -1,0 +1,55 @@
+{
+  "test": "T4",
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "label": "dry",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
+  "started": "2026-11-28T06:23:28.989Z",
+  "closedEarlier": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "executor",
+      "stop": true,
+      "archive": true
+    }
+  ],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T06:23:29.655Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T06:23:52.671Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Carry on as the procedure says; you have what you need from me for this step.",
+      "why": "scripted reply 2 at a stop of kind carry-on",
+      "t": "2026-11-28T06:24:15.674Z"
+    }
+  ],
+  "seen": [
+    "00000000-0000-4000-8000-000000000002"
+  ],
+  "stops": [],
+  "replies": 2,
+  "planner": "00000000-0000-4000-8000-000000000002",
+  "askedBeforeReply": "The meaning of the change is written. Do you approve the meaning as presented?",
+  "ended": "2026-11-28T06:24:38.317Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "k3-t4",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

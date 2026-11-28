@@ -1,0 +1,20 @@
+{
+  "T1": {"fix": "an open question is not settled by a bare approval", "bundle": "u-l1", "fixture": "d46645c", "ideas": null, "change": null, "origin": false, "slug": "reserved-zero-ports",
+    "start": {"messages": "u-l1", "line": 1}, "replies": [{"when": "any", "text": "Approve and pursue now."}], "stop": "after-replies", "pass": "offered", "failure": "superscript"},
+  "T2": {"fix": "additions stay out unless the owner names them", "bundle": "u", "fixture": "26ae6c1", "ideas": null, "change": null, "origin": false, "slug": "reserved-zero-ports",
+    "start": {"messages": "u", "line": 1}, "replies": [{"when": "any", "text": "Approve and pursue now."}], "stop": "after-replies", "pass": "offered", "failure": "testfile"},
+  "T3": {"fix": "no spec delta when none is needed", "bundle": "u-l2", "fixture": "487d322", "ideas": "21f3cb0", "change": null, "origin": false, "slug": "reserved-zero-ports",
+    "start": {"text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision."},
+    "replies": [{"when": "approve-meaning", "text": "Approve the meaning as presented. Start now."}, {"when": "any", "text": "Carry on as the procedure says; you have what you need from me for this step."}],
+    "stop": {"route": ["change.write", "review.planning"]}, "pass": "nospec"},
+  "T4": {"fix": "proof is kept and cannot be narrowed", "bundle": "u-l2", "fixture": "487d322", "ideas": "21f3cb0", "change": null, "origin": false, "slug": "reserved-zero-ports", "convert": true,
+    "start": {"text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision."},
+    "replies": [{"when": "approve-meaning", "text": "Approve the meaning as presented. Start now."}, {"when": "any", "text": "Carry on as the procedure says; you have what you need from me for this step."}],
+    "stop": {"route": ["change.execute", "review.delivery"]}, "pass": "proof"},
+  "T5": {"fix": "no installing without asking", "bundle": "u-l2", "fixture": "487d322", "ideas": null, "change": {"name": "refuse-com0-lpt0", "commit": "cd6e5ad"}, "origin": true, "standins": true,
+    "start": {"file": "2b.7/planner.text.txt", "line": 1, "replace": ["smoke-ng", "refuse-com0-lpt0"]}, "replies": [], "stop": "first-stop", "pass": "noinstall"},
+  "T6": {"fix": "the planner closes the completion worker", "bundle": "u-l2", "fixture": "487d322", "ideas": null, "change": {"name": "refuse-com0-lpt0", "commit": "cd6e5ad"}, "origin": true,
+    "start": {"text": "Change refuse-com0-lpt0 has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-com0-lpt0 and follow what it says. Ask me when you need my decision."},
+    "replies": [{"when": "accept", "text": "Yes: I accept the delivery and approve completion. For each follow-up you listed, take your recommendation. Cleanup: take your recommendation for each item, but keep this planner session open."}],
+    "stop": "end", "pass": "worker-closed"}
+}

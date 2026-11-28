@@ -1,0 +1,20 @@
+{
+  "closed": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "stop": true,
+      "archive": true
+    }
+  ],
+  "removed": {
+    "workspaces": [],
+    "worktrees": [],
+    "paseoFolders": [],
+    "branches": [],
+    "originRefs": []
+  },
+  "errors": [],
+  "tipsMoved": [],
+  "left": {},
+  "snapshotSame": true
+}

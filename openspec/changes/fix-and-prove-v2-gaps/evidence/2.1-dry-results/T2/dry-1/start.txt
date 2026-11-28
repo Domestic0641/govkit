@@ -1,0 +1,10 @@
+{
+  "result": "started",
+  "reference": "00000000-0000-4000-8000-000000000002",
+  "name": "k3-t2",
+  "place": "/home/ubuntu/Dev/k3-live/k3-t2",
+  "pair": "deepseek/deepseek-flash low",
+  "workspace": "wks_stub",
+  "warnings": []
+}
+

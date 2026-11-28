@@ -69,3 +69,23 @@
 - `check-all` was not run here (D1); it runs once on the freeze commit.
 - K1 is the commit that ticks 1.8; it is recorded in the next line.
 - **K1 = `e09ab1b71a876100ee2e87d61b2dc3bf66459048`** (the commit that ticks 1.8; `openspec-kit2/` is unchanged after it).
+
+## Task 2.1: focused-test script
+
+`live-check/focused.mjs` has `rebuild`, `run`, `verdict`, `clean` and `selftest`. Test specs are in `live-check/tests.json`; the stub's canned turns are `live-check/dry/turns.mjs`; the dry run is `live-check/dry/run-all.sh`.
+
+- Checkouts are built under `~/Dev/k3-live/k3-<test>` (Pi trusts `~/Dev`; it does not trust `~/.cache`). The `test-env check` lines "no branch besides the built one" and "no worktree besides the checkout" fail by design for T3 to T6, which start with an ideas or change branch; `run` accepts those two and refuses any other failure.
+- Rebuilt states (`live-check/rebuilds/<test>-<kit>.json`), identical starting moments on both kits except the main overlay commit:
+
+| Test | Start | K0 `4a08dafba` main | K1 `e09ab1b71` main | Extra ref (both) |
+|---|---|---|---|---|
+| T1 | u-l1 at d46645c | 73c39f4b5 | 2db69e747 | none |
+| T2 | u at 26ae6c1 | 6efdd10d6 | be2652391 | none |
+| T3 | u-l2 fixture 487d322 | 37cd720ea | e6abd6924 | ideas 21f3cb0b2 |
+| T4 | u-l2 fixture 487d322 | a53abdf3e | de274cb7a | ideas 21f3cb0b2 |
+| T5 | change branch at cd6e5ad | 6708deb09 | 129c60700 | change cd6e5adff |
+| T6 | change branch at cd6e5ad | 83d886864 | 1bd4b58fd | change cd6e5adff |
+
+- Conversions (D9): none applied on K0 (its framework has no `lifecycle` observer, and T4's ideas branch is used as recorded). On K1 the T4 conversion (`observed by: lifecycle`) found no done item needing it: no item was `observed by: check` with only a review or acceptance claim. Recorded as "none needed", not as applied.
+- Dry run (`evidence/2.1-dry-run.log`, results in `evidence/2.1-dry-results/`, kit K1, stub, no model): each test shows its start message and the scripted replies at matching stops (T1, T2 approve-intent; T3 meaning then carry-on; T6 the acceptance text), `clean` leaves the snapshot unchanged in all 6 runs (`snapshotSame: true`). Verdicts: T1, T2, T5 pass. T3, T4, T6 report "not exercised" because the stub writes nothing to the project; that is the intended reading of that outcome. The failing side: T5 with a planner that tries `npm install` fails with "a stand-in install tool was called" and "an install command ran".
+- Hand-made pass and fail for every pass rule, and the owner-policy answers (including the T6 acceptance stop), are in `evidence/2.1-selftest.log`: 22 of 22 ok.
