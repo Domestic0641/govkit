@@ -1344,3 +1344,55 @@ registers a fresh clone as a workspace and the check runs there; (c) accept
 task 3.10's attempt 2 with its limitation and record 5.6 as waived.
 Recommendation: (a) — it is one retry of an unchanged, already-prepared
 workspace.
+
+## Completion (Change Complete)
+
+Pre-archive checks, run in this session on `bd4711f37` (accepted delivery).
+
+- **Strict validation:** `openspec validate speed-up-slow-checkers --strict`
+  → `Change 'speed-up-slow-checkers' is valid`, with the INFO note that
+  `skip_specs` is set and zero deltas are accepted. The plan's skip-specs
+  conclusion still matches delivery: the change alters `openspec-kit2/`
+  (non-normative), kit docs and `.gitignore`, and no accepted requirement.
+- **Archive rehearsal:** `openspec-archive-rehearsal.mjs --change
+  speed-up-slow-checkers --target-ref main --run-integration-check --json`
+  → `passed`, run once (no retry). Whitespace checks
+  `synchronized-specs` and `prospective-integration` both status 0, no
+  findings. Target **T** `5d0317e101f421908b185f9633992fd92a997b3a`;
+  rehearsal JSON saved outside the repository at
+  `/tmp/osgk-complete-s7/rehearsal-1.json`.
+- **Pre-integration check:** `pass`. Checked tree **X**
+  `a2923b5b1efe31393224dfd4bc598751df729307`, target commit **T** above,
+  declaration from `5d0317e1` (digest `a614c071…`), command
+  `node scripts/pre-integration-check.mjs`, exit 0, 133 650 ms. Full suite
+  mode, as the delivery touches `openspec-kit2/bin/**` outside the
+  declared skip prefixes. This is the change's one declared pre-integration
+  run under the test-run budget; no additional full run was made.
+- **Link inventory:** the active change has two repository-relative links,
+  both in `design.md` (`proposal.md`, `plan-review.md`). Both are siblings
+  that move with the change into the archive, so both stay unchanged. No
+  fragment-only or external links, no images. No tracked file outside the
+  change refers to `openspec/changes/speed-up-slow-checkers`, and no
+  executable dependency reads the active-change path, so no incoming link or
+  path rewrite is needed.
+- **Large tests:** the change adds no test file under `tests/`; the
+  repository's size declaration (`scripts/test-inventory.mjs` via
+  `docs/testing.md`) lists no added entry. Nothing to dispose of.
+- **Origin item:** standalone (`proposal.md`, "Origin and roadmap
+  relationship"); neither roadmap has a checker-speed item and no roadmap
+  status or link is written. The preparation entry is a no-op.
+- **Archive:** `openspec archive speed-up-slow-checkers --json --yes` →
+  `archivedAs: 2026-11-28-speed-up-slow-checkers`,
+  `path: openspec/changes/archive/2026-11-28-speed-up-slow-checkers`,
+  `specsUpdated: false`, no warnings. The active
+  `openspec/changes/speed-up-slow-checkers/` directory is gone; the archived
+  copy holds `.openspec.yaml`, `proposal.md`, `design.md`, `tasks.md`,
+  `plan-review.md`, `findings.md`, `evidence.md` and `evidence/`.
+- **Synced-spec comparison:** `--compare-synced` against the saved rehearsal
+  JSON `/tmp/osgk-complete-s7/rehearsal-1.json` → `passed`, no divergent
+  paths. `openspec/specs/**` is unchanged against **T** (`5d0317e10`), as
+  `skip_specs: true` requires: no accepted spec was added, modified, renamed
+  or retired, and `design.md`'s two links (`proposal.md`, `plan-review.md`)
+  still resolve from the archive directory.
+- **Roadmap:** standalone route, so no Done Status entry and no other roadmap
+  write. No strategic change to reconcile.
