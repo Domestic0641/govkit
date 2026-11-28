@@ -148,13 +148,18 @@ const INTENT = (n, by = {}) => `version: 1\nkind: intent\nrecord: idea\nidea: on
 const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: none\n\n${planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
 const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
-function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n'} = {}) {
+// K3 D5: the design states `Specification impact:` on its own line, and .openspec.yaml carries skip_specs: true exactly when it is none.
+// `impact` is the line's value (null: no line); by default none, or `cap` when the plan has a spec delta; `marker` overrides the file.
+function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n', impact, marker} = {}) {
+  impact = impact === undefined ? (Object.keys(specs).length ? 'cap' : 'none') : impact;
+  if (impact !== null && !/^Specification impact:/m.test(design)) design = design.replace(/\n?$/, `\n\nSpecification impact: ${impact}\n`);
   const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done, by), 'ideas/one/ledger.md': BECAME(name)}}]);
   writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n/.osgk-worktrees/\n');
   const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
   mkdirSync(F, {recursive: true});
   writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), design); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly, planForm));
+  writeFileSync(join(F, '.openspec.yaml'), `schema: spec-driven\ncreated: 2026-11-28\n${(marker ?? impact === 'none') ? 'skip_specs: true\n' : ''}`);
   G(wt, ['add', '.']); G(wt, ['commit', '-qm', `meaning written\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/${name}\n`]);
   const ap = G(wt, ['rev-parse', 'HEAD']).trim();
   writeFileSync(join(F, 'tasks.md'), tasks);
@@ -1669,6 +1674,17 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the li
   mkdirSync(join(wa, 'openspec/changes/alpha'), {recursive: true}); writeFileSync(join(wa, 'openspec/changes/alpha/.openspec.yaml'), 'schema: spec-driven\n');
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
   expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
+  // K3 D5, cases 1 and 2: --spec-impact none makes the printed step write the marker; without it the step is unchanged
+  os.set({version: '1.14.1', fail: {}});
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'delta', '--spec-impact', 'none'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  const step = /next, inside the worktree: (.*)$/m.exec(r.out)?.[1] ?? '';
+  expect(p, r.status === 0 && /openspec new change delta && printf 'skip_specs: true\\n' >> openspec\/changes\/delta\/\.openspec\.yaml$/.test(step), `--spec-impact none: ${r.out} ${r.err}`);
+  const wd = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'delta'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
+  mkdirSync(join(wd, 'openspec/changes/delta'), {recursive: true}); writeFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'schema: spec-driven\n');
+  const sh = spawnSync('bash', ['-c', step.replace(/^cd \S+ && openspec new change delta && /, '')], {cwd: wd, encoding: 'utf8'});
+  expect(p, sh.status === 0 && readFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'utf8') === 'schema: spec-driven\nskip_specs: true\n', `the marker line leaves skip_specs: true: ${sh.stderr}`);
+  r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'epsilon'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
+  expect(p, r.status === 0 && /openspec new change epsilon$/m.test(r.out) && !/skip_specs/.test(r.out), `without the option: ${r.out} ${r.err}`);
   return p;
 });
 
@@ -1696,6 +1712,13 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   one('check 1, planning incomplete', run(c), /^check 1: openspec status reports isPlanningComplete false; a plan with no spec delta sets skip_specs: true in \.openspec\.yaml$/);
   c.os.set({status: {alpha: statusOf(c.wt, 'alpha')}}); rmSync(join(c.F, 'design.md'));
   r = run(c); expect(p, !r.ok && r.lines.some(l => /^check 1: the artifact design .* does not exist$/.test(l)) && r.lines.some(l => /^check 2: design\.md differs/.test(l)), `check 1, a missing artifact: ${JSON.stringify(r.lines)}`);
+  // K3 D5, case 3: the design's line and the skip_specs marker must agree (the default fixture, none with the marker, is ready)
+  c = scratchChange(join(TMP, 'g20-1n'), {marker: false});
+  one('check 1, none without the marker', run(c), /^check 1: design\.md says "Specification impact: none" and \.openspec\.yaml has no skip_specs: true; add skip_specs: true to \.openspec\.yaml$/);
+  c = scratchChange(join(TMP, 'g20-1c'), {impact: 'cap', marker: true});
+  one('check 1, a capability with the marker', run(c), /^check 1: design\.md says "Specification impact: cap" and \.openspec\.yaml sets skip_specs: true; remove skip_specs: true and write the delta for each capability$/);
+  c = scratchChange(join(TMP, 'g20-1x'), {impact: null, marker: false});
+  one('check 1, no Specification impact line', run(c), /^check 1: design\.md has no "Specification impact:" line; state it on one line/);
   // 2. proposal edited after the approval
   c = scratchChange(join(TMP, 'g20-2')); appendFileSync(join(c.F, 'proposal.md'), 'more\n');
   one('check 2', run(c), /^check 2: proposal\.md differs from its text at the approval commit [0-9a-f]{9}$/);
@@ -1850,7 +1873,7 @@ await group(22, 'change.write: no-change, no-approval, preflight-failed, status-
 
 // Group 23: the route `plan written` checks readiness before the commit (C4 task 4.1, design D2; Automated Evidence 2).
 await group(23, 'plan written: meaning-edited and each readiness failure refused with nothing committed; a ready plan committed with Osgk-Readiness; without the hook an unready plan commits', async () => {
-  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
+  const p = [], none = () => ({planner: null, sessions: []}), design = `# Design\n\nSpecification impact: none\n\n## Execution direction\n\nnone\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`;
   const setup = (n, o = {}) => {
     const c = scratchChange(join(TMP, `g23-${n}`), {design, ...o}), ref = `sess-23-${n}`;
     const env = {...labelled(join(TMP, `g23-s-${n}`), ref, {mode: 'GOVERNED', target: 'change alpha', action: 'change.write'}, c.wt), OSGK_OPENSPEC_CLI: c.os.bin};

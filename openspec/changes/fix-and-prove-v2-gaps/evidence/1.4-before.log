@@ -1,0 +1,14 @@
+### check-actions 19 on K0
+       --spec-impact none:  unknown argument "--spec-impact"
+usage: osgk worktree create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)
+Contract (framework.md, command worktree):
+**What it checks and does.** It checks where the write lands, not where the session that runs the command was started: the target's planner session works from the primary checkout for the change's whole life, and runs each change-relative command inside the wo
+       the marker line leaves skip_specs: true: undefined
+2 problems
+### check-actions 20 on K0
+       check 1, none without the marker: []
+       check 1, a capability with the marker: []
+       check 1, no Specification impact line: []
+       check 4, a lifecycle item: ["check 4: done item 4 of idea one is named by no task's Proof: or Owner observes:"] undefined
+       check 4b: []
+5 problems

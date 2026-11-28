@@ -1,6 +1,6 @@
 // osgk worktree (C3b design D6). Writes only at create: the branch, its worktree and the exclude line. With --json only the result is printed; otherwise the result and the rest of the command's
 // Definition in framework.md.
-// Usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json]
+// Usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] | verify <name> | path <name> [--repo <path>] [--json]
 // Exit codes: 0 done; 1 refused, stopped or not clear (one line, or the result); 2 unknown option.
 import {pathToFileURL} from 'node:url';
 import {realpathSync, existsSync} from 'node:fs';
@@ -10,7 +10,7 @@ import * as CP from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)';
+const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/worktree.mjs'), 'worktree');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
@@ -18,7 +18,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], v = argv[i + 1];
     if (a === '--json') continue;
-    if (['--repo', '--remote', '--type', '--base', '--idea'].includes(a) && v !== undefined) { o[a.slice(2)] = v; i++; continue; }
+    if (['--repo', '--remote', '--type', '--base', '--idea', '--spec-impact'].includes(a) && v !== undefined) { o[a.slice(2)] = v; i++; continue; }
     if (a === '--deltas-only') { o.deltasOnly = true; continue; }
     if (a.startsWith('--')) { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
     o.pos.push(a);
@@ -35,7 +35,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
       // gets no such line: the bootstrap one always fails there (run d-l1 of C6's live proof)
       const made = r.ok && existsSync(join(r.path, 'openspec', 'changes', name));
       const pf = r.ok ? {...preflight({repo: r.path, change: name, bootstrap: !made}), made} : null;
-      out(pf ? {...r, preflight: pf} : r, CP.renderCreate(r, pf), r.ok && pf.ok);
+      out(pf ? {...r, preflight: pf} : r, CP.renderCreate(r, pf, {specImpact: o['spec-impact'] ?? null}), r.ok && pf.ok);
     }
     const v = CP.worktreeVerify(o.repo, name);
     if (verb === 'path') { console.log(json ? JSON.stringify({path: v.path}) : v.path); process.exit(0); }

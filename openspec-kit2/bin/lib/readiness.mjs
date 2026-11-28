@@ -56,6 +56,15 @@ export function readiness({repo, wt, name, env = process.env}) {
       if (!/[*?]/.test(a.outputPath ?? '') && a.resolvedOutputPath && !existsSync(a.resolvedOutputPath)) lines.push(`check 1: the artifact ${k} (${a.outputPath}) does not exist`);
     }
   }
+  // 1b. (K3 D5) the design's one-line specification impact agrees with the skip_specs marker in .openspec.yaml
+  const dText = existsSync(join(folder, 'design.md')) ? readFileSync(join(folder, 'design.md'), 'utf8') : null;
+  if (dText !== null) {
+    const impact = /^Specification impact:[ \t]*(.*?)[ \t]*$/m.exec(dText)?.[1] ?? null;
+    const yml = join(folder, '.openspec.yaml'), marker = existsSync(yml) && /^skip_specs:[ \t]*true[ \t]*$/m.test(readFileSync(yml, 'utf8'));
+    if (impact === null || !impact) lines.push('check 1: design.md has no "Specification impact:" line; state it on one line, "Specification impact: none" or "Specification impact: <capability>, …"');
+    else if (/^none$/i.test(impact) && !marker) lines.push(`check 1: design.md says "Specification impact: ${impact}" and .openspec.yaml has no skip_specs: true; add skip_specs: true to .openspec.yaml`);
+    else if (!/^none$/i.test(impact) && marker) lines.push(`check 1: design.md says "Specification impact: ${impact}" and .openspec.yaml sets skip_specs: true; remove skip_specs: true and write the delta for each capability`);
+  }
   // 2. proposal and design unchanged since the approval commit
   const ap = approvalCommit(repo, name, `refs/heads/change/${name}`);
   if (!ap) lines.push(`check 2: change/${name} has no approval commit (change.propose's route meaning written)`);

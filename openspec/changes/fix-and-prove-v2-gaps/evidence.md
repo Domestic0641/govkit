@@ -44,3 +44,12 @@
 - `K/bin/check-session.mjs` group 36: an archived commit on the default branch gives the line first in the packet; an archived commit only on the change branch, a commit with another route, and a non-worker caller give none.
 - Before: `evidence/1.7-before.log`, group 36 fails on K0 (1 problem). After: `evidence/1.7-after-session.log`, whole `check-session` 0 problems. `trace.mjs check` 0 problems; `render.mjs --sizes` no card over.
 - `check-complete` was also run whole on this tree (26 groups, 0 problems, 555.8 s); task 1.8 runs it again at the phase close.
+
+## 1.4 Specification impact (D5)
+
+- `K/framework.md`: `change.propose`'s presentation defines `none` (it includes a change that only tightens what an accepted requirement already allows); `write-meaning` has the design state `Specification impact: none` or `Specification impact: <capability>, …` on one line, and says to pass `--spec-impact none` to `worktree create`; `change.write`'s paragraph points at that line. Trace rows updated.
+- `K/bin/worktree.mjs` and `K/bin/lib/change-place.mjs` (`renderCreate`): `--spec-impact none` makes the printed next step `cd <path> && openspec new change <name> && printf 'skip_specs: true\n' >> openspec/changes/<name>/.openspec.yaml`; without it the step is unchanged.
+- `K/bin/lib/readiness.mjs` check 1: refuses `none` without the marker, a capability with it, or no `Specification impact:` line, each naming the design's line and the fix.
+- `K/bin/check-actions.mjs`: group 19 (cases 1 and 2: the printed step, and running its marker part leaves `skip_specs: true`), group 20 (case 3: three refusals). The fixture `scratchChange` now writes the impact line and the matching marker.
+- Before: `evidence/1.4-before.log`: groups 19 and 20 fail on K0 (2 and 5 problems). After: `evidence/1.4-after-actions.log` and `1.4-after-interface.log`, whole checkers, 0 problems. `check-framework` ok; trace 0 problems; no card over.
+- The real OpenSpec's acceptance of a change with no delta is shown by this change's own strict validation, which passes with `skip_specs: true`.
