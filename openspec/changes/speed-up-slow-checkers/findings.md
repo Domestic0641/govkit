@@ -21,3 +21,30 @@
 | 6. Laptop scratch folders left behind | Accepted: remove `~/work/s7clone`, `~/work/s7stale`, `~/work/s8clone`. | Bounded, inside the envelope. | New executor (task 5.7). |
 
 Not ready for acceptance.
+
+## Round 2
+
+- **Entry:** automatic, from Change Execute (sessions ff86af41, 553f1cba,
+  f0cd2911, 2594f3b4), after escalations 2–4 and the owner's trimmed finish.
+- **Reviewed commit:** ef959cdf2 (delivery c3065302b, waiver 0643dfc4d,
+  `main` merge ef959cdf2). **Coverage:** bounded. **Stage 1:**
+  context-integrated, this session. **Rigor:** Verification.
+- **Checked:** no open task; strict validation and archive rehearsal pass;
+  task 5.10's one offloaded run passed (185.4 s; laptop part ends last);
+  round 1 findings 1, 3, 5 and 6 closed by tasks 5.1, 5.5, 5.2 and
+  5.7/5.11; finding 2 closed by the owner's waiver of D4's 20 % rule (task
+  5.4); finding 4 closed by the owner's waiver of task 5.6.
+
+### Findings
+
+| Finding | Disposition | Class |
+| --- | --- | --- |
+| 1. `openspec-kit2/README.md:77` says to re-take the portable list "with the same four-run parity", which the owner's test-run budget (`docs/testing.md`, rule 5) now forbids | Confirmed. Correction: "When a group's host changes, add or remove its line after one pass on each host." | Implementation (one sentence) |
+| 2. check-all's own git bundle (D6) is now redundant with remote-test's worktree restore (test-offload 16c65c5, fixed in remote-test-ergonomics) | Noted, not blocking: both work and the run passed. Removing D6 is a follow-up, not this change. | Follow-up |
+
+### Waivers carried to acceptance
+
+- D4's 20 % done rule (task 5.4): waived, not passed.
+- Task 5.6, the isolated live check: waived, not passed.
+- The owner's round 3 choice 3 (full run before the delivery handoff and
+  after a `main` merge) is replaced by the owner's later test-run budget.
