@@ -236,3 +236,16 @@ a scratch git clone and prove the stale file and the kill; numbering note in
   ~/Dev/scratch/s9-live-check`). Before the check, merge the branch's latest
   README into the clone if it changed. Archive the workspace and delete the
   clone after the check.
+
+## Owner stop and trimmed finish
+
+- **Owner direction (2026-11-28):** the owner stopped executor session
+  f0cd2911 ("I stopped the executor, update the plan to get this done"),
+  after "I need a way out of this". The planner stopped its leftover laptop
+  timing run and committed its proven task 5.9 work (`db5e31f9d`).
+- **Change Update (bounded):** design D5a; tasks 5.4 (waived, not passed)
+  and 5.8 (laptop proof moved to 5.10) closed; tasks 5.10 (one offloaded
+  full run) and 5.11 (laptop clean-up) added; 5.6 kept, in workspace
+  `~/Dev/scratch/s9-live-check`.
+- **Round 8 (bounded, Verification, context-integrated):** three short
+  tasks remain, each with one proof; waivers are named. Stable.

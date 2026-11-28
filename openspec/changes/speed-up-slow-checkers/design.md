@@ -180,6 +180,16 @@ it and runs `git read-tree HEAD`, so `git status` shows the same changes as
 here. The parent deletes `.offload/` after the run. The bundle holds this
 branch's full history, which the round 3 envelope already allows.
 
+### D5a. Trimmed finish (owner, 2026-11-28)
+
+"I need a way out of this" and "update the plan to get this done": the
+remaining work is tasks 5.10 (one offloaded full run), 5.11 (laptop clean-up)
+and 5.6 (one live check in the registered workspace). D4's 20 % done rule
+and further timing runs are waived, not passed; the measured gains are
+recorded as they are. From here, a changed group needs one laptop pass and
+one pass here, not two each, and a failure is fixed, not rerun until it
+passes (`openspec-kit2/README.md`, "Which checkers to run").
+
 ### D5. Run discipline
 
 Runs go one at a time. The offloaded proof runs start only when this VPS's

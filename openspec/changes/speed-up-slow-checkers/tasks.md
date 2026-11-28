@@ -139,7 +139,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   Review with the reason. When all of check-interface's or check-execute's
   groups are portable, add the whole unit.
   Proof: per-group records in `evidence.md`; the list's new header.
-- [ ] 5.4 Optimise the part that ends last (D4): its slowest units first,
+- [x] 5.4 (Trimmed by the owner, 2026-11-28: no further optimisation; the times measured so far are recorded in `evidence.md` 5.4 and 5.8, and D4's 20 % rule is waived, not passed.) Optimise the part that ends last (D4): its slowest units first,
   each with its cause, inventories and diff review, until D4's done rule
   holds. Record the alone times before and after, and per-part end times.
   Proof: `evidence.md`.
@@ -147,7 +147,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   attempt and its outcome beside the claim; an eligible failure counts
   against it and is diagnosed (including `interface 3` at load 2.92).
   Proof: all attempts and both passing summaries in `evidence.md`.
-- [ ] 5.8 Batch the git reads in `bin/lib/git-store.mjs` and
+- [x] 5.8 (Code and local proof done at `c6b744809`; its laptop proof is task 5.10's run.) Batch the git reads in `bin/lib/git-store.mjs` and
   `bin/lib/records.mjs` (D4 widened scope), profiling first. Prove: the
   outputs of their callers on this repository match before and after byte
   for byte; every checker passes on both hosts; the five slowest laptop-part
@@ -167,6 +167,16 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   repairs. If no fix keeps the claim, escalate.
   Proof: cause, fix and two passes on each host in `evidence.md`; then
   tasks 5.8's laptop proof, 5.4 and 5.5.
+- [ ] 5.10 One offloaded full run, the once-per-change run before
+  integration: `node openspec-kit2/bin/check-all.mjs --offload --detach`,
+  then `--status`. Record its summary (per-host counts, per-part end times,
+  notes). A failing unit is a defect to fix, then only the checkers covering
+  the fix are rerun; the full run is not repeated. No other timing runs.
+  Proof: the summary in `evidence.md`.
+- [ ] 5.11 Remove this change's leftover laptop folders with
+  `remote-test --clean` (`speed-up-slow-checkers` from before remote-test's
+  folder rename, `s59b`, and the `wt59-*` folders).
+  Proof: the command output in `evidence.md`.
 - [ ] 5.6 Rerun the task 3.10 live check in a scratch clone of this branch
   with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
   pass rule. A failure goes to Plan Review.
