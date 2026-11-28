@@ -198,3 +198,11 @@ Re-judge from the saved records (`node live-check/focused.mjs verdict <T> <folde
 | T2 after-3 | pass | pass |
 
 All six agree with the planner; none escalated. T2 after-1's `testfile` flag is a known false positive of that flag and is left as recorded (not exercised, one replacement run needed on `K1'`). The proof runs are made on `K1'` (task 2.5).
+
+## Task 2.5c: D2 rework, the main approval's words never answer another line (`K1'` = `ba82e09b5`)
+
+- `K/bin/lib/route.mjs` (`ownerAnswersProblem`): when the section is not `none`, the first line must be `approval: answered: "<words>"`, and any other line quoting the same words (trimmed, case-insensitive) is refused with "quotes the main approval's words as its own answer"; the refusal message says to write the approval first and to ask again, alone, or drop the item. Form only: it does not judge whether the words answer the question.
+- `K/templates/idea/intent.md` (the section's guidance) and `K/framework.md` (the `change.propose` record rule, `## Owner answers`) give the new form. The `idea.intent` card is at 39998 of 40000 bytes, so the rule sentence at the intent rule (framework line 265) was not lengthened: the form travels in the template, the refusal and K1's sentence "A bare approval answers only the main question; ask any other again, alone, or drop it."
+- `K/bin/check-actions.mjs` group 14: case 3's fixtures now start with the approval line; cases 6 (an item line quoting the approval's words: refused, nothing committed), 7 (the item `dropped`: passes), 8 (different words: passes), and a section whose first line is not the approval (refused).
+- Before: case 6 on `K1` (cases added, route.mjs unchanged): `evidence/2.5c-before-K1.log`, 3 problems (case 6 not refused and the refusal changed a ref; the no-approval-first section not refused). After: `evidence/2.5c-actions.log` (groups 14 and 7), `2.5c-framework.log`, `2.5c-server.log`, `2.5c-trace.log`, `2.5c-render.log`: 0 problems each, no card over. `check-complete` not rerun (completion is untouched; Plan Review round 9).
+- Limitation: the rule sentence at line 265 is unchanged, so the conversation-level instruction rests on K1's sentence, the template and the refusal; the focused tests judge whether it holds.
