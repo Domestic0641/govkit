@@ -29,7 +29,7 @@ const hasText = lines => lines.some(l => l.trim() !== '');
 // K3 D2: the "## Owner answers" section of the record that carries approved meaning. The first line is the stop's main approval
 // (`approval: answered: "<words>"`); then one line for each question asked at the approval stop and each addition offered, ending in `answered: "<the owner's words>"` or `dropped`; the single word `none` when there was none.
 // Returns the refusal's reason, or null when the section is good. It cannot tell whether the quoted words truly answer the question.
-const ownerAnswersProblem = lines => {
+const ownerAnswersProblem = (lines, done = null) => {
   if (lines === null) return 'has no "## Owner answers" section';
   const used = lines.map(l => l.trim()).filter(Boolean);
   if (!used.length) return 'has an empty "## Owner answers" section';
@@ -39,9 +39,17 @@ const ownerAnswersProblem = lines => {
   // K3 D2 rework: the first line is the stop's main approval; its words never answer another line (form only: the words are compared, not judged)
   if (!/^approval: answered: "[^"\n]+"$/.test(used[0])) return `has a first line in "## Owner answers" that is not the main approval, written \`approval: answered: "<the owner's words>"\`: ${used[0].slice(0, 160)}`;
   const quoted = l => (/answered: "([^"\n]+)"$/.exec(l) ?? [])[1]?.trim().toLowerCase(), approval = quoted(used[0]), same = used.slice(1).find(l => quoted(l) === approval);
-  return same ? `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}` : null;
+  if (same) return `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}`;
+  // K3 D2 second rework: a line about a done item names it `done item <n>`. Where the record holds the done list (the intent), `dropped` means removed from it, and a listed nice-to-have needs its own answer.
+  if (done === null) return null;
+  const items = done.map(l => /^\s*(\d+)\.\s.*?\((must-have|nice-to-have)\)/.exec(l)).filter(Boolean).map(m => ({n: m[1], nice: m[2] === 'nice-to-have'}));
+  const about = n => used.slice(1).filter(l => new RegExp(`^done item ${n}\\b`, 'i').test(l));
+  const kept = items.find(i => about(i.n).some(l => /dropped$/.test(l)));
+  if (kept) return `has a line "done item ${kept.n} … dropped" but done item ${kept.n} is still in the "## Definition of done" list: dropped means removed from the list`;
+  const bare = items.find(i => i.nice && !about(i.n).some(l => /answered: "[^"\n]+"$/.test(l)));
+  return bare ? `has no line \`done item ${bare.n} …: answered: "<the owner's words>"\` for the nice-to-have done item ${bare.n}` : null;
 };
-const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write first the main approval as approval: answered: "<the owner's words>", then one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. The main approval's words never answer another line: ask the owner again, alone, or drop the item. Nothing was committed.`);
+const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write first the main approval as approval: answered: "<the owner's words>", then one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. The main approval's words never answer another line: ask the owner again, alone, or remove the item from the done list. Write a line about a done item as done item <n> …; dropped means removed from the list. Nothing was committed.`);
 const sectionOrNull = (text, name) => new RegExp(`^## ${name}\\s*$`, 'm').test(text) ? sectionLines(text, name) : null;
 
 const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
@@ -93,7 +101,7 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
       throw emptySelfCheck(`${d.path} entry ${numberOf(e)} (${get(e, 'record')} ${get(e, 'kind')})`);
     // K3 D2: the intent entry that idea.intent writes carries its Owner answers section (only the two routes that write it)
     if (d.kind === 'idea' && label.action === 'idea.intent' && ['pursue now', 'left for now'].includes(routeName)) for (const e of added) if (get(e, 'record') === 'idea' && get(e, 'kind') === 'intent') {
-      const why = ownerAnswersProblem(sectionOrNull(bodyOf(e), 'Owner answers'));
+      const why = ownerAnswersProblem(sectionOrNull(bodyOf(e), 'Owner answers'), sectionOrNull(bodyOf(e), 'Definition of done'));
       if (why) throw ownerAnswersRefusal(`${d.path} entry ${numberOf(e)} (idea intent)`, why);
     }
     if (d.kind === 'idea') for (const e of added) {

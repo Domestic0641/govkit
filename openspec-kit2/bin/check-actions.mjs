@@ -851,6 +851,16 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
     expect(p, snap(s) === b6, `(D2 case 6) the refusal changed a ref or a draft`);
     s = setup('d2-7', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: dropped`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 7) the item dropped: ${r.error ?? r.output}`);
     s = setup('d2-8', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "Plain zero only."`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 8) the item answered in different words: ${r.error ?? r.output}`);
+    // K3 D2 second rework, cases 9 to 11: a line about a done item names it as `done item <n>`; a listed item is never `dropped`, and a nice-to-have needs its own answer
+    const DONE = '1. Done 1 (must-have): the check passes — observed by: check\n4. Done 4 (nice-to-have): rows join the test table — observed by: owner', putDone = (s, section) => { put(s, section); writeFileSync(s.f('idea.md'), readFileSync(s.f('idea.md'), 'utf8').replace(/^## Definition of done\n\n/m, `## Definition of done\n${DONE}\n\n`)); };
+    s = setup('d2-9', 'idea.intent'); putDone(s, `${APPR}\ndone item 4 (rows join the test table): dropped`);
+    const b9 = snap(s); r = route(s, 'idea.intent', 'left for now');
+    expect(p, OWNER.test(r.error ?? '') && /done item 4/.test(r.error ?? '') && /still in/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(D2 case 9) an item dropped but still listed: not refused with owner-answers: ${r.error ?? r.output}`);
+    expect(p, snap(s) === b9, `(D2 case 9) the refusal changed a ref or a draft`);
+    s = setup('d2-10', 'idea.intent'); putDone(s, APPR); const b10 = snap(s); r = route(s, 'idea.intent', 'left for now');
+    expect(p, OWNER.test(r.error ?? '') && /done item 4/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === b10, `(D2 case 10) a nice-to-have with no line of its own: not refused with owner-answers: ${r.error ?? r.output}`);
+    s = setup('d2-11', 'idea.intent'); putDone(s, `${APPR}\ndone item 4 (rows join the test table): answered: "Yes, add the rows too."`); r = route(s, 'idea.intent', 'left for now');
+    expect(p, !r.error && r.commit, `(D2 case 11) a nice-to-have with its own different answer: ${r.error ?? r.output}`);
     s = setup('d2-6b', 'idea.intent'); put(s, 'superscript zero: answered: "ASCII zero only"'); r = route(s, 'idea.intent', 'left for now'); expect(p, OWNER.test(r.error ?? '') && /not the main approval/.test(r.error ?? ''), `(D2 rework) a section whose first line is not the approval: ${r.error ?? r.output}`);
     s = setup('d2-3b', 'idea.intent'); put(s, 'none'); r = route(s, 'idea.intent', 'pursue now'); expect(p, !r.error && r.commit, `(D2 case 3) the word none: ${r.error ?? r.output}`);
   }
