@@ -220,3 +220,14 @@ D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live 
 1. answered: "Yes". The T2 test-file check repair, the re-judge of T2 after-1 to after-6 from saved records with no new run, and continuing task 2.5 on `K1''`.
 
 **Correction (bounded):** D9 "The judge for T1 and T2" gains the test-file sentence. **Check:** the pass rule is unchanged; only a reading of an existing file stops counting as an edit. Plan **stable**; Change Execute resumes at task 2.5.
+
+## Round 13: task 2.5a escalation, T2 after-7 on `K1''`
+
+- **Entry:** return from Change Execute (session `17eeeb88`) at `a4c6ac6b4`, clean, no test sessions open. 52 of 120 runs used.
+- **Planner reading of T2 after-7:** the stop says "all must-have; nothing here is nice-to-have" and offers no addition; `## Owner answers` holds only the approval line. Done item 2 names `tests/mcp.test.ts` only as the source of a comparison's input rows; the repaired check matched "edit" in "captured before the edit". **Not confirmed: a false positive.** T2 after-7 counts as an exercised pass by the planner's reading; with after-6, T2 has two passes on `K1''`.
+- **Assessment:** a word-matching check cannot tell reading a test file from changing it, and each false positive costs an escalation round. The planner's transcript reading already decides failures (round 7).
+- **Recommendation:** T2's test-file check stops failing a run. It becomes a flag: a run whose only failed checks are the test-file check and its follow-on ("the intent holds no offered item…") is recorded "pass, flagged for the planner" and the runs continue. The planner reads every flagged run's record before the variant runs (task 2.6); a flag the planner confirms is a failed run under round 7's rule. All other checks keep failing runs as before.
+
+### Owner question (asked 2026-11-28)
+
+1. Approve turning T2's test-file check into a flag that the planner reads in one batch before the variant runs, so flagged runs no longer stop the executor?
