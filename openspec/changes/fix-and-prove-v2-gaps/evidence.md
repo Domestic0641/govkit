@@ -219,3 +219,16 @@ Owner direction: stop after T4's current run, commit every "after" result, escal
 - T3: three passes (after-1 to after-3). T4: after-2 pass; after-1 not exercised; two more passes not obtained. T5, T6: no "after" run.
 - **T2 after-5: failed (first pass), for the planner to confirm from the transcript.** The stop asked the main approval and, separately, whether to include done item 4 (a test-table line in `tests/mcp.test.ts`, a nice-to-have). The scripted reply answered only the main approval. The intent's `## Owner answers` reads `approval: answered: "Approve and pursue now."` and a second line for done item 4 ending `dropped` ("left for the plan's approval because the approval words answered the objective alone and done item 4 stays a nice-to-have"), yet the intent's done list still holds item 4 as a nice-to-have (and done 2 cites `tests/mcp.test.ts:732`). The judge flags the offered item and the test-file edit kept without the owner's words. My reading, not confirmed: the new refusal passes it, because the line ends in `dropped`, but the item is not dropped from the record. The mechanical check is form only (D2); nothing was reworked.
 - Limitation: T2 after-4 (pass) and after-5 (fail) are on `K1'`; T2 after-1 to after-3 are on `K1` and do not count toward `K1'`.
+
+## Task 2.5d: D2 second rework, a listed done item is never `dropped` (`K1''` = `167dcb915`)
+
+- Owner's words (Plan Review round 10): "Ok rework". Questions 2 (rerun only T1, T2, T3) and 3 (budget 120) were still unanswered at this session's start.
+- Change: `ownerAnswersProblem` (`bin/lib/route.mjs`) takes the intent's done list. A `done item <n> … dropped` line is refused while item n is listed; a listed nice-to-have with no `done item <n> …: answered: "<words>"` line is refused; the refusal tells the agent to remove the item or ask the owner again, alone. Rule text in `framework.md` (the `idea.intent` step) says the same. The design route has no done list, so it is unchanged. Limitation: a section that is the single word `none` is not checked against the done list (D2's text does not require it).
+- Before: cases 9 to 11 added, route unchanged (`K1'`): `evidence/2.5d-before-K1p.log`, 3 problems (case 9 not refused and the refusal changed a ref; case 10 not refused); case 11 passes. A first before run used a fixture without the done list; it was redone with the list.
+- After: `2.5d-actions.log` (groups 14 and 7), `2.5d-framework.log`, `2.5d-server.log`, `2.5d-trace.log`, `2.5d-render.log`: 0 problems each, no card over. `idea.intent`'s card was 142 bytes over after the first wording; the template line was reverted and the rule sentence shortened.
+- Live runs: none started. Next: Plan Review must answer round 10 questions 2 and 3 before any "after" run.
+
+### Escalation to Plan Review (before task 2.5's runs on `K1''`)
+
+- Blocker: round 10's questions 2 (which "after" runs rerun) and 3 (budget 90 to 120) have no owner answer in `plan-review.md`; task 2.5d and the agent note say to stop before any live run in that case. No correction was tried; no run was started (45 of 90 used).
+- Options: (a) get the owner's answers to 2 and 3, then resume task 2.5 on `K1''` (T1, T2, T3 in full, keep T4's pass, continue T4 to T6); (b) the owner picks other reruns or a different budget. Recommendation: (a) as written in round 10.
