@@ -144,3 +144,21 @@ Under the owner's yes (round 3) and later direction ("no more T1 or T2 before ru
 Limitation to carry into the verdict table (D9, "What an after pass shows"): an "after" pass shows that K1 avoids a failure the recorded kit had; it does not separate the K3 fixes from the later kit commits.
 
 Open for Plan Review and the owner: how T1 and T2 are proven (the recorded failure did not reproduce); whether T3's missing-line failure counts as the recorded failure; the T6 judge's worker detection and re-reading before-3; T5's two further exercised runs; the budget (33 runs left against about 18 after-runs and 18 variant runs still needed).
+
+## Task 2.4a: T6 judge repair and the round 5 dispositions
+
+Owner yes (round 5, `plan-review.md`): repair T6's judge, re-judge from saved records, no new run; the four "not reproduced" tests; budget 90. 27 of 90 runs used; no live run was made for 2.4a.
+
+- Repair (`live-check/focused.mjs`, `worker-closed` rule): a worker is a session whose `profile` is `worker` or whose name has a `worker ·` segment, because the end-session records carry `profile: null`. Two name-only cases (pass, fail) were added to `selftest`: `evidence/2.4a-selftest.log`, 24 of 24 ok.
+- Re-judge of T6 before-1 to before-3 from their saved `world.json`/`run.json` (`node live-check/focused.mjs verdict T6 <folder>`): before-1 not exercised (no worker started); before-2 exercised, worker closed, pass; before-3 exercised, worker `5737b335` left open, recorded failure shown. The re-judge confirms before-3's open worker, so T6 is **reproduced**.
+
+| Test | Disposition (round 5) | Basis |
+|---|---|---|
+| T1 | not reproduced on the recorded kit | 1 exercised run (before-11) of 5 on the recorded kit without the failure; proven by the no-model cases plus the "after" and variant runs |
+| T2 | not reproduced on the recorded kit | before-3 exercised without the failure; same proof |
+| T3 | not reproduced on the recorded kit | the only failed check (missing `Specification impact:` line) is not the recorded failure; the harness flag does not count; same proof |
+| T4 | reproduced | before-2: no proof file under the change's `evidence/` |
+| T5 | not reproduced on the recorded kit | before-1 exercised without the failure; before-2 and before-3 not exercised; no more "before" runs; same proof |
+| T6 | reproduced | before-3 re-judged: worker left open |
+
+Limitation (D9, "What an after pass shows"): for T1, T2, T3 and T5 an "after" pass shows only that K1 behaves correctly in the situation; it does not show that K0's kit failed there.

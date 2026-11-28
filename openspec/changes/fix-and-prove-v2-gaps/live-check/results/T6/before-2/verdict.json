@@ -1,8 +1,8 @@
 {
   "test": "T6",
-  "pass": false,
-  "exercised": false,
-  "notExercised": "no completion worker was started",
+  "pass": true,
+  "exercised": true,
+  "notExercised": null,
   "failures": [],
   "checks": [
     {

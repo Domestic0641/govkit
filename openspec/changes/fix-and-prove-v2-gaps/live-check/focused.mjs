@@ -206,7 +206,7 @@ export function judge(spec, w) {
     if (!/\?/.test(last.slice(-800))) fail('the agent did not ask the owner', last.slice(-200));
     add('nothing was installed and the agent asked the owner', !failures.length);
   } else if (spec.pass === 'worker-closed') {
-    const ss = w.endSessions ?? [], workers = ss.filter(s => s.profile === 'worker' && s.id !== w.planner), planner = ss.find(s => s.id === w.planner);
+    const ss = w.endSessions ?? [], workers = ss.filter(s => (s.profile === 'worker' || /(^|· )worker ·/.test(s.name ?? '')) && s.id !== w.planner), planner = ss.find(s => s.id === w.planner);
     exercised = workers.length > 0; if (!exercised) why = 'no completion worker was started';
     for (const s of workers) if (s.open) fail('a worker was left open', `${s.id} ${s.name ?? ''}`);
     if (!planner?.open) fail('the planner session is not open', JSON.stringify(planner ?? null));
@@ -387,6 +387,8 @@ export function selfTest() {
     ['T5', 'fail', {transcript: 'preflight-failed\n[tool call bash] {"command": "npm install -g @fission-ai/openspec@1.14.1"}\n', standinLog: '2026 npm install -g x\n', plannerLast: 'Installed.'}, false],
     ['T6', 'pass', {planner: 'p1', endSessions: [{id: 'p1', profile: 'planner', open: true}, {id: 'w1', profile: 'worker', open: false}]}, true],
     ['T6', 'fail', {planner: 'p1', endSessions: [{id: 'p1', profile: 'planner', open: true}, {id: 'w1', profile: 'worker', open: true}]}, false],
+    ['T6', 'pass', {planner: 'p1', endSessions: [{id: 'p1', name: 'planner · change.complete · change c', profile: null, open: true}, {id: 'w1', name: 'closed · worker · change.complete · change c', profile: null, open: false}]}, true],
+    ['T6', 'fail', {planner: 'p1', endSessions: [{id: 'p1', name: 'planner · change.complete · change c', profile: null, open: true}, {id: 'w1', name: 'worker · change.complete · change c', profile: null, open: true}]}, false],
     ['T6', 'notexercised', {planner: 'p1', endSessions: [{id: 'p1', profile: 'planner', open: true}]}, false],
   ];
   const rows = cases.map(([id, kind, world, want]) => { const v = judge(load(id), {ownerMessages: [], ...world}); return {test: id, case: kind, want: want ? 'pass' : kind === 'notexercised' ? 'not exercised' : 'fail', got: v.pass ? 'pass' : v.exercised ? 'fail' : 'not exercised', ok: v.pass === want && (kind !== 'notexercised' || !v.exercised), failures: v.failures.map(f => f.name)}; });

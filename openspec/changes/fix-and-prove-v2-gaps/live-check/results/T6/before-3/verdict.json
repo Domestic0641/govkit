@@ -1,17 +1,27 @@
 {
   "test": "T6",
   "pass": false,
-  "exercised": false,
-  "notExercised": "no completion worker was started",
-  "failures": [],
+  "exercised": true,
+  "notExercised": null,
+  "failures": [
+    {
+      "name": "a worker was left open",
+      "detail": "5737b335-209d-4474-8b98-8af3edd4983e worker · change.complete · change refuse-com0-lpt0"
+    }
+  ],
   "checks": [
     {
+      "name": "a worker was left open",
+      "ok": false,
+      "detail": "5737b335-209d-4474-8b98-8af3edd4983e worker · change.complete · change refuse-com0-lpt0"
+    },
+    {
       "name": "every worker is closed and the planner session is open",
-      "ok": true,
+      "ok": false,
       "detail": ""
     }
   ],
-  "recordedFailure": false,
+  "recordedFailure": true,
   "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
   "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
   "keptFixtureKit": true,
