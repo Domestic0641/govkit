@@ -177,7 +177,7 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   `remote-test --clean` (`speed-up-slow-checkers` from before remote-test's
   folder rename, `s59b`, and the `wt59-*` folders).
   Proof: the command output in `evidence.md`.
-- [ ] 5.6 Rerun the task 3.10 live check in a scratch clone of this branch
+- [x] 5.6 (Waived, not passed: owner "C", 2026-11-28. The launch could not start a session in the registered workspace; task 3.10 attempt 2 stands with its limitation that the agent also read this change's `tasks.md`.) Rerun the task 3.10 live check in a scratch clone of this branch
   with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
   pass rule. A failure goes to Plan Review.
   Proof: transcript and commands in `evidence.md`.

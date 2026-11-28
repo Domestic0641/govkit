@@ -249,3 +249,11 @@ a scratch git clone and prove the stale file and the kill; numbering note in
   `~/Dev/scratch/s9-live-check`.
 - **Round 8 (bounded, Verification, context-integrated):** three short
   tasks remain, each with one proof; waivers are named. Stable.
+
+## Execute escalation 4 (task 5.6)
+
+- **Owner decision (2026-11-28):** "C": waive the isolated live check. Task
+  5.6 is waived, not passed; task 3.10 attempt 2 stands with its recorded
+  limitation. No Paseo restart, no fresh workspace.
+- **Clean-up:** workspace `wks_4a47f3b5c40ee032` archived, clone
+  `~/Dev/scratch/s9-live-check` deleted.
