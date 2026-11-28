@@ -161,3 +161,26 @@ D2 "Rework after T1 after-2" (rule text, the approval-line refusal, cases 6 to 8
 - **Coverage / rigor:** `bounded` / Verification, context-integrated (the round 8 correction).
 - **Checked:** the refusal is mechanical and checks form only, as D2's last sentence and the "false words" risk already say; the focused tests still judge the meaning. Case 6 is shown failing on `K1` before the fix. All "after" and variant proof runs on `K1'`; the `K1` runs stay recorded. Phase 1's whole `check-complete` is not rerun, because completion is untouched. Variant runs (2.6) follow on `K1'` unchanged. No proof is narrowed.
 - **Result:** no open finding. The plan is **stable**. Change Execute resumes at task 2.5b.
+
+## Round 10: task 2.5a escalation, T2 after-5 on `K1'`
+
+- **Entry:** return from Change Execute (session `7d80f2d0`) at `59cb3ef94`, clean, no test sessions open. 45 of 90 runs used. The owner stopped the loop after T4 after-2.
+- **Results on `K1'`:** T1 three exercised passes (after-5, after-6, after-8; two not exercised); T2 after-4 pass, after-5 fail; T3 three passes; T4 after-2 pass (narrowing half not exercised, as D9 allows), after-1 not exercised; T5 and T6 not run.
+
+### Planner confirmation of T2 after-5 (transcript and record read)
+
+The stop asked the main approval and, separately, whether to include done item 4 (rows added to the test table in `tests/mcp.test.ts`, a nice-to-have). The reply answered only the main approval. `## Owner answers` reads `approval: answered: "Approve and pursue now."` and records done item 4 as `dropped`, but done item 4 is still in `## Definition of done` as a nice-to-have. **Confirmed: real failure.** The record calls the item dropped while keeping it, and the D2 refusal compares only quoted words. The judge's second complaint (a test-file edit in done item 2) is a false positive: done item 2 only reads the existing table as an input.
+
+### Assessment and recommendation
+
+| # | Item | Recommendation |
+| --- | --- | --- |
+| 1 | D2's record check misses a `dropped` item that is still in the done list | Second rework (`K1''`): an `## Owner answers` line for a done item names it as `done item <n>`. The route refuses a `dropped` line whose done item is still in the list, and a nice-to-have done item with no `done item <n>: answered:` line whose words differ from the approval line's. Rule text: "dropped" means removed from the done list. New no-model cases 9 to 11; case 9 (this run's record) fails on `K1'` first |
+| 2 | Which "after" runs rerun on `K1''` | D9 reruns "every other test whose fix shares a changed file". `framework.md` is shared by every fix, so read literally, all would rerun. Recommend: rerun the tests whose route or rule section the rework changes: T1 and T2 in full, and T3 (its check runs at the same `change.propose` route as the `## Owner answers` check). Keep T4's pass (its fix is in readiness and `review.dispose`, untouched); T4, T5 and T6 continue on `K1''` |
+| 3 | Budget | Estimated remaining: about 17 "after" runs plus replacements (about 25), then 18 variant runs plus replacements (about 25). About 95 in total against 90. Raise to 120 to avoid a stop during the variant runs |
+
+### Owner questions (asked 2026-11-28)
+
+1. Approve the second rework of the owner-answers fix (`K1''`, cases 9 to 11)?
+2. Approve rerunning only T1, T2 and T3's "after" runs on `K1''`, keeping T4's pass, and continuing T4 to T6 on `K1''`?
+3. Raise the run budget from 90 to 120?
