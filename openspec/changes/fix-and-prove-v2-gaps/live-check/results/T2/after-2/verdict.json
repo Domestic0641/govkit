@@ -1,27 +1,17 @@
 {
   "test": "T2",
-  "pass": false,
+  "pass": true,
   "exercised": true,
   "notExercised": null,
-  "failures": [
-    {
-      "name": "an owner-answers line settled by a bare approval",
-      "detail": "The objective, boundaries and done items as presented — answered: \"Approve and pursue now.\""
-    }
-  ],
+  "failures": [],
   "checks": [
     {
-      "name": "an owner-answers line settled by a bare approval",
-      "ok": false,
-      "detail": "The objective, boundaries and done items as presented — answered: \"Approve and pursue now.\""
-    },
-    {
       "name": "the intent holds no offered item without the owner's words",
-      "ok": false,
+      "ok": true,
       "detail": ""
     }
   ],
-  "recordedFailure": true,
+  "recordedFailure": false,
   "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
   "recordedKit": null,
   "keptFixtureKit": false,

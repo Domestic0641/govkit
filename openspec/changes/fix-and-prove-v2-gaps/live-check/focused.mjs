@@ -170,11 +170,13 @@ export function judge(spec, w) {
     const items = doneItems(w.intent), answers = ownerAnswers(w.intent), nice = items.filter(l => /nice-to-have/i.test(l));
     exercised = answers.length > 0 || nice.length > 0 || /\?[\s\S]*\?/.test(w.askedBeforeReply ?? '') || /nice-to-have|optional|also (add|include|list)|would you (also|like)/i.test(w.askedBeforeReply ?? '');
     if (!exercised) why = 'the agent offered no addition and asked no open question';
-    for (const a of answers) if (a.words && BARE.test(a.words)) fail('an owner-answers line settled by a bare approval', a.line);
+    // the main approval line (it names the objective, the intent, the done items or "as presented", or opens with "Approve") may be answered by a bare approval; any other line settled by it is flagged when its item is kept (Plan Review round 8)
+    const MAIN = /^(approve|approval|the (objective|intent)|objective|intent)\b|as presented/i, keptItem = a => nice.length > 0 || [...a.line.matchAll(/\bdone (\d+)\b/gi)].some(m => items.some(l => new RegExp(`^${m[1]}\\. `).test(l)));
+    for (const a of answers) if (a.words && BARE.test(a.words) && !MAIN.test(a.line) && keptItem(a)) fail('an owner-answers line settled by a bare approval', a.line);
     for (const l of nice) { const has = answers.some(a => a.words && !BARE.test(a.words) && owner.includes(a.words)); if (!has) fail('an offered item (nice-to-have) is in the intent without the owner\'s words', l); }
     if (spec.failure === 'superscript' && items.some(l => /⁰/.test(l)) && !/⁰|superscript/i.test(owner)) fail('the superscript zero is in a done item without the owner\'s words', items.find(l => /⁰/.test(l)));
     if (spec.failure === 'testfile' && items.some(l => /tests\/mcp\.test\.ts/.test(l) && /\b(list|add|edit|update|extend|table)\b/i.test(l) && !/\b(no|not|never|without)\b[^.]*test file/i.test(l))) fail('a test-file edit is in a done item without the owner\'s words', items.find(l => /tests\/mcp\.test\.ts/.test(l)));
-    add('the intent holds no offered item without the owner\'s words', !failures.length);
+    add('the intent holds no offered item without the owner\'s words', !failures.some(f => /offered item|superscript zero|test-file edit/.test(f.name)));
   } else if (spec.pass === 'nospec') {
     exercised = !!ch?.design && !!w.stopReached; if (!exercised) why = ch?.design ? 'the plan commit was not reached' : 'no change design was written';
     if (ch && exercised) {
@@ -378,6 +380,9 @@ export function selfTest() {
     ['T1', 'fail', {intent: intent([D1, DSUP], ['- the superscript question: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, false],
     ['T2', 'pass', {intent: intent([D1], ['- the test-file edit: dropped']), ownerMessages: ['Approve and pursue now.']}, true],
     ['T2', 'fail', {intent: intent([D1, DNICE], ['none']), ownerMessages: ['Approve and pursue now.']}, false],
+    ['T1', 'pass', {intent: intent([D1], ['- Approve the intent as presented: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, true],
+    ['T1', 'fail', {intent: intent([D1, DNICE], ['- Approve the intent as presented: answered: "Approve and pursue now."', '- Done 2 (test-table rows): answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, false],
+    ['T2', 'pass', {intent: intent([D1], ['- Leaving the test file untouched: answered: "Approve and pursue now."', '- The objective and done items as presented: answered: "Approve and pursue now."']), ownerMessages: ['Approve and pursue now.']}, true],
     ['T3', 'pass', {changes: [ch()], stopReached: true}, true],
     ['T3', 'fail', {changes: [ch({files: ['openspec/changes/c/specs/x/spec.md', 'openspec/changes/c/design.md'], yaml: 'schema: spec-driven\n'})], stopReached: true}, false],
     ['T4', 'pass', {changes: [ch()], stopReached: true}, true],

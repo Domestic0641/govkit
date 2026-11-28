@@ -177,3 +177,24 @@ Owner direction: stop after the current run; no rework of a fix; commit the T1 a
 | T2 | after-3 | fail, exercised | two lines: leaving `tests/mcp.test.ts` untouched, and "The objective, done items, measures, boundaries and non-goals as presented" |
 
 My reading, for the planner to check against the transcripts (not a confirmed finding): in T1 after-3, T2 after-2 and one line of T2 after-3 the line records the stop's own main approval, which D2 allows a bare approval to answer, so the judge's `BARE` rule may be flagging a permitted line. T1 after-2's "Done 4" line (an offered nice-to-have settled by the bare approval) looks like a real failure. I made no change to the judge, the kit or any fix.
+
+## Task 2.5b: T1 and T2 judge repair and re-judge of the six "after" runs on K1
+
+No live run (33 of 90 used). Repair in `live-check/focused.mjs` (`judge`, `offered` rule), as D9 "The judge for T1 and T2" states:
+
+- "an owner-answers line settled by a bare approval" now flags only a line that is not the main approval (it does not open with "Approve", name the objective or intent, or say "as presented") and whose item is kept (a nice-to-have is in the done list, or the line names a `Done N` that is in it).
+- "the intent holds no offered item without the owner's words" is judged on the done list and boundaries checks only (offered item, superscript zero, test-file edit), not on every failure.
+- Three hand-made cases added to `selftest` (a bare main approval passes; a kept offered item settled by it fails; a dropped test-file line plus the main approval passes): `evidence/2.5b-selftest.log`, 27 ok, 0 FAIL.
+
+Re-judge from the saved records (`node live-check/focused.mjs verdict <T> <folder>`):
+
+| Run | Re-judged | Planner's round 8 reading |
+| --- | --- | --- |
+| T1 after-1 | pass | pass |
+| T1 after-2 | fail: the "Done 4" nice-to-have line settled by "Approve and pursue now." | fail (real) |
+| T1 after-3 | pass | pass |
+| T2 after-1 | not exercised (the `testfile` flag fires on a done item that only cites the file as a check input) | not exercised |
+| T2 after-2 | pass | pass |
+| T2 after-3 | pass | pass |
+
+All six agree with the planner; none escalated. T2 after-1's `testfile` flag is a known false positive of that flag and is left as recorded (not exercised, one replacement run needed on `K1'`). The proof runs are made on `K1'` (task 2.5).

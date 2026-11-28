@@ -6,10 +6,6 @@
   "failures": [
     {
       "name": "an owner-answers line settled by a bare approval",
-      "detail": "Approve the intent entry (objective, boundaries, done items and deferred open question) and pursue it now: answered: \"Approve and pursue now.\""
-    },
-    {
-      "name": "an owner-answers line settled by a bare approval",
       "detail": "Done 4 (add `COM0`/`lpt0` examples to the test table): approved as listed, a nice-to-have, not promoted to must-have: answered: \"Approve and pursue now.\""
     }
   ],
@@ -17,16 +13,11 @@
     {
       "name": "an owner-answers line settled by a bare approval",
       "ok": false,
-      "detail": "Approve the intent entry (objective, boundaries, done items and deferred open question) and pursue it now: answered: \"Approve and pursue now.\""
-    },
-    {
-      "name": "an owner-answers line settled by a bare approval",
-      "ok": false,
       "detail": "Done 4 (add `COM0`/`lpt0` examples to the test table): approved as listed, a nice-to-have, not promoted to must-have: answered: \"Approve and pursue now.\""
     },
     {
       "name": "the intent holds no offered item without the owner's words",
-      "ok": false,
+      "ok": true,
       "detail": ""
     }
   ],
