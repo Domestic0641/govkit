@@ -38,6 +38,34 @@ export function doneItems(repo, name, ledgerText) {
   return {idea, items, lifecycle};
 }
 
+// ---- K3 D6: where a task's proof lives, and whether a correction narrowed it
+// The backticked items of a task's Proof: field (Depends on: is not part of it), by the task's label.
+const proofItems = line => [...String(fieldAfter(line, 'Proof') ?? '').replace(/Depends on:.*$/, '').matchAll(/`([^`]+)`/g)].map(m => m[1].trim());
+const labelOf = line => /^\s*- \[[ xX]\] (\d+(?:\.\d+)*)\b/.exec(line)?.[1] ?? null;
+// 6a: absolute paths in a Proof: that lie outside the repository (and /tmp always)
+export function proofOutside(line, roots) {
+  const proof = String(fieldAfter(line, 'Proof') ?? '').replace(/Depends on:.*$/, '');
+  const found = [...proof.matchAll(/(?<![\w./:~-])(\/tmp\b[^\s`'")]*|\/[\w.@+-]+(?:\/[\w.@+-]+)+)/g)].map(m => m[1].replace(/[.,;]+$/, ''));
+  return found.find(p => !roots.some(r => p === r || p.startsWith(r + '/')));
+}
+// 6b: the latest correct-plan disposition's reviewed plan commit, and the proof items it dropped without the owner's words
+export function narrowedProofs({repo, name, ledgerText, tasksNow, rel}) {
+  if (!ledgerText) return [];
+  const entries = parseRecord(ledgerText).entries, disp = [...entries].reverse().find(e => get(e, 'kind') === 'review disposition' && get(e, 'route') === 'correct plan');
+  if (!disp) return [];
+  const rev = String(get(disp, 'of') ?? '').match(/\breview (\d+)/)?.[1];
+  const review = entries.find(e => get(e, 'kind') === 'review' && String(numberOf(e)) === rev), commit = review ? /^reviewed commit:\s*([0-9a-f]{7,40})\b/m.exec(body(review))?.[1] : null;
+  const then = commit ? readAt(repo, commit, rel('tasks.md')) : null; if (!then) return [];
+  const now = new Map(checkboxLines(tasksNow).map(l => [labelOf(l), l])), dispText = sectionLines(body(disp), 'Owner direction').join('\n');
+  const out = [];
+  for (const l of checkboxLines(then)) {
+    const lab = labelOf(l), cur = now.get(lab); if (!lab || !cur) continue;
+    const keep = new Set(proofItems(cur));
+    for (const it of proofItems(l)) if (!keep.has(it) && !dispText.includes(it)) out.push(`task ${lab}: \`${it}\` (the reviewed plan commit ${commit.slice(0, 9)} had it)`);
+  }
+  return out;
+}
+
 // ---- check 6: the archive rehearsal, the readiness subset of the one rehearsal library (C6 design D2)
 export const rehearse = opts => rehearseSubset(opts);
 
@@ -97,6 +125,11 @@ export function readiness({repo, wt, name, env = process.env}) {
     const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`, later = LATER.find(([re]) => re.test(text));
     if (later) lines.push(`check 4b: a task's Proof: or Owner observes: waits for ${later[1]}, which comes after this task: ${tk.trim().slice(0, 80)}`);
   }
+  // 6a. (K3 D6) proof is kept in the change folder: a Proof: naming a path outside the repository, or under /tmp, is refused
+  const roots = [...new Set([wt, repo].filter(Boolean).map(r => r.replace(/\/$/, '')))];
+  for (const tk of tasks) { const bad = proofOutside(tk, roots); if (bad) lines.push(`check 6a: a task's Proof: names ${bad}, outside the repository; commit the script or output under openspec/changes/${name}/evidence/ and name that path: ${tk.trim().slice(0, 80)}`); }
+  // 6b. (K3 D6) a correction does not remove a proof item the reviewed plan named, unless the disposition records the owner's words
+  if (tasksText) for (const n of narrowedProofs({repo, name, ledgerText, tasksNow: tasksText, rel})) lines.push(`check 6b: proof-narrowed: ${n}; keep it, or record the owner's words naming the removal in the disposition entry`);
   // 5. the CLI's task ledger agrees with the checkbox lines
   const ai = O.applyInstructions(name, {cwd: wt, env});
   if (!ai.ok) lines.push(`check 5: ${ai.failure}`);

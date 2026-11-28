@@ -53,3 +53,10 @@
 - `K/bin/check-actions.mjs`: group 19 (cases 1 and 2: the printed step, and running its marker part leaves `skip_specs: true`), group 20 (case 3: three refusals). The fixture `scratchChange` now writes the impact line and the matching marker.
 - Before: `evidence/1.4-before.log`: groups 19 and 20 fail on K0 (2 and 5 problems). After: `evidence/1.4-after-actions.log` and `1.4-after-interface.log`, whole checkers, 0 problems. `check-framework` ok; trace 0 problems; no card over.
 - The real OpenSpec's acceptance of a change with no delta is shown by this change's own strict validation, which passes with `skip_specs: true`.
+
+## 1.5 Proof home and no narrowing (D6)
+
+- `K/framework.md`: the `write-plan` Proofs bullet says a task's proof script, fixture or output is committed under the change's `evidence/`, never only in `/tmp` or outside the repository, and that "no new test file" means no file in the project's test suite; `review.dispose` gains "Proof is not narrowed"; the readiness list names checks 6a and 6b. Trace check 0 problems.
+- `K/bin/lib/readiness.mjs`: 6a refuses a task `Proof:` that names `/tmp` or any absolute path outside the repository; 6b, after the latest `correct plan` disposition, reads the reviewed commit from the review entry the disposition's `of:` names and refuses (`proof-narrowed`) a backticked `Proof:` item that the reviewed plan's task had and the current one lacks, unless the disposition's `## Owner direction` contains it.
+- `K/bin/check-actions.mjs` group 20: case 1 (a `/tmp` proof refused with the 6a line; the same proof under `openspec/changes/alpha/evidence/` ready); case 2 (a dropped item refused with the 6b line; an added item ready; a dropped item with the owner's words ready).
+- Before: `evidence/1.5-before.log`, group 20 fails on K0 (7 problems). After: `evidence/1.5-after-actions.log` and `1.5-after-framework.log`, 0 problems; no card over.

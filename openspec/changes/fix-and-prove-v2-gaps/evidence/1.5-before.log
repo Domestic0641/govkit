@@ -1,0 +1,10 @@
+### check-actions 20 on K0
+FAIL 20. plan-readiness: each failing check gives its one exact line and not ready; a complete plan is ready (7)
+       check 1, none without the marker: []
+       check 1, a capability with the marker: []
+       check 1, no Specification impact line: []
+       check 4, a lifecycle item: ["check 4: done item 4 of idea one is named by no task's Proof: or Owner observes:"] undefined
+       check 4b: []
+       check 6a: []
+       check 6b: []
+7 problems

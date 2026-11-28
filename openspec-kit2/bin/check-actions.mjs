@@ -1748,6 +1748,27 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   c = scratchChange(join(TMP, 'g20-4b'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the delivery review entry records the check. Depends on: none.\n'});
   c.os.set({apply: {alpha: {progress: {total: 3}}}});
   one('check 4b', run(c), /^check 4b: a task's Proof: or Owner observes: waits for the delivery review \(review\.delivery\), which comes after this task: - \[ \] 1\.3 Record it\./);
+  // K3 D6, case 1 (6a): a proof outside the repository is refused; the same proof under the change's evidence folder is ready
+  const withProof = (pr, extra = '') => TASKS_OK.replace('Proof: a check, done item 1.', `Proof: ${pr}, done item 1.`) + extra;
+  c = scratchChange(join(TMP, 'g20-6a'), {tasks: withProof('node /tmp/check.mjs')});
+  one('check 6a', run(c), /^check 6a: a task's Proof: names \/tmp\/check\.mjs, outside the repository; commit the script or output under openspec\/changes\/alpha\/evidence\/ and name that path: - \[ \] 1\.1 Do it\./);
+  c = scratchChange(join(TMP, 'g20-6a-ok'), {tasks: withProof('node openspec/changes/alpha/evidence/check.mjs')});
+  r = run(c); expect(p, r.ok, `check 6a, a proof under evidence/: ${JSON.stringify(r.lines)}`);
+  // K3 D6, case 2 (6b): after a correct plan disposition, a dropped backticked Proof item is refused; kept, or dropped with the owner's words, it passes
+  const narrowed = (n, v2, direction = 'none') => {
+    const c = scratchChange(join(TMP, `g20-6b-${n}`), {tasks: withProof('`node a.mjs` and `node b.mjs`')});
+    G(c.wt, ['add', '.']); G(c.wt, ['commit', '-qm', 'plan']); const R = G(c.wt, ['rev-parse', 'HEAD']).trim();
+    const L = join(c.F, 'ledger.md'), was = readFileSync(L, 'utf8').trimEnd();
+    writeFileSync(L, `${was}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: findings\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nsubject: tasks\ncoverage: new\nrigor: Focused\nresult: findings\nexecution-approved: held\nof: entries 1\n\n## Coverage and rigor\n\nreviewed commit: ${R}\n\n---\n\nentry: 3\nkind: review disposition\nrecord: change-ledger\nchange: alpha\naction: review.dispose\nroute: correct plan\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nof: review 2 lines 1\nreach: plan\ncoverage: bounded\nround: 1 of the current count; stopped at the limit: no\n\n## Owner direction\n\n${direction}\n`);
+    G(c.wt, ['add', '.']); G(c.wt, ['commit', '-qm', 'correction']);
+    writeFileSync(join(c.F, 'tasks.md'), v2); return c;
+  };
+  c = narrowed('drop', withProof('`node a.mjs`'));
+  one('check 6b', run(c), /^check 6b: proof-narrowed: task 1\.1: `node b\.mjs` \(the reviewed plan commit [0-9a-f]{9} had it\); keep it, or record the owner's words naming the removal in the disposition entry$/);
+  c = narrowed('keep', withProof('`node a.mjs` and `node b.mjs` and `node c.mjs`')); r = run(c);
+  expect(p, r.ok, `check 6b, an added proof item: ${JSON.stringify(r.lines)}`);
+  c = narrowed('owner', withProof('`node a.mjs`'), 'The owner: "drop `node b.mjs`, it is not needed".'); r = run(c);
+  expect(p, r.ok, `check 6b, removal with the owner's words: ${JSON.stringify(r.lines)}`);
   // 5. the CLI's ledger disagrees with the checkbox lines
   c = scratchChange(join(TMP, 'g20-5')); c.os.set({apply: {alpha: {progress: {total: 3}}}});
   one('check 5', run(c), /^check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
