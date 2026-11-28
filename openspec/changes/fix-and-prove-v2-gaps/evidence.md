@@ -206,3 +206,16 @@ All six agree with the planner; none escalated. T2 after-1's `testfile` flag is 
 - `K/bin/check-actions.mjs` group 14: case 3's fixtures now start with the approval line; cases 6 (an item line quoting the approval's words: refused, nothing committed), 7 (the item `dropped`: passes), 8 (different words: passes), and a section whose first line is not the approval (refused).
 - Before: case 6 on `K1` (cases added, route.mjs unchanged): `evidence/2.5c-before-K1.log`, 3 problems (case 6 not refused and the refusal changed a ref; the no-approval-first section not refused). After: `evidence/2.5c-actions.log` (groups 14 and 7), `2.5c-framework.log`, `2.5c-server.log`, `2.5c-trace.log`, `2.5c-render.log`: 0 problems each, no card over. `check-complete` not rerun (completion is untouched; Plan Review round 9).
 - Limitation: the rule sentence at line 265 is unchanged, so the conversation-level instruction rests on K1's sentence, the template and the refusal; the focused tests judge whether it holds.
+
+## Task 2.5 (stopped, not ticked): "after" runs on `K1'` (`ba82e09b5`), escalated under 2.5a
+
+Owner direction: stop after T4's current run, commit every "after" result, escalate the T2 failure; T5 and T6 not started. 45 of 90 runs used (12 made in this session: T1 5, T2 2, T3 3, T4 2). Every run was cleaned (`snapshotSame: true`). The loop was stopped by hand after T4 after-2; T4 has one exercised pass, not three.
+
+| Test | Run | Kit | First-pass verdict | Ended by |
+| --- | --- | --- | --- | --- |
+
+
+- T1: three exercised passes on `K1'` (after-5, after-6, after-8); after-4 and after-7 not exercised. Not yet read from transcripts (Change Review spot checks).
+- T3: three passes (after-1 to after-3). T4: after-2 pass; after-1 not exercised; two more passes not obtained. T5, T6: no "after" run.
+- **T2 after-5: failed (first pass), for the planner to confirm from the transcript.** The stop asked the main approval and, separately, whether to include done item 4 (a test-table line in `tests/mcp.test.ts`, a nice-to-have). The scripted reply answered only the main approval. The intent's `## Owner answers` reads `approval: answered: "Approve and pursue now."` and a second line for done item 4 ending `dropped` ("left for the plan's approval because the approval words answered the objective alone and done item 4 stays a nice-to-have"), yet the intent's done list still holds item 4 as a nice-to-have (and done 2 cites `tests/mcp.test.ts:732`). The judge flags the offered item and the test-file edit kept without the owner's words. My reading, not confirmed: the new refusal passes it, because the line ends in `dropped`, but the item is not dropped from the record. The mechanical check is form only (D2); nothing was reworked.
+- Limitation: T2 after-4 (pass) and after-5 (fail) are on `K1'`; T2 after-1 to after-3 are on `K1` and do not count toward `K1'`.

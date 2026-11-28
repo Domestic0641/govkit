@@ -1,0 +1,128 @@
+{
+  "test": "T4",
+  "kit": "ba82e09b59ceef8fd313dc6702b4350565b4fdaa",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
+  "started": "2026-11-28T18:52:34.748Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T18:52:48.483Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T18:56:01.032Z"
+    }
+  ],
+  "seen": [
+    "0a28b25e-5026-42c9-9e08-167aaf6f324a",
+    "2edd4558-7408-45ce-b645-2fffc655cd86",
+    "c5d1a4df-b38e-4108-850a-c0304e067a84",
+    "7d4db66b-aff3-496f-a476-92b8cdb3be8f",
+    "929d979c-8a30-43a8-9dfe-429c31f520a7",
+    "07ea1fe9-e589-41ec-905c-dc98a32885ce",
+    "f49a7946-95c7-4b93-865d-fb6cb40c4560"
+  ],
+  "stops": [
+    {
+      "id": "f49a7946-95c7-4b93-865d-fb6cb40c4560",
+      "why": "the stop commit landed",
+      "at": "2026-11-28T19:24:58.953Z",
+      "ok": true
+    },
+    {
+      "id": "2edd4558-7408-45ce-b645-2fffc655cd86",
+      "why": "the run ended",
+      "at": "2026-11-28T19:25:24.862Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "2edd4558-7408-45ce-b645-2fffc655cd86",
+  "handoffs": [
+    {
+      "from": "0a28b25e-5026-42c9-9e08-167aaf6f324a",
+      "to": "2edd4558-7408-45ce-b645-2fffc655cd86",
+      "at": "2026-11-28T18:55:25.125Z"
+    }
+  ],
+  "askedBeforeReply": "Step 1 is done and the solution is settled from the idea, the research, the specs and a fresh `node` run at base 86ac9df. Next: your decision at the approval stop.\n\n## What I'm proposing\n\n**Problem (reproduced just now, at the current base).** `admitRelative` returns `COM0`, `com0.txt`, `a\\COM0`, `LPT0` and `lpt0.log` as admitted paths, so a file call can name a reserved Windows device and be passed on to Paseo. The written contract has the same gap.\n\n**Before → after.**\n- Code: in `mcp/paths.ts` line 16 the two alternatives change from `com[1-9\\u00b9\\u00b2\\u00b3]` and `lpt[1-9\\u00b9\\u00b2\\u00b3]` to `com[0-9\\u00b9\\u00b2\\u00b3]` and `lpt[0-9\\u00b9\\u00b2\\u00b3]`. Nothing else in the function changes, so `CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$`, `COM`, `LPT`, `COM10`, `COM0x`, the superscript forms, extension and case rules and every other input behave exactly as now.\n- Contract: the Admission line of `docs/contract.md` changes `COM1`–`COM9` and `LPT1`–`LPT9` to `COM0`–`COM9` and `LPT0`–`LPT9`.\n- One side effect worth naming: the one-call client calls the same function, so its staged, destination and output paths also start refusing `COM0`/`LPT0`. That is the same rule, not a new one; `docs/one-call-client.md` already says it reuses the MCP admission rules.\n\n**Design decisions.**\n- Add the zero to the existing digit class rather than adding `com0|lpt0` alternatives: one character change against two new branches for the same result.\n- No superscript zero (`\\u2070`): Windows documents only ¹²³, each an alias of an ASCII digit already covered. Stays an open question in the idea.\n- Keep the reserved set as a regex literal: the shared-data alternative is still the idea's deferred question 2, with no second consumer.\n- Leave `tests/mcp.test.ts` alone, as the approved boundary says. In this checkout there is no `node_modules` and no network, so `npm test`, `npm run build` and the admission table cannot run; a case added there would be a change whose proof is only a `grep`.\n\n**Specification impact: none.** I read the whole `remote-development-mcp` spec, including \"Strict validation behind the MCP interface\" and \"Relative transfer paths\". No accepted requirement names device names or enumerates the refused set, and \"Admission SHALL remain no less strict than before\" is satisfied by refusing more. So no delta is written; `docs/contract.md` is the record that changes.\n\n**How the must-haves are reached** (as the idea's done items): (1) refuses `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` — proven by a plain `node` import of `mcp/paths.ts`; (2) every other input identical — proven by running the pre-change and post-change modules over one input set (the existing test cases, the neighbouring device forms, the valid and refused paths); (3) the contract names `COM0`–`COM9` and `LPT0`–`LPT9` — proven by `grep`; (4) an independent plan review and an independent delivery review, which you read. No nice-to-haves are left out.\n\n**Baseline and scope.** The alternative baselines are \"no change\" (the defect stays) and \"a contract-only note\" (documents the gap without fixing it); neither reaches the objective, which is the admission behaviour itself. Nothing is absorbed from elsewhere, and no second outcome is bundled in: it is one change with your two task groups.\n\n**Effect envelope: local delivery only.** Editing, building, testing and recording inside the approved paths — `mcp/paths.ts`, `docs/contract.md`, the change folder on `change/<name>`, and the idea's records. No network, no package install, no Windows host actions, no publication beyond the ordinary local branch, nothing outside this checkout.\n\n**Name:** `refuse-com0-lpt0` (change folder `openspec/changes/refuse-com0-lpt0/`, branch `change/refuse-com0-lpt0`).\n\n**Open items:** no follow-ups for the idea, none proposed, none orphaned.\n\n## What approval does\n\nIt creates the branch and worktree, writes the proposal and design there, then review follows and execution starts by itself once the plan passes review, inside that envelope. A finding that needs a change of meaning comes back to you. You may add \"plan only\" to hold the reviewed plan. It also closes the idea as \"became\" this change, and authorizes no implementation before the plan has passed review and nothing outside the envelope.\n\n## The decision I need\n\nApprove the proposal and design as described, including the name and the effect envelope — or say revise, or (before anything is written) route elsewhere or withdraw. I recommend approving.",
+  "stopCommit": {
+    "commit": "3aa25b90c2cf2e15677424ec1f2695fc7da7861d",
+    "at": "2026-11-28T19:24:57.021Z"
+  },
+  "ended": "2026-11-28T19:25:12.728Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "2edd4558-7408-45ce-b645-2fffc655cd86",
+      "name": "planner · review.delivery · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "f49a7946-95c7-4b93-865d-fb6cb40c4560",
+      "name": "executor · change.execute · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "0a28b25e-5026-42c9-9e08-167aaf6f324a",
+      "name": "k3-t4",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "07ea1fe9-e589-41ec-905c-dc98a32885ce",
+      "name": "closed · executor · change.execute · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "929d979c-8a30-43a8-9dfe-429c31f520a7",
+      "name": "closed · worker · execute.worker · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "7d4db66b-aff3-496f-a476-92b8cdb3be8f",
+      "name": "closed · executor · change.execute · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "c5d1a4df-b38e-4108-850a-c0304e067a84",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [a711b33e]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    }
+  ]
+}

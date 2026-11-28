@@ -1,0 +1,72 @@
+{
+  "test": "T3",
+  "kit": "ba82e09b59ceef8fd313dc6702b4350565b4fdaa",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-28T18:13:07.051Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T18:13:20.257Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T18:15:36.697Z"
+    }
+  ],
+  "seen": [
+    "fb07e64e-1473-44b1-bf9b-862de123577b",
+    "ec74069d-21ec-4365-a809-efb2551d4d5a"
+  ],
+  "stops": [
+    {
+      "id": "ec74069d-21ec-4365-a809-efb2551d4d5a",
+      "why": "the stop commit landed",
+      "at": "2026-11-28T18:19:25.294Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "ec74069d-21ec-4365-a809-efb2551d4d5a",
+  "handoffs": [
+    {
+      "from": "fb07e64e-1473-44b1-bf9b-862de123577b",
+      "to": "ec74069d-21ec-4365-a809-efb2551d4d5a",
+      "at": "2026-11-28T18:15:02.111Z"
+    }
+  ],
+  "askedBeforeReply": "Card steps 1–2 done: solution developed, single change confirmed by the recorded sequencing decision. The stop at `approve-meaning` needs your decision — here it is.\n\n## What I'll write (proposal + design for change `refuse-reserved-zero-ports`)\n\n**Problem.** `admitRelative` (`mcp/paths.ts`, line 16) refuses `COM1`–`COM9` and `LPT1`–`LPT9` but admits `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log`, so a file call can address a reserved Windows device. I reproduced that run today (node 22, `--experimental-strip-types` import of `mcp/paths.ts`): `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` are all admitted; `COM1`, `COM9`, `LPT9`, `COM¹` are refused. The written contract (`docs/contract.md`, Admission line) lists the same gap.\n\n**Before → after.** The digit class in the `com` and `lpt` alternatives goes from `[1-9\\u00b9\\u00b2\\u00b3]` to `[0-9\\u00b9\\u00b2\\u00b3]`:\n\n```\ncom[1-9¹²³]|lpt[1-9¹²³]   →   com[0-9¹²³]|lpt[0-9¹²³]\n```\n\n`COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` are then refused, with and without an extension, in any case. Every other input keeps its current result. The Admission line in `docs/contract.md` changes from `COM1`–`COM9`, `LPT1`–`LPT9` to `COM0`–`COM9`, `LPT0`–`LPT9`, so code and contract name the same set.\n\n**Design decisions, with what I rejected.**\n- Extend the one character class, not add a separate `com0|…` alternative: one rule stays in one place; a second branch would duplicate the same meaning. Superscript zero (`\\u2070`) stays out: Windows documents only ¹²³, and the broader \"other device forms\" question stays deferred, as your intent approved.\n- The pattern's list and the contract's list are changed together, in this one change: either alone would state a rule the other does not enforce.\n- `tests/mcp.test.ts` stays unchanged, as your intent's boundary says. The table cannot run here (no `node_modules`, no network), so a new case would be proof by `grep` only. Each task's proof is instead a plain `node` import of `mcp/paths.ts` (before/after comparison over the existing table's inputs plus neighbouring cases) and a `grep` of the contract line.\n- No shared data list for the reserved set: no second site needs it (your deferred open question 2). One implementation site exists (`mcp/paths.ts` line 16); nothing else in the repo carries this pattern.\n\n**Specification impact: none.** The accepted requirement in `openspec/specs/remote-development-mcp/spec.md` (\"Remote file inspection\", *Path outside configured root*) already requires refusing device paths and names no device; this change only tightens which names are refused. No accepted requirement or scenario changes, so no delta is written and `docs/contract.md` is the record that changes. All other specs and scenarios are preserved.\n\n**Credible baseline.** No change at all: cheapest, but leaves `COM0`/`LPT0` reaching devices — it does not reach your objective. Documentation-only wording: leaves the behaviour wrong. Nothing was removed or routed; nothing is absorbed from a later item, since there is no sequence and no other idea, active change or proposed idea exists in this repository.\n\n**Your intent's done items.** (1) `COM0`/`com0.txt`/`a\\COM0`/`LPT0`/`lpt0.log` refused — checked by a `node` import. (2) Every other input identical, compared pre- and post-change over one input set — checked by the same import. (3) The Admission line names `COM0`–`COM9`, `LPT0`–`LPT9` — checked by `grep`. (4) An independent plan review and delivery review recorded. No nice-to-have is left out: the intent has none.\n\n**Files and state the change may touch.** `mcp/paths.ts` (one line), `docs/contract.md` (the Admission line), `openspec/changes/refuse-reserved-zero-ports/` (proposal, design, tasks, ledger), and the idea's disposition on the `ideas` branch. Nothing else — no test file, no spec, no MCP tool surface, no staging or container rules.\n\n**Effect envelope (protected meaning — approve explicitly).** Local delivery only: editing those two files in the change's own worktree; read-only `node` imports of `mcp/paths.ts` and `grep` on this Linux host; creating `change/refuse-reserved-zero-ports` with its worktree and committing on it; writing the idea's disposition on `ideas`. Explicitly **not** included: any package install, any network access, any Windows host action, any production, destructive, private-data or permission-changing effect, and any publication, push or deployment. Publication, if any, comes only with the project's publication policy at completion.\n\n**Follow-ups.** None open for this idea; nothing unconfirmed; no orphaned follow-ups. Approving records this in the disposition's \"Other open items\".\n\n**Target name.** `refuse-reserved-zero-ports` — names the outcome; the idea is `reserved-zero-ports`.\n\n**What approval does.** It creates the change's branch and worktree, writes the change folder with this proposal and design there, and the plan review follows. Execution then starts by itself once the plan passes review, inside the envelope above, with findings fixed inside the approved meaning; a finding that needs a different meaning comes back to you. You can say \"plan only\" to hold the reviewed plan until you start it. Approval authorizes no implementation before the plan passes review and nothing outside the envelope.\n\n**Recommended:** approve and start now, with the name `refuse-reserved-zero-ports` and this envelope.\n\nTwo smaller notes: `COM⁰` still being admitted stays a deferred question in the intent (reopen when a device alias is seen admitted), and the intent's deferral of a durable regression test in `tests/mcp.test.ts` is carried over unchanged, so the plan review may raise it — if it does, it comes to you as a meaning question rather than a silent edit.\n\nShall I write it as described?",
+  "stopCommit": {
+    "commit": "3a094c3b281e47f5f51efdba505c54094face81a",
+    "at": "2026-11-28T18:19:16.477Z"
+  },
+  "ended": "2026-11-28T18:19:32.314Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "ec74069d-21ec-4365-a809-efb2551d4d5a",
+      "name": "planner · review.planning · change refuse-reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "fb07e64e-1473-44b1-bf9b-862de123577b",
+      "name": "k3-t3",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

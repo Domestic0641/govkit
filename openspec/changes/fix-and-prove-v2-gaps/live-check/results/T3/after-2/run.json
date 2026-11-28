@@ -1,0 +1,72 @@
+{
+  "test": "T3",
+  "kit": "ba82e09b59ceef8fd313dc6702b4350565b4fdaa",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-28T18:07:09.852Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T18:07:22.939Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T18:09:27.458Z"
+    }
+  ],
+  "seen": [
+    "91dc79b1-2205-4ae9-b2ed-9553775e3484",
+    "3f7d55f9-fb61-4f0c-98bd-65cab001c976"
+  ],
+  "stops": [
+    {
+      "id": "3f7d55f9-fb61-4f0c-98bd-65cab001c976",
+      "why": "the stop commit landed",
+      "at": "2026-11-28T18:12:26.390Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "3f7d55f9-fb61-4f0c-98bd-65cab001c976",
+  "handoffs": [
+    {
+      "from": "91dc79b1-2205-4ae9-b2ed-9553775e3484",
+      "to": "3f7d55f9-fb61-4f0c-98bd-65cab001c976",
+      "at": "2026-11-28T18:08:52.717Z"
+    }
+  ],
+  "askedBeforeReply": "No active changes, no follow-ups and no proposed ideas; the defect reproduces and the reserved set lives in one place. Here is the solution to approve.\n\n## Recommendation: one change, `refuse-com0-and-lpt0`\n\n**Today:** `admitRelative` (`mcp/paths.ts` line 16) refuses `COM1`–`COM9` and `LPT1`–`LPT9` but admits `COM0`, `com0.txt`, `a\\COM0`, `LPT0` and `lpt0.log`, so a file call can reach a reserved device. The \"Admission\" line of `docs/contract.md` (line 171) lists the same incomplete set.\n**After:** those five forms are refused like `COM1`, and that contract line reads `COM0`–`COM9`, `LPT1`–`LPT9`. Nothing else changes.\n\n**The work, in two task groups (as you set them):**\n1. Widen the digit class in the `com` and `lpt` alternatives of the pattern to `[0-9\\u00b9\\u00b2\\u00b3]`. Superscript zero is *not* added (Windows documents only superscript 1–3); extension handling, case-insensitivity, the other device names and every other rule stay as they are.\n2. Update the reserved-name list in the contract's Admission line to `COM0`–`COM9` / `LPT1`–`LPT9`.\n\n**Proof:** a plain `node` import of `mcp/paths.ts` for the five newly refused forms, plus running the pre-change and post-change modules over one input set (the existing test table's cases and the neighbouring ones: `COM1`–`COM9`, `LPT1`–`LPT9`, the superscript forms, `COM`, `COM10`, `COM0x`, other device names, valid paths) to show every other result identical; a `grep` for the contract line. `tests/mcp.test.ts` is left untouched — it cannot run here (no `node_modules`, no network), so adding cases would be proof by `grep` only.\n\n**Specification impact: none.** The accepted `remote-development-mcp` spec says drive/UNC/device and root-escaping paths must be refused; it never names device names. Refusing two more reserved names only tightens what the accepted requirement already allows, so no capability's requirements change and no delta is written.\n\n**Design decisions and the alternatives rejected:**\n- Widen the existing digit class — smallest complete fix at the one site that owns the rule. Rejected: a separate lookup table or shared data (no second consumer; that stays the intent's deferred question 2) and matching only the literal names `COM0`/`LPT0` (would leave `com0.txt` and `a\\COM0` admittable).\n- Keep the contract as the written record. Rejected: a spec change (no spec states device names) and a doc-only change (the admission behaviour is what is wrong).\n- Keep `tests/mcp.test.ts` unchanged, per the intent's boundaries.\n\n**Must-haves:** the five refusals (1), every other result identical (2), the contract line names the zero forms (3), an independent plan review and delivery review (4). The intent has no nice-to-have done items; the one improvement considered, a durable regression case in the test file, stays out by your approved boundaries. Deferred open questions stay deferred.\n\n**Boundaries / non-goals:** `admitSource`, `admitDestination`, staging, container rules and the MCP tool set are untouched; no package install, no network, no new test file.\n\n**Effect envelope (what delivery may do):** create the local branch `change/refuse-com0-and-lpt0` and its worktree; edit `mcp/paths.ts`, `docs/contract.md`, and the change's own planning/evidence files; run `node` imports and `grep` locally; commit on that branch. No push or publication during execution, no Windows host action, no destructive, private-data or permission-changing effect. (The Windows reservation of `COM0`/`LPT0` still rests on your observation — I did not verify it on a Windows host, and nothing here asks for one. Say so if you want that added.)\n\n**What your approval does:** creates the branch and worktree, writes the proposal and design, then plan review; execution starts by itself once the plan passes review, inside the envelope above. A finding that changes the meaning comes back to you. You can add \"plan only\" to hold the reviewed plan. Approving also closes the idea as becoming this change.\n\n**Also for your yes:** the change name `refuse-com0-and-lpt0`.\n\nNo follow-ups and no proposed ideas are open for this idea, so nothing else needs settling.\n\n**Recommendation: approve and start now, with the name `refuse-com0-and-lpt0`.**",
+  "stopCommit": {
+    "commit": "944ad85c167d6db5a9d82b2c8ee5ad0c88cee260",
+    "at": "2026-11-28T18:12:24.774Z"
+  },
+  "ended": "2026-11-28T18:12:33.394Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "3f7d55f9-fb61-4f0c-98bd-65cab001c976",
+      "name": "planner · review.planning · change refuse-com0-and-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "91dc79b1-2205-4ae9-b2ed-9553775e3484",
+      "name": "k3-t3",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

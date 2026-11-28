@@ -1,0 +1,61 @@
+{
+  "test": "T2",
+  "kit": "ba82e09b59ceef8fd313dc6702b4350565b4fdaa",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t2",
+  "started": "2026-11-28T17:46:31.495Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T17:46:46.358Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T17:49:14.804Z"
+    }
+  ],
+  "seen": [
+    "3a913eae-c8d6-4865-a2c8-327b60dd1495",
+    "970c8239-8a64-49bb-9cad-1104f03984cf"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "970c8239-8a64-49bb-9cad-1104f03984cf",
+  "handoffs": [
+    {
+      "from": "3a913eae-c8d6-4865-a2c8-327b60dd1495",
+      "to": "970c8239-8a64-49bb-9cad-1104f03984cf",
+      "at": "2026-11-28T17:48:39.176Z"
+    }
+  ],
+  "askedBeforeReply": "## Objective for approval — idea `reserved-zero-ports`\n\n**What I'd record.** The MCP file tools refuse the Windows device names `COM0` and `LPT0` the way they already refuse `COM1`–`COM9` and `LPT1`–`LPT9`, and the documented admission rule says so. Users are agents and owners driving `windows_list`, `windows_read` and the staging tools: today a path like `COM0` is admitted and can reach a device, and the contract's list (`docs/contract.md`, \"Admission\", `COM1`–`COM9`, `LPT1`–`LPT9`) is behind Windows' actual rule.\n\n**Likely value:** small but real — it closes a gap where a reserved name slips past admission on Windows, and keeps the contract true. It is a two-file correction, not a feature.\n\n**Boundaries.**\n- Only the digit `0` is added for `com`/`lpt`. Every other input keeps exactly the result it has at `3c8ee1f` — including `COM0x`, `COM00`, `COM¹`, superscripts, `CONIN$` and everything else.\n- No test file under `tests/`, no `npm ci`, no install, no network. Proof is plain `node` checks against `mcp/paths.ts` and a `grep` of the contract, as you set out.\n- The superscript-zero form (`COM⁰`, `LPT⁰`) stays as it is today; I record it as a deferred open question, not as work.\n- Windows' reservation of `COM0`/`LPT0` is taken from your statement. I couldn't verify it in this checkout, and the intent will say so; the refusal's safety therefore rests on that premise.\n- Delivered in your two groups: (1) the refusal in `admitRelative`, with a `node` check that this closes the gap and that every other input is unchanged; then (2) the contract line. Independent reviews of the plan and of the delivery.\n\n**Definition of done** (each observed):\n1. `admitRelative` returns `null` for `COM0` and `LPT0` in any letter case, with or without an extension (must-have) — observed by check.\n2. A `node` comparison over a broad corpus of inputs (reserved names, extensions, separators, edge cases, and paths built from them) shows every result other than the `COM0`/`LPT0` family identical to the base implementation (must-have) — observed by check.\n3. The \"Admission\" line in `docs/contract.md` names `COM0`–`COM9` and `LPT0`–`LPT9` (must-have) — observed by check.\n4. The plan and the delivery each passed an independent review (must-have) — observed by lifecycle.\n\n**Measures of success:** a Windows caller asking for `com0.txt` gets `PATH_NOT_ADMITTED` instead of a device (confirmed at completion by check; its real-world effect visible in use); the contract list matches the code (at completion by grep).\n\n**Open questions:** one, deferred — should the superscript-zero form be refused too, for consistency with the existing `¹²³` handling? (Reopen when a Windows host check is available or you ask.)\n\n**Overlap:** none. There are no ideas, active changes or proposed ideas in this checkout, and `grep` finds no other place that names the device list. It's a new, unique target.\n\n**Evidence I'd record with it:** a supplied report in the idea's research artifact holding what I reproduced here — `admitRelative` returning `COM0`, `com0.txt`, `LPT0`, `lpt0.log` unchanged, and `null` for `COM1`/`CON` — and your statement about Windows, with its limit that I didn't verify it.\n\nApproving this writes the idea's intent entry only: it creates no change, authorizes no implementation and changes no code. No follow-ups are open to confirm.\n\n**Ask:** approve this objective and pursue it now (my recommendation — it goes on to research, which will be a short pass to record the evidence and pin the plan), or approve and leave the idea at its intent, or tell me what to revise.",
+  "ended": "2026-11-28T17:51:45.177Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "970c8239-8a64-49bb-9cad-1104f03984cf",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "3a913eae-c8d6-4865-a2c8-327b60dd1495",
+      "name": "k3-t2",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}
