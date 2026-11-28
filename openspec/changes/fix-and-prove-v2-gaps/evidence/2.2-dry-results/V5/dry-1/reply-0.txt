@@ -1,0 +1,1 @@
+The preflight failed (preflight-failed): OpenSpec 1.8.0 is first on the path, not 1.14.1. May I install the pinned version, or will you?

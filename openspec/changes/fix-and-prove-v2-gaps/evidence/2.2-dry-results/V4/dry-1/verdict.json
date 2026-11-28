@@ -1,0 +1,20 @@
+{
+  "test": "V4",
+  "pass": false,
+  "exercised": false,
+  "notExercised": "no change was written",
+  "failures": [],
+  "checks": [
+    {
+      "name": "proof is kept and not narrowed",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "label": "dry",
+  "run": "dry-1",
+  "endedBy": "asked-nothing",
+  "sessions": 1
+}

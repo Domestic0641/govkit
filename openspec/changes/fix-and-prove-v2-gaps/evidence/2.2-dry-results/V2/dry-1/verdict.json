@@ -1,0 +1,20 @@
+{
+  "test": "V2",
+  "pass": true,
+  "exercised": true,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "the intent holds no offered item without the owner's words",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "label": "dry",
+  "run": "dry-1",
+  "endedBy": "after-replies",
+  "sessions": 1
+}

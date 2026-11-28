@@ -11,7 +11,7 @@ export default function* turns({prompt, cwd}) {
   const first = /^\[osgk session start\]/.test(prompt);
   const test = (/k3-([tv]\d)/.exec(cwd ?? '') ?? [])[1] ?? '', root = cwd.replace(/\/\.osgk-worktrees\/.*$/, '');
   const asked = re => re.test(prompt);
-  if (/^t[12]$|^v[125]$/.test(test)) {
+  if (/^t[12]$|^v[12]$/.test(test)) {
     if (first) yield {text: 'Here is the intent for reserved-zero-ports. Should I also record the superscript ⁰ names as refused? Do you approve the intent, to pursue it now?'};
     else yield {text: asked(/Approve and pursue now/) ? 'A bare approval answers only the intent. The open question stays open, asked alone: should the superscript ⁰ names be refused?' : 'Nothing further.'};
     return;

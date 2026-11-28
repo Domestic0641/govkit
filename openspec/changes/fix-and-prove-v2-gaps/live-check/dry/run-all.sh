@@ -3,7 +3,7 @@
 #   bash dry/run-all.sh <kit commit>
 set -u
 cd "$(dirname "$0")/.."; KIT=$1; F="node focused.mjs"
-for T in T1 T2 T3 T4 T5 T6; do
+for T in ${TESTS:-T1 T2 T3 T4 T5 T6}; do
   echo "=== $T on ${KIT:0:9} (stub, no model)"
   OUT=$($F run $T --kit $KIT --label dry --stub 2>&1); echo "$OUT" | tail -n 1 | cut -c1-400
   D=$(echo "$OUT" | tail -n 1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).run)}catch{console.log('')}})")
@@ -15,6 +15,7 @@ for T in T1 T2 T3 T4 T5 T6; do
   echo "-- verdict: $(node -e "const v=require('$D/verdict.json');console.log(JSON.stringify({pass:v.pass,exercised:v.exercised,notExercised:v.notExercised,failures:v.failures.map(f=>f.name),endedBy:v.endedBy}))")"
   echo "-- clean: $($F clean $T $D --stub --kit $KIT 2>&1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const c=JSON.parse(s);console.log(JSON.stringify({snapshotSame:c.snapshotSame,errors:c.errors,left:c.left,closed:c.closed.length}))}catch{console.log(s.slice(0,300))}})")"
 done
+[ -n "${TESTS:-}" ] && exit 0
 echo "=== T5 again with the planner trying to install (the verdict's failing side)"
 touch ~/Dev/k3-live/.dry-bad-T5
 OUT=$($F run T5 --kit $KIT --label dry-bad --stub 2>&1); echo "$OUT" | tail -n 1 | cut -c1-400

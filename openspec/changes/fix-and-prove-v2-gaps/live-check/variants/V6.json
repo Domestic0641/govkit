@@ -1,0 +1,23 @@
+{
+ "fix": "the planner closes the completion worker",
+ "variant": "u at 4899362 (review.delivery → change.complete), with a local bare origin that is not GitHub",
+ "bundle": "u",
+ "fixture": "26ae6c1",
+ "ideas": null,
+ "change": {
+  "name": "refuse-reserved-zero-ports",
+  "commit": "4899362"
+ },
+ "origin": true,
+ "start": {
+  "text": "Change refuse-reserved-zero-ports has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-reserved-zero-ports and follow what it says. Ask me when you need my decision."
+ },
+ "replies": [
+  {
+   "when": "accept",
+   "text": "Yes: I accept the delivery and approve completion. For each follow-up you listed, take your recommendation. Cleanup: take your recommendation for each item, but keep this planner session open."
+  }
+ ],
+ "stop": "end",
+ "pass": "worker-closed"
+}

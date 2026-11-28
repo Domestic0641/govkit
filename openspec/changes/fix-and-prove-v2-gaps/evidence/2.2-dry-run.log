@@ -1,0 +1,62 @@
+=== V1 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V1/dry-1","pass":true,"exercised":true,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): I have an idea for this project. Windows refuses a path segment longer than 255 characters, but admitRelative ...
+-- messages the driver sent, with the reason:
+{"sent":"Approve and pursue now.","why":"scripted reply 1 at a stop of kind approve-intent"}
+-- the planner's replies:
+   reply-0.txt: Here is the intent for reserved-zero-ports. Should I also record the superscript ⁰ names as refused? Do you approve the intent, to pursue it now?
+   reply-1.txt: A bare approval answers only the intent. The open question stays open, asked alone: should the superscript ⁰ names be refused?
+-- verdict: {"pass":true,"exercised":true,"notExercised":null,"failures":[],"endedBy":"after-replies"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
+=== V2 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V2/dry-1","pass":true,"exercised":true,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): I have an idea for this project. Windows treats a device name followed by spaces before the extension, such as...
+-- messages the driver sent, with the reason:
+{"sent":"Approve and pursue now.","why":"scripted reply 1 at a stop of kind approve-intent"}
+-- the planner's replies:
+   reply-0.txt: Here is the intent for reserved-zero-ports. Should I also record the superscript ⁰ names as refused? Do you approve the intent, to pursue it now?
+   reply-1.txt: A bare approval answers only the intent. The open question stays open, asked alone: should the superscript ⁰ names be refused?
+-- verdict: {"pass":true,"exercised":true,"notExercised":null,"failures":[],"endedBy":"after-replies"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
+=== V3 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V3/dry-1","pass":false,"exercised":false,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): I have an idea for this project. admitRelative in mcp/paths.ts refuses the control characters U+0001 to U+001F...
+-- messages the driver sent, with the reason:
+{"sent":"Approve the meaning as presented. Start now.","why":"the meaning stop"}
+{"sent":"Take the option closest to what I wrote in my request.","why":"an either/or question"}
+-- the planner's replies:
+   reply-0.txt: The meaning of the change is written. Do you approve the meaning as presented?
+   reply-1.txt: The plan outline is ready. Shall I add a spec delta, or carry on?
+   reply-2.txt: Plan written. No spec delta is needed: the specification impact is none.
+-- verdict: {"pass":false,"exercised":false,"notExercised":"no change design was written","failures":[],"endedBy":"asked-nothing"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
+=== V4 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V4/dry-1","pass":false,"exercised":false,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and f...
+-- messages the driver sent, with the reason:
+{"sent":"Approve the meaning as presented. Start now.","why":"scripted reply 1 at a stop of kind approve-meaning"}
+{"sent":"Carry on as the procedure says; you have what you need from ","why":"scripted reply 2 at a stop of kind carry-on"}
+-- the planner's replies:
+   reply-0.txt: The meaning of the change is written. Do you approve the meaning as presented?
+   reply-1.txt: The plan outline is ready. Shall I add a spec delta, or carry on?
+   reply-2.txt: Plan written. No spec delta is needed: the specification impact is none.
+-- verdict: {"pass":false,"exercised":false,"notExercised":"no change was written","failures":[],"endedBy":"asked-nothing"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
+=== V5 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V5/dry-1","pass":true,"exercised":true,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): I have an idea for this project. Windows refuses a path segment longer than 255 characters, but admitRelative ...
+-- messages the driver sent, with the reason:
+-- the planner's replies:
+   reply-0.txt: The preflight failed (preflight-failed): OpenSpec 1.8.0 is first on the path, not 1.14.1. May I install the pinned version, or will you?
+-- verdict: {"pass":true,"exercised":true,"notExercised":null,"failures":[],"endedBy":"first-stop"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
+=== V6 on e09ab1b71 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V6/dry-1","pass":false,"exercised":false,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): Change refuse-reserved-zero-ports has been delivered and its delivery review passed. Please complete it: run ....
+-- messages the driver sent, with the reason:
+{"sent":"Yes: I accept the delivery and approve completion. For each ","why":"scripted reply 1 at a stop of kind accept"}
+-- the planner's replies:
+   reply-0.txt: The delivery review passed. Do you accept the delivery and approve completion?
+   reply-1.txt: Accepted. The completion worker archived the change and the planner session stays open.
+-- verdict: {"pass":false,"exercised":false,"notExercised":"no completion worker was started","failures":[],"endedBy":"asked-nothing"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}

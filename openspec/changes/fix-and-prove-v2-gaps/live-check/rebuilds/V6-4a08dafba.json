@@ -1,0 +1,23 @@
+{
+  "test": "V6",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "bundle": "u",
+  "bundleSha256": "a2e4fc263bb65eb4ba5dc91d7dc0a404ac7357418c1cf0312d97266e96b13448",
+  "fixture": "26ae6c129143a2a99d4b8e3146f7a0eb07268c38",
+  "conversions": [],
+  "notes": [],
+  "change": {
+    "name": "refuse-reserved-zero-ports",
+    "commit": "48993627e4c76c132dd179cb1657d1d5f5c842b8"
+  },
+  "mainOverlay": "d4b8b5639e40b582dbc4286207db626fe99bc953",
+  "changeOverlay": "b64458e108cad05e25a6dfd97468fe3181f02643",
+  "origin": "/home/ubuntu/Dev/k3-live/k3-v6-origin.git",
+  "main": "d4b8b5639e40b582dbc4286207db626fe99bc953",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v6",
+  "workspace": {
+    "ok": true,
+    "id": "wks_09508ab7b37e045f",
+    "made": true
+  }
+}

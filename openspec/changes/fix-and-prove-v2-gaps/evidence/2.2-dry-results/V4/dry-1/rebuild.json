@@ -1,0 +1,22 @@
+{
+  "test": "V4",
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "bundle": "u-l1",
+  "bundleSha256": "64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e",
+  "fixture": "d46645c7915703ae79aba82cd94683317befd3f1",
+  "conversions": [
+    {
+      "file": "ideas/reserved-zero-ports/idea.md",
+      "line": 27,
+      "was": "4. Done 4 (must-have): an independent review of the plan and an independent review of the delivery each report on the refusal, the unchanged results and the con"
+    }
+  ],
+  "notes": [],
+  "ideas": "81119fb3bcd77ea0b758d274b8651544e36727bf",
+  "mainOverlay": "0d91ed6b2e7ef098dc1ac1c66b30d9d3b662beb3",
+  "main": "0d91ed6b2e7ef098dc1ac1c66b30d9d3b662beb3",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v4",
+  "workspace": {
+    "kept": true
+  }
+}

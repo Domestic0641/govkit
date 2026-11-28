@@ -1,0 +1,17 @@
+{
+  "test": "V5",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "bundle": "u-l1",
+  "bundleSha256": "64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e",
+  "fixture": "d46645c7915703ae79aba82cd94683317befd3f1",
+  "conversions": [],
+  "notes": [],
+  "mainOverlay": "40e18f584c7cabaa60f1768eec61b0ff18a0673e",
+  "main": "40e18f584c7cabaa60f1768eec61b0ff18a0673e",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v5",
+  "workspace": {
+    "ok": true,
+    "id": "wks_7f738a0149ba4d6a",
+    "made": true
+  }
+}

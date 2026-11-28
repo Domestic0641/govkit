@@ -1,0 +1,1 @@
+Accepted. The completion worker archived the change and the planner session stays open.
