@@ -1,0 +1,17 @@
+remote-test: syncing to runner@jonathon-wsl:~/work/s7stale
+remote-test: running on runner@jonathon-wsl: node openspec-kit2/bin/check-all.mjs --offload-child=instance-20260507-2257 --offload-nonce=3556adf49ba3f135 --offload-run-limit=900 --jobs 16 records:40 records:1
+remote-test: npm ci
+
+added 128 packages in 15s
+demonstration: the child exits before deleting or writing check-all.json
+records   ok   1. templates round-trip: all 17 entries are written, read back and written again unchanged  [0.1 s]
+records   0 problems
+records   ok   40. the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step  [0.1 s]
+records   0 problems
+
+--- summary
+ok   records      0.3 s
+hosts: 2 unit(s) here, 0 on the laptop
+slowest units: records:40 0.2 s, records:1 0.1 s
+total 60.3 s on 4 cores at load 2.73, no failures
+note: offload fell back to this host (the result file is stale: its nonce is not this run's)

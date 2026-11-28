@@ -1,7 +1,10 @@
 // Checks for execution and delivery review (C5 design D11): the helpers git-changes and review-baseline, and (as they are
 // built) change.execute, execute.worker, execution-stop, review.delivery and their routes. Needs no model, no Paseo daemon and
 // no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI), and every file is made in a temporary folder removed at the end.
-// Runs alone in under 60 seconds. Usage: node bin/check-execute.mjs [<group number>…]   Exit 1 on any problem.
+// Runs alone in under 60 seconds. Usage: node bin/check-execute.mjs [--no-time-limit] [<group number>…]   Exit 1 on any
+// problem. --no-time-limit skips the 60 s check at the end and still prints the seconds; check-all passes it when the run
+// has other checkers, so that check-execute runs in its parallel set (the 60 s limit is then checked by "check-all execute"
+// or a direct run).
 // The checker forks a `git` or `node` for most cases, and a fork costs more the larger this process is: run plainly it is about 190 MB
 // and every case costs half again as much as in the 130 MB a `--jitless --no-expose-wasm` run takes (the way `check-all` starts it).
 // So that the 60 s limit below holds when it is run alone, the plain command starts itself that way once; nothing it checks changes.
@@ -19,6 +22,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
+// Only the plain word counts: a group argument never carries it, and the respawn above passes it on with the rest.
+const noTimeLimit = process.argv.slice(2).includes('--no-time-limit');
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-execute-'));
 // The scratch repositories need no automatic maintenance: git's gc and maintenance after each commit only cost time here.
 Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
@@ -689,5 +694,5 @@ await group(17, 'unit-file-missing: tasks done and execution-stop name a removed
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);
-if (Date.now() - started > 60000) { console.log('FAIL the run took more than 60 seconds'); failures++; }
+if (!noTimeLimit && Date.now() - started > 60000) { console.log('FAIL the run took more than 60 seconds'); failures++; }
 process.exit(failures ? 1 : 0);

@@ -1,0 +1,6 @@
+remote-test: syncing to runner@jonathon-wsl:~/work/speed-up-slow-checkers
+remote-test: running on runner@jonathon-wsl: node openspec-kit2/bin/check-all.mjs --offload-child=instance-20260507-2257 --offload-nonce=56cb3214a951f403 --offload-run-limit=900 --offload-bundle=.offload/kit.bundle
+offload-child: the laptop copy is a repository at f1fae98b006d (built from the bundle)
+session   ok   23. start --from-follow-up: its refusals, a new idea, an entry action not built, one session started, and a second call that finds it  [30.7 s]
+271:records   ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)  [84.8 s]
+807:records   ok   8. sequence status replay: roadmap action-framework at 001383614 (B1, B1b, B3, C1 delivered; P, C2 underway; eleven not started; the dropped item dropped)  [85.3 s] [laptop]

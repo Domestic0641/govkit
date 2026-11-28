@@ -96,9 +96,13 @@ export function validateRecord(rec, cat, opts) { return rec.entries.flatMap(e =>
 
 // ---- sequence items and review lines
 export const sectionLines = (b, name) => { const ls = b.split('\n'), i = ls.findIndex(l => l === `## ${name}`); if (i < 0) return []; const out = []; for (let k = i + 1; k < ls.length && !/^## /.test(ls[k]); k++) out.push(ls[k]); return out; };
-export function itemKeys(cat) {   // the field names the sequence template gives an item
+const itemKeysCache = new Map();
+export function itemKeys(cat) {   // the field names the sequence template gives an item, parsed once per catalogue root (task 5.8)
+  if (itemKeysCache.has(cat.root)) return itemKeysCache.get(cat.root);
   const t = readFileSync(join(cat.root, 'templates/idea/sequence.md'), 'utf8');
-  return sectionLines(t, 'Items').map(l => l.match(/^([a-z][a-z-]*): /)?.[1]).filter(Boolean);
+  const keys = sectionLines(t, 'Items').map(l => l.match(/^([a-z][a-z-]*): /)?.[1]).filter(Boolean);
+  itemKeysCache.set(cat.root, keys);
+  return keys;
 }
 export function readItems(b, cat) {
   const keys = itemKeys(cat), items = [], errors = [];

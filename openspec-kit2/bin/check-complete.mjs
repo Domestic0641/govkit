@@ -12,6 +12,9 @@ import * as CR from './lib/complete-route.mjs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
+// builds what it reads).
+const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const onlyArg = process.argv.slice(2).find(a => a.startsWith('--only='));
 const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
@@ -45,7 +48,7 @@ export function fakeOpenspec(dir, cfg = {}) {
   mkdirSync(dir, {recursive: true});
   const data = join(dir, 'openspec.json'), bin = join(dir, 'openspec'), log = join(dir, 'calls.log');
   writeFileSync(data, JSON.stringify({version: '1.14.1', status: {}, list: {changes: []}, apply: {}, fail: {}, ...cfg}));
-  writeFileSync(bin, `#!/usr/bin/env node
+  writeFileSync(bin, `${SHEBANG}
 const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
 fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
 if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}
@@ -1287,7 +1290,7 @@ await group(19, 'the publishing path: the policy, the guarded push and its read-
   const p = [], I = await kmod('bin/lib/integrate.mjs'), PB = await kmod('bin/lib/publish.mjs');
   const dir = join(TMP, 'publish'); mkdirSync(dir, {recursive: true});
   const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
-  writeFileSync(gh, `#!/usr/bin/env node
+  writeFileSync(gh, `${SHEBANG}
 const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
 if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
 const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
@@ -1428,7 +1431,7 @@ console.error('gh: unknown (HTTP 404)'); process.exit(1);
   const ngWrap = join(dir, 'ngwrap'); mkdirSync(ngWrap, {recursive: true});
   // the network commands reach the local bare through an insteadOf rewrite; `remote get-url` is left alone, so
   // repositoryOf still reads the github.com URL (a rewrite of that read would turn the case into the not-GitHub one)
-  writeFileSync(join(ngWrap, 'git'), `#!/usr/bin/env node
+  writeFileSync(join(ngWrap, 'git'), `${SHEBANG}
 const {spawnSync} = require('node:child_process');
 const a = process.argv.slice(2), net = a.includes('ls-remote') || a.includes('fetch');
 const extra = net ? ['-c', ${JSON.stringify(`url.${nf.bare}.insteadOf=https://github.com/o/r.git`)}] : [];
@@ -1574,7 +1577,7 @@ const SA = await kmod('bin/lib/session-adapter.mjs');
 const D9 = (() => {
   const dir = join(TMP, 'd9'); mkdirSync(dir, {recursive: true});
   const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
-  writeFileSync(gh, `#!/usr/bin/env node
+  writeFileSync(gh, `${SHEBANG}
 const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
 if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
 const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
