@@ -154,6 +154,19 @@ remote-test is read, not edited. Runs go one at a time (design D5).
   units' alone times before and after; then task 5.4's done rule and task
   5.5's two runs again.
   Proof: `evidence.md`.
+- [ ] 5.9 Find why complete groups 10, 12, 19, 22, 23, 24, 25 and 26 fail
+  on the laptop ("inventory-changed"; group 26: `refs/remotes/origin/main`
+  unknown) and fix it so they pass on both hosts without proving less.
+  Check first whether the laptop's bundle-built repository lacks refs the
+  link inventory reads (for example `origin/main`), then the git 2.53 / 2.43
+  difference. A fix in this repository follows D4's proof rules; a fix
+  needed in remote-test goes to the owner, since remote-test is fixed by the
+  test-offload change remote-test-ergonomics (owner choice A2), including
+  the stale-copy restore refusal (Blocker A). Until that fix lands, laptop
+  runs use a fresh scratch folder, as correction 2 did; no further `ssh`
+  repairs. If no fix keeps the claim, escalate.
+  Proof: cause, fix and two passes on each host in `evidence.md`; then
+  tasks 5.8's laptop proof, 5.4 and 5.5.
 - [ ] 5.6 Rerun the task 3.10 live check in a scratch clone of this branch
   with `openspec/changes/speed-up-slow-checkers/` removed, same prompt and
   pass rule. A failure goes to Plan Review.

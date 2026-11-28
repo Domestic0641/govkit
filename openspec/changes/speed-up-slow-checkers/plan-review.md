@@ -212,3 +212,14 @@ a scratch git clone and prove the stale file and the kill; numbering note in
 - **Round 6 (bounded, Verification, context-integrated):** the widened scope
   has byte-for-byte output proof and two-host passes; 5.4's done rule now has
   an in-scope path. Strict validation passes. Stable apart from task 5.6.
+
+## Execute escalation 3 (tasks 5.4, 5.5, 5.8)
+
+- **Owner decision (2026-11-28):** "A2" (the stale-copy restore refusal is
+  fixed in test-offload's change remote-test-ergonomics, not here) and
+  "5.9" (find and fix the 8 laptop-only complete failures).
+- **Change Update (bounded):** task 5.9 added. The disclosed `ssh` repair
+  (correction 3) is recorded as outside the envelope and is not repeated.
+- **Round 7 (bounded, Verification, context-integrated):** 5.9 has a proof
+  and an escalation path; tasks 5.4, 5.5 and 5.8's laptop proof depend on it
+  and on the remote-test fix. Strict validation passes. Stable.
