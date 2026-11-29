@@ -289,3 +289,9 @@ The owner answered "Yes to both":
 ### Owner question (asked 2026-11-29)
 
 1. Approve the rebuild change for T5, T6, V5 and V6 (the kit install placed under the delivery commit, with recorded hashes rewritten and a no-model check first), then rerun T5 and T6?
+
+### Owner answer (2026-11-29)
+
+1. answered: "Approve". The T5, T6, V5 and V6 rebuild change, with the hash rewrite and the no-model check first, then T5 and T6 rerun.
+
+**Correction (bounded):** D9 "T5, T6, V5 and V6 rebuild". **Check:** the pass rules are unchanged; the moment keeps its delivery content and records; a no-model check comes before any run. Plan **stable**; Change Execute resumes at task 2.5 with T5 and T6.

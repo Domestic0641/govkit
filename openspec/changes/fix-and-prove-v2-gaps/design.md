@@ -449,6 +449,16 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **T5, T6, V5 and V6 rebuild (owner yes, round 16).** For these four
+  moments the "after" and variant rebuilds place the kit-under-test overlay
+  commit under the delivery commit on the change branch, so the branch's
+  records-only commits follow a delivery that contains the kit. Every
+  commit hash the records name (the delivery commit, trailers and later
+  records) is rewritten to match. The conversion is mechanical and named in
+  `evidence.md`. Before any live T5, T6, V5 or V6 run, a no-model check on
+  the rebuilt checkout shows that `change.complete`'s first step no longer
+  stops with `delivery-moved`. T5's replacement count is reset, because its
+  three runs were lost to the harness defect; T6 keeps its two.
 - **T2's "after" proof (owner yes, round 15).** No T2 run on `K1''`
   offered an addition, so none was exercised, and T2 is past its
   replacement limit. T2 makes no more "after" runs. Its fix (D2, shared with
