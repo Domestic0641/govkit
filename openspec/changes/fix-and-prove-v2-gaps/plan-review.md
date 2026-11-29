@@ -379,3 +379,9 @@ The owner asked why round 1's token use differs from the earlier comparisons. Th
 - Cache-read is not consistent: 10% lower in K2, 47% and 75% higher here. The rise is in the v2 planner session (30.8M and 24.0M, against `u-l2`'s 19.3M), which ran longer (184 and 166 requests, against 146).
 - The conditions differ: round 1 uses K3's driver, with its owner policy and first message, so the conversations are not the earlier ones (5 scripted owner messages before; 6 to 12 now). v1 alone moved from 477 to 387 requests between its two runs. The kit also changed (K2's hand-off, K3's fixes).
 - With one or two finished runs per side, none of these figures is stable, and the cause of v2's higher cache-read is not established. The round 20 sentence "v2 is not clearly cheaper" is replaced by the three points above.
+
+## Round 21: finish the change; the evidence review comes next (owner yes)
+
+- **Owner answer (2026-11-29):** "Yes" to finishing this change (withdraw 4.4 to 4.7, write 4.8, Change Review, record the decision to proceed with cutover at acceptance, archive) and to the in-depth evidence review after it, run as roadmap work on `action-framework`. The owner added: "Evidence gathering should be done by a cheap model, then the final review of the consolidated and complete evidence done by Fable, or at least an audit of the conclusions."
+- **Correction (bounded):** tasks 4.4 to 4.7 marked withdrawn; 4.8's content named. The evidence review is outside this change; the owner's model direction for it is recorded here and carried into its own frame.
+- Plan **stable**; Change Execute resumes at 4.8.
