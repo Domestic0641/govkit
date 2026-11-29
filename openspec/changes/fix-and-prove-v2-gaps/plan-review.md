@@ -385,3 +385,17 @@ The owner asked why round 1's token use differs from the earlier comparisons. Th
 - **Owner answer (2026-11-29):** "Yes" to finishing this change (withdraw 4.4 to 4.7, write 4.8, Change Review, record the decision to proceed with cutover at acceptance, archive) and to the in-depth evidence review after it, run as roadmap work on `action-framework`. The owner added: "Evidence gathering should be done by a cheap model, then the final review of the consolidated and complete evidence done by Fable, or at least an audit of the conclusions."
 - **Correction (bounded):** tasks 4.4 to 4.7 marked withdrawn; 4.8's content named. The evidence review is outside this change; the owner's model direction for it is recorded here and carried into its own frame.
 - Plan **stable**; Change Execute resumes at 4.8.
+
+## Round 22: raw run data out of Git (from Change Review round 1)
+
+- **Source:** Change Review preflight at `694ac7ecf`. The helper refused the isolated Stage 1 (`review-diff-unavailable`: 113 MB diff, 64 MB limit). The owner asked for an outside opinion; it ran on Fable 5.2 medium (session `acf8812a`, owner "Please route to fable meidum"). Its points were checked against the repository; K2's "do not promote", the 41 "not exercised" rows and the empty `r1-v2-3` `outputs.diff` (that run's fix is on its change branch only) were confirmed.
+- **Owner answers (2026-11-29):** "Agree" to:
+  1. move raw run data out of Git, then run the isolated review (no waiver of the review);
+  2. off-host copy — answered by the backup check: none is in place (the Drive restic backup ran nightly 2026-05-21 to 2026-08-25, then stopped; its password was not found). The rclone remote was renamed from `hermes-gdrive` to `gdrive` at the owner's request ("Just remove the reference to Hermes"). Reactivation is separate host work;
+  3. a quality read against K2's reasons before cutover (evidence-review work, not this change);
+  4. fix the cross-project planner count in the cutover change (C7b);
+  5. one real change on v2 with the real model roles before v1's skills are retired (C7b);
+  6. "score reasonably" for future live tests means: scripts report facts only; readers write verdicts with quotes; a second reader confirms each failure; results given as "n of m" with the misses listed (live-test item).
+  Then "A": rewrite this unpushed branch to remove the data from every commit, with the waiver of preserving relied-upon commits for this branch's history only.
+- **Correction (bounded):** D13 added, its two risks added, group 5 (tasks 5.1 to 5.4) added, one proposal line. Items 3 to 6 are recorded for later work and add nothing here. `skip_specs` unchanged: no accepted behaviour changes.
+- **Plan Review (bounded, this session):** D13 meets the owner's "cannot be committed" and unblocks the isolated review; the kit forbids squash, so the rewrite is the only route, and the waiver is the owner's. The bundle, the map, the unchanged-ref check and the reset path keep every cited commit reachable. Nothing earlier is invalidated: the fixes, the runs and the records are unchanged, only where raw files live. Plan **stable**; Change Execute resumes at 5.1.

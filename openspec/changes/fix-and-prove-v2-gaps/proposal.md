@@ -156,6 +156,10 @@ address, so committing them publishes nothing new.
 - This change's folder: the focused-test apparatus and results, the repaired
   and frozen driver and scoring sheet, the scored runs' records,
   `comparison.md` and `evidence.md`.
+- Raw run data (session logs, transcripts, repository snapshots) moves out of
+  Git to a store on the host, with a committed manifest of hashes; this
+  branch's history is rewritten to remove it before integration (D13; owner
+  "A", 2026-11-29).
 
 ## What does not change
 

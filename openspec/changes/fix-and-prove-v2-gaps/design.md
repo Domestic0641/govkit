@@ -758,7 +758,91 @@ reports every card and reference `ok` within W1's budget. If a card would go
 over budget, the executor shortens the new text, then returns to planning if
 it still does not fit.
 
+## D13. Raw run data moves out of Git (Change Review round 1, owner "A")
+
+**Why.** The delivery diff from `main` is 113 MB, so the review helper refuses
+the isolated Change Review (`review-diff-unavailable`, its 64 MB limit). The
+owner also said raw session logs of 100 MB and more are not committed
+(2026-11-29). About 104 MB under `C/live-check/` is committed today.
+
+**The store.** Raw data lives on this host in
+`~/osgk-evidence/fix-and-prove-v2-gaps/` (mode 700), outside every Git
+repository:
+
+- one `tar.zst` archive per run folder, holding the folder exactly as
+  committed at `694ac7ecf`;
+- one archive each for the other moved paths (below);
+- `original-branch.bundle`: a Git bundle of `change/fix-and-prove-v2-gaps` at
+  `694ac7ecf` from `410e73fb2`, so every commit the records cite stays
+  available.
+
+There is no off-host copy yet: the Google Drive restic backup stopped on
+2026-08-25 and its password was not found. That is separate host work for the
+owner to approve; until then the store is a single copy (risk below).
+
+**What stays in Git.** Per run folder (a folder holding `run.json` or
+`verdict.json`, in `results/` or `superseded/`), only these files:
+`run.json`, `verdict.json`, `measure.json`, `messages.jsonl`,
+`owner-decisions.jsonl`, `passoffs.json`, `outputs.diff`, `ceremony.json`,
+`verify.json` and `verdict.keyword.json` (the last two as superseded
+residues), and `results/budget.json`. That is about 1.6 MB.
+
+**What moves.** Everything else under `C/live-check/results/` and
+`C/live-check/superseded/`; every `transcripts/` and `sessions/` folder
+elsewhere in `C/`; `C/evidence/rebuild/bundles/`; and
+`C/evidence/2.4-notes/T4-before-1-apparatus-early-end/`.
+
+**What is added to Git.**
+
+- `C/live-check/manifest.tsv`: one row per archive, with the archive name,
+  source path, SHA-256, size in bytes, file count, and, where `run.json`
+  records them, the kit commit and the model.
+- `C/live-check/results/README.md`: where the raw data is, how to check an
+  archive against the manifest, and that `verify.json`,
+  `verdict.keyword.json`, `scoring-sheet.md` and `comparison.md`'s decision
+  rule are superseded residues of automatic scoring (round 20), not verdicts.
+- `C/live-check/apparatus/strip-raw.sh`: the script that lists the moved
+  paths and does the removal, so the rewrite can be checked and repeated.
+- `C/evidence/history-map.tsv`: old commit to new commit, for every commit
+  from `410e73fb2` to `694ac7ecf`.
+
+**The rewrite.** The kit's completion step keeps every branch commit through
+a merge commit and forbids squash, so the only way to keep the data out of
+`main` is to rewrite this unpushed branch before integration. The owner
+waived the rule that commits relied on by review are preserved, for this
+branch's history only (owner "A", 2026-11-29). Recorded as "waived", not
+"passed".
+
+- Git's own `filter-branch --index-filter`, limited to
+  `410e73fb2..change/fix-and-prove-v2-gaps`, removes the moved paths from
+  every commit. `git filter-repo` is not installed and is not installed for
+  this.
+- No other ref changes: the list of all refs and their commits, other than
+  this branch and `refs/original/`, is identical before and after.
+- The commit count, every commit message, author and date are unchanged.
+- The new tip's tree differs from `694ac7ecf`'s only by the moved paths.
+- Records keep citing the old hashes (`K1''` `167dcb915`, `F'` `600273f18`
+  and the rest); `history-map.tsv` translates them, and `evidence.md` says so
+  once at the top.
+- No `gc`, `prune` or reflog expiry is run; the old objects stay in the local
+  repository until the owner decides otherwise.
+- The store archives and the bundle are made and verified (`git bundle
+  verify`; every archive's listing matches `git ls-files` for its path) before
+  the rewrite starts. If any check fails, the branch is reset to `694ac7ecf`
+  from `refs/original/` and the executor stops.
+
+**Result.** The delivery diff from the merge base is expected near 7 MB and
+must be under 64 MB; the executor reports the actual size. The isolated
+Change Review then runs unchanged, as round 1 with coverage `new`.
+
 ## Risks
+
+- **Single copy of raw evidence (D13).** Until an off-host backup runs, the
+  store and the old local Git objects are the only copies. Losing this host
+  loses the raw logs; the committed records, manifest and hashes remain
+  wherever the repository is.
+- **History rewrite (D13).** New commit ids for the whole branch. Mitigated by
+  the bundle, the map, the unchanged-ref check and the reset path.
 
 - **Rebuilds may not reproduce the failure.** The small model's failures were
   inconsistent. D9's three-run "before" rule and the rebuild-fix route handle
