@@ -492,6 +492,12 @@ rebuild failure: return to planning.
   records the switch and the first run on OpenRouter; the two may not be
   the same build or host. Phase 4's six scored runs use one provider for
   all six.
+- **Back to DeepSeek (owner direction, 2026-11-29).** Every live run that
+  starts after T6 after-2, including T6's remaining "after" runs, all
+  variant runs and phase 4, uses `deepseek/deepseek-flash`, thinking low,
+  with `K3_MODEL` unset. `evidence.md` records the first run back on
+  DeepSeek. The fallback above still applies on a new quota, balance or
+  rate-limit error, and is recorded the same way.
 - **Judged by reading, not by keywords (owner direction, round 13).** No
   verdict on a judgment question uses keyword or pattern matching. A
   judgment question is one about meaning: whether an item was offered,

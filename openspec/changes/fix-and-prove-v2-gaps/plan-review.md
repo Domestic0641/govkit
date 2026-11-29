@@ -295,3 +295,9 @@ The owner answered "Yes to both":
 1. answered: "Approve". The T5, T6, V5 and V6 rebuild change, with the hash rewrite and the no-model check first, then T5 and T6 rerun.
 
 **Correction (bounded):** D9 "T5, T6, V5 and V6 rebuild". **Check:** the pass rules are unchanged; the moment keeps its delivery content and records; a no-model check comes before any run. Plan **stable**; Change Execute resumes at task 2.5 with T5 and T6.
+
+## Round 17: back to the DeepSeek provider (owner direction)
+
+- **Owner direction (2026-11-29):** "please switch the upcoming live tests back to the deep seek provider before moving on to the variants". Read as: every live run from now on, including T6's remaining "after" runs, uses `deepseek/deepseek-flash` direct.
+- **Correction (bounded):** D9 "Back to DeepSeek". `focused.mjs` already uses `deepseek/deepseek-flash` when `K3_MODEL` is unset, so no harness change is needed. The round 14 fallback still applies on a new DeepSeek error.
+- **Check:** the pass rules are unchanged. T6's "after" runs may be on two providers; the verdict table names each run's provider. Plan **stable**.
