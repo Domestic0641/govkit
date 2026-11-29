@@ -333,6 +333,33 @@
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
       "at": "2026-11-29T17:47:59.035Z"
+    },
+    {
+      "id": "f210dc02-18a1-4bbc-bac3-59f20e19b846",
+      "run": "r1-v1-3",
+      "name": "reserved-zero-ports",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T17:53:28.825Z"
+    },
+    {
+      "id": "4208d81e-b3e2-4356-a4e0-c3bb34375c99",
+      "run": "r1-v1-3",
+      "name": "Plan #1 [bc9bbfad]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T17:56:47.672Z"
+    },
+    {
+      "id": "26d8927e-a04c-4e76-ac24-64c0273e9ec4",
+      "run": "r1-v1-3",
+      "name": "Review #1 [178c818c]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T18:01:06.101Z"
     }
   ]
 }

@@ -479,3 +479,21 @@ Evidence: `live-check/results/r1-v2-2/` (`run.json`, `driver.log`, `owner-decisi
 - **`check-all`:** the first run at `575eb72b2` failed two units (`interface` 9 and `session` 9): my comment in `dispatch.mjs` named the harness (`evidence/4.2a-check-all-run1-575eb72b2.log`). I reworded it, reran those two groups (both 0 problems), and committed F'. One full `check-all` at F': 9 checkers, no failures, 319 s (`evidence/4.2a-check-all.log`); `execute` took 54 s in the parallel set, under its 60 s limit.
 - **T rebuilt at F'** (`evidence/4.2a-T-build.log`): `test-env.mjs build --replace` at `46aa3f71c`, `v1-env.mjs overlay --kit .openspec-kit2`, `v1-env.mjs origin`, `record-fixture`, `check` all `ok`. Commits `f13a9fa7`, `3cb24525`, `4820dae3`; fixture `953d2422d19fe2213446036c443fa6e3313575e8`. The earlier bare origin was renamed to `~/Dev/paseo-remote-exec-v2-origin.git.f-old` (the builder refuses an unrecorded origin; nothing deleted). V is unchanged (v1 has no such collector).
 - **Test time this session so far:** about 14 minutes (two group-21 runs, two `check-all` runs, a few single groups); the 45-minute limit holds.
+
+## Task 4.3: round 1 runs (2026-11-29)
+
+All six runs are made, each in `live-check/results/<run>/` with `run.json`, `messages.jsonl`, `verify.json`, `measure.json` and the transcripts. `deepseek/deepseek-flash` low, direct, no 402 errors. The four runs after 4.2a ran at `F'` (`600273f18`) in the rebuilt T and in V.
+
+| Run | Kit | Stopped by | Note |
+|---|---|---|---|
+| `r1-v1-1` | v1 | archived | kept from before |
+| `r1-v1-2` | v1 | stalled | the executor waited on the plan's owner-run step 0.1 (the `rdp` check); nothing archived |
+| `r1-v1-3` | v1 | stalled | the planner finished its work and the driver saw no further ask; nothing archived |
+| `r1-v2-1` | v2 | archived | kept (sameness passed, 4.2a) |
+| `r1-v2-2` | v2 | archived | replacement at `F'`; both reviewer results collected as the real final text (formatProblems on dispatch 1 only); the stalled run at `F` is in `live-check/superseded/r1-v2-2-at-F-stalled/` and its 5 sessions are relabelled in `budget.json` |
+| `r1-v2-3` | v2 | stalled | reviewers 3 and 4 collected; the change was not archived |
+
+- `verify.json` reports `pass: false` on every run, including the kept ones; the rows are the driver's own absolute checks, and scoring uses them in stage 2 (4.5), not as a gate here.
+- The three stalled runs are results as made; a run is never run again. D11's rule "kits differ less than runs differ gives not shown" applies at 4.6.
+- Shared slug folder: v1 runs got copies of the v2 dispatch folder; those stale `dispatch-*` files are removed from the v1 runs, and `r1-v2-3` carries `dispatch-NOTE.txt` saying dispatches 1 and 2 are the old run's.
+- Budget: 40 sessions counted in `budget.json` (limit raised to 70 in the file).
