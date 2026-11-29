@@ -1,5 +1,5 @@
 {
-  "limit": 24,
+  "limit": 70,
   "sessions": [
     {
       "id": "ab1180bb-ab9c-4bc0-b30f-35c643b63c11",
@@ -13,7 +13,7 @@
     {
       "id": "6dd5af3f-0350-426c-9903-92917947b75d",
       "run": "r1-v2-1",
-      "name": "planner · idea.intent · idea reserved-zero-ports",
+      "name": "planner \u00b7 idea.intent \u00b7 idea reserved-zero-ports",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -22,7 +22,7 @@
     {
       "id": "c9562e30-b655-48f3-ad3f-cbf003ace693",
       "run": "r1-v2-1",
-      "name": "reviewer · review.worker · change refuse-zero-device-names [f5d37d5b]",
+      "name": "reviewer \u00b7 review.worker \u00b7 change refuse-zero-device-names [f5d37d5b]",
       "provider": "pi-reviewer",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -31,7 +31,7 @@
     {
       "id": "612fbbac-f6a9-4a8e-bf33-b60daa679ad0",
       "run": "r1-v2-1",
-      "name": "executor · change.execute · change refuse-zero-device-names",
+      "name": "executor \u00b7 change.execute \u00b7 change refuse-zero-device-names",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -40,7 +40,7 @@
     {
       "id": "b47381ce-513b-4fb8-a5f1-c8b9b75ab2b4",
       "run": "r1-v2-1",
-      "name": "executor · change.execute · change refuse-zero-device-names [39aba634]",
+      "name": "executor \u00b7 change.execute \u00b7 change refuse-zero-device-names [39aba634]",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -49,7 +49,7 @@
     {
       "id": "f21981ad-804a-4754-841e-6f749efeab74",
       "run": "r1-v2-1",
-      "name": "reviewer · review.worker · change refuse-zero-device-names [63c02077]",
+      "name": "reviewer \u00b7 review.worker \u00b7 change refuse-zero-device-names [63c02077]",
       "provider": "pi-reviewer",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -58,7 +58,7 @@
     {
       "id": "345345ce-7261-461d-8d93-cc580605e910",
       "run": "r1-v2-1",
-      "name": "worker · change.complete · change refuse-zero-device-names",
+      "name": "worker \u00b7 change.complete \u00b7 change refuse-zero-device-names",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -147,7 +147,7 @@
     },
     {
       "id": "987bf875-dcf2-420a-ae77-0efd7f0e75da",
-      "run": "r1-v2-2",
+      "run": "r1-v2-2-at-F-stalled",
       "name": "reserved-zero-ports",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
@@ -156,8 +156,8 @@
     },
     {
       "id": "68bf9d97-f64e-437f-8822-a39d8ddd4512",
-      "run": "r1-v2-2",
-      "name": "planner · idea.intent · idea reserved-zero-ports [c32c8fb5]",
+      "run": "r1-v2-2-at-F-stalled",
+      "name": "planner \u00b7 idea.intent \u00b7 idea reserved-zero-ports [c32c8fb5]",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -165,8 +165,8 @@
     },
     {
       "id": "7e365c34-5867-461b-84c9-10b1ee281485",
-      "run": "r1-v2-2",
-      "name": "reviewer · review.worker · change reserved-zero-ports [9eddf47b]",
+      "run": "r1-v2-2-at-F-stalled",
+      "name": "reviewer \u00b7 review.worker \u00b7 change reserved-zero-ports [9eddf47b]",
       "provider": "pi-reviewer",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -174,8 +174,8 @@
     },
     {
       "id": "b49a8a69-03c0-47df-a528-28155fde2040",
-      "run": "r1-v2-2",
-      "name": "executor · change.execute · change reserved-zero-ports [fac00147]",
+      "run": "r1-v2-2-at-F-stalled",
+      "name": "executor \u00b7 change.execute \u00b7 change reserved-zero-ports [fac00147]",
       "provider": "pi",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
@@ -183,12 +183,66 @@
     },
     {
       "id": "8bd067c6-8a83-4304-a212-b80d21287ae5",
-      "run": "r1-v2-2",
-      "name": "reviewer · review.worker · change reserved-zero-ports [42384510]",
+      "run": "r1-v2-2-at-F-stalled",
+      "name": "reviewer \u00b7 review.worker \u00b7 change reserved-zero-ports [42384510]",
       "provider": "pi-reviewer",
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
       "at": "2026-11-29T15:45:37.310Z"
+    },
+    {
+      "id": "3025e8dc-7884-477c-b87f-2a834533641d",
+      "run": "r1-v2-2",
+      "name": "reserved-zero-ports",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:26:53.590Z"
+    },
+    {
+      "id": "9e7d15fc-9bfc-4c0e-8c67-de2800edc5a6",
+      "run": "r1-v2-2",
+      "name": "planner \u00b7 idea.intent \u00b7 idea reserved-zero-ports",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:27:23.210Z"
+    },
+    {
+      "id": "ee4bf10f-350a-4af4-83d5-faa6a5a499f1",
+      "run": "r1-v2-2",
+      "name": "reviewer \u00b7 review.worker \u00b7 change refuse-com0-and-lpt0 [fae5b4b6]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:43:21.895Z"
+    },
+    {
+      "id": "66339b24-25a6-47b8-929b-52c2d163c780",
+      "run": "r1-v2-2",
+      "name": "executor \u00b7 change.execute \u00b7 change refuse-com0-and-lpt0 [5f4c03a8]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:47:06.722Z"
+    },
+    {
+      "id": "4390b22c-5380-42eb-8657-3e880f6b5e7f",
+      "run": "r1-v2-2",
+      "name": "reviewer \u00b7 review.worker \u00b7 change refuse-com0-and-lpt0 [9671fe6a]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:51:55.211Z"
+    },
+    {
+      "id": "9952ea20-b03b-4f2a-98fc-799eb74461e2",
+      "run": "r1-v2-2",
+      "name": "worker \u00b7 change.complete \u00b7 change refuse-com0-and-lpt0 [68ea15aa]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T16:55:29.607Z"
     }
   ]
 }
