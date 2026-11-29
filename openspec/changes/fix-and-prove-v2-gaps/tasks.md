@@ -49,7 +49,7 @@ Each task writes its cases first, runs them on `K0` and records which fail, then
 
 ## 4. The scored comparison (D11)
 
-- [ ] 4.1 Build `T` (v2 at `F`, from C7a's rebuilt starting commit, non-GitHub bare origin) and `V` (v1 from the release payload at `F`), with their fixture commits and checks as C7a and K2 did. Proof: the build logs and `test-env.mjs check` output in `C/evidence/`. Depends on: 3.3.
+- [x] 4.1 Build `T` (v2 at `F`, from C7a's rebuilt starting commit, non-GitHub bare origin) and `V` (v1 from the release payload at `F`), with their fixture commits and checks as C7a and K2 did. Proof: the build logs and `test-env.mjs check` output in `C/evidence/`. Depends on: 3.3.
 - [ ] 4.2 Ask the owner for round 1: six runs, the pair, `F`, and the stage-1 reviewer pair (recommended: Fable 5.2 medium and one external reviewer, D11). Record the owner's words. Depends on: 4.1.
 - [ ] 4.3 Run round 1: `r1-v2-1` to `r1-v2-3` and `r1-v1-1` to `r1-v1-3`, resetting T and V between runs. Proof: each run's results folder under `C/live-check/results/`, with `run.json`, `messages.jsonl`, `verify.json`, `measure.json` and the transcripts. Depends on: 4.2.
 - [ ] 4.4 Stage 1: build the blind packet (outputs only, relabelled, shuffled, mapping sealed, personal details removed) and have both reviewers score it against the sheet. Proof: the packet's file list, both reports in `C/evidence/`, the sealed mapping opened only after both reports are in. Depends on: 4.3.
