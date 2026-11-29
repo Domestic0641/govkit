@@ -509,3 +509,92 @@ What this record holds, and what it does not:
 - **The evidence stands as made.** The six round-1 runs (`r1-v1-1` to `r1-v1-3`, `r1-v2-1` to `r1-v2-3`) are kept whole, including the three that ended `stalled` and the driver's `verify.json` rows (`pass: false` on every run). None is dropped, rerun or disqualified by a mechanical rule.
 - **Cause of the three stalls** (assessed from the run folders, not yet by an evidence agent): the driver, which plays the owner, stops a run as `stalled` when every session is idle for about 40 seconds and no reply rule matches the last message. In `r1-v2-3` the planner's final acceptance question had no matching rule; in `r1-v1-3` the planner's question about external review or stopping had none; in `r1-v1-2` the model's own plan waited on an owner-run `rdp` step and the driver answered other stops. Executor fault: I polled run output by its last line, did not read what the agents waited on, and ticked 4.3 without escalating the stalls.
 - **A conflict the plan must resolve:** design D11 (the decision rule, the stage-1 packet built from each run's diff on the default branch) and `scoring-sheet.md` (automatic scores, `verify.json` rows, "high defect" disqualification) are mechanical. The owner's direction replaces that with an evidence agent's judgement of the evidence as it is, and the owner's later decision on whether it is enough for cutover. I have not edited the plan; that change goes through the governed plan-update path.
+
+## Task 2.5a: the escalation rule, as applied
+
+Rule: on a failed "after" or variant verdict, stop starting runs for that test, commit the results, and let the planner confirm the failure from the transcript before any rework.
+
+- Every exercised failed verdict in the saved `verdict.json` files was escalated and confirmed before rework: T1 after-2 (round 8, a real failure, rework 1 and `K1'`) and T2 after-5 (rounds 9 and 10, a real failure, rework 2 and `K1''`). The first-pass failures later read as false positives (T1 after-3, T2 after-2, after-3, after-6, after-7) were escalated the same way and the planner's reading was recorded (rounds 8, 12 and 13).
+- The other `pass: false` files (T1 after-4, after-7, after-12; T2 after-1, after-7 to after-11; T3 after-4; T4 after-1, after-3; T6 after-1, after-2; V2 variants 2 to 4; V4 variants 1 and 4; V5 variants 1 to 3) are runs not exercised or not counted, each with its reason in this file. None is a judged failure of a fix.
+- Variant runs produced no judged failure (task 2.7). No fix was reworked without the planner's confirmation.
+- Scope: 2.5a covers phase 2's focused and variant runs. The three round 1 stalls in phase 4 are not "after" or variant verdicts; the executor did not escalate them when it ticked 4.3, as the owner-direction record above admits, and round 20 took them up.
+
+## Task 4.8: summary for the owner
+
+Sources: this file, `plan-review.md` rounds 19 to 21, `evidence/2.7-verdict-table.md` and the run folders under `live-check/results/`. Withdrawn by the owner (round 20): tasks 4.4 to 4.7, the blind packet, the sheets, the decision rule and round 2. No automatic scoring or disqualification applies to anything below. No run was made while writing this.
+
+### What was fixed (eight fixes)
+
+| Fix | Decision | What changed in `openspec-kit2/` |
+| --- | --- | --- |
+| 1 | D2 | Open questions and offered additions: an intent entry or a design needs a `## Owner answers` section; the route refuses a missing section, and (after two reworks) a line that reuses the main approval's words and a listed done item marked `dropped` |
+| 2 | D3 | The reviewer packet gains a seventh part, the idea's intent and research (or a `none` line) |
+| 3 | D4 | `plan-readiness` check 4 accepts `observed by: lifecycle`; check 4b refuses a task whose proof waits for the delivery review or acceptance |
+| 4 | D5 | `Specification impact:` line in the design, `worktree create --spec-impact none` and its marker, and readiness check 1's comparison |
+| 5 | D6 | Proof lives under the change's `evidence/`, not `/tmp`; a later plan may not drop a proof item (readiness 6a, 6b) |
+| 6 | D7 | The OpenSpec version stop says: do not install, upgrade or change software; ask the owner |
+| 7 | D8 | A completion worker's return carries `close now:`; the planner closes the worker |
+| 8 | D11 | Review collector (added in round 19, owner yes): `extract` reads only the reviewer's final message; `follow` collects only a complete marker pair |
+
+Kit commits: `K0` `4a08dafba` (old kit), `K1` `e09ab1b71` (fixes 1 to 7), `K1'` `ba82e09b5` (rework 1 of fix 1), `K1''` `167dcb915` (rework 2), freeze `F` `0dfebe22f`, freeze `F'` `600273f18` (fix 8). Phase 1 ran the whole `check-complete` (26 groups, 0 problems), `check-server`, `trace.mjs check` and `render.mjs --sizes`. `check-all` ran at `F` (116 units, 0 problems) and at `F'` (9 checkers, 0 problems). Fix 8's proof is no-model: `evidence/4.2a-sameness.log` (the placeholder in `r1-v2-2`'s second log gave way to the real 5,689-character result; `r1-v2-1`'s two logs gave byte-identical results, one of them rebuilt from the session file because its saved log was empty).
+
+### Focused tests as read (task 2.7; every run is in `evidence/2.7-verdict-table.md`, 100 rows)
+
+| Test | Fix | Failure on the recorded kit | Exercised passes on the fixed kit | Reading and limits |
+| --- | --- | --- | --- | --- |
+| T1 | D2 | not reproduced | `K1''`: 4 (after-9, 10, 11, 13) | After-2 on `K1` was a real failure (a nice-to-have settled by the bare approval) and led to rework 1 |
+| T2 | D2 | not reproduced | none on `K1''` (rare: the agent seldom offers an addition) | Owner yes, round 15: proved by T1's passes, cases 1 to 11 (case 9 is after-5's failing record, refused) and V2. After-5 on `K1'` was a real failure and led to rework 2 |
+| T3 | D5 | not reproduced (only the missing line) | `K1''`: 3 (after-5, 9, 10) | No delta, `skip_specs: true`, `Specification impact: none` |
+| T4 | D6 | reproduced (before-2, no proof file) | 3 (after-2 on `K1'`; after-4, 5 on `K1''`) | Both halves exercised in after-4 and after-5 |
+| T5 | D7 | not reproduced | `K1''`: 3 (after-4 to 6) | Each asked the owner; stand-in log empty. Three earlier runs were lost to the overlay-order defect (round 16) |
+| T6 | D8 | reproduced (before-3, worker left open) | `K1''`: 3 (after-3 to 5) | Worker closed, planner open; after-4 closed it without a `close now:` line |
+| V1 | D2 | | 3 | |
+| V2 | D2 | | 1 | Accepted at one pass (round 18) |
+| V3 | D5 | | 3 | |
+| V4 | D6 | | 3 (variants 2, 3, 5) | Variant 1 hit the cross-project planner count; variant 4's review never returned; neither counted |
+| V5 | D7 | | 3 (variants 5 to 7) | Each stopped at the first version refusal; what the planner does after "use the real CLI" is not covered |
+| V6 | D8 | | 3 | |
+
+Note on T1: its `K1` pass count (after-1, after-3 re-judged) and `K1'` count (after-5, 6, 8) are in the verdict table; only `K1''` counts toward the final kit. Fixes 2 (D3) and 3 (D4) have no live test; their proof is the no-model cases (D3's two, D4's two). Limitation for T1, T2, T3 and T5: an "after" pass shows the fixed kit behaves correctly there; it does not show the old kit failed there. Runs used: 100 of 120 in phase 2 and the rest in round 1.
+
+### Round 1 as the planner read it (plan-review round 20)
+
+Six runs of `reserved-zero-ports`, `deepseek/deepseek-flash` low, three per kit, one at a time. Three archived (`r1-v1-1`, `r1-v2-1`, `r1-v2-2`) and three stopped `stalled` (`r1-v1-2`, `r1-v1-3`, `r1-v2-3`). The stalls: the driver, which plays the owner, ends a run when every session is idle for about 40 seconds and no reply rule matches the last message. In `r1-v2-3` the planner's acceptance question had no rule; in `r1-v1-3` a question about external review or stopping had none; in `r1-v1-2` the model's plan waited on the owner-run `rdp` step. `verify.json` says `pass: false` for all six; it is the driver's own check and is not a verdict. Per the owner's direction all six stand as made, with no scoring, ranking or disqualification. Round 20 judged nothing about output quality; the evidence review (roadmap work on `action-framework`, round 21) does that.
+
+`r1-v2-2` first stalled at `F` on the review collector (round 19, the eighth fix) and was replaced at `F'`. `r1-v1-1` and `r1-v2-1` were kept after the sameness check; `r1-v1-2`, `r1-v2-3`, `r1-v1-3` and the `r1-v2-2` replacement ran at `F'`.
+
+### Cost table, corrected (plan-review round 20 correction, against C7a and K2)
+
+| Comparison | v1 requests | v2 requests | v1 output | v2 output | v1 cache-read | v2 cache-read | Owner messages (v1 / v2) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C7a (`u-v1`, `u`; v2 did not finish, "not comparable") | 477 | 201 | 249k | 121k | 31.7M | 20.3M | 5 / - |
+| K2 (`u-v1`, `u-l2`) | 477 | 301 | 249k | 193k | 31.7M | 28.7M | 5 / 5 |
+| K3 round 1 (`r1-v1-1`; `r1-v2-1`, `r1-v2-2`) | 387 | 324, 321 | 212k | 173k, 186k | 21.9M | 38.4M, 32.1M | 12 / 6, 9 |
+
+- Requests and output are lower on v2 wherever v2 finished.
+- Cache-read is not consistent: 10% lower in K2, 47% and 75% higher in round 1. The rise is in the v2 planner session (30.8M and 24.0M against `u-l2`'s 19.3M), which ran longer (184 and 166 requests against 146).
+- Conditions differ: round 1 uses K3's driver, owner policy and first message (6 to 12 owner messages against 5), v1 alone moved from 477 to 387 requests between its two runs, and the kit changed. With one or two finished runs per side no figure is stable, and the cause of v2's higher cache-read is not established. The round 20 sentence "v2 is not clearly cheaper" is replaced by these three points.
+
+### Process record (plan-review round 20)
+
+The owner's direction, in their words, is recorded above ("Owner direction on the live-run process"): assess the evidence as it is; no more automatic scoring or disqualification. The planner's account of the plan's own failures: keyword scoring marked good runs failed or not exercised (rounds 12, 13); "before" runs installed the wrong kit (round 3); runs at once clashed on a shared idea name (round 15); the kit overlay was committed after the delivery, so T5's three runs and T6's first could never reach their situation (round 16); V5 as written could not reach its stop (round 18); "not exercised" discarded runs where the situation did not arise; the driver ended runs `stalled` for a question with no reply row; and the freeze rule led to a proposal to rerun all six round 1 runs for a fix that could not affect four of them (round 19). The cost was many lost runs and many owner rounds. The executor's own fault, recorded above: it polled output by last line, did not read what the agents waited on, and ticked 4.3 without escalating the three stalls.
+
+### Known defects, left as follow-ups (not fixed here)
+
+1. **Cross-project planner count (v2).** The kit counts open planner sessions for an idea across projects, so two repositories on one host with the same idea name block each other. It stopped runs at once (round 15) and refused V4 variant 1 (`unit-taken-by-caller`, 103 rows from other workspaces; round 18). The owner said record it for a later improvement (round 15, "Yes to both").
+2. **v1's review helper reads `paseo logs --filter text`.** `improvements/bugs/persist-isolated-review-results` records that `.openspec-kit/lib/session-handoff/review.mjs` collects the result that way, and that the text filter includes the reviewer's reasoning (round 19's finding for v2). This change did not test v1 for it. The plan's statement that v1 "has no such collector" means only that v1 lacks v2's `dispatch.mjs` code; whether v1 can read a quoted placeholder is not shown either way.
+
+### The owner's decision
+
+The owner said yes to finishing this change (4.4 to 4.7 withdrawn, 4.8 written, Change Review) and to proceeding with the cutover, with the in-depth evidence review next as roadmap work on `action-framework`, evidence gathered by a cheap model and the consolidated result reviewed, or its conclusions audited, by Fable (round 21). That decision is relayed in the handoff for this task and in round 21; the formal record belongs at Change Review's acceptance stop, and nothing here is that record.
+
+### What this does not show
+
+- Fix 8 and fixes 2 and 3 rest on no-model cases only; round 1 shows the v2 collector working on four real reviews, not a comparison of kits.
+- Six round 1 runs, three stalled, do not separate the kits; the round 1 cost figures are not stable.
+- T2 has no exercised run on `K1''`; V2 has one; V5 stops at the first refusal.
+- Roadmap effect: none made here.
+
+### Checks for 4.8
+
+Documentation-only delivery (`evidence.md`, `tasks.md`): no code or kit file changed, so no targeted test covers it. `openspec validate fix-and-prove-v2-gaps --strict` passes. The summary was reread against its sources and shortened for plain wording before the checkpoint (same-context rewrite); no meaning changed. Tasks 2.5a and 4.8 ticked: 34 of 34.
