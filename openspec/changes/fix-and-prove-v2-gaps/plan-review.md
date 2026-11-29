@@ -364,3 +364,18 @@ The owner asked why the work starts over at each small issue; the proposal was r
   8. The plan's freeze rule led the planner to propose rerunning all six round 1 runs for a fix that could not affect four of them (round 19), corrected only when the owner asked why.
   In each case a reader looking at the run's state could have judged it and moved on. The cost was many lost runs and many owner rounds. These belong in the follow-up improvement with the cross-project defect.
 - **Correction (bounded):** D11 "Judged by reading; no automatic scoring". Tasks 4.4 to 4.7 (blind packet, sheets, decision rule, round 2) are withdrawn; the planner's assessment replaces them, and the owner decides on cutover. Plan **stable**; no run is to start.
+
+### Correction to the round 20 cost statement (2026-11-29)
+
+The owner asked why round 1's token use differs from the earlier comparisons. The planner had stated a cost reading from one v1 run against two v2 runs without reconciling it with them. Reconciled from each run's `measure.json` and `messages.jsonl`:
+
+| Comparison | v1 requests | v2 requests | v1 output | v2 output | v1 cache-read | v2 cache-read | Owner messages (v1 / v2) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C7a (`u-v1`, `u`; v2 did not finish, "not comparable") | 477 | 201 | 249k | 121k | 31.7M | 20.3M | 5 / - |
+| K2 (`u-v1`, `u-l2`) | 477 | 301 | 249k | 193k | 31.7M | 28.7M | 5 / 5 |
+| K3 round 1 (`r1-v1-1`; `r1-v2-1`, `r1-v2-2`) | 387 | 324, 321 | 212k | 173k, 186k | 21.9M | 38.4M, 32.1M | 12 / 6, 9 |
+
+- Requests and output are lower on v2 in every comparison where v2 finished.
+- Cache-read is not consistent: 10% lower in K2, 47% and 75% higher here. The rise is in the v2 planner session (30.8M and 24.0M, against `u-l2`'s 19.3M), which ran longer (184 and 166 requests, against 146).
+- The conditions differ: round 1 uses K3's driver, with its owner policy and first message, so the conversations are not the earlier ones (5 scripted owner messages before; 6 to 12 now). v1 alone moved from 477 to 387 requests between its two runs. The kit also changed (K2's hand-off, K3's fixes).
+- With one or two finished runs per side, none of these figures is stable, and the cause of v2's higher cache-read is not established. The round 20 sentence "v2 is not clearly cheaper" is replaced by the three points above.
