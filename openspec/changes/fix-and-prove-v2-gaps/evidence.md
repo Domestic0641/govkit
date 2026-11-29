@@ -657,3 +657,22 @@ No live run (owner direction, round 20); proof is no-model cases only.
 - `node openspec-kit2/bin/trace.mjs check`: 0 problems (inside check-all, and run alone for 6.4).
 - Limit: no live run (owner direction, round 20). The live evidence covers `K1''` and `F'`, not these corrections: findings 1, 2 and 4 are proved by the no-model cases named above only (D2 case 12, `check-session` group 36, `check-actions` group 20). Finding 3 (D6 limit) and the remaining plan-text corrections of finding 9 were made in plan round 23.
 - Tasks 6.1 to 6.6 ticked: 44 of 44. Delivery goes to Change Review round 2 (bounded) in the planner session.
+
+## Change Complete: pre-archive gate stop (2026-11-29)
+
+- **Stop kind:** whitespace gate, before the real archive. Nothing was archived, synchronized, linked, integrated or published. The change is still active.
+- **Qualified:** accepted checkpoint **A** `ccf8b9cab9d0325f5a170164bd00a0c416556e7d`; target **T** `main` `410e73fb2620517d728499f4942a73bced372b16` (equal to the merge base, so integration would be a plain no-fast-forward merge); policy `balanced`; `openspec validate --strict` valid; tasks 44 of 44; `skip_specs: true`, no deltas; no large test added (no `tests/*.test.mjs` file in A..merge-base).
+- **Origin item:** `roadmaps/action-framework/roadmap.md` item K3, Status edit prepared as `- **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-29-fix-and-prove-v2-gaps/).` Preparation-entry state: file identical to `main` (sha256 `4dd7f318543500cb1fc3e510dd9605c8cf91a177ceae95c9beb7a6e654dbabd3`). After the stop the file was restored with `git checkout` and its hash re-verified equal.
+- **Rehearsal 1** (`--target-ref main --run-integration-check --roadmap-file ...`): `whitespace-failed`. Result saved outside the repository at `~/osgk-evidence/fix-and-prove-v2-gaps-complete/rehearsal.json`.
+- **Rehearsal 2**, with the 31 `preserved-evidence-candidate` source paths under `evidence/` passed as `--preserved-evidence` (list at `~/osgk-evidence/fix-and-prove-v2-gaps-complete/pe.txt`; result `rehearsal2.json`): 173 findings became `preserved-evidence`; 6 findings stay `blocking`:
+  - `live-check/results/r1-v1-1/outputs.diff` lines 7 and 13;
+  - `live-check/results/r1-v2-1/outputs.diff` lines 7 and 13;
+  - `live-check/results/r1-v2-2/outputs.diff` lines 7 and 13;
+  each "trailing whitespace" on a unified-diff context line (a blank source line, written as one space). The other three `outputs.diff` files raise none.
+- **Why not qualified:** the helper accepts preserved evidence only beneath `openspec/changes/<name>/evidence/`. Passing `outputs.diff` returns `setup-failed: Invalid preserved evidence source`. These files are captured run output, so they must not be trimmed, and the whitespace policy lists no other correction for them.
+- **Protected meaning:** not affected (no spec, requirement or behaviour is touched); this is a layout and gate problem on records.
+- **Options for the owner:**
+  1. **Route to Change Execute (recommended):** place the three `outputs.diff` files (or all six, for one layout) beneath `evidence/`, update `live-check/results/README.md`, `manifest.tsv` and any reference, then Change Review (bounded) and Complete again.
+  2. **Exact owner waiver** of the whitespace gate for these three paths: records `waived`, not `passed`; the helpers (`--compare-synced`, `checkTree`, integration check) would still return `whitespace-failed`, so it needs a kit-side allowance and is not workable inside this run.
+  3. **Kit change** so the helper accepts a reviewed captured-output path outside `evidence/`: separate work, not in this change.
+- **Not done, by owner note:** no live run; no gc, prune or reflog expiry; `refs/original/...` untouched; roadmap reconciliation (findings 6 and 8) remains separate Roadmap Develop work.
