@@ -707,6 +707,30 @@ touches no focused test; it needs only the new freeze and its `check-all`.
   in `C/evidence.md`. The promotion decision is taken and recorded at Change
   Review's acceptance stop, as in K2.
 
+### The review-collector fix (owner yes, round 19)
+
+Round 1's `r1-v2-2` stalled on a v2 defect older than K3: the review collector
+(`K/bin/reviewer-dispatch.mjs` `follow`, `K/bin/lib/dispatch.mjs` `extract`)
+read the reviewer's log, reasoning included, as soon as the session was idle,
+and took the last marker pair. It saved a placeholder the reviewer had quoted
+in its reasoning instead of its final result. The eighth fix:
+
+- `extract` reads only the reviewer's final message text, never reasoning;
+- `follow` collects only when that final text holds a complete marker pair,
+  and otherwise keeps waiting, within the existing stall and timeout limits.
+
+Proof: no-model cases built from `r1-v2-2`'s two saved logs (both now yield
+the reviewer's real result), plus a sameness check: the fixed collector, run
+over `r1-v2-1`'s saved reviewer logs, yields byte for byte the result that run
+saved. Then `check-all` once at the new freeze `F'`; T is rebuilt at `F'`.
+
+Round 1 keeps `r1-v1-1` (v1 has no such collector) and `r1-v2-1` (only if the
+sameness check passes; otherwise it is rerun). `r1-v2-2` is replaced, and
+`r1-v1-2`, `r1-v2-3` and `r1-v1-3` run at `F'`: four live runs. The pair and
+the reviewer pair are as approved at task 4.2. The kit change touches only
+review collection, so the kept runs' behaviour is unaffected; the evidence
+states that the round spans `F` and `F'`.
+
 ### Approval
 
 Each round starts only on the owner's yes to an ask that states the runs, the

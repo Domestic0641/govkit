@@ -343,3 +343,9 @@ The owner answered "Yes to all": 1 answered "Yes" (V2 accepted at one pass); 2 a
 ### Owner question (asked 2026-11-29)
 
 1. Option (a): add the collector fix as an eighth fix, freeze again at `F'` and rerun all six round 1 runs?
+
+### Owner answer (2026-11-29)
+
+The owner asked why the work starts over at each small issue; the proposal was revised to keep the runs the fix cannot affect: `r1-v1-1` (v1 has no such collector) and `r1-v2-1` (only if a sameness check over its saved logs passes), with four new runs instead of six. The owner answered "yes" to the revised proposal.
+
+**Correction (bounded):** D11 "The review-collector fix"; task 4.2a; task 4.3's run list. **Check:** the decision rule, the pair and the reviewer pair are unchanged; the kept runs are justified by the fix's reach (review collection only) and the sameness check. Plan **stable**; Change Execute resumes at task 4.2a.
