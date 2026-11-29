@@ -449,6 +449,10 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **Runs at once: withdrawn (owner, round 15).** All tests rebuild one
+  lineage, and the kit counts planner sessions across projects, so runs at
+  once interfere. Every run goes one at a time. The rule below is kept
+  only as the record of what was tried.
 - **Runs at once (owner yes, round 14).** Up to three runs may go at
   once, each of a different test (never two of one test: they share a
   checkout). A test joins only after it has one judged pass on `K1''`; T3

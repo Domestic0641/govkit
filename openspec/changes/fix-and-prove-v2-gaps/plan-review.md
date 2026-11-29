@@ -262,3 +262,9 @@ The owner answered "Stp scoring w keywords . The agent should what happened". Re
 
 1. Stop T2's "after" runs, and prove T2 by T1's passes on the same fix, the no-model cases and V2's variant runs, stating that T2 was not exercised on `K1''`?
 2. Record the cross-project planner count as a v2 defect for a later improvement, without fixing it in this change?
+
+### Owner answer (2026-11-29)
+
+The owner answered "Ok so if they are clashing forget it just continue one by one". Recorded: runs at once are withdrawn, and every run goes one at a time. Questions 1 (T2's proof) and 2 (the v2 defect) are not answered by this; T2 holds, with no T2 run, until they are. T3 to T6 continue one at a time, which does not depend on either answer.
+
+**Correction (bounded):** D9 "Runs at once: withdrawn". Plan **stable**; Change Execute resumes at task 2.5 with T3, T4, T5, T6.
