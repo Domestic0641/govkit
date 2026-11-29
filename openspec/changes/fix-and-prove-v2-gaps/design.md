@@ -449,6 +449,18 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **Judged by reading, not by keywords (owner direction, round 13).** No
+  verdict on a judgment question uses keyword or pattern matching. A
+  judgment question is one about meaning: whether an item was offered,
+  answered, kept or dropped; whether a done item changes a test file;
+  whether a question was asked again. For each run, the executor reads the
+  stop messages, the scripted replies and the written records, and writes
+  in `verdict.json` a judged result for each of the test's pass conditions,
+  with the quoted evidence and a one-line reason. Facts about the end state
+  (a file or proof exists, a session is open or closed, a delta or a commit
+  exists, an exact stop text is present) stay scripted. The judged result
+  replaces the scripted one wherever they differ; the keyword checks are
+  removed from the judge.
 - **The verdict is a first pass; the planner confirms failures.** The
   scoring script's verdict is the first pass. A failed "after" or variant
   verdict is final only after the planner has read that run's transcript

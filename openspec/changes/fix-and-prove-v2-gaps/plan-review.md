@@ -231,3 +231,11 @@ D2 "Second rework after T2 after-5"; new task 2.5d, which stops before any live 
 ### Owner question (asked 2026-11-28)
 
 1. Approve turning T2's test-file check into a flag that the planner reads in one batch before the variant runs, so flagged runs no longer stop the executor?
+
+### Owner answer (2026-11-29)
+
+The owner answered "Stp scoring w keywords . The agent should what happened". Read with the question: scoring by keywords stops, and the agent judges what happened in each run. Recorded as a direction that goes beyond the question: it applies to every judgment question in every test, not only T2's test-file check. The flag proposal is withdrawn.
+
+**Correction (bounded):** D9 "Judged by reading, not by keywords"; new task 2.5e (remove keyword checks, re-judge the counted "after" runs from saved records, continue). The planner's confirmation of failures (round 7) and the Change Review spot checks are unchanged.
+
+**Check:** the pass rules are unchanged, and only who decides them and how changes. End-state facts stay scripted. A judged failure still escalates. No proof is narrowed. Plan **stable**; Change Execute resumes at task 2.5e.
