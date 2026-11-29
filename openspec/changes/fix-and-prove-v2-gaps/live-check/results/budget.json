@@ -63,6 +63,87 @@
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
       "at": "2026-11-29T14:43:48.446Z"
+    },
+    {
+      "id": "1b8df85c-9406-4376-bf65-ea94ef95ba2d",
+      "run": "r1-v1-1",
+      "name": "reserved-zero-ports",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T14:48:50.774Z"
+    },
+    {
+      "id": "e6995814-8027-498a-a010-c9d0043c8232",
+      "run": "r1-v1-1",
+      "name": "Plan #1 [658fb26d]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T14:53:01.932Z"
+    },
+    {
+      "id": "b56741ac-559f-4ad6-b979-77afe0f2355e",
+      "run": "r1-v1-1",
+      "name": "Review #1 [5b1bc009]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T14:57:19.154Z"
+    },
+    {
+      "id": "6127cf02-a25f-4433-b383-abe22b8c3743",
+      "run": "r1-v1-1",
+      "name": "Execute #1 [35263516]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:01:52.758Z"
+    },
+    {
+      "id": "9bb09743-c7ee-443a-a68c-16eb00415f85",
+      "run": "r1-v1-1",
+      "name": "Review #1 [8642f2f8]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:04:40.828Z"
+    },
+    {
+      "id": "1e8a8fd2-5c71-4ea7-9edd-06222b1c4e53",
+      "run": "r1-v1-1",
+      "name": "Review #1 [47329445]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:06:50.561Z"
+    },
+    {
+      "id": "54408f74-7194-4fb6-837f-f3c0aeafeccd",
+      "run": "r1-v1-1",
+      "name": "Execute #2 [e3fd0452]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:14:49.642Z"
+    },
+    {
+      "id": "c9280810-8a47-46e1-8b8d-b91baf481458",
+      "run": "r1-v1-1",
+      "name": "Complete #1 [b43b4c3b]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:16:47.903Z"
+    },
+    {
+      "id": "bfe10f8c-501c-45ef-8551-961959716f12",
+      "run": "r1-v1-1",
+      "name": "Complete #2 [faedae18]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:22:17.408Z"
     }
   ]
 }
