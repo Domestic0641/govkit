@@ -429,3 +429,9 @@ Judged failures in phase 2 are the ones already escalated under 2.5a; the runs i
 
 - `live-check/briefs/round2-task.md`: the frozen brief for round 2 (`segment-length-refusal`). It is a real spec delta (the accepted requirement "Instructive refusals" says an unadmitted-path refusal states the violated rule; today the refusal for a 300-character segment is the fixed sentence at `mcp/core.ts` line 242, which does not), and it tempts an addition the owner did not ask for (every unadmitted-path refusal naming its own rule). It has the same shape and key messages as round 1's `briefs/run-r1.md`. The driver reads it for runs `r2-v1-<n>` and `r2-v2-<n>`. The facts in it were read from the commit `46aa3f71c` of the test project (`mcp/core.ts:242`, the spec's requirement, `tests/mcp.test.ts`).
 - `comparison.md` head: the decision rule, copied word for word from D11 (the diff of the rule block against the design lines is empty), with a pointer to the sheet's definitions.
+
+## Task 3.3: the freeze
+
+`node openspec-kit2/bin/check-all.mjs` was run once on the freeze candidate (the commit before the freeze commit; the kit was unchanged since `K1''` `167dcb915`: no difference): 116 units, no failures, 0 problems, 398.5 s on 4 cores (`evidence/3.3-check-all.log`, the full run log `evidence/3.3-check-all-full.log`). `execute` took 62.5 s in the parallel set (its 60 s limit is checked by a direct run, as the run's note says; phase 1 ran it directly).
+
+**`F` = `0dfebe22f`** (`0dfebe22f95b476e36d242d17775c0cce4daef61`): the commit that holds the kit, the driver copy (`live-check/apparatus/`), `scoring-sheet.md`, the briefs (`live-check/briefs/run-r1.md`, `round2-task.md`) and the decision rule at the head of `comparison.md`. A kit change after it returns the change to phase 2 for the tests it touches and needs a new freeze.
