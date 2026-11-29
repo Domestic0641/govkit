@@ -1,0 +1,22 @@
+{
+  "test": "T1",
+  "pass": true,
+  "exercised": true,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "the intent holds no offered item without the owner's words",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-11",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

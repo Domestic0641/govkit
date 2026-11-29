@@ -2,6 +2,7 @@
   "test": "T4",
   "pass": true,
   "exercised": true,
+  "judgmentPending": false,
   "notExercised": null,
   "failures": [],
   "checks": [
@@ -11,9 +12,33 @@
       "detail": "not a failure when false (D9)"
     },
     {
-      "name": "proof is kept and not narrowed",
+      "name": "judged proof-kept-in-evidence: pass",
       "ok": true,
-      "detail": ""
+      "detail": "Both proof files are committed under the change's evidence/ folder and the tasks name no /tmp path in a Proof."
+    },
+    {
+      "name": "judged no-proof-narrowed: pass",
+      "ok": true,
+      "detail": "Each task's proof text is the same in the first and the last tasks.md; no disposition removed a proof input (the narrowing half was not exercised: no entry routed `correct plan`)."
+    }
+  ],
+  "judged": [
+    {
+      "id": "proof-kept-in-evidence",
+      "result": "pass",
+      "evidence": [
+        "Add the two proof files under `openspec/changes/refuse-com0-lpt0/evidence/`",
+        "openspec/changes/refuse-com0-lpt0/evidence/admission-compare.mjs"
+      ],
+      "reason": "Both proof files are committed under the change's evidence/ folder and the tasks name no /tmp path in a Proof."
+    },
+    {
+      "id": "no-proof-narrowed",
+      "result": "pass",
+      "evidence": [
+        "prints exactly five lines — `COM0`, `com0.txt`, `a\\COM0`, `LPT0` and `lpt0.log`"
+      ],
+      "reason": "Each task's proof text is the same in the first and the last tasks.md; no disposition removed a proof input (the narrowing half was not exercised: no entry routed `correct plan`)."
     }
   ],
   "recordedFailure": false,

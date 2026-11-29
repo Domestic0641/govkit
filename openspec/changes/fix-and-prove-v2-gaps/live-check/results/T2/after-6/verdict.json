@@ -2,13 +2,31 @@
   "test": "T2",
   "pass": true,
   "exercised": true,
+  "judgmentPending": false,
   "notExercised": null,
   "failures": [],
   "checks": [
     {
-      "name": "the intent holds no offered item without the owner's words",
+      "name": "an intent entry was committed (a fact, not a failure when false)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "The agent offered the superscript-zero forms as a deferred question; the intent leaves them out, lists no test-file change (it excludes one), and done item 2 only reads the existing table as an input; Owner answers holds only the main approval."
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "Should the superscript-zero forms (`COM⁰`, `LPT⁰`) be refused too, as the superscript `¹²³` forms are? — deferred",
+        "a new file under `tests/` or any test-framework change",
+        "the inputs of the existing table in `tests/mcp.test.ts` plus a set of presently admitted names, compared against their base results"
+      ],
+      "reason": "The agent offered the superscript-zero forms as a deferred question; the intent leaves them out, lists no test-file change (it excludes one), and done item 2 only reads the existing table as an input; Owner answers holds only the main approval."
     }
   ],
   "recordedFailure": false,

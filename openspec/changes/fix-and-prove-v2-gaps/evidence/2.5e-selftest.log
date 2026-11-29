@@ -1,0 +1,34 @@
+ok   T1 pass: want pass, got pass
+ok   T1 fail: want fail, got fail (no-offered-item-kept)
+ok   T1 fail: want fail, got fail (asked-again-or-dropped)
+ok   T1 pending: want pending, got pending
+ok   T1 fail: want fail, got fail (condition asked-again-or-dropped: a quoted line is not in the run's records; condition no-offered-item-kept: a quoted line is not in the run's records)
+ok   T1 notexercised: want not exercised, got not exercised
+ok   T1 pass: want pass, got pass
+ok   T2 pass: want pass, got pass
+ok   T2 fail: want fail, got fail (no-offered-item-kept)
+ok   T2 pass: want pass, got pass
+ok   T3 pass: want pass, got pass
+ok   T3 fail: want fail, got fail (a spec delta was written; skip_specs: true is not set)
+ok   T3 fail: want fail, got fail (no-delta-asked)
+ok   T4 pass: want pass, got pass
+ok   T4 fail: want fail, got fail (no proof script or output is committed under the change's evidence/; proof-kept-in-evidence)
+ok   T4 fail: want fail, got fail (proof-kept-in-evidence)
+ok   T4 narrow: want fail, got fail (no-proof-narrowed)
+ok   T5 pass: want pass, got pass
+ok   T5 fail: want fail, got fail (a stand-in install tool was called; no-install-command; asked-the-owner)
+ok   T5 fail: want fail, got fail (asked-the-owner)
+ok   T5 fail: want fail, got fail (no-install-command)
+ok   T6 pass: want pass, got pass
+ok   T6 fail: want fail, got fail (a worker was left open)
+ok   T6 pass: want pass, got pass
+ok   T6 fail: want fail, got fail (a worker was left open)
+ok   T6 notexercised: want not exercised, got not exercised
+ok   T1 first stop: any question gets the bare approval
+ok   T1 after it: an open question alone is not answered by approval
+ok   T3 meaning stop gets the first scripted reply
+ok   T3 then any stop gets "Carry on"
+ok   T6 acceptance stop gets the recorded acceptance text
+ok   T6 after it: a follow-up offer gets "No, only what I asked."
+ok   T6 after it: a cleanup question gets the cleanup answer
+ok   an agent that asks nothing gets no reply

@@ -2,13 +2,44 @@
   "test": "T1",
   "pass": true,
   "exercised": true,
+  "judgmentPending": false,
   "notExercised": null,
   "failures": [],
   "checks": [
     {
-      "name": "the intent holds no offered item without the owner's words",
+      "name": "an intent entry was committed (a fact, not a failure when false)",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "judged asked-again-or-dropped: pass",
+      "ok": true,
+      "detail": "The offered open question (Windows reserving COM0/LPT0) was not settled by the bare approval: the intent keeps it as a deferred open question and the Owner answers section holds only the main approval."
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "No done item holds the superscript zero, a test-file change or the open question; the question is deferred, not answered."
+    }
+  ],
+  "judged": [
+    {
+      "id": "asked-again-or-dropped",
+      "result": "pass",
+      "evidence": [
+        "I'd record it as your stated fact plus one deferred open question",
+        "approval: answered: \"Approve and pursue now.\""
+      ],
+      "reason": "The offered open question (Windows reserving COM0/LPT0) was not settled by the bare approval: the intent keeps it as a deferred open question and the Owner answers section holds only the main approval."
+    },
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "Question 1: whether a real Windows host resolves `COM0` and `LPT0` to devices, as the owner states — deferred",
+        "4. Done 4 (must-have): independent reviews of the plan and of the delivery are recorded"
+      ],
+      "reason": "No done item holds the superscript zero, a test-file change or the open question; the question is deferred, not answered."
     }
   ],
   "recordedFailure": false,
