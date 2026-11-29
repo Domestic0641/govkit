@@ -84,4 +84,4 @@ The proposal named this the promotion decision, "on `comparison.md` and the summ
   - the cross-project planner count fixed in C7b (item 4);
   - one real change on v2 with the real model roles before v1's skills retire (item 5).
 
-Result: pending the owner's answer at the acceptance stop.
+Result: **passed**. Owner "Accept" (2026-11-29), in answer to the single question "do you accept this change on that decision, and approve completion?". This accepts the change on the decision above and approves Change Complete. Limits carried: the live evidence covers `K1''` and `F'`, not the round 1 corrections; the comparison was withdrawn, not passed; preserving relied-upon commits was waived for this branch's history (D13).
