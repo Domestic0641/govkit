@@ -47,4 +47,41 @@ No-model cases only. No live run (owner direction, round 20: no new run unless t
 
 ### Status
 
-Waiting on the owner's approval for the correction round (findings 1 to 5 and 9). Delivery is not ready for acceptance until the correction round is done or the owner defers it.
+Owner "Appprve" to the correction round (plan round 23). Corrections delivered at `d98f733d1`; reviewed in round 2.
+
+## Round 2 (2026-11-29)
+
+- **Provenance:** automatic, from Change Execute's delivery handoff at `d98f733d1` (one `execute:` commit on `f479e1241`).
+- **Coverage:** `bounded`. This is a delivery returned after review corrections, so the review is context-integrated in the planner session and makes no helper call. This is round 2 in the current count.
+- **Scope:** the changed surfaces and the proof that depends on them: `K/bin/lib/route.mjs`, `K/bin/session.mjs`, `K/bin/lib/readiness.mjs`, `K/docs/harness-adapters.md`, the new cases in `check-actions.mjs` (groups 14 and 20) and `check-session.mjs` (group 36), and the records in task 6.5.
+- **Assessment:**
+  - **Finding 1:** `none` now reaches the done-list check only when the record holds a done list. Case 12 is refused, and case 3 (`none` with no nice-to-have) still passes.
+  - **Finding 2:** the cause was read from the store. The worker's return omitted `--action`, which the card never asks for (`evidence.md` 6.2, quoting `transcripts/0dec6cb9.full.txt`). `closeNow` now falls back to the session's own label, and the other three conditions are unchanged. Two cases cover it: an archived return, and a return on another route.
+  - **Finding 4:**
+    - 6a ignores a path after an HTTP method and `/dev/*`, and still refuses `/var/log/x.log` beside a route.
+    - 4b drops the clause after `not`, `never` or `without` up to `.`, `;` or a line end. The false negative this allows is stated in the code and in `evidence.md` 6.3.
+  - **Finding 5:** the adapter doc sentence matches the collector's behaviour.
+  - **Finding 9:**
+    - both superseded banners are present, and `comparison.md`'s cut-off sentence is completed;
+    - the verdict table is corrected: T1 before-4 and T2 after-6 are now "not exercised", the kit column is fixed, and the transcript location is updated;
+    - the saved `verdict.json` files are left as written, which is correct under round 20.
+  - **Overbuild:** none. Each change is the smallest one that closes its finding.
+- **Checks (planner):**
+  - `evidence/6.6-check-all.log`: nine checkers ok, no failures, 344.9 s.
+  - `render.mjs --sizes`: every item ok, `idea.intent` at 39,998 of 40,000.
+  - `openspec validate --strict`: valid.
+  - Tasks: 44 of 44.
+- **Limit (stated):** the live evidence covers `K1''` and `F'`, not these corrections. Findings 1, 2 and 4 rest on no-model cases only (owner direction, round 20: no live run).
+- **Result:** no new finding. Delivery is stable and ready for acceptance.
+
+### Human Acceptance 1: the owner's decision
+
+The proposal named this the promotion decision, "on `comparison.md` and the summary in `evidence.md`". The comparison was withdrawn (round 20), so the decision rests on the summary as read, not on a scored comparison (round 1 finding 7). The decision to record, in the owner's words:
+
+- round 21: "We will proceed with cutover", with the in-depth evidence review next, gathered by a cheap model and audited by Fable;
+- round 22, the conditions before or within cutover:
+  - a quality read against K2's reasons before cutover (item 3);
+  - the cross-project planner count fixed in C7b (item 4);
+  - one real change on v2 with the real model roles before v1's skills retire (item 5).
+
+Result: pending the owner's answer at the acceptance stop.
