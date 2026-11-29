@@ -277,3 +277,15 @@ The owner answered "Yes to both":
 2. answered: "Yes". The cross-project planner count is recorded as a known v2 defect, out of scope, listed as a follow-up at Change Review.
 
 **Correction (bounded):** D9 "T2's after proof" and "Known v2 defect, out of scope". **Check:** T2's proof narrows only as the owner approved. Plan **stable**; Change Execute continues T3 to T6 one at a time.
+
+## Round 16: task 2.5 escalation, T5 and T6 not exercised on `K1''`
+
+- **Entry:** return from Change Execute (session `4afaa09f`) at `8ddffae34`, clean, no test sessions open. 68 of 120 runs used. T3: three exercised passes on `K1''`; T4: three in all (after-2 on `K1'`, after-4 and after-5 on `K1''`, both halves exercised in the last two). No judged failure.
+- **Provider:** DeepSeek returned `402 Insufficient Balance` at T3 after-6; every later run uses `openrouter/deepseek/deepseek-v4.1-flash-1017`, as round 14 allows. One OpenRouter T3 run was lost to a run-numbering bug in `focused.mjs` (now fixed) and is not counted.
+- **Blocker:** in T5's three runs and T6's one, `change.complete` stopped at once with `delivery-moved`. The "after" rebuild commits the kit-under-test overlay on the change branch after the delivery commit, so the tip is not the accepted delivery. The "before" runs kept the fixture's kit and had no overlay commit there, so this is an "after"-only harness defect, not a kit defect.
+- **Assessment:** option (a) is right. T6 is one of the two tests that reproduced its failure, so proving it another way (option b) would discard the strongest live evidence. The rebuild must place the overlay under the delivery, so the recorded moment's meaning is kept: same delivery content plus the kit under test, records-only after it. Moving the overlay changes the commit hashes the records name (the delivery commit and the trailers after it). The conversion is mechanical and must rewrite every recorded hash consistently, as D9's conversion rule requires.
+- **Recommendation:** approve (a) with two conditions: (1) the conversion rewrites every recorded commit hash and is named in `evidence.md`; (2) before any live T5 or T6 run, a no-model check on the rebuilt checkout shows `change.complete`'s first step no longer stops with `delivery-moved`. Then T5 and T6 run three exercised passes each (T6 has its two replacements; T5's are reset, since its three runs were lost to the harness defect), and V5 and V6 use the same rebuild.
+
+### Owner question (asked 2026-11-29)
+
+1. Approve the rebuild change for T5, T6, V5 and V6 (the kit install placed under the delivery commit, with recorded hashes rewritten and a no-model check first), then rerun T5 and T6?
