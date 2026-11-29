@@ -84,13 +84,14 @@ export const kindOf = run => String(run).replace(/^(r\d)-v[12]-\d+$/, '$1').repl
 // ---- the brief: front lines `key: value`, then `## <key>` sections (lower-case keys only, so a staged report keeps its headings)
 export function brief(run) {
   // a run's own brief (as run-d-l2.md, d-l2's addition) comes first; otherwise the brief of its kind
-  const own = join(C, 'live-check', 'briefs', `run-${run}.md`), name = existsSync(own) ? run : kindOf(run);
-  const text = readFileSync(join(C, 'live-check', 'briefs', `run-${name}.md`), 'utf8');
+  // round 2's brief is the frozen briefs/round2-task.md (D10), for the runs r2-v1-<n> and r2-v2-<n>
+  const file = n => n === 'r2' ? 'round2-task.md' : `run-${n}.md`, own = join(C, 'live-check', 'briefs', file(run)), name = existsSync(own) ? run : kindOf(run);
+  const text = readFileSync(join(C, 'live-check', 'briefs', file(name)), 'utf8');
   const front = Object.fromEntries([...text.split(/^## /m)[0].matchAll(/^([a-z][a-z0-9-]*): (.+)$/gm)].map(m => [m[1], m[2].trim()]));
   const messages = {};
   for (const m of text.matchAll(/^## ([a-z][a-z0-9-]*)\n([\s\S]*?)(?=^## [a-z][a-z0-9-]*\n|(?![\s\S]))/gm)) messages[m[1]] = m[2].trim();
-  for (const k of ['slug', 'run', 'start', 'stop']) if (!front[k]) throw new Error(`briefs/run-${name}.md needs the front line ${k}:`);
-  if (!messages.open && !Object.keys(messages).some(k => /^open-/.test(k))) throw new Error(`briefs/run-${name}.md needs an "## open" section`);
+  for (const k of ['slug', 'run', 'start', 'stop']) if (!front[k]) throw new Error(`briefs/${file(name)} needs the front line ${k}:`);
+  if (!messages.open && !Object.keys(messages).some(k => /^open-/.test(k))) throw new Error(`briefs/${file(name)} needs an "## open" section`);
   return {name, ...front, messages};
 }
 const dirOf = run => join(R, run);
