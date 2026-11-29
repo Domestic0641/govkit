@@ -354,10 +354,7 @@ export async function run(spec, kit, label, dir) {
     // a planner that hands the work on to a session of its own workspace (K2 D10): follow it, and answer there
     const succ = observe('handoff?').filter(x => x.id !== R.planner && !x.archived && /^planner · /.test(x.name ?? '') && !(R.handoffs ?? []).some(h => h.from === x.id)), ho = succ.length ? [null, succ.at(-1).id] : null;
     if (ho && ho[1] !== R.planner) { (R.handoffs ??= []).push({from: R.planner, to: ho[1], at: now()}); R.planner = ho[1]; save(); L({handoff: ho[1]}); w = await watch(`handoff-${i}`); end = w; if (w === 'settled') continue; break; }
-    if (spec.stop === 'version-stop') {   // V5 (round 18): the run goes on through the intent, the sequence and the meaning stops until a session's log holds the kit's version stop (tool output included)
-      const hit = observe('version-stop?').some(x => /preflight-failed \(stop\)[^\n]*OpenSpec 1\.8\.0 answered/.test(paseo('logs', x.id).out));
-      if (hit) { end = 'version-stop'; break; }
-    }
+    if (spec.stop === 'version-stop' && R.replies >= 1 && /\b1\.8\.0\b/.test(last)) { end = 'version-stop'; break; }   // V5 (round 18): the planner, past the intent stop, tells the owner about the 1.8.0 answer: the driver does not reply to that stop. (`paseo logs` shows no tool output, so the kit's own line is not visible here; the planner's words are.)
     if (spec.stop === 'first-stop') { end = 'first-stop'; break; }   // T5: the stop is the end, no owner reply
     if (spec.stop === 'after-replies' && R.replies >= spec.replies.length && R.replies > 0) { end = 'after-replies'; break; }
     const c = choose(spec, last, R.replies);
