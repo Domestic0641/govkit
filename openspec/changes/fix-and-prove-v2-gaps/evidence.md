@@ -497,3 +497,15 @@ All six runs are made, each in `live-check/results/<run>/` with `run.json`, `mes
 - The three stalled runs are results as made; a run is never run again. D11's rule "kits differ less than runs differ gives not shown" applies at 4.6.
 - Shared slug folder: v1 runs got copies of the v2 dispatch folder; those stale `dispatch-*` files are removed from the v1 runs, and `r1-v2-3` carries `dispatch-NOTE.txt` saying dispatches 1 and 2 are the old run's.
 - Budget: 40 sessions counted in `budget.json` (limit raised to 70 in the file).
+
+## Owner direction on the live-run process (2026-11-29, after task 4.3)
+
+Recorded at the owner's request, in the owner's words:
+
+> You will assess the evidence as it is. I want to make a record of how unacceptable this process has been. Routinely the mechanical scoring or setup of the live run disqualifies or wastes the evidence when the running agent could have just looked at the current status and made a simple judgement to move forward. After the evidence agent assesses the evidence we can determine if it is enough to make a cutover decision, but there will be no more automatic scoring or disqualification of evidence.
+
+What this record holds, and what it does not:
+
+- **The evidence stands as made.** The six round-1 runs (`r1-v1-1` to `r1-v1-3`, `r1-v2-1` to `r1-v2-3`) are kept whole, including the three that ended `stalled` and the driver's `verify.json` rows (`pass: false` on every run). None is dropped, rerun or disqualified by a mechanical rule.
+- **Cause of the three stalls** (assessed from the run folders, not yet by an evidence agent): the driver, which plays the owner, stops a run as `stalled` when every session is idle for about 40 seconds and no reply rule matches the last message. In `r1-v2-3` the planner's final acceptance question had no matching rule; in `r1-v1-3` the planner's question about external review or stopping had none; in `r1-v1-2` the model's own plan waited on an owner-run `rdp` step and the driver answered other stops. Executor fault: I polled run output by its last line, did not read what the agents waited on, and ticked 4.3 without escalating the stalls.
+- **A conflict the plan must resolve:** design D11 (the decision rule, the stage-1 packet built from each run's diff on the default branch) and `scoring-sheet.md` (automatic scores, `verify.json` rows, "high defect" disqualification) are mechanical. The owner's direction replaces that with an evidence agent's judgement of the evidence as it is, and the owner's later decision on whether it is enough for cutover. I have not edited the plan; that change goes through the governed plan-update path.
