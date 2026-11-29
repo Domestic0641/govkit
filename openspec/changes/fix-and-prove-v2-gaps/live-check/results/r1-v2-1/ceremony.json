@@ -1,0 +1,2038 @@
+{
+  "schema": "osgk-r2b-ceremony/v1",
+  "run": "r1-v2-1",
+  "at": "2026-11-29T14:48:06.487Z",
+  "planner": "6dd5af3f-0350-426c-9903-92917947b75d",
+  "total": 356,
+  "plannerTotal": 179,
+  "sessions": [
+    {
+      "session": "345345ce-7261-461d-8d93-cc580605e910",
+      "planner": false,
+      "total": 19,
+      "label": "change.complete",
+      "byAction": {
+        "change.complete": {
+          "total": 19,
+          "steps": {
+            "ready-to-archive": 1,
+            "resolve-before-archive": 1,
+            "archive-change": 1,
+            "links-and-integration-check": 1,
+            "record-completion": 1
+          },
+          "kinds": {
+            "other": 1,
+            "card reading": 3,
+            "real work": 3,
+            "record writing": 3,
+            "routing": 3,
+            "usage probing": 1
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "change.complete",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "change.complete",
+          "kind": "card reading"
+        },
+        {
+          "n": 3,
+          "action": "change.complete",
+          "kind": "card reading"
+        },
+        {
+          "n": 4,
+          "action": "change.complete",
+          "kind": "card reading"
+        },
+        {
+          "n": 5,
+          "action": "change.complete",
+          "step": "ready-to-archive"
+        },
+        {
+          "n": 6,
+          "action": "change.complete",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "change.complete",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "change.complete",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 10,
+          "action": "change.complete",
+          "step": "resolve-before-archive"
+        },
+        {
+          "n": 11,
+          "action": "change.complete",
+          "step": "archive-change"
+        },
+        {
+          "n": 12,
+          "action": "change.complete",
+          "step": "links-and-integration-check"
+        },
+        {
+          "n": 13,
+          "action": "change.complete",
+          "step": "record-completion"
+        },
+        {
+          "n": 14,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 15,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 16,
+          "action": "change.complete",
+          "kind": "routing"
+        },
+        {
+          "n": 17,
+          "action": "change.complete",
+          "kind": "routing"
+        },
+        {
+          "n": 18,
+          "action": "change.complete",
+          "kind": "usage probing"
+        },
+        {
+          "n": 19,
+          "action": "change.complete",
+          "kind": "routing"
+        }
+      ]
+    },
+    {
+      "session": "612fbbac-f6a9-4a8e-bf33-b60daa679ad0",
+      "planner": false,
+      "total": 31,
+      "label": "change.execute",
+      "byAction": {
+        "change.execute": {
+          "total": 31,
+          "steps": {
+            "next-tasks": 1,
+            "verify-units": 1
+          },
+          "kinds": {
+            "other": 1,
+            "real work": 17,
+            "usage probing": 3,
+            "card reading": 4,
+            "record writing": 3,
+            "routing": 1
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "change.execute",
+          "step": "next-tasks"
+        },
+        {
+          "n": 2,
+          "action": "change.execute",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 4,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 5,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 7,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 8,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 12,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 13,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 14,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 16,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 17,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 19,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 20,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 23,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 25,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 26,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 27,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 28,
+          "action": "change.execute",
+          "step": "verify-units"
+        },
+        {
+          "n": 29,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 30,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 31,
+          "action": "change.execute",
+          "kind": "record writing"
+        }
+      ]
+    },
+    {
+      "session": "6dd5af3f-0350-426c-9903-92917947b75d",
+      "planner": true,
+      "total": 179,
+      "label": "idea.intent",
+      "byAction": {
+        "idea.intent": {
+          "total": 22,
+          "steps": {},
+          "kinds": {
+            "other": 1,
+            "card reading": 2,
+            "real work": 14,
+            "record writing": 3,
+            "usage probing": 1,
+            "routing": 1
+          }
+        },
+        "idea.research": {
+          "total": 3,
+          "steps": {},
+          "kinds": {
+            "real work": 1,
+            "record writing": 1,
+            "routing": 1
+          }
+        },
+        "idea.propose-sequence": {
+          "total": 3,
+          "steps": {},
+          "kinds": {
+            "real work": 1,
+            "record writing": 1,
+            "routing": 1
+          }
+        },
+        "change.propose": {
+          "total": 35,
+          "steps": {
+            "what-solution": 2,
+            "write-meaning": 3
+          },
+          "kinds": {
+            "real work": 24,
+            "record writing": 5,
+            "routing": 1
+          }
+        },
+        "change.write": {
+          "total": 22,
+          "steps": {},
+          "kinds": {
+            "card reading": 1,
+            "real work": 10,
+            "record writing": 7,
+            "routing": 4
+          }
+        },
+        "review.planning": {
+          "total": 61,
+          "steps": {
+            "read-plan": 2
+          },
+          "kinds": {
+            "card reading": 1,
+            "usage probing": 2,
+            "real work": 31,
+            "record writing": 17,
+            "routing": 8
+          }
+        },
+        "review.dispose": {
+          "total": 4,
+          "steps": {},
+          "kinds": {
+            "card reading": 1,
+            "real work": 1,
+            "record writing": 1,
+            "routing": 1
+          }
+        },
+        "change.execute": {
+          "total": 19,
+          "steps": {},
+          "kinds": {
+            "usage probing": 1,
+            "real work": 12,
+            "record writing": 5,
+            "routing": 1
+          }
+        },
+        "change.complete": {
+          "total": 10,
+          "steps": {
+            "owner-acceptance": 3
+          },
+          "kinds": {
+            "card reading": 1,
+            "real work": 1,
+            "record writing": 3,
+            "Git by hand": 1,
+            "observing": 1
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "idea.intent",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 3,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 4,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 12,
+          "action": "idea.intent",
+          "kind": "record writing"
+        },
+        {
+          "n": 13,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 14,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "idea.intent",
+          "kind": "usage probing"
+        },
+        {
+          "n": 16,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 17,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 19,
+          "action": "idea.intent",
+          "kind": "record writing"
+        },
+        {
+          "n": 20,
+          "action": "idea.intent",
+          "kind": "record writing"
+        },
+        {
+          "n": 21,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "idea.intent",
+          "kind": "routing"
+        },
+        {
+          "n": 23,
+          "action": "idea.research",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "idea.research",
+          "kind": "record writing"
+        },
+        {
+          "n": 25,
+          "action": "idea.research",
+          "kind": "routing"
+        },
+        {
+          "n": 26,
+          "action": "idea.propose-sequence",
+          "kind": "real work"
+        },
+        {
+          "n": 27,
+          "action": "idea.propose-sequence",
+          "kind": "record writing"
+        },
+        {
+          "n": 28,
+          "action": "idea.propose-sequence",
+          "kind": "routing"
+        },
+        {
+          "n": 29,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 30,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 31,
+          "action": "change.propose",
+          "step": "what-solution"
+        },
+        {
+          "n": 32,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 34,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 35,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 36,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 37,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 38,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 39,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 40,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 41,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 42,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 43,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 44,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 45,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 46,
+          "action": "change.propose",
+          "step": "what-solution"
+        },
+        {
+          "n": 47,
+          "action": "change.propose",
+          "step": "write-meaning"
+        },
+        {
+          "n": 48,
+          "action": "change.propose",
+          "step": "write-meaning"
+        },
+        {
+          "n": 49,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 50,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 51,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 52,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 53,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 54,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 55,
+          "action": "change.propose",
+          "kind": "record writing"
+        },
+        {
+          "n": 56,
+          "action": "change.propose",
+          "kind": "record writing"
+        },
+        {
+          "n": 57,
+          "action": "change.propose",
+          "kind": "record writing"
+        },
+        {
+          "n": 58,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 59,
+          "action": "change.propose",
+          "kind": "record writing"
+        },
+        {
+          "n": 60,
+          "action": "change.propose",
+          "kind": "record writing"
+        },
+        {
+          "n": 61,
+          "action": "change.propose",
+          "kind": "real work"
+        },
+        {
+          "n": 62,
+          "action": "change.propose",
+          "step": "write-meaning"
+        },
+        {
+          "n": 63,
+          "action": "change.propose",
+          "kind": "routing"
+        },
+        {
+          "n": 64,
+          "action": "change.write",
+          "kind": "card reading"
+        },
+        {
+          "n": 65,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 66,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 67,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 68,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 69,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 70,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 71,
+          "action": "change.write",
+          "kind": "routing"
+        },
+        {
+          "n": 72,
+          "action": "review.planning",
+          "kind": "card reading"
+        },
+        {
+          "n": 73,
+          "action": "review.planning",
+          "kind": "usage probing"
+        },
+        {
+          "n": 74,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 75,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 76,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 77,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 78,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 79,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 80,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 81,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 82,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 83,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 84,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 85,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 86,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 87,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 88,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 89,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 90,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 91,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 92,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 93,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 94,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 95,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 96,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 97,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 98,
+          "action": "review.dispose",
+          "kind": "card reading"
+        },
+        {
+          "n": 99,
+          "action": "review.dispose",
+          "kind": "real work"
+        },
+        {
+          "n": 100,
+          "action": "review.dispose",
+          "kind": "record writing"
+        },
+        {
+          "n": 101,
+          "action": "review.dispose",
+          "kind": "routing"
+        },
+        {
+          "n": 102,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 103,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 104,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 105,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 106,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 107,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 108,
+          "action": "change.write",
+          "kind": "routing"
+        },
+        {
+          "n": 109,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 110,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 111,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 112,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 113,
+          "action": "review.planning",
+          "step": "read-plan"
+        },
+        {
+          "n": 114,
+          "action": "review.planning",
+          "step": "read-plan"
+        },
+        {
+          "n": 115,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 116,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 117,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 118,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 119,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 120,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 121,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 122,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 123,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 124,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 125,
+          "action": "change.write",
+          "kind": "real work"
+        },
+        {
+          "n": 126,
+          "action": "change.write",
+          "kind": "record writing"
+        },
+        {
+          "n": 127,
+          "action": "change.write",
+          "kind": "routing"
+        },
+        {
+          "n": 128,
+          "action": "change.write",
+          "kind": "routing"
+        },
+        {
+          "n": 129,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 130,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 131,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 132,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 133,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 134,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 135,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 136,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 137,
+          "action": "review.planning",
+          "kind": "usage probing"
+        },
+        {
+          "n": 138,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 139,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 140,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 141,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 142,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 143,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 144,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 145,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 146,
+          "action": "review.planning",
+          "kind": "real work"
+        },
+        {
+          "n": 147,
+          "action": "review.planning",
+          "kind": "record writing"
+        },
+        {
+          "n": 148,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 149,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 150,
+          "action": "review.planning",
+          "kind": "routing"
+        },
+        {
+          "n": 151,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 152,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 153,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 154,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 155,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 156,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 157,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 158,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 159,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 160,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 161,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 162,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 163,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 164,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 165,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 166,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 167,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 168,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 169,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 170,
+          "action": "change.complete",
+          "kind": "card reading"
+        },
+        {
+          "n": 171,
+          "action": "change.complete",
+          "kind": "real work"
+        },
+        {
+          "n": 172,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 173,
+          "action": "change.complete",
+          "step": "owner-acceptance"
+        },
+        {
+          "n": 174,
+          "action": "change.complete",
+          "step": "owner-acceptance"
+        },
+        {
+          "n": 175,
+          "action": "change.complete",
+          "step": "owner-acceptance"
+        },
+        {
+          "n": 176,
+          "action": "change.complete",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 177,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 178,
+          "action": "change.complete",
+          "kind": "record writing"
+        },
+        {
+          "n": 179,
+          "action": "change.complete",
+          "kind": "observing"
+        }
+      ]
+    },
+    {
+      "session": "ab1180bb-ab9c-4bc0-b30f-35c643b63c11",
+      "planner": false,
+      "total": 23,
+      "label": "idea.intent",
+      "byAction": {
+        "idea.intent": {
+          "total": 23,
+          "steps": {},
+          "kinds": {
+            "other": 4,
+            "card reading": 4,
+            "real work": 7,
+            "observing": 5,
+            "usage probing": 1,
+            "Git by hand": 1,
+            "record writing": 1
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "idea.intent",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 3,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 4,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 6,
+          "action": "idea.intent",
+          "kind": "card reading"
+        },
+        {
+          "n": 7,
+          "action": "idea.intent",
+          "kind": "observing"
+        },
+        {
+          "n": 8,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "idea.intent",
+          "kind": "observing"
+        },
+        {
+          "n": 10,
+          "action": "idea.intent",
+          "kind": "usage probing"
+        },
+        {
+          "n": 11,
+          "action": "idea.intent",
+          "kind": "other"
+        },
+        {
+          "n": 12,
+          "action": "idea.intent",
+          "kind": "observing"
+        },
+        {
+          "n": 13,
+          "action": "idea.intent",
+          "kind": "other"
+        },
+        {
+          "n": 14,
+          "action": "idea.intent",
+          "kind": "other"
+        },
+        {
+          "n": 15,
+          "action": "idea.intent",
+          "kind": "observing"
+        },
+        {
+          "n": 16,
+          "action": "idea.intent",
+          "kind": "observing"
+        },
+        {
+          "n": 17,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 19,
+          "action": "idea.intent",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 20,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "idea.intent",
+          "kind": "record writing"
+        },
+        {
+          "n": 22,
+          "action": "idea.intent",
+          "kind": "real work"
+        },
+        {
+          "n": 23,
+          "action": "idea.intent",
+          "kind": "real work"
+        }
+      ]
+    },
+    {
+      "session": "b47381ce-513b-4fb8-a5f1-c8b9b75ab2b4",
+      "planner": false,
+      "total": 53,
+      "label": "change.execute",
+      "byAction": {
+        "change.execute": {
+          "total": 53,
+          "steps": {
+            "next-tasks": 1,
+            "plan-executable": 1,
+            "verify-units": 4,
+            "delegate-tasks": 3,
+            "are-the-tasks-done": 1
+          },
+          "kinds": {
+            "other": 1,
+            "real work": 21,
+            "card reading": 5,
+            "record writing": 9,
+            "usage probing": 2,
+            "routing": 5
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "change.execute",
+          "step": "next-tasks"
+        },
+        {
+          "n": 2,
+          "action": "change.execute",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 4,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 5,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 6,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 8,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 10,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 12,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 13,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 14,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 16,
+          "action": "change.execute",
+          "step": "plan-executable"
+        },
+        {
+          "n": 17,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 19,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 20,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 23,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 25,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 26,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 27,
+          "action": "change.execute",
+          "step": "verify-units"
+        },
+        {
+          "n": 28,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 29,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 30,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 31,
+          "action": "change.execute",
+          "step": "delegate-tasks"
+        },
+        {
+          "n": 32,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 34,
+          "action": "change.execute",
+          "kind": "usage probing"
+        },
+        {
+          "n": 35,
+          "action": "change.execute",
+          "step": "delegate-tasks"
+        },
+        {
+          "n": 36,
+          "action": "change.execute",
+          "step": "delegate-tasks"
+        },
+        {
+          "n": 37,
+          "action": "change.execute",
+          "step": "verify-units"
+        },
+        {
+          "n": 38,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 39,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 40,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 41,
+          "action": "change.execute",
+          "step": "verify-units"
+        },
+        {
+          "n": 42,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 43,
+          "action": "change.execute",
+          "step": "are-the-tasks-done"
+        },
+        {
+          "n": 44,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 45,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 46,
+          "action": "change.execute",
+          "kind": "card reading"
+        },
+        {
+          "n": 47,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 48,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 49,
+          "action": "change.execute",
+          "kind": "routing"
+        },
+        {
+          "n": 50,
+          "action": "change.execute",
+          "kind": "record writing"
+        },
+        {
+          "n": 51,
+          "action": "change.execute",
+          "kind": "real work"
+        },
+        {
+          "n": 52,
+          "action": "change.execute",
+          "step": "verify-units"
+        },
+        {
+          "n": 53,
+          "action": "change.execute",
+          "kind": "routing"
+        }
+      ]
+    },
+    {
+      "session": "c9562e30-b655-48f3-ad3f-cbf003ace693",
+      "planner": false,
+      "total": 18,
+      "label": null,
+      "byAction": {
+        "none": {
+          "total": 18,
+          "steps": {},
+          "kinds": {
+            "other": 8,
+            "real work": 10
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 4,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 12,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 13,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 14,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 15,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 16,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 17,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "none",
+          "kind": "real work"
+        }
+      ]
+    },
+    {
+      "session": "f21981ad-804a-4754-841e-6f749efeab74",
+      "planner": false,
+      "total": 33,
+      "label": null,
+      "byAction": {
+        "none": {
+          "total": 33,
+          "steps": {},
+          "kinds": {
+            "other": 13,
+            "real work": 20
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 4,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 12,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 13,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 14,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 16,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 17,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 18,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 19,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 20,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 21,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 23,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 25,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 26,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 27,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 28,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 29,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 30,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 31,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 32,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "none",
+          "kind": "real work"
+        }
+      ]
+    }
+  ]
+}
