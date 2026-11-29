@@ -449,6 +449,14 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **Short variants (owner yes, round 18).** V2 is accepted at one
+  exercised pass, stated as such; D2's proof rests on case 9, T1's passes,
+  V1's passes and V2's one. V4 gets one more run (two at most); variant 1,
+  refused by the cross-project session match, is not counted and joins the
+  known-defect follow-up. V5 keeps its brief, but the driver answers the
+  intent stop with V1's reply and lets the planner go on into change
+  initiation, where the OpenSpec version check is; a no-model check first
+  shows the run reaches that check, then V5 runs three exercised passes.
 - **T5, T6, V5 and V6 rebuild (owner yes, round 16).** For these four
   moments the "after" and variant rebuilds place the kit-under-test overlay
   commit under the delivery commit on the change branch, so the branch's

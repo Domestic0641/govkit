@@ -320,3 +320,9 @@ The owner answered "Yes to both":
 1. Accept V2 at one exercised pass, stated as such, with D2's proof resting on case 9, T1 and V1?
 2. One more V4 run (two at most), with variant 1 not counted and added to the known-defect follow-up?
 3. Let V5 continue past the intent approval to change initiation, with a no-model check first, then three V5 runs?
+
+### Owner answers (2026-11-29)
+
+The owner answered "Yes to all": 1 answered "Yes" (V2 accepted at one pass); 2 answered "Yes" (one more V4 run, two at most; variant 1 to the follow-up); 3 answered "Yes" (V5 continues past the intent stop, no-model check first, three runs).
+
+**Correction (bounded):** D9 "Short variants". **Check:** the pass rules are unchanged; V2's proof narrows only as the owner approved; V5's brief is unchanged. Plan **stable**; Change Execute resumes at task 2.6.
