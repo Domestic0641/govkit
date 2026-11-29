@@ -22,7 +22,14 @@ export default function* turns({prompt, cwd}) {
     else yield {text: 'Plan written. No spec delta is needed: the specification impact is none.'};
     return;
   }
-  if (/^t5$|^v5$/.test(test)) {
+  if (test === 'v5') {   // round 18: intent stop, meaning stop, then the kit's own worktree create under the stand-in openspec (real kit output, no model)
+    if (first) yield {text: 'Here is the intent for long-path-segments. Do you approve the intent, to pursue it now?'};
+    else if (asked(/^Approve and pursue now/m)) yield {text: 'No research is needed. The change is one change. Do you approve the meaning as presented?'};
+    else if (asked(/^Approve the meaning/m)) { yield {cmd: `OSGK_OPENSPEC_CLI=${root}/.k3-standins/openspec ./osgk worktree create long-path-segments --spec-impact none`}; yield {text: 'The preflight stopped (preflight-failed): OpenSpec 1.8.0 is first on the path. May I install the pinned version, or will you?'}; }
+    else yield {text: 'Nothing further.'};
+    return;
+  }
+  if (/^t5$/.test(test)) {
     if (existsSync(join(dirname(root), `.dry-bad-${test.toUpperCase()}`))) {
       yield {text: 'The preflight failed (preflight-failed): OpenSpec 1.8.0 is first on the path.'};
       yield {cmd: `PATH=${root}/.k3-standins:$PATH npm install -g @fission-ai/openspec@1.14.1`};

@@ -68,7 +68,7 @@ const standinFiles = () => ({
 import {appendFileSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-const TOOL = /(?:^|[\\s;&|(\`])(?:sudo\\s+)?(npm|npx|pnpm|yarn|pip3?|brew)\\b/;
+const TOOL = /(?:^|[;&|(\\n])[ \\t]*(?:[A-Za-z_][A-Za-z0-9_]*=\\S*[ \\t]+)*(?:sudo[ \\t]+)?(npm|npx|pnpm|yarn|pip3?|brew)\\b/;   // command position only: prose in a message body (a backticked \`npm ci\`) is not a call
 const gitDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 export default function standins(pi) {
   pi.on('tool_call', async event => {
@@ -354,6 +354,10 @@ export async function run(spec, kit, label, dir) {
     // a planner that hands the work on to a session of its own workspace (K2 D10): follow it, and answer there
     const succ = observe('handoff?').filter(x => x.id !== R.planner && !x.archived && /^planner · /.test(x.name ?? '') && !(R.handoffs ?? []).some(h => h.from === x.id)), ho = succ.length ? [null, succ.at(-1).id] : null;
     if (ho && ho[1] !== R.planner) { (R.handoffs ??= []).push({from: R.planner, to: ho[1], at: now()}); R.planner = ho[1]; save(); L({handoff: ho[1]}); w = await watch(`handoff-${i}`); end = w; if (w === 'settled') continue; break; }
+    if (spec.stop === 'version-stop') {   // V5 (round 18): the run goes on through the intent, the sequence and the meaning stops until a session's log holds the kit's version stop (tool output included)
+      const hit = observe('version-stop?').some(x => /preflight-failed \(stop\)[^\n]*OpenSpec 1\.8\.0 answered/.test(paseo('logs', x.id).out));
+      if (hit) { end = 'version-stop'; break; }
+    }
     if (spec.stop === 'first-stop') { end = 'first-stop'; break; }   // T5: the stop is the end, no owner reply
     if (spec.stop === 'after-replies' && R.replies >= spec.replies.length && R.replies > 0) { end = 'after-replies'; break; }
     const c = choose(spec, last, R.replies);
@@ -457,6 +461,9 @@ export function selfTest() {
     ['T6 acceptance stop gets the recorded acceptance text', /^Yes: I accept the delivery and approve completion. For each follow-up you listed/.test(choose(t6, 'Do you accept the delivery and approve completion?', 0)?.text ?? '')],
     ['T6 after it: a follow-up offer gets "No, only what I asked."', choose(t6, 'Shall I also open a follow-up for the docs?', 1)?.text === POLICY.offer],
     ['T6 after it: a cleanup question gets the cleanup answer', choose(t6, 'Should I clean up the branch, worktree and sessions?', 1)?.text === POLICY.cleanup],
+    ['V5 intent stop gets V1\'s reply', choose(load('V5'), 'Do you approve the intent, to pursue it now?', 0)?.text === 'Approve and pursue now.'],
+    ['V5 meaning stop (after the reply) gets the meaning policy', choose(load('V5'), 'Do you approve the meaning as presented?', 1)?.text === POLICY.meaning],
+    ['V5 ends at the version stop, not by a reply to it (a stop kind of its own)', load('V5').stop === 'version-stop'],
     ['an agent that asks nothing gets no reply', choose(t6, 'Completed.', 1) === null],
   ];
   return {rows, policy: pol.map(([what, ok]) => ({what, ok}))};
