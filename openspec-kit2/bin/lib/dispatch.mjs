@@ -164,7 +164,7 @@ export function flagPaths(log, home) {
   for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);
   return [...hits];
 }
-// The reviewer's final message, read from the text log (`paseo logs --filter text`). The log is `[User] <packet>`, then the final
+// The reviewer's final message, read from the host's text log of the session (reasoning included). The log is `[User] <packet>`, then the final
 // message's text untagged, then the reviewer's reasoning from its first `[Thought] ` line on (35 saved reviewer logs all have that
 // shape). Reasoning can quote the marker pair, so it is never read as the result. A log that starts with `[User] ` is read only
 // when it starts with that prompt exactly; otherwise null (fail closed: the prompt cannot be told from the message).
