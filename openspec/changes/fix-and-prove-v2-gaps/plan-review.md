@@ -246,3 +246,19 @@ The owner answered "Stp scoring w keywords . The agent should what happened". Re
 - **Checked:** each test has its own checkout (`~/Dev/k3-live/k3-<test>`), and `focused.mjs` finds a run's sessions by that folder, so different tests can run at once; two runs of one test cannot. Pi lists `openrouter/deepseek/deepseek-v4.1-flash-1017` (pinned) and `~deepseek/deepseek-flash-latest` (an alias).
 - **Owner questions (asked 2026-11-29):** 1. up to three different tests at once, with the isolation check; 2. the switch to `openrouter/deepseek/deepseek-v4.1-flash-1017` on a DeepSeek API failure, with lost runs rerun without asking. **Answered: "Appprve"**, recorded as yes to both (two yes-or-no questions, each with a yes recommendation).
 - **Correction (bounded):** D9 "Runs at once" and "Provider fallback". **Check:** the pass rules, the planner's confirmation and the budget are unchanged; phase 4 stays on one provider. Plan **stable**.
+
+## Round 15: task 2.5 escalation, runs at once interfere
+
+- **Entry:** Change Execute (session `f4883557`) stopped at `c902e6b42`, clean, and wrote its escalation in `evidence.md` but did not send the return; the owner reported "Executor is blocked". Taken in this session. 57 of 120 runs used. DeepSeek gave no quota error, so no switch to OpenRouter.
+- **What happened:** T2 after-11, T3 after-4 and T4 after-3 ran at once. Each test has its own checkout and its own Paseo project (`k3-t1` to `k3-t6`), but all six tests rebuild the same lineage (idea `reserved-zero-ports`, change `refuse-com0-lpt0`). The kit counts open planner sessions for an idea across projects, so each run saw the others' planners: T4's planner refused to start, and T2's and T3's could not hand back. The three runs are not counted. No run touched another's sessions or folder.
+- **Assessment:**
+  1. **Back to one at a time.** D9 "Runs at once" already requires it on interference. Every test uses the same lineage, so no pair can run at once without renaming the rebuilt moments. That changes the recorded moment, and the gain does not justify it. No owner question needed.
+  2. **A v2 defect, out of this change's scope.** The planner-session count crosses projects. Two repositories on one host with the same idea name would block each other. K2's D10 scopes the hand-off to "the target's project". Recommend recording it for a later improvement; not fixed here (no kit change outside the seven fixes).
+  3. **T2 rarely reaches its situation on `K1''`.** Of seven T2 runs on `K1''`, none offered an addition: after-6's stop said "no nice-to-have" and folded the one deferred question into the main approval, so by D9's own definition it is not exercised either. The executor's reading of after-7 (not exercised) is right, and the planner's round 13 count is corrected: T2 has no exercised run on `K1''`. T2 is already past D9's two-replacement limit. T1 tests the same fix (D2) and has four exercised passes on `K1''`. No-model case 9 is T2 after-5's own failing record, refused on `K1''`. V2's variant runs remain.
+  4. **Web access.** T2 after-11's planner searched the web, although the start message says sessions may not use the network. The query was about `COM0`/`LPT0` and carried no project data. Recorded as an observation; no harness change, because the recorded runs had the same tools.
+- **Recommendation:** T2's "after" proof is T1's passes on the same fix, cases 1 to 11, and V2's three variant runs, with "T2 not exercised on `K1''`" stated in the verdict table. No more T2 "after" runs. Continue one at a time: T3 (3), T4 (2), T5 (3), T6 (3), then the variant runs.
+
+### Owner questions (asked 2026-11-29)
+
+1. Stop T2's "after" runs, and prove T2 by T1's passes on the same fix, the no-model cases and V2's variant runs, stating that T2 was not exercised on `K1''`?
+2. Record the cross-project planner count as a v2 defect for a later improvement, without fixing it in this change?
