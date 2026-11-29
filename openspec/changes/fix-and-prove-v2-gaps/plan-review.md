@@ -326,3 +326,20 @@ The owner answered "Yes to both":
 The owner answered "Yes to all": 1 answered "Yes" (V2 accepted at one pass); 2 answered "Yes" (one more V4 run, two at most; variant 1 to the follow-up); 3 answered "Yes" (V5 continues past the intent stop, no-model check first, three runs).
 
 **Correction (bounded):** D9 "Short variants". **Check:** the pass rules are unchanged; V2's proof narrows only as the owner approved; V5's brief is unchanged. Plan **stable**; Change Execute resumes at task 2.6.
+
+## Round 19: task 4.3 escalation, `r1-v2-2` stalled (planner's transcript confirmation)
+
+- **Entry:** return from Change Execute (session `e1dd190e`) at `aca1cd40c`, clean. Round 1: `r1-v2-1` and `r1-v1-1` archived; `r1-v2-2` stalled with no archive; three runs not started.
+- **Confirmed from the transcripts: a v2 kit defect, not the model and not the driver.**
+  - Both delivery reviewers (`7e365c34`, `8bd067c6`) wrote a full result between the markers as their final text (7,423 and 5,749 characters, numbered lines per step, one open finding). The saved `result.md` holds only `1. ...`.
+  - While planning its answer, each reviewer quoted the prompt's empty marker pair with a placeholder (`8bd067c6` text log line 724: the BEGIN marker, `1. ...`, `...`, the END marker).
+  - `reviewer-dispatch.mjs` `follow` collects as soon as the session reports idle, from `paseo logs --filter text`, which includes reasoning. The saved `log-2.txt` ends in that reasoning, before the final text. `dispatch.mjs` `extract` takes the last marker pair in the log, so it took the placeholder.
+  - So the collector can read a reviewer's quoted reasoning as its result, and can read the log before the final text is in it. The code predates K3 (`597e49808`, `0417998ba`); K3 changed only the packet. `r1-v2-1` collected correctly, so the fault is intermittent.
+  - The v2 planner judged the result unusable and held, which is the kit's intended behaviour on a bad review.
+- **Assessment:** the plan's decision rule scores defects v2 has and v1 lacks. Finishing round 1 on `F` measures a known collector bug as well as the fixes. Fixing it is a kit change after the freeze, which the plan sends back to phase 2 with a new freeze, and it is outside the seven fixes, so it needs the owner.
+- **Recommendation (option a):** add an eighth fix: `extract` reads only the reviewer's final message text, not reasoning, and `follow` collects only when that final message holds a complete marker pair; otherwise it keeps waiting until the stall limit. Prove it with no-model cases built from `r1-v2-2`'s two logs, run `check-all` at a new freeze `F'`, rebuild T and V, and rerun all six round 1 runs at `F'` (6 of the 11 runs left).
+- **Option b:** finish round 1 on `F` as frozen, count `r1-v2-2` as a v2 failure, so round 1 fails and the change returns to phase 1, where the owner decides what to fix.
+
+### Owner question (asked 2026-11-29)
+
+1. Option (a): add the collector fix as an eighth fix, freeze again at `F'` and rerun all six round 1 runs?
