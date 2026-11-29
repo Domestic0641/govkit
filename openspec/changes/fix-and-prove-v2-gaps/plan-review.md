@@ -239,3 +239,10 @@ The owner answered "Stp scoring w keywords . The agent should what happened". Re
 **Correction (bounded):** D9 "Judged by reading, not by keywords"; new task 2.5e (remove keyword checks, re-judge the counted "after" runs from saved records, continue). The planner's confirmation of failures (round 7) and the Change Review spot checks are unchanged.
 
 **Check:** the pass rules are unchanged, and only who decides them and how changes. End-state facts stay scripted. A judged failure still escalates. No proof is narrowed. Plan **stable**; Change Execute resumes at task 2.5e.
+
+## Round 14: runs at once and a provider fallback (owner request)
+
+- **Entry:** owner request during task 2.5 (T2 after-8 running): run some tests at once, with monitoring, once a test is working; and move to the OpenRouter provider for DeepSeek Flash if the DeepSeek API runs out.
+- **Checked:** each test has its own checkout (`~/Dev/k3-live/k3-<test>`), and `focused.mjs` finds a run's sessions by that folder, so different tests can run at once; two runs of one test cannot. Pi lists `openrouter/deepseek/deepseek-v4.1-flash-1017` (pinned) and `~deepseek/deepseek-flash-latest` (an alias).
+- **Owner questions (asked 2026-11-29):** 1. up to three different tests at once, with the isolation check; 2. the switch to `openrouter/deepseek/deepseek-v4.1-flash-1017` on a DeepSeek API failure, with lost runs rerun without asking. **Answered: "Appprve"**, recorded as yes to both (two yes-or-no questions, each with a yes recommendation).
+- **Correction (bounded):** D9 "Runs at once" and "Provider fallback". **Check:** the pass rules, the planner's confirmation and the budget are unchanged; phase 4 stays on one provider. Plan **stable**.

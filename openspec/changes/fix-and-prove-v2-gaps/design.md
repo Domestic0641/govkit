@@ -449,6 +449,23 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **Runs at once (owner yes, round 14).** Up to three runs may go at
+  once, each of a different test (never two of one test: they share a
+  checkout). A test joins only after it has one judged pass on `K1''`; T3
+  (three passes on `K1'`) and T4 (after-2) may join at once. The first time
+  two runs overlap, the executor checks that neither run's clean or session
+  lookup touched the other's sessions or folder, and records it. On any
+  interference, runs go back to one at a time and the executor escalates.
+  Each run is judged as it ends; a judged failure stops new starts and is
+  escalated under 2.5a.
+- **Provider fallback (owner yes, round 14).** When a run fails with a
+  DeepSeek API quota, balance or rate-limit error, every later live run uses
+  `openrouter/deepseek/deepseek-v4.1-flash-1017`, thinking low (the pinned
+  version, not the `latest` alias). A run lost to that error is rerun on
+  OpenRouter without a new yes and counts against the budget. `evidence.md`
+  records the switch and the first run on OpenRouter; the two may not be
+  the same build or host. Phase 4's six scored runs use one provider for
+  all six.
 - **Judged by reading, not by keywords (owner direction, round 13).** No
   verdict on a judgment question uses keyword or pattern matching. A
   judgment question is one about meaning: whether an item was offered,
