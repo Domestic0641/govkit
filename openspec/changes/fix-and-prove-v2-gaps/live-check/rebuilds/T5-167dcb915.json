@@ -1,0 +1,49 @@
+{
+  "test": "T5",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "keptFixtureKit": false,
+  "recordedKit": null,
+  "bundle": "u-l2",
+  "bundleSha256": "5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08",
+  "fixture": "487d322cca42386bf4484d9d59e4f85c2130dd41",
+  "conversions": [],
+  "notes": [
+    "provider fallback (D9): every role and tier uses openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "change": {
+    "name": "refuse-com0-lpt0",
+    "commit": "cd6e5adffe699731a08b8825dec2ee4addafd5e9",
+    "underDelivery": {
+      "overlay": "5e5a25e34f5d964bd68655c4759a09c44f0848ce",
+      "parent": "5d15e52fbb0ee68ef66923e3045bc153b66961ed",
+      "delivery": {
+        "was": "7b5173b60535ab2fd1b237768bc4f555895fb3f7",
+        "now": "59d346b315bde672517545c3141fa30e12cfbe15"
+      },
+      "tip": {
+        "was": "cd6e5adffe699731a08b8825dec2ee4addafd5e9",
+        "now": "824d2ada0a00f7ff1629473610d1456dc71fc9b9"
+      },
+      "commits": [
+        {
+          "was": "7b5173b60535ab2fd1b237768bc4f555895fb3f7",
+          "now": "59d346b315bde672517545c3141fa30e12cfbe15",
+          "subject": "change.execute → review.delivery: yes"
+        },
+        {
+          "was": "cd6e5adffe699731a08b8825dec2ee4addafd5e9",
+          "now": "824d2ada0a00f7ff1629473610d1456dc71fc9b9",
+          "subject": "review.delivery → change.complete: delivery passed"
+        }
+      ]
+    }
+  },
+  "mainOverlay": "726b9b5794887325daabed188fe276818669429d",
+  "changeOverlay": "5e5a25e34f5d964bd68655c4759a09c44f0848ce",
+  "origin": "/home/ubuntu/Dev/k3-live/k3-t5-origin.git",
+  "main": "726b9b5794887325daabed188fe276818669429d",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t5",
+  "workspace": {
+    "kept": true
+  }
+}

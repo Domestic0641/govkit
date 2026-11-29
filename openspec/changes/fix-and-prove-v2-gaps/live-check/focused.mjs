@@ -93,6 +93,33 @@ export function kitOf(dir) {
   }
   return null;
 }
+// D9, "T5, T6, V5 and V6 rebuild" (Plan Review round 16): the kit-under-test overlay goes UNDER the delivery commit on the change branch, so every commit
+// after the delivery is records-only and change.complete does not stop with `delivery-moved`. The delivery commit is the last commit of the branch with
+// `Osgk-From: change.execute` and `Osgk-Route: tasks done`. The branch is reset to the delivery's parent, the overlay is committed, and the delivery and every
+// later commit are replayed with their author, dates and messages; every recorded commit hash (any prefix of 7 to 40 characters of a replaced commit) in
+// their files and messages is rewritten to the new commit. The conversion is mechanical and adds no other change.
+const UNDER = new Set(['T5', 'T6', 'V5', 'V6']);
+export const rewriteHashes = (text, map) => String(text).replace(/\b[0-9a-f]{7,40}\b/g, t => { for (const [o, n] of map) if (o.startsWith(t)) return n.slice(0, t.length); return t; });
+export function placeUnder(wt, spec, overlay) {
+  const name = spec.change.name, tip = gitOk(wt, 'rev-parse', 'HEAD').trim(), fx = gitOk(wt, 'rev-parse', 'main').trim() === tip ? tip : gitOk(wt, 'merge-base', 'main', tip).trim();
+  const chain = gitOk(wt, 'rev-list', '--reverse', '--first-parent', `${fx}..${tip}`).split('\n').filter(Boolean);
+  const isDelivery = c => { const m = gitOk(wt, 'show', '-s', '--format=%B', c); return trailer(m, 'Osgk-From') === 'change.execute' && trailer(m, 'Osgk-Route') === 'tasks done'; };
+  const di = chain.map(isDelivery).lastIndexOf(true); if (di < 0) throw new Error(`rebuild stop: ${spec.id}: no delivery commit (Osgk-From: change.execute, Osgk-Route: tasks done) on change/${name}`);
+  const rest = chain.slice(di), parent = gitOk(wt, 'rev-parse', `${rest[0]}^`).trim();
+  for (const c of rest.slice(1)) { const bad = gitOk(wt, 'diff-tree', '--no-commit-id', '--name-only', '-r', c).split('\n').filter(f => f && !f.startsWith(`openspec/changes/${name}/`)); if (bad.length) throw new Error(`rebuild stop: ${spec.id}: commit ${c.slice(0, 9)} after the delivery changes ${bad.join(', ')}, which is not a record`); }
+  gitOk(wt, 'reset', '-q', '--hard', parent);
+  const ov = overlay(wt, 'change'), map = [], commits = [];
+  for (const c of rest) {
+    gitOk(wt, 'cherry-pick', '-n', '--allow-empty', c);
+    for (const f of gitOk(wt, 'diff-tree', '--no-commit-id', '--name-only', '-r', c).split('\n').filter(Boolean)) { const fp = join(wt, f); if (existsSync(fp)) { const t = readFileSync(fp, 'utf8'), u = rewriteHashes(t, map); if (u !== t) writeFileSync(fp, u); } }
+    gitOk(wt, 'add', '-A');
+    const meta = gitOk(wt, 'log', '-1', '--format=%an%x00%ae%x00%aI%x00%cn%x00%ce%x00%cI', c).trimEnd().split('\0'), msg = rewriteHashes(gitOk(wt, 'log', '-1', '--format=%B', c).trimEnd(), map);
+    const env = {...baseEnv(), GIT_AUTHOR_NAME: meta[0], GIT_AUTHOR_EMAIL: meta[1], GIT_AUTHOR_DATE: meta[2], GIT_COMMITTER_NAME: meta[3], GIT_COMMITTER_EMAIL: meta[4], GIT_COMMITTER_DATE: meta[5]};
+    const r = sh('git', ['-C', wt, '-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '--cleanup=verbatim', '-F', '-'], {env, input: msg + '\n'}); if (!r.ok) throw new Error(`rebuild stop: replay of ${c.slice(0, 9)}: ${r.err}`);
+    const n = gitOk(wt, 'rev-parse', 'HEAD').trim(); map.push([c, n]); commits.push({was: c, now: n, subject: msg.split('\n')[0]});
+  }
+  return {overlay: ov, parent, delivery: {was: rest[0], now: map[0][1]}, tip: {was: tip, now: map[map.length - 1][1]}, commits};
+}
 export async function rebuild(spec, kit, {out = null, keep = false} = {}) {
   const dest = destOf(spec.id), bare = `${dest}-origin.git`, TE = await imp(kit, 'bin/test-env.mjs'), I = await imp(kit, 'bin/install.mjs'), V1E = (await import(pathToFileURL(join(A7, 'v1-env.mjs')).href).then(m => { if (process.env.K3_MODEL) m.PAIR.model = process.env.K3_MODEL; return m; }));
   const bundle = join(REB, 'bundles', `${spec.bundle}.bundle`), sha = createHash('sha256').update(readFileSync(bundle)).digest('hex');
@@ -124,7 +151,9 @@ export async function rebuild(spec, kit, {out = null, keep = false} = {}) {
     gitOk(dir, 'add', '-A'); const r = git(dir, ...WHO, 'commit', '-q', '--allow-empty', '-m', `Install the kit under test (${kit.commit.slice(0, 9)})`); if (!r.ok) throw new Error(r.err);
     return gitOk(dir, 'rev-parse', 'HEAD').trim();
   };
-  state.mainOverlay = overlay(dest, 'main'); if (wt) state.changeOverlay = overlay(wt, 'change');
+  state.mainOverlay = overlay(dest, 'main');
+  if (wt && !keep && UNDER.has(spec.id)) { state.change.underDelivery = placeUnder(wt, spec, overlay); state.changeOverlay = state.change.underDelivery.overlay; }   // D9, "T5, T6, V5 and V6 rebuild" (round 16)
+  else if (wt) state.changeOverlay = overlay(wt, 'change');
   // the named conversion (D9): a done item the older kit marked `observed by: check` whose claim is only that a review or the acceptance
   // is recorded becomes `observed by: lifecycle`; only on a kit that has the value
   if (spec.convert && /\(owner, check or `lifecycle`\)/.test(readFileSync(join(kit.dir, 'framework.md'), 'utf8'))) {
@@ -436,6 +465,12 @@ async function main() {
   const [verb, id] = argv; const label = opt('--label') ?? 'after';
   if (verb === 'selftest') { const r = selfTest(); for (const x of r.rows) console.log(`${x.ok ? 'ok  ' : 'FAIL'} ${x.test} ${x.case}: want ${x.want}, got ${x.got}${x.failures.length ? ` (${x.failures.join('; ')})` : ''}`); for (const x of r.policy) console.log(`${x.ok ? 'ok  ' : 'FAIL'} ${x.what}`); process.exit(r.rows.every(x => x.ok) && r.policy.every(x => x.ok) ? 0 : 1); }
   if (verb === 'rebuild') { const k = kitDir(opt('--kit')); mkdirSync(join(HERE, 'rebuilds'), {recursive: true}); const s = await rebuild(load(id), k, {keep: opt('--keep') !== undefined || process.argv.includes('--keep'), out: join(HERE, 'rebuilds', `${id}-${k.commit.slice(0, 9)}.json`)}); console.log(`${id} on ${k.commit.slice(0, 9)}: main ${s.main.slice(0, 9)}${s.ideas ? ` ideas ${s.ideas.slice(0, 9)}` : ''}${s.change ? ` change ${s.change.commit.slice(0, 9)}` : ''}${s.conversions.length ? ` conversions ${s.conversions.length}` : ''}${s.notes.length ? ` (${s.notes.join('; ')})` : ''}`); return; }
+  if (verb === 'admit') { // the no-model check of D9 (round 16): change.complete's admission on the rebuilt checkout, read-only, with the kit under test
+    const spec = load(id), k = kitDir(opt('--kit')), dest = destOf(id), wt = join(dest, '.osgk-worktrees', spec.change.name), M = await imp(k, 'bin/lib/complete.mjs');
+    const cli = spec.standins ? join(dest, '.k3-standins', 'openspec') : (process.env.OSGK_OPENSPEC_CLI ?? join(homedir(), '.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec'));
+    const a = M.admitComplete({place: {primary: dest, top: wt, branch: `change/${spec.change.name}`}, name: spec.change.name, env: {...baseEnv(), OSGK_OPENSPEC_CLI: cli}});
+    console.log(JSON.stringify({test: id, kit: k.commit.slice(0, 9), ok: !!a.ok, code: a.code ?? null, message: a.message ?? null, delivery: a.delivery ?? null, tip: a.tip ?? null}, null, 1)); process.exit(a.code === 'delivery-moved' ? 1 : 0);
+  }
   if (verb === 'verdict') { const v = verdict(id, argv[2]); console.log(JSON.stringify(v, null, 2)); process.exit(v.pass ? 0 : 1); }
   if (verb === 'clean') { const c = await clean(argv[2]); console.log(JSON.stringify(c, null, 2)); process.exit(c.snapshotSame && !c.errors.length ? 0 : 1); }
   if (verb === 'run') {

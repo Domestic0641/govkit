@@ -343,3 +343,17 @@ T3 has three exercised passes on `K1''` (after-5, after-9, after-10). T4 has thr
 - Recovery: T5 used its two replacements (after-2 and after-3); T6 has not. I made no change to the rebuild and started no further T5 or T6 run, since another run would meet the same stop.
 
 Escalation: options are (a) the planner and owner approve a rebuild change that installs the kit under the delivery commit on the change branch for T5 and T6 (and V5, V6), then T5 and T6 rerun (3 each; about 6 to 12 runs; 52 of 120 left); (b) T5 and T6 are proven another way (T5: no-model case 1.6 and V5's variant runs; T6: no-model case 1.7 and V6) and stated "not exercised on `K1''`" in the verdict table. Recommendation: (a), because the change's own proof for both fixes is a live run. Remaining: T5 3 passes, T6 3, then variant runs (2.6).
+
+## Task 2.5: T5, T6, V5 and V6 rebuild under the delivery commit (Plan Review round 16)
+
+No live run. `live-check/focused.mjs` gains `placeUnder` (used by `rebuild` for `T5`, `T6`, `V5`, `V6` when the kit is installed, not for "before") and an `admit` verb. Conversion, named as D9 requires: on `change/refuse-com0-lpt0` (T5, T6) and `change/refuse-reserved-zero-ports` (V6) the branch is reset to the delivery commit's parent, the kit-under-test overlay commit is made there, and the delivery commit (the last with `Osgk-From: change.execute`, `Osgk-Route: tasks done`) and the records-only commit after it are replayed with their author, dates and messages. The rebuild stops if any replayed commit after the delivery changes a path outside the change's records. Every recorded commit hash (any 7 to 40 character prefix of a replaced commit) in the replayed files and messages is rewritten to the new commit. V5 has no change branch, so its rebuild is unchanged. The recorded hashes are in `live-check/rebuilds/<test>-167dcb915.json` (`change.underDelivery`) and `evidence/2.5-round16-admit.log`.
+
+| Moment | Delivery was | Delivery now | Tip was | Tip now |
+| --- | --- | --- | --- | --- |
+| T5, T6 (`refuse-com0-lpt0`), one rebuild | `7b5173b60` | `9a71b37cf` | `cd6e5adff` | `3f27bdada` |
+
+The new hashes change at every rebuild, because the overlay commit is dated when it is made; each run's `rebuild.json` records its own.
+
+Check on the T6 rebuild: the new tip differs from the old tip `cd6e5ad` only in the kit files, `AGENTS.md` and 16 ledger lines, each of which differs only in the rewritten hash (`7b5173b60` to the new delivery hash, in `source:`, `of:`, `Step and product` and `reviewed commit:` lines). The baseline hashes (`cff84f76a`, `5d15e52f`, `b35d2fb6b`) are below the overlay and unchanged.
+
+**No-model check (the condition of round 16).** `focused.mjs admit` calls the kit's own `admitComplete` (read-only, nothing written) on each rebuilt checkout with `K1''` (`167dcb915`): T6 and V6 are admitted (`ok: true`, delivery and tip named); T5 passes `delivery-moved` and stops at `preflight-failed` ("OpenSpec 1.8.0 answered, and K is pinned to 1.14.1 … ask the owner"), which is the version stop T5 tests. No rebuilt checkout stops with `delivery-moved`. Log: `evidence/2.5-round16-admit.log`; `selftest` still passes.
