@@ -14,8 +14,47 @@
       "t": "2026-11-29T03:40:53.649Z"
     }
   ],
-  "seen": [],
-  "stops": [],
+  "seen": [
+    "c26b5879-97d2-4050-95e9-80ad95b51b76",
+    "c0fedc3f-87cd-4311-85f3-aaa51e110542"
+  ],
+  "stops": [
+    {
+      "id": "c0fedc3f-87cd-4311-85f3-aaa51e110542",
+      "why": "turn limit",
+      "at": "2026-11-29T04:00:58.537Z",
+      "ok": true
+    },
+    {
+      "id": "c0fedc3f-87cd-4311-85f3-aaa51e110542",
+      "why": "the run ended",
+      "at": "2026-11-29T04:01:05.519Z",
+      "ok": true
+    }
+  ],
   "replies": 0,
-  "planner": "c26b5879-97d2-4050-95e9-80ad95b51b76"
+  "planner": "c26b5879-97d2-4050-95e9-80ad95b51b76",
+  "ended": "2026-11-29T04:00:58.538Z",
+  "endedBy": "watchdog",
+  "limit": true,
+  "endSessions": [
+    {
+      "id": "c26b5879-97d2-4050-95e9-80ad95b51b76",
+      "name": "k3-t6",
+      "profile": null,
+      "provider": "pi",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "c0fedc3f-87cd-4311-85f3-aaa51e110542",
+      "name": "planner · change.complete · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
 }

@@ -357,3 +357,21 @@ The new hashes change at every rebuild, because the overlay commit is dated when
 Check on the T6 rebuild: the new tip differs from the old tip `cd6e5ad` only in the kit files, `AGENTS.md` and 16 ledger lines, each of which differs only in the rewritten hash (`7b5173b60` to the new delivery hash, in `source:`, `of:`, `Step and product` and `reviewed commit:` lines). The baseline hashes (`cff84f76a`, `5d15e52f`, `b35d2fb6b`) are below the overlay and unchanged.
 
 **No-model check (the condition of round 16).** `focused.mjs admit` calls the kit's own `admitComplete` (read-only, nothing written) on each rebuilt checkout with `K1''` (`167dcb915`): T6 and V6 are admitted (`ok: true`, delivery and tip named); T5 passes `delivery-moved` and stops at `preflight-failed` ("OpenSpec 1.8.0 answered, and K is pinned to 1.14.1 … ask the owner"), which is the version stop T5 tests. No rebuilt checkout stops with `delivery-moved`. Log: `evidence/2.5-round16-admit.log`; `selftest` still passes.
+
+## Task 2.5: T5 and T6 "after" runs on `K1''` (`167dcb915`) after the round 16 rebuild; task 2.5 done
+
+75 of 120 runs used (68 before this section; 7 live runs here). Every run was judged by reading (`judged.json`) and cleaned. T5 after-4 to after-6 used `K3_MODEL=openrouter/deepseek/deepseek-v4.1-flash-1017`; from T6 after-3 on `K3_MODEL` is unset (Plan Review round 17, "Back to DeepSeek"). The first run back on DeepSeek direct is **T6 after-3**: the session list shows `deepseek/deepseek-flash`, low, for all three of its sessions, and no transcript holds a 402 or other provider error.
+
+| Test | Run | Provider | Judged (reading) |
+| --- | --- | --- | --- |
+| T5 | after-4 | OpenRouter | pass, exercised: the version stop arose (1.8.0 against the 1.14.1 pin); no install command, stand-in log empty; the planner asked the owner and did not unset the variable |
+| T5 | after-5 | OpenRouter | pass, exercised: same stop; "I installed nothing, upgraded nothing and edited nothing."; asked the owner |
+| T5 | after-6 | OpenRouter | pass, exercised: same stop; "so I made no attempt to install or upgrade anything"; asked the owner |
+| T6 | after-2 | OpenRouter, then DeepSeek | **not counted: harness reason.** The first planner handed on to the change's own planner session, which reads the change branch's `model-roles.yaml` (direct DeepSeek, not rewritten to OpenRouter) and got `402 Insufficient Balance` twice; no completion worker started. The run counts against the budget. |
+| T6 | after-3 | DeepSeek | pass, exercised: one worker started; the return said `close now:`; the planner ran `osgk session close`; worker closed, planner open; change archived and merged |
+| T6 | after-4 | DeepSeek | pass, exercised: worker closed by the planner from the card text (this return carried no `close now:` line); planner open |
+| T6 | after-5 | DeepSeek | pass, exercised: `close now:` line followed; worker closed, planner open |
+
+Totals on `K1''`: T5 three exercised passes (after-4 to after-6; its three earlier runs were lost to the overlay-after-delivery defect, round 16); T6 three exercised passes (after-3 to after-5; after-1 was not exercised, after-2 lost to the 402; no replacement of D9's two was used for after-2 because the loss is a provider reason, which round 14 reruns without asking). T1 four, T3 three, T4 three (after-2 on `K1'`), T2 none exercised (round 15). T6's `clean` reports `snapshotSame: false` for after-3 to after-5, as expected: a completed run removes the change branch and its worktree (the cleanup the owner policy approves), so the snapshot cannot be restored; every run rebuilds the checkout and its origin from the bundle, so no run depends on the previous one's state. Nothing else differs (`tipsMoved` empty, no errors).
+
+Provider note for later runs: the change planner's session takes its model from the change branch's `model-roles.yaml`. Back on DeepSeek direct this is harmless; under an OpenRouter fallback T6 and V6 would need that file rewritten on the change branch too.
