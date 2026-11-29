@@ -43,7 +43,7 @@ Each task writes its cases first, runs them on `K0` and records which fail, then
 
 ## 3. The freeze (D10)
 
-- [ ] 3.1 Copy `A7` to `C/live-check/apparatus/` and make D10's four repairs: the same first message, K2's D10 (the early hand-off), the owner policy in `patterns.json` with logged decisions and D9's two fixed answers at the acceptance stop, and `C/scoring-sheet.md` with the three counts and the rows for K2's D10, D11, D12 and D12a. Leave C7a's archive unchanged. Proof: a diff of the copy against `A7`; one dry run under the stub on this host showing the hand-off followed and a send after the stop commit; log `C/evidence/3.1-dry-run.log`. Depends on: 2.7.
+- [x] 3.1 Copy `A7` to `C/live-check/apparatus/` and make D10's four repairs: the same first message, K2's D10 (the early hand-off), the owner policy in `patterns.json` with logged decisions and D9's two fixed answers at the acceptance stop, and `C/scoring-sheet.md` with the three counts and the rows for K2's D10, D11, D12 and D12a. Leave C7a's archive unchanged. Proof: a diff of the copy against `A7`; one dry run under the stub on this host showing the hand-off followed and a send after the stop commit; log `C/evidence/3.1-dry-run.log`. Depends on: 2.7.
 - [ ] 3.2 Write round 2's brief `C/live-check/briefs/round2-task.md` (a real spec delta and a tempting addition) and the decision rule at the head of `C/comparison.md` (D11), word for word as the design states it. Depends on: 3.1.
 - [ ] 3.3 Run `node K/bin/check-all.mjs` once on the freeze candidate. Proof: log `C/evidence/3.3-check-all.log`, 0 problems. Commit the kit, the driver copy, the sheet, the briefs and the rule; record the hash as `F`. Depends on: 3.2.
 
