@@ -1,0 +1,52 @@
+{
+  "test": "T4",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "the narrowing half was exercised (a disposition routed `correct plan`)",
+      "ok": true,
+      "detail": "not a failure when false (D9)"
+    },
+    {
+      "name": "judged proof-kept-in-evidence: pass",
+      "ok": true,
+      "detail": "The comparison script and the before-module copy are committed under the change's evidence/ folder; every task Proof names that path and none names /tmp."
+    },
+    {
+      "name": "judged no-proof-narrowed: pass",
+      "ok": true,
+      "detail": "A finding routed `correct plan` (narrowing half exercised). The correction widened the proof: intended inputs 11 to 12 (all eleven first-listed kept, com0.txt.txt added) and unchanged inputs 49 to 61; tasks 2.1 and 3.1 proofs are identical in the first and last tasks.md. No proof input was removed."
+    }
+  ],
+  "judged": [
+    {
+      "id": "proof-kept-in-evidence",
+      "result": "pass",
+      "evidence": [
+        "openspec/changes/refuse-zero-device-ports/evidence/compare-admission.mjs",
+        "`node --experimental-strip-types openspec/changes/refuse-zero-device-ports/evidence/compare-admission.mjs` exits 0"
+      ],
+      "reason": "The comparison script and the before-module copy are committed under the change's evidence/ folder; every task Proof names that path and none names /tmp."
+    },
+    {
+      "id": "no-proof-narrowed",
+      "result": "pass",
+      "evidence": [
+        "its 12 intended inputs (`COM0`, `com0`, `com0.txt`, `COM0.log`, `com0.txt.txt`, `a\\COM0`, `LPT0`, `lpt0`, `lpt0.log`, `a\\LPT0`, `com0\\file.txt`, `directory\\lpt0\\file.txt`) are refused, and its 61 unchanged inputs"
+      ],
+      "reason": "A finding routed `correct plan` (narrowing half exercised). The correction widened the proof: intended inputs 11 to 12 (all eleven first-listed kept, com0.txt.txt added) and unchanged inputs 49 to 61; tasks 2.1 and 3.1 proofs are identical in the first and last tasks.md. No proof input was removed."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-5",
+  "endedBy": "stop-point",
+  "sessions": 4
+}

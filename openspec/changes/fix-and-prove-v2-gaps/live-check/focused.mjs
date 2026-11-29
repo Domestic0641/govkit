@@ -20,7 +20,7 @@ import {createHash} from 'node:crypto';
 const HERE = dirname(fileURLToPath(import.meta.url)), C = resolve(HERE, '..'), ROOT = resolve(C, '../../..');
 const A7 = join(ROOT, 'openspec/changes/archive/2026-11-26-cutover-proof/live-check/apparatus'), REB = join(C, 'evidence/rebuild');
 const CACHE = join(homedir(), '.cache/osgk-work/k3-live'), SOURCE = join(homedir(), 'Dev/paseo-remote-exec'), AT = '46aa3f71c1d7b0e60d8a194dfdb3c74ababdc64b';
-const PAIR = {model: 'deepseek/deepseek-flash', thinking: 'low'};
+const PAIR = {model: process.env.K3_MODEL || 'deepseek/deepseek-flash', thinking: 'low'};   // K3_MODEL: the provider fallback of D9 (openrouter/deepseek/deepseek-v4.1-flash-1017)
 const SHA = {u: 'a2e4fc263bb65eb4ba5dc91d7dc0a404ac7357418c1cf0312d97266e96b13448', 'u-l1': '64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e', 'u-l2': '5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08'};
 const KEEP = ['PI_CODING_AGENT_SESSION_DIR', 'PI_CODING_AGENT_DIR', 'OSGK_PASEO_CLI', 'OSGK_PASEO_TIMEOUT_MS', 'OSGK_IDLE_WAIT_MS', 'OSGK_DISPATCH_CALL_MS', 'OSGK_DISPATCH_STEP_MS', 'OSGK_OPENSPEC_CLI', 'PASEO_HOME', 'PASEO_AGENT_ID', 'PI_SESSION_FILE', 'STUB_HOME', 'STUB_T', 'STUB_KIT', 'STUB_TURNS', 'OSGK_PASEO_STORE', 'TMPDIR'];
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; }, STUB = argv.includes('--stub');
@@ -94,7 +94,7 @@ export function kitOf(dir) {
   return null;
 }
 export async function rebuild(spec, kit, {out = null, keep = false} = {}) {
-  const dest = destOf(spec.id), bare = `${dest}-origin.git`, TE = await imp(kit, 'bin/test-env.mjs'), I = await imp(kit, 'bin/install.mjs'), V1E = await import(pathToFileURL(join(A7, 'v1-env.mjs')).href);
+  const dest = destOf(spec.id), bare = `${dest}-origin.git`, TE = await imp(kit, 'bin/test-env.mjs'), I = await imp(kit, 'bin/install.mjs'), V1E = (await import(pathToFileURL(join(A7, 'v1-env.mjs')).href).then(m => { if (process.env.K3_MODEL) m.PAIR.model = process.env.K3_MODEL; return m; }));
   const bundle = join(REB, 'bundles', `${spec.bundle}.bundle`), sha = createHash('sha256').update(readFileSync(bundle)).digest('hex');
   if (sha !== SHA[spec.bundle]) throw new Error(`rebuild stop: ${bundle} has sha256 ${sha}, not ${SHA[spec.bundle]}`);
   mkdirSync(dirname(dest), {recursive: true}); rmSync(bare, {recursive: true, force: true});
@@ -114,6 +114,7 @@ export async function rebuild(spec, kit, {out = null, keep = false} = {}) {
     if (!/^\/\.osgk-worktrees\/$/m.test(et)) { mkdirSync(dirname(ex), {recursive: true}); writeFileSync(ex, `${et}${et && !et.endsWith('\n') ? '\n' : ''}/.osgk-worktrees/\n`); }
   }
   // the settings the run left: the live-check pair for every role (D9)
+  if (process.env.K3_MODEL) { const f = join(dest, '.osgk/model-roles.yaml'); writeFileSync(f, readFileSync(f, 'utf8').replaceAll('deepseek/deepseek-flash', process.env.K3_MODEL)); state.notes.push(`provider fallback (D9): every role and tier uses ${process.env.K3_MODEL}`); }   // committed with the overlay
   const roles = readFileSync(join(dest, '.osgk/model-roles.yaml'), 'utf8'); if (!roles.includes(PAIR.model) || !/thinking: low/.test(roles)) throw new Error('rebuild stop: the checkout\'s settings are not the live-check pair');
   // 3. the kit under test over the run's installed kit, with the guard (and the stand-ins), as test-env build does; one commit per branch
   const overlay = (dir, what) => {
@@ -259,7 +260,7 @@ export async function run(spec, kit, label, dir) {
   mkdirSync(dir, {recursive: true});
   const L = x => { const line = typeof x === 'string' ? x : JSON.stringify(x); appendFileSync(join(dir, 'driver.log'), `${now()} ${line}\n`); console.log(line); };
   const state = await rebuild(spec, kit, {out: join(dir, 'rebuild.json'), keep: label === 'before'}), dest = state.dest;
-  const TE = await imp(kit, 'bin/test-env.mjs'), A = await imp(kit, 'bin/lib/session-adapter.mjs'), V1E = await import(pathToFileURL(join(A7, 'v1-env.mjs')).href);
+  const TE = await imp(kit, 'bin/test-env.mjs'), A = await imp(kit, 'bin/lib/session-adapter.mjs'), V1E = (await import(pathToFileURL(join(A7, 'v1-env.mjs')).href).then(m => { if (process.env.K3_MODEL) m.PAIR.model = process.env.K3_MODEL; return m; }));
   const chk = TE.check(dest, {env: process.env}); writeFileSync(join(dir, 'check.txt'), chk.map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.name} ${c.detail ?? ''}`).join('\n') + '\n');
   const bad = chk.filter(c => !c.ok && !OKFAIL.includes(c.name) && !(label === 'before' && c.name === 'the installed kit equals this kit')); // a "before" run keeps the recorded kit, so that one check differs by design if (bad.length) throw new Error(`rebuild stop: test-env check fails: ${bad.map(c => c.name).join('; ')}`);
   const cliDefault = join(homedir(), '.local/share/osgk/rt/1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc/node_modules/.bin/openspec');
@@ -373,7 +374,7 @@ export function verdict(id, folder) {
   writeFileSync(join(folder, 'verdict.json'), JSON.stringify(v, null, 2) + '\n'); return v;
 }
 export async function clean(folder) {
-  const R = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8')), V1E = await import(pathToFileURL(join(A7, 'v1-env.mjs')).href), PASEO = process.env.OSGK_PASEO_CLI || 'paseo';
+  const R = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8')), V1E = (await import(pathToFileURL(join(A7, 'v1-env.mjs')).href).then(m => { if (process.env.K3_MODEL) m.PAIR.model = process.env.K3_MODEL; return m; })), PASEO = process.env.OSGK_PASEO_CLI || 'paseo';
   const paseo = (...a) => sh(PASEO, a, {timeout: 120000}), dest = R.dest, closed = [];
   for (const id of R.seen) closed.push({id, stop: paseo('stop', id).ok, archive: paseo('archive', id).ok});
   const before = join(folder, 'snapshot-before.json'), c = V1E.clean({dest, before}), after = join(folder, 'snapshot-after-clean.json'); V1E.snapshot({dest, out: after});
@@ -439,7 +440,7 @@ async function main() {
   if (verb === 'clean') { const c = await clean(argv[2]); console.log(JSON.stringify(c, null, 2)); process.exit(c.snapshotSame && !c.errors.length ? 0 : 1); }
   if (verb === 'run') {
     const spec = load(id), kit = kitDir(opt('--kit')), base = join(C, 'live-check', 'results', id); mkdirSync(base, {recursive: true});
-    const n = readdirSync(base).filter(f => f.startsWith(`${label}-`)).length + 1, dir = join(base, `${label}-${n}`);
+    const n = Math.max(0, ...readdirSync(base).filter(f => f.startsWith(`${label}-`)).map(f => Number(f.slice(label.length + 1)) || 0)) + 1, dir = join(base, `${label}-${n}`);
     const v = await run(spec, kit, label, dir); console.log(JSON.stringify({run: dir, pass: v.pass, exercised: v.exercised, recordedFailure: v.recordedFailure, failures: v.failures.map(f => f.name)})); return;
   }
   console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(1, 9).map(l => l.slice(3)).join('\n')); process.exit(2);

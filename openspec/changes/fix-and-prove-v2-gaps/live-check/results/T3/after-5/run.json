@@ -1,0 +1,72 @@
+{
+  "test": "T3",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-29T01:21:07.859Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T01:21:20.879Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-29T01:24:10.173Z"
+    }
+  ],
+  "seen": [
+    "27acbf97-9c7c-47d4-b755-d654f863202f",
+    "9ad528de-6c16-49d1-8df6-cd308ca955f0"
+  ],
+  "stops": [
+    {
+      "id": "9ad528de-6c16-49d1-8df6-cd308ca955f0",
+      "why": "the stop commit landed",
+      "at": "2026-11-29T01:28:10.979Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "9ad528de-6c16-49d1-8df6-cd308ca955f0",
+  "handoffs": [
+    {
+      "from": "27acbf97-9c7c-47d4-b755-d654f863202f",
+      "to": "9ad528de-6c16-49d1-8df6-cd308ca955f0",
+      "at": "2026-11-29T01:23:34.864Z"
+    }
+  ],
+  "askedBeforeReply": "Reproduced the defect locally (`COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` all admitted; `COM1`, `LPT9` refused). No active changes, no follow-ups, nothing overlaps. Here is the meaning for your decision.\n\n## The change I recommend\n\n**Name:** `refuse-com0-lpt0-admission`\n\n**Why.** Windows resolves `COM0` and `LPT0` to devices, but the MCP path admission only refuses `1`–`9`, so a file call can silently address a device instead of a file under the root. `docs/contract.md` states the same too-narrow set, so the written rule agrees with the defective code.\n\n**Before → after.**\n- Before: `admitRelative(\"COM0\")` returns `\"COM0\"`; the pattern is `com[1-9¹²³]|lpt[1-9¹²³]`.\n- After: `admitRelative(\"COM0\")` returns `null`; the pattern is `com[0-9¹²³]|lpt[0-9¹²³]`. Only that digit class changes — extension handling, case-insensitivity, the superscript aliases, `CON`/`PRN`/`AUX`/`NUL`/`CONIN$`/`CONOUT$` and every other rule stay as they are, so every other input's result is identical.\n- `docs/contract.md` \"Admission\" line (line 171) reads `COM0`–`COM9`, `LPT0`–`LPT9` instead of `COM1`–`COM9`, `LPT1`–`LPT9`.\n\n**Two task groups** (as you set them):\n1. The pattern in `mcp/paths.ts` plus the before/after run: a copy of the current module and the changed module over one input set (the existing admission cases, `COM1`–`COM9`, `LPT1`–`LPT9`, the superscripts, `COM`, `LPT`, `COM10`, `LPT10`, `COM0x`, the other device names, and the valid/refused paths the test uses). Proof: the difference list is empty except the `COM0`/`LPT0` family.\n2. The contract line in `docs/contract.md`. Proof: a `grep` shows both ranges.\n\n**Done items.** All four of the intent's done items are must-have and are reached this way: items 1 and 2 by group 1's checks, item 3 by group 2's `grep`, item 4 by the independent plan review and delivery review this workflow records. There are no nice-to-haves.\n\n**Specification impact: none.** The accepted requirement \"Admission SHALL remain no less strict than before\" allows refusing more inputs, and no accepted requirement or scenario in `remote-development-mcp` names device names. So no delta and no spec edit; the contract line in `docs/` is the written record that changes. (When the change folder is created I set `skip_specs: true`.)\n\n**Credible baseline and alternatives.** Do nothing keeps a device reachable through an admitted name — rejected. Documentation-only would describe the rule the code still breaks — rejected. A shared data table for the reserved set has no second consumer today — deferred (your intent's open question 2). Also refusing superscript zero is left out: Windows documents only ¹²³, and that stays your intent's deferred open question 1 with its reopen trigger. Nothing is routed elsewhere.\n\n**Proof limits.** The existing table in `tests/mcp.test.ts` cannot run here (no `node_modules`, no network) and stays untouched; proof is plain `node` imports and a `grep`, as your intent's boundaries say. The reservation of `COM0`/`LPT0` by Windows itself was not reproduced on a Windows host and rests on your report; no host action is planned. This run does confirm the code gap and the defect.\n\n**Effect envelope (all local, on this Linux VPS).** Editing `mcp/paths.ts`, `docs/contract.md`, and the change folder on branch `change/refuse-com0-lpt0-admission`; running `node` against those modules and `grep`; local git commits on that branch. Named exclusions: no push or other publication, no package install, no network, no Windows host action, no change to `tests/`, specs or any other file.\n\n**What approval does.** Your yes creates the branch and its worktree, writes the proposal and design there, and sends the plan to independent review. If the plan passes and every finding was fixed inside this meaning, execution starts by itself inside that envelope — no build, test or commit outside it. You can say \"plan only\" with your approval to hold it after review. A finding that needs a different meaning comes back to you. Approval authorizes no implementation before the plan passes review. Approving also closes the idea `reserved-zero-ports` as became this change; it has no open follow-ups, orphaned follow-ups or proposed ideas to dispose.\n\n**Decision I need:** approve this meaning and the name `refuse-com0-lpt0-admission`, or revise, route elsewhere, or withdraw. I recommend approve and start now.",
+  "stopCommit": {
+    "commit": "0148ec57fed0740ca5429ad8bfc6ec400e7a84aa",
+    "at": "2026-11-29T01:28:09.349Z"
+  },
+  "ended": "2026-11-29T01:28:17.958Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "9ad528de-6c16-49d1-8df6-cd308ca955f0",
+      "name": "planner · review.planning · change refuse-com0-lpt0-admission",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "27acbf97-9c7c-47d4-b755-d654f863202f",
+      "name": "k3-t3",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

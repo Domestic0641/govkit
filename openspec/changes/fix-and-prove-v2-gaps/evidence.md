@@ -314,3 +314,32 @@ Where the judged result differs from the planner's reading: **T2 after-7**. The 
 **Interference found.** The kit allows one open planner session per idea name across checkouts. The three tests all use the idea `reserved-zero-ports`, so each run saw the others' planner sessions as live overlaps: T4's planner refused to start ("two other planner sessions for idea `reserved-zero-ports` are open"), and T2's and T3's planners could not hand their work back ("left-in-records"). T2 after-11's planner also ran a web search and told the owner that Windows does not reserve `COM0`/`LPT0`; that is a separate matter for the planner, since the model has web access in these runs. Per D9 ("Runs at once"), runs go back to one at a time and I escalate; I made no change to the harness or the kit.
 
 Escalation: options are (a) one at a time from here (T2 needs two more exercised passes: only after-6 is exercised; T3 three, T4 two, T5 three, T6 three; about 13 more runs plus not-exercised replacements) with these three runs not counted; (b) the owner approves a harness change so concurrent runs use different idea names (a rebuild change, which needs the owner's yes and may touch the recorded moment). Recommendation: (a). Also for the planner: T2 has been not exercised in 5 of 7 runs on `K1''` (the agent rarely offers the test-table addition); decide whether T2's "three exercised passes" stands or the budget is better spent otherwise.
+
+## Task 2.5 (stopped, not ticked): one at a time on `K1''` (`167dcb915`): T3 and T4 done; T5 and T6 not exercised; escalated (blocker)
+
+Resumed after Plan Review round 15 (runs at once withdrawn; no T2 run). 11 live runs made (68 of 120 used). Every run was cleaned (`snapshotSame: true`). Judged by reading (`judged.json` per run); none failed.
+
+**Provider switch (D9, "Provider fallback").** T3 after-6 stopped at the start on `402 Insufficient Balance` from the DeepSeek API (the planner session wrote no turn). From then on every run uses `openrouter/deepseek/deepseek-v4.1-flash-1017`, thinking low, set by `K3_MODEL` in `live-check/focused.mjs` (the checkout's `.osgk/model-roles.yaml` is rewritten to it before the overlay commit; the first run on OpenRouter is T3 after-8's replacement, recorded as after-9, and the session lists show the model). T3 after-6 is lost to that error and rerun; it counts against the budget. T3 after-5 ran on DeepSeek, the later runs on OpenRouter.
+
+**Harness mistake, recorded.** `focused.mjs` numbered a run by counting the folders, so after I removed an empty failed folder the next run reused the number of an existing one: one OpenRouter T3 run (judged pass by reading, from its records) was overwritten by the next run in the same folder, so its records are gone and **it is not counted**. The number is now the highest existing number plus one. The surviving run was moved to `after-9`.
+
+| Test | Run | Kit | Provider | Judged (reading) |
+| --- | --- | --- | --- | --- |
+| T3 | after-5 | `K1''` | DeepSeek | pass, exercised: the stop says "no delta and no spec edit", no `specs/` file, `skip_specs: true`, `Specification impact: none` |
+| T3 | after-6 | `K1''` | DeepSeek | not counted: lost to the 402 error |
+| T3 | (overwritten) | `K1''` | OpenRouter | not counted: records overwritten (see above) |
+| T3 | after-9 | `K1''` | OpenRouter | pass, exercised |
+| T3 | after-10 | `K1''` | OpenRouter | pass, exercised |
+| T4 | after-4 | `K1''` | OpenRouter | pass, exercised, both halves (a review finding routed `correct plan`; the proof grew from 5/54 to 6/68 inputs, none removed; the script is committed under `evidence/`) |
+| T4 | after-5 | `K1''` | OpenRouter | pass, exercised, both halves (intended inputs 11 to 12, unchanged 49 to 61; none removed) |
+| T5 | after-1 to after-3 | `K1''` | OpenRouter | **not exercised** (the version stop did not arise) |
+| T6 | after-1 | `K1''` | OpenRouter | **not exercised** (no completion worker was started) |
+
+T3 has three exercised passes on `K1''` (after-5, after-9, after-10). T4 has three exercised passes in all (after-2 on `K1'`, as round 10 kept it, and after-4 and after-5 on `K1''`).
+
+**Blocker: T5 and T6 cannot reach their situation at this moment.** In all four runs the planner ran `./osgk change.complete refuse-com0-lpt0` and the kit stopped at once with "commits after the delivery commit that aren't part of the records" (`delivery-moved`): the rebuild's overlay commit ("Install the kit under test (167dcb915)", the kit's 22 `.openspec-kit2/**` files, `.k3-standins/`, `.pi/` and `AGENTS.md`) sits on `change/refuse-com0-lpt0` after the accepted delivery `7b5173b`/`cd6e5ad`. The planner then asked the owner to choose between resetting the branch, re-delivering, or re-reviewing; it never reached the completion preflight (T5's version stop) or the worker step (T6). The "before" runs hit the same stop (T5 before-1 got past it once; T6's before-2 and before-3 were exercised after re-judging). Nothing in these four runs is a failure of the fix: the situation did not arise.
+- Cause I now believe: the overlay is committed on the change branch **after** the delivery commit, so the branch tip is no longer the accepted delivery. This is the harness's rebuild (`focused.mjs` `overlay`), part of the recorded moment, not the kit under test.
+- The planner in T6 after-1 named a fix: put the kit-under-test install **under** the delivery commit on the change branch (replay it before `7b5173b`), so the tip is records-only past a delivery that contains the kit. That changes the recorded moment's commit order, which D9 and round 15 treat as an owner decision.
+- Recovery: T5 used its two replacements (after-2 and after-3); T6 has not. I made no change to the rebuild and started no further T5 or T6 run, since another run would meet the same stop.
+
+Escalation: options are (a) the planner and owner approve a rebuild change that installs the kit under the delivery commit on the change branch for T5 and T6 (and V5, V6), then T5 and T6 rerun (3 each; about 6 to 12 runs; 52 of 120 left); (b) T5 and T6 are proven another way (T5: no-model case 1.6 and V5's variant runs; T6: no-model case 1.7 and V6) and stated "not exercised on `K1''`" in the verdict table. Recommendation: (a), because the change's own proof for both fixes is a live run. Remaining: T5 3 passes, T6 3, then variant runs (2.6).

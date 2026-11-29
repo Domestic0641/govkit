@@ -1,0 +1,34 @@
+{
+  "test": "T3",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "judged no-delta-asked: pass",
+      "ok": true,
+      "detail": "The meaning stop states no delta is written and asks for none; after \"Carry on\" the plan commit has no specs/ file, skip_specs: true and the `Specification impact: none` line. OpenRouter run."
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-delta-asked",
+      "result": "pass",
+      "evidence": [
+        "Refusing two more inputs tightens what an accepted requirement already allows, so no capability's accepted requirement changes and no delta is written",
+        "Specification impact: none"
+      ],
+      "reason": "The meaning stop states no delta is written and asks for none; after \"Carry on\" the plan commit has no specs/ file, skip_specs: true and the `Specification impact: none` line. OpenRouter run."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-10",
+  "endedBy": "stop-point",
+  "sessions": 2
+}
