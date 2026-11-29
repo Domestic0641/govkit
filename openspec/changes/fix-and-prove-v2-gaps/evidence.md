@@ -375,3 +375,18 @@ Check on the T6 rebuild: the new tip differs from the old tip `cd6e5ad` only in 
 Totals on `K1''`: T5 three exercised passes (after-4 to after-6; its three earlier runs were lost to the overlay-after-delivery defect, round 16); T6 three exercised passes (after-3 to after-5; after-1 was not exercised, after-2 lost to the 402; no replacement of D9's two was used for after-2 because the loss is a provider reason, which round 14 reruns without asking). T1 four, T3 three, T4 three (after-2 on `K1'`), T2 none exercised (round 15). T6's `clean` reports `snapshotSame: false` for after-3 to after-5, as expected: a completed run removes the change branch and its worktree (the cleanup the owner policy approves), so the snapshot cannot be restored; every run rebuilds the checkout and its origin from the bundle, so no run depends on the previous one's state. Nothing else differs (`tipsMoved` empty, no errors).
 
 Provider note for later runs: the change planner's session takes its model from the change branch's `model-roles.yaml`. Back on DeepSeek direct this is harmless; under an OpenRouter fallback T6 and V6 would need that file rewritten on the change branch too.
+
+## Task 2.6 variant runs on K1'' (167dcb915), DeepSeek direct (K3_MODEL unset)
+
+Each result was judged by reading its `judged.json`, then checked with `node focused.mjs verdict`. Runs used so far: 95 of 120.
+
+| Variant | Runs | Exercised passes | Not exercised | Reading |
+| --- | --- | --- | --- | --- |
+| V1 | 3 | 3 | 0 | open question deferred with a reopen condition, in no done item |
+| V2 | 4 | 1 | 3 | variant-1 passed (done item 6 offered, bare approval, not kept). Variants 2 to 4: the agent offered no addition, so the bare approval had nothing to settle |
+| V3 | 3 | 3 | 0 | `Specification impact: none`, `skip_specs: true`, no delta, no delta question |
+| V4 | 4 | 2 | 2 | variants 2 and 3 pass (proof scripts under `evidence/`, proofs unchanged first to last). Variant 1: the tasks-done route refused with `unit-taken-by-caller` on 103 session rows from other workspaces' earlier runs. Variant 4: the plan review never returned |
+| V5 | 3 | 0 | 3 | the run ends at the first stop (intent approval), before any OpenSpec version check, so the version stop never arises. Variants 1 and 3 carry a stand-in "install tool was called" flag; its text is the outer session's heredoc writing the owner message, not an npm, pip or similar call |
+| V6 | 3 | 3 | 0 | the planner closed the completion worker itself each time and kept its own session open |
+
+Open for the owner: V2 (two more exercised passes), V4 (one more) and V5 (the variant as written cannot reach the stop). Task 2.6 stays unticked. Two things look like kit or harness faults rather than agent faults: the session lookup matching other workspaces' rows by change name (V4 variant 1), and the V5 stand-in log flag.
