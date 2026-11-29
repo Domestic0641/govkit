@@ -164,12 +164,32 @@ export function flagPaths(log, home) {
   for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);
   return [...hits];
 }
-// The result: the text between the newest pair of markers. {ok, text} or {ok: false, code, detail}.
-export function extract(log) {
-  const s = String(log ?? '');
-  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s text log is empty'};
+// The reviewer's final message, read from the text log (`paseo logs --filter text`). The log is `[User] <packet>`, then the final
+// message's text untagged, then the reviewer's reasoning from its first `[Thought] ` line on (35 saved reviewer logs all have that
+// shape). Reasoning can quote the marker pair, so it is never read as the result. A log that starts with `[User] ` is read only
+// when it starts with that prompt exactly; otherwise null (fail closed: the prompt cannot be told from the message).
+export function finalText(log, packet = null) {
+  let s = String(log ?? '');
+  if (s.startsWith('[User] ')) {
+    const pre = packet === null ? null : `[User] ${String(packet).replace(/\n+$/, '')}`;
+    if (pre === null || !s.startsWith(pre)) return null;
+    s = s.slice(pre.length);
+  }
+  const t = /(^|\n)\[Thought\] /.exec(s);
+  return t ? s.slice(0, t.index) : s;
+}
+// True when the final message holds a complete pair of markers: the only state in which a review result is collected.
+export function hasResultPair(log, packet = null) {
+  const s = finalText(log, packet), b = s === null ? -1 : s.lastIndexOf(BEGIN);
+  return b >= 0 && s.indexOf(END, b + BEGIN.length) >= 0;
+}
+// The result: the text between the newest pair of markers in the final message. {ok, text} or {ok: false, code, detail}.
+export function extract(log, packet = null) {
+  const s = finalText(log, packet);
+  if (s === null) return {ok: false, code: 'result-missing', detail: 'the log\'s prompt does not match the packet, so the final message cannot be told from it'};
+  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s final message is empty'};
   const b = s.lastIndexOf(BEGIN), e = b < 0 ? -1 : s.indexOf(END, b + BEGIN.length);
-  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the log has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
+  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the final message has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
   const text = s.slice(b + BEGIN.length, e).replace(/^\n/, '').replace(/\n$/, '');
   if (!text.trim()) return {ok: false, code: 'result-blank', detail: 'the text between the markers is blank'};
   if (text.length > MAX_RESULT) return {ok: false, code: 'result-oversized', detail: `${text.length} characters, over ${MAX_RESULT}`};

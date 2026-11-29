@@ -1174,7 +1174,7 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
 
 // Group 21 (C4 task 5.3, design D6 steps 1 to 6): waiting, saving, the post-check, the guarded paths, the close, and the
 // validation of the result, against the fake harness and a clock that moves on at once.
-await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
+await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers of the final message (never the reasoning); waits while the final message holds no result; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
   const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
   const root = join(TMP, 'g21');
   const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence'];
@@ -1193,9 +1193,13 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   };
   const good = STEPS.map((s, i) => `${i + 1}. ${s}: pass. Checked against the design at the plan commit.`).concat(Array.from({length: 40}, (_, i) => `${i + 7}. plan-faithful: finding ${i + 1}, detail.`)).join('\n');
   const text = r => r.lines.join('\n');
-  // 1. a result: thinking outside the markers, over 40 lines, saved whole and only between the markers, before the close
+  // the text log as Paseo prints it: `[User] <packet>`, the final message untagged, then the reasoning from its first `[Thought] ` line
+  const logOf = (x, final, thoughts = '') => `[User] ${readFileSync(DPm.readDispatch(x.k, x.env).dispatches[0].packet, 'utf8').replace(/\n+$/, '')}\n${final}\n[Thought] ${thoughts}\n`;
+  const PLACEHOLDER = `${DPm.BEGIN}\n1. ...\n...\n${DPm.END}`;
+  // 1. a result: over 40 lines, saved whole and only between the markers of the final message, before the close. The reasoning after it
+  //    quotes the empty marker pair with a placeholder (the r1-v2-2 defect, D11): the placeholder is not the result.
   let x = begin();
-  x.h.set('rv', {status: 'idle', text: `thinking about the plan…\n${DPm.BEGIN}\n${good}\n${DPm.END}\nmore thinking after\n`, full: 'tool read openspec/changes/x/tasks.md\n'});
+  x.h.set('rv', {status: 'idle', text: logOf(x, `${DPm.BEGIN}\n${good}\n${DPm.END}`, `thinking about the plan…\nthe result goes here:\n${PLACEHOLDER}\nmore thinking after`), full: 'tool read openspec/changes/x/tasks.md\n'});
   let r = x.poll(), saved = existsSync(x.env.DISPATCH_RESULT) ? readFileSync(x.env.DISPATCH_RESULT, 'utf8') : '';
   expect(p, r.result === 'collected' && saved.endsWith(`\n\n${good}\n`) && !saved.includes('thinking') && /^reviewer: rv\npair: m low\nsaved: /.test(saved), `the saved result: ${JSON.stringify(r).slice(0, 300)} ${saved.slice(0, 200)}`);
   expect(p, text(r).includes(good) && /post-check: the repository is unchanged/.test(text(r)) && /format: every line names a step/.test(text(r)) && text(r).includes(DPm.CONTAINMENT), `the printed result: ${text(r).slice(-600)}`);
@@ -1203,6 +1207,14 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
   expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
   expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
+  // 1b. the reviewer is idle but the final message holds no result yet (the log has only the reasoning, which quotes the pair; or only
+  //     the prompt's own empty pair): nothing is collected and follow keeps waiting, then the stall limit ends it (D11)
+  for (const [what, t] of [['reasoning only', x => logOf(x, '', `the result goes here:\n${PLACEHOLDER}\n`)], ['the prompt only', x => `[User] ${readFileSync(DPm.readDispatch(x.k, x.env).dispatches[0].packet, 'utf8').replace(/\n+$/, '')}\n`]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t(x)}); r = x.poll();
+    expect(p, r.result === 'waiting' && !existsSync(x.env.DISPATCH_RESULT) && DPm.readDispatch(x.k, x.env).dispatches[0].state === 'open' && !x.h.data().agents.rv.archived, `${what}: collected without a result in the final message: ${JSON.stringify(r).slice(0, 300)}`);
+    for (let i = 0; i < 8 && r.result === 'waiting'; i++) r = x.poll();
+    expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\)/.test(r.lines[0]) && !existsSync(x.env.DISPATCH_RESULT), `${what}: the stall limit did not end the wait: ${JSON.stringify(r).slice(0, 300)}`); }
+  expect(p, DPm.finalText('[User] x\nBEGIN') === null && DPm.finalText('[User] x\nrest', 'y') === null && !DPm.hasResultPair(`[User] p\n${PLACEHOLDER}`, 'q'), 'a prompt that cannot be told from the message must fail closed');
   // 2. no growth: review-stalled, closed, no result used
   x = begin(); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
   expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\): the reviewer's log has not grown/.test(r.lines[0]) && x.h.data().agents.rv.archived, `stalled: ${JSON.stringify(r).slice(0, 300)}`);
@@ -1217,10 +1229,14 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
     x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
     expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
   // 5. technical failures, each with its class
-  for (const [what, t, re] of [['no result', '', /^result-missing \(technical-failure\)/], ['no markers', 'just text\n', /^result-markers-missing \(technical-failure\)/],
-    ['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
-    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+  for (const [what, t, re] of [['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t});
     r = x.poll(); expect(p, r.result === 'failed' && re.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
+  // no result and no markers in the final message: the wait goes on to the stall limit (D11), with no result saved
+  for (const [what, t] of [['no result', ''], ['no markers', 'just text\n']]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+    r = x.poll(); for (let i = 0; i < 8 && r.result === 'waiting'; i++) r = x.poll();
+    expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\)/.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && !existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
   // 6. missing steps: the usable-or-unusable decision
   x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n1. objective-sound: pass.\n2. a line about nothing\n${DPm.END}\n`}); r = x.poll();
   expect(p, r.result === 'collected' && /- no line for the step plan-faithful/.test(text(r)) && /- a line names no step: 2\. a line about nothing/.test(text(r)) && /usable, with the format problems as limitations, or unusable, with the reason/.test(text(r)), `format problems: ${text(r).slice(0, 600)}`);
