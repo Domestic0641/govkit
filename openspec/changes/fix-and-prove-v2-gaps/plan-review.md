@@ -301,3 +301,22 @@ The owner answered "Yes to both":
 - **Owner direction (2026-11-29):** "please switch the upcoming live tests back to the deep seek provider before moving on to the variants". Read as: every live run from now on, including T6's remaining "after" runs, uses `deepseek/deepseek-flash` direct.
 - **Correction (bounded):** D9 "Back to DeepSeek". `focused.mjs` already uses `deepseek/deepseek-flash` when `K3_MODEL` is unset, so no harness change is needed. The round 14 fallback still applies on a new DeepSeek error.
 - **Check:** the pass rules are unchanged. T6's "after" runs may be on two providers; the verdict table names each run's provider. Plan **stable**.
+
+## Round 18: task 2.6 escalation, V2, V4 and V5 short
+
+- **Entry:** Change Execute (session `18dcbd44`) stopped at `0c858f21f`, clean. Task 2.5 is done (`b82e0e3e3`): T5 and T6 three exercised passes each on `K1''`; first run back on DeepSeek is T6 after-3. 95 of 120 runs used; phase 4 needs six, so about 19 are free.
+- **Task 2.6 so far:** V1, V3 and V6 three exercised passes each. No judged failure in any variant.
+  - **V2:** one exercised pass in four runs; in the other three the agent offered no addition. The same rarity as T2 (round 15).
+  - **V4:** two exercised passes. Variant 1 was refused with `unit-taken-by-caller` on 103 session rows from other workspaces' runs, the same cross-project matching as round 15's known v2 defect. Variant 4's plan review never returned.
+  - **V5:** none exercised. The run ends at the intent approval, but the kit's OpenSpec version check comes at change initiation, later. The variant as run cannot reach its stop. The stand-in "install tool called" flag in two runs is the harness's own message-writing command, not an install.
+- **Assessment:**
+  1. V2: more runs would need about eight for two more passes. D2 is already proven mechanically (case 9 refuses T2 after-5's failing record), by T1's four passes and V1's three, plus V2's one. Recommend accepting V2 at one pass, stated as such.
+  2. V4: variant 1 is lost to the known v2 defect, a harness-side reason. Recommend one more V4 run (two at most) to reach three.
+  3. V5: the brief stays as written (V1 fixture, OpenSpec 1.8.0), but the run must continue past the intent approval into change initiation, where the version check is. Recommend: the driver answers the intent stop with V1's reply and lets the planner go on; a no-model check first shows the run reaches the preflight; then three V5 runs.
+  4. Add V4 variant 1's refusal to the round 15 known-defect follow-up.
+
+### Owner questions (asked 2026-11-29)
+
+1. Accept V2 at one exercised pass, stated as such, with D2's proof resting on case 9, T1 and V1?
+2. One more V4 run (two at most), with variant 1 not counted and added to the known-defect follow-up?
+3. Let V5 continue past the intent approval to change initiation, with a no-model check first, then three V5 runs?
