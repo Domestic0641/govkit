@@ -1,5 +1,7 @@
 # Evidence: fix-and-prove-v2-gaps
 
+> Commit hashes in this file and in the change's other records are the old ones from before the D13 history rewrite (design D13, task 5.3). `evidence/history-map.tsv` maps each old hash to its new one; the raw run data they cite is in `~/osgk-evidence/fix-and-prove-v2-gaps/` (see `live-check/results/README.md`).
+
 ## 0.1 Start gate
 
 - Integration: `speed-up-slow-checkers` is in `main` (`git merge-base --is-ancestor 410e73fb2 main` true; archived 2026-11-28).
@@ -598,3 +600,11 @@ The owner said yes to finishing this change (4.4 to 4.7 withdrawn, 4.8 written, 
 ### Checks for 4.8
 
 Documentation-only delivery (`evidence.md`, `tasks.md`): no code or kit file changed, so no targeted test covers it. `openspec validate fix-and-prove-v2-gaps --strict` passes. The summary was reread against its sources and shortened for plain wording before the checkpoint (same-context rewrite); no meaning changed. Tasks 2.5a and 4.8 ticked: 34 of 34.
+
+## 5 Raw run data out of Git (D13; tasks 5.1 to 5.4)
+
+- Store: `~/osgk-evidence/fix-and-prove-v2-gaps/` (mode 700): 126 `tar.zst` archives (21 MB) and `original-branch.bundle` (verified). Manifest: `live-check/manifest.tsv`; how to check it: `live-check/results/README.md`. Detail and commands: `evidence/5-store.md`. Single local copy; no off-host backup yet.
+- Rewrite: `git filter-branch --index-filter` over `410e73fb2..change/fix-and-prove-v2-gaps` (86 commits) removed 4,764 moved files from every commit. Old tip `ac14b1069` (before task 5.1 and 5.2: `5a985f03a`) is kept at `refs/original/refs/heads/change/fix-and-prove-v2-gaps`; new tip `5bfacd920`. Old-to-new map: `evidence/history-map.tsv`. All checks passed: other refs unchanged (after restoring an unrelated `refs/original` ref that `filter-branch -f` deleted; see `evidence/5-store.md`), commit count, messages, authors and dates unchanged, tree difference equals the moved paths. No `gc`, `prune` or reflog expiry.
+- Sizes: delivery diff from `git merge-base HEAD main` = 4,285,371 bytes (limit 64 MB: pass); committed size of the change folder 3,823,001 bytes (was 112,247,763).
+- Owner waiver (owner "A", 2026-11-29): preserving the commits that review relied on is **waived** for this unpushed branch's history only. Recorded as waived, not passed.
+- Next: isolated Change Review, round 1, coverage `new`, by the planner.
