@@ -1,5 +1,16 @@
 # Proposal: fix v2's gaps and prove them (item K3)
 
+> **As delivered (2026-11-29).** This proposal is kept as approved. What
+> changed after approval: an eighth fix (the review collector, D11, round
+> 19); the scored comparison's blind packet, scoring sheets, decision rule
+> and round 2 were withdrawn by the owner (round 20, "no more automatic
+> scoring or disqualification of evidence"), so Automated Evidence 7 and 8
+> were not carried out as written and round 1 was judged by reading; raw run
+> data, including the bundles under `evidence/rebuild/bundles/`, moved out of
+> Git to `~/osgk-evidence/fix-and-prove-v2-gaps/` (D13, round 22); and the
+> Change Review round 1 corrections (round 23). `evidence.md` holds the
+> delivered result.
+
 ## Why
 
 K2 (change `non-github-local-integration`) ended with the owner's decision

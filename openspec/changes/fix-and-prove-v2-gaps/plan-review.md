@@ -399,3 +399,15 @@ The owner asked why round 1's token use differs from the earlier comparisons. Th
   Then "A": rewrite this unpushed branch to remove the data from every commit, with the waiver of preserving relied-upon commits for this branch's history only.
 - **Correction (bounded):** D13 added, its two risks added, group 5 (tasks 5.1 to 5.4) added, one proposal line. Items 3 to 6 are recorded for later work and add nothing here. `skip_specs` unchanged: no accepted behaviour changes.
 - **Plan Review (bounded, this session):** D13 meets the owner's "cannot be committed" and unblocks the isolated review; the kit forbids squash, so the rewrite is the only route, and the waiver is the owner's. The bundle, the map, the unchanged-ref check and the reset path keep every cited commit reachable. Nothing earlier is invalidated: the fixes, the runs and the records are unchanged, only where raw files live. Plan **stable**; Change Execute resumes at 5.1.
+
+## Round 23: Change Review round 1 corrections (owner "Appprve")
+
+- **Source:** Change Review round 1 (`findings.md`). The isolated Fable 5.2 low Stage 1 ran at `c6553f1a6`, and the Stage 2 dispositions are recorded there. Owner answer (2026-11-29): "Appprve" to the correction round for findings 1 to 5 and 9, with no-model proof only and no live run.
+- **Correction (bounded):**
+  - D6 states 6b's known limit (finding 3).
+  - The Documentation Plan lists the files that changed: the adapter doc, the intent template, the trace tables, the superseded banners and the D13 READMEs (findings 5 and 9).
+  - The proposal gains an "as delivered" note (finding 9).
+  - Tasks 2.5 and 2.6 gain "as delivered" notes (finding 9).
+  - Group 6 (tasks 6.1 to 6.6) is added for findings 1, 2, 4, 5 and 9.
+  - `skip_specs` is unchanged: the corrections bring the code in line with D2, D4 and D6 and change no accepted behaviour contract.
+- **Plan Review (bounded, this session):** the corrections are narrower than the delivered fixes and match their design decisions. The no-model proof follows the owner's round 20 direction. The limit, that live evidence does not cover the corrected lines, is stated in task 6.6. Plan **stable**. Change Execute resumes at 6.1, and its delivery returns to Change Review round 2 (bounded, in the planner session).

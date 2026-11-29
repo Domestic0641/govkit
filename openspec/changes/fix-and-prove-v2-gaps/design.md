@@ -297,6 +297,13 @@ Acceptance Plan and at `review.dispose`):
 
 Both fail on `K0`.
 
+**Known limit of 6b (Change Review round 1, finding 3).** 6b compares only
+backticked proof items on tasks whose label is still in the corrected plan.
+A corrected plan that deletes or renumbers a task carrying proof, or whose
+proof is written without backticks, is not refused. The card states no
+more, because the `idea.intent` card's sibling cards have little room; the
+limit is a follow-up for C7b or O2.
+
 ## D7. The wrong-OpenSpec-version stop says do not install, ask the owner (fix 6)
 
 `K/bin/lib/openspec.mjs` line 28's failure text gains one sentence, carried
@@ -884,8 +891,16 @@ of any test checkout to a GitHub remote is planned.
 
 - `K/framework.md`: the rule and card text for D2 to D8, with trace notes (D12).
 - `K/README.md`: the `plan-readiness` row, if its listed checks change.
+- `K/docs/harness-adapters.md`: the review collector (D11, fix 8), including
+  that a log in an unexpected layout ends the review as `review-stalled`
+  (Change Review round 1, finding 5).
+- `K/templates/idea/intent.md`: the `## Owner answers` section (D2).
+- `K/trace/` tables: the trace rows for D2 to D8 and fix 8 (D12).
 - `C/evidence.md`, `C/comparison.md`, `C/scoring-sheet.md`: this change's
-  records, written during execution.
+  records, written during execution. `comparison.md` and `scoring-sheet.md`
+  carry a superseded banner (round 20: no automatic scoring).
+- `C/live-check/results/README.md`, `C/live-check/manifest.tsv`,
+  `C/evidence/rebuild/README.md`: where the raw data is after D13.
 - No project documentation outside `K/` changes. No roadmap write.
 
 ## Specification impact
