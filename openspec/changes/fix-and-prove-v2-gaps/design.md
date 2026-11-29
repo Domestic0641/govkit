@@ -449,6 +449,18 @@ rebuild failure: return to planning.
   one counts for the proof-home half and records the narrowing half as not
   exercised, without a replacement run. D6's case 2 covers narrowing
   mechanically.
+- **T2's "after" proof (owner yes, round 15).** No T2 run on `K1''`
+  offered an addition, so none was exercised, and T2 is past its
+  replacement limit. T2 makes no more "after" runs. Its fix (D2, shared with
+  T1) is proven by T1's exercised passes on `K1''`, D2's no-model cases 1
+  to 11 (case 9 is T2 after-5's own failing record) and V2's three variant
+  runs. The verdict table states "T2 not exercised on `K1''`".
+- **Known v2 defect, out of scope (owner yes, round 15).** The kit counts
+  open planner sessions for an idea name across Paseo projects, so two
+  repositories on one host with the same idea name block each other (K2's
+  D10 scopes the hand-off to the target's project). This change does not fix
+  it. Change Review's handoff lists it as a follow-up for an improvement
+  capture.
 - **Runs at once: withdrawn (owner, round 15).** All tests rebuild one
   lineage, and the kit counts planner sessions across projects, so runs at
   once interfere. Every run goes one at a time. The rule below is kept

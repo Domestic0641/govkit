@@ -268,3 +268,12 @@ The owner answered "Stp scoring w keywords . The agent should what happened". Re
 The owner answered "Ok so if they are clashing forget it just continue one by one". Recorded: runs at once are withdrawn, and every run goes one at a time. Questions 1 (T2's proof) and 2 (the v2 defect) are not answered by this; T2 holds, with no T2 run, until they are. T3 to T6 continue one at a time, which does not depend on either answer.
 
 **Correction (bounded):** D9 "Runs at once: withdrawn". Plan **stable**; Change Execute resumes at task 2.5 with T3, T4, T5, T6.
+
+### Owner answers to round 15 questions 1 and 2 (2026-11-29)
+
+The owner answered "Yes to both":
+
+1. answered: "Yes". T2 makes no more "after" runs; it is proven by T1's passes on the same fix, cases 1 to 11 and V2's variant runs, with "T2 not exercised on `K1''`" stated.
+2. answered: "Yes". The cross-project planner count is recorded as a known v2 defect, out of scope, listed as a follow-up at Change Review.
+
+**Correction (bounded):** D9 "T2's after proof" and "Known v2 defect, out of scope". **Check:** T2's proof narrows only as the owner approved. Plan **stable**; Change Execute continues T3 to T6 one at a time.
