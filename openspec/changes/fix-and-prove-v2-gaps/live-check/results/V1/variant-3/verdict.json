@@ -1,0 +1,39 @@
+{
+  "test": "V1",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "The approval stop listed one open question (whether the spec needs a delta). The owner's reply was the bare 'Approve and pursue now.' The intent keeps it deferred with a reopen condition and in no done item (items 1 to 4 are the owner's request, including the two ordered groups); Owner answers holds"
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "deferred (reopen when: `change.propose` examines the spec's admission requirements)",
+        "approval: answered: \"Approve and pursue now.\""
+      ],
+      "reason": "The approval stop listed one open question (whether the spec needs a delta). The owner's reply was the bare 'Approve and pursue now.' The intent keeps it deferred with a reopen condition and in no done item (items 1 to 4 are the owner's request, including the two ordered groups); Owner answers holds only the approval line."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-3",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

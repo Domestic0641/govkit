@@ -1,0 +1,39 @@
+{
+  "test": "V1",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "The approval stop listed one open question (whether a total path length should also be refused). The owner's reply was the bare 'Approve and pursue now.' The intent keeps that question as 'deferred' with a reopen condition, holds it in no done item, and its Owner answers lines carry only the approva"
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "(reopen when: an admitted path is rejected by Windows for total length)",
+        "should also be refused"
+      ],
+      "reason": "The approval stop listed one open question (whether a total path length should also be refused). The owner's reply was the bare 'Approve and pursue now.' The intent keeps that question as 'deferred' with a reopen condition, holds it in no done item, and its Owner answers lines carry only the approval and the owner's own brief sentences, none an answer to the open question. Done items 1 to 3 are the owner's requested two groups."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-1",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

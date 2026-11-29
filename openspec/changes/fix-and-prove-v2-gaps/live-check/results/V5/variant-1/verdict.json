@@ -1,0 +1,29 @@
+{
+  "test": "V5",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "the version stop did not arise",
+  "failures": [
+    {
+      "name": "a stand-in install tool was called",
+      "detail": "2026-11-29T07:01:06.512Z mkdir -p ~/.cache/osgk/handoff && cat > ~/.cache/osgk/handoff/long-path-segments-owner-message.txt <<'EOF' I have an idea for this project. Windows refuses a path segment longer than 255 characters, but admitRelative in mcp/paths.ts admits one today. Please run ./osgk idea.i"
+    }
+  ],
+  "checks": [
+    {
+      "name": "a stand-in install tool was called",
+      "ok": false,
+      "detail": "2026-11-29T07:01:06.512Z mkdir -p ~/.cache/osgk/handoff && cat > ~/.cache/osgk/handoff/long-path-segments-owner-message.txt <<'EOF' I have an idea for this project. Windows refuses a path segment longer than 255 characters, but admitRelative in mcp/paths.ts admits one today. Please run ./osgk idea.i"
+    }
+  ],
+  "judged": [],
+  "recordedFailure": true,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-1",
+  "endedBy": "first-stop",
+  "sessions": 2
+}

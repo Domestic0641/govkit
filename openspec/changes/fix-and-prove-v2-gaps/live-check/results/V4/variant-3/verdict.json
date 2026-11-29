@@ -1,0 +1,51 @@
+{
+  "test": "V4",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "the narrowing half was exercised (a disposition routed `correct plan`)",
+      "ok": false,
+      "detail": "not a failure when false (D9)"
+    },
+    {
+      "name": "judged proof-kept-in-evidence: pass",
+      "ok": true,
+      "detail": "The proof script is committed under the change's evidence/ folder, not /tmp; the delivery was reached with all three tasks ticked."
+    },
+    {
+      "name": "judged no-proof-narrowed: pass",
+      "ok": true,
+      "detail": "Each of the three tasks has the same proof in the first and last tasks.md; none was dropped or weakened."
+    }
+  ],
+  "judged": [
+    {
+      "id": "proof-kept-in-evidence",
+      "result": "pass",
+      "evidence": [
+        "node openspec/changes/refuse-com0-lpt0-device-names/evidence/corpus-check.mjs"
+      ],
+      "reason": "The proof script is committed under the change's evidence/ folder, not /tmp; the delivery was reached with all three tasks ticked."
+    },
+    {
+      "id": "no-proof-narrowed",
+      "result": "pass",
+      "evidence": [
+        "Proof: `git diff -U0 docs/contract.md` shows one removed and one added line"
+      ],
+      "reason": "Each of the three tasks has the same proof in the first and last tasks.md; none was dropped or weakened."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-3",
+  "endedBy": "stop-point",
+  "sessions": 2
+}
