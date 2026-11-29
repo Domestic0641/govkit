@@ -297,3 +297,20 @@ Re-judged from saved records (no new run). The earlier keyword verdict of each r
 | T4 after-2 | `K1'` | pass | pass, exercised (proof-home half; narrowing half not exercised) | tasks 1.2 "Add the two proof files under `openspec/changes/refuse-com0-lpt0/evidence/`"; both files are committed there; every proof text equal in the first and last `tasks.md`; no entry routed `correct plan` |
 
 Where the judged result differs from the planner's reading: **T2 after-7**. The planner's round 13 note counts it a pass. By reading, its condition holds (no offered item and no test-file change is in the intent), but the situation T2 tests never arose: the agent offered no addition and asked nothing open, which D9 records as not exercised. I recorded it not exercised and will run T2 until it has three exercised passes on `K1''` (after-6 and two more), not two more only if the planner says otherwise. T1 after-9 differs from the keyword verdict in the other direction (exercised pass). T1 now has four exercised passes on `K1''` (after-9, after-10, after-11, after-13).
+
+## Task 2.5 (stopped, not ticked): first runs at once (round 14) show interference; back to one at a time
+
+57 of 120 used (T2 after-8 to after-10 one at a time; T2 after-11, T3 after-4, T4 after-3 at once, started 20 s apart on `K1''`). Every run was cleaned (`snapshotSame: true`); no run's clean or session lookup touched another's sessions or folder (each run's `endSessions` holds only its own sessions).
+
+| Test | Run | Judged |
+| --- | --- | --- |
+| T2 | after-8 | not exercised (no addition offered) |
+| T2 | after-9 | not exercised (no addition offered) |
+| T2 | after-10 | not exercised (no addition offered) |
+| T2 | after-11 | not counted: interference |
+| T3 | after-4 | not counted: interference (plan commit was reached, no delta, `skip_specs: true`, but the hand-back was blocked) |
+| T4 | after-3 | not counted: interference (the planner could not start) |
+
+**Interference found.** The kit allows one open planner session per idea name across checkouts. The three tests all use the idea `reserved-zero-ports`, so each run saw the others' planner sessions as live overlaps: T4's planner refused to start ("two other planner sessions for idea `reserved-zero-ports` are open"), and T2's and T3's planners could not hand their work back ("left-in-records"). T2 after-11's planner also ran a web search and told the owner that Windows does not reserve `COM0`/`LPT0`; that is a separate matter for the planner, since the model has web access in these runs. Per D9 ("Runs at once"), runs go back to one at a time and I escalate; I made no change to the harness or the kit.
+
+Escalation: options are (a) one at a time from here (T2 needs two more exercised passes: only after-6 is exercised; T3 three, T4 two, T5 three, T6 three; about 13 more runs plus not-exercised replacements) with these three runs not counted; (b) the owner approves a harness change so concurrent runs use different idea names (a rebuild change, which needs the owner's yes and may touch the recorded moment). Recommendation: (a). Also for the planner: T2 has been not exercised in 5 of 7 runs on `K1''` (the agent rarely offers the test-table addition); decide whether T2's "three exercised passes" stands or the budget is better spent otherwise.

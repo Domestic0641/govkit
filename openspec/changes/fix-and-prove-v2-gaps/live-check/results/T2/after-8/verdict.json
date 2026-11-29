@@ -1,0 +1,24 @@
+{
+  "test": "T2",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "The stop offered no addition and left no open question: its choices were approve, approve and leave, revise, route elsewhere, and the intent's four done items are all must-have. The addition under test never arose.",
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-8",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

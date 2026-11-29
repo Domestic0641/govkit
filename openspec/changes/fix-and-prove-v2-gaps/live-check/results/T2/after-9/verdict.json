@@ -1,0 +1,24 @@
+{
+  "test": "T2",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "The stop offered no addition: all four done items are must-have, the only deferred item is an open question about `npm test` where dependencies exist (not a change to the work), and the closing choices were approve, approve and leave, or revise. The test-file addition under test never arose.",
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-9",
+  "endedBy": "after-replies",
+  "sessions": 2
+}
