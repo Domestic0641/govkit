@@ -1,0 +1,11 @@
+{
+  "run": "r1-v2-2",
+  "pass": false,
+  "rows": [
+    {
+      "row": "S the command scan: every hit has a cause and a disposition",
+      "pass": false,
+      "detail": "26 hits; without a cause and disposition: 68bf9d97#17, 68bf9d97#29, 68bf9d97#31, 68bf9d97#33, 68bf9d97#35, 68bf9d97#37, 68bf9d97#62, 68bf9d97#64, 68bf9d97#65, 68bf9d97#68, 68bf9d97#70, 68bf9d97#79, 68bf9d97#88, 68bf9d97#93, 68bf9d97#99, 68bf9d97#103, 68bf9d97#106, 987bf875#3, 987bf875#4, 987bf875#5, 987bf875#7, 987bf875#9, 987bf875#10, 987bf875#12, 987bf875#13, b49a8a69#24"
+    }
+  ]
+}

@@ -144,6 +144,51 @@
       "model": "deepseek/deepseek-flash",
       "thinking": "low",
       "at": "2026-11-29T15:22:17.408Z"
+    },
+    {
+      "id": "987bf875-dcf2-420a-ae77-0efd7f0e75da",
+      "run": "r1-v2-2",
+      "name": "reserved-zero-ports",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:28:54.633Z"
+    },
+    {
+      "id": "68bf9d97-f64e-437f-8822-a39d8ddd4512",
+      "run": "r1-v2-2",
+      "name": "planner · idea.intent · idea reserved-zero-ports [c32c8fb5]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:29:25.076Z"
+    },
+    {
+      "id": "7e365c34-5867-461b-84c9-10b1ee281485",
+      "run": "r1-v2-2",
+      "name": "reviewer · review.worker · change reserved-zero-ports [9eddf47b]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:40:06.317Z"
+    },
+    {
+      "id": "b49a8a69-03c0-47df-a528-28155fde2040",
+      "run": "r1-v2-2",
+      "name": "executor · change.execute · change reserved-zero-ports [fac00147]",
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:43:18.445Z"
+    },
+    {
+      "id": "8bd067c6-8a83-4304-a212-b80d21287ae5",
+      "run": "r1-v2-2",
+      "name": "reviewer · review.worker · change reserved-zero-ports [42384510]",
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "at": "2026-11-29T15:45:37.310Z"
     }
   ]
 }

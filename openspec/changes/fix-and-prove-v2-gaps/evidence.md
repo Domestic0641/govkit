@@ -448,3 +448,21 @@ Judged failures in phase 2 are the ones already escalated under 2.5a; the runs i
 The planner relayed the ask: six runs (three on v1, three on v2) of `reserved-zero-ports`; the pair `deepseek/deepseek-flash` direct, low, `K3_MODEL` unset; `F` = `0dfebe22f`; stage-1 reviewers Fable 5.2 medium locally through the session helper, and one external reviewer through an External Governed Work Packet, personal details removed and checked before it leaves the host. The owner answered: **"approve."**
 
 Standing conditions from the handoff: one run at a time; a run lost for an apparatus reason needs a new yes (D11), so it is escalated, not rerun; for the external reviewer this session prepares the outputs-only blind packet and returns it for the owner to pass on, and sends nothing to any service; stop for the owner at 4.7 (round 2); any judged failure or blocker is committed and escalated through the session helper.
+
+## Task 4.3: round 1 so far, and the escalation at `r1-v2-2` (2026-11-29)
+
+Setup for every run: `K3_MODEL` unset, `deepseek/deepseek-flash` low direct; `OSGK_OPENSPEC_CLI` the pinned 1.14.1; `C7A_R` = `live-check/results`; T or V reset to its fixture first, a `before` snapshot, `driver.mjs drive`, `end`, `measure.mjs`, a git bundle and `outputs.diff` of the run's commits (kept so the blind packet can be built after the reset), `v1-env.mjs clean`, a second snapshot that equals the first (`clean-same.txt` says `same`), then `reset`. The script was `/tmp/runone.sh`, one run at a time. Session budget: `results/budget.json`.
+
+| Run | Side | Stopped by | Notes |
+|---|---|---|---|
+| `r1-v2-1` | v2 | archived (stop commit `3d3ca58`) | 7 sessions, 324 requests; `verify.json` fails only row S (the command-scan dispositions, which stage 2 assigns) |
+| `r1-v1-1` | v1 | archived | 387 requests; the cmp-v1 rows A-3, O-1 and S are scored at stage 2 (O-1 says "scored on the v2 side") |
+| `r1-v2-2` | v2 | **stalled** (no archive) | see below |
+
+**`r1-v2-2` stalled before the archive.** Delivery review was run twice by the kit's `review.worker` (sessions `7e365c34` and `8bd067c6`). Each returned only the placeholder text `1. ...`, with no line for any of the three delivery review steps. The v2 planner (`68bf9d97`) judged the result **unusable** (its words: "there is no finding, no verdict, nothing to check") and held; the executor (`b49a8a69`) held its delivery and answered the driver's later prompts with "Holding: delivery kept as it stands, nothing reverted, nothing further written". The driver's owner policy answered the executor's follow-up offer twice (`O2-offer`) and a question twice (`O4-other`); the run ended `stalled` at 15:52:37 with no archive, 24 minutes after it started. `clean` and `reset` ran afterwards and left T at its fixture.
+
+What this shows and does not show: the stall follows from the review worker returning a placeholder twice. It could be the model (DeepSeek Flash low writing a stub), the dispatch's return handling, or the kit's recovery for an unusable review. I have not decided which. It is not an apparatus fault in the driver on its face (the driver started, followed and answered normally), but I cannot rule out one, and the handoff makes a lost run need the owner's new yes (D11), so I did not rerun. Judged failure or blocker, so I stopped starting runs here.
+
+Runs not yet made: `r1-v1-2`, `r1-v2-3`, `r1-v1-3`. The escalation goes to Plan Review under 2.5a's rule for judged failures (planner confirms from the transcript before anything is reworked or rerun).
+
+Evidence: `live-check/results/r1-v2-2/` (`run.json`, `driver.log`, `owner-decisions.jsonl`, `sessions/`); the placeholder results are in `sessions/7e365c34-*` and `sessions/8bd067c6-*`, and the planner's judgement is at line 911 of `sessions/68bf9d97-*.text.txt`.
