@@ -349,3 +349,18 @@ The owner answered "Yes to all": 1 answered "Yes" (V2 accepted at one pass); 2 a
 The owner asked why the work starts over at each small issue; the proposal was revised to keep the runs the fix cannot affect: `r1-v1-1` (v1 has no such collector) and `r1-v2-1` (only if a sameness check over its saved logs passes), with four new runs instead of six. The owner answered "yes" to the revised proposal.
 
 **Correction (bounded):** D11 "The review-collector fix"; task 4.2a; task 4.3's run list. **Check:** the decision rule, the pair and the reviewer pair are unchanged; the kept runs are justified by the fix's reach (review collection only) and the sameness check. Plan **stable**; Change Execute resumes at task 4.2a.
+
+## Round 20: owner direction on the process; evidence assessed as it is
+
+- **Owner direction (2026-11-29, after task 4.3), recorded in `evidence.md`:** "You will assess the evidence as it is. I want to make a record of how unacceptable this process has been. Routinely the mechanical scoring or setup of the live run disqualifies or wastes the evidence when the running agent could have just looked at the current status and made a simple judgement to move forward. ... there will be no more automatic scoring or disqualification of evidence."
+- **The planner's account of the process (this plan's own failures):** the plan put mechanical rules where judgement was needed, and the setup wasted runs repeatedly:
+  1. Keyword scoring marked good runs failed or not exercised (rounds 12 and 13) until the owner stopped it.
+  2. The "before" runs installed the wrong kit (round 3).
+  3. Runs at once clashed on a shared idea name the plan had not checked (round 15).
+  4. The kit overlay was committed after the delivery, so T5's three runs and T6's first could never reach their situation (round 16).
+  5. V5 as written could not reach its stop (round 18).
+  6. "Not exercised" discarded runs where the situation did not arise, instead of judging what the agent did (T2, V2, V4, V5).
+  7. The driver ends a run `stalled` when its reply table has no row for the agent's question, including a plain acceptance question (`r1-v2-3`).
+  8. The plan's freeze rule led the planner to propose rerunning all six round 1 runs for a fix that could not affect four of them (round 19), corrected only when the owner asked why.
+  In each case a reader looking at the run's state could have judged it and moved on. The cost was many lost runs and many owner rounds. These belong in the follow-up improvement with the cross-project defect.
+- **Correction (bounded):** D11 "Judged by reading; no automatic scoring". Tasks 4.4 to 4.7 (blind packet, sheets, decision rule, round 2) are withdrawn; the planner's assessment replaces them, and the owner decides on cutover. Plan **stable**; no run is to start.

@@ -707,6 +707,17 @@ touches no focused test; it needs only the new freeze and its `check-all`.
   in `C/evidence.md`. The promotion decision is taken and recorded at Change
   Review's acceptance stop, as in K2.
 
+### Judged by reading; no automatic scoring (owner direction, round 20)
+
+The owner withdrew every automatic score and disqualification: "there will be
+no more automatic scoring or disqualification of evidence". This replaces
+the blind stage 1, the stage 2 sheet, `verify.json` rows, the "high defect"
+and "not shown" rules and the decision rule above. Every run stands as made,
+including those that ended `stalled`. The planner assesses the evidence by
+reading the runs and states what they show; the owner then decides whether
+it is enough for a cutover decision. No further run starts unless the owner
+asks for one.
+
 ### The review-collector fix (owner yes, round 19)
 
 Round 1's `r1-v2-2` stalled on a v2 defect older than K3: the review collector
