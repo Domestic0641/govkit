@@ -1,5 +1,7 @@
 # Scoring sheet for the scored comparison (frozen at `F`)
 
+> **Superseded (owner direction, 2026-11-29, plan round 20; design D11).** No run was scored with this sheet: tasks 4.4 to 4.7 were withdrawn, with no automatic scoring or disqualification. It is kept as frozen at `F` for the record; the planner's reading of the evidence replaces it.
+
 This sheet is frozen with the kit at the freeze commit `F` (design D10). It scores each run of a round, on v1 and on v2 alike, and the decision rule at the head of `comparison.md` reads its scores and defects. The reviewers score only against what is written here. A finding names its locator (`<run>/<first 8 of session> L<line>` for a transcript, or the run folder's file), or it is not a finding.
 
 ## Part A: stage 1 (blind)

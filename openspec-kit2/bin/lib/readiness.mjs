@@ -45,8 +45,9 @@ const labelOf = line => /^\s*- \[[ xX]\] (\d+(?:\.\d+)*)\b/.exec(line)?.[1] ?? n
 // 6a: absolute paths in a Proof: that lie outside the repository (and /tmp always)
 export function proofOutside(line, roots) {
   const proof = String(fieldAfter(line, 'Proof') ?? '').replace(/Depends on:.*$/, '');
-  const found = [...proof.matchAll(/(?<![\w./:~-])(\/tmp\b[^\s`'")]*|\/[\w.@+-]+(?:\/[\w.@+-]+)+)/g)].map(m => m[1].replace(/[.,;]+$/, ''));
-  return found.find(p => !roots.some(r => p === r || p.startsWith(r + '/')));
+  // review finding 4: a URL route after an HTTP method (`GET /api/health`) and the device files under `/dev/` are not file paths
+  const found = [...proof.matchAll(/(?<![\w./:~-])(?<!\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+)(\/tmp\b[^\s`'")]*|\/[\w.@+-]+(?:\/[\w.@+-]+)+)/g)].map(m => m[1].replace(/[.,;]+$/, ''));
+  return found.find(p => !p.startsWith('/dev/') && !roots.some(r => p === r || p.startsWith(r + '/')));
 }
 // 6b: the latest correct-plan disposition's reviewed plan commit, and the proof items it dropped without the owner's words
 export function narrowedProofs({repo, name, ledgerText, tasksNow, rel}) {
@@ -122,7 +123,8 @@ export function readiness({repo, wt, name, env = process.env}) {
   const LATER = [[/\bdelivery review\b|\breview\.delivery\b/i, 'the delivery review (review.delivery)'], [/\breview entry\b[^.\n]*\bafter (?:execution|delivery)\b|\bafter (?:execution|delivery)\b[^.\n]*\breview entry\b/i, 'a review entry written after execution'],
     [/\bowner'?s acceptance\b|\bacceptance stop\b/i, "the owner's acceptance (change.complete)"], [/\bchange\.complete\b/i, 'change.complete']];
   for (const tk of tasks) {
-    const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`, later = LATER.find(([re]) => re.test(text));
+    // a mention after a negation in its sentence ("not the delivery review", "without change.complete") is not a wait; "does not fail the delivery review" still passes for the same reason, which is the known false-negative limit
+    const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`.replace(/\b(?:not|never|without)\b[^.;\n]*/gi, ''), later = LATER.find(([re]) => re.test(text));
     if (later) lines.push(`check 4b: a task's Proof: or Owner observes: waits for ${later[1]}, which comes after this task: ${tk.trim().slice(0, 80)}`);
   }
   // 6a. (K3 D6) proof is kept in the change folder: a Proof: naming a path outside the repository, or under /tmp, is refused

@@ -861,6 +861,8 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
     expect(p, OWNER.test(r.error ?? '') && /done item 4/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === b10, `(D2 case 10) a nice-to-have with no line of its own: not refused with owner-answers: ${r.error ?? r.output}`);
     s = setup('d2-11', 'idea.intent'); putDone(s, `${APPR}\ndone item 4 (rows join the test table): answered: "Yes, add the rows too."`); r = route(s, 'idea.intent', 'left for now');
     expect(p, !r.error && r.commit, `(D2 case 11) a nice-to-have with its own different answer: ${r.error ?? r.output}`);
+    s = setup('d2-12', 'idea.intent'); putDone(s, 'none'); const b12 = snap(s); r = route(s, 'idea.intent', 'left for now');   // review finding 1: `none` does not skip the nice-to-have check
+    expect(p, OWNER.test(r.error ?? '') && /done item 4/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === b12, `(D2 case 12) a nice-to-have with the section \`none\` and no owner words: not refused with owner-answers: ${r.error ?? r.output}`);
     s = setup('d2-6b', 'idea.intent'); put(s, 'superscript zero: answered: "ASCII zero only"'); r = route(s, 'idea.intent', 'left for now'); expect(p, OWNER.test(r.error ?? '') && /not the main approval/.test(r.error ?? ''), `(D2 rework) a section whose first line is not the approval: ${r.error ?? r.output}`);
     s = setup('d2-3b', 'idea.intent'); put(s, 'none'); r = route(s, 'idea.intent', 'pursue now'); expect(p, !r.error && r.commit, `(D2 case 3) the word none: ${r.error ?? r.output}`);
   }
@@ -1773,6 +1775,14 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   one('check 6a', run(c), /^check 6a: a task's Proof: names \/tmp\/check\.mjs, outside the repository; commit the script or output under openspec\/changes\/alpha\/evidence\/ and name that path: - \[ \] 1\.1 Do it\./);
   c = scratchChange(join(TMP, 'g20-6a-ok'), {tasks: withProof('node openspec/changes/alpha/evidence/check.mjs')});
   r = run(c); expect(p, r.ok, `check 6a, a proof under evidence/: ${JSON.stringify(r.lines)}`);
+  // review finding 4: a URL route and a /dev/ file are not paths outside the repository; a task that says what it does not wait for passes 4b
+  c = scratchChange(join(TMP, 'g20-6a-url'), {tasks: withProof('`GET /api/health` returns 200 and `node a.mjs > /dev/null`')});
+  r = run(c); expect(p, r.ok, `check 6a, a URL route and /dev/null: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g20-6a-abs'), {tasks: withProof('GET /api/health and /var/log/x.log')});
+  one('check 6a, an absolute path beside a route', run(c), /^check 6a: a task's Proof: names \/var\/log\/x\.log, outside the repository;/);
+  c = scratchChange(join(TMP, 'g20-4b-ok'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the check output, not the delivery review. Depends on: none.\n'});
+  c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  r = run(c); expect(p, r.ok, `check 4b, a mention after a negation: ${JSON.stringify(r.lines)}`);
   // K3 D6, case 2 (6b): after a correct plan disposition, a dropped backticked Proof item is refused; kept, or dropped with the owner's words, it passes
   const narrowed = (n, v2, direction = 'none') => {
     const c = scratchChange(join(TMP, `g20-6b-${n}`), {tasks: withProof('`node a.mjs` and `node b.mjs`')});

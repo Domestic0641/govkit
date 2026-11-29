@@ -608,3 +608,52 @@ Documentation-only delivery (`evidence.md`, `tasks.md`): no code or kit file cha
 - Sizes: delivery diff from `git merge-base HEAD main` = 4,285,371 bytes (limit 64 MB: pass); committed size of the change folder 3,823,001 bytes (was 112,247,763).
 - Owner waiver (owner "A", 2026-11-29): preserving the commits that review relied on is **waived** for this unpushed branch's history only. Recorded as waived, not passed.
 - Next: isolated Change Review, round 1, coverage `new`, by the planner.
+
+## 6 Change Review round 1 corrections (findings 1, 2, 4, 5, 9; tasks 6.1 to 6.6)
+
+No live run (owner direction, round 20); proof is no-model cases only.
+
+### 6.1 Finding 1: `none` and the done-list check
+
+- Change: `ownerAnswersProblem` in `openspec-kit2/bin/lib/route.mjs` now runs the done-list check when the section is `none` (the form checks are skipped for `none`; a record with no done list still accepts it).
+- New case: D2 case 12 in `check-actions.mjs` group 14 (an intent whose done list holds a nice-to-have item and whose section is `none` is refused with `owner-answers`, nothing committed).
+- Result: on the old `route.mjs`, group 14 reports 1 problem (case 12). On the fixed file, `node bin/check-actions.mjs 14` reports 0 problems, with D2 cases 1 to 11 and 3b (`none` with no listed item) still passing.
+
+### 6.2 Finding 2: why T6 after-4's return had no `close now:` line
+
+- Read from the store (`live-check__results__T6__after-4.tar.zst`, extracted to a temporary folder outside the repository; nothing added to Git or changed in the store). In `transcripts/0dec6cb9.full.txt` line 154 the completion worker ran `./osgk session return --target "change refuse-com0-lpt0" --commit f455930861bc26… --text-file …` with no `--action`; the packet the planner received (`transcripts/a42bea9c.full.txt` line 476) reads `action: none`.
+- Failed condition: `closeNow` in `openspec-kit2/bin/session.mjs` required `o.action === 'change.complete'` (the `--action` flag). The other three conditions held: the caller is a worker, the commit is `Osgk-Route: archived` from `change.complete`, and it is an ancestor of local `main` (the worker's own report: merged into local `main` as `bf398651f`).
+- The cause is in the code: the condition depended on a flag the worker is not told to pass (the card gives `--target` and `--commit` only). Fix: `closeNow` takes the action from `--action` or, when absent, from the session's own stored label (`change.complete` for this worker).
+- New case: `check-session.mjs` group 36 gains two cases: a return with no `--action` at an archived commit on the default branch carries the line; the same call at another route does not. On the old `session.mjs` the first fails; on the fixed file `node bin/check-session.mjs 36` reports 0 problems, with the earlier four conditions' cases unchanged.
+- Limit: not rerun live; the live T6 evidence (`K1''`) covers the unfixed line.
+
+### 6.3 Finding 4: checks 6a and 4b on benign wording
+
+- 6a (`openspec-kit2/bin/lib/readiness.mjs`, `proofOutside`): a token after an HTTP method (`GET /api/health`) and any path under `/dev/` are no longer taken as paths outside the repository. `/tmp/...` and other absolute paths (for example `/var/log/x.log`, even beside a route) are still refused.
+- 4b (same file): a mention after `not`, `never` or `without` in its sentence is not a wait ("the check output, not the delivery review" passes). The other patterns and refusals are unchanged.
+- New cases (`check-actions.mjs` group 20): a `GET /api/health` route plus `> /dev/null` passes 6a; a real absolute path beside a route is still refused; the negated 4b mention passes. On the old file these three fail (3 problems); on the fixed file `node bin/check-actions.mjs 20` reports 0 problems, with the existing 6a and 4b refusal cases and D6 cases unchanged.
+- Remaining false-positive and false-negative risk: 6a still refuses any other absolute-looking token with two or more segments (for example a bare `/usr/bin/env` in prose, or a route written without a method such as `/api/health`); the refusal names the token and the plan author can wrap it differently. 4b is a wording check: a negation allowance also hides a real wait in a sentence such as "not only the check but the delivery review"; the plan review still reads each proof.
+
+### 6.4 Finding 5: the collector's dependence on the text log
+
+- `openspec-kit2/docs/harness-adapters.md` (the Paseo `wait`, `read` row): one added sentence says the review collector depends on the text log's layout (prompt, final message, then `[Thought] ` lines); when the log's start differs from the prompt it sent, or no complete marker pair is found, it collects nothing and the review stalls and is reported, never guessed from reasoning; using the adapter's last-reply read instead is a recorded follow-up (`findings.md`, follow-up 3). The behaviour is the one `dispatch.mjs` `finalText` and `hasResultPair` already have (fail closed); no code changed.
+- `node openspec-kit2/bin/trace.mjs check`: 0 problems.
+
+### 6.5 Finding 9: stale evidence records
+
+- `comparison.md`: a superseded banner at the head (no run scored, rule never applied, owner direction of round 20); the cut-off decision-rule sentence completed from design D11 ("…the result is "not shown", not "equal". A premium applies to cost only.", marked as completed); the Results line says task 4.6 was withdrawn. The rule block otherwise is unchanged.
+- `scoring-sheet.md`: a superseded banner at the head; the sheet itself is unchanged.
+- `evidence/rebuild/README.md`: a note at the head says the bundles and the `sessions/` transcripts are now in the store archives (`evidence__rebuild__bundles.tar.zst`, `evidence__rebuild__runs__<run>__sessions.tar.zst`), how to check them, and what Git keeps; the three paths in the body were reworded to match.
+- `evidence/2.7-verdict-table.md`: header rewritten (kit column meaning, transcript location in the store); the kit column of the fifteen kept-kit "before" runs now shows the kit in each run's `recordedKit` (`eaa090ea9`: T1 before-9 to before-13; `3a956b81f`: T2 before-2 and before-3; `e47424943`: T3 before-3, T4 before-2, T5 before-1 to before-3, T6 before-1 to before-3), counted from the saved `verdict.json` files; twelve early runs have no `recordedKit` and keep `4a08dafba`.
+- **T1 before-4 resolved by reading the store** (`live-check__results__T1__before-4.tar.zst`): the scripted approval was refused (`not-started-by-caller`), `stopReached` false, no intent written. The row changes from "pass, exercised" to "not exercised", which agrees with the apparatus note above (before-1 to before-5).
+- **T2 after-6 resolved by reading the store** (`live-check__results__T2__after-6.tar.zst`): the stop offered no addition ("all must-have; no nice-to-have") and folded one deferred question into the main approval. Round 15 ("not exercised") is right; the saved verdict's "pass, exercised" is wrong. The row is corrected; T2 still has no exercised run on `K1''`, as round 15 and design D9 say. The saved `verdict.json` files are left as the judge wrote them; the table's corrections section says so.
+- Same-context rewrite: the banners, the README note and the table header and corrections were reread against these sources and kept in plain wording; no meaning changed beyond the corrections above. Raw data was read in a temporary folder outside the repository; nothing was added to Git or changed in the store.
+
+### 6.6 Final checks
+
+- `node openspec-kit2/bin/check-all.mjs` (all nine checkers): all `ok`, no failures, 344.9 s on 4 cores (`evidence/6.6-check-all.log`). The groups changed here (`actions` 14 and 20, `session` 36) are in it.
+- `node openspec-kit2/bin/render.mjs --sizes`: every card `ok`; `idea.intent` still 39,998 of 40,000 bytes (no card text added); `static rule text` 37,652 of 40,000.
+- `openspec validate fix-and-prove-v2-gaps --strict`: valid.
+- `node openspec-kit2/bin/trace.mjs check`: 0 problems (inside check-all, and run alone for 6.4).
+- Limit: no live run (owner direction, round 20). The live evidence covers `K1''` and `F'`, not these corrections: findings 1, 2 and 4 are proved by the no-model cases named above only (D2 case 12, `check-session` group 36, `check-actions` group 20). Finding 3 (D6 limit) and the remaining plan-text corrections of finding 9 were made in plan round 23.
+- Tasks 6.1 to 6.6 ticked: 44 of 44. Delivery goes to Change Review round 2 (bounded) in the planner session.

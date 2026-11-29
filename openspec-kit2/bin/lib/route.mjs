@@ -33,13 +33,16 @@ const ownerAnswersProblem = (lines, done = null) => {
   if (lines === null) return 'has no "## Owner answers" section';
   const used = lines.map(l => l.trim()).filter(Boolean);
   if (!used.length) return 'has an empty "## Owner answers" section';
-  if (used.length === 1 && used[0] === 'none') return null;
-  const bad = used.find(l => !/(?:answered: "[^"\n]+"|dropped)$/.test(l));
-  if (bad) return `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}`;
-  // K3 D2 rework: the first line is the stop's main approval; its words never answer another line (form only: the words are compared, not judged)
-  if (!/^approval: answered: "[^"\n]+"$/.test(used[0])) return `has a first line in "## Owner answers" that is not the main approval, written \`approval: answered: "<the owner's words>"\`: ${used[0].slice(0, 160)}`;
-  const quoted = l => (/answered: "([^"\n]+)"$/.exec(l) ?? [])[1]?.trim().toLowerCase(), approval = quoted(used[0]), same = used.slice(1).find(l => quoted(l) === approval);
-  if (same) return `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}`;
+  const none = used.length === 1 && used[0] === 'none';   // `none` still meets the done-list check below: a listed nice-to-have item with no owner words is refused
+  if (none && done === null) return null;
+  if (!none) {
+    const bad = used.find(l => !/(?:answered: "[^"\n]+"|dropped)$/.test(l));
+    if (bad) return `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}`;
+    // K3 D2 rework: the first line is the stop's main approval; its words never answer another line (form only: the words are compared, not judged)
+    if (!/^approval: answered: "[^"\n]+"$/.test(used[0])) return `has a first line in "## Owner answers" that is not the main approval, written \`approval: answered: "<the owner's words>"\`: ${used[0].slice(0, 160)}`;
+    const quoted = l => (/answered: "([^"\n]+)"$/.exec(l) ?? [])[1]?.trim().toLowerCase(), approval = quoted(used[0]), same = used.slice(1).find(l => quoted(l) === approval);
+    if (same) return `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}`;
+  }
   // K3 D2 second rework: a line about a done item names it `done item <n>`. Where the record holds the done list (the intent), `dropped` means removed from it, and a listed nice-to-have needs its own answer.
   if (done === null) return null;
   const items = done.map(l => /^\s*(\d+)\.\s.*?\((must-have|nice-to-have)\)/.exec(l)).filter(Boolean).map(m => ({n: m[1], nice: m[2] === 'nice-to-have'}));

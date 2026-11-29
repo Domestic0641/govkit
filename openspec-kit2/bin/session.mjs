@@ -550,7 +550,8 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
       commitOfResult: t === o.target ? commit : (o.commit ?? branchTip(repo, br).tip), task: text, taskBy: o.by, note: t ? null : 'this is a return to the session that started the sender'}); };
   // K3 D8: the completion worker has finished, and no answer is due: tell the planner to close it before it reports
   const closeNow = () => {
-    if (o.action !== 'change.complete' || kind !== 'change' || !name || readSession(me.reference, me, env, {reply: false}).profile !== 'worker') return null;
+    const self = kind === 'change' && name ? readSession(me.reference, me, env, {reply: false}) : null;   // review finding 2: a worker that leaves out --action is still the completion worker its own label says
+    if ((o.action ?? self?.label?.action) !== 'change.complete' || !self || self.profile !== 'worker') return null;
     const msg = gitRun(repo, ['show', '-s', '--format=%B', commit]) ?? '';
     if (!/^Osgk-Route: archived$/m.test(msg) || !/^Osgk-From: change\.complete$/m.test(msg)) return null;
     let ref = null; try { ref = defaultRef(repo); } catch { /* no default branch: not integrated */ }

@@ -1552,6 +1552,10 @@ await group(36, 'a completion worker\'s return at an archived commit on the defa
   // 1: an archived commit on the default branch
   const done = mk(repo, 'archived'); x = ret(done);
   expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `the close now line at the head: ${x.last.slice(0, 400)}`);
+  // review finding 2 (T6 after-4): a worker whose return leaves out --action still gets the line, from the action its own label records
+  const noAction = commit => { h.add({plan: {...h.data().agents.plan, status: 'idle'}}); const r = S.doReturn(['--target', 'change alpha', '--commit', commit], {env, cwd: wt}); return {r, last: (h.data().agents.plan?.sent ?? []).at(-1) ?? ''}; };
+  x = noAction(done); expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `a return without --action: ${x.last.slice(0, 400)}`);
+  x = noAction(other); expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `a return without --action, another route: ${x.last.slice(0, 300)}`);
   // the same return from an executor (not a worker) has no such line
   A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'executor', startedBy: 'plan'}, {name: 'worker', env});
   x = ret(done); expect(p, !x.last.includes('close now:'), `a non-worker caller: ${x.last.slice(0, 300)}`);
