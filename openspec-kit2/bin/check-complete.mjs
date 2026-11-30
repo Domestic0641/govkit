@@ -730,6 +730,35 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   try { r = AC.route({action: 'change.complete', routeName: 'blocked', cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { r = {error: e.message}; }
   const fbFiles = r.commit ? G(fb.wt, ['show', '--name-only', '--format=', r.commit]).trim() : '';
   expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && !/not-built/.test(r.output) && /\nrun: review\.dispose · target change |start review\.dispose once the refusal is cleared/.test(r.output), `blocked before the archive (C6 D7: handed to review.dispose): ${r.error ?? r.output} [${fbFiles}]`);
+  // Governed cutover 9.2 (Change Review round 1, findings 3 and 4): a change that edits a rule has the entry files regenerated right after
+  // archive-change; the checked tree holds them, and no guard exempts them, so a later hand edit is stopped.
+  {
+    const E = await kmod('bin/lib/entry-files.mjs'), I = await kmod('bin/install.mjs'), kd = join(TMP, 'ef-kit');
+    mkdirSync(kd); G(kd, ['init', '-q', '-b', 'main']); I.install(kd);
+    const kit = {}, walkKit = (rel = '') => { for (const e of readdirSync(join(kd, rel), {withFileTypes: true})) { const r = rel ? `${rel}/${e.name}` : e.name; if (e.name === '.git') continue; if (e.isDirectory()) walkKit(r); else kit[r] = readFileSync(join(kd, r)); } };
+    walkKit();
+    const rule = kit['.openspec-kit/framework.md'].toString().replace('**One default route.**', '**One default route (edited).**');
+    const fe = build('cs-ef', {files: kit, branch: {'.openspec-kit/framework.md': rule}});
+    expect(p, E.checkEntryFiles({root: fe.wt}).status === 'ok', `the entry-file check before the archive: ${JSON.stringify(E.checkEntryFiles({root: fe.wt}))}`);
+    for (const id of ['ready-to-archive', 'resolve-before-archive']) { const x = await step(fe, id); expect(p, x.ok, `cs-ef ${id}: ${x.message ?? x.output}`); }
+    r = await step(fe, 'archive-change');
+    expect(p, r.ok && /entry files regenerated from the branch's kit: AGENTS\.md\./.test(r.output), `archive-change regenerates the rule block: ${r.message ?? r.output}`);
+    expect(p, /\(edited\)/.test(readFileSync(join(fe.wt, 'AGENTS.md'), 'utf8')) && E.checkEntryFiles({root: fe.wt}).status === 'ok', 'the regenerated block is not in the worktree, or the entry-file check refuses it');
+    expect(p, !S.ownDirtyPaths(fe.wt, fe.name).other.includes('AGENTS.md'), 'the blocked route counts the regenerated block as outside the action\'s effects');
+    r = await step(fe, 'archive-change');
+    expect(p, r.ok && /already archived/.test(r.output) && /entry files: already as the branch's kit renders them\./.test(r.output), `archive-change rerun: ${r.message ?? r.output}`);
+    r = await step(fe, 'links-and-integration-check');
+    expect(p, r.ok && S.checkedRecord(fe.wt, fe.name).ok, `links-and-integration-check on the regenerated tree: ${r.message ?? r.output}`);
+    const agents = readFileSync(join(fe.wt, 'AGENTS.md'), 'utf8');
+    writeFileSync(join(fe.wt, 'AGENTS.md'), `${agents}\nA hand edit outside the block.\n`);
+    const cr = S.checkedRecord(fe.wt, fe.name);
+    expect(p, !cr.ok && /AGENTS\.md/.test(cr.why) && S.ownDirtyPaths(fe.wt, fe.name).other.includes('AGENTS.md'), `a hand edit to AGENTS.md outside the block after the check is not stopped: ${JSON.stringify(cr)}`);
+    r = await step(fe, 'record-completion');
+    expect(p, r.code === 'step-order', `record-completion over a hand edit: ${r.message ?? r.output}`);
+    writeFileSync(join(fe.wt, 'AGENTS.md'), agents);
+    r = await step(fe, 'record-completion');
+    expect(p, r.ok && !/entry files/.test(r.output) && E.regenerateEntryFiles(fe.wt).changed.length === 0, `record-completion after the regeneration: ${r.message ?? r.output}`);
+  }
   return p;
 });
 
@@ -766,6 +795,13 @@ await group(11, 'integrate', async () => {
   fx.completion = fx.commit(fx.wt, {'z.txt': 'z\n'}, 'outside the ledger');
   const sc = await unchanged('a tree differing outside the ledger', fx, {}, 'scope (stop)');
   expect(p, /z\.txt/.test(sc.reason ?? ''), `the scope stop does not name z.txt: ${sc.reason}`);
+  // the entry files are not exempt (Change Review round 1, finding 4): a change to any of them after the check is a scope stop
+  for (const entryPath of ['AGENTS.md', 'osgk', '.pi/extensions/osgk-session.js']) {
+    fx = completionFx(`in-entry-${entryPath.length}`);
+    fx.completion = fx.commit(fx.wt, {[entryPath]: 'changed after the check\n'}, 'entry file after the check');
+    const es = await unchanged(`${entryPath} changed after the check`, fx, {}, 'scope (stop)');
+    expect(p, es.reason?.includes(entryPath), `the scope stop does not name ${entryPath}: ${es.reason}`);
+  }
   // a moved default (drift) is not overwritten: nothing merged
   fx = completionFx('in-moved');
   const mainBefore = fx.commit(fx.repo, {'m.txt': 'm\n'}, 'default moves');

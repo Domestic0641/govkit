@@ -34,7 +34,8 @@ Run the edited copy by path, never through `./osgk`:
 - `node .openspec-kit/bin/osgk.mjs agents-block check --entry-files` (run by the
   repository's pre-integration check) fails when the wrapper, the extension
   file or the rule block differs from the default branch, unless the change has
-  been archived and the files regenerated from its own kit.
+  been archived and the files regenerated from its own kit (`change.complete`
+  does this right after `archive-change`, before its integration check).
 
 ## A defect in the governing kit found during a change
 

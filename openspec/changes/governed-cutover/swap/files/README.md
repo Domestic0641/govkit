@@ -80,8 +80,8 @@ branch or has uncommitted changes under `.openspec-kit/`.
 On a change branch, the rule block in `AGENTS.md`, the `osgk` wrapper and
 `.pi/extensions/osgk-session.js` must equal the default branch's.
 `osgk agents-block check --entry-files` fails when they differ. The one
-exception is the change's completion commit, which regenerates them from the
-branch's kit. Do not edit these three by hand.
+exception is the change's completion, which regenerates them from the branch's
+kit right after archiving, before its pre-integration check. Do not edit these three by hand.
 
 ### Generated OpenSpec integration
 

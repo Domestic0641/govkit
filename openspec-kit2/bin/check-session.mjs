@@ -1923,8 +1923,8 @@ await group(37, 'the governing kit: the wrapper and the extension in a linked wo
   return p;
 });
 
-// Governed cutover D4 (task 3.2): `osgk agents-block check --entry-files`, and the regeneration in change.complete's record-completion.
-await group(38, 'agents-block check --entry-files: equal passes, an edited wrapper fails, a v1 default is skipped, a completion after a rule edit passes; record-completion regenerates', async () => {
+// Governed cutover D4 (task 3.2): `osgk agents-block check --entry-files`, and the regeneration in change.complete's archive-change.
+await group(38, 'agents-block check --entry-files: equal passes, an edited wrapper fails, a v1 default is skipped, a completion after a rule edit passes; archive-change regenerates', async () => {
   const p = [], I = await import(pathToFileURL(join(K, 'bin/install.mjs')).href), E = await import(pathToFileURL(join(K, 'bin/lib/entry-files.mjs')).href), D = I.DIR;
   const base = join(TMP, 'g38'), ident = {GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
   const git = (cwd, ...a) => spawnSync('git', ['-C', cwd, ...a], {encoding: 'utf8', env: cleanEnv(ident)});
@@ -1953,14 +1953,14 @@ await group(38, 'agents-block check --entry-files: equal passes, an edited wrapp
   c = cli(proj); expect(p, c.status === 1 && /AGENTS\.md differs from the default main and from what this kit renders/.test(c.err), `an archived tree with a hand-edited block: ${c.status} ${c.err}`);
   expect(p, E.writeEntryFiles(proj).join() === 'AGENTS.md' && E.writeEntryFiles(proj).length === 0, 'regeneration is not idempotent');
   expect(p, readFileSync(join(proj, 'AGENTS.md'), 'utf8').startsWith('<!-- BEGIN OSGK STATIC RULES') && readFileSync(join(proj, 'AGENTS.md'), 'utf8').endsWith('# Own\n\nKept.\n'), 'the text outside the block was changed');
-  // record-completion's regeneration: it rewrites the files from the worktree's kit; a worktree with no v2 kit is left alone
+  // archive-change's regeneration: it rewrites the files from the worktree's kit; a worktree with no v2 kit is left alone
   const wt2 = join(base, 'v2-wt'); git(proj, 'worktree', 'add', '-q', wt2, '-b', 'change/y', 'main');
   writeFileSync(join(wt2, 'osgk'), readFileSync(join(wt2, 'osgk'), 'utf8') + '# drift\n'); writeFileSync(join(wt2, D, 'framework.md'), readFileSync(join(wt2, D, 'framework.md'), 'utf8').replace('**One default route.**', '**One default route (again).**'));
   const rg = E.regenerateEntryFiles(wt2); expect(p, rg.changed?.join() === 'osgk,AGENTS.md' && readFileSync(join(wt2, 'osgk'), 'utf8') === E.WRAPPER && /\(again\)/.test(readFileSync(join(wt2, 'AGENTS.md'), 'utf8')), `regeneration: ${JSON.stringify(rg)}`);
   expect(p, E.regenerateEntryFiles(wt2).changed.length === 0, 'a second regeneration changed files');
   const bare = join(base, 'bare'); mkdirSync(bare, {recursive: true}); expect(p, /holds no/.test(E.regenerateEntryFiles(bare).skipped ?? '') && readdirSync(bare).length === 0, 'a worktree with no v2 kit was not left alone');
   const src = readFileSync(join(K, 'bin/lib/complete-steps.mjs'), 'utf8'), integ = readFileSync(join(K, 'bin/lib/integrate.mjs'), 'utf8');
-  expect(p, /regenerateEntryFiles\(wt\)/.test(src) && /isEntryFile\(p\) \|\| \/\^openspec/.test(src) && /isEntryFile\(p\) \|\| \/\^openspec/.test(integ), 'record-completion does not call the regeneration, or the tree checks do not exempt the entry files');
+  expect(p, /regenerateEntryFiles\(wt\)/.test(src.slice(src.indexOf('function regenerated'), src.indexOf('// ---- archive-change'))) && !/isEntryFile\(p\)/.test(src) && !/isEntryFile/.test(integ), 'archive-change does not call the regeneration, or a tree check still exempts the entry files');
   return p;
 });
 

@@ -22,7 +22,7 @@ import {spawnSync} from 'node:child_process';
 import {notGitHub} from './publish.mjs';
 import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
 import {completionEntryAt} from './integrate.mjs';
-import {isEntryFile, regenerateEntryFiles} from './entry-files.mjs';
+import {isEntryFile, isRegenerated, regenerateEntryFiles} from './entry-files.mjs';
 
 export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -170,6 +170,13 @@ async function resolveBeforeArchive({repo, wt, name, ad, defaultRef, env, apply}
   return {ok: true, output: out.join('\n')};
 }
 
+// The entry files as the branch's kit renders them, written right after the archive so that the checked tree, the completion commit and the
+// integrated tree all hold them (a change that edits a rule updates the block). Idempotent, so a resumed archive-change repeats it safely.
+function regenerated(wt) {
+  const e = regenerateEntryFiles(wt);
+  return e.skipped ? `entry files: not regenerated (${e.skipped}).` : e.changed.length ? `entry files regenerated from the branch's kit: ${e.changed.join(', ')}.` : 'entry files: already as the branch\'s kit renders them.';
+}
+
 // ---- archive-change: once, then the comparison with the saved digests, and restoration on a divergence.
 async function archiveStep({repo, wt, name, defaultRef, env}) {
   const st = archiveState(wt, name), def = defaultTipOf(repo, defaultRef), out = [];
@@ -179,7 +186,7 @@ async function archiveStep({repo, wt, name, defaultRef, env}) {
     const c = compareSynced(wt, p);
     out.push(`already archived at ${st.archived}: openspec-archive is not called again (recovery.archived-change).`, `comparison with the saved practice result: ${c.status}${c.paths?.length ? ` (${c.paths.join(', ')})` : ''}`);
     if (c.status === 'archive-divergence') { const rs = restoreSpecs(wt, {change: name, sourceRef: 'HEAD', practice: p, env}); out.push(`spec restoration: ${rs.status}${rs.reason ? `: ${rs.reason}` : ''}`); if (rs.status !== 'restored') return {ok: false, exit: 1, output: [...out, 'blocked: take the blocked route.'].join('\n')}; }
-    return {ok: true, output: [...out, nextLine(name, 'archive-change')].join('\n')};
+    return {ok: true, output: [...out, regenerated(wt), nextLine(name, 'archive-change')].join('\n')};
   }
   const cp = currentPractice(wt, name, def);
   if (!cp.ok) return stepOrder('archive-change', 'ready-to-archive', `a passing practice result for the current tips: ${cp.why}`);
@@ -195,7 +202,7 @@ async function archiveStep({repo, wt, name, defaultRef, env}) {
     out.push(`spec restoration: ${rs.status}${rs.reason ? `: ${rs.reason}` : ''}`, ...(rs.restored ?? []).map(x => `- ${x.action} ${x.path}`));
     if (rs.status !== 'restored') return {ok: false, exit: 1, output: [...out, 'blocked: a failed restoration is never a pass. Take the blocked route.'].join('\n')};
   } else if (c.status !== 'passed') return {ok: false, exit: 1, output: [...out, 'blocked: the comparison could not be set up, which is never a pass. Take the blocked route.'].join('\n')};
-  out.push(`the change now exists only at ${archiveState(wt, name).archived}.`, nextLine(name, 'archive-change'));
+  out.push(`the change now exists only at ${archiveState(wt, name).archived}.`, regenerated(wt), nextLine(name, 'archive-change'));
   return {ok: true, output: out.join('\n')};
 }
 
@@ -258,7 +265,7 @@ async function linksStep({repo, wt, name, defaultRef, env}) {
 }
 
 // ---- record-completion: drafts the completion entry from the outputs above.
-const isLedger = p => isEntryFile(p) || /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
+const isLedger = p => /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
 export function checkedRecord(wt, name) {
   const p = Store.load(wt, name, 'practice'), c = p?.checked;
   if (!c) return {ok: false, why: 'no check record from links-and-integration-check in the store'};
@@ -318,9 +325,6 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session, session
     out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);
     return {ok: false, exit: 1, output: out.join('\n')};
   }
-  // The completion commit carries the entry files as the branch's kit renders them (a change that edits a rule updates the block).
-  const entry = regenerateEntryFiles(wt);
-  out.push(entry.skipped ? `entry files: not regenerated (${entry.skipped}).` : entry.changed.length ? `entry files regenerated from the branch's kit for the completion commit: ${entry.changed.join(', ')}.` : 'entry files: already as the branch\'s kit renders them.');
   out.push('follow-ups: none unconfirmed or open.', nextLine(name, 'record-completion'));
   return {ok: true, output: out.join('\n')};
 }
@@ -347,7 +351,7 @@ export function ownDirtyPaths(wt, name) {
   const st = archiveState(wt, name), p = Store.load(wt, name, 'practice'), links = Store.load(wt, name, 'links');
   const specs = new Set(Object.keys(p?.syncedSpecs ?? {})), sources = new Set([...(links?.incoming ?? [])].filter(l => l.rewrite).map(l => l.source));
   const drafts = new Set(draftPaths(wt)), dirty = git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).split('\0').filter(Boolean).map(l => l.slice(3)).filter(x => !drafts.has(x));
-  const own = x => (st.archived && x.startsWith(`${st.archived}/`)) || x.startsWith(`openspec/changes/${name}/`) || specs.has(x) || sources.has(x);
+  const own = x => (st.archived && x.startsWith(`${st.archived}/`)) || x.startsWith(`openspec/changes/${name}/`) || specs.has(x) || sources.has(x) || (isEntryFile(x) && isRegenerated(wt, x));   // archive-change's own regeneration; a hand edit is not
   return {archived: st.archived, dirty, other: dirty.filter(x => !own(x))};
 }
 export function prepareArchivedBlocked({wt, name, label, routeName}) {

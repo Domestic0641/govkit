@@ -60,7 +60,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const r = checkEntryFiles({root: process.cwd(), defaultRef: opt('--default') ?? null, kit: resolve(opt('--kit') ?? KIT)});
     if (r.status === 'skipped') console.log(`agents-block: entry files skipped: ${r.reason}`);
     else if (r.status === 'ok') console.log('agents-block: the rule block, osgk and the extension file match the default branch, or what this kit renders at completion');
-    else { console.error(`agents-block (stop): entry files: ${r.problems.join('; ')}; the files change only in change.complete's completion commit (osgk agents-block write, and the install's writer)`); process.exit(1); }
+    else { console.error(`agents-block (stop): entry files: ${r.problems.join('; ')}; the files change only in the change's completion, which regenerates them right after archive-change (osgk agents-block write, and the install's writer)`); process.exit(1); }
     process.exit(0);
   }
   try {

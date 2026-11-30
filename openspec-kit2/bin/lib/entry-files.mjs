@@ -1,8 +1,9 @@
 // The three entry files of a project (design D4 of the governed cutover): the `osgk` wrapper, the session extension file and the static
-// rule block of AGENTS.md. Their text is generated from the kit; the install writes them, `change.complete`'s record-completion
+// rule block of AGENTS.md. Their text is generated from the kit; the install writes them, `change.complete`'s archive-change
 // step regenerates them from the branch's kit, and `osgk agents-block check --entry-files` compares them. Lives in bin/lib/ so an
 // installed kit has it. Node built-ins only.
-import {existsSync, readFileSync, writeFileSync, mkdirSync, chmodSync, readdirSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync, mkdirSync, chmodSync, readdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {write as writeBlock, block, locate} from '../agents-block.mjs';
@@ -52,11 +53,24 @@ export function writeEntryFiles(root) {
   return changed;
 }
 
-// What record-completion does in the change's worktree: the files as the branch's kit renders them, only where the worktree holds
+// What archive-change does in the change's worktree, right after the archive: the files as the branch's kit renders them, only where the worktree holds
 // a v2 kit (a project still on the v1 kit has nothing to render from). {skipped: reason} or {changed: [paths]}.
 export function regenerateEntryFiles(wt) {
   if (!existsSync(join(wt, DIR, 'framework.md'))) return {skipped: `the worktree holds no ${DIR}/framework.md`};
   return {changed: writeEntryFiles(wt)};
+}
+
+const git0 = (cwd, args) => { const r = spawnSync('git', ['-C', cwd, ...args], {encoding: 'utf8', maxBuffer: 1 << 26}); return r.status === 0 ? r.stdout : null; };
+// Whether the worktree's copy of one entry file is exactly what regeneration would leave: the kit's text for `osgk` and the
+// extension, and for AGENTS.md the committed file with only its rule block rewritten, so a hand edit outside the block is not.
+export function isRegenerated(wt, rel) {
+  const f = join(wt, rel); if (!ENTRY_PATHS.includes(rel) || !existsSync(f) || !existsSync(join(wt, DIR, 'framework.md'))) return false;
+  const got = readFileSync(f, 'utf8');
+  if (rel === 'osgk') return got === WRAPPER;
+  if (rel !== 'AGENTS.md') return got === EXTENSION;
+  const dir = mkdtempSync(join(tmpdir(), 'entry-files-'));
+  try { const tmp = join(dir, 'AGENTS.md'); writeFileSync(tmp, git0(wt, ['show', 'HEAD:AGENTS.md']) ?? ''); writeBlock(tmp, join(wt, DIR)); return readFileSync(tmp, 'utf8') === got; }
+  finally { rmSync(dir, {recursive: true, force: true}); }
 }
 
 const git = (cwd, args) => { const r = spawnSync('git', ['-C', cwd, ...args], {encoding: 'utf8', maxBuffer: 1 << 26}); return r.status === 0 ? r.stdout : null; };
@@ -89,7 +103,7 @@ export function checkEntryFiles({root, defaultRef = null, kit = join(root, DIR)}
     if (same) continue;
     const rendered = rel === 'AGENTS.md' ? blockOf(got) === want[rel] : got === want[rel];
     if (archived.length && rendered && got !== null) continue;
-    problems.push(`${rel} differs from the default ${ref}${archived.length ? ' and from what this kit renders' : ', and the tree holds no change archived since the default (the files change only in change.complete\'s completion)'}`);
+    problems.push(`${rel} differs from the default ${ref}${archived.length ? ' and from what this kit renders' : ', and the tree holds no change archived since the default (the files change only in the change\'s completion, right after archive-change)'}`);
   }
   return problems.length ? {status: 'fail', problems} : {status: 'ok'};
 }
