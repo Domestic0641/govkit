@@ -357,7 +357,7 @@ summary: accepted: the approved doc wording does not fit change.execute's card b
 of: blocker 7
 reach: meaning
 coverage: bounded
-round: 1 of the current count; stopped at the limit: no
+round: 2 of the current count; stopped at the limit: no
 
 ## Round
 Round 1. The count was opened by the first review (planning review, entry 3). The limit was not reached.
@@ -685,3 +685,47 @@ Other callers of `routeCommits` were not checked for the same exposure; the revi
 
 ## Verification
 not verified: blocked before review.delivery.
+
+---
+
+# 15 · review disposition · review.dispose / pending
+
+entry: 15
+kind: review disposition
+record: change-ledger
+change: execution-guards-own-workers
+action: review.dispose
+route: revise meaning
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: blocker entry 14; git-changes.mjs at b8ab1e816
+purpose: dispose the review.delivery admission blocker
+authority: owner: "B"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: accepted: routeCommits reads main's history; fold the fix in; reaches meaning
+of: blocker 14
+reach: meaning
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the current count, which entry 8 opened (the count as the round check reads it). The owner's "B" chose this correction. Limit not reached.
+
+## Lines
+### blocker 14 · review.delivery admission
+of: blocker 14
+- **Source**: change.execute, after `tasks done`; the review.delivery command's refusal `baseline-unreadable (stop)`.
+- **Assessment**: Verified. `routeCommits` in `.openspec-kit/bin/lib/git-changes.mjs` lists every Osgk-From commit reachable from `change/<name>`, main's included, so `reviewBaseline` takes 5edb1d783 (guard-uncommitted-work's plan passed) as this change's first plan passed and finds no ledger there. This branch's own plan passed is 035f5e0bc. The defect is the same family as the objective (guards reading another target's records) and the fix is small: count only route commits that name this change (`Osgk-Target: change/<name>`), or those after the merge base. It affects every other caller of `routeCommits`, which the plan must check. No requirement, permission or effect envelope widens beyond local kit edits.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose. The proposal, design (files and decisions) and plan gain the routeCommits fix, a check-execute or check-actions case proving it, and the callers' check.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/git-changes.mjs`, its callers, one checker case; proposal.md, design.md, tasks.md. Authority: the owner's "B", to be confirmed at change.propose's stop.
+- **Sequence impact**: none; a single-change idea. change-measurement-report gains the fix too once this lands.
+
+## Owner direction
+"B" (answer to the options (a) separate fix first, (b) fold it into this change), this session's latest owner message.
+
+## Route
+revise meaning → change.propose, the earliest layer reached. Coverage bounded: the objective and the delivered guard fix stand; the correction adds one related defect fix. No live execution to stop. No other open lines.
+
+## Limitations
+The other callers of `routeCommits` were not inspected here; change.propose and change.write establish them.
