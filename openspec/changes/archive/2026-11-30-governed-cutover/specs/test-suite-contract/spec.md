@@ -15,7 +15,7 @@ The section SHALL state that the contract is guidance, that each project enforce
 - **THEN** it finds that the project's own runner or check enforces it and that the only Kit workflow check that blocks is the completion step's review of added tests against the declared sizes, while plan and change reviews also raise a finding for a large test the plan does not name
 
 ### Requirement: Projects that share a host share one test lock
-This repository's testing guide (`docs/testing.md`) SHALL state, as guidance each project enforces, a host test lock rule for projects whose heavy test runs share a host that has `flock`: only heavy runs take `/tmp/host-test.lock`, one hold covers at most one test group (one runner invocation bounded by its own declared timeout) with no automatic expiry, waits block and never count toward lane or group time, and the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker and missing-`flock` warning stay unchanged.
+This repository's testing guide (`docs/testing.md`) SHALL state, as guidance each project enforces, a host test lock rule for projects whose heavy test runs share a host that has `flock`: only heavy runs take `/tmp/host-test.lock`, and one hold covers at most one test group (one runner invocation bounded by its own declared timeout) with no automatic expiry.
 
 #### Scenario: A quick run does not queue
 - **WHEN** an agent runs one test file, a fast tier or an ad-hoc run while another project's heavy check holds the lock
@@ -28,10 +28,6 @@ This repository's testing guide (`docs/testing.md`) SHALL state, as guidance eac
 #### Scenario: A long check lets others in
 - **WHEN** a project's completion check runs several test groups
 - **THEN** the rule says it releases the lock between groups, and its wait for each group does not count toward its time
-
-#### Scenario: A host without flock
-- **WHEN** a project runs its heavy tests on a host without `flock`, such as Windows or macOS
-- **THEN** the rule says the run warns once and continues without coordination
 
 #### Scenario: A project alone on its host
 - **WHEN** a project's heavy runs never share a host with other projects
@@ -49,6 +45,13 @@ This repository's testing guide (`docs/testing.md`) SHALL define a slow-lane res
 - **THEN** no release rule applies, while the slow-lane result record still does
 
 ## ADDED Requirements
+
+### Requirement: The host test lock keeps its waits and files
+The host test lock rule in the testing guide SHALL also state that waits block and never count toward lane or group time, and that the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker and missing-`flock` warning stay unchanged.
+
+#### Scenario: A host without flock
+- **WHEN** a project runs its heavy tests on a host without `flock`, such as Windows or macOS
+- **THEN** the rule says the run warns once and continues without coordination
 
 ### Requirement: The testing guide defines which test-suite limits a project declares
 This repository's testing guide (`docs/testing.md`) SHALL define a test-suite contract with these parts: test sizes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget or a stated per-size floor if that is higher, the limits list, the only-down rule, running the change lane on the lowest runtime version the project supports, and failure reporting.
