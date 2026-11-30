@@ -465,3 +465,16 @@ On 2026-11-30 the owner reviewed the proposal and answered:
   change together with round 1; publication of the revision; release of
   the leftover branches; and the review's spending above the $15
   ceiling.
+
+## Cutover split at the switch (owner, 2026-11-30)
+
+At Change Initiate for change `governed-cutover`, the planner reported
+that the real change on v2 cannot run from `main` inside one change
+governed by v1, and offered three options. The owner answered "A":
+split at the switch. C7b prepares v2 and switches this repository to it
+under v1, with v1 kept on disk. One real change then runs on v2 from
+`main`. C7c, on v2, takes the quality read, the owner's go or no-go, and
+then retires v1. A no-go retires nothing, and the owner decides what is
+fixed and whether the switch is reverted. The owner then asked for this
+roadmap revision at once: "Can you just do the roadmap provision right
+now and then get back to this chain?"

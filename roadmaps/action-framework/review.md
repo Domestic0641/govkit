@@ -5,6 +5,71 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C7b split at the switch into C7b and C7c (2026-11-30)
+
+- **Source:** the planner session of change `governed-cutover`, at
+  Change Initiate. The owner chose option A ("A"), then asked for this
+  revision in the same session: "Can you just do the roadmap provision
+  right now and then get back to this chain?"
+- **Why:** the confirmed cutover plan ran one real change on v2 from
+  `main` inside one change governed by v1. That cannot work: every
+  session here loads v1's rule block and Pi extension, which contradict
+  v2's; v1 integrates a change only at its completion; and switching the
+  change's own branch to v2 would switch its own sessions too.
+- **Base:** `main` at `879aae884`, published.
+- **Changes in `roadmap.md`:**
+  - C7b becomes "prepare v2 and switch": the fixes carried from K3, the
+    main-checkout guard and the self-hosting method, the move path for
+    projects with v1 (with the session launcher), the switch of this
+    repository's `AGENTS.md` block, Pi extension and `./osgk` to v2 with
+    v1 left on disk, the conversion roadmap archived before the switch,
+    the sessions and branches at the switch, and the review-helper
+    caution. It is completed under v1.
+  - A note between C7b and C7c: one real change on v2 from `main` (the
+    packet `guard-bulk-rewrite-commands`), the packet's own work, not a
+    roadmap item.
+  - New C7c, "retire v1", on v2: the quality read as the idea's research,
+    the owner's go or no-go at `change.propose`, then retirement, the
+    spec rewrite, normative v2, the release payload, the trace page and
+    the rest of the migration rule. A no-go retires nothing.
+  - The cutover line's three conditions, the post-cutover paragraph, the
+    sequence prose and table, the model table, the high-thinking note,
+    L's status and the dependencies of L, O1, O2 and O3 now name C7b and
+    C7c as above. Completion lists C7c; C7c starts through v2's workflow.
+- **Unchanged:** the outcome as a whole (v2 replaces v1, with the three
+  conditions), what each part must deliver, the boundaries, and the order
+  after cutover. Nothing is added or removed beyond the split, except
+  that the switch is now explicit. `evidence-review-2026-11-30.md` is a
+  dated snapshot and still names C7b for items that now sit in C7b or
+  C7c; it is not rewritten.
+- **Improvement scan:** `guard-bulk-rewrite-commands` is named as the
+  real change, which the owner chose on 2026-11-30;
+  `persist-isolated-review-results` stays in C7b's outcome. No packet is
+  written or dispositioned here. The other active packets are unrelated.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Coverage of the old outcome.** Each line of the old C7b outcome
+       is in C7b or C7c: the K3 carries, the guard, the move path and the
+       review-helper caution in C7b; retirement, specs, normative text,
+       the trace and most of the migration rule in C7c. The conversion
+       roadmap's archive moves to before the switch, because it needs
+       v1's workflow. No finding.
+    2. **Owner conditions.** The planner count is in C7b; the real change
+       comes before C7c; the quality read and the go come before
+       retirement. They match the cutover decision. No finding.
+    3. **Dependencies.** L, O1, O2 and O3 now depend on C7c, so nothing
+       after cutover starts before v1 retires. No finding.
+    4. **Release.** The payload stays v1 until C7c, so no project gets v2
+       through the updater before the go. No finding.
+  - **Stage 2:** Stable.
+- **Validation:** local link check of the changed files and
+  `git diff --check`.
+
+This record grants no implementation, planning or other lifecycle authority.
+
 ## Evidence review, item L and cutover corrections (2026-11-30)
 
 - **Source:** the owner, after K3's Human Acceptance: an evidence review
