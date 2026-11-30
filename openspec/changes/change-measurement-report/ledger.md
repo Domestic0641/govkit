@@ -179,7 +179,7 @@ summary: three lines accepted as plan fidelity corrections; correct plan, bounde
 of: review 3 lines 4, 5, 6
 reach: plan
 coverage: bounded
-round: 1 of the current count; stopped at the limit: no
+round: 2 of the current count; stopped at the limit: no
 
 ## Round
 Round 1 of the count opened by the first plan review (entry 3). The limit was not reached; no owner stop.
@@ -907,3 +907,86 @@ The guard's code was not read, so the cause is the best explanation, not confirm
 
 ## Verification
 not applicable: a blocked report, not a task result.
+
+---
+
+# 20 · blocker · review.dispose / blocked
+
+entry: 20
+kind: blocker
+record: change-ledger
+change: change-measurement-report
+action: review.dispose
+route: blocked
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: blocker entry 18, evidence entry 19; session.mjs findSessionsNow, lib/execute.mjs unitFileMissing, action.mjs tasksDoneCheck
+purpose: hold the delivery until the governing kit's unit guard is fixed in a separate change
+authority: owner: "1a"
+base: 1732fbf4fce9a489f58f43a50b4ae51983a20b0f
+summary: waiting for kit-fix idea unit-guard-scope to land; then resume tasks done
+task: none
+step: verify-each-finding
+of: blocker 18
+safety: no
+stop: none
+
+## What stopped
+The delivery of all ten tasks (committed at 84bf35dab) cannot leave by `tasks done`: the governing kit's unit guard counts research worker 34ecf500 of idea action-framework (unit `baseline-measurement`) as a worker of this change. Verified in the kit code: `findSessions` reads the whole lineage, and `unitFileMissing` takes every worker with a unit without checking its target.
+
+## What was tried
+Blocker 18 verified against the code. The owner chose, on the two options put to them (a separate small kit-fix change landed first, or a fix inside this change against rule build.kit-fixes), "1a": the separate change.
+
+## Best explanation
+A defect in the governing kit (follow-up 2026-11-30-unit-guard-counts-idea-workers, for new idea unit-guard-scope).
+
+## What would unblock it
+The kit-fix change of idea unit-guard-scope integrated into the default branch; this change then takes the default-branch update and `review.dispose` resumes `change.execute` to take `tasks done`. Nothing in this change's plan or delivery changes.
+
+## Remaining work
+The default-branch update, `tasks done`, the isolated delivery review on Opus 5.5 medium, and completion.
+
+---
+
+# 21 · review disposition · review.dispose / blocked
+
+entry: 21
+kind: review disposition
+record: change-ledger
+change: change-measurement-report
+action: review.dispose
+route: blocked
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: blocker entry 18, evidence entry 19, blocker entry 20; the kit code they name
+purpose: dispose of the executor's blocker
+authority: owner: "1a"
+base: 1732fbf4fce9a489f58f43a50b4ae51983a20b0f
+summary: blocker accepted as a governing-kit defect; held for kit-fix idea unit-guard-scope
+of: blocker 18; evidence 19
+reach: none
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the count opened by entry 3 (the kit counts every disposition); this disposition routes no correction. The limit was not reached.
+
+## Lines
+
+### The unit guard counts the idea's research worker
+of: blocker 18
+- **Source**: change.execute, step are-the-tasks-done, executor f72550f9.
+- **Assessment**: Verified in the code: `findSessionsNow` (session.mjs) reads the change's lineage, the idea included, and `unitFileMissing` (lib/execute.mjs), called by `tasksDoneCheck` (action.mjs), takes every worker with a `unit` without checking its label target; research worker 34ecf500 of idea action-framework therefore stops `tasks done`. Nothing in this change's plan, delivery or evidence is wrong: ten tasks ticked, evidence entries 7 to 17.
+- **Disposition**: accepted as a blocker outside this change: a defect of the governing kit, fixed apart and first (rule build.kit-fixes), as the owner chose.
+- **Class and reach**: none in this change; the fix belongs to new idea unit-guard-scope.
+- **Affected surfaces and authority**: none here; follow-up 2026-11-30-unit-guard-counts-idea-workers carries it, on the owner's "1a".
+- **Sequence impact**: none.
+
+## Owner direction
+"1a" (the owner's answer, in this session, choosing a separate small kit-fix change landed first); "2yes" (noting the two follow-ups).
+
+## Route
+blocked: held until the kit-fix change of idea unit-guard-scope is integrated; then the change takes the default-branch update and this action resumes change.execute for `tasks done` (blocker entry 20). No live execution: the executor has returned. No other open lines.
+
+## Limitations
+Other callers of findSessions that may share the assumption were not checked; that is the kit-fix's.
