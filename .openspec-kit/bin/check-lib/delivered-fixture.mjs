@@ -48,12 +48,12 @@ export function deliveredFixtures(TMP) {
   const statusOf = (wt, name) => ({changeName: name, schemaName: 'spec-driven', isPlanningComplete: true,
     artifactPaths: Object.fromEntries([['proposal', 'proposal.md'], ['design', 'design.md'], ['tasks', 'tasks.md']].map(([k, f]) => { const abs = join(wt, 'openspec/changes', name, f); return [k, {outputPath: f, resolvedOutputPath: abs, existingOutputPaths: [abs]}]; }))});
   let fixtures = 0;
-  function scratchExecution({name = 'alpha', tasks = TASKS, design = '# Design\n\n## Self-check\nChecked the design against the proposal.\n'} = {}) {
+  function scratchExecution({name = 'alpha', tasks = TASKS, design = '# Design\n\nFiles and state it may change: `a.txt`, `b.txt`, `README.md`, `done-body.md`.\n\n## Self-check\nChecked the design against the proposal.\n'} = {}) {
     const dir = join(TMP, `delivered-fx-${++fixtures}`), repo = join(dir, 'repo');
     mkdirSync(repo, {recursive: true});
     G(repo, ['init', '-q', '-b', 'main']); writeFileSync(join(repo, 'README.md'), 'scratch\n'); writeFileSync(join(repo, 'a.txt'), 'a\n'); writeFileSync(join(repo, 'b.txt'), 'b\n');
     G(repo, ['add', '.']); G(repo, ['commit', '-qm', 'base']);
-    writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n');
+    writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n/follow-ups/\n');
     const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name), rel = f => `openspec/changes/${name}/${f}`;
     G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
     mkdirSync(F, {recursive: true});

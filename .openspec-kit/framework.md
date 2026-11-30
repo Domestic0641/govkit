@@ -789,6 +789,7 @@ executor
    - **The tests entry, before `tasks done`.** Before you take `tasks done`, with the delivery staged, run the tests that cover what changed and write their `change-ledger` › evidence entry, the tests run before the commit; the route refuses without it.
    - **When the answer is yes.** The answer is yes only when every tracked task is ticked and verified, the delivered behaviour agrees with the design's specification-impact statement (a delta for every capability whose behaviour changed; an accepted behaviour changed while the design says every contract is preserved is a blocked cause, never a delta written here), and the delivered documents' relationships have been re-read against the plan with the focused factual, structural, link, generation and behaviour checks recorded, and no open item addressed here remains; execution never asks the owner to perform work the system can reliably observe, calculate, restore or perform itself.
    - **A unit file removed by hand.** The `tasks done` route refuses `unit-file-missing (stop)` when a unit handed to a worker session has neither its unit file nor its entries in the committed change ledger; it names the unit, the worker session and the restore command, and commits nothing.
+   - **Uncommitted work and scope.** At entry the run block saves every file already uncommitted outside the change folder. `--tick` and `tasks done` refuse `dirt-touched (stop)` when one of those files has changed, printing each one's restore command, and `out-of-scope (retry-safe)` when a changed path is named neither in the design's files and state, nor in `tasks.md`, nor in an evidence entry's "Path or commit"; name an intended path there with its reason, or restore the stray path. A file made dirty after entry is not saved. Never revert files in bulk.
    - **Trailing whitespace.** The `tasks done` route and `--tick` remove trailing spaces and tabs and extra blank lines at the end of the change's Markdown files they write, change nothing else, and report each corrected file with its line count.
    - Options: yes / no
    - Ref: rules `build.coding`, `verification.by-risk`, `verification.observable-completion`, `docs.one-owner`, `docs.quality`, `evidence.reuse-truthfully`, `evidence.reuse-in-a-change`, `sessions.context`; facts `plan.progress`, `git.changes`; helpers `ledger-query`, `chain-reader`, `git-changes`
@@ -2903,6 +2904,8 @@ Make the smallest focused change that delivers the approved behaviour, following
 
 **Statement:**
 **The smallest focused change.** When implementing or reviewing code, make the smallest focused change that satisfies the approved behaviour, with every changed line supporting the approved outcome, including the documentation, evidence, migration and cleanup it needs; a small diff is not a complete change.
+
+**Scoped rewriting tools.** Run formatters, fixers and code-fix tools on the explicit files you own, never on a directory or the repository root.
 
 **Follow the project's patterns.** Follow the project's existing structure, naming, error handling, dependency and configuration patterns unless the approved plan changes them. Make deterministic logic understandable and testable on its own, without reshaping production design for tests, and extract shared logic only for demonstrated reuse or a stable production boundary.
 

@@ -1,7 +1,7 @@
 // change.execute (C5 design D2, D3): its admission after admitChange, the re-entry reading, the run block's execution part and
 // the tick. Reads only, except `tick`, which ticks one checkbox in the worktree's tasks.md and commits nothing. Node built-ins only.
-import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync} from 'node:fs';
-import {join} from 'node:path';
+import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync, mkdirSync, statSync} from 'node:fs';
+import {join, dirname} from 'node:path';
 import {git, readAt} from './git-store.mjs';
 import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
@@ -10,6 +10,7 @@ import {listFollowUps} from './follow-ups.mjs';
 import {planProgress} from './change-start.mjs';
 import * as O from './openspec.mjs';
 import {stripTrailing} from './whitespace.mjs';
+import {designPaths} from './change-place.mjs';
 
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
@@ -70,7 +71,7 @@ export function draftedEntries(wt, name) {
   const ud = join(wt, rel(name, 'units'));
   if (existsSync(ud)) for (const f of readdirSync(ud).filter(f => f.endsWith('.md')).sort()) read(join(ud, f), `units/${f}`);
   return out.filter(x => get(x.e, 'kind') === 'evidence').map(({e, where}) => ({task: String(get(e, 'task') ?? '').trim(), outcome: String(get(e, 'outcome') ?? '').trim(), number: numberOf(e), where,
-    verification: sectionLines(body(e), 'Verification').join('\n').trim(), superseded: /superseded by the plan revision/i.test(sectionLines(body(e), 'Result').join('\n')), session: String(get(e, 'session') ?? '').trim()}));
+    paths: sectionLines(body(e), 'Path or commit').join('\n'), verification: sectionLines(body(e), 'Verification').join('\n').trim(), superseded: /superseded by the plan revision/i.test(sectionLines(body(e), 'Result').join('\n')), session: String(get(e, 'session') ?? '').trim()}));
 }
 export const verified = d => /^pass\b/i.test(d?.verification ?? '');
 
@@ -111,6 +112,60 @@ export const renderReading = rs => [`re-entry reading (${rs.length} task${rs.len
   ...rs.map(r => `- ${r.id} ${r.state}: ${r.why}`)].join('\n');
 export const renderTaskFields = rs => ['the tasks\' notes (units are formed from them; the plan names no level):', ...rs.map(r => `- ${r.id} · Depends on: ${r.fields.depends ?? 'not given'} · Independent: ${r.fields.independent ?? 'not given'} · Isolated: ${r.fields.isolated ?? 'not given'}`)].join('\n');
 
+
+// ---- the guards on uncommitted work (change guard-uncommitted-work-at-ticks). The entry snapshot saves what was already uncommitted
+// outside the change folder when execution started; dirtCheck refuses a tick while any saved file has changed; scopeCheck
+// refuses a tick while a changed path is owned by nothing the plan or an evidence entry names. The snapshot lives in Git's own
+// directory of the worktree, so it is never committed. A file made dirty after entry is not saved (stated limit).
+const inFolder = (name, p) => p.startsWith(rel(name, ''));
+const snapshotFile = (wt, name) => git(wt, ['rev-parse', '--path-format=absolute', '--git-path', `osgk/dirty-at-entry/${name}.json`]).trim();
+const readSnapshot = (wt, name) => { try { return JSON.parse(readFileSync(snapshotFile(wt, name), 'utf8')); } catch { return null; } };
+const dirtyPaths = (wt, name) => (git(wt, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--no-renames']) ?? '').split('\0').filter(Boolean).map(l => l.slice(3)).filter(p => !inFolder(name, p));
+const blobOf = (wt, p) => { const f = join(wt, p); try { return statSync(f).isFile() ? f : null; } catch { return null; } };
+export function entrySnapshot({wt, name, plan}) {
+  const file = snapshotFile(wt, name), had = readSnapshot(wt, name);
+  if (had && had.plan === plan) return had;
+  const files = {};
+  for (const p of dirtyPaths(wt, name)) files[p] = blobOf(wt, p) ? git(wt, ['hash-object', '-w', '--', p]).trim() : null;
+  const snap = {plan, files};
+  mkdirSync(dirname(file), {recursive: true}); writeFileSync(file, JSON.stringify(snap, null, 1));
+  return snap;
+}
+const restoreCmd = (p, id) => id ? `git cat-file blob ${id} > ${p}` : `rm ${p}`;
+export function dirtCheck({wt, name, committed = false}) {
+  const snap = readSnapshot(wt, name);
+  if (!snap) return null;
+  const changed = Object.entries(snap.files).filter(([p, id]) => { const f = blobOf(wt, p); return id ? !f || git(wt, ['hash-object', '--', p]).trim() !== id : !!f || existsSync(join(wt, p)); });
+  if (!changed.length) return null;
+  return `dirt-touched (stop): ${changed.map(([p, id]) => `${p} (restore: ${restoreCmd(p, id)})`).join('; ')} ${changed.length === 1 ? 'was' : 'were'} uncommitted before this execution started and ${changed.length === 1 ? 'has' : 'have'} changed since. Restore them with the commands shown, or take the blocked route if the change was intended. ${committed ? 'Nothing was committed.' : 'Nothing was written.'}`;
+}
+const planOf = (wt, name) => routeCommits(wt, name).filter(c => c.from === 'change.write' && c.route === 'plan written').at(-1)?.commit ?? null;
+const pathTokens = text => [...String(text ?? '').matchAll(/[\w.@+-]+(?:\/[\w.@+-]*)*/g)].map(m => m[0]).filter(t => /[/.]/.test(t));
+const covers = (owner, p) => owner === p || (owner.endsWith('/') && p.startsWith(owner));
+// The paths owned only through an evidence entry, with the entry's number: [{path, entry}].
+function evidenceOwned(wt, name) { return draftedEntries(wt, name).flatMap(d => pathTokens(d.paths).map(t => ({token: t, entry: d.number}))); }
+function ownedBy(wt, name) {
+  const read = f => existsSync(join(wt, rel(name, f))) ? readFileSync(join(wt, rel(name, f)), 'utf8') : '';
+  const planned = [...designPaths(read('design.md')), ...[...read('tasks.md').matchAll(/`([^`\n]+)`/g)].map(m => m[1])];
+  return {planned, evidence: evidenceOwned(wt, name)};
+}
+export function scopeCheck({wt, name, committed = false, plan = planOf(wt, name)}) {
+  if (!plan) return null;
+  const changed = [...new Set([...(git(wt, ['diff', '--name-only', '-z', '--no-renames', plan]) ?? '').split('\0'), ...(git(wt, ['ls-files', '-z', '--others', '--exclude-standard']) ?? '').split('\0')].filter(Boolean))].filter(p => !inFolder(name, p));
+  const {planned, evidence} = ownedBy(wt, name), saved = Object.keys(readSnapshot(wt, name)?.files ?? {});   // saved at entry and unchanged (dirtCheck runs first): not this execution's
+  const stray = changed.filter(p => !saved.includes(p) && !planned.some(o => covers(o, p)) && !evidence.some(o => covers(o.token, p)));
+  if (!stray.length) return null;
+  return `out-of-scope (retry-safe): ${stray.join(', ')} changed but ${stray.length === 1 ? 'is' : 'are'} named neither in design.md's "Files and state it may change" nor in tasks.md nor in an evidence entry's "Path or commit". If the change is intended, name each path with its reason in that task's evidence entry under "Path or commit"; otherwise restore it by its exact path. ${committed ? 'Nothing was committed.' : 'Nothing was written.'}`;
+}
+// The lines `tasks done` prints for paths owned only through an evidence entry.
+export function claimedInEvidence({wt, name, plan = planOf(wt, name)}) {
+  if (!plan) return ['claimed in evidence: none'];
+  const changed = [...new Set([...(git(wt, ['diff', '--name-only', '-z', '--no-renames', plan]) ?? '').split('\0'), ...(git(wt, ['ls-files', '-z', '--others', '--exclude-standard']) ?? '').split('\0')].filter(Boolean))].filter(p => !inFolder(name, p));
+  const {planned, evidence} = ownedBy(wt, name), saved = Object.keys(readSnapshot(wt, name)?.files ?? {}), out = [];
+  for (const p of changed.filter(p => !saved.includes(p) && !planned.some(o => covers(o, p)))) { const e = evidence.find(o => covers(o.token, p)); if (e) out.push(`claimed in evidence: ${p} (entry ${e.entry})`); }
+  return out.length ? out : ['claimed in evidence: none'];
+}
+
 // The tick (D2): refusals worker-cannot-tick, no-evidence, not-verified, already-ticked; on success one checkbox ticked, the
 // counts refreshed, the completion line's frame printed. Commits nothing.
 export function tick({wt, name, task, profile, env = process.env}) {
@@ -123,6 +178,8 @@ export function tick({wt, name, task, profile, env = process.env}) {
   if (!ds.length) return refuse('no-evidence', 'retry-safe', `no drafted evidence entry has task: ${task} (in ledger.md or units/). Draft it, verify it at verify-units, then tick. Nothing was written.`);
   const v = ds.filter(verified).at(-1);
   if (!v) return refuse('not-verified', 'retry-safe', `the evidence entry ${ds.at(-1).number} for task ${task} has no Verification section beginning with "pass". verify-units writes it before the tick. Nothing was written.`);
+  const dirt = dirtCheck({wt, name}) ?? scopeCheck({wt, name});
+  if (dirt) return refuse(dirt.split(' (')[0], dirt.slice(dirt.indexOf('(') + 1, dirt.indexOf(')')), dirt.slice(dirt.indexOf(': ') + 2));
   const esc = task.replace(/\./g, '\\.');
   const sw = stripTrailing(text.replace(new RegExp(`^(\\s*- \\[) (\\] ${esc}\\.?\\s)`, 'm'), '$1x$2'));   // C7a D9: tasks.md leaves with no trailing whitespace
   writeFileSync(p, sw.text);
@@ -168,6 +225,7 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   const dir = executionDirection(wt, name);
   out.push(dir ? `Execution direction (design.md; the owner's quoted words bind, the planner's realisation follows them: follow it, ./osgk rule sessions.orchestration):\n${dir}` : 'Execution direction: none');
   out.push(planProgress(wt, name, env));
+  try { const sn = entrySnapshot({wt, name, plan}), n = Object.keys(sn.files).length; out.push(n ? `dirty at entry: ${n} file(s) saved (restore with git cat-file blob <id> > <path>)` : 'dirty at entry: none'); } catch (e) { out.push(`dirty at entry: could not be saved (${e.message.split('\n')[0]})`); }
   let ch; try { ch = renderChanges(gitChanges(wt)); } catch (e) { ch = `git-changes could not be read: ${e.message.split('\n')[0]}`; }
   out.push(`git-changes: ${ch}`);
   const ledgerText = readAt(repo, tip, rel(name, 'ledger.md')) ?? '', named = id => namedBy(ledgerText, id);

@@ -432,3 +432,291 @@ of: entry 1
 
 ## Limitations
 design.md's file list still omits two files and mentions regenerated files; the tasks preamble records the correct list. Not live-checked: agent behaviour for the build.coding sentence (recorded as no behaviour change expected).
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 1.1 done: Task 1.1: `entrySnapshot` saves every file already uncommitted outside the change folder, as blobs, in a snapshot file i
+task: 1.1
+outcome: done
+
+## Number
+1
+
+## Claim
+Task 1.1: `entrySnapshot` saves every file already uncommitted outside the change folder, as blobs, in a snapshot file inside Git's own directory; re-entry keeps the first record; the run block prints the `dirty at entry:` line.
+
+## Command or observation
+`node .openspec-kit/bin/check-execute.mjs 18` (new group "dirty at entry"): a fixture with a modified tracked file and an untracked file gets a snapshot naming exactly those two, with blob ids that `git cat-file -e` finds; a second entry leaves the snapshot file byte-identical; a change-folder file is not recorded; the run block shows `dirty at entry: 2 file(s) saved (restore with git cat-file blob <id> > <path>)`.
+
+## Result
+Passed. Supported within the fixture's conditions (one tracked-modified and one untracked file).
+
+## Path or commit
+`.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/check-execute.mjs`
+
+## Limitation
+The snapshot is taken once, at entry (the plan's stated limit). Symlinks and directories are not saved (only regular files).
+
+## Verification
+pass: the group's snapshot, byte-identical re-entry, change-folder exclusion and run-block line assertions all pass.
+
+---
+
+# 8 · evidence · change.execute / pending
+
+entry: 8
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 1.2 done: Task 1.2: `dirtCheck` refuses `--tick` and `tasks done` with `dirt-touched (stop)` when a saved file has changed, printi
+task: 1.2
+outcome: done
+
+## Number
+2
+
+## Claim
+Task 1.2: `dirtCheck` refuses `--tick` and `tasks done` with `dirt-touched (stop)` when a saved file has changed, printing the exact restore command, and accepts again after that command is run; with no snapshot it returns null.
+
+## Command or observation
+`node .openspec-kit/bin/check-execute.mjs 18`: after editing the saved `b.txt`, `X.tick` refuses with `dirt-touched (stop): b.txt (restore: git cat-file blob <id> > b.txt)`, leaves tasks.md and HEAD unchanged, does not name the unchanged `new.txt`; the printed command is run through `sh` and `b.txt` equals its entry content; the tick then succeeds. `tasks done` (through `AC.route`) refuses the same way with "Nothing was committed." and HEAD unchanged. Before the snapshot exists `dirtCheck` returns null.
+
+## Result
+Passed.
+
+## Path or commit
+`.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/check-execute.mjs`
+
+## Limitation
+Corrected within the task: `tick()` runs the check after the evidence checks and before any write, as planned. A file saved at entry that the task legitimately needs to change is refused until restored or the blocked route is taken (design decision 3).
+
+## Verification
+pass: refusal text, unchanged state, restore command and acceptance afterwards were all asserted and pass.
+
+---
+
+# 9 · evidence · change.execute / pending
+
+entry: 9
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 1.3 of tasks.md, its proof and the delivered work
+purpose: record task 1.3 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 1.3 done: Task 1.3: `designPaths` also reads the inline `Files and state it may change:` line; `scopeCheck` refuses `--tick` and `
+task: 1.3
+outcome: done
+
+## Number
+3
+
+## Claim
+Task 1.3: `designPaths` also reads the inline `Files and state it may change:` line; `scopeCheck` refuses `--tick` and `tasks done` with `out-of-scope (retry-safe)` for a changed path owned by nothing; `tasks done` prints a `claimed in evidence:` line for each path owned only through an evidence entry.
+
+## Command or observation
+`node .openspec-kit/bin/check-execute.mjs` (whole file, 18 groups, 0 problems) and `node .openspec-kit/bin/check-actions.mjs` (0 problems). Group 18 shows: `designPaths` for a heading-form and an inline-form design; a tick refused for `stray.txt` (while `lib/x.js`, under the design's backticked `lib/`, is accepted); accepted once an evidence entry's "Path or commit" names `stray.txt`; `tasks done` refusing `out-of-scope` for `other.txt` with nothing committed, and passing with `claimed in evidence: stray.txt (entry <n>)`.
+Two deviations from the literal wording, both needed for the plan's own proof to hold: (a) the scope check ignores a path saved at entry and unchanged since (the dirt check owns changed ones), because otherwise pre-existing uncommitted work would refuse every tick and the "accepted after restore" proof could not pass; (b) existing fixtures: the default design of `scratchExecution` now has a `Files and state it may change:` line naming `a.txt`, `b.txt`, `README.md`, `done-body.md`, and the fixture repository's `info/exclude` ignores `/follow-ups/` as the project's `.gitignore` does. These are the fixture edits the task asked to record.
+
+## Result
+Passed.
+
+## Path or commit
+`.openspec-kit/bin/lib/change-place.mjs`, `.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/check-execute.mjs`, `.openspec-kit/bin/check-lib/delivered-fixture.mjs` (the fixture edits above; not named in the plan's file list, claimed here with that reason)
+
+## Limitation
+Ownership by a backticked token in tasks.md or an evidence entry is by exact path or trailing-slash directory; a token naming a directory without a trailing slash covers nothing.
+
+## Verification
+pass: the full check-execute run and check-actions pass with the fixture edits recorded.
+
+---
+
+# 10 · evidence · change.execute / pending
+
+entry: 10
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 2.1 done: Task 2.1: the `change.execute` card names both refusals and how to answer them, and the trace table has its row.
+task: 2.1
+outcome: done
+
+## Number
+1
+
+## Claim
+Task 2.1: the `change.execute` card names both refusals and how to answer them, and the trace table has its row.
+
+## Command or observation
+`node .openspec-kit/bin/check-framework.mjs` passes; `grep -c "Uncommitted work and scope" .openspec-kit/framework.md` prints 1 and the same for `.openspec-kit/trace/table/actions.md` prints 1. The bullet follows "A unit file removed by hand." in `are-the-tasks-done`.
+
+## Result
+Passed. One wording trim from the task's text: "printing the exact restore command for each" became "printing each one's restore command", and "by its exact path" was dropped, because the card was 75019 bytes against its 75000-byte limit in card-weight.md; the meaning is unchanged.
+
+## Path or commit
+`.openspec-kit/framework.md`, `.openspec-kit/trace/table/actions.md`
+
+## Limitation
+none
+
+## Verification
+pass: check-framework passes (budget and placement tables included) and both counts are 1.
+
+---
+
+# 11 · evidence · change.execute / pending
+
+entry: 11
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 2.2 of tasks.md, its proof and the delivered work
+purpose: record task 2.2 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 2.2 done: Task 2.2: `build.coding` carries the "Scoped rewriting tools" paragraph after "The smallest focused change.", with its t
+task: 2.2
+outcome: done
+
+## Number
+1
+
+## Claim
+Task 2.2: `build.coding` carries the "Scoped rewriting tools" paragraph after "The smallest focused change.", with its trace entry.
+
+## Command or observation
+`node .openspec-kit/bin/check-framework.mjs` passes; `grep -c "Scoped rewriting tools" .openspec-kit/framework.md` prints 1; `grep -c "guard-uncommitted-work-at-ticks" .openspec-kit/trace/table/rules.md` prints 1. The trace entry is a "New text" table under `build.coding` (the form the checker accepts for added text) and the section's introduction says the rule is unchanged but for one added paragraph; the task's `rule · added` placement is not a placement the checker defines.
+
+## Result
+Passed. No behaviour change expected beyond the rule's existing "no opportunistic rewrites or formatting churn"; enforcement is tasks 1.2 and 1.3.
+
+## Path or commit
+`.openspec-kit/framework.md`, `.openspec-kit/trace/table/rules.md`
+
+## Limitation
+The rule text alone enforces nothing; tasks 1.2 and 1.3 do.
+
+## Verification
+pass: check-framework passes and the three counts are as the proof states.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 3.1 done: Task 3.1: the idea's done items are met by the passing evidence of the tasks that deliver them.
+task: 3.1
+outcome: done
+
+## Number
+1
+
+## Claim
+Task 3.1: the idea's done items are met by the passing evidence of the tasks that deliver them.
+
+## Command or observation
+Read the ledger entries of tasks 1.1, 1.2, 1.3, 2.1 and 2.2 (all recording a pass). Done 1 (scoped runs; status recorded before rewriting): task 1.1 (the status of every dirty file saved at entry) and task 2.2 (the scoped-tools paragraph). Done 2 (exact-path restore; stop instead of reverting others' work): task 1.2 (the `dirt-touched (stop)` refusal printing the exact restore command). Done 3 (owned-path comparison at progress points and before the commit): task 1.3 (`out-of-scope` at `--tick` and `tasks done`). Done 3's "stop the work for the owner" is met as a refusal the executor clears only by recording the path and its reason, which `tasks done` then lists as `claimed in evidence:` (approved design decision 4).
+
+## Result
+Passed.
+
+## Path or commit
+none
+
+## Limitation
+Done items 4 and 5 were dropped by the owner (design, "Owner answers").
+
+## Verification
+pass: each done item maps to a task whose entry records a pass.
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 3ca509af-d24c-4c14-9ffe-94f8193accd7
+source: the delivered kit changes
+purpose: Tests run before the delivery commit
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: check-execute, check-framework and check-actions pass on the delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The delivery (execute.mjs, action.mjs, change-place.mjs, check-execute.mjs, the fixture, framework.md and the trace tables) passes the targeted checkers the tasks name.
+
+## Command or observation
+`node .openspec-kit/bin/check-execute.mjs` (18 groups, 0 problems, 37 s); `node .openspec-kit/bin/check-framework.mjs` (no failing line, including the card budget and placement tables); `node .openspec-kit/bin/check-actions.mjs` (0 problems).
+
+## Result
+Passed. The full pre-integration check was not run (change.complete runs it).
+
+## Path or commit
+none
+
+## Limitation
+Only the targeted checkers ran, per the test budget.
+
+## Verification
+pass: all three commands exited cleanly on the final tree.
