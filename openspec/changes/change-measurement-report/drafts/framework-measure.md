@@ -21,7 +21,7 @@ draft
 - context: the largest single request, and the number of compactions;
 - owner involvement: owner messages, approval stops and other questions.
 
-An owner message is a message to a session that the kit did not send (not a launch, packet, notice or review contract). An approval stop is an entry of the target's records whose `authority` gives the owner's words; the other owner messages count as questions. The smooth path is three approval stops for an idea with one change: the objective, then the change's meaning and its completion.
+An owner message is a message to a session that the kit did not send (not a launch, packet, notice or review contract). An approval stop is a distinct owner decision for the target: owner words quoted in an entry's `authority` or in the design's `## Owner answers`, counted once however many entries repeat or cite them; the other owner messages count as questions. The smooth path is three approval stops for an idea with one change: the objective, then the change's meaning and its completion.
 
 `--json` prints the same data as JSON. The output holds counts, session references and action names only: no message text and no paths.
 

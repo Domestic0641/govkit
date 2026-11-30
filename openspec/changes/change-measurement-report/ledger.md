@@ -225,3 +225,63 @@ Fable 5.2's cache-read ratio (1/40 of input) was not re-read from the pricing so
 ## Execution stop
 
 this session's own unit lever-assessment was executing here at 1a99f704e: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 5 · review · change.write / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: change-measurement-report
+action: change.write
+route: plan written
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: disposition entry 4 lines 1-3; tasks.md, design.md Execution direction, drafts, the new model-roles.yaml
+purpose: apply the three routed plan corrections and self-check the whole plan
+authority: owner: "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor." (entry 4)
+base: 78f2c2f14dcce963332bf2b599d22058a0a075a3
+summary: plan corrected: distinct owner decisions as stops, Haiku tier comment, change model-roles layer for Opus medium reviewers
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2; change › drafts v2; entry 4
+
+## Coverage and rigor
+Bounded self-check of the correction from disposition entry 4: the changed surfaces are tasks 1.3 and 4.1, drafts/framework-measure.md, drafts/prices.yaml, design.md's Execution direction realisation and the new model-roles.yaml; the rest of the plan was re-read for coherence. Focused, as recorded in entry 3. Round 1 of the count.
+reviewed commit: 9099772500e1bbe11f17703c25dd5176d34ca88d
+
+## Isolation
+None: a producing action's self-check.
+
+## Lines
+
+### review-plan-fidelity · the corrected plan
+of: change › tasks v2; change › drafts v2
+- **Step and product**: review-plan-fidelity; the plan after the correction, on the worktree at base 909977250.
+- **Reference**: proposal and design (decision 5), intent v3 done items, the sound-plan list.
+- **Result**: pass. (a) Task 1.3 now counts distinct owner decisions from authority lines and `## Owner answers`, as design decision 5 says; (b) the framework draft's sentence, task 4.1's comparison and task 1.3 agree; (c) every done item is still named, and every earlier backticked proof item is kept; (d) the new fixture is stated with its expected counts; (e) the Haiku tier comment is in the draft that task 2.1 copies.
+
+### Incoming item · the approval-stop count
+of: review 3 line 4; disposition entry 4
+- **Result**: applied as realized: tasks 1.3 and 4.1, drafts/framework-measure.md.
+
+### Incoming item · the Haiku tier comment
+of: review 3 line 5; disposition entry 4
+- **Result**: applied: drafts/prices.yaml.
+
+### Incoming item · the reviewer pair
+of: review 3 line 6; disposition entry 4
+- **Result**: applied: `openspec/changes/change-measurement-report/model-roles.yaml` sets the planner role's default tier to claude-bridge/claude-opus-5-5 medium; design.md's Execution direction realisation names it, citing entry 4, with the owner's words unchanged. The layer is read at the tip of the branch, so its effect is checked after this route's commit.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design v1
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at b694d83b9.
+- **Result**: pass (yes): the corrections apply design decision 5 and the owner's execution direction; no decision changes.
+
+## Limitations
+Whether the owner wants the first isolated plan review repeated on medium is not settled here; it is asked at the next owner stop, with the recommendation to accept it.

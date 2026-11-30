@@ -39,7 +39,7 @@ Owner, 2026-11-30, at this change's meaning stop (change ledger entry 1, whose a
 
 Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
-Planner's realisation, adding nothing that binds beyond those words: planning on claude-bridge/claude-opus-5-5 low (role planner); the isolated plan review and the isolated delivery review on claude-bridge/claude-opus-5-5 medium, passed as an owner-named pair where the role would give another; any worker on claude-bridge/claude-sonnet-5-5 medium (role worker). No live model tests.
+Planner's realisation, adding nothing that binds beyond those words: planning on claude-bridge/claude-opus-5-5 low (role planner); the isolated plan review and the isolated delivery review on claude-bridge/claude-opus-5-5 medium, through this change's `model-roles.yaml` layer, which sets the planner role's default tier (the one `reviewer-dispatch` uses) to that pair, because the dispatch takes no named pair (change ledger entry 4, which quotes the same direction); the first isolated plan review ran on Opus 5.5 low before the layer existed; any worker on claude-bridge/claude-sonnet-5-5 medium (role worker). No live model tests.
 
 ## Effect envelope
 

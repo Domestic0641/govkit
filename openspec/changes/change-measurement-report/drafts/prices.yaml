@@ -21,6 +21,7 @@ models:
     output: 40
     cache-read: 0.20
     cache-write: 10
+  # Haiku 5.5: the lower tier, for prompts up to 100,000 tokens; longer prompts cost more and are not modelled.
   claude-haiku-5-5:
     input: 0.10
     output: 0.50
