@@ -89,3 +89,14 @@ result was recovered from the first reviewer's Pi session log.
   yes covers that push.
 - **Result:** no open finding after that correction, subject to the owner
   extending the archive waiver from 12 to the 15 retirement warnings.
+- **Owner waiver extended (2026-11-30, "Agree"):** the archive-warning
+  waiver now covers the 15 retirement warnings of the specs retired by
+  delta, in Plan Review and Change Complete. It lapses on any other warning
+  or any further change to the set of retired specs. Recorded as
+  **waived**, not passed.
+- **Acceptance preview:** Automated Evidence 1 is met now (waived warnings
+  only); 2 to 6 are produced by task groups 1, 3, 4, 5, 6, 7 and 8 as each
+  names; Human Acceptance 1 to 3 are owner stops at task 7.5, at completion
+  and cutover, and after real use. None is inferred.
+- **Stable.** Execution launch: owner yes ("Agree"), one executor session,
+  Sonnet 5.5 medium, cost cap $20.
