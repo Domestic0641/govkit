@@ -354,3 +354,81 @@ of: change › design v1
 
 ## Limitations
 The trace-row form for an added rule paragraph in rules.md is left to the executor to match its neighbours.
+
+---
+
+# 6 · review · review.planning / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.planning
+route: plan passed
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: the chain at plan commit d2efcd6aa; entries 3–5
+purpose: bounded re-review of the corrected plan before execution
+authority: owner: "Approve" (origin entry 1)
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: pass: five corrections close the findings; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded (set by disposition entry 4); baseline 9bfee469e, reviewed d2efcd6aa. Rechecked only what the correction touched: tasks preamble, 1.3, 2.1, 2.2, 3.1. Focused, as before. Round 2 of the current count.
+reviewed commit: d2efcd6aa250cb80bf4873083c946cf00e065576
+baseline: 9bfee469efe580cfc95c66cc5ed64cc5ebb6fac9
+
+## Isolation
+In context, by the presiding planner (a correction round; rule review.isolation). The planner is checking its own plan. No delivery exists.
+
+## Lines
+### objective-sound · intent
+of: idea › intent v1
+- **Step and product**: unchanged by the correction.
+- **Reference**: entry 3 line.
+- **Result**: pass
+
+### research-settled · research
+of: idea › research report 1–7
+- **Step and product**: unchanged.
+- **Reference**: entry 3 line.
+- **Result**: pass
+
+### solution-follows · proposal and design
+of: change › design v1
+- **Step and product**: proposal and design unchanged since approval except the Execution direction section ("none").
+- **Reference**: approval commit eeee01469.
+- **Result**: pass
+
+### done-items-reached · done items
+of: change › tasks v2
+- **Step and product**: done 1 (1.1, 2.2), done 2 (1.2), done 3 (1.3 with `claimed in evidence:` listing; 3.1 states how it is met). Snapshot limit stated openly.
+- **Reference**: intent done items; entry 3 lines 4–5.
+- **Result**: pass
+
+### plan-faithful · tasks
+of: change › tasks v2
+- **Step and product**: designPaths extended for both forms with fixtures; owned-file list in tasks completes design's list (design frozen); regenerated paths none; trace rows planned with grep proofs; `docs/` none. Execution direction none; no owner direction in disposition 4. No large test.
+- **Reference**: entry 3 lines 6–8; disposition 4.
+- **Result**: pass
+
+### envelope-and-sequence · envelope
+of: change › design v1
+- **Step and product**: added files (`change-place.mjs`, trace tables) are kit files directly related to the approved result; local effects only. Not a sequence item.
+- **Reference**: design Effect envelope; owner.authority "what an approval reaches".
+- **Result**: pass
+
+### execute-now-or-hold · execution
+of: entry 1
+- **Step and product**: no line open; the owner approved the meaning ("Approve") without "plan only"; findings fixed inside it.
+- **Reference**: origin entry 1.
+- **Result**: pass: execute now, apart (not a simple change: it had an isolated review).
+
+## Limitations
+design.md's file list still omits two files and mentions regenerated files; the tasks preamble records the correct list. Not live-checked: agent behaviour for the build.coding sentence (recorded as no behaviour change expected).
