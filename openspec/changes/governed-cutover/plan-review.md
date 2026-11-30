@@ -33,4 +33,16 @@ separate lane and the second revert that the confirmed meaning carried.
 
 ## Round 1, after Change Update
 
-(Practice archive and Stage 1 are recorded here after the correction.)
+- **Checkpoint:** `update:` commit `450d4a166`; strict validation valid.
+- **Practice archive:** `archive-warning`; the archive completes (18
+  requirements added, 1,027 removed). There are 12 warnings, one per
+  retired spec ("capability retired; deleted the main spec … declared by
+  retire_capabilities"), for exactly the 12 specs retired by delta, and no
+  other warning.
+- **Owner waiver (2026-11-30, "Approve both"):** the archive warning is
+  accepted for these 12 retirement warnings only, in Plan Review and Change
+  Complete. It lapses if any other warning appears or if the set of retired
+  specs changes. Recorded as **waived**, not passed.
+- **Stage 1 launch:** owner yes ("Approve both"): one isolated read-only
+  session, Fable 5.2 low, cost cap $3, coverage `new` (the plan has had no
+  Stage 1 yet).
