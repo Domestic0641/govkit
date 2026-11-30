@@ -752,6 +752,33 @@ await group(18, 'dirty at entry: the snapshot saves uncommitted work outside the
   return p;
 });
 
+// Group 19: change execution-guards-own-workers: the guards count only the change's own sessions, not the parent idea's.
+await group(19, 'own workers only: an idea worker is neither refused nor closed nor listed; a change worker and an unlabelled one still are', async () => {
+  const p = [], X = await imp('bin/lib/execute.mjs'), ES = await imp('bin/lib/execution-stop.mjs');
+  const fx = scratchExecution({tasks: SIX});
+  const IW = {reference: 'w-idea', profile: 'worker', unit: 'baseline-measurement', state: 'closed', label: {target: 'idea demo'}};
+  const CW = {reference: 'w-chg', profile: 'worker', unit: '1.2', state: 'closed', label: {target: 'change alpha'}};
+  const NW = {reference: 'w-none', profile: 'worker', unit: '1.2', state: 'closed', label: null};
+  // (a) the change worker is named, the idea worker is not
+  let m = X.unitFileMissing(fx.wt, 'alpha', [IW, CW]) ?? '';
+  expect(p, /unit 1\.2 \(worker session w-chg\)/.test(m) && !m.includes('baseline-measurement'), `(a) both workers: ${m}`);
+  // (b) the idea worker alone: no refusal from any of the three checks
+  expect(p, X.unitFileMissing(fx.wt, 'alpha', [IW]) === null, '(b) unitFileMissing refused the idea worker');
+  expect(p, AC.unitTakenCheck(fx.wt, 'alpha', [IW]) === null, '(b) unitTakenCheck refused the idea worker');
+  const t = AC.tasksDoneCheck(fx.wt, 'alpha', [IW]);
+  expect(p, !/baseline-measurement|w-idea/.test(t ?? ''), `(b) tasksDoneCheck: ${t}`);
+  // (c) a worker whose label cannot be read is still counted
+  m = X.unitFileMissing(fx.wt, 'alpha', [NW]) ?? '';
+  expect(p, /^unit-file-missing \(stop\): unit 1\.2 \(worker session w-none\)/.test(m), `(c) unlabelled worker: ${m}`);
+  // (d) execution-stop closes no idea session, and with only it live says nothing is executing
+  const closed = [], r = ES.executionStop({wt: fx.wt, name: 'alpha', disposition: '1', sessions: [{...IW, state: 'running'}], close: ref => { closed.push(ref); return {ok: true}; }});
+  expect(p, !closed.length && /no executor or worker session/.test(r.output ?? ''), `(d) execution-stop: ${r.output ?? r.refusal} closed ${JSON.stringify(closed)}`);
+  // (e) the run block does not list the idea worker
+  const b = X.executionBlock({repo: fx.repo, wt: fx.wt, name: 'alpha', tip: G(fx.wt, ['rev-parse', 'HEAD']).trim(), plan: fx.plan, env: fx.env, sessions: () => [IW, CW], recordOf: () => null});
+  expect(p, !b.includes('w-idea') && b.includes('w-chg'), '(e) the run block named the idea worker or missed the change worker');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

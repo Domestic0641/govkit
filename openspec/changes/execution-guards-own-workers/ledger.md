@@ -162,3 +162,177 @@ of: entry 3
 
 ## Limitations
 Not independent (same session); acceptable at Verification rigor per review.isolation.
+
+---
+
+# 4 · evidence · change.execute / pending
+
+entry: 4
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: blocked
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 1.1 done: `ownSessions` drops sessions whose label target is another target. The five guards apply it: unitFileMissing, executionB
+task: 1.1
+outcome: done
+
+## Number
+Done items 1 and 2 (cases a–c); done item 4 in part (unitTakenCheck filtered).
+
+## Claim
+`ownSessions` drops sessions whose label target is another target. The five guards apply it: unitFileMissing, executionBlock, unitTakenCheck, the `--done` apart lookup, and execution-stop (live list and refind). Idea workers are no longer refused, closed or listed. Change workers and unlabelled workers still are.
+
+## Command or observation
+`node .openspec-kit/bin/check-execute.mjs` (whole file). Control run: the filter body temporarily replaced with `return sessions;`, then restored.
+
+## Result
+Passed: 19 case groups, 0 problems, 42.1 s; group 17 is unchanged and passes. Control: group 19 failed with 5 problems, including (a) and (b) naming `unit baseline-measurement (worker session w-idea)`. That is the reported blocker, so the cases detect it. Supported within the fixture conditions.
+
+## Path or commit
+none (code in `.openspec-kit/bin/lib/execute.mjs`, `action.mjs`, `lib/execution-stop.mjs`, `check-execute.mjs`)
+
+## Limitation
+Case (d) covers execution-stop through `executionStop` with an idea worker as the only live session. The refind path is covered by the same filter call but has no separate case.
+
+## Verification
+pass: all of cases (a)–(e) are present and pass, the control shows they fail without the fix, and group 17 passes unchanged.
+
+---
+
+# 5 · evidence · change.execute / pending
+
+entry: 5
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: blocked
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: task 3.2 of tasks.md, its proof and the delivered work
+purpose: record task 3.2 as done, with its verification
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 3.2 done: With this kit, the unit guards of `tasks done` no longer refuse change-measurement-report for the idea worker 34ecf500 (
+task: 3.2
+outcome: done
+
+## Number
+Done item 3 (change-measurement-report gets past `tasks done`), checked read-only before integration; the owner sees the live result when that change resumes.
+
+## Claim
+With this kit, the unit guards of `tasks done` no longer refuse change-measurement-report for the idea worker 34ecf500 (label target `idea action-framework`, unit baseline-measurement).
+
+## Command or observation
+`node openspec/changes/execution-guards-own-workers/evidence/cmr-tasks-done.mjs`. `git status --porcelain` in the change-measurement-report worktree was hashed before and after; both hashes were d82dc83c…, so nothing was written.
+
+## Result
+Passed for the unit guards. `findSessions` returns 4 sessions, including the idea worker 34ecf500. `tasksDoneCheck` no longer returns `unit-file-missing` or `unit-taken-by-caller`; it reaches the next check, `no-tests-entry (retry-safe)`. That check belongs to change-measurement-report's own remaining step: drafting its tests entry before `tasks done`. Supported within this read-only run.
+
+## Path or commit
+`evidence/cmr-tasks-done.mjs`: the read-only script. `evidence/cmr-tasks-done.txt`: its output, showing the four sessions and the result.
+
+## Limitation
+The run used this worktree's kit, not change-measurement-report's own copy after the merge. Whether the full `tasks done` route goes through there also depends on that change's tests entry and its later checks, which this change does not touch.
+
+## Verification
+pass: the script matches task 3.2 and writes nothing; the output shows the blocker cause is gone.
+
+---
+
+# 6 · evidence · change.execute / pending
+
+entry: 6
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: blocked
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 3.1 done: Done 1 (an idea worker no longer refuses) and done 2 (a change's own worker with a missing unit is still refused) are sh
+task: 3.1
+outcome: done
+
+## Number
+Done items 1, 2 and 4.
+
+## Claim
+Done 1 (an idea worker no longer refuses) and done 2 (a change's own worker with a missing unit is still refused) are shown by task 1.1, cases (a)–(c), in evidence entry 4. Done 4 (the other callers): `unitTakenCheck`, the `--done` lookup, `executionBlock` and execution-stop are filtered (entry 4). Reviewer dispatch is not affected, because it does not call `findSessions`.
+
+## Command or observation
+`grep -c findSessions .openspec-kit/bin/reviewer-dispatch.mjs .openspec-kit/bin/lib/dispatch.mjs`
+
+## Result
+Passed: the grep prints `reviewer-dispatch.mjs:0` and `lib/dispatch.mjs:0`. Entry 4 records cases (a)–(e) passing, and a control run in which they fail without the filter.
+
+## Path or commit
+none
+
+## Limitation
+Done 3 is in entry 3.2's evidence, not here.
+
+## Verification
+pass: the mapping cites entry 4 and the grep output.
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: blocked
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: framework.md, card-weight.md, trace/table/actions.md
+purpose: apply task 2.1's verbatim wording
+authority: owner: "approve."
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: wording applied; check-framework fails: change.execute card 8 bytes over its 75,000 limit
+task: 2.1
+outcome: blocked
+
+## Number
+none (task 2.1 is a kit-text clarification)
+
+## Claim
+Task 2.1's two wording edits and its appended sentence, applied verbatim, pass `check-framework.mjs`.
+
+## Command or observation
+I applied the three edits to `.openspec-kit/framework.md`. `grep -c "worker session of this change"` prints 2. Then I ran `node .openspec-kit/bin/check-framework.mjs`. The same check passes with the edits stashed (0 FAIL).
+
+## Result
+Not verified; blocked. Two checks failed:
+1. Placement tables: `trace/table/actions.md` holds the old sentence verbatim. This is an in-method fixture correction (one `sed` line). It was applied, then restored, because its path is not in the plan's files.
+2. Budget: "change.execute: the card is 75008 bytes, over its limit of 75000". Before this change the card was 74,993 bytes, only 7 under the limit, and the plan's verbatim " of this change" adds 15.
+
+Fitting the card would need one of three things:
+- (a) different wording than task 2.1 fixes verbatim, which also changes its grep proof;
+- (b) cutting other approved text on the change.execute card;
+- (c) raising the card's limit in `docs/card-weight.md`, which was set by change `adopt-outcome-cards`.
+
+All three go beyond the plan, so this is a false plan assumption.
+Question for the owner (asked by planner session dfd97211): which way? My recommendation is (a): put the clarification only in the execution-stop paragraph, which is not on the change.execute card, and leave the `tasks done` bullet unchanged. That bullet's behaviour is already narrowed by the code. Option (a) also needs `trace/table/actions.md` added to the plan's files only if that bullet's wording changes.
+
+## Path or commit
+none. The framework.md edits are left uncommitted in the worktree. `trace/table/actions.md` was restored.
+
+## Limitation
+The other check-framework results were not affected; only these two FAIL lines differ from the stashed run.
+
+## Verification
+blocked: proof not met (check-framework fails on the card budget).
