@@ -720,3 +720,67 @@ Only the targeted checkers ran, per the test budget.
 
 ## Verification
 pass: all three commands exited cleanly on the final tree.
+
+---
+
+# 14 · review · review.delivery / pending
+
+entry: 14
+kind: review
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.delivery
+route: findings
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: the delivery at 1550143de against baseline d2efcd6aa; isolated reviewer c33aeb63
+purpose: review the first complete delivery against the plan, documents and done items
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: open: the printed restore command leaves the path unquoted; other steps pass
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v2; entries 7–13
+
+## Coverage and rigor
+First complete delivery: coverage new, so the whole delivery is in scope (8 kit files plus the ledger and tasks). Rigor Focused, as set for this change's plan. The change adds two refusals and a scope check to a kit execution helper. It is reversible, the checker fixtures prove it directly, and no security or permission factor applies. Round 1 of a new count (the first review of a complete delivery).
+reviewed commit: 1550143de3abad051d16511e0fa6ac2c25a47d50
+baseline: d2efcd6aa250cb80bf4873083c946cf00e065576
+
+## Isolation
+Isolated in review.worker (the first delivery review at rigor above Verification). The selection came from model-roles: the selected and requested pair was claude-bridge/claude-opus-5-5 low; the actual pair is unknown, since no independent source reports it. Reviewer c33aeb63, packet 2. Post-check: the repository is unchanged. Format problems: result items 5–8 name no step. Decision: usable, with those items taken as limitations below. Containment: read-only by provider configuration plus the post-check, not a sandbox. The presiding session did not execute the delivery (executor 3ca509af did).
+
+## Lines
+
+### review-delivery · implementation against tasks and design
+of: change › tasks v2; entries 7–13
+- **Step and product**: review-delivery; code, fixtures and evidence at 1550143de.
+- **Reference**: tasks v2, design (decisions 1–4, specification impact none), evidence entries 7–13.
+- **Result**: pass. All six tasks are ticked, and evidence entries 7–12 each verify one. `entrySnapshot`, `dirtCheck` and `scopeCheck`/`claimedInEvidence` in `execute.mjs`, the calls in `tick()` and `tasksDoneCheck`, and `designPaths` reading both forms all match the design. Two departures are recorded in entry 9 (an exemption for paths saved at entry and unchanged since, and the fixture edit). Both stay within decisions 3–4. `delivered-fixture.mjs` is claimed in evidence by the approved mechanism. The code follows the existing patterns. Check group 18 is a targeted fixture group, not a large test. The pre-integration check was not run.
+
+### review-delivery · restore command quoting
+of: change › tasks v2 task 1.2; entry 8
+- **Step and product**: review-delivery; `restoreCmd` at `.openspec-kit/bin/lib/execute.mjs:134`, at 1550143de.
+- **Reference**: task 1.2 and done item 2 (exact-path restore).
+- **Result**: open. Claim: `restoreCmd` prints `git cat-file blob <id> > <path>` and `rm <path>` with the path unquoted, so a saved path with spaces or shell metacharacters gives a command that writes or removes the wrong file. The refusal tells the executor to run that command. Evidence: the code (confirmed by the presiding session) and a fixture that covers only `b.txt`. Confidence: high that the defect exists, low to medium for frequency. Smallest remedy: single-quote the path in `restoreCmd`, escaping embedded quotes, and add one fixture path that contains a space. Affected surface: task 1.2, `dirtCheck`'s refusal text, done item 2.
+
+### documents-match-plan · delivered paragraphs and trace rows
+of: change › tasks v2 tasks 2.1–2.2; entries 10–11
+- **Step and product**: documents-match-plan; `framework.md` (change.execute bullet, build.coding paragraph) and the trace tables, at 1550143de.
+- **Reference**: the drafted texts in tasks 2.1–2.2 and the preamble's statement that there are no regenerated files and no docs.
+- **Result**: pass. Both paragraphs and both trace rows are delivered. The card bullet keeps the refusals, their classes, how to clear each, the snapshot limit and "never revert in bulk". Recorded divergences: "by its exact path" was dropped from the bullet for the size budget (the refusal message still says it), and the trace uses the "New text" form. Both keep the meaning. No omission was exposed.
+
+### outcome-evidenced · evidence per done item
+of: idea › intent v1; entries 7–13
+- **Step and product**: outcome-evidenced; evidence entries 7–13 against the intent's done items.
+- **Reference**: done items 1–3, the design, and dispositions 4 and 6.
+- **Result**: pass. Done 1: entries 7 and 11. Done 2: entry 8 (refusal, unchanged state, restore run through `sh`, then accepted). Done 3: entry 9 (`out-of-scope` at `--tick` and `tasks done`, plus the `claimed in evidence:` listing), met as an executor-clearable refusal as narrowed in entry 4. There is no overbuild, and the limits are stated (regular files only, snapshot at entry only, targeted checks only). The `build.coding` sentence is not claimed to change agent behaviour.
+
+## Limitations
+- The reviewer had no shell: it did not run the checkers or reproduce the passes in entries 7–13, and it read the changed surfaces instead of the diff.
+- The project's per-test criteria (`docs/testing.md`) were not read; test item (k) was judged only as "not a large test".
+- Done item 1 says agents record `git status` before rewriting many files. The delivered rule scopes rewrites, and the kit saves status once, at entry. The plan reviews (entries 3 and 6) accepted this mapping, so it is not reopened here; the owner should see it at acceptance.
+- Not examined: ignored files (excluded by `--exclude-standard`), symlinks and submodules (only regular files are saved), and the expiry of the saved blobs (a risk the design accepts).
