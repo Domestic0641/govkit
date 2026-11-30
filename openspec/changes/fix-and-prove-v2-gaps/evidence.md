@@ -695,3 +695,11 @@ No live run (owner direction, round 20); proof is no-model cases only.
 - **Finding:** no defect. The correction changes record layout only; accepted meaning, the evidence content and Human Acceptance 1 (`passed`, `findings.md` round 2) are unaffected and nothing is reopened.
 - **Limit:** the rehearsal file is outside the repository and was read, not reproduced; Change Complete reruns its own gate.
 - **Next:** return to Change Complete under the owner's "move them now and finish".
+
+## Change Complete: pre-archive gate passed (2026-11-30)
+
+- **Qualified:** accepted checkpoint **A** `ccf8b9cab9d0325f5a170164bd00a0c416556e7d`; reviewed delivery with the `outputs.diff` move `f868510c415adeaa923632415b1f2735f734e68a` (bounded review: no defect); target **T** `main` `410e73fb2620517d728499f4942a73bced372b16` (equal to the merge base); policy `balanced`; `openspec validate --strict` valid; tasks 44 of 44; no large test added.
+- **Origin item:** `roadmaps/action-framework/roadmap.md` item K3. Preparation-entry state: file identical to `main` (sha256 `4dd7f318543500cb1fc3e510dd9605c8cf91a177ceae95c9beb7a6e654dbabd3`). Edit unit: lines 2487 to 2490 (the whole Status item), replaced by `- **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).` After the rehearsal the file was restored with `git checkout` and its hash re-verified equal.
+- **Practice archive** (`--target-ref main --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md`, with the 37 source paths in `~/osgk-evidence/fix-and-prove-v2-gaps-complete/pe3.txt` as `--preserved-evidence`, including the six moved `evidence/round1-outputs/*/outputs.diff` files): `passed`; 179 whitespace findings, all `preserved-evidence`, none blocking; `specCombination` `passed` with no compared paths. Saved result: `~/osgk-evidence/fix-and-prove-v2-gaps-complete/rehearsal4.json`.
+- **integrationCheck:** `pass`, checked tree `41e7abf2d8309a725db222b9963d1e04eeafe30b`, **T** `410e73fb2620517d728499f4942a73bced372b16`, declaration from **T** digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
+- **Not done, by owner note:** no live run; no gc, prune or reflog expiry; `refs/original/...` untouched; roadmap reconciliation (findings 6 and 8) remains separate Roadmap Develop work.
