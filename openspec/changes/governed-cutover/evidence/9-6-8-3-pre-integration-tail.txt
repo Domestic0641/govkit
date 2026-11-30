@@ -1,0 +1,12 @@
+ok   execute     53.4 s
+ok   framework    2.7 s
+ok   interface  102.8 s
+ok   records     53.5 s
+ok   server       0.5 s
+ok   session    208.2 s
+ok   trace        0.6 s
+slowest units: complete:22 121.3 s, interface 102.8 s, complete:26 102.5 s, complete:12 74.5 s, complete:23 66.6 s
+total 335.9 s on 4 cores at load 5.12, no failures
+note: execute took 53.4 s in the parallel set (its 60 s limit is checked by "check-all execute" or a direct run)
+agents-block: the rule block, osgk and the extension file match the default branch, or what this kit renders at completion
+pre-integration check: mode=full base=242a3a03738c4210db3c211eab6dfcef2f439561 (no changed paths)
