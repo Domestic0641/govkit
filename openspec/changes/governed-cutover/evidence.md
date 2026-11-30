@@ -173,3 +173,13 @@ Verification, in a throwaway clone with the swap applied (`/tmp/t52`): `node scr
 ## 6.1 Spec deltas regenerated
 
 `gen-removed-deltas.mjs` and `gen-edited-deltas.mjs` rerun after 5.2: no file changed (deltas already current). `openspec validate governed-cutover --strict`: valid. Practice archive (`openspec-archive-rehearsal.mjs --target-ref origin/main --json`): `archive-warning` with 15 warnings, all 15 retirement warnings (the waived set).
+
+## 6.2 Document drafts (three Opus 5.5 medium work sessions, owner-approved)
+
+Sessions (work ids): `cutover-docs-a` (efb3c4aa), `cutover-docs-b` (90a1fdf8), `cutover-docs-c` (1d5406e8). Each ran the same-context rewrite and delivered a report listing sources read and confirming the rewrite.
+
+- (a) Written under `swap/files/`: `README.md`, `AGENTS.md` (introduction only), `docs/README.md`, `docs/documentation-map.md`, `docs/testing.md` (721 to 484 lines; holds the test-suite contract; `cutover-swap` added as a medium one-shot integration-tier test), `improvements/README.md`, `roadmaps/README.md`. Removed with reasons given in the session report: `docs/release-readiness.md`, `docs/toolkit-setup.md`, the README's v1 extension-development section, v1 rows of the docs index and map, v1-only sections of `docs/testing.md`, the active-packet rules of `improvements/README.md`.
+- (b) `swap/files/.openspec-kit/README.md` and the trace page note ("Reading old paths"). Flagged for later: `docs/test-environment.md` and `changing-the-kit.md` still describe the before-cutover state (outside 6.2); links into `roadmaps/action-framework-conversion/...` are for task 7.6.
+- (c) `swap/host-agents-before.md` (byte-identical copy) and `swap/host-agents-draft.md` (one passage changed: the Windows-host governed-plan paragraph now covers kit v2's effect envelope and keeps the v1 wording). Open point for the planner: keep v1 wording alongside v2 (others projects stay on v1) or drop it.
+
+Two conflicts found by session (a) and fixed by the executor: the staged `AGENTS.md` carried the v1 block (the swap strips v1's block before copying, so it would return); it now holds empty v2 markers that the block writer fills. The staged `roadmap-organization` test now allows `roadmaps/README.md`. Verified in a throwaway clone with the swap applied: no v1 marker, one v2 marker pair, the test passes, all relative links in the seven drafts and the kit README/trace page resolve from their final paths.
