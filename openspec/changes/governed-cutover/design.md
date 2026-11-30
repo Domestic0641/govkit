@@ -87,7 +87,7 @@ the change:
    3. tags the default branch's tip `v1-final` (D3, spec
       `governance-framework`);
    4. runs `./osgk integrate` with the reported paths, which publishes the
-      merge and the tag;
+      merge, then `git push origin v1-final` for the tag;
    5. writes its JSON result (each step's status, the tip, the merge, the
       tag and any cleanup assessment) to
       `~/.local/state/osgk/cutover/<operation id>.json`, and prints it.

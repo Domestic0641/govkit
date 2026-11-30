@@ -244,8 +244,9 @@ before the roadmaps are archived and before Change Review.
 
 ### Human Acceptance 2: the swap and the cutover
 
-The owner says yes to running the swap during completion (D1), after seeing
-the hash comparison with the rehearsal, and separately says yes to the
+The owner says yes to running the completion command (D1), which swaps,
+integrates and pushes the `v1-final` tag, after seeing the hash comparison
+with the rehearsal, and separately says yes to the
 cutover step in the main checkout (D3). After the cutover, the owner
 confirms the two commands' recorded results in the action-framework
 idea's research report. Timing: at completion, right after integration,

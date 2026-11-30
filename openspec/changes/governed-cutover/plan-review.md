@@ -71,3 +71,21 @@ result was recovered from the first reviewer's Pi session log.
 - **Owner waiver extended?** The round 1 waiver covered 12 retirement
   warnings; the owner's finding 3 decision makes them 15. Recorded here
   pending the owner's confirmation that the waiver covers the 15.
+
+## Round 2
+
+- **Entry / base:** after Change Update `5aa92dd0f`; base `main@206cf7970`; clean.
+- **Coverage / rigor:** `bounded` / Verification, context-integrated (the
+  round 1 corrections), in the presiding session.
+- **Checked:** each correction against its finding; stale counts and
+  wording (none left); links in the change folder (0 broken); strict
+  validation valid.
+- **Practice archive** (on `5aa92dd0f`): `archive-warning`; 19 added, 8
+  modified, 1,056 removed; 15 warnings, all retirement warnings for the 15
+  specs retired by delta.
+- **Newly exposed defect (one batch):** D1 said v1's `integrate` publishes
+  the tag; it pushes only the branch. Corrected: the completion command
+  pushes `v1-final` itself, and Human Acceptance 2 states that the owner's
+  yes covers that push.
+- **Result:** no open finding after that correction, subject to the owner
+  extending the archive waiver from 12 to the 15 retirement warnings.
