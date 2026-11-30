@@ -158,3 +158,70 @@ of: change › design v1; idea › sequence v4
 
 ## Limitations
 The reviewer had read-only file tools, no shell or git: it did not read the ideas branch, the diff since approval, or the check groups `session:1,3`, `session:5` and `interface:12,13`; the presiding session checked those in context (the groups exist in check-session.mjs and check-interface.mjs). The reviewer noted that Fable 5.2's cache-read price is 1/40 of its input price where the others are 1/20; the value is as research entry 5 read it from the source and was not re-read here.
+
+---
+
+# 4 · review disposition · review.dispose / correct plan
+
+entry: 4
+kind: review disposition
+record: change-ledger
+change: change-measurement-report
+action: review.dispose
+route: correct plan
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: review entry 3 lines 4, 5, 6; design.md decision 5 and Execution direction; tasks.md 1.3, 2.1, 4.1; drafts; .openspec-kit/config/model-roles.yaml; reviewer-dispatch.mjs
+purpose: dispose of the first plan review's three open lines before execution
+authority: owner: "approve." (origin entry 1); "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor."
+base: 2a6ef8ef36c3518bc6bf248286b9989b838b0d2e
+summary: three lines accepted as plan fidelity corrections; correct plan, bounded, round 1
+of: review 3 lines 4, 5, 6
+reach: plan
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+Round 1 of the count opened by the first plan review (entry 3). The limit was not reached; no owner stop.
+
+## Lines
+
+### The approval-stop count double-counts
+of: review 3 line 4
+- **Source**: review.planning step done-items-reached, isolated reviewer 015e6221.
+- **Assessment**: Verified. Task 1.3 counts every record entry whose `authority:` starts with `owner`; entries repeat an earlier approval (this ledger's entry 3 repeats entry 1's `owner: "approve."`; the archived guard-uncommitted-work-at-ticks ledger has `(origin entry 1)` and `(entry 15)` repeats), so the baseline comparison in task 4.1 would overstate stops and understate questions. Design decision 5 defines a stop as an owner answer in `## Owner answers` or an authority line, which implies one count per decision, not per entry. The task, not the design, is wrong. Affects done item 1's owner-involvement figure and its proof.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: an approval stop is one distinct owner decision for the target: the distinct quoted owner words across its `authority:` lines and `## Owner answers` items, where an authority that cites another entry, or repeats words already counted, is not counted again; task 1.3's proof adds a fixture in which two entries carry the same approval (count 1) and one `## Owner answers` item; task 4.1 compares on that definition; drafts/framework-measure.md's sentence says "a distinct owner decision".
+- **Affected surfaces and authority**: tasks.md 1.3 and 4.1; drafts/framework-measure.md. Rests on origin entry 1's approval; the design is unchanged.
+- **Sequence impact**: none.
+
+### The price draft lacks the Haiku tier comment
+of: review 3 line 5
+- **Source**: review.planning step plan-faithful.
+- **Assessment**: Verified: task 2.1 requires the comment, the draft has none.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: add the tier comment to the `claude-haiku-5-5` block of drafts/prices.yaml.
+- **Affected surfaces and authority**: drafts/prices.yaml. Origin entry 1's approval.
+- **Sequence impact**: none.
+
+### The reviewer ran on Opus 5.5 low, not medium
+of: review 3 line 6
+- **Source**: review.planning step envelope-and-sequence, raised by the presiding session from the dispatch report.
+- **Assessment**: Verified: the dispatch report shows "(claude-bridge/claude-opus-5-5 low)"; the kit roles file serves the `reviewer` workflow from the planner role (default Opus 5.5 low), and `reviewer-dispatch` passes no plan-review key. The owner's direction "opus medium as reviwer" is part of the approved Execution direction, so the delivery review would repeat the mismatch. A change layer `openspec/changes/change-measurement-report/model-roles.yaml` replacing the planner role's default tier with Opus 5.5 medium makes this change's isolated reviewers start on medium; it also raises the default of any later planner launch for this change, but the planner session already exists and planning is not relaunched, and the executor and workers use the worker role (Sonnet 5.5 medium, as directed), so no other directed pair changes. The isolated round-1 review stands as evidence: its findings are verified and corrected here; the correction's re-review is in context (`review.isolation`), in the presiding session on Opus 5.5 medium. Whether the owner wants the isolated plan review repeated on medium is the owner's to say; the planner recommends accepting it, and it is asked at the next owner stop.
+- **Disposition**: accepted (the change layer); the repeat question narrowed to an owner question at the next stop; the dispatch defect itself is another target's, noted as follow-up reviewer-pair-ignores-review-key for idea action-framework (unconfirmed).
+- **Class and reach**: fidelity; plan; change.write. Realization: write the change layer with the planner role's `default` tier `claude-bridge/claude-opus-5-5` medium, and name it in the plan as the realization of the owner's reviewer direction.
+- **Affected surfaces and authority**: openspec/changes/change-measurement-report/model-roles.yaml; tasks.md (a note under the execution notes); the delivery review's pair. Rests on the owner's quoted Execution direction.
+- **Sequence impact**: none.
+
+## Owner direction
+None during this correction. The authority quotes the Execution direction given at the meaning stop: "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor."
+
+## Route
+correct plan → change.write: all three lines reach the plan and keep the meaning, so the correction is bounded and automatic; the plan is then reviewed again in context. No live execution. No other open lines remain.
+
+## Limitations
+Fable 5.2's cache-read ratio (1/40 of input) was not re-read from the pricing source here; it is as research entry 5 recorded it. Whether `session start` honours a change layer at the tip of the change branch was read from lib/model-roles.mjs (line 55), not run.
+
+## Execution stop
+
+this session's own unit lever-assessment was executing here at 1a99f704e: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
