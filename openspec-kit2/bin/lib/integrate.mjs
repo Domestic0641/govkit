@@ -10,6 +10,7 @@ import {git, revParse, isAncestor, readAt, listAt} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
 import {qualifiedDefault, primaryOf, policyLine} from './project.mjs';
 import {integratedTree} from './integrated-tree.mjs';
+import {isEntryFile} from './entry-files.mjs';
 import {remoteTip, githubPolicy, guardedPush} from './publish.mjs';
 import {integratePaths} from './integrate-paths.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -18,7 +19,7 @@ export const SCHEMA = 'osgk-integrate/v2';
 const EXACT = /^[0-9a-f]{40}$/;
 const NAME = /^[a-z0-9][a-z0-9.-]*$/;
 const short = c => (c ?? 'none').slice(0, 9);
-const isLedger = p => /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
+const isLedger = p => isEntryFile(p) || /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
 const OPERATIONS = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply', 'BISECT_LOG'];
 const lines = s => (s ?? '').split('\n').filter(Boolean);
 

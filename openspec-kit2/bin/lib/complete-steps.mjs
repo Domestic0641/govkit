@@ -22,6 +22,7 @@ import {spawnSync} from 'node:child_process';
 import {notGitHub} from './publish.mjs';
 import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
 import {completionEntryAt} from './integrate.mjs';
+import {isEntryFile, regenerateEntryFiles} from './entry-files.mjs';
 
 export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -257,7 +258,7 @@ async function linksStep({repo, wt, name, defaultRef, env}) {
 }
 
 // ---- record-completion: drafts the completion entry from the outputs above.
-const isLedger = p => /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
+const isLedger = p => isEntryFile(p) || /^openspec\/changes\/(?:archive\/\d{4}-\d{2}-\d{2}-)?[a-z0-9][a-z0-9.-]*\/ledger\.md$/.test(p);
 export function checkedRecord(wt, name) {
   const p = Store.load(wt, name, 'practice'), c = p?.checked;
   if (!c) return {ok: false, why: 'no check record from links-and-integration-check in the store'};
@@ -317,6 +318,9 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session, session
     out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);
     return {ok: false, exit: 1, output: out.join('\n')};
   }
+  // The completion commit carries the entry files as the branch's kit renders them (a change that edits a rule updates the block).
+  const entry = regenerateEntryFiles(wt);
+  out.push(entry.skipped ? `entry files: not regenerated (${entry.skipped}).` : entry.changed.length ? `entry files regenerated from the branch's kit for the completion commit: ${entry.changed.join(', ')}.` : 'entry files: already as the branch\'s kit renders them.');
   out.push('follow-ups: none unconfirmed or open.', nextLine(name, 'record-completion'));
   return {ok: true, output: out.join('\n')};
 }
