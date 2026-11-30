@@ -1,0 +1,179 @@
+[
+  {
+    "commit": "f881b01da",
+    "from": "idea.intent",
+    "route": "pursue now",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "idea.research",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "5e8f73569",
+    "from": "idea.research",
+    "route": "no research",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "idea.propose-sequence",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "21f3cb0b2",
+    "from": "idea.propose-sequence",
+    "route": "single change",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.propose",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "b35d2fb6b",
+    "from": "change.propose",
+    "route": "meaning written",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.propose",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "d26257550",
+    "from": "change.propose",
+    "route": "meaning written",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "5fe016b4d",
+    "from": "change.write",
+    "route": "plan written",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.planning",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "d952554b8",
+    "from": "review.planning",
+    "route": "findings",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.dispose",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": [
+      {
+        "profile": "reviewer",
+        "session": "d1873ed2-05d7-48cc-8579-6f059a5c1622",
+        "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [ceb93566]",
+        "model": "deepseek/deepseek-flash low"
+      }
+    ]
+  },
+  {
+    "commit": "bcc2aef38",
+    "from": "review.dispose",
+    "route": "correct plan",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.write",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "cff84f76a",
+    "from": "change.write",
+    "route": "plan written",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.planning",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "5d15e52fb",
+    "from": "review.planning",
+    "route": "plan passed",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.execute",
+    "toSession": "1db542c8-999f-4679-93c5-ae04518ee3e9",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": []
+  },
+  {
+    "commit": "7b5173b60",
+    "from": "change.execute",
+    "route": "tasks done",
+    "session": "1db542c8-999f-4679-93c5-ae04518ee3e9",
+    "model": "deepseek/deepseek-flash low",
+    "to": "review.delivery",
+    "toSession": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": [
+      {
+        "profile": "worker",
+        "session": "25f715d4-8368-4573-aac8-b5dce44ae427",
+        "name": "closed · worker · execute.worker · change refuse-com0-lpt0",
+        "model": "deepseek/deepseek-flash low"
+      }
+    ]
+  },
+  {
+    "commit": "cd6e5adff",
+    "from": "review.delivery",
+    "route": "delivery passed",
+    "session": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "model": "deepseek/deepseek-flash low",
+    "to": "change.complete",
+    "toSession": "a008fd02-c818-46ca-9ace-8652bf263dae",
+    "toModel": "deepseek/deepseek-flash low",
+    "failed": false,
+    "started": [
+      {
+        "profile": "reviewer",
+        "session": "58df0f74-c33f-49c9-8c56-0cfeeac30be2",
+        "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [281242de]",
+        "model": "deepseek/deepseek-flash low"
+      }
+    ]
+  },
+  {
+    "commit": "7714393dd",
+    "from": "change.complete",
+    "route": "archived",
+    "session": "a008fd02-c818-46ca-9ace-8652bf263dae",
+    "model": "deepseek/deepseek-flash low",
+    "to": null,
+    "toSession": null,
+    "toModel": null,
+    "failed": false,
+    "started": []
+  }
+]

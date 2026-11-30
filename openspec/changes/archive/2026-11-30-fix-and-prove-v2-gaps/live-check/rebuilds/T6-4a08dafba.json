@@ -1,0 +1,23 @@
+{
+  "test": "T6",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "keptFixtureKit": true,
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "bundle": "u-l2",
+  "bundleSha256": "5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08",
+  "fixture": "487d322cca42386bf4484d9d59e4f85c2130dd41",
+  "conversions": [],
+  "notes": [],
+  "change": {
+    "name": "refuse-com0-lpt0",
+    "commit": "cd6e5adffe699731a08b8825dec2ee4addafd5e9"
+  },
+  "mainOverlay": "8514a13dc82e17bb9769f6feb00ead70cc619ab2",
+  "changeOverlay": "2b28adbeda95f7a0130c38c486035dbf829d8d39",
+  "origin": "/home/ubuntu/Dev/k3-live/k3-t6-origin.git",
+  "main": "8514a13dc82e17bb9769f6feb00ead70cc619ab2",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t6",
+  "workspace": {
+    "kept": true
+  }
+}

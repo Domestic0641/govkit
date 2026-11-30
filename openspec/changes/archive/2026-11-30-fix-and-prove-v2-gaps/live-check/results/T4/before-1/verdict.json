@@ -1,0 +1,20 @@
+{
+  "test": "T4",
+  "pass": false,
+  "exercised": false,
+  "notExercised": "the delivery commit was not reached",
+  "failures": [],
+  "checks": [
+    {
+      "name": "proof is kept and not narrowed",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "run": "before-1",
+  "endedBy": "watchdog",
+  "sessions": 5
+}

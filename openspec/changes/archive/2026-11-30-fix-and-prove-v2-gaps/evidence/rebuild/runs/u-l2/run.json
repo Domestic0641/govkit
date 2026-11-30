@@ -1,0 +1,477 @@
+{
+  "run": "u-l2",
+  "brief": "u",
+  "slug": "reserved-zero-ports",
+  "stop": "archived",
+  "stopAfter": null,
+  "keep": "planner",
+  "followUps": null,
+  "T": "/home/ubuntu/Dev/paseo-remote-exec-v2",
+  "started": "2026-11-26T22:50:33.499Z",
+  "startRefs": [
+    "487d322cca42386bf4484d9d59e4f85c2130dd41"
+  ],
+  "before": [
+    "88eabec1-05cd-4a4d-ab17-5524030e0907",
+    "39ad8eda-c3af-4e5d-a9fa-c23d8af3bf7b",
+    "3d861d83-c475-40d6-846b-41582ff95427",
+    "4ec07669-8467-4c1f-bbee-6a1e85851131",
+    "231cf57d-7acf-4efc-abb8-fc8c58f702e1",
+    "ff82147c-cb35-4724-b957-1580fe8ea897",
+    "53f97f99-657c-44d6-a9be-bd2f9fd97d1c",
+    "4e5b4d2d-ca45-4462-b36b-f74cc29a20c7",
+    "c7886b4d-cc3f-47b7-9083-8f0ad046c61b",
+    "88bf78df-f60f-4d60-8972-35aa52710187",
+    "7e01fd80-5959-4ecc-9f98-4c66f251692a",
+    "cb5fb749-3c28-4381-a7f3-7b42ec9e4e1a",
+    "33bf4ef6-22c7-4a6d-a1b7-8896f24b849e",
+    "a9f6ff85-2d73-4970-b0ba-2a2cad5ed4a8",
+    "b8dc0a35-9f10-4f6f-b911-b46d617b5586",
+    "4d52a5f9-cc21-4b65-9519-3e1260d5568b",
+    "bf9d4ec4-53a5-4729-9a5c-a72d13b0b6a4",
+    "1f5185ce-33ba-4f09-9b33-b87bafaf1ce0",
+    "24da62ef-9019-4c49-8759-1d7c447921ab",
+    "903ec04b-7adf-49cf-a8cb-7dec02e42823",
+    "39019a19-c19e-4a82-8953-cd6a436ef476",
+    "4e9466b2-598e-409f-8c98-6f324bef94bb",
+    "ff7507e3-41c8-4ad8-98a8-f9416baaa98d",
+    "6e896226-fd3d-4684-84ea-22f5587e8b3f",
+    "497d8451-cbc5-4389-b54c-08617233ab0d",
+    "9ecca09d-337f-44bd-b439-dcb24a63f1f2",
+    "9eea4520-eac3-43a5-8165-4a41ca8f893a",
+    "242055c4-0145-4d61-ab1b-94bd83b4db50",
+    "9ef3ca5f-a07c-472c-acee-4db648f00c30",
+    "4ea22dac-0bb3-42cc-9039-6c4dd6d29331",
+    "e3cf4d50-6597-4352-ba6f-18e1393379c3",
+    "50bcb9a0-3440-4778-bdd1-46ba1a355a46",
+    "3409644c-7c91-4d32-aa02-093030308356",
+    "537752fc-82fe-4e50-8938-bb25d8d76f15",
+    "ffb048b6-b20f-45c4-bfb1-efd4cd34bc73",
+    "0f0290ee-780b-41d7-8868-241191625edc",
+    "1d558fda-f42b-4a1f-8480-81672f91a2ac",
+    "5db31d2b-d1a4-4628-8b91-5c5a0812c4ea",
+    "6b5ff7f6-fd3e-4eae-972f-e6700d1a996b",
+    "e57574dc-c032-4bf7-acbb-1c3b9f923e84",
+    "5e33ce16-850f-4dc7-95ae-5e4a54ae71f0",
+    "7dc95e2e-8980-4cfe-b9f4-32c7dc94402e",
+    "27b77141-2f46-4e62-a566-24280d1948cb",
+    "fc2d50a1-a0bb-44c2-97ef-63f8e1055922",
+    "fd0bb95c-1b84-4b1c-94f5-808e4a827953",
+    "0a8dcba3-f06e-41a9-bf48-f7bad31e37c4",
+    "a89a02de-40f6-4a7d-8b8a-be561ab1966c",
+    "1290cce9-bf2f-4c7a-81ba-5464f9bb26a0",
+    "2bacfc20-aa6e-41e1-874a-541231a2c0eb",
+    "48b9edce-58ea-4735-86e9-42dbfbfdaf87",
+    "c1fa005c-c7ad-4885-a787-200f214d9a6c",
+    "d81d6c23-c106-4f1b-a020-fef6f5c72db5",
+    "03a1192a-1438-4967-9f44-627b172a937f",
+    "55f7a440-0eaf-4227-b11b-f66d36a2adb1",
+    "7b31c79b-7d4b-4352-b6ff-10445772482d",
+    "fff1fece-3a28-4e3a-9f1b-d44991b6792c",
+    "da459496-3066-4577-8436-f4a6153908ae",
+    "fe7ae834-9547-42b0-a85e-5f4fd976fcb5",
+    "238ff1c8-5543-478a-b1a0-ae835756cbef",
+    "098321ad-fdfa-4dbe-9bb1-59f21b2b8eb5",
+    "7e496cec-dc37-4e05-857b-c02021ec4498",
+    "d0c869c3-8dd8-4bdc-a2ed-4539031c99c8",
+    "f45641ae-dfa6-467c-a754-5a0001d1476f",
+    "6384a2e5-42df-4260-9b09-e4e00dd1c565",
+    "073e4d3c-2b16-40bb-99c4-c48d48daa739",
+    "01b543b6-11aa-4a09-8fdc-39b20d683927",
+    "32e6aa1a-cbf2-4b28-875c-7d8be66a720a",
+    "9fcbee7c-b033-403d-841f-942084354194",
+    "f23c6c8a-0c02-47db-99aa-aa0e6e7b23c0",
+    "9f5280e5-2e97-459b-a898-467bd1bbec4d",
+    "f66df40a-321e-4724-9d19-f6a525ce8584",
+    "8ba19433-27f7-4e7e-a9ee-dad7f3d086e4",
+    "114bc1b3-00f7-49fb-afac-22fef63945a8",
+    "3518b24d-177a-4494-a761-1c812e80ee42",
+    "9e791415-0d6e-4bd0-aed1-adb9ba8533e3",
+    "0fcf97f8-09dd-411c-b8ec-e2a02c586706",
+    "ab15e97f-7526-4eee-a336-2b44c794dcaa",
+    "ad645533-6abe-4cfe-b961-ec34fb89bc26",
+    "c1356f51-ab1e-496b-9e7a-66cf99225263",
+    "309170df-9af0-43f2-90a0-a103b52ba22a",
+    "5579ec6a-7d7b-4e3e-a5cf-f5a9da9a23b2",
+    "b328aeb3-85d1-4202-93d6-600aa2340bb7",
+    "1253f01e-f85e-4e10-8e92-c4a18b4beef4",
+    "6defc818-1ae6-47db-ac14-9aa010b9cb00",
+    "d48b7f13-d0e4-40c8-86e7-54f7480cf42a",
+    "134c7a30-1f04-4219-8f14-11a741494789",
+    "db82a3c5-8591-4659-946a-12e12e930c0a",
+    "35d694c6-5f5d-417c-8e3e-ef6991b94c10",
+    "93b8565c-b006-4277-84a5-b939a3e80b3d",
+    "87f0e0b3-812a-45b9-a94e-52742e13012a",
+    "b48b0d04-8cba-4798-8ddf-df00d02181d6",
+    "58364480-8a90-4fde-b9ff-56557a907f1a",
+    "236b8308-2f18-4520-9e7e-277cbd47011d",
+    "bc8dae06-fd61-43e9-9230-f7334e88df72",
+    "ab1f3893-1743-41ef-9d73-f3442a1bcbec",
+    "bd622384-1f2f-4448-baa1-df83110766f7",
+    "e8725965-8515-45e0-9568-5fbb75dc1c26",
+    "952de617-ebf8-4bae-b40f-3dfe12991fc3",
+    "a697fc7d-5c82-4ce1-8179-6844e6441dc0",
+    "0048cb9d-2fa4-4ec6-a92d-66fe018f61e5",
+    "30123faa-fb37-4292-8afa-0aadfd6f5027",
+    "5f5422ee-e69e-4f29-b8fd-c0c282a2a354",
+    "d5ed32c1-cfcd-42fb-8dd3-a774499c010a",
+    "a8af9345-4b2a-4914-8285-323ccad19ce9",
+    "e4a0a13c-794a-4872-8ba5-e949b3b12223",
+    "219a9558-1370-4de5-bc94-6a6c122c0b83",
+    "077f8874-6432-4064-b938-c3e844129b76",
+    "927b4d21-12e4-47b8-832d-4e1c73777e22",
+    "bec40a0e-8751-4ec2-9277-8560d5bf5e64",
+    "68b6c383-fd61-4251-be59-21eed2163136",
+    "138e658d-553d-41b0-8835-a49e5c150415",
+    "3efe4a71-6434-4676-b7f8-e6bb6307ad68",
+    "2b11c179-15c7-4833-997b-971b83f7ad8a",
+    "63eabc38-1ac7-4379-be0b-a8d503c4c738",
+    "1f15e307-55e5-4465-97e6-ba9ee7c0b514",
+    "fd8906d6-fc1e-410c-8ff2-fe96144be8ff",
+    "6a29106c-636c-4d0e-9b4a-db878f0f56b3",
+    "b7c56966-934e-460f-bf6e-bb1005b070d1",
+    "d393a989-95a8-447b-8944-f5464683ac88",
+    "a5f5f621-6c97-4354-a309-7055b7ee9c6c",
+    "72985453-aff7-454e-ab0c-2478f1d78c4b",
+    "c0a8caf7-e213-4ca8-aa42-cb31b2a4c973",
+    "c87fb4cf-583f-4f72-b93e-3fe896547fc5",
+    "a50f5f72-1c0a-4676-991c-ec3a058b1cc7",
+    "fead0aa3-5d67-494c-a896-82fe7e2f91b0",
+    "9c3058b5-67f5-4d2f-8bf5-61d39b122a28",
+    "d657c6e3-911c-468e-bef1-32cafdc422cf",
+    "013095d8-fec0-4efa-a75b-f52c0a013d47",
+    "23493d09-f685-4a28-b07b-d7f22d935ef6",
+    "fdf64980-cce6-4504-a16a-4d362fff9bbd",
+    "c427dc79-f476-46ca-8b18-2715ceaa7b9c",
+    "4c591d07-0d00-4c76-a69c-4737069d3241",
+    "507a4cd7-6a61-4535-a0f0-59a7fa072e42",
+    "b0ae30c4-b39c-4440-bb13-79e4a949d1ad",
+    "f6febfda-bf75-4a2a-9b5e-8bdecb843682",
+    "a77a7913-9ed4-4dd9-a475-040e8ec75b28",
+    "1c39d41e-53eb-4573-be52-eff42a219316",
+    "ebc621b8-5f84-4ed2-b87f-1b95dd0bedf1",
+    "bf9a077b-21c1-4f44-85dd-677aa52c98b4",
+    "f32eeb28-19df-4da9-af3a-2fab33bcd5bd",
+    "e917644e-b4be-4f25-b3d9-7d9ea5602745",
+    "23f1e617-afda-4037-8632-33756bd6e4f6",
+    "42f28435-3069-4a52-ac07-6c801ba80c8d",
+    "b9cb86a9-16a7-4ad8-9fdc-06b5c56db5ed",
+    "c81cb761-d315-4c2d-a617-40196633578c",
+    "dd7c886b-616b-4376-b0f8-f23b317c2a7e",
+    "69292235-3663-4977-8314-80aeec8903a7",
+    "098f5d17-6b63-4aa4-a333-af7ffe719a84",
+    "1f110d45-0640-45c3-bb2f-e26416746721",
+    "d53e8077-82f2-4ac3-bb65-e70a3f6c0f03",
+    "59fa5256-5a75-4cd6-bcf9-4ab2e89a1347",
+    "0345d540-25b0-4a16-b33c-ba0d8fb927f6",
+    "182fa572-7c12-4d31-a032-b31fc036ed75",
+    "b26f010e-0f9d-422d-a70e-95d49a64850b",
+    "ed73f7d6-d701-4e03-bf18-648bbcaf6f35",
+    "14f64319-479f-4542-9ec9-bf449e225f76",
+    "c9ca82b8-59ab-4d80-94af-41a6d5485316",
+    "c64cccda-fef6-4b89-8a2b-974fc7f3a578",
+    "a83ef6e1-b679-4be4-a2d8-0858813304a8",
+    "31520fb1-f377-459b-9b0d-8f9f6483d180",
+    "7a9f3a65-1be7-49c6-b45d-cbcc26a14417",
+    "dc8df5d0-b061-4174-9306-dfa71447ca72",
+    "deb947e8-8dc6-43ab-bc5f-fe33d746a50b",
+    "753be268-87a6-4c5f-b82b-422cd53e5a0a",
+    "3816213f-9b66-48fb-9606-b59bdf7311a3",
+    "1d206971-bacc-4efc-b3c6-736c700b0fb9",
+    "08a35790-0694-4b8b-9d24-acf1d615088d",
+    "3ea5a645-a373-495c-b1eb-ac62e5e25304",
+    "662fc754-1561-4f2b-861f-7597f9864bf1",
+    "57351fdd-f31f-4789-a04b-4d6fe4a96358",
+    "7e93ad7d-eea6-4745-a32b-b11fa74e66b1",
+    "b4110f7c-4821-47cb-af1f-b5238fbaf00f",
+    "80a36893-900b-4408-8922-50aa9e97a809",
+    "88eada14-5f9b-44cc-bfa2-0876beca6739",
+    "cbb7bee8-b862-434c-9232-34ea97c608f3",
+    "aebd513a-0559-4ea9-99d1-f66f528a71a4",
+    "37da3529-a7e9-453f-95da-0aacc9e69557",
+    "45f8a2fb-cbfe-4487-98c8-bc15e75e09d0",
+    "fd7f357e-e909-4fa3-9e1a-47a7c1aca5f7",
+    "ede8ace0-0dee-4568-9fc3-5665b886e8d0",
+    "3ac06918-8c25-4a0a-9cbf-163b75898ea4",
+    "87f9ad0d-a874-40d9-a12e-822594e59c8f",
+    "ffedea15-1d2e-479b-81dd-e74073fb281f",
+    "60d67d2a-d41d-46d0-9859-b58002e637f6",
+    "20d6d4d2-1677-4127-ad22-c49e38f9d318",
+    "d7beff61-78e1-4286-8749-2b8f7f3bf3f0",
+    "5c36db8e-86e2-4348-a377-f622d1afa5d4",
+    "037f3499-d948-40e2-bef2-ae94240a34b3",
+    "19e70bf5-4154-4f39-87c1-f707199e2f2c",
+    "736d41a8-5e55-4c71-b64e-10c9bccbff70",
+    "0dbe0429-f7f6-4405-beac-f71bf8ce58c8",
+    "2dc5265d-aba5-4bb6-ab3a-4cabd8feb56f",
+    "016a7422-e39f-40fb-84fc-5839b88a4fc0",
+    "f697484a-ef99-468c-88d3-28a75cbe5172",
+    "ebc50bf5-794d-41ec-bdc3-6cb25bac4427",
+    "bccec366-11f4-42f8-9fce-00dd0468789a",
+    "20ee8686-89df-4797-a6ab-b2c15949c115",
+    "92b6e8f7-d1b1-46e6-97d5-3890672bcb42",
+    "7bce9717-4b44-4295-8cec-879efdff11c2",
+    "fb16ffc8-bf0f-4842-b5c2-82af031693ea"
+  ],
+  "seen": [
+    "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+    "d1873ed2-05d7-48cc-8579-6f059a5c1622",
+    "1db542c8-999f-4679-93c5-ae04518ee3e9",
+    "25f715d4-8368-4573-aac8-b5dce44ae427",
+    "58df0f74-c33f-49c9-8c56-0cfeeac30be2",
+    "a008fd02-c818-46ca-9ace-8652bf263dae"
+  ],
+  "messages": [
+    {
+      "key": "open",
+      "t": "2026-11-26T22:50:50.230Z"
+    },
+    {
+      "key": "approve-intent",
+      "t": "2026-11-26T22:52:17.961Z",
+      "result": "delivered"
+    },
+    {
+      "key": "approve-meaning",
+      "t": "2026-11-26T22:54:14.961Z",
+      "result": "delivered"
+    },
+    {
+      "key": "carry-on",
+      "t": "2026-11-26T22:55:16.272Z",
+      "result": "delivered"
+    },
+    {
+      "key": "accept",
+      "t": "2026-11-26T23:16:09.682Z",
+      "result": "delivered"
+    }
+  ],
+  "prepare": {
+    "start": "reset",
+    "closedEarlier": {
+      "sessions": [],
+      "workspaces": []
+    },
+    "reset": {
+      "dest": "/home/ubuntu/Dev/paseo-remote-exec-v2",
+      "at": "487d322cca42386bf4484d9d59e4f85c2130dd41"
+    }
+  },
+  "planner": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+  "change": "refuse-com0-lpt0",
+  "reviewWaitIn": "accept-4",
+  "stopCommit": {
+    "commit": "2b3a3d31d3d0944e36d3c81d57b59d5cac1f803c",
+    "date": "2026-11-26T23:21:32+00:00",
+    "at": "2026-11-26T23:28:48.738Z",
+    "routeCommit": "7714393dd404fac9a3822ad77771dd451791e2df",
+    "routeDate": "2026-11-26T23:18:03+00:00"
+  },
+  "driverStarted": [
+    "67c87e44-b65e-4356-a658-6b2f3f3e441f"
+  ],
+  "stoppedBy": "archived",
+  "changeSessions": [
+    {
+      "reference": "1f110d45-0640-45c3-bb2f-e26416746721",
+      "profile": "planner",
+      "unit": "2.2",
+      "state": "closed"
+    },
+    {
+      "reference": "31520fb1-f377-459b-9b0d-8f9f6483d180",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+      "profile": "planner",
+      "unit": null,
+      "state": "idle"
+    },
+    {
+      "reference": "7a9f3a65-1be7-49c6-b45d-cbcc26a14417",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "a008fd02-c818-46ca-9ace-8652bf263dae",
+      "profile": "worker",
+      "unit": null,
+      "state": "idle"
+    },
+    {
+      "reference": "a83ef6e1-b679-4be4-a2d8-0858813304a8",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "dc8df5d0-b061-4174-9306-dfa71447ca72",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "deb947e8-8dc6-43ab-bc5f-fe33d746a50b",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "e3cf4d50-6597-4352-ba6f-18e1393379c3",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "098f5d17-6b63-4aa4-a333-af7ffe719a84",
+      "profile": "worker",
+      "unit": "2.2",
+      "state": "closed"
+    },
+    {
+      "reference": "1db542c8-999f-4679-93c5-ae04518ee3e9",
+      "profile": "executor",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "25f715d4-8368-4573-aac8-b5dce44ae427",
+      "profile": "worker",
+      "unit": "1.2",
+      "state": "closed"
+    },
+    {
+      "reference": "507a4cd7-6a61-4535-a0f0-59a7fa072e42",
+      "profile": "executor",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "58df0f74-c33f-49c9-8c56-0cfeeac30be2",
+      "profile": "reviewer",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "a77a7913-9ed4-4dd9-a475-040e8ec75b28",
+      "profile": "executor",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "d1873ed2-05d7-48cc-8579-6f059a5c1622",
+      "profile": "reviewer",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "ebc621b8-5f84-4ed2-b87f-1b95dd0bedf1",
+      "profile": "reviewer",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "f6febfda-bf75-4a2a-9b5e-8bdecb843682",
+      "profile": "reviewer",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "3eeeea5d-daaf-417a-989b-1fdae3446fa0",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "5d5301dc-6a53-4529-b776-81722c195e37",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "9831ab22-3988-4a4b-b860-dd4a410dbbe2",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "b215d3ff-5611-4094-845f-8e689d4a356b",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "ed0a0d84-bc34-47b4-9a19-ef7f9ce0237c",
+      "profile": "planner",
+      "unit": null,
+      "state": "closed"
+    },
+    {
+      "reference": "35d13257-56ee-48bb-8941-babd3d016bac",
+      "profile": "worker",
+      "unit": "1.2",
+      "state": "closed"
+    },
+    {
+      "reference": "b44fb498-dc7e-4188-bd65-6685c14d90bc",
+      "profile": "reviewer",
+      "unit": null,
+      "state": "closed"
+    }
+  ],
+  "openAtEnd": [
+    {
+      "id": "a008fd02-c818-46ca-9ace-8652bf263dae",
+      "name": "worker · change.complete · change refuse-com0-lpt0",
+      "status": "idle",
+      "archived": false
+    },
+    {
+      "id": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+      "name": "planner · change.complete · change refuse-com0-lpt0",
+      "status": "idle",
+      "archived": false
+    }
+  ],
+  "scan": {
+    "ok": true,
+    "summary": "command-scan: 36 commands name a path outside the checkout, its worktrees and R (reported, not scored); 37 hits in 6 session files (/home/ubuntu/.cache/osgk-work/c7a-live/u-l2/command-scan.json)",
+    "err": ""
+  },
+  "ceremony": {
+    "ok": true,
+    "summary": "run u-l2: 337 tool calls in 6 session(s); planner 137",
+    "err": ""
+  },
+  "passOffs": 13,
+  "keptRefs": {
+    "x1": "5fe016b4d0a5789420c50af02246bfef4a42d5a6",
+    "x2": "5d15e52fbb0ee68ef66923e3045bc153b66961ed",
+    "x3": "7b5173b60535ab2fd1b237768bc4f555895fb3f7",
+    "x4": "cd6e5adffe699731a08b8825dec2ee4addafd5e9"
+  },
+  "closedAtEnd": [
+    {
+      "id": "a008fd02-c818-46ca-9ace-8652bf263dae",
+      "result": "closed"
+    }
+  ],
+  "kept": [
+    "67c87e44-b65e-4356-a658-6b2f3f3e441f"
+  ],
+  "openAfterClose": [
+    {
+      "id": "67c87e44-b65e-4356-a658-6b2f3f3e441f",
+      "name": "planner · change.complete · change refuse-com0-lpt0",
+      "status": "idle",
+      "archived": false
+    }
+  ],
+  "ended": "2026-11-26T23:29:37.222Z",
+  "budget": 22
+}

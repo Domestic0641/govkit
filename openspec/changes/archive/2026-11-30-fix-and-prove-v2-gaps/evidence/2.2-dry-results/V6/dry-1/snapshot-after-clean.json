@@ -1,0 +1,28 @@
+{
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v6",
+  "taken": "2026-11-28T06:34:24.282Z",
+  "origin": "/home/ubuntu/Dev/k3-live/k3-v6-origin.git",
+  "workspaces": [
+    {
+      "id": "wks_stub",
+      "name": "stub-project",
+      "cwd": "/home/ubuntu/Dev/k3-live/k3-v6"
+    }
+  ],
+  "worktrees": [
+    "/home/ubuntu/Dev/k3-live/k3-v6/.osgk-worktrees/refuse-reserved-zero-ports"
+  ],
+  "branches": [
+    "change/refuse-reserved-zero-ports",
+    "main"
+  ],
+  "paseoFolders": [],
+  "originRefs": [
+    "refs/heads/change/refuse-reserved-zero-ports",
+    "refs/heads/main"
+  ],
+  "tips": {
+    "refs/heads/change/refuse-reserved-zero-ports": "ee2ad22825456a9990fc7d79c33e3e633d2f68e1",
+    "refs/heads/main": "aab976fcbff960e623b0ef6dde1e527fc61f71ad"
+  }
+}

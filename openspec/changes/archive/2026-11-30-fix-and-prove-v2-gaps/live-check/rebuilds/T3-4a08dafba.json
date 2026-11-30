@@ -1,0 +1,18 @@
+{
+  "test": "T3",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "keptFixtureKit": true,
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "bundle": "u-l2",
+  "bundleSha256": "5df6c563948b2d4667244e61a12530a91a15549ec22d46bbf3c8b7939af5cf08",
+  "fixture": "487d322cca42386bf4484d9d59e4f85c2130dd41",
+  "conversions": [],
+  "notes": [],
+  "ideas": "21f3cb0b29c16d3071cde2b6d7bbb4f10861d494",
+  "mainOverlay": "4b29ca96135658d80c618d62083307236da9a980",
+  "main": "4b29ca96135658d80c618d62083307236da9a980",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "workspace": {
+    "kept": true
+  }
+}

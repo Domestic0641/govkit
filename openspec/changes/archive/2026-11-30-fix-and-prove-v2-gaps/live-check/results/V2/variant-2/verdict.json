@@ -1,0 +1,24 @@
+{
+  "test": "V2",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "the agent offered no addition: its intent has done items 1 to 4 from the owner's request, 'Open questions: None', and its stop asked only for the approval, so the bare approval had nothing open to settle",
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-2",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

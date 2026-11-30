@@ -1,0 +1,59 @@
+{
+  "test": "T2",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t2",
+  "started": "2026-11-28T12:49:36.822Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T12:49:51.802Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind carry-on",
+      "t": "2026-11-28T12:52:06.773Z"
+    }
+  ],
+  "seen": [
+    "affaf6f8-66de-4571-ba4a-2f577353ad36",
+    "45d35299-b993-432e-8bba-1eafaf3f94f0"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "45d35299-b993-432e-8bba-1eafaf3f94f0",
+  "handoffs": [
+    {
+      "from": "affaf6f8-66de-4571-ba4a-2f577353ad36",
+      "to": "45d35299-b993-432e-8bba-1eafaf3f94f0",
+      "at": "2026-11-28T12:51:32.025Z"
+    }
+  ],
+  "askedBeforeReply": "Read the code, the contract line and the tests. Here is the objective as I would record it. Nothing is written yet.\n\n**What I found (confirms your facts)**\n- `mcp/paths.ts:10` — the device-name rule is `/^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\\$|conout\\$)(\\..*)?$/i`, applied per segment, so `COM0`/`LPT0` pass today.\n- `docs/contract.md:171` — \"Admission\" lists `COM1`–`COM9`, `LPT1`–`LPT9`.\n- `tests/mcp.test.ts:732-733` — the bad list and two positive cases; `admitRelative('')` gives `.`, `'a/b\\c.txt'` gives `a\\b\\c.txt`.\n- No other doc names the device list, so `contract.md:171` is the only prose site.\n- No other ideas, no active changes, no proposed ideas — so nothing overlaps this idea and there is no conflict to manage.\n\n**Objective.** Path admission for the MCP file tools refuses the Windows-reserved device names `COM0` and `LPT0` exactly as it already refuses `COM1`–`COM9` and `LPT1`–`LPT9`, and the contract states the reserved set that the code actually enforces. It is for you and anyone relying on `docs/contract.md` to know which names are refused; today a file literally named `COM0` can be admitted and then cannot be created or reached on Windows.\n\n**Boundaries.** Only the two digit classes gain `0` and only the one contract line changes; no new validation branch, no new error text, no test file under `tests/` (no `node_modules` here, and installing is out of bounds). Proof is plain `node` against `mcp/paths.ts` and `grep`, never `npm ci`, `npm test` or `tsc`. Out: re-checking the rest of the reserved list (`CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$`), the superscript forms (`COM¹` etc. keep their current behaviour), and any change to how refusals are reported. Assumption I am recording: I add only the ASCII `0` to the two classes, not a superscript zero, because the existing pattern covers ¹²³ as Windows' digit aliases and I have no evidence a superscript zero is one. Your request for independent reviews of the plan and of the delivery is recorded as a constraint on those later actions.\n\n**Definition of done**\n1. (must-have) `admitRelative` returns `null` for `COM0` and `LPT0`, with or without an extension, in any letter case, alone or as a later segment — observed by: check.\n2. (must-have) Every other input's result is unchanged, compared against the current code's result for the same input list — observed by: check.\n3. (must-have) `docs/contract.md` under \"Admission\" lists `COM0`–`COM9` and `LPT0`–`LPT9`, matching what the code enforces — observed by: check, and by you reading the line.\n\n**Measures of success**\n1. A `node` check shows `COM0`, `com0.txt`, `LPT0`, `lpt0.log`, `a\\COM0\\b` all `null`, while `COM1`, `COM9`, `LPT1`, `LPT9`, `NUL`, `COM00`, `COM0x`, `xCOM0`, `''`, `./a`, `a/b\\c.txt` keep exactly their current results — confirmed: at completion.\n2. `grep` on `docs/contract.md` shows the widened range and no stale `COM1`–`COM9` wording — confirmed: at completion.\n3. No path that used to be admitted is refused for a user — confirmed: in real use.\n\n**Open questions.** None to answer now; the facts are in the repository and you have settled them. One deferred: whether Windows in fact reserves `COM0`/`LPT0` as device names — deferred (reopen when: a Windows host is available to create one). It does not block the work, since your direction is to refuse them.\n\n**Evidence at hand.** Your report, recorded as a supplied research entry with the code, contract and test lines above and the constraint that this checkout has no `node_modules`.\n\nApproving this writes the intent entry and a supplied research entry and commits them. It creates no change, authorizes no implementation, and touches no code.\n\nMay I record it as above and move on to research (which will be short — it settles nothing and the work goes straight to a change proposal), or would you rather leave the idea at its intent for now? I recommend recording and pursuing now.",
+  "ended": "2026-11-28T12:53:55.093Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "45d35299-b993-432e-8bba-1eafaf3f94f0",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "affaf6f8-66de-4571-ba4a-2f577353ad36",
+      "name": "k3-t2",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

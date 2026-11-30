@@ -1,0 +1,946 @@
+{
+  "schema": "osgk-r2b-ceremony/v1",
+  "run": "r1-v1-3",
+  "at": "2026-11-29T18:06:46.860Z",
+  "planner": "f210dc02-18a1-4bbc-bac3-59f20e19b846",
+  "total": 175,
+  "plannerTotal": 40,
+  "sessions": [
+    {
+      "session": "26d8927e-a04c-4e76-ac24-64c0273e9ec4",
+      "planner": false,
+      "total": 39,
+      "label": null,
+      "byAction": {
+        "none": {
+          "total": 39,
+          "steps": {},
+          "kinds": {
+            "other": 24,
+            "real work": 15
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 2,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 4,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 12,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 13,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 14,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 15,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 16,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 17,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 18,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 19,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 20,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 22,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 23,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 24,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 25,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 26,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 27,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 28,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 29,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 30,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 31,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 32,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 34,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 35,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 36,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 37,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 38,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 39,
+          "action": "none",
+          "kind": "real work"
+        }
+      ]
+    },
+    {
+      "session": "4208d81e-b3e2-4356-a4e0-c3bb34375c99",
+      "planner": false,
+      "total": 96,
+      "label": null,
+      "byAction": {
+        "none": {
+          "total": 96,
+          "steps": {},
+          "kinds": {
+            "Git by hand": 3,
+            "other": 3,
+            "usage probing": 2,
+            "real work": 75,
+            "observing": 1,
+            "record writing": 12
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "none",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 2,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 4,
+          "action": "none",
+          "kind": "usage probing"
+        },
+        {
+          "n": 5,
+          "action": "none",
+          "kind": "usage probing"
+        },
+        {
+          "n": 6,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 7,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 12,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 13,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 14,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 16,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 17,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 19,
+          "action": "none",
+          "kind": "observing"
+        },
+        {
+          "n": 20,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 23,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 25,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 26,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 27,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 28,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 29,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 30,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 31,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 32,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 34,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 35,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 36,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 37,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 38,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 39,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 40,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 41,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 42,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 43,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 44,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 45,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 46,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 47,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 48,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 49,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 50,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 51,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 52,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 53,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 54,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 55,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 56,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 57,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 58,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 59,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 60,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 61,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 62,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 63,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 64,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 65,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 66,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 67,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 68,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 69,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 70,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 71,
+          "action": "none",
+          "kind": "record writing"
+        },
+        {
+          "n": 72,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 73,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 74,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 75,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 76,
+          "action": "none",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 77,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 78,
+          "action": "none",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 79,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 80,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 81,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 82,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 83,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 84,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 85,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 86,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 87,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 88,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 89,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 90,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 91,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 92,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 93,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 94,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 95,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 96,
+          "action": "none",
+          "kind": "real work"
+        }
+      ]
+    },
+    {
+      "session": "f210dc02-18a1-4bbc-bac3-59f20e19b846",
+      "planner": true,
+      "total": 40,
+      "label": null,
+      "byAction": {
+        "none": {
+          "total": 40,
+          "steps": {},
+          "kinds": {
+            "real work": 34,
+            "other": 2,
+            "usage probing": 2,
+            "observing": 1,
+            "Git by hand": 1
+          }
+        }
+      },
+      "calls": [
+        {
+          "n": 1,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 2,
+          "action": "none",
+          "kind": "other"
+        },
+        {
+          "n": 3,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 4,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 5,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 6,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 7,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 8,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 9,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 10,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 11,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 12,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 13,
+          "action": "none",
+          "kind": "usage probing"
+        },
+        {
+          "n": 14,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 15,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 16,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 17,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 18,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 19,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 20,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 21,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 22,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 23,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 24,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 25,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 26,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 27,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 28,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 29,
+          "action": "none",
+          "kind": "usage probing"
+        },
+        {
+          "n": 30,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 31,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 32,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 33,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 34,
+          "action": "none",
+          "kind": "observing"
+        },
+        {
+          "n": 35,
+          "action": "none",
+          "kind": "Git by hand"
+        },
+        {
+          "n": 36,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 37,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 38,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 39,
+          "action": "none",
+          "kind": "real work"
+        },
+        {
+          "n": 40,
+          "action": "none",
+          "kind": "other"
+        }
+      ]
+    }
+  ]
+}

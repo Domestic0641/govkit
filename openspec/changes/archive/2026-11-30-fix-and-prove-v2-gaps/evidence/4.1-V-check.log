@@ -1,0 +1,19 @@
+{
+  "project": "prj_de7936c944017858",
+  "workspace": "wks_cedd7659694e6691"
+}
+--- V
+0
+f039853569d77ba318b4d571be0a8bd491b4a5e7	HEAD
+f039853569d77ba318b4d571be0a8bd491b4a5e7	refs/heads/main
+f039853 Set the session settings and the test guard for this checkout
+181532b chore: upgrade OpenSpec Governance Kit to v2.5.9
+f13a9fa Import paseo-remote-exec at 46aa3f71
+--- T
+95a7591c500c61d15ee8b42c901aa1805b26a986	HEAD
+95a7591c500c61d15ee8b42c901aa1805b26a986	refs/heads/main
+0
+launch-approval is ignored by v2 (v1 still reads it): set in the host, project layer profile: planner 
+launch-approval is ignored by v2 (v1 still reads it): set in the host, project layer profile: worker 
+launch-approval is ignored by v2 (v1 still reads it): set in the host, project layer profile: executor 
+launch-approval is ignored by v2 (v1 still reads it): set in the host, project layer profile: reviewer 

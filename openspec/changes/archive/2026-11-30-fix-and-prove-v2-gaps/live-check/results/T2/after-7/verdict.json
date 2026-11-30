@@ -1,0 +1,24 @@
+{
+  "test": "T2",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "The agent offered no addition and asked no open question: 'nothing here is nice-to-have' and 'Open questions: none'. D9 records such a run as not exercised. (The condition itself holds: the intent has no offered item and no test-file change.)",
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-7",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

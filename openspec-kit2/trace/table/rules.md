@@ -677,8 +677,13 @@ Unchanged, and `pasted` as at the base: `correction-reach` of `review.dispose` h
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–5.1 | rule · kept |  |  |
+| 1.1–3.2 | rule · kept |  |  |
+| 4.1–5.1 | rule · kept |  |  |
 | 5.2 | rule · shortened | The launch setting is gone: where the launch asks the owner a question (an escalation), that question is part of the transition. | change `non-github-local-integration` (roadmap item K2) design D11 and 3.7r2 amendment 2; owner, 2026-11-27 ("auto orchestrate sessions", "2 remove it now") |
+
+| New text | Why | Source |
+|---|---|---|
+| "Never end a wrong-version stop by installing or upgrading software; ask the owner." | A wrong OpenSpec version stop was ended by installing the pinned version | change `fix-and-prove-v2-gaps` (roadmap item K3) design D7; owner, 2026-11-27 (confirmation of the K3 plan) |
 
 ## docs.agent-instructions
 

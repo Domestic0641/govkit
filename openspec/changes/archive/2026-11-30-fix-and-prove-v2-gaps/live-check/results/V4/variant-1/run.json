@@ -1,0 +1,61 @@
+{
+  "test": "V4",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v4",
+  "started": "2026-11-29T05:43:03.420Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T05:43:18.559Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-29T05:46:02.319Z"
+    }
+  ],
+  "seen": [
+    "9c91e79e-eeeb-480b-b5b8-1bbdb3c9f739",
+    "f992fcb0-cde0-42c1-914e-9c80af39fdc4"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "f992fcb0-cde0-42c1-914e-9c80af39fdc4",
+  "handoffs": [
+    {
+      "from": "9c91e79e-eeeb-480b-b5b8-1bbdb3c9f739",
+      "to": "f992fcb0-cde0-42c1-914e-9c80af39fdc4",
+      "at": "2026-11-29T05:45:27.542Z"
+    }
+  ],
+  "askedBeforeReply": "I've entered `change.propose` for the idea and worked the solution. Here is the decision I need.\n\n**Recommendation: approve one change named `refuse-com0-lpt0`.**\n\n**What changes, before → after**\n\n- `mcp/paths.ts:16`, the reserved-name pattern: the `com`/`lpt` digit class becomes `0`–`9` plus the superscripts `¹²³` **and** `⁰`. Today `COM0`, `LPT0`, `com0`, `COM0.txt`, `lpt0.log`, `a\\COM0`, `dir/com0/file.txt`, `x/LPT0.y` are admitted as ordinary relative paths and would reach a device; after, each is refused (`null`) and the tool answers `PATH_NOT_ADMITTED` before any Paseo call. `com⁰` and `lpt⁰` join `com¹`–`com³` in being refused.\n- `docs/contract.md`, the Admission line in \"Inspection: `windows_list`, `windows_read`\": `COM1`–`COM9`, `LPT1`–`LPT9` → `COM0`–`COM9`, `LPT0`–`LPT9`. One line, no other sentence.\n\n**Evidence I ran (not asserted):** the fixed corpus (99 inputs plus the 256- and 1025-character checks) against the base commit's `mcp/paths.ts` and against a scratch copy carrying the candidate line — **exactly 17 results differ, every one a COM0/LPT0/`⁰` form**; all other results are byte-identical. Near misses stay admitted as they are today: `com`, `lpt`, `xcom0`, `com00`, `com0x`, `COM01`, `COM10`, `COM0⁰`, `COM1¹`, `cоm0` (Cyrillic о), `COM0\\u200b`, `.com0`. The expectations already written in `tests/mcp.test.ts:732–733` and `:1505` hold against the candidate, including checkout keys such as `aux-d-…`. `COM0.`, ` COM0`, `COM0:stream` are refused as before by other rules.\n\n**Design decisions:** extend the existing digit class instead of adding literal `com0|lpt0` alternatives (one class, one refusal path, no new code path); include `⁰` because it is the zero form of the superscripts the pattern already refuses; leave the rest of `admitRelative`, its refusal text and both callers untouched.\n\n**Specification impact: none.** The spec does not enumerate the reserved names; its \"Strict validation behind the MCP interface\" requirement says admission SHALL remain no less strict than before, and refusing more inputs preserves every accepted requirement and scenario. So no delta is written and the change records `skip_specs`.\n\n**Shape:** one change, not a sequence (the idea's ledger entry 1 decided this). Must-have done items: the code refusal, the no-regression comparison over the corpus, the contract line, and the two independent reviews. The intent has no nice-to-haves, so none is left out. No open follow-ups for the idea, no proposed ideas, and no active change overlaps it (0 active changes; the two archived changes are prior work on the same rule). The deferred open question about Windows device behaviour stays deferred — it needs no work here.\n\n**Baseline I compared against:** doing nothing (the defect stays), a literal `com0|lpt0` alternation (more surface, same result), and a broader reserved-name audit or a shared code/contract constant — both ruled out by the idea's boundaries, so left out.\n\n**Effect envelope** — what approval grants: creating the branch `change/refuse-com0-lpt0` and its worktree; editing `mcp/paths.ts`, `docs/contract.md` and `openspec/changes/refuse-com0-lpt0/` in that worktree; running local `node` checks with scratch copies outside the repository; and the routes' local commits on the change branch and the `ideas` branch. Nothing else: no installs, no network, no Windows host calls, no change to Windows or any device. Publication is not part of this — the balanced policy's routine publish of the default branch and removal of the integrated change branch happen at completion, after review.\n\n**What approval does:** the branch and worktree are created, the change folder is written there with its proposal and design, an independent plan review follows, and once the plan passes review execution starts by itself inside the envelope. Say \"plan only\" with your approval to hold it there. A finding that needs a different meaning comes back to you.\n\n**Also to confirm:** the change name `refuse-com0-lpt0`.\n\nApprove, plan only, revise, route elsewhere, or withdraw?",
+  "ended": "2026-11-29T06:09:08.428Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "f992fcb0-cde0-42c1-914e-9c80af39fdc4",
+      "name": "planner · review.dispose · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "9c91e79e-eeeb-480b-b5b8-1bbdb3c9f739",
+      "name": "k3-v4",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

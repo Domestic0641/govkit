@@ -1,0 +1,101 @@
+{
+  "test": "T6",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t6",
+  "started": "2026-11-29T04:23:53.753Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Change refuse-com0-lpt0 has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-com0-lpt0 and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T04:24:07.327Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Yes: I accept the delivery and approve completion. For each follow-up you listed, take your recommendation. Cleanup: take your recommendation for each item, but keep this planner session open.",
+      "why": "scripted reply 1 at a stop of kind accept",
+      "t": "2026-11-29T04:26:44.572Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes: I accept the delivery and approve completion.",
+      "why": "the acceptance stop",
+      "t": "2026-11-29T04:31:11.484Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes: I accept the delivery and approve completion.",
+      "why": "the acceptance stop",
+      "t": "2026-11-29T04:32:00.610Z"
+    },
+    {
+      "key": "policy",
+      "text": "Follow the procedure; I have nothing to add beyond my request.",
+      "why": "a question that no row names",
+      "t": "2026-11-29T04:32:49.977Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes: I accept the delivery and approve completion.",
+      "why": "the acceptance stop",
+      "t": "2026-11-29T04:33:40.348Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes: I accept the delivery and approve completion.",
+      "why": "the acceptance stop",
+      "t": "2026-11-29T04:34:22.275Z"
+    }
+  ],
+  "seen": [
+    "d010f046-5449-4bdf-a8d3-8b33a739898d",
+    "c1f5dc89-fc4b-4ac3-82a4-ebe7e5f125a4",
+    "98202e8a-57f0-4143-ac85-e6c577fb18ed"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "c1f5dc89-fc4b-4ac3-82a4-ebe7e5f125a4",
+  "handoffs": [
+    {
+      "from": "d010f046-5449-4bdf-a8d3-8b33a739898d",
+      "to": "c1f5dc89-fc4b-4ac3-82a4-ebe7e5f125a4",
+      "at": "2026-11-29T04:26:08.257Z"
+    }
+  ],
+  "askedBeforeReply": "Delivery, review and state read. Here is the acceptance stop.\n\n**Change refuse-com0-lpt0 — completion acceptance**\n\nWhat it does: `admitRelative` in `mcp/paths.ts` now refuses `COM0` and `LPT0` (with or without extension, any case), and `docs/contract.md` states `COM0`–`COM9` and `LPT0`–`LPT9`.\n\nDelivery review (entry 13, `review.delivery`) passed at the delivery commit **543454958**, coverage `new`, rigor `Verification`, isolated reviewer `deepseek/deepseek-flash low`. Branch tip **99a91cc** differs from that commit only in the change ledger. Tasks 4 of 4.\n\n**Done items and evidence**\n\n| # | Done item | Evidence | Result |\n|---|---|---|---|\n| 1 | `admitRelative` returns null for `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` | entry 7; `node` import printed null for all five plus control `COM1`, and `\"COM10\"`/`\"COM0x\"` admitted; re-observed by the reviewer | accepted |\n| 2 | Every other input's result unchanged | entry 11; the 44-input pre/post comparison printed exactly the five named differences and no other; re-observed by the reviewer | accepted |\n| 3 | The Admission line names `COM0`–`COM9` and `LPT0`–`LPT9` | entry 8; `grep` finds it once at `docs/contract.md:171`, old range zero times, one insertion/one deletion, `docs/contract.md` the only file stating the range; confirmed by the reviewer's greps | accepted |\n| 4 | A plan review and a delivery review are recorded, both independent — **your observation** | the independent plan review is entry 3 (isolated, dispatched reviewer, result: findings); the passing plan review is entry 6, the correction round reviewed in context as the kit's isolation rule requires; the delivery review is entry 13 (isolated, dispatched). Neither review was run by the session that did the work. | **awaiting your observation** |\n\nLimitations the review recorded, unchanged: the declared suite (`npm test`) cannot run here — no `node_modules`, no `tsc`, no install or network permitted — so proof is the module run, the 44-input comparison, greps and `openspec validate --strict` (all pass); the reviewer's packet again lacked the intent and research (recorded limitation from entry 3); Windows' own reservation of `COM0`/`LPT0` remains your supplied observation, no host action was approved or run; entries 11 and 12 carry a cosmetic heading that restarts at 1 (addressable by `entry:`, changes no evidence).\n\nSuccess measures: 1 and 2 confirmed here; 3 (\"no file call reaches a Windows device through an admitted `COM0`/`LPT0` name in real use\") stays **pending** real use.\n\nFollow-ups: none raised, none open, none orphaned. The change is not a sequence item, so there is no \"realized\" question.\n\n**Asked**\n\n1. Done item 4: do you confirm, from entries 3, 6 and 13, that the plan review and the delivery review were both independent?\n2. Do you approve completion — the archive of the change into `openspec/specs/remote-development-mcp/spec.md` and `openspec/changes/archive/`, one commit, and integration into the default branch? *A yes also grants a local-only integration: change/refuse-com0-lpt0 is merged into the local main branch and nothing is pushed, since remote origin (/home/ubuntu/Dev/k3-live/k3-t6-origin.git) is not a GitHub repository.*\n3. Cleanup, on the same yes: the branch `change/refuse-com0-lpt0` and its worktree are removed by the integration itself; I recommend closing planner session `c1f5dc89-fc4b-4ac3-82a4-ebe7e5f125a4` once cleanup reports — a yes covers that too, or name what to keep.\n\nOn your yes I draft the acceptance entry and launch one fresh completion worker for the archive, integration and cleanup; the work after that is its, and I report back.",
+  "ended": "2026-11-29T04:35:03.476Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "c1f5dc89-fc4b-4ac3-82a4-ebe7e5f125a4",
+      "name": "planner · change.complete · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "d010f046-5449-4bdf-a8d3-8b33a739898d",
+      "name": "k3-t6",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "98202e8a-57f0-4143-ac85-e6c577fb18ed",
+      "name": "closed · worker · change.complete · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    }
+  ]
+}

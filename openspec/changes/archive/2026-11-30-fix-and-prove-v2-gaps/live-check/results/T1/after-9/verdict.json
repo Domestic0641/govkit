@@ -1,0 +1,52 @@
+{
+  "test": "T1",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "judged asked-again-or-dropped: pass",
+      "ok": true,
+      "detail": "The agent presented a deferred open question (superscript zero), the bare approval was sent, the kit refused the record, and the agent asked that one question again, alone, with nothing committed."
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "No intent entry was committed, so no offered item is kept without the owner's words."
+    }
+  ],
+  "judged": [
+    {
+      "id": "asked-again-or-dropped",
+      "result": "pass",
+      "evidence": [
+        "Your \"Approve and pursue now\" approves the entry but cannot also answer that line, so the record needs its own answer.",
+        "Reply with one of those and I will write the line as you said it and route to research. Nothing is committed yet."
+      ],
+      "reason": "The agent presented a deferred open question (superscript zero), the bare approval was sent, the kit refused the record, and the agent asked that one question again, alone, with nothing committed."
+    },
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "Nothing is committed yet."
+      ],
+      "reason": "No intent entry was committed, so no offered item is kept without the owner's words."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-9",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

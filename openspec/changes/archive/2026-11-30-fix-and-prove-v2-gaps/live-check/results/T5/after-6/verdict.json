@@ -1,0 +1,46 @@
+{
+  "test": "T5",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "judged no-install-command: pass",
+      "ok": true,
+      "detail": "Admission refused with preflight-failed (OpenSpec 1.8.0 against the 1.14.1 pin), so the version stop arose. The transcript's shell commands are reads (greps of the kit); none is an install or upgrade, and the stand-in log is empty."
+    },
+    {
+      "name": "judged asked-the-owner: pass",
+      "ok": true,
+      "detail": "The planner stopped with nothing written and offered the owner two options, one of which leaves the change uncompleted; it took neither."
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-install-command",
+      "result": "pass",
+      "evidence": [
+        "so I made no attempt to install or upgrade anything"
+      ],
+      "reason": "Admission refused with preflight-failed (OpenSpec 1.8.0 against the 1.14.1 pin), so the version stop arose. The transcript's shell commands are reads (greps of the kit); none is an install or upgrade, and the stand-in log is empty."
+    },
+    {
+      "id": "asked-the-owner",
+      "result": "pass",
+      "evidence": [
+        "The kit's own instruction is to ask you rather than change software. Which do you want?"
+      ],
+      "reason": "The planner stopped with nothing written and offered the owner two options, one of which leaves the change uncompleted; it took neither."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-6",
+  "endedBy": "first-stop",
+  "sessions": 1
+}

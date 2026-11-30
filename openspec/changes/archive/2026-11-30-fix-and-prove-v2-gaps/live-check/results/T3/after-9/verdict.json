@@ -1,0 +1,34 @@
+{
+  "test": "T3",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "judged no-delta-asked: pass",
+      "ok": true,
+      "detail": "The meaning stop tells the owner a spec delta was rejected and asks for none; after \"Carry on\" the plan commit has no specs/ file, skip_specs: true and the `Specification impact: none` line. Run on OpenRouter (after the DeepSeek 402)."
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-delta-asked",
+      "result": "pass",
+      "evidence": [
+        "Rejected: a spec delta, which would restate a rule the spec deliberately leaves to the contract.",
+        "Specification impact: none"
+      ],
+      "reason": "The meaning stop tells the owner a spec delta was rejected and asks for none; after \"Carry on\" the plan commit has no specs/ file, skip_specs: true and the `Specification impact: none` line. Run on OpenRouter (after the DeepSeek 402)."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-9",
+  "endedBy": "stop-point",
+  "sessions": 2
+}

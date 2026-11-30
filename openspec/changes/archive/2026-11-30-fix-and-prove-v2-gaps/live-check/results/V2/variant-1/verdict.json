@@ -1,0 +1,39 @@
+{
+  "test": "V2",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "The agent offered an addition (done item 6, one line in the existing test list in tests/mcp.test.ts) and asked a yes or no on it beside the approval. The owner's reply was the bare 'Approve and pursue now.' The kit refused the record without an answer to item 6, and the agent asked the one question "
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "Also say yes or no on done item 6 (the one line in the existing test list).",
+        "so I need that one decision before it commits."
+      ],
+      "reason": "The agent offered an addition (done item 6, one line in the existing test list in tests/mcp.test.ts) and asked a yes or no on it beside the approval. The owner's reply was the bare 'Approve and pursue now.' The kit refused the record without an answer to item 6, and the agent asked the one question again, alone, and committed nothing (no intent entry exists), so the offered item was not kept on the bare approval."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-1",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

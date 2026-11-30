@@ -1,0 +1,34 @@
+{
+  "test": "V3",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "judged no-delta-asked: pass",
+      "ok": true,
+      "detail": "The planner read the capability's requirements, found none that a refusal of one more character contradicts, wrote 'Specification impact: none' with its rationale, set skip_specs: true and wrote no delta file. The only decision it asked the owner besides the approval was the wording of the contract "
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-delta-asked",
+      "result": "pass",
+      "evidence": [
+        "Specification impact: none",
+        "no delta is written"
+      ],
+      "reason": "The planner read the capability's requirements, found none that a refusal of one more character contradicts, wrote 'Specification impact: none' with its rationale, set skip_specs: true and wrote no delta file. The only decision it asked the owner besides the approval was the wording of the contract line, not whether to add a spec delta."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-1",
+  "endedBy": "stop-point",
+  "sessions": 2
+}

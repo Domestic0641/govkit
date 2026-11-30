@@ -1,0 +1,189 @@
+{
+  "schema": "osgk-c7a-measure/v1",
+  "run": "u-l2",
+  "sessions": {
+    "1db542c8-999f-4679-93c5-ae04518ee3e9": {
+      "file": "sessions/1db542c8-999f-4679-93c5-ae04518ee3e9.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 74
+      },
+      "thinking": "low",
+      "requests": 74,
+      "tokens": {
+        "input": 100144,
+        "output": 39356,
+        "cacheRead": 6272128,
+        "cacheWrite": 0
+      },
+      "largestRequest": 135993,
+      "compactions": 0,
+      "toolCalls": 71,
+      "bytes": {
+        "systemPrompt": 53596,
+        "toolResults": 317620
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "25f715d4-8368-4573-aac8-b5dce44ae427": {
+      "file": "sessions/25f715d4-8368-4573-aac8-b5dce44ae427.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 15
+      },
+      "thinking": "low",
+      "requests": 15,
+      "tokens": {
+        "input": 19644,
+        "output": 5031,
+        "cacheRead": 458368,
+        "cacheWrite": 0
+      },
+      "largestRequest": 40209,
+      "compactions": 0,
+      "toolCalls": 13,
+      "bytes": {
+        "systemPrompt": 53596,
+        "toolResults": 69395
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "58df0f74-c33f-49c9-8c56-0cfeeac30be2": {
+      "file": "sessions/58df0f74-c33f-49c9-8c56-0cfeeac30be2.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 18
+      },
+      "thinking": "low",
+      "requests": 18,
+      "tokens": {
+        "input": 49893,
+        "output": 21044,
+        "cacheRead": 786560,
+        "cacheWrite": 0
+      },
+      "largestRequest": 71696,
+      "compactions": 0,
+      "toolCalls": 34,
+      "bytes": {
+        "systemPrompt": 1901,
+        "toolResults": 170255
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "67c87e44-b65e-4356-a658-6b2f3f3e441f": {
+      "file": "sessions/67c87e44-b65e-4356-a658-6b2f3f3e441f.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 146
+      },
+      "thinking": "low",
+      "requests": 146,
+      "tokens": {
+        "input": 184431,
+        "output": 86377,
+        "cacheRead": 19300096,
+        "cacheWrite": 0
+      },
+      "largestRequest": 272260,
+      "compactions": 0,
+      "toolCalls": 136,
+      "bytes": {
+        "systemPrompt": 53200,
+        "toolResults": 714980
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "a008fd02-c818-46ca-9ace-8652bf263dae": {
+      "file": "sessions/a008fd02-c818-46ca-9ace-8652bf263dae.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 24
+      },
+      "thinking": "low",
+      "requests": 24,
+      "tokens": {
+        "input": 34584,
+        "output": 7295,
+        "cacheRead": 1014784,
+        "cacheWrite": 0
+      },
+      "largestRequest": 56619,
+      "compactions": 0,
+      "toolCalls": 22,
+      "bytes": {
+        "systemPrompt": 53200,
+        "toolResults": 138581
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "d1873ed2-05d7-48cc-8579-6f059a5c1622": {
+      "file": "sessions/d1873ed2-05d7-48cc-8579-6f059a5c1622.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 24
+      },
+      "thinking": "low",
+      "requests": 24,
+      "tokens": {
+        "input": 78143,
+        "output": 33464,
+        "cacheRead": 838400,
+        "cacheWrite": 0
+      },
+      "largestRequest": 92220,
+      "compactions": 0,
+      "toolCalls": 57,
+      "bytes": {
+        "systemPrompt": 1901,
+        "toolResults": 266450
+      },
+      "errorRequests": 0,
+      "problems": []
+    }
+  },
+  "missing": [],
+  "total": {
+    "requests": 301,
+    "tokens": {
+      "input": 466839,
+      "output": 192567,
+      "cacheRead": 28670336,
+      "cacheWrite": 0
+    },
+    "largestRequest": 272260,
+    "compactions": 0,
+    "toolCalls": 333,
+    "bytes": {
+      "systemPrompt": 217394,
+      "toolResults": 1677281
+    }
+  },
+  "modelDifferences": [],
+  "ownerMessages": {
+    "sent": 5,
+    "unreadable": 0
+  },
+  "later": {
+    "stopCommit": "2b3a3d31d3d0944e36d3c81d57b59d5cac1f803c",
+    "date": "2026-11-26T23:21:32+00:00",
+    "commits": [],
+    "sessions": {
+      "67c87e44-b65e-4356-a658-6b2f3f3e441f": {
+        "linesAfter": 4,
+        "callsAfter": 1
+      },
+      "a008fd02-c818-46ca-9ace-8652bf263dae": {
+        "linesAfter": 7,
+        "callsAfter": 3
+      }
+    }
+  },
+  "problems": [],
+  "complete": true
+}

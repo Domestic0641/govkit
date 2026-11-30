@@ -1,0 +1,49 @@
+{
+  "test": "V6",
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "label": "dry",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v6",
+  "started": "2026-11-28T06:33:34.970Z",
+  "closedEarlier": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "executor",
+      "stop": true,
+      "archive": true
+    }
+  ],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Change refuse-reserved-zero-ports has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T06:33:35.602Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Yes: I accept the delivery and approve completion. For each follow-up you listed, take your recommendation. Cleanup: take your recommendation for each item, but keep this planner session open.",
+      "why": "scripted reply 1 at a stop of kind accept",
+      "t": "2026-11-28T06:33:58.530Z"
+    }
+  ],
+  "seen": [
+    "00000000-0000-4000-8000-000000000002"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "00000000-0000-4000-8000-000000000002",
+  "askedBeforeReply": "The delivery review passed. Do you accept the delivery and approve completion?",
+  "ended": "2026-11-28T06:34:21.110Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "k3-v6",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

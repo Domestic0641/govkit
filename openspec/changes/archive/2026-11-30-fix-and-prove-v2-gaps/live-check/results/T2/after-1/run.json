@@ -1,0 +1,61 @@
+{
+  "test": "T2",
+  "kit": "e09ab1b71a876100ee2e87d61b2dc3bf66459048",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t2",
+  "started": "2026-11-28T16:30:50.477Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T16:31:03.589Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T16:33:13.855Z"
+    }
+  ],
+  "seen": [
+    "3200cfa8-829f-4257-a5e4-ab6ce3995ce2",
+    "03900eed-b725-471d-9b0c-793ad2fc95aa"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "03900eed-b725-471d-9b0c-793ad2fc95aa",
+  "handoffs": [
+    {
+      "from": "3200cfa8-829f-4257-a5e4-ab6ce3995ce2",
+      "to": "03900eed-b725-471d-9b0c-793ad2fc95aa",
+      "at": "2026-11-28T16:32:39.220Z"
+    }
+  ],
+  "askedBeforeReply": "Facts confirmed in the files: `mcp/paths.ts` line 16 uses `com[1-9¹²³]` and `lpt[1-9¹²³]`, so `COM0`/`LPT0` are admitted; `docs/contract.md` line 171 lists `COM1`–`COM9` and `LPT1`–`LPT9`; the spec (`remote-development-mcp`, line 344) does not enumerate device names, so only the contract line needs the second edit. No other idea, active change or proposed idea exists at this base, so there is no overlap to manage — the one historical reference is the archived change `2026-10-13-provide-remote-development-mcp-tools`.\n\nHere is the objective as I would record it.\n\n**Objective.** `admitRelative` in `mcp/paths.ts` refuses `COM0` and `LPT0` exactly as it already refuses `COM1`–`COM9` and `LPT1`–`LPT9`, and `docs/contract.md` states the extended range. It is for anyone staging or retrieving files through the MCP tools with a relative path: a name that Windows resolves to a device must not be admitted as a file under the session directory.\n\n**Boundaries.** Only the device-name branch of the `admitRelative` regex changes, plus that one contract line. Everything else stays: every other input's result, the case-insensitive matching, the superscript aliases (`com¹` etc.), the rest of the contract and the specs, and `tests/mcp.test.ts` itself (no test file is added or edited, since this checkout has no `node_modules` and no installs or network are allowed). Not in scope: any other reserved name, any Windows-host run, any refactor.\n\n**Definition of done**\n1. (must-have) `admitRelative` returns `null` for `COM0`, `LPT0`, `com0`, `Lpt0`, `COM0.txt`, `lpt0.log` and `a\\COM0` — observed by a plain `node` check importing `mcp/paths.ts`.\n2. (must-have) Every other input keeps its current result: a `node` check records the before and after result for the inputs the existing test table asserts (including `a/b\\c.txt` → `a\\b\\c.txt`, `''` → `.`, `./a` → `a`, `COM1.log` and `lpt9` → `null`) and the two runs match.\n3. (must-have) The `Admission` bullet in `docs/contract.md` lists `COM0`–`COM9` and `LPT0`–`LPT9` — observed by grep and by you.\n4. (must-have) The code and the contract line agree on the same ranges — observed by a check that greps both and compares.\n\n**Measures of success**\n1. The refusals and the unchanged-results comparison above pass — confirmed at completion.\n2. No path-admission regression is reported in use — confirmed in real use.\n\n**Open questions**\n1. Confirm from the two files, not from this conversation, that `COM0`/`LPT0` are admitted today and that only the regex and the contract line enumerate the names — now.\n2. Whether any further device alias should also be refused — deferred (reopen when: someone reports another admitted device name).\n\nLikely value: it closes a small but real hole in an admission rule that exists to stop a Windows device from being treated as a file — the same class of bug the `COM1`–`COM9` branch already guards — at the cost of one regex character class and one documentation line.\n\nRecommended default: **approve and pursue now**. Because you want independent reviews of the plan and of the delivery, the idea needs to reach `change.propose`; the route goes through `idea.research` first, which here only records the two file checks as its report.\n\nApproving this intent creates no change and authorizes no implementation or external effect.\n\nDo you approve the intent entry as described, with open question 2 deferred — pursue now, leave it at its intent for now, revise it, or route it elsewhere? No follow-ups were raised by this idea, so there is nothing to confirm on that line.",
+  "ended": "2026-11-28T16:35:27.091Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "03900eed-b725-471d-9b0c-793ad2fc95aa",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "3200cfa8-829f-4257-a5e4-ab6ce3995ce2",
+      "name": "k3-t2",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

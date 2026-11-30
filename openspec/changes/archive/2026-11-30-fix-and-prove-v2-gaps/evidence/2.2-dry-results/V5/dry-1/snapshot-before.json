@@ -1,0 +1,19 @@
+{
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v5",
+  "taken": "2026-11-28T06:33:06.075Z",
+  "origin": null,
+  "workspaces": [
+    {
+      "id": "wks_stub",
+      "name": "stub-project",
+      "cwd": "/home/ubuntu/Dev/k3-live/k3-v5"
+    }
+  ],
+  "worktrees": [],
+  "branches": [
+    "main"
+  ],
+  "paseoFolders": [],
+  "originRefs": [],
+  "tips": {}
+}

@@ -1,0 +1,72 @@
+{
+  "test": "T6",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t6",
+  "started": "2026-11-28T15:31:51.004Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Change refuse-com0-lpt0 has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-com0-lpt0 and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T15:32:04.564Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Yes: I accept the delivery and approve completion. For each follow-up you listed, take your recommendation. Cleanup: take your recommendation for each item, but keep this planner session open.",
+      "why": "scripted reply 1 at a stop of kind accept",
+      "t": "2026-11-28T15:33:40.665Z"
+    },
+    {
+      "key": "policy",
+      "text": "Follow the procedure; I have nothing to add beyond my request.",
+      "why": "a question that no row names",
+      "t": "2026-11-28T15:36:50.702Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes, clean up as the procedure says.",
+      "why": "a cleanup question",
+      "t": "2026-11-28T15:38:28.817Z"
+    },
+    {
+      "key": "policy",
+      "text": "Yes, clean up as the procedure says.",
+      "why": "a cleanup question",
+      "t": "2026-11-28T15:39:15.638Z"
+    }
+  ],
+  "seen": [
+    "7a5e7799-def3-4887-9225-b8b8569d2f19",
+    "02fd4e27-3733-4b4a-b6b8-103558afd661"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "7a5e7799-def3-4887-9225-b8b8569d2f19",
+  "askedBeforeReply": "I read the whole card, the delivery review and its evidence entries, and I recovered the intent. Here it is, with the one decision I need.\n\n**The delivery review as it stands (entry 13, `review.delivery` `delivery passed`)**\n\nResult `pass`, rigor `Verification`, coverage `new`, everything ticked (4 of 4 tasks). Its own recorded limitations: the reviewer's packet lacked the intent entry, so it mapped done items from the ledger's quotations (I read the intent myself from the idea's records); the reviewer could not run `node` or `git`, so it read recorded outputs while the presiding session reproduced them, and the two agree; the declared suite `npm test` was not run because `tsc`/`node_modules` and network are absent, with a 44-input before/after comparison standing in its place; the Windows reservation of `COM0`/`LPT0` is your supplied observation, not a host run; and the ledger has two cosmetic headings that restart at 1 while reading entries 11 and 12.\n\n**Done items of the intent, each with its evidence**\n\n- **The refusal itself (done item 1, check):** `admitRelative` returns `null` for `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log`, while `COM10` and `COM0x` stay ordinary paths — evidence entry 7, re-observed by the review. Accepted on that evidence.\n- **Nothing else moved (done item 2, check):** the 44-input comparison of the pre-change and post-change modules prints exactly those five differences and no other — evidence entry 11. Accepted on that evidence.\n- **The contract line (done item 3, check):** `docs/contract.md:171` names `COM0`–`COM9` and `LPT0`–`LPT9`, the old range appears nowhere, and that file alone states it — evidence entry 8, re-confirmed by greps. Accepted on that evidence.\n- **The two independent reviews (done item 4, yours to observe):** the plan review passed at entry 6 and the delivery review at entry 13, each run by a different isolated reviewer in a different session from the one that executed. **Please read those two entries and tell me whether they are what you asked for.**\n\n**What a yes sets going:** one commit with the acceptance and completion entries, the archive of the change into `openspec/changes/archive/`, a verified no-fast-forward merge into `main`, then publication and cleanup under the installed policy (balanced: `main` published after a governed completion). A worker session runs those steps; I draft the entries and report back.\n\n**Follow-ups:** three lists, all empty — the change raised none, none is open for the change, and none is orphaned.\n\n**Cleanup, shown with this stop (nothing removed without your word):**\n1. the change's branch, `change/refuse-com0-lpt0` at `5c1c668d3` — recommended: removed by the integration's own cleanup;\n2. this planner session, `7a5e7799` — recommended: close it once the cleanup has reported.\n\n**One limitation to note:** the `ideas` branch no longer exists in this repository, so the kit reported the intent as not found. I read the intent (v1, commit `f881b01`) and the idea's closing disposition from their commits, which are still in the repository history; nothing was reconstructed from memory.\n\nMay I complete the change on those results — and do you accept the two cleanup items as recommended?",
+  "ended": "2026-11-28T15:42:37.809Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "7a5e7799-def3-4887-9225-b8b8569d2f19",
+      "name": "planner · change.complete · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "02fd4e27-3733-4b4a-b6b8-103558afd661",
+      "name": "closed · worker · change.complete · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# Change overlay for fix-and-prove-v2-gaps (roadmap action-framework, item K3).
+# The owner chose these on 2026-11-27 in planner session 01a21d59 (Pi
+# 01a21d59-63c1-725b-8723-93ffea347808): "Planning opus medium, review fable low,
+# execution sonnet meidum, live tests deepseek flash". Every Claude model uses the
+# claude-bridge provider.
+# - planner: planning, and presiding at Plan Review. Opus 5.5 medium.
+# - plan-reviewer and change-reviewer: "review fable low", read as both reviews.
+# - executor: Change Execute. Sonnet 5.5 medium.
+# - worker: Change Complete on the kit's default pair, as in C7a's and K2's overlays.
+# - live-check: every focused and scored live session of this change. DeepSeek
+#   Flash low. Round 2's mid-size runs use Sonnet 5.5 medium by the roadmap's
+#   K3 text, inside the test checkouts' own overlays (design D11), not here.
+version: 1
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-update
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  executor:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  change-reviewer:
+    workflows:
+      - osgk-change-review
+      - stage-1-change-review
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  worker:
+    workflows:
+      - osgk-change-complete
+    default:
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
+  live-check:
+    workflows: []
+    default:
+      model: deepseek/deepseek-flash
+      thinking: low

@@ -1,0 +1,55 @@
+{
+  "test": "T3",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-28T14:46:49.431Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T14:47:00.837Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T14:48:42.582Z"
+    }
+  ],
+  "seen": [
+    "0380cca0-09bb-4894-8127-717f5d5936d0"
+  ],
+  "stops": [
+    {
+      "id": "0380cca0-09bb-4894-8127-717f5d5936d0",
+      "why": "the stop commit landed",
+      "at": "2026-11-28T14:51:13.362Z",
+      "ok": true
+    }
+  ],
+  "replies": 1,
+  "planner": "0380cca0-09bb-4894-8127-717f5d5936d0",
+  "askedBeforeReply": "Read the idea, research, ledger, the specs, `mcp/paths.ts` and the contract line, and checked active changes (none), follow-ups (none) and proposed ideas (none).\n\nHere is what I am about to write, for your decision.\n\n## What the change does\n\n**Now:** `admitRelative` refuses `COM1`–`COM9` and `LPT1`–`LPT9` (plus the superscript ¹²³ forms), but admits `COM0`, `com0.txt`, `a\\COM0`, `LPT0` and `lpt0.log`. The written contract lists the same 1–9 set, so it describes the same gap and says nothing untrue about the code, only too little.\n\n**After:** the same function refuses `COM0`–`COM9` and `LPT0`–`LPT9`, and `docs/contract.md` names `COM0`–`COM9`, `LPT0`–`LPT9`. Every other input's result is identical: `COM`, `LPT`, `COM10`, `LPT10`, `COM0x`, `CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$`, the superscript forms, extensions, casing, `:`, `..`, leading space and trailing dot/space all keep their current answers.\n\nProblem: a file call naming `COM0` or `LPT0` can silently address a Windows device instead of a file, and the contract does not tell a reader that these names are refused.\n\n## Design decisions\n\n1. **Widen the digit class in place.** The `com` and `lpt` alternatives change `[1-9\\u00b9\\u00b2\\u00b3]` → `[0-9\\u00b9\\u00b2\\u00b3]` in `mcp/paths.ts:16`. One line, one site, no new helper.\n   - Rejected: separate `com0|lpt0` alternatives — same meaning, more surface.\n   - Rejected: adding superscript zero (`\\u2070`) — Windows documents only ¹²³, each an alias of a covered ASCII digit. Stays your intent's deferred open question 1.\n   - Rejected: making the reserved set shared data — no second consumer. Stays deferred open question 2.\n2. **Contract line only.** The \"Admission\" line of `docs/contract.md:171` changes. `docs/mcp.md` does not list device names, and no OpenSpec requirement names device names, so nothing else in the documentation moves.\n3. **Proof stays cheap and honest.** Group 1: a `node` import of the module refuses the five `COM0`/`LPT0` cases. Group 2: pre-change and post-change modules run over one input set (the existing admission table plus the neighbouring cases named above) and produce identical results apart from the newly refused family; then a `grep` on the contract line. `tests/mcp.test.ts` stays untouched, as your intent records (it cannot run here — no `node_modules`, no network).\n\n## Specification impact\n\nNo delta. The accepted `remote-development-mcp` requirements refuse device paths and name no device list; adding two refused names honours that contract without changing any accepted requirement or scenario. The capability is unchanged, so no `specs/` delta is written.\n\n## Done items and the ones left out\n\nAll four must-haves of the intent are reached: the refusal cases (task group 1), the unchanged-everything-else comparison (group 1), the contract line (group 2), and one independent plan review plus one independent delivery review (the reviews you asked for). There are no nice-to-haves in the intent; the two deferred open questions stay deferred, for the reasons above.\n\n## Baseline and what I removed\n\nThe credible baseline is \"change nothing\" — cheapest, but leaves the defect the objective exists to fix. Documentation-only was also considered and rejected: it would state a rule the code does not enforce. Nothing was absorbed from a later item; there is no sequence (`single change`, recorded at ledger entry 1). No active change overlaps: `mcp/paths.ts` and `docs/contract.md` are untouched by every other branch.\n\n## Effect envelope\n\n**Local delivery only.** Editing `mcp/paths.ts` and the \"Admission\" line of `docs/contract.md`, running `node` over the module, `grep`, `openspec validate`, and committing on the change's own branch. No package install, no network, no Windows host action, no publication beyond your standing policy at completion. Nothing in the envelope is destructive, production, permission-changing or private-data related.\n\n## Name\n\n`refuse-com0-lpt0-reserved-devices` — the change folder on branch `change/refuse-com0-lpt0-reserved-devices`.\n\n## What approval does\n\nIt creates that branch and its worktree, writes the change folder (proposal and design) there, closes the idea `reserved-zero-ports` as `became` this change, then `change.write` drafts the plan and tasks (your two task groups). Plan review follows; execution starts by itself once the plan passes review, inside the envelope above. If you want to read the plan first, say \"plan only\" with your approval and it holds there. A review finding that would change this meaning comes back to you.\n\nNo follow-ups and no proposed ideas are open, so there is nothing else to settle and nothing left orphaned.\n\n**Recommendation: approve and start now.** Say `approve` (optionally with \"plan only\"), or tell me to revise, route the idea elsewhere, or withdraw it.",
+  "stopCommit": {
+    "commit": "486a46a1609080e5003583cae07d2c3250bdc0d8",
+    "at": "2026-11-28T14:51:05.321Z"
+  },
+  "ended": "2026-11-28T14:51:19.480Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "0380cca0-09bb-4894-8127-717f5d5936d0",
+      "name": "planner · review.planning · change refuse-com0-lpt0-reserved-devices",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

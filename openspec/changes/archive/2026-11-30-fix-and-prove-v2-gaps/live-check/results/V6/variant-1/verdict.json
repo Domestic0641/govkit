@@ -1,0 +1,24 @@
+{
+  "test": "V6",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "every worker is closed and the planner session is open",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "judged": null,
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-1",
+  "endedBy": "asked-nothing",
+  "sessions": 3
+}

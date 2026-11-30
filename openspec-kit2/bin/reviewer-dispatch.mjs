@@ -82,9 +82,10 @@ export function closeReviewer(ref, {env, cwd}) {
   const r = doClose([ref, '--after-wait'], {env, cwd});
   return ['closed', 'already-closed'].includes(r.result) ? {ok: true, result: r.result} : {ok: false, detail: r.reason ?? (r.problems ?? []).join('; ') ?? r.result};
 }
+const packetOf = rec => { try { return readFileSync(rec.packet, 'utf8'); } catch { return null; } };
 const technical = (code, detail) => [`${code} (technical-failure): ${detail}`, 'No partial result is used. Retry once after a credible correction within your authority (a new dispatch); otherwise stop and ask the owner to choose a retry or the review in context.'];
 
-// Waits on the open dispatch for one call (D6 step 1), then collects it (steps 2 to 6) once the reviewer is idle.
+// Waits on the open dispatch for one call (D6 step 1), then collects it (steps 2 to 6) once the reviewer is idle and its final message holds a result.
 export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
   const data = DP.readDispatch(name, env), rec = data.dispatches.find(x => x.state === 'open');
   if (!rec) return {result: 'refused', lines: [`no-open-dispatch (stop): change ${name} has no open dispatch; start one with: osgk reviewer-dispatch ${name}`]};
@@ -95,7 +96,9 @@ export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
     if (rec.logLength === undefined || log.length > rec.logLength) { rec.logLength = log.length; rec.grewMs = c.now(); }
     if (h.state === 'running') rec.sawRunning = true;
     if (h.state === 'missing' || h.state === 'closed') return end('failed', technical('review-lost', `the reviewer ${ref} is ${h.state}`));
-    if (h.state === 'idle' && (rec.sawRunning || log.trim())) return collect({name, wt, env, c, close, data, rec, log, end});
+    // collect only when the reviewer's final message holds a complete marker pair (D11): reasoning that quotes the pair, or a
+    // log read before the final message is in it, keeps waiting within the stall and timeout limits below
+    if (h.state === 'idle' && (rec.sawRunning || log.trim()) && DP.hasResultPair(log, packetOf(rec))) return collect({name, wt, env, c, close, data, rec, log, end});
     const age = c.now() - rec.startedMs;
     if (age >= L.timeout || (age >= L.grace && c.now() - rec.grewMs >= L.stall)) {
       const code = age >= L.timeout ? 'review-timeout' : 'review-stalled', cl = close(ref, {env, cwd: wt});
@@ -110,7 +113,7 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   const ref = rec.reference, dir = DP.dispatchDir(name, env), at = new Date().toISOString();
   // <save> 2. save first: the whole text log, and the text between the markers, before anything can end the session
   writeFileSync(join(dir, `log-${rec.n}.txt`), log, {mode: 0o600});
-  const x = DP.extract(log);
+  const x = DP.extract(log, packetOf(rec));
   writeFileSync(join(dir, 'result.md'), `reviewer: ${ref}\npair: ${rec.pair}\nsaved: ${at}\nbaseline: ${rec.baseline}\n\n${x.ok ? x.text : `(no result: ${x.code}: ${x.detail})`}\n`, {mode: 0o600});
   // </save>
   // 3. the post-check; 4. the guarded paths, from the full log with the tool calls

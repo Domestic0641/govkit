@@ -1,0 +1,18 @@
+{
+  "test": "V5",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "the version stop did not arise",
+  "failures": [],
+  "checks": [],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-2",
+  "endedBy": "first-stop",
+  "sessions": 2
+}

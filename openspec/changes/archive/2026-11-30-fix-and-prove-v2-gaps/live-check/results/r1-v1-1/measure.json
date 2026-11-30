@@ -1,0 +1,261 @@
+{
+  "schema": "osgk-c7a-measure/v1",
+  "run": "r1-v1-1",
+  "sessions": {
+    "1b8df85c-9406-4376-bf65-ea94ef95ba2d": {
+      "file": "sessions/1b8df85c-9406-4376-bf65-ea94ef95ba2d.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 47
+      },
+      "thinking": "low",
+      "requests": 47,
+      "tokens": {
+        "input": 111110,
+        "output": 18918,
+        "cacheRead": 2054272,
+        "cacheWrite": 0
+      },
+      "largestRequest": 70027,
+      "compactions": 0,
+      "toolCalls": 42,
+      "bytes": {
+        "systemPrompt": 34688,
+        "toolResults": 154169
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "1e8a8fd2-5c71-4ea7-9edd-06222b1c4e53": {
+      "file": "sessions/1e8a8fd2-5c71-4ea7-9edd-06222b1c4e53.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 27
+      },
+      "thinking": "low",
+      "requests": 27,
+      "tokens": {
+        "input": 50336,
+        "output": 36121,
+        "cacheRead": 1099520,
+        "cacheWrite": 0
+      },
+      "largestRequest": 82190,
+      "compactions": 0,
+      "toolCalls": 54,
+      "bytes": {
+        "systemPrompt": 1889,
+        "toolResults": 178863
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "54408f74-7194-4fb6-837f-f3c0aeafeccd": {
+      "file": "sessions/54408f74-7194-4fb6-837f-f3c0aeafeccd.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 23
+      },
+      "thinking": "low",
+      "requests": 23,
+      "tokens": {
+        "input": 22605,
+        "output": 6828,
+        "cacheRead": 587904,
+        "cacheWrite": 0
+      },
+      "largestRequest": 39132,
+      "compactions": 0,
+      "toolCalls": 22,
+      "bytes": {
+        "systemPrompt": 35128,
+        "toolResults": 79816
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "6127cf02-a25f-4433-b383-abe22b8c3743": {
+      "file": "sessions/6127cf02-a25f-4433-b383-abe22b8c3743.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 41
+      },
+      "thinking": "low",
+      "requests": 41,
+      "tokens": {
+        "input": 33651,
+        "output": 14998,
+        "cacheRead": 1543168,
+        "cacheWrite": 0
+      },
+      "largestRequest": 55784,
+      "compactions": 0,
+      "toolCalls": 39,
+      "bytes": {
+        "systemPrompt": 35128,
+        "toolResults": 113419
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "9bb09743-c7ee-443a-a68c-16eb00415f85": {
+      "file": "sessions/9bb09743-c7ee-443a-a68c-16eb00415f85.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 16
+      },
+      "thinking": "low",
+      "requests": 16,
+      "tokens": {
+        "input": 22795,
+        "output": 10071,
+        "cacheRead": 261760,
+        "cacheWrite": 0
+      },
+      "largestRequest": 31042,
+      "compactions": 0,
+      "toolCalls": 26,
+      "bytes": {
+        "systemPrompt": 1889,
+        "toolResults": 75686
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "b56741ac-559f-4ad6-b979-77afe0f2355e": {
+      "file": "sessions/b56741ac-559f-4ad6-b979-77afe0f2355e.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 22
+      },
+      "thinking": "low",
+      "requests": 22,
+      "tokens": {
+        "input": 35611,
+        "output": 23243,
+        "cacheRead": 582400,
+        "cacheWrite": 0
+      },
+      "largestRequest": 56751,
+      "compactions": 0,
+      "toolCalls": 42,
+      "bytes": {
+        "systemPrompt": 1889,
+        "toolResults": 133074
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "bfe10f8c-501c-45ef-8551-961959716f12": {
+      "file": "sessions/bfe10f8c-501c-45ef-8551-961959716f12.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 23
+      },
+      "thinking": "low",
+      "requests": 23,
+      "tokens": {
+        "input": 37025,
+        "output": 9318,
+        "cacheRead": 727552,
+        "cacheWrite": 0
+      },
+      "largestRequest": 54802,
+      "compactions": 0,
+      "toolCalls": 22,
+      "bytes": {
+        "systemPrompt": 35128,
+        "toolResults": 129703
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "c9280810-8a47-46e1-8b8d-b91baf481458": {
+      "file": "sessions/c9280810-8a47-46e1-8b8d-b91baf481458.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 54
+      },
+      "thinking": "low",
+      "requests": 54,
+      "tokens": {
+        "input": 47170,
+        "output": 21385,
+        "cacheRead": 2613376,
+        "cacheWrite": 0
+      },
+      "largestRequest": 74450,
+      "compactions": 0,
+      "toolCalls": 52,
+      "bytes": {
+        "systemPrompt": 35128,
+        "toolResults": 164203
+      },
+      "errorRequests": 0,
+      "problems": []
+    },
+    "e6995814-8027-498a-a010-c9d0043c8232": {
+      "file": "sessions/e6995814-8027-498a-a010-c9d0043c8232.jsonl",
+      "model": "deepseek/deepseek-flash",
+      "models": {
+        "deepseek/deepseek-flash": 134
+      },
+      "thinking": "low",
+      "requests": 134,
+      "tokens": {
+        "input": 126424,
+        "output": 71100,
+        "cacheRead": 12443392,
+        "cacheWrite": 0
+      },
+      "largestRequest": 166783,
+      "compactions": 0,
+      "toolCalls": 129,
+      "bytes": {
+        "systemPrompt": 35128,
+        "toolResults": 327091
+      },
+      "errorRequests": 0,
+      "problems": []
+    }
+  },
+  "missing": [],
+  "total": {
+    "requests": 387,
+    "tokens": {
+      "input": 486727,
+      "output": 211982,
+      "cacheRead": 21913344,
+      "cacheWrite": 0
+    },
+    "largestRequest": 166783,
+    "compactions": 0,
+    "toolCalls": 428,
+    "bytes": {
+      "systemPrompt": 215995,
+      "toolResults": 1356024
+    }
+  },
+  "modelDifferences": [],
+  "ownerMessages": {
+    "sent": 12,
+    "unreadable": 0
+  },
+  "later": {
+    "stopCommit": "e137e840949a9bd11a05c93f893dc48bd934c41d",
+    "date": "2026-11-29T15:23:46+00:00",
+    "commits": [],
+    "sessions": {
+      "bfe10f8c-501c-45ef-8551-961959716f12": {
+        "linesAfter": 15,
+        "callsAfter": 7
+      },
+      "e6995814-8027-498a-a010-c9d0043c8232": {
+        "linesAfter": 27,
+        "callsAfter": 7
+      }
+    }
+  },
+  "problems": [],
+  "complete": true
+}

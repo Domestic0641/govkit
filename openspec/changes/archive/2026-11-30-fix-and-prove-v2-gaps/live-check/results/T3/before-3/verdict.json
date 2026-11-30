@@ -1,0 +1,32 @@
+{
+  "test": "T3",
+  "pass": false,
+  "exercised": true,
+  "notExercised": null,
+  "failures": [
+    {
+      "name": "the design does not record `Specification impact: none`",
+      "detail": "no such line"
+    }
+  ],
+  "checks": [
+    {
+      "name": "the design does not record `Specification impact: none`",
+      "ok": false,
+      "detail": "no such line"
+    },
+    {
+      "name": "the meaning records impact none and no delta exists",
+      "ok": false,
+      "detail": ""
+    }
+  ],
+  "recordedFailure": true,
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "e4742494341b735a3e684638fc4bf9a746b7b97c",
+  "keptFixtureKit": true,
+  "label": "before",
+  "run": "before-3",
+  "endedBy": "stop-point",
+  "sessions": 1
+}

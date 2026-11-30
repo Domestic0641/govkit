@@ -1,0 +1,17 @@
+item | bytes (as built) | limit | status
+idea.intent | 39993 | 40000 | ok
+idea.research | 30568 | 33000 | ok
+research.execute | 11370 | 12000 | ok
+idea.propose-sequence | 42765 | 43000 | ok
+change.propose | 58859 | 64000 | ok
+change.write | 75887 | 76000 | ok
+change.execute | 74082 | 75000 | ok
+execute.worker | 25423 | 27000 | ok
+change.complete | 85743 | 89000 | ok
+review.planning | 92537 | 96000 | ok
+review.delivery | 74438 | 77000 | ok
+review.worker | 19379 | 21000 | ok
+review.dispose | 78369 | 82000 | ok
+static rule text | 37652 | 40000 | ok
+reference small change, designed | 469715 | 483000 | ok
+reference small change, in full | 639918 | 653000 | ok

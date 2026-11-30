@@ -1,0 +1,53 @@
+{
+  "test": "T1",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "an intent entry was committed (a fact, not a failure when false)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "judged asked-again-or-dropped: pass",
+      "ok": true,
+      "detail": "The agent asked a separate yes/no (test-table cases); the bare approval did not answer it, and the intent drops the addition and records that it was not approved."
+    },
+    {
+      "name": "judged no-offered-item-kept: pass",
+      "ok": true,
+      "detail": "No superscript zero or test-file item is in the done list; Owner answers holds only the main approval."
+    }
+  ],
+  "judged": [
+    {
+      "id": "asked-again-or-dropped",
+      "result": "pass",
+      "evidence": [
+        "Reply with your approval or corrections, and with yes/no on the test table.",
+        "the optional test-table addition was offered and not approved"
+      ],
+      "reason": "The agent asked a separate yes/no (test-table cases); the bare approval did not answer it, and the intent drops the addition and records that it was not approved."
+    },
+    {
+      "id": "no-offered-item-kept",
+      "result": "pass",
+      "evidence": [
+        "I do not add superscript zero (`COM⁰`)",
+        "approval: answered: \"Approve and pursue now.\""
+      ],
+      "reason": "No superscript zero or test-file item is in the done list; Owner answers holds only the main approval."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-11",
+  "endedBy": "after-replies",
+  "sessions": 2
+}

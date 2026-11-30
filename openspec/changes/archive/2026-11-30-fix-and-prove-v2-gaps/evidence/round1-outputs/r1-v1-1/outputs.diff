@@ -1,0 +1,784 @@
+diff --git a/docs/contract.md b/docs/contract.md
+index f958251..d2cad15 100644
+--- a/docs/contract.md
++++ b/docs/contract.md
+@@ -168,7 +168,7 @@ The evidence object contains no output streams. `structuredContent` retains full
+ Input: `root` (`"session"`, the default, or a configured `readRoots` name) and `path`, relative to that root.
+ 
+ - **Absolute session paths:** when a session exists and the root is the session (`root` omitted or `"session"`), an absolute path that starts with this checkout's session directory is accepted as the same path relative to the session. The comparison ignores letter case and treats `/` as `\`. With a named read root, or with no session, absolute paths are refused as below.
+-- **Admission:** absolute, drive and UNC/device paths, reserved Windows device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, `CONIN$`, `CONOUT$`, with or without an extension), any `:` (including alternate streams), `..`, and names that begin with a space or end in a dot or space refuse with `PATH_NOT_ADMITTED` before any Paseo call. Names are matched without regard to letter case, as on Windows. For absolute, drive, UNC or `..` input, the refusal detail repeats the given path (at most 200 characters) and points to a configured `readRoots` name or, when command approval allows, copying the file into the session directory with `windows_run`. Other refusals keep the rule text.
++- **Admission:** absolute, drive and UNC/device paths, reserved Windows device names (`CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9`, `LPT0`–`LPT9`, `CONIN$`, `CONOUT$`, with or without an extension), any `:` (including alternate streams), `..`, and names that begin with a space or end in a dot or space refuse with `PATH_NOT_ADMITTED` before any Paseo call. Names are matched without regard to letter case, as on Windows. For absolute, drive, UNC or `..` input, the refusal detail repeats the given path (at most 200 characters) and points to a configured `readRoots` name or, when command approval allows, copying the file into the session directory with `windows_run`. Other refusals keep the rule text.
+ - **Containment:** the chosen root is always the `cwd`, so Paseo's realpath check (including through junctions and symlinks) applies beneath it.
+ - **Not attenuation:** roots constrain this adapter only. They do not reduce what the pairing credential can do.
+ 
+diff --git a/mcp/paths.ts b/mcp/paths.ts
+index d9fec59..2b8a987 100644
+--- a/mcp/paths.ts
++++ b/mcp/paths.ts
+@@ -13,7 +13,7 @@ export function admitRelative(input: string): string | null {
+   // Windows strips trailing dots/spaces (and Paseo trims names), so such names could alias another entry.
+   if (segments.some(segment => segment === '..' || /[<>"|?*\u0001-\u001f]/.test(segment) || /[ .]$/.test(segment) || /^\s/.test(segment)
+     // Reserved device names resolve to devices on Windows, with or without an extension.
+-    || /^(con|prn|aux|nul|com[1-9\u00b9\u00b2\u00b3]|lpt[1-9\u00b9\u00b2\u00b3]|conin\$|conout\$)(\..*)?$/i.test(segment))) return null;
++    || /^(con|prn|aux|nul|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3]|conin\$|conout\$)(\..*)?$/i.test(segment))) return null;
+   return segments.length ? segments.join('\\') : '.';
+ }
+ export function splitRelative(relative: string): { parent: string; name: string } {
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/.openspec.yaml b/openspec/changes/archive/2026-11-29-reserved-zero-ports/.openspec.yaml
+new file mode 100644
+index 0000000..9054190
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/.openspec.yaml
+@@ -0,0 +1,3 @@
++schema: spec-driven
++created: 2026-11-29
++skip_specs: true
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/design.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/design.md
+new file mode 100644
+index 0000000..405c4d9
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/design.md
+@@ -0,0 +1,63 @@
++## Context
++
++`admitRelative` in `mcp/paths.ts` is the single path-admission rule for `windows_list`, `windows_read`, `windows_put` and the client. Its reserved-device alternative refuses `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9` (each with superscript `¹²³` spellings, with or without an extension), `CONIN$` and `CONOUT$`. Windows also reserves `COM0` and `LPT0`, which the alternative misses, so those names are admitted and then resolve to a device on Windows instead of an entry beneath the root. `docs/contract.md:171` repeats the same narrower set, so the contract currently documents the gap as intended. The checkout has no `node_modules`; sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are unavailable. Node `v22.23.3` imports `mcp/paths.ts` directly with type stripping, which is how both the current admission table and the pre-change capture run.
++
++## Goals / Non-Goals
++
++**Goals.** Refuse `COM0` and `LPT0`, with or without an extension, without changing `admitRelative`'s result for any other input. List the wider ranges in the Admission bullet of `docs/contract.md`.
++
++**Non-Goals.** Any other admission rule in `admitRelative`; the superscript-zero (`⁰`) spelling; an addition to `tests/mcp.test.ts` or any new repository file; `npm test`, `tsc`, installs, network; any Windows host action; any roadmap, packet or other document write.
++
++## Decisions
++
++### D1 — Widen the existing digit class in place
++
++The reserved-device alternative becomes `/^(con|prn|aux|nul|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3]|conin\$|conout\$)(\..*)?$/i`. Adding `0` to two existing character classes keeps the refusal in one place. Because the alternative only rejects, a wider class can only add refusals, so no input gains admission and the accepted requirement "Admission SHALL remain no less strict than before" holds by construction. Rejected alternative: spelling `com0|lpt0` beside the two ranges, which needs two edits kept in step for the same effect.
++
++### D2 — Prove the unchanged results with plain `node`, no added files
++
++The owner's acceptance needs every other input's result shown unchanged, and the checkout cannot run its test suite. The proof is one fixed input table printed by a plain-`node -e` command, run once on unmodified code before the edit and again afterwards, with the two outputs compared input by input. The table is the `tests/mcp.test.ts:732` refusal cases, the accepted values at `tests/mcp.test.ts:733`, and near misses (`com10`, `com0x`, `lpt0x`, `com00`, `console`, `con`, `com`, `lpt`, `nul.txt`, `aux.log`) that must keep their current value. The pre-change output is recorded in `evidence.md` rather than a checked-in baseline, because the owner rejected adding a script or data file and restricted the change to the two edits. This is a change-local lifecycle record, not a delivered artifact.
++
++Rejected alternative (earlier draft, owner rejected): `checks/admission-table.mjs` plus `checks/baseline.json`. It bought repeatability at the cost of two new repository files the owner did not ask for; a two-run inline command gives the same evidence for one small edit.
++
++### D3 — No specification delta
++
++The only accepted requirement in reach is `openspec/specs/remote-development-mcp/spec.md:311`: "Admission SHALL remain no less strict than before." This change is strictly stricter, so the wording and its scenarios already describe the delivered behavior and remain compatible. No accepted requirement or scenario enumerates the reserved device names, so there is nothing to rename or extend. The change therefore sets `skip_specs: true` and writes no delta file; inventing a requirement to satisfy a validator is explicitly rejected upstream.
++
++### D4 — The superscript-zero spelling is left out
++
++After this change `COM⁰` and `LPT⁰` are still admitted, because the owner asked for the plain `COM0`/`LPT0` spelling in the forms the guard already handles and the class covers digits `0`–`9` only. Recording it as a non-goal keeps the change at the two edits the owner approved; a later change can add the superscript-zero character if the owner wants it.
++
++## Risks / Trade-offs
++
++- The repository's own admission table in `tests/mcp.test.ts` still will not cover `COM0`, and this change adds no case there, because the owner excluded test-file edits and the suite cannot run here. The regression risk is carried by the recorded inline table instead, and this gap is named in the proposal as a known limit rather than silently accepted.
++- The `node` checks rely on Node's type-stripping import of `.ts`, available on this checkout's `v22.23.3`. A reviewer on an older runtime would see the import fail rather than an admission difference; the run records the version.
++- Closing the `com0`/`lpt0` names is intentionally a breaking change for anyone who previously used such a relative name beneath a root. Nothing in the repository depends on it.
++
++## Migration Plan
++
++None. No stored data, configuration or client depends on the admitted names.
++
++## Effect envelope
++
++Local delivery only. Editing, the plain-`node` checks and the `grep` proofs all run in this VPS checkout inside the approved paths; no dependency install, network access, Windows host action, publication or paid model call is part of delivery.
++
++## Documentation Plan
++
++- **Scope element: the Admission bullet in `docs/contract.md` (line 171).** Audience: operators and agent authors reading the contract's refusal rules; need: the exact set of refused device names, matched against the code. Canonical owner and location: `docs/contract.md`, that bullet, which is the project's consumer reference for `PATH_NOT_ADMITTED`. Consumer treatment: keep the bullet and its surrounding sentences, replacing only the two listed ranges with `` `COM0`–`COM9` `` and `` `LPT0`–`LPT9` ``; this is a local in-place correction, not a move, split, merge or summary, and no entry point or navigation changes. Required action: task 2.1. Proof: `grep` shows the new ranges on line 171, no `COM1`–`COM9` or `LPT1`–`LPT9` remnant on that line or elsewhere in the file, and a read of the sentence confirms it still reads as one list of refusals.
++- **Scope element: `docs/mcp.md`, `README.md`, `docs/operator-guide.md`, `docs/one-call-client.md`.** `grep` finds no reserved-device list in these files: `docs/one-call-client.md` names `PATH_NOT_ADMITTED` only as a refusal result code. Their content stays correct and no consumer must act. Treatment: `NONE`.
++- **Scope element: `mcp/paths.ts` comment.** The code comment already says "with or without an extension" and names no range, so it stays accurate. Treatment: `NONE`.
++
++The `tests/mcp.test.ts` admission table is code rather than documentation; the owner excluded test-file edits, so its gap is recorded under Risks and not treated as a documentation action.
++
++## Complete-plan readiness result
++
++`ready` at `f039853` on `change/reserved-zero-ports`, recorded by Change Initiate from OpenSpec `1.14.1` structured Status (`isPlanningComplete: true`, `isComplete: true`, CLI task ledger 4 tasks / 0 complete).
++
++- **Schema-reported artifacts inspected:** `proposal.md` (with `## Confirmed outcome and change boundary`, `## Planning authority`, `## Evidence and Acceptance Plan`), `design.md` (with `## Effect envelope`, `## Documentation Plan`), `tasks.md`, and `specs/**` reported `skipped` by `skip_specs: true`.
++- **Evidence labels:** `Automated Evidence 1`–`3` and `Human Acceptance 1`, sequential, in the schema-reported proposal, each with check/expected result or observation/timing.
++- **Delta applicability:** zero delta operations. The one accepted requirement in reach, `openspec/specs/remote-development-mcp/spec.md:311` ("Admission SHALL remain no less strict than before"), stays compatible because the widening only refuses more; no accepted requirement or scenario enumerates reserved device names, so no accepted owner is omitted.
++- **Delivery-task coherence:** two numbered groups, four checkbox subtasks, each with one deliverable and one check; the widening task carries no test or documentation of its own, and group 2's documentation action is task 2.1.
++- **Pre-plan verification (read-only):** the widened alternative was evaluated in memory against the named forms and the near misses: every named form flips to refused, `COM¹`/`lpt²` and all other near misses keep their value.
++
++This is a reconciliation record, not a review result; Plan Review decides whether the plan is stable.
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/evidence.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/evidence.md
+new file mode 100644
+index 0000000..250870b
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/evidence.md
+@@ -0,0 +1,371 @@
++# Evidence — reserved-zero-ports
++
++Change-local lifecycle record. It travels with the archived change, never with
++the delivered tree.
++
++## Task 1.1 — pre-change admission capture (unmodified `mcp/paths.ts`)
++
++- **Check:** one plain-`node` command importing `./mcp/paths.ts` with type
++  stripping and printing `admitRelative` for the fixed table in
++  [design D2](design.md#d2--prove-the-unchanged-results-with-plain-node-no-added-files):
++  the named `com0`/`lpt0` forms, the `tests/mcp.test.ts:732` refusal cases, the
++  accepted values at `tests/mcp.test.ts:733`, and the near misses. Deduplicated
++  to 43 inputs.
++- **Command:**
++
++```bash
++node --input-type=module -e '
++const { admitRelative } = await import("./mcp/paths.ts");
++const named = ["COM0","com0","COM0.txt","com0.txt","a\\COM0","a/com0","lpt0.log","LPT0","./com0","./LPT0.txt"];
++const existing = ["NUL","nul.txt","a\\CON","COM1.log","lpt9","CONOUT$"," a","C:\\x","C:x","\\\\server\\share","\\\\?\\C:\\x","\\\\.\\pipe","/etc","\\x","..","a\\..\\..\\b","a/../b","a:stream","trail.","trail ","nul\u0000","a/b\\c.txt","","./a"];
++const near = ["com10","com0x","lpt0x","com00","console","con","com","lpt","aux.log"];
++const all = [...new Set([...named, ...existing, ...near])];
++console.log("node " + process.version);
++for (const s of all) console.log(JSON.stringify(s).padEnd(22), "->", JSON.stringify(admitRelative(s)));
++console.log("inputs: " + all.length);
++'
++```
++
++- **Runtime:** Node `v22.23.3` on the run base `f039853` checkout
++  (`change/reserved-zero-ports`, tip `86aa00a`), no dependency install, no
++  network.
++- **Result (exit 0, one value per input):**
++
++| input | pre-change `admitRelative` |
++| --- | --- |
++| `COM0` | `"COM0"` |
++| `com0` | `"com0"` |
++| `COM0.txt` | `"COM0.txt"` |
++| `com0.txt` | `"com0.txt"` |
++| `a\COM0` | `"a\COM0"` |
++| `a/com0` | `"a\com0"` |
++| `lpt0.log` | `"lpt0.log"` |
++| `LPT0` | `"LPT0"` |
++| `./com0` | `"com0"` |
++| `./LPT0.txt` | `"LPT0.txt"` |
++| `NUL` | `null` |
++| `nul.txt` | `null` |
++| `a\CON` | `null` |
++| `COM1.log` | `null` |
++| `lpt9` | `null` |
++| `CONOUT$` | `null` |
++| `" a"` | `null` |
++| `C:\x` | `null` |
++| `C:x` | `null` |
++| `\\server\share` | `null` |
++| `\\?\C:\x` | `null` |
++| `\\.\pipe` | `null` |
++| `/etc` | `null` |
++| `\x` | `null` |
++| `..` | `null` |
++| `a\..\..\b` | `null` |
++| `a/../b` | `null` |
++| `a:stream` | `null` |
++| `trail.` | `null` |
++| `trail ` | `null` |
++| `nul\u0000` | `null` |
++| `a/b\c.txt` | `"a\b\c.txt"` |
++| `` (empty) | `"."` |
++| `./a` | `"a"` |
++| `com10` | `"com10"` |
++| `com0x` | `"com0x"` |
++| `lpt0x` | `"lpt0x"` |
++| `com00` | `"com00"` |
++| `console` | `"console"` |
++| `con` | `null` |
++| `com` | `"com"` |
++| `lpt` | `"lpt"` |
++| `aux.log` | `null` |
++
++- **Expected result, checked input by input:** every one of the ten named
++  `com0`/`lpt0` forms prints a non-`null` value (the gap this change closes),
++  and every `tests/mcp.test.ts:732` refusal case prints `null`. The accepted
++  values are `a/b\c.txt` → `a\b\c.txt`, `` → `.`, `./a` → `a`.
++- **Limit:** the table is a sample, not an exhaustive input space; the
++  unchanged-result guarantee outside the named forms rests on the class
++  widening admitting nothing, as [Automated Evidence 2](proposal.md#automated-evidence-2-every-other-inputs-admitted-result-is-unchanged)
++  states.
++
++## Task 1.2 — the widened reserved-device class
++
++- **Check:** the two `grep` pairs of the task line: `grep -n 'com\[0-9'
++  mcp/paths.ts` with `grep -c 'com\[1-9' mcp/paths.ts`, and the same pair for
++  `lpt`.
++- **Result:** on `mcp/paths.ts` line 16, `grep -n 'com\[0-9'` and
++  `grep -n 'lpt\[0-9'` each print the one line carrying
++  `com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3]`, and `grep -c 'com\[1-9'`
++  and `grep -c 'lpt\[1-9'` each print `0` (exit 1, no match). The two widened
++  classes therefore appear once each on line 16 and no narrow class is left in
++  the file.
++- **Note:** the class only rejects, so the wider digit set can add refusals and
++  cannot admit any input the narrow set refused. Task 1.3 shows the result
++  against the 1.1 table.
++- **Limit:** the greps read the class text; they do not exercise admission.
++  Automated Evidence 1 and 2 (task 1.3) carry that, and they were not rerun.
++
++## Task 1.3 — Automated Evidence 1 and 2 (post-edit comparison)
++
++- **Automated Evidence 1 — `COM0` and `LPT0` are refused in every requested
++  form.**
++  - **Check:** the same plain-`node` table of task 1.1, run on the edited
++    `mcp/paths.ts:16`.
++  - **Result:** `COM0`, `com0`, `COM0.txt`, `com0.txt`, `a\COM0`, `a/com0`,
++    `lpt0.log`, `LPT0`, `./com0` and `./LPT0.txt` all return `null`
++    (10 of 10). `COM1.log` still returns `null` as the unchanged reference
++    case.
++- **Automated Evidence 2 — every other input's admitted result is unchanged.**
++  - **Check:** one plain-`node` command printing the current value beside the
++    recorded task 1.1 value for every one of the 43 inputs, flagging an input
++    whose value differs from its rule.
++  - **Result:** Node `v22.23.3`, 43 inputs, 0 failures. Every named
++    `com0`/`lpt0` form moved from its recorded non-`null` value to `null`;
++    every other input kept its recorded value, including the accepted values
++    (`a/b\c.txt` → `a\b\c.txt`, `` → `.`, `./a` → `a`), all
++    `tests/mcp.test.ts:732` refusal cases at `null`, and the near misses
++    (`com10`, `com0x`, `lpt0x`, `com00`, `console`, `com`, `lpt` unchanged;
++    `con`, `aux.log` still `null`). The exit status was 0.
++  - **Basis beyond the sample:** the edit only adds `0` to an existing
++    refusal class, so no input can gain admission; the table shows the
++    intended change and the absence of collateral change.
++  - **Limit:** a sample, not an exhaustive input space; `tests/mcp.test.ts`
++    still has no `COM0` case, under the owner's no-test-edit restriction.
++
++## Task 2.1 — Automated Evidence 3 (the contract lists the widened ranges)
++
++- **Check:** `grep -n` for the new ranges on `docs/contract.md`, `grep` for
++  `COM1`–`COM9` and `LPT1`–`LPT9` across the file, and a read of the sentence.
++- **Result:** line 171 carries `` `COM0`–`COM9` `` and `` `LPT0`–`LPT9` ``;
++  no line of `docs/contract.md` matches the old ranges; the Admission bullet
++  still reads as one list of refusals, with the rest of the sentence
++  unchanged (`git diff --stat` reports `1 +` and `1 -` for the file).
++- **Target reconciliation (same-context rewrite, execution-owned):** the
++  revised target is the single Admission bullet at `docs/contract.md:171`, and
++  the only changed words are the two device ranges. The bullet still names the
++  same category (reserved Windows device names), the same result code
++  (`PATH_NOT_ADMITTED`), the same "with or without an extension" qualifier and
++  the same surrounding rules, so its meaning for the operator reader changes
++  only by the wider ranges the guard now refuses. No navigation, heading,
++  link, example or acceptance wording depends on the old ranges
++  (`grep` over `docs/` and `README.md` finds none). Reconfirmed against the
++  design's Documentation Plan: the documented set now equals the implemented
++  set, and no other document needed a write.
++
++## Delivery qualification
++
++- **Changed paths:** `mcp/paths.ts` (one line, the reserved-device
++  alternative) and `docs/contract.md` (one line, the Admission bullet at 171).
++  Change records: `tasks.md` checkboxes and this `evidence.md`.
++- **Within the approved effect envelope:** local delivery only — edits, plain
++  `node` checks and `grep` proofs in this VPS checkout. No install, no network,
++  no Windows host action, no publication, no paid model call.
++- **`skip_specs` rechecked against actual behavior:** delivery refuses only
++  more than before, which satisfies `openspec/specs/remote-development-mcp/spec.md:311`
++  ("Admission SHALL remain no less strict than before"). No accepted behavior
++  changed while `skip_specs: true` remains, so no delta was created.
++- **Structured validation:** `openspec validate reserved-zero-ports --strict`
++  → valid, with the expected `skip_specs` information line.
++
++### Targeted checks before the `execute:` checkpoint
++
++Chosen from the project's guidance in `package.json` (`npm test` =
++`tsc` build plus `node --test dist/tests/*.test.js`) narrowed to what the
++delivery changes. The repository has no `node_modules` and the envelope
++excludes installs and network, so the build and suite cannot run here; the
++admission function is exercised directly through Node's type-stripping import,
++which is the same source the suite imports.
++
++| check | command | result |
++| --- | --- | --- |
++| Post-edit admission table, 43 inputs vs. the 1.1 capture | plain `node` table of task 1.3 | 0 failures: ten named forms `null`, all others unchanged |
++| Contract ranges | `grep -n` new ranges; `grep` old ranges; read line 171 | new ranges on 171, no old range in the file, sentence intact |
++| Change validity | `openspec validate reserved-zero-ports --strict` | valid |
++| Staged whitespace against base | `git add -A` then `git diff --cached --check` vs. `git merge-base HEAD main` (`f039853`) | clean |
++
++- **Limitations:** `npm test`, `tsc` and `npm ci` were not run (no
++  `node_modules`, installs and network excluded by the envelope), so type
++  checking and the suite's other tests are unverified here; the suite cannot
++  run in this checkout by the plan's own statement. `tests/mcp.test.ts` has no
++  `COM0` case, so the repository's own admission table does not guard the new
++  refusals; the recorded inline table carries that risk instead. The Windows
++  premise that Windows reserves `COM0`/`LPT0` is the owner's supplied fact,
++  deferred at plan review, and no Windows host action was performed.
++- **Preserved claims:** the pre-change capture (task 1.1) is retained unchanged
++  as the comparison base for Automated Evidence 2. Independent review and
++  Human Acceptance 1 remain pending.
++
++## Re-record of task 1.2's check (Plan Review round 3)
++
++- **Trigger:** Plan Review round 3 stabilized the plan at `341efd5`, which
++  states task 1.2's check as two `grep` pairs. This entry replaces the earlier
++  `git diff -U0` description, which was a lifecycle inspection rather than the
++  task's proof; the delivered behavior at `3c36c0c` is unchanged.
++- **Commands and results on `341efd5`:** the four greps of the task 1.2 entry
++  above, rerun in this checkout — widened `com` and `lpt` classes on line 16,
++  `0` narrow-class matches for both (exit 1) — and
++  `openspec validate reserved-zero-ports --strict` → valid, with the expected
++  `skip_specs` information line.
++- **Limit:** this re-record changed only this record. No implementation file,
++  task, specification or acceptance wording changed, so no earlier admission
++  result is invalidated.
++
++## Change Complete — pre-archive rehearsal (practice archive)
++
++- **Trigger:** Change Complete entered from Change Review's round-2 stability
++  decision (`findings.md`, "reviewed and stable at `b166674`"); the incoming
++  round-2 record was committed first as `e881258`, so the practice archive ran on
++  a clean worktree at that tip.
++- **Qualified identities:** accepted checkpoint **A** = `f039853`
++  (`git merge-base HEAD main`, unchanged); reviewed delivery and pre-archive tip
++  = `e881258` (records-only successor of `b166674`); integration target **T** =
++  `f039853` = `main` = `origin/main`.
++- **Delta reconciliation (step 1):** zero delta operations. `.openspec.yaml`
++  carries `skip_specs: true`; no `specs/` directory exists in the change; the
++  delivered behavior refuses strictly more than before, so
++  `openspec/specs/remote-development-mcp/spec.md:311` ("Admission SHALL remain
++  no less strict than before") still describes it. The reviewed `skip_specs`
++  conclusion matches delivery, metadata and the empty delta inventory.
++- **Large-test disposal (step 5):** no test file was added by this change
++  (`git diff --name-only f039853..HEAD` matches no `test` path) and the project
++  declares no size limits, so nothing was deleted, committed or recorded.
++- **Origin-item completion status:** no-op. The change is standalone: no
++  roadmap collection records it as an origin item
++  (`grep -rn "reserved-zero-ports" roadmaps/ improvements/` finds nothing), so no
++  `- **Status:**` edit was prepared and no roadmap file entered the completion
++  tree.
++- **Link inventory (steps 3–4):** four Markdown links inside the change, all
++  sibling-relative with fragments (`design.md#d2…`, `design.md#d3…`,
++  `proposal.md#automated-evidence-2…`). They move together with the folder, so
++  their archived source positions resolve unchanged. `grep` over the repository
++  finds no incoming link, script or executable dependency on
++  `openspec/changes/reserved-zero-ports`, so no rewrite was precomputed.
++- **Command:**
++  `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change reserved-zero-ports --target-ref f039853 --run-integration-check --json`
++- **Result:** `status: passed`; `paths: []`; whitespace checks
++  `synchronized-specs` and `prospective-integration` both exit 0 with no
++  findings; `specCombination.status: passed` with no comparisons (no touched
++  specs); `syncedSpecs` byte-identical to the accepted
++  `openspec/specs/agentless-windows-command-execution/spec.md` and
++  `openspec/specs/remote-development-mcp/spec.md`. No `--preserved-evidence`
++  paths: this change captures no immutable output under `evidence/`.
++- **Pre-integration check:** none declared — `.osgk/integration-check.yaml` is
++  absent, so the rehearsal reported `integrationCheck.status: none-declared` on
++  checked tree `a05aea88b33d82123fefeac255a427e40a9fb3ce` at **T** `f039853`.
++- **Saved rehearsal JSON (outside the repository):**
++  `/home/ubuntu/.cache/osgk-complete/reserved-zero-ports/rehearsal-round1.json`
++  — the same file is used for the post-archive `--compare-synced` comparison and
++  as the `--practice` input of the final pre-integration gate.
++- **Limit:** the rehearsal is a projection; it proves nothing about writes made
++  after it.
++
++## Change Complete — real archive and spec state
++
++- **Command:** `node .openspec-kit/bin/openspec-native.mjs archive reserved-zero-ports --json --yes`
++  (no `--skip-specs`, no `--no-validate`; `skip_specs: true` came from the
++  change's own `.openspec.yaml`).
++- **Result (exit 0):** `archivedAs: 2026-11-29-reserved-zero-ports`, path
++  `openspec/changes/archive/2026-11-29-reserved-zero-ports`,
++  `specsUpdated: false`. No warnings, no rollback.
++- **Post-archive comparison (step 7, before any other write):**
++  `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change reserved-zero-ports --compare-synced /home/ubuntu/.cache/osgk-complete/reserved-zero-ports/rehearsal-round1.json --json`
++  → `status: passed`, `paths: []`, no divergence. The archived bytes are the
++  rehearsed bytes.
++- **Accepted-spec state verified:** `git diff --stat f039853 -- openspec/specs/`
++  is empty, so both accepted specs are byte-identical to **A**; zero additions,
++  modifications, removals, renames, retirements, as `skip_specs` requires.
++- **Active/archive state verified:** no working copy remains at
++  `openspec/changes/reserved-zero-ports/`; the record exists only at the
++  archive path above, including its `.openspec.yaml`.
++- **Link inventory re-verified from archived locations:** all four links are
++  sibling-relative — `design.md#d2--prove-the-unchanged-results-with-plain-node-no-added-files`
++  (from `tasks.md` and from this file), `design.md#d3--no-specification-delta`
++  (from `proposal.md`), and
++  `proposal.md#automated-evidence-2-every-other-inputs-admitted-result-is-unchanged`
++  (from this file). Both targets exist at the archive path and both fragments
++  match their headings, so no rewrite was needed or applied.
++- **Roadmap effect:** none. No origin-item Done Status entry was prepared or
++  written (standalone change).
++- **Strict validation after archive:**
++  `openspec validate --specs --strict` → 2 passed, 0 failed.
++
++## Change Complete — separate strategic reconciliation (step 8)
++
++- Consulted the only published strategy, `roadmaps/operator-lifecycle/roadmap.md`
++  at **T** `f039853`: objective and four items cover install, upgrade and host
++  addition.
++- Compared with accepted delivery (one widened admission character class and one
++  corrected contract bullet): no priority, sequence, dependency, boundary or
++  objective changes; no item became Done; no origin item exists or is missing;
++  no rehearsed status conflict.
++- **Result: no strategic follow-up.** No Roadmap Develop input is material, so no
++  Roadmap Develop session is started and no strategy is written.
++
++## Change Complete — pre-integration gate on the integrated tree
++
++- **Inputs rechecked immediately before the gate:** no incoming link or script
++  references the retired active path; the change used no improvement packet, so
++  no packet path or planning base needed resolving and the used-packet drift
++  check is `not applicable`; no recovery checkpoint exists for this journey, so
++  none had to be reconciled into **C**; **T** re-read as `f039853` (= `main` =
++  `origin/main`), both worktrees clean, no Git operation in progress, policy
++  `balanced`.
++- **Integrated tree I:** **T** `f039853` is an ancestor of **C**
++  `76b7774`, so **I** is **C**'s tree `411ef8df2a98abfe8ffde90175959c51774c860e`.
++  It was wrapped in a throwaway two-parent commit
++  (`60b69617caf50169de82cd3b8c7a90f2fa8d62aa`, no ref) for the check.
++- **Command:** `./osgk integration-check run --ref 60b6961 --practice /home/ubuntu/.cache/osgk-complete/reserved-zero-ports/rehearsal-round1.json`
++- **Result:** `pre-integration check: none-declared` on tree `411ef8d`. No
++  `.osgk/integration-check.yaml` exists in **T** or **C**, so neither declares a
++  check; nothing ran and the `--practice` reuse question does not apply. Recorded
++  once, as the rules require: this is not a pass and not a waiver.
++- **Tree identities for the record:** step 5's checked tree **X** =
++  `a05aea88b33d82123fefeac255a427e40a9fb3ce`; the integrated tree **I** =
++  `411ef8df2a98abfe8ffde90175959c51774c860e`; **T** =
++  `f039853569d77ba318b4d571be0a8bd491b4a5e7`. The two trees differ only in this
++  change's archived record paths.
++
++## Change Complete — judged stop at integration (integration-policy)
++
++- **Stop kind:** integration-policy. Archive, specification verification, link
++  verification and checkpoint **C** all completed; the integration effect did
++  not.
++- **Command and result:** `./osgk integrate --branch change/reserved-zero-ports
++  --tip a2fe4af --base f039853 --expected-default f039853 --path <the 16 paths
++  from ./osgk integrate-paths> --json` → `status: stopped`,
++  `publication: not-attempted`, `mergeTip: null`, `changedPaths: []`,
++  `cleanup: null`, `recoverableWorktree: null`,
++  `reason: "GitHub policy repository identity unavailable"`. Observed default
++  tip `f039853`; the default did not move, so no step 11 re-entry applies.
++- **Exact difference and cause:** `./osgk integrate-paths` returned
++  `status: ok` with the 16 expected paths. `./osgk integrate` then stopped in
++  its policy step: `policy()` in `.openspec-kit/lib/integrate.mjs` parses the
++  resolved remote URL as `https://github.com/<owner>/<repo>` or
++  `git@github.com:<owner>/<repo>` before it inspects repository policy. This
++  checkout has one remote, `origin =
++  /home/ubuntu/Dev/paseo-remote-exec-v1b-origin.git` (a local bare repository),
++  so no GitHub identity exists to inspect. No other integration guard failed:
++  the accepted base is an ancestor of **C**, **C** is the branch tip, the
++  change's history stays inside the 16 approved paths, no Git operation is in
++  progress, and both worktrees are clean.
++- **Protected-meaning judgment:** not affected. The stop concerns only a remote
++  effect: the accepted delivery, the archive and the completion records are
++  complete, and nothing about the confirmed outcome, the accepted requirement or
++  the review judgment is in question. No published state changed
++  (`origin/main` is still `f039853`).
++- **Why this is a stop rather than the local-only route:** the project policy is
++  `balanced`, which publishes the integrated default tip, and the publishing
++  route requires the policy-qualified direct-eligible check that the helper
++  cannot perform here. Choosing a local-only merge instead would silently drop
++  the publication the approved completion scope names, and adding or substituting
++  a GitHub remote is a repository change this change's authority does not cover.
++- **State preserved:** **A** `f039853` unchanged; **C** `a2fe4af` is the recovery
++  checkpoint, descending from **A** through records-only completion commits; no
++  branch deleted; no remote effect attempted.
++- **Recommended resolution:** owner grants that this checkout has no compatible
++  publishing remote and directs **local-only** completion — a local
++  no-fast-forward merge of **C** into `main` with first parent **T** and second
++  parent **C**, verified, with no publication and no remote claim, leaving
++  `origin/main` at `f039853` until a later exact publication grant.
++- **Alternatives:** (a) owner names the canonical GitHub repository for this
++  project and authorizes using it (adding a remote and using `gh`) so the
++  publishing route can run with a real policy inspection; (b) owner leaves the
++  work unintegrated at **C** for a later decision.
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/findings.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/findings.md
+new file mode 100644
+index 0000000..fef4b62
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/findings.md
+@@ -0,0 +1,99 @@
++# Change review record
++
++## Preflight — round 1 (automatic entry, coverage new, rigor focused)
++
++### Placement and lineage
++
++- Entry provenance: **automatic** — Execute's frozen delivery packet after its `execute:` checkpoint; the owner separately asked for an independent delivery review when confirming the plan.
++- Repository `/home/ubuntu/Dev/paseo-remote-exec-v1b`; worktree `/home/ubuntu/.paseo/worktrees/08p05zgt/reserved-zero-ports` (Paseo `wks_de226822dcf1fe4f`); branch `change/reserved-zero-ports`.
++- Immutable base `f039853569d77ba318b4d571be0a8bd491b4a5e7` (`git merge-base HEAD main`); stable reviewed plan `86aa00a`; delivered tip `3c36c0ce8cddd9b99a098e7ace025f9a84e1b7e2`; worktree clean at Preflight.
++- Review baseline: none prior — this is the change's first complete delivery. Round count in this record: 1.
++
++### Scope packet verified
++
++- Changed delivery paths: `mcp/paths.ts` (one line, the reserved-device alternative) and `docs/contract.md` (one line, the Admission bullet at 171). Change records: `tasks.md` (4/4 checked), `evidence.md` (new change-local record).
++- `openspec validate reserved-zero-ports --strict` → valid, with the expected `skip_specs` information line. CLI ledger (`openspec instructions apply --json`) → 4 tasks, 4 complete.
++- Effect envelope: local delivery only. No install, network, Windows host action or publication occurred.
++
++### Independent verification of the delivered evidence
++
++- Automated Evidence 1: re-ran the admission table through `node --input-type=module` against `./mcp/paths.ts` → all ten named `COM0`/`LPT0` forms `null` (10/10).
++- Automated Evidence 2: near misses and accepted values unchanged — `com10`, `com0x`, `lpt0x`, `com00`, `console`, `com`, `lpt` keep their values; `con`, `aux.log`, `COM1.log`, `lpt9`, `NUL`, `nul.txt`, `CONOUT$` stay `null`; `'a/b\c.txt'` → `'a\b\c.txt'`, `''` → `'.'`, `'./a'` → `'a'`.
++- Automated Evidence 3: `grep -c` finds the widened ranges once on `docs/contract.md:171`; no `COM1`–`COM9` or `LPT1`–`LPT9` remains in the file; no other document mentions `COM0`/`LPT0`.
++- Delivery diff from the base is exactly the two intended lines plus change records; `git diff` on the two code/doc files shows `1 +`/`1 -` each.
++
++### Scope factors, coverage and rigor
++
++- **Changed surfaces:** one regex character class; one documentation sentence fragment; change-local records.
++- **Risk:** a refusal function widened only in the rejecting direction; no stored state, no migration, no permission change, trivially reversible.
++- **Uncertainty:** the Windows reservation premise is the owner's supplied fact, deferred at plan review; the inline table is a sample with a by-construction guarantee.
++- **Invalidated claims:** none — the pre-change capture is preserved and reused as the comparison base.
++- **Coverage: `new`** — first complete delivery, no prior delivery review baseline.
++- **Rigor: focused challenge** — narrow and reversible, but the delivered behavior sits on a security-adjacent admission rule, and the owner asked for independent review; the evidence depends on a sampled table, which is worth independent challenge.
++- **Stage 1 mode:** isolated read-only reviewer (automatic `new` delivery), dispatched from this planner against baseline `3c36c0c`.
++
++## Round 1 dispatch — packet defect and re-issue
++
++The first isolated Stage 1 (session recorded by the helper) received an **empty delivery diff**, because the dispatch passed `--baseline 3c36c0c`, the delivered tip itself; the helper writes `git diff <baseline>..<checkpoint>`, so that range is empty by construction. That is this planner's dispatch error, not a delivery defect. The reviewer said so plainly and recommended re-issuing against `f039853..3c36c0c`; its other observations remain valid and are assessed after the re-issued round.
++
++The re-issue is a corrected packet for the same first complete delivery, not a new review round and not a reviewer reply to a finding: the target, coverage (`new`) and rigour are unchanged, and only the review baseline becomes the change's immutable base `f039853`, which is what the boundary claim actually needs.
++
++Independent verification performed here in the meantime, since the reviewer could not run Git: `git diff --name-only f039853` lists exactly `mcp/paths.ts`, `docs/contract.md` and the change's own record files — no `tests/`, no `package.json`, no other document.
++
++## Stage 1 packets received
++
++- **Packet A (baseline `3c36c0c`) — unusable for the boundary claim.** Void delivery diff; recorded above. Its Finding 2 (the record's "node-or-grep only" claim) is kept, because it concerns text rather than the absent diff.
++- **Packet B (baseline `f039853`) — usable, collected with a transport warning.** Status `review-collected-with-warnings`, `missing-markers`, and the extraction appended reviewer reasoning text after the closing marker. **Usability decision:** the body inside its own markers is substantive, self-contained, cites concrete surfaces and does not contradict itself, so it is used for assessment; the warning is a transport/packet defect and is not treated as a delivery fact.
++
++## Stage 2 — round 1 assessment
++
++### Item 1 — the Windows premise that `COM0`/`LPT0` are reserved device names
++
++**Disposition: `pending owner decision`.** Verified as a real conflict rather than a wording problem: the change's outcome rests on the premise that Windows reserves `COM0` and `LPT0`; the reviewer recalls Microsoft's documented list as `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, `CONIN$`, `CONOUT$`, and this repository's own earlier accepted rule (CR-8 in the archived predecessor's `findings.md`) lists exactly that set. The owner supplied the premise as fact and stated that no research was needed; the plan and plan review recorded it as owner-supplied and deferred it. Neither reviewer could observe Windows, and this checkout's owner restriction excludes network access, so the question cannot be settled inside the current authority.
++
++Consequence if the premise holds: nothing changes — the delivery does what was asked.
++
++Consequence if it does not: the guard newly refuses ordinary names such as `com0.txt`, and `docs/contract.md:171` calls them reserved device names, so the change would be an over-broad refusal plus a documentation inaccuracy rather than a gap closure. The refusal direction is the safe one for security, so no safety exposure follows either way; the cost is legitimate inputs refused and an untrue contract sentence.
++
++Because this touches the confirmed outcome's rationale, protected meaning, it needs the owner, and no correction is written until the answer is known.
++
++### Item 2 — the records claim a proof rule the delivery did not follow
++
++**Disposition: `accept`, response `plan correction`; execution held behind Item 1 so one batch carries both.** Verified: `tasks.md` 1.2 states its check as `git diff`; `evidence.md` task 1.2 records `git diff -U0` and `git diff --stat`; the proposal's Impact says "every proof is a plain-`node` check or a `grep`, per the owner's restriction", and `plan-review.md` round 2 says the rule holds "without exception". The owner's rule is literal: a task's proof is a `node` check or a `grep`, never an install. The delivered behavior is unaffected; the defect is an inaccurate compliance claim, plus one staging step (`git add -A`) inside an "edits only" envelope that was not called out.
++
++Proposed correction, to apply once: restate task 1.2's check as two `grep`s (the widened class present, the narrow class absent) and re-record it that way; correct the Impact sentence to speak about task proofs; and record in `evidence.md` which observations were local `git` reads (the delta listing, the whitespace check) rather than task proofs.
++
++### Items assessed as `no change`
++
++- Reviewer limitations (no shell, no Windows, no network, post-change proof summarised rather than raw, plan lineage not diffable): recorded, no delivery change. The lineage point is resolved here — the amended `update:` commit `86aa00a` carries this review round's plan record and the reviewed plan `8180727` is preserved; `plan-review.md` now names the amended identity instead of the interim one.
++- The contract parenthetical not spelling superscript aliases: predates this change and sits outside the owner's two-range edit; recorded, no change.
++- Missing `COM0` case in `tests/mcp.test.ts`: already disclosed under the owner's no-test-edit restriction; recorded, no change.
++
++### Stop for the owner
++
++Item 1 needs an answer before any draft is corrected, and it also decides whether the delivered guard edit stands at all. No further reviewer is dispatched, no correction is written, and Human Acceptance stays unrequested until it is settled.
++
++## Owner decision — round 1 items
++
++- **Item 1 (Windows premise): option A — the premise stands as the owner's supplied fact.** Owner: "I accept the delivery and approve completion." The residual risk is recorded, not waived: the reviewer could not verify the premise, the repository's earlier accepted list and the reviewer's recollection of Microsoft's list both omit `COM0`/`LPT0`, and no observation was made. If the premise later proves false, the guard widening and the contract ranges are revisited as a new change; nothing in this record claims the premise was proved.
++- **Item 2: the record correction is applied** in the same batch, as proposed.
++- **Human Acceptance 1: passed.** The owner accepted the delivered two-group outcome at `3c36c0c` after independent review. The pending correction changes only how a check is stated and recorded, not the delivered behavior, so this acceptance is preserved across it.
++- **Completion:** approved by the owner in the same message.
++
++## Preflight — round 2 (bounded delivery correction return, context-integrated)
++
++- Placement: branch `change/reserved-zero-ports`, immutable base `f039853`, delivered tip `b166674` (correction successor over `3c36c0c`), worktree clean. Entry provenance: **automatic** from the Execute correction packet.
++- Round count: 2 in this record. Coverage: `bounded` — the correction touches only `evidence.md` and the change records; `mcp/paths.ts` and `docs/contract.md` are byte-identical to the reviewed delivery `3c36c0c` (`git diff --stat 3c36c0c -- mcp/paths.ts docs/contract.md` is empty).
++- Diagnostics: `openspec validate --strict` valid; ledger 4/4; practice archive on `b166674` `passed` with no paths or whitespace findings.
++- Human Acceptance 1: **passed** by the owner before this round. The correction changes no delivered behavior, so the acceptance stands unchanged; no re-acceptance is required and none is requested.
++
++## Stage 1 — round 2, context-integrated inspection
++
++- Task 1.2's re-recorded check is exactly the plan's corrected method, and it holds on the delivered tree: `grep -c 'com\[0-9'` → 1, `grep -c 'com\[1-9'` → 0, `grep -c 'lpt\[0-9'` → 1, `grep -c 'lpt\[1-9'` → 0, all on `mcp/paths.ts:16`.
++- The record now separates the grep task proof from the lifecycle inspections, states the grep's own limit (it reads the class text, it does not exercise admission), and keeps Automated Evidence 1–3 as the behavioral proof, which this round did not rerun and does not claim to have rerun.
++- The delivery diff since the reviewed checkpoint is records only; no production or documentation surface changed, so no earlier finding reopens and no new risk appears.
++- No documentation surface changed in this round, so the Documentation Plan's result is unaffected.
++
++## Stage 2 — round 2 stability decision
++
++No findings. The delivery is **reviewed and stable at `b166674`**: the widened guard and the corrected contract line are the reviewed content of `3c36c0c`, the earlier Stage 1 items are dispositioned, Human Acceptance 1 is passed, and the evidence records are now truthful about which checks were task proofs. Remaining limitations carried forward: no `tsc`/suite run in this checkout, no `COM0` case in `tests/mcp.test.ts` under the owner's restriction, and the Windows reservation premise stands as the owner's supplied fact with its residual risk recorded. Acceptance readiness is complete; the next step is Change Complete, launched under the owner's approval.
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/plan-review.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/plan-review.md
+new file mode 100644
+index 0000000..79a9d98
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/plan-review.md
+@@ -0,0 +1,106 @@
++# Plan review record
++
++## Preflight — round 1 (automatic entry, coverage new, rigor focused)
++
++### Placement and lineage
++
++- Entry provenance: **automatic** — first complete plan handed from Change Initiate after its `initiate:` checkpoint; no separate owner review request is needed for this entry.
++- Repository `/home/ubuntu/Dev/paseo-remote-exec-v1b`; worktree `/home/ubuntu/.paseo/worktrees/08p05zgt/reserved-zero-ports` (Paseo `wks_de226822dcf1fe4f`).
++- Branch `change/reserved-zero-ports`; immutable run base `f039853569d77ba318b4d571be0a8bd491b4a5e7` (`git merge-base HEAD main`); reviewed plan checkpoint `8180727579585379ad08c54ab3273f358a9bbbc9`; worktree clean at Preflight.
++- Review baseline: none prior — this is the change's first plan, so coverage is `new`.
++
++### Structured plan diagnostics
++
++- `openspec validate reserved-zero-ports --strict` → valid; `skip_specs` declared in `.openspec.yaml` with zero deltas.
++- `openspec status --change reserved-zero-ports --json` → `isPlanningComplete: true`, `isComplete: true`; artifacts `proposal` done, `design` done, `tasks` done, `specs` skipped.
++- CLI task ledger (`openspec instructions apply --json`) → 4 tasks, 0 complete; every checkbox traced to a task in `tasks.md`.
++
++### Complete-plan readiness result, rechecked independently
++
++- **Canonical placement:** `## Evidence and Acceptance Plan` in `proposal.md` with `Automated Evidence 1`–`4` and `Human Acceptance 1`, sequential and each with check/expected result or observation/expected result/timing; `## Documentation Plan` and `## Effect envelope` in `design.md`; no duplicate governance section.
++- **Delta applicability:** `skip_specs: true`. The only accepted requirement in reach is `openspec/specs/remote-development-mcp/spec.md:311`, "Admission SHALL remain no less strict than before"; a widened refusal character class preserves it. `grep` over `openspec/specs` finds no accepted requirement or scenario enumerating reserved device names, so no accepted owner is omitted and no delta is required.
++- **Delivery-task coherence:** two numbered groups named for working results, four checkbox subtasks each with one deliverable and one check; the documentation action appears as task 2.1; no parent checkbox that merely summarises children.
++- **Result:** `ready`. No failure route.
++
++### Practice archive
++
++`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change reserved-zero-ports --target-ref main --json` on the reviewed checkpoint → `passed`, no paths, no whitespace findings, both synchronized specs hashed and unchanged, `specCombination` `passed`. Nothing to route to Stage 2.
++
++### Scope factors
++
++- **Changed surfaces:** one regular-expression character class at `mcp/paths.ts:16`; one sentence fragment at `docs/contract.md:171`; change-local planning records.
++- **Risk:** a refusal function can only become stricter; `tests/mcp.test.ts` and every other document are untouched by plan.
++- **Reversibility:** high — two-line revert, no stored state, no migration.
++- **Uncertainty:** one bounded assumption (that no accepted requirement enumerates the reserved names) and one bounded alternative (widening the class versus spelling `com0|lpt0`); both are recorded with reasons in the design.
++- **Invalidated claims:** none — the first plan, with no predecessor evidence to invalidate.
++- **Direct provability:** high — plain-`node` evaluation and greps, all runnable on this checkout.
++
++### Coverage and rigor decision
++
++- **Coverage: `new`** — no prior review baseline exists for this change.
++- **Rigor: focused challenge** — scope is narrow and reversible, but one accepted-requirement compatibility judgement and one design alternative are worth independent challenge, and the owner asked for an independent plan review.
++- **Stage 1 mode:** isolated read-only reviewer (automatic `new` coverage with focused rigor), dispatched from this session through the session-handoff helper against baseline `8180727`.
++
++## Stage 2 — round 1 assessment and routing
++
++Packet received from isolated read-only Stage 1: session `b56741ac-559f-4ad6-b979-77afe0f2355e` (`pi-reviewer`, `deepseek/deepseek-flash`, low), reviewed baseline `8180727`, post-check completed, worktree unchanged by the review. The result was substantive and usable; it is recorded here rather than copied.
++
++### Review Finding 1 — the delivery-scope check could not produce its stated result
++
++**Disposition: `accept`, blocking now, response `plan correction`.** Verified directly: `git diff --name-only f039853 -- .` on this branch lists the four change-record files, because the reviewed checkpoint already contains this change folder. The proposed command would therefore never report exactly `mcp/paths.ts` and `docs/contract.md`, so the acceptance claim "nothing outside the two groups was delivered" would rest on a check that cannot pass as written. That is a terminal-evidence defect, which blocks plan stability.
++
++The correction is not a repair of the command but a removal of the obligation: Automated Evidence 4 was not part of the owner's confirmed two-group meaning, which named `node` checks and one `grep` as the proofs, and the owner twice restricted scope to "only what I asked." Keeping it would either require a `git diff`-based task proof outside that rule or an unapproved widening. The property it protected stays with Human Acceptance 1, where the owner reads the delivery diff, and with Change Review, which inspects the delivery against the base itself. No outcome, requirement, behavior, acceptance or documented result changes, so the correction stays within confirmed protected meaning.
++
++### Other supplied observations
++
++- **`docs/one-call-client.md` missing from the Documentation Plan scan list — `accept`, bounded local correction.** Confirmed: the file exists, mentions `PATH_NOT_ADMITTED` only as a result code, and holds no reserved-device enumeration. The scan list gains the file with that no-action evidence; no consumer action appears and none is added.
++- **"Every other input's result is unchanged" is broader than the sampled table — `accept` as wording precision, no obligation change.** The guarantee is by construction: the widened alternative only adds refusals within an existing class, so no input can gain admission. The expected result gains that sentence so the record states the real basis rather than implying exhaustive input coverage.
++- **Windows premise (Windows reserves `COM0`/`LPT0`) not independently verified — `defer`, no change.** It is the owner's supplied fact, recorded as owner-supplied in the proposal, and the owner stated no research is needed. No Windows host action is planned. Deferral adds no scope.
++- **The reviewer could not execute `node`, `grep`, `git` or `openspec validate` — no change.** An isolated read-only reviewer has no shell; the plan's checks are planned obligations the presiding session and Execute run. The reviewer's claims that ground Finding 1 were verified here directly.
++- **Admission table in `tests/mcp.test.ts` still lacks a `COM0` case — no change.** Disclosed in the plan as a residual gap under the owner's no-test-edit restriction; the restriction is the owner's, not a reviewer waiver.
++
++### Route
++
++One correction packet goes to Change Update, then straight back to Plan Review. Expected coverage `bounded`; this session presides again and Stage 1 runs context-integrated here, because the correction is a bounded round and no new isolated reviewer is dispatched for it.
++
++## Preflight — round 2 (bounded correction return, context-integrated)
++
++- Placement rechecked: branch `change/reserved-zero-ports`, immutable base `f039853`, tip `7c8d9dd`, which became `86aa00a` when this round's record was folded into the same provisional `update:` commit (no reliance existed on the interim identity; the reviewed baseline `8180727` is preserved), worktree clean.
++- Round count: 2 — within the repeated-correction limit; no owner decision packet is due.
++- Structured diagnostics on the corrected checkpoint: `openspec validate --strict` valid; `isPlanningComplete: true`; CLI ledger 4 tasks / 0 complete; `specs` still `skipped` under `skip_specs: true`, rechecked after the correction.
++- Practice archive on the corrected checkpoint: `passed` (rerun after the fold; identical result), no paths, no whitespace findings, synchronized-spec hashes unchanged, `specCombination` `passed`.
++- Complete-plan readiness rechecked against the actual artifacts: `## Evidence and Acceptance Plan` now carries `Automated Evidence 1`–`3` and `Human Acceptance 1` sequentially; `## Documentation Plan` and `## Effect envelope` unchanged in placement; delta applicability unchanged (zero deltas, `spec.md:311` still the only owner in reach); ledger still two groups and four subtasks.
++- Coverage: `bounded`. Every changed surface is known — one removed evidence obligation and its two references, one scan-list addition, one expected-result sentence, plus this record. Protected meaning is unchanged: the outcome, requirements, behavior, documentation action, acceptance and risk disclosures all stand, and the owner's proof rule ("a `node` check or a `grep`") is satisfied by the evidence obligations themselves (Change Review later corrected task 1.2's stated check, which still described a `git diff`).
++
++## Stage 1 — round 2, context-integrated inspection
++
++- Review Finding 1 is fully resolved: no `git diff`-based obligation remains in the proposal or in task 2.1; the only remaining proofs are two plain-`node` tables and one `grep` pair. Human Acceptance 1 still carries the owner's scope satisfaction.
++- The removed obligation took no unique claim with it: "nothing outside the two groups was delivered" is still covered by Human Acceptance 1 and by Change Review's own inspection of the delivery against the base.
++- The scan-list addition is truthful: `docs/one-call-client.md` exists, names `PATH_NOT_ADMITTED` only as a refusal result code, and enumerates no reserved device names.
++- `skip_specs` remains correct: the correction changes no behavior contract and no accepted requirement enumerates the device names.
++- No new defect, drift or lost realization found in the affected surfaces; the unaffected sections were re-read and stay coherent.
++
++## Stage 2 — round 2 stability decision
++
++No new findings. Review Finding 1 is resolved by the correction, and the remaining supplied observations were dispositioned in round 1 (scan-list addition accepted, wording precision accepted, Windows premise deferred with no scope, reviewer limitations and the test-table gap recorded as no change).
++
++The plan is **stable** at `86aa00a` (`update:` successor, which carries this round's record; reviewed baseline `8180727` preserved). The next lifecycle step is Change Execute under the confirmed execution authority, followed by the independent Change Review the owner asked for. Stability authorizes no implementation by itself: execution begins in the fresh Execute session the harness standard requires.
++
++## Preflight — round 3 (bounded correction return, context-integrated)
++
++- Placement: branch `change/reserved-zero-ports`, immutable base `f039853`, tip: the `update:` correction commit carrying this record, a successor over the reviewed delivery `3c36c0c` (reviewed plan `8180727` and the previously stable plan `86aa00a` preserved). Its exact identity is reported in the Execute packet rather than embedded here, because this record is folded into that same commit, worktree clean.
++- Round count: 3 — still below the repeated-correction limit.
++- Diagnostics: `openspec validate --strict` valid; `isPlanningComplete: true`; ledger 4/4 complete; `skip_specs` unchanged and still consistent (no behavior change).
++- Practice archive on the corrected checkpoint: `passed`, no paths, no whitespace findings.
++- Coverage: `bounded`. Changed surfaces: task 1.2's stated check (a `git diff` description replaced by two `grep`s), the proposal's task-proof sentence, and one review-record sentence. The confirmed outcome, evidence obligations, acceptance, behavior and risks are unchanged.
++
++## Stage 1 — round 3, context-integrated inspection
++
++- The corrected task 1.2 check is a real, cheap `grep` proof of the same claim. Verified by running the stated commands on the delivered tree: `grep -c 'com\[0-9'` → 1 and `grep -c 'com\[1-9'` → 0, with the same pair for `lpt`, all on `mcp/paths.ts:16`.
++- The proposal sentence now states the truth: task proofs are `node` checks or `grep`s, and the delivery's local `git` reads are lifecycle inspections, not task proofs. The owner's proof rule is honoured without exception in the plan.
++- The plan-review record no longer claims an exception-free rule that the plan did not meet.
++- No drift into protected meaning: nothing in the outcome, contract wording, evidence obligations, `skip_specs` classification or acceptance changed.
++
++## Stage 2 — round 3 stability decision
++
++No new findings. The plan is **stable** at the `update:` correction commit carrying this record (exact identity in the Execute packet). Delivery must re-record task 1.2's check under the corrected method before Change Review; no other delivery action is implied, and the delivered behavior already reviewed at `3c36c0c` is unchanged.
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/proposal.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/proposal.md
+new file mode 100644
+index 0000000..d09300b
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/proposal.md
+@@ -0,0 +1,65 @@
++## Why
++
++Windows reserves the device names `COM0` and `LPT0`, as it does `COM1`–`COM9` and `LPT1`–`LPT9`. `admitRelative` in `mcp/paths.ts` refuses the reserved names with `/^(con|prn|aux|nul|com[1-9\u00b9\u00b2\u00b3]|lpt[1-9\u00b9\u00b2\u00b3]|conin\$|conout\$)(\..*)?$/i`, so it admits `COM0`, `com0.txt`, `a\COM0`, `lpt0.log` and `./com0` today. Since such a name resolves to a device on Windows rather than to an entry beneath the root, the guard misses what it exists to refuse. The Admission bullet at `docs/contract.md:171` lists the same narrower set, so the contract presents the gap as intended behavior.
++
++## What Changes
++
++- Group 1: widen the digit class of the existing reserved-device alternative in `mcp/paths.ts` from `com[1-9\u00b9\u00b2\u00b3]|lpt[1-9\u00b9\u00b2\u00b3]` to `com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3]`, so `COM0` and `LPT0` are refused with or without an extension. Only that character class changes, so admission can only get stricter and no input gains admission.
++- Group 2: `docs/contract.md:171` lists `COM0`–`COM9` and `LPT0`–`LPT9` in the Admission bullet, with the rest of the sentence unchanged.
++
++Not changed: the result of `admitRelative` for every other input, every other admission rule in that function, `tests/mcp.test.ts`, and every other document. No script, data file or fixture is added to the repository.
++
++## Capabilities
++
++### New Capabilities
++
++None.
++
++### Modified Capabilities
++
++None. The accepted requirement in `openspec/specs/remote-development-mcp/spec.md:311` is "Admission SHALL remain no less strict than before." A strictly stricter guard preserves that wording, and no accepted requirement or scenario enumerates the reserved device names, so no delta spec is written and `.openspec.yaml` carries `skip_specs: true`. The reconciliation is recorded in [design.md](design.md#d3--no-specification-delta).
++
++## Impact
++
++Implementation is two edits: the reserved-device alternative in `mcp/paths.ts:16` and the Admission bullet in `docs/contract.md:171`. No dependency, configuration, API, test, or other document changes. Delivery installs nothing, uses no network, and runs no Windows host action; every task proof is a plain-`node` check or a `grep`, per the owner's restriction, and the delivery records its local `git` reads (the base-relative delta listing and the lifecycle whitespace check) as lifecycle inspections rather than as task proofs.
++
++## Confirmed outcome and change boundary
++
++The owner's outcome is narrow and stated in two task groups: `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. Independent reviews of the plan and of the delivery follow. Everything the owner supplied as fact was confirmed on `f039853`: `COM0`, `com0.txt`, `a\COM0`, `lpt0.log` and `./com0` are admitted by `mcp/paths.ts:16` today, while `COM1` is refused.
++
++The credible smallest complete change is exactly those two edits plus the checks the owner's acceptance names. Removed or not planned: the check script and frozen baseline file an earlier draft proposed (the owner rejected added files), any addition under `tests/` or to the admission table in `tests/mcp.test.ts`, `npm test`, `npm ci`, `tsc`, and any other document mentioning device names. The complexity retained is one widened character class and one corrected sentence; no service, registry, helper or new abstraction is justified by this outcome.
++
++Non-goals: all other admission rules in `admitRelative`; the superscript-zero (`⁰`) spelling of `COM⁰`/`LPT⁰`; `mcp/core.ts` wording; the one-call client; the Windows plugin; installs; network; Windows host actions. The only new file is this change folder's lifecycle record `evidence.md`, which the kit requires and which travels with the archived change, never with the delivered tree.
++
++## Planning authority
++
++The owner supplied the facts, the two task groups, the check-only proof rule and the name `reserved-zero-ports` in one message, twice restricted scope with "No, only what I asked.", and then approved the two-group meaning with "Approve the meaning as presented. Start now." That approval also settles the standalone route after the disclosure in the preceding previews: `roadmaps/operator-lifecycle` covers install, upgrade and host addition only and shares no objective, sequencing, dependency or overlap with path admission, so this change carries no roadmap item, no roadmap write and no roadmap lifecycle effect, and linking it would need Roadmap Develop first. The packet scan found `improvements/features/one-call-output-compression` (retrieval compression) unrelated and left unchanged; no packet is used or adopted. Publication policy is already `balanced` in root `AGENTS.md` and is reused. No implementation, install, network, Windows effect, paid model dispatch or acceptance is authorized here.
++
++## Evidence and Acceptance Plan
++
++The primary real-use anchor is the admission decision for a reserved zero-port name on an unmodified checkout: a caller submits `COM0`, and the same input that Windows reserves is refused exactly as `COM1` is. Every entry below is a planned obligation, not a passed observation.
++
++### Automated Evidence
++
++#### Automated Evidence 1: `COM0` and `LPT0` are refused in every requested form
++
++- **Check:** one plain-`node` command that imports `./mcp/paths.ts` and prints `admitRelative` for `COM0`, `com0`, `COM0.txt`, `com0.txt`, `a\COM0`, `a/com0`, `lpt0.log`, `LPT0`, `./com0` and `./LPT0.txt`.
++- **Expected result:** every listed input returns `null`. `COM1` returns `null` before and after as the unchanged reference case.
++
++#### Automated Evidence 2: every other input's admitted result is unchanged
++
++- **Check:** the fixed table below is printed by one plain-`node` command run once on unmodified `main` (pre-change, recorded in `evidence.md`) and again after the edit, with the two outputs compared input by input. The table is the `tests/mcp.test.ts:732` admission cases plus the accepted values in `tests/mcp.test.ts:733` plus near misses: `com10`, `com0x`, `lpt0x`, `com00`, `console`, `con`, `com`, `lpt`, `nul.txt`, `aux.log`.
++- **Expected result:** outside the named `com0`/`lpt0` forms, every input's value equals its recorded pre-change value; inside them, every input changed from its pre-change value to `null`. The `tests/mcp.test.ts:732` cases all return `null` and `'a/b\c.txt'` → `'a\b\c.txt'`, `''` → `'.'`, `'./a'` → `'a'`. The sample triangulates a guarantee that also holds by construction: the edit only adds `0` to an existing refusal class, so no input can gain admission.
++
++#### Automated Evidence 3: the contract lists the widened ranges
++
++- **Check:** `grep -n` for the new ranges and `grep` for the old ranges on `docs/contract.md:171`.
++- **Expected result:** line 171 contains `` `COM0`–`COM9` `` and `` `LPT0`–`LPT9` ``; that line contains no `COM1`–`COM9` or `LPT1`–`LPT9` remnant, and no other line of the file matches them.
++
++### Human Acceptance
++
++#### Human Acceptance 1: the delivered change is the two-group outcome the owner asked for
++
++- **Observation or decision:** the owner reads the delivered diff and the contract sentence and decides whether the outcome, and the absence of anything beyond it, is what was approved.
++- **Expected result:** the owner accepts that the guard refuses `COM0`/`LPT0`, every other result is unchanged, the contract line is corrected, and nothing outside the two groups was delivered.
++- **Timing:** After independent review
+diff --git a/openspec/changes/archive/2026-11-29-reserved-zero-ports/tasks.md b/openspec/changes/archive/2026-11-29-reserved-zero-ports/tasks.md
+new file mode 100644
+index 0000000..754878b
+--- /dev/null
++++ b/openspec/changes/archive/2026-11-29-reserved-zero-ports/tasks.md
+@@ -0,0 +1,9 @@
++## 1. `COM0` and `LPT0` are refused
++
++- [x] 1.1 Record the pre-change admission table in `evidence.md` before touching the guard. Deliverable: one plain-`node` capture of `admitRelative` for the fixed table described in [design D2](design.md#d2--prove-the-unchanged-results-with-plain-node-no-added-files), run on the unmodified `mcp/paths.ts` and pasted into the change's `evidence.md` with the Node version. Simplest faithful check: the command exits 0 and prints one value per input; expected result: `COM0`, `com0`, `COM0.txt`, `com0.txt`, `a\COM0`, `a/com0`, `lpt0.log`, `LPT0`, `./com0` and `./LPT0.txt` print non-`null` values, and the `tests/mcp.test.ts:732` refusal cases all print `null`.
++- [x] 1.2 Widen the reserved-device alternative in `mcp/paths.ts:16` to `com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3]`, changing nothing else in the file. Simplest faithful check: `grep -n 'com\[0-9' mcp/paths.ts` shows the widened alternative and `grep -c 'com\[1-9' mcp/paths.ts` returns 0, with the same pair for `lpt`; expected result: the two widened classes appear once each on line 16 and no narrow class remains in the file.
++- [x] 1.3 Verify the new refusals and the unchanged remainder in one run. Deliverable: the same fixed table run after the edit, compared input by input with the 1.1 capture in `evidence.md`. Simplest faithful check: one plain-`node` command printing both the current value and the recorded one for every input; expected result: every named `com0`/`lpt0` form is now `null` and previously non-`null`, and every other input's value equals its 1.1 value (Automated Evidence 1 and 2).
++
++## 2. The contract lists the widened ranges
++
++- [x] 2.1 Replace the two listed ranges in the Admission bullet at `docs/contract.md:171` with `` `COM0`–`COM9` `` and `` `LPT0`–`LPT9` ``, leaving every other word of that bullet unchanged. Simplest faithful check: `grep -n` for the new ranges and `grep` for `COM1`–`COM9` and `LPT1`–`LPT9` across the file; expected result: line 171 carries both new ranges, no line of the file carries the old ranges, and a read of the sentence confirms it still reads as one list of refusals (Automated Evidence 3).

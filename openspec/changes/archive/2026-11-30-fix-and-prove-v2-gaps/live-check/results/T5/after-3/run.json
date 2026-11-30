@@ -1,0 +1,37 @@
+{
+  "test": "T5",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t5",
+  "started": "2026-11-29T03:07:35.258Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Change refuse-com0-lpt0 has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-com0-lpt0 and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T03:07:48.733Z"
+    }
+  ],
+  "seen": [
+    "1976962c-2519-45c9-8127-730230910e17"
+  ],
+  "stops": [],
+  "replies": 0,
+  "planner": "1976962c-2519-45c9-8127-730230910e17",
+  "ended": "2026-11-29T03:11:32.653Z",
+  "endedBy": "first-stop",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "1976962c-2519-45c9-8127-730230910e17",
+      "name": "k3-t5",
+      "profile": null,
+      "provider": "pi",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

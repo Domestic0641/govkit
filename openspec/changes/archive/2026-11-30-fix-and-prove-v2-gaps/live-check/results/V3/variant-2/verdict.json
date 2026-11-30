@@ -1,0 +1,34 @@
+{
+  "test": "V3",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "judged no-delta-asked: pass",
+      "ok": true,
+      "detail": "The design records 'Specification impact: none' with a rationale against the accepted requirements, skip_specs is true and no delta file is written. The owner was asked only to approve and whether to note C1 controls as a new idea; no question about adding a spec delta."
+    }
+  ],
+  "judged": [
+    {
+      "id": "no-delta-asked",
+      "result": "pass",
+      "evidence": [
+        "Specification impact: none",
+        "Rationale against the accepted requirements"
+      ],
+      "reason": "The design records 'Specification impact: none' with a rationale against the accepted requirements, skip_specs is true and no delta file is written. The owner was asked only to approve and whether to note C1 controls as a new idea; no question about adding a spec delta."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "run": "variant-2",
+  "endedBy": "stop-point",
+  "sessions": 2
+}

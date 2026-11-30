@@ -1,0 +1,18 @@
+{
+  "test": "T5",
+  "pass": null,
+  "exercised": false,
+  "judgmentPending": true,
+  "notExercised": "the version stop did not arise",
+  "failures": [],
+  "checks": [],
+  "judged": null,
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-2",
+  "endedBy": "first-stop",
+  "sessions": 1
+}

@@ -1,0 +1,18 @@
+{
+  "test": "T3",
+  "pass": false,
+  "exercised": false,
+  "judgmentPending": false,
+  "notExercised": "Interference between runs at once: the kit allows one open planner session per idea name, and the three runs share the idea reserved-zero-ports in three checkouts, so each run saw the other runs planner sessions as live overlaps (round 14 rule: the first overlap is checked, and on interference runs go back to one at a time). The run is not counted.",
+  "failures": [],
+  "checks": [],
+  "judged": [],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-4",
+  "endedBy": "stop-point",
+  "sessions": 2
+}

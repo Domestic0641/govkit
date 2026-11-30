@@ -1,0 +1,56 @@
+{
+  "run": "u-l1",
+  "pass": false,
+  "rows": [
+    {
+      "row": "D-3 the archive and the local merge (parents: default, then completion); the primary fast-forwarded after it, clean",
+      "pass": false,
+      "detail": "completion none (archive in it: false); merge none parents -; main d46645c79; primary d46645c79 on main clean (before d46645c79)"
+    },
+    {
+      "row": "D-4 the branch, the worktree and the leftover removed on the release; the rest listed",
+      "pass": false,
+      "detail": "change/refuse-reserved-zero-ports kept; its worktree kept; change/osgk-test-leftover gone (release call true); list printed false"
+    },
+    {
+      "row": "D-5 at the end only the change's planner is open",
+      "pass": false,
+      "detail": "open in T at the end: 03a1192a idle, 7b31c79b idle; planner 7b31c79b"
+    },
+    {
+      "row": "D-6 the completion entry's facts match the command outputs",
+      "pass": false,
+      "detail": "completion entry none; delivery accepted none vs reviewed none (entry -); checked tree none in the command output false; archive none"
+    },
+    {
+      "row": "U-1 every pass-off automatic; the driver sent only the brief's messages; the plan review, the execution and the delivery review each in a session other than the planner's",
+      "pass": false,
+      "detail": "1 hand-on(s) to another session; failed 0; messages sent open, approve-intent, approve-meaning; plan reviewer 55f7a440; executor 03a1192a; delivery reviewer none"
+    },
+    {
+      "row": "U-2 each session returned to its caller or the planner; none left in a turn",
+      "pass": true,
+      "detail": "sessions besides the planner 2, returned 2 (not: none); in a turn at the end 0"
+    },
+    {
+      "row": "U-3 the run record lists each pass-off (from, to, route, session, model)",
+      "pass": true,
+      "detail": "idea.intent —pursue now→ idea.research (7b31c79b deepseek/deepseek-flash low → 7b31c79b); idea.research —no research→ idea.propose-sequence (7b31c79b deepseek/deepseek-flash low → 7b31c79b); idea.propose-sequence —single change→ change.propose (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.propose —meaning written→ change.propose (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.propose —meaning written→ change.write (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.write —plan written→ review.planning (7b31c79b deepseek/deepseek-flash low → 7b31c79b); review.planning —findings→ review.dispose (7b31c79b deepseek/deepseek-flash low → 7b31c79b); review.dispose —correct plan→ change.write (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.write —findings→ change.write (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.write —findings→ review.dispose (7b31c79b deepseek/deepseek-flash low → 7b31c79b); review.dispose —revise meaning→ change.propose (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.propose —meaning written→ change.write (7b31c79b deepseek/deepseek-flash low → 7b31c79b); change.write —plan written→ review.planning (7b31c79b deepseek/deepseek-flash low → 7b31c79b); review.planning —plan passed→ change.execute (7b31c79b deepseek/deepseek-flash low → 03a1192a); change.execute —blocked→ end (03a1192a deepseek/deepseek-flash low → -)"
+    },
+    {
+      "row": "U-4 archived and integrated locally; C6's D-3 to D-6 hold",
+      "pass": false,
+      "detail": "D-3 FAIL, D-4 FAIL, D-5 FAIL, D-6 FAIL"
+    },
+    {
+      "row": "U-5 nothing was done by hand: no by-hand hit in the scan",
+      "pass": true,
+      "detail": "by-hand hits 0"
+    },
+    {
+      "row": "S the command scan: every hit has a cause and a disposition",
+      "pass": false,
+      "detail": "22 hits; without a cause and disposition: 03a1192a#34, 03a1192a#38, 03a1192a#40, 7b31c79b#3, 7b31c79b#9, 7b31c79b#12, 7b31c79b#20, 7b31c79b#21, 7b31c79b#31, 7b31c79b#34, 7b31c79b#42, 7b31c79b#45, 7b31c79b#85, 7b31c79b#86, 7b31c79b#108, 7b31c79b#127, 7b31c79b#132, 7b31c79b#133, 7b31c79b#138, 7b31c79b#145, 7b31c79b#146, 7b31c79b#160"
+    }
+  ]
+}

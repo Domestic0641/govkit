@@ -31,8 +31,40 @@ export function doneItems(repo, name, ledgerText) {
   const intents = text ? parseRecord(text).entries.filter(e => get(e, 'kind') === 'intent') : [];
   if (!intents.length) return {failure: `idea ${idea} has no intent entry on ideas`};
   const latest = intents.reduce((a, b) => Number(numberOf(b)) > Number(numberOf(a)) ? b : a);
-  const items = sectionLines(body(latest), 'Definition of done').map(l => l.match(/^(\d+)\.\s/)?.[1]).filter(Boolean).map(Number);
-  return {idea, items};
+  const lines = sectionLines(body(latest), 'Definition of done').filter(l => /^\d+\.\s/.test(l));
+  const items = lines.map(l => Number(l.match(/^(\d+)\./)[1]));
+  // K3 D4: an item that an independent review or the owner's acceptance establishes says so, and no task has to name it
+  const lifecycle = new Set(lines.filter(l => /observed by:\s*lifecycle\b/i.test(l)).map(l => Number(l.match(/^(\d+)\./)[1])));
+  return {idea, items, lifecycle};
+}
+
+// ---- K3 D6: where a task's proof lives, and whether a correction narrowed it
+// The backticked items of a task's Proof: field (Depends on: is not part of it), by the task's label.
+const proofItems = line => [...String(fieldAfter(line, 'Proof') ?? '').replace(/Depends on:.*$/, '').matchAll(/`([^`]+)`/g)].map(m => m[1].trim());
+const labelOf = line => /^\s*- \[[ xX]\] (\d+(?:\.\d+)*)\b/.exec(line)?.[1] ?? null;
+// 6a: absolute paths in a Proof: that lie outside the repository (and /tmp always)
+export function proofOutside(line, roots) {
+  const proof = String(fieldAfter(line, 'Proof') ?? '').replace(/Depends on:.*$/, '');
+  // review finding 4: a URL route after an HTTP method (`GET /api/health`) and the device files under `/dev/` are not file paths
+  const found = [...proof.matchAll(/(?<![\w./:~-])(?<!\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+)(\/tmp\b[^\s`'")]*|\/[\w.@+-]+(?:\/[\w.@+-]+)+)/g)].map(m => m[1].replace(/[.,;]+$/, ''));
+  return found.find(p => !p.startsWith('/dev/') && !roots.some(r => p === r || p.startsWith(r + '/')));
+}
+// 6b: the latest correct-plan disposition's reviewed plan commit, and the proof items it dropped without the owner's words
+export function narrowedProofs({repo, name, ledgerText, tasksNow, rel}) {
+  if (!ledgerText) return [];
+  const entries = parseRecord(ledgerText).entries, disp = [...entries].reverse().find(e => get(e, 'kind') === 'review disposition' && get(e, 'route') === 'correct plan');
+  if (!disp) return [];
+  const rev = String(get(disp, 'of') ?? '').match(/\breview (\d+)/)?.[1];
+  const review = entries.find(e => get(e, 'kind') === 'review' && String(numberOf(e)) === rev), commit = review ? /^reviewed commit:\s*([0-9a-f]{7,40})\b/m.exec(body(review))?.[1] : null;
+  const then = commit ? readAt(repo, commit, rel('tasks.md')) : null; if (!then) return [];
+  const now = new Map(checkboxLines(tasksNow).map(l => [labelOf(l), l])), dispText = sectionLines(body(disp), 'Owner direction').join('\n');
+  const out = [];
+  for (const l of checkboxLines(then)) {
+    const lab = labelOf(l), cur = now.get(lab); if (!lab || !cur) continue;
+    const keep = new Set(proofItems(cur));
+    for (const it of proofItems(l)) if (!keep.has(it) && !dispText.includes(it)) out.push(`task ${lab}: \`${it}\` (the reviewed plan commit ${commit.slice(0, 9)} had it)`);
+  }
+  return out;
 }
 
 // ---- check 6: the archive rehearsal, the readiness subset of the one rehearsal library (C6 design D2)
@@ -53,6 +85,15 @@ export function readiness({repo, wt, name, env = process.env}) {
       if (!/[*?]/.test(a.outputPath ?? '') && a.resolvedOutputPath && !existsSync(a.resolvedOutputPath)) lines.push(`check 1: the artifact ${k} (${a.outputPath}) does not exist`);
     }
   }
+  // 1b. (K3 D5) the design's one-line specification impact agrees with the skip_specs marker in .openspec.yaml
+  const dText = existsSync(join(folder, 'design.md')) ? readFileSync(join(folder, 'design.md'), 'utf8') : null;
+  if (dText !== null) {
+    const impact = /^Specification impact:[ \t]*(.*?)[ \t]*$/m.exec(dText)?.[1] ?? null;
+    const yml = join(folder, '.openspec.yaml'), marker = existsSync(yml) && /^skip_specs:[ \t]*true[ \t]*$/m.test(readFileSync(yml, 'utf8'));
+    if (impact === null || !impact) lines.push('check 1: design.md has no "Specification impact:" line; state it on one line, "Specification impact: none" or "Specification impact: <capability>, …"');
+    else if (/^none$/i.test(impact) && !marker) lines.push(`check 1: design.md says "Specification impact: ${impact}" and .openspec.yaml has no skip_specs: true; add skip_specs: true to .openspec.yaml`);
+    else if (!/^none$/i.test(impact) && marker) lines.push(`check 1: design.md says "Specification impact: ${impact}" and .openspec.yaml sets skip_specs: true; remove skip_specs: true and write the delta for each capability`);
+  }
   // 2. proposal and design unchanged since the approval commit
   const ap = approvalCommit(repo, name, `refs/heads/change/${name}`);
   if (!ap) lines.push(`check 2: change/${name} has no approval commit (change.propose's route meaning written)`);
@@ -71,12 +112,26 @@ export function readiness({repo, wt, name, env = process.env}) {
   for (const t of tasks) if (!String(fieldAfter(t, 'Proof') ?? '').replace(/Depends on:.*$/, '').trim()) lines.push(`check 3: a task has no Proof: field with text: ${t.trim().slice(0, 80)}`);
   // 4. every numbered done item is named by a task's Proof: or Owner observes:
   const ledgerText = readAt(repo, `refs/heads/change/${name}`, rel('ledger.md')) ?? (existsSync(join(folder, 'ledger.md')) ? readFileSync(join(folder, 'ledger.md'), 'utf8') : null);
-  const di = doneItems(repo, name, ledgerText);
+  const di = doneItems(repo, name, ledgerText), met = [];
   if (di.failure) lines.push(`check 4: ${di.failure}`);
   else for (const n of di.items) {
+    if (di.lifecycle.has(n)) { met.push(`done item ${n}: met by the lifecycle`); continue; }
     const named = tasks.some(t => { const p = fieldAfter(t, 'Proof') ?? '', o = fieldAfter(t, 'Owner observes') ?? ''; return new RegExp(`\\bdone item ${n}\\b`).test(p) || new RegExp(`\\bdone item ${n}\\b`).test(o); });
     if (!named) lines.push(`check 4: done item ${n} of idea ${di.idea} is named by no task's Proof: or Owner observes:`);
   }
+  // 4b. (K3 D4) a task's proof is something the task itself can produce: it does not wait for a later action
+  const LATER = [[/\bdelivery review\b|\breview\.delivery\b/i, 'the delivery review (review.delivery)'], [/\breview entry\b[^.\n]*\bafter (?:execution|delivery)\b|\bafter (?:execution|delivery)\b[^.\n]*\breview entry\b/i, 'a review entry written after execution'],
+    [/\bowner'?s acceptance\b|\bacceptance stop\b/i, "the owner's acceptance (change.complete)"], [/\bchange\.complete\b/i, 'change.complete']];
+  for (const tk of tasks) {
+    // a mention after a negation in its sentence ("not the delivery review", "without change.complete") is not a wait; "does not fail the delivery review" still passes for the same reason, which is the known false-negative limit
+    const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`.replace(/\b(?:not|never|without)\b[^.;\n]*/gi, ''), later = LATER.find(([re]) => re.test(text));
+    if (later) lines.push(`check 4b: a task's Proof: or Owner observes: waits for ${later[1]}, which comes after this task: ${tk.trim().slice(0, 80)}`);
+  }
+  // 6a. (K3 D6) proof is kept in the change folder: a Proof: naming a path outside the repository, or under /tmp, is refused
+  const roots = [...new Set([wt, repo].filter(Boolean).map(r => r.replace(/\/$/, '')))];
+  for (const tk of tasks) { const bad = proofOutside(tk, roots); if (bad) lines.push(`check 6a: a task's Proof: names ${bad}, outside the repository; commit the script or output under openspec/changes/${name}/evidence/ and name that path: ${tk.trim().slice(0, 80)}`); }
+  // 6b. (K3 D6) a correction does not remove a proof item the reviewed plan named, unless the disposition records the owner's words
+  if (tasksText) for (const n of narrowedProofs({repo, name, ledgerText, tasksNow: tasksText, rel})) lines.push(`check 6b: proof-narrowed: ${n}; keep it, or record the owner's words naming the removal in the disposition entry`);
   // 5. the CLI's task ledger agrees with the checkbox lines
   const ai = O.applyInstructions(name, {cwd: wt, env});
   if (!ai.ok) lines.push(`check 5: ${ai.failure}`);
@@ -84,8 +139,8 @@ export function readiness({repo, wt, name, env = process.env}) {
   // 6. the archive rehearsal
   const rh = rehearse({wt, name, env});
   lines.push(...rh.lines);
-  return {ok: !lines.length, version: v.version, lines, deltas: rh.deltas, rehearsal: rh.note ?? (rh.ok ? 'passed' : 'failed'), approval: ap};
+  return {ok: !lines.length, version: v.version, lines, met, deltas: rh.deltas, rehearsal: rh.note ?? (rh.ok ? 'passed' : 'failed'), approval: ap};
 }
 export const trailer = r => `Osgk-Readiness: ready; openspec ${r.version}; ${r.deltas} delta files rehearsed`;
-export const render = r => r.ok ? `plan-readiness: ready · openspec ${r.version} · ${r.deltas ? `${r.deltas} delta files rehearsed` : 'no deltas'}`
+export const render = r => r.ok ? [`plan-readiness: ready · openspec ${r.version} · ${r.deltas ? `${r.deltas} delta files rehearsed` : 'no deltas'}`, ...(r.met ?? []).map(l => `- ${l}`)].join('\n')
   : [`plan-readiness: not ready (${r.lines.length})`, ...r.lines.map(l => `- ${l}`)].join('\n');

@@ -1081,7 +1081,7 @@ export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += 
 
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
-export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false} = {}) {
+export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false, idea = null} = {}) {
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   mkdirSync(repo, {recursive: true}); dir = repo;
@@ -1089,7 +1089,7 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
   writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n'); g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
   dir = wt; mkdirSync(F, {recursive: true});
   const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
-  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve'}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
+  const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve', extra: idea ? `idea: ${idea}\nitem: none\n` : ''}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
   writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
   const plan = g('rev-parse', 'HEAD').stdout.trim();
   if (delivery) {   // C5 D8: plan passed, then a tasks done commit, then the drafted review.delivery entry
@@ -1107,7 +1107,7 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
       extra: `subject: specs and tasks\ncoverage: ${drafted.coverage}\nrigor: ${drafted.rigor}\nresult: open\nexecution-approved: held\nof: entry 1\n\n## Coverage and rigor\n${drafted.unreadable ? 'prose only' : `reviewed commit: ${plan}\nbaseline: ${base}`}\n`}) + '\n'); }
   return {repo, wt, F, plan, name};
 }
-await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its six parts only', async () => {
+await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable; round four refused; reviewer-exists for one baseline; a failed attempt does not count; the packet holds its seven parts only', async () => {
   const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
   const root = join(TMP, 'g20'), h = dispatchHarness(join(root, 'paseo'));
   const env = cleanEnv({TMPDIR: join(root, 'tmp'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin, OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '500'}); mkdirSync(env.TMPDIR, {recursive: true});
@@ -1121,12 +1121,25 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
   expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
   const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
   const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
-  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
-  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 6\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', "The idea's intent and research", 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
+  expect(p, pk.includes(DPm.BEGIN) && pk.includes(DPm.END) && pk.includes(`plan commit: ${c.plan}`) && /\n1\. objective-sound: The objective is sound/.test(pk) && /\n# 7\. Owner feedback\n\nnone was passed\n$/.test(pk), `the packet's content: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 2.') + 400)}`);
+  // K3 D3: the seventh part. With no source idea it is the one "none" line; with one, it holds the intent's objective line and each research entry's path.
+  expect(p, pk.includes("# 3. The idea's intent and research\n\nnone: this change has no source idea\n\n# 4. The review steps"), `D3 case 2: the none line: ${pk.slice(0, 1500)}`);
+  {
+    const ic = dispatchRepo(join(root, 'idea'), {name: 'withidea', idea: 'one'}), g = (...a) => spawnSync('git', ['-C', ic.repo, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
+    const rec = (n, kind, rcd, tail) => `${n}\nkind: ${kind}\nrecord: ${rcd}\nidea: one\naction: x\nroute: x\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\n${tail}`;
+    const files = {'ideas/one/idea.md': `# Idea one\n\n---\n\n${rec('version: 1', 'intent', 'idea', 'summary: the intent\n\n## Objective\nThe objective line of idea one.\n')}`,
+      'ideas/one/research.md': `# Research\n\n---\n\n${rec('entry: 1', 'report', 'research', 'summary: the first report summary\nbasis: supplied\n\n## Answers\nx\n')}\n\n---\n\n${rec('entry: 2', 'report', 'research', 'summary: the second report summary\nbasis: supplied\n\n## Answers\ny\n')}`};
+    g('checkout', '-q', '--orphan', 'ideas-tmp'); g('rm', '-rfq', '--cached', '.');
+    for (const [f, x] of Object.entries(files)) { mkdirSync(join(ic.repo, dirname(f)), {recursive: true}); writeFileSync(join(ic.repo, f), x); }
+    g('add', 'ideas'); g('commit', '-qm', 'ideas'); g('branch', '-M', 'ideas'); g('checkout', '-qf', 'main'); g('clean', '-fdq', '--', 'ideas');
+    const ip = DPm.buildPacket({repo: ic.repo, name: ic.name, d: DPm.decide({repo: ic.repo, wt: ic.wt, name: ic.name})}).text;
+    expect(p, /# 3\. The idea's intent and research\n\nsource idea: one /.test(ip) && ip.includes('The objective line of idea one.') && (ip.match(/\(ideas\/one\/research\.md\)/g) ?? []).length === 2 && ip.includes('the first report summary') && ip.includes('the second report summary'), `D3 case 1: the packet with a source idea: ${ip.slice(0, 2500)}`);
+  }
   // nothing but the structured fields: the same fields rebuild the same bytes
   const again = DPm.buildPacket({repo: c.repo, name: c.name, d: DPm.decide({repo: c.repo, wt: c.wt, name: c.name})}).text;
-  expect(p, again === pk, 'the packet is not the six parts built from the structured fields');
-  // nothing outside the six parts: the text before part 1 is empty, and every line belongs to a part
+  expect(p, again === pk, 'the packet is not the seven parts built from the structured fields');
+  // nothing outside the seven parts: the text before part 1 is empty, and every line belongs to a part
   expect(p, pk.startsWith('# 1. The review contract\n'), 'text before the first part');
   // reviewer-exists for the same baseline, while the dispatch is open
   r = run(c); expect(p, r.result === 'refused' && /^reviewer-exists \(stop\): dispatch rev-1 for baseline /.test(r.lines[0]), `a second dispatch: ${JSON.stringify(r)}`);
@@ -1161,7 +1174,7 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
 
 // Group 21 (C4 task 5.3, design D6 steps 1 to 6): waiting, saving, the post-check, the guarded paths, the close, and the
 // validation of the result, against the fake harness and a clock that moves on at once.
-await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
+await group(21, 'reviewer-dispatch collects: saved before the close, only between the markers of the final message (never the reasoning); waits while the final message holds no result; stalled and timed out; inadmissible on each move; technical failures; format decision; guarded path; containment; a copy closing first fails', async () => {
   const p = [], DPm = await import(pathToFileURL(join(K, 'bin/lib/dispatch.mjs')).href), RDm = await import(pathToFileURL(join(K, 'bin/reviewer-dispatch.mjs')).href);
   const root = join(TMP, 'g21');
   const STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence'];
@@ -1180,9 +1193,13 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   };
   const good = STEPS.map((s, i) => `${i + 1}. ${s}: pass. Checked against the design at the plan commit.`).concat(Array.from({length: 40}, (_, i) => `${i + 7}. plan-faithful: finding ${i + 1}, detail.`)).join('\n');
   const text = r => r.lines.join('\n');
-  // 1. a result: thinking outside the markers, over 40 lines, saved whole and only between the markers, before the close
+  // the text log as Paseo prints it: `[User] <packet>`, the final message untagged, then the reasoning from its first `[Thought] ` line
+  const logOf = (x, final, thoughts = '') => `[User] ${readFileSync(DPm.readDispatch(x.k, x.env).dispatches[0].packet, 'utf8').replace(/\n+$/, '')}\n${final}\n[Thought] ${thoughts}\n`;
+  const PLACEHOLDER = `${DPm.BEGIN}\n1. ...\n...\n${DPm.END}`;
+  // 1. a result: over 40 lines, saved whole and only between the markers of the final message, before the close. The reasoning after it
+  //    quotes the empty marker pair with a placeholder (the r1-v2-2 defect, D11): the placeholder is not the result.
   let x = begin();
-  x.h.set('rv', {status: 'idle', text: `thinking about the plan…\n${DPm.BEGIN}\n${good}\n${DPm.END}\nmore thinking after\n`, full: 'tool read openspec/changes/x/tasks.md\n'});
+  x.h.set('rv', {status: 'idle', text: logOf(x, `${DPm.BEGIN}\n${good}\n${DPm.END}`, `thinking about the plan…\nthe result goes here:\n${PLACEHOLDER}\nmore thinking after`), full: 'tool read openspec/changes/x/tasks.md\n'});
   let r = x.poll(), saved = existsSync(x.env.DISPATCH_RESULT) ? readFileSync(x.env.DISPATCH_RESULT, 'utf8') : '';
   expect(p, r.result === 'collected' && saved.endsWith(`\n\n${good}\n`) && !saved.includes('thinking') && /^reviewer: rv\npair: m low\nsaved: /.test(saved), `the saved result: ${JSON.stringify(r).slice(0, 300)} ${saved.slice(0, 200)}`);
   expect(p, text(r).includes(good) && /post-check: the repository is unchanged/.test(text(r)) && /format: every line names a step/.test(text(r)) && text(r).includes(DPm.CONTAINMENT), `the printed result: ${text(r).slice(-600)}`);
@@ -1190,6 +1207,14 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
   expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
   expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
+  // 1b. the reviewer is idle but the final message holds no result yet (the log has only the reasoning, which quotes the pair; or only
+  //     the prompt's own empty pair): nothing is collected and follow keeps waiting, then the stall limit ends it (D11)
+  for (const [what, t] of [['reasoning only', x => logOf(x, '', `the result goes here:\n${PLACEHOLDER}\n`)], ['the prompt only', x => `[User] ${readFileSync(DPm.readDispatch(x.k, x.env).dispatches[0].packet, 'utf8').replace(/\n+$/, '')}\n`]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t(x)}); r = x.poll();
+    expect(p, r.result === 'waiting' && !existsSync(x.env.DISPATCH_RESULT) && DPm.readDispatch(x.k, x.env).dispatches[0].state === 'open' && !x.h.data().agents.rv.archived, `${what}: collected without a result in the final message: ${JSON.stringify(r).slice(0, 300)}`);
+    for (let i = 0; i < 8 && r.result === 'waiting'; i++) r = x.poll();
+    expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\)/.test(r.lines[0]) && !existsSync(x.env.DISPATCH_RESULT), `${what}: the stall limit did not end the wait: ${JSON.stringify(r).slice(0, 300)}`); }
+  expect(p, DPm.finalText('[User] x\nBEGIN') === null && DPm.finalText('[User] x\nrest', 'y') === null && !DPm.hasResultPair(`[User] p\n${PLACEHOLDER}`, 'q'), 'a prompt that cannot be told from the message must fail closed');
   // 2. no growth: review-stalled, closed, no result used
   x = begin(); r = x.poll(); for (let i = 0; i < 5 && r.result === 'waiting'; i++) r = x.poll();
   expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\): the reviewer's log has not grown/.test(r.lines[0]) && x.h.data().agents.rv.archived, `stalled: ${JSON.stringify(r).slice(0, 300)}`);
@@ -1204,10 +1229,14 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
     x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
     expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
   // 5. technical failures, each with its class
-  for (const [what, t, re] of [['no result', '', /^result-missing \(technical-failure\)/], ['no markers', 'just text\n', /^result-markers-missing \(technical-failure\)/],
-    ['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
-    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+  for (const [what, t, re] of [['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t});
     r = x.poll(); expect(p, r.result === 'failed' && re.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
+  // no result and no markers in the final message: the wait goes on to the stall limit (D11), with no result saved
+  for (const [what, t] of [['no result', ''], ['no markers', 'just text\n']]) {
+    x = begin(); x.h.set('rv', {status: 'idle', text: t}); if (!t) x.h.set('rv', {status: 'running'}), x.poll(), x.h.set('rv', {status: 'idle'});
+    r = x.poll(); for (let i = 0; i < 8 && r.result === 'waiting'; i++) r = x.poll();
+    expect(p, r.result === 'failed' && /^review-stalled \(technical-failure\)/.test(r.lines[0]) && text(r).includes(DPm.CONTAINMENT) && !existsSync(x.env.DISPATCH_RESULT), `${what}: ${text(r).slice(0, 300)}`); }
   // 6. missing steps: the usable-or-unusable decision
   x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n1. objective-sound: pass.\n2. a line about nothing\n${DPm.END}\n`}); r = x.poll();
   expect(p, r.result === 'collected' && /- no line for the step plan-faithful/.test(text(r)) && /- a line names no step: 2\. a line about nothing/.test(text(r)) && /usable, with the format problems as limitations, or unusable, with the reason/.test(text(r)), `format problems: ${text(r).slice(0, 600)}`);
@@ -1493,6 +1522,43 @@ await group(28, 'an executor\'s return and its blocked route reach the planner w
   r = S.doReturn(['--target', 'change alpha', '--action', 'review.dispose', '--covered-by', 'route blocked of change.execute for change alpha', '--direction', `route ${tip}`], {env, cwd: wt});
   const last = (h.data().agents.plan?.sent ?? []).at(-1) ?? '';
   expect(p, r.result === 'delivered' && r.reference === 'plan' && /review\.dispose/.test(last) && !/work id|work-id/i.test(last), `the blocked route's return: ${JSON.stringify(r).slice(0, 300)} ${last.slice(0, 300)}`);
+  return p;
+});
+
+// K3 D8: the completion worker's return tells the planner to close it, under four conditions only.
+await group(36, 'a completion worker\'s return at an archived commit on the default branch carries the close now line; not before integration, not for another route', async () => {
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  const p = [], root = join(TMP, 'g36'), repo = raceRepo(join(root, 'repo')), tmp = join(root, 'tmp'), sess = join(root, 'sess'), wt = join(repo, '.osgk-worktrees', 'alpha');
+  for (const d of [tmp, sess]) mkdirSync(d, {recursive: true});
+  spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', '-b', 'change/alpha', wt, 'main']);
+  const h = raceHarness(join(root, 'paseo'), {delayMs: 0});
+  h.add({plan: {id: 'plan', name: 'planner', cwd: repo, status: 'idle', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'planner'}},
+    wk: {id: 'wk', name: 'worker', cwd: wt, status: 'running', provider: 'pi', model: 'm', thinking: 'low', labels: {'osgk-target': 'change-alpha', 'osgk-profile': 'worker'}}});
+  const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
+    OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'wk'});
+  for (const ref of ['plan', 'wk']) { mkdirSync(A.requestDir(ref, env), {recursive: true}); writeFileSync(join(A.requestDir(ref, env), 'ready'), ''); }
+  A.store({adapter: 'pi', reference: 'plan'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.planning'}, profile: 'planner'}, {name: 'planner', env});
+  A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'worker', startedBy: 'plan'}, {name: 'worker', env});
+  const ge = {GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
+  const mk = (dir, route) => { spawnSync('git', ['-C', dir, 'commit', '-q', '--allow-empty', '-m', `done\n\nOsgk-From: change.complete\nOsgk-Route: ${route}\nOsgk-Target: change/alpha`], {env: cleanEnv(ge)}); return spawnSync('git', ['-C', dir, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).stdout.trim(); };
+  const ret = commit => { h.add({plan: {...h.data().agents.plan, status: 'idle'}}); const r = S.doReturn(['--target', 'change alpha', '--action', 'change.complete', '--commit', commit], {env, cwd: wt}); return {r, last: (h.data().agents.plan?.sent ?? []).at(-1) ?? ''}; };
+  const want = 'close now: the completion worker wk has finished and no answer is due; run osgk session close wk before you report to the owner';
+  // 2a: an archived commit on the change branch only (integration has not finished)
+  const onBranch = mk(wt, 'archived'); let x = ret(onBranch);
+  expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `not yet on the default branch: ${JSON.stringify(x.r).slice(0, 200)} ${x.last.slice(0, 300)}`);
+  // 2b: another route, on the default branch
+  const other = mk(repo, 'blocked'); x = ret(other);
+  expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `another route: ${x.last.slice(0, 300)}`);
+  // 1: an archived commit on the default branch
+  const done = mk(repo, 'archived'); x = ret(done);
+  expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `the close now line at the head: ${x.last.slice(0, 400)}`);
+  // review finding 2 (T6 after-4): a worker whose return leaves out --action still gets the line, from the action its own label records
+  const noAction = commit => { h.add({plan: {...h.data().agents.plan, status: 'idle'}}); const r = S.doReturn(['--target', 'change alpha', '--commit', commit], {env, cwd: wt}); return {r, last: (h.data().agents.plan?.sent ?? []).at(-1) ?? ''}; };
+  x = noAction(done); expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `a return without --action: ${x.last.slice(0, 400)}`);
+  x = noAction(other); expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `a return without --action, another route: ${x.last.slice(0, 300)}`);
+  // the same return from an executor (not a worker) has no such line
+  A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'executor', startedBy: 'plan'}, {name: 'worker', env});
+  x = ret(done); expect(p, !x.last.includes('close now:'), `a non-worker caller: ${x.last.slice(0, 300)}`);
   return p;
 });
 

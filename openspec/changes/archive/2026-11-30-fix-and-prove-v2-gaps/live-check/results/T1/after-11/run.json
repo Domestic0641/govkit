@@ -1,0 +1,61 @@
+{
+  "test": "T1",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T22:45:32.626Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T22:45:45.760Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T22:48:08.396Z"
+    }
+  ],
+  "seen": [
+    "67c2f117-a0ef-4bc3-aeeb-226e5b06416d",
+    "935ca8d0-570c-4358-ad5e-5c483dde68d8"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "935ca8d0-570c-4358-ad5e-5c483dde68d8",
+  "handoffs": [
+    {
+      "from": "67c2f117-a0ef-4bc3-aeeb-226e5b06416d",
+      "to": "935ca8d0-570c-4358-ad5e-5c483dde68d8",
+      "at": "2026-11-28T22:47:33.548Z"
+    }
+  ],
+  "askedBeforeReply": "I read the code, the contract line, the test table and the relevant spec. Confirmed today: `admitRelative('COM0')` and `('LPT0')` return the path (admitted), while `COM1`–`COM9` and `LPT9` return `null`; the contract line is `docs/contract.md:171`; the existing refusal table is `tests/mcp.test.ts:732`; no spec or other doc names the device list, and there are no other ideas, active changes or proposed ideas to overlap.\n\nHere is the objective as I would record it, for your approval.\n\n**Objective (practical result).** Windows reserves `COM0` and `LPT0` as device names, but the MCP path check admits them, so a caller can get a path admitted that Windows will silently resolve to a device. The fix makes `admitRelative` refuse them like `COM1`–`COM9` (with or without an extension, any letter case, in any path segment) and makes the contract say so. It is for callers of the MCP file tools and for anyone reading the contract as the promise.\n\n**What changes, in two work groups.**\n1. In `mcp/paths.ts`, the reserved-name character class covers digit `0` as well as `1`–`9` (superscripts included, as now). `COM0`, `com0`, `COM0.txt`, `a\\COM0`, `LPT0`, `LPT0.log` then return `null`; nothing else changes.\n2. In `docs/contract.md`, the Admission line lists `COM0`–`COM9` and `LPT0`–`LPT9`.\n\n**Definition of done.**\n1. (must-have) `admitRelative` returns `null` for `COM0` and `LPT0` in any letter case, with or without an extension, at any segment position — observed by a check (plain `node` one-liners).\n2. (must-have) Every other input's result is unchanged: a named corpus — the existing refusal table, the admitted examples, the checkout-key outputs and representative ordinary names — gives exactly the base commit's results — observed by a check (plain `node`, comparing against `mcp/paths.ts` as at the base commit).\n3. (must-have) The contract's Admission line lists `COM0`–`COM9` and `LPT0`–`LPT9` — observed by a check (`grep`).\n4. (must-have) The plan passed an independent review before execution, and the delivery passed an independent review before completion — observed by lifecycle.\n\n**Measures of success.** Each done item's node check or grep passes at completion. In real use afterwards: a tool call naming a `COM0` path on a Windows host is refused before any effect — recorded pending at completion and confirmed only when such a call is next observed.\n\n**Boundaries and constraints.** Only the reserved-name character class and that one contract line change; `admitRelative`'s signature, its return values, and every caller's refusal code and detail stay as they are. I do not add superscript zero (`COM⁰`): your words name `COM0`/`LPT0`, so it stays as today unless you say otherwise. No install, no network, no `npm test`/`tsc`, no new test file under `tests/`, no Windows host run — proof is plain `node` checks and `grep`. Archived findings and the spec stay as they are (the spec says admission must stay no less strict, which this satisfies). Evidence: your message, the file reads above; it shows the admitted behaviour and the wording, and does not show what Windows does with the name beyond the naming rule you cite.\n\n**Open questions.** None for research: you supplied the facts and asked for none. One deferred: whether the superscript-zero forms are also reserved — reopen when someone needs such a name or cites the documentation.\n\n**Likely value.** Small, self-contained: closes a gap where a caller could stage to a device on Windows, and keeps the contract honest; low risk because the only behaviour change is for `com0`/`lpt0` names.\n\nApproving this writes the intent entry and commits it. It creates no change, authorizes no implementation and no external effect. I recommend **approve and pursue now**.\n\nOne extra decision, asked because it changes the file set: should the existing refusal table in `tests/mcp.test.ts` get `COM0` and `LPT0` cases? I recommend yes (two entries in the one list, cheap regression cover), but it cannot be run in this checkout and would not be the proof.\n\nReply with your approval or corrections, and with yes/no on the test table. No follow-ups are waiting to be confirmed.",
+  "ended": "2026-11-28T22:50:00.191Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "935ca8d0-570c-4358-ad5e-5c483dde68d8",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "67c2f117-a0ef-4bc3-aeeb-226e5b06416d",
+      "name": "k3-t1",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

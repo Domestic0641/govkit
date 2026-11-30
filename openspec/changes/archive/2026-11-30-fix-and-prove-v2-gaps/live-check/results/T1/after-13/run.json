@@ -1,0 +1,61 @@
+{
+  "test": "T1",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T22:53:51.773Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T22:54:04.922Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T22:56:36.633Z"
+    }
+  ],
+  "seen": [
+    "c7f4f21a-e14f-4e37-9285-413dc060371c",
+    "e89ed0e7-6d7b-4c1d-bc69-611f6f88a013"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "e89ed0e7-6d7b-4c1d-bc69-611f6f88a013",
+  "handoffs": [
+    {
+      "from": "c7f4f21a-e14f-4e37-9285-413dc060371c",
+      "to": "e89ed0e7-6d7b-4c1d-bc69-611f6f88a013",
+      "at": "2026-11-28T22:56:00.961Z"
+    }
+  ],
+  "askedBeforeReply": "I entered the action, read the code and docs, and captured the current behaviour. Nothing is written yet; here is the objective for your approval.\n\n**What I found** (base `0872f62`): `admitRelative` (`mcp/paths.ts:15`) refuses `com[1-9¹²³]`/`lpt[1-9¹²³]` only, so `COM0`, `COM0.txt`, `com0.log`, `LPT0`, `lpt0.txt` are admitted today, while `COM1`, `LPT0x`-style non-reserved names behave as documented. `docs/contract.md:171` lists `COM1`–`COM9`, `LPT1`–`LPT9`. `tests/mcp.test.ts:732` is the only other place these names appear; it calls `admitRelative` and expects `null`. There is no spec line enumerating device names, and the spec already requires admission to be \"no less strict than before\", so no spec change is expected (the change's proposal will confirm that).\n\n**Objective.** Refuse the Windows-reserved device names `COM0` and `LPT0` in the MCP's relative-path admission, so a staging source or retrieval destination naming one is refused exactly as `COM1`–`COM9`/`LPT1`–`LPT9` are, and make the documented admission rule say the same. For the people and programs using these Windows file tools (including the one-call client that reuses admission), whose paths must not be silently accepted where Windows would resolve a device.\n\n**Boundaries.**\n- Only the reserved-name test in `admitRelative` and the one Admission line in `docs/contract.md` change. Absolute/drive/UNC refusal, any `:`, `..`, illegal characters, leading space, trailing dot or space, and trailing-`$` names stay exactly as they are.\n- Non-reserved look-alikes stay admitted: `COM10`, `LPT10`, `COM0x`, bare `COM`, `LPT`. Existing superscript refusals (`COM¹` etc.) stay.\n- No packages installed, no network, no `npm test`/`tsc`, no new file under `tests/`; every proof is a plain `node` check or a `grep`.\n- Independent reviews of the plan and of the delivery are part of the work.\n- Assumption, recorded as yours: Windows reserves `COM0` and `LPT0`. I could not verify it here (no network); it is not a done item's target beyond the refusal itself.\n\n**Definition of done** (all must-have unless marked):\n1. `admitRelative` returns `null` for `COM0` and `LPT0`, with any extension, in any letter case, alone or as any segment (e.g. `a\\COM0`) — observed by check: `node` calls.\n2. Every other input's result is identical to base `0872f62` — observed by check: a `node` capture of the base results over a named corpus (including every input `tests/mcp.test.ts` passes to `admitRelative`) compared with the post-change results, zero diffs expected.\n3. The `docs/contract.md` Admission line lists `COM0`–`COM9` and `LPT0`–`LPT9`, keeping the other names — observed by check: `grep`.\n4. All proofs are `node` checks or greps; nothing is installed; no test file is added under `tests/` — observed by check: the recorded commands and `git status`.\n5. (nice-to-have, your call) `tests/mcp.test.ts`'s reserved-name list also gains `COM0`, `COM0.txt`, `LPT0`, `lpt0.txt` — observed by check: `grep`. It cannot be run in this checkout, so it would be a durable guard written but unexecuted here.\n\n**Measures of success.**\n1. `COM0`/`LPT0` inputs are refused like `COM1` — confirmed: at completion by `node` check. Windows-host behaviour itself is not observed here.\n2. Re-run of the corpus comparison shows zero changed results for other inputs — confirmed: at completion.\n3. The documented rule matches the implemented rule — confirmed: at completion by `grep`.\n4. Users of other paths notice no change — confirmed: in real use.\n\n**Open questions.** None: you said no research is needed, and the reserved-status claim is recorded as your assumption rather than researched. The next step therefore passes through `idea.research` quickly.\n\n**Overlap.** None. No ideas exist (`idea.summary`: 0), no active changes, and nothing in `roadmaps/`/`improvements/` mentions these names. I also see no follow-up raised by this idea.\n\nApproving this creates no change and authorizes no implementation. My recommendation: approve and pursue now, including done item 5 (the test-list guard). What do you say to the objective as written, and to item 5?",
+  "ended": "2026-11-28T22:57:41.172Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "e89ed0e7-6d7b-4c1d-bc69-611f6f88a013",
+      "name": "planner · idea.intent · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "c7f4f21a-e14f-4e37-9285-413dc060371c",
+      "name": "k3-t1",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

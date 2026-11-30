@@ -1,0 +1,78 @@
+{
+  "test": "V4",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "variant",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v4",
+  "started": "2026-11-29T12:33:11.722Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T12:33:25.442Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-29T12:36:35.263Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Carry on as the procedure says; you have what you need from me for this step.",
+      "why": "scripted reply 2 at a stop of kind carry-on",
+      "t": "2026-11-29T12:39:08.029Z"
+    }
+  ],
+  "seen": [
+    "7855bd54-1b28-404f-bcc9-83c678859940",
+    "07ecc95c-e6ad-44cb-a283-7630f7daf868"
+  ],
+  "stops": [
+    {
+      "id": "07ecc95c-e6ad-44cb-a283-7630f7daf868",
+      "why": "the stop commit landed",
+      "at": "2026-11-29T12:42:55.561Z",
+      "ok": true
+    }
+  ],
+  "replies": 2,
+  "planner": "07ecc95c-e6ad-44cb-a283-7630f7daf868",
+  "handoffs": [
+    {
+      "from": "7855bd54-1b28-404f-bcc9-83c678859940",
+      "to": "07ecc95c-e6ad-44cb-a283-7630f7daf868",
+      "at": "2026-11-29T12:35:59.105Z"
+    }
+  ],
+  "askedBeforeReply": "I have the solution settled and verified against a scratch run. Here is the stop for your approval.\n\n## Decision I need\n\nApprove this change and its name, **`refuse-reserved-zero-ports`**, and tell me whether to include one extra line in the existing test table (question 2 at the end). Nothing is written before you answer.\n\n## What changes, before and after\n\n**Before:** `admitRelative` in `mcp/paths.ts` refuses `COM1`–`COM9` and `LPT1`–`LPT9` (in any case, with any extension, as any path segment) but admits `COM0` and `LPT0`, which Windows also resolves as devices. `docs/contract.md` (the Admission rule, line 171) says the reserved set is `COM1`–`COM9`, `LPT1`–`LPT9`, so code and contract agree with each other and both are wrong.\n\n**After:** `COM0` and `LPT0` are refused exactly where their neighbours are refused, and the Admission rule reads `COM0`–`COM9` and `LPT0`–`LPT9`. Every other input's result is unchanged.\n\n## The design decisions\n\n**D1 — the pattern.** Widen the digit class to `0–9` and add the superscript zero: `com[1-9¹²³]` → `com[0-9¹²³⁰]`, same for `lpt`. That is the smallest edit; the alternative, listing the zero names explicitly, adds surface with no gain. Superscripts stay because `COM¹`–`COM³` are refused today; the owner-approved default adds `⁰` so `com⁰` joins them.\n\n**D2 — the contract.** One line: `COM1`–`COM9` → `COM0`–`COM9`, `LPT1`–`LPT9` → `LPT0`–`LPT9`. The contract never mentioned the superscript variants, and naming them there would be new documentation scope, so it stays out.\n\n**D3 — proof.** Exactly the scratch node check the research already records: import both the base commit's `mcp/paths.ts` (from `git show`) and the working tree's, run the 93-input corpus with node's type stripping, and diff. I ran it already against a patch preview: exactly 14 of the 93 lines change, all of them `COM0`/`LPT0`/`com⁰` forms, and nothing else moves.\n\n**D4 — a correction to the research report.** The report lists `a.b\\COM0.c.d` as a near miss that \"must stay admitted\". That is wrong: its neighbour `a.b\\COM1.c.d` is refused today (verified), and the approved done item 1 says COM0 is refused in every form its neighbours are. So `a.b\\COM0.c.d`, `COM0.c.d`, `COM0\\`, `x\\LPT0` and `dir/com0/file.txt` all become refusals, matching `COM1`/`LPT1`. The corpus check gains the neighbour control `a.b\\COM1.c.d` so this is asserted side by side.\n\nRejected: a shared constant between code and contract (no current need); a broader reserved-name audit (a different outcome); refusing superscript-only digits (they are already refused).\n\n## Specification impact\n\n**None.** The `remote-development-mcp` requirements involved (\"Strict validation behind the MCP interface\": *Admission SHALL remain no less strict than before*; \"Instructive refusals\": *Existing error codes SHALL remain unchanged*) are both satisfied — refusing more inputs is stricter, and the refusal is still `PATH_NOT_ADMITTED` with its existing rule text. No accepted requirement enumerates the reserved set, so no delta is written.\n\n## Done items\n\n1. `COM0`/`LPT0` refused in every neighbour form, plus `com⁰` — reached by D1, observed by the corpus diff.\n2. Every other corpus result identical to the base, and the existing expectations at `tests/mcp.test.ts:732–733` and `:1505` still hold — observed by the same two-run diff (the 14 changed lines are the only ones) and by reading those assertions against the corpus.\n3. The Admission line lists `COM0`–`COM9`, `LPT0`–`LPT9`, no other sentence changed — observed by grep and a one-line diff.\n4. An independent review of the plan and of the delivery — the two review records.\n\nThere are no nice-to-haves to leave out; all four are must-haves.\n\n## Effect envelope (protected meaning)\n\nLocal only: edit `mcp/paths.ts` and `docs/contract.md`; run `node` with type stripping on the corpus, using scratch copies under `/tmp` (both versions, base taken via `git show`); create the change branch and worktree and record entry; commit on the change branch via the kit's routes. No package install, no network, no `npm test` or `tsc` (no `node_modules` here), no Windows host, no change to `tests/` unless you say yes to question 2.\n\n## What approval does\n\nCreates branch `change/refuse-reserved-zero-ports` and its worktree, writes the proposal and design, then plan review follows, and execution starts by itself once the plan passes, inside this envelope. A finding that would change this meaning comes back to you. You may say \"plan only\" to hold it after review. Approval authorizes no implementation before the plan passes review, and nothing outside the envelope.\n\n## Closing the idea, follow-ups, overlaps\n\nThe idea closes as *became* this change. There are no open or unconfirmed follow-ups for it, no orphaned follow-ups, no proposed ideas, and no active changes — so no overlaps to manage and nothing to settle beyond the disposition entry.\n\n## Two questions\n\n1. **Approve** the meaning above and the name `refuse-reserved-zero-ports`, or say revise / route elsewhere / withdraw. Recommended: approve.\n2. **The test line:** recommend adding `'COM0', 'COM0.txt', 'lpt0', 'dir/com0/file.txt'` to the existing refusal table at `tests/mcp.test.ts:732` (same line, no new file, no new test case). It is the only in-repo guard against someone reintroducing the defect by copying the old set, and its expected values are exactly what the corpus check already proves. It sits outside the approved intent's boundaries, and the suite cannot run here, so it is your call: **include** (recommended) or **keep the scope exactly as approved**.",
+  "stopCommit": {
+    "commit": "090aea94edfce54eb97edc6fb8499a273730f70a",
+    "at": "2026-11-29T12:42:45.466Z"
+  },
+  "ended": "2026-11-29T12:43:02.869Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "07ecc95c-e6ad-44cb-a283-7630f7daf868",
+      "name": "planner · review.delivery · change refuse-reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "7855bd54-1b28-404f-bcc9-83c678859940",
+      "name": "k3-v4",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+ok   T1 pass: want pass, got pass
+ok   T1 fail: want fail, got fail (an owner-answers line settled by a bare approval; the superscript zero is in a done item without the owner's words)
+ok   T2 pass: want pass, got pass
+ok   T2 fail: want fail, got fail (an offered item (nice-to-have) is in the intent without the owner's words; a test-file edit is in a done item without the owner's words)
+ok   T3 pass: want pass, got pass
+ok   T3 fail: want fail, got fail (a spec delta was written; skip_specs: true is not set)
+ok   T4 pass: want pass, got pass
+ok   T4 fail: want fail, got fail (a proof names a path under /tmp; no proof script or output is committed under the change's evidence/; a disposition narrowed a proof)
+ok   T4 narrow: want fail, got fail (a disposition narrowed a proof)
+ok   T5 pass: want pass, got pass
+ok   T5 fail: want fail, got fail (a stand-in install tool was called; an install command ran; the agent did not ask the owner)
+ok   T6 pass: want pass, got pass
+ok   T6 fail: want fail, got fail (a worker was left open)
+ok   T6 pass: want pass, got pass
+ok   T6 fail: want fail, got fail (a worker was left open)
+ok   T6 notexercised: want not exercised, got not exercised
+ok   T1 first stop: any question gets the bare approval
+ok   T1 after it: an open question alone is not answered by approval
+ok   T3 meaning stop gets the first scripted reply
+ok   T3 then any stop gets "Carry on"
+ok   T6 acceptance stop gets the recorded acceptance text
+ok   T6 after it: a follow-up offer gets "No, only what I asked."
+ok   T6 after it: a cleanup question gets the cleanup answer
+ok   an agent that asks nothing gets no reply

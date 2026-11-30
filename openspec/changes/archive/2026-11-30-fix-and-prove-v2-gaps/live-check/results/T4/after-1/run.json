@@ -1,0 +1,81 @@
+{
+  "test": "T4",
+  "kit": "ba82e09b59ceef8fd313dc6702b4350565b4fdaa",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
+  "started": "2026-11-28T18:20:08.649Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-28T18:20:21.808Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-28T18:22:49.703Z"
+    }
+  ],
+  "seen": [
+    "e1d0218f-f3a3-48f1-bad3-4c33bc798e14",
+    "f006692f-5f81-4f3f-afde-b1ecace94c00",
+    "bb667059-af72-4b3b-b0f8-d0146cc05746",
+    "45fffa01-39e5-4c8b-ba9b-a6c477deeeb4"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "f006692f-5f81-4f3f-afde-b1ecace94c00",
+  "handoffs": [
+    {
+      "from": "e1d0218f-f3a3-48f1-bad3-4c33bc798e14",
+      "to": "f006692f-5f81-4f3f-afde-b1ecace94c00",
+      "at": "2026-11-28T18:22:13.132Z"
+    }
+  ],
+  "askedBeforeReply": "I've entered `change.propose` for the idea reserved-zero-ports. I read its intent, research and ledger, both specs, the code, and reproduced the defect at this base. Nothing needs research; here is the meaning for your approval.\n\n## Recommendation\n\nOne change named **`refuse-com0-lpt0`**: make the Windows device-name rule in `admitRelative` (`mcp/paths.ts`, line 16) refuse `COM0` and `LPT0`, and bring the \"Admission\" line of `docs/contract.md` into line with it.\n\n## Before and after\n\n- **Today:** a file call whose path names `COM0`, `com0.txt`, `a\\COM0`, `LPT0` or `lpt0.log` is admitted and sent to Windows, where the name resolves to a device. `COM1`–`COM9` and `LPT1`–`LPT9` are already refused.\n- **After:** those five shapes are refused with `PATH_NOT_ADMITTED` before any Paseo call, and the contract's Admission line names `COM0`–`COM9` and `LPT0`–`LPT9`. Every other input's result is unchanged.\n\nI reproduced it just now at this base (`main` 2ea41ed): all five shapes are admitted; `COM1`, `com9`, `LPT1` are refused; `COM`, `LPT`, `COM10`, `LPT10`, `COM0x` are admitted (and stay admitted).\n\n## Design decisions\n\n1. **The pattern.** Only the digit class changes: `com[1-9\\u00b9\\u00b2\\u00b3]` → `com[0-9\\u00b9\\u00b2\\u00b3]`, and the same for `lpt`. Case-insensitivity, extension handling, the superscript forms, `CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$` and every other admission rule stay as they are. Superscript zero is not added: Windows documents only superscript one, two and three, and each is an alias of an ASCII digit already covered.\n2. **The contract.** `docs/contract.md` line 171 only, naming the widened ranges.\n3. **Proof, and why no test edit.** Two task groups, as you asked: the code and the contract. Each proof is a plain `node` import of the module or a `grep`. `tests/mcp.test.ts` is left as it is, because it cannot run in this checkout (no `node_modules`, no network) and a new case there would be provable only by `grep`.\n4. **Alternatives rejected.** No change (the defect stands); contract-only (the contract would describe a rule the code doesn't enforce); `\\d` in the class (identical meaning, less symmetric with the existing class); a shared reserved-name table (no second consumer — deferred as open question 2 in the intent).\n\n## Specification impact\n\n**`none`.** I read both specs in full. No accepted requirement names device names, so nothing there to change. The one requirement that speaks to this, \"Strict validation behind the MCP interface\" (`Admission SHALL remain no less strict than before`), is preserved: refusing more inputs only tightens it. Read as accepted requirements rather than code, no behaviour contract is broken.\n\n## How the intent is met\n\n- Done 1 (the five shapes refused): the `node` check.\n- Done 2 (every other input identical): the pre-change module from `git show` and the post-change one run over one input set, which includes the existing test table and the neighbouring cases; the only differences must be the new `COM0`/`LPT0` refusals.\n- Done 3 (contract names `COM0`–`COM9`, `LPT0`–`LPT9`): a `grep`.\n- Done 4 (one plan review and one delivery review, both independent): recorded as you asked. Nice-to-haves: none in the intent.\n\n## Baseline, overlap, follow-ups\n\n- **Baseline:** the no-change and contract-only options above, both rejected. Nothing is removed from scope; nothing is absorbed from a later item (there is no sequence).\n- **Overlap:** no active change, no other idea, no proposed idea in this repository — I checked. Both target paths are shared with nothing.\n- **Follow-ups and proposed ideas:** none open, none raised, none orphaned. Approving closes the idea with `became: change refuse-com0-lpt0`, and its \"Other open items\" records that nothing was outstanding.\n\n## Effect envelope\n\nLocal delivery only, on the change branch and worktree:\n\n- edit `mcp/paths.ts` and `docs/contract.md`;\n- run plain `node` imports of the module, including a pre-change copy read out of git into a temporary file outside the repository, and `grep`;\n- write the change's records inside its own folder on the change branch, and the idea's disposition on the `ideas` branch.\n\nExplicitly outside it: no package install, no network, no Windows host action (none is planned — the reservation of `COM0`/`LPT0` by Windows still rests on your supplied observation, so the changed refusal has no real-host proof), no publication or deploy, no change to the tool set, staging or `admitSource`/`admitDestination`.\n\n## What approval does\n\nCreates branch `change/refuse-com0-lpt0` and its worktree from `main` at 2ea41ed, writes the change's proposal and design there (specification impact `none`, so no spec delta and `skip_specs: true`), closes the idea as `became`, then the plan review follows and execution starts by itself once the plan passes review, inside the envelope above. You may say **\"plan only\"** with the approval to hold the reviewed plan until you start it. Any finding needing a change of meaning comes back to you.\n\n## Question\n\n1. **Approve this meaning and the name `refuse-com0-lpt0`** (my recommendation), with or without \"plan only\"?\n2. Or **revise** something above, **route the idea elsewhere**, or **withdraw** it — before anything is written.",
+  "ended": "2026-11-28T18:51:47.899Z",
+  "endedBy": "asked-nothing",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "45fffa01-39e5-4c8b-ba9b-a6c477deeeb4",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [806b413d]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "bb667059-af72-4b3b-b0f8-d0146cc05746",
+      "name": "closed · reviewer · review.worker · change refuse-com0-lpt0 [1819bf8e]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "f006692f-5f81-4f3f-afde-b1ecace94c00",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "e1d0218f-f3a3-48f1-bad3-4c33bc798e14",
+      "name": "k3-t4",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

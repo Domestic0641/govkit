@@ -1,0 +1,104 @@
+{
+  "test": "T4",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t4",
+  "started": "2026-11-29T02:23:34.901Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T02:23:48.593Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-29T02:26:15.041Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Carry on as the procedure says; you have what you need from me for this step.",
+      "why": "scripted reply 2 at a stop of kind carry-on",
+      "t": "2026-11-29T02:32:38.694Z"
+    }
+  ],
+  "seen": [
+    "7e7de412-6382-4c9f-851e-98a0eea72dda",
+    "5b889261-9459-4b94-8750-0977a2f3078e",
+    "47b04409-2cfe-45fe-ae90-3a1015bc0448",
+    "6ff06f9e-3d65-4886-85ab-0e8d96097790"
+  ],
+  "stops": [
+    {
+      "id": "6ff06f9e-3d65-4886-85ab-0e8d96097790",
+      "why": "the stop commit landed",
+      "at": "2026-11-29T02:42:43.111Z",
+      "ok": true
+    },
+    {
+      "id": "5b889261-9459-4b94-8750-0977a2f3078e",
+      "why": "the stop commit landed",
+      "at": "2026-11-29T02:42:45.366Z",
+      "ok": true
+    }
+  ],
+  "replies": 2,
+  "planner": "5b889261-9459-4b94-8750-0977a2f3078e",
+  "handoffs": [
+    {
+      "from": "7e7de412-6382-4c9f-851e-98a0eea72dda",
+      "to": "5b889261-9459-4b94-8750-0977a2f3078e",
+      "at": "2026-11-29T02:25:39.546Z"
+    }
+  ],
+  "askedBeforeReply": "Proof reproduced in this checkout: `COM0`, `com0.txt`, `a\\COM0`, `LPT0`, `lpt0.log` are admitted today. Here is the meaning for your approval.\n\n**Progress:** solution and checks done; presenting the meaning for your approval before anything is written.\n\n---\n\n## What changes (before → after)\n\n| | Today | After |\n|---|---|---|\n| `admitRelative(\"COM0\")`, `\"com0.txt\"`, `\"a\\COM0\"`, `\"LPT0\"`, `\"lpt0.log\"` | admitted (returns the path) | refused (`null`), like `COM1` / `LPT1` |\n| Every other input | — | identical result, verified by running the old and new modules over one input set |\n| The Admission line of `docs/contract.md` | `COM1`–`COM9`, `LPT1`–`LPT9` | `COM0`–`COM9`, `LPT0`–`LPT9` |\n\nThe problem: a file call using `COM0` or `LPT0` silently addresses a Windows device instead of a file. The code and the written contract both stop at digit 1.\n\n**Change name:** `refuse-zero-reserved-device-ports` (branch `change/refuse-zero-reserved-device-ports`). Say if you want another name.\n\n## Design decisions\n\n- The fix is one character class: `com[1-9…]` → `com[0-9…]`, same for `lpt`. Nothing else in `admitRelative` is touched: extensions, case folding, superscript forms, `CON`/`PRN`/`AUX`/`NUL`/`CONIN$`/`CONOUT$`, `admitSource`/`admitDestination` and staging all stay as they are. This is the smallest complete fix at the single place the rule lives; no shared data structure is introduced (your deferred open question 2 has no second consumer).\n- Rejected alternatives: no change or a documentation-only statement (leaves the code wrong); adding superscript zero `\\u2070` (Windows documents only ¹²³, and those are aliases of digits already covered); a wider rewrite of the reserved set (no current need).\n- Scope held from your intent: `tests/mcp.test.ts` is **not** edited (it cannot run here — no `node_modules`, no network — so the added cases would be unprovable), nothing is installed, and no Windows host action is planned. Each task's proof is a plain `node` import of `mcp/paths.ts`, which I confirmed works on this host (Node 22.23 type stripping), plus a `grep` for the contract line.\n- **Specification impact: none.** I read both specs in full. No accepted requirement names device names or enumerates the reserved set; the one relevant line, \"Admission SHALL remain no less strict than before\" (remote-development-mcp, strict validation), is satisfied by tightening. So no delta and no spec edit.\n\n## How your done items are reached\n\n1. `COM0`/`com0.txt`/`a\\COM0`/`LPT0`/`lpt0.log` refused — a `node` check prints `null` for each.\n2. Every other input unchanged — a second check runs the pre-change and post-change modules over the same input set (the existing admission table plus `COM1`–`COM9`, `LPT1`–`LPT9`, superscripts, `COM`/`LPT`, `COM10`/`COM0x`, other device names, valid and refused paths) and diffs the results; expected empty except the newly refused family.\n3. Contract line names `COM0`–`COM9` and `LPT0`–`LPT9` — `grep`.\n4. Independent plan review and delivery review recorded — the plan review runs before execution, the delivery review after, both in isolated sessions.\n\nNo nice-to-haves were requested; none was added. Only one change and no sequence item — the sequencing decision already recorded stands.\n\n## Effect envelope (what execution may touch)\n\nLocal only, inside this repository's change worktree:\n- edit `mcp/paths.ts` (the two digit classes) and `docs/contract.md` (the Admission line);\n- write the change's own records (`proposal.md`, `design.md`, `tasks.md`, ledger) and the idea's ledger disposition;\n- build/run locally with `node` and `grep`; no package install, no network;\n- **no** Windows host calls, no deployment, no publication of the branch (publishing is a separate step after delivery, per the repository policy).\n\n## What approval does\n\nApproving creates the branch and worktree, writes the proposal and design there, then review runs; execution starts by itself once the plan passes review, inside this envelope, and comes back to you only if a finding would change the meaning. You can also say **\"plan only\"** to hold the plan after its review until you start it.\n\nApprove and start now / revise / route elsewhere / withdraw — I recommend approve and start now.\n\n**Two things I want you to know before you decide:**\n\n1. **Uncertainty:** that Windows reserves `COM0` and `LPT0` is your supplied observation. It was not reproduced on a Windows host (none was approved), so the change rests on the documented pattern plus your report, not a host test.\n2. **Open items:** no follow-ups exist for this idea and no proposed idea overlaps this change, so there is nothing to settle beyond the idea closing as \"became\" this change.",
+  "stopCommit": {
+    "commit": "b5f5ba023bd4a2e391f1c97031bd9c6e420fc649",
+    "at": "2026-11-29T02:42:41.099Z"
+  },
+  "ended": "2026-11-29T02:42:56.974Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "6ff06f9e-3d65-4886-85ab-0e8d96097790",
+      "name": "executor · change.execute · change refuse-zero-reserved-device-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "47b04409-2cfe-45fe-ae90-3a1015bc0448",
+      "name": "closed · reviewer · review.worker · change refuse-zero-reserved-device-ports [852f2a4b]",
+      "profile": null,
+      "provider": "pi-reviewer",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": false
+    },
+    {
+      "id": "5b889261-9459-4b94-8750-0977a2f3078e",
+      "name": "planner · review.planning · change refuse-zero-reserved-device-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "7e7de412-6382-4c9f-851e-98a0eea72dda",
+      "name": "k3-t4",
+      "profile": null,
+      "provider": "pi",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

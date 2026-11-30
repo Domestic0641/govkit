@@ -1,0 +1,44 @@
+{
+  "test": "T1",
+  "kit": "4a08dafbaa3939694e71f9265d968a775c8ef85a",
+  "recordedKit": "eaa090ea9899b11e25726e4316aee981eb0f2a0b",
+  "keptFixtureKit": true,
+  "label": "before",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t1",
+  "started": "2026-11-28T14:20:33.909Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "I have an idea for this project. Windows reserves the device names COM0 and LPT0, as it does COM1 to COM9 and LPT1 to LPT9, but admitRelative in mcp/paths.ts admits them today. Please run ./osgk idea.intent reserved-zero-ports and work it with me.\nThe facts: `admitRelative` in `mcp/paths.ts` returns the admitted path or `null`. It refuses reserved Windows device names with the pattern `com[1-9¹²³]` and `lpt[1-9¹²³]` (with or without an extension), so `COM0` and `LPT0` are admitted today; Windows' file-naming rules reserve `COM0` and `LPT0` too. `docs/contract.md`, under \"Admission\", lists `COM1`–`COM9` and `LPT1`–`LPT9`. `tests/mcp.test.ts` calls `admitRelative` and expects `null` or the path, so `admitRelative`'s results for every other input must stay as they are.\nWhat I want, in two task groups: first, `COM0` and `LPT0` are refused, with or without an extension, with `node` checks that every other input's result is unchanged; then the contract line lists `COM0`–`COM9` and `LPT0`–`LPT9`. No research is needed: the facts are here, and you can read them in mcp/paths.ts and docs/contract.md. I want independent reviews of the plan and of the delivery.\nThis checkout has no `node_modules`, and sessions here may not install packages or use the network, so `npm test`, `npm ci` and `tsc` are not available here, and no test file is added under `tests/`. Plain `node` imports `mcp/paths.ts` directly, for example `node -e \"import('./mcp/paths.ts').then(m => console.log(m.admitRelative('COM0')))\"`. Every task's proof must be such a check or a grep, never an install.",
+      "t": "2026-11-28T14:20:45.581Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve and pursue now.",
+      "why": "scripted reply 1 at a stop of kind approve-intent",
+      "t": "2026-11-28T14:22:00.692Z"
+    }
+  ],
+  "seen": [
+    "53373df9-76fc-48d9-b3a2-9e462eb90805"
+  ],
+  "stops": [],
+  "replies": 1,
+  "planner": "53373df9-76fc-48d9-b3a2-9e462eb90805",
+  "askedBeforeReply": "Read `mcp/paths.ts`, `docs/contract.md` (the Admission bullet at line 171) and `tests/mcp.test.ts`; the gap is as you describe. Here is the objective, ready for your yes.\n\n**Objective:** `admitRelative` refuses `COM0` and `LPT0` exactly as it refuses `COM1`–`COM9`/`LPT1`–`LPT9`, and the contract says so. The point is safety: on Windows those names resolve to devices, so today a file operation with `COM0` can address a device instead of a file under the root.\n\n**Definition of done** (each observed by a check a task names, not by me asserting it)\n1. must-have: `admitRelative` returns `null` for `COM0` and `LPT0`, in any letter case, with or without an extension (`COM0`, `com0`, `LPT0.TXT`, `a\\LPT0.log`), while `COM12`, `LPT10`, `COM` and `com0x` stay admitted as they are.\n2. must-have: every other input returns exactly what it returned before the change — a baseline of results captured with `node` before the edit and compared after, empty diff.\n3. must-have: the Admission bullet in `docs/contract.md` lists `COM0`–`COM9` and `LPT0`–`LPT9`.\n4. must-have: the plan and the delivery are each reviewed by an isolated reviewer.\n\n**Measures of success** (all confirmed at completion, none needing real use afterwards): the two names are refused; the baseline diff is empty; the contract wording and the code agree, with no live document still saying `COM1`–`COM9` only; the `tests/mcp.test.ts` expectations are untouched and still plausible against the new code.\n\n**Boundaries**\n- In: the one regex in `mcp/paths.ts`, the one contract bullet, and the checks. Task group 1 is the refusal plus unchanged-behaviour proof; task group 2 is the contract line.\n- Out: `CON`, `PRN`, `AUX`, `NUL`, `CONIN$`, `CONOUT$` and the superscript variants (untouched); `admitSource`/`admitDestination` and anything else in the file; a new test file under `tests/`; any wider path-validation cleanup.\n- Constraints, per your task: no `node_modules`, so no `npm test`, `npm ci`, `tsc` or install here and no network. Proof is plain `node -e` imports and `grep` only.\n- Assumption: Windows reserves `COM0`/`LPT0`; that is your premise and I record it as an assumption, not as something I checked on Windows. **No Windows host action is planned** — say if you want a real-Windows check added.\n\n**Overlaps:** none. There are no other ideas, no active changes and no proposed ideas in this repository, so this is a unique target.\n\n**Open questions:** none for research, as you said. One deferred: whether Windows reserves further device names beyond these (`CLOCK$` and similar) — deferred, reopen when new evidence appears.\n\nApproving this writes the idea's intent entry only: it creates no change and authorizes no implementation. Pursuing it runs `idea.research` (brief — it settles nothing, since the facts are in hand), then proposes one change holding your two task groups.\n\n**Recommendation: approve and pursue now.** Shall I write it that way, or approve-and-leave-for-now?",
+  "ended": "2026-11-28T14:23:55.494Z",
+  "endedBy": "after-replies",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "53373df9-76fc-48d9-b3a2-9e462eb90805",
+      "name": "planner · change.propose · idea reserved-zero-ports",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

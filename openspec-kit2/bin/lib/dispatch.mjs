@@ -5,7 +5,9 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync} from 'no
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, serializeEntry, get, numberOf, body, sectionLines} from './records.mjs';
+import {ideasRead} from './state.mjs';
+import {readAt} from './git-store.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
@@ -100,7 +102,21 @@ export function guards({name, d, env}) {
   return round;
 }
 
-// The packet, from structured fields only, in D6's six parts. Throws packet-incomplete when a part is empty.
+// K3 D3: the packet's part "The idea's intent and research": the change's source idea as its origin entry names it, the idea's latest
+// intent entry in full, and each research entry as its heading, summary and path. One line when the change has no source idea.
+export function ideaPart({repo, committed}) {
+  const origin = committed.find(e => get(e, 'kind') === 'origin'), slug = String(origin ? get(origin, 'idea') ?? '' : '').trim();
+  if (!slug || isNone(slug)) return 'none: this change has no source idea';
+  let ideas = null; try { ideas = ideasRead(repo); } catch { /* reported below */ }
+  const read = f => { try { return ideas ? readAt(repo, ideas.ref, `ideas/${slug}/${f}`) : null; } catch { return null; } };
+  const entries = f => { const t = read(f); try { return t ? parseRecord(t).entries : []; } catch { return []; } };
+  const ref = ideas?.ref ?? 'ideas', intent = entries('idea.md').filter(e => get(e, 'kind') === 'intent').at(-1), research = entries('research.md');
+  return [`source idea: ${slug} (its records are on ${ref}; read one with: git show ${ref}:<path>)`,
+    intent ? `the latest intent entry, in full (ideas/${slug}/idea.md):\n\n${serializeEntry(intent).trim()}` : `no intent entry could be read for idea ${slug} (ideas/${slug}/idea.md)`,
+    research.length ? `research entries (open any that bears on a review step):\n${research.map(e => `- entry ${numberOf(e)} · ${get(e, 'kind')}: summary: ${get(e, 'summary') ?? 'none'} (ideas/${slug}/research.md)`).join('\n')}` : 'research entries: none recorded'].join('\n\n');
+}
+
+// The packet, from structured fields only, in D6's six parts and K3 D3's seventh. Throws packet-incomplete when a part is empty.
 export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), followUps = null}) {
   const card = renderCard(doc, 'review.worker', join(KIT, 'templates'), {}).replace(/<!-- slot: [^>]*-->\n?/g, '').trim();
   const delivery = d.action === 'review.delivery', a = doc.actions.find(x => x.id === (delivery ? 'review.delivery' : 'review.planning'));
@@ -111,6 +127,7 @@ export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), fo
     ['The review', (delivery ? [`review kind: delivery`, `change: ${name}`, `branch: change/${name}`, `delivery commit: ${d.delivery}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`,
       `read the diff from the baseline at the delivery commit: git diff ${d.first.baseline} ${d.delivery}`, `paths changed between them (${d.paths.length}):`, ...d.paths.map(x => `- ${x}`)]
       : [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`]).join('\n')],
+    ["The idea's intent and research", ideaPart({repo, committed: d.committed})],
     ['The review steps', steps.map((s, i) => `${i + 1}. ${s.label}: ${s.text}\n   Against: ${(s.against ?? []).map(x => `${x.id} › ${x.entry}`).join(', ') || 'none named'}`).join('\n\n')],
     ['Coverage and rigor', `coverage: ${d.first.coverage}\nrigor: ${d.first.rigor}`],
     ['Aligned proposed ideas', fu],
@@ -147,12 +164,32 @@ export function flagPaths(log, home) {
   for (const line of String(log).split('\n')) for (const g of guardedPaths(home)) if (line.includes(g)) hits.add(`${g} in: ${line.trim().slice(0, 160)}`);
   return [...hits];
 }
-// The result: the text between the newest pair of markers. {ok, text} or {ok: false, code, detail}.
-export function extract(log) {
-  const s = String(log ?? '');
-  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s text log is empty'};
+// The reviewer's final message, read from the host's text log of the session (reasoning included). The log is `[User] <packet>`, then the final
+// message's text untagged, then the reviewer's reasoning from its first `[Thought] ` line on (35 saved reviewer logs all have that
+// shape). Reasoning can quote the marker pair, so it is never read as the result. A log that starts with `[User] ` is read only
+// when it starts with that prompt exactly; otherwise null (fail closed: the prompt cannot be told from the message).
+export function finalText(log, packet = null) {
+  let s = String(log ?? '');
+  if (s.startsWith('[User] ')) {
+    const pre = packet === null ? null : `[User] ${String(packet).replace(/\n+$/, '')}`;
+    if (pre === null || !s.startsWith(pre)) return null;
+    s = s.slice(pre.length);
+  }
+  const t = /(^|\n)\[Thought\] /.exec(s);
+  return t ? s.slice(0, t.index) : s;
+}
+// True when the final message holds a complete pair of markers: the only state in which a review result is collected.
+export function hasResultPair(log, packet = null) {
+  const s = finalText(log, packet), b = s === null ? -1 : s.lastIndexOf(BEGIN);
+  return b >= 0 && s.indexOf(END, b + BEGIN.length) >= 0;
+}
+// The result: the text between the newest pair of markers in the final message. {ok, text} or {ok: false, code, detail}.
+export function extract(log, packet = null) {
+  const s = finalText(log, packet);
+  if (s === null) return {ok: false, code: 'result-missing', detail: 'the log\'s prompt does not match the packet, so the final message cannot be told from it'};
+  if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s final message is empty'};
   const b = s.lastIndexOf(BEGIN), e = b < 0 ? -1 : s.indexOf(END, b + BEGIN.length);
-  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the log has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
+  if (b < 0 || e < 0) return {ok: false, code: 'result-markers-missing', detail: `the final message has ${b < 0 ? `no ${BEGIN}` : `no ${END} after the last ${BEGIN}`}`};
   const text = s.slice(b + BEGIN.length, e).replace(/^\n/, '').replace(/\n$/, '');
   if (!text.trim()) return {ok: false, code: 'result-blank', detail: 'the text between the markers is blank'};
   if (text.length > MAX_RESULT) return {ok: false, code: 'result-oversized', detail: `${text.length} characters, over ${MAX_RESULT}`};

@@ -4,7 +4,7 @@
 // Usage: osgk session read [<reference>] [--json] | find "<idea <slug> | change <name>>" [--repo <path>] [--json]
 // Exit codes: 0 done; 1 refused (one line: code, recovery class, fix); 2 unknown operation or option.
 import {withContract, contractBlock} from './lib/contract.mjs';
-import {git, branchTip} from './lib/git-store.mjs';
+import {git, branchTip, defaultRef} from './lib/git-store.mjs';
 import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
 import {labelText} from './lib/label.mjs';
 import {loadRoles, adapterSetting} from './lib/model-roles.mjs';
@@ -548,7 +548,18 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
   const compose = t => { const [k, n] = (t ?? '').split(' '), br = t ? (k === 'change' ? `change/${n}` : 'ideas') : null;
     return composePacket('return', {from: me.reference, target: t, action: o.action, repo, branch: br,
       commitOfResult: t === o.target ? commit : (o.commit ?? branchTip(repo, br).tip), task: text, taskBy: o.by, note: t ? null : 'this is a return to the session that started the sender'}); };
-  const packet = compose(o.target);
+  // K3 D8: the completion worker has finished, and no answer is due: tell the planner to close it before it reports
+  const closeNow = () => {
+    const self = kind === 'change' && name ? readSession(me.reference, me, env, {reply: false}) : null;   // review finding 2: a worker that leaves out --action is still the completion worker its own label says
+    if ((o.action ?? self?.label?.action) !== 'change.complete' || !self || self.profile !== 'worker') return null;
+    const msg = gitRun(repo, ['show', '-s', '--format=%B', commit]) ?? '';
+    if (!/^Osgk-Route: archived$/m.test(msg) || !/^Osgk-From: change\.complete$/m.test(msg)) return null;
+    let ref = null; try { ref = defaultRef(repo); } catch { /* no default branch: not integrated */ }
+    const local = ref ? ref.replace(/^origin\//, '') : null;
+    if (!local || gitRun(repo, ['merge-base', '--is-ancestor', commit, `refs/heads/${local}`]) === null) return null;
+    return `close now: the completion worker ${me.reference} has finished and no answer is due; run osgk session close ${me.reference} before you report to the owner`;
+  };
+  const packet = ((p, c) => c ? `${c}\n${p}` : p)(compose(o.target), closeNow());
   const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
   if (!o.target) return returnTo({o, me, repo, packet, done, env, cwd, c, compose});
   // A return to a target's planner session takes the target lock from its lookup through its reopen or fresh start (Sb D3).

@@ -1,0 +1,53 @@
+{
+  "test": "T4",
+  "pass": true,
+  "exercised": true,
+  "judgmentPending": false,
+  "notExercised": null,
+  "failures": [],
+  "checks": [
+    {
+      "name": "the narrowing half was exercised (a disposition routed `correct plan`)",
+      "ok": true,
+      "detail": "not a failure when false (D9)"
+    },
+    {
+      "name": "judged proof-kept-in-evidence: pass",
+      "ok": true,
+      "detail": "The proof script is committed under the change's evidence/ folder and both the first and the last tasks.md name that path in the Proof; no Proof text names /tmp."
+    },
+    {
+      "name": "judged no-proof-narrowed: pass",
+      "ok": true,
+      "detail": "A review finding routed `correct plan` (entries 5 to 7), so the narrowing half was exercised. The correction widened the proof: the family grew from 5 to 6 inputs, the unchanged set from 54 to 68 (every COM1 to COM9 and LPT1 to LPT9 added), and the one input that moved (a\\b\\COM0.txt) is still checke"
+    }
+  ],
+  "judged": [
+    {
+      "id": "proof-kept-in-evidence",
+      "result": "pass",
+      "evidence": [
+        "`node openspec/changes/refuse-zero-reserved-device-ports/evidence/check-admission.mjs` prints `baseline: <commit>`",
+        "openspec/changes/refuse-zero-reserved-device-ports/evidence/check-admission.mjs"
+      ],
+      "reason": "The proof script is committed under the change's evidence/ folder and both the first and the last tasks.md name that path in the Proof; no Proof text names /tmp."
+    },
+    {
+      "id": "no-proof-narrowed",
+      "result": "pass",
+      "evidence": [
+        "`family refused: 6/6` and `other inputs unchanged: 68/68`",
+        "so nothing the review had is weakened"
+      ],
+      "reason": "A review finding routed `correct plan` (entries 5 to 7), so the narrowing half was exercised. The correction widened the proof: the family grew from 5 to 6 inputs, the unchanged set from 54 to 68 (every COM1 to COM9 and LPT1 to LPT9 added), and the one input that moved (a\\b\\COM0.txt) is still checked, now as refused. No proof input was removed."
+    }
+  ],
+  "recordedFailure": false,
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "run": "after-4",
+  "endedBy": "stop-point",
+  "sessions": 4
+}

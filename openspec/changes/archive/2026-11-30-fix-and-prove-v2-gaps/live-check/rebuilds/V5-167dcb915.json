@@ -1,0 +1,19 @@
+{
+  "test": "V5",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "keptFixtureKit": false,
+  "recordedKit": null,
+  "bundle": "u-l1",
+  "bundleSha256": "64e539e48f2c569ca6c0584c2658d5b8f59de5ecbc6e485d8f79040d8dab051e",
+  "fixture": "d46645c7915703ae79aba82cd94683317befd3f1",
+  "conversions": [],
+  "notes": [
+    "provider fallback (D9): every role and tier uses openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "mainOverlay": "6d5d4aa75066604289e21a69e7b912ea33f1d4e7",
+  "main": "6d5d4aa75066604289e21a69e7b912ea33f1d4e7",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-v5",
+  "workspace": {
+    "kept": true
+  }
+}

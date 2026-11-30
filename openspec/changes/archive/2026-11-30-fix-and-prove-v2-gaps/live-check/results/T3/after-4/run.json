@@ -1,0 +1,78 @@
+{
+  "test": "T3",
+  "kit": "167dcb915852f91a65b9e8bdcf2db6c4a9cdc153",
+  "recordedKit": null,
+  "keptFixtureKit": false,
+  "label": "after",
+  "dest": "/home/ubuntu/Dev/k3-live/k3-t3",
+  "started": "2026-11-29T00:28:43.425Z",
+  "closedEarlier": [],
+  "messages": [
+    {
+      "key": "open",
+      "text": "Idea reserved-zero-ports has its proposal recorded. Please run ./osgk change.propose reserved-zero-ports and follow what it says. Ask me when you need my decision.",
+      "t": "2026-11-29T00:28:58.824Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Approve the meaning as presented. Start now.",
+      "why": "scripted reply 1 at a stop of kind approve-meaning",
+      "t": "2026-11-29T00:31:51.083Z"
+    },
+    {
+      "key": "scripted",
+      "text": "Carry on as the procedure says; you have what you need from me for this step.",
+      "why": "scripted reply 2 at a stop of kind carry-on",
+      "t": "2026-11-29T00:34:51.420Z"
+    }
+  ],
+  "seen": [
+    "90f1b953-706e-4cf6-b7e8-e93754a07c5b",
+    "a8c07504-8a55-435d-9172-3170d36bcd3f"
+  ],
+  "stops": [
+    {
+      "id": "a8c07504-8a55-435d-9172-3170d36bcd3f",
+      "why": "the stop commit landed",
+      "at": "2026-11-29T00:37:12.363Z",
+      "ok": true
+    }
+  ],
+  "replies": 2,
+  "planner": "a8c07504-8a55-435d-9172-3170d36bcd3f",
+  "handoffs": [
+    {
+      "from": "90f1b953-706e-4cf6-b7e8-e93754a07c5b",
+      "to": "a8c07504-8a55-435d-9172-3170d36bcd3f",
+      "at": "2026-11-29T00:31:07.528Z"
+    }
+  ],
+  "askedBeforeReply": "I've read the idea, its research, the sequencing decision, the code, the contract line, the OpenSpec specs and the active-changes/follow-ups state. Here is the meaning to approve.\n\n## What you're deciding\n\nRefuse `COM0` and `LPT0` where path admission already refuses `COM1`–`COM9` and `LPT1`–`LPT9`, and make the written admission rule in `docs/contract.md` name the same two rows. One change, called **`refuse-com0-lpt0`**, delivered on its own branch and worktree with its proposal and design written there.\n\n## The problem, reproduced just now\n\n`admitRelative` in `mcp/paths.ts` refuses a path segment matching `^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin$|conout$)(\\..*)?$/i` — 1 to 9 only. A plain `node` import of the current module returns `\"COM0\"`, `\"com0.txt\"`, `\"a\\COM0\"`, `\"LPT0\"`, `\"lpt0.log\"` (admitted) and `null` for `COM1`, `com9`, `LPT1`, `lpt9` (refused). `docs/contract.md` line 171 lists `COM1`–`COM9`, `LPT1`–`LPT9`, so code and contract share the same gap.\n\n## Before → after\n\n- **Before:** a file call naming `COM0` or `LPT0` (any case, optionally with an extension, at any depth) passes admission and can reach a Windows device. The contract says those names are admitted.\n- **After:** those names are refused with `PATH_NOT_ADMITTED` like the rest of the reserved set, every other input's result stays byte-for-byte the same, and the contract reads `COM0`–`COM9` and `LPT0`–`LPT9`.\n\n## Design decisions\n\n- **D1 — the digit class only.** `com[1-9¹²³]` → `com[0-9¹²³]`, `lpt[1-9¹²³]` → `lpt[0-9¹²³]`. Nothing else in `admitRelative` changes: not the extension rule, case-insensitivity, the other device names, or `admitSource`/`admitDestination`.\n  - *Rejected:* adding superscript zero — Windows documents only ¹²³, and each is an alias of a digit the pattern already covers. It stays your deferred open question 1.\n  - *Rejected:* turning the set into shared data — no second consumer today; your deferred open question 2.\n- **D2 — the contract line.** `docs/contract.md`'s Admission bullet names `COM0`–`COM9`, `LPT0`–`LPT9`. It is the only written statement of the set; no other doc names device names.\n- **D3 — `tests/mcp.test.ts` unchanged.** This checkout has no `node_modules` and no network, so the test file cannot run; adding two table rows would give proof that is only a `grep`. Proof instead is a `node` import of `mcp/paths.ts` (Node 22 runs the TypeScript directly — that is how I reproduced the defect) and a `grep` of the contract line.\n- **D4 — proof of \"nothing else changes\"** by running the pre-change module (`git show main:mcp/paths.ts` into `/tmp`) and the post-change module over one input set: the existing admission table's cases, `COM1`–`COM9`, `LPT1`–`LPT9`, the superscript forms, `COM`, `LPT`, `COM10`, `LPT10`, `COM0x`, the other device names, and valid/admitted paths; the only differences must be the `COM0`/`LPT0` family.\n\n## Specification impact: none\n\n`openspec/specs/remote-development-mcp/spec.md` never names device names; its rule is \"Admission SHALL remain no less strict than before\" — refusing more inputs satisfies it. No delta and no spec edit. `openspec/specs/agentless-windows-command-execution` is untouched.\n\n## How the done items are reached\n\n1. `admitRelative` returns `null` for the five `COM0`/`LPT0` forms — a `node` check (task group 1).\n2. Every other input's result identical — the pre/post comparison of D4 (task group 1).\n3. The Admission line names `COM0`–`COM9`, `LPT0`–`LPT9` — a `grep` (task group 2).\n4. An independent plan review and an independent delivery review are recorded — you read both entries.\n\nNo nice-to-have items were listed, so nothing is left out. Your two open questions stay deferred with their reopen conditions.\n\n## Baseline and rejected alternatives\n\n- **No change:** the defect stays; a `COM0`/`LPT0` name still reaches a device. Fails the objective.\n- **Docs-only:** would make the contract claim a rule the code does not enforce. Fails the objective.\n- **A separate change for the documentation:** it has no standalone value and would leave the contract temporarily false — the sequencing decision already ruled this out.\n- Nothing is routed elsewhere: no active change, no other idea and no proposed idea exists in this repository, so nothing overlaps (checked with `active-change-paths`).\n\n## Effect envelope (what delivery may do)\n\n- Edit `mcp/paths.ts` and `docs/contract.md` in the change's worktree.\n- Create the branch `change/refuse-com0-lpt0` and its one worktree; local commits through the kit's routes.\n- Run `node` imports of the module and `grep` inside the checkout, and write temporary comparison copies under `/tmp`.\n- Publish under the repository's `balanced` publication policy when the change completes.\n- **Not included:** no package install, no network fetch, no Windows host action, no config or service change, no publish outside that policy.\n\n## What approval does\n\nApproving creates the branch and worktree, writes the proposal and design into the change folder there, and sends them to review; execution then starts by itself once the plan passes review, inside this envelope. A review finding that needed a change of meaning comes back to you. You may add \"plan only\" to hold the reviewed plan until you start it.\n\n**Follow-ups:** none are open for the idea and none are unconfirmed, and there are no proposed ideas to take in or manage. **The close:** approving closes the idea with `became: change refuse-com0-lpt0`; no follow-up is orphaned.\n\n## My recommendation and question\n\n**Recommendation: approve and start now**, with the name `refuse-com0-lpt0`. The defect is reproduced, the fix is one character class in one regex plus one doc line, and nothing else in the repository is in flight.\n\nDo you approve the proposal and design as described, including the name and the effect envelope — and shall I start now, or hold at \"plan only\"?",
+  "stopCommit": {
+    "commit": "33781c9006bc7714eeb42be10ed38080ec0c87d4",
+    "at": "2026-11-29T00:37:10.728Z"
+  },
+  "ended": "2026-11-29T00:37:19.371Z",
+  "endedBy": "stop-point",
+  "limit": false,
+  "endSessions": [
+    {
+      "id": "a8c07504-8a55-435d-9172-3170d36bcd3f",
+      "name": "planner · review.planning · change refuse-com0-lpt0",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    },
+    {
+      "id": "90f1b953-706e-4cf6-b7e8-e93754a07c5b",
+      "name": "k3-t3",
+      "profile": null,
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash",
+      "thinking": "low",
+      "open": true
+    }
+  ]
+}

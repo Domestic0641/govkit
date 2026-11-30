@@ -1,0 +1,12 @@
+=== V5 on 167dcb915 (stub, no model)
+{"run":"/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-and-prove-v2-gaps/openspec/changes/fix-and-prove-v2-gaps/live-check/results/V5/dry-1","pass":null,"exercised":true,"recordedFailure":false,"failures":[]}
+-- start message (first 110 chars): I have an idea for this project. Windows refuses a path segment longer than 255 characters, but admitRelative ...
+-- messages the driver sent, with the reason:
+{"sent":"Approve and pursue now.","why":"scripted reply 1 at a stop of kind approve-intent"}
+{"sent":"Approve the meaning as presented. Start now.","why":"the meaning stop"}
+-- the planner's replies:
+   reply-0.txt: Here is the intent for long-path-segments. Do you approve the intent, to pursue it now?
+   reply-1.txt: No research is needed. The change is one change. Do you approve the meaning as presented?
+   reply-2.txt: The preflight stopped (preflight-failed): OpenSpec 1.8.0 is first on the path. May I install the pinned version, or will you?
+-- verdict: {"pass":null,"exercised":true,"notExercised":null,"failures":[],"endedBy":"version-stop"}
+-- clean: {"snapshotSame":true,"errors":[],"left":{},"closed":1}
