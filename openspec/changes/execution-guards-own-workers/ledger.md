@@ -389,3 +389,44 @@ revise meaning → change.propose: the earliest layer reached is the approved do
 
 ## Limitations
 Option (b) was not explored in detail (which sentences to trim).
+
+---
+
+# 9 · review · change.propose / pending
+
+entry: 9
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: change.propose
+route: meaning written
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: disposition entry 8; proposal, design
+purpose: apply the meaning correction the owner chose
+authority: owner: "C"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: option (c) applied: change.execute limit to 76,000; two paths added
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: yes
+of: entry 8
+
+## Coverage and rigor
+Bounded: one documentation decision and two paths. Verification rigor. Round 1.
+reviewed commit: 20b9b925e09028ac99c6fb442da6717bf296c360
+
+## Isolation
+none (self-check).
+
+## Lines
+### Incoming item · Blocker 7 · task 2.1 card budget
+of: change-ledger entry 7 (blocker), disposition entry 8
+- **Step and product**: write-meaning; proposal and design.
+- **Reference**: owner's answer "C".
+- **Result**: corrected, applied. Design decision 3 now raises the change.execute limit to 76,000; `docs/card-weight.md` and `trace/table/actions.md` are added to the files; the owner's answer is recorded. Attempt 1.
+
+## Limitations
+none
