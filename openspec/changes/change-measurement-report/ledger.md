@@ -85,3 +85,76 @@ of: change › proposal and design v1
 
 ## Limitations
 The record field names are taken from the adapter's code and the baseline method, not yet checked against a current record; task 1 has the executor check them read-only first. The real-use comparison (task 4.1) is a baseline of one change.
+
+---
+
+# 3 · review · review.planning / pending
+
+entry: 3
+kind: review
+record: change-ledger
+change: change-measurement-report
+action: review.planning
+route: findings
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: the planning chain at plan commit 633a48ca8; isolated reviewer 015e6221
+purpose: independent review of the plan before execution
+authority: owner: "approve."
+base: 2a6ef8ef36c3518bc6bf248286b9989b838b0d2e
+summary: plan review round 1: three open lines (stop count double-counts, price draft comment, reviewer ran on Opus low not medium)
+subject: intent, research, proposal and design, specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v1; change › drafts v1; idea › intent v3
+
+## Coverage and rigor
+Coverage new: the first review of this change; no baseline before the plan commit. Rigor Focused: a new read-only kit command (no write, no external effect, removable), whose credible risks are counting the wrong sessions or segments, leaking message text or private paths, and a check that does not pin the record fields; each is directly provable by fixture checks and one real-use comparison. Round 1 of the count.
+reviewed commit: 633a48ca8f17f0a518afdbbd9db5684a3fbeaee6
+baseline: 633a48ca8f17f0a518afdbbd9db5684a3fbeaee6 (the plan commit; coverage new)
+
+## Isolation
+Isolated: the first plan review at rigor Focused (`review.isolation`), run by `reviewer-dispatch` in reviewer session 015e6221. Selection source: the role through model-roles, as the dispatch does not pass the key `stage-1-plan-review`; the selected and requested pair was claude-bridge/claude-opus-5-5 low (the dispatch's report), the actual pair unknown beyond that report. Mismatch: the owner directed "opus medium as reviwer" (design.md, Execution direction), and `./osgk model-roles --profile reviewer --key stage-1-plan-review` resolves to Opus 5.5 medium, but the dispatch started the reviewer under the `reviewer` workflow, which the planner role serves at Opus 5.5 low (open line 3). Validation: one format problem, the reviewer's "Limitations" item names no step; decided usable, with that item read as the reviewer's limitations. Post-check: the repository is unchanged; no guarded-path flag. Containment: read-only provider plus post-check, not a sandbox. The presiding session did not execute any delivery.
+
+## Lines
+
+### objective-sound · the intent the plan rests on
+of: idea › intent v3
+- **Step and product**: objective-sound; intent version 3 at the plan commit's ideas read.
+- **Reference**: the idea summaries, active changes, aligned proposed ideas.
+- **Result**: pass. The reviewer had no access to the ideas branch; the presiding session checked in context: idea.summary lists six ideas and none but action-framework covers a measurement command; `active-changes` shows no overlap (change.propose self-check (c)); no aligned proposed idea.
+
+### research-settled · research behind the decisions
+of: idea › research report 5, report 7
+- **Step and product**: research-settled; question 1 (research entry 5) and the measuring part of question 4 (entry 7).
+- **Reference**: intent open questions; evidence rules.
+- **Result**: pass. Deferred questions 6 and 7 carry reopening conditions and nothing here depends on them. The baseline figures in task 4.1 match research entry 5 (checked in context by the presiding session). The price table's values match entry 5's cost method, read 2026-11-30.
+
+### solution-follows · proposal and design
+of: change › proposal and design v1
+- **Step and product**: solution-follows; proposal and design at b694d83b9 (proposal unchanged; design changed only in its Execution direction, which readiness check 2 allows).
+- **Reference**: the objective, the owner's recorded answers.
+- **Result**: pass.
+
+### done-items-reached · done items and planned proof
+of: change › tasks v1; idea › intent v3
+- **Step and product**: done-items-reached; tasks 1.1 to 4.3.
+- **Reference**: intent version 3 done items 1 to 8.
+- **Result**: open. Claim: task 1.3 counts one approval stop for every record entry whose `authority:` line starts with `owner`, but later entries repeat an earlier approval's authority, so one owner decision is counted several times and questions are understated; task 1.3 also names `design.md` as a source although it has no `authority:` line (its approvals are under `## Owner answers`, which design decision 5 names). Evidence: this change's ledger repeats `owner: "approve."` in the plan review entry; the archived `guard-uncommitted-work-at-ticks` ledger repeats `owner: "Approve" (origin entry 1)` and `owner: continue w another correction round (entry 15)`. Confidence: high. Smallest remedy: count distinct owner decisions (an entry's authority counts once per distinct quoted words per target, and an authority that cites another entry is not counted again), count `## Owner answers` items as design decision 5 says, and add a fixture in which two entries carry the same approval with the expected count 1. Affected surface: tasks 1.3 and 4.1, drafts/framework-measure.md (its approval-stop sentence).
+
+### plan-faithful · specs, tasks and drafts
+of: change › tasks v1; change › drafts v1
+- **Step and product**: plan-faithful; tasks and the three drafts.
+- **Reference**: the design decisions, the execution direction.
+- **Result**: open. Claim: task 2.1 says the Haiku 5.5 price is its lower tier and "the comment says so", but drafts/prices.yaml has no such comment. Evidence: the draft's comment lines 1 to 4 and its `claude-haiku-5-5` block. Confidence: high. Smallest remedy: add the tier comment to the draft. Affected surface: drafts/prices.yaml. Otherwise pass: decisions 1 to 7 each have a task, the functions named exist, the file-list completion is recorded, no delta, one `Executor pair:` line, no large test.
+
+### envelope-and-sequence · effects and the sequence item
+of: change › design v1; idea › sequence v4
+- **Step and product**: envelope-and-sequence; the effect envelope and sequence version 4 item 2.
+- **Reference**: rule roadmap.relationship; the design's envelope.
+- **Result**: open. The envelope and the sequence fit pass: every effect is inside the envelope, no other host, no live run; the change is item 2 and its dependency, item 1, is delivered. Open: the owner's execution direction "opus medium as reviwer" was not met by this isolated plan review, which ran on Opus 5.5 low because `reviewer-dispatch` starts the reviewer without the plan-review key; the same will happen at the delivery review. Evidence: the dispatch report "(claude-bridge/claude-opus-5-5 low)" and the dispatch's `session start --profile reviewer` arguments without `--key`. Confidence: high. Smallest remedy: add a change layer `openspec/changes/change-measurement-report/model-roles.yaml` that sets the planner role's default tier to claude-bridge/claude-opus-5-5 medium for this change (so isolated reviewers of this change start on medium), and ask the owner whether to repeat this plan review on medium or accept it; note the dispatch defect as a follow-up for the kit. Affected surface: the change folder, the delivery review's pair.
+
+## Limitations
+The reviewer had read-only file tools, no shell or git: it did not read the ideas branch, the diff since approval, or the check groups `session:1,3`, `session:5` and `interface:12,13`; the presiding session checked those in context (the groups exist in check-session.mjs and check-interface.mjs). The reviewer noted that Fable 5.2's cache-read price is 1/40 of its input price where the others are 1/20; the value is as research entry 5 read it from the source and was not re-read here.
