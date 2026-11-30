@@ -265,3 +265,92 @@ The claim that symlinks and submodules behave under `git hash-object` was not ve
 ## Execution stop
 
 this session's own unit prior-practice was executing here at 5eae257bc: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 5 · review · change.write / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.write
+route: plan written
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: tasks.md corrected for disposition entry 4
+purpose: self-check the corrected plan and apply the five routed lines
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: corrected: five routed lines applied in tasks.md; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded correction of the plan at 6f6db2cad (baseline 9bfee469e). Focused, as the first review. Round 2 of the current count.
+reviewed commit: 6f6db2cad6c203898b80fc1ef3809bf2e3919bc4
+
+## Isolation
+none (self-check)
+
+## Lines
+### incoming · done 3 weakened
+of: review 3 line 4; disposition 4
+- **Step and product**: tasks 1.3 and 3.1.
+- **Reference**: disposition 4 realization.
+- **Result**: corrected: `tasks done` prints `claimed in evidence:` lines; task 3.1 states how done 3 is met. Applied. Attempt 1.
+
+### incoming · snapshot only at entry
+of: review 3 line 5; disposition 4
+- **Step and product**: tasks preamble, task 2.1 bullet.
+- **Reference**: disposition 4.
+- **Result**: corrected: limit stated in both. Applied.
+
+### incoming · owned-path parser and file list
+of: review 3 line 6; disposition 4
+- **Step and product**: task 1.3, tasks preamble.
+- **Reference**: disposition 4; `change-place.mjs` designPaths.
+- **Result**: corrected: task 1.3 extends designPaths for both forms with a fixture each. Divergence: design.md is frozen at this action (readiness check 2), so `action.mjs` and `change-place.mjs` are named in the tasks preamble's owned-file list, which the scope check reads, rather than in design.md. Applied.
+
+### incoming · regenerated paths
+of: review 3 line 7; disposition 4
+- **Step and product**: tasks preamble.
+- **Reference**: disposition 4.
+- **Result**: corrected: states none, with the reason. Applied.
+
+### incoming · trace rows and docs
+of: review 3 line 8; disposition 4
+- **Step and product**: tasks 2.1, 2.2, preamble.
+- **Reference**: disposition 4; trace table practice (actions.md row for "A unit file removed by hand").
+- **Result**: corrected: one trace row per new paragraph, with grep proofs; `docs/` none with reason. Applied.
+
+### plan-documentation · documentation decision
+of: change › design v1
+- **Step and product**: remade for the trace rows and docs none.
+- **Reference**: docs.one-owner.
+- **Result**: pass
+
+### write-plan · tasks
+of: change › tasks v2
+- **Step and product**: no backticked Proof item removed; done items 1–3 named.
+- **Reference**: readiness checks.
+- **Result**: pass
+
+### review-plan-fidelity · sound plan list
+of: change › tasks v2
+- **Step and product**: items (a)–(e), whole tasks.md re-read.
+- **Reference**: card list.
+- **Result**: pass
+
+### meaning-still-holds
+of: change › design v1
+- **Step and product**: meaning-still-holds.
+- **Reference**: approved proposal and design.
+- **Result**: pass (yes)
+
+## Limitations
+The trace-row form for an added rule paragraph in rules.md is left to the executor to match its neighbours.
