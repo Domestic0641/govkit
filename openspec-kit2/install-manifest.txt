@@ -1,4 +1,5 @@
 framework.md
+install-manifest.txt
 templates/
 pi/session-store.js
 bin/osgk.mjs

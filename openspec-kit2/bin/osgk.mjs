@@ -8,6 +8,7 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {load} from './lib/framework.mjs';
 import {didYouMean} from './lib/suggest.mjs';
+import {governingKitWarning} from './lib/kit-warning.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // command → [script, arguments put first, what it does]
@@ -56,6 +57,7 @@ const INTERNAL = {admission: 'admission is not an agent command: the action comm
 
 function main() {
   const [cmd, ...args] = process.argv.slice(2);
+  try { const w = governingKitWarning({kit: KIT}); if (w) console.error(w); } catch { /* a warning only */ }
   if (!cmd || cmd === 'help' || cmd === '--help') { console.log(usage()); process.exit(0); }
   if (ACTION_IDS.includes(cmd)) { const r = spawnSync(process.execPath, [join(KIT, 'bin', 'action.mjs'), cmd, ...args], {stdio: 'inherit', env: {...process.env, OSGK_COMMAND: cmd}}); process.exit(r.status ?? 1); }
   if (INTERNAL[cmd]) { console.error(`not-agent-facing (stop): ${INTERNAL[cmd]}`); process.exit(1); }

@@ -1859,6 +1859,57 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   return p;
 });
 
+// Governed cutover D4 (task 3.1): the wrapper and the extension file run the governing kit, the primary checkout's, from a linked worktree.
+await group(37, 'the governing kit: the wrapper and the extension in a linked worktree, the primary checkout, a v1 primary; the warning for an unsafe primary', async () => {
+  const p = [], I = await import(pathToFileURL(join(K, 'bin/install.mjs')).href), W = await import(pathToFileURL(join(K, 'bin/lib/kit-warning.mjs')).href);
+  const base = join(TMP, 'g36'), primary = join(base, 'primary'), linked = join(base, 'linked'), D = I.DIR;
+  const ident = {GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
+  const git = (cwd, ...a) => spawnSync('git', ['-C', cwd, ...a], {encoding: 'utf8', env: cleanEnv(ident)});
+  mkdirSync(primary, {recursive: true}); git(primary, 'init', '-q', '-b', 'main');
+  let r = node('bin/install.mjs', ['--project', primary]); expect(p, r.status === 0, `the install: ${r.err}`);
+  // each kit announces itself: the wrapper only chooses which bin/osgk.mjs runs, and the extension which pi/session-store.js loads
+  const stamp = d => { writeFileSync(join(d, D, 'bin/osgk.mjs'), `console.log('kit ' + import.meta.url.replace(/^file:\\/\\//, ''));\n`);
+    writeFileSync(join(d, D, 'pi/session-store.js'), `export default function (pi) { return 'store ' + import.meta.url.replace(/^file:\\/\\//, ''); }\n`); };
+  stamp(primary); git(primary, 'add', '-A'); git(primary, 'commit', '-q', '-m', 'v2 kit');
+  git(primary, 'worktree', 'add', '-q', linked, '-b', 'change/x'); stamp(linked);
+  const run = (cwd, args = []) => { const x = spawnSync(join(cwd, 'osgk'), args, {cwd, encoding: 'utf8', env: cleanEnv()}); return {...x, out: x.stdout, err: x.stderr}; };
+  const ext = async cwd => (await import(pathToFileURL(join(cwd, '.pi/extensions/osgk-session.js')).href + `?${Math.random()}`)).default({});
+  const real = f => realpathSync(f);
+  expect(p, run(linked).out.trim() === `kit ${join(real(primary), D, 'bin/osgk.mjs')}`, `a linked worktree did not run the primary checkout's kit: ${run(linked).out}${run(linked).err}`);
+  expect(p, run(primary).out.trim() === `kit ${join(real(primary), D, 'bin/osgk.mjs')}`, `the primary checkout did not run its own kit: ${run(primary).out}`);
+  expect(p, await ext(linked) === `store ${join(real(primary), D, 'pi/session-store.js')}` && await ext(primary) === `store ${join(real(primary), D, 'pi/session-store.js')}`, `the extension: linked ${await ext(linked)}, primary ${await ext(primary)}`);
+  // the primary checkout holds a v1 kit (no framework.md): the linked worktree runs its own kit
+  const fw = join(primary, D, 'framework.md'), saved = readFileSync(fw); rmSync(fw);
+  expect(p, run(linked).out.trim() === `kit ${join(real(linked), D, 'bin/osgk.mjs')}`, `a v1 primary: the linked worktree did not run its own kit: ${run(linked).out}`);
+  expect(p, await ext(linked) === `store ${join(real(linked), D, 'pi/session-store.js')}`, `a v1 primary: the extension did not load the worktree's own: ${await ext(linked)}`);
+  writeFileSync(fw, saved);
+  // not a repository at all: the kit beside the wrapper
+  const plain = join(base, 'plain'); mkdirSync(plain); cpSync(join(primary, D), join(plain, D), {recursive: true}); cpSync(join(primary, 'osgk'), join(plain, 'osgk'));
+  expect(p, run(plain).out.trim() === `kit ${join(real(plain), D, 'bin/osgk.mjs')}`, `outside a repository: ${run(plain).out}${run(plain).err}`);
+  // the warning: quiet for a clean primary on its branch; named for uncommitted changes under the kit, and for a primary off the default branch
+  expect(p, W.governingKitWarning({kit: join(primary, D), cwd: linked}) === null, `a clean primary warned: ${W.governingKitWarning({kit: join(primary, D), cwd: linked})}`);
+  expect(p, W.governingKitWarning({kit: join(primary, D), cwd: primary}) === null, 'the kit run in its own checkout warned');
+  writeFileSync(join(primary, D, 'templates', 'dirty.txt'), 'x\n');
+  const w1 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
+  expect(p, /osgk \(warning\)/.test(w1 ?? '') && /uncommitted changes under /.test(w1), `a dirty kit: ${w1}`);
+  const real2 = join(K, 'bin/osgk.mjs');
+  rmSync(join(primary, D, 'templates', 'dirty.txt'));
+  git(primary, 'remote', 'add', 'origin', primary); git(primary, 'update-ref', 'refs/remotes/origin/main', 'HEAD'); git(primary, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+  git(primary, 'checkout', '-q', '-b', 'other');
+  const w2 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
+  expect(p, /not the default branch main/.test(w2 ?? '') && /is on other/.test(w2), `a primary off the default branch: ${w2}`);
+  git(primary, 'checkout', '-q', 'main');
+  // end to end with the real osgk.mjs as the primary's kit: the warning goes to stderr and the command still runs
+  cpSync(real2, join(primary, D, 'bin/osgk.mjs')); cpSync(join(K, 'bin/lib/kit-warning.mjs'), join(primary, D, 'bin/lib/kit-warning.mjs'));
+  git(primary, 'add', '-A'); git(primary, 'commit', '-q', '-m', 'real osgk.mjs');
+  writeFileSync(join(primary, D, 'templates', 'dirty.txt'), 'x\n');
+  const e = run(linked, ['--help']);
+  expect(p, e.status === 0 && /osgk \(warning\): the governing kit is the primary checkout's/.test(e.stderr) && /^usage: osgk /m.test(e.stdout), `end to end: ${e.status} ${e.stderr.slice(0, 200)}`);
+  rmSync(join(primary, D, 'templates', 'dirty.txt'));
+  const e2 = run(linked, ['--help']); expect(p, e2.status === 0 && !/warning/.test(e2.stderr), `a clean primary printed a warning: ${e2.stderr}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);
