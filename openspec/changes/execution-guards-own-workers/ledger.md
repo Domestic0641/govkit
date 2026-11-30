@@ -644,3 +644,44 @@ check-session.mjs was not run: `session.mjs` is unchanged, and none of the chang
 
 ## Verification
 pass
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: blocked
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: review.delivery admission at 5b75306c7; .openspec-kit/bin/lib/git-changes.mjs
+purpose: record the kit defect that stops review.delivery, and the owner's choice
+authority: owner: "B"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: review.delivery refuses baseline-unreadable: routeCommits reads main's history; owner chose to fold the fix into this change
+task: none
+outcome: blocked
+
+## Number
+none
+
+## Claim
+review.delivery cannot start for this change because of a defect in the governing kit.
+
+## Command or observation
+`./osgk review.delivery` after the `tasks done` commit 5b75306c7 refuses `baseline-unreadable (stop)`. `routeCommits(repo, name)` in `.openspec-kit/bin/lib/git-changes.mjs` runs `git log --reverse` over all of `refs/heads/change/<name>`, including history from main. Its first `review.planning` / `plan passed` commit is 5edb1d783, which belongs to the merged change guard-uncommitted-work (merge 812544ba2, this branch's merge base). That commit holds no ledger for this change, so `parseRecord('')` throws. This branch's own plan passed commit is 035f5e0bc, and its ledger parses (3 entries).
+
+## Result
+Blocked. Every change branched from main after 812544ba2 hits the same refusal, change-measurement-report included. Under build.kit-fixes this would be a separate change, but the owner chose, by answering "B" to the options (a) separate fix first and (b) fold it into this change, to fold the fix into this change. Needed: review.dispose routes it to change.propose ("revise meaning") to add the fix (limit `routeCommits` to this branch's own route commits, for example those after the merge base with main or whose `Osgk-Target` names this change) to the proposal, design and plan.
+
+## Path or commit
+none
+
+## Limitation
+Other callers of `routeCommits` were not checked for the same exposure; the revised plan should cover them.
+
+## Verification
+not verified: blocked before review.delivery.
