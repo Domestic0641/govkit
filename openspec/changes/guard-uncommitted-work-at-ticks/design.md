@@ -30,6 +30,10 @@ Files and state it may change: `.openspec-kit/bin/lib/execute.mjs`, `.openspec-k
 
 Documentation result: the `change.execute` card names both new refusals and how to answer them; `build.coding` carries the scoping sentence.
 
+## Execution direction
+
+none
+
 ## Effect envelope
 
 Local delivery only: editing, building, testing and recording inside the paths above, in this repository on this host. No Windows host, no publication, no external, production, destructive, private-data or permission-changing effect.
