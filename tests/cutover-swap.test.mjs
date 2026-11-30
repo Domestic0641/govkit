@@ -2,7 +2,7 @@ import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {spawnSync} from 'node:child_process';
-import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -128,4 +128,171 @@ test('argument errors exit 2, and a dirty checkout is refused', () => {
     assert.equal(r.status, 1);
     assert.match(r.stderr, /uncommitted changes/);
   } finally { rmSync(d, {recursive: true, force: true}); }
+});
+
+// ---- scripts/cutover-complete.mjs and scripts/cutover-finish.mjs (task 4.3) ----
+// A bare origin, a primary checkout on `main` holding a stub `osgk` (answers by environment), and a linked worktree on a change branch
+// holding a stub swap. The real `integrate` needs GitHub, so only the shape of each step and the stop at the first failure are proved here;
+// the real commands run in the rehearsal (group 8).
+const complete = join(repo, 'scripts/cutover-complete.mjs'), finish = join(repo, 'scripts/cutover-finish.mjs');
+const STUB_OSGK = `#!/usr/bin/env node
+const {appendFileSync} = require('node:fs');
+const a = process.argv.slice(2);
+if (process.env.OSGK_STUB_LOG) appendFileSync(process.env.OSGK_STUB_LOG, a.join(' ') + '\\n');
+const say = o => console.log(JSON.stringify(o));
+if (a[0] === 'integration-check') { const ok = process.env.OSGK_STUB_IC !== 'fail'; say({'integration-check': {status: ok ? 'pass' : 'fail', treeId: 't', reason: ok ? null : 'declared command failed', outputTail: 'boom'}}); process.exit(ok ? 0 : 1); }
+if (a[0] === 'integrate-paths') say({status: 'ok', paths: ['swapped.txt']});
+else if (a[0] === 'integrate') say({status: 'integrated', publication: 'verified', mergeTip: 'm', changedPaths: ['swapped.txt'], cleanup: {status: 'assessed'}});
+else if (a[0] === 'agents-block') process.exit(process.env.OSGK_STUB_AB === 'fail' ? 1 : 0);
+else process.exit(3);
+`;
+const FAKE_SWAP = `import {spawnSync} from 'node:child_process';
+import {existsSync, writeFileSync} from 'node:fs';
+const i = process.argv.indexOf('--expect');
+if (i < 0 || !existsSync(process.argv[i + 1])) { console.error('cutover-swap (stop): no expect file'); process.exit(1); }
+writeFileSync('swapped.txt', 'swapped\\n');
+spawnSync('git', ['add', '-A']);
+const tree = spawnSync('git', ['write-tree'], {encoding: 'utf8'}).stdout.trim();
+console.log(JSON.stringify({tree, trailer: 'Cutover-swap: ' + tree, inputs: 1, paths: ['swapped.txt']}));
+`;
+function rig() {
+  const root = mkdtempSync(join(tmpdir(), 'cutover-rig-')), origin = join(root, 'origin.git'), primary = join(root, 'primary'), wt = join(root, 'wt'), state = join(root, 'state');
+  git(root, 'init', '-q', '--bare', '-b', 'main', 'origin.git');
+  mkdirSync(primary); git(primary, 'init', '-q', '-b', 'main'); git(primary, 'remote', 'add', 'origin', origin);
+  put(primary, 'osgk', STUB_OSGK); chmodSync(join(primary, 'osgk'), 0o755);
+  put(primary, '.openspec-kit/lib/branch-cleanup.mjs', "export async function cleanupBranches(o) { return {status: 'assessed', defaultTip: 'x', candidates: [o.branch], localDefault: 'retained', reason: null}; }\n");
+  put(primary, 'README.md', 'v1\n');
+  git(primary, 'add', '-A'); git(primary, 'commit', '-q', '-m', 'v1'); git(primary, 'push', '-q', '-u', 'origin', 'main');
+  git(root, '--git-dir=origin.git', 'symbolic-ref', 'HEAD', 'refs/heads/main');
+  git(primary, 'worktree', 'add', '-q', '-b', 'change/x', wt);
+  put(wt, 'scripts/fake-swap.mjs', FAKE_SWAP); put(wt, 'expect.json', '{}\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'change');
+  return {root, origin, primary, wt, state, log: join(root, 'osgk.log')};
+}
+const env = (r, extra = {}) => ({...process.env, OSGK_STUB_LOG: r.log, ...extra});
+const doComplete = (r, extra = [], e = {}) => spawnSync(process.execPath, [complete, '--expect', 'expect.json', '--staged', 'x', '--swap-script', 'scripts/fake-swap.mjs', '--main', r.primary, '--state-dir', r.state, '--operation-id', 'op1', ...extra], {cwd: r.wt, encoding: 'utf8', env: env(r, e)});
+const resultOf = r => JSON.parse(readFileSync(join(r.state, 'op1.json'), 'utf8'));
+const originMain = r => git(r.origin, 'rev-parse', 'refs/heads/main').trim();
+const tagsOf = r => git(r.origin, 'tag', '--list').trim();
+
+test('cutover-complete --local-only: swap commit with its trailer, check, paths, tag, merge into the origin default, tag push, cleanup assessment; the main checkout does not move', () => {
+  const r = rig();
+  try {
+    const before = git(r.primary, 'rev-parse', 'HEAD').trim();
+    const out = doComplete(r, ['--local-only']);
+    assert.equal(out.status, 0, out.stderr + out.stdout);
+    const res = resultOf(r);
+    assert.equal(res.status, 'done');
+    assert.deepEqual(res.steps.map(s => s.step), ['preflight', 'swap', 'integration-check', 'integrate-paths', 'tag', 'integrate', 'tag-push', 'cleanup-assessment']);
+    assert.deepEqual(res.steps.map(s => s.status), ['passed', 'passed', 'passed', 'passed', 'passed', 'passed', 'passed', 'recorded'], JSON.stringify(res.steps.at(-1)));
+    const tip = git(r.wt, 'rev-parse', 'HEAD').trim();
+    assert.equal(res.tip, tip);
+    assert.match(git(r.wt, 'log', '-1', '--format=%B').trim(), new RegExp(`Cutover-swap: ${res.tree}$`));
+    assert.equal(originMain(r), res.merge);
+    assert.equal(git(r.origin, 'rev-list', '--parents', '-n1', res.merge).trim(), `${res.merge} ${before} ${tip}`);
+    assert.equal(tagsOf(r), 'v1-final');
+    assert.equal(git(r.origin, 'rev-parse', 'v1-final^{commit}').trim(), before);
+    assert.equal(git(r.primary, 'rev-parse', 'HEAD').trim(), before, 'the main checkout did not move');
+    assert.equal(git(r.primary, 'status', '--porcelain').trim(), '');
+    assert.equal(res.cleanup.status, 'assessed');
+    const calls = readFileSync(r.log, 'utf8');
+    assert.match(calls, /^integration-check run --ref \w+ --json$/m);
+    assert.match(calls, /^integrate-paths --tip \w+ --base \w+ --expected-default \w+ --json$/m);
+    assert.ok(!/branch-cleanup/.test(calls) && !/^integrate /m.test(calls), 'no branch-cleanup, and no osgk integrate in --local-only');
+    assert.equal(JSON.parse(out.stdout).resultFile, join(r.state, 'op1.json'));
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+});
+
+test('cutover-complete without --local-only publishes through ./osgk integrate with the reported paths, then pushes the tag', () => {
+  const r = rig();
+  try {
+    const out = doComplete(r);
+    assert.equal(out.status, 0, out.stderr + out.stdout);
+    const calls = readFileSync(r.log, 'utf8');
+    assert.match(calls, /^integrate --branch change\/x --tip \w+ --base \w+ --expected-default \w+ --path swapped\.txt --target .+ --json$/m);
+    assert.equal(tagsOf(r), 'v1-final');
+    assert.equal(resultOf(r).merge, 'm');
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+});
+
+test('cutover-complete stops at the first failure and says where; nothing is published before the publication step', () => {
+  for (const [name, args, e, setup, at] of [
+    ['integration check fails', [], {OSGK_STUB_IC: 'fail'}, () => {}, 'integration-check'],
+    ['swap refuses (no expect file)', [], {}, r => rmSync(join(r.wt, 'expect.json')) || git(r.wt, 'commit', '-qam', 'x'), 'swap'],
+    ['tag exists elsewhere', [], {}, r => { git(r.primary, 'commit', '-q', '--allow-empty', '-m', 'other'); git(r.primary, 'tag', 'v1-final'); git(r.primary, 'reset', '-q', '--hard', 'HEAD~1'); }, 'preflight'],
+    ['dirty worktree', [], {}, r => put(r.wt, 'stray.txt', 'x'), 'preflight'],
+  ]) {
+    const r = rig();
+    try {
+      setup(r);
+      const main0 = originMain(r);
+      const out = doComplete(r, ['--local-only', ...args], e);
+      assert.equal(out.status, 1, `${name}: ${out.stderr}`);
+      const res = resultOf(r);
+      assert.equal(res.status, 'stopped', name);
+      assert.equal(res.stoppedAt, at, name);
+      assert.equal(res.steps.at(-1).status, 'failed', name);
+      assert.ok(res.reason, name);
+      assert.equal(originMain(r), main0, `${name}: the default branch is as it was`);
+      if (name !== 'tag exists elsewhere') assert.equal(tagsOf(r), '', `${name}: no tag pushed`);
+      assert.ok(!res.steps.some(s => ['integrate', 'tag-push'].includes(s.step) && s.status === 'passed'), name);
+      if (at === 'integration-check') assert.ok(!res.steps.some(s => s.step === 'integrate-paths'), 'no step after the failure');
+    } finally { rmSync(r.root, {recursive: true, force: true}); }
+  }
+});
+
+test('cutover-complete refuses bad arguments (exit 2) and the main checkout (exit 1)', () => {
+  const r = rig();
+  try {
+    const bare = args => spawnSync(process.execPath, [complete, ...args], {cwd: r.wt, encoding: 'utf8', env: env(r)});
+    assert.equal(bare([]).status, 2);
+    assert.equal(bare(['--expect']).status, 2);
+    assert.equal(bare(['--expect', 'e.json', '--nope']).status, 2);
+    assert.equal(bare(['--expect', 'e.json', '--operation-id', '../x']).status, 2);
+    const inMain = spawnSync(process.execPath, [complete, '--expect', 'expect.json', '--state-dir', r.state, '--operation-id', 'op2'], {cwd: r.primary, encoding: 'utf8', env: env(r)});
+    assert.equal(inMain.status, 1);
+    assert.match(inMain.stderr, /main checkout/);
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+});
+
+test('cutover-finish: refuses another session in the main checkout, a dirty checkout and a missing result; then fast-forwards, clears leftovers, checks and appends its result', () => {
+  const r = rig();
+  try {
+    assert.equal(doComplete(r, ['--local-only']).status, 0);
+    const paseo = join(r.root, 'fake-paseo'), sessions = join(r.root, 'sessions.json');
+    writeFileSync(paseo, `#!/bin/sh\ncat ${sessions}\n`); chmodSync(paseo, 0o755);
+    const list = a => writeFileSync(sessions, JSON.stringify(a));
+    const fin = (args = []) => spawnSync(process.execPath, [finish, '--operation-id', 'op1', '--state-dir', r.state, '--paseo', paseo, '--caller', 'me', ...args], {cwd: r.primary, encoding: 'utf8', env: env(r)});
+    const head = () => git(r.primary, 'rev-parse', 'HEAD').trim();
+    const v1Head = head();
+    list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'other', cwd: r.primary, status: 'idle'}, {id: 'wt', cwd: r.wt, status: 'idle'}, {id: 'old', cwd: r.primary, status: 'closed'}]);
+    let o = fin();
+    assert.equal(o.status, 1); assert.match(o.stderr, /other sessions.*other \(idle\)/); assert.ok(!/wt \(/.test(o.stderr) && !/old \(/.test(o.stderr));
+    assert.equal(head(), v1Head, 'refused before any change');
+    list([{id: 'me', cwd: r.primary, status: 'running'}]);
+    put(r.primary, 'stray.txt', 'x');
+    o = fin(); assert.equal(o.status, 1); assert.match(o.stderr, /uncommitted/);
+    rmSync(join(r.primary, 'stray.txt'));
+    o = spawnSync(process.execPath, [finish, '--operation-id', 'nope', '--state-dir', r.state, '--paseo', paseo], {cwd: r.primary, encoding: 'utf8', env: env(r)});
+    assert.equal(o.status, 1); assert.match(o.stderr, /no completion result/);
+    // the ignored leftovers are removed; an unlisted ignored file is refused by name
+    put(r.primary, '.openspec-kit/runtime/node_modules/x.js', 'x'); put(r.primary, '.openspec-kit/.phase-session.json', '{}');
+    writeFileSync(join(r.primary, '.git/info/exclude'), '.openspec-kit/runtime/node_modules/\n.openspec-kit/.phase-session.json\n.openspec-kit/other.cache\n');
+    put(r.primary, '.openspec-kit/other.cache', 'x');
+    o = fin(); assert.equal(o.status, 1); assert.match(o.stderr, /other\.cache/);
+    assert.notEqual(head(), v1Head, 'the fast-forward happened before the leftover refusal');
+    rmSync(join(r.primary, '.openspec-kit/other.cache'));
+    o = fin(); assert.equal(o.status, 0, o.stderr);
+    assert.equal(head(), originMain(r));
+    assert.equal(existsSync(join(r.primary, '.openspec-kit/runtime/node_modules')), false);
+    const doc = resultOf(r);
+    assert.equal(doc.status, 'done'); assert.equal(doc.finish.status, 'done');
+    assert.deepEqual(doc.finish.steps.map(s => s.step), ['refuse', 'fast-forward', 'leftovers', 'agents-block-and-tag']);
+    // a failing agents-block check stops the command and is recorded
+    const o2 = spawnSync(process.execPath, [finish, '--operation-id', 'op1', '--state-dir', r.state, '--paseo', paseo, '--caller', 'me'], {cwd: r.primary, encoding: 'utf8', env: env(r, {OSGK_STUB_AB: 'fail'})});
+    assert.equal(o2.status, 1); assert.match(o2.stderr, /agents-block check failed/);
+    assert.equal(resultOf(r).finish.stoppedAt, 'agents-block');
+    assert.equal(spawnSync(process.execPath, [finish], {cwd: r.primary}).status, 2);
+    assert.equal(spawnSync(process.execPath, [finish, '--operation-id', 'a', '--x'], {cwd: r.primary}).status, 2);
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
 });

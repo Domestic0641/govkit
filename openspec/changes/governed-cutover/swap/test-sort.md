@@ -4,7 +4,7 @@ Each tracked file under `tests/` and `scripts/` at `c7e3d45e4`, read and sorted 
 serve (design D10); "kept" files are this repository's own tooling and run after the swap, adjusted where the reason says so.
 The removed list is `removed-paths.txt` in this folder, an input of `scripts/cutover-swap.mjs`. `check-test-sort.mjs` prints any tracked file not covered exactly once.
 
-107 files: 19 kept, 88 removed (56 of the removed are `*.test.mjs` files).
+109 files: 21 kept, 88 removed (56 of the removed are `*.test.mjs` files).
 
 | File | Result | Reason |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ The removed list is `removed-paths.txt` in this folder, an input of `scripts/cut
 | `scripts/replay-completion-stops.mjs` | removed at the swap (v1 payload) | v1-only script (design D2): replays v1 completion stops through v1 skills and the rehearsal. |
 | `scripts/test-inventory.mjs` | kept (repository tooling) | Tier and size inventory of this repository's tests; its list is cut to the kept files in the staged copy. |
 | `scripts/cutover-swap.mjs` | kept (repository tooling) | The cutover's swap script (task 4.2); runs once, in the change worktree, and stays as the record of how the swap was made. |
+| `scripts/cutover-complete.mjs` | kept (repository tooling) | The cutover's completion command (task 4.3); runs once, then stays as the record. |
+| `scripts/cutover-finish.mjs` | kept (repository tooling) | The cutover moment in the main checkout (task 4.3); runs once, then stays as the record. |
 | `scripts/test-rules.mjs` | kept (repository tooling) | Shared test runner and rules; touches the kit only through the `osgk-*` temp-folder prefix. |
 | `scripts/test-timing-reporter.mjs` | kept (repository tooling) | Timing reporter used by the runner; no kit reference. |
 | `tests/agent-action-runtime-bash-interruption.test.mjs` | removed at the swap (v1 payload) | Imports v1 `.openspec-kit/lib/agent-action-runtime/` (and config), which the swap deletes. |
