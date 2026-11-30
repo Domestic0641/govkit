@@ -23,8 +23,9 @@ ordinary test added to an unchanged group.
 ## Test-suite contract
 
 A project with an automated test suite declares these limits in its testing
-guide. This is guidance: the project's own runner or check enforces it, and no
-workflow of the kit checks it. The contract fixes which limits exist. The
+guide. This is guidance: the project's own runner or check enforces it. The
+only kit check is the completion step's review of added tests against the
+declared sizes. The contract fixes which limits exist. The
 project measures on its own named reference machine and chooses every number.
 The numbers in this repository's [test rules](#test-rules) are an example
 only.
@@ -301,10 +302,10 @@ it installs `@fission-ai/openspec@1.14.1` and logs `nproc`, memory and the Node
 and OpenSpec versions. It then runs, in order:
 
 1. the fast tier, `./osgk-test`;
-2. the change lane, `./osgk-test --integration`;
-3. the kit's checks, `node .openspec-kit/bin/check-all.mjs`;
-4. the entry-file check,
-   `node .openspec-kit/bin/osgk.mjs agents-block check --entry-files`.
+2. the kit's checks, `node .openspec-kit/bin/check-all.mjs`;
+3. the entry-file check,
+   `node .openspec-kit/bin/osgk.mjs agents-block check --entry-files`;
+4. the change lane, `./osgk-test --integration`.
 
 The runner's test logs (`/tmp/osgk-test-logs/`) are uploaded as the
 `osgk-test-logs` artifact whether the run passes or fails, and are kept for 14
@@ -380,7 +381,11 @@ Otherwise it runs the full suite and every kit check. `.openspec-kit/` is not
 in the skip list, so a change to the kit always runs everything. Any
 uncertainty also runs everything: an unresolved default branch, a failed Git
 step, an empty diff, or a changed `model-roles.yaml`. The script prints the
-chosen mode and ends with a `mode=… base=…` summary line.
+chosen mode. It stops at the first failing part: a failed static check or test
+run starts no kit check, and the last lines are then the runner's failure lines
+and the path of its full log, so the integration check's kept tail of 40 lines
+and 4,000 characters still names the failing test and the log. When every part
+passes it ends with a `mode=… base=…` summary line.
 
 A test that reads a skip-list folder from the real repository, rather than a
 temporary fixture, must be added to the script's skip-mode tests, or the

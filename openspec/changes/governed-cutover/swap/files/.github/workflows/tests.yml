@@ -1,6 +1,6 @@
 name: tests
 
-# Report-only: runs the fast tier, the change lane and the kit's own checks on each push to main.
+# Report-only: runs the fast tier, the kit's own checks and the change lane, in that order, on each push to main.
 # It is not a required check and no governed lifecycle step reads its result.
 on:
   push:
@@ -34,12 +34,12 @@ jobs:
           openspec --version
       - name: Fast tier
         run: ./osgk-test
-      - name: Change lane
-        run: ./osgk-test --integration
       - name: Kit checks
         run: node .openspec-kit/bin/check-all.mjs
       - name: Entry files
         run: node .openspec-kit/bin/osgk.mjs agents-block check --entry-files
+      - name: Change lane
+        run: ./osgk-test --integration
       - name: Upload test logs
         if: always()
         uses: actions/upload-artifact@v4

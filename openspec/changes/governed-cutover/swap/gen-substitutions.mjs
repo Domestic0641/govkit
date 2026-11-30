@@ -8,6 +8,8 @@
 // Lines kept with the old name (history, not instructions):
 //   - openspec-kit2/framework.md: the "Built by change … as `openspec-kit2/bin/…`" prose that check-records.mjs verifies;
 //   - openspec-kit2/bin/check-*.mjs: the checks (they carry the name by design);
+//   - scripts/cutover-*.mjs: the one-shot cutover tools, which name `openspec-kit2` as the pre-swap path they read and move (a swap
+//     that rewrote them would break them, and their kept test, after the cutover);
 //   - a line naming the archived change `bootstrap-openspec-kit2`, the files of the branch `archive/osgk-design`, or a `git log -S` over the
 //     pre-cutover path of framework.md.
 // The swap script replaces every `openspec-kit2` (with or without a leading dot or a trailing slash) with `.openspec-kit` on each listed
@@ -21,7 +23,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const top = execFileSync('git', ['-C', here, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'}).trim();
 const out = join(here, 'substitutions.txt');
 const active = f => (f.startsWith('openspec-kit2/') && !f.startsWith('openspec-kit2/reference/')) || f === '.gitattributes' || f === 'AGENTS.md' || f.startsWith('docs/') || f.startsWith('scripts/');
-const keptFile = f => f === 'openspec-kit2/framework.md' || /^openspec-kit2\/bin\/check-[^/]*\.mjs$/.test(f);
+const keptFile = f => f === 'openspec-kit2/framework.md' || /^scripts\/cutover-[^/]*\.mjs$/.test(f) || /^openspec-kit2\/bin\/check-[^/]*\.mjs$/.test(f);
 const keptLine = l => /bootstrap-openspec-kit2|files sit under|git log -S/.test(l);
 
 const PURPOSE = {file: 'openspec/specs/test-suite-contract/spec.md', line: 4,

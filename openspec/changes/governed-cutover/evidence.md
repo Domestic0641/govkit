@@ -210,6 +210,23 @@ Tables: `evidence/6-4-edited.md` (5 edited specs) and `evidence/6-4-unchanged.md
 
 Rule of the task: any mismatch stops for Change Update. Task 6.4 is not ticked. The executor made no spec edit (the specs' protected meaning is the planner's). Needed from the planner: for each listed mismatch, decide edit the requirement (delta), retire it, or change v2/tooling.
 
+## 6.5 Staged tooling fixes (after the task 6.4 escalation)
+
+- `swap/files/.github/workflows/tests.yml`: step order is now Fast tier, Kit checks (`check-all.mjs`), Entry files, Change lane. Header comment and `docs/testing.md` "CI on GitHub Actions" list match.
+- `swap/files/scripts/pre-integration-check.mjs`: the three parts (tests, `check-all.mjs`, `agents-block check --entry-files`) run in a loop that stops at the first failing part, prints `pre-integration check: <what failed>; nothing more was run`, and exits 1; the `mode=… base=…` line prints only when every part passed.
+- `swap/files/docs/testing.md`: the contract says "the only kit check is the completion step's review of added tests against the declared sizes"; the CI order and the new stop are stated in "CI on GitHub Actions" and "Pre-integration check selection".
+- **Defect found by the verification and fixed (ordinary, inside the plan):** `swap/substitutions.txt` listed three lines of `scripts/cutover-swap.mjs` (10, 22, 102), so the swap rewrote its own `OLD = 'openspec-kit2'` and the kept `tests/cutover-swap.test.mjs` failed 3 of 9 cases in the swapped tree (and would have failed the task 8.3 pre-integration run). `swap/gen-substitutions.mjs` now keeps `scripts/cutover-*.mjs` as kept files; `substitutions.txt` regenerated (45 to 42 lines; `--check` ok). The swap script's own check of its inputs is unchanged.
+- **Verification (throwaway clone `/tmp/t65`, swapped with `cutover-swap.mjs --staged`, `main` branch; real repository untouched):**
+  1. One failing test added (`tests/zz-fail.test.mjs`, small): `node scripts/pre-integration-check.mjs` exit 1 in 8 s, 141 lines of output; the last 40 lines, cut to 4,000 characters, hold `test-rules: failed: tests/zz-fail.test.mjs: "deliberate failing test zz"`, `test-rules: full output: /tmp/osgk-test-logs/…` and `pre-integration check: the test suite failed; nothing more was run`; the kit checks did not start. No other test failed (the cutover-swap fix above).
+  2. An unsized test file: `no-size: …`, `the static check failed; no tests were run`, then the stop line, exit 1.
+  3. Full run without the failing test: all repository tests passed, the kit checks ran (about 6 min; 17 of 18 groups ok) and `interface` check 12 failed only because the throwaway's `origin/HEAD` names the change branch while its primary is on `main` (the same throwaway artifact as in 5.2); the run stopped there with `the kit checks failed; nothing more was run` and did not start the entry-file check.
+  4. The workflow step order was read from the file (lines 35-42).
+- Limit: the all-parts-pass path through the new loop was not run to the end, for the throwaway artifact in 3; the loop's success branch is the same `await part() !== 0` test and the summary line, and the passing parts ran in 3.
+
+## 6.4 rerun on the two edited specs (`test-suite-contract`, `repository-test-limits`)
+
+Table: `evidence/6-4-rerun.md` (18 requirements, one row each, with citing lines). **17 holds, 0 mismatch, 1 unclear.** The first run's tables stay. The unclear row is "The contract is guidance that the project enforces": plan review (`framework.md:1120`) and change review (`1224`) also raise a finding for an unnamed large test and apply the project's per-test criteria, so "the only kit check is the completion step's review" holds only if "check" means a blocking check. This is the wording the owner approved (design D6); it goes to the planner at the 6.3 disposition. The two first-run findings fixed by task 6.5 (failure names in the kept tail; CI order) and the unclear reading of "Both entry points enforce the rules" are now holds.
+
 ## 7.1 and 7.2 Strategy drafts and sweep
 
 7.1 (Opus 5.5 medium, `cutover-strategy`): 18 files under `strategy/`: `action-framework/{intent,sequence}.md`, three idea intents, 13 closing notes (4 roadmaps, 9 packets). Headings match the v2 templates (`intent`: Objective to Self-check; `sequence`: Roadmap objective to Owner approval). Open: the four roadmap notes link to `roadmaps/archive/2026-11-30-<name>/` (created by 7.6); the "sweep candidates not accepted" lines are filled in 7.4; the "done" items for two kept ideas come from packet recommendations and wait for the owner at 7.5; the cutover item has no v2 origin entry, so `sequence-status` may show it as not started although it is marked delivered.

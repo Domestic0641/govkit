@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // This repository's declared pre-integration check (.osgk/integration-check.yaml). It runs this repository's tests under the test rules
 // (docs/testing.md), then the kit's own checks by path (`node .openspec-kit/bin/...`, never through `./osgk`, so the kit under test is
-// the one that runs): `check-all.mjs`, and `agents-block check --entry-files`.
+// the one that runs): `check-all.mjs`, and `agents-block check --entry-files`. It stops at the first failing part.
 //
 // Suite selection: when every path changed between the default branch's merge base and the checked tree (the index) is under
 // SKIP_PREFIXES, only SKIP_MODE_TESTS run, plus the kit's `records` checks, because those folders hold records the kit reads but no other
@@ -81,22 +81,22 @@ async function main() {
       .sort()
       .map((name) => `tests/${name}`);
 
-  let failed = false;
-  if (await runTests({files: tests, failOnUnresolvedBase: true}) !== 0) {
-    failed = true;
-    console.error('pre-integration check: the test suite failed');
-  }
+  // Stop at the first failing part: a failed static check or test run starts nothing more, so the runner's failure lines and its
+  // log path stay among the last lines, inside the 40 lines and 4,000 characters the kit's integration check keeps.
   const kit = join('.openspec-kit', 'bin');
-  if (await run([join(kit, 'check-all.mjs'), ...(selection.mode === 'skip' ? ['records'] : [])]) !== 0) {
-    failed = true;
-    console.error('pre-integration check: the kit checks failed');
-  }
-  if (await run([join(kit, 'osgk.mjs'), 'agents-block', 'check', '--entry-files']) !== 0) {
-    failed = true;
-    console.error('pre-integration check: the entry files differ from the default branch');
+  const parts = [
+    ['the test suite failed', () => runTests({files: tests, failOnUnresolvedBase: true})],
+    ['the kit checks failed', () => run([join(kit, 'check-all.mjs'), ...(selection.mode === 'skip' ? ['records'] : [])])],
+    ['the entry files differ from the default branch', () => run([join(kit, 'osgk.mjs'), 'agents-block', 'check', '--entry-files'])],
+  ];
+  for (const [message, part] of parts) {
+    if (await part() !== 0) {
+      console.error(`pre-integration check: ${message}; nothing more was run`);
+      process.exitCode = 1;
+      return;
+    }
   }
   console.log(`pre-integration check: mode=${selection.mode} base=${selection.base ?? 'none'} (${selection.reason})`);
-  process.exitCode = failed ? 1 : 0;
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();
