@@ -177,7 +177,7 @@ Likely value:
   numbered-launch-labels idea that started capture. No separate packet exists
   for it.
 - **Roadmap fit.** This is a credible base for
-  [`owner-configured-models-toward-automated-lifecycle-handoffs`](../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
+  [`owner-configured-models-toward-automated-lifecycle-handoffs`](../../../roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
   item 3, Automated lifecycle handoffs.
 - **Later uses.** These are mentioned only, not designed here, and belong to
   that roadmap:

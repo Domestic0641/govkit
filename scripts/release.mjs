@@ -6,7 +6,8 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { REPOSITORY } from '../.openspec-kit/bin/osgk-updater.mjs';
+// The canonical repository (v1's updater held this constant; the v2 kit has no updater).
+const REPOSITORY = 'Domestic0641/openspec-governance-kit';
 
 function execute(args) {
   const result = spawnSync('gh', args, { encoding: 'utf8', windowsHide: true });

@@ -1,21 +1,15 @@
-# Model roles: ../standards/harness-workspaces.md#model-roles
-# Layers, highest priority first: a model you name in chat, a change overlay
-# (openspec/changes/<name>/model-roles.yaml), a project overlay
-# (.osgk/model-roles.yaml), the host file (*nix: ~/.config/osgk/model-roles.yaml),
-# then these Kit defaults. Each layer replaces each named role tier whole, not its fields.
-# OSGK agent profiles. Model names are examples: the helper checks them
-# against `paseo provider models <provider>` at launch.
+# The kit's model roles (framework.md, command model-roles; design D3). The lowest layer: the host file
+# ($XDG_CONFIG_HOME/osgk/model-roles.yaml or ~/.config/osgk/model-roles.yaml), the project's .osgk/model-roles.yaml and a
+# change's openspec/changes/<name>/model-roles.yaml (read at the tip of change/<name>) override it, in that order. Each
+# layer replaces a named tier whole. Only this file maps profiles and keys to roles: a `workflows` list in a higher layer
+# is ignored. The same file may set `session-adapter`; with no layer setting it the adapter is detected. v2 ignores v1's
+# launch approval key.
 version: 1
-launch-approval: ask-on-escalation
 roles:
   planner:
     workflows:
-      - osgk-change-initiate
-      - osgk-plan-review
-      - osgk-change-update
-      - osgk-change-review
-      - osgk-improvement-capture
-      - osgk-roadmap-develop
+      - planner
+      - reviewer
       - stage-1-change-review
     default:
       model: claude-bridge/claude-opus-5-5
@@ -23,8 +17,6 @@ roles:
     first-line:
       model: claude-bridge/claude-opus-5-5
       thinking: medium
-    # extraordinary: owner names the pair at escalation, for example
-    # claude-bridge/claude-fable-5-1 low or openai-codex/gpt-6-astra low.
   plan-reviewer:
     workflows:
       - stage-1-plan-review
@@ -33,8 +25,8 @@ roles:
       thinking: medium
   worker:
     workflows:
-      - osgk-change-execute
-      - osgk-change-complete
+      - worker
+      - executor
     default:
       model: claude-bridge/claude-sonnet-5-5
       thinking: medium
@@ -43,9 +35,9 @@ roles:
       thinking: low
     extraordinary:
       role: planner
-  # Live agent-behaviour checks: ../standards/testing-and-evidence.md#check-agent-behaviour-live
   live-check:
-    workflows: []
+    workflows:
+      - live-check
     default:
       model: openrouter/~deepseek/deepseek-flash-latest
       thinking: low

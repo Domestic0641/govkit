@@ -8,12 +8,11 @@ import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { fileTempDir } from './support/temp-dir.mjs';
-import { tarOwnershipArguments, buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
+import { tarOwnershipArguments, buildReleaseBundle, payloadFiles, payloadPaths } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, main, prepareCanonicalSource, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, verifyPublished, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
-import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
-// Existing release fixtures inspect a committed candidate snapshot, not dirty
-// HEAD or an immutable release claim. No network or publication is involved.
+
+// A disposable committed candidate snapshot, not dirty HEAD or an immutable release claim. No network or publication is involved.
 const candidateRoot = fileTempDir('osgk-bundled-release-');
 // Share the source's objects read-only instead of cloning; new commits land in the candidate's own store.
 execFileSync('git', ['init', '-q', candidateRoot], {stdio:'pipe'});
@@ -22,60 +21,10 @@ mkdirSync(join(candidateRoot, '.git/objects/info'), {recursive:true});
 writeFileSync(join(candidateRoot, '.git/objects/info/alternates'), `${sourceObjects}\n`);
 execFileSync('git', ['-C', candidateRoot, 'fetch', '-q', '--no-tags', process.cwd(), 'HEAD', 'refs/tags/*:refs/tags/*'], {stdio:'pipe'});
 execFileSync('git', ['-C', candidateRoot, 'checkout', '-q', '--detach', 'FETCH_HEAD'], {stdio:'pipe'});
-for (const path of ['.openspec-kit', '.pi/extensions', 'package.json', 'scripts/osgk-release-bundle.mjs']) {
-  cpSync(path, join(candidateRoot,path), {recursive:true});
-}
-execFileSync('git',['-C',candidateRoot,'add','.']);
-execFileSync('git',['-C',candidateRoot,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-q','-m','Disposable bundled candidate']);
-const candidateCommit=execFileSync('git',['-C',candidateRoot,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const commitCandidate = () => { execFileSync('git',['-C',candidateRoot,'add','.']); execFileSync('git',['-C',candidateRoot,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-q','-m','Disposable bundled candidate']); };
+for (const path of ['.openspec-kit', 'scripts/osgk-release-bundle.mjs']) cpSync(path, join(candidateRoot, path), {recursive:true});
+commitCandidate();
 
-test('finite predecessor catalog covers every promised identity reproducibly', () => {
-  assert.deepEqual(SUPPORTED_COMPATIBILITY_TAGS, [
-    'v0.3.0', 'v0.4.0', 'v0.5.0', 'v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.2.0', 'v1.3.0', 'v1.4.0',
-    'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.7.0',
-    'v1.8.0', 'v1.8.1', 'v1.8.2', 'v1.9.0', 'v1.9.1', 'v1.9.2', 'v1.9.3', 'v1.9.4', 'v1.9.5', 'v1.9.6', 'v1.9.7',
-  ]);
-  assert.deepEqual(SUPPORTED_PRETAG_SOURCES, [
-    'a893484a8bb4a88b427b722dde9ab64fd0b5aa12',
-    '92e7de84c4ecc36d3c4f617346e5fbc816edc1e8',
-    'ea1847e349ae540bc2b724ea8c759840e93134f6',
-  ]);
-  const first = supportedCompatibilityCatalog(process.cwd());
-  const second = supportedCompatibilityCatalog(process.cwd());
-  assert.equal(first.tagged.length, SUPPORTED_COMPATIBILITY_TAGS.length);
-  assert.deepEqual(first, second);
-  const sources = new Set(first.manifests.map(({ sourceCommit }) => sourceCommit));
-  for (const source of SUPPORTED_PRETAG_SOURCES) assert.ok(sources.has(source));
-  assert.equal(first.manifests.length, sources.size);
-  for (const item of first.manifests) {
-    assert.ok(item.managedFiles.length > 0);
-    assert.ok(item.managedFiles.every(({ path }) => path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-')));
-  }
-});
-
-test('historical manifest uses current bytes, modes, block, and no ancestry metadata', () => {
-  const value = compatibilityManifest(process.cwd(), SUPPORTED_PRETAG_SOURCES[0]);
-  assert.equal(value.sourceCommit, SUPPORTED_PRETAG_SOURCES[0]);
-  assert.match(value.agentsBlock.sha256, /^[0-9a-f]{64}$/);
-  assert.ok(value.managedFiles.every(({ type, sha256 }) => type === 'regular-file' && /^[0-9a-f]{64}$/.test(sha256)));
-  assert.equal('checkpoint' in value, false);
-});
-
-test('current manifest hashes the canonical marked block inside the archived template', async () => {
-  const manifest = await currentReleaseManifest(candidateRoot, { tag: 'v1.9.10', sourceCommit:candidateCommit });
-  assert.equal(manifest.compatibilityContract.openSpec, '1.14.1');
-  assert.equal(manifest.compatibilityContract.integrationRevision, 'openspec-1.14.1/codex-custom-v1');
-  const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
-  assert.ok(block);
-  assert.notEqual(manifest.agentsBlock.sha256, block.sha256, 'the template file includes a trailing newline outside the managed block');
-  const committedTemplate = execFileSync('git', ['-C',candidateRoot,'show', `${candidateCommit}:${manifest.agentsBlock.source}`]);
-  assert.equal(block.sha256, createHash('sha256').update(committedTemplate).digest('hex'));
-  const canonical = splitManagedBlock(committedTemplate.toString('utf8')).block;
-  assert.equal(manifest.agentsBlock.sha256, createHash('sha256').update(canonical).digest('hex'));
-  for (const match of canonical.matchAll(/\]\((\.agents\/skills\/[^)]+)\)/gu)) {
-    assert.ok(existsSync(join(candidateRoot, match[1])), 'verbatim block skill link resolves from consumer root: '+match[1]);
-  }
-});
 
 test('release publication uses one platform-neutral immutable GitHub sequence', async () => {
   const calls = [];
@@ -96,6 +45,8 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), false);
 });
 
+
+
 test('v1.13.0-shaped delayed attestation retries only the unfinished verification', async () => {
   const calls = [];
   const waits = [];
@@ -112,6 +63,8 @@ test('v1.13.0-shaped delayed attestation retries only the unfinished verificatio
   assert.deepEqual(calls, ['verify', 'verify-asset', 'verify-asset']);
   assert.deepEqual(waits, [5000]);
 });
+
+
 
 test('exhausted attestation verification returns commands without repeating publication', async () => {
   const calls = [];
@@ -140,6 +93,8 @@ test('exhausted attestation verification returns commands without repeating publ
   assert.deepEqual(waits, Array(5).fill(5000));
 });
 
+
+
 test('non-attestation verification errors are rethrown on the first call', async () => {
   const error = Object.assign(new Error('release-command-failed'), { stderr: 'HTTP 401' });
   let calls = 0;
@@ -150,6 +105,8 @@ test('non-attestation verification errors are rethrown on the first call', async
   assert.equal(calls, 1);
 });
 
+
+
 test('publication stops before creating a release when its source commit is not pushed', async () => {
   const candidate = { sourceCommit: 'd'.repeat(40) };
   assert.throws(() => ensureRemoteSource(candidate, { gh: () => { throw new Error('HTTP 422'); } }), (error) => error.code === 'release-source-not-pushed' && error.sourceCommit === candidate.sourceCommit);
@@ -158,6 +115,8 @@ test('publication stops before creating a release when its source commit is not 
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], 'api');
 });
+
+
 
 test('release command suggests patch minor and major tags from the latest canonical tag', () => {
   assert.deepEqual(calculateReleaseSuggestions('v1.9.7'), {
@@ -187,6 +146,8 @@ test('release command suggests patch minor and major tags from the latest canoni
   assert.throws(() => selectSuggestedTag({}, 'other'), /invalid-release-type/u);
 });
 
+
+
 test('prompted and explicit candidates propagate the canonical predecessor identity', async () => {
   const selection = {
     predecessor: { tag: 'v1.10.1', commit: 'a'.repeat(40) },
@@ -202,8 +163,9 @@ test('prompted and explicit candidates propagate the canonical predecessor ident
     assert.deepEqual(call.args.slice(1), ['v1.10.2', 'v1.10.1', 'a'.repeat(40), output]);
     assert.equal(call.options.cwd, '/repo');
   }
-  assert.equal(SUPPORTED_COMPATIBILITY_TAGS.includes(selection.predecessor.tag), false);
 });
+
+
 
 test('canonical source uses its own builder and preserves a dirty caller on success and failure', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'osgk-source-test-'));
@@ -276,53 +238,7 @@ console.log(JSON.stringify({output, bundleSha256: 'b'.repeat(64), manifestSha256
   }
 });
 
-test('release binding needs one coherent bundled source, not a package recommendation', () => {
-  const predecessorCommit=execFileSync('git',['rev-parse','v1.12.0^{commit}'],{encoding:'utf8'}).trim();
-  const binding=validatePiReleaseBinding(candidateRoot,{predecessorTag:'v1.12.0',predecessorCommit,candidateTag:'v2.0.0',sourceCommit:candidateCommit});
-  assert.equal(binding.changed,true);assert.equal(binding.entry,'.pi/extensions/osgk.ts');
-  assert.equal('recommendedInstallSpec' in binding,false);
-  assert.throws(()=>validatePiReleaseBinding(candidateRoot,{candidateTag:'v2.0.0',sourceCommit:candidateCommit}),/pi-predecessor-required/u);
-});
 
-test('bundled staged asset binds exact entry, implementation and guard bytes', async () => {
-  const manifest=await currentReleaseManifest(candidateRoot,{tag:'v2.0.0',sourceCommit:candidateCommit});
-  const before=JSON.stringify(manifest);
-  assert.equal(await validateBundledPiAsset(manifest,candidateRoot),manifest);
-  assert.equal(JSON.stringify(manifest),before,'there is no staged recommendation rewrite');
-    const helper='.openspec-kit/lib/pi-version.mjs';
-    await assert.rejects(()=>validateBundledPiAsset({...manifest,managedFiles:manifest.managedFiles.filter(e=>e.path!==helper)},candidateRoot),/release-source-entry-invalid/u);
-  const entry=manifest.managedFiles.find(e=>e.path==='.pi/extensions/osgk.ts');
-  assert(entry);assert.equal(entry.executable,false);
-  assert(!manifest.managedFiles.some(e=>e.path==='.pi/settings.json'));
-  assert(!manifest.managedFiles.some(e=>e.path.startsWith('.agents/skills/openspec-')));
-  assert.equal(entry.sha256,createHash('sha256').update(readFileSync(join(candidateRoot,entry.source))).digest('hex'));
-  const missing={...manifest,managedFiles:manifest.managedFiles.filter(e=>e!==entry)};
-  await assert.rejects(()=>validateBundledPiAsset(missing,candidateRoot),/release-source-entry-invalid/u);
-  const mismatch=structuredClone(manifest);mismatch.managedFiles.find(e=>e.path===entry.path).sha256='a'.repeat(64);
-  await assert.rejects(()=>validateBundledPiAsset(mismatch,candidateRoot),/release-source-entry-invalid/u);
-});
-
-test('bundled source rejects missing entry and mismatched entry before release construction', () => {
- const root=mkdtempSync(join(tmpdir(),'osgk-binding-contract-'));
- const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
- const write=(path,value)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),value);};
- const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);return git(['rev-parse','HEAD']);};
- try {
-  git(['init','-q']);
-  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/line-endings.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
-  const predecessorCommit=commit();git(['tag','v1.0.0']);
-  const opts={predecessorTag:'v1.0.0',predecessorCommit,candidateTag:'v2.0.0'};
-  assert.equal(validatePiReleaseBinding(root,{...opts,sourceCommit:predecessorCommit}).changed,false);
-  const helper='.openspec-kit/lib/pi-version.mjs';const helperBytes=readFileSync(helper,'utf8');
-  write(helper,helperBytes.replace("'0.84.4'","'0.85.1'"));
-  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
-  write(helper,helperBytes);
-  write('.pi/extensions/osgk.ts', 'export { default } from "other.ts";\n');
-  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
-  git(['rm','.pi/extensions/osgk.ts']);
-  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
- } finally {rmSync(root,{recursive:true,force:true});}
-});
 
 test('release ownership flags follow the tar implementation, not the host platform', () => {
   assert.deepEqual(tarOwnershipArguments('tar (GNU tar) 1.35\n'), ['--owner=0', '--group=0', '--numeric-owner']);
@@ -332,17 +248,41 @@ test('release ownership flags follow the tar implementation, not the host platfo
   }
 });
 
-const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
-test('release bundle preserves same-source Pi bytes without independent package pins', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
+
+const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+const predecessor = () => { const tag = execFileSync('git', ['-C', candidateRoot, 'tag', '--list', 'v1.*', '--sort=-v:refname'], { encoding: 'utf8' }).split('\n').filter(Boolean)[0]; return { predecessorTag: tag, predecessorCommit: execFileSync('git', ['-C', candidateRoot, 'rev-parse', `${tag}^{commit}`], { encoding: 'utf8' }).trim() }; };
+
+test('the payload is the install manifest: every line is a kit path and the bundler lists exactly the manifest', () => {
+  const lines = payloadPaths(process.cwd());
+  assert.ok(lines.length > 10 && lines.includes('framework.md') && lines.includes('install-manifest.txt'));
+  assert.deepEqual(lines, readFileSync('.openspec-kit/install-manifest.txt', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')));
+  const files = payloadFiles(candidateRoot, 'HEAD').map(({ path }) => path);
+  assert.ok(files.includes('.openspec-kit/bin/osgk.mjs') && files.includes('.openspec-kit/pi/session-store.js'));
+  for (const path of files) assert.ok(!/^\.openspec-kit\/(bin\/check-[^/]+|trace\/|reference\/|docs\/|vendor\/)/u.test(path), `${path} is a maintenance path`);
+  assert.ok(!files.some((path) => !path.startsWith('.openspec-kit/')), 'every payload file is under the kit folder');
+});
+
+test('a manifest line that names nothing at the commit stops the build', () => {
+  const root = mkdtempSync(join(tmpdir(), 'osgk-payload-'));
+  try {
+    execFileSync('git', ['init', '-q', root]);
+    mkdirSync(join(root, '.openspec-kit'));
+    writeFileSync(join(root, '.openspec-kit/install-manifest.txt'), 'framework.md\nmissing/\n');
+    writeFileSync(join(root, '.openspec-kit/framework.md'), 'x\n');
+    execFileSync('git', ['-C', root, 'add', '.']);
+    execFileSync('git', ['-C', root, '-c', 'user.name=F', '-c', 'user.email=f@example.invalid', 'commit', '-q', '-m', 'x']);
+    assert.throws(() => payloadFiles(root, 'HEAD'), (error) => error.code === 'payload-entry-missing' && error.path === 'missing/');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('release bundle holds exactly the committed payload with its hashes, and repeat builds are identical', { skip: tarUsable ? false : 'no usable tar on this host' }, async () => {
   const output = join(tmpdir(), `osgk-recommendation-build-${process.pid}.tar.gz`);
   const secondOutput = `${output}.second.tar.gz`;
-  const sourcePath = '.openspec-kit/pi/package/extensions/index.ts';
   const readFlags = process.platform === 'win32' && execFileSync('tar', ['--version'], { encoding: 'utf8' }).includes('GNU tar') ? ['--force-local'] : [];
-  const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
   try {
-    await buildReleaseBundle(candidateRoot, output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
-    await buildReleaseBundle(candidateRoot, secondOutput, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
+    await buildReleaseBundle(candidateRoot, output, { tag: 'v2.0.0', ...predecessor() });
+    await buildReleaseBundle(candidateRoot, secondOutput, { tag: 'v2.0.0', ...predecessor() });
     assert.deepEqual(readFileSync(output), readFileSync(secondOutput), 'repeat builds produce identical gzip bytes');
     const archive = gunzipSync(readFileSync(output));
     let entries = 0;
@@ -356,37 +296,48 @@ test('release bundle preserves same-source Pi bytes without independent package 
       offset += 512 + Math.ceil(octal(124, 136) / 512) * 512;
       entries++;
     }
-    assert.ok(entries > 0);
-    const sourceBytes = execFileSync('tar', [...readFlags, '-xzOf', output, sourcePath]);
-    assert.match(sourceBytes.toString('utf8'), /export default createOsgkExtension/);
     const written = JSON.parse(execFileSync('tar', [...readFlags, '-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
-    const entry = written.managedFiles.find(({ source }) => source === sourcePath);
-    assert.equal(entry.sha256, createHash('sha256').update(sourceBytes).digest('hex'));
+    const expected = payloadFiles(candidateRoot, 'HEAD').map(({ path }) => path);
+    assert.deepEqual(written.files.map(({ path }) => path), expected);
+    assert.equal(entries, expected.length + 1, 'the payload files and release-manifest.json, nothing else');
+    assert.equal(written.schema, 'osgk-kit-bundle/v1');
+    assert.equal(written.release.tag, 'v2.0.0');
+    const sample = '.openspec-kit/framework.md';
+    const bytes = execFileSync('tar', [...readFlags, '-xzOf', output, sample]);
+    assert.equal(written.files.find(({ path }) => path === sample).sha256, createHash('sha256').update(bytes).digest('hex'));
+    assert.deepEqual(bytes, readFileSync(join(candidateRoot, sample)));
   } finally {
     rmSync(output, { force: true });
     rmSync(secondOutput, { force: true });
   }
 });
 
-test('release builder rejects invalid predecessor identities before writing a bundle', async () => {
-  const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
-  const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
+test('release builder rejects a dirty kit folder and invalid predecessor identities before writing a bundle', async () => {
+  const good = predecessor();
+  const older = execFileSync('git', ['-C', candidateRoot, 'tag', '--list', 'v1.*', '--sort=v:refname'], { encoding: 'utf8' }).split('\n').filter(Boolean)[0];
+  const olderCommit = execFileSync('git', ['-C', candidateRoot, 'rev-parse', `${older}^{commit}`], { encoding: 'utf8' }).trim();
   const cases = [
-    [{}, 'pi-predecessor-required'],
-    [{ predecessorTag: 'latest', predecessorCommit: v1101 }, 'pi-predecessor-invalid'],
-    [{ predecessorTag: 'v9.9.9', predecessorCommit: 'f'.repeat(40) }, 'pi-predecessor-unresolved'],
-    [{ predecessorTag: 'v1.10.1', predecessorCommit: v1100 }, 'pi-predecessor-mismatch'],
+    [{}, 'release-predecessor-required'],
+    [{ predecessorTag: 'latest', predecessorCommit: good.predecessorCommit }, 'release-predecessor-invalid'],
+    [{ predecessorTag: 'v9.9.9', predecessorCommit: 'f'.repeat(40) }, 'release-predecessor-unresolved'],
+    [{ predecessorTag: good.predecessorTag, predecessorCommit: olderCommit }, 'release-predecessor-mismatch'],
   ];
-  for (const [predecessor, code] of cases) {
+  for (const [predecessorArgs, code] of cases) {
     const output = join(tmpdir(), `osgk-${code}-${process.pid}.tar.gz`);
-    await assert.rejects(buildReleaseBundle(candidateRoot, output, { tag: 'v1.10.2', ...predecessor }), (error) => error.code === code);
+    await assert.rejects(buildReleaseBundle(candidateRoot, output, { tag: 'v2.0.1', ...predecessorArgs }), (error) => error.code === code);
     assert.equal(existsSync(output), false);
   }
+  writeFileSync(join(candidateRoot, '.openspec-kit/framework.md'), 'edited\n');
+  try {
+    const output = join(tmpdir(), `osgk-dirty-${process.pid}.tar.gz`);
+    await assert.rejects(buildReleaseBundle(candidateRoot, output, { tag: 'v2.0.1', ...good }), (error) => error.code === 'release-source-dirty');
+    assert.equal(existsSync(output), false);
+  } finally { execFileSync('git', ['-C', candidateRoot, 'checkout', '--', '.openspec-kit/framework.md']); }
 });
 
-test('Linux and Windows launchers forward to the same Node entry points', () => {
-  assert.match(readFileSync('osgk', 'utf8'), /\.openspec-kit\/bin\/osgk\.mjs/);
-  assert.match(readFileSync('osgk.cmd', 'utf8'), /\.openspec-kit\\bin\\osgk\.mjs/);
+test('the root launchers forward to the kit and the release driver', () => {
+  assert.match(readFileSync('osgk', 'utf8'), /bin\/osgk\.mjs/);
   assert.match(readFileSync('osgk-release', 'utf8'), /scripts\/release\.mjs/);
-  assert.match(readFileSync('osgk-release.cmd', 'utf8'), /scripts\\release\.mjs/);
+  assert.equal(existsSync('osgk.cmd'), false, 'Windows launchers are out of scope after the cutover');
+  assert.equal(existsSync('osgk-release.cmd'), false);
 });

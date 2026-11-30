@@ -1,7 +1,0 @@
-id: "governance.after-validation"
-procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation.md"
-facts: []
-rules:
-  - path: ".openspec-kit/templates/agents-block.md"
-    anchor: "working-mode-guidance"
-    delivery: "reference"

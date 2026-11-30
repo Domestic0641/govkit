@@ -1,0 +1,12 @@
+ok   actions    192.2 s
+ok   complete   733.8 s
+ok   execute     51.4 s
+ok   framework    3.5 s
+ok   interface  113.0 s
+ok   records     59.5 s
+ok   server       0.7 s
+ok   session    236.3 s
+ok   trace        0.7 s
+slowest units: complete:22 130.4 s, interface 113.0 s, complete:26 110.3 s, complete:12 81.7 s, complete:19 70.4 s
+total 347.8 s on 4 cores at load 4.64, no failures
+note: execute took 51.4 s in the parallel set (its 60 s limit is checked by "check-all execute" or a direct run)

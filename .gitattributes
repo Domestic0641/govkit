@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
-openspec-kit2/vendor/** -text
+.openspec-kit/vendor/** -text

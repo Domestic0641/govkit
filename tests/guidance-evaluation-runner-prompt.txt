@@ -1,1 +1,0 @@
-Return exactly CALIBRATION_READY and do not call tools.

@@ -1,67 +1,36 @@
-#!/usr/bin/env node
+// osgk integration-check (C6 design D2). Runs the project's declared pre-integration check on one tree and prints one result
+// record; read-only on the repository. With --json the record only; otherwise the record and the rest of the command's
+// Definition in framework.md. --name reads the practice result from the store (practice-store.mjs); --practice names a file.
+// Usage: node bin/integration-check.mjs [--tree <tree> --default <commit> [--parent <commit>] [--name <change> | --practice <file>]] [--repo <path>] [--json]
+// Exit codes: 0 pass, reused or none-declared; 1 any other status or a refusal; 2 unknown option.
+import {pathToFileURL} from 'node:url';
+import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {exitCodeForStatus, runCheck} from '../lib/integration-check.mjs';
+import {withContract, asCommand} from './lib/contract.mjs';
+import {runCheck, renderCheck, exitCodeForStatus} from './lib/integration-check.mjs';
+import {storePath} from './lib/practice-store.mjs';
+import {existsSync} from 'node:fs';
+import {didYouMean} from './lib/suggest.mjs';
 
-export const INTEGRATION_CHECK_USAGE = 'Usage: ./osgk integration-check run [--ref <commit>] [--declaration-from <commit>] [--practice <rehearsal-json>] [--json]';
-
-export function parseRunArgs(args) {
-  const options = {ref: undefined, declarationFrom: undefined, practice: undefined, json: false};
-  for (let index = 0; index < args.length; index += 1) {
-    const arg = args[index];
-    if (arg === '--json') options.json = true;
-    else if (arg === '--ref' || arg === '--declaration-from' || arg === '--practice') {
-      const value = args[index + 1];
-      if (value === undefined || value.startsWith('--')) throw new Error(`missing-value:${arg}`);
-      if (arg === '--ref') options.ref = value;
-      else if (arg === '--practice') options.practice = value;
-      else options.declarationFrom = value;
-      index += 1;
-    } else throw new Error(`unknown-argument:${arg}`);
+const USAGE = 'usage: node bin/integration-check.mjs [--tree <tree> --default <commit> [--parent <commit>] [--name <change> | --practice <file>]] [--repo <path>] [--json] (--help prints this)';
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
+  const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/integration-check.mjs'), 'integration-check');
+  if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
+  const o = {repo: process.cwd()}, keys = {'--tree': 'tree', '--default': 'defaultCommit', '--parent': 'parent', '--name': 'name', '--practice': 'practice', '--repo': 'repo'};
+  let json = false;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--json') { json = true; continue; }
+    const k = keys[argv[i]];
+    if (!k || argv[i + 1] === undefined) { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
+    o[k] = argv[++i];
   }
-  if (options.declarationFrom !== undefined && options.ref === undefined) throw new Error('declaration-from-requires-ref');
-  if (options.practice !== undefined && options.ref === undefined) throw new Error('practice-requires-ref');
-  return options;
-}
-
-function printRecord(record, json) {
-  if (json) {
-    process.stdout.write(`${JSON.stringify(record, null, 2)}\n`);
-    return;
-  }
-  if (record.status === 'reused') process.stdout.write(`pre-integration check: reused from ${record.reusedFrom}\n`);
-  else process.stdout.write(`pre-integration check: ${record.status}\n`);
-  if (record.treeId) process.stdout.write(`tree: ${record.treeId}\n`);
-  if (record.declarationDigest) process.stdout.write(`declaration: ${record.declarationDigest}\n`);
-  if (record.command.length) process.stdout.write(`command: ${JSON.stringify(record.command)}\n`);
-  if (record.exitCode !== null) process.stdout.write(`exit: ${record.exitCode}\n`);
-  if (record.durationMs !== null) process.stdout.write(`duration: ${record.durationMs}ms\n`);
-  if (record.lockWaitSeconds > 0) process.stdout.write(`lock wait: ${record.lockWaitSeconds} s\n`);
-  if (record.reason) process.stdout.write(`reason: ${record.reason}\n`);
-  if (record.reuse && !record.reuse.applied) process.stdout.write(`reuse: not applied (${record.reuse.reason})\n`);
-  if (record.outputTail) process.stdout.write(`output tail:\n${record.outputTail}\n`);
-}
-
-export async function runIntegrationCheckCli(args, root) {
-  if (args.length === 1 && args[0] === '--help') {
-    process.stdout.write(`${INTEGRATION_CHECK_USAGE}\n`);
-    return null;
-  }
-  const [operation, ...rest] = args;
-  if (operation !== 'run') throw new Error(`unknown-operation:${operation ?? '(none)'}`);
-  const options = parseRunArgs(rest);
-  const record = await runCheck({root, ref: options.ref, declarationFrom: options.declarationFrom, practice: options.practice});
-  printRecord(record, options.json);
-  process.exitCode = exitCodeForStatus(record.status);
-  return record;
-}
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = resolve(fileURLToPath(import.meta.url), '../../..');
+  if ((o.tree && !o.defaultCommit) || (!o.tree && (o.defaultCommit || o.parent || o.name || o.practice)) || (o.name && o.practice)) { console.error(`--tree and --default go together, and --name or --practice needs them\n${usage}`); process.exit(2); }
+  let practiceNote = null;
+  if (o.name) { const p = storePath(o.repo, o.name, 'practice'); if (existsSync(p)) o.practice = p; else practiceNote = `no saved practice result for ${o.name}: the check runs`; }
   try {
-    await runIntegrationCheckCli(process.argv.slice(2), root);
-  } catch (error) {
-    process.stderr.write(`integration-check-unavailable: ${error.message}. Run ./osgk integration-check run --help.\n`);
-    process.exitCode = 1;
-  }
+    const r = await runCheck({repo: o.repo, tree: o.tree, defaultCommit: o.defaultCommit, parent: o.parent, practice: o.practice});
+    if (practiceNote) r.practice = practiceNote;
+    console.log(json ? JSON.stringify(r, null, 2) : withContract(renderCheck(r) + (practiceNote ? `\n${practiceNote}` : ''), 'integration-check'));
+    process.exit(exitCodeForStatus(r.status));
+  } catch (e) { console.error(`refused (stop): ${e.message.split('\n')[0]}`); process.exit(1); }
 }

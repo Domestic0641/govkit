@@ -1,6 +1,5 @@
-# Host memory admission: ../standards/harness-workspaces.md#host-memory-admission
-# Kit defaults for the session-handoff helper's pre-launch check. Every key is required.
-# Memory belongs to the host, so these environment variables override each key per host:
+# Host memory admission for `osgk session start` (framework.md, command session, "What `start` checks first"). Every key
+# is required. Memory belongs to the host, so these environment variables override each key per host:
 #   session-cost-mib         OSGK_SESSION_COST_MIB
 #   reserve-mib              OSGK_SESSION_RESERVE_MIB
 #   pressure-limit-percent   OSGK_SESSION_PRESSURE_LIMIT

@@ -3,7 +3,7 @@
 ## Superseded disposition
 
 - **Status:** Superseded and archived on 28 October 2026 through Roadmap Develop. The objective was not completed.
-- **Successor:** the [action framework conversion roadmap](../../action-framework-conversion/roadmap.md), followed by the `action-framework` runtime roadmap that it names. Together they replace OSGK's workflow layer with the action framework designed in the `osgk-design` workspace.
+- **Successor:** the [action framework conversion roadmap](../2026-11-30-action-framework-conversion/roadmap.md), followed by the `action-framework` runtime roadmap that it names. Together they replace OSGK's workflow layer with the action framework designed in the `osgk-design` workspace.
 - **Carried over as inputs, not open items:**
   - Item 1, [`confirm-governed-frame`](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/): the accepted action runtime and its Governance integration.
   - The [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence). Only part of it was delivered. The behaviour-evidence procedure exists as the live-behaviour checks delivered by [`require-live-agent-behaviour-checks`](../../../openspec/changes/archive/2026-10-23-require-live-agent-behaviour-checks/proposal.md). The native session reader was designed here but never built; it remains a design input.

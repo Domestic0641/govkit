@@ -1,26 +1,28 @@
-#!/usr/bin/env node
-import {fileURLToPath} from 'node:url';
+// osgk integrate (C6 design D4): integrates one change's completion commit into the default, with the guards before any
+// effect. Run by change.complete's archived route, and callable on its own with the same guards. With --json the result
+// record only; otherwise the record and the rest of the command's Definition in framework.md.
+// Usage: node bin/integrate.mjs <name> --completion <commit> [--repo <path>] [--json]
+// Exit codes: 0 integrated or already integrated; 1 stopped (the code and reason are in the record); 2 a usage error.
+import {pathToFileURL} from 'node:url';
+import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {INTEGRATE_HELP, INTEGRATE_PATHS_HELP, integrationPaths, parseIntegrationArgs, integrationResult, integrate} from '../lib/integrate.mjs';
+import {withContract, asCommand} from './lib/contract.mjs';
+import {integrate, renderIntegrate} from './lib/integrate.mjs';
+import {didYouMean} from './lib/suggest.mjs';
 
-export function runIntegrationPathsCli(args, root) {
-  if (args.length === 1 && args[0] === '--help') { process.stdout.write(INTEGRATE_PATHS_HELP); return; }
-  const result = integrationPaths(args, root);
-  process.stdout.write(args.includes('--json') ? JSON.stringify(result, null, 2) + '\n' : `${result.status}: ${result.reason ?? result.paths.join('\n')}\n`);
-  if (result.status !== 'ok') process.exitCode = 1;
-  return result;
-}
-export async function runIntegrationCli(args, root) {
-  if (args.length === 1 && args[0] === '--help') { process.stdout.write(INTEGRATE_HELP); return; }
-  let result;
-  try { result = await integrate(parseIntegrationArgs(args, root)); }
-  catch (error) { result = integrationResult({}, error.message); }
-  if (args.includes('--json')) process.stdout.write(JSON.stringify({result}, null, 2) + '\n');
-  else process.stdout.write(`${result.status}: ${result.reason ?? result.mergeTip ?? result.approvedTip}\n${result.recoverableWorktree ? `Recovery worktree: ${result.recoverableWorktree}\n` : ''}`);
-  if (['stopped','partial'].includes(result.status)) process.exitCode = 1;
-  return result;
-}
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv[2] === 'integrate-paths') runIntegrationPathsCli(process.argv.slice(3), process.cwd());
-  else await runIntegrationCli(process.argv.slice(2), process.cwd());
+const USAGE = 'usage: node bin/integrate.mjs <name> --completion <commit> [--repo <path>] [--json] (--help prints this)';
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
+  const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/integrate.mjs'), 'integrate');
+  if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
+  const o = {repo: process.cwd()}; let json = false;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--json') json = true;
+    else if (['--completion', '--repo'].includes(argv[i]) && argv[i + 1] !== undefined) o[argv[i].slice(2)] = argv[++i];
+    else if (!argv[i].startsWith('--') && !o.name) o.name = argv[i];
+    else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
+  }
+  if (!o.name || !o.completion) { console.error(usage); process.exit(2); }
+  const r = integrate(o);
+  console.log(json ? JSON.stringify(r, null, 2) : withContract(renderIntegrate(r), 'integrate'));
+  process.exit(['integrated', 'already-integrated'].includes(r.status) ? 0 : 1);
 }

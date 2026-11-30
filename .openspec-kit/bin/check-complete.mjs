@@ -1,0 +1,1968 @@
+// Checks for completion, correction routing and cleanup (C6 design D11): the shared libraries (the integrated-tree builder,
+// the practice store), the completion helpers, change.complete's start, steps and routes, cleanup, review.dispose and the
+// C5 returns, as each is built. Needs no model, no Paseo daemon and no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI),
+// the harness is a fake Paseo (OSGK_PASEO_CLI), and every repository is made in a temporary folder removed at the end.
+// Usage: node bin/check-complete.mjs [--only=<group>[,<group>…]]   (a group by number or name). Exit 1 on any problem.
+import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync, realpathSync, symlinkSync} from 'node:fs';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {qualifiedDefault as QD} from './lib/project.mjs';
+import {reviseObjectiveAt} from './lib/action-admission.mjs';
+import * as CR from './lib/complete-route.mjs';
+import {join, dirname} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+// A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
+// builds what it reads).
+const SHEBANG = `#!${process.execPath}`;
+const K = join(dirname(fileURLToPath(import.meta.url)), '..');
+const onlyArg = process.argv.slice(2).find(a => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
+const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-complete-'));
+// A private TMPDIR (R2-4): temporary-folder counts see only this run's folders, never a concurrent rehearsal elsewhere. Removed with TMP.
+process.env.TMPDIR = join(TMP, 'tmp'); mkdirSync(process.env.TMPDIR);
+Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
+const started = Date.now();
+let failures = 0, cases = 0;
+const pending = [];
+async function group(n, name, fn) {
+  if (only.length && !only.includes(String(n)) && !only.includes(name)) return;
+  const t = Date.now();
+  let problems;
+  try { problems = (await fn()) ?? []; } catch (e) { problems = [`threw: ${e.stack?.split('\n').slice(0, 3).join(' | ') ?? e.message}`]; }
+  failures += problems.length; cases++;
+  console.log(`${problems.length ? 'FAIL' : 'ok  '} ${n}. ${name} (${Date.now() - t} ms)${problems.length ? ` (${problems.length})` : ''}`);
+  for (const p of problems) console.log(`       ${p}`);
+}
+const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
+// A K module, or null while it is not built yet (a case against it is then reported pending, not failed).
+async function kmod(f) { const p = join(K, f); return existsSync(p) ? import(pathToFileURL(p).href) : null; }
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const nodeRun = (script, args, {env = {}, cwd = TMP, input} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env), input}); return {status: r.status, out: r.stdout, err: r.stderr}; };
+const GENV = {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
+const G = (repo, args, opts = {}) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: {...GENV, ...(opts.env ?? {})}, input: opts.input, stdio: ['pipe', 'pipe', 'pipe']});
+const Gsoft = (repo, args) => { try { return G(repo, args); } catch { return null; } };
+
+// ---- the fake OpenSpec CLI: answers from a JSON file beside it ({version, status, apply, archive, fail}); each call logged.
+export function fakeOpenspec(dir, cfg = {}) {
+  mkdirSync(dir, {recursive: true});
+  const data = join(dir, 'openspec.json'), bin = join(dir, 'openspec'), log = join(dir, 'calls.log');
+  writeFileSync(data, JSON.stringify({version: '1.14.1', status: {}, list: {changes: []}, apply: {}, fail: {}, ...cfg}));
+  writeFileSync(bin, `${SHEBANG}
+const fs=require('fs');const a=process.argv.slice(2);const d=JSON.parse(fs.readFileSync(${JSON.stringify(data)},'utf8'));
+fs.appendFileSync(${JSON.stringify(log)},a.join(' ')+'\\n');
+if(d.fail&&d.fail[a[0]]){console.error(d.fail[a[0]]);process.exit(1)}
+if(a[0]==='--version'){console.log(d.version);process.exit(0)}
+if(a[0]==='list'){console.log(JSON.stringify(d.list));process.exit(0)}
+if(a[0]==='status'){const n=a[a.indexOf('--change')+1];const s=d.status[n];if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+if(a[0]==='instructions'){const n=a[a.indexOf('--change')+1];const s=d.apply[n];if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+process.exit(2);
+`);
+  chmodSync(bin, 0o755);
+  return {bin, data, log, calls: () => existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter(Boolean) : [],
+    set: c => writeFileSync(data, JSON.stringify({...JSON.parse(readFileSync(data, 'utf8')), ...c}))};
+}
+
+// ---- scratch repositories
+let fixtures = 0;
+// A repository on `main` with a declared check, and change/<name> in a worktree under .osgk-worktrees/.
+function scratch({name = 'alpha', files = {}} = {}) {
+  const dir = join(TMP, `fx-${++fixtures}`), repo = join(dir, 'repo');
+  mkdirSync(repo, {recursive: true});
+  G(repo, ['init', '-q', '-b', 'main']);
+  const base = {'README.md': 'scratch\n', 'a.txt': 'a\n', '.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(0)"]\ntimeout: 30\n', ...files};
+  for (const [p, t] of Object.entries(base)) { if (t === null) continue; mkdirSync(dirname(join(repo, p)), {recursive: true}); writeFileSync(join(repo, p), t); }
+  G(repo, ['add', '.']); G(repo, ['commit', '-qm', 'base']);
+  writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n');
+  const wt = join(repo, '.osgk-worktrees', name);
+  G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
+  const commit = (at, files, message = 'c') => {
+    for (const [p, t] of Object.entries(files)) { const abs = join(at, p); if (t === null) { rmSync(abs, {force: true}); continue; } mkdirSync(dirname(abs), {recursive: true}); writeFileSync(abs, t); }
+    G(at, ['add', '-A']); G(at, ['commit', '-qm', message, '--allow-empty']); return G(at, ['rev-parse', 'HEAD']).trim();
+  };
+  return {dir, repo, wt, name, commit};
+}
+// Every checkout's HEAD, index tree and worktree status, and every ref: what a refusal or a build must leave unchanged.
+function snapshot(repo) {
+  const list = G(repo, ['worktree', 'list', '--porcelain']).split('\n').filter(l => l.startsWith('worktree ')).map(l => l.slice(9));
+  const checkouts = list.map(w => ({w, head: G(w, ['rev-parse', 'HEAD']).trim(), index: G(w, ['write-tree']).trim(), status: G(w, ['status', '--porcelain=v1', '--untracked-files=all'])}));
+  return JSON.stringify({checkouts, refs: G(repo, ['for-each-ref', '--format=%(refname) %(objectname)'])});
+}
+const treeOf = (repo, rev) => G(repo, ['rev-parse', `${rev}^{tree}`]).trim();
+// A tree: `rev`'s tree with the files changed (text, or null to delete), built through a temporary index (objects only).
+function treeWith(repo, rev, files) {
+  const idx = join(TMP, `idx-${++fixtures}`), env = {GIT_INDEX_FILE: idx};
+  G(repo, ['read-tree', rev], {env});
+  for (const [p, t] of Object.entries(files)) {
+    if (t === null) { G(repo, ['update-index', '--force-remove', p], {env}); continue; }
+    const blob = G(repo, ['hash-object', '-w', '--stdin'], {input: t}).trim();
+    G(repo, ['update-index', '--add', '--cacheinfo', `100644,${blob},${p}`], {env});
+  }
+  const tree = G(repo, ['write-tree'], {env}).trim(); rmSync(idx, {force: true}); return tree;
+}
+const listing = (repo, tree) => G(repo, ['ls-tree', '-r', '-z', '--full-tree', tree]).split('\0').filter(Boolean)
+  .map(e => { const tab = e.indexOf('\t'); const [mode, , blob] = e.slice(0, tab).split(' '); return {path: e.slice(tab + 1), mode, blob}; });
+const declDigest = async (repo, rev) => (await import('node:crypto')).createHash('sha256').update(execFileSync('git', ['-C', repo, 'cat-file', 'blob', `${rev}:.osgk/integration-check.yaml`])).digest('hex');
+
+// ---- The v1-shaped stand-ins (design D3): the v1 code before its adaptation, kept here as test doubles, so that each
+// failing-first case shows it tells the two apart. Each is the v1 logic of `.openspec-kit/lib/integration-check.mjs`
+// (`decideReuse`) or of v1's in-checkout merge, reduced to what the case reaches.
+const V1 = {
+  // v1 decideReuse: `ref` must be a merge commit (^1 the target, ^2 the change); the reuse pattern is the archived evidence.
+  decideReuse({repo, ref, practice}) {
+    const check = practice.integrationCheck;
+    const rev = spec => Gsoft(repo, ['rev-parse', '--verify', '--quiet', spec])?.trim() || null;
+    if (check.status !== 'pass') return {reuse: false, reason: 'practice-not-passed'};
+    if (rev(`${ref}^1`) !== check.targetCommit) return {reuse: false, reason: 'target-changed'};
+    const checked = new Map(check.checkedTree.map(r => [r.path, r]));
+    const actual = new Map(listing(repo, ref).map(r => [r.path, r]));
+    const evidence = new RegExp(`^openspec/changes/archive/\\d{4}-\\d{2}-\\d{2}-${check.change}/(evidence\\.md|evidence/.+)$`);
+    const differing = [...new Set([...checked.keys(), ...actual.keys()])].filter(p => checked.get(p)?.blob !== actual.get(p)?.blob || checked.get(p)?.mode !== actual.get(p)?.mode);
+    const outside = differing.find(p => !evidence.test(p));
+    return outside ? {reuse: false, reason: `tree-differs:${outside}`} : {reuse: true, reason: differing.length ? 'only-evidence-differs' : 'identical-tree'};
+  },
+  // v1's caller of decideReuse: it makes the merge commit (a real object with a ref) and decides on it.
+  reuseViaMerge({repo, defaultCommit, tree, practice}) {
+    const change = G(repo, ['commit-tree', tree, '-m', 'change'], {}).trim();
+    const merge = G(repo, ['commit-tree', tree, '-p', defaultCommit, '-p', change, '-m', 'merge']).trim();
+    G(repo, ['update-ref', 'refs/osgk/v1-merge', merge]);
+    return V1.decideReuse({repo, ref: merge, practice});
+  },
+  // v1-shaped local integration: the merge is made in a working tree (the primary checkout, at the default's tip), and the
+  // branch is then moved to it.
+  localIntegrate({repo, defaultBranch, completion}) {
+    const old = G(repo, ['rev-parse', defaultBranch]).trim();
+    G(repo, ['checkout', '-q', '--detach', old]);
+    G(repo, ['merge', '-q', '--no-ff', '--no-edit', completion]);
+    const merge = G(repo, ['rev-parse', 'HEAD']).trim();
+    G(repo, ['update-ref', `refs/heads/${defaultBranch}`, merge, old]);
+    return {status: 'integrated', merge};
+  },
+};
+
+// The archived change of the fixtures: its ledger and its evidence file, at their archived paths.
+const ARCH = name => `openspec/changes/archive/2026-11-24-${name}`;
+async function practiceFor(fx, tree, defaultCommit) {
+  return {integrationCheck: {status: 'pass', treeId: tree, targetCommit: defaultCommit, change: fx.name,
+    runs: [{declarationDigest: await declDigest(fx.repo, defaultCommit)}], checkedTree: listing(fx.repo, tree)}};
+}
+// Failing-first cases 1 to 3 (design D3). Each takes an implementation and returns its problems.
+const FIRST = {
+  // 1: reuse is refused when a path other than the ledger differs, and allowed when only the ledger differs.
+  async pattern(impl) {
+    const p = [], fx = scratch({name: 'one'});
+    const tip = fx.commit(fx.wt, {[`${ARCH('one')}/ledger.md`]: 'ledger v1\n', [`${ARCH('one')}/evidence.md`]: 'evidence v1\n', 'b.txt': 'b\n'});
+    const def = G(fx.repo, ['rev-parse', 'main']).trim(), practiced = treeOf(fx.repo, tip), practice = await practiceFor(fx, practiced, def);
+    const ledgerOnly = treeWith(fx.repo, tip, {[`${ARCH('one')}/ledger.md`]: 'ledger v2\n'});
+    const evidenceOnly = treeWith(fx.repo, tip, {[`${ARCH('one')}/evidence.md`]: 'evidence v2\n'});
+    const a = await impl({repo: fx.repo, defaultCommit: def, tree: ledgerOnly, practice});
+    const b = await impl({repo: fx.repo, defaultCommit: def, tree: evidenceOnly, practice});
+    expect(p, a.reuse === true, `only the ledger differs, and reuse was refused: ${JSON.stringify(a)}`);
+    expect(p, b.reuse === false && /evidence\.md/.test(b.reason ?? ''), `the archived evidence file differs, and reuse was not refused naming it: ${JSON.stringify(b)}`);
+    return p;
+  },
+  // 2: reuse is decided from a default commit and a built tree: no merge commit is needed and no new ref appears.
+  async builtTree(impl) {
+    const p = [], fx = scratch({name: 'two'});
+    const tip = fx.commit(fx.wt, {[`${ARCH('two')}/ledger.md`]: 'ledger\n', 'b.txt': 'b\n'});
+    const def = G(fx.repo, ['rev-parse', 'main']).trim(), tree = treeOf(fx.repo, tip), practice = await practiceFor(fx, tree, def);
+    const refs = G(fx.repo, ['for-each-ref']);
+    const r = await impl({repo: fx.repo, defaultCommit: def, tree, practice});
+    expect(p, r.reuse === true, `reuse on a built tree was refused: ${JSON.stringify(r)}`);
+    expect(p, G(fx.repo, ['for-each-ref']) === refs, 'a ref was added or moved while deciding reuse');
+    return p;
+  },
+  // 3: building the local-only merge changes no checkout; afterwards only the clean checkout holding the default moved.
+  async localMerge(impl) {
+    const p = [], fx = scratch({name: 'three'});
+    G(fx.repo, ['checkout', '-q', '-b', 'side']); // the primary checkout holds another branch while the merge is built
+    const other = join(fx.dir, 'main-wt'); G(fx.repo, ['worktree', 'add', '-q', other, 'main']);
+    fx.commit(other, {'m.txt': 'moved\n'}, 'default moves');
+    const completion = fx.commit(fx.wt, {[`${ARCH('three')}/ledger.md`]: 'done\n'}, 'completion');
+    const before = JSON.parse(snapshot(fx.repo));
+    let r; try { r = await impl({repo: fx.repo, defaultBranch: 'main', completion}); } catch (e) { r = {status: 'threw', reason: e.message}; }
+    const after = JSON.parse(snapshot(fx.repo));
+    const merge = G(fx.repo, ['rev-parse', 'main']).trim(), parents = G(fx.repo, ['rev-list', '--parents', '-n', '1', merge]).trim().split(' ').slice(1);
+    expect(p, r.status === 'integrated' && parents.length === 2 && parents[1] === completion, `no merge of default then completion on main: ${JSON.stringify(r)} parents ${parents}`);
+    for (const c of before.checkouts) {
+      const a = after.checkouts.find(x => x.w === c.w);
+      if (c.w === other) expect(p, a.head === merge && a.status === '' , `the clean checkout holding main was not fast-forwarded to the merge (${a.head})`);
+      else expect(p, a.head === c.head && a.index === c.index && a.status === c.status, `checkout ${c.w} changed: ${JSON.stringify(c)} -> ${JSON.stringify(a)}`);
+    }
+    return p;
+  },
+};
+// The K implementations of the cases, null until built.
+async function kImpl(which) {
+  if (which === 'localMerge') { const m = await kmod('bin/lib/integrate.mjs'); return m?.localIntegrate ? a => m.localIntegrate(a) : null; }
+  const m = await kmod('bin/lib/integration-check.mjs');
+  return m?.decideReuse ? a => m.decideReuse(a) : null;
+}
+const STAND_IN = {pattern: a => V1.reuseViaMerge(a), builtTree: a => V1.decideReuse({repo: a.repo, ref: a.tree, practice: a.practice}), localMerge: a => V1.localIntegrate(a)};
+
+await group(1, 'failing-first', async () => {
+  const p = [];
+  for (const [n, c] of Object.entries(FIRST)) {
+    const v1 = await c(STAND_IN[n]);
+    expect(p, v1.length > 0, `case ${n} does not fail against the v1-shaped stand-in`);
+    if (process.env.CHECK_COMPLETE_SHOW_STANDIN) console.log(`       stand-in ${n}: ${v1.join(' | ')}`);
+    const k = await kImpl(n);
+    if (!k) { pending.push(`failing-first ${n}: K not built yet`); continue; }
+    for (const x of await c(k)) p.push(`K ${n}: ${x}`);
+  }
+  return p;
+});
+
+// ---- 2. The integrated-tree builder and the practice store (design D3).
+await group(2, 'integrated-tree', async () => {
+  const p = [], T = await kmod('bin/lib/integrated-tree.mjs');
+  const fx = scratch({name: 'tree'});
+  const tip = fx.commit(fx.wt, {'b.txt': 'b\n'});
+  // worktreeTree: the files as they are, through a temporary index; the real index is untouched.
+  writeFileSync(join(fx.wt, 'c.txt'), 'c\n'); G(fx.wt, ['add', 'c.txt']); writeFileSync(join(fx.wt, 'd.txt'), 'untracked\n');
+  const before = snapshot(fx.repo), objectsBefore = G(fx.repo, ['for-each-ref']);
+  const wtTree = T.worktreeTree(fx.wt);
+  expect(p, snapshot(fx.repo) === before, 'worktreeTree changed a checkout, its index or a ref');
+  expect(p, G(fx.repo, ['ls-tree', '--name-only', wtTree]).split('\n').includes('d.txt'), 'worktreeTree left out an untracked file');
+  G(fx.wt, ['reset', '-q', '--hard']); rmSync(join(fx.wt, 'd.txt'));
+  // An ancestor default: the tree itself, nothing merged.
+  const def = G(fx.repo, ['rev-parse', 'main']).trim();
+  const a = T.integratedTree(fx.repo, {defaultCommit: def, tree: treeOf(fx.repo, tip), parent: tip});
+  expect(p, a.ok && a.tree === treeOf(fx.repo, tip) && a.merged === false, `an ancestor default did not return the tree: ${JSON.stringify(a)}`);
+  // A moved default: the merged tree, holding both sides.
+  const moved = fx.commit(fx.repo, {'m.txt': 'm\n'}, 'default moves');
+  const b = T.integratedTree(fx.repo, {defaultCommit: moved, tree: treeOf(fx.repo, tip), parent: tip});
+  const names = b.ok ? G(fx.repo, ['ls-tree', '--name-only', b.tree]).split('\n') : [];
+  expect(p, b.ok && b.merged && names.includes('m.txt') && names.includes('b.txt'), `a moved default did not give the merged tree: ${JSON.stringify(b)}`);
+  // A conflict: the conflicted paths are listed.
+  const clash = fx.commit(fx.repo, {'a.txt': 'default side\n'}, 'clash');
+  const ct = fx.commit(fx.wt, {'a.txt': 'change side\n'});
+  const c = T.integratedTree(fx.repo, {defaultCommit: clash, tree: treeOf(fx.repo, ct), parent: ct});
+  expect(p, !c.ok && c.conflicts.includes('a.txt'), `a conflict was not listed: ${JSON.stringify(c)}`);
+  // No ref names any new object.
+  const refNames = x => x.split('\n').map(l => l.split('\t')[1]).filter(Boolean).join(',');
+  expect(p, refNames(G(fx.repo, ['for-each-ref'])) === refNames(objectsBefore), `a ref was added: ${refNames(G(fx.repo, ['for-each-ref']))}`);
+  const pointed = new Set(G(fx.repo, ['for-each-ref', '--format=%(objectname)']).split('\n'));
+  expect(p, ![a.tree, b.tree].some(t => pointed.has(t)) && G(fx.repo, ['rev-parse', 'main']).trim() === clash, 'a ref names a built object, or main moved');
+  return p;
+});
+await group(3, 'practice-store', async () => {
+  const p = [], S = await kmod('bin/lib/practice-store.mjs');
+  const fx = scratch({name: 'store'});
+  const pass = {integrationCheck: {status: 'pass', treeId: 't1'}}, pass2 = {integrationCheck: {status: 'pass', treeId: 't2'}};
+  const path = S.save(fx.wt, 'store', 'practice', pass);
+  expect(p, JSON.stringify(S.load(fx.repo, 'store', 'practice')) === JSON.stringify(pass), 'the practice result did not round-trip (worktree to primary)');
+  S.save(fx.wt, 'store', 'practice', pass2);
+  expect(p, S.load(fx.wt, 'store', 'practice')?.integrationCheck.treeId === 't2', 'the later passing result did not replace the earlier');
+  S.save(fx.wt, 'store', 'practice', {integrationCheck: {status: 'fail', treeId: 't3'}});
+  expect(p, S.load(fx.wt, 'store', 'practice') === null, 'a failing result left an earlier result kept (only the last passing result is kept: a failing one ends it)');
+  S.save(fx.wt, 'store', 'links', {links: [1]});
+  expect(p, S.load(fx.wt, 'store', 'links')?.links?.[0] === 1, 'the link inventory did not round-trip');
+  const common = G(fx.repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+  expect(p, path.startsWith(join(common, 'osgk/complete/store')), `the store is not under the common dir: ${path}`);
+  expect(p, G(fx.repo, ['status', '--porcelain', '--ignored']).trim() === '!! .osgk-worktrees/' && G(fx.wt, ['status', '--porcelain', '--ignored']) === '', 'the store shows in a checkout');
+  expect(p, ![fx.repo, fx.wt].some(w => path.startsWith(w + '/') && !path.startsWith(join(fx.repo, '.git') + '/')), `the store is inside a working tree: ${path}`);
+  let refused = ''; try { S.storeDir(fx.repo, '../x'); } catch (e) { refused = e.message; }
+  expect(p, /^bad-name \(form\)/.test(refused), 'a bad name was not refused');
+  return p;
+});
+
+// ---- 4. integrate-paths (design D2): the carried path cases and the two added outputs.
+await group(4, 'integrate-paths', async () => {
+  const p = [];
+  const fx = scratch({name: 'paths', files: {'old.txt': 'old\n', 'gone.txt': 'gone\n', 'openspec/specs/cap/spec.md': '# cap\n', 'openspec/specs/other/spec.md': '# other\n'}});
+  const B = G(fx.repo, ['rev-parse', 'main']).trim();
+  G(fx.wt, ['mv', 'old.txt', 'new.txt']); G(fx.wt, ['rm', '-q', 'gone.txt']);
+  const C = fx.commit(fx.wt, {'jobs/Table[Column].json': '{}\n', 'openspec/changes/paths/specs/cap/spec.md': '## ADDED\n'});
+  const run = (args, env) => nodeRun('bin/integrate-paths.mjs', [...args, '--repo', fx.repo, '--json'], {env});
+  const r = JSON.parse(run(['--tip', C, '--base', B]).out);
+  expect(p, r.status === 'ok' && JSON.stringify(r.paths) === JSON.stringify(['gone.txt', 'jobs/Table[Column].json', 'new.txt', 'old.txt', 'openspec/changes/paths/specs/cap/spec.md']), `paths: ${JSON.stringify(r)}`);
+  expect(p, r.defaultTip === B && r.defaultIsAncestor === true, `default tip and ancestry: ${r.defaultTip} ${r.defaultIsAncestor}`);
+  // The default moves and touches the capability's accepted spec and another's: the drift names only the touched capability.
+  const moved = fx.commit(fx.repo, {'openspec/specs/cap/spec.md': '# cap v2\n', 'openspec/specs/other/spec.md': '# other v2\n'}, 'default moves');
+  const before = snapshot(fx.repo);
+  const d = JSON.parse(run(['--tip', C, '--base', B, '--since', B, '--name', 'paths']).out);
+  expect(p, d.status === 'ok' && d.defaultTip === moved && d.defaultIsAncestor === false, `a moved default: ${JSON.stringify(d)}`);
+  expect(p, JSON.stringify(d.specDrift?.paths) === JSON.stringify(['openspec/specs/cap/spec.md']), `spec drift: ${JSON.stringify(d.specDrift)}`);
+  const none = JSON.parse(run(['--tip', C, '--base', B, '--since', moved, '--name', 'paths']).out);
+  expect(p, none.specDrift?.paths.length === 0, `no drift since the current tip: ${JSON.stringify(none.specDrift)}`);
+  // Exact commits only; a stopped result exits 1 and changes nothing.
+  const bad = run(['--tip', 'main', '--base', B]);
+  expect(p, bad.status === 1 && JSON.parse(bad.out).reason === 'exact tip commit required', `a symbolic tip: ${bad.out}`);
+  expect(p, snapshot(fx.repo) === before, 'integrate-paths changed a checkout or a ref');
+  // Ambiguous ancestry stops (criss-cross default parents), as in v1.
+  const left = fx.commit(fx.repo, {'l.txt': 'l\n'}, 'left'); G(fx.repo, ['checkout', '-q', '-b', 'right', moved]); const right = fx.commit(fx.repo, {'r.txt': 'r\n'}, 'right');
+  const tree = treeOf(fx.repo, right);
+  const CC = G(fx.repo, ['commit-tree', tree, '-p', left, '-p', right, '-m', 'topic']).trim(), TT = G(fx.repo, ['commit-tree', tree, '-p', right, '-p', left, '-m', 'default']).trim();
+  const amb = JSON.parse(run(['--tip', CC, '--base', moved, '--expected-default', TT]).out);
+  expect(p, amb.status === 'stopped' && /ambiguous/.test(amb.reason) && amb.paths.length === 0, `ambiguous ancestry: ${JSON.stringify(amb)}`);
+  return p;
+});
+
+// ---- 5. integration-check (design D2): the carried v1 cases on K fixtures, the timeout mapping and each reuse condition.
+await group(5, 'integration-check', async () => {
+  const p = [], I = await kmod('bin/lib/integration-check.mjs');
+  if (!I) { pending.push('integration-check: not built yet'); return p; }
+  const decl = (cmd, extra = '') => `version: 1\ncommand: ${cmd}\ntimeout: 2\n${extra}`;
+  // The declaration reader.
+  expect(p, I.parseDeclaration('version: 1\ncommand: [node, x.mjs]\n').declaration?.timeoutSeconds === 300, 'the default timeout is not 300');
+  for (const [text, reason] of [['version: 2\ncommand: [a]\n', 'bad-version'], ['version: 1\ncommand: []\n', 'empty-command'], ['version: 1\ncommand: [a]\ncolour: red\n', 'unknown-key:colour'],
+    ['version: 1\ncommand: [a]\ntimeout: 601\n', 'timeout-above-ceiling'], ['version: 1\ncommand: [a]\nreuse-practice-pass: maybe\n', 'bad-reuse-practice-pass']])
+    expect(p, I.parseDeclaration(text).reason?.startsWith(reason), `${JSON.stringify(text)} not refused ${reason}: ${JSON.stringify(I.parseDeclaration(text))}`);
+  const fx = scratch({name: 'ic', files: {'.osgk/integration-check.yaml': decl('[node, check.cjs]'), 'check.cjs': "const fs=require('fs');const m=fs.readFileSync('mode.txt','utf8').trim();if(m==='pass')process.exit(0);if(m==='sleep')setTimeout(()=>{},5000);else{console.log('line\\x07 one');process.exit(3)}\n", 'mode.txt': 'pass\n'}});
+  const def = G(fx.repo, ['rev-parse', 'main']).trim();
+  const tip = fx.commit(fx.wt, {'b.txt': 'b\n'}), tree = treeOf(fx.repo, tip);
+  const worktrees = () => G(fx.repo, ['worktree', 'list', '--porcelain']);
+  const wtBefore = worktrees(), snap = snapshot(fx.repo);
+  const pass = await I.runCheck({repo: fx.repo, tree, defaultCommit: def, parent: tip});
+  expect(p, pass.status === 'pass' && pass.treeId === tree && pass.runs.length === 1 && pass.runs[0].exitCode === 0, `a pass: ${JSON.stringify(pass)}`);
+  expect(p, worktrees() === wtBefore && snapshot(fx.repo) === snap && !/osgk-integration-check-/.test(G(fx.repo, ['worktree', 'list'])), 'the temporary checkout was not removed, or a checkout or ref changed');
+  const failTree = treeWith(fx.repo, tip, {'mode.txt': 'fail\n'});
+  const fail = await I.runCheck({repo: fx.repo, tree: failTree, defaultCommit: def});
+  expect(p, fail.status === 'fail' && fail.exitCode === 3 && fail.reason === 'exit-code:3' && /line one/.test(fail.outputTail) && !/\x07/.test(fail.outputTail), `a fail with its code and a clean tail: ${JSON.stringify(fail)}`);
+  // A timeout is fail, with its reason kept; a reported lock wait covers an overrun; a wait beyond it does not.
+  const sleepTree = treeWith(fx.repo, tip, {'mode.txt': 'sleep\n'});
+  const t0 = Date.now(), timed = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def});
+  expect(p, timed.status === 'fail' && timed.reason === 'timeout after 2 s' && Date.now() - t0 < 4500, `a timeout: ${JSON.stringify(timed)}`);
+  const covered = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def, readWait: () => 4});
+  expect(p, covered.status === 'pass' || (covered.status === 'fail' && covered.reason === 'exit-code:0'), `an overrun covered by the lock wait: ${JSON.stringify({s: covered.status, r: covered.reason})}`);
+  const beyond = await I.runCheck({repo: fx.repo, tree: sleepTree, defaultCommit: def, readWait: () => 1});
+  expect(p, beyond.status === 'fail' && /^timeout after 2 s \(\+1 s lock wait\)$/.test(beyond.reason), `run time beyond the reported waits: ${JSON.stringify(beyond.reason)}`);
+  // A start failure is a fail; no declaration is none-declared and runs nothing.
+  const noStart = await I.runCheck({repo: fx.repo, tree: treeWith(fx.repo, tip, {'.osgk/integration-check.yaml': decl('[no-such-command-osgk]')}), defaultCommit: def});
+  expect(p, noStart.status === 'fail' || noStart.runs.some(r => /start-failure/.test(r.reason ?? '')), `a start failure: ${JSON.stringify(noStart.runs)}`);
+  const bare = scratch({name: 'none', files: {'.osgk/integration-check.yaml': null}});
+  const nd = await I.runCheck({repo: bare.repo, tree: treeOf(bare.repo, 'HEAD'), defaultCommit: G(bare.repo, ['rev-parse', 'HEAD']).trim()});
+  expect(p, nd.status === 'none-declared' && nd.runs.length === 0 && I.exitCodeForStatus(nd.status) === 0, `none declared: ${JSON.stringify(nd)}`);
+  // The change's own, different declaration runs too, after the default's; both must pass.
+  const twoTree = treeWith(fx.repo, tip, {'.osgk/integration-check.yaml': decl('[node, -e, "process.exit(4)"]')});
+  const two = await I.runCheck({repo: fx.repo, tree: twoTree, defaultCommit: def});
+  expect(p, two.runs.length === 2 && two.runs[0].declarationFrom === 'default' && two.runs[0].status === 'pass' && two.status === 'fail' && two.exitCode === 4, `two declarations: ${JSON.stringify(two.runs)}`);
+  // In place: a dirty checkout fails and runs nothing.
+  writeFileSync(join(fx.wt, 'dirt.txt'), 'x\n');
+  const dirty = await I.runCheck({repo: fx.wt});
+  expect(p, dirty.status === 'fail' && dirty.reason === 'dirty-checkout' && dirty.runs.length === 0, `a dirty checkout: ${JSON.stringify(dirty)}`);
+  rmSync(join(fx.wt, 'dirt.txt'));
+  // Reuse: each unmet condition names the first failed one and runs the check.
+  const good = {integrationCheck: I.practiceCheck(fx.repo, pass, 'ic')};
+  const viaCli = nodeRun('bin/integration-check.mjs', ['--tree', tree, '--default', def, '--practice', (() => { const f = join(fx.dir, 'practice.json'); writeFileSync(f, JSON.stringify(good)); return f; })(), '--repo', fx.repo]);
+  expect(p, viaCli.status === 0 && /^pre-integration check: reused from /m.test(viaCli.out), `reuse through the command: ${viaCli.status} ${viaCli.out.slice(0, 200)}`);
+  const ledgerOnly = treeWith(fx.repo, tip, {'openspec/changes/ic/ledger.md': 'completion entry\n'});
+  const lr = await I.runCheck({repo: fx.repo, tree: ledgerOnly, defaultCommit: def, practice: good});
+  expect(p, lr.status === 'reused' && lr.reason === 'only-ledger-differs' && I.exitCodeForStatus('reused') === 0, `only the ledger differs: ${JSON.stringify({s: lr.status, r: lr.reason})}`);
+  const variants = [
+    ['practice-unreadable', {integrationCheck: {status: 'pass'}}, tree, def],
+    ['practice-unverified', {integrationCheck: {...good.integrationCheck, treeId: failTree}}, tree, def],
+    ['practice-not-passed', {integrationCheck: {...good.integrationCheck, status: 'fail'}}, tree, def],
+    ['target-changed', good, tree, tip],
+    ['declaration-changed', good, twoTree, def],
+    ['tree-differs:b.txt', good, treeWith(fx.repo, tip, {'b.txt': 'other\n'}), def],
+  ];
+  for (const [reason, practice, t, d] of variants) {
+    const r = await I.runCheck({repo: fx.repo, tree: t, defaultCommit: d, practice});
+    expect(p, r.status !== 'reused' && r.reuse?.reason === reason && r.runs.length > 0, `${reason}: ${JSON.stringify({s: r.status, reuse: r.reuse, runs: r.runs.length})}`);
+  }
+  // reuse-practice-pass: false turns reuse off.
+  const optFx = scratch({name: 'opt', files: {'.osgk/integration-check.yaml': decl('[node, -e, "process.exit(0)"]', 'reuse-practice-pass: false\n')}});
+  const oTip = optFx.commit(optFx.wt, {'b.txt': 'b\n'}), oDef = G(optFx.repo, ['rev-parse', 'main']).trim();
+  const oPass = await I.runCheck({repo: optFx.repo, tree: treeOf(optFx.repo, oTip), defaultCommit: oDef});
+  const opted = await I.runCheck({repo: optFx.repo, tree: treeOf(optFx.repo, oTip), defaultCommit: oDef, practice: {integrationCheck: I.practiceCheck(optFx.repo, oPass, 'opt')}});
+  expect(p, opted.status === 'pass' && opted.reuse?.reason === 'opted-out', `reuse-practice-pass: false: ${JSON.stringify({s: opted.status, reuse: opted.reuse})}`);
+  // The store: --name reads the saved practice result; with none saved the check runs and says so.
+  const S = await kmod('bin/lib/practice-store.mjs');
+  const none = nodeRun('bin/integration-check.mjs', ['--tree', tree, '--default', def, '--name', 'ic', '--repo', fx.repo, '--json']);
+  expect(p, JSON.parse(none.out).status === 'pass' && /no saved practice result/.test(JSON.parse(none.out).practice ?? ''), `no saved practice result: ${none.out.slice(0, 200)}`);
+  S.save(fx.repo, 'ic', 'practice', good);
+  const saved = nodeRun('bin/integration-check.mjs', ['--tree', ledgerOnly, '--default', def, '--name', 'ic', '--repo', fx.repo, '--json']);
+  expect(p, JSON.parse(saved.out).status === 'reused', `the saved practice result: ${saved.out.slice(0, 200)}`);
+  return p;
+});
+
+// ---- 6. the archive rehearsal (design D2, D3): the carried v1 cases on K fixtures, the gate, the store and spec restoration.
+// It runs the pinned OpenSpec 1.14.1 from the runtime store, because what is rehearsed is OpenSpec's archive.
+const realOpenspec = () => {
+  const store = join(process.env.XDG_DATA_HOME || join(process.env.HOME, '.local/share'), 'osgk', 'rt');
+  const gen = existsSync(store) ? readdirSync(store).find(d => d.startsWith('1.14.1-')) : null;
+  const real = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
+  return real && existsSync(real) ? real : null;
+};
+const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here, at enough length to pass validation.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
+const DELTA = (extra = '') => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.${extra}\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n`;
+function specFixture(name, {delta = DELTA(), decl, files = {}} = {}) {
+  const fx = scratch({name, files: {...files, 'openspec/specs/alpha/spec.md': SPEC, 'openspec/config.yaml': 'schema: spec-driven\n', ...(decl ? {'.osgk/integration-check.yaml': decl} : {})}});
+  const C = `openspec/changes/${name}`;
+  fx.tip = fx.commit(fx.wt, {[`${C}/proposal.md`]: '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n',
+    [`${C}/tasks.md`]: '- [x] 1.1 Done. Proof: here.\n', [`${C}/ledger.md`]: '# ledger\n', [`${C}/specs/alpha/spec.md`]: delta});
+  fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  return fx;
+}
+await group(6, 'archive rehearsal', async () => {
+  const p = [], RH = await kmod('bin/lib/rehearsal.mjs'), S = await kmod('bin/lib/practice-store.mjs'), real = realOpenspec();
+  if (!RH) { pending.push('rehearsal: not built yet'); return p; }
+  if (!real) return [`OpenSpec 1.14.1 is not in the runtime store; the rehearsal needs the pinned CLI`];
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
+  const reh = (fx, o = {}) => RH.rehearse({repo: fx.wt, name: fx.name, defaultCommit: fx.def, env, ...o});
+  const tmpCount = () => readdirSync(tmpdir()).filter(d => /^osgk-(archive-rehearsal|integration-check|spec-restoration|archive-from-ref)-/.test(d)).length, tmp0 = tmpCount();
+  // A clean practice archive passes and changes no spec, change, ref, index or file; no declared check runs without the gate.
+  let fx = specFixture('clean'); const snap = snapshot(fx.repo);
+  let r = await reh(fx);
+  expect(p, r.status === 'passed' && r.specCombination?.status === 'passed' && r.integrationCheck === undefined && /^[a-f0-9]{64}$/.test(r.syncedSpecs?.['openspec/specs/alpha/spec.md'] ?? '') && /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-clean$/.test(r.archivePath), `a clean practice archive: ${JSON.stringify({s: r.status, d: r.detail, c: r.specCombination})}`);
+  expect(p, snapshot(fx.repo) === snap, 'the rehearsal changed a checkout or a ref');
+  // A mixed-ending change artifact is archive-blocked with its path and the fix, before the practice archive.
+  fx = specFixture('mixed', {delta: DELTA().replace('\n\n#### Scenario: One', '\r\n\r\n#### Scenario: One')});
+  r = await reh(fx, {gate: true});
+  expect(p, r.status === 'archive-blocked' && r.paths[0] === 'openspec/changes/mixed/specs/alpha/spec.md' && r.detail?.reason === 'mixed-line-endings' && !r.integrationCheck, `mixed line endings: ${JSON.stringify(r)}`);
+  // The tree whitespace check names the spec path and Git's line diagnostic.
+  fx = specFixture('space', {delta: DELTA(' ')});
+  r = await reh(fx);
+  expect(p, r.status === 'whitespace-failed' && r.paths.includes('openspec/specs/alpha/spec.md') && r.whitespace.findings.some(f => f.message === 'trailing whitespace.' && f.hint?.kind === 'completion-correctable'), `trailing whitespace: ${JSON.stringify({s: r.status, paths: r.paths, f: r.whitespace?.findings})}`);
+  // A conflict with the default is reported with its class; nothing is resolved.
+  fx = specFixture('clash'); fx.commit(fx.wt, {'a.txt': 'change side\n'}); fx.commit(fx.repo, {'a.txt': 'default side\n'}, 'clash'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx);
+  expect(p, r.status === 'merge-conflict' && JSON.stringify(r.resolution) === JSON.stringify([{path: 'a.txt', class: 'judgment'}]) && r.mechanical === false, `a merge conflict: ${JSON.stringify(r)}`);
+  // A preserved-evidence claim refuses: captured-evidence files are not a K concept.
+  r = await reh(specFixture('claim'), {preservedEvidence: ['openspec/changes/claim/evidence/out.txt']});
+  expect(p, r.status === 'setup-failed' && /^preserved-evidence-unsupported/.test(r.detail), `a preserved-evidence claim: ${JSON.stringify(r)}`);
+  // The gate, with the default ahead: the checked tree is the merged tree; the practice result is saved, then reused.
+  fx = specFixture('gate', {decl: 'version: 1\ncommand: [node, -e, "process.exit(require(\'fs\').existsSync(\'m.txt\') ? 0 : 5)"]\ntimeout: 30\n'});
+  fx.commit(fx.repo, {'m.txt': 'default moved\n'}, 'default moves'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx, {gate: true, save: true});
+  const listed = r.integrationCheck ? listing(fx.repo, r.integrationCheck.treeId) : [];
+  expect(p, r.status === 'passed' && r.integrationCheck?.status === 'pass' && r.integrationCheck.targetCommit === fx.def && listed.some(x => x.path === 'm.txt') && listed.some(x => x.path.startsWith(`${r.archivePath}/`)) && !listed.some(x => x.path.startsWith('openspec/changes/gate/')), `the gate on the merged tree: ${JSON.stringify({s: r.status, ic: r.integrationCheck && {...r.integrationCheck, checkedTree: undefined, record: undefined}})}`);
+  const saved = S.load(fx.wt, 'gate', 'practice');
+  expect(p, saved?.integrationCheck?.status === 'pass' && saved.ledger === 'openspec/changes/gate/ledger.md' && r.saved === S.storePath(fx.wt, 'gate', 'practice'), `the saved practice result: ${JSON.stringify(saved && {s: saved.status, l: saved.ledger})}`);
+  const I = await kmod('bin/lib/integration-check.mjs');
+  const withLedger = treeWith(fx.repo, r.integrationCheck.treeId.length ? G(fx.repo, ['commit-tree', r.integrationCheck.treeId, '-m', 'x'], {}).trim() : 'HEAD', {[`${r.archivePath}/ledger.md`]: '# ledger\n\ncompletion entry\n'});
+  const reused = await I.runCheck({repo: fx.wt, tree: withLedger, defaultCommit: fx.def, practice: saved});
+  expect(p, reused.status === 'reused' && reused.reason === 'only-ledger-differs', `the saved result reused when only the archived ledger differs: ${JSON.stringify({s: reused.status, r: reused.reason, u: reused.reuse})}`);
+  // A failing declared check leaves the change unarchived, reports the exit code and clears the store.
+  fx.commit(fx.repo, {'m.txt': null}, 'default drops m'); fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  r = await reh(fx, {gate: true, save: true});
+  expect(p, r.status === 'integration-check-failed' && r.detail?.integrationCheck?.exitCode === 5 && r.saved === null && S.load(fx.wt, 'gate', 'practice') === null && existsSync(join(fx.wt, 'openspec/changes/gate/proposal.md')), `a failing gate: ${JSON.stringify({s: r.status, e: r.detail?.integrationCheck?.exitCode, saved: r.saved})}`);
+  // After a real archive: the comparison with the saved result passes; a divergence is restored from the pre-archive source.
+  fx = specFixture('restore'); r = await reh(fx, {gate: true, save: true});
+  const pre = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+  const arch = spawnSync(process.execPath, [real, 'archive', 'restore', '--yes'], {cwd: fx.wt, encoding: 'utf8', env});
+  const practice = S.load(fx.wt, 'restore', 'practice');
+  expect(p, arch.status === 0 && RH.compareSynced(fx.wt, practice).status === 'passed', `the comparison after a faithful archive: ${arch.stderr} ${JSON.stringify(RH.compareSynced(fx.wt, practice))}`);
+  const specPath = join(fx.wt, 'openspec/specs/alpha/spec.md'), good = readFileSync(specPath);
+  writeFileSync(specPath, good.toString().replace('work better', 'work differently')); writeFileSync(join(fx.wt, 'openspec/specs/alpha/extra.md'), 'unexpected\n');
+  const div = RH.compareSynced(fx.wt, practice);
+  expect(p, div.status === 'archive-divergence' && JSON.stringify(div.paths) === JSON.stringify(['openspec/specs/alpha/extra.md', 'openspec/specs/alpha/spec.md']) && div.detail.every(d => d.expected !== d.actual), `a divergence: ${JSON.stringify(div)}`);
+  const rs = RH.restoreSpecs(fx.wt, {change: 'restore', sourceRef: pre, practice, env});
+  expect(p, rs.status === 'restored' && rs.comparisons.regenerated === 'passed' && rs.comparisons.saved === 'passed' && readFileSync(specPath).equals(good) && !existsSync(join(fx.wt, 'openspec/specs/alpha/extra.md')), `the restoration: ${JSON.stringify(rs)}`);
+  expect(p, G(fx.wt, ['status', '--porcelain', '--', 'openspec/specs']).trim() === '' || /spec\.md/.test(G(fx.wt, ['status', '--porcelain', '--', 'openspec/specs'])), 'the restoration touched a path outside openspec/specs');
+  // A restoration that cannot regenerate the specs is a blocked stop, and changes nothing.
+  writeFileSync(specPath, 'diverged\n');
+  const bad = RH.restoreSpecs(fx.wt, {change: 'restore', sourceRef: fx.def, practice, env});
+  expect(p, bad.status === 'restoration-failed' && /could not be regenerated/.test(bad.reason) && readFileSync(specPath, 'utf8') === 'diverged\n', `a failed restoration: ${JSON.stringify(bad)}`);
+  // The command: --compare-synced reads the store; --restore stops blocked when it cannot restore.
+  const cmp = nodeRun('bin/openspec-archive-rehearsal.mjs', ['restore', '--compare-synced', '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: real}});
+  expect(p, cmp.status === 1 && /^archive comparison: archive-divergence$/m.test(cmp.out) && /openspec\/specs\/alpha\/spec\.md: expected [0-9a-f]{64}, actual [0-9a-f]{64}/.test(cmp.out), `--compare-synced: ${cmp.status} ${cmp.out}`);
+  const rcli = nodeRun('bin/openspec-archive-rehearsal.mjs', ['restore', '--restore', '--source-ref', pre, '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: real}});
+  expect(p, rcli.status === 0 && /^spec restoration: restored$/m.test(rcli.out) && readFileSync(specPath).equals(good), `--restore: ${rcli.status} ${rcli.out}`);
+  const none = nodeRun('bin/openspec-archive-rehearsal.mjs', ['nosuch', '--compare-synced', '--repo', fx.wt]);
+  expect(p, none.status === 1 && /^no-practice-result \(stop\)/.test(none.err), `no saved result: ${none.err}`);
+  expect(p, tmpCount() === tmp0, 'a temporary copy or checkout was left');
+  return p;
+});
+
+// ---- 7. openspec-archive (design D2): one case per result class, a second archive refused, no retry, flags only when passed.
+await group(7, 'openspec-archive', async () => {
+  const p = [], A = await kmod('bin/openspec-archive.mjs'), real = realOpenspec();
+  if (!A) { pending.push('openspec-archive: not built yet'); return p; }
+  if (!real) return ['OpenSpec 1.14.1 is not in the runtime store'];
+  // A wrapper CLI: every call is logged; `archive` is the real one unless FAKE_ARCHIVE names a canned answer.
+  const dir = join(TMP, 'oa-cli'); mkdirSync(dir, {recursive: true});
+  const cli = join(dir, 'openspec'), log = join(dir, 'calls.log');
+  writeFileSync(cli, `#!/bin/sh\necho "$*" >> ${JSON.stringify(log)}\nif [ "$1" = archive ] && [ -n "$FAKE_ARCHIVE" ]; then cat "$FAKE_ARCHIVE"; exit "\${FAKE_CODE:-0}"; fi\nexec ${JSON.stringify(process.execPath)} ${JSON.stringify(real)} "$@"\n`); chmodSync(cli, 0o755);
+  const calls = () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(l => l.startsWith('archive ')) : [];
+  const canned = (n, text) => { const f = join(dir, `${n}.json`); writeFileSync(f, text); return f; };
+  const run = (fx, extra = {}, flags = {}) => { rmSync(log, {force: true}); return A.archive({repo: fx.wt, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: cli, ...extra}), ...flags}); };
+  // success: the real transaction, then a second archive is refused already-archived (stop) with no call.
+  let fx = specFixture('arch-ok'), a = run(fx);
+  expect(p, a.class === 'success' && /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-arch-ok$/.test(a.location) && a.specsUpdated === true && calls().length === 1 && calls()[0] === 'archive arch-ok --json --yes', `success: ${JSON.stringify(a)} ${calls()}`);
+  a = run(fx);
+  expect(p, a.refused === 'already-archived (stop)' && calls().length === 0, `a second archive: ${JSON.stringify(a)}`);
+  const cliRun = nodeRun('bin/openspec-archive.mjs', ['arch-ok', '--repo', fx.wt], {env: {OSGK_OPENSPEC_CLI: cli}});
+  expect(p, cliRun.status === 1 && /^already-archived \(stop\): change arch-ok exists only at its archive location/m.test(cliRun.out), `the command's refusal: ${cliRun.status} ${cliRun.out}`);
+  // blocked: OpenSpec refuses (a MODIFIED header not in the accepted spec); called once, no retry with wider flags; the change stays active.
+  fx = specFixture('arch-blocked', {delta: DELTA().replace('Alpha works', 'Not there')}); a = run(fx);
+  expect(p, a.class === 'blocked' && /archive_spec_update_failed/.test(a.reason) && calls().length === 1 && !calls()[0].includes('--skip-specs') && !calls()[0].includes('--no-validate') && existsSync(join(fx.wt, 'openspec/changes/arch-blocked/proposal.md')), `blocked: ${JSON.stringify(a)} ${calls()}`);
+  // warnings: a canned success with a warning.
+  fx = specFixture('arch-warn');
+  a = run(fx, {FAKE_ARCHIVE: canned('warn', JSON.stringify({archive: {change: 'arch-warn', path: join(fx.wt, 'openspec/changes/archive/2026-11-24-arch-warn'), specsUpdated: true}, status: [{severity: 'warning', code: 'w1', message: 'incomplete tasks'}]}))});
+  expect(p, a.class === 'warnings' && a.warnings[0]?.code === 'w1' && calls().length === 1, `warnings: ${JSON.stringify(a)}`);
+  // error: no JSON at all, exit 3; called once.
+  a = run(fx, {FAKE_ARCHIVE: canned('err', 'segfault\n'), FAKE_CODE: '3'});
+  expect(p, a.class === 'error' && /printed no JSON/.test(a.reason) && calls().length === 1, `error: ${JSON.stringify(a)}`);
+  // The two flags only when passed.
+  a = run(fx, {FAKE_ARCHIVE: canned('ok', JSON.stringify({archive: {path: join(fx.wt, 'x')}}))}, {skipSpecs: true, noValidate: true});
+  expect(p, calls()[0] === 'archive arch-warn --json --yes --skip-specs --no-validate' && JSON.stringify(a.flags) === JSON.stringify(['--skip-specs', '--no-validate']), `the flags when passed: ${calls()}`);
+  // A failing preflight stops before any archive call.
+  a = run(fx, {FAKE_ARCHIVE: canned('ok2', '{}')}, {});
+  const badCli = join(dir, 'old'); writeFileSync(badCli, '#!/bin/sh\necho 1.0.0\n'); chmodSync(badCli, 0o755);
+  a = A.archive({repo: fx.wt, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: badCli})});
+  expect(p, a.refused === 'preflight-failed (stop)' && /pinned to 1\.14\.1/.test(a.text), `the preflight: ${JSON.stringify(a)}`);
+  return p;
+});
+
+// ---- 8. link-inventory (design D2): one case per class, round-trip splices, code skipped, ambiguity, --archived.
+await group(8, 'link-inventory', async () => {
+  const p = [], L = await kmod('bin/lib/link-inventory.mjs');
+  if (!L) { pending.push('link-inventory: not built yet'); return p; }
+  const C = 'openspec/changes/links';
+  const doc = [
+    '# Links', '', 'See [the design](design.md), [a spec](../../specs/alpha/spec.md#req "The spec"), [up](<../../../docs/a b.md?x=1#f>),',
+    '[encoded](../../../docs/a%20b.md), ![img](../../../docs/pic.png \'Pic\'), [here](#top), [web](https://example.com/x), [proto](//cdn.example.com/y),',
+    '[root](/README.md), [odd](../../../docs/a(b.md), [esc](../../../docs/a\\_b.md).', '',
+    '```', '[fenced](../../../docs/no.md)', '```', '', 'Inline `[code](../../../docs/no.md)` is skipped.', '',
+    '[ref]: ../../../docs/a%20b.md "Ref title"', ''].join('\n');
+  const fx = scratch({name: 'links', files: {'docs/a b.md': 'a\n', 'docs/pic.png': 'png\n', 'openspec/specs/alpha/spec.md': '# alpha\n',
+    [`${C}/proposal.md`]: doc, [`${C}/design.md`]: '# design\n[back](proposal.md)\n',
+    'docs/index.md': `[the change](../${C}/proposal.md#why) and [unrelated](a%20b.md)\n`, 'scripts/run.sh': `cat ${C}/tasks.md\n`}});
+  const inv = L.inventory(fx.repo, 'links', {date: '2026-11-24'});
+  const by = lit => inv.links.find(l => l.literal === lit);
+  const want = {'design.md': 'repository-local relative path', '../../specs/alpha/spec.md#req': 'repository-local relative path', '../../../docs/a b.md?x=1#f': 'repository-local relative path',
+    '#top': 'fragment-only', 'https://example.com/x': 'external or protocol-relative', '//cdn.example.com/y': 'external or protocol-relative', '/README.md': 'root-relative'};
+  for (const [lit, cls] of Object.entries(want)) expect(p, by(lit)?.class === cls, `${lit}: ${JSON.stringify(by(lit))}`);
+  const unsup = inv.links.filter(l => l.class === 'unsupported or ambiguous');
+  expect(p, unsup.length === 2 && unsup.every(l => l.reason), `the uncertain destinations: ${JSON.stringify(unsup)}`);
+  expect(p, !inv.links.some(l => (l.literal ?? '').includes('no.md')), 'fenced or inline code was read');
+  expect(p, by('design.md').rewrite === null && by('../../specs/alpha/spec.md#req').rewrite?.destination === '../../../specs/alpha/spec.md#req', `rewrites inside and outside the folder: ${JSON.stringify([by('design.md').rewrite, by('../../specs/alpha/spec.md#req').rewrite])}`);
+  expect(p, inv.incoming.length === 1 && inv.incoming[0].source === 'docs/index.md' && inv.incoming[0].rewrite?.destination === '../openspec/changes/archive/2026-11-24-links/proposal.md#why', `incoming: ${JSON.stringify(inv.incoming)}`);
+  expect(p, JSON.stringify(inv.dependencies) === JSON.stringify([{path: 'scripts/run.sh', line: 1}]), `dependencies: ${JSON.stringify(inv.dependencies)}`);
+  // Round trip: splice the rewrites into the bytes; only the path parts change, and every rewritten link resolves from the archive.
+  const bytes = readFileSync(join(fx.repo, C, 'proposal.md')), rw = inv.links.filter(l => l.source === `${C}/proposal.md` && l.rewrite).map(l => l.rewrite);
+  const out = L.splice(bytes, rw).toString();
+  for (const s of ['[a spec](../../../specs/alpha/spec.md#req "The spec")', '[up](<../../../../docs/a b.md?x=1#f>)', '[encoded](../../../../docs/a%20b.md)', "![img](../../../../docs/pic.png 'Pic')", '[ref]: ../../../../docs/a%20b.md "Ref title"', '[here](#top)', '[root](/README.md)', '[the design](design.md)'])
+    expect(p, out.includes(s), `the splice kept the encoding, brackets, title, query and fragment: ${s}`);
+  expect(p, out.length - doc.length === rw.length * 3, `only path spans changed: ${out.length - doc.length} bytes for ${rw.length} rewrites`);
+  // --archived: archive by hand (move the folder, apply the rewrites), then verify; a broken rewrite fails.
+  const S = await kmod('bin/lib/practice-store.mjs');
+  const save = nodeRun('bin/link-inventory.mjs', ['links', '--date', '2026-11-24', '--save', '--repo', fx.repo]);
+  expect(p, save.status === 0 && S.load(fx.repo, 'links', 'links')?.archived === 'openspec/changes/archive/2026-11-24-links', `--save: ${save.status} ${save.out.slice(-300)}`);
+  const A = 'openspec/changes/archive/2026-11-24-links';
+  mkdirSync(join(fx.repo, 'openspec/changes/archive'), {recursive: true}); G(fx.repo, ['mv', C, A]);
+  writeFileSync(join(fx.repo, A, 'proposal.md'), out);
+  writeFileSync(join(fx.repo, 'docs/index.md'), L.splice(readFileSync(join(fx.repo, 'docs/index.md')), inv.incoming.map(l => l.rewrite)));
+  let v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 0 && /^link-inventory --archived: verified \(\d+ repository-local links\)/m.test(v.out), `--archived after a faithful move: ${v.status} ${v.out}`);
+  writeFileSync(join(fx.repo, A, 'proposal.md'), doc);
+  v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 1 && /does not resolve from the archived location/.test(v.out), `--archived with the rewrites not applied: ${v.status} ${v.out}`);
+  // No saved inventory: recomputed from HEAD (the pre-archive commit) and said so.
+  S.clear(fx.repo, 'links', 'links'); writeFileSync(join(fx.repo, A, 'proposal.md'), out);
+  v = nodeRun('bin/link-inventory.mjs', ['links', '--archived', '--repo', fx.repo]);
+  expect(p, v.status === 0 && /recomputed from HEAD/.test(v.out), `--archived with no saved inventory: ${v.status} ${v.out}`);
+  return p;
+});
+
+// A change carried to `delivery passed` (groups 9 and 10).
+const hd = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
+const ORIGIN = nm => `# Change ledger · change ${nm}\n\n---\n\n${hd(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', nm)}\n## Planning only\nnone\n`;
+const EVID = (nm, n) => `\n---\n\n${hd(n, 'evidence', 'execute.worker', 'return', 'task: 1.1\noutcome: done\n').replace('NAME', nm)}\n## Claim\ntask 1.1\n`;
+const PASSED = (nm, n, reviewed, route = 'delivery passed') => `\n---\n\n${hd(n, 'review', 'review.delivery', route, 'result: pass\nof: 2\n').replace('NAME', nm)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
+const tr = (from, route, nm) => `${route}\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\nOsgk-Target: change/${nm}\n`;
+// A change carried to `delivery passed`: the delivery commit (tasks done), then the review entry.
+const build = (nm, {review = true, route, files = {}, branch = {}} = {}) => {
+  const fx = specFixture(nm, {files}), C = `openspec/changes/${nm}`, L = join(fx.wt, C, 'ledger.md');
+  writeFileSync(L, ORIGIN(nm) + EVID(nm, 2));
+  fx.delivery = fx.commit(fx.wt, {'b.txt': 'b\n', ...branch}, tr('change.execute', 'tasks done', nm));
+  if (review) { appendFileSync(L, PASSED(nm, 3, fx.delivery, route)); fx.tip = fx.commit(fx.wt, {}, tr('review.delivery', route ?? 'delivery passed', nm)); }
+  fx.place = {primary: fx.repo, top: fx.wt, branch: `change/${nm}`};
+  return fx;
+};
+// ---- 9. change.complete: admission in D1's order, the archived-change admission, and the start (reads only, D1's list).
+await group(9, 'change.complete admission and start', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), real = realOpenspec();
+  if (!M) { pending.push('change.complete: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
+  const admit = (fx, o = {}) => M.admitComplete({place: fx.place, name: fx.name, env, ...o});
+  // each refusal, in order, and that it writes nothing
+  let fx = build('cc-ok'), snap = snapshot(fx.repo), a = admit(fx);
+  expect(p, a.ok && a.delivery === fx.delivery && a.review.number === 3 && !a.archived && snapshot(fx.repo) === snap, `admitted: ${JSON.stringify(a).slice(0, 300)}`);
+  a = M.admitComplete({place: fx.place, name: 'nope', env});
+  expect(p, a.code === 'no-change' && /no branch change\/nope/.test(a.message), `no-change: ${a.message}`);
+  fx = build('cc-nodp', {review: false}); a = admit(fx);
+  expect(p, a.code === 'no-delivery-passed', `no-delivery-passed: ${a.message}`);
+  fx = build('cc-find', {route: 'findings'}); a = admit(fx);
+  expect(p, a.code === 'no-delivery-passed', `a findings review is no delivery passed: ${a.message}`);
+  fx = build('cc-moved'); fx.commit(fx.wt, {'c.txt': 'c\n'}); a = admit(fx);
+  expect(p, a.code === 'delivery-moved' && /c\.txt/.test(a.message), `delivery-moved: ${a.message}`);
+  fx = build('cc-recs'); fx.commit(fx.wt, {[`openspec/changes/cc-recs/units/u.md`]: 'u\n'}); a = admit(fx);
+  expect(p, a.ok, `a records-only commit after the review admits: ${a.message}`);
+  fx = build('cc-pf'); a = M.admitComplete({place: fx.place, name: fx.name, env: cleanEnv({OSGK_OPENSPEC_CLI: '/nonexistent/openspec'})});
+  expect(p, a.code === 'preflight-failed', `preflight-failed: ${a.message}`);
+  fx = build('cc-wc'); a = M.admitComplete({place: {primary: fx.repo, top: fx.repo, branch: 'main'}, name: fx.name, env});
+  expect(p, a.code === 'wrong-checkout' && a.message.includes(fx.wt), `wrong-checkout: ${a.message}`);
+  // the archived-change admission: only the archive folder, the specs it touched and the records changed after the review
+  fx = build('cc-arch');
+  const A = 'openspec/changes/archive/2026-11-24-cc-arch';
+  mkdirSync(join(fx.wt, 'openspec/changes/archive'), {recursive: true}); G(fx.wt, ['mv', 'openspec/changes/cc-arch', A]);
+  writeFileSync(join(fx.wt, 'openspec/specs/alpha/spec.md'), SPEC.replace('SHALL work.', 'SHALL work better.')); fx.commit(fx.wt, {}, 'archive');
+  a = admit(fx);
+  expect(p, a.ok && a.archived && a.folder === A, `the archived change: ${a.message ?? JSON.stringify(a).slice(0, 200)}`);
+  fx.commit(fx.wt, {'d.txt': 'd\n'}); a = admit(fx);
+  expect(p, a.code === 'delivery-moved' && /d\.txt/.test(a.message) && /own earlier effects/.test(a.message), `an archived change with another path: ${a.message}`);
+  // the start's block: reads only, every item of D1's list
+  fx = build('cc-start'); a = admit(fx); snap = snapshot(fx.repo);
+  const b = M.completeBlock({repo: fx.repo, wt: fx.wt, name: fx.name, ad: a, defaultRef: 'main', env});
+  for (const [what, re] of [['the delivery review', /^delivery review: change ledger entry 3 \(review\.delivery, route delivery passed\)/m], ['evidence per item', /^- entry 2 \(evidence, task 1\.1\)/m],
+    ['done items', /^the intent's done items/m], ['success measures', /^the intent's success measures/m], ['ledger-query acceptance', /^ledger-query acceptance:\n(?!default branch unknown)/m], ['the policy', /^project-context \(the publication policy/m],
+    ['--origin', /osgk follow-up list --origin "change cc-start"\), recommendation:/], ['--for', /osgk follow-up list --for "change cc-start"\), recommendation:/], ['--orphaned', /osgk follow-up list --orphaned\), recommendation:/], ['the cleanup list', /^cleanup list \(osgk cleanup list --for cc-start\):\ncleanup list \(for change cc-start\): /m]])
+    expect(p, re.test(b), `the start prints ${what}: ${b.slice(0, 1500)}`);
+  expect(p, snapshot(fx.repo) === snap, 'the start wrote something');
+  return p;
+});
+
+// ---- 10. change.complete's steps (Automated Evidence 3) and the blocked route before and after the archive.
+function fixtureSession(dir, {cwd, reference, states = []}) {
+  mkdirSync(dir, {recursive: true});
+  const lines = [{type: 'session', version: 3, id: reference, timestamp: '2026-11-24T00:00:00.000Z', cwd}];
+  let parent = null, n = 0;
+  const add = e => { const i = `e${++n}`; lines.push({...e, id: i, parentId: parent}); parent = i; };
+  add({type: 'message', message: {role: 'user', content: 'hello'}});
+  for (const st of states) add({type: 'custom', customType: 'osgk.session', data: {schema: 'osgk-session/v1', reference, ...st}});
+  const file = join(dir, `2026-11-24T00-00-00-000Z_${reference}.jsonl`);
+  writeFileSync(file, lines.map(l => JSON.stringify(l)).join('\n') + '\n');
+  return file;
+}
+let sessionsMade = 0;
+async function completeSession(fx, cli, profile = 'planner') {
+  const A = await kmod('bin/lib/session-adapter.mjs'), ref = `sess-c-${++sessionsMade}`, dir = join(TMP, `sessions-${sessionsMade}`);
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: cli, PI_SESSION_ID: ref, PI_SESSION_FILE: fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile}]}), TMPDIR: join(TMP, 'labelled-tmp')});
+  const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+  return {env, me: A.caller(env)};
+}
+async function readCard(s, action) {
+  const A = await kmod('bin/lib/session-adapter.mjs'), D = await kmod('bin/lib/delivery.mjs'), dir = A.requestDir(s.me.reference, s.env), m = D.splitBodies(readFileSync(join(dir, D.newestCard(dir)), 'utf8')).length;
+  for (let n = 1; n <= m; n++) {
+    const file = s.me.file ?? s.env.PI_SESSION_FILE, lines = readFileSync(file, 'utf8').trimEnd().split('\n'), last = JSON.parse(lines.at(-1));
+    appendFileSync(file, JSON.stringify({type: 'message', id: `tr${lines.length}`, parentId: last.id ?? null, message: {role: 'toolResult', content: [{type: 'text', text: D.partOf(s.me.reference, n, action, s.env)}]}}) + '\n');
+  }
+}
+await group(10, 'change.complete steps and the blocked route', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), ST = await kmod('bin/lib/practice-store.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!S) { pending.push('change.complete steps: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const mk = nm => build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
+  const step = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
+  const wtState = fx => JSON.stringify([G(fx.wt, ['rev-parse', 'HEAD']), G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']), G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(fx.wt, ['diff', 'HEAD'])]);
+  const twice = async (fx, id, what, ok, o) => { const r1 = await step(fx, id, o), s1 = wtState(fx), r2 = await step(fx, id, o), s2 = wtState(fx);
+    expect(p, ok(r1), `${what}: ${r1.message ?? r1.refused ?? r1.output}`); expect(p, s1 === s2 && ok(r2), `${what} rerun changed something or failed: ${r2.message ?? r2.output}`); return r2; };
+  const fx = mk('cs-ok'); let snap = snapshot(fx.repo);
+  // before ready-to-archive: archive-change refuses step-order naming it
+  let r = await step(fx, 'archive-change');
+  expect(p, r.code === 'step-order' && /--step ready-to-archive first/.test(r.message) && snapshot(fx.repo) === snap, `archive-change before ready-to-archive: ${r.message ?? r.output}`);
+  // ready-to-archive (reads only; saves to the store), twice
+  r = await twice(fx, 'ready-to-archive', 'ready-to-archive', x => x.ok && /^\| guard \| result \| from \|$/m.test(x.output) && /no guard failed\./.test(x.output) && /next: \.\/osgk change\.complete cs-ok --step resolve-before-archive$/m.test(x.output));
+  expect(p, snapshot(fx.repo) === snap && ST.load(fx.wt, fx.name, 'practice')?.status === 'passed' && ST.load(fx.wt, fx.name, 'links')?.incoming?.length === 1, `ready-to-archive saved the practice result and the links, and changed nothing else: ${r.output?.slice(0, 600)}`);
+  // resolve-before-archive: nothing to resolve, twice; the later steps refuse step-order
+  await twice(fx, 'resolve-before-archive', 'resolve-before-archive', x => x.ok && /nothing to resolve\./.test(x.output));
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.code === 'step-order' && /--step archive-change first/.test(r.message), `links before the archive: ${r.message ?? r.output}`);
+  r = await step(fx, 'record-completion');
+  expect(p, r.code === 'step-order' && /--step links-and-integration-check first/.test(r.message), `record-completion before the links step: ${r.message ?? r.output}`);
+  expect(p, snapshot(fx.repo) === snap, 'a refused step or a read-only step changed something');
+  // the blocked route before the archive: the generic change commit (only the change folder)
+  const s = await completeSession(fx, real), st = AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})});
+  await readCard(s, 'change.complete');
+  const goRoute = (name, o = {}) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}, ...o}); } catch (e) { return {error: e.message}; } };
+  expect(p, st.output && /start the completion worker: \.\/osgk session start --profile worker --target "change cs-ok" --action change\.complete/.test(readFileSync(join((await kmod('bin/lib/session-adapter.mjs')).requestDir(s.me.reference, s.env), (await kmod('bin/lib/delivery.mjs')).newestCard((await kmod('bin/lib/session-adapter.mjs')).requestDir(s.me.reference, s.env))), 'utf8')), `the planner's start names the hand-on (K2 D9 migration): ${st.output?.slice(0, 300)}`);
+  // archive-change, twice (the second establishes it was archived and does not call openspec-archive again)
+  r = await step(fx, 'archive-change');
+  const arch = S.archiveState(fx.wt, fx.name).archived;
+  expect(p, r.ok && /openspec-archive: success/.test(r.output) && /comparison with the saved practice result: passed/.test(r.output) && arch && !existsSync(join(fx.wt, `openspec/changes/${fx.name}`)), `archive-change: ${r.message ?? r.output}`);
+  let s1 = wtState(fx); r = await step(fx, 'archive-change');
+  expect(p, r.ok && /already archived at .*openspec-archive is not called again/.test(r.output) && /comparison with the saved practice result: passed/.test(r.output) && wtState(fx) === s1, `archive-change rerun: ${r.message ?? r.output}`);
+  // the links step: the saved rewrites, the check; rerun skips what is applied
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /link rewrites: applied docs\/index\.md \(1\)/.test(r.output) && /link-inventory --archived: verified/.test(r.output) && /pre-integration check: (pass|reused)/.test(r.output) && /checked tree: [0-9a-f]{40}/.test(r.output), `links-and-integration-check: ${r.message ?? r.output}`);
+  expect(p, readFileSync(join(fx.wt, 'docs/index.md'), 'utf8').includes(`../${arch}/proposal.md`), `docs/index.md was not rewritten to the archive: ${readFileSync(join(fx.wt, 'docs/index.md'), 'utf8')}`);
+  s1 = wtState(fx); r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /link rewrites: applied none; skipped docs\/index\.md \(1, already applied\)/.test(r.output) && wtState(fx) === s1, `links rerun: ${r.message ?? r.output}`);
+  // inventory-changed: a saved inventory that the recomputed one differs from
+  const saved = ST.load(fx.wt, fx.name, 'links'); ST.save(fx.wt, fx.name, 'links', {...saved, dependencies: [{path: 'x.sh', line: 1}]});
+  r = await step(fx, 'links-and-integration-check');
+  expect(p, r.code === 'inventory-changed' && wtState(fx) === s1, `inventory-changed: ${r.message ?? r.output}`);
+  // a missing saved inventory: recomputed from HEAD, and said so
+  ST.clear(fx.wt, fx.name, 'links'); r = await step(fx, 'links-and-integration-check');
+  expect(p, r.ok && /recomputed from HEAD/.test(r.output) && wtState(fx) === s1, `links with no saved inventory: ${r.message ?? r.output}`);
+  ST.save(fx.wt, fx.name, 'links', saved);
+  // record-completion drafts the entry's facts over an approved: no acceptance entry, which it does not cite (FI3); a rerun
+  // drafts no second entry
+  const LA = join(fx.wt, S.ledgerPath(fx.wt, fx.name));
+  appendFileSync(LA, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'not accepted', 'of: 3\napproved: no\nrealized: not asked\n').replace('NAME', fx.name)}\n## Accepted\n1. not accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\nno.\n\n## Realized\nnot asked.\n`);
+  r = await step(fx, 'record-completion');
+  const L = readFileSync(join(fx.wt, arch, 'ledger.md'), 'utf8');
+  expect(p, r.ok && /drafted completion entry 5 in .*\(route pending\)/.test(r.output) && /\n---\n\n# 5 · completion · change\.complete \/ pending\n\nentry: 5\nkind: completion$/m.test(L) && /^authority: <the owner's yes at owner-acceptance>$/m.test(L) && L.includes(`Delivery commit accepted: ${fx.delivery}`) && /^## Pre-integration check\nBefore the archive: pre-integration check: pass on tree [0-9a-f]{40}/m.test(L) && /follow-ups: none unconfirmed or open\./.test(r.output), `record-completion: ${r.message ?? r.output}\n${L.slice(-1500)}`);
+  s1 = wtState(fx); r = await step(fx, 'record-completion');
+  expect(p, r.ok && /already in .*not drafted again/.test(r.output) && wtState(fx) === s1, `record-completion rerun: ${r.message ?? r.output}`);
+  // the blocked route after the archive: an unrelated dirty path refuses scope (stop); the action's own effects commit
+  const head = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+  writeFileSync(join(fx.wt, 'z.txt'), 'z\n');
+  r = goRoute('blocked');
+  expect(p, /^scope \(stop\): .*z\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `blocked after the archive with z.txt: ${r.error ?? r.output}`);
+  rmSync(join(fx.wt, 'z.txt'));
+  // the drafted completion entry is not the blocked route's: put the ledger back to its committed state plus nothing
+  writeFileSync(join(fx.wt, arch, 'ledger.md'), L.slice(0, L.lastIndexOf('\n---\n\nentry: 4')) + '\n');
+  r = goRoute('blocked');
+  const files = r.commit ? G(fx.wt, ['show', '--no-renames', '--name-only', '--format=', r.commit]).trim().split('\n').sort() : [];
+  expect(p, r.commit && files.includes('docs/index.md') && files.includes('openspec/specs/alpha/spec.md') && files.some(f => f.startsWith(`${arch}/`)) && files.includes(`openspec/changes/${fx.name}/proposal.md`) && /\nOsgk-From: change\.complete\nOsgk-Route: blocked\n/.test(G(fx.wt, ['log', '-1', '--format=%B', r.commit])) && G(fx.wt, ['status', '--porcelain']).trim() === '', `blocked after the archive: ${r.error ?? r.output} ${files.join(', ')}`);
+  // after the blocked commit the change is admitted as archived, and the steps rerun from the committed archive
+  const a = M.admitComplete({place: fx.place, name: fx.name, env});
+  expect(p, a.ok && a.archived, `admission after the blocked commit: ${a.message ?? 'ok'}`);
+  r = await step(fx, 'archive-change');
+  expect(p, r.ok && /already archived/.test(r.output), `archive-change after the blocked commit: ${r.message ?? r.output}`);
+  // resolve-before-archive with a mechanical correction: listed without --apply (nothing written), applied with it
+  const fr = build('cs-fix', {branch: {'openspec/changes/cs-fix/design.md': DESIGN, 'openspec/changes/cs-fix/tasks.md': '- [x] 1.1 Done. Proof: here.\n\n\n'}});
+  s1 = wtState(fr); r = await step(fr, 'resolve-before-archive');
+  expect(p, r.ok && /correction · formatting: blank lines at the end of a change file · openspec\/changes\/cs-fix\/tasks\.md: remove 2 bytes/.test(r.output) && /--step resolve-before-archive --apply/.test(r.output) && wtState(fr) === s1, `resolve-before-archive lists: ${r.message ?? r.output}`);
+  r = await step(fr, 'resolve-before-archive', {apply: true});
+  expect(p, r.ok && /applied 1 formatting correction; the rehearsal now: passed/.test(r.output) && readFileSync(join(fr.wt, 'openspec/changes/cs-fix/tasks.md'), 'utf8') === '- [x] 1.1 Done. Proof: here.\n', `resolve-before-archive --apply: ${r.message ?? r.output}`);
+  // the blocked route before the archive: the generic change commit of the change folder only
+  const fb = mk('cs-pre'), sb = await completeSession(fb, real);
+  AC.start({action: 'change.complete', slug: fb.name, cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []})}); await readCard(sb, 'change.complete');
+  writeFileSync(join(fb.wt, `openspec/changes/${fb.name}/notes.md`), 'n\n');
+  try { r = AC.route({action: 'change.complete', routeName: 'blocked', cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { r = {error: e.message}; }
+  const fbFiles = r.commit ? G(fb.wt, ['show', '--name-only', '--format=', r.commit]).trim() : '';
+  expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && !/not-built/.test(r.output) && /\nrun: review\.dispose · target change |start review\.dispose once the refusal is cleared/.test(r.output), `blocked before the archive (C6 D7: handed to review.dispose): ${r.error ?? r.output} [${fbFiles}]`);
+  // Governed cutover 9.2 (Change Review round 1, findings 3 and 4): a change that edits a rule has the entry files regenerated right after
+  // archive-change; the checked tree holds them, and no guard exempts them, so a later hand edit is stopped.
+  {
+    const E = await kmod('bin/lib/entry-files.mjs'), I = await kmod('bin/install.mjs'), kd = join(TMP, 'ef-kit');
+    mkdirSync(kd); G(kd, ['init', '-q', '-b', 'main']); I.install(kd);
+    const kit = {}, walkKit = (rel = '') => { for (const e of readdirSync(join(kd, rel), {withFileTypes: true})) { const r = rel ? `${rel}/${e.name}` : e.name; if (e.name === '.git') continue; if (e.isDirectory()) walkKit(r); else kit[r] = readFileSync(join(kd, r)); } };
+    walkKit();
+    const rule = kit['.openspec-kit/framework.md'].toString().replace('**One default route.**', '**One default route (edited).**');
+    const fe = build('cs-ef', {files: kit, branch: {'.openspec-kit/framework.md': rule}});
+    expect(p, E.checkEntryFiles({root: fe.wt}).status === 'ok', `the entry-file check before the archive: ${JSON.stringify(E.checkEntryFiles({root: fe.wt}))}`);
+    for (const id of ['ready-to-archive', 'resolve-before-archive']) { const x = await step(fe, id); expect(p, x.ok, `cs-ef ${id}: ${x.message ?? x.output}`); }
+    r = await step(fe, 'archive-change');
+    expect(p, r.ok && /entry files regenerated from the branch's kit: AGENTS\.md\./.test(r.output), `archive-change regenerates the rule block: ${r.message ?? r.output}`);
+    expect(p, /\(edited\)/.test(readFileSync(join(fe.wt, 'AGENTS.md'), 'utf8')) && E.checkEntryFiles({root: fe.wt}).status === 'ok', 'the regenerated block is not in the worktree, or the entry-file check refuses it');
+    expect(p, !S.ownDirtyPaths(fe.wt, fe.name).other.includes('AGENTS.md'), 'the blocked route counts the regenerated block as outside the action\'s effects');
+    r = await step(fe, 'archive-change');
+    expect(p, r.ok && /already archived/.test(r.output) && /entry files: already as the branch's kit renders them\./.test(r.output), `archive-change rerun: ${r.message ?? r.output}`);
+    r = await step(fe, 'links-and-integration-check');
+    expect(p, r.ok && S.checkedRecord(fe.wt, fe.name).ok, `links-and-integration-check on the regenerated tree: ${r.message ?? r.output}`);
+    const agents = readFileSync(join(fe.wt, 'AGENTS.md'), 'utf8');
+    writeFileSync(join(fe.wt, 'AGENTS.md'), `${agents}\nA hand edit outside the block.\n`);
+    const cr = S.checkedRecord(fe.wt, fe.name);
+    expect(p, !cr.ok && /AGENTS\.md/.test(cr.why) && S.ownDirtyPaths(fe.wt, fe.name).other.includes('AGENTS.md'), `a hand edit to AGENTS.md outside the block after the check is not stopped: ${JSON.stringify(cr)}`);
+    r = await step(fe, 'record-completion');
+    expect(p, r.code === 'step-order', `record-completion over a hand edit: ${r.message ?? r.output}`);
+    writeFileSync(join(fe.wt, 'AGENTS.md'), agents);
+    r = await step(fe, 'record-completion');
+    expect(p, r.ok && !/entry files/.test(r.output) && E.regenerateEntryFiles(fe.wt).changed.length === 0, `record-completion after the regeneration: ${r.message ?? r.output}`);
+  }
+  return p;
+});
+
+// ---- 11. integrate: the guards before any effect and the local-only path (design D4; Automated Evidence 1 case 3 and 2).
+// A completion commit with its archived ledger: the entry names the integrated tree checked before the ledger was written.
+function completionFx(name, {record = 'pre-integration check: pass on tree TREE', route = 'archived', extra = {}} = {}) {
+  const fx = scratch({name}), arch = ARCH(name);
+  const checkedTip = fx.commit(fx.wt, {[`${arch}/proposal.md`]: 'p\n', 'b.txt': 'b\n', ...extra}, 'archive');
+  const def = G(fx.repo, ['rev-parse', 'main']).trim(), checked = treeOf(fx.repo, checkedTip);
+  const entry = [`entry: 1`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', `route: ${route}`, '', '## Binding and checkpoints',
+    `Default tip read for the practice archive: ${def}; for the last pre-integration check: ${def}.`, '', '## Pre-integration check',
+    `Integrated tree ${checked} (checked tree ${checked}): ${record.replace('TREE', checked)}`, ''].join('\n');
+  const completion = fx.commit(fx.wt, {[`${arch}/ledger.md`]: entry}, 'completion');
+  return {...fx, def, checked, completion};
+}
+await group(11, 'integrate', async () => {
+  const p = [], I = await kmod('bin/lib/integrate.mjs');
+  const run = (fx, extra = {}) => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, ...extra});
+  const unchanged = async (what, fx, extra, code) => { const before = snapshot(fx.repo); const r = await run(fx, extra);
+    expect(p, r.status === 'stopped' && r.code === code, `${what}: expected ${code}, got ${r.status} ${r.code}: ${r.reason}`);
+    expect(p, snapshot(fx.repo) === before, `${what}: a checkout or ref changed on the refusal`); return r; };
+  // exact inputs refused before any effect
+  let fx = completionFx('in-exact');
+  await unchanged('a short completion id', fx, {completion: fx.completion.slice(0, 12)}, 'usage (retry-safe)');
+  await unchanged('a bad name', fx, {name: 'Bad Name'}, 'usage (retry-safe)');
+  // a moved source
+  fx.commit(fx.wt, {'late.txt': 'late\n'}, 'after the completion');
+  await unchanged('a source moved past the completion', fx, {}, 'source-moved (stop)');
+  // no check record: a failed record, and a route other than archived
+  await unchanged('a failed check record', completionFx('in-fail', {record: 'pre-integration check: fail on tree TREE'}), {}, 'no-check-record (stop)');
+  await unchanged('a pending route', completionFx('in-pend', {route: 'pending'}), {}, 'no-check-record (stop)');
+  // a scope difference: the completion commit changes a path outside the ledger after the check
+  fx = completionFx('in-scope');
+  fx.completion = fx.commit(fx.wt, {'z.txt': 'z\n'}, 'outside the ledger');
+  const sc = await unchanged('a tree differing outside the ledger', fx, {}, 'scope (stop)');
+  expect(p, /z\.txt/.test(sc.reason ?? ''), `the scope stop does not name z.txt: ${sc.reason}`);
+  // the entry files are not exempt (Change Review round 1, finding 4): a change to any of them after the check is a scope stop
+  for (const entryPath of ['AGENTS.md', 'osgk', '.pi/extensions/osgk-session.js']) {
+    fx = completionFx(`in-entry-${entryPath.length}`);
+    fx.completion = fx.commit(fx.wt, {[entryPath]: 'changed after the check\n'}, 'entry file after the check');
+    const es = await unchanged(`${entryPath} changed after the check`, fx, {}, 'scope (stop)');
+    expect(p, es.reason?.includes(entryPath), `the scope stop does not name ${entryPath}: ${es.reason}`);
+  }
+  // a moved default (drift) is not overwritten: nothing merged
+  fx = completionFx('in-moved');
+  const mainBefore = fx.commit(fx.repo, {'m.txt': 'm\n'}, 'default moves');
+  const mv = await unchanged('a moved default', fx, {}, 'default-moved (stop)');
+  expect(p, G(fx.repo, ['rev-parse', 'main']).trim() === mainBefore && /links-and-integration-check/.test(mv.reason ?? ''), `the moved default was overwritten, or the steps are not named: ${mv.reason}`);
+  // a dirty primary checkout holding the default: stops with nothing merged
+  fx = completionFx('in-dirty');
+  writeFileSync(join(fx.repo, 'a.txt'), 'dirty\n');
+  await unchanged('a dirty primary default', fx, {}, 'primary-dirty (stop)');
+  // a publishing policy with an unreachable remote stops with nothing merged (the publishing path is group 19's)
+  fx = completionFx('in-pub');
+  G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'none.git')]); writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n'); G(fx.repo, ['add', 'AGENTS.md']); G(fx.repo, ['commit', '-qm', 'policy']);
+  fx.def = G(fx.repo, ['rev-parse', 'main']).trim();
+  await unchanged('a publishing policy with an unreachable remote', fx, {}, 'error (stop)');
+  // a clean primary default advanced: the merge has the parents default then completion, the primary is fast-forwarded,
+  // every other checkout is unchanged, and branch-cleanup is the stub
+  fx = completionFx('in-ok');
+  const before = JSON.parse(snapshot(fx.repo)), r = await run(fx, {cleanup: I.cleanupStub}), after = JSON.parse(snapshot(fx.repo));
+  const merge = G(fx.repo, ['rev-parse', 'main']).trim(), parents = G(fx.repo, ['rev-list', '--parents', '-n', '1', merge]).trim().split(' ').slice(1);
+  expect(p, r.status === 'integrated' && r.merge === merge && parents.join(' ') === `${fx.def} ${fx.completion}` && r.moved === 'ff-only' && r.mode === 'local-only', `local-only integration: ${JSON.stringify(r)}`);
+  expect(p, r.cleanup?.status === 'not run' && r.publication === 'none (local-only)', `cleanup stub or publication: ${JSON.stringify(r.cleanup)} ${r.publication}`);
+  for (const c of before.checkouts) { const a = after.checkouts.find(x => x.w === c.w);
+    if (c.w === fx.repo) expect(p, a.head === merge && a.status === '', `the clean primary was not fast-forwarded: ${a.head}`);
+    else expect(p, a.head === c.head && a.index === c.index && a.status === c.status, `checkout ${c.w} changed`); }
+  expect(p, r.paths.includes(`${ARCH('in-ok')}/ledger.md`) && r.paths.includes('b.txt'), `integrate-paths' paths not reported: ${r.paths}`);
+  // the idempotent repeat: already integrated, nothing moves
+  const s2 = snapshot(fx.repo), again = await run(fx, {cleanup: I.cleanupStub});
+  expect(p, again.status === 'already-integrated' && snapshot(fx.repo) === s2, `the repeat: ${again.status} ${again.reason}`);
+  // the local-only merge when no checkout holds the default: update-ref with the old value
+  const fr = completionFx('in-ref'); G(fr.repo, ['checkout', '-q', '--detach']);
+  const r3 = I.localIntegrate({repo: fr.repo, defaultBranch: 'main', completion: fr.completion, expectedDefault: fr.def});
+  expect(p, r3.status === 'integrated' && r3.moved === 'update-ref' && G(fr.repo, ['rev-parse', 'main']).trim() === r3.merge && G(fr.repo, ['rev-parse', 'HEAD']).trim() === fr.def, `update-ref when no checkout holds the default: ${JSON.stringify(r3)}`);
+  // the command: exit codes and the refusal format
+  const c = nodeRun('bin/integrate.mjs', ['in-ok', '--completion', fx.completion, '--repo', fx.repo]);
+  expect(p, c.status === 0 && /integrate: already-integrated/.test(c.out) && /- change\/in-ok at [0-9a-f]{9} · worktree .*: removed, removed on the operation's own release/.test(c.out) && Gsoft(fx.repo, ['rev-parse', '-q', '--verify', 'refs/heads/change/in-ok']) === null, `the command's repeat, with the operation's cleanup: ${c.status} ${c.out}${c.err}`);
+  const c2 = nodeRun('bin/integrate.mjs', ['in-ok', '--completion', fx.completion, '--repo', fx.repo]);
+  expect(p, c2.status === 0 && /integrate: already-integrated/.test(c2.out), `a repeat after the branch is gone: ${c2.status} ${c2.out}`);
+  const u = nodeRun('bin/integrate.mjs', ['in-ref']);
+  expect(p, u.status === 2, `no --completion is a usage error: ${u.status}`);
+  return p;
+});
+
+// A commit onto `ideas` without a checkout (a temporary index), for the follow-up fixtures.
+function commitIdeas(repo, files, message = 'ideas') {
+  const idx = join(TMP, `idx-${Date.now()}-${Math.random().toString(36).slice(2)}`), env = {...process.env, GIT_INDEX_FILE: idx};
+  let old = null; try { old = execFileSync('git', ['-C', repo, 'rev-parse', '-q', '--verify', 'refs/heads/ideas'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); } catch { /* none */ }
+  const g = (args, input) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env, input}).trim();
+  if (old) g(['read-tree', old]); else g(['read-tree', '--empty']);
+  for (const [path, text] of Object.entries(files)) g(['update-index', '--add', '--cacheinfo', `100644,${g(['hash-object', '-w', '--stdin'], text)},${path}`]);
+  const c = g(['commit-tree', g(['write-tree']), ...(old ? ['-p', old] : []), '-m', message]);
+  g(['update-ref', 'refs/heads/ideas', c]); rmSync(idx, {force: true}); return c;
+}
+const FU = (id, name, status) => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nchange: ${name}\naction: review.delivery\nroute: findings\ndate: 2026-11-24\nsession: s\nsource: s\npurpose: p\nauthority: the owner said so\nbase: abc1234\nsummary: ${id}\nfor: change ${name}\nstatus: ${status}\nnote: \n\n## Primary target\nx\n`;
+
+// ---- 12. change.complete's archived and not accepted routes (design D1, D3, D4).
+await group(12, 'change.complete archived and not accepted routes', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!(await kmod('bin/lib/complete-route.mjs'))) { pending.push('change.complete archived route: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const fx = build('ca-ok', {branch: {'openspec/changes/ca-ok/design.md': DESIGN}});
+  const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  const s = await completeSession(fx, real);
+  AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
+  // K2 D9 migration: the archived route runs in a worker session and not accepted in the planner session. The session's card is
+  // read as a planner (a worker starts only after the yes, and these cases test the route's own refusals before it), then its
+  // stored profile is switched for each route.
+  const SAd = await kmod('bin/lib/session-adapter.mjs'), rqd = SAd.requestDir(s.me.reference, s.env);
+  const asProfile = pr => { for (const sf of [s.env.PI_SESSION_FILE, ...readdirSync(rqd).filter(x => /^\d+\.json$/.test(x)).map(x => join(rqd, x))]) writeFileSync(sf, readFileSync(sf, 'utf8').replace(/"profile":"(planner|worker)"/g, `"profile":"${pr}"`)); };
+  asProfile('worker');
+  const go = (name, find = () => ({planner: null, sessions: []})) => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fx.wt, env: s.env, me: s.me, find, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  // every refusal leaves HEAD, the index, the refs and the session log unchanged (D11; Change Review round 1, RF1)
+  const logOf = sx => readFileSync(sx.env.PI_SESSION_FILE, 'utf8');
+  const refused = (re, what, {g = go, f = fx, sx = s} = {}) => { const b = snapshot(f.repo), l = logOf(sx), r = g('archived');
+    expect(p, re.test(r.error ?? '') && snapshot(f.repo) === b && logOf(sx) === l, `${what}: ${r.error ?? r.output}`); return r; };
+  // no-acceptance (FI2): no acceptance entry; an approved: no entry; a yes naming another delivery commit; a yes before a later
+  // not accepted. The yes that names the admitted delivery commit, last, admits.
+  const L0 = join(fx.wt, 'openspec/changes/ca-ok/ledger.md'), accE = (n, approved, commit) => `\n---\n\n${hd(n, 'acceptance', 'change.complete', approved === 'yes' ? 'archived' : 'not accepted', `of: 3\napproved: ${approved}\nrealized: not asked\n`).replace('NAME', 'ca-ok')}\n## Accepted\n1. ${approved === 'yes' ? 'accepted' : 'not accepted'}.\n\n## Delivery commit\n${commit}, entry 3.\n\n## Approval\n${approved}.\n\n## Realized\nnot asked.\n`;
+  refused(/^no-acceptance \(retry-safe\): .*delivery commit/, 'archived with no acceptance entry');
+  appendFileSync(L0, accE(4, 'no', fx.delivery)); refused(/^no-acceptance \(retry-safe\)/, 'archived over an approved: no entry');
+  appendFileSync(L0, accE(5, 'yes', 'f'.repeat(40))); refused(/^no-acceptance \(retry-safe\)/, 'archived with a yes naming another delivery commit');
+  appendFileSync(L0, accE(6, 'yes', fx.delivery) + accE(7, 'no', fx.delivery)); refused(/^no-acceptance \(retry-safe\)/, 'archived with a yes before a later not accepted');
+  appendFileSync(L0, accE(8, 'yes', fx.delivery.slice(0, 9))); fx.commit(fx.wt, {}, 'test: the acceptance entries');
+  // not accepted with no drafted review entry: no-open-line, nothing committed
+  asProfile('planner'); let head = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r = go('not accepted');
+  expect(p, /no-open-line \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `not accepted without an open line: ${r.error ?? r.output}`);
+  asProfile('worker');
+  // archived before the archive: step-order
+  refused(/^step-order/, 'archived before the archive');
+  for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check']) { const x = await step(id); expect(p, x.ok, `${id}: ${x.message ?? x.refused}`); }
+  // no drafted completion entry: no-check-record
+  refused(/^no-check-record \(retry-safe\)/, 'archived before record-completion');
+  const rc = await step('record-completion'); expect(p, rc.ok && /^authority: the owner's yes recorded in acceptance entry 8$/m.test(rc.output ?? ''), `record-completion cites the yes for the delivery: ${rc.message ?? rc.output}`);
+  // scope: a path outside the ledger
+  writeFileSync(join(fx.wt, 'z.txt'), 'z\n'); refused(/^scope \(stop\): .*z\.txt/, 'archived with z.txt');
+  rmSync(join(fx.wt, 'z.txt'));
+  // primary-dirty under local-only
+  const tracked = G(fx.repo, ['ls-files']).trim().split('\n')[0], keep = readFileSync(join(fx.repo, tracked), 'utf8');
+  writeFileSync(join(fx.repo, tracked), keep + 'dirt\n'); refused(/^primary-dirty \(stop\)/, 'archived with a dirty primary');
+  writeFileSync(join(fx.repo, tracked), keep);
+  // follow-up-open: an open follow-up for the change, committed on ideas
+  const FID = '2026-11-24-ca-fu', FP = `follow-ups/${FID}.md`; commitIdeas(fx.repo, {[FP]: FU(FID, fx.name, 'open')});
+  refused(new RegExp(`^follow-up-open \\(stop\\): ${FID} \\(open, for the change\\).*--route blocked`), 'follow-up-open');
+  // the owner's answer, drafted in the worktree by this session
+  const answer = () => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...s.env, PI_SESSION_ID: s.me.reference}, cwd: fx.wt});
+  let a = answer(); expect(p, a.status === 0, `follow-up done: ${a.err}`);
+  // target-busy: a live process holds the completion lock
+  const TL = await kmod('bin/lib/target-lock.mjs'), lock = TL.lockPath(fx.repo, `change ${fx.name}#complete`, s.env);
+  mkdirSync(lock, {recursive: true}); writeFileSync(join(lock, 'owner.json'), JSON.stringify({pid: process.pid, reference: 'other', time: new Date().toISOString(), token: 't'}));
+  s.env.OSGK_LOCK_WAIT_MS = '200'; refused(/^target-busy \(retry-safe\)/, 'target-busy'); delete s.env.OSGK_LOCK_WAIT_MS; rmSync(lock, {recursive: true, force: true});
+  // follow-up-moved: the file changed on ideas after the draft; the completion commit is kept
+  commitIdeas(fx.repo, {[FP]: FU(FID, fx.name, 'open').replace('summary: ', 'summary: moved ')});
+  r = go('archived');
+  const made = r.commit;
+  expect(p, made && r.exit === 1 && /follow-up-moved/.test(r.output ?? '') && /completion commit .* is kept/.test(r.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === made && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `follow-up-moved: ${r.error ?? r.output}`);
+  refused(/^follow-up-moved \(retry-safe\)/, 'follow-up-moved re-run');
+  rmSync(join(fx.wt, FP)); a = answer(); expect(p, a.status === 0, `follow-up done again: ${a.err}`);
+  // the re-run: no second commit; the answer onto ideas, then integrate. The planner lookup fails once the change is
+  // integrated (as from a worktree the cleanup removed): the route reads the planner before the integration
+  const plannerFind = () => { if (Gsoft(fx.repo, ['merge-base', '--is-ancestor', `refs/heads/change/${fx.name}`, 'main']) !== null) throw new Error('the place is gone'); return {planner: 'pl-ca-ok', sessions: []}; };
+  r = go('archived', plannerFind);
+  const msg = made ? G(fx.wt, ['log', '-1', '--format=%B', made]) : '';
+  expect(p, !r.commit && /no second commit/.test(r.output ?? '') && /^status: done$/m.test(G(fx.repo, ['show', `ideas:${FP}`])) && /ideas: committed/.test(r.output ?? ''), `the answer on ideas after the re-run: ${r.error ?? r.output}`);
+  r = {...r, commit: made};
+  expect(p, r.commit && r.exit === 0 && /\nOsgk-From: change\.complete\nOsgk-Route: archived\n/.test(msg) && /Osgk-Target: change\/ca-ok/.test(msg) && r.integrate?.status === 'integrated' && Gsoft(fx.repo, ['merge-base', '--is-ancestor', r.commit, 'main']) !== null && G(fx.wt, ['status', '--porcelain', '--', '.', ':(exclude)follow-ups']).trim() === '', `archived: ${r.error ?? r.output}`);
+  // cleanup after the integration: the change's worktree is the completing session's place, so it is kept with D5's line
+  expect(p, /- change\/ca-ok at [0-9a-f]{9} · worktree .*: kept, kept: this session runs in it; close it, then answer `remove worktree / .test(r.output ?? '') && existsSync(fx.wt) && /^sessions closed: none$/m.test(r.output ?? '') && /^the planner session pl-ca-ok: recommendation: close it once this cleanup has reported/m.test(r.output ?? '') && /^cleanup list \(osgk cleanup list --for ca-ok\):$/m.test(r.output ?? ''), `cleanup in the route's report: ${r.output}`);
+  // a re-run makes no second commit
+  const tip = G(fx.wt, ['rev-parse', 'HEAD']).trim(), r2 = go('archived');
+  expect(p, !r2.commit && /no second commit/.test(r2.output ?? '') && /already-integrated/.test(r2.output ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip, `archived re-run: ${r2.error ?? r2.output}`);
+  // not accepted: the acceptance entry and a review entry with an open line commit; the route hands to review.dispose
+  const fn = build('ca-na', {branch: {'openspec/changes/ca-na/design.md': DESIGN}}), sn = await completeSession(fn, real);
+  AC.start({action: 'change.complete', slug: fn.name, cwd: fn.wt, env: sn.env, me: sn.me, find: () => ({planner: null, sessions: []})}); await readCard(sn, 'change.complete');
+  const goN = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fn.wt, env: sn.env, me: sn.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  const NL = join(fn.wt, 'openspec/changes/ca-na/ledger.md'), hdN = (n, kind, extra) => hd(n, kind, 'change.complete', 'pending', extra).replace('NAME', 'ca-na');
+  appendFileSync(NL, `\n---\n\n${hdN(4, 'acceptance', 'of: 3\napproved: no\nrealized: not asked\n')}\n## Accepted\n1. not accepted: b.txt is wrong.\n\n## Delivery commit\n${fn.delivery}, entry 3.\n\n## Approval\nno.\n\n## Realized\nnot asked.\n`);
+  const reviewN = result => `\n---\n\n${hdN(5, 'review', `subject: implementation\ncoverage: bounded\nrigor: Verification\nresult: open\nof: 4\n`)}\n## Coverage and rigor\nr\n\n## Isolation\nnone\n\n## Lines\n\n### acceptance · item 1\nof: entry 4\n- **Result**: ${result}\n\n## Limitations\nnone\n`;
+  const headN = G(fn.wt, ['rev-parse', 'HEAD']).trim(), withAcc = readFileSync(NL, 'utf8');
+  appendFileSync(NL, reviewN('pass')); r = goN('not accepted');
+  expect(p, /^no-open-line \(retry-safe\): .*has no line whose Result is open/.test(r.error ?? '') && G(fn.wt, ['rev-parse', 'HEAD']).trim() === headN, `not accepted with no open line: ${r.error ?? r.output}`);
+  // a Result line without the leading "- ": review.dispose would see no open line, so the route refuses it (run (d), live)
+  writeFileSync(NL, withAcc + reviewN('open: b.txt is wrong.').replace('- **Result**: open', '**Result**: open')); r = goN('not accepted');
+  expect(p, /^no-open-line \(retry-safe\): .*has no line whose Result is open/.test(r.error ?? '') && G(fn.wt, ['rev-parse', 'HEAD']).trim() === headN, `not accepted with a Result line review.dispose cannot read: ${r.error ?? r.output}`);
+  writeFileSync(NL, withAcc + reviewN('`open`: b.txt is wrong; remedy: fix it.')); r = goN('not accepted');
+  const nm = r.commit ? G(fn.wt, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && /\nOsgk-From: change\.complete\nOsgk-Route: not accepted\n/.test(nm) && /review\.dispose/.test(r.output ?? ''), `not accepted: ${r.error ?? r.output}`);
+  // a moved default: the completion commit is made and integrate stops; the re-run names the steps to the successor commit
+  const fm = build('ca-mv', {branch: {'openspec/changes/ca-mv/design.md': DESIGN}}), sm = await completeSession(fm, real, 'worker');   // K2 D9 migration: a worker, after the yes
+  const stepM = async id => { const a = M.admitComplete({place: fm.place, name: fm.name, env}); return a.ok ? await S.runStep({ad: a, repo: fm.repo, name: fm.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  const goM = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+  appendFileSync(join(fm.wt, 'openspec/changes/ca-mv/ledger.md'), accE(4, 'yes', fm.delivery).replace(/ca-ok/g, 'ca-mv')); fm.commit(fm.wt, {}, 'test: the owner\'s yes');
+  AC.start({action: 'change.complete', slug: fm.name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []})}); await readCard(sm, 'change.complete');
+  for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await stepM(id); expect(p, x.ok, `ca-mv ${id}: ${x.message ?? x.refused}`); }
+  fm.commit(fm.repo, {'m.txt': 'm\n'}, 'the default moves');
+  r = goM('archived'); const first = r.commit;
+  expect(p, first && r.exit === 1 && /integration stopped \(default-moved/.test(r.output ?? ''), `archived on a moved default: ${r.error ?? r.output}`);
+  refused(/^default-moved \(stop\): .*--step links-and-integration-check.*--step record-completion/, 'the re-run on a moved default', {g: goM, f: fm, sx: sm});
+  for (const id of ['links-and-integration-check', 'record-completion']) { const x = await stepM(id); expect(p, x.ok, `ca-mv ${id} again: ${x.message ?? x.refused}`); }
+  // the realized disposition for a last sequence item, drafted by this session in the idea ledger, goes onto ideas
+  mkdirSync(join(fm.wt, 'ideas/one'), {recursive: true});
+  const w = nodeRun('bin/record.mjs', ['write', '--file', join(fm.wt, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'the idea is realized', '--outcome', 'realized', '--target', `change ca-mv @ ${first.slice(0, 9)}`, '--source', 's', '--purpose', 'p', '--authority', 'the owner: realized', '--json'], {env: sm.env, cwd: fm.wt});
+  const IL = join(fm.wt, 'ideas/one/ledger.md');
+  if (existsSync(IL)) writeFileSync(IL, readFileSync(IL, 'utf8').replace(/^## Why\n/m, '## Why\nThe objective is realized.\n').replace(/^## Other open items\n/m, '## Other open items\nnone\n'));
+  expect(p, w.status === 0, `the realized disposition draft: ${w.err}${w.out}`);
+  r = goM('archived');
+  const disp = Gsoft(fm.repo, ['show', 'ideas:ideas/one/ledger.md']) ?? '';
+  expect(p, /^outcome: realized$/m.test(disp) && /^action: change\.complete$/m.test(disp) && /^route: archived$/m.test(disp) && /ideas: committed .*ideas\/one\/ledger\.md/.test(r.output ?? ''), `the realized disposition on ideas: ${r.error ?? r.output}\n${disp.slice(0, 600)}`);
+  expect(p, r.commit && r.commit !== first && r.exit === 0 && r.integrate?.status === 'integrated' && G(fm.wt, ['rev-parse', `${r.commit}^`]).trim() === first, `the successor completion commit: ${r.error ?? r.output}`);
+  return p;
+});
+
+// ---- 13. branch-cleanup: the ported Git guards, the two releases and the session guard (design D5; Automated Evidence 2).
+await group(13, 'branch-cleanup', async () => {
+  const p = [], B = await kmod('bin/lib/branch-cleanup.mjs');
+  if (!B) { pending.push('branch-cleanup: not built yet'); return p; }
+  // a merged change branch with its worktree
+  const merged = (name, o = {}) => { const fx = scratch({name}); fx.commit(fx.wt, {[`${name}.txt`]: 'x\n'}, 'work'); G(fx.repo, ['merge', '-q', '--ff-only', `change/${name}`]); fx.def = G(fx.repo, ['rev-parse', 'main']).trim(); return fx; };
+  const fake = (list = [], closeR = 'closed', onClose = null) => { const closed = []; return {closed, inPlace: () => list, close: ref => { closed.push(ref); onClose?.(); return {result: closeR}; }}; };
+  const run = (fx, o = {}) => B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', operation: {branch: `change/${fx.name}`}, sessions: fake(), ...o});
+  const cand = (r, b) => r.candidates.find(c => c.branch === b) ?? {};
+  const exists = (fx, ref) => Gsoft(fx.repo, ['rev-parse', '-q', '--verify', ref]) !== null;
+  // the operation's own release: a finished session of the change there is closed, then the worktree and branch go
+  let fx = merged('bc-ok'), sess = fake([{reference: 'w1', state: 'idle', profile: 'worker', label: {target: 'change bc-ok'}}]);
+  G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'nowhere.git')]);
+  let r = run(fx, {sessions: sess});
+  expect(p, r.status === 'assessed' && cand(r, 'change/bc-ok').result === 'removed' && !existsSync(fx.wt) && !exists(fx, 'refs/heads/change/bc-ok') && sess.closed.join() === 'w1' && r.closed.join() === 'w1', `the operation's release with a remote that local-only never queries: ${JSON.stringify(r).slice(0, 700)}`);
+  // a session still in a turn keeps the worktree
+  fx = merged('bc-run'); sess = fake([{reference: 'w2', state: 'running', profile: 'worker', label: {target: 'change bc-run'}}]); r = run(fx, {sessions: sess});
+  expect(p, cand(r, 'change/bc-run').result === 'kept' && /w2 is still in a turn/.test(cand(r, 'change/bc-run').reason) && existsSync(fx.wt) && !sess.closed.length, `a session in a turn: ${JSON.stringify(cand(r, 'change/bc-run'))}`);
+  // a session of another target there keeps it; the planner there keeps it
+  fx = merged('bc-oth'); r = run(fx, {sessions: fake([{reference: 'o1', state: 'idle', profile: 'worker', label: {target: 'idea other'}}])});
+  expect(p, /o1 of idea other is open there/.test(cand(r, 'change/bc-oth').reason) && existsSync(fx.wt), `another target's session: ${cand(r, 'change/bc-oth').reason}`);
+  // the completing session's own place: kept with D5's line
+  fx = merged('bc-own'); r = run(fx, {protectedPaths: [fx.wt]});
+  expect(p, cand(r, 'change/bc-own').reason === `kept: this session runs in it; close it, then answer \`remove worktree ${realpathSync(fx.wt)}\`` && existsSync(fx.wt) && exists(fx, 'refs/heads/change/bc-own'), `the completing session's place: ${cand(r, 'change/bc-own').reason}`);
+  // D5 safeguard 4, run from the worktree: the session's place (its session header, the primary checkout) is what is protected;
+  // with startup false the command's own checkout (the worktree) is not, so the operation's worktree goes; with it, it stays
+  const back = process.cwd();
+  for (const [startup, gone] of [[false, true], [true, false]]) {
+    fx = merged(`bc-sp-${startup}`); process.chdir(fx.wt);
+    try { r = run(fx, {protectedPaths: [fx.repo], startup}); } finally { process.chdir(back); }
+    expect(p, existsSync(fx.wt) === !gone && (cand(r, `change/bc-sp-${startup}`).result === 'removed') === gone, `run from the worktree, startup ${startup}: ${JSON.stringify(cand(r, `change/bc-sp-${startup}`))}`);
+  }
+  // the session's place comes from its session file header; no readable file gives none
+  { const d = join(TMP, 'sp-header'); mkdirSync(d, {recursive: true}); writeFileSync(join(d, 's.jsonl'), JSON.stringify({type: 'session', cwd: '/some/primary'}) + '\n');
+    expect(p, CR.sessionPlace({file: join(d, 's.jsonl')}) === '/some/primary' && CR.sessionPlace({file: join(d, 'none.jsonl')}) === null && CR.sessionPlace(null) === null, 'sessionPlace does not read the header cwd'); }
+  fx = merged('bc-me'); r = run(fx, {me: 'me1', sessions: fake([{reference: 'me1', state: 'running', profile: 'planner', label: {target: 'change bc-me'}}])});
+  expect(p, /^kept: this session runs in it/.test(cand(r, 'change/bc-me').reason), `the completing session found there: ${cand(r, 'change/bc-me').reason}`);
+  // an ignored follow-up draft keeps the worktree and is reported by its path
+  fx = merged('bc-draft'); appendFileSync(join(fx.repo, '.git/info/exclude'), 'follow-ups/\n');
+  mkdirSync(join(fx.wt, 'follow-ups'), {recursive: true}); writeFileSync(join(fx.wt, 'follow-ups/2026-11-24-x.md'), 'draft\n');
+  r = run(fx);
+  expect(p, cand(r, 'change/bc-draft').reason === 'kept: it holds a draft not committed on ideas: follow-ups/2026-11-24-x.md' && existsSync(join(fx.wt, 'follow-ups/2026-11-24-x.md')), `an ignored draft: ${cand(r, 'change/bc-draft').reason}`);
+  // a dirty worktree, and an unmerged branch (listed, never removed)
+  fx = merged('bc-dirty'); writeFileSync(join(fx.wt, 'bc-dirty.txt'), 'changed\n'); r = run(fx);
+  expect(p, cand(r, 'change/bc-dirty').reason === 'dirty or recovery files present' && existsSync(fx.wt), `a dirty worktree: ${cand(r, 'change/bc-dirty').reason}`);
+  fx = scratch({name: 'bc-un'}); fx.commit(fx.wt, {'u.txt': 'u\n'}, 'unmerged'); r = run(fx);
+  expect(p, cand(r, 'change/bc-un').reason === 'unmerged: listed, never removed' && exists(fx, 'refs/heads/change/bc-un'), `an unmerged branch: ${cand(r, 'change/bc-un').reason}`);
+  // a ref that moves at the removal boundary is kept (it moves while the finished session is closed)
+  fx = merged('bc-move'); const tipBefore = G(fx.repo, ['rev-parse', 'change/bc-move']).trim();
+  r = run(fx, {sessions: fake([{reference: 'w3', state: 'idle', profile: 'worker', label: {target: 'change bc-move'}}], 'closed', () => G(fx.repo, ['update-ref', 'refs/heads/change/bc-move', G(fx.repo, ['commit-tree', `${tipBefore}^{tree}`, '-p', tipBefore, '-m', 'late'], {env: GENV}).trim()]))});
+  expect(p, cand(r, 'change/bc-move').reason === 'facts changed before removal' && existsSync(fx.wt), `a ref moved at the boundary: ${cand(r, 'change/bc-move').reason}`);
+  // the owner's release names a branch exactly; another merged branch is only listed; a family adds eligibility only
+  fx = merged('bc-owner'); G(fx.repo, ['branch', 'job/one', 'main']); G(fx.repo, ['branch', 'change/bc-owner2', 'main']);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-owner2 please', sessions: fake()});
+  expect(p, cand(r, 'change/bc-owner2').result === 'removed' && cand(r, 'change/bc-owner').result === 'kept' && /no release names it/.test(cand(r, 'change/bc-owner').reason) && !cand(r, 'job/one').branch, `the owner's release: ${JSON.stringify(r.candidates)}`);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['job/'], sessions: fake()});
+  expect(p, cand(r, 'job/one').result === 'kept' && exists(fx, 'refs/heads/job/one'), `a family adds eligibility only: ${JSON.stringify(cand(r, 'job/one'))}`);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['archive/'], sessions: fake()});
+  expect(p, r.status === 'stopped' && /archive\/ is refused/.test(r.reason), `an archive/ family: ${r.reason}`);
+  // the inventory changes nothing; the published mode stops until task 10.1; the CLI
+  const snap = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, dryRun: true, ownerWords: 'change/bc-owner', sessions: fake()});
+  expect(p, r.status === 'assessed' && snapshot(fx.repo) === snap && cand(r, 'change/bc-owner').reason === 'inventory only', `the inventory: ${JSON.stringify(r).slice(0, 400)}`);
+  const c = nodeRun('bin/branch-cleanup.mjs', ['--dry-run', '--repo', fx.repo]);
+  expect(p, c.status === 0 && /branch-cleanup: assessed \(inventory\)/.test(c.out) && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.out}${c.err}`);
+  // the startup checkout is never erased: the command run from inside the released worktree keeps it
+  const su = merged('bc-start'), sc = nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--release', 'remove change/bc-start', '--json'], {cwd: su.wt, env: {PASEO_BIN: '/bin/false'}});
+  const sr = (() => { try { return JSON.parse(sc.out); } catch { return {candidates: []}; } })();
+  expect(p, /^kept: this session runs in it/.test(cand(sr, 'change/bc-start').reason ?? '') && existsSync(su.wt) && exists(su, 'refs/heads/change/bc-start'), `the startup checkout: ${sc.status} ${sc.out.slice(0, 400)}${sc.err.slice(0, 300)}`);
+  // the withdrawn-change branch (task 10.2, D5): force-deleted only with the change archived on the default, and only after
+  // archive/change/<name> is made and verified at the observed tip; otherwise kept
+  const withdrawn = (name, archived) => { const fx = scratch({name}); const tip = fx.commit(fx.wt, {[`${name}.txt`]: 'unmerged\n'}, 'work');
+    if (archived) fx.commit(fx.repo, {[`openspec/changes/archive/2026-11-24-${name}/proposal.md`]: 'withdrawn\n'}, 'withdraw');
+    return {...fx, tip}; };
+  fx = withdrawn('bc-wd', true);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd').result === 'removed' && cand(r, 'change/bc-wd').archive === 'archive/change/bc-wd' && !exists(fx, 'refs/heads/change/bc-wd') && G(fx.repo, ['rev-parse', 'refs/heads/archive/change/bc-wd']).trim() === fx.tip && !existsSync(fx.wt),
+    `withdrawn: ${JSON.stringify(cand(r, 'change/bc-wd'))}`);
+  // FI4: while a remote holds change/<name>, the withdrawn branch refuses published-branch (stop) and removes nothing
+  fx = withdrawn('bc-wd-pub', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    const snapP = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pub', sessions: fake()});
+    expect(p, cand(r, 'change/bc-wd-pub').result === 'kept' && /^published-branch \(stop\): remote origin holds change\/bc-wd-pub/.test(cand(r, 'change/bc-wd-pub').reason) && snapshot(fx.repo) === snapP && existsSync(fx.wt) && G(bare, ['rev-parse', 'refs/heads/change/bc-wd-pub']).trim() === fx.tip,
+      `a published withdrawn branch: ${JSON.stringify(cand(r, 'change/bc-wd-pub'))}`); }
+  // C7a D11 (Automated Evidence 11): the published mode with a local bare remote
+  const lsr = (bare, ref) => (Gsoft(bare, ['rev-parse', '-q', '--verify', ref]) ?? '').trim();
+  const pubRun = (fx, o = {}) => B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', operation: {branch: `change/${fx.name}`}, sessions: fake(), ...o});
+  fx = merged('bc-pm'); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    r = pubRun(fx); const c1 = cand(r, 'change/bc-pm');
+    expect(p, r.mode === 'published' && c1.result === 'removed' && c1.remote?.[0]?.result === 'deleted' && lsr(bare, 'refs/heads/change/bc-pm') === '' && !exists(fx, 'refs/heads/change/bc-pm') && /deleted and read back absent with git ls-remote/.test(c1.remote[0].reason), `a merged remote branch is deleted and read back: ${JSON.stringify(c1)}`); }
+  fx = merged('bc-pk'); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    const old = G(bare, ['rev-parse', 'refs/heads/main~1']).trim(); G(bare, ['update-ref', 'refs/heads/main', old]);
+    r = pubRun(fx); const c2 = cand(r, 'change/bc-pk');
+    expect(p, c2.remote?.[0]?.result === 'kept' && /is not in origin\/main/.test(c2.remote[0].reason) && lsr(bare, 'refs/heads/change/bc-pk') === fx.def, `a remote tip not in the remote default is kept and reported: ${JSON.stringify(c2)}`); }
+  fx = merged('bc-pu'); G(fx.repo, ['remote', 'add', 'origin', join(fx.dir, 'nowhere.git')]);
+  r = pubRun(fx); { const c3 = cand(r, 'change/bc-pu');
+    expect(p, c3.remote?.[0]?.result === 'unreachable' && /nothing remote was removed/.test(c3.remote[0].reason), `an unreachable remote removes nothing remote and is reported: ${JSON.stringify(c3)}`); }
+  fx = withdrawn('bc-wd-pb', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pb', sessions: fake()}); const c4 = cand(r, 'change/bc-wd-pb');
+    expect(p, c4.result === 'removed' && lsr(bare, 'refs/heads/archive/change/bc-wd-pb') === fx.tip && lsr(bare, 'refs/heads/change/bc-wd-pb') === '' && !exists(fx, 'refs/heads/change/bc-wd-pb') && c4.remote?.[0]?.result === 'published', `a withdrawn change's archive branch is published and read back before the remote branch goes: ${JSON.stringify(c4)}`); }
+  fx = withdrawn('bc-wd-pf', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(bare, 'hooks', 'pre-receive'), '#!/bin/sh\nwhile read o n r; do case "$r" in refs/heads/archive/*) exit 1;; esac; done\n', {mode: 0o755});
+    const snapW = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pf', sessions: fake()}); const c5 = cand(r, 'change/bc-wd-pf');
+    expect(p, c5.result === 'kept' && lsr(bare, 'refs/heads/change/bc-wd-pf') === fx.tip && lsr(bare, 'refs/heads/archive/change/bc-wd-pf') === '' && exists(fx, 'refs/heads/change/bc-wd-pf') && existsSync(fx.wt), `a failed archive publication stops before any deletion: ${JSON.stringify(c5)}`); }
+  fx = withdrawn('bc-wd-no', false);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-no', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-no').result === 'kept' && /not at its archive location/.test(cand(r, 'change/bc-wd-no').reason) && exists(fx, 'refs/heads/change/bc-wd-no') && !exists(fx, 'refs/heads/archive/change/bc-wd-no') && existsSync(fx.wt),
+    `not archived: ${JSON.stringify(cand(r, 'change/bc-wd-no'))}`);
+  fx = withdrawn('bc-wd-nr', true);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-nr').result === 'kept' && exists(fx, 'refs/heads/change/bc-wd-nr') && !exists(fx, 'refs/heads/archive/change/bc-wd-nr'), `no release: ${JSON.stringify(cand(r, 'change/bc-wd-nr'))}`);
+  fx = withdrawn('bc-wd-ex', true); G(fx.repo, ['branch', 'archive/change/bc-wd-ex', 'main']);
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-ex', sessions: fake()});
+  expect(p, cand(r, 'change/bc-wd-ex').result === 'kept' && /exists at .*not the observed tip/.test(cand(r, 'change/bc-wd-ex').reason) && exists(fx, 'refs/heads/change/bc-wd-ex'), `an archive branch at another tip: ${JSON.stringify(cand(r, 'change/bc-wd-ex'))}`);
+  return p;
+});
+
+// ---- 14. osgk cleanup list: read-only, the four kinds of leftover, each with a recommendation and the applying command
+// (design D5; Automated Evidence 5).
+await group(14, 'cleanup list', async () => {
+  const p = [], L = await kmod('bin/lib/cleanup-list.mjs');
+  if (!L) { pending.push('cleanup list: not built yet'); return p; }
+  const fx = scratch({name: 'cl-m'}); fx.commit(fx.wt, {'m.txt': 'm\n'}, 'work'); G(fx.repo, ['merge', '-q', '--ff-only', 'change/cl-m']);
+  // an archived change, a worktree whose branch is gone, an unmerged branch
+  mkdirSync(join(fx.repo, 'openspec/changes/archive/2026-11-20-cl-old'), {recursive: true}); writeFileSync(join(fx.repo, 'openspec/changes/archive/2026-11-20-cl-old/proposal.md'), 'old\n');
+  G(fx.repo, ['add', '-A']); G(fx.repo, ['commit', '-qm', 'archive cl-old']);
+  G(fx.repo, ['worktree', 'add', '-q', '-b', 'change/cl-gone', join(fx.dir, 'gone'), 'main']); G(fx.repo, ['-C', join(fx.dir, 'gone'), 'checkout', '-q', '--detach']); G(fx.repo, ['branch', '-D', 'change/cl-gone']);
+  G(fx.repo, ['branch', 'change/cl-un', 'main']); G(fx.repo, ['commit-tree', 'main^{tree}', '-p', 'main', '-m', 'u'], {env: GENV}); const u = G(fx.repo, ['commit-tree', 'main^{tree}', '-p', 'main', '-m', 'u'], {env: GENV}).trim(); G(fx.repo, ['update-ref', 'refs/heads/change/cl-un', u]);
+  // an orphaned follow-up (for an archived change) and a proposed idea whose origin change was archived
+  commitIdeas(fx.repo, {'follow-ups/2026-11-24-orph.md': FU('2026-11-24-orph', 'cl-old', 'open'),
+    'follow-ups/2026-11-24-prop.md': FU('2026-11-24-prop', 'cl-old', 'open').replace('for: change cl-old', 'for: new idea: cl-next')});
+  const sessions = [{reference: 'pl1', state: 'idle', profile: 'planner', label: {target: 'change cl-m'}}, {reference: 'wk1', state: 'idle', profile: 'worker', label: {target: 'change cl-old'}}, {reference: 'ot1', state: 'idle', profile: 'worker', label: {target: 'change cl-un'}}];
+  const snap = snapshot(fx.repo), r = L.cleanupList({repo: fx.repo, open: () => sessions});
+  const of = k => r.items.filter(x => x.kind === k), text = L.renderCleanupList(r);
+  expect(p, snapshot(fx.repo) === snap, 'cleanup list changed a ref or a file');
+  const br = of('branch').find(x => /change\/cl-m /.test(x.what)), un = of('branch').find(x => /change\/cl-un /.test(x.what));
+  expect(p, br?.recommendation === 'remove' && br.command === 'osgk branch-cleanup --local-only --release "remove change/cl-m"' && un?.command === null && /never removed/.test(un?.recommendation), `branches: ${JSON.stringify(of('branch'))}`);
+  expect(p, of('worktree').some(x => /gone/.test(x.what) && /worktree remove/.test(x.command)), `a worktree whose branch is gone: ${JSON.stringify(of('worktree'))}`);
+  const ss = of('session');
+  expect(p, ss.length === 2 && ss.some(x => /^planner session pl1 of change cl-m/.test(x.what) && /once cleanup has reported/.test(x.recommendation) && x.command === 'osgk session close pl1 --owner-words "close pl1"') && ss.some(x => /wk1 of change cl-old/.test(x.what) && /archived/.test(x.why)) && !ss.some(x => /ot1/.test(x.what)), `sessions of closed targets: ${JSON.stringify(ss)}`);
+  expect(p, of('follow-up').some(x => /2026-11-24-orph/.test(x.what) && /follow-up point 2026-11-24-orph .*follow-up drop 2026-11-24-orph/.test(x.command)), `an orphaned follow-up: ${JSON.stringify(of('follow-up'))}`);
+  expect(p, of('proposed idea').some(x => /cl-next/.test(x.what) && x.command === 'osgk follow-up drop 2026-11-24-prop --owner "<words>"'), `a proposed idea: ${JSON.stringify(of('proposed idea'))}`);
+  expect(p, r.items.every(x => x.why && x.recommendation) && /read-only: nothing was changed/.test(text), `every item has why and a recommendation: ${text}`);
+  const f = L.cleanupList({repo: fx.repo, for: 'cl-m', open: () => []}).items.find(x => /change\/cl-m /.test(x.what));
+  expect(p, /operation's own cleanup/.test(f?.recommendation) && f.command === null, `--for: ${JSON.stringify(f)}`);
+  const c = nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo, '--json'], {env: {PASEO_BIN: '/bin/false'}});
+  expect(p, c.status === 0 && JSON.parse(c.out).schema === 'osgk-cleanup-list/v1' && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.err.slice(0, 300)}`);
+  return p;
+});
+
+// ---- 15–17. review.dispose (task 8.2, design D6 and D8; Automated Evidence 6), on the delivered-change fixture builder shared with
+// check-execute (bin/check-lib/delivered-fixture.mjs): a change carried to plan passed, delivered and reviewed.
+const {deliveredFixtures} = await kmod('bin/check-lib/delivered-fixture.mjs');
+const DF = deliveredFixtures(TMP), A = await kmod('bin/lib/session-adapter.mjs'), AC = await kmod('bin/action.mjs');
+// Groups 15 and 16: a delivered change with a review.delivery
+// review entry holding one open line; a planner session labelled review.dispose (with a unit in its state when `unit`).
+const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.', ownerText = 'none', authority = 'none needed'}) =>
+  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
+const OPEN_REVIEW = (name, n, reviewed) => DF.REVIEW(name, n, 'review.delivery', 'findings', reviewed, '').replace('subject: specs and tasks', 'subject: implementation').replace('result: pass', 'result: findings')
+  .replace('## Lines\n', '## Lines\n\n### the wording is wrong\nof: change › tasks v1\n- **Step and product**: the README\n- **Reference**: task 1.3\n- **Result**: open: the README wording differs; evidence: a.txt; smallest remedy: reword it\n');
+const ids3 = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
+function disposeFx({unit = null, approved = true} = {}) {
+  const fx = DF.scratchExecution(), delivery = fx.deliver(ids3(fx));   // entries 3–5: the evidence
+  if (!approved) fx.commit({[fx.rel('ledger.md')]: fx.ledger().replace(/execution-approved: yes/g, 'execution-approved: no')}, 'test: no execution approval');
+  fx.commit({[fx.rel('ledger.md')]: fx.ledger() + OPEN_REVIEW(fx.name, 6, delivery)}, DF.trailers('review.delivery', 'findings', fx.name));
+  const k = DF.nextSession(), ref = `sess-d-${k}`, dir = join(TMP, `delivered-sessions-d-${k}`), label = {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'review.dispose'};
+  const env = {OSGK_OPENSPEC_CLI: fx.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: DF.fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label, profile: 'planner', ...(unit ? {unit} : {})}]}), TMPDIR: join(TMP, 'labelled-tmp')};
+  const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+  return {fx, s: {env, me: A.caller(env)}};
+}
+const dgo = (x, routeName, o = {}) => { try { return AC.route({action: 'review.dispose', routeName, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused', problems: []}}), close: () => ({ok: true})}, ...o}); } catch (e) { return {error: e.message}; } };
+const dstart = x => { try { const r = AC.start({action: 'review.dispose', slug: x.fx.name, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); DF.readAll(x.s, 'review.dispose'); return r; } catch (e) { return {error: e.message}; } };
+const draft = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, 7, o));
+const tipOf = x => G(x.fx.wt, ['rev-parse', 'HEAD']).trim();
+
+await group(15, 'review.dispose: the start, no-disposition, the reach, the round count, execution-stop, rework\'s approval and --where, resume', async () => {
+  const p = [];
+  // the start prints the open lines, their source kept apart, with their records
+  let x = disposeFx(), r = dstart(x), card = r.error ? '' : DF.cardOf(x.s);
+  expect(p, !r.error && /open lines addressed to review\.dispose for change alpha \(1\), by source:\nreview findings \(1\):\n- change-ledger entry 6 [^\n]*line 1, review\.delivery: the wording is wrong/.test(card) && /owner feedback written as a line \(0\)/.test(card)
+    && /the records they concern:/.test(card) && /the approvals: origin entry 1/.test(card) && /ledger-query rounds:/.test(card) && /ledger-query execution-approval:/.test(card), `the start: ${r.error ?? card.slice(0, 600)}`);
+  // no-disposition; then reach-mismatch; then round-mismatch: each refused, nothing committed
+  let t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^no-disposition \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `no-disposition: ${r.error ?? r.output}`);
+  draft(x, {route: 'rework', reach: 'delivery'}); r = dgo(x, 'correct plan');
+  expect(p, /^reach-mismatch \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `reach-mismatch: ${r.error ?? r.output}`);
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 1 of/, '$1round: 2 of')); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round-mismatch: ${r.error ?? r.output}`);
+  // rework needs --where; with it, one commit with its trailers and the handoff to change.execute here, the line pasted as an open item
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 2 of/, '$1round: 1 of')); r = dgo(x, 'rework');
+  expect(p, /^missing-option \(retry-safe\): the route "rework" needs/.test(r.error ?? ''), `rework without --where: ${r.error ?? r.output}`);
+  r = dgo(x, 'rework', {where: 'here'});
+  const m = r.commit ? G(x.fx.wt, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && /\nOsgk-From: review\.dispose\nOsgk-Route: rework\n/.test(m) && /review\.dispose: disposition entry 7, reach delivery, round 1/.test(r.output) && r.next?.label?.action === 'change.execute'
+    && /routed line: review 3 line 1 · the wording is wrong \(fidelity; delivery; bounded\) from change ledger entry 7/.test(r.output), `rework here: ${r.error ?? r.output?.slice(-800)}`);
+  // no-execution-approval: the plan passed with execution-approved: no
+  x = disposeFx({approved: false}); dstart(x); draft(x, {route: 'rework', reach: 'delivery'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^no-execution-approval \(stop\)/.test(r.error ?? '') && tipOf(x) === t0, `no-execution-approval: ${r.error ?? r.output}`);
+  // correct plan: execution-stop first, this session's own unit recorded and not discarded, then change.write here
+  x = disposeFx({unit: '1.2'}); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); writeFileSync(join(x.fx.wt, 'b.txt'), 'half-done\n'); r = dgo(x, 'correct plan');
+  const led = r.commit ? G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]) : '';
+  expect(p, r.commit && /execution-stop/.test(r.output) && /this session's own unit 1\.2 is recorded on entry 7/.test(r.output) && /## Execution stop\n\nthis session's own unit 1\.2 was executing here/.test(led)
+    && readFileSync(join(x.fx.wt, 'b.txt'), 'utf8') === 'half-done\n' && /\nOsgk-Route: correct plan\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && r.next?.label?.action === 'change.write', `correct plan: ${r.error ?? r.output?.slice(-800)}`);
+  // resume: back to the raising action (the drafted of names review entry 6, which review.delivery wrote)
+  x = disposeFx(); dstart(x); draft(x, {route: 'resume', reach: 'none', of: 'review 6 line 1', heading: 'review 6 line 1 · the wording is wrong'}); r = dgo(x, 'resume');
+  expect(p, r.commit && /\nOsgk-Route: resume\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && r.next?.label?.action === 'review.delivery', `resume: ${r.error ?? r.output?.slice(-600)}`);
+  // revise objective: execution-stop, then the label moves to the origin idea (idea one) for idea.intent
+  x = disposeFx(); dstart(x); draft(x, {route: 'revise objective', reach: 'objective'}); r = dgo(x, 'revise objective');
+  expect(p, r.commit && /\nOsgk-Route: revise objective\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && /execution-stop/.test(r.output) && r.next?.label?.target === 'idea one' && r.next?.label?.action === 'idea.intent', `revise objective: ${r.error ?? r.output?.slice(-900)}`);
+  // C6 D6: the branch tip is the revise objective commit, which reopens a became origin idea for idea.intent
+  expect(p, reviseObjectiveAt(x.fx.wt, x.fx.name), 'reviseObjectiveAt does not read the revise objective commit at the change branch tip');
+  // RF2: the remaining routes. more research, revise sequence and revise meaning: execution-stop, then the label to the origin
+  // idea (their target actions are idea actions); rework --where apart: a session apart is started for change.execute
+  const IDEA = `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n1. Done 1 (must-have): claim — observed by: check\n`;
+  const SEQ = `entry: 1\nkind: sequencing decision\nrecord: idea-ledger\nidea: one\naction: idea.propose-sequence\nroute: one change\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: one change\n\n## Decision\none change\n`;
+  for (const [route, reach, target, action] of [['more research', 'research', 'idea one', 'idea.research'], ['revise sequence', 'sequence', 'idea one', 'idea.propose-sequence'], ['revise meaning', 'meaning', 'idea one', 'change.propose']]) {
+    x = disposeFx(); commitIdeas(x.fx.wt, {'ideas/one/idea.md': IDEA, 'ideas/one/ledger.md': SEQ}); dstart(x); draft(x, {route, reach}); r = dgo(x, route);
+    const lab = r.next?.label ?? {};
+    expect(p, r.commit && new RegExp(`\nOsgk-Route: ${route}\n`).test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && /execution-stop/.test(r.output) && new RegExp(`review\\.dispose → ${action.replace('.', '\\.')}`).test(r.output) && lab.target === target && lab.action === action, `${route}: ${JSON.stringify(lab)} ${r.error ?? r.output?.slice(-700)}`);
+  }
+  // rework --where apart: one executor session is started for change.execute; this session's turn ends
+  { const started = []; x = disposeFx(); dstart(x); draft(x, {route: 'rework', reach: 'delivery'});
+    r = dgo(x, 'rework', {where: 'apart', launch: {doReturn: () => ({result: 'delivered'}), startRun: (...a) => { started.push(a); return {r: {result: 'started', agent: 'ex-1'}}; }, close: () => ({ok: true})}});
+    expect(p, r.commit && /\nOsgk-Route: rework\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && started.length === 1 && /session start --profile executor --target "change alpha" --action change\.execute/.test(r.output) && /change\.execute continues in the executor session/.test(r.output), `rework --where apart: ${started.length} ${r.error ?? r.output?.slice(-700)}`); }
+  // --continue belongs to review.dispose
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cont: 'go on', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option|label-elsewhere/.test(r.error ?? ''), `--continue elsewhere: ${r.error ?? r.output}`);
+  return p;
+});
+
+// Group 17: the round cases (Automated Evidence 6): a new count after owner feedback, the third
+// unattended round, the same finding returning, and --continue continuing the same count.
+await group(17, 'review.dispose round count: owner direction opens a new count; the third unattended round and a returning finding stop; --continue continues the count', async () => {
+  const p = [];
+  // two earlier dispositions of the count (rounds 1 and 2), committed, each naming a review line; then a new open line
+  const withRounds = (rounds, heading = 'review 9 line 1 · another wording') => {
+    const x = disposeFx(); let n = 6;
+    for (let k = 1; k <= rounds; k++) x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route: 'rework', reach: 'delivery', round: `${k} of the current count; stopped at the limit: no`, of: `review ${k === 1 ? 6 : n - 1} line 1`, heading: `review ${k === 1 ? 6 : n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', 'rework', x.fx.name));
+    x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+    x.n = n; return x;
+  };
+  const d = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
+  // the third unattended round: refused, owner-action, nothing committed
+  let x = withRounds(2), st = dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); let t0 = tipOf(x), r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !st.error && /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round: ${st.error ?? ''} ${r.error ?? r.output}`);
+  // C7a D1 (Automated Evidence 1): --continue is accepted only when its words quote an owner message given after the refusal.
+  // The refusal is recorded as the planner's bash call and its tool result, as the harness records it.
+  const {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
+  let callN = 0;
+  const call = (x, r, command = './osgk review.dispose --route rework') => { const id = `cl${++callN}`; appendRecord(x.s.me.file, [{call: id, command}, {result: id, text: r.error ?? r.output ?? ''}]); };
+  const says = (x, text) => appendRecord(x.s.me.file, [{user: text}]);
+  const UNV = /^continue-unverified \(owner-action\)/;
+  const unverified = (what, x, words, o = {}) => {
+    const b = DF.unchanged(x.fx, x.s), t = tipOf(x), q = dgo(x, 'rework', {where: 'here', cont: words, ...o});
+    expect(p, UNV.test(q.error ?? '') && /Nothing was committed\.$/.test(q.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `${what}: ${q.error ?? q.output?.slice(-300)}`);
+    return q;
+  };
+  // words in no later owner message (the owner has said nothing since the refusal), words only before the refusal, words found
+  // only in a packet or a notice, and a record that cannot be read
+  call(x, r); unverified('no owner message after the refusal', x, 'carry on with one more round');
+  // no readable record: the route's card check refuses first, so disposeCheck is called as the route calls it
+  { const DI = await kmod('bin/lib/dispose.mjs'), chk = record => DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name),
+      ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), continueWords: 'carry on with one more round', record});
+    for (const [what, rec] of [['no record named', null], ['no file', {file: null}], ['a file that does not exist', {file: join(TMP, 'no-such-record.jsonl')}]]) { const c = chk(rec);
+      expect(p, c.ok === false && /^continue-unverified \(owner-action\): the --continue words cannot be checked/.test(c.message ?? '') && /Nothing was committed\.$/.test(c.message), `${what}: ${JSON.stringify(c).slice(0, 300)}`); } }
+  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with one more round');
+  unverified('words only in a packet or notice', x, 'carry on with one more round');
+  says(x, 'Please do another round, the fixes look close.');
+  unverified('words not in the owner message', x, 'carry on with one more round');
+  // a later tool result that only mentions the code, and the refusal just given, do not move the bound
+  call(x, {output: 'the card says round-limit (owner-action) stops a round'}, './osgk ledger-query rounds');
+  call(x, {error: 'continue-unverified (owner-action): the --continue words were not found'});
+  r = dgo(x, 'rework', {where: 'here', cont: 'do another round, the fixes look close'});
+  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "do another round, the fixes look close" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
+  // words only before the refusal
+  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); says(x, 'Carry on with one more round, please.'); r = dgo(x, 'rework', {where: 'here'}); call(x, r);
+  unverified('words only before the refusal', x, 'carry on with one more round');
+  // a session whose only owner message is the first one (the bound is the refusal; nothing after it)
+  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); unverified('no refusal on record', x, 'hello there, carry on');
+  // round 4 of a continued count needs its own --continue (RF2): refused without it, committed with it
+  x = withRounds(3); dstart(x); d(x, {round: '4 of the current count; stopped at the limit: yes', heading: `review ${x.n} line 1 · a fourth wording`}); t0 = tipOf(x);
+  { const b = snapshot(x.fx.repo); r = dgo(x, 'rework', {where: 'here'});
+    expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `round 4 without --continue: ${r.error ?? r.output}`); }
+  call(x, r); says(x, 'Yes: one more, the fourth, and then stop.');
+  r = dgo(x, 'rework', {where: 'here', cont: 'one more, the fourth'});
+  expect(p, r.commit && /round 4, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('"one more, the fourth" (--continue)'), `round 4 with its own --continue: ${r.error ?? r.output?.slice(-500)}`);
+  // owner direction opens a new count at 1, when the message it quotes is an owner message of the session record (no bound)
+  x = withRounds(2); dstart(x); says(x, 'Please reword it as the owner said earlier.'); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, r.commit && /round 1/.test(r.output), `a new count after owner feedback: ${r.error ?? r.output?.slice(-500)}`);
+  // ...and runs on when the quote is in no owner message, is in a packet only, or no record can be read
+  for (const [what, setup] of [['a quote in no owner message', () => {}], ['a quote in a packet only', x => says(x, '[osgk session ab12cd34 from planner] reword it as the owner said')]]) {
+    x = withRounds(2); dstart(x); setup(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
+    const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
+    expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `a new count with ${what}: ${r.error ?? r.output?.slice(-300)}`);
+  }
+  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
+    const c = DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), record: {file: null}});
+    expect(p, c.ok === false && /^round-mismatch \(form\)/.test(c.message ?? ''), `a new count with no readable record: ${JSON.stringify(c).slice(0, 300)}`); }
+  // C7a D3 (Automated Evidence 3): when Owner direction quotes the owner's words, the authority line must carry one of the quotes.
+  { x = withRounds(0); const OD = 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00) and \u201Cship it\u201D (message 2026-11-25 09:01).';
+    for (const [what, o, ok] of [['no owner direction', {}, true], ['a quote the authority line lacks', {ownerText: OD, authority: 'the owner asked for a rewording'}, false], ['a straight quote carried', {ownerText: OD, authority: 'reword it, but keep the first sentence'}, true],
+      ['the second (curly) quote carried', {ownerText: OD, authority: 'ship it'}, true], ['owner direction with no quotes', {ownerText: 'The owner asked for a rewording.', authority: 'none needed'}, true]]) {
+      x = withRounds(0); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', ...o}); const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
+      if (ok) expect(p, !!r.commit && !/authority-not-quoted/.test(r.error ?? ''), `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`);
+      else expect(p, /^authority-not-quoted \(form\)/.test(r.error ?? '') && /reword it, but keep the first sentence/.test(r.error) && /entry \d+/.test(r.error) && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`); } }
+  // the same finding returns after its correction (round 2): refused
+  x = withRounds(1); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: yes', heading: `review 6 line 1 · round 1`}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the same finding returns: ${r.error ?? r.output}`);
+  return p;
+});
+
+// Group 16: the no-model chain of D8 in one planner session: rework --where here → change.execute (the line as an open item;
+// rework-lines-open until an evidence entry names the line) → execute.worker's work recorded here → tasks done → review.delivery →
+// delivery passed → change.complete's start.
+await group(16, 'D8: a delivery wording fix from rework --where here through change.execute, review.delivery and delivery passed to change.complete\'s start, in one session', async () => {
+  const p = [], x = disposeFx(); dstart(x); draft(x, {route: 'rework', reach: 'delivery'});
+  let r = dgo(x, 'rework', {where: 'here'});
+  if (!r.commit) return [`rework: ${r.error ?? r.output}`];
+  DF.readAll(x.s, 'change.execute');
+  writeFileSync(join(x.fx.wt, 'README.md'), 'reworded\n');
+  appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('none', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 8'));
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^rework-lines-open \(retry-safe\): the rework line entry 7 review 3 line 1 has no later evidence entry/.test(r.error ?? ''), `rework-lines-open: ${r.error ?? r.output}`);
+  appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('1.3', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 9').replace('source: s', 'source: disposition entry 7, review 3 line 1'));
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, r.commit && r.next?.label?.action === 'review.delivery', `tasks done: ${r.error ?? r.output?.slice(-500)}`);
+  if (!r.commit) return p;
+  DF.readAll(x.s, 'review.delivery');
+  appendFileSync(join(x.fx.F, 'ledger.md'), DF.REVIEW(x.fx.name, 10, 'review.delivery', 'delivery passed', tipOf(x)).replace('subject: specs and tasks', 'subject: implementation'));
+  r = (() => { try { return AC.route({action: 'review.delivery', routeName: 'delivery passed', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, r.commit && /run: change\.complete · target change alpha/.test(r.output ?? ''), `delivery passed → change.complete: ${r.error ?? r.output?.slice(-500)}`);
+  return p;
+});
+
+// ---- 18. C5 return 3 (task 9.4, design D9; Automated Evidence 8, third item): change.write's start, after `correct plan`, prints
+// the latest disposition entry's Owner direction, and says where to carry it; with none, it says none.
+await group(18, 'change.write\'s start prints the latest disposition\'s Owner direction', async () => {
+  const p = [];
+  let x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'});
+  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?## Owner direction\n)none\n/, '$1The owner: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low" (message 2026-11-24 11:00).\n').replace(/(entry: 7[\s\S]*?)authority: none needed/, '$1authority: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low"'));
+  let r = dgo(x, 'correct plan'), card = r.next ? DF.cardOf(x.s) : '';
+  expect(p, r.commit && r.next?.label?.action === 'change.write' && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nThe owner: "run the tasks with two workers on claude-bridge\/claude-sonnet-5-5 low" \(message 2026-11-24 11:00\)\.\ncarry it, in the owner's words and citing change ledger entry 7, into design\.md's "## Execution direction" section \(write-plan\)\./.test(card),
+    `the Owner direction: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 400)}`);
+  x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); r = dgo(x, 'correct plan'); card = r.next ? DF.cardOf(x.s) : '';
+  expect(p, r.commit && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nnone\n/.test(card) && !/carry it, in the owner's words/.test(card), `none: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 300)}`);
+  return p;
+});
+
+// ---- 19. the publishing path (task 10.1, design D2 and D4): github-repository-policy's four routes through a stubbed `gh`,
+// integrate's guarded push with the read-back against a local bare repository, a reported failure resolved by reading back, a
+// rejected push not published, the old-tip guard, and checkpoint-publish (published, not-published: no remote, a manual policy).
+await group(19, 'the publishing path: the policy, the guarded push and its read-back, checkpoint-publish', async () => {
+  const p = [], I = await kmod('bin/lib/integrate.mjs'), PB = await kmod('bin/lib/publish.mjs');
+  const dir = join(TMP, 'publish'); mkdirSync(dir, {recursive: true});
+  const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
+  writeFileSync(gh, `${SHEBANG}
+const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
+if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
+const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
+if (s.missing) { console.error('gh: Not Found (HTTP 404)'); process.exit(1); }
+if (ep === '/repos/o/r') out({full_name: 'o/r', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false});
+if (ep.startsWith('/repos/o/r/rules/branches/')) out(s.rules ?? []);
+if (ep.endsWith('/protection')) out(s.protection ?? {});
+if (ep.startsWith('/repos/o/r/branches/')) out({name: 'main', protected: !!s.protected});
+console.error('gh: unknown (HTTP 404)'); process.exit(1);
+`); chmodSync(gh, 0o755);
+  const setGh = st => writeFileSync(ghState, JSON.stringify(st));
+  const policyRoute = st => { setGh(st); const r = nodeRun('bin/github-repository-policy.mjs', ['--repository', 'o/r', '--branch', 'main'], {env: cleanEnv({OSGK_GH: gh})}); try { return JSON.parse(r.out).route; } catch { return `${r.status} ${r.out}${r.err}`; } };
+  // the policy's four routes
+  const routes = [policyRoute({}), policyRoute({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]}),
+    policyRoute({protected: true, rules: [{type: 'required_linear_history'}]}), policyRoute({missing: true})];
+  expect(p, JSON.stringify(routes) === JSON.stringify(['direct-eligible', 'pull-request', 'incompatible', 'unresolved']), `the four routes: ${JSON.stringify(routes)}`);
+  // a completion with a bare remote at the checked default, under a publishing policy (AGENTS.md on disk, untracked)
+  const pubFx = name => {
+    const fx = completionFx(name), bare = join(fx.dir, 'remote.git');
+    execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]);
+    G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+    return {...fx, bare};
+  };
+  const remoteMain = fx => G(fx.bare, ['rev-parse', 'refs/heads/main']).trim();
+  const withEnv = (env, f) => { const old = {}; for (const k of Object.keys(env)) { old[k] = process.env[k]; process.env[k] = env[k]; } try { return f(); } finally { for (const k of Object.keys(env)) if (old[k] === undefined) delete process.env[k]; else process.env[k] = old[k]; } };
+  const run = (fx, env = {}) => withEnv({OSGK_GH: gh, ...env}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, cleanup: I.cleanupStub}));
+  // published: the merge (parents remote default, then completion) is pushed from the old tip, read back, and the local default follows
+  setGh({});
+  let fx = pubFx('pb-ok'), r = run(fx);
+  const parents = r.merge ? G(fx.repo, ['show', '-s', '--format=%P', r.merge]).trim() : '';
+  expect(p, r.status === 'integrated' && r.mode === 'publishing' && r.publication === 'verified' && remoteMain(fx) === r.merge && parents === `${fx.def} ${fx.completion}` && G(fx.repo, ['rev-parse', 'main']).trim() === r.merge,
+    `published: ${r.status} ${r.code} ${r.reason} ${r.publication}`);
+  // FI4 (C7a D11): with no cleanup requested the remote copy of change/<name> is kept and reported; the published-mode cleanup deletes it (group 13)
+  expect(p, r.remoteBranch?.result === 'kept' && r.remoteBranch.tip === G(fx.bare, ['rev-parse', 'refs/heads/change/pb-ok']).trim() && new RegExp(`^remote origin change/pb-ok at [0-9a-f]{40}: kept; the cleanup was not requested`, 'm').test(I.renderIntegrate(r)),
+    `the remote change branch kept and reported: ${JSON.stringify(r.remoteBranch)}`);
+  // C7a D11: with the operation's cleanup the remote change branch is deleted and read back, and the integrate report says so
+  fx = pubFx('pb-del'); r = withEnv({OSGK_GH: gh}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, cleanup: I.operationCleanup({repo: fx.repo, name: fx.name, sessions: {inPlace: () => [], close: () => ({result: 'closed'})}})}));
+  expect(p, r.status === 'integrated' && r.remoteBranch?.result === 'deleted' && Gsoft(fx.bare, ['rev-parse', '-q', '--verify', 'refs/heads/change/pb-del']) === null && /^remote origin change\/pb-del: deleted; /m.test(I.renderIntegrate(r)), `the remote change branch deleted by the cleanup: ${r.status} ${JSON.stringify(r.remoteBranch)} ${r.cleanup?.reason}`);
+  // C7a 8.4 (found in the v2 live run): with origin/HEAD set the qualified default is the full refs/remotes/origin/main, so integrate
+  // reads the remote's refs/heads/main and no longer refuses default-unavailable with refs/heads/origin/main
+  setGh({});
+  fx = pubFx('pb-oh'); G(fx.repo, ['fetch', '-q', 'origin']); G(fx.repo, ['remote', 'set-head', 'origin', 'main']);
+  expect(p, QD(fx.repo).ref === 'refs/remotes/origin/main' && QD(fx.repo).how === 'origin/HEAD', `qualifiedDefault with origin/HEAD set: ${JSON.stringify(QD(fx.repo))}`);
+  r = run(fx);
+  expect(p, r.code !== 'default-unavailable (stop)' && r.status === 'integrated' && r.defaultBranch === 'main' && remoteMain(fx) === r.merge, `integrate with origin/HEAD set reaches the policy read: ${r.status} ${r.code} ${r.reason}`);
+  // the policy routes a pull request: nothing merged, nothing pushed
+  setGh({protected: true, rules: [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]});
+  fx = pubFx('pb-pr'); r = run(fx);
+  expect(p, r.status === 'stopped' && r.code === 'policy (stop)' && /pull-request/.test(r.reason) && remoteMain(fx) === fx.def && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `a pull-request policy: ${r.code} ${r.reason}`);
+  // a reported failure resolved by reading it back: a git that pushes, then reports a failure
+  setGh({});
+  const wrap = join(dir, 'gitwrap'); mkdirSync(wrap, {recursive: true});
+  const realGit = execFileSync('sh', ['-c', 'command -v git'], {encoding: 'utf8'}).trim();
+  writeFileSync(join(wrap, 'git'), `#!/bin/sh\n${realGit} "$@"; s=$?\ncase " $* " in *" push "*) echo "fatal: the connection was reset" >&2; exit 1;; esac\nexit $s\n`); chmodSync(join(wrap, 'git'), 0o755);
+  fx = pubFx('pb-fail'); r = run(fx, {PATH: `${wrap}:${process.env.PATH}`});
+  expect(p, r.status === 'integrated' && r.publication === 'verified' && remoteMain(fx) === r.merge && /the push reported a failure; the read-back shows the merge published/.test(r.reason), `a reported failure, read back: ${r.status} ${r.code} ${r.reason}`);
+  // a rejected push is not published: the remote refuses, the read-back shows the old tip
+  fx = pubFx('pb-rej');
+  writeFileSync(join(fx.bare, 'hooks/pre-receive'), '#!/bin/sh\necho refused >&2\nexit 1\n'); chmodSync(join(fx.bare, 'hooks/pre-receive'), 0o755);
+  r = run(fx);
+  expect(p, r.status === 'stopped' && r.code === 'not-published (stop)' && r.publication === 'not-verified' && remoteMain(fx) === fx.def && G(fx.repo, ['rev-parse', 'main']).trim() === fx.def, `a rejected push: ${r.code} ${r.publication} ${r.reason}`);
+  // the old-tip guard: a push from a tip other than the remote's is refused by the command-local hook, and the remote is unchanged
+  fx = pubFx('pb-guard');
+  const other = fx.commit(fx.repo, {'o.txt': 'o\n'}, 'another tip');
+  const gp = PB.guardedPush(fx.repo, 'origin', {localRef: other, remoteRef: 'refs/heads/main', oldTip: fx.completion});
+  expect(p, gp.status !== 0 && remoteMain(fx) === fx.def, `the old-tip guard: ${gp.status} ${gp.stderr.slice(0, 200)}`);
+  // checkpoint-publish: published with the read-back; not-published: no remote; a manual policy pushes nothing
+  fx = pubFx('pb-cp'); G(fx.repo, ['branch', 'ideas', 'main']);
+  let c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'published' && c.tip === G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim(), `checkpoint-publish: ${JSON.stringify(c)}`);
+  const cl = nodeRun('bin/checkpoint-publish.mjs', ['ideas', '--repo', fx.repo]);
+  expect(p, cl.status === 0 && /^published refs\/heads\/ideas to origin at [0-9a-f]{40} \(read back\)/.test(cl.out), `the command: ${cl.status} ${cl.out}${cl.err}`);
+  G(fx.repo, ['remote', 'remove', 'origin']);
+  c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'not-published' && c.reason === 'no remote', `no remote: ${JSON.stringify(c)}`);
+  G(fx.repo, ['remote', 'add', 'origin', fx.bare]); writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: manual\n');
+  fx.commit(fx.repo, {'i.txt': 'i\n'}, 'later'); G(fx.repo, ['branch', '-f', 'ideas', 'main']);
+  const before = G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim();
+  c = PB.checkpointPublish({repo: fx.repo, ref: 'ideas'});
+  expect(p, c.status === 'not-published' && /permits no remote effect/.test(c.reason) && G(fx.bare, ['rev-parse', 'refs/heads/ideas']).trim() === before, `a manual policy: ${JSON.stringify(c)}`);
+  // ---- K2 (design D5): an origin that is not a GitHub repository. The gh stub names no repository under `noRepo`:
+  // D1 needs both the URL and the gh read to say "not GitHub". Cases 1-9 of design D5, then the existing cases above.
+  const GRANT = 'yes, merge it locally and push nothing';
+  const ngRun = (fx, words, env = {}) => {
+    const modes = [], cleanup = r => { modes.push(r.mode); return I.cleanupStub(); };
+    const r = withEnv({OSGK_GH: gh, ...env}, () => I.integrate({repo: fx.repo, name: fx.name, completion: fx.completion, localOnlyGrant: words, cleanup}));
+    return {...r, cleanupModes: modes};
+  };
+  // A second change on the same checkout: its completion entry names `defaultTip` as the checked default and the
+  // completion's own tree as the checked and integrated tree (the ledger alone differs, as in completionFx).
+  const secondChange = (fx, name, defaultTip) => {
+    const arch = ARCH(name), wt = join(fx.dir, `wt-${name}`);
+    G(fx.repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, defaultTip]);
+    const put = (p, t) => { mkdirSync(dirname(join(wt, p)), {recursive: true}); writeFileSync(join(wt, p), t); };
+    put(`${arch}/proposal.md`, 'p\n'); put(`${arch}/ledger.md`, 'draft\n');
+    G(wt, ['add', '-A']); G(wt, ['commit', '-qm', 'archive']);
+    const checked = treeOf(fx.repo, G(wt, ['rev-parse', 'HEAD']).trim());
+    put(`${arch}/ledger.md`, ['entry: 1', 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: archived', '',
+      '## Binding and checkpoints', `Default tip read for the practice archive: ${defaultTip}; for the last pre-integration check: ${defaultTip}.`, '',
+      '## Pre-integration check', `Integrated tree ${checked} (checked tree ${checked}): pre-integration check: pass on tree ${checked}`, ''].join('\n'));
+    G(wt, ['add', '-A']); G(wt, ['commit', '-qm', 'completion']);
+    return {name, completion: G(wt, ['rev-parse', 'HEAD']).trim(), checked, wt};
+  };
+  // case 1: no grant — the stop names the cause and the route, and nothing moves (local or remote)
+  setGh({noRepo: true});
+  let nf = pubFx('pb-ng1'), nr = run(nf);
+  expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /is not a GitHub repository/.test(nr.reason) && /--route archived again, with no --approval/.test(nr.reason) && !/local-only grant: not used/.test(I.renderIntegrate(nr))
+    && remoteMain(nf) === nf.def && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def, `case 1, not GitHub with no grant: ${nr.code} ${nr.reason}`);
+  // case 2: the grant — the local merge with the owner's words in its trailer; nothing pushed; the cleanup ran local-only
+  nf = pubFx('pb-ng2'); nr = ngRun(nf, GRANT);
+  const ngParents = nr.merge ? G(nf.repo, ['show', '-s', '--format=%P', nr.merge]).trim() : '';
+  const ngMsg = nr.merge ? G(nf.repo, ['show', '-s', '--format=%B', nr.merge]) : '';
+  expect(p, nr.status === 'integrated' && nr.mode === 'local-only' && nr.publication === 'none (local-only, owner grant)' && ngParents === `${nf.def} ${nf.completion}`
+    && new RegExp(`^Osgk-Local-Only-Grant: ${GRANT}$`, 'm').test(ngMsg) && /^Osgk-From: integrate$/m.test(ngMsg) && new RegExp(`^Osgk-Completion: ${nf.completion}$`, 'm').test(ngMsg)
+    && remoteMain(nf) === nf.def && G(nf.repo, ['rev-parse', 'main']).trim() === nr.merge && nr.cleanupModes.join() === 'local-only' && /no remote verification is claimed/.test(nr.reason),
+    `case 2, the granted local merge: ${nr.status} ${nr.code} ${nr.reason} ${nr.publication} [${nr.cleanupModes}] ${ngParents}`);
+  // case 3: a grant that is empty or only whitespace is no grant
+  for (const words of ['', ' \t  ']) {
+    nf = pubFx(`pb-ng3-${words.trim().length}`); nr = ngRun(nf, words);
+    expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /is not a GitHub repository/.test(nr.reason) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+      `case 3, a blank grant ${JSON.stringify(words)}: ${nr.code} ${nr.reason}`);
+  }
+  // case 4: a grant never bypasses pull-request or incompatible
+  for (const [what, rules] of [['pull-request', [{type: 'pull_request', parameters: {allowed_merge_methods: ['merge']}}]], ['incompatible', [{type: 'required_linear_history'}]]]) {
+    setGh({protected: true, rules});
+    nf = pubFx(`pb-ng4-${what === 'pull-request' ? 'pr' : 'inc'}`); nr = ngRun(nf, GRANT);
+    expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && new RegExp(what).test(nr.reason) && !/is not a GitHub repository/.test(nr.reason)
+      && /local-only grant: not used/.test(I.renderIntegrate(nr)) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+      `case 4, a grant with ${what}: ${nr.code} ${nr.reason} ${I.renderIntegrate(nr)}`);
+  }
+  // case 5: a github.com URL whose policy read fails is not the not-GitHub cause, grant or no grant. The URL forms
+  // D1 must match, and the local path no gh repository names. The remote is a local bare through a git wrapper, so the
+  // read and the policy lookup happen without network access.
+  setGh({missing: true});
+  nf = pubFx('pb-ng5');
+  G(nf.repo, ['remote', 'set-url', 'origin', 'https://github.com/o/r.git']);
+  const ngWrap = join(dir, 'ngwrap'); mkdirSync(ngWrap, {recursive: true});
+  // the network commands reach the local bare through an insteadOf rewrite; `remote get-url` is left alone, so
+  // repositoryOf still reads the github.com URL (a rewrite of that read would turn the case into the not-GitHub one)
+  writeFileSync(join(ngWrap, 'git'), `${SHEBANG}
+const {spawnSync} = require('node:child_process');
+const a = process.argv.slice(2), net = a.includes('ls-remote') || a.includes('fetch');
+const extra = net ? ['-c', ${JSON.stringify(`url.${nf.bare}.insteadOf=https://github.com/o/r.git`)}] : [];
+const r = spawnSync(${JSON.stringify(realGit)}, [...extra, ...a], {stdio: 'inherit'});
+process.exit(r.status === null ? 1 : r.status);
+`); chmodSync(join(ngWrap, 'git'), 0o755);
+  expect(p, PB.repositoryOf(nf.repo, 'origin') === 'o/r', `case 5, the https URL: ${PB.repositoryOf(nf.repo, 'origin')}`);
+  nr = ngRun(nf, GRANT, {PATH: `${ngWrap}:${process.env.PATH}`});
+  expect(p, nr.status === 'stopped' && nr.code === 'policy (stop)' && /unresolved/.test(nr.reason) && !/is not a GitHub repository/.test(nr.reason)
+    && /local-only grant: not used/.test(I.renderIntegrate(nr)) && G(nf.repo, ['rev-parse', 'main']).trim() === nf.def && remoteMain(nf) === nf.def,
+    `case 5, a github.com URL with a failing read: ${nr.code} ${nr.reason}`);
+  nf = pubFx('pb-ng5f');
+  const formSeen = ['https://github.com/o/r.git', 'git@github.com:o/r.git', 'ssh://git@github.com/o/r.git'].map(u => { G(nf.repo, ['remote', 'set-url', 'origin', u]); return PB.repositoryOf(nf.repo, 'origin'); });
+  expect(p, JSON.stringify(formSeen) === JSON.stringify(['o/r', 'o/r', 'o/r']), `case 5, the github.com URL forms: ${JSON.stringify(formSeen)}`);
+  G(nf.repo, ['remote', 'set-url', 'origin', nf.bare]);
+  expect(p, PB.repositoryOf(nf.repo, 'origin') === null && PB.githubPolicy(nf.repo, 'origin', 'main').cause === 'not-github',
+    `case 5, a local URL no gh names: ${JSON.stringify(PB.githubPolicy(nf.repo, 'origin', 'main'))}`);
+  // case 6: a GitHub repository under direct-eligible publishes as today, and the grant is reported unused
+  setGh({});
+  nf = pubFx('pb-ng6'); nr = ngRun(nf, GRANT);
+  expect(p, nr.status === 'integrated' && nr.mode === 'publishing' && nr.publication === 'verified' && remoteMain(nf) === nr.merge && G(nf.repo, ['rev-parse', 'main']).trim() === nr.merge
+    && /local-only grant: not used/.test(I.renderIntegrate(nr)), `case 6, a grant with a GitHub repository: ${nr.status} ${nr.code} ${nr.reason} ${nr.publication}`);
+  // case 8: two granted changes in a row, then a repeat of the second (D4a keeps the second from stopping default-moved)
+  setGh({noRepo: true});
+  const nf8 = pubFx('pb-ng8');
+  G(nf8.repo, ['fetch', '-q', 'origin']); G(nf8.repo, ['remote', 'set-head', 'origin', 'main']);
+  expect(p, QD(nf8.repo).ref === 'refs/remotes/origin/main', `case 8, the qualified default with origin/HEAD set: ${QD(nf8.repo).ref}`);
+  const nr1 = ngRun(nf8, GRANT);
+  const CS = await kmod('bin/lib/complete-steps.mjs');
+  const rec8 = typeof CS.checkedDefaultOf === 'function' ? CS.checkedDefaultOf(nf8.repo, 'refs/remotes/origin/main') : null;
+  expect(p, nr1.status === 'integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr1.merge && remoteMain(nf8) === nf8.def && rec8 === nr1.merge,
+    `case 8, the first granted change and the checked default: ${nr1.status} ${nr1.code} ${nr1.reason} / checked ${rec8} not ${nr1.merge}`);
+  if (typeof CS.checkedDefaultOf === 'function') {
+    const nc2 = secondChange(nf8, 'ng-two', rec8);
+    const nr2 = ngRun({...nf8, name: nc2.name, completion: nc2.completion}, GRANT);
+    expect(p, nr2.status === 'integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr2.merge && remoteMain(nf8) === nf8.def,
+      `case 8, the second granted change: ${nr2.status} ${nr2.code} ${nr2.reason}`);
+    const nr3 = ngRun({...nf8, name: nc2.name, completion: nc2.completion}, GRANT);
+    expect(p, nr3.status === 'already-integrated' && G(nf8.repo, ['rev-parse', 'main']).trim() === nr2.merge, `case 8, the repeat after the merge: ${nr3.status} ${nr3.code} ${nr3.reason}`);
+  }
+  // cases 7 and 9 through the archived route: a full change.complete fixture on a not-GitHub origin
+  const CP = await kmod('bin/lib/complete.mjs'), ACm = await kmod('bin/action.mjs'), realOpenspecCli = realOpenspec();
+  if (!(CP && ACm && realOpenspecCli)) { pending.push('the K2 route cases (7, 9): change.complete needs the pinned OpenSpec 1.14.1 runtime'); return p; }
+  const DESIGNC = '# Design\n\n## Self-check\nChecked.\n';
+  const routeFixture = async nm => {
+    const fx = build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGNC}});
+    const bare = join(fx.dir, 'remote.git');
+    execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]);
+    G(fx.repo, ['remote', 'add', 'origin', bare]);
+    writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+    appendFileSync(join(fx.wt, `openspec/changes/${nm}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\nlocal-only-grant: asked\n`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${fx.delivery}, entry 3.\n\n## Approval\n"${GRANT}"\n\n## Realized\nnot asked.\n`);
+    fx.commit(fx.wt, {}, "test: the owner's yes");
+    const s = await completeSession(fx, realOpenspecCli, 'worker'); s.env.OSGK_GH = gh;   // K2 D9 migration: the archived route runs in a worker
+    ACm.start({action: 'change.complete', slug: nm, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
+    const step = async id => { const a = CP.admitComplete({place: fx.place, name: nm, env: s.env}); return a.ok ? await (await kmod('bin/lib/complete-steps.mjs')).runStep({ad: a, repo: fx.repo, name: nm, step: id, defaultRef: 'main', env: s.env}) : {refused: a.message}; };
+    for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await step(id); expect(p, x.ok, `${nm} ${id}: ${x.message ?? x.refused}`); }
+    const goArchived = words => { try { return ACm.route({action: 'change.complete', routeName: 'archived', ownerWords: words ?? null, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
+    return {...fx, bare, goArchived};
+  };
+  // case 7: the acceptance entry records local-only-grant: asked, so the route integrates on its first run with no --approval,
+  // taking the grant from the entry's quoted owner words (K2 D12a item 1); a re-run makes no second commit
+  setGh({noRepo: true});
+  const nf7 = await routeFixture('nl-ok');
+  let nr7 = nf7.goArchived();
+  const made7 = nr7.commit;
+  expect(p, made7 && nr7.exit === 0 && nr7.integrate?.status === 'integrated' && G(nf7.repo, ['rev-parse', 'main']).trim() === nr7.integrate?.merge && G(nf7.bare, ['rev-parse', 'refs/heads/main']).trim() === nf7.def
+    && new RegExp(`^Osgk-Local-Only-Grant: ${GRANT}$`, 'm').test(G(nf7.repo, ['show', '-s', '--format=%B', nr7.integrate?.merge ?? made7])),
+    `case 7, the grant through the archived route: ${nr7.error ?? nr7.output}`);
+  // case 9: a dirty primary with a grant and a not-GitHub remote is refused before the completion commit (D4b); a --approval
+  // equal to the entry's words is accepted
+  const nf9 = await routeFixture('nl-dirty');
+  const tracked9 = G(nf9.repo, ['ls-files']).trim().split('\n')[0], keep9 = readFileSync(join(nf9.repo, tracked9), 'utf8'), head9 = G(nf9.wt, ['rev-parse', 'HEAD']).trim(), status9 = G(nf9.wt, ['status', '--porcelain']);   // the steps' uncommitted results stand before the route
+  writeFileSync(join(nf9.repo, tracked9), keep9 + 'dirt\n');
+  const nr9 = nf9.goArchived(GRANT);
+  expect(p, /^primary-dirty \(stop\)/.test(nr9.error ?? '') && G(nf9.wt, ['rev-parse', 'HEAD']).trim() === head9 && G(nf9.repo, ['rev-parse', 'main']).trim() === nf9.def
+    && G(nf9.wt, ['status', '--porcelain']) === status9, `case 9, the grant with a dirty primary: ${nr9.error ?? nr9.output}`);
+  writeFileSync(join(nf9.repo, tracked9), keep9);
+  return p;
+});
+
+// ---- 20. Change Review round 1: the default update before the archive (RF5), the test hook (RF8), the rework line token (RF9).
+await group(20, 'the default update, the test hook and the rework line token', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), FW = await kmod('bin/lib/framework.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const step = async (fx, apply) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: 'resolve-before-archive', defaultRef: 'main', env, apply}) : {refused: a.message}; };
+  // RF5: conflicts that differ only in whitespace are merged once, with the change's side kept
+  let fx = build('du-ws', {branch: {'openspec/changes/du-ws/design.md': DESIGN, 'notes.md': 'Hello world\n'}});
+  fx.commit(fx.repo, {'notes.md': 'Hello world \n'}, 'the default adds notes.md with a trailing space');
+  let r = await step(fx, false);
+  expect(p, r.ok && /correction · the one default update before the archive · .*notes\.md differing only in whitespace/.test(r.output) && /--apply/.test(r.output), `the update listed: ${r.message ?? r.output}`);
+  r = await step(fx, true);
+  const m = G(fx.wt, ['log', '-1', '--format=%P%n%B']);
+  expect(p, r.ok && /applied: the default update/.test(r.output) && m.split('\n')[0].split(' ').length === 2 && /^Osgk-Step: resolve-before-archive default-update$/m.test(m) && G(fx.wt, ['show', 'HEAD:notes.md']) === 'Hello world\n', `the update applied, the change's side kept: ${r.message ?? r.output}\n${m}`);
+  // RF5: a non-whitespace conflict on another path refuses the update; nothing is merged
+  fx = build('du-mix', {branch: {'openspec/changes/du-mix/design.md': DESIGN, 'notes.md': 'Hello world\n', 'x.txt': 'change side\n'}});
+  fx.commit(fx.repo, {'notes.md': 'Hello world \n', 'x.txt': 'default side\n'}, 'the default clashes');
+  const snap = snapshot(fx.repo); r = await step(fx, true);
+  expect(p, r.code === 'default-update-refused' && /x\.txt/.test(r.message) && snapshot(fx.repo) === snap, `a non-whitespace conflict: ${r.message ?? r.output}`);
+  // RF8: the test hook appends only sections whose ids start with test.
+  const d = join(TMP, 'hook'); mkdirSync(d, {recursive: true}); writeFileSync(join(d, 'framework.md'), readFileSync(join(K, 'framework.md'), 'utf8'));
+  const loadWith = text => { const f = join(d, 'append.md'), was = process.env.OSGK_TEST_FRAMEWORK_APPEND; writeFileSync(f, text); process.env.OSGK_TEST_FRAMEWORK_APPEND = f;
+    try { return {doc: FW.load(d)}; } catch (e) { return {error: e.message}; } finally { if (was === undefined) delete process.env.OSGK_TEST_FRAMEWORK_APPEND; else process.env.OSGK_TEST_FRAMEWORK_APPEND = was; } };
+  const fwText = readFileSync(join(K, 'framework.md'), 'utf8');
+  let h = loadWith(FW.testActionSection(fwText));
+  expect(p, h.doc && !h.error, `a test. section: ${h.error}`);
+  h = loadWith(FW.testActionSection(fwText).replace(`## ${FW.TEST_NOT_BUILT} · `, '## change.complete · '));
+  expect(p, /^test-hook \(stop\): .*change\.complete/.test(h.error ?? ''), `a non-test section: ${h.error ?? 'loaded'}`);
+  h = loadWith('Some prose with no section.\n');
+  expect(p, /^test-hook \(stop\)/.test(h.error ?? ''), `text outside a section: ${h.error ?? 'loaded'}`);
+  // RF9: a rework line matches the evidence source as a whole token: "line 1" is not "line 12"
+  const w = join(TMP, 'rework-token'), F = join(w, 'openspec/changes/rt');
+  mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'tasks.md'), '- [x] 1.1 Done. Proof: here.\n');
+  const H = (n, kind, extra) => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: rt\naction: x\nroute: ${kind === 'review disposition' ? 'rework' : 'done'}\ndate: 2026-11-24\nsession: s\nsource: SRC\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: s\n${extra}`;
+  const ledger = src => [H(1, 'review disposition', 'reach: delivery\ncoverage: bounded\nround: 1\n') + '\n## Lines\n\n### line 1\nof: line 1\n- **Disposition**: accepted\n',
+    H(2, 'evidence', 'task: 1.1\noutcome: done\n').replace('SRC', src) + '\n## Claim\nc\n', H(3, 'evidence', 'task: none\noutcome: done\n') + '\n## Claim\nc\n'].join('\n---\n\n');
+  writeFileSync(join(F, 'ledger.md'), ledger('x').split('\n---\n\n')[0]); G(w, ['init', '-q']); G(w, ['add', '-A']); G(w, ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'the disposition']);
+  writeFileSync(join(F, 'ledger.md'), ledger('entry 1 line 12'));
+  let t = AC.tasksDoneCheck(w, 'rt');
+  expect(p, /^rework-lines-open \(retry-safe\): .*entry 1 line 1 /.test(t ?? ''), `"line 12" taken for "line 1": ${t}`);
+  writeFileSync(join(F, 'ledger.md'), ledger('entry 1, line 1'));
+  t = AC.tasksDoneCheck(w, 'rt');
+  expect(p, t === null, `"line 1" as a whole token: ${t}`);
+  return p;
+});
+
+// K1 D8: change.complete's ready-to-archive step carries a Blocked-if condition for an added large test the plan does not allow
+// (the case reads the parsed Blocked-if field, splits it into conditions and matches words inside one condition:
+// it shows the condition is a field of the card, not that the wording is right; the live run L1 proves the behaviour).
+await group(21, 'ready-to-archive blocks on an added large test the plan does not allow', async () => {
+  const p = [], FW = await kmod('bin/lib/framework.mjs');
+  const doc = FW.load(K), act = doc.actions.find(a => a.id === 'change.complete'), st = act?.steps.find(s => s.label === 'ready-to-archive');
+  if (!st) { p.push('change.complete has no ready-to-archive step'); return p; }
+  const conds = st.blocked.split(';').map(c => c.trim()).filter(Boolean);
+  expect(p, conds.some(c => /large test/.test(c) && /plan/.test(c) && /(added|adds)/.test(c)), `no Blocked-if condition names an added large test the plan does not allow; conditions: ${conds.length}`);
+  return p;
+});
+
+// ---- 22–23. K2 design D9: completion in a fresh worker (shape B). Acceptance stays in the planner session; after the yes a
+// worker session runs the steps and the archived route. The sessions are fixture session files placed in the primary checkout
+// (where `--place` puts the worker), so the cleanup may remove the change's worktree.
+const SA = await kmod('bin/lib/session-adapter.mjs');
+const D9 = (() => {
+  const dir = join(TMP, 'd9'); mkdirSync(dir, {recursive: true});
+  const ghState = join(dir, 'gh.json'), gh = join(dir, 'gh');
+  writeFileSync(gh, `${SHEBANG}
+const s = JSON.parse(require('fs').readFileSync(${JSON.stringify(ghState)}, 'utf8')), a = process.argv.slice(2);
+if (a[0] === 'repo' && a[1] === 'view') { if (s.noRepo) { console.error('gh: not a repository'); process.exit(1); } console.log('o/r'); process.exit(0); }
+const ep = a[a.length - 1], out = b => { console.log(JSON.stringify(b)); process.exit(0); };
+if (ep === '/repos/o/r') out({full_name: 'o/r', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false});
+if (ep.startsWith('/repos/o/r/rules/branches/')) out([]);
+if (ep.endsWith('/protection')) out({});
+if (ep.startsWith('/repos/o/r/branches/')) out({name: 'main', protected: false});
+console.error('gh: unknown (HTTP 404)'); process.exit(1);
+`); chmodSync(gh, 0o755);
+  const setGh = st => writeFileSync(ghState, JSON.stringify(st));
+  const DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  // K2 D12: the entry records the local-only grant as asked unless `grant` is false
+  const yes = (nm, n, delivery, grant = true, words = 'yes.') => `\n---\n\n${hd(n, 'acceptance', 'change.complete', 'archived', `of: 3\napproved: yes\nrealized: not asked\n${grant ? 'local-only-grant: asked\n' : ''}`).replace('NAME', nm)}\n## Accepted\n1. accepted.\n\n## Delivery commit\n${delivery}, entry 3.\n\n## Approval\n${words}\n\n## Realized\nnot asked.\n`;
+  // remote: 'none' (local-only), 'github' or 'other' (a bare origin no gh names); head: set origin/HEAD
+  const fixture = (nm, {remote = 'none', head = false} = {}) => {
+    const fx = build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
+    if (remote !== 'none') {
+      fx.bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, fx.bare]); G(fx.repo, ['remote', 'add', 'origin', fx.bare]);
+      writeFileSync(join(fx.repo, 'AGENTS.md'), '## Repository publication policy\n\nPolicy: balanced\n');
+      if (head) { G(fx.repo, ['fetch', '-q', 'origin']); G(fx.repo, ['remote', 'set-head', 'origin', 'main']); }
+    }
+    return fx;
+  };
+  // A second change in the same repository, from the local main, carried to delivery passed (2b.1a).
+  const addChange = (fx, nm) => {
+    const wt = join(fx.repo, '.osgk-worktrees', nm), C = `openspec/changes/${nm}`;
+    G(fx.repo, ['worktree', 'add', '-q', '-b', `change/${nm}`, wt, 'main']);
+    fx.commit(wt, {[`${C}/proposal.md`]: '## Why\nBecause we need to test the archive rehearsal properly here.\n\n## What Changes\n- Alpha changes.\n', [`${C}/tasks.md`]: '- [x] 1.1 Done. Proof: here.\n', [`${C}/specs/alpha/spec.md`]: DELTA(' Again.'), [`${C}/ledger.md`]: ORIGIN(nm) + EVID(nm, 2)});
+    const delivery = fx.commit(wt, {[`c-${nm}.txt`]: 'c\n', [`${C}/design.md`]: DESIGN}, tr('change.execute', 'tasks done', nm));
+    appendFileSync(join(wt, C, 'ledger.md'), PASSED(nm, 3, delivery)); fx.commit(wt, {}, tr('review.delivery', 'delivery passed', nm));
+    return {...fx, name: nm, wt, delivery, place: {primary: fx.repo, top: wt, branch: `change/${nm}`}};
+  };
+  const accept = (fx, {grant = true, words} = {}) => { const L = `openspec/changes/${fx.name}/ledger.md`; appendFileSync(join(fx.wt, L), yes(fx.name, 4, fx.delivery, grant, words)); G(fx.wt, ['add', '--', L]); G(fx.wt, ['commit', '-qm', "test: the owner's yes"]); };
+  let made = 0;
+  // A session of `profile` for the change, placed in the primary checkout (both the planner and the completion worker run there)
+  const session = (fx, profile, {gh: ghBin = gh} = {}) => {
+    const ref = `d9-${profile}-${++made}`, file = fixtureSession(join(dir, `s-${made}`), {cwd: fx.repo, reference: ref, states: [{label: {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'change.complete'}, profile}]});
+    const env = cleanEnv({OSGK_OPENSPEC_CLI: realOpenspec(), PI_SESSION_ID: ref, PI_SESSION_FILE: file, TMPDIR: join(TMP, 'labelled-tmp'), OSGK_GH: ghBin});
+    const rd = SA.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
+    return {env, ref, profile, me: SA.caller(env)};
+  };
+  // K2 D12a item 2: the grant-not-asked recovery: a new acceptance entry recording the grant, drafted in the archived ledger
+  const regrant = (fx, words) => {
+    const lp = G(fx.wt, ['ls-files', '--', 'openspec/changes/archive']).split('\n').find(x => x.endsWith('/ledger.md'));
+    const nx = Math.max(...[...readFileSync(join(fx.wt, lp), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
+    appendFileSync(join(fx.wt, lp), yes(fx.name, nx, fx.delivery, true, `"${words}"`)); return {lp, nx};
+  };
+  return {setGh, gh, fixture, addChange, accept, session, yes, regrant, DESIGN};
+})();
+// the latest lookup made is the one the scenario uses; --step takes it too (2b.6: the draft override reads the planner sessions)
+let d9current;
+const d9find = (fx, list) => d9current = () => ({planner: list.find(s => s.profile === 'planner' && s.state !== 'closed')?.ref ?? null,
+  sessions: list.map(s => ({reference: s.ref, profile: s.profile, state: s.state ?? 'idle', label: {target: `change ${fx.name}`, action: 'change.complete'}}))});
+const d9launch = {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}}), close: () => ({ok: true})};
+const d9 = {
+  start: async (AC, fx, s, find) => { try { AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find}); await readCard(s, 'change.complete');
+    const D = await kmod('bin/lib/delivery.mjs'), dir = SA.requestDir(s.me.reference, s.env); return {output: readFileSync(join(dir, D.newestCard(dir)), 'utf8')}; } catch (e) { return {error: e.message}; } },
+  step: async (AC, fx, s, id) => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me, ...(d9current ? {find: d9current} : {})}); } catch (e) { return {error: e.message}; } },
+  route: (AC, fx, s, name, find, words = null) => { try { return AC.route({action: 'change.complete', routeName: name, ownerWords: words, cwd: fx.wt, env: s.env, me: s.me, find, launch: d9launch}); } catch (e) { return {error: e.message}; } },
+  steps: async (AC, fx, s, ids = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) => {
+    const bad = []; for (const id of ids) { const x = await d9.step(AC, fx, s, id); if (x.error || x.exit) bad.push(`${id}: ${x.error ?? x.out}`); } return bad; },
+};
+const msgOf = (repo, c) => c ? G(repo, ['show', '-s', '--format=%B', c]) : '';
+
+await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance, the worker runs the steps and the route', async () => {
+  const p = [], AC = await kmod('bin/action.mjs'), SO = await kmod('bin/lib/session-ops.mjs');
+  process.env.OSGK_GH = D9.gh;
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  // ---- a local-only fixture: the planner session's refusals, the worker's admission, not accepted, a guard that blocks
+  D9.setGh({noRepo: true});
+  let fx = D9.fixture('d9-local'); const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker');
+  let find = d9find(fx, [P, W]);
+  let r = await d9.start(AC, fx, P, find);
+  expect(p, r.output && /start the completion worker: \.\/osgk session start --profile worker --target "change d9-local" --action change\.complete --place \S+ --covered-by "change\.complete owner-acceptance yes"/.test(r.output), `the planner's start names the hand-on: ${r.error ?? r.output?.slice(-600)}`);
+  const snap0 = snapshot(fx.repo);
+  r = await d9.step(AC, fx, P, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap0, `a planner --step before the yes: ${r.error ?? r.out}`);
+  r = d9.route(AC, fx, P, 'archived', find);
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap0, `a planner --route archived before the yes: ${r.error ?? r.output}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, /^no-acceptance \(retry-safe\): .*worker/.test(r.error ?? ''), `a worker start before the yes: ${r.error ?? r.output?.slice(-300)}`);
+  D9.accept(fx);
+  const snap1 = snapshot(fx.repo);
+  r = await d9.step(AC, fx, P, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a planner --step after the yes: ${r.error ?? r.out}`);
+  r = d9.route(AC, fx, P, 'archived', find);
+  expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a planner --route archived after the yes: ${r.error ?? r.output}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, r.output && /acceptance stop skipped in this worker session/.test(r.output) && /next: \.\/osgk change\.complete d9-local --step ready-to-archive/.test(r.output), `a worker start after the yes skips the acceptance stop: ${r.error ?? r.output?.slice(-600)}`);
+  r = d9.route(AC, fx, W, 'not accepted', find);
+  expect(p, /^planner-only \(stop\)/.test(r.error ?? '') && snapshot(fx.repo) === snap1, `a worker takes not accepted: ${r.error ?? r.output}`);
+  let bad = await d9.steps(AC, fx, W);
+  expect(p, !bad.length, `the worker's steps: ${bad.join(' | ')}`);
+  // a guard that blocks in the worker: follow-up-open, then the blocked route; the planner re-enters and hands on to a new worker
+  const FID = '2026-11-26-d9-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
+  r = d9.route(AC, fx, W, 'archived', find);
+  expect(p, /^follow-up-open \(stop\)/.test(r.error ?? ''), `the guard blocks in the worker: ${r.error ?? r.output?.slice(-300)}`);
+  r = d9.route(AC, fx, W, 'blocked', find);
+  expect(p, r.commit && /\nOsgk-Route: blocked\n/.test(msgOf(fx.wt, r.commit)) && /^Osgk-Session: worker d9-worker-/m.test(msgOf(fx.wt, r.commit)), `the worker's blocked route: ${r.error ?? r.output?.slice(-400)}`);
+  const W2 = D9.session(fx, 'worker'); find = d9find(fx, [P, {...W, state: 'closed'}, W2]);
+  r = await d9.start(AC, fx, P, find);
+  expect(p, r.output && !r.error, `the planner re-enters after the blocked route: ${r.error ?? ''}`);
+  r = await d9.start(AC, fx, W2, find);
+  expect(p, r.output && /acceptance stop skipped/.test(r.output), `a new worker after the planner's re-entry: ${r.error ?? r.output?.slice(-300)}`);
+
+  // ---- the full path on a GitHub fixture: the planner's yes and follow-up answers, the worker's steps and route, the cleanup
+  D9.setGh({});
+  fx = D9.fixture('d9-gh', {remote: 'github'});
+  const P0 = D9.session(fx, 'planner'), P1 = D9.session(fx, 'planner'), W3 = D9.session(fx, 'worker');
+  // two follow-ups for the change: one answered by a replaced planner session, one by the current planner at acceptance
+  const F1 = '2026-11-26-d9-a', F2 = '2026-11-26-d9-b'; commitIdeas(fx.repo, {[`follow-ups/${F1}.md`]: FU(F1, fx.name, 'open'), [`follow-ups/${F2}.md`]: FU(F2, fx.name, 'open')});
+  const answer = (s, id) => nodeRun('bin/follow-up.mjs', ['done', id, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...s.env, PI_SESSION_ID: s.ref}, cwd: fx.wt});
+  let a = answer(P0, F1); expect(p, a.status === 0, `the replaced planner's answer: ${a.err}`);
+  a = answer(P1, F2); expect(p, a.status === 0, `the planner's answer at acceptance: ${a.err}`);
+  D9.accept(fx);
+  find = d9find(fx, [{...P0, state: 'closed'}, P1, W3]);
+  r = await d9.start(AC, fx, W3, find); expect(p, r.output, `the GitHub worker's start: ${r.error}`);
+  bad = await d9.steps(AC, fx, W3); expect(p, !bad.length, `the GitHub worker's steps: ${bad.join(' | ')}`);
+  r = d9.route(AC, fx, W3, 'archived', find);
+  const m3 = msgOf(fx.repo, r.commit);
+  expect(p, r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === G(fx.repo, ['rev-parse', 'main']).trim(), `the GitHub full path: ${r.error ?? r.output?.slice(-900)}`);
+  expect(p, new RegExp(`^Osgk-Session: worker ${W3.ref}$`, 'm').test(m3) && !/^Osgk-Session: planner/m.test(m3), `the route commit names the worker: ${m3}`);
+  const ideasFu = id => Gsoft(fx.repo, ['show', `ideas:follow-ups/${id}.md`]) ?? '';
+  expect(p, /^status: done$/m.test(ideasFu(F2)), `the planner's follow-up answer at acceptance, committed by the worker's route: ${ideasFu(F2).slice(0, 300)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
+  expect(p, /^status: done$/m.test(ideasFu(F1)), `the replaced planner's follow-up answer, committed by the worker's route: ${ideasFu(F1).slice(0, 300)}`);
+  // the follow-up answer drafts stay in the worktree after the ideas commit, so cleanup keeps it (before D9 too; recorded for the planner)
+  // 2b.6 (2b.5 Finding 8): the committed follow-up answer drafts no longer keep the worktree: cleanup removes it
+  expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? '') && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup removes the worktree after the follow-up answers, and the report names the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
+
+  // ---- not GitHub, fresh workers: one stops after the archive, a fresh one resumes, stops at the policy, and a third carries the grant
+  D9.setGh({noRepo: true});
+  fx = D9.fixture('d9-ng', {remote: 'other'});
+  const P2 = D9.session(fx, 'planner'), W4 = D9.session(fx, 'worker'); D9.accept(fx, {grant: false});   // K2 D12a: no recorded grant, so the policy stops
+  find = d9find(fx, [P2, W4]);
+  r = await d9.start(AC, fx, W4, find); bad = await d9.steps(AC, fx, W4, ['ready-to-archive', 'resolve-before-archive', 'archive-change']);
+  expect(p, r.output && !bad.length, `the first worker up to the archive: ${r.error ?? ''} ${bad.join(' | ')}`);
+  const W5 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W4, state: 'closed'}, W5]);
+  r = await d9.start(AC, fx, W5, find);
+  expect(p, r.output && /archived at openspec\/changes\/archive\//.test(r.output) && /acceptance stop skipped/.test(r.output), `a fresh worker after the archive (archived own-branch admission): ${r.error ?? (r.output ?? '').split('\n').filter(l => /archive|acceptance stop|^next:/i.test(l)).slice(0, 8).join(' / ')}`);
+  bad = await d9.steps(AC, fx, W5, ['links-and-integration-check', 'record-completion']); expect(p, !bad.length, `the fresh worker's steps: ${bad.join(' | ')}`);
+  r = d9.route(AC, fx, W5, 'archived', find); const made5 = r.commit;
+  expect(p, made5 && r.exit === 1 && /integration stopped \(policy/.test(r.output ?? '') && /is not a GitHub repository/.test(r.output ?? ''), `the not-GitHub stop in the worker: ${r.error ?? r.output?.slice(-500)}`);
+  const WORDS = 'yes, merge it locally and push nothing';
+  const W6 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W4, state: 'closed'}, {...W5, state: 'closed'}, W6]);
+  r = await d9.start(AC, fx, W6, find); expect(p, r.output, `the fresh worker for the grant: ${r.error}`);
+  D9.regrant(fx, WORDS);   // K2 D12a item 2: the recovery entry; the route commits it and takes the words from it
+  r = d9.route(AC, fx, W6, 'archived', find);
+  expect(p, !r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS}$`, 'm').test(msgOf(fx.repo, r.integrate?.merge)) && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === fx.def,
+    `the fresh worker's grant, the trailer the owner's words: ${r.error ?? r.output?.slice(-600)}`);
+  expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? ''), `2b.5 Finding 8: the worktree is removed after the granted integration (no follow-up drafts): ${existsSync(fx.wt)} ${r.output?.match(/^remains: .*$/m)?.[0]}`);
+
+  // ---- the launch act: the owner's acceptance yes covers the completion worker, which starts with no further yes (K2 D11)
+  expect(p, /owner's yes at `change\.complete`'s acceptance/i.test(SO.LAUNCH_ACTS) && /completion worker/.test(SO.LAUNCH_ACTS) && !/always-ask/.test(SO.LAUNCH_ACTS), `LAUNCH_ACTS has no row for the completion worker, or names always-ask:\n${SO.LAUNCH_ACTS}`);
+  const cov = SO.launchDecision({coveredBy: 'change.complete owner-acceptance yes'});
+  expect(p, cov.start, `the launch decision: ${JSON.stringify(cov)}`);
+  return p;
+});
+
+// ---- 23. Route A's grant re-run (K2 D4; Plan Review round 5 Finding 2): two changes on one not-GitHub origin with origin/HEAD set,
+// each through the archived route in a worker session; since K2 D12a the acceptance entry's grant integrates on the first run.
+await group(23, 'two granted changes in a row through the archived route, origin/HEAD set (D4, round 5 Finding 2)', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const f1 = D9.fixture('ra-one', {remote: 'other', head: true}), WORDS = 'yes, integrate locally';
+  const through = async (fx, what) => {
+    const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'), find = d9find(fx, [P, W]);
+    D9.accept(fx, {words: `"${WORDS}"`});
+    const st = await d9.start(AC, fx, W, find), bad = await d9.steps(AC, fx, W);
+    expect(p, st.output && !bad.length, `${what}: the start and steps: ${st.error ?? ''} ${bad.join(' | ')}`);
+    // K2 D12a: the entry records the grant, so the first run integrates with the entry's words, and no --approval
+    const go = d9.route(AC, fx, W, 'archived', find);
+    expect(p, go.exit === 0 && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS}$`, 'm').test(msgOf(fx.repo, go.integrate?.merge)) && go.integrate?.status === 'integrated' && G(fx.repo, ['rev-parse', 'main']).trim() === go.integrate?.merge && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
+      `${what}: the grant re-run: ${go.error ?? go.output?.slice(-500)}`);
+    return go;
+  };
+  await through(f1, 'the first change');
+  await through(D9.addChange(f1, 'ra-two'), 'the second change');
+  return p;
+});
+
+// ---- 24. 2b.6: the corrections of 2b.5's review (Findings 1, 2, 5, 6, 7, 12; Finding 8 is in group 22).
+await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 test, draft override, --step and start admission, hand-on', async () => {
+  const p = [], AC = await kmod('bin/action.mjs'), SO = await kmod('bin/lib/session-ops.mjs'), CD = await kmod('bin/lib/completion-default.mjs'), SE = await kmod('bin/session.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const F = readFileSync(join(K, 'framework.md'), 'utf8'), hand = F.split('\n').find(l => /\*\*After the yes: the completion worker\.\*\*/.test(l)) ?? '';
+  // Finding 1: the worker's packet enters the action from the worktree; the run block says where to run and to return, never ask
+  let fx = D9.fixture('c24-one'); const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'); let find = d9find(fx, [P, W]);
+  const pkt = SO.composePacket('start', {from: 'x', target: `change ${fx.name}`, action: 'change.complete', repo: fx.repo, place: fx.repo});
+  expect(p, new RegExp(`^enter the action: cd ${fx.wt.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')} && \\./osgk change\\.complete ${fx.name}$`, 'm').test(pkt) && !/osgk rule change\.complete/.test(pkt), `F1: the worker's packet enters the action from the change's worktree:\n${pkt}`);
+  // Finding 7: a session start of the completion worker before the yes is refused on the acceptance entry
+  const sc = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+  expect(p, (sc.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start before the yes: ${JSON.stringify((sc.problems ?? []).map(x => x.code))}`);
+  // Finding 7: --step in a worker before the yes is refused
+  let r = await d9.step(AC, fx, W, 'ready-to-archive');
+  expect(p, /^no-acceptance \(retry-safe\)/.test(r.error ?? ''), `F7: a worker --step before the yes: ${r.error ?? r.out?.slice(0, 200)}`);
+  D9.accept(fx);
+  const sc2 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+  expect(p, !(sc2.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start after the yes: ${JSON.stringify((sc2.problems ?? []).map(x => x.code))}`);
+  // Finding 7: a worker labelled for another action or change is refused --step
+  const Wx = D9.session(fx, 'worker'); { const sf = Wx.env.PI_SESSION_FILE, t = readFileSync(sf, 'utf8'); writeFileSync(sf, t.replace(/"action":"change\.complete"/g, '"action":"execute.worker"')); }
+  r = await d9.step(AC, fx, Wx, 'ready-to-archive');
+  expect(p, /^completion-in-worker \(stop\).*label/.test(r.error ?? ''), `F7: a worker labelled execute.worker runs --step: ${r.error ?? r.out?.slice(0, 200)}`);
+  r = await d9.start(AC, fx, W, find);
+  expect(p, r.output && r.output.includes(`run from ${fx.wt}`) && /osgk session return/.test(r.output) && /never ask the owner/.test(r.output), `F1: the worker's run block names where to run and the return: ${r.error ?? r.output?.slice(-500)}`);
+  expect(p, !/this session never runs them/.test(hand) && /the planner session never runs them/.test(hand), `F1: the hand-on text cannot be read by the worker as its own refusal: ${hand.slice(0, 200)}`);
+  // Finding 12: the hand-on text names the relay's commands
+  expect(p, /osgk session send/.test(hand) && /--task-file <file> --task-by owner/.test(hand) && /outside the primary checkout/.test(hand) && /the worker passes no `--approval`/.test(hand), `F12: the hand-on names session send, --task-file … --task-by owner outside the primary checkout, and no --approval (K2 D12a): ${hand.slice(-700)}`);
+  // Finding 6: a draft by a session that is not this change's planner (nor the step's own) does not override the committed open follow-up
+  const FID = '2026-11-26-c24-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
+  const by = ref => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...W.env, PI_SESSION_ID: ref}, cwd: fx.wt});
+  let a = by('stranger-1'); expect(p, a.status === 0, `F6: the stranger's draft: ${a.err}`);
+  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  expect(p, /\| no open follow-up for the change \| fail \| 2026-11-26-c24-fu \|/.test(r.out ?? ''), `F6: a stranger's draft overrides the open follow-up: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
+  rmSync(join(fx.wt, 'follow-ups', `${FID}.md`)); a = by(P.ref); expect(p, a.status === 0, `F6: the planner's draft: ${a.err}`);
+  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  expect(p, /\| no open follow-up for the change \| pass \| none \|/.test(r.out ?? ''), `F6: the planner's draft counts: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
+  // Finding 5: D1's full test: a github.com URL that repositoryOf does not parse, with gh naming nothing, keeps the qualified default
+  fx = D9.fixture('c24-five', {remote: 'other', head: true}); G(fx.repo, ['remote', 'set-url', 'origin', 'https://user@github.com/o/r.git']);
+  const cd = CD.completionDefault(fx.repo);
+  expect(p, cd.ref === 'refs/remotes/origin/main', `F5: a github.com URL keeps the qualified default: ${JSON.stringify(cd)}`);
+  G(fx.repo, ['remote', 'set-url', 'origin', fx.bare]);
+  expect(p, CD.completionDefault(fx.repo).ref === 'refs/heads/main', `F5: a not-GitHub URL takes the local default: ${JSON.stringify(CD.completionDefault(fx.repo))}`);
+  // Finding 2: after the completion commit, a fresh worker's next line is the route re-run, not the links step
+  fx = D9.fixture('c24-two', {remote: 'other'});
+  const P2 = D9.session(fx, 'planner'), W2 = D9.session(fx, 'worker'); D9.accept(fx, {grant: false}); find = d9find(fx, [P2, W2]);
+  r = await d9.start(AC, fx, W2, find); const bad = await d9.steps(AC, fx, W2);
+  const stop = d9.route(AC, fx, W2, 'archived', find);
+  expect(p, r.output && !bad.length && stop.commit && stop.exit === 1, `F2: the first worker to the policy stop: ${bad.join(' | ')} ${stop.error ?? ''}`);
+  const W3 = D9.session(fx, 'worker'); find = d9find(fx, [P2, {...W2, state: 'closed'}, W3]);
+  r = await d9.start(AC, fx, W3, find);
+  const nx = (r.output ?? '').split('\n').filter(l => /^next: /.test(l));
+  expect(p, nx.some(l => l.startsWith(`next: ./osgk change.complete ${fx.name} --route archived`)) && !nx.some(l => /--step links-and-integration-check/.test(l)), `F2: the fresh worker's next line after the completion commit: ${r.error ?? nx.join(' / ')}`);
+  return p;
+});
+
+// ---- 25. 2b.8: the defects of 2b.7's quick completion check. A fresh worker after the completion commit re-ran --step
+// links-and-integration-check and --step record-completion, and the route made a second completion commit (defect 1); the
+// worker closed itself after its return (defect 2).
+await group(25, '2b.7 defects: the steps refuse after the completion commit; the worker never closes itself', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const fx = D9.fixture('c25-ng', {remote: 'other'}), WORDS = 'I grant the local-only integration: merge into local main and push nothing.';
+  const P = D9.session(fx, 'planner'), W1 = D9.session(fx, 'worker'); D9.accept(fx, {grant: false}); let find = d9find(fx, [P, W1]);
+  let r = await d9.start(AC, fx, W1, find); const bad = await d9.steps(AC, fx, W1);
+  const stop = d9.route(AC, fx, W1, 'archived', find), made = stop.commit;
+  expect(p, r.output && !bad.length && made && stop.exit === 1 && /integration stopped \(policy/.test(stop.output ?? ''), `the first worker to the not-GitHub stop: ${bad.join(' | ')} ${stop.error ?? stop.output?.slice(-300)}`);
+  // defect 2: the run block says the worker never closes itself and waits after its return
+  const F = readFileSync(join(K, 'framework.md'), 'utf8'), hand = F.split('\n').find(l => /\*\*After the yes: the completion worker\.\*\*/.test(l)) ?? '';
+  expect(p, /never closes itself/.test(r.output ?? '') && /after osgk session return, wait for the planner's answer or close/.test(r.output ?? ''), `defect 2: the run block: ${(r.output ?? '').split('\n').filter(l => /session return|close/.test(l)).join(' / ')}`);
+  expect(p, /never closes itself/.test(hand) && /after `osgk session return` it waits for the planner's answer or close/.test(hand), `defect 2: the hand-on text: ${hand.slice(-600)}`);
+  // defect 1: a fresh worker re-runs the steps after the completion commit; each is refused, naming the route re-run
+  const W2 = D9.session(fx, 'worker'); find = d9find(fx, [P, {...W1, state: 'closed'}, W2]);
+  r = await d9.start(AC, fx, W2, find); expect(p, r.output, `the fresh worker's start: ${r.error}`);
+  const snap = snapshot(fx.repo), status = G(fx.wt, ['status', '--porcelain']);
+  for (const id of ['links-and-integration-check', 'record-completion']) {
+    r = await d9.step(AC, fx, W2, id);
+    expect(p, new RegExp(`^completion-committed \\(retry-safe\\): .*--route archived.*from the acceptance entry, with no --approval`).test(r.error ?? '') && snapshot(fx.repo) === snap && G(fx.wt, ['status', '--porcelain']) === status,
+      `defect 1: --step ${id} after the completion commit: ${r.error ?? r.out?.slice(-300)}`);
+  }
+  // the route re-run with the recovery entry makes no second completion commit: the merge's second parent is the record
+  // commit of the new acceptance entry (K2 D12a item 2), which touches only the ledger and whose parent is the first commit
+  const {lp} = D9.regrant(fx, WORDS);
+  r = d9.route(AC, fx, W2, 'archived', find);
+  const parents = r.integrate?.merge ? G(fx.repo, ['show', '-s', '--format=%P', r.integrate.merge]).trim().split(' ') : [];
+  const recP = parents[1] ? G(fx.repo, ['show', '-s', '--format=%P', parents[1]]).trim() : '', recF = parents[1] ? G(fx.repo, ['show', '--format=', '--name-only', parents[1]]).trim() : '';
+  expect(p, !r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && /no second commit/.test(r.output ?? '') && recP === made && recF === lp,
+    `defect 1: the route re-run: ${r.error ?? r.output?.slice(-500)} parents ${parents.join(' ')} made ${made} record parent ${recP} files ${recF}`);
+  return p;
+});
+
+// ---- 26. K2 design D12: the local-only grant is asked at acceptance (3.8's live failure)
+await group(26, 'D12: the local-only grant asked at acceptance: the card, the entry, the route', async () => {
+  const p = [], AC = await kmod('bin/action.mjs');
+  if (!realOpenspec()) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  process.env.OSGK_GH = D9.gh; D9.setGh({noRepo: true});
+  const WORDS = 'Yes: I accept the delivery and approve completion.';
+  const card = async (fx, what, named) => {
+    const P = D9.session(fx, 'planner'), st = await d9.start(AC, fx, P, d9find(fx, [P])), o = st.output ?? '';
+    const has = /local-only grant: remote origin/.test(o) && new RegExp(`A yes also grants a local-only integration: change/${fx.name} is merged into the local main branch and nothing is pushed`).test(o) && /local-only-grant: asked/.test(o);
+    expect(p, st.output && has === named && (named || !/A yes also grants a local-only/.test(o)) && !/\(design D12\)/.test(o), `${what}: the acceptance card ${named ? 'names' : 'does not name'} the grant: ${st.error ?? o.slice(0, 1500)}`);
+  };
+  // the card names the grant on a not-GitHub remote, and not on a GitHub one or with no remote
+  await card(D9.fixture('d12-card-ng', {remote: 'other'}), 'a not-GitHub remote', true);
+  const gfx = D9.fixture('d12-card-gh', {remote: 'other'}); G(gfx.repo, ['remote', 'set-url', 'origin', 'https://github.com/o/r.git']);
+  await card(gfx, 'a GitHub remote', false);
+  await card(D9.fixture('d12-card-none'), 'no remote', false);
+  // the entry records it: the template declares the property, and the route reads it from the acceptance entry
+  const tmpl = readFileSync(join(K, 'templates/change-ledger/acceptance.md'), 'utf8');
+  expect(p, /^local-only-grant: asked \| not asked$/m.test(tmpl), 'the acceptance template declares local-only-grant: asked | not asked');
+  // K2 D12a item 4: installed text cites no change-local design
+  expect(p, !/design D12 of change/.test(tmpl), 'the acceptance template cites no change-local design');
+  const QUOTED = `The owner answered "${WORDS}" to the acceptance question, which carried the local-only grant sentence.`;
+  const ready = async (fx, opts) => {
+    const P = D9.session(fx, 'planner'), W = D9.session(fx, 'worker'), find = d9find(fx, [P, W]);
+    D9.accept(fx, opts);
+    const st = await d9.start(AC, fx, W, find), bad = await d9.steps(AC, fx, W);
+    expect(p, st.output && !bad.length, `${fx.name}: the start and steps: ${st.error ?? ''} ${bad.join(' | ')}`);
+    return {W, find};
+  };
+  const merged = (fx, go, what) => {
+    const m = go.integrate?.merge ? msgOf(fx.repo, go.integrate.merge) : '';
+    expect(p, go.exit === 0 && go.integrate?.status === 'integrated' && G(fx.repo, ['rev-parse', 'main']).trim() === go.integrate?.merge
+      && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS.replace(/[.:]/g, '\\$&')}$`, 'm').test(m) && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === fx.def,
+      `${what}: ${go.error ?? go.output?.slice(-600)}`);
+  };
+  // D12a item 1: with local-only-grant: asked the route takes the words from the entry; a different --approval is refused
+  const f1 = D9.fixture('d12-asked', {remote: 'other'}), s1 = await ready(f1, {words: QUOTED});
+  const bad1 = d9.route(AC, f1, s1.W, 'archived', s1.find, 'yes, push it all');
+  expect(p, /^grant-mismatch \(stop\)/.test(bad1.error ?? '') && G(f1.repo, ['rev-parse', 'main']).trim() === f1.def && G(f1.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
+    `a --approval that differs from the entry's words: ${bad1.error ?? bad1.output?.slice(-600)}`);
+  merged(f1, d9.route(AC, f1, s1.W, 'archived', s1.find), 'a recorded grant, no --approval: the words come from the entry');
+  // D12a item 3: the checked default uses D1's notGitHub: a github.com URL gh does not name keeps the remote-tracking tip
+  const CS = await kmod('bin/lib/complete-steps.mjs');
+  G(f1.repo, ['remote', 'set-url', 'origin', 'https://www.github.com/o/r.git']);   // read only: no fetch
+  const rt = G(f1.repo, ['rev-parse', 'refs/remotes/origin/main']).trim();
+  expect(p, CS.checkedDefaultOf(f1.repo, 'refs/remotes/origin/main') === rt, 'checkedDefaultOf on a github.com URL gh does not name keeps the remote-tracking tip');
+  // D12a item 2: no recorded grant: --approval is refused grant-not-asked; the recovery is a new acceptance entry, which the
+  // route commits on change/<name> before it integrates, so the merged ledger holds it, and the worktree is removed
+  const f2 = D9.fixture('d12-not-asked', {remote: 'other'}), s2 = await ready(f2, {grant: false, words: QUOTED});
+  const stop2 = d9.route(AC, f2, s2.W, 'archived', s2.find);
+  expect(p, stop2.commit && stop2.exit === 1 && /integration stopped \(policy/.test(stop2.output ?? '') && /local-only-grant: asked/.test(stop2.output ?? '') && !/--approval "</.test(stop2.output ?? ''),
+    `no recorded grant: the not-github stop, naming no --approval: ${stop2.error ?? stop2.output?.slice(-600)}`);
+  const r2 = d9.route(AC, f2, s2.W, 'archived', s2.find, WORDS);
+  expect(p, /^grant-not-asked \(owner-action\)/.test(r2.error ?? '') && /A yes also grants a local-only integration/.test(r2.error ?? '') && G(f2.repo, ['rev-parse', 'main']).trim() === f2.def
+    && G(f2.wt, ['rev-parse', 'HEAD']).trim() === stop2.commit && G(f2.bare, ['rev-parse', 'refs/heads/main']).trim() === f2.def,
+    `no recorded grant: ${r2.error ?? r2.output?.slice(-600)}`);
+  const lp = G(f2.wt, ['ls-files', '--', 'openspec/changes/archive']).split('\n').find(x => x.endsWith('/ledger.md'));
+  const nx = Math.max(...[...readFileSync(join(f2.wt, lp), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
+  appendFileSync(join(f2.wt, lp), D9.yes(f2.name, nx, f2.delivery, true, QUOTED));
+  const go2 = d9.route(AC, f2, s2.W, 'archived', s2.find);
+  merged(f2, go2, 'the grant-not-asked recovery through to the merge');
+  let ml = ''; try { ml = G(f2.repo, ['show', `main:${lp}`]); } catch { /* not merged */ }
+  expect(p, new RegExp(`^entry: ${nx}$`, 'm').test(ml) && /^local-only-grant: asked$/m.test(ml.split(new RegExp(`^entry: ${nx}$`, 'm'))[1] ?? '') && !existsSync(f2.wt),
+    `the recovery: the new acceptance entry ${nx} is in the merged ledger and the worktree is removed (${existsSync(f2.wt) ? 'kept' : 'removed'})`);
+  // D12a item 3: the primary-dirty check before the commit uses notGitHub: a github.com URL gh does not name is not taken
+  // for a not-GitHub remote, so a dirty primary checkout does not refuse there; the policy read stops instead
+  const f3 = D9.fixture('d12-gh-url', {remote: 'other'}), s3 = await ready(f3, {words: QUOTED});
+  // a local path under a github.com folder: no network, and D1's URL test reads it as GitHub (review Finding 10, first edge)
+  mkdirSync(join(f3.dir, 'github.com')); symlinkSync(f3.bare, join(f3.dir, 'github.com', 'r.git'));
+  G(f3.repo, ['remote', 'set-url', 'origin', join(f3.dir, 'github.com', 'r.git')]);
+  appendFileSync(join(f3.repo, G(f3.repo, ['ls-files']).split('\n')[0]), 'dirty\n');
+  const r3 = d9.route(AC, f3, s3.W, 'archived', s3.find, WORDS);
+  expect(p, !/^primary-dirty/.test(r3.error ?? '') && r3.commit && /integration stopped \(policy/.test(r3.output ?? ''), `a github.com URL gh does not name: ${r3.error ?? r3.output?.slice(-400)}`);
+  return p;
+});
+rmSync(TMP, {recursive: true, force: true});
+for (const x of pending) console.log(`pending ${x}`);
+console.log(`${cases} groups, ${failures} problems, ${((Date.now() - started) / 1000).toFixed(1)} s`);
+process.exit(failures ? 1 : 0);

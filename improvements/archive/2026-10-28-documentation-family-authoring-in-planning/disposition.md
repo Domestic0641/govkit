@@ -3,7 +3,7 @@
 - **Date:** 2026-10-28
 - **Authority:** Owner approval of the active-packet reconciliation ("Agree except I think the windows handoffs proposal can be withdrawn", 2026-10-28)
 - **Result:** Adopted
-- **Destination:** [Item A4a of the action framework conversion roadmap](../../../roadmaps/action-framework-conversion/roadmap.md#a4a-adopt-the-planning-frame-and-change-drafts)
+- **Destination:** [Item A4a of the action framework conversion roadmap](../../../roadmaps/archive/2026-11-30-action-framework-conversion/roadmap.md#a4a-adopt-the-planning-frame-and-change-drafts)
 - **Source:** [`improvement.md`](improvement.md)
 
 The packet was moved intact from

@@ -1,0 +1,11 @@
+{
+  "name": "openspec-governance-kit",
+  "private": true,
+  "description": "OpenSpec Governance Kit source",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "openspec",
+    "governance"
+  ]
+}
