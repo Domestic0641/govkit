@@ -162,7 +162,7 @@ OSGK on Windows. A plan for A should include real Windows runs on `rdp` or
   was withdrawn by the owner on 2026-10-28. This proposal stays active on its
   own.
 - No roadmap item covers line endings. The
-  [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+  [action framework runtime roadmap](../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
   builds the new readers named above, so its C1 and C2 plans should apply
   B's rule. A standalone change is the expected route for the rest.
 

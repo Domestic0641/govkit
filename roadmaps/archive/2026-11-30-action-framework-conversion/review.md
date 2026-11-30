@@ -752,9 +752,9 @@ episodes are in the [review history](review-history/README.md).
 ## B1 design inputs (2026-10-29)
 
 - **Source:** the runtime's B1 run
-  ([runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)),
+  ([runtime-hand-rendered-card-run](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)),
   through the runtime roadmap's
-  [B1 design inputs](../action-framework/b1-design-inputs.md).
+  [B1 design inputs](../2026-11-30-action-framework/b1-design-inputs.md).
 - **Owner approval:** "Approve" (2026-10-28) for this follow-up. The owner
   then pointed out that the approval principle is not new: it is the
   existing `planning.protected-meaning` rule (and v1's planning standard).

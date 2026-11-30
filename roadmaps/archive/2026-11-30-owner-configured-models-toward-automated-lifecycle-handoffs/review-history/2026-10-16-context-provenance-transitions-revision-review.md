@@ -35,7 +35,7 @@ Known link effects outside the authoring paths, carried to Review:
 
 - the moved review's two relative links (`review-history/2026-10-16-one-approval-revision-review.md` and `../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/`) no longer resolve from `review-history/`;
 - the intact `improvement.md` links its sibling `../windows-paseo-workspaces-and-session-handoffs/improvement.md`, which doesn't resolve from the archive;
-- the archived [preserve-accepted-findings disposition](../../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/disposition.md) points to the former item 2 heading anchor, which no longer exists.
+- the archived [preserve-accepted-findings disposition](../../../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/disposition.md) points to the former item 2 heading anchor, which no longer exists.
 
 ## Review
 

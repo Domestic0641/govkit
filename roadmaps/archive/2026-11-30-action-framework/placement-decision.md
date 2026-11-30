@@ -129,7 +129,7 @@ Item P adopts these with the decision:
 - `openspec-kit2/docs/principles.md`, principle 15.
 - `openspec-kit2/docs/infrastructure-requirements.md` §3.2 ("Where things
   live in git") and §3.7 to §3.10.
-- [B3 report](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md).
+- [B3 report](../../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md).
 - The A4b owner file, Q2 to Q9, and the sessions mapping, "Sessions that
   share the primary checkout: the two cases", both in
   `roadmaps/action-framework-conversion/workspace/` on the A4b change branch

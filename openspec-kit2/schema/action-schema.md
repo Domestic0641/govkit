@@ -436,7 +436,7 @@ For an action whose `Context` is `either`, the line is written each time the wor
 ### Where a commit lands
 
 (Item P: owner, 2026-11-17, placement decision, option 3,
-`roadmaps/action-framework/placement-decision.md`; change
+`roadmaps/archive/2026-11-30-action-framework/placement-decision.md`; change
 `adopt-placement-decision`, design D4.)
 
 - A change's commits are made in its worktree, on `change/<name>`, from
@@ -814,7 +814,7 @@ of it, and `reference/framework-before-m3.md` holds the action as it stood.)
 
 - The Self-check section, and one sentence in place of the always-on list on a card: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` (roadmap item M3) in §5 ("The Self-check section") and §8b ("The static text"; the delivery table). Both come from the trial of roadmap item M2, with the refusals `self-check-empty` and `close-incomplete`.
 
-- A rule the agent fetches: settled 2026-11-20 (owner; `roadmaps/action-framework/owner-direction.md`, "The next phase"); written by change `adopt-outcome-cards` (roadmap item M3) in §2 (row "Rules"), §8 (the Rules row), §8b (the delivery table, "When a rule is `fetched`", "How a `fetched` rule is named", "`fetched` and `linked`") and §9 (invariants 9 and 18). `docs/placement-model.md` gives the test. No run had shown an agent fetching a rule when it was written.
+- A rule the agent fetches: settled 2026-11-20 (owner; `roadmaps/archive/2026-11-30-action-framework/owner-direction.md`, "The next phase"); written by change `adopt-outcome-cards` (roadmap item M3) in §2 (row "Rules"), §8 (the Rules row), §8b (the delivery table, "When a rule is `fetched`", "How a `fetched` rule is named", "`fetched` and `linked`") and §9 (invariants 9 and 18). `docs/placement-model.md` gives the test. No run had shown an agent fetching a rule when it was written.
 
 - The layout of a step's text, and the Self-check section in place of a self-review step: settled 2026-11-20 (owner); written by change `adopt-outcome-cards` in §3 ("The layout of a step's text"; "Two kinds of review step"). The trial of roadmap item M2 ran with both.
 

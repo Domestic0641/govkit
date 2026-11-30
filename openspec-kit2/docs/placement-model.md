@@ -1,6 +1,6 @@
 # The placement model
 
-This is the test that decides where each piece of text a session reads lives: in a command, a template, a rule, a card, or nowhere. Roadmap item M3 adopts it from the trial of item M2 (`openspec/changes/archive/2026-11-20-trial-outcome-cards/trial/placement-model.md`), with what the trial's run held up and what the owner added on 2026-11-20 (`roadmaps/action-framework/owner-direction.md`, "The next phase").
+This is the test that decides where each piece of text a session reads lives: in a command, a template, a rule, a card, or nowhere. Roadmap item M3 adopts it from the trial of item M2 (`openspec/changes/archive/2026-11-20-trial-outcome-cards/trial/placement-model.md`), with what the trial's run held up and what the owner added on 2026-11-20 (`roadmaps/archive/2026-11-30-action-framework/owner-direction.md`, "The next phase").
 
 It applies to every sentence of an action's Purpose and steps, of a rule's or preamble topic's Statement, and of a fact's Definition. Every later item that changes such a sentence applies it again and updates the sentence's row ([the trace](../trace/README.md)).
 

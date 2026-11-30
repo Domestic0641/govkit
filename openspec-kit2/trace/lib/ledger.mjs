@@ -1,11 +1,11 @@
 // Reads the conversion's mapping ledgers, for the walk from a table row back to the original kit's text.
-// A ledger is roadmaps/action-framework-conversion/workspace/conversion/<name>/ledger.md, read from the repository root.
+// A ledger is roadmaps/archive/2026-11-30-action-framework-conversion/workspace/conversion/<name>/ledger.md, read from the repository root.
 // From the trial's tools/trace.mjs. Reads only.
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {KIT} from './split.mjs';
 
-export const LEDGERS = 'roadmaps/action-framework-conversion/workspace/conversion';
+export const LEDGERS = 'roadmaps/archive/2026-11-30-action-framework-conversion/workspace/conversion';
 export const ROOT = join(KIT, '..');
 export const ledgerNames = (root = ROOT) => existsSync(join(root, LEDGERS)) ? readdirSync(join(root, LEDGERS)).filter(n => existsSync(join(root, LEDGERS, n, 'ledger.md'))) : [];
 // Map(row id -> {source, statement, destination}) of one ledger.

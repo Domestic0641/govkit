@@ -59,7 +59,7 @@ tests; "run once" became three to six runs across the lifecycle; and heavy
 checks ran at the same time on a shared host while agents treated long checks
 as normal. Qualitative proportionality rules already existed and did not
 prevent this, so these rules have numbers and automatic checks. The
-[test-suite-standards roadmap](../roadmaps/test-suite-standards/roadmap.md)
+[test-suite-standards roadmap](../roadmaps/archive/2026-11-30-test-suite-standards/roadmap.md)
 holds the wider plan.
 
 ### Sizes

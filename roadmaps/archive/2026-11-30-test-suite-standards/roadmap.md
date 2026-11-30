@@ -39,7 +39,7 @@ script or test change selects the full suite, and the Kit's own lifecycle runs
 the check at Execute end, in the archive rehearsal and at pre-integration.
 
 The owner paused every file over 10 s the same day (DIRECT, `main`): see
-[Paused heavy tests](../../docs/testing.md#paused-heavy-tests). The 9 paused
+[Paused heavy tests](../../../docs/testing.md#paused-heavy-tests). The 9 paused
 files cover the archive transaction, archive rehearsal, default-branch
 integration, the updater, session handoff and preflight: the Kit's riskiest
 operations. OSGK has no CI.
@@ -177,7 +177,7 @@ Rejected for Item 3e:
 
 ### Item 1 - test-rules
 
-- **Status:** Done; [test-rules](../../openspec/changes/archive/2026-11-15-test-rules/).
+- **Status:** Done; [test-rules](../../../openspec/changes/archive/2026-11-15-test-rules/).
 - **Outcome:**
   - The causes above are recorded in `docs/testing.md` with the reasoning
     for each rule.
@@ -197,7 +197,7 @@ Rejected for Item 3e:
 
 ### Item 2 - audit-tests
 
-- **Status:** Done; [audit-tests](../../openspec/changes/archive/2026-11-15-audit-tests/).
+- **Status:** Done; [audit-tests](../../../openspec/changes/archive/2026-11-15-audit-tests/).
 - **Outcome:** Each of the 23 unpaused test files is judged against the
   rules and recorded as compliant or fixed, with a short reason. A clone that
   only sets up a test gives way to a cheaper set-up. A clone that is the
@@ -237,7 +237,7 @@ Every part:
 
 #### Item 3a - shared Git template; archive and integration tests
 
-- **Status:** Done; [fix-archive-integration-tests](../../openspec/changes/archive/2026-11-16-fix-archive-integration-tests/).
+- **Status:** Done; [fix-archive-integration-tests](../../../openspec/changes/archive/2026-11-16-fix-archive-integration-tests/).
 - **Outcome:** The four files are timed first, and each gets the fix its
   time calls for. One shared Git template in a `tests/support` module, built
   once per file and working when a file runs on its own, replaces per-test
@@ -252,7 +252,7 @@ Every part:
 
 #### Item 3a2 - run each tree once
 
-- **Status:** Done; [run-each-tree-once](../../openspec/changes/archive/2026-11-16-run-each-tree-once/).
+- **Status:** Done; [run-each-tree-once](../../../openspec/changes/archive/2026-11-16-run-each-tree-once/).
 - **Outcome:** Change Complete's final gate reuses the practice archive's
   pass instead of running the full check again, only when all of these hold:
   the practice run passed; the integration target is unchanged; the check
@@ -273,7 +273,7 @@ Every part:
 
 #### Item 3b - updater, preflight and session handoff
 
-- **Status:** Done; [fix-updater-preflight-handoff-tests](../../openspec/changes/archive/2026-11-16-fix-updater-preflight-handoff-tests/).
+- **Status:** Done; [fix-updater-preflight-handoff-tests](../../../openspec/changes/archive/2026-11-16-fix-updater-preflight-handoff-tests/).
 - **Outcome:** `osgk-updater`, `openspec-preflight` and `session-handoff` are
   rebuilt or deleted, using the 3a template where they need Git.
 - **Dependencies:** Item 3a2.
@@ -282,7 +282,7 @@ Every part:
 
 #### Item 3c - Pi extension, action runtime; remove the pause
 
-- **Status:** Done; [fix-runtime-extension-tests-remove-pause](../../openspec/changes/archive/2026-11-16-fix-runtime-extension-tests-remove-pause/).
+- **Status:** Done; [fix-runtime-extension-tests-remove-pause](../../../openspec/changes/archive/2026-11-16-fix-runtime-extension-tests-remove-pause/).
 - **Outcome:** `pi-extension` and `agent-action-runtime` are rebuilt or
   deleted, with their overlapping claims listed together. The pause mechanism
   (`scripts/paused-tests.mjs` and `OSGK_RUN_HEAVY`) is removed, with a
@@ -295,7 +295,7 @@ Every part:
 
 #### Item 3e - one test run at a time per host
 
-- **Status:** Done; [host-test-lock](../../openspec/changes/archive/2026-11-16-host-test-lock/).
+- **Status:** Done; [host-test-lock](../../../openspec/changes/archive/2026-11-16-host-test-lock/).
 - **Outcome:** The shared runner (`runTests` in `scripts/test-rules.mjs`)
   runs the tests under `flock`, so `osgk-test`, the integration check and
   the practice archive are all covered. The lock is one fixed host-wide
@@ -326,7 +326,7 @@ Every part:
 
 #### Item 3f - shared host lock contract
 
-- **Status:** Done; [host-test-lock-contract](../../openspec/changes/archive/2026-11-17-host-test-lock-contract/).
+- **Status:** Done; [host-test-lock-contract](../../../openspec/changes/archive/2026-11-17-host-test-lock-contract/).
 - **Why:** Item 3e's lock is shared by OSGK and dagster-etl, but each wrote
   its own rules. On 2026-11-16 a dagster `release --completion-check` held
   the lock for 12–34 min per run, so other runs waited 670 s and 748 s, and a
@@ -364,7 +364,7 @@ Every part:
 
 #### Item 3g - one full run per change
 
-- **Status:** Done; [execute-skips-full-check](../../openspec/changes/archive/2026-11-17-execute-skips-full-check/).
+- **Status:** Done; [execute-skips-full-check](../../../openspec/changes/archive/2026-11-17-execute-skips-full-check/).
 - **Why:** on 2026-11-17 a Fable 5.2 advisory found that the lane's
   length is no longer the main cost; the number of full runs per change
   is. Change Execute runs the full pre-integration check at every
@@ -388,7 +388,7 @@ Every part:
   before integration) are unchanged and stay full in every project. Change
   Review stays read-only and gains no test run. What the full run
   contains stays with each project; general selection stays with the
-  [`area-based-test-selection`](../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
+  [`area-based-test-selection`](../../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
   improvement, which this item does not use.
 - **Risk accepted:** a break outside what Execute tested is found at
   Change Complete instead of at Execute. Complete already routes a failing
@@ -409,7 +409,7 @@ Item 4 is delivered in two parts. On 2026-11-16 the owner replaced
 
 #### Item 4a - contract as guidance
 
-- **Status:** Done; [kit-test-contract](../../openspec/changes/archive/2026-11-16-kit-test-contract/).
+- **Status:** Done; [kit-test-contract](../../../openspec/changes/archive/2026-11-16-kit-test-contract/).
 - **Outcome:** A short test-suite contract in
   `.openspec-kit/standards/testing-and-evidence.md`, replacing the existing
   proportionality prose; the standard ends shorter than it started. It
@@ -430,7 +430,7 @@ Item 4 is delivered in two parts. On 2026-11-16 the owner replaced
 
 #### Item 4b - timeout ceiling and large-test disposal
 
-- **Status:** Done; [timeout-excludes-lock-waits](../../openspec/changes/archive/2026-11-19-timeout-excludes-lock-waits/).
+- **Status:** Done; [timeout-excludes-lock-waits](../../../openspec/changes/archive/2026-11-19-timeout-excludes-lock-waits/).
 - **Outcome:**
   - The integration-check `timeout` gets a 5-minute default, a 10-minute
     ceiling and a distinct timed-out result. Lock waiting is either taken
@@ -457,7 +457,7 @@ first candidate because the repository is on GitHub.
 
 #### Item 5a - report-only CI on main
 
-- **Status:** Done; [report-only-ci](../../openspec/changes/archive/2026-11-17-report-only-ci/).
+- **Status:** Done; [report-only-ci](../../../openspec/changes/archive/2026-11-17-report-only-ci/).
 - **Outcome:** A GitHub Actions run of the change lane on pushes to `main`
   that reports only. It measures the suite on a hosted runner (private
   repositories typically get 2 vCPU; confirm the size) and catches
@@ -503,7 +503,7 @@ first candidate because the repository is on GitHub.
 Added only when measurements show a need: a budget command,
 plan-template fields and review checks. The host lock moved to Item 3e on
 2026-11-16 once the overlap failures above showed the need. The
-[`area-based-test-selection`](../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
+[`area-based-test-selection`](../../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
 improvement is decided after Item 3e's re-measurement and Item 5a's
 numbers, leaning towards running the whole change lane if it fits 120 s. Ideas beyond the host lock are listed under
 [Host lock: future ideas](#host-lock-future-ideas-not-scheduled).

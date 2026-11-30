@@ -110,8 +110,8 @@ session, and confirmed the revision below ("approve."):
   context transitions, delegation and routing.
 
 The owner revised the direction on 2026-10-28, while developing the
-[action framework conversion](../action-framework-conversion/roadmap.md) and
-[runtime](../action-framework/roadmap.md) roadmaps, and approved the revision
+[action framework conversion](../2026-11-30-action-framework-conversion/roadmap.md) and
+[runtime](../2026-11-30-action-framework/roadmap.md) roadmaps, and approved the revision
 below ("I agree with all of your recommendations. Please go ahead."):
 
 - This roadmap is revised to reflect the action framework's architecture.
@@ -186,7 +186,7 @@ below build on it.
 
 ## Accepted standalone delivery
 
-[Autonomous recovery and plan-scoped effect grants](../../openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants/)
+[Autonomous recovery and plan-scoped effect grants](../../../openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants/)
 was accepted and integrated at `main@333863b1`. It remains a standalone change,
 not a completed roadmap item. Confirmed plans now grant their bounded effect
 envelopes and execution after stable Plan Review; Execute recovers within
@@ -202,7 +202,7 @@ Stronger-model escalation, plan-named profiles and 3b's replacement review
 routing were not delivered. Those future items must build on the accepted
 recovery and launch rules rather than reintroduce routine approvals.
 
-[Review isolation and round-limit enforcement](../../openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit/)
+[Review isolation and round-limit enforcement](../../../openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit/)
 was accepted and integrated at `main@5fcccfc5`. This standalone change enforces
 current review routing: the helper refuses isolated review for bounded
 coverage and requires an owner decision for rounds above 3. It does not
@@ -215,7 +215,7 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
 
 ### A. Memory-aware session admission
 
-- **Status:** Done; [session-memory-admission](../../openspec/changes/archive/2026-10-23-session-memory-admission/).
+- **Status:** Done; [session-memory-admission](../../../openspec/changes/archive/2026-10-23-session-memory-admission/).
 - **Outcome:** The session-launch helper refuses a new session when
   available memory minus the expected cost of one session falls below a
   reserve, when memory pressure is high, or when the concurrent-session cap is
@@ -243,7 +243,7 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
 
 ### B. Return planning work to the change's planner
 
-- **Status:** Done; [return-planning-to-planner](../../openspec/changes/archive/2026-10-24-return-planning-to-planner/).
+- **Status:** Done; [return-planning-to-planner](../../../openspec/changes/archive/2026-10-24-return-planning-to-planner/).
 - **Outcome:** Change Initiate records the change's planning session. An
   escalation from Execute, or a planning problem found in Change Review, is
   delivered to that session through `paseo send` with a written handoff,
@@ -272,7 +272,7 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
 
 ### 1. Configurable model selection
 
-- **Status:** Done; [configurable-recoverable-session-handoffs](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/).
+- **Status:** Done; [configurable-recoverable-session-handoffs](../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/).
 - **Relationship:** The change stays standalone in its own records, by the
   owner's decision. Only this roadmap records that the change is item 1. The
   two are matched up when the change completes; this roadmap makes no edit to
@@ -288,12 +288,12 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
 - **Detail:** The change's proposal, design, specifications and review
   records own the exact behavior. `never-ask` was deferred from this change to
   item 3, and is now item 5. The standalone
-  [update-default-model-roles](../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
+  [update-default-model-roles](../../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
   change later changed the Kit defaults, made `ask-on-escalation` the default
   setting, and split isolated review into `stage-1-plan-review` (new
   `plan-reviewer` role) and `stage-1-change-review`.
   The standalone
-  [host-model-role-defaults](../../openspec/changes/archive/2026-10-30-host-model-role-defaults/proposal.md)
+  [host-model-role-defaults](../../../openspec/changes/archive/2026-10-30-host-model-role-defaults/proposal.md)
   change later added a host-wide file (`~/.config/osgk/model-roles.yaml`,
   seeded from the Kit defaults on install or upgrade), placed a change overlay
   above the project overlay, and made the `profile` preview name the layer that
@@ -302,7 +302,7 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
 ## Post-cutover sequence (2026-10-28)
 
 These items start only after the
-[action framework runtime roadmap](../action-framework/roadmap.md)'s cutover
+[action framework runtime roadmap](../2026-11-30-action-framework/roadmap.md)'s cutover
 (C7) is accepted. They build on v2: action commands, route commits, ledgers,
 the session metadata entry, the launch interface and the per-message scope
 check. Cutover already delivers automatic route handoffs at least as good as
@@ -438,7 +438,7 @@ These are recorded direction, not items:
 ## Not included
 
 - **Windows support.** Deferred by the owner, who is not using OSGK on Windows
-  for now. The owner withdrew the [Windows Paseo workspaces and session handoffs proposal](../../improvements/archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/disposition.md)
+  for now. The owner withdrew the [Windows Paseo workspaces and session handoffs proposal](../../../improvements/archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/disposition.md)
   on 2026-10-28.
 - Automatic difficulty detection, workers choosing their own model, and model
   routing outside the configured profiles.

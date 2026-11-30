@@ -2,7 +2,7 @@
 
 Every conversion draft and its mapping file, as it stood when it was
 adopted into
-[`openspec-kit2/framework.md`](../../../../../openspec-kit2/framework.md):
+[`openspec-kit2/framework.md`](../../../../../../openspec-kit2/framework.md):
 the planning, frame, change and rules drafts by roadmap item A4a (change
 `adopt-planning-frame-change-drafts`), and the others by roadmap item A4b
 (change `adopt-remaining-drafts`; see "Adopted by A4b" below).

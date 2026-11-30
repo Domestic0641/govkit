@@ -1,12 +1,12 @@
 # B1 design inputs
 
 These are the design inputs from the B1 hand-rendered card run
-([report](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
+([report](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
 sections 5 to 7, and
-[evidence 3.4](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/evidence.md)).
+[evidence 3.4](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/evidence.md)).
 This page records each input for the item that owns it. It does not redesign
 anything. Items in the
-[conversion roadmap](../action-framework-conversion/roadmap.md) take these
+[conversion roadmap](../2026-11-30-action-framework-conversion/roadmap.md) take these
 inputs through that roadmap's own update.
 
 ## The owner's approval principle

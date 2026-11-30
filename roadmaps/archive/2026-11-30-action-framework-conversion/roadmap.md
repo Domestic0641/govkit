@@ -157,8 +157,8 @@ The full method, its reasons, its evidence and its models are in the
 ## Supersedes
 
 This roadmap supersedes the archived
-[CLI agent actions roadmap](../archive/2026-10-28-cli-agent-actions/roadmap.md).
-Its [superseded disposition](../archive/2026-10-28-cli-agent-actions/roadmap.md#superseded-disposition)
+[CLI agent actions roadmap](../../archive/2026-10-28-cli-agent-actions/roadmap.md).
+Its [superseded disposition](../../archive/2026-10-28-cli-agent-actions/roadmap.md#superseded-disposition)
 records what carries over as input (the accepted `confirm-governed-frame`
 runtime, the behaviour-evidence procedure and the promotion rule), what is not
 pursued, and where each remaining item's intent now goes. The native session
@@ -191,7 +191,7 @@ work must be finished here before it.
 - the answers to the owner's open questions (A3).
 
 **After cutover, under the revised
-[owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
+[owner-configured models roadmap](../2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
 
 - the escalation ladder and the inbox;
 - the session graph and project control panel;
@@ -275,7 +275,7 @@ where the two meet.
 
 ### A5. Bootstrap `openspec-kit2/`
 
-- **Status:** Done; [bootstrap-openspec-kit2](../../openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/).
+- **Status:** Done; [bootstrap-openspec-kit2](../../../openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/).
 - **Outcome:** The kit holds the `osgk-design` workspace, sorted by role,
   with a README and pointers from `AGENTS.md`, `docs/README.md` and the
   documentation map:
@@ -310,7 +310,7 @@ where the two meet.
 
 ### A0. Move the kit checkpoint to current `main`
 
-- **Status:** Done; [move-conversion-kit-checkpoint](../../openspec/changes/archive/2026-11-02-move-conversion-kit-checkpoint/).
+- **Status:** Done; [move-conversion-kit-checkpoint](../../../openspec/changes/archive/2026-11-02-move-conversion-kit-checkpoint/).
 - **Outcome:**
   - The planning, frame and change ledgers point at the item's base commit.
     Every source diff since `fdc4dc43` has rows and a disposition.
@@ -344,7 +344,7 @@ where the two meet.
 
 ### A2. Planning hygiene (R3) and the AU12 rows
 
-- **Status:** Done; [clean-planning-mapping](../../openspec/changes/archive/2026-11-02-clean-planning-mapping/).
+- **Status:** Done; [clean-planning-mapping](../../../openspec/changes/archive/2026-11-02-clean-planning-mapping/).
 - **Outcome:** The planning mapping is clean:
   - PA16, PA17 (the 26 AU12 rows), PA18 and PA29 are resolved;
   - `check-mapping planning` shows 0 warnings;
@@ -361,7 +361,7 @@ where the two meet.
 
 ### A3. The owner's open questions
 
-- **Status:** Done; [answer-conversion-open-questions](../../openspec/changes/archive/2026-11-03-answer-conversion-open-questions/).
+- **Status:** Done; [answer-conversion-open-questions](../../../openspec/changes/archive/2026-11-03-answer-conversion-open-questions/).
 - **Outcome:** Every open question in `HANDOFF.md` §c (items 10, 12 to 21
   and 28) has a dated answer in the decision record, and the drafts carry it.
   The questions include:
@@ -378,7 +378,7 @@ where the two meet.
   - PA32: a home for support material;
   - PA33: a home for a deferrable design question.
 - **Input from B1:** the runtime's B1 run
-  ([design inputs](../action-framework/b1-design-inputs.md)) raises:
+  ([design inputs](../2026-11-30-action-framework/b1-design-inputs.md)) raises:
   - applying the existing `planning.protected-meaning` rule to
     `idea.intent`: say which parts of an objective are its shape (outcome,
     done items, boundaries) for the owner to approve, and which details the
@@ -399,7 +399,7 @@ where the two meet.
 
 ### A4a. Adopt the planning, frame and change drafts
 
-- **Status:** Done; [adopt-planning-frame-change-drafts](../../openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/).
+- **Status:** Done; [adopt-planning-frame-change-drafts](../../../openspec/changes/archive/2026-11-03-adopt-planning-frame-change-drafts/).
 - **Outcome:** `framework.md` is the one normative design text for the
   finished workflows:
   - the rules (Intent, Statement style, rigor labels), Facts, Commands,
@@ -424,7 +424,7 @@ where the two meet.
   - The front end shows every view; `/drafts` keeps working for the drafts
     that remain.
 - **Adopted improvement:** [documentation family authoring in
-  planning](../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md).
+  planning](../../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md).
   Its rules and documentation step land here. Its tasks-template part
   landed as the documentation duties of `change.write`'s
   `plan-documentation` and `write-specs-and-tasks` steps; the template file
@@ -441,7 +441,7 @@ where the two meet.
 
 ### A1a. Draft the review workflow
 
-- **Status:** Done; [draft-review-workflow](../../openspec/changes/archive/2026-11-09-draft-review-workflow/).
+- **Status:** Done; [draft-review-workflow](../../../openspec/changes/archive/2026-11-09-draft-review-workflow/).
 - **Outcome:** Drafts of `review.planning`, `review.delivery`,
   `review.worker` and `review.dispose`, to the standard of the planning and
   change drafts: steps, routes, records, cited rules, catalogue items and a
@@ -468,7 +468,7 @@ where the two meet.
 
 ### A1b. Draft the execute workflow
 
-- **Status:** Done; [draft-execute-workflow](../../openspec/changes/archive/2026-11-09-draft-execute-workflow/).
+- **Status:** Done; [draft-execute-workflow](../../../openspec/changes/archive/2026-11-09-draft-execute-workflow/).
 - **Outcome:** Drafts of `change.execute` and `execute.worker`. They include:
   - the 24 held rows;
   - `task` on evidence and verify-not-redo on re-entry (items 8 and 9);
@@ -485,7 +485,7 @@ where the two meet.
 
 ### A1c. Draft the complete workflow
 
-- **Status:** Done; [draft-complete-workflow](../../openspec/changes/archive/2026-11-10-draft-complete-workflow/).
+- **Status:** Done; [draft-complete-workflow](../../../openspec/changes/archive/2026-11-10-draft-complete-workflow/).
 - **Outcome:** A draft of `change.complete`:
   - acceptance as the one stop;
   - the realized question read against derived statuses through
@@ -500,7 +500,7 @@ where the two meet.
 
 ### A6a. Design routing, follow-ups, related ideas and focus
 
-- **Status:** Done; [design-routing-follow-ups-and-focus](../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).
+- **Status:** Done; [design-routing-follow-ups-and-focus](../../../openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/).
 - **Delivered differently (owner decisions, 2026-11-15 and 2026-11-16).**
   The delivered design is in `workspace/drafts/routing.md` and
   `workspace/drafts/routing.mapping.md` ("Departures"). It differs from
@@ -593,10 +593,10 @@ where the two meet.
   - today's `AGENTS.md` block and Pi extension, as the baseline the focus
     design replaces;
   - the improvement packets
-    [`add-bounded-cheap-classifier`](../../improvements/archive/2026-11-30-add-bounded-cheap-classifier/)
+    [`add-bounded-cheap-classifier`](../../../improvements/archive/2026-11-30-add-bounded-cheap-classifier/)
     (read only to confirm that the reserve reminder, a static line from the
     label, needs no classifier) and
-    [`guard-bulk-rewrite-commands`](../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/)
+    [`guard-bulk-rewrite-commands`](../../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/)
     (a v1 guard, consistent with "no tool guard" in v2), read as inputs and
     left in place.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
@@ -629,7 +629,7 @@ where the two meet.
 
 ### A6b. Design the planner session, route launches and new sessions
 
-- **Status:** Done; [design-planner-session-and-launches](../../openspec/changes/archive/2026-11-17-design-planner-session-and-launches/).
+- **Status:** Done; [design-planner-session-and-launches](../../../openspec/changes/archive/2026-11-17-design-planner-session-and-launches/).
 - **Delivered differently (owner decisions, 2026-11-16).** The delivered
   design is in `workspace/drafts/sessions.md` and
   `workspace/drafts/sessions.mapping.md` ("Departures" and "Held for
@@ -734,10 +734,10 @@ where the two meet.
   - the current kit's `session-handoff` helper, planner and executor labels,
     work sessions and work returns, as the baseline the launches must match;
   - the improvement packets
-    [`title-close-and-resume-job-workers`](../../improvements/archive/2026-11-30-title-close-and-resume-job-workers/),
-    [`kit-work-return-across-worktrees`](../../improvements/archive/2026-11-21-kit-work-return-across-worktrees/)
+    [`title-close-and-resume-job-workers`](../../../improvements/archive/2026-11-30-title-close-and-resume-job-workers/),
+    [`kit-work-return-across-worktrees`](../../../improvements/archive/2026-11-21-kit-work-return-across-worktrees/)
     and
-    [`optimize-harness-context-compaction`](../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
+    [`optimize-harness-context-compaction`](../../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
     (the planner session is long-lived), read as inputs and left in place;
   - held item H-L1 in `workspace/drafts/routing.mapping.md` and A6a's
     cleanup moments (`routing.follow-up-outcomes` › "Cleanup"), with
@@ -784,7 +784,7 @@ where the two meet.
 
 ### A1d. Account for every mechanical step and code-held behaviour
 
-- **Status:** Done; [account-for-mechanics-and-code](../../openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/).
+- **Status:** Done; [account-for-mechanics-and-code](../../../openspec/changes/archive/2026-11-17-account-for-mechanics-and-code/).
 - **Outcome:** One inventory, kept in the roadmap workspace, that works in
   four directions:
   - **Steps to helpers.** Every step in the thirteen actions and the A6a
@@ -857,7 +857,7 @@ where the two meet.
 
 ### A4b. Adopt the remaining drafts
 
-- **Status:** Done; [adopt-remaining-drafts](../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/).
+- **Status:** Done; [adopt-remaining-drafts](../../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/).
 - **Outcome:** `framework.md` holds all thirteen actions and the A6a and A6b
   designs.
   All drafts are retired to history. `framework.md` is the one design text.
@@ -916,7 +916,7 @@ grants no implementation, planning or publication authority. Each item starts
 only through Change Initiate.
 
 - **Status (2026-11-18):** Realized. A4b was accepted and completed as
-  [adopt-remaining-drafts](../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/),
+  [adopt-remaining-drafts](../../../openspec/changes/archive/2026-11-18-adopt-remaining-drafts/),
   merged as `main@85b167f0`, so every item is Done. `framework.md` is the
   one design text, and the drafts are retired to
   `workspace/history/adopted-drafts/`. A4b's live proofs are partly met:

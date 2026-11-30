@@ -219,7 +219,7 @@ Fall back to triggering compaction from the OSGK Pi extension only if the
 proof shows the larger reserve degrades summaries.
 
 **Planning sessions keep long context.** The persona principle of the
-[owner-configured models roadmap](../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#principles)
+[owner-configured models roadmap](../../../roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#principles)
 gives each change one long-lived planning session. Compaction must not erode
 what that session holds. The proof includes a long planning session, and the
 threshold may differ by role if it shows loss.
@@ -283,7 +283,7 @@ evidence, but this proposal must not become an archive or provenance system.
 
 This proposal is adjacent harness optimization, not a prerequisite or current
 roadmap item, and it starts after the action framework's cutover. The
-[action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+[action framework runtime roadmap](../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
 reworks the OSGK Pi extension in item R and gives sessions a metadata entry
 naming their action, which could later let the threshold differ by role. No
 roadmap relationship is asserted. Adoption requires a later authorized Roadmap Develop

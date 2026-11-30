@@ -164,7 +164,7 @@ session, and confirmed the revision below ("approve."):
 
 ## Accepted standalone delivery
 
-[Autonomous recovery and plan-scoped effect grants](../../../openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants)
+[Autonomous recovery and plan-scoped effect grants](../../../../openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants)
 was accepted and integrated at `main@333863b1`. It remains a standalone change,
 not a completed roadmap item. Confirmed plans now grant their bounded effect
 envelopes and execution after stable Plan Review; Execute recovers within
@@ -180,7 +180,7 @@ Stronger-model escalation, plan-named profiles and 3b's replacement review
 routing were not delivered. Those future items must build on the accepted
 recovery and launch rules rather than reintroduce routine approvals.
 
-[Review isolation and round-limit enforcement](../../../openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit)
+[Review isolation and round-limit enforcement](../../../../openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit)
 was accepted and integrated at `main@5fcccfc5`. This standalone change enforces
 current review routing: the helper refuses isolated review for bounded
 coverage and requires an owner decision for rounds above 3. It does not
@@ -198,7 +198,7 @@ sessions.
 
 ### A. Memory-aware session admission
 
-- **Status:** Done; [session-memory-admission](../../../openspec/changes/archive/2026-10-23-session-memory-admission).
+- **Status:** Done; [session-memory-admission](../../../../openspec/changes/archive/2026-10-23-session-memory-admission).
 - **Outcome:** The session-launch helper refuses a new session when
   available memory minus the expected cost of one session falls below a
   reserve, when memory pressure is high, or when the concurrent-session cap is
@@ -226,7 +226,7 @@ sessions.
 
 ### B. Return planning work to the change's planner
 
-- **Status:** Done; [return-planning-to-planner](../../../openspec/changes/archive/2026-10-24-return-planning-to-planner).
+- **Status:** Done; [return-planning-to-planner](../../../../openspec/changes/archive/2026-10-24-return-planning-to-planner).
 - **Outcome:** Change Initiate records the change's planning session. An
   escalation from Execute, or a planning problem found in Change Review, is
   delivered to that session through `paseo send` with a written handoff,
@@ -255,7 +255,7 @@ sessions.
 
 ### 1. Configurable model selection
 
-- **Status:** Done; [configurable-recoverable-session-handoffs](../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs).
+- **Status:** Done; [configurable-recoverable-session-handoffs](../../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs).
 - **Relationship:** The change stays standalone in its own records, by the
   owner's decision. Only this roadmap records that the change is item 1. The
   two are matched up when the change completes; this roadmap makes no edit to
@@ -270,7 +270,7 @@ sessions.
 - **Detail:** The change's proposal, design, specifications and review
   records own the exact behavior. `never-ask` was deferred from this change to
   item 3. The standalone
-  [update-default-model-roles](../../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
+  [update-default-model-roles](../../../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
   change later changed the Kit defaults, made `ask-on-escalation` the default
   setting, and split isolated review into `stage-1-plan-review` (new
   `plan-reviewer` role) and `stage-1-change-review`.
@@ -284,9 +284,9 @@ sessions.
 - **Outcome:** Pi creates each governed session itself, with an origin record
   (why it exists, which workflow and target it serves) and a link to the
   session that created it. Paseo only imports and displays these sessions.
-- **Adopted proposal:** [session provenance graph](../../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md),
+- **Adopted proposal:** [session provenance graph](../../../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md),
   whole. Per-session metrics reuse the
-  [`cli-agent-actions` session reader](../../archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
+  [`cli-agent-actions` session reader](../../../archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
   That reader doesn't provide the packet's graph queries, lineage views or
   review-loop views; they move to Later direction, with ownership undecided.
 - **Parts, each its own change:**
@@ -336,7 +336,7 @@ sessions.
   `launch-approval` setting.
 - **Parts, each its own change:**
   - **3a. Keep accepted findings visible.** The adopted
-    [preserve-accepted-findings proposal](../../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/improvement.md)
+    [preserve-accepted-findings proposal](../../../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/improvement.md)
     closes an observed gap: an accepted Change Review finding was dropped when
     a later correction worked on a different task group, and acceptance was
     asked for anyway. Its recommendation clarifies the existing Execute
@@ -360,7 +360,7 @@ sessions.
     Replaces the earlier "isolated
     first reviews" wording, which said only that the first Plan Review and
     first Change Review run in a fresh, isolated session.
-    [The item 1 design](../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/design.md)
+    [The item 1 design](../../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/design.md)
     deferred isolation to the escalation item; the retained 3b proposal would
     deliver it separately from the rest of item 3. The rules:
     1. **No returning to old sessions.** Each session works from the
@@ -480,16 +480,16 @@ sessions.
     once, never for each new problem, and judge each case on its facts.
     Runtime escalation moves to a stronger profile than the plan named. Settle
     how it fits with:
-    - the [recovery standard](../../../.openspec-kit/standards/recovery.md)
+    - the [recovery standard](../../../../.openspec-kit/standards/recovery.md)
       and accepted standalone delivery above, which already govern bounded
       corrections, recurrence and Execute → Plan Review escalation. Stronger-
       model escalation is a distinct future choice, not another permission
       gate for effects already granted by the plan;
-    - [review rigor](../../../.openspec-kit/standards/review-and-response.md#calibrate-roadmap-and-plan-review-rigor)
+    - [review rigor](../../../../.openspec-kit/standards/review-and-response.md#calibrate-roadmap-and-plan-review-rigor)
       (Verification, Focused, Deep, Adversarial), which chooses how hard a
       review challenges the work. Rigor informs the plan's choice of agents;
       on its own it is not a reason to escalate;
-    - the [review convergence limit](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review),
+    - the [review convergence limit](../../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review),
       preserving the accepted per-blocker correction and owner-decision rules.
 
     The design decides when a recurring blocker justifies a stronger profile,
@@ -568,7 +568,7 @@ sessions.
 - **Dependencies:** Item 2 accepted. 4b–4d follow 3b's routing rules.
   4b–4f need 3c and 3d; 4f launches the plan-named agents that 3c introduces.
 - **Relationship to `cli-agent-actions`:** Transitions reuse the
-  [action runtime](../../archive/2026-10-28-cli-agent-actions/roadmap.md) that roadmap has
+  [action runtime](../../../archive/2026-10-28-cli-agent-actions/roadmap.md) that roadmap has
   delivered. That roadmap's own boundary is no model router or orchestration
   framework; transitions use plan-named agents rather than a model router.
   Its post-review-routing exclusion applies only to its retained conditional
@@ -621,17 +621,17 @@ These are recorded direction, not items:
 - A supervisor dispatching work units to a cheaper worker, for example Luna or
   Haiku, while today's worker models become the supervisor. This follows
   measured evaluation in
-  [`cli-agent-actions` item 5](../../archive/2026-10-28-cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
+  [`cli-agent-actions` item 5](../../../archive/2026-10-28-cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
 - Boards that only display state.
 - Session graph views: graph queries, lineage views and review-loop views
-  from the [session provenance graph](../../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md)
+  from the [session provenance graph](../../../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md)
   packet. The `cli-agent-actions` session reader covers only per-session
   metrics. Ownership is undecided.
 
 ## Not included
 
 - **Windows support.** Deferred by the owner, who is not using OSGK on Windows
-  for now. The [Windows Paseo workspaces and session handoffs proposal](../../../improvements/archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/improvement.md)
+  for now. The [Windows Paseo workspaces and session handoffs proposal](../../../../improvements/archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/improvement.md)
   stays active and unchanged for later.
 - Automatic difficulty detection, workers choosing their own model, and model
   routing outside the configured profiles.

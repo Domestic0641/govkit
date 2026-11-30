@@ -805,7 +805,7 @@ This record grants no implementation, planning or other lifecycle authority.
 ## C6 completion reconciliation (2026-11-25)
 
 - **Source:** Change Complete for
-  [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/)
+  [change-complete-and-review-dispose](../../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/)
   (item C6), integrated as `d22100946` on `main`. Its proposal and
   owner confirmation 6 sent three things to C7: `branch-cleanup`'s
   published mode, a live publishing run with the GitHub policy, and the
@@ -835,7 +835,7 @@ This record grants no implementation, planning or other lifecycle authority.
 ## C5 completion reconciliation (2026-11-24)
 
 - **Source:** Change Complete for
-  [change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/)
+  [change-execute-and-delivery-review](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/)
   (item C5), integrated as `764f804e8` on `main`. Its `evidence.md`
   sections 12.3 and 13.2 and `findings.md` left five inputs: C6's two
   questions (one `plan passed` admitting more than one executor start;
@@ -900,7 +900,7 @@ This record grants no implementation, planning or other lifecycle authority.
 ## C4 completion reconciliation (2026-11-23)
 
 - **Source:** Change Complete for
-  [change-write-and-planning-review](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/)
+  [change-write-and-planning-review](../../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/)
   (item C4), integrated as `a52fe3328` on `main`. Its reconciliation
   packet named three items returned to C5: R2-A and R2-B (limitations
   the owner accepted at Change Review) and CR3-2 (from Change Review
@@ -1840,7 +1840,7 @@ This record grants no implementation, planning or other lifecycle authority.
 ## Item W1 completion reconciliation (2026-11-18)
 
 - **Source:** Change Complete of `weight-design-catalogue`
-  ([archive](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/)),
+  ([archive](../../../openspec/changes/archive/2026-11-18-weight-design-catalogue/)),
   merged as `origin/main@baea776cf`, which marked W1 Done. Two inputs
   needed roadmap decisions: the change's recommendation on the cutover
   cost rule, and its proposal's "Notes for the Roadmap Develop lane".
@@ -1892,7 +1892,7 @@ This record grants no implementation, planning or other lifecycle authority.
 ## Item P completion reconciliation (2026-11-18)
 
 - **Source:** Change Complete of `adopt-placement-decision`
-  ([archive](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/)),
+  ([archive](../../../openspec/changes/archive/2026-11-18-adopt-placement-decision/)),
   merged as `origin/main@8e92a4ed2`, which marked P Done. Its proposal's
   "Notes for the Roadmap Develop lane" carried three material points.
 - **Owner confirmation:** "Approve and release" (2026-11-18), to the three
@@ -2263,7 +2263,7 @@ authority.
 ## C1 reconciliation (2026-11-03)
 
 - **Source:** Change Complete for
-  [runtime-renderer-parser-checker](../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/)
+  [runtime-renderer-parser-checker](../../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/)
   (published at `8c84121b`) continued its material consequences here. The
   input was Human Acceptance 1 in its `findings.md`: S1, S2 and S3.
 - **Owner confirmation:** "yes" (2026-11-03) of the C2 and C3 edits below,
@@ -2307,7 +2307,7 @@ authority.
 ## B1b inputs (2026-10-29)
 
 - **Source:** Change Complete for
-  [runtime-card-efficiency](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency)
+  [runtime-card-efficiency](../../../openspec/changes/archive/2026-10-29-runtime-card-efficiency)
   (merged at `d4482d6a`) continued its material consequences here. The
   input was report section 6.
 - **Owner confirmation:** "Ok Appprve" (2026-10-29) of the C1, C3 and B2
@@ -2341,7 +2341,7 @@ authority.
 ## B1 inputs (2026-10-28)
 
 - **Source:** Change Complete for
-  [runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)
+  [runtime-hand-rendered-card-run](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)
   (merged at `099a5507`) continued its material roadmap consequences here.
   The input was report sections 5 to 7 and evidence 3.4.
 - **Owner confirmation:** the owner approved the protected-strategy preview

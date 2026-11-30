@@ -9,7 +9,7 @@ records in ledgers, in place of today's skills.
 
 This roadmap is for the kit's owner and the agents who carry out its items.
 The design comes from the
-[action framework conversion roadmap](../action-framework-conversion/roadmap.md),
+[action framework conversion roadmap](../2026-11-30-action-framework-conversion/roadmap.md),
 which finishes the design and adopts it. This roadmap builds, proves and
 adopts that design.
 
@@ -51,7 +51,7 @@ adopts that design.
     and the round limit.
 - **Owner, 2026-11-15, 2026-11-16 and after A6b's audit.** The design
   decisions are recorded in the conversion roadmap's
-  [source direction](../action-framework-conversion/roadmap.md#source-direction);
+  [source direction](../2026-11-30-action-framework-conversion/roadmap.md#source-direction);
   this roadmap builds them. Here they change the entries above as follows:
   - **The simplest design (2026-11-15).** There is no per-message hook:
     the scope check is a static rule the agent applies, with the session
@@ -129,7 +129,7 @@ adopts that design.
   measured 374,911, and that projection leaves out part of v2, so a strict
   "no worse on cost" would block cutover or force cuts to the rules. The
   reasons and the token comparison method are in
-  [W1's recommendation](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/cutover-cost-recommendation.md).
+  [W1's recommendation](../../../openspec/changes/archive/2026-11-18-weight-design-catalogue/cutover-cost-recommendation.md).
 
 - **Owner, 2026-11-18, at C3's planning.** Change Initiate found C3 too
   large for one change, and the owner agreed to split it ("AGREE to
@@ -477,7 +477,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
     needs it. L states how it meets or replaces the interim test-run
     budget in `docs/testing.md`, including its rule against "best of N".
     The packet
-    [live-check-design-lessons](../../improvements/archive/2026-11-30-live-check-design-lessons/)
+    [live-check-design-lessons](../../../improvements/archive/2026-11-30-live-check-design-lessons/)
     is the main input; its disposition is decided when L is planned.
 - **Evidence:** K3's records show 33 distinct live-test pitfalls. Among
   them: 41 of 100 focused runs did not reach the situation under test;
@@ -528,7 +528,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
   - **Commands that detect a rule's condition and print the rule,** a
     saving M3's planning measured on M2's run.
   - What remains after R2b of the 17 recurring patterns in C6's
-    [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+    [evidence](../../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
     (section 15.8, "Recurring patterns") and of R2b's deferred list (its
     `ceremony.md`), where a command, usage line or card wording fixes
     it.
@@ -561,10 +561,10 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
       v2 kit renamed, when another workspace sits beside it;
     - two session gaps seen once each: a closed planner archived the
       target's workspace while its workers still ran
-      ([routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/evidence.md));
+      ([routes-that-start-sessions](../../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/evidence.md));
       an executor has no work id, so it cannot use the helper's
       `return`
-      ([change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)).
+      ([change-execute-and-delivery-review](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)).
   - **`idea.intent` at its size limit.** At K3's end the card is 39,998
     of 40,000 bytes; O1's card work keeps it inside the budget.
   - **Quality held (owner, 2026-11-27; method revised 2026-11-30).** O1
@@ -695,7 +695,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
   action by its stakes, ambiguity, complexity and scale, and to choose
   both the model and the reasoning level from a preset list of profiles,
   with escalation pathways (owner, B5 decision in C5's
-  [plan review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/plan-review.md)).
+  [plan review](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/plan-review.md)).
 - **Until then:** AD278's starting position holds. The planner marks no
   level per task; the executor and workers use the role default (Sonnet
   5.5 medium), and Haiku is used only when the owner or an agreed
@@ -871,12 +871,12 @@ Every item that builds a command (C2, C3a, C3b, Sa, Sb and later) has the comman
 print (W3 settled how a card and its rules reach the session: in parts, with the standing line and the refusal of a cut call), when it is used, the part of its Definition that a card does not
 show, the how-to text W1 moved into it, and each rule it delivers. The
 same item removes the command's "**Not built yet.**" paragraph (W1,
-design D5 and D6; [W2's input](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
+design D5 and D6; [W2's input](../../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
 section 3).
 
 ### B1. Hand-rendered card run
 
-- **Status:** Done; [runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run).
+- **Status:** Done; [runtime-hand-rendered-card-run](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run).
 - **Question:** Can an agent run a real idea through `idea.intent` from a
   card rendered by hand, and write a correct intent entry and review line?
   The card holds:
@@ -902,10 +902,10 @@ section 3).
 
 ### B1b. Card efficiency (phase 2)
 
-- **Status:** Done; [runtime-card-efficiency](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/).
+- **Status:** Done; [runtime-card-efficiency](../../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/).
 - **Question:** Can the card be made smaller, and need fewer owner stops,
   without losing compliance? Source: B1's
-  [report](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
+  [report](../../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
   section 7.
 - **Steps:**
   1. Fix the card for compliance rows 3 (reading full spec text) and 15
@@ -934,7 +934,7 @@ section 3).
 
 ### B3. Git and Pi spike
 
-- **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
+- **Status:** Done; [runtime-git-pi-spike](../../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Result used:** B3 passed, so the fallback below to "today's Paseo
   launcher" no longer applies. Sa builds the Paseo adapter from today's
   helper, with the Pi-session storage this spike proved. The Pi adapter
@@ -965,7 +965,7 @@ section 3).
 
 ### C1. Renderer, parser and invariant checker
 
-- **Status:** Done; [runtime-renderer-parser-checker](../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/).
+- **Status:** Done; [runtime-renderer-parser-checker](../../../openspec/changes/archive/2026-11-03-runtime-renderer-parser-checker/).
 - **Outcome:** The workspace's tooling becomes kit tooling:
   - `lib/framework.mjs` parses, serializes and checks;
   - `render.mjs` renders;
@@ -979,7 +979,7 @@ section 3).
 - **Why here:** Every action command renders through it.
 - **Dependencies:** B1, B1b; conversion A4a.
 - **Input from B1:** renderer requirements 1 to 12 in report section 2.
-- **Input from B1b** ([B1b report](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/report.md)):
+- **Input from B1b** ([B1b report](../../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/report.md)):
   - Adopt H1's decision boundary (the agent decides inside the stated
     outcome and stops once, at approval), H6 (templates without comments)
     and H5 (no step legend).
@@ -1002,7 +1002,7 @@ section 3).
 
 ### P. Where ideas and changes live in Git
 
-- **Status:** Done; [adopt-placement-decision](../../openspec/changes/archive/2026-11-18-adopt-placement-decision/).
+- **Status:** Done; [adopt-placement-decision](../../../openspec/changes/archive/2026-11-18-adopt-placement-decision/).
 - **Outcome:** The adopted design text carries the owner's placement
   decision of 2026-11-17 ([placement-decision.md](placement-decision.md)):
   - `change.propose`'s route creates the change's branch and worktree and
@@ -1056,7 +1056,7 @@ section 3).
 
 ### W1. Weight design: catalogue, rule delivery and the budget
 
-- **Status:** Done; [weight-design-catalogue](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/).
+- **Status:** Done; [weight-design-catalogue](../../../openspec/changes/archive/2026-11-18-weight-design-catalogue/).
 - **Outcome:** The adopted design text is lighter to deliver, and its
   catalogue is complete. The evidence and the mitigations are in
   [weight-assessment.md](weight-assessment.md).
@@ -1127,7 +1127,7 @@ section 3).
 
 ### W2. Renderer, parser and checker for the lighter design
 
-- **Status:** Done; [lighter-design-tooling](../../openspec/changes/archive/2026-11-18-lighter-design-tooling/).
+- **Status:** Done; [lighter-design-tooling](../../../openspec/changes/archive/2026-11-18-lighter-design-tooling/).
 - **Outcome:** The kit tooling from C1 renders and checks what W1 adopted.
   - The renderer produces the card under W1's delivery design, and the
     text for the static instruction file.
@@ -1151,7 +1151,7 @@ section 3).
     decides on the result, which confirms W1's provisional designed limit
     or reverts to the limit for every card in full.
   - W2 takes the rest of its input from
-    [W1's input for W2](../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
+    [W1's input for W2](../../../openspec/changes/archive/2026-11-18-weight-design-catalogue/w2-input.md),
     including the held words and the rename of the rule field `Intent` to
     `Summary`.
 - **Why here:** C3b's first live run should use cards within the budget.
@@ -1171,7 +1171,7 @@ section 3).
 
 ### C2. Ledger layer
 
-- **Status:** Done; [build-ledger-layer](../../openspec/changes/archive/2026-11-18-build-ledger-layer/).
+- **Status:** Done; [build-ledger-layer](../../../openspec/changes/archive/2026-11-18-build-ledger-layer/).
 - **Outcome:** The record writer and reader:
   - front-matter headers;
   - entry numbering per ledger;
@@ -1231,7 +1231,7 @@ section 3).
 
 ### C3a. The v2 session: test environment, static rules, label and session reading
 
-- **Status:** Done; [v2-session-and-test-environment](../../openspec/changes/archive/2026-11-19-v2-session-and-test-environment).
+- **Status:** Done; [v2-session-and-test-environment](../../../openspec/changes/archive/2026-11-19-v2-session-and-test-environment).
 - **Outcome:** Everything a v2 session needs before any action command
   runs.
   - **The v2 test environment,** as the principle above describes it: a
@@ -1279,7 +1279,7 @@ section 3).
 
 ### C3b. Planning action commands and route commits
 
-- **Status:** Done; [planning-action-commands](../../openspec/changes/archive/2026-11-19-planning-action-commands).
+- **Status:** Done; [planning-action-commands](../../../openspec/changes/archive/2026-11-19-planning-action-commands).
 - **Outcome:** There is one command skeleton, and one command per planning
   action built on it. Each command:
   - checks the session label and runs admission, which looks for the
@@ -1342,10 +1342,10 @@ section 3).
     (`output-cut`), and a route is refused when a part was never fetched
     (`card-not-read`). Both are proven on Pi only.
   - The numbers and the owner's ideas for delivery are in the change's
-    two follow-up files, [smaller cards](../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-smaller-cards.md)
-    and [managed rule context](../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-managed-rule-context.md).
+    two follow-up files, [smaller cards](../../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-smaller-cards.md)
+    and [managed rule context](../../../openspec/changes/archive/2026-11-19-planning-action-commands/follow-up-idea-managed-rule-context.md).
     W3 takes them up.
-  - The change's sixteen [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md) carry
+  - The change's sixteen [design gaps](../../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md) carry
     suggested destinations. G4, G7 to G11, G14 and G15 are listed under
     C4, G1 and G6 under Sb, G3 under R2a and G16 under W3. G12 and G13
     concern another harness's adapter, which no item builds. G2 and G5
@@ -1354,7 +1354,7 @@ section 3).
 
 ### Sa. The session interface and the Paseo adapter
 
-- **Status:** Done; [session-interface-paseo-adapter](../../openspec/changes/archive/2026-11-19-session-interface-paseo-adapter).
+- **Status:** Done; [session-interface-paseo-adapter](../../../openspec/changes/archive/2026-11-19-session-interface-paseo-adapter).
 - **Outcome:** The first part of conversion A6b's session design, as A4b
   adopted it: the interface and its adapter, with no route or action
   command.
@@ -1431,7 +1431,7 @@ section 3).
 
 ### W3. Card delivery after C3b's runs
 
-- **Status:** Done; [card-delivery-design](../../openspec/changes/archive/2026-11-20-card-delivery-design/).
+- **Status:** Done; [card-delivery-design](../../../openspec/changes/archive/2026-11-20-card-delivery-design/).
 - **Outcome:** One design for delivering a card and its rules is chosen
   on evidence from live runs and built into the four planning commands,
   so that a card reaches the agent whole without relying on the refusal
@@ -1517,14 +1517,14 @@ section 3).
     neither agent fetched a full rule. These are two runs for each arm on
     one easy task. M1 and M2 act on them.
   - The records are in the change's
-    [design](../../openspec/changes/archive/2026-11-20-card-delivery-design/design.md)
-    (D13), [evidence](../../openspec/changes/archive/2026-11-20-card-delivery-design/evidence.md)
-    (8.5) and [findings](../../openspec/changes/archive/2026-11-20-card-delivery-design/findings.md)
+    [design](../../../openspec/changes/archive/2026-11-20-card-delivery-design/design.md)
+    (D13), [evidence](../../../openspec/changes/archive/2026-11-20-card-delivery-design/evidence.md)
+    (8.5) and [findings](../../../openspec/changes/archive/2026-11-20-card-delivery-design/findings.md)
     (Human Acceptance).
 
 ### M1. Slim the rules and the always-on text
 
-- **Status:** Done; [slim-rules-and-static-text](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/).
+- **Status:** Done; [slim-rules-and-static-text](../../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/).
 - **Outcome:** The rule text that reaches a session holds the boundary
   and the judgment that only text can hold, and no more.
   - **The table.** Every rule in `framework.md` (46 pasted and 11
@@ -1597,15 +1597,15 @@ section 3).
     the reader exits at once, and the command then finds no reader on
     the pipe and goes on. M2 fixes it.
   - **Two lists** came with the change:
-    [where rules and steps may overlap](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/overlap.md)
+    [where rules and steps may overlap](../../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/overlap.md)
     and
-    [eight commands that could carry more rule text](../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/command-candidates.md),
+    [eight commands that could carry more rule text](../../../openspec/changes/archive/2026-11-20-slim-rules-and-static-text/slimming/command-candidates.md),
     about 7.6 KB together. Both are input to M2 and M3. No item is added
     for the candidates.
 
 ### M2. Trial of outcome cards on the four built planning actions
 
-- **Status:** Done; [trial-outcome-cards](../../openspec/changes/archive/2026-11-20-trial-outcome-cards/).
+- **Status:** Done; [trial-outcome-cards](../../../openspec/changes/archive/2026-11-20-trial-outcome-cards/).
 - **Outcome:** The four built planning actions (`idea.intent`,
   `idea.research`, `idea.propose-sequence` and `change.propose`) are
   rewritten by one placement model and run once, so that the model is
@@ -1729,7 +1729,7 @@ section 3).
 
 ### M3. Rewrite and adopt everything a session reads
 
-- **Status:** Done; [adopt-outcome-cards](../../openspec/changes/archive/2026-11-21-adopt-outcome-cards/).
+- **Status:** Done; [adopt-outcome-cards](../../../openspec/changes/archive/2026-11-21-adopt-outcome-cards/).
 - **Outcome:** One change rewrites the thirteen actions, the rules, the
   always-on text and the facts by the placement model, and adopts the
   result into `framework.md`, as P, W1 and M1 adopted theirs. It is the
@@ -1897,7 +1897,7 @@ command candidates is the write check named here.
 
 ### Sb. Routes that start sessions
 
-- **Status:** Done; [routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).
+- **Status:** Done; [routes-that-start-sessions](../../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/).
 - **Outcome:** The second part of conversion A6b's session design, as
   A4b adopted it: the planner session and the launches that routes make,
   on Sa's interface and C3b's route commands.
@@ -1946,7 +1946,7 @@ command candidates is the write check named here.
 
 ### C4. `change.write` and `review.planning` with the acceptance preview
 
-- **Status:** Done; [change-write-and-planning-review](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/).
+- **Status:** Done; [change-write-and-planning-review](../../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/).
 - **Outcome:**
   - The `change.write` command and route, with `plan-readiness` before the
     commit.
@@ -1992,7 +1992,7 @@ command candidates is the write check named here.
 - **Dependencies:** C3b, W3, Sb; conversion A4b.
 - **From M3:** the mechanics M3 marked for `change.write` and `review.planning` move into their commands here ("After M3").
 - **Open gaps from C3b:** G4, G7, G8, G9, G10, G11, G14 and G15 of its
-  [design gaps](../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md).
+  [design gaps](../../../openspec/changes/archive/2026-11-19-planning-action-commands/design-gaps.md).
   Among them: `change.write`'s Definition still commits `meaning
   written` (G4); the targets of the `blocked` and `findings` routes are
   not built (G10); and a review entry is written after the approval its
@@ -2026,7 +2026,7 @@ command candidates is the write check named here.
 
 ### C5. Execute and delivery, including re-entry and `execution-stop`
 
-- **Status:** Done; [change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review).
+- **Status:** Done; [change-execute-and-delivery-review](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review).
 - **Outcome:**
   - **First step: the cheap executor (the draft's experiment B5),
     merged in from item E on 2026-11-21.** It runs on a plan that C4's
@@ -2084,7 +2084,7 @@ command candidates is the write check named here.
   The change's plan tests it or returns it to the owner. B5's verdict on
   the cheap executor bears on it.
 - **Returned from C4 (2026-11-23).** C4's
-  [findings](../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/findings.md)
+  [findings](../../../openspec/changes/archive/2026-11-23-change-write-and-planning-review/findings.md)
   returned three items to C5 by name. C5's plan settles each one, or
   returns it to the design as a named gap:
   - **R2-A. The isolated plan review was not seen live as one chain.**
@@ -2110,9 +2110,9 @@ command candidates is the write check named here.
     test. A refusal changes the route R2a built, so it is approved in
     C5's plan.
 - **Result at completion (2026-11-24).** From C5's
-  [evidence](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
+  [evidence](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
   (sections 12.3 and 13.2) and
-  [findings](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md):
+  [findings](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md):
   - **AD278:** the owner kept the starting position above. The planner
     marks no level per task; the executor is Sonnet 5.5 medium, the role
     default, and so are workers unless the owner or an agreed
@@ -2136,7 +2136,7 @@ command candidates is the write check named here.
 
 ### C6. `change.complete`, `review.dispose` routing and cleanup
 
-- **Status:** Done; [change-complete-and-review-dispose](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/).
+- **Status:** Done; [change-complete-and-review-dispose](../../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/).
 - **Outcome:**
   - `change.complete`: the acceptance stop, then mechanical archive,
     integration and cleanup.
@@ -2180,9 +2180,9 @@ command candidates is the write check named here.
   and to the review (owner, 2026-11-20). The change's plan tests it or
   returns it to the owner.
 - **Returned from C5 (2026-11-24).** C5's
-  [evidence](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
+  [evidence](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)
   (section 12.3) and
-  [findings](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md)
+  [findings](../../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/findings.md)
   (RF4) returned four items. C6's plan settles each one, or returns it to
   the design as a named gap:
   1. **More than one executor start under one `plan passed`.** In C5's
@@ -2229,7 +2229,7 @@ the follow-up helper and cleanup.
 
 ### R2a. The routing adapter, related ideas and a planner from a follow-up
 
-- **Status:** Done; [routing-adapter](../../openspec/changes/archive/2026-11-22-routing-adapter).
+- **Status:** Done; [routing-adapter](../../../openspec/changes/archive/2026-11-22-routing-adapter).
 - **Outcome:**
   - **The routing adapter.** The routing rules and adapter items A1 to A6
     replace today's Governance routing: the target kinds idea and change,
@@ -2274,7 +2274,7 @@ the follow-up helper and cleanup.
 
 ### R2b. Every pass-off proven live
 
-- **Status:** Done; [pass-offs-proven-live](../../openspec/changes/archive/2026-11-25-pass-offs-proven-live).
+- **Status:** Done; [pass-offs-proven-live](../../../openspec/changes/archive/2026-11-25-pass-offs-proven-live).
 - **Outcome:** The live proof that every pass-off works together.
   - **The whole chain.** One real idea runs from `idea.intent` to
     `change.complete` with no manual step. The run is also the v2 side
@@ -2296,7 +2296,7 @@ the follow-up helper and cleanup.
   - `change.propose` refuses to close an idea as `became` while a
     follow-up the idea raised is unconfirmed.
   - The cheap fixes among the 17 recurring patterns in C6's
-    [evidence](../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
+    [evidence](../../../openspec/changes/archive/2026-11-25-change-complete-and-review-dispose/evidence.md)
     (section 15.8). They change only messages, usage, templates or card
     wording and add no command: `--help` and "did you mean"; value forms
     in usage lines; the exact `--part N` command printed; review-template
@@ -2343,7 +2343,7 @@ the follow-up helper and cleanup.
 
 ### C9. The front end stays read-only
 
-- **Status:** Done; [framework-server-read-only](../../openspec/changes/archive/2026-11-19-framework-server-read-only/).
+- **Status:** Done; [framework-server-read-only](../../../openspec/changes/archive/2026-11-19-framework-server-read-only/).
 - **Outcome:** `openspec-kit2/bin/framework-server.mjs` is the kit's supported way to
   read and review the framework. The owner decided on 2026-11-18:
   - **It is read-only.** It already refuses every write. `framework.md`
@@ -2371,7 +2371,7 @@ the follow-up helper and cleanup.
 
 ### K1. Carry v1's changes since the conversion
 
-- **Status:** Done; [carry-v1-changes](../../openspec/changes/archive/2026-11-26-carry-v1-changes/).
+- **Status:** Done; [carry-v1-changes](../../../openspec/changes/archive/2026-11-26-carry-v1-changes/).
 - **Why it is needed.** The conversion tracked v1 while it ran. Its last
   drift sweep, in A4b, brought every ledger to `main@03d40b79`
   (2026-11-17), and the conversion roadmap closed on 2026-11-18. Nothing
@@ -2417,7 +2417,7 @@ the follow-up helper and cleanup.
     carrying needs a design choice, K1's Change Initiate puts that
     choice to the owner.
   - It applies the conversion's checkpoint-move method
-    ([kit drift](../action-framework-conversion/conversion-process.md#kit-drift)):
+    ([kit drift](../2026-11-30-action-framework-conversion/conversion-process.md#kit-drift)):
     unchanged text carries forward, changed or new statements get new
     rows that mark the old ones `superseded`, and removed statements get
     a "removed from kit" disposition.
@@ -2435,7 +2435,7 @@ the follow-up helper and cleanup.
 
 ### C7a. Cutover proof
 
-- **Status:** Done; [cutover-proof](../../openspec/changes/archive/2026-11-26-cutover-proof/).
+- **Status:** Done; [cutover-proof](../../../openspec/changes/archive/2026-11-26-cutover-proof/).
 - **Split from C7 (owner, 2026-11-25).** C7's Change Initiate found that
   C7 needs two changes in sequence: the owner's promotion decision is a
   real stop between proving v2 and replacing v1, and the spec rewrite
@@ -2548,7 +2548,7 @@ the follow-up helper and cleanup.
 
 ### K2. Integrate on a non-GitHub origin, as v1 does
 
-- **Status:** Done; [non-github-local-integration](../../openspec/changes/archive/2026-11-27-non-github-local-integration/).
+- **Status:** Done; [non-github-local-integration](../../../openspec/changes/archive/2026-11-27-non-github-local-integration/).
   The owner's promotion decision (2026-11-27) was **do not promote**:
   the blind quality comparison found v2's outputs worse than v1's, and
   the owner-steps row was unmet as run. K3 follows.
@@ -2615,7 +2615,7 @@ the follow-up helper and cleanup.
 
 ### K3. Fix v2's gaps and prove them
 
-- **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
+- **Status:** Done; [fix-and-prove-v2-gaps](../../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
 - **As delivered (2026-11-30).** The plan below is the plan as approved;
   the delivery differs from it:
   - the kit was frozen and round 1's six runs were made, but they stand
@@ -2774,7 +2774,7 @@ the follow-up helper and cleanup.
 switch and a later retirement; "We can just revert to V1 if V2 doesn't
 work")
 
-- **Status:** Proposed. Being planned as change `governed-cutover`,
+- **Status:** Delivered by change `governed-cutover` at its merge (the roadmaps are archived under the owner's waiver; the remaining items continue in the v2 idea `action-framework`, see [`closing-note.md`](./closing-note.md)). Was: proposed, planned as change `governed-cutover`,
   governed by v1. Starts after the owner's cutover decision, taken at the
   end of K3 (2026-11-29).
 - **Outcome:** this repository is governed by v2 alone, and v1 is gone
@@ -2784,7 +2784,7 @@ work")
     (two projects with the same idea name no longer block each other);
     the stale "Edit in the browser" line in `framework.md` removed; the
     packet
-    [persist-isolated-review-results](../../improvements/archive/2026-11-30-persist-isolated-review-results/)
+    [persist-isolated-review-results](../../../improvements/archive/2026-11-30-persist-isolated-review-results/)
     closed with its trace, since v1's review helper retires. Dropped by
     the owner on 2026-11-30: raising the 32 and 64 MB Git output limits
     (the one failure came from 112 MB of committed test logs, already
@@ -2821,18 +2821,18 @@ work")
   - **The strategy moves to v2, approved by the owner:** this roadmap
     becomes one v2 idea with one objective and one sequence (owner,
     2026-11-30: "one idea per roadmap"): L, which takes in the packet
-    [live-check-design-lessons](../../improvements/archive/2026-11-30-live-check-design-lessons/),
+    [live-check-design-lessons](../../../improvements/archive/2026-11-30-live-check-design-lessons/),
     O1, O2, H, V and O3. If v2 cannot hold a broad strategic objective
     with one sequence, that is a defect fixed in this change. The
     `action-framework-conversion` roadmap, all done, is archived. The
     owner cut the
-    [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md),
+    [owner-configured models roadmap](../2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md),
     replaced by O3, and the
-    [test-suite standards roadmap](../test-suite-standards/roadmap.md);
+    [test-suite standards roadmap](../2026-11-30-test-suite-standards/roadmap.md);
     both are closed with their trace. The packets
-    [guard-bulk-rewrite-commands](../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/),
-    [domain-packs](../../improvements/archive/2026-11-30-domain-packs/) and
-    [optimize-harness-context-compaction](../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
+    [guard-bulk-rewrite-commands](../../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/),
+    [domain-packs](../../../improvements/archive/2026-11-30-domain-packs/) and
+    [optimize-harness-context-compaction](../../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
     become ideas; the other packets are closed with their trace. The
     converted strategy gets an in-depth review against the originals,
     every original item accounted for, and the owner approves it before

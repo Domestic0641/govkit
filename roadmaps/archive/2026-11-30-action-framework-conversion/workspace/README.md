@@ -6,7 +6,7 @@ action and catalogue drafts, the mapping method, the status log and the
 handoffs. Roadmap items A2 to A4b edited and ran them. They state no kit
 behavior and are not normative.
 
-The current design is in [`openspec-kit2/`](../../../openspec-kit2/README.md),
+The current design is in [`openspec-kit2/`](../../../../openspec-kit2/README.md),
 not here. This folder came from the former `osgk-design` repository. Paths inside
 it keep their original layout, so links between the working files still work.
 Links to files that went elsewhere use the old paths; look them up in

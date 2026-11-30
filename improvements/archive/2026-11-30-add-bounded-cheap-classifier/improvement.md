@@ -374,7 +374,7 @@ does not implement governed changes and must not become a general executor.
 
 This is the most important possible future relationship.
 
-The [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+The [action framework runtime roadmap](../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
 supersedes the archived `cli-agent-actions` roadmap. Its item R adds a
 per-message scope check: a Pi extension hook classifies each owner message
 against the session's target and action, and sends a new request or a target

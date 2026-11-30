@@ -112,7 +112,7 @@ corrected and 10–14 added on 2026-10-19.
     commits in the shared primary checkout.
     (Owner, 2026-10-19; "planning does not fork", settled 2026-10-25, is
     reversed for changes by the placement decision, owner 2026-11-17, option
-    3: `roadmaps/action-framework/placement-decision.md`.) Today's kit also
+    3: `roadmaps/archive/2026-11-30-action-framework/placement-decision.md`.) Today's kit also
     gives each change a branch and worktree, but creates them at Initiate,
     before the objective is approved.
 16. **Specs first, in two passes.** For each action, first agree its

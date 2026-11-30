@@ -21,7 +21,7 @@ Orient before acting:
 - `openspec-kit2/` contains the current action-framework design: non-normative
   and outside the release payload, so it governs nothing. Read its `README.md`
   first. The conversion roadmap's working files are in
-  `roadmaps/action-framework-conversion/workspace/`.
+  `roadmaps/archive/2026-11-30-action-framework-conversion/workspace/`.
 - `.openspec-kit/` and `.agents/skills/osgk-*/` contain the distributable kit.
   Read `.openspec-kit/distribution.txt` for the exact payload boundary.
 - `.agents/skills/openspec-*/` contains OpenSpec-generated integration for this

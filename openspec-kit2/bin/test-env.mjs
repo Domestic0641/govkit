@@ -25,7 +25,7 @@ export const LEAKS = () => {
   const top = spawnSync('git', ['-C', K, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'}).stdout.trim();
   const common = spawnSync('git', ['-C', K, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'}).stdout.trim();
   const kitRel = relative(top, K).split(sep).join('/');   // the kit folder's path from the repository root, whatever the folder is called
-  return [...new Set([`${kitRel}/docs`, 'roadmaps/action-framework', top, common ? dirname(common) : ''].filter(Boolean))];
+  return [...new Set([`${kitRel}/docs`, 'roadmaps/archive/2026-11-30-action-framework', top, common ? dirname(common) : ''].filter(Boolean))];
 };
 const fail = (m, code = 1) => Object.assign(new Error(m), {code});
 const sh = (cwd, cmd, args, env = {}) => {

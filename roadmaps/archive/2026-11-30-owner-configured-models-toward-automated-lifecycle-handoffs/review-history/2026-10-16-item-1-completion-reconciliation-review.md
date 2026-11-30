@@ -4,7 +4,7 @@ Previous review: [one-approval revision review](2026-10-16-one-approval-revision
 
 ## Authority and authoring scope
 
-Change Complete archived accepted change [`configurable-recoverable-session-handoffs`](../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/) and published merge `268e46469a1e4146def5dbd6d057445e2280ecad`. Under the completion reconciliation rule, this supplied material roadmap input because item 1 still said the change was in Plan Review and later items depend on its acceptance.
+Change Complete archived accepted change [`configurable-recoverable-session-handoffs`](../../../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/) and published merge `268e46469a1e4146def5dbd6d057445e2280ecad`. Under the completion reconciliation rule, this supplied material roadmap input because item 1 still said the change was in Plan Review and later items depend on its acceptance.
 
 The owner approved the proposed narrow reconciliation: mark item 1 Done with its archive link, state that item 1 is accepted so item 2 is now the next candidate, and remove item 3's stale example claiming the Change Review-to-Change Complete handoff remained undelivered. The owner also approved merging current published `main`, this collection-only write set, review, conditional publication if stable, cleanup assessment, and the exact move of the previous `review.md` into review history.
 

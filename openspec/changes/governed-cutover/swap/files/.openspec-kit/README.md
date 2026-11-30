@@ -162,7 +162,7 @@ node .openspec-kit/bin/framework-server.mjs --host 127.0.0.1 --port 8765
   one. `vendor/README.md` names the versions and the refresh steps.
 - The Templates tab shows the entry templates and their examples. The
   conversion drafts are adopted; their last text is in
-  `roadmaps/action-framework-conversion/workspace/history/adopted-drafts/`.
+  `roadmaps/archive/2026-11-30-action-framework-conversion/workspace/history/adopted-drafts/`.
 - The scripts find the kit through `--kit`, then `OSGK_KIT`, then the nearest
   parent folder that holds `.openspec-kit`.
 
@@ -429,7 +429,7 @@ place:
 
 - **Conversion working files** (ledgers, drafts, the mapping method, status
   and handoffs) are in
-  [`roadmaps/action-framework-conversion/workspace/`](../roadmaps/action-framework-conversion/workspace/README.md).
+  [`roadmaps/archive/2026-11-30-action-framework-conversion/workspace/`](../roadmaps/archive/2026-11-30-action-framework-conversion/workspace/README.md).
   The trace reads its ledgers and mappings there. Roadmaps are archive-only
   since the cutover, and strategy lives on the `ideas` branch.
 - **Superseded history** (the sketch stage, the first draft, the inbound packet

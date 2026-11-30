@@ -40,9 +40,9 @@ evidence").
 - **RM:** `roadmaps/action-framework/roadmap.md` before this revision.
 - **K3E, K3F, K3PR:** K3's archived `evidence.md`, `findings.md` and
   `plan-review.md` in
-  [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
+  [fix-and-prove-v2-gaps](../../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
 - **LCI:** the packet
-  [live-check-design-lessons](../../improvements/archive/2026-11-30-live-check-design-lessons/improvement.md).
+  [live-check-design-lessons](../../../improvements/archive/2026-11-30-live-check-design-lessons/improvement.md).
 - **OPN:** the independent written opinion on K3's way forward (Fable 5.2,
   2026-11-29), held in the owner's evidence cache. It is an opinion, not
   a run result.

@@ -177,9 +177,9 @@ should stay generic.
   `optimize-harness-context-compaction` and
   `windows-paseo-workspaces-and-session-handoffs`. None overlaps.
 - **Roadmap fit:** none yet. The
-  [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+  [action framework runtime roadmap](../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
   ends at cutover, and this work starts after it. The
-  [conversion roadmap](../../../roadmaps/action-framework-conversion/roadmap.md)
+  [conversion roadmap](../../../roadmaps/archive/2026-11-30-action-framework-conversion/roadmap.md)
   notes domain packs as later work. A roadmap for this would be developed
   after cutover, through Roadmap Develop.
 
