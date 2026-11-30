@@ -394,6 +394,33 @@ run('reference copies: a copy with one section removed, a missing copy of each, 
     const m3 = refTexts['framework-before-m3.md']; if (m3 != null && !referenceProblems(d, {...refTexts, 'framework-before-m3.md': m3.replace(`\n## ${a.id} · `, '\n## gone.action · ')}, manifests).some(m => m.startsWith(`${a.id}: no section`))) p.push('an action whose Notes name the M3 copy, and whose section is gone from it, is not reported'); }
   for (const n of ['reference/', 'trace/', 'bin/trace.mjs']) if (!referenceProblems(doc, refTexts, [['install-manifest.txt', `bin/osgk.mjs\n${n}\n`]]).some(m => m.includes(`names ${n}`))) p.push(`a manifest line "${n}" is not reported`);
   return p; });
+// ---- the install manifest is the payload (governed cutover D13; capability distribution-boundary): every listed path exists, none is a
+// maintenance-only path (bin/check-*.mjs, trace/, reference/, docs/ and the design files), and the release bundler's list equals it.
+const manifestLines = body => body.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+const MAINTENANCE = [/^bin\/check-[^/]*\.mjs$/, /^bin\/check-/, /^trace(\/|$)/, /^reference(\/|$)/, /^docs(\/|$)/, /^vendor(\/|$)/, /^bin\/framework-server\.mjs$/, /^bin\/server(\/|$)/, /^\.\./, /^\//];
+const manifestProblems = (lines, exists, bundler) => { const p = [];
+  for (const l of lines) {
+    if (MAINTENANCE.some(r => r.test(l.replace(/\/$/, '')))) p.push(`the manifest lists ${l}, a maintenance path or a path outside the kit folder`);
+    else if (!exists(l)) p.push(`the manifest lists ${l}, which does not exist in the kit folder`);
+  }
+  if (bundler) { const a = [...new Set(lines)].sort().join('\n'), b = [...new Set(bundler)].sort().join('\n');
+    if (a !== b) { const m = new Set(lines), bs = new Set(bundler); p.push(`the release bundler's list differs from the manifest: only in the manifest [${lines.filter(x => !bs.has(x)).join(', ')}]; only in the bundler [${bundler.filter(x => !m.has(x)).join(', ')}]`); } }
+  return p; };
+// The bundler lives in the source repository's scripts/ (one folder above the kit folder), not in the payload. It exports payloadPaths(root).
+const bundlerFile = join(kitDirEarly(), '..', 'scripts', 'osgk-release-bundle.mjs');
+function kitDirEarly() { return dirname(frameworkPath); }
+const bundlerPaths = await (async () => { if (!existsSync(bundlerFile)) return {note: 'no scripts/osgk-release-bundle.mjs beside the kit folder'};
+  const m = await import(bundlerFile); return typeof m.payloadPaths === 'function' ? {paths: m.payloadPaths(join(kitDirEarly(), '..'))} : {note: 'the bundler exports no payloadPaths yet (task 5.2)'}; })();
+if (bundlerPaths.note) console.log(`note: the bundler list is not compared: ${bundlerPaths.note}`);
+const manifestFile = join(kitDirEarly(), 'install-manifest.txt');
+run('install manifest: every path exists, none is a maintenance path, and the release bundler\'s list equals it', () => existsSync(manifestFile) ? manifestProblems(manifestLines(readFileSync(manifestFile, 'utf8')), l => existsSync(join(kitDirEarly(), l.replace(/\/$/, ''))), bundlerPaths.paths) : ['install-manifest.txt is not beside framework.md']);
+run('install manifest: a line bin/check-x.mjs, trace/, reference/, a missing path and a bundler list that differs are each reported', () => { const p = [];
+  const ok = ['bin/osgk.mjs', 'framework.md'], here = l => ok.includes(l);
+  if (manifestProblems(ok, here, ok).length) p.push('a clean manifest is reported');
+  for (const l of ['bin/check-all.mjs', 'bin/check-session.mjs', 'trace/', 'reference/', 'docs/x.md']) if (!manifestProblems([...ok, l], () => true).some(m => m.includes(`lists ${l}`))) p.push(`a manifest line ${l} is not reported`);
+  if (!manifestProblems([...ok, 'bin/gone.mjs'], here).some(m => m.includes('does not exist'))) p.push('a missing path is not reported');
+  if (!manifestProblems(ok, here, ['bin/osgk.mjs']).some(m => m.includes('bundler')) || !manifestProblems(ok, here, [...ok, 'bin/extra.mjs']).some(m => m.includes('only in the bundler [bin/extra.mjs]'))) p.push('a bundler list that differs is not reported');
+  return p; });
 // ---- the placement tables (change adopt-outcome-cards, design D2): every sentence of the reference copy has one row in trace/table/,
 // and every row holds for framework.md. It reads this kit only: framework.md, reference/, trace/.
 const kitDir = dirname(frameworkPath);

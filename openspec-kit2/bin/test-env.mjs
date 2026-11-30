@@ -24,7 +24,8 @@ const V1_BEGIN = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->', V1_END = '<!-- END OP
 export const LEAKS = () => {
   const top = spawnSync('git', ['-C', K, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'}).stdout.trim();
   const common = spawnSync('git', ['-C', K, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'}).stdout.trim();
-  return [...new Set(['openspec-kit2/docs', 'roadmaps/action-framework', top, common ? dirname(common) : ''].filter(Boolean))];
+  const kitRel = relative(top, K).split(sep).join('/');   // 'openspec-kit2' before the cutover, '.openspec-kit' after it
+  return [...new Set([`${kitRel}/docs`, 'roadmaps/action-framework', top, common ? dirname(common) : ''].filter(Boolean))];
 };
 const fail = (m, code = 1) => Object.assign(new Error(m), {code});
 const sh = (cwd, cmd, args, env = {}) => {
@@ -107,7 +108,9 @@ function buildChecks(dest, marker) {
   // v1's wrapper is named `osgk` too: v2's install writes its own there, so `osgk` alone is not a path of v1.
   // Every path on disk, folders included (Git does not track an empty folder), outside .git.
   const onDisk = walkAll(dest);
-  const left = [...inV1(tracked(dest), marker.v1), ...inV1(onDisk, marker.v1)].filter(p => p !== 'osgk');
+  // v2's kit folder has the name v1's list gives its own (`.openspec-kit/`), so it is judged by v1's marker file instead of by path.
+  const left = [...inV1(tracked(dest), marker.v1), ...inV1(onDisk, marker.v1)].filter(p => p !== 'osgk' && !p.startsWith(`${DIR}/`) && p !== DIR);
+  if (existsSync(join(dest, DIR, 'distribution.txt'))) left.push(`${DIR}/distribution.txt`);
   add('no path of v1', !left.length, [...new Set(left)].join(', '));
   add('no .pi/mcp.json', !existsSync(join(dest, '.pi', 'mcp.json')));
   const u = spawnSync(join(dest, 'osgk'), [], {cwd: dest, encoding: 'utf8', env: clean()});

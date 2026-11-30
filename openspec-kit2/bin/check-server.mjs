@@ -85,8 +85,8 @@ if (up) {
 {
   const lines = f => readFileSync(f, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')), distribution = join(kit, '.openspec-kit', 'distribution.txt'), manifest = join(root, 'install-manifest.txt');
   const covers = (line, path) => line === path || (line.endsWith('/') && path.startsWith(line));
-  if (!existsSync(distribution)) problems.push(`no ${distribution}: distribution not checked`);
-  else for (const l of lines(distribution)) if (/openspec-kit2|framework-server/.test(l)) problems.push(`distribution.txt names ${l}`);
+  // v1's list exists only before the cutover; the install manifest below is the payload list of this kit
+  if (existsSync(distribution)) for (const l of lines(distribution)) if (/openspec-kit2|framework-server/.test(l)) problems.push(`distribution.txt names ${l}`);
   for (const l of lines(manifest)) for (const path of ['bin/framework-server.mjs', 'bin/server/worker-edges.mjs', 'vendor/marked.min.js', 'vendor/mermaid.min.js']) if (covers(l, path)) problems.push(`install-manifest.txt line "${l}" covers ${path}`);
   console.log('distribution.txt and install-manifest.txt leave out the server, bin/server/ and vendor/ (checked)');
 }

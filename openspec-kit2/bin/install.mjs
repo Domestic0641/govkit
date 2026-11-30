@@ -1,10 +1,11 @@
 // Installs the kit (v2) into a project as a project receives it (design D2). Writes, in the project:
-//   .openspec-kit2/ (the paths install-manifest.txt lists, copied unchanged), the `osgk` sh wrapper,
-//   .pi/extensions/osgk-session.js (one line re-exporting the session extension) and the static rule block of AGENTS.md.
-// Refuses a folder that has .openspec-kit/ (v1) or is not the root of a Git checkout. Commits nothing.
-// The folder name .openspec-kit2/ and this layout are provisional until F's kit-update is built.
+//   .openspec-kit/ (the paths install-manifest.txt lists, copied unchanged), the `osgk` sh wrapper,
+//   .pi/extensions/osgk-session.js (resolves the governing kit, design D4 of the governed cutover) and the static rule block of AGENTS.md.
+// Refuses a folder that holds the v1 kit (.openspec-kit/distribution.txt or a .agents/skills/osgk-* folder), a folder whose
+// .openspec-kit/ is the kit being copied, and a folder that is not the root of a Git checkout. An earlier v2 install is replaced.
+// Commits nothing.
 // Usage: node bin/install.mjs --project <folder> [--json]     Exit: 0 installed; 1 refused; 2 bad usage.
-import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, chmodSync, rmSync, realpathSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, chmodSync, rmSync, realpathSync, readdirSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
@@ -17,14 +18,24 @@ export const manifest = (kit = K) => readFileSync(join(kit, 'install-manifest.tx
 // The guard for test sessions (Sb D5): written by `test-env build` only, never by `install`.
 export const GUARD = `export {default} from '../../${DIR}/pi/test-guard.js';\n`;
 
+// What marks a project as holding the v1 kit: its distribution list in the kit folder, or any of its osgk-* skills.
+export const v1Marks = root => {
+  const marks = [];
+  if (existsSync(join(root, DIR, 'distribution.txt'))) marks.push(`${DIR}/distribution.txt`);
+  try { for (const d of readdirSync(join(root, '.agents', 'skills'))) if (/^osgk-/.test(d)) marks.push(`.agents/skills/${d}`); } catch { /* none */ }
+  return marks;
+};
 const refuse = m => Object.assign(new Error(`install (owner-action): ${m}`), {code: 1});
 export const IGNORED = ['/ideas/', '/follow-ups/'];
 export function install(project, kit = K) {
   const root = resolve(project);
-  if (existsSync(join(root, '.openspec-kit'))) throw refuse(`${root} has .openspec-kit/: the v1 kit is installed; remove it first`);
+  const v1 = v1Marks(root);
+  if (v1.length) throw refuse(`${root} holds the v1 kit (${v1.join(', ')}); remove it first`);
   const top = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'});
   if (top.status || realpathSync(top.stdout.trim()) !== realpathSync(root)) throw refuse(`${root} is not the root of a Git checkout`);
   const dest = join(root, DIR), written = [];
+  // the project's own kit folder is the kit being copied: removing it first would delete the kit
+  if (existsSync(dest) && realpathSync(dest) === realpathSync(kit)) throw refuse(`${dest} is the kit being installed; install a copy of the kit into another project`);
   rmSync(dest, {recursive: true, force: true});
   for (const p of manifest(kit)) {
     const from = join(kit, p);

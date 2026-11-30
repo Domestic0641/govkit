@@ -433,9 +433,9 @@ await group(8, 'install: the four kinds of path, every command from the installe
   let r = node('bin/install.mjs', ['--project', dir, '--json']);
   const written = r.status === 0 ? JSON.parse(r.out).written : [];
   const status = spawnSync('git', ['-C', dir, 'status', '--porcelain', '--untracked-files=all'], {encoding: 'utf8'}).stdout.split('\n').filter(Boolean).map(l => l.slice(3));
-  const kinds = new Set(status.map(f => f.startsWith('.openspec-kit2/') ? 'kit' : f));
+  const kinds = new Set(status.map(f => f.startsWith(`${I.DIR}/`) ? 'kit' : f));
   expect(p, [...kinds].sort().join() === ['.gitignore', '.pi/extensions/osgk-session.js', 'AGENTS.md', 'kit', 'osgk'].sort().join(), `the install wrote other paths: ${[...kinds].join(', ')}`);
-  const listed = I.manifest(), copied = status.filter(f => f.startsWith('.openspec-kit2/')).map(f => f.slice(15));
+  const listed = I.manifest(), copied = status.filter(f => f.startsWith(`${I.DIR}/`)).map(f => f.slice(I.DIR.length + 1));
   expect(p, copied.every(f => listed.some(m => m.endsWith('/') ? f.startsWith(m) : f === m)) && listed.every(m => copied.some(f => m.endsWith('/') ? f.startsWith(m) : f === m)), 'the kit copy is not the manifest');
   expect(p, !readFileSync(join(dir, 'osgk'), 'utf8').includes(dir) && !readFileSync(join(dir, 'osgk'), 'utf8').includes(K), 'the wrapper holds an absolute path');
   expect(p, readFileSync(join(dir, 'AGENTS.md'), 'utf8').endsWith('\n# Own\n\nKept.\n'), 'the install changed the rest of AGENTS.md');
@@ -448,9 +448,22 @@ await group(8, 'install: the four kinds of path, every command from the installe
   expect(p, r.status === 0, `./osgk agents-block check fails after the install: ${r.stderr}`);
   const ext = await import(pathToFileURL(join(dir, '.pi/extensions/osgk-session.js')).href);
   expect(p, typeof ext.default === 'function', 'the installed extension does not re-export the session store');
-  const v1 = join(TMP, 'g8-v1'); mkdirSync(join(v1, '.openspec-kit'), {recursive: true}); spawnSync('git', ['-C', v1, 'init', '-q']);
+  // v1 is recognised by its distribution list or by any osgk-* skill folder; either refuses and writes nothing
+  const v1 = join(TMP, 'g8-v1'); mkdirSync(join(v1, '.openspec-kit'), {recursive: true}); writeFileSync(join(v1, '.openspec-kit/distribution.txt'), '.openspec-kit/\n'); spawnSync('git', ['-C', v1, 'init', '-q']);
   r = node('bin/install.mjs', ['--project', v1]);
-  expect(p, r.status === 1 && /\.openspec-kit\//.test(r.err) && !existsSync(join(v1, 'osgk')), 'an install over v1 is not refused');
+  expect(p, r.status === 1 && /holds the v1 kit \(\.openspec-kit\/distribution\.txt\)/.test(r.err) && !existsSync(join(v1, 'osgk')), `an install over v1 (distribution.txt) is not refused: ${r.err}`);
+  const v1s = join(TMP, 'g8-v1-skill'); mkdirSync(join(v1s, '.agents/skills/osgk-plan-review'), {recursive: true}); spawnSync('git', ['-C', v1s, 'init', '-q']);
+  r = node('bin/install.mjs', ['--project', v1s]);
+  expect(p, r.status === 1 && /\.agents\/skills\/osgk-plan-review/.test(r.err) && !existsSync(join(v1s, 'osgk')) && !existsSync(join(v1s, '.openspec-kit')), `an install over v1 (a skill) is not refused: ${r.err}`);
+  // the project's own kit folder is the kit being copied: refused, and the kit is still there
+  const self = join(TMP, 'g8-self'); mkdirSync(self, {recursive: true}); spawnSync('git', ['-C', self, 'init', '-q']);
+  expect(p, node('bin/install.mjs', ['--project', self]).status === 0, 'the first install failed');
+  const mark = join(self, '.openspec-kit', 'bin', 'osgk.mjs'), kept = readFileSync(mark, 'utf8');
+  r = spawnSync(process.execPath, [join(self, '.openspec-kit', 'bin', 'install.mjs'), '--project', self], {encoding: 'utf8', cwd: self}); // not in the manifest: use the module with the kit given
+  const I2 = await import(pathToFileURL(join(K, 'bin/install.mjs')).href); let err = null; try { I2.install(self, join(self, '.openspec-kit')); } catch (e) { err = e; }
+  expect(p, err && /is the kit being installed/.test(err.message) && readFileSync(mark, 'utf8') === kept, `an install over its own kit is not refused: ${err?.message}`);
+  // an earlier v2 install is replaced (same project, second install), not refused
+  expect(p, node('bin/install.mjs', ['--project', self]).status === 0 && readFileSync(mark, 'utf8') === kept, 'a second install over v2 was refused or changed the kit');
   const sub = join(dir, 'sub'); mkdirSync(sub);
   r = node('bin/install.mjs', ['--project', sub]);
   expect(p, r.status === 1 && /not the root of a Git checkout/.test(r.err), 'an install into a subfolder is not refused');
@@ -490,7 +503,7 @@ process.exit(2);
   expect(p, log[2].startsWith(`Import g8-source at ${at.slice(0, 8)}`) && log[1].startsWith('Remove the Governance Kit (v1)') && log[0].startsWith('Install the Governance Kit (action framework)'), 'the commit messages are wrong');
   const tree = g(dests[0], 'ls-files').stdout;
   expect(p, !existsSync(join(dests[0], '.agents/skills/osgk-plan')), 'the build leaves the folder it emptied');
-  expect(p, !/^\.openspec-kit\/|^\.agents\/skills\/osgk-|^\.pi\/extensions\/osgk\.ts$/m.test(tree) && /^\.agents\/skills\/openspec-own\/SKILL\.md$/m.test(tree) && /^osgk$/m.test(tree), `v1 is not removed exactly: ${tree.replace(/\n/g, ' ')}`);
+  expect(p, !/^\.openspec-kit\/(?:distribution\.txt|bin\/x\.mjs)$|^\.agents\/skills\/osgk-|^\.pi\/extensions\/osgk\.ts$/m.test(tree) && /^\.agents\/skills\/openspec-own\/SKILL\.md$/m.test(tree) && /^osgk$/m.test(tree), `v1 is not removed exactly: ${tree.replace(/\n/g, ' ')}`);
   const agents = readFileSync(join(dests[0], 'AGENTS.md'), 'utf8');
   expect(p, !agents.includes('OPENSPEC GOVERNANCE KIT') && agents.endsWith('# Agents\n\nOwn words.\n\n\nMore own words.\n') && agents.startsWith('<!-- BEGIN OSGK STATIC RULES'), 'AGENTS.md is not v1-free with the static block first');
   expect(p, srcStatus() === before, 'the build wrote to the source');
@@ -508,12 +521,12 @@ process.exit(2);
   r = te('check', '--dest', dests[1]);
   expect(p, r.status === 1 && /FAIL a Paseo project exists/.test(r.out), 'check passes with no Paseo project');
   const planted = [
-    ['a changed installed file', () => writeFileSync(join(dests[0], '.openspec-kit2/bin/rule.mjs'), '// changed\n', {flag: 'a'}), /FAIL the installed kit equals this kit: bin\/rule\.mjs/],
+    ['a changed installed file', () => writeFileSync(join(dests[0], '.openspec-kit/bin/rule.mjs'), '// changed\n', {flag: 'a'}), /FAIL the installed kit equals this kit: bin\/rule\.mjs/],
     ['a dirty work tree', () => writeFileSync(join(dests[0], 'stray.txt'), 'x'), /FAIL the work tree is clean: \?\? stray\.txt/],
     ['a restored v1 path', () => { mkdirSync(join(dests[0], '.pi/extensions'), {recursive: true}); writeFileSync(join(dests[0], '.pi/extensions/osgk.ts'), 'v1'); g(dests[0], 'add', '-A'); g(dests[0], 'commit', '-q', '-m', 'v1 back'); }, /FAIL no path of v1: \.pi\/extensions\/osgk\.ts/],
     ['an empty v1 folder, which Git does not track', () => mkdirSync(join(dests[0], '.agents/skills/osgk-plan'), {recursive: true}), /FAIL no path of v1: \.agents\/skills\/osgk-plan\//],
     ['a copy without the guard', () => { rmSync(join(dests[0], '.pi/extensions/osgk-test-guard.js')); g(dests[0], 'commit', '-q', '-am', 'no guard'); }, /FAIL the guard for test sessions is installed: \.pi\/extensions\/osgk-test-guard\.js is missing/],
-    ['an edited guard', () => { writeFileSync(join(dests[0], '.openspec-kit2/pi/test-guard.js'), '// off\n', {flag: 'a'}); g(dests[0], 'commit', '-q', '-am', 'guard off'); }, /FAIL the guard for test sessions is installed: \.openspec-kit2\/pi\/test-guard\.js is missing or differs/],
+    ['an edited guard', () => { writeFileSync(join(dests[0], '.openspec-kit/pi/test-guard.js'), '// off\n', {flag: 'a'}); g(dests[0], 'commit', '-q', '-am', 'guard off'); }, /FAIL the guard for test sessions is installed: \.openspec-kit\/pi\/test-guard\.js is missing or differs/],
     ['an edited static block', () => writeFileSync(join(dests[0], 'AGENTS.md'), readFileSync(join(dests[0], 'AGENTS.md'), 'utf8').replace('## Rule `', '## Rule  `')), /FAIL \.\/osgk agents-block check passes: line \d+/],
   ];
   for (const [what, plant, want] of planted) {
@@ -1919,7 +1932,7 @@ await group(38, 'agents-block check --entry-files: equal passes, an edited wrapp
   // v1 default: the default branch's tip has no <kit>/framework.md
   const v1 = join(base, 'v1'); mkdirSync(v1, {recursive: true}); git(v1, 'init', '-q', '-b', 'main'); writeFileSync(join(v1, 'README.md'), 'v1\n'); git(v1, 'add', '-A'); git(v1, 'commit', '-q', '-m', 'v1');
   let r = node('bin/install.mjs', ['--project', v1]); expect(p, r.status === 0, `the install: ${r.err}`);
-  let c = cli(v1); expect(p, c.status === 0 && /skipped: the default main at \w+ holds no \.openspec-kit2\/framework\.md/.test(c.out), `a v1 default: ${c.status} ${c.out}${c.err}`);
+  let c = cli(v1); expect(p, c.status === 0 && /skipped: the default main at \w+ holds no \.openspec-kit\/framework\.md/.test(c.out), `a v1 default: ${c.status} ${c.out}${c.err}`);
   // v2 default: install, commit, branch
   const proj = join(base, 'v2'); mkdirSync(proj, {recursive: true}); git(proj, 'init', '-q', '-b', 'main'); writeFileSync(join(proj, 'AGENTS.md'), '# Own\n\nKept.\n');
   r = node('bin/install.mjs', ['--project', proj]); expect(p, r.status === 0, `the install: ${r.err}`);
@@ -1948,6 +1961,33 @@ await group(38, 'agents-block check --entry-files: equal passes, an edited wrapp
   const bare = join(base, 'bare'); mkdirSync(bare, {recursive: true}); expect(p, /holds no/.test(E.regenerateEntryFiles(bare).skipped ?? '') && readdirSync(bare).length === 0, 'a worktree with no v2 kit was not left alone');
   const src = readFileSync(join(K, 'bin/lib/complete-steps.mjs'), 'utf8'), integ = readFileSync(join(K, 'bin/lib/integrate.mjs'), 'utf8');
   expect(p, /regenerateEntryFiles\(wt\)/.test(src) && /isEntryFile\(p\) \|\| \/\^openspec/.test(src) && /isEntryFile\(p\) \|\| \/\^openspec/.test(integ), 'record-completion does not call the regeneration, or the tree checks do not exempt the entry files');
+  return p;
+});
+
+// Governed cutover D5 (task 3.3): test-env build from a source that already holds v2; the manifest checks of distribution-boundary.
+await group(39, 'test-env build with a v2 source replaces its kit with the kit under test and leaves the source alone; v1 and v2 both build', async () => {
+  const p = [], I = await import(pathToFileURL(join(K, 'bin/install.mjs')).href), T = await import(pathToFileURL(join(K, 'bin/test-env.mjs')).href);
+  const base = join(TMP, 'g39'), src = join(base, 'src'), D = I.DIR;
+  const ident = {GIT_AUTHOR_NAME: 'o', GIT_AUTHOR_EMAIL: 'o@o', GIT_COMMITTER_NAME: 'o', GIT_COMMITTER_EMAIL: 'o@o'};
+  const g = (dir, ...a) => spawnSync('git', ['-C', dir, ...a], {encoding: 'utf8', env: cleanEnv(ident)});
+  mkdirSync(src, {recursive: true}); g(src, 'init', '-q', '-b', 'main'); writeFileSync(join(src, 'README.md'), '# A project on v2\n'); writeFileSync(join(src, 'AGENTS.md'), '# Own\n\nWords.\n');
+  I.install(src); g(src, 'add', '-A'); g(src, 'commit', '-q', '-m', 'project with v2');
+  const at = g(src, 'rev-parse', 'HEAD').stdout.trim(), state = () => g(src, 'status', '--porcelain', '--ignored').stdout + g(src, 'rev-parse', 'HEAD').stdout + readFileSync(join(src, D, 'bin/rule.mjs'), 'utf8');
+  // the kit under test: this kit with one file changed
+  const edited = join(base, 'edited'); cpSync(K, edited, {recursive: true, filter: f => !/\/(vendor|node_modules)(\/|$)/.test(f)});
+  writeFileSync(join(edited, 'bin/rule.mjs'), readFileSync(join(edited, 'bin/rule.mjs'), 'utf8') + '// the kit under test\n');
+  const piDir = join(base, 'pi'); mkdirSync(piDir, {recursive: true}); writeFileSync(join(piDir, 'trust.json'), JSON.stringify({[TMP]: true}));
+  const stub = join(base, 'paseo'); writeFileSync(stub, `${SHEBANG}\nprocess.exit(2);\n`); chmodSync(stub, 0o755);
+  const before = state(), dest = join(base, 'dest');
+  const run = (kit) => { const e = {...process.env, PI_CODING_AGENT_DIR: piDir, OSGK_PASEO_CLI: stub}; const o = {}; for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_|OSGK_)/.test(k)) delete e[k]; Object.assign(e, {PI_CODING_AGENT_DIR: piDir, OSGK_PASEO_CLI: stub});
+    return spawnSync(process.execPath, [join(kit, 'bin/test-env.mjs'), 'build', '--source', src, '--at', at, '--dest', dest, '--json'], {encoding: 'utf8', env: e}); };
+  const r = run(edited);
+  expect(p, r.status === 0, `the build from a v2 source fails: ${r.stderr.split('\n').slice(0, 3).join(' | ')}`);
+  if (r.status) return p;
+  expect(p, readFileSync(join(dest, D, 'bin/rule.mjs'), 'utf8').endsWith('// the kit under test\n'), 'the throwaway project does not hold the kit under test');
+  expect(p, !readFileSync(join(src, D, 'bin/rule.mjs'), 'utf8').endsWith('// the kit under test\n') && state() === before, 'the source was touched');
+  expect(p, existsSync(join(dest, D, 'pi/test-guard.js')) && existsSync(join(dest, '.pi/extensions/osgk-test-guard.js')), 'the guard is not installed');
+  expect(p, I.manifest(edited).every(m => existsSync(join(dest, D, m))), 'the installed kit lacks a manifest path');
   return p;
 });
 

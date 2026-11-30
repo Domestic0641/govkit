@@ -1,5 +1,5 @@
-// Locates the kit repository the scripts read. Order: --kit <path>, then OSGK_KIT, then a default that works both
-// with this workspace beside the kit (../openspec-governance-kit) and with it inside the kit as openspec-kit2/ (the
+// Locates the repository the scripts read (the folder that holds `.openspec-kit`: v1 before the cutover, this kit itself after it). Order: --kit <path>, then OSGK_KIT, then a default that works both
+// with this workspace beside the kit (../openspec-governance-kit) and with it inside the repository as openspec-kit2/ or .openspec-kit/ (the
 // parent directory), then the first ancestor folder that holds .openspec-kit, so scripts under
 // roadmaps/<roadmap>/workspace/ find it too. --kit and OSGK_KIT resolve against the current directory.
 import {existsSync} from 'node:fs';
