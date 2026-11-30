@@ -183,8 +183,8 @@ open-questions:
 - whether O2 is one change. If its propose step finds several, the sequence is updated to one item per change first.
 
 ### 5. H: move projects that use v1 onto v2
-result: each project with v1 installed has a stated way to move to v2. It is a written procedure and a command. The command refuses while the project has a change in flight; otherwise it removes v1, installs v2, and lists the project's packets, roadmaps and open sessions for its owner. Each use of v1's session launcher in a project's own code (dagster-etl's controller, skills and spec) moves to v2's session interface, or is rebuilt where v2 has no equivalent, such as v1's work identity.
-scope: in: the procedure, the command and the launcher moves. Out: Windows, which waits for its own work. Each project moves only on its owner's yes.
+result: each project with v1 installed has a stated way to move to v2. It is a written procedure and a command. The command refuses while the project has a change in flight; otherwise it removes v1, installs v2, and lists the project's packets, roadmaps and open sessions for its owner. A project that adapts the framework for its domain moves through its domain pack (the `domain-packs` idea): dagster-etl's controller, skills, spec and routing become its pilot pack, and its move is that idea's pilot (owner, 2026-11-30).
+scope: in: the procedure and the command, for projects that use the kit as installed. Out: dagster-etl's adaptations, which the `domain-packs` idea carries. Out: Windows, which waits for its own work. Each project moves only on its owner's yes.
 real-use-scenario: one real project moves, and its next governed work runs on v2.
 depends-on: item 1. The roadmap places it after O2; the owner may move it earlier.
 key-research-findings: the roadmap's item H names dagster-etl's uses of v1's session launcher. The packet `title-close-and-resume-job-workers` was closed at C7b, and its substance belongs here.

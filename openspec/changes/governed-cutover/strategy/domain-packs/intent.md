@@ -12,23 +12,23 @@ source: the packet `domain-packs`, archived at `improvements/archive/2026-11-30-
 purpose: keep the packet as a v2 idea at its intent
 authority: owner, 2026-11-30: kept the packet (every packet cut except domain-packs, guard-bulk-rewrite-commands and optimize-harness-context-compaction); the confirmed meaning of change `governed-cutover`, "Appprve"
 base: set when written (drafted at d20d4ff7b)
-summary: Let OSGK govern work whose result is not software, such as a complex donor impact report, through a domain pack that binds its own artifacts, standards, verification and profiles to the action framework's core and never edits the kit. Concerns the action framework's core (actions worded by role, generic and software rules), a pack contract including authority by surface, and one pilot pack. Starts after the software version has run on real changes; left at its intent.
+summary: Let OSGK govern a project in its own domain, such as dagster-etl's data processing and reporting or a complex donor impact report, through a domain pack that binds its own artifacts, standards, verification and profiles to the action framework's core and never edits the kit. Concerns the action framework's core (actions worded by role, generic and software rules), a pack contract including authority by surface, and one pilot pack, dagster-etl's. Design may start after cutover; the build follows the action framework's planning and execution step (O2). Left at its intent.
 
 ## Objective
-The owner wants to use OSGK to govern projects whose result is not software. An example is a complex donor impact report, which runs through the same loop: objective, research, meaning, plan, tasks, execution and verification, with many rounds of stakeholder review. Once the action framework's software version has run on real changes, OSGK adapts to another domain through a domain pack, and the pack needs no edits to the kit. It is for the owner and for anyone governing non-software work with OSGK.
+The owner wants to use OSGK to govern projects whose result is not software. An example is a complex donor impact report, which runs through the same loop: objective, research, meaning, plan, tasks, execution and verification, with many rounds of stakeholder review. Once the action framework's software version has run on real changes, OSGK adapts to another domain through a domain pack, and the pack needs no edits to the kit. A pack may also adapt the framework's parts for its domain: its own cards, tooling, and session and routing rules, which dagster-etl needs (owner, 2026-11-30: "Domain packs is exactly this situation"; dagster-etl is "applying that to an ETL domain, data reporting and data manipulation"). It is for the owner and for anyone governing domain work with OSGK.
 
 ## Boundaries
 Out: any edit to the kit by a pack. A pack adds and binds; it never redefines a core rule or action. No organisation is named; the donor impact report is a generic example.
 
-Constraint: it starts after the action framework's cutover, once the software version has run on real changes.
+Constraint: research and the contract's design may start after the action framework's cutover; the contract and the pilot are built after the action framework's planning and execution step (O2), so the pack binds to settled cards and commands.
 
 Assumption: the packet's assessment is the agent's, not accepted design. No pack has been built or tried, and effort and fit are estimates.
 
 ## Definition of done
 1. Done 1 (must-have): the core is factored from the software domain: each rule is tagged generic or software, and action text uses role words where a role word serves as well as a software noun — observed by: check
-2. Done 2 (must-have): a pack contract, written as one governed kit change before any pack starts, says what a pack supplies and may not do, and includes authority by surface (a stakeholder's approval counts as the owner's for the parts they own) — observed by: owner
+2. Done 2 (must-have): a pack contract, written as one governed kit change before any pack starts, says what a pack supplies and may not do, including its own cards, tooling, and session and routing rules, and includes authority by surface (a stakeholder's approval counts as the owner's for the parts they own) — observed by: owner
 3. Done 3 (must-have): the checker enforces that a pack's ids resolve and that it redeclares no core id — observed by: check
-4. Done 4 (must-have): one pilot pack, the donor impact report, maps an existing organisation's process and standards with the ledger method (the packet suggests a custom OpenSpec schema for it) — observed by: owner
+4. Done 4 (must-have): one pilot pack, dagster-etl's data processing and reporting domain, maps that project's process, standards, controller and routing with the ledger method, and dagster-etl's next governed work runs on v2 through it. The donor impact report (for which the packet suggests a custom OpenSpec schema) is a later pack — observed by: owner
 
 ## Measures of success
 1. Success 1: OSGK governs one non-software project with the same authority, review and correction discipline, without forking the kit — confirmed: in real use

@@ -255,3 +255,9 @@ Counts: roadmap items accounted for 52 of 54; parts of the seven items still to 
 - Gap 4 (principles): drafted as kept (build from adopted text, reuse commands, front end working) or ended (three by their own wording); owner decides at task 7.5.
 - Gaps 3 (the remaining finer rules) and 10 (O1 and O2 details): left shortened, reachable through the archived roadmap; owner decides at task 7.5.
 - Gap 12: `framework.md:2056` is a Source line recording provenance at the time; not changed. The roadmap name resolves under `roadmaps/archive/` after task 7.6.
+
+## 7.5 Owner answers so far (2026-11-30)
+
+- Principles: keep three (build from adopted text; reuse commands; front end working), end three. Accepted.
+- Shortened detail: accepted, provided the evidence behind every recommendation stays linked. All cited archive paths resolve under the task 7.6 move (checked before the move, one template placeholder excluded); task 7.6 rechecks after it.
+- dagster-etl: "Domain packs is exactly this situation"; dagster-etl applies it "to an ETL domain, data reporting and data manipulation". Applied: the `domain-packs` intent covers a pack's own cards, tooling, session and routing; its pilot is dagster-etl; design may start after cutover and the build follows O2. Item H keeps the procedure and command for projects using the kit as installed.
