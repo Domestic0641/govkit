@@ -61,7 +61,7 @@ export function showSession(s) {
 }
 
 // The sessions named by the Osgk-Session trailers of the target's commits, on its branch and on `ideas`, newest first.
-function trailerSessions(repo, target) {
+export function trailerSessions(repo, target) {
   const [kind, name] = target.split(' ');
   const refs = [kind === 'change' ? branchTip(repo, `change/${name}`).ref : null, branchTip(repo, 'ideas').ref].filter(Boolean);
   if (!refs.length) return [];

@@ -1,0 +1,54 @@
+change change-measurement-report · measured from the sessions' own records
+prices (estimate): kit 2026-11-30 (platform.claude.com/docs/en/about-claude/pricing)
+
+change change-measurement-report: 2 sessions
+  b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d · planner · claude-opus-5-5 medium · change.write, review.dispose, review.planning
+    70 requests · tokens in 140, out 46,478, cache read 8,211,582, cache write 267,186 · cost $3.91 · elapsed 11 min 23 s, active 10 min 1 s · largest request 186,370, compactions 2
+  f72550f9-b2d2-4f8e-acc5-37d58cd51b4c · executor · claude-sonnet-5-5 medium · change.execute
+    47 requests · tokens in 96, out 53,383, cache read 5,010,852, cache write 203,363 · cost $1.54 · elapsed 8 min 1 s, active 7 min 38 s · largest request 189,300, compactions 1
+  total: 117 requests · tokens in 236, out 99,861, cache read 13,222,434, cache write 470,549 · cost $5.45 · elapsed 19 min 11 s, active 17 min 39 s · largest request 189,300, compactions 3
+  owner involvement: 0 owner messages · 4 approval stops · 0 other questions
+  by action:
+    change.execute: 47 requests · cost $1.54 · active 7 min 38 s · owner messages 0
+    change.write: 48 requests · cost $2.40 · active 5 min 26 s · owner messages 0
+    review.dispose: 3 requests · cost $0.30 · active 45 s · owner messages 0
+    review.planning: 19 requests · cost $1.21 · active 3 min 50 s · owner messages 0
+
+started the planner without a label of its own (listed apart, not in the totals):
+  86862d18-b6a2-4e4f-afde-1ac8eda27744 · planner · 170 requests
+
+notes:
+  10 segments of the target's sessions carry no label (26 requests) and are not counted
+  20 segments of the target's sessions belong to other targets and are not counted
+
+=====
+
+idea action-framework · measured from the sessions' own records
+prices (estimate): kit 2026-11-30 (platform.claude.com/docs/en/about-claude/pricing)
+
+idea action-framework: 2 sessions
+  b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d · planner · claude-opus-5-5 medium · change.propose, idea.intent, idea.propose-sequence, idea.research, research.execute
+    125 requests · tokens in 278, out 78,342, cache read 14,553,713, cache write 302,962 · cost $5.99 · elapsed 1 h 16 min, active 17 min 42 s · largest request 189,418, compactions 1
+  34ecf500-7c39-4d47-8b67-10a368380bae · worker · claude-sonnet-5-5 medium · research.execute
+    54 requests · tokens in 110, out 71,696, cache read 5,986,838, cache write 206,354 · cost $1.83 · elapsed 9 min 39 s, active 9 min 3 s · largest request 188,739, compactions 1
+  total: 179 requests · tokens in 388, out 150,038, cache read 20,540,551, cache write 509,316 · cost $7.83 · elapsed 1 h 16 min, active 26 min 46 s · largest request 189,418, compactions 2
+  owner involvement: 11 owner messages · 5 approval stops · 6 other questions
+  by action:
+    change.propose: 27 requests · cost $1.50 · active 3 min 14 s · owner messages 3
+    idea.intent: 40 requests · cost $1.84 · active 6 min 32 s · owner messages 5
+    idea.propose-sequence: 19 requests · cost $0.96 · active 2 min 25 s · owner messages 1
+    idea.research: 35 requests · cost $1.44 · active 4 min 35 s · owner messages 2
+    research.execute: 58 requests · cost $2.09 · active 10 min 0 s · owner messages 0
+
+changes of this idea:
+  change change-measurement-report: 2 sessions · 117 requests · cost $5.45 · elapsed 19 min 11 s, active 17 min 39 s · owner messages 0 (4 approval stops, 0 questions) · compactions 3
+
+total, the idea and its changes: 296 requests · tokens in 624, out 249,899, cache read 33,762,985, cache write 979,865 · cost $13.28 · elapsed 1 h 35 min, active 44 min 24 s · largest request 189,418, compactions 5
+  owner involvement: 11 owner messages · 9 approval stops · 6 other questions
+
+started the planner without a label of its own (listed apart, not in the totals):
+  86862d18-b6a2-4e4f-afde-1ac8eda27744 · planner · 170 requests
+
+notes:
+  10 segments of the target's sessions carry no label (26 requests) and are not counted
+  9 segments of the target's sessions belong to other targets and are not counted
