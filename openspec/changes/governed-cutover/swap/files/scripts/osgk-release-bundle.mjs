@@ -28,7 +28,7 @@ const text = (root, args) => run(root, args).stdout.toString('utf8').trim();
 
 // The manifest lines, exactly as written (a trailing slash names a folder): the one list of what the kit distributes.
 export function payloadPaths(root) {
-  return readFileSync(join(root, KIT_DIR, 'install-manifest.txt')).split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+  return readFileSync(join(root, KIT_DIR, 'install-manifest.txt'), 'utf8').split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
 }
 
 // The committed files the manifest names at a commit, as repository paths under the kit folder, sorted.

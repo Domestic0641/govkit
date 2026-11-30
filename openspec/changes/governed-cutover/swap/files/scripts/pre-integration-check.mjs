@@ -11,7 +11,7 @@
 //
 // Tests run under the test rules through scripts/test-rules.mjs; an unresolved ratchet base fails this check closed. No dependency is
 // installed: the repository needs none.
-import {spawnSync} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import {readdirSync, realpathSync} from 'node:fs';
 import {basename, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -52,13 +52,17 @@ export function selectSuite({cwd = root, git = defaultGit} = {}) {
   return {mode: 'skip', reason: 'only untested paths changed', base, paths};
 }
 
+// Asynchronous on purpose: the test runner's host-lock holder is closed by the event loop after the runner returns, and a synchronous
+// child here would block the loop for the whole run, so the kit's own check (which takes the same lock) would wait for it for good.
 function run(args) {
-  const result = spawnSync(process.execPath, args, {cwd: root, stdio: 'inherit'});
-  if (result.error) {
-    console.error(`${result.error.code ?? 'start-failure'}: ${result.error.message}`);
-    return 1;
-  }
-  return result.status ?? 1;
+  return new Promise((resolveRun) => {
+    const child = spawn(process.execPath, args, {cwd: root, stdio: 'inherit'});
+    child.on('error', (error) => {
+      console.error(`${error.code ?? 'start-failure'}: ${error.message}`);
+      resolveRun(1);
+    });
+    child.on('close', (status) => resolveRun(status ?? 1));
+  });
 }
 
 async function main() {
@@ -83,11 +87,11 @@ async function main() {
     console.error('pre-integration check: the test suite failed');
   }
   const kit = join('.openspec-kit', 'bin');
-  if (run([join(kit, 'check-all.mjs'), ...(selection.mode === 'skip' ? ['records'] : [])]) !== 0) {
+  if (await run([join(kit, 'check-all.mjs'), ...(selection.mode === 'skip' ? ['records'] : [])]) !== 0) {
     failed = true;
     console.error('pre-integration check: the kit checks failed');
   }
-  if (run([join(kit, 'osgk.mjs'), 'agents-block', 'check', '--entry-files']) !== 0) {
+  if (await run([join(kit, 'osgk.mjs'), 'agents-block', 'check', '--entry-files']) !== 0) {
     failed = true;
     console.error('pre-integration check: the entry files differ from the default branch');
   }

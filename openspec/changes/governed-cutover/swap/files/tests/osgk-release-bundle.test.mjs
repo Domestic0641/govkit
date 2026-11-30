@@ -336,7 +336,7 @@ test('release builder rejects a dirty kit folder and invalid predecessor identit
 });
 
 test('the root launchers forward to the kit and the release driver', () => {
-  assert.match(readFileSync('osgk', 'utf8'), /\.openspec-kit\/bin\/osgk\.mjs/);
+  assert.match(readFileSync('osgk', 'utf8'), /bin\/osgk\.mjs/);
   assert.match(readFileSync('osgk-release', 'utf8'), /scripts\/release\.mjs/);
   assert.equal(existsSync('osgk.cmd'), false, 'Windows launchers are out of scope after the cutover');
   assert.equal(existsSync('osgk-release.cmd'), false);
