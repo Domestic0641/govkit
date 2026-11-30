@@ -20,6 +20,7 @@ export const FAST_TEST_FILES = Object.freeze([
 export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/default-branch-integration.test.mjs',
   'tests/branch-cleanup.test.mjs',
+  'tests/cutover-swap.test.mjs',
   // Shared routes, observations, real SDK initial-only context/receipts, ordinary replies and continuing state binding; synthetic streams do not prove model judgment.
   'tests/agent-action-runtime.test.mjs',
   'tests/agent-action-runtime-bash.test.mjs',
@@ -143,6 +144,7 @@ export const TEST_SIZES = Object.freeze({
   'tests/pre-integration-selection.test.mjs': 'medium',
   'tests/target-creation-check.test.mjs': 'medium',
   'tests/host-test-lock.test.mjs': 'medium',
+  'tests/cutover-swap.test.mjs': 'medium',
 });
 
 // Recorded exceptions for files that existed before the limits. An entry may

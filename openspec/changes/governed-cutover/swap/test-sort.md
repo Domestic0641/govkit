@@ -4,7 +4,7 @@ Each tracked file under `tests/` and `scripts/` at `c7e3d45e4`, read and sorted 
 serve (design D10); "kept" files are this repository's own tooling and run after the swap, adjusted where the reason says so.
 The removed list is `removed-paths.txt` in this folder, an input of `scripts/cutover-swap.mjs`. `check-test-sort.mjs` prints any tracked file not covered exactly once.
 
-105 files: 17 kept, 88 removed (56 of the removed are `*.test.mjs` files).
+107 files: 19 kept, 88 removed (56 of the removed are `*.test.mjs` files).
 
 | File | Result | Reason |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ The removed list is `removed-paths.txt` in this folder, an input of `scripts/cut
 | `scripts/release.mjs` | kept (repository tooling) | Release driver kept for item V; its one v1 import (`REPOSITORY` from the updater) is replaced by a constant in the staged copy. |
 | `scripts/replay-completion-stops.mjs` | removed at the swap (v1 payload) | v1-only script (design D2): replays v1 completion stops through v1 skills and the rehearsal. |
 | `scripts/test-inventory.mjs` | kept (repository tooling) | Tier and size inventory of this repository's tests; its list is cut to the kept files in the staged copy. |
+| `scripts/cutover-swap.mjs` | kept (repository tooling) | The cutover's swap script (task 4.2); runs once, in the change worktree, and stays as the record of how the swap was made. |
 | `scripts/test-rules.mjs` | kept (repository tooling) | Shared test runner and rules; touches the kit only through the `osgk-*` temp-folder prefix. |
 | `scripts/test-timing-reporter.mjs` | kept (repository tooling) | Timing reporter used by the runner; no kit reference. |
 | `tests/agent-action-runtime-bash-interruption.test.mjs` | removed at the swap (v1 payload) | Imports v1 `.openspec-kit/lib/agent-action-runtime/` (and config), which the swap deletes. |
@@ -45,6 +46,7 @@ The removed list is `removed-paths.txt` in this folder, an input of `scripts/cut
 | `tests/documentation-target-review.test.mjs` | removed at the swap (v1 payload) | Reads the v1 skills and v1 documentation-management standards. |
 | `tests/external-advisory-publication.test.mjs` | removed at the swap (v1 payload) | Simulates v1's External Advisory publication rule, which retires with the v1 standards. |
 | `tests/frame-cli-mode.test.mjs` | removed at the swap (v1 payload) | Imports v1 agent-action-runtime interfaces and render. |
+| `tests/cutover-swap.test.mjs` | kept (repository tooling) | Fixture test of `scripts/cutover-swap.mjs` (task 4.2); reads the v2 kit by whichever name it has. |
 | `tests/git-isolation.test.mjs` | kept (repository tooling) | Guards every kept test that spawns git; reads no kit file. |
 | `tests/governance-fact-catalog.test.mjs` | removed at the swap (v1 payload) | Reads the v1 fact catalog and its generator. |
 | `tests/governed-publication-policy.test.mjs` | removed at the swap (v1 payload) | Reads v1 standards, skills and `lib/github-repository-policy.mjs`. |

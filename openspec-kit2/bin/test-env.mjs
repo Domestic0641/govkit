@@ -24,7 +24,7 @@ const V1_BEGIN = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->', V1_END = '<!-- END OP
 export const LEAKS = () => {
   const top = spawnSync('git', ['-C', K, 'rev-parse', '--show-toplevel'], {encoding: 'utf8'}).stdout.trim();
   const common = spawnSync('git', ['-C', K, 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'}).stdout.trim();
-  const kitRel = relative(top, K).split(sep).join('/');   // 'openspec-kit2' before the cutover, '.openspec-kit' after it
+  const kitRel = relative(top, K).split(sep).join('/');   // the kit folder's path from the repository root, whatever the folder is called
   return [...new Set([`${kitRel}/docs`, 'roadmaps/action-framework', top, common ? dirname(common) : ''].filter(Boolean))];
 };
 const fail = (m, code = 1) => Object.assign(new Error(m), {code});
@@ -47,6 +47,26 @@ const pattern = line => {
 export const inV1 = (paths, lines) => paths.filter(p => lines.some(l => pattern(l).test(p)));
 const tracked = dir => git(dir, ['ls-files', '-z']).split('\0').filter(Boolean);
 
+// v1's distribution list of a tree (`.openspec-kit/distribution.txt`), and the removal of what it names from a Git checkout: each tracked
+// path under it (not ignored leftovers) and the folders that this empties. Returns the list ([] when the tree has none). Shared with
+// the cutover's swap script (scripts/cutover-swap.mjs), which must not write a second remover.
+export function removeV1Paths(dest) {
+  const listFile = join(dest, '.openspec-kit', 'distribution.txt');
+  const v1 = existsSync(listFile) ? readFileSync(listFile, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
+  for (const p of inV1(tracked(dest), v1)) {
+    rmSync(join(dest, p), {force: true});
+    for (let d = dirname(p); d !== '.' && readdirSync(join(dest, d)).length === 0; d = dirname(d)) rmSync(join(dest, d), {recursive: true});   // folders it emptied
+  }
+  return v1;
+}
+// Removes v1's managed block from the AGENTS.md of a tree, leaving the rest.
+export function stripV1Block(dest) {
+  const agents = join(dest, 'AGENTS.md');
+  if (!existsSync(agents)) return;
+  const t = readFileSync(agents, 'utf8'), b = t.indexOf(V1_BEGIN), e = t.indexOf(V1_END);
+  if (b >= 0 && e > b) { let end = e + V1_END.length; if (t[end] === '\n') end++; writeFileSync(agents, t.slice(0, b) + t.slice(end)); }
+}
+
 export function build({source, at, dest, replace = false, kit = K}) {
   source = resolve(source); dest = resolve(dest);
   if (existsSync(dest)) {
@@ -68,18 +88,9 @@ export function build({source, at, dest, replace = false, kit = K}) {
   const commitAll = msg => { git(dest, ['add', '-A']); git(dest, ['commit', '-q', '--allow-empty', '-m', msg], who); return git(dest, ['rev-parse', 'HEAD']).trim(); };
   const commits = [commitAll(`Import ${name} at ${short}`)];
   // 2. Remove v1: the paths of its own distribution list, and its AGENTS.md block.
-  const listFile = join(dest, '.openspec-kit', 'distribution.txt');
-  const v1 = existsSync(listFile) ? readFileSync(listFile, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
-  for (const p of inV1(tracked(dest), v1)) {
-    rmSync(join(dest, p), {force: true});
-    for (let d = dirname(p); d !== '.' && readdirSync(join(dest, d)).length === 0; d = dirname(d)) rmSync(join(dest, d), {recursive: true});   // folders it emptied
-  }
+  const v1 = removeV1Paths(dest);
   for (const l of v1) { const d = join(dest, l.replace(/\/$/, '')); if (!l.includes('*') && existsSync(d) && statSync(d).isDirectory()) rmSync(d, {recursive: true, force: true}); }
-  const agents = join(dest, 'AGENTS.md');
-  if (existsSync(agents)) {
-    const t = readFileSync(agents, 'utf8'), b = t.indexOf(V1_BEGIN), e = t.indexOf(V1_END);
-    if (b >= 0 && e > b) { let end = e + V1_END.length; if (t[end] === '\n') end++; writeFileSync(agents, t.slice(0, b) + t.slice(end)); }
-  }
+  stripV1Block(dest);
   commits.push(commitAll('Remove the Governance Kit (v1)'));
   // 3. Install v2.
   install(dest, kit);

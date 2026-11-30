@@ -27,6 +27,14 @@ export const v1Marks = root => {
 };
 const refuse = m => Object.assign(new Error(`install (owner-action): ${m}`), {code: 1});
 export const IGNORED = ['/ideas/', '/follow-ups/'];
+// Adds the ignore lines of IGNORED that the project's .gitignore lacks; true when it wrote the file. The cutover's swap script calls it too.
+export function addIgnored(root) {
+  const gi = join(root, '.gitignore'), had = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
+  const missing = IGNORED.filter(l => !had.split('\n').some(x => x.trim() === l));
+  if (!missing.length) return false;
+  writeFileSync(gi, had + (had && !had.endsWith('\n') ? '\n' : '') + missing.join('\n') + '\n');
+  return true;
+}
 export function install(project, kit = K) {
   const root = resolve(project);
   const v1 = v1Marks(root);
@@ -48,9 +56,7 @@ export function install(project, kit = K) {
   writeFileSync(join(root, '.pi', 'extensions', 'osgk-session.js'), EXTENSION); written.push('.pi/extensions/osgk-session.js');
   writeBlock(join(root, 'AGENTS.md'), dest); written.push('AGENTS.md');
   // C3b D11 (F's kit-update): the drafts of records and follow-ups are never tracked on the project's branches.
-  const gi = join(root, '.gitignore'), had = existsSync(gi) ? readFileSync(gi, 'utf8') : '';
-  const missing = IGNORED.filter(l => !had.split('\n').some(x => x.trim() === l));
-  if (missing.length) { writeFileSync(gi, had + (had && !had.endsWith('\n') ? '\n' : '') + missing.join('\n') + '\n'); written.push('.gitignore'); }
+  if (addIgnored(root)) written.push('.gitignore');
   return {project: root, written};
 }
 
