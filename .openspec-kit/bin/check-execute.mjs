@@ -715,8 +715,8 @@ await group(18, 'dirty at entry: the snapshot saves uncommitted work outside the
   // 1.2: a tick is refused while a saved file is changed, and accepted after the printed restore command
   appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {action: 'change.execute', route: 'pending'}));
   const before = state(), r = tick('1.1');
-  expect(p, !r.ok && /^dirt-touched \(stop\): b\.txt \(restore: git cat-file blob [0-9a-f]+ > b\.txt\)/.test(r.message) && !/new\.txt/.test(r.message) && state() === before, `dirt-touched on --tick: ${r.message}`);
-  const cmd = /restore: (git cat-file blob [0-9a-f]+ > b\.txt)\)/.exec(r.message)[1];
+  expect(p, !r.ok && /^dirt-touched \(stop\): b\.txt \(restore: git cat-file blob [0-9a-f]+ > 'b\.txt'\)/.test(r.message) && !/new\.txt/.test(r.message) && state() === before, `dirt-touched on --tick: ${r.message}`);
+  const cmd = /restore: (git cat-file blob [0-9a-f]+ > 'b\.txt')\)/.exec(r.message)[1];
   execFileSync('sh', ['-c', cmd], {cwd: fx.wt});
   expect(p, readFileSync(join(fx.wt, 'b.txt'), 'utf8') === 'dirty b\n', 'the restore command did not restore the entry content');
   expect(p, tick('1.1').ok, 'a tick after the restore was refused');
@@ -740,6 +740,12 @@ await group(18, 'dirty at entry: the snapshot saves uncommitted work outside the
   g = go(); expect(p, /^out-of-scope \(retry-safe\): other\.txt changed/.test(g.error ?? '') && /Nothing was committed\.$/.test(g.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks done out-of-scope: ${g.error ?? g.output}`);
   rmSync(join(fx.wt, 'other.txt'));
   g = go(); expect(p, !g.error && /^claimed in evidence: stray\.txt \(entry \d+\)$/m.test(g.output ?? ''), `tasks done passes and prints the claimed line: ${g.error ?? g.output}`);
+  // a path with a space and a single quote: the printed restore command, run through sh, restores that file only
+  { const odd = "sp ace's.txt", fp = join(fx.wt, odd); writeFileSync(fp, 'odd entry\n'); writeFileSync(join(fx.wt, 'sp.txt'), 'decoy\n');
+    X.entrySnapshot({wt: fx.wt, name: 'alpha-quote', plan: fx.plan}); writeFileSync(fp, 'odd changed\n');
+    const m = X.dirtCheck({wt: fx.wt, name: 'alpha-quote'}), c = /restore: (git cat-file blob [0-9a-f]+ > 'sp ace'\\''s\.txt')\)/.exec(m ?? '')?.[1];
+    expect(p, !!c, `quoted restore command for a path with a space and a quote: ${m}`);
+    if (c) { execFileSync('sh', ['-c', c], {cwd: fx.wt}); expect(p, readFileSync(fp, 'utf8') === 'odd entry\n' && readFileSync(join(fx.wt, 'sp.txt'), 'utf8') === 'decoy\n', 'the quoted restore command restored the wrong file'); } }
   // designPaths: the heading form and the inline form
   expect(p, JSON.stringify(CP.designPaths('## Files and state it may change\n\n`a/b.js`, `c.md`\n\n## Next\n`d.md`\n')) === JSON.stringify(['a/b.js', 'c.md']), 'designPaths, heading form');
   expect(p, JSON.stringify(CP.designPaths('x\n\nFiles and state it may change: `a/b.js`, `c.md`, and this folder.\n\nSee `d.md`.\n')) === JSON.stringify(['a/b.js', 'c.md']), 'designPaths, inline form');

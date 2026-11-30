@@ -131,7 +131,8 @@ export function entrySnapshot({wt, name, plan}) {
   mkdirSync(dirname(file), {recursive: true}); writeFileSync(file, JSON.stringify(snap, null, 1));
   return snap;
 }
-const restoreCmd = (p, id) => id ? `git cat-file blob ${id} > ${p}` : `rm ${p}`;
+const shq = p => `'${p.replace(/'/g, `'\\''`)}'`;
+const restoreCmd = (p, id) => id ? `git cat-file blob ${id} > ${shq(p)}` : `rm ${shq(p)}`;
 export function dirtCheck({wt, name, committed = false}) {
   const snap = readSnapshot(wt, name);
   if (!snap) return null;

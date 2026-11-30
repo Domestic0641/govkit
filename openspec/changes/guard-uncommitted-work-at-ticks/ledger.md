@@ -501,7 +501,7 @@ outcome: done
 Task 1.2: `dirtCheck` refuses `--tick` and `tasks done` with `dirt-touched (stop)` when a saved file has changed, printing the exact restore command, and accepts again after that command is run; with no snapshot it returns null.
 
 ## Command or observation
-`node .openspec-kit/bin/check-execute.mjs 18`: after editing the saved `b.txt`, `X.tick` refuses with `dirt-touched (stop): b.txt (restore: git cat-file blob <id> > b.txt)`, leaves tasks.md and HEAD unchanged, does not name the unchanged `new.txt`; the printed command is run through `sh` and `b.txt` equals its entry content; the tick then succeeds. `tasks done` (through `AC.route`) refuses the same way with "Nothing was committed." and HEAD unchanged. Before the snapshot exists `dirtCheck` returns null.
+`node .openspec-kit/bin/check-execute.mjs 18`: after editing the saved `b.txt`, `X.tick` refuses with `dirt-touched (stop): b.txt (restore: git cat-file blob <id> > 'b.txt')`, leaves tasks.md and HEAD unchanged, does not name the unchanged `new.txt`; the printed command is run through `sh` and `b.txt` equals its entry content; the tick then succeeds. `tasks done` (through `AC.route`) refuses the same way with "Nothing was committed." and HEAD unchanged. Before the snapshot exists `dirtCheck` returns null. The restore path is single-quoted, with an embedded single quote written as `'\''` (delivery correction, review 14 line 2): the same group saves a file named `sp ace's.txt`, changes it, runs the printed command through `sh`, and checks that file is restored and a decoy `sp.txt` is untouched.
 
 ## Result
 Passed.
@@ -513,7 +513,7 @@ Passed.
 Corrected within the task: `tick()` runs the check after the evidence checks and before any write, as planned. A file saved at entry that the task legitimately needs to change is refused until restored or the blocked route is taken (design decision 3).
 
 ## Verification
-pass: refusal text, unchanged state, restore command and acceptance afterwards were all asserted and pass.
+pass (re-verified after the quoting correction, group 18 passes): refusal text, unchanged state, restore command and acceptance afterwards were all asserted and pass.
 
 ---
 
@@ -830,3 +830,85 @@ rework → change.execute, because the plan holds and only the delivered code is
 
 ## Limitations
 The presiding session did not run the fixture. It confirmed the defect by reading the code only.
+
+---
+
+# 16 · evidence · change.execute / pending
+
+entry: 16
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 563a7699-058e-4fb6-9f76-6970cc9b7c23
+source: the restore quoting correction and the delivered kit changes
+purpose: Tests run before the delivery commit, after the round 3 correction
+authority: none
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: check-execute, check-framework and check-actions pass after the restore quoting correction
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+After the restore-command quoting correction (review 14 line 2), the delivery still passes the targeted checkers, and the printed restore command is safe for a path with a space and a single quote.
+
+## Command or observation
+Rerun with the correction staged: `node .openspec-kit/bin/check-execute.mjs` (18 groups, 0 problems, 37.1 s; group 18 now also saves `sp ace's.txt`, runs the printed command through `sh` and checks only that file is restored); `node .openspec-kit/bin/check-framework.mjs` (no failing line); `node .openspec-kit/bin/check-actions.mjs` (0 problems).
+
+## Result
+Passed. Evidence entry 8 updated for the quoting. The full pre-integration check was not run (change.complete runs it). Not run: group 18 against the unquoted code to show it fails.
+
+## Path or commit
+none
+
+## Limitation
+None beyond the above.
+
+## Verification
+pass: the three commands passed on the corrected delivery; the quoting is asserted by group 18.
+
+---
+
+# 17 · evidence · change.execute / pending
+
+entry: 17
+kind: evidence
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: 563a7699-058e-4fb6-9f76-6970cc9b7c23
+source: disposition entry 15, review 14 line 2 (restore command quoting); task 1.2, execute.mjs, check-execute.mjs group 18
+purpose: Apply the routed line: quote the printed restore path
+authority: owner: continue w another correction round (entry 15)
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: task 1.2 reworked: restore command single-quotes the path; group 18 covers a path with a space and a quote
+task: 1.2
+outcome: done
+
+## Number
+2
+
+## Claim
+Task 1.2, line 2 of review 14 (entry 15): the restore command printed by `dirt-touched` single-quotes the path, escaping an embedded single quote as `'\''`, so running it restores only the intended file for a path with spaces or quotes.
+
+## Command or observation
+`restoreCmd` in `.openspec-kit/bin/lib/execute.mjs` now uses a `shq` helper for both the `git cat-file blob <id> > '<path>'` and `rm '<path>'` forms. Group 18 of `check-execute.mjs` expects the quoted form for `b.txt`, and saves `sp ace's.txt`, changes it, runs the printed command through `sh`, and checks that file is restored and a decoy `sp.txt` is untouched. `node .openspec-kit/bin/check-execute.mjs` ran 18 groups with 0 problems.
+
+## Result
+Passed. Evidence entry 8 was updated for the quoting.
+
+## Path or commit
+`.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/check-execute.mjs`
+
+## Limitation
+Plain paths keep the same behaviour apart from the added quotes. Group 18 was not run against the unquoted code to show it fails.
+
+## Verification
+pass: the quoted command restores the odd-named file only, and plain-path refusal text and acceptance are unchanged.
