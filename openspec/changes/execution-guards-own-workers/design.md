@@ -1,0 +1,48 @@
+# Design
+
+## Context
+
+Idea `unit-guard-scope` (intent v1; research report 3; sequencing decision entry 2). `findSessions` (`.openspec-kit/bin/session.mjs:107`) returns the lineage's sessions without marking which name found each. Unfiltered worker uses found by report 3: `unitFileMissing` (`lib/execute.mjs:327`, via `tasksDoneCheck` and execution-stop), `unitTakenCheck` (`action.mjs:290`), `executionBlock` (`lib/execute.mjs:237-242`), the `--done` unit-handed-apart check (`action.mjs:941-942`), and execution-stop's live set and closes (`lib/execution-stop.mjs:22-40`). Already safe: `session.mjs:748`, branch-cleanup, planner lookups; reviewer-dispatch does not call `findSessions`.
+
+## Goals / Non-Goals
+
+**Goals:**
+- A parent idea's worker never refuses, lists in, or is closed by the execution of its change.
+- A change's own worker with a missing unit file still refuses `tasks done` as today.
+
+**Non-Goals:**
+- Changing `findSessions` or the lineage lookup.
+- Any wider session redesign; the change-measurement-report work itself.
+
+## Decisions
+
+1. **One filter, `ownWorkers(sessions, name)`, in `lib/execute.mjs`**, used by all five guards. Rejected: fixing only `unitFileMissing` (leaves execution-stop able to close idea workers and the run block listing them); tagging sessions in `findSessions` with the name that found them (touches `session.mjs`, which both active changes also edit, for no added safety today).
+2. **Fail closed on an unreadable label.** A worker is skipped only when its stored label target is readable and is not `change <name>`; with no readable label it is kept, as today. Report 3 showed the label readable for the observed closed worker.
+3. **Reviewer dispatch recorded safe** (done item 4): it does not use `findSessions`.
+
+Specification impact: none
+
+Files and state it may change: `.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/lib/execution-stop.mjs`, `.openspec-kit/bin/check-execute.mjs`, `.openspec-kit/bin/check-actions.mjs`, `.openspec-kit/bin/check-session.mjs`, their fixtures under `.openspec-kit/bin/`, `.openspec-kit/framework.md`, the files the kit regenerates from `framework.md` (rendered cards and the AGENTS.md rule block), and this change's folder.
+
+Documentation result: `framework.md`'s `tasks done` and execution-stop text say "a worker session of this change".
+
+## Execution direction
+
+none
+
+## Effect envelope
+
+Local delivery only: editing, building, testing (within the repository's test-run budget) and recording inside the paths above, in this repository on this host. No Windows host, no publication, no external, production, destructive, private-data or permission-changing effect.
+
+## Risks / Trade-offs
+
+- A worker with no readable label stays counted, so a rare idea worker without stored state can still refuse; accepted as fail-closed, revisit if seen.
+- Both active changes may edit the same files; this change lands first, and they merge the default afterwards. Edits are small and in different places.
+
+## Owner answers
+
+approval: answered: "approve."
+
+## Self-check
+
+Checked against the list in `what-solution`: (a) justified by intent v1 and report 3; (b) baseline of fixing only the missing-unit check considered and rejected; (c) ideas and active changes compared, overlap with change-measurement-report and kit-upgrade-and-release-bundle stated and managed by landing first; follow-up 2026-11-30-unit-guard-counts-idea-workers taken in; (d) done 1 and 2 by fixtures, done 3 observed by the owner after landing, done 4 reached (unitTakenCheck fixed, reviewer dispatch recorded safe); (e) fixtures tied to the guards; (f) one change; (g) envelope local only; (h) plain language. Uncertain: exact fixture file split, settled at change.write. Differs from the approval: the filter's name and the check-file list are detail not spoken at the stop; no change of meaning.
