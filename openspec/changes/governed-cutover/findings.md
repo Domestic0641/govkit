@@ -24,3 +24,12 @@
 - **Plan meaning:** no protected meaning changes; corrections bring code and wording to the approved plan. Task group 9 added.
 - **Result:** implementation corrections routed to Change Execute; group 8 reruns after them. Next round is `bounded`.
 - **Owner decision:** asked to approve the plan corrections (entry files regenerated right after archiving with no guard exemption; a verified publication counts as published; `--approve` in the way back; `--expect` found automatically) and one Sonnet 5.5 medium executor, $20 cap, for group 9. Owner: "Ok".
+
+## Round 2
+
+- **Entry:** automatic, executor 4's delivery packet; delivery `44e81887b`, baseline `2b25f9197`.
+- **Coverage / rigor:** `bounded` (correction of round 1) / context-integrated Stage 1 in the planner; changed surfaces plus dependent proof (group 8 rerun).
+- **Checks:** 37 of 37 tasks; `openspec validate governed-cutover --strict` valid; whitespace check against `206cf7970` clean. Read the diff of `scripts/cutover-{swap,complete,finish}.mjs`, `openspec-kit2/bin/lib/{integrate,complete-steps,entry-files,kit-warning}.mjs` and `swap/removed-paths.txt` against round 1 findings 1 to 9: each is corrected as task group 9 states. `isLedger` holds only the ledger path in both files; `change.complete` accepts entry files as its own only when byte-equal to the regenerated output. `cutover-complete.mjs` accepts `publication: verified` with a merge tip, including v1's `partial` from the caller-state throw, pushes the tag, and still never calls `./osgk branch-cleanup` (cleanup only assessed under `--local-only`, protecting the main checkout). `cutover-finish.mjs` expands `~/` and refuses an unplaceable folder. No commit after `59a989d95` touches a swap input; `swap/expect.json` is the 9.6 rehearsal's file.
+- **Evidence reused / rerun:** evidence 9.1 to 9.6 as recorded. Rerun rehearsal: 20 archive warnings, all `capability retired` (the waived set); complete `done` with no `--expect`; finish, check-all (5 m 37 s), pre-integration check, revert to v1's tree, `runtime prepare --approve` and v1's fast tier pass.
+- **Limits kept:** the real published `integrate` `partial` route and real `paseo ls -g --json` output remain unobserved (stub and code reading); four recovery texts are not each exercised.
+- **Result:** no actionable finding. Delivery `44e81887b` is acceptance ready, subject to the owner confirming Human Acceptance 1 (round 1, finding 10).
