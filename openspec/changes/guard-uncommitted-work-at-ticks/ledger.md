@@ -912,3 +912,58 @@ Plain paths keep the same behaviour apart from the added quotes. Group 18 was no
 
 ## Verification
 pass: the quoted command restores the odd-named file only, and plain-path refusal text and acceptance are unchanged.
+
+---
+
+# 18 · review · review.delivery / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.delivery
+route: delivery passed
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: the correction at 91de9f577 against baseline 1550143de; evidence entries 16–17
+purpose: recheck the restore-quoting correction routed by disposition entry 15
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: pass: restore command quotes the path; group 18 proves it; finding closed
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 15–17
+
+## Coverage and rigor
+Bounded recheck of the correction since 1550143de (entry 14's delivery commit): `restoreCmd` in `execute.mjs`, check group 18 in `check-execute.mjs`, and evidence entries 16–17. Rigor Focused, unchanged. Round 3 of the current count, continued by the owner's words in entry 15. Nothing else changed, so earlier proof stands (entry 14).
+reviewed commit: 91de9f57748270e63cf904b765b908f2ccd5a0bd
+baseline: 1550143de3abad051d16511e0fa6ac2c25a47d50
+
+## Isolation
+In context, as a correction round (rule review.isolation). The presiding session did not execute the correction (executor 563a7699 did).
+
+## Lines
+
+### review-delivery · restore quoting correction (incoming item)
+of: review 14 line 2; disposition 15
+- **Step and product**: review-delivery; `restoreCmd` and `shq` at `.openspec-kit/bin/lib/execute.mjs:134`, at 91de9f577.
+- **Reference**: disposition entry 15's realization; task 1.2.
+- **Result**: pass (applied). The path is single-quoted, and embedded quotes are escaped as `'\''`, for both the `git cat-file` and the `rm` forms. Group 18 now saves `sp ace's.txt` next to a decoy `sp.txt`, runs the printed command through `sh`, and confirms that only that file was restored. The existing `b.txt` assertions were updated to the quoted form. The presiding session reran `check-execute.mjs`: 18 groups, 0 problems.
+
+### documents-match-plan · no document changed
+of: entries 16–17
+- **Step and product**: documents-match-plan; the paths changed since 1550143de.
+- **Reference**: tasks 2.1–2.2.
+- **Result**: pass. No document changed. The refusal text still says to restore by exact path.
+
+### outcome-evidenced · done item 2
+of: entries 16–17
+- **Step and product**: outcome-evidenced; evidence entry 17 (task 1.2) and entry 16 (tests).
+- **Reference**: done item 2 (exact-path restore).
+- **Result**: pass. Done item 2 now holds for paths with spaces and quotes. Done items 1 and 3 are unaffected (entry 14). The rerun matches the evidence.
+
+## Limitations
+`check-framework.mjs` and `check-actions.mjs` were not rerun here: no framework text or action changed (entry 16 records them passing). The limitation for done item 1 from entry 14 stands for acceptance.
