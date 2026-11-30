@@ -200,3 +200,12 @@ Sessions: `cutover-edit-a` (6af546c0), `cutover-edit-b` (6d91d903), `cutover-edi
 **Area (c)**: two wording edits; one fact fixed ("or" instead of "and" for v1 recognition, per D5; revert if counted as a meaning change). Proposed: add purpose and recovery terms to the envelope-field list in the v2 bullet.
 
 Link check on `swap/files/` (relative links resolved from final paths) is repeated in the 6.4 and 8 runs.
+
+## 6.4 Spec read against v2 (two Opus 5.5 medium audit sessions): STOPPED for Change Update
+
+Tables: `evidence/6-4-edited.md` (5 edited specs) and `evidence/6-4-unchanged.md` (3 unchanged specs); one row per requirement with a code citation each.
+
+- Edited specs: 22 holds, **29 MISMATCH**, 3 unclear. Mismatches are concentrated in `project-integration-check` (10: no `--ref`, no `run` subcommand, result record shape, reuse, host-lock wait), `default-branch-integration` (about 13: integration and cleanup requirements describe v1's `integrate`/`branch-cleanup` commands, which v2 does not have in that form), `line-ending-tolerance` (2), `repository-test-limits` (3) and `test-suite-contract` (1: "no Kit workflow checks it" is contradicted by v2's `change.complete` large-test check, `framework.md:972,974`).
+- Unchanged specs: 54 holds, **2 MISMATCH**, 4 unclear. `evidence-driven-exploration` ("SHALL NOT require a universal research artifact": v2's `idea.research` writes one for every pursued idea, departure D4); `experiment-readiness` (the installed walkthrough `docs/experiment-readiness.md` is deleted by the swap and nothing replaces it).
+
+Rule of the task: any mismatch stops for Change Update. Task 6.4 is not ticked. The executor made no spec edit (the specs' protected meaning is the planner's). Needed from the planner: for each listed mismatch, decide edit the requirement (delta), retire it, or change v2/tooling.
