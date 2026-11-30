@@ -770,3 +770,50 @@ of: change-ledger entry 14 (blocker), disposition entry 15
 
 ## Limitations
 none
+
+---
+
+# 17 · review · change.write / pending
+
+entry: 17
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: change.write
+route: plan written
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: proposal and design at 3945606d4; tasks v2
+purpose: self-check of tasks v3
+authority: owner: "B", then "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 4.1 added for decision 5; plan coherent; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: change › tasks v3
+
+## Coverage and rigor
+Bounded: one added task (4.1), the owned-paths line and the Execution direction section. Ticked tasks 1.1–3.2 untouched. Verification rigor. Round 2 of the current count.
+reviewed commit: 3945606d4dc2ca37db60f42c79a585110098bb2a
+
+## Isolation
+none (self-check).
+
+## Lines
+### review-plan-fidelity · tasks v3
+of: change › tasks v3
+- **Step and product**: review-plan-fidelity; tasks.md and design Execution direction.
+- **Reference**: design decision 5, files list; intent done items.
+- **Result**: pass. Task 4.1 carries decision 5 with all callers, a check-execute group with a control, and a live `review-baseline` observation; the owned-paths line now matches the design's files (card-weight.md and actions.md were missing from it, corrected). No done item changes; the done-item mapping in 3.1 and 3.2 stands.
+
+### meaning-still-holds · decision 5
+of: change › design
+- **Step and product**: meaning-still-holds.
+- **Reference**: approval commit 3945606d4.
+- **Result**: pass. Spec impact stays none.
+
+## Limitations
+none

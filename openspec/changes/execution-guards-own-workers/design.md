@@ -31,7 +31,7 @@ Documentation result: `framework.md`'s `tasks done` and execution-stop text say 
 
 ## Execution direction
 
-none
+Owner, quoted in change ledger entry 15: "B" (answer to the options (a) separate fix first, (b) fold it into this change). Realisation: the fix is task 4.1 of this change; it is carried out here, in the planner session, like the other tasks.
 
 ## Effect envelope
 
