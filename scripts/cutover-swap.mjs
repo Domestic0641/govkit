@@ -7,7 +7,7 @@
 //   --write-expect records the hash of every input, so a later run can refuse drift (written last, outside the staged tree)
 //   --expect       refuses unless every input hash equals the record; nothing is changed before that
 // Steps, in order (the first refusal ends the run): 1. remove the paths of v1's distribution list (the test-environment builder's
-// remover), the listed v1-only tests and scripts and three v1 spec folders; 2. `git mv openspec-kit2 .openspec-kit`; 3. apply the listed
+// remover), the listed v1-only tests, scripts and pages and four v1 spec folders; 2. `git mv openspec-kit2 .openspec-kit`; 3. apply the listed
 // text substitutions; 4. copy --staged over the tree; 5. write osgk, the extension and the AGENTS.md rule block with the kit's own
 // functions and add its ignore lines. The result is staged (`git add -A`), not committed. Prints one JSON object: the output tree id,
 // the commit trailer, and the literal path list for `integrate --path`.
@@ -20,7 +20,7 @@ import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 
 const OLD = 'openspec-kit2', NEW = '.openspec-kit';
-const V1_SPEC_FOLDERS = ['openspec/specs/governed-work', 'openspec/specs/change-initiation', 'openspec/specs/plan-review'];
+const V1_SPEC_FOLDERS = ['openspec/specs/governed-work', 'openspec/specs/change-initiation', 'openspec/specs/plan-review', 'openspec/specs/experiment-readiness'];
 const stop = m => Object.assign(new Error(`cutover-swap (stop): ${m}`), {code: 1});
 const sha = b => createHash('sha256').update(b).digest('hex');
 const lines = text => text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));

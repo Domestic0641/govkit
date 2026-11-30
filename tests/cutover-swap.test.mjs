@@ -37,11 +37,11 @@ put(base, '.agents/skills/osgk-a/SKILL.md', 'v1\n'); put(base, '.agents/skills/o
 put(base, 'osgk', '#!/bin/sh\necho v1\n'); put(base, 'osgk.cmd', 'v1\n'); put(base, '.pi/extensions/osgk.ts', 'v1\n');
 put(base, 'AGENTS.md', '# Own words\n\n<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nv1 rules\n<!-- END OPENSPEC GOVERNANCE KIT -->\n\nMore own words.\n');
 put(base, '.gitignore', 'node_modules/\n.openspec-kit/runtime/node_modules/\n');
-put(base, 'docs/README.md', 'Read [the design](../openspec-kit2/README.md).\n');
+put(base, 'docs/README.md', 'Read [the design](../openspec-kit2/README.md).\n'); put(base, 'docs/v1-only.md', 'v1\n');
 put(base, 'tests/v1-only.test.mjs', 'v1\n'); put(base, 'tests/kept.test.mjs', 'kept\n'); put(base, 'scripts/v1-only.mjs', 'v1\n');
-for (const s of ['governed-work', 'change-initiation', 'plan-review']) put(base, `openspec/specs/${s}/spec.md`, `# ${s}\n`);
+for (const s of ['governed-work', 'change-initiation', 'plan-review', 'experiment-readiness']) put(base, `openspec/specs/${s}/spec.md`, `# ${s}\n`);
 put(base, 'openspec/specs/test-suite-contract/spec.md', `# test-suite-contract Specification\n\n## Purpose\n${PURPOSE_OLD}\n`);
-put(base, `${SWAP}/removed-paths.txt`, '# v1 only\ntests/v1-only.test.mjs\nscripts/v1-only.mjs\n');
+put(base, `${SWAP}/removed-paths.txt`, '# v1 only\ntests/v1-only.test.mjs\nscripts/v1-only.mjs\ndocs/v1-only.md\n');
 put(base, `${SWAP}/substitutions.txt`, `# list\ndocs/README.md:1\nopenspec-kit2/README.md:2\nopenspec/specs/test-suite-contract/spec.md:4\t${PURPOSE_OLD}\t${PURPOSE_NEW}\n`);
 put(base, `${SWAP}/files/README.md`, '# Staged readme\n'); put(base, `${SWAP}/files/osgk-test`, 'staged\n');
 git(base, 'add', '-A'); git(base, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'fixture');
@@ -56,7 +56,7 @@ test('the swap removes v1, moves and rewrites the kit, stages the result and rep
     const r = run(d, '--staged', staged, '--write-expect', join(d, 'expect.json'));
     assert.equal(r.status, 0, r.stderr);
     const out = JSON.parse(r.stdout);
-    for (const gone of ['.openspec-kit/bin/v1.mjs', '.agents/skills/osgk-a', 'osgk.cmd', '.pi/extensions/osgk.ts', 'tests/v1-only.test.mjs', 'scripts/v1-only.mjs', 'openspec-kit2', 'openspec/specs/governed-work', 'openspec/specs/change-initiation', 'openspec/specs/plan-review', '.openspec-kit/distribution.txt'])
+    for (const gone of ['.openspec-kit/bin/v1.mjs', '.agents/skills/osgk-a', 'osgk.cmd', '.pi/extensions/osgk.ts', 'tests/v1-only.test.mjs', 'scripts/v1-only.mjs', 'openspec-kit2', 'openspec/specs/governed-work', 'openspec/specs/change-initiation', 'openspec/specs/plan-review', 'openspec/specs/experiment-readiness', 'docs/v1-only.md', '.openspec-kit/distribution.txt'])
       assert.equal(existsSync(join(d, gone)), false, `${gone} is still there`);
     for (const kept of ['.openspec-kit/framework.md', '.agents/skills/openspec-own/SKILL.md', 'tests/kept.test.mjs']) assert.equal(existsSync(join(d, kept)), true, `${kept} is gone`);
     assert.equal(readFileSync(join(d, '.openspec-kit/README.md'), 'utf8'), '# The design\nRun `node .openspec-kit/bin/rule.mjs x`.\nChange bootstrap-openspec-kit2 keeps its name.\n');

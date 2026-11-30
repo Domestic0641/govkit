@@ -89,3 +89,6 @@ tests/target-creation-check.test.mjs
 # Root files that go with v1 (not under tests/ or scripts/, so not in test-sort.md)
 package-lock.json
 osgk-release.cmd
+# v1 pages that the staged docs index no longer lists (Change Review round 1, finding 2)
+docs/release-readiness.md
+docs/toolkit-setup.md
