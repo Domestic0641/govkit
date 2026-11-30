@@ -1,0 +1,25 @@
+# Change Review findings: governed-cutover
+
+## Round 1
+
+- **Entry:** automatic, from Change Execute's delivery packet; delivery `4e795235c`, baseline `c7e3d45e4`.
+- **Coverage / rigor:** `new` (first complete delivery) / isolated read-only Stage 1, `claude-bridge/claude-fable-5-2` low, session `0a384c30`; result `evidence/change-review-r1-stage1.md`. Post-check: completed; Stage 1 ran nothing.
+- **Planner checks (Stage 2):** findings 1, 2 confirmed (`scripts/cutover-swap.mjs:23` lists three spec folders; both `docs/` pages are tracked, unstaged and not in `removed-paths.txt`); finding 4 confirmed (`openspec-kit2/bin/lib/integrate.mjs:22,192`); finding 5 confirmed (`.openspec-kit/lib/integrate.mjs` sets `partial` after a verified publication).
+
+| # | Finding | Disposition | Route |
+| --- | --- | --- | --- |
+| 1 | Swap keeps `openspec/specs/experiment-readiness/` | Valid | Execute 9.1 |
+| 2 | `docs/release-readiness.md`, `docs/toolkit-setup.md` survive | Valid | Execute 9.1 |
+| 3 | Entry-file exception wording differs from the code | Valid; plan wording corrected (spec `kit-self-governance`, design D4) without changing meaning: completion regenerates the files | Planner, done; Execute 9.2 |
+| 4 | Integration guards exempt the entry files | Valid; unplanned weakening. Corrected by regenerating before the integration check and removing the exemption (the reviewer's simpler alternative) | Execute 9.2 |
+| 5 | Stop after publication leaves the tag unpushed | Valid | Design D1 corrected; Execute 9.3 |
+| 6 | `~` session folders can fail open | Valid (medium confidence; fail-closed either way) | Execute 9.3 |
+| 7 | Warning silent in the primary checkout | Valid; code aligned to the spec | Execute 9.4 |
+| 8 | Way back omits `--approve` | Valid | Design D7 corrected; Execute 9.5 |
+| 9 | `--expect` path will not exist | Valid | Design D1 and tasks corrected; Execute 9.3 |
+| 10 | Human Acceptance 1 record thin | Valid as an evidence gap. Recorded below; the owner confirms at acceptance | Planner |
+| 11 | Small inaccuracies | Valid | Execute 9.5 |
+
+- **Human Acceptance 1 context (finding 10):** before "Okay, approve", the planner's two preceding messages asked (a) "Should I add this light-worker step to the 'model and context' idea? If so, I'll fold it into the plan for your approval", with the next action "Owner says whether to add the light-worker step, then approves the plan", and (b) earlier, "reply 'Approve' to approve the plan". The planner read the reply as both. The owner is asked to confirm at acceptance.
+- **Plan meaning:** no protected meaning changes; corrections bring code and wording to the approved plan. Task group 9 added.
+- **Result:** implementation corrections routed to Change Execute; group 8 reruns after them. Next round is `bounded`.

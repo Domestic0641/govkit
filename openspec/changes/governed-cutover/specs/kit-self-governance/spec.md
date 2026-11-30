@@ -12,15 +12,17 @@ In this repository the kit in the primary checkout SHALL govern every change, in
 - **THEN** the primary checkout's kit answers, not the worktree's edited copy
 
 ### Requirement: Entry files stay equal to the default branch on a change branch
-On a change branch, the `AGENTS.md` rule block, the root `osgk` wrapper and `.pi/extensions/osgk-session.js` SHALL equal the default branch's, and a check SHALL fail when any of them differs. The one exception SHALL be the change's completion commit, which regenerates these files from the branch's kit. The check SHALL be skipped while the default branch holds no v2 kit.
+On a change branch, the `AGENTS.md` rule block, the root `osgk` wrapper and `.pi/extensions/osgk-session.js` SHALL equal the default branch's, and a check SHALL fail when any of them differs. The one exception SHALL be the change's completion, which regenerates these files from the branch's kit before its pre-integration check. The check SHALL be skipped while the default branch holds no v2 kit.
 
 #### Scenario: Wrapper edited mid-change
 - **WHEN** a change branch's `osgk` differs from the default branch's before the last step
 - **THEN** the check fails and names the file
 
 #### Scenario: A change that edits a rule completes
-- **WHEN** a change edits a rule that the rule block renders, and its completion commit regenerates the block from the branch's kit
-- **THEN** the check passes on that commit, and the next change starts from the new block on the default branch
+- **WHEN** a change edits a rule that the rule block renders, and its completion regenerates the block from the branch's kit right after archiving
+- **THEN** the check passes on a tree that holds the change's archived folder, which the default branch lacks, and whose files equal the kit's output
+- **AND** the integration check covers the regenerated files, with no guard exempting them
+- **AND** the next change starts from the new block on the default branch
 
 #### Scenario: The default branch is still v1
 - **WHEN** the default branch's tree has no `.openspec-kit/framework.md`

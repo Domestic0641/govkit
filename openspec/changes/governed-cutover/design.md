@@ -80,7 +80,8 @@ the change:
    planner.
 3. On the owner's yes, the completion worker's **last act** is one command,
    `scripts/cutover-complete.mjs`. It never needs another agent turn:
-   1. runs `scripts/cutover-swap.mjs --expect` and commits the result as
+   1. runs `scripts/cutover-swap.mjs --expect` (the archived change's
+      `swap/expect.json`, found as `--staged` is) and commits the result as
       the completion tip, with the trailer `Cutover-swap: <output hash>`;
    2. from the main checkout (still v1), runs `./osgk integration-check run
       --ref <tip>`, then `./osgk integrate-paths`;
@@ -92,8 +93,13 @@ the change:
       tag and any cleanup assessment) to
       `~/.local/state/osgk/cutover/<operation id>.json`, and prints it.
 
-   It stops at the first failure and reports where it stopped. Before step
-   4 nothing is published, so a stop leaves `main` as it was.
+   It stops at the first failure and prints where it stopped and the
+   manual recovery for that step. Before step 4 nothing is published, so a
+   stop leaves `main` as it was. A verified publication counts as
+   published even when v1's `integrate` reports `partial` (cleanup
+   incomplete or the caller's state changed): the command still pushes
+   `v1-final`, records the cleanup state, and `cutover-finish.mjs` proceeds
+   (Change Review round 1, finding 5).
 4. The worker's session ends. Its last turn is the command above.
 
 This departs from v1's usual completion order. It is recorded as the owner's
@@ -206,11 +212,14 @@ from the default branch's. It has two cases:
 - **The default branch holds no v2 kit** (no `.openspec-kit/framework.md` at
   its tip): the check reports "skipped" and why. This covers this change,
   including its swap tip, with no trailer-based rule in the product.
-- **The change's completion commit**, the commit v2's `change.complete`
-  makes when it records the completion entry: that step regenerates the
+- **The change's completion:** v2's `change.complete` regenerates the
   three files from the branch's kit (`agents-block write` and the
-  installer's entry-file writer), and the check accepts files equal to that
-  output. This is how a later change that edits a rule updates the rule
+  installer's entry-file writer) right after `archive-change`, before
+  `links-and-integration-check`, so the checked tree and the integrated
+  tree both hold them. The check accepts a tree that holds the change's
+  archived folder, which the default branch lacks, and whose files equal
+  that output. No integration guard exempts the three files (Change Review
+  round 1, findings 3 and 4). This is how a later change that edits a rule updates the rule
   block. Task 3.2 builds both the regeneration and the check.
 
 It runs inside this repository's integration check. The staged
@@ -336,8 +345,9 @@ this change to edit roadmap files . As a waiver .", 2026-11-30). So:
 3. **Revert:** `git revert -m 1 <cutover merge>` on `main`, published with a
    plain `git push` (v1's `integrate` is not available until the revert
    lands, and v2's must not publish its own removal).
-4. **Main checkout:** fast-forward it, then run `./osgk runtime prepare`
-   to restore v1's runtime that D3 deleted, and start a fresh Pi session.
+4. **Main checkout:** fast-forward it, then run `./osgk runtime prepare
+   --approve` (it runs `npm ci`; rehearsal 8.4) to restore v1's runtime
+   that D3 deleted, and start a fresh Pi session.
 5. **Host file:** if the owner applied the `~/.pi/agent/AGENTS.md` draft,
    the owner restores their earlier copy (the draft task keeps it as
    `swap/host-agents-before.md`).
