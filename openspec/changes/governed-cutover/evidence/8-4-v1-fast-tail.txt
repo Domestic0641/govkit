@@ -1,0 +1,14 @@
+test-rules: tests/agent-action-runtime-platform.test.mjs: 0.3 s of 60 s
+test-rules: tests/target-creation-check.test.mjs: 1.1 s of 60 s
+test-rules: tests/documentation-target-review.test.mjs: 0.1 s of 60 s
+test-rules: tests/distribution-boundary.test.mjs: 0.0 s of 60 s
+test-rules: tests/improvement-organization.test.mjs: 0.2 s of 60 s
+test-rules: tests/roadmap-organization.test.mjs: 0.2 s of 60 s
+test-rules: tests/pre-integration-selection.test.mjs: 1.1 s of 60 s
+test-rules: tests/governed-publication-policy.test.mjs: 0.1 s of 60 s
+test-rules: tests/external-advisory-publication.test.mjs: 1.1 s of 60 s
+test-rules: tests/confirm-frame-eval.test.mjs: 0.0 s of 60 s
+test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
+test-rules: tests/pi-trust.test.mjs: 0.0 s of 60 s
+test-rules: lane: 2.6 s of 15 s budget, 30 s timeout
+test-rules: full output: /tmp/osgk-test-logs/2026-11-30T17-31-51-381Z-482546

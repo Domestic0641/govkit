@@ -61,9 +61,9 @@ work around it.
 Rerun this group, and rewrite `swap/expect.json`, after any later change to a swap input.
 
 - [x] 8.1 Build the D14 layout from the branch tip. In the linked worktree, run v1's practice archive, then `cutover-swap.mjs --write-expect swap/expect.json`. Verify: `swap/expect.json` is recorded, and the output tree hash is in `evidence.md`.
-- [ ] 8.2 Reset the worktree to before the swap, then run `cutover-complete.mjs --local-only --expect swap/expect.json` from it as one command. Verify: its result file shows each step passed, the `v1-final` tag on the clone's former `main` tip, the integration into the clone's `main`, and what cleanup decided about the worktree.
-- [ ] 8.3 In the primary checkout, run `cutover-finish.mjs`, then `check-all.mjs`, `node scripts/pre-integration-check.mjs`, `./osgk agents-block check` and one fresh Pi load of the extension. Verify: each result in `evidence.md`.
-- [ ] 8.4 Rehearse the way back (D7 steps 2 to 4): revert the merge with `git revert -m 1`, fast-forward the primary checkout, run `./osgk runtime prepare`, then v1's fast tier (`./osgk-test`, targeted). Verify: the tier passes and `.openspec-kit/distribution.txt` is back.
+- [x] 8.2 Reset the worktree to before the swap, then run `cutover-complete.mjs --local-only --expect swap/expect.json` from it as one command. Verify: its result file shows each step passed, the `v1-final` tag on the clone's former `main` tip, the integration into the clone's `main`, and what cleanup decided about the worktree.
+- [x] 8.3 In the primary checkout, run `cutover-finish.mjs`, then `check-all.mjs`, `node scripts/pre-integration-check.mjs`, `./osgk agents-block check` and one fresh Pi load of the extension. Verify: each result in `evidence.md`.
+- [x] 8.4 Rehearse the way back (D7 steps 2 to 4): revert the merge with `git revert -m 1`, fast-forward the primary checkout, run `./osgk runtime prepare`, then v1's fast tier (`./osgk-test`, targeted). Verify: the tier passes and `.openspec-kit/distribution.txt` is back.
 
 ## Workflow follow-up
 
