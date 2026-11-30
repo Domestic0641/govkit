@@ -44,13 +44,13 @@ function commit(cwd, ...paths) {
 const modeFor = (cwd, ...paths) => { commit(cwd, ...paths); return selectSuite({cwd}); };
 
 test('skip-list-only changes skip the suite and list the paths', () => {
-  const result = modeFor(fixture(), 'roadmaps/a/roadmap.md', 'improvements/b.md', 'openspec/changes/c/tasks.md', 'openspec-kit2/d.md');
+  const result = modeFor(fixture(), 'roadmaps/a/roadmap.md', 'improvements/b.md', 'openspec/changes/c/tasks.md');
   assert.equal(result.mode, 'skip');
-  assert.equal(result.paths.length, 4);
+  assert.equal(result.paths.length, 3);
 });
 
 test('one path outside the skip list runs the full suite', () => {
-  for (const outside of ['roadmaps/a.md|docs/x.md', 'scripts/x.mjs', 'tests/x.test.mjs', '.osgk/integration-check.yaml', '.openspec-kit/x.md']) {
+  for (const outside of ['roadmaps/a.md|docs/x.md', 'scripts/x.mjs', 'tests/x.test.mjs', '.osgk/integration-check.yaml', '.openspec-kit/x.md', '.openspec-kit/bin/osgk.mjs']) {
     const result = modeFor(fixture(), ...outside.split('|'));
     assert.equal(result.mode, 'full', outside);
   }

@@ -1,31 +1,27 @@
 #!/usr/bin/env node
-// This repository's declared pre-integration check. It replaces the two
-// Kit-specific commands that used to sit in Change Complete's merge re-checks:
-// the full test suite and the generated-catalog check. It first installs the
-// locked dev dependencies when node_modules is absent, as in a fresh --ref
-// checkout. An existing node_modules is left alone; npm ci would delete it.
+// This repository's declared pre-integration check (.osgk/integration-check.yaml). It runs this repository's tests under the test rules
+// (docs/testing.md), then the kit's own checks by path (`node .openspec-kit/bin/...`, never through `./osgk`, so the kit under test is
+// the one that runs): `check-all.mjs`, and `agents-block check --entry-files`. It stops at the first failing part.
 //
-// Suite selection: when every path changed between the default branch's merge
-// base and the checked tree (the index) is under SKIP_PREFIXES, only
-// SKIP_MODE_TESTS run, because no other test reads those folders from the real
-// repository. Anything else, and any uncertainty, runs the full suite. A test
-// that starts reading a skip-list folder from the real repository must be
-// added to SKIP_MODE_TESTS (or the folder removed from SKIP_PREFIXES).
+// Suite selection: when every path changed between the default branch's merge base and the checked tree (the index) is under
+// SKIP_PREFIXES, only SKIP_MODE_TESTS run, plus the kit's `records` checks, because those folders hold records the kit reads but no other
+// test reads them from the real repository. The kit folder is not in that list: a change to `.openspec-kit/` always runs everything.
+// Anything else, and any uncertainty, runs the full suite and every kit check. A test that starts reading a skip-list folder from the
+// real repository must be added to SKIP_MODE_TESTS (or the folder removed from SKIP_PREFIXES).
 //
-// Tests run under the test rules (docs/testing.md, "Test rules") through
-// scripts/test-rules.mjs; an unresolved ratchet base fails this check closed.
-import {spawnSync} from 'node:child_process';
-import {existsSync, readdirSync, realpathSync} from 'node:fs';
+// Tests run under the test rules through scripts/test-rules.mjs; an unresolved ratchet base fails this check closed. No dependency is
+// installed: the repository needs none.
+import {spawn, spawnSync} from 'node:child_process';
+import {readdirSync, realpathSync} from 'node:fs';
 import {basename, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runTests} from './test-rules.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
-const SKIP_PREFIXES = ['roadmaps/', 'improvements/', 'openspec/changes/', 'openspec-kit2/'];
+const SKIP_PREFIXES = ['roadmaps/', 'improvements/', 'openspec/changes/'];
 const SKIP_MODE_TESTS = [
   'tests/roadmap-organization.test.mjs',
-  'tests/improvement-organization.test.mjs',
 ];
 
 function defaultGit(cwd, args) {
@@ -56,26 +52,20 @@ export function selectSuite({cwd = root, git = defaultGit} = {}) {
   return {mode: 'skip', reason: 'only untested paths changed', base, paths};
 }
 
+// Asynchronous on purpose: the test runner's host-lock holder is closed by the event loop after the runner returns, and a synchronous
+// child here would block the loop for the whole run, so the kit's own check (which takes the same lock) would wait for it for good.
 function run(args) {
-  const result = spawnSync(process.execPath, args, {cwd: root, stdio: 'inherit'});
-  if (result.error) {
-    console.error(`${result.error.code ?? 'start-failure'}: ${result.error.message}`);
-    return 1;
-  }
-  return result.status ?? 1;
+  return new Promise((resolveRun) => {
+    const child = spawn(process.execPath, args, {cwd: root, stdio: 'inherit'});
+    child.on('error', (error) => {
+      console.error(`${error.code ?? 'start-failure'}: ${error.message}`);
+      resolveRun(1);
+    });
+    child.on('close', (status) => resolveRun(status ?? 1));
+  });
 }
 
 async function main() {
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  if (!existsSync(join(root, 'node_modules'))) {
-    const install = spawnSync(npm, ['ci', '--no-audit', '--no-fund'], {cwd: root, stdio: 'inherit', shell: process.platform === 'win32'});
-    if (install.error || install.status !== 0) {
-      if (install.error) console.error(`${install.error.code ?? 'start-failure'}: ${install.error.message}`);
-      console.error('pre-integration check: dependency install failed');
-      process.exit(1);
-    }
-  }
-
   const selection = selectSuite();
   if (selection.mode === 'skip') {
     console.log(`pre-integration check: suite skipped: ${selection.reason}`);
@@ -91,17 +81,22 @@ async function main() {
       .sort()
       .map((name) => `tests/${name}`);
 
-  let failed = false;
-  if (await runTests({files: tests, failOnUnresolvedBase: true}) !== 0) {
-    failed = true;
-    console.error('pre-integration check: the test suite failed');
-  }
-  if (run([join('.openspec-kit', 'bin', 'generate-agent-action-catalog.mjs'), '--check']) !== 0) {
-    failed = true;
-    console.error('pre-integration check: the generated catalog is stale');
+  // Stop at the first failing part: a failed static check or test run starts nothing more, so the runner's failure lines and its
+  // log path stay among the last lines, inside the 40 lines and 4,000 characters the kit's integration check keeps.
+  const kit = join('.openspec-kit', 'bin');
+  const parts = [
+    ['the test suite failed', () => runTests({files: tests, failOnUnresolvedBase: true})],
+    ['the kit checks failed', () => run([join(kit, 'check-all.mjs'), ...(selection.mode === 'skip' ? ['records'] : [])])],
+    ['the entry files differ from the default branch', () => run([join(kit, 'osgk.mjs'), 'agents-block', 'check', '--entry-files'])],
+  ];
+  for (const [message, part] of parts) {
+    if (await part() !== 0) {
+      console.error(`pre-integration check: ${message}; nothing more was run`);
+      process.exitCode = 1;
+      return;
+    }
   }
   console.log(`pre-integration check: mode=${selection.mode} base=${selection.base ?? 'none'} (${selection.reason})`);
-  process.exitCode = failed ? 1 : 0;
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) await main();

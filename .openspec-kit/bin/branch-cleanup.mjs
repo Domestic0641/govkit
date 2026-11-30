@@ -1,12 +1,30 @@
-#!/usr/bin/env node
+// osgk branch-cleanup (C6 design D5): removes a merged branch and its worktree on one of two releases, and lists the rest.
+// Without --release it removes nothing the owner's words do not name; --dry-run is the read-only inventory.
+// Usage: node bin/branch-cleanup.mjs [--local-only] [--release "<owner's words>"] [--eligible-prefix <p/>]... [--dry-run] [--repo <path>] [--json]
+// Exit codes: 0 assessed; 1 stopped or partial; 2 a usage error.
+import {pathToFileURL} from 'node:url';
+import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {CLEANUP_HELP,parseCleanupArgs,cleanupResult,cleanupBranches} from '../lib/branch-cleanup.mjs';
-export async function runCleanupCli(args,root){
-  if(args.length===1&&args[0]==='--help'){process.stdout.write(CLEANUP_HELP);return;}
-  let result;try{result=await cleanupBranches(parseCleanupArgs(args,root));}catch(error){result=cleanupResult({},error.message);}
-  if(args.includes('--json'))process.stdout.write(JSON.stringify({result},null,2)+'\n');
-  else {process.stdout.write(`${result.status}: ${result.reason??'cleanup assessed'}\n`);for(const c of result.candidates)process.stdout.write(`${c.branch}: local ${c.local}, remote ${c.remote} — ${c.reason}\n`);if(result.localDefault)process.stdout.write(`local default: ${result.localDefault.status} — ${result.localDefault.reason}\n`);}
-  if(['stopped','partial'].includes(result.status))process.exitCode=1;return result;
+import {withContract, asCommand} from './lib/contract.mjs';
+import {cleanupBranches, renderCleanup} from './lib/branch-cleanup.mjs';
+import {didYouMean} from './lib/suggest.mjs';
+
+const USAGE = 'usage: node bin/branch-cleanup.mjs [--local-only] [--release "<owner\'s words>"] [--eligible-prefix <p/>]... [--dry-run] [--repo <path>] [--json] (--help prints this)';
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
+  const argv = process.argv.slice(2), usage = withContract(asCommand(USAGE, 'node bin/branch-cleanup.mjs'), 'branch-cleanup');
+  if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }
+  const o = {repo: process.cwd(), eligiblePrefixes: []}; let json = false;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--json') json = true;
+    else if (a === '--local-only') o.localOnly = true;
+    else if (a === '--dry-run') o.dryRun = true;
+    else if (a === '--release' && argv[i + 1] !== undefined) o.ownerWords = argv[++i];
+    else if (a === '--repo' && argv[i + 1] !== undefined) o.repo = argv[++i];
+    else if (a === '--eligible-prefix' && argv[i + 1] !== undefined) o.eligiblePrefixes.push(argv[++i]);
+    else { console.error(`unknown argument "${a}"${didYouMean(a, usage)}\n${usage}`); process.exit(2); }
+  }
+  const r = cleanupBranches(o);
+  console.log(json ? JSON.stringify(r, null, 2) : withContract(renderCleanup(r), 'branch-cleanup'));
+  process.exit(r.status === 'assessed' ? 0 : /^usage/.test(r.reason ?? '') ? 2 : 1);
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await runCleanupCli(process.argv.slice(2),process.cwd());

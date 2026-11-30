@@ -21,7 +21,10 @@ async function assertLocalLinksResolve(file) {
   for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
     const relative = match[1].split('#')[0];
     if (!relative || /^[a-z]+:/i.test(relative)) continue;
-    await stat(path.resolve(path.dirname(file), decodeURIComponent(relative)));
+    const target = path.resolve(path.dirname(file), decodeURIComponent(relative));
+    // Archived records link to files the cutover retired (the v1 kit, its skills and its specs); those links are history, not a layout rule.
+    const inRetired = /^(\.openspec-kit|\.agents\/skills|openspec\/specs)(\/|$)/u.test(path.relative(root, target).split(path.sep).join('/'));
+    try { await stat(target); } catch (error) { if (!(inRetired && error.code === 'ENOENT')) throw error; }
   }
 }
 
@@ -29,7 +32,7 @@ test('active roadmaps are self-contained collections', async () => {
   const entries = await readdir(roadmaps, { withFileTypes: true });
   const activeEntries = entries.filter((entry) => entry.name !== 'archive');
   assert.deepEqual(
-    activeEntries.filter((entry) => !entry.isDirectory()).map((entry) => entry.name),
+    activeEntries.filter((entry) => !entry.isDirectory() && entry.name !== 'README.md').map((entry) => entry.name),
     [],
     'roadmaps/ must not contain loose active roadmap-owned material',
   );

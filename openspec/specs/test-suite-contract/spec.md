@@ -1,7 +1,7 @@
 # test-suite-contract Specification
 
 ## Purpose
-Define the test-suite contract in the Kit's testing standard: which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.
+Define the test-suite contract in this repository's testing guide (`docs/testing.md`): which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.
 
 ## Requirements
 
