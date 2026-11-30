@@ -397,7 +397,7 @@ run('reference copies: a copy with one section removed, a missing copy of each, 
 // ---- the install manifest is the payload (governed cutover D13; capability distribution-boundary): every listed path exists, none is a
 // maintenance-only path (bin/check-*.mjs, trace/, reference/, docs/ and the design files), and the release bundler's list equals it.
 const manifestLines = body => body.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-const MAINTENANCE = [/^bin\/check-[^/]*\.mjs$/, /^bin\/check-/, /^trace(\/|$)/, /^reference(\/|$)/, /^docs(\/|$)/, /^vendor(\/|$)/, /^bin\/framework-server\.mjs$/, /^bin\/server(\/|$)/, /^\.\./, /^\//];
+const MAINTENANCE = [/^bin\/check-/, /^trace(\/|$)/, /^reference(\/|$)/, /^docs(\/|$)/, /^vendor(\/|$)/, /^bin\/framework-server\.mjs$/, /^bin\/server(\/|$)/, /^\.\./, /^\//];
 const manifestProblems = (lines, exists, bundler) => { const p = [];
   for (const l of lines) {
     if (MAINTENANCE.some(r => r.test(l.replace(/\/$/, '')))) p.push(`the manifest lists ${l}, a maintenance path or a path outside the kit folder`);
@@ -407,13 +407,13 @@ const manifestProblems = (lines, exists, bundler) => { const p = [];
     if (a !== b) { const m = new Set(lines), bs = new Set(bundler); p.push(`the release bundler's list differs from the manifest: only in the manifest [${lines.filter(x => !bs.has(x)).join(', ')}]; only in the bundler [${bundler.filter(x => !m.has(x)).join(', ')}]`); } }
   return p; };
 // The bundler lives in the source repository's scripts/ (one folder above the kit folder), not in the payload. It exports payloadPaths(root).
-const bundlerFile = join(kitDirEarly(), '..', 'scripts', 'osgk-release-bundle.mjs');
-function kitDirEarly() { return dirname(frameworkPath); }
+const kitDir = dirname(frameworkPath);
+const bundlerFile = join(kitDir, '..', 'scripts', 'osgk-release-bundle.mjs');
 const bundlerPaths = await (async () => { if (!existsSync(bundlerFile)) return {note: 'no scripts/osgk-release-bundle.mjs beside the kit folder'};
-  const m = await import(bundlerFile); return typeof m.payloadPaths === 'function' ? {paths: m.payloadPaths(join(kitDirEarly(), '..'))} : {note: 'the bundler exports no payloadPaths yet (task 5.2)'}; })();
+  const m = await import(bundlerFile); return typeof m.payloadPaths === 'function' ? {paths: m.payloadPaths(join(kitDir, '..'))} : {note: 'the bundler exports no payloadPaths yet (task 5.2)'}; })();
 if (bundlerPaths.note) console.log(`note: the bundler list is not compared: ${bundlerPaths.note}`);
-const manifestFile = join(kitDirEarly(), 'install-manifest.txt');
-run('install manifest: every path exists, none is a maintenance path, and the release bundler\'s list equals it', () => existsSync(manifestFile) ? manifestProblems(manifestLines(readFileSync(manifestFile, 'utf8')), l => existsSync(join(kitDirEarly(), l.replace(/\/$/, ''))), bundlerPaths.paths) : ['install-manifest.txt is not beside framework.md']);
+const manifestFile = join(kitDir, 'install-manifest.txt');
+run('install manifest: every path exists, none is a maintenance path, and the release bundler\'s list equals it', () => existsSync(manifestFile) ? manifestProblems(manifestLines(readFileSync(manifestFile, 'utf8')), l => existsSync(join(kitDir, l.replace(/\/$/, ''))), bundlerPaths.paths) : ['install-manifest.txt is not beside framework.md']);
 run('install manifest: a line bin/check-x.mjs, trace/, reference/, a missing path and a bundler list that differs are each reported', () => { const p = [];
   const ok = ['bin/osgk.mjs', 'framework.md'], here = l => ok.includes(l);
   if (manifestProblems(ok, here, ok).length) p.push('a clean manifest is reported');
@@ -423,7 +423,6 @@ run('install manifest: a line bin/check-x.mjs, trace/, reference/, a missing pat
   return p; });
 // ---- the placement tables (change adopt-outcome-cards, design D2): every sentence of the reference copy has one row in trace/table/,
 // and every row holds for framework.md. It reads this kit only: framework.md, reference/, trace/.
-const kitDir = dirname(frameworkPath);
 run('placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)', () => traceCheck({kit: kitDir}).problems);
 run('placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)', () => traceKnownAnswers().filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`));
 run('placement tables: a copy of framework.md in which one kept sentence is changed is reported', () => {

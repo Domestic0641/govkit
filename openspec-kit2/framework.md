@@ -2932,7 +2932,7 @@ A defect in the kit that governs a change is fixed in a separate small change th
 **Revert what breaks governance.** A merged kit change that breaks governance is reverted at once, as one revert of its merge, before any further work relies on it. The fix is then a new change.
 
 **Kit source:**
-Owner decision at the plan of change `governed-cutover` (roadmap item K, design D13): a rule change. The text before it: none; the rule is new. Method page: `docs/changing-the-kit.md`.
+Owner decision at the plan of change `governed-cutover` (roadmap item C7b, design D13): a rule change. The text before it: none; the rule is new. Method page: `docs/changing-the-kit.md`.
 
 ## review.rigor · Rigor
 

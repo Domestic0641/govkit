@@ -8,8 +8,9 @@ undone.
 
 ## Which copy governs
 
-Governance always runs the copy of the kit in the **primary checkout** of the
-repository, on its default branch. The `osgk` wrapper and the
+When the primary checkout of the repository holds a v2 kit, governance runs
+that copy, on its default branch. (When the primary checkout holds a v1 kit,
+each worktree runs its own.) The `osgk` wrapper and the
 `.pi/extensions/osgk-session.js` file resolve that copy even when a session
 works in a linked change worktree, so editing `.openspec-kit/` in a change
 worktree never changes the rules that govern that change. If the primary
@@ -70,8 +71,8 @@ owner in a plain shell, runs these steps:
    nothing the cutover changed. The list and the choice are the owner's.
 2. Run `git revert -m 1 <cutover merge>` on the default branch and publish it
    with a plain `git push`.
-3. Fast-forward the primary checkout, run `./osgk runtime prepare` to restore
-   v1's runtime, and start a fresh Pi session.
+3. Fast-forward the primary checkout, run `./osgk runtime prepare --approve` (it runs
+   `npm ci`; without the flag it refuses) to restore v1's runtime, and start a fresh Pi session.
 4. If the owner applied the replacement for `~/.pi/agent/AGENTS.md`, the owner
    restores the earlier copy.
 5. Leave the `v1-final` tag and the `ideas` branch as they are. v1 reads

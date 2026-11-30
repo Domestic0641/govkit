@@ -3,7 +3,7 @@
 Executor session: Sonnet 5.5 medium, cost cap $20 (owner), branch `change/governed-cutover`, base `c7e3d45e4`.
 Test-run budget: 10 min per run, 45 min per session. Session test time so far is summed at the end of each row.
 
-**Owner waiver, 2026-11-30 (executor 2, resumed at task 4.1 from `194aba7b4`):** "We don't need to have a budget per session." The 45-minute per-session test limit is **waived** for this change (recorded as waived, not passed). Still binding: targeted runs only, at most 10 minutes per run, the owner's yes for any run estimated over 30 minutes, the owner's yes before every paid batch (count, models, cap), a stop at task 7.5, and never running the swap, completion or cutover commands in the real repository. Cost cap for this session: $20. `cutover-complete.mjs` never calls `./osgk branch-cleanup` directly (item 7 of 1.4). The archive-warning waiver covers exactly the 15 retirement warnings.
+**Owner waiver, 2026-11-30 (executor 2, resumed at task 4.1 from `194aba7b4`):** "We don't need to have a budget per session." The 45-minute per-session test limit is **waived** for this change (recorded as waived, not passed). Still binding: targeted runs only, at most 10 minutes per run, the owner's yes for any run estimated over 30 minutes, the owner's yes before every paid batch (count, models, cap), a stop at task 7.5, and never running the swap, completion or cutover commands in the real repository. Cost cap for this session: $20. `cutover-complete.mjs` never calls `./osgk branch-cleanup` directly (item 7 of 1.4). The archive-warning waiver covers exactly the 20 retirement warnings.
 
 ## Group 1: early proofs
 
@@ -353,3 +353,11 @@ Command, one shell command from `/tmp/t15/wt`: `node scripts/cutover-complete.mj
 - **`openspec-kit2/bin/lib/kit-warning.mjs`:** the early quiet return for "the kit is this checkout's own" is gone, so the warning also fires when the command runs in the primary checkout itself (still quiet in a linked worktree running its own kit, and outside a repository). The default branch comes from `origin/HEAD` when set, else from `git ls-remote --symref origin HEAD` (5 s bound, no prompt), else the one of `main`/`master` that exists locally, else unknown (no branch comparison).
 - **Cases (no model), `check-session.mjs` group 37:** a clean primary run in itself and a linked worktree running its own kit stay quiet; a dirty kit and a primary off the default branch warn when run in the primary itself; with `origin/HEAD` unset the default is asked of the origin (a bare clone whose HEAD is `main`) and, with no origin, taken from the one local `main`; a primary back on `main` with `origin/HEAD` unset stays quiet.
 - **Result:** `node openspec-kit2/bin/check-session.mjs --only=37`: 0 problems.
+
+## 9.5 Text corrections (findings 8 and 11)
+
+- `openspec-kit2/docs/changing-the-kit.md`: "Undoing the cutover" step 3 now reads `./osgk runtime prepare --approve` (it runs `npm ci`; without the flag it refuses), as design D7 step 4 already did; "Which copy governs" now states its condition (the primary checkout holds a v2 kit; with a v1 kit each worktree runs its own).
+- `openspec-kit2/framework.md` `build.kit-fixes`, Kit source: "roadmap item K" became "roadmap item C7b".
+- `openspec-kit2/bin/check-framework.mjs`: the duplicate `bin/check-` pattern in `MAINTENANCE` is one pattern; `kitDirEarly` is gone, and `kitDir` is defined once, before its first use.
+- This header of `evidence.md`: the archive waiver count reads 20.
+- Result: `node openspec-kit2/bin/check-framework.mjs` and `node bin/trace.mjs check` pass. The method page changed, so 9.6 reruns group 8.
