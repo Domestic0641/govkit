@@ -25,7 +25,8 @@ files resolve only at that tag.
 
 - [Kit overview](.openspec-kit/README.md): what the kit holds, its commands,
   its records and its checks.
-- To install, run `node <kit>/bin/install.mjs --project <folder>`. It:
+- To install, run `node <kit>/bin/install.mjs --project <folder>`, where
+  `<kit>` is a copy of the kit folder. It:
   - copies the paths that
     [`install-manifest.txt`](.openspec-kit/install-manifest.txt) lists into
     the project's `.openspec-kit/`;
@@ -43,8 +44,8 @@ files resolve only at that tag.
 - Sessions run in Pi. The owner's installation uses the Paseo adapter; see
   [harness adapters](.openspec-kit/docs/harness-adapters.md).
 - Windows is not supported. The `.cmd` launchers were removed with v1.
-- No release of this kit has been published since the cutover. The first one
-  is roadmap item V.
+- No release of this kit has been published since the cutover. The first is
+  item V of the action-framework roadmap.
 
 ## Maintain the kit
 
@@ -60,8 +61,9 @@ files resolve only at that tag.
 
 The payload is exactly what `install-manifest.txt` lists. It leaves out this
 repository's own maintenance content: `openspec/`, `roadmaps/`,
-`improvements/`, `docs/`, `tests/`, `scripts/`, this `README.md`, `AGENTS.md`,
-and the kit's own `README.md`, design documents, checkers and trace.
+`improvements/`, `docs/`, `tests/`, `scripts/`, this `README.md` and
+`AGENTS.md`. It also leaves out parts of the kit folder itself, among them its
+`README.md`, design documents, checkers and trace.
 
 ### Which copy of the kit governs
 
@@ -82,7 +84,7 @@ branch's kit. Do not edit these three by hand.
 
 ### Generated OpenSpec integration
 
-`.agents/skills/openspec-*/` holds workflows that OpenSpec generates, from
+`.agents/skills/openspec-*/` holds the workflows that OpenSpec generates, at
 exactly `@fission-ai/openspec@1.14.1`. They belong to this project and are not
 part of the kit's payload.
 

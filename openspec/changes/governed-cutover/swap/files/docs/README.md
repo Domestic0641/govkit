@@ -14,9 +14,8 @@ documents are under `.openspec-kit/`; start at the
 Run `./osgk-test` for the fast tier during ordinary work. Run
 `./osgk-test --integration` for the integration tier when a change touches
 processes, Git or OpenSpec behaviour, the swap or cutover scripts, the release
-tooling, or the test inventory and its tiers. The integration option runs only
-the integration tier, not the fast tier as well. Run both when one risk spans
-both tiers.
+tooling, or the test inventory and its tiers. `--integration` runs only the
+integration tier, so run both commands when one risk spans both tiers.
 
 The kit has its own checks, run by path:
 `node .openspec-kit/bin/check-all.mjs [checker[:group,…] …]`. While you work,
@@ -72,7 +71,8 @@ Change the kit only through governed changes in this repository.
 ## Releases
 
 No release has been cut since the cutover, and no release spec exists until
-the first v2 release (item V). The release tooling is kept for that work:
+the first v2 release (item V of the action-framework roadmap). The release
+tooling is kept for that work:
 `./osgk-release` runs [`scripts/release.mjs`](../scripts/release.mjs), and
 [`scripts/osgk-release-bundle.mjs`](../scripts/osgk-release-bundle.mjs) builds
 a bundle of exactly the paths that the install manifest lists. The v1 release

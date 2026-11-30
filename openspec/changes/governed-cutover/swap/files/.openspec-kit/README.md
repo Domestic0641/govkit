@@ -65,7 +65,8 @@ It commits nothing; commit the result yourself. It exits 0 when it installed
 the kit, 1 when it refused and 2 on bad usage.
 
 There is no separate upgrade command. Running the installer again on a project
-that holds this kit replaces its kit folder and rewrites the three entry files.
+that holds this kit replaces its kit folder and rewrites the three entry files
+(the wrapper, the extension file and the rule block).
 
 In a linked worktree whose primary checkout holds this kit, the wrapper and the
 extension file run the primary checkout's kit. Anywhere else they run the kit
@@ -260,7 +261,7 @@ this repository's history.
 wrapper at the project's root, and `osgk help` prints:
 
 ```
-usage: osgk <command> <arguments>
+usage: osgk <command> <arguments> (--help prints this; osgk <command> --help prints the command's)
 
 Actions (run inside an agent session: osgk <action> <idea slug or change name>, then --part <n> and --route "<name>"):
   idea.intent            write or revise an idea's intent
@@ -271,7 +272,7 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   change.write           write or revise a change's plan (osgk change.write <change name>, from its worktree)
   review.planning        review a written plan, before execution
   review.worker          refused by hand: worked only in a reviewer session that reviewer-dispatch starts
-  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task; --done <task> --body-file <path|-> writes its evidence and ticks it
+  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
   review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach
@@ -306,7 +307,7 @@ Commands:
   integration-check      run the project's declared pre-integration check on one tree, or reuse a matching practice pass
   branch-cleanup         remove a merged branch and its worktree on the operation's or the owner's release, and list the rest; --dry-run is the inventory
   cleanup                list the leftovers (branches, worktrees, sessions of closed targets, orphaned follow-ups, proposed ideas) with one recommendation each; read-only
-  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout or, on the owner's grant, locally when the remote is not GitHub
+  integrate              integrate a change's completion commit into the default after its guards; local-only builds the merge outside every checkout
   checkpoint-publish     publish a topic checkpoint or the ideas branch under the publication policy and read it back
   github-repository-policy the GitHub repository's effective integration policy for a branch, through gh; read-only
   project-context        the project inventory and context
@@ -387,14 +388,14 @@ Run one check-all at a time. Start it with `--detach` and don't wait on it; carr
 
 A plan names the affected checkers per task group, or points to this rule.
 
-
 ## Actions
 
 `osgk` runs the built actions of [`framework.md`](framework.md): the planning
 actions `idea.intent`, `idea.research`, `idea.propose-sequence`,
 `research.execute` and `change.propose`; `change.write` and `review.planning`;
-and execution and its review, `change.execute`, `execute.worker` and
-`review.delivery`. `osgk help` lists them. Each is run inside an agent session with a label, in three forms:
+execution and its review, `change.execute`, `execute.worker` and
+`review.delivery`; and `review.dispose` and `change.complete`. `osgk help`
+lists them. Each is run inside an agent session with a label, in three forms:
 
 ```
 osgk <action> [<idea slug>]                     start the action, or enter it again
@@ -412,7 +413,6 @@ osgk <action> --route "<route name>" [--decided <step>=<answer> …] [--change <
   and starts it when it is built. `change.propose`'s `meaning written` makes
   one commit on `change/<name>` and one on `ideas`.
 - A route is refused until every part of the card is whole in the session's record, and `change.propose`'s `meaning written` is refused until the change ledger's origin entry and the idea's `became` disposition are written. Both refusals name what is missing and commit nothing.
-
 - **A cut call is refused.** An action command whose output is piped to
   another program or sent to a file prints only the refusal `output-cut
   (retry-safe)` and does nothing else; `osgk rule` refuses a cut call too, and

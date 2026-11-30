@@ -150,7 +150,7 @@ It reports `0 problems` only when every sentence in scope has exactly one row an
 - **New text is listed.** Every sentence of a rule, topic or fact now is a kept sentence, comes from one shortened or restored row, or is listed under "New text".
 - **Structure.** Every changed field of an action is listed, and a stop, a record or a route that is gone names an owner decision.
 - **Fetched rules** are in no step's `Ref`, are named by a call of `osgk rule` that reaches a session, and that line reaches every card that carried the rule's sentences before.
-- **Facts.** A Definition is at most 300 bytes, and a step names each fact in its `Ref`.
+- **Facts.** A Definition is at most 300 bytes, and a step's text names each fact in its `Ref`.
 - **Marks** name a command and an item.
 - **The reference copies** have the sha256 recorded below.
 

@@ -5,8 +5,8 @@ earlier kit (v1), each closed with a disposition. Do not add packets here.
 
 Record a new opportunity, defect or feature idea as an idea or a follow-up on
 the `ideas` branch, through the kit's commands (see the
-[kit overview](../.openspec-kit/README.md)). The kit's `framework.md` defines
-how an idea is defined, researched and turned into changes.
+[kit overview](../.openspec-kit/README.md)). The kit's `framework.md` says how
+an idea is defined, researched and turned into changes.
 
 ## What the archive holds
 
@@ -21,7 +21,7 @@ the day of its disposition. It holds:
 
 A packet never created roadmap or change scope by itself. Under v1, active
 packets lived in `features/` (new or better capability) and `bugs/`
-(corrections). Those folders are empty: every packet was dispositioned before
+(corrections). Neither folder remains: every packet was dispositioned before
 the cutover.
 
 The archived `2026-08-10-legacy-future-ideas-migration` packet preserves the

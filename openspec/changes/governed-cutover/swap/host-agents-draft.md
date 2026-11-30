@@ -29,14 +29,14 @@ part of approving the plan. Don't add remote actions later without asking.
 For projects that use the OpenSpec Governance Kit (OSGK), Windows host actions
 belong in the governed plan, so the user approves them with the change's
 protected meaning. Don't run a Windows host action that the approved plan
-doesn't include. Where you list them depends on the kit version:
+doesn't include. Where you list the actions depends on the kit version:
 
 - Kit v2, the action framework (the project has `.openspec-kit/framework.md`):
   list each Windows step in the design's effect envelope, with its host, kind,
   targets, limits and stop conditions, and give it a task with its
   verification. A step outside the approved envelope changes the meaning, so
   it goes back to the user for approval before it runs.
-- Kit v1 (the project has `.openspec-kit/distribution.txt` and `osgk-*`
+- Kit v1 (the project has `.openspec-kit/distribution.txt` or `osgk-*`
   skills): list the steps in the change's planned tasks and verification, and
   put new ones through the project's governed update path first.
 

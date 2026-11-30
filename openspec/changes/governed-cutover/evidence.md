@@ -183,3 +183,20 @@ Sessions (work ids): `cutover-docs-a` (efb3c4aa), `cutover-docs-b` (90a1fdf8), `
 - (c) `swap/host-agents-before.md` (byte-identical copy) and `swap/host-agents-draft.md` (one passage changed: the Windows-host governed-plan paragraph now covers kit v2's effect envelope and keeps the v1 wording). Open point for the planner: keep v1 wording alongside v2 (others projects stay on v1) or drop it.
 
 Two conflicts found by session (a) and fixed by the executor: the staged `AGENTS.md` carried the v1 block (the swap strips v1's block before copying, so it would return); it now holds empty v2 markers that the block writer fills. The staged `roadmap-organization` test now allows `roadmaps/README.md`. Verified in a throwaway clone with the swap applied: no v1 marker, one v2 marker pair, the test passes, all relative links in the seven drafts and the kit README/trace page resolve from their final paths.
+
+## 6.3 Final edit passes (three Fable 5.2 low work sessions)
+
+Sessions: `cutover-edit-a` (6af546c0), `cutover-edit-b` (6d91d903), `cutover-edit-c` (d0e9d467). Each edited in place and listed meaning changes instead of making them. The planner disposes of every listed item at review; **dispositions are pending** (recorded here as listed, not decided). Executor checks noted per item.
+
+**Area (a)**: wording fixes, plus three facts fixed (`improvements/` folders now "Neither folder remains"; `roadmap-organization` row "except its `README.md`"; payload paragraph no longer reads as a complete omission list). Proposed meaning changes:
+1. "item V of the action-framework roadmap" (README, docs/README, docs/testing) should point to the `ideas` branch after 7.1. *Executor: depends on 7.1; revisit then.*
+2. Installer replaces an earlier v2 install without asking; README lists only refusals.
+3. "Which copy of the kit governs" is unconditional; D4's rule applies only when the primary checkout holds a v2 kit (always true here after the cutover).
+4. `docs/testing.md` "Measurements, 2026-11" describes the v1 suite (23 files); re-measure or shorten.
+5. "Lowest supported runtime" says no lowest Node version is declared. *Executor check: staged `package.json` has no `engines` field, so the sentence is true.*
+
+**Area (b)**: three facts fixed (`osgk help` block matches the real output; action list adds `review.dispose` and `change.complete`; Facts bullet wording). Proposed: "an edit to the kit on a change branch never governs the change that makes it" holds only in a linked worktree whose primary holds this kit; suggested "in a change worktree". Decision for the planner: the `integrate` local-only-on-owner's-grant detail was dropped from the help block because the real help does not print it. Notes for 7.6: both files and `trace/lib/ledger.mjs:8` (`LEDGERS`) name `roadmaps/action-framework-conversion/workspace/...`; the move must update the staged copies and add `ledger.mjs` to the repoint list. Stale comment in `trace/lib/check.mjs` header ("What the check verifies" vs "The check") is outside this change.
+
+**Area (c)**: two wording edits; one fact fixed ("or" instead of "and" for v1 recognition, per D5; revert if counted as a meaning change). Proposed: add purpose and recovery terms to the envelope-field list in the v2 bullet.
+
+Link check on `swap/files/` (relative links resolved from final paths) is repeated in the 6.4 and 8 runs.
