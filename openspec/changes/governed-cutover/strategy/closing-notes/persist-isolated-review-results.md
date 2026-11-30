@@ -11,4 +11,4 @@
 
 The packet asked that a completed isolated Stage 1 review result always exist in one durable place before the reviewer session ends. It describes v1's review helper, `.openspec-kit/lib/session-handoff/review.mjs`, which retires with v1 in change `governed-cutover`, so the packet is closed with this trace (roadmap `action-framework`, item C7b, "Fixes carried from K3").
 
-Trace: the evidence review of 2026-11-30 records that v2 keeps a collected result in `dispatch.json`, read from `openspec-kit2/bin/lib/dispatch.mjs` by the planner and not audited. Until v1 retires, C7b's own v1 reviews carry the defect: a short or empty result means read the reviewer session first.
+Trace: the evidence review of 2026-11-30 records that v2's `reviewer-dispatch` saves the result text to `result.md` and the full log to `log-<n>.txt`, beside `dispatch.json` (which holds the path), before it closes the reviewer session. Checked in the strategy review (task 7.3). The files are in the user's temporary folder, outside Git. Until v1 retires, C7b's own v1 reviews carry the defect: a short or empty result means read the reviewer session first.

@@ -247,3 +247,11 @@ Table: `evidence/6-4-rerun.md` (18 requirements, one row each, with citing lines
 ## 7.3 Strategy review (Fable 5.2 low, `cutover-review`): `strategy/review.md`
 
 Counts: roadmap items accounted for 52 of 54; parts of the seven items still to run 41 of 41; decisions 85 of 89 (63 stated in the drafts, 22 by link only); open questions 31 of 37 (19 stated, 12 by link only); sweep candidates confirmed 11 of 26, dropped 15 of 26. The review lists six gaps (among them: O1 and O2 detail shortened; the `persist-isolated-review-results` closing note names `dispatch.json` where the result is in `result.md`; `framework.md:2056` cites the cut owner-configured-models roadmap). Limits stated: the 26 finished items were checked by heading and keyword; `review.md` after line 186 of the roadmap was not read; 12 of 26 sweep quotes re-checked, all match. Task 7.4 (planner applies accepted candidates and gaps) and 7.5 (owner approval) follow.
+
+## 7.4 Strategy review gaps and sweep candidates applied (planner, 2026-11-30)
+
+- Sweep: the 11 confirmed candidates are carried (S1, S3, S6 to S10 in item L; S11 and S25 in item O3; S17 in item H; S25 in the compaction intent; S26 in the domain-packs intent). The 15 dropped stay recorded in `strategy/review.md` Part 2 with reasons.
+- Gaps applied: 1 (round 1's limit, under "K3's proof has limits"), 2 (packet used in full), 3 first sentence (the owner's rule of 2026-11-29 in item L), 5 (front-end rule in the intent's constraints), 6 (E24 and E21 in item L, trial candidate 4 in O1), 7 (publishing path in item 1's scenario), 8 (the "executor" reading), 9 (R2 and K4), 11 (closing note corrected).
+- Gap 4 (principles): drafted as kept (build from adopted text, reuse commands, front end working) or ended (three by their own wording); owner decides at task 7.5.
+- Gaps 3 (the remaining finer rules) and 10 (O1 and O2 details): left shortened, reachable through the archived roadmap; owner decides at task 7.5.
+- Gap 12: `framework.md:2056` is a Source line recording provenance at the time; not changed. The roadmap name resolves under `roadmaps/archive/` after task 7.6.

@@ -29,6 +29,7 @@ Constraints:
 - every live session runs only on the owner's yes. The owner approves each batch with its count, model, cost cap and stop rule;
 - no action boundary, owner stop, review isolation rule or archive format changes, except where O2 states one;
 - every card stays within W1's size budget;
+- the front end stays read-only and does not ship to projects, and `framework.md` changes only through a governed change;
 - the trace from every action, rule, fact and always-on text to the original kit stays whole.
 
 The principles that still hold after cutover:
@@ -39,7 +40,12 @@ The principles that still hold after cutover:
 - the simplest design first, with no governance in harness extensions;
 - move things upstream;
 - weight is measured and bounded;
-- enforce the existing protected-meaning rule.
+- enforce the existing protected-meaning rule;
+- build only from adopted `framework.md` text; a design change is adopted there first;
+- reuse or extend existing kit commands rather than rebuild them;
+- the front end stays working: a change that moves something the server reads updates the server, and `check-server.mjs` passes.
+
+Ended at cutover: the v2 test environment, experiments before the builds they test, and tracking v1 until cutover. Each ends by its own wording.
 
 A change to v2 is proven under the owner's reading rule of 2026-11-29: scripts report facts, readers write verdicts with quotes, a second reader confirms each failure, and results are stated as n of m.
 

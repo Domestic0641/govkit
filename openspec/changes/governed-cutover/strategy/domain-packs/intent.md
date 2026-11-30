@@ -41,6 +41,8 @@ Assumption: the packet's assessment is the agent's, not accepted design. No pack
 ## Evidence at hand
 The archived packet, `improvements/archive/2026-11-30-domain-packs/improvement.md`, from `docs/domain-packs.md` in the `osgk-design` workspace at tag `osgk-design-final` (commit `88b464a`): what transfers unchanged, what transfers with substitution, the authority-by-surface extension, the core-plus-pack shape and the main risk (software nouns hard-coded into text that should stay generic).
 
+The ledger method that Done 4 names is the conversion's mapping method: "Conversion maps every element that informs or drives agent behaviour to exactly one element of the action schema." It is kept in `roadmaps/archive/2026-11-30-action-framework-conversion/conversion-process.md` and `mapping-brief.md`, with its checkers in that folder's `workspace/bin/`.
+
 ## Owner answers
 none
 

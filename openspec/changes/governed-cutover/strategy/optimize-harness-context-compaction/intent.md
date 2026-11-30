@@ -52,6 +52,8 @@ Assumption: the savings ranges are hypotheses from a sensitivity model, not meas
 ## Evidence at hand
 The archived packet and its support brief, `improvements/archive/2026-11-30-optimize-harness-context-compaction/improvement.md` and `support-brief.md`: OpenAI's usage and model facts, Codex's and Pi's native controls, the sensitivity model behind 150,000, the validation matrix and the reconsideration criteria.
 
+The owner's own measurement on this setup: "Cost follows turns × context size, not the model". Two models did the same sitting for 5.85M and 5.86M weighted tokens, because the cheaper-per-turn model took twice the turns; Fable under a 400k limit used 0.032M weighted per turn against 0.046M before (`roadmaps/archive/2026-11-30-action-framework-conversion/evidence/2026-11-09-s2-model-comparison.md`). The 150,000 threshold otherwise rests on outside documentation.
+
 ## Owner answers
 none
 

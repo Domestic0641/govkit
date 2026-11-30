@@ -25,6 +25,8 @@ For the kit's owner and the agents who do the work: v2 replaces v1 in this repos
 - Sb, C4, R2a, C5, C6, R2b and C9;
 - K1, C7a, K2 and K3.
 
+Two letters left the plan before delivery: R2 was split into R2a and R2b, and K4 was merged into K3.
+
 Item E was merged into C4 and C5 on 2026-11-21. The conversion's handoff item 44 was divided among these items. Its part (f) is open:
 - AD278 was settled in C5;
 - AD124 was dropped with the owner-configured models roadmap;
@@ -41,7 +43,8 @@ On 2026-11-30 the owner moved the last two to just after C7b's merge.
 - fixes 2, 3 and 8 rest on no-model cases only;
 - for T1, T2, T3 and T5 the old kit never showed the original failure;
 - T2 had no exercised run on the final kit;
-- round 1's six runs stand unscored.
+- round 1's six runs stand unscored;
+- round 1's stand-in owner made the bare approvals that K2's reasons name, on both kits, and the delivered change was two characters. So round 1 cannot separate the kit from the stand-in on that reason, and the quality read after the merge leans on the real change (evidence review, A13).
 
 **Evidence review of 2026-11-30:**
 - K3's records show 33 distinct live-test pitfalls;
@@ -90,7 +93,7 @@ scope: in:
 - work in flight listed for the owner.
 
 Out: moving other projects (item 5), cutting a release (item 6) and Windows.
-real-use-scenario: after the merge, the packet `guard-bulk-rewrite-commands` runs as one real change on v2 from `main`, with the real model roles and the owner as the real owner. A quality read against K2's reasons for "do not promote" follows, on that change together with K3's round 1 runs. The owner then gives the go or no-go; on a no-go the merge is reverted.
+real-use-scenario: after the merge, the packet `guard-bulk-rewrite-commands` runs as one real change on v2 from `main`, with the real model roles and the owner as the real owner. A quality read against K2's reasons for "do not promote" follows, on that change together with K3's round 1 runs. The owner then gives the go or no-go; on a no-go the merge is reverted. The change integrates through v2's `integrate`, which publishes to this repository's GitHub remote, so it runs the publishing path that K3 never ran live.
 depends-on: C7a, K2, K3 and the owner's cutover decision of 2026-11-29. It comes first because every later item runs on v2.
 key-research-findings: K3's "As delivered" note and the owner's cutover decision with its three conditions (archived roadmap, the cutover line). Approach review finding 10 explains why an item reads "delivered" after its first change.
 decisions: one clean break (owner, 2026-11-30: "Isn't it better to just have a clean break?"; "We can just revert to V1 if V2 doesn't work"). This replaces the split at the switch into C7b and C7c. Delivered by change `governed-cutover` at its merge (design D7). That change ran under v1, so no v2 origin entry names this item.
@@ -104,16 +107,26 @@ result: live tests of agent behaviour run efficiently and repeatably. They give 
 - preflight refuses a wrong kit commit, a wrong commit order, an open name, or a wrong provider, model or balance;
 - each run has one record;
 - counts and cost are stated per run and batch, and each batch is approved by the owner;
-- raw data stays outside Git.
-scope: in: the rules in v2's testing rules and the run command, which stays in this repository, outside the release payload, until a second project needs it. L states how it meets or replaces the interim test-run budget in `docs/testing.md`, including its rule against "best of N". The packet `live-check-design-lessons`, folded in here, is the main input. Out: any kit action or owner stop change, and v1.
+- raw data stays outside Git;
+- no run is set aside by a rule: a reader may flag one only with a reason and a quote, and it stays listed (owner, 2026-11-29).
+
+The finer rules (answers that record their question, idle time never ending a run, fixture building, run ids, the raw-data store and so on) are in the evidence review's parts L-a to L-h.
+scope: in: the rules in v2's testing rules and the run command, which stays in this repository, outside the release payload, until a second project needs it. L states how it meets or replaces the interim test-run budget in `docs/testing.md`, including its rule against "best of N". The packet `live-check-design-lessons`, folded in here, is used in full: landing its 34 lessons is part of L (`improvements/archive/2026-11-30-live-check-design-lessons/`). Its lessons on proportion and the spend ladder, on choosing each batch's limits and stop rule, on a reset with an independent review after two runs that do not decide, and on a clean environment and cleanup for each run are part of L's design. Out: any kit action or owner stop change, and v1.
 real-use-scenario: a no-model case fails before and passes after for each preflight refusal (kit commit, commit order, open name), for the escalation of a question the behaviour script does not cover (including one asked in another session), and for the facts-only report. One dry run and one small focused live test on v2 run the command end to end, with a two-reader verdict sheet and a cost line, reported beside K3's counts (not exercised 41 of 100; stalled 3 of 6).
 depends-on: item 1 and the owner's go. It comes before O1 because O1 and O2 each end in a quality read that needs this method.
-key-research-findings: the evidence review of 2026-11-30, item L parts L-a to L-h, and the pitfalls P1 to P33 each part prevents.
+key-research-findings:
+- the evidence review of 2026-11-30, item L parts L-a to L-h, and the pitfalls P1 to P33 each part prevents;
+- the interim budget has numbers because wording alone failed: "Qualitative proportionality rules already existed and did not prevent this, so the rules here have numbers and automatic checks" (`roadmaps/archive/2026-11-30-test-suite-standards/roadmap.md`);
+- executors missed carried duties (evidence review, E24); L adds a focused test if it recurs;
+- "the executor" in the owner's direction is read as the session that runs the test; the owner can correct this reading (roadmap review record).
 decisions: no simulated owner (owner, 2026-11-30). A rules-only L was rejected, because preflight refusals, run records and escalation are code.
 open-questions:
 - the exact file for the rules, fixed at its propose step;
 - how L meets or replaces the interim test-run budget;
-- whether L is one change. If its propose step finds several, the sequence is updated to one item per change first.
+- whether L is one change. If its propose step finds several, the sequence is updated to one item per change first;
+- for the owner: the packet records a run spoiled by its setup as "invalid (setup)", but the owner's rule says no run is set aside by a rule. They can be reconciled (a reader flags the run invalid, with a quote, and it stays listed), but L must say which holds;
+- heavy runs from different checkouts on this 4-CPU host failed by timeout when they overlapped. Does a live batch need a one-at-a-time rule for heavy runs, or a load check in preflight, and which runs take it?
+- L's raw-data store depends on an off-host backup, which is host work awaiting the owner (evidence review, E21).
 
 ### 3. O1: mechanical command and card ergonomics
 result: steps that always run the same way leave the model's tool calls. The action graph, the owner's stops and the archive format do not change. The work:
@@ -125,7 +138,8 @@ result: steps that always run the same way leave the model's tool calls. The act
 - the local checkout follows what is published;
 - one command for a review's mechanics, with the collector reading the adapter's last reply;
 - the hardening carried from K2 (the former O4);
-- `idea.intent` kept within its size budget.
+- `idea.intent` kept within its size budget;
+- trial candidate 4 from M2's findings: route checks through Self-check, and the `write-meaning` bookkeeping.
 scope: in: commands, usage lines and card wording. Out: any change to an action boundary, an owner stop, the review isolation rule or the archive format. Built before cutover in C7a, so out here: `record-header` knowing the session, `change.execute --done` and a card in one part.
 real-use-scenario:
 - `check-records`, `check-actions`, `check-execute` and `check-complete` cover each command;
@@ -175,7 +189,7 @@ real-use-scenario: one real project moves, and its next governed work runs on v2
 depends-on: item 1. The roadmap places it after O2; the owner may move it earlier.
 key-research-findings: the roadmap's item H names dagster-etl's uses of v1's session launcher. The packet `title-close-and-resume-job-workers` was closed at C7b, and its substance belongs here.
 decisions: moving other projects is not part of the cutover (owner, 2026-11-30).
-open-questions: whether H is one change, or a procedure-and-command change followed by each project's move. If several, the sequence is updated to one item per change first.
+open-questions: whether H is one change, or a procedure-and-command change followed by each project's move. If several, the sequence is updated to one item per change first. Also: the closed packet `title-close-and-resume-job-workers` (`improvements/archive/2026-11-30-title-close-and-resume-job-workers/`) asks for sessions titled by role, a replaced worker closed only when its labels prove it belongs to the work identity, and resume only when the plan basis, worker pair and context size are unchanged. dagster-etl's stopgap uses `paseo stop` and `paseo archive` outside the kit's session rules, with the owner's interim approval; whether that use conflicts with the rules is unanswered. H decides what it carries.
 
 ### 6. V: the first v2 release
 result: the v2 payload that C7b made is released through the existing release step, with the owner's yes. Projects can take it up through H's procedure.
@@ -194,7 +208,10 @@ scope: in: the framework and its profiles. Until it is delivered, AD278's starti
 - Haiku is used only when the owner or an agreed orchestration names it, as a fresh-context worker, never in place of the executor.
 real-use-scenario: live delegated units across low- and high-stakes tasks choose configured profiles and escalate on bounded triggers, without unapproved jumps in tier.
 depends-on: items 1, 3 and 4. It starts after O2 only if the owner then confirms it.
-key-research-findings: C5's Haiku B5 run finished every task of a small, fully settled plan, and its misses were gaps in the plan.
+key-research-findings:
+- C5's Haiku B5 run finished every task of a small, fully settled plan, and its misses were gaps in the plan;
+- what counts as an escalation trigger, in the owner's words (2026-10-16): "Escalation should only occur when the same issue comes up and is not resolved multiple times. Not for each new issue that comes up. The assessment should be situational.";
+- cost follows turns times context size, not the model: in the conversion, Opus 5.5 high was not cheaper than Fable 5.1 high on the same work (low confidence, one run each; `roadmaps/archive/2026-11-30-action-framework-conversion/evidence/2026-11-09-s2-model-comparison.md`).
 decisions: it replaces the cut owner-configured models roadmap, whose escalation ladder excluded automatic difficulty detection (owner, 2026-11-30: "It's replaced with choosing the model and reasoning level"). v2 has no parked state, so the item stays here with a deferred question (design D8).
 open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
 
