@@ -181,3 +181,87 @@ of: entries 1–2
 
 ## Limitations
 The reviewer had no git access: the approval-commit diff, the ideas-ref records, symlink and submodule handling by `git hash-object`, and check-framework behaviour on the new sentences were not verified by it. No tests ran.
+
+---
+
+# 4 · review disposition · review.dispose / pending
+
+entry: 4
+kind: review disposition
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.dispose
+route: correct plan
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: review entry 3 lines 4–8; design, tasks, intent done items; change-place.mjs
+purpose: dispose the first plan review's five open findings
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: accepted or narrowed all five; reach plan; correct plan, bounded
+of: review 3 lines 4, 5, 6, 7, 8
+reach: plan
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the current count (round 1 was the idea-ledger disposition entry 4, more research). Limit not reached.
+
+## Lines
+### done 3 weakened
+of: review 3 line 4
+- **Source**: review.planning, done-items-reached (isolated reviewer).
+- **Assessment**: Verified. Done 3 says out-of-scope changes stop the work for the owner; decision 4 makes the scope refusal clearable by the executor with a recorded reason. The owner approved that decision explicitly ("proceed with a recorded reason" was presented and approved), so the meaning holds; the gap is that the owner does not see the claimed paths.
+- **Disposition**: narrowed. Not accepted: changing the refusal to a hard owner stop (that would reverse approved decision 4). Accepted: make every path the executor claimed outside the design's list visible for the delivery review and the owner's acceptance.
+- **Class and reach**: fidelity; plan; change.write. Realization: `tasks done` output (or task 3.1's evidence entry) lists every path owned only through an evidence entry's "Path or commit", with its reason.
+- **Affected surfaces and authority**: tasks 1.3 and 3.1; origin entry 1 approval.
+- **Sequence impact**: none.
+
+### snapshot only at entry
+of: review 3 line 5
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified: files dirtied by others after entry are not saved; scope check still catches executor writes outside owned paths but they are not restorable from a backup.
+- **Disposition**: accepted as a stated limit (the smaller remedy); re-snapshotting at each tick is not accepted (would also save the executor's own stray rewrites as "entry" state).
+- **Class and reach**: fidelity; plan; change.write. Realization: state the limit in the plan and in the task 2.1 bullet.
+- **Affected surfaces and authority**: tasks preamble, task 2.1; origin entry 1.
+- **Sequence impact**: none.
+
+### owned-path parser and file list
+of: review 3 line 6
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified in `.openspec-kit/bin/lib/change-place.mjs` designPaths: it reads backticks under a heading containing "may change"; task 1.3 reads only an inline line. `action.mjs` is edited by tasks 1.2–1.3 but not listed in the design's files.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: task 1.3 extends designPaths to accept both the heading form and the inline `Files and state it may change:` line, with a fixture for each, and uses it; design's file list adds `.openspec-kit/bin/action.mjs` and `.openspec-kit/bin/lib/change-place.mjs`.
+- **Affected surfaces and authority**: design "Files and state it may change", task 1.3; origin entry 1 (files directly related to the approved result).
+- **Sequence impact**: none.
+
+### regenerated paths
+of: review 3 line 7
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified: no committed file renders the change.execute or build.coding text outside `framework.md` and its trace/reference tables; cards render at run time, and build.coding is not in the AGENTS.md static block.
+- **Disposition**: accepted: state "none" and remove the non-backticked regenerated-files item.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: design file list, proposal Impact wording (fidelity), tasks 2.1–2.2; origin entry 1.
+- **Sequence impact**: none.
+
+### trace rows and docs
+of: review 3 line 8
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified: `.openspec-kit/trace/table/actions.md` carries rows for neighbouring sentences; no `docs/` file lists execute refusals.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: the documentation decision states whether trace rows are added for the two new paragraphs (adding the file to the list if so) and records "none" for `docs/` with its reason.
+- **Affected surfaces and authority**: design Documentation result and file list, tasks 2.1–2.2; origin entry 1.
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+correct plan → change.write: every accepted line is a fidelity correction within the approved meaning, so the earliest layer reached is the plan. Coverage bounded. No live execution. No other open lines wait.
+
+## Limitations
+The claim that symlinks and submodules behave under `git hash-object` was not verified; left to task 1.1's implementation and fixtures.
+
+## Execution stop
+
+this session's own unit prior-practice was executing here at 5eae257bc: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
