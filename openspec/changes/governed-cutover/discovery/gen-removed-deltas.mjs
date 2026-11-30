@@ -1,0 +1,32 @@
+// Writes the REMOVED-requirement deltas of change governed-cutover from the accepted specs.
+// Run from the repository root: node openspec/changes/governed-cutover/discovery/gen-removed-deltas.mjs
+// Retired capabilities get only REMOVED blocks; rewritten ones get REMOVED blocks followed by the
+// hand-written ADDED section kept in discovery/added/<capability>.md.
+import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+import {join} from 'node:path';
+const CHANGE = 'openspec/changes/governed-cutover';
+const RETIRED = ['agent-action-runtime', 'governance-action-qualification', 'roadmap-development', 'improvement-reporting',
+  'governed-work', 'change-initiation', 'change-execution', 'change-review', 'change-update', 'change-completion',
+  'plan-review', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade'];
+const REWRITTEN = ['distribution-boundary', 'toolkit-installation', 'openspec-runtime-integration'];
+const MIGRATION = '`.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.';
+const counts = {};
+for (const cap of [...RETIRED, ...REWRITTEN]) {
+  const src = readFileSync(join('openspec/specs', cap, 'spec.md'), 'utf8');
+  const names = [...src.matchAll(/^### Requirement: (.+?)\s*$/gm)].map(m => m[1]);
+  const rewritten = REWRITTEN.includes(cap);
+  const reason = rewritten
+    ? 'Replaced by the v2 requirements added in this delta; the v1 kit this requirement described is removed by change governed-cutover.'
+    : 'The v1 Governance Kit this requirement described is removed by change governed-cutover.';
+  let out = '## REMOVED Requirements\n\n' + names.map(n =>
+    `### Requirement: ${n}\n**Reason**: ${reason}\n**Migration**: ${rewritten ? 'See the ADDED requirements of this capability.' : MIGRATION}\n`).join('\n');
+  if (rewritten) {
+    const added = join(CHANGE, 'discovery/added', `${cap}.md`);
+    if (!existsSync(added)) throw Error(`missing ${added}`);
+    out += '\n' + readFileSync(added, 'utf8');
+  }
+  mkdirSync(join(CHANGE, 'specs', cap), {recursive: true});
+  writeFileSync(join(CHANGE, 'specs', cap, 'spec.md'), out);
+  counts[cap] = names.length;
+}
+console.log(JSON.stringify(counts));
