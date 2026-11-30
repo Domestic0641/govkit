@@ -6,7 +6,7 @@
 - **Result:** cut
 - **Date:** 2026-11-30
 - **Authority:** owner, 2026-11-30: the test-suite standards roadmap cut, with new coding and testing standards ideas to come after cutover; the confirmed meaning of change `governed-cutover` ("Appprve"); the owner's waiver to edit and archive roadmap files ("I authorize this change to edit roadmap files . As a waiver .", 2026-11-30)
-- **Archived at:** [`roadmaps/archive/2026-11-30-test-suite-standards/`](../../../../../roadmaps/archive/2026-11-30-test-suite-standards/roadmap.md)
+- **Archived at:** [`roadmaps/archive/2026-11-30-test-suite-standards/`](../../../../../../roadmaps/archive/2026-11-30-test-suite-standards/roadmap.md)
 - **Sweep candidates not accepted:** none recorded yet. Task 7.4 names here each candidate from this roadmap that the owner does not accept.
 
 ## What it delivered

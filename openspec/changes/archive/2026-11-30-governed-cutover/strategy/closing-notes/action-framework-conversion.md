@@ -6,7 +6,7 @@
 - **Result:** done
 - **Date:** 2026-11-30
 - **Authority:** the owner's waiver for change `governed-cutover` to edit and archive roadmap files ("I authorize this change to edit roadmap files . As a waiver .", 2026-11-30)
-- **Archived at:** [`roadmaps/archive/2026-11-30-action-framework-conversion/`](../../../../../roadmaps/archive/2026-11-30-action-framework-conversion/roadmap.md)
+- **Archived at:** [`roadmaps/archive/2026-11-30-action-framework-conversion/`](../../../../../../roadmaps/archive/2026-11-30-action-framework-conversion/roadmap.md)
 - **Sweep candidates not accepted:** none recorded yet. Task 7.4 names here each candidate from this roadmap that the owner does not accept.
 
 ## What it delivered

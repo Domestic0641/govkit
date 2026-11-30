@@ -418,3 +418,13 @@ Layout `/tmp/t97` (D14, built as `evidence/8-1-build-layout.sh` does, from tip `
 - **Reused, not rerun:** the fresh Pi load (9.6): no kit, extension or entry file changed since; only two spec files and records.
 - **Operator note:** a first revert attempt used an invalid flag and did nothing; it and the runs that followed it on the unreverted tree are discarded, and the sequence above was run again from the clean state.
 - **`swap/expect.json`** is `/tmp/t97/expect.json`, the file 8.2 and 8.3 passed with. The link rewrites Complete still makes touch no swap input (no `improvements/archive/`, `proposal.md` or `strategy/` path is hashed).
+
+## Completion: link rewrites, final checks and checkpoint (Change Complete, resumed)
+
+- **Resume conditions:** archived record holds Change Review's acceptance for **A** (`229c1168e`); the tip was a committed recovery checkpoint descending from **A** (`026c0cbb0`), clean; one archive destination, no active folder; **T** `206cf7970` (`origin/main`, re-fetched, unchanged) is an ancestor of the branch, and the branch is not an ancestor of **T**.
+- **Outbound link rewrites (22):** `proposal.md` (9, to `improvements/archive/*/disposition.md`) and `strategy/closing-notes/*` (13, to archived roadmaps and packets) each gained one `../`; encoding, fragments and text unchanged. The 71 links under `swap/files/` belong to the installed v2 files and were not touched. Every link in the rewritten files resolves from its archived position.
+- **Incoming link rewrites (9):** `improvements/archive/<slug>/disposition.md` for the nine packets now point to `openspec/changes/archive/2026-11-30-governed-cutover/proposal.md`. No other file links to the retired active path (only prose mentions and `scripts/cutover-complete.mjs`, which falls back to it by design).
+- **Swap inputs:** no path under `swap/`, `proposal.md`-hashed or `strategy/`-hashed inputs changed; `swap/expect.json` is byte-identical (sha256 `33e21e4d…`) to the planner's rehearsal file `/tmp/t97/expect.json`.
+- **Checks:** `git diff --check` clean; `openspec validate --specs --strict` 11 of 11.
+- **Roadmap reconciliation (step 8):** origin item status is a no-op (roadmap archived inside this change under the owner's waiver); no material Roadmap Develop input.
+- **Pre-integration check and publication:** run by `scripts/cutover-complete.mjs` (integration-check, integrate-paths, integrate) at the owner's explicit yes; not run in this step.

@@ -6,7 +6,7 @@
 - **Result:** delivered up to cutover; the rest handed on to the v2 idea `action-framework`
 - **Date:** 2026-11-30
 - **Authority:** the owner's waiver for change `governed-cutover` to edit and archive roadmap files ("I authorize this change to edit roadmap files . As a waiver .", 2026-11-30); owner, 2026-11-30: "one idea per roadmap"
-- **Archived at:** [`roadmaps/archive/2026-11-30-action-framework/`](../../../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
+- **Archived at:** [`roadmaps/archive/2026-11-30-action-framework/`](../../../../../../roadmaps/archive/2026-11-30-action-framework/roadmap.md)
 - **Sweep candidates not accepted:** none recorded yet. Task 7.4 names here each candidate from this roadmap that the owner does not accept.
 
 ## What it delivered

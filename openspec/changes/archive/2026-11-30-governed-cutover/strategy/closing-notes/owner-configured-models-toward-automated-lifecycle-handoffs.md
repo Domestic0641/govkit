@@ -6,7 +6,7 @@
 - **Result:** cut
 - **Date:** 2026-11-30
 - **Authority:** owner, 2026-11-30: cut, "It's replaced with choosing the model and reasoning level"; the confirmed meaning of change `governed-cutover` ("Appprve"); the owner's waiver to edit and archive roadmap files ("I authorize this change to edit roadmap files . As a waiver .", 2026-11-30)
-- **Archived at:** [`roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/`](../../../../../roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
+- **Archived at:** [`roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/`](../../../../../../roadmaps/archive/2026-11-30-owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
 - **Sweep candidates not accepted:** none recorded yet. Task 7.4 names here each candidate from this roadmap that the owner does not accept.
 
 ## What it delivered

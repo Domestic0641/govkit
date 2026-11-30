@@ -169,15 +169,15 @@ repaired with them.
 
 | Packet | Result |
 | --- | --- |
-| [`persist-isolated-review-results`](../../../improvements/archive/2026-11-30-persist-isolated-review-results/disposition.md) | Closed (owner, 2026-11-30): the v1 review helper it describes (`.openspec-kit/lib/session-handoff/review.mjs`) retires with v1 |
-| [`guard-bulk-rewrite-commands`](../../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/disposition.md) | Adopted: a v2 idea at its intent; the first real v2 change after cutover |
-| [`domain-packs`](../../../improvements/archive/2026-11-30-domain-packs/disposition.md) | Adopted: a v2 idea at its intent |
-| [`optimize-harness-context-compaction`](../../../improvements/archive/2026-11-30-optimize-harness-context-compaction/disposition.md) | Adopted: a v2 idea at its intent |
-| [`live-check-design-lessons`](../../../improvements/archive/2026-11-30-live-check-design-lessons/disposition.md) | Adopted into the action-framework idea, item L |
-| [`add-bounded-cheap-classifier`](../../../improvements/archive/2026-11-30-add-bounded-cheap-classifier/disposition.md) | Cut by the owner |
-| [`area-based-test-selection`](../../../improvements/archive/2026-11-30-area-based-test-selection/disposition.md) | Cut by the owner |
-| [`cross-platform-line-endings`](../../../improvements/archive/2026-11-30-cross-platform-line-endings/disposition.md) | Cut by the owner |
-| [`title-close-and-resume-job-workers`](../../../improvements/archive/2026-11-30-title-close-and-resume-job-workers/disposition.md) | Cut by the owner |
+| [`persist-isolated-review-results`](../../../../improvements/archive/2026-11-30-persist-isolated-review-results/disposition.md) | Closed (owner, 2026-11-30): the v1 review helper it describes (`.openspec-kit/lib/session-handoff/review.mjs`) retires with v1 |
+| [`guard-bulk-rewrite-commands`](../../../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/disposition.md) | Adopted: a v2 idea at its intent; the first real v2 change after cutover |
+| [`domain-packs`](../../../../improvements/archive/2026-11-30-domain-packs/disposition.md) | Adopted: a v2 idea at its intent |
+| [`optimize-harness-context-compaction`](../../../../improvements/archive/2026-11-30-optimize-harness-context-compaction/disposition.md) | Adopted: a v2 idea at its intent |
+| [`live-check-design-lessons`](../../../../improvements/archive/2026-11-30-live-check-design-lessons/disposition.md) | Adopted into the action-framework idea, item L |
+| [`add-bounded-cheap-classifier`](../../../../improvements/archive/2026-11-30-add-bounded-cheap-classifier/disposition.md) | Cut by the owner |
+| [`area-based-test-selection`](../../../../improvements/archive/2026-11-30-area-based-test-selection/disposition.md) | Cut by the owner |
+| [`cross-platform-line-endings`](../../../../improvements/archive/2026-11-30-cross-platform-line-endings/disposition.md) | Cut by the owner |
+| [`title-close-and-resume-job-workers`](../../../../improvements/archive/2026-11-30-title-close-and-resume-job-workers/disposition.md) | Cut by the owner |
 
 The four roadmaps (`action-framework`, `action-framework-conversion`,
 `owner-configured-models-toward-automated-lifecycle-handoffs` and

@@ -6,6 +6,6 @@
 - **Result:** Adopted
 - **Date:** 2026-11-30
 - **Authority:** owner confirmation of the `governed-cutover` planning meaning ("Appprve", 2026-11-30), which carries the owner's cuts of 2026-11-30, and the owner's waiver for this change to edit roadmap files ("I authorize this change to edit roadmap files . As a waiver .", 2026-11-30)
-- **Archived at:** [`improvements/archive/2026-11-30-domain-packs/`](../../../../../improvements/archive/2026-11-30-domain-packs/disposition.md)
+- **Archived at:** [`improvements/archive/2026-11-30-domain-packs/`](../../../../../../improvements/archive/2026-11-30-domain-packs/disposition.md)
 
 Kept by the owner. The packet becomes the v2 idea `domain-packs`, left at its intent (draft: [`strategy/domain-packs/intent.md`](../domain-packs/intent.md)). It starts after cutover, once the software version has run on real changes.
