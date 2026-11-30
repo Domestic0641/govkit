@@ -12,8 +12,8 @@ work around it.
 
 - [ ] 1.1 Time `node openspec-kit2/bin/check-all.mjs` once on the branch. Record the duration and the result in `evidence.md`. If it exceeds 10 minutes, record how it will be split before group 3. Verify: an evidence row with the measured time.
 - [ ] 1.2 In a throwaway Git project, write a resolving `.pi/extensions/osgk-session.js` (D4) that finds a primary checkout and imports its `pi/session-store.js`. Load it once in a fresh Pi process from a linked worktree. Verify: evidence quotes Pi's load output and shows that the primary checkout's file was the one imported.
-- [ ] 1.3 In a throwaway clone of the branch tip with this plan committed, run v1's archive rehearsal (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs`) for `governed-cutover`. Verify: the result shows the 15 retired specs deleted and the 3 rewritten ones replaced, or names the refusal; it also lists any v1 test in `swap/test-sort.md` that fails after the practice archive.
-- [ ] 1.4 In the same throwaway clone, set up a primary checkout and a linked change worktree, apply a stand-in swap commit, then run the primary checkout's v1 `./osgk integration-check run` and `./osgk integrate-paths` against the worktree's tip, and a `--local-only` integrate into the clone's own `main`. Verify: evidence records each command, its status and the resulting `main` tip of the clone; nothing in the real repository changes.
+- [ ] 1.3 In a throwaway clone of the branch tip with this plan committed, run v1's archive rehearsal (`node .openspec-kit/bin/openspec-archive-rehearsal.mjs`) for `governed-cutover`. Verify: the result shows the 12 specs retired by delta deleted and the 3 rewritten ones replaced (`governed-work`, `change-initiation` and `plan-review` stay until the swap), or names the refusal; it also lists any v1 test in `swap/test-sort.md` that fails after the practice archive.
+- [ ] 1.4 In the same throwaway clone, set up a primary checkout and a linked change worktree, apply a stand-in swap commit, then run the primary checkout's v1 `./osgk integration-check run` and `./osgk integrate-paths` against the worktree's tip, and a `--local-only` integrate into the clone's own `main`; first move `roadmaps/action-framework/` to `roadmaps/archive/` on the clone's change branch, as task 7.6 will, and run the practice archive and integrate-paths with that move in place. Verify: evidence records each command, its status and the resulting `main` tip of the clone; nothing in the real repository changes.
 
 ## 2. Fixes kept
 
@@ -48,23 +48,23 @@ work around it.
 ## 7. Strategy conversion
 
 - [ ] 7.1 Strategy drafts (Opus 5.5 medium work session, on the owner's yes): `strategy/action-framework/intent.md` and `sequence.md` (D8), the three ideas at their intent, and `strategy/closing-notes/` for the four roadmaps and the nine packets, each giving the disposition result from the proposal's packet scan. Verify: each draft follows its template in `openspec-kit2/templates/idea/`.
-- [ ] 7.2 Retired-material sweep (Sonnet 5.5 medium work session, cap $3, on the owner's yes): read the three retired roadmaps (`roadmaps/action-framework-conversion/` with its workspace, `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/`, `roadmaps/test-suite-standards/`) and the six retired packets (`improvements/bugs/persist-isolated-review-results/`, and `add-bounded-cheap-classifier`, `area-based-test-selection`, `cross-platform-line-endings`, `title-close-and-resume-job-workers` and `live-check-design-lessons` under `improvements/features/`); write `strategy/sweep.md`, with a quote, source path, target idea and target part per candidate. Verify: the file exists and every source is listed as read.
+- [ ] 7.2 Retired-material sweep (Sonnet 5.5 medium work session, cap $3, on the owner's yes): read the three retired roadmaps (`roadmaps/action-framework-conversion/` with its workspace, `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/`, `roadmaps/test-suite-standards/`) and the six retired packets (`persist-isolated-review-results`, `add-bounded-cheap-classifier`, `area-based-test-selection`, `cross-platform-line-endings`, `title-close-and-resume-job-workers` and `live-check-design-lessons`, under `improvements/archive/2026-11-30-<slug>/`); write `strategy/sweep.md`, with a quote, source path, target idea and target part per candidate. Verify: the file exists and every source is listed as read.
 - [ ] 7.3 Strategy review (Fable 5.2 low work session, on the owner's yes): check that every `action-framework` roadmap item, decision and open question is accounted for in the drafts, and confirm or drop each sweep candidate with a reason. Verify: `strategy/review.md` with counts given as n of m.
 - [ ] 7.4 The planner applies the confirmed candidates the owner accepts to the drafts, and names each rejected candidate in its source's closing note. Verify: every candidate in `sweep.md` has one recorded outcome.
 - [ ] 7.5 Owner approval of the strategy drafts (a stop). Verify: the owner's words are quoted in `evidence.md`.
+- [ ] 7.6 Archive the four roadmaps under the owner's waiver (D7): move each to `roadmaps/archive/<date>-<name>/` with its closing note, mark item C7b done in `action-framework`, and update links into them from active files (`AGENTS.md`, `docs/`, `openspec-kit2/`, `scripts/`, `tests/`, and their staged copies in `swap/files/`), and repoint the v2 code that reads the roadmap at run time (`openspec-kit2/bin/check-records.mjs:374`, `openspec-kit2/bin/test-env.mjs:27`). Verify: `tests/roadmap-organization.test.mjs` and `check-all.mjs` pass, `roadmaps/` holds only `archive/` (and any README), and a link check over active files finds no broken link into `roadmaps/`.
 
 ## 8. Full rehearsal
 
 - [ ] 8.1 In a throwaway clone of the branch tip: run v1's practice archive, then `cutover-swap.mjs --write-expect swap/expect.json`. Verify: `swap/expect.json` is recorded, and the output tree hash is in `evidence.md`.
 - [ ] 8.2 In that swapped clone: run `check-all.mjs`, `node scripts/pre-integration-check.mjs`, `./osgk agents-block check` and one fresh Pi load of the extension. Verify: each result in `evidence.md`.
 - [ ] 8.3 In the clone, integrate the swapped tip into its own `main` with the primary checkout's v1 `./osgk integrate --local-only`, then fast-forward the clone's primary checkout and run 8.2's checks there. Verify: evidence of each step.
-- [ ] 8.4 In the clone, revert the change's merge and a stand-in roadmap-lane merge in order, then run v1's fast tier (`./osgk-test`, targeted). Verify: the tier passes.
+- [ ] 8.4 In the clone, revert the change's merge, then run v1's fast tier (`./osgk-test`, targeted). Verify: the tier passes and `.openspec-kit/distribution.txt` is back.
 
 ## Workflow follow-up
 
 - Change Review under v1 (Fable 5.2 low).
-- The roadmap and packet lane under v1 (D7): archive the four roadmaps, disposition the nine packets and update their links; integrated before completion.
-- Change Complete under v1 with the swap as the last commit (D1), on the owner's yes; `--expect swap/expect.json`; integration from the main checkout.
+- Change Complete under v1 with the swap as the last commit (D1), on the owner's yes; `--expect swap/expect.json`; integration from the main checkout; v1's roadmap status and after-merge Roadmap Develop steps skipped under D7.
 - Cutover (D3), on the owner's yes: fast-forward, cleanup, checks, `v1-final` tag.
 - v2's first act: write the approved ideas to the `ideas` branch, on the owner's yes.
 - Under v2: the guard bulk-rewrite-commands change, the quality read, and the owner's go or no-go (no-go: D7's way back).

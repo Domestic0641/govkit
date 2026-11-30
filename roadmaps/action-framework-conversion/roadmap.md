@@ -593,10 +593,10 @@ where the two meet.
   - today's `AGENTS.md` block and Pi extension, as the baseline the focus
     design replaces;
   - the improvement packets
-    [`add-bounded-cheap-classifier`](../../improvements/features/add-bounded-cheap-classifier/)
+    [`add-bounded-cheap-classifier`](../../improvements/archive/2026-11-30-add-bounded-cheap-classifier/)
     (read only to confirm that the reserve reminder, a static line from the
     label, needs no classifier) and
-    [`guard-bulk-rewrite-commands`](../../improvements/features/guard-bulk-rewrite-commands/)
+    [`guard-bulk-rewrite-commands`](../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/)
     (a v1 guard, consistent with "no tool guard" in v2), read as inputs and
     left in place.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
@@ -734,10 +734,10 @@ where the two meet.
   - the current kit's `session-handoff` helper, planner and executor labels,
     work sessions and work returns, as the baseline the launches must match;
   - the improvement packets
-    [`title-close-and-resume-job-workers`](../../improvements/features/title-close-and-resume-job-workers/),
-    [`kit-work-return-across-worktrees`](../../improvements/bugs/kit-work-return-across-worktrees/)
+    [`title-close-and-resume-job-workers`](../../improvements/archive/2026-11-30-title-close-and-resume-job-workers/),
+    [`kit-work-return-across-worktrees`](../../improvements/archive/2026-11-21-kit-work-return-across-worktrees/)
     and
-    [`optimize-harness-context-compaction`](../../improvements/features/optimize-harness-context-compaction/)
+    [`optimize-harness-context-compaction`](../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
     (the planner session is long-lived), read as inputs and left in place;
   - held item H-L1 in `workspace/drafts/routing.mapping.md` and A6a's
     cleanup moments (`routing.follow-up-outcomes` › "Cleanup"), with

@@ -50,7 +50,7 @@ Change Review runs on a branch where v1 is still whole. After review accepts
 the change:
 
 1. v1's completion archives the change, which also syncs the specs and
-   retires the 15 capabilities.
+   retires 12 capabilities by delta; the swap deletes the other 3 (D6).
 2. On the owner's yes, the completion worker runs
    `scripts/cutover-swap.mjs` in the change worktree and commits its result
    as the completion tip.
@@ -73,8 +73,10 @@ does the following, in order:
 
 1. removes every path that v1's `.openspec-kit/distribution.txt` lists, plus
    `osgk.cmd`, `.pi/extensions/osgk.ts`, the listed v1-only tests
-   (D10) and the v1-only scripts (`confirm-frame-*`,
-   `replay-completion-stops.mjs`, `live-check-setup.mjs`);
+   (D10), the v1-only scripts (`confirm-frame-*`,
+   `replay-completion-stops.mjs`, `live-check-setup.mjs`) and the spec
+   folders `openspec/specs/governed-work/`, `change-initiation/` and
+   `plan-review/` (D6);
 2. runs `git mv openspec-kit2 .openspec-kit`;
 3. applies the reviewed list of path substitutions (D11) to the files that
    list names;
@@ -158,7 +160,7 @@ completion marker. It runs inside this repository's integration check.
 - `bin/lib/rehearsal.mjs:113` keys on `.openspec-kit/docs/generated/`. That
   folder doesn't exist in v2, so the rule stays and matches nothing.
 
-### D6. Specs: retire 15, rewrite 3, add 2, keep 11
+### D6. Specs: retire 15 (12 by delta, 3 by the swap), rewrite 3, add 2, keep 11
 
 - The workflows are normative in `framework.md` (capability
   `governance-framework`). A requirement-by-requirement copy would be a
@@ -168,41 +170,45 @@ completion marker. It runs inside this repository's integration check.
   capability. The three rewritten capabilities append their hand-written
   ADDED section from `discovery/added/`.
 - The change's `.openspec.yaml` sets `retire_capabilities: true`.
-- Task 1.3 runs v1's archive rehearsal with the flag on a practice copy
-  before anything depends on it.
+- `governed-work`, `change-initiation` and `plan-review` hold text outside
+  any requirement block: paragraphs after a scenario, and one wrapped line
+  that the parser does not attach to its requirement. OpenSpec 1.14.1
+  refuses to retire such a spec, because deleting it would drop text the
+  merge cannot account for. This was found by Plan Review round 1's practice
+  archive, and each of the 18 capabilities was then archived alone in a
+  throwaway copy: these three failed and the other 15 passed. So no delta
+  is written for these three; the swap script deletes their folders. The
+  lost text is v1's, and it stays readable at `v1-final`.
+- Plan Review's practice archive already shows the result for the 15 by
+  delta. Task 1.3 repeats it in the throwaway clone used for task 1.4.
 - The kept 11 name only commands that v2 keeps under the same names
   (`integrate`, `integrate-paths`, `branch-cleanup`, `integration-check`) and
   `osgk-test`. Task 6.4 confirms each against v2.
 
-### D7. Roadmaps and packets close in one separate lane before completion
+### D7. The change archives the roadmaps itself (owner's waiver)
 
-v1 forbids roadmap bytes in a change, and the packet standard requires link
-updates with a disposition. v1's after-merge Roadmap Develop step cannot run
-once v1 is gone.
+The owner waived v1's rule against roadmap bytes in a change ("I authorize
+this change to edit roadmap files . As a waiver .", 2026-11-30). So:
 
-1. After the owner approves the strategy (task 7.5) and Change Review
-   accepts, one Roadmap Develop lane runs under v1 from the primary checkout,
-   using the closing notes in `strategy/closing-notes/`. It:
-   - archives four roadmaps, each with a closing note:
-     - `action-framework`, pointing to the idea drafts;
-     - `action-framework-conversion`, all done;
-     - `owner-configured-models-toward-automated-lifecycle-handoffs`, cut;
-     - `test-suite-standards`, cut;
-   - moves the nine packets intact to `improvements/archive/<lane date>-<slug>/`,
-     each with a `disposition.md`, with the results in the proposal's packet
-     scan;
-   - updates the 13 roadmap links to the packets in the same commit.
-2. That lane is integrated before the change.
-3. In completion, v1's after-merge strategy step is skipped as the owner's
-   exception.
+- **In this planning checkpoint:** the nine packets are dispositioned and
+  the roadmap links to them are updated (proposal, packet scan).
+- **Task 7.6, after the owner approves the strategy (7.5):** the change
+  moves the four roadmaps to `roadmaps/archive/2026-11-30-<name>/` (or the
+  date of that task), each with its closing note from
+  `strategy/closing-notes/`, and updates the links into them from files
+  that stay active:
+  - `action-framework`: item C7b is marked done there, with a pointer to
+    the idea drafts;
+  - `action-framework-conversion`: all done;
+  - `owner-configured-models-toward-automated-lifecycle-handoffs`: cut;
+  - `test-suite-standards`: cut.
+- **At completion:** v1's roadmap step finds no active origin roadmap. Its
+  origin-item status write and its after-merge Roadmap Develop step are
+  skipped, recorded as covered by this waiver and by D1's exception.
 
-**Way back:**
-
-1. Revert the change's merge, then the roadmap lane's merge, in that order.
-2. Leave the `ideas` branch as it is, since v1 does not read it.
-3. Run v1's fast tier.
-
-This is rehearsed in task 8.4.
+**Way back:** revert the change's merge and run v1's fast tier. The `ideas`
+branch is left as it is, since v1 does not read it. This is rehearsed in
+task 8.4.
 
 ### D8. Strategy conversion
 
@@ -303,12 +309,10 @@ whether it fails.
 
 ## Evidence and acceptance plan
 
-Acceptance needs all of the following, recorded in `evidence.md`:
-
-- groups 1 to 8 done, each with the evidence that its task names;
-- `openspec validate governed-cutover --strict` passing;
-- the full rehearsal (group 8) passing, including the revert;
-- the owner's approval of the strategy drafts (task 7.5).
+The labelled obligations are in the proposal's Evidence and Acceptance
+Plan (Automated Evidence 1 to 6, Human Acceptance 1 to 3). This section
+adds the test-retention account and the surfaces that shape agent
+behaviour.
 
 **Tests kept or added.** One new test, `tests/cutover-swap.test.mjs`, runs
 on a small fixture and is cheap. The new checks for the installer, the
@@ -352,15 +356,23 @@ with a revert on no-go.
 - **[Loss of history]** → Nothing archived is rewritten, and `v1-final`
   keeps v1 readable.
 
+- **[v1's completion stops because the origin roadmap has moved]** →
+  Change Complete's roadmap step reads `roadmaps/action-framework/roadmap.md`
+  at the default tip, and the archive rehearsal takes `--roadmap-file`. Task
+  1.4's clone rehearses completion after a stand-in roadmap move. If the
+  tooling refuses rather than recording a no-op, the run stops for Change
+  Update. Moving the roadmaps at the swap instead is the candidate fix.
+- **[v2 code reads the active roadmap]** → `check-records.mjs` and
+  `test-env.mjs` are repointed in task 7.6.
+
 ## Migration Plan
 
 1. Execute task groups 1 to 8 on the branch under v1.
 2. Run Change Review under v1.
-3. Run the roadmap and packet lane (D7).
-4. Run Change Complete with the swap (D1).
-5. Cutover (D3).
-6. v2's first act: write the ideas (D8).
-7. After that, under v2: the guard bulk-rewrite-commands change, the quality
+3. Run Change Complete with the swap (D1).
+4. Cutover (D3).
+5. v2's first act: write the ideas (D8).
+6. After that, under v2: the guard bulk-rewrite-commands change, the quality
    read, and the owner's go or no-go.
 
 **Rollback:** follow D7's way back.

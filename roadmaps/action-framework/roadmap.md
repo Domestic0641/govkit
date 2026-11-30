@@ -477,7 +477,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
     needs it. L states how it meets or replaces the interim test-run
     budget in `docs/testing.md`, including its rule against "best of N".
     The packet
-    [live-check-design-lessons](../../improvements/features/live-check-design-lessons/)
+    [live-check-design-lessons](../../improvements/archive/2026-11-30-live-check-design-lessons/)
     is the main input; its disposition is decided when L is planned.
 - **Evidence:** K3's records show 33 distinct live-test pitfalls. Among
   them: 41 of 100 focused runs did not reach the situation under test;
@@ -2784,7 +2784,7 @@ work")
     (two projects with the same idea name no longer block each other);
     the stale "Edit in the browser" line in `framework.md` removed; the
     packet
-    [persist-isolated-review-results](../../improvements/bugs/persist-isolated-review-results/)
+    [persist-isolated-review-results](../../improvements/archive/2026-11-30-persist-isolated-review-results/)
     closed with its trace, since v1's review helper retires. Dropped by
     the owner on 2026-11-30: raising the 32 and 64 MB Git output limits
     (the one failure came from 112 MB of committed test logs, already
@@ -2821,7 +2821,7 @@ work")
   - **The strategy moves to v2, approved by the owner:** this roadmap
     becomes one v2 idea with one objective and one sequence (owner,
     2026-11-30: "one idea per roadmap"): L, which takes in the packet
-    [live-check-design-lessons](../../improvements/features/live-check-design-lessons/),
+    [live-check-design-lessons](../../improvements/archive/2026-11-30-live-check-design-lessons/),
     O1, O2, H, V and O3. If v2 cannot hold a broad strategic objective
     with one sequence, that is a defect fixed in this change. The
     `action-framework-conversion` roadmap, all done, is archived. The
@@ -2830,9 +2830,9 @@ work")
     replaced by O3, and the
     [test-suite standards roadmap](../test-suite-standards/roadmap.md);
     both are closed with their trace. The packets
-    [guard-bulk-rewrite-commands](../../improvements/features/guard-bulk-rewrite-commands/),
-    [domain-packs](../../improvements/features/domain-packs/) and
-    [optimize-harness-context-compaction](../../improvements/features/optimize-harness-context-compaction/)
+    [guard-bulk-rewrite-commands](../../improvements/archive/2026-11-30-guard-bulk-rewrite-commands/),
+    [domain-packs](../../improvements/archive/2026-11-30-domain-packs/) and
+    [optimize-harness-context-compaction](../../improvements/archive/2026-11-30-optimize-harness-context-compaction/)
     become ideas; the other packets are closed with their trace. The
     converted strategy gets an in-depth review against the originals,
     every original item accounted for, and the owner approves it before

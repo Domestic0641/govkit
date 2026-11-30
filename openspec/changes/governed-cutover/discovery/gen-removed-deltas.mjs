@@ -6,8 +6,11 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 const CHANGE = 'openspec/changes/governed-cutover';
 const RETIRED = ['agent-action-runtime', 'governance-action-qualification', 'roadmap-development', 'improvement-reporting',
-  'governed-work', 'change-initiation', 'change-execution', 'change-review', 'change-update', 'change-completion',
-  'plan-review', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade'];
+  'change-execution', 'change-review', 'change-update', 'change-completion', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade'];
+// governed-work, change-initiation and plan-review are not retired by delta: each holds text outside any
+// requirement block that OpenSpec 1.14.1 refuses to drop on archive (Plan Review round 1). The swap script
+// deletes those three folders instead (design D2, D6).
+const SWAP_DELETED = ['governed-work', 'change-initiation', 'plan-review'];
 const REWRITTEN = ['distribution-boundary', 'toolkit-installation', 'openspec-runtime-integration'];
 const MIGRATION = '`.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.';
 const counts = {};
@@ -29,4 +32,5 @@ for (const cap of [...RETIRED, ...REWRITTEN]) {
   writeFileSync(join(CHANGE, 'specs', cap, 'spec.md'), out);
   counts[cap] = names.length;
 }
+for (const cap of SWAP_DELETED) if (existsSync(join(CHANGE, 'specs', cap))) throw Error(`remove ${CHANGE}/specs/${cap}: it is deleted by the swap`);
 console.log(JSON.stringify(counts));

@@ -388,7 +388,7 @@ Every part:
   before integration) are unchanged and stay full in every project. Change
   Review stays read-only and gains no test run. What the full run
   contains stays with each project; general selection stays with the
-  [`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
+  [`area-based-test-selection`](../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
   improvement, which this item does not use.
 - **Risk accepted:** a break outside what Execute tested is found at
   Change Complete instead of at Execute. Complete already routes a failing
@@ -503,7 +503,7 @@ first candidate because the repository is on GitHub.
 Added only when measurements show a need: a budget command,
 plan-template fields and review checks. The host lock moved to Item 3e on
 2026-11-16 once the overlap failures above showed the need. The
-[`area-based-test-selection`](../../improvements/features/area-based-test-selection/improvement.md)
+[`area-based-test-selection`](../../improvements/archive/2026-11-30-area-based-test-selection/improvement.md)
 improvement is decided after Item 3e's re-measurement and Item 5a's
 numbers, leaning towards running the whole change lane if it fits 120 s. Ideas beyond the host lock are listed under
 [Host lock: future ideas](#host-lock-future-ideas-not-scheduled).
