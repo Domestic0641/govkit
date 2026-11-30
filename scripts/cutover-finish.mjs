@@ -2,15 +2,16 @@
 // The cutover moment (change governed-cutover, design D3). Run once, in the MAIN checkout, after `cutover-complete.mjs` succeeded and on
 // the owner's yes:
 //   node scripts/cutover-finish.mjs --operation-id <id> [--caller <session id>] [--state-dir <folder>] [--paseo <command>]
-// Steps, each stopping at the first failure: (1) refuse when another Paseo session has its folder in this checkout, or the checkout has
-// uncommitted changes, or it is not on the default branch; (2) `git merge --ff-only` to the fetched default branch; (3) remove v1's ignored
+// Steps, each stopping at the first failure: (1) refuse when another Paseo session has its folder in this checkout (a leading `~/` in a
+// session's folder is the home folder, as the kit's session adapter reads it; a folder that cannot be placed is a refusal), or the checkout
+// has uncommitted changes, or it is not on the default branch; (2) `git merge --ff-only` to the fetched default branch; (3) remove v1's ignored
 // leftovers (`.openspec-kit/runtime/node_modules/`, `.openspec-kit/.phase-session.json`) and refuse if other ignored files remain under
 // `.openspec-kit/`; (4) `./osgk agents-block check`, and the tag `v1-final` exists locally and on the remote at the same commit;
 // (5) append the result under `finish` to the completion command's result file. Exit: 0 done; 1 stopped; 2 bad usage.
 import {spawnSync} from 'node:child_process';
 import {existsSync, readFileSync, realpathSync, rmSync, mkdirSync, writeFileSync} from 'node:fs';
 import {homedir} from 'node:os';
-import {join, resolve} from 'node:path';
+import {isAbsolute, join, resolve} from 'node:path';
 
 const usage = m => { console.error(`cutover-finish: ${m}\nusage: node scripts/cutover-finish.mjs --operation-id <id> [--caller <session id>] [--state-dir <dir>] [--paseo <command>]`); process.exit(2); };
 const opts = {paseo: 'paseo'};
@@ -48,8 +49,17 @@ try {
   const ls = run(opts.paseo, ['ls', '-g', '--json']);
   if (!ls.ok) stop(step, `Paseo sessions could not be listed (${opts.paseo} ls exit ${ls.status ?? ls.error?.code}); no session check, no change`);
   let agents; try { agents = JSON.parse(ls.out); } catch { stop(step, 'Paseo listed no JSON'); }
-  const inside = f => { try { const r = realpathSync(f); return r === root || r.startsWith(root + '/'); } catch { return false; } };
-  const others = agents.filter(a => a.id !== opts.caller && a.cwd && inside(a.cwd) && !['closed', 'archived'].includes(a.status));
+  // A session's folder as the kit's session adapter reads it: a leading `~/` is the home folder. A folder that cannot be placed (no folder,
+  // not absolute after that) is a refusal, never a pass; an absolute folder that no longer exists is compared as written.
+  const live = agents.filter(a => a.id !== opts.caller && !['closed', 'archived'].includes(a.status));
+  const place = f => {
+    const x = typeof f === 'string' ? f.replace(/^~(?=\/|$)/, homedir()) : '';
+    if (!x || !isAbsolute(x)) return null;
+    try { return realpathSync(x); } catch { return resolve(x); }
+  };
+  const unplaced = live.filter(a => place(a.cwd) === null);
+  if (unplaced.length) stop(step, `a session's folder could not be placed, so the check cannot tell whether it is in the main checkout: ${unplaced.map(a => `${a.id} (${a.cwd ?? 'no folder'})`).join(', ')}; close it or fix its folder, then run again`);
+  const others = live.filter(a => { const r = place(a.cwd); return r === root || r.startsWith(root + '/'); });
   if (others.length) stop(step, `other sessions have their folder in the main checkout: ${others.map(a => `${a.id} (${a.status ?? 'open'})`).join(', ')}`);
   record(step, 'passed', {branch, sessionsChecked: agents.length, caller: opts.caller});
 

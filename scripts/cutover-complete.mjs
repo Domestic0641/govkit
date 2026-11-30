@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // The cutover's completion command (change governed-cutover, design D1 step 3). Run once, from the root of the change worktree after
 // v1's archive, as the completion worker's last act:
-//   node scripts/cutover-complete.mjs --expect swap/expect.json [--staged <swap/files>] [--local-only] [--main <checkout>]
+//   node scripts/cutover-complete.mjs [--expect <swap/expect.json>] [--staged <swap/files>] [--local-only] [--main <checkout>]
 //        [--operation-id <id>] [--state-dir <folder>] [--swap-script <file>]
+// --expect and --staged are found in the archived change folder (`openspec/changes/archive/<date>-governed-cutover/swap/`) when not given,
+// else in the active change folder.
 // Steps, each stopping the command at the first failure: (1) preflight: clean tree, a branch, the main checkout's origin default branch
 // read and the branch built on it; (2) the swap (`cutover-swap.mjs --expect`), committed as the tip with the trailer `Cutover-swap:`;
 // (3) the main checkout's `./osgk integration-check run --ref <tip>`; (4) its `./osgk integrate-paths`; (5) the tag `v1-final` on the
@@ -21,7 +23,7 @@ import {dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const TAG = 'v1-final';
-const usage = m => { console.error(`cutover-complete: ${m}\nusage: node scripts/cutover-complete.mjs --expect <file> [--staged <dir>] [--local-only] [--main <checkout>] [--operation-id <id>] [--state-dir <dir>] [--swap-script <file>]`); process.exit(2); };
+const usage = m => { console.error(`cutover-complete: ${m}\nusage: node scripts/cutover-complete.mjs [--expect <file>] [--staged <dir>] [--local-only] [--main <checkout>] [--operation-id <id>] [--state-dir <dir>] [--swap-script <file>]`); process.exit(2); };
 const opts = {localOnly: false};
 const FLAGS = {'--expect': 'expect', '--staged': 'staged', '--main': 'main', '--operation-id': 'operationId', '--state-dir': 'stateDir', '--swap-script': 'swapScript'};
 const argv = process.argv.slice(2);
@@ -30,7 +32,6 @@ for (let i = 0; i < argv.length; i++) {
   else if (FLAGS[argv[i]]) { const v = argv[++i]; if (!v || v.startsWith('--')) usage(`${argv[i - 1]} needs a value`); opts[FLAGS[argv[i - 1]]] = v; }
   else usage(`unknown argument ${argv[i]}`);
 }
-if (!opts.expect) usage('--expect <file> is required');
 if (opts.operationId && !/^[A-Za-z0-9._-]+$/.test(opts.operationId)) usage('--operation-id may hold only letters, digits, . _ -');
 
 const cwd = process.cwd();
@@ -42,6 +43,27 @@ const record = (step, status, detail = {}) => { result.steps.push({step, status,
 const save = () => { mkdirSync(stateDir, {recursive: true}); writeFileSync(resultFile, JSON.stringify(result, null, 2) + '\n'); };
 class Stop extends Error {}
 const stop = (step, why) => { throw Object.assign(new Stop(why), {step}); };
+// A file of the change's swap folder: the one archived change folder when it holds it, else the active change folder.
+const swapFile = rel => {
+  const archive = 'openspec/changes/archive';
+  const found = existsSync(archive) ? readdirSync(archive).filter(n => n.endsWith('-governed-cutover')).map(n => `${archive}/${n}/swap/${rel}`).filter(existsSync) : [];
+  return found.length === 1 ? found[0] : `openspec/changes/governed-cutover/swap/${rel}`;
+};
+// What to do by hand after a stop at each step (the worktree is already swapped, so no v1 session can take another turn).
+const recovery = (step, r) => {
+  const back = r.preSwap ? `git reset --hard ${r.preSwap}` : 'git reset --hard HEAD~1 (when the swap was committed) or git reset --hard HEAD';
+  const ahead = `${r.defaultBranch ?? 'main'}`;
+  const published = `git ls-remote origin refs/heads/${ahead}: when it prints ${r.merge ?? 'the merge'}, the merge is published; run git push origin refs/tags/${TAG}, then cutover-finish.mjs --operation-id ${r.operationId} in the main checkout. When it prints ${r.defaultTip ?? 'the old tip'}, nothing was published: ${back}, then run this command again`;
+  return {
+    preflight: 'nothing was changed; fix the named condition and run this command again',
+    swap: `the tree may be partly changed: git reset --hard HEAD, fix the named input (a changed input means the rehearsal is rerun and swap/expect.json rewritten, which only the planner does), then run this command again`,
+    'integration-check': `nothing is published; the swap commit stays on the branch. To try again: ${back}, then run this command again`,
+    'integrate-paths': `nothing is published; the swap commit stays on the branch. To try again: ${back}, then run this command again`,
+    tag: `nothing is published; the swap commit stays on the branch. To try again: ${back}, then run this command again`,
+    integrate: `publication may or may not have happened. Read ${published}`,
+    'tag-push': `the merge is published but the tag is not on the remote: git push origin refs/tags/${TAG}, then cutover-finish.mjs --operation-id ${r.operationId} in the main checkout`,
+  }[step] ?? 'read the reason above; nothing further is changed by this command';
+};
 
 const run = (cmd, args, at = cwd) => { const r = spawnSync(cmd, args, {cwd: at, encoding: 'utf8', maxBuffer: 1 << 28}); return {ok: r.status === 0, out: (r.stdout ?? '').trim(), err: (r.stderr ?? '').trim(), status: r.status}; };
 const git = (args, at = cwd) => run('git', args, at);
@@ -73,14 +95,11 @@ try {
   record(step, 'passed', {branch, defaultBranch, defaultTip: T, main});
 
   // 2. the swap, committed as the tip
-  let staged = opts.staged;
-  if (!staged) {
-    const archive = 'openspec/changes/archive';
-    const found = existsSync(archive) ? readdirSync(archive).filter(n => n.endsWith('-governed-cutover')).map(n => `${archive}/${n}/swap/files`).filter(existsSync) : [];
-    staged = found.length === 1 ? found[0] : 'openspec/changes/governed-cutover/swap/files';
-  }
+  const staged = opts.staged ?? swapFile('files');
   const swapScript = opts.swapScript ?? 'scripts/cutover-swap.mjs';
-  const sw = run(process.execPath, [swapScript, '--staged', staged, '--expect', opts.expect]);
+  result.preSwap = mustGit(step, ['rev-parse', 'HEAD']);
+  const expectFile = opts.expect ?? swapFile('expect.json');
+  const sw = run(process.execPath, [swapScript, '--staged', staged, '--expect', expectFile]);
   if (!sw.ok) stop('swap', `the swap refused or failed (exit ${sw.status}): ${(sw.err || sw.out).slice(0, 600)}${sw.status === 1 ? ' (a failure after the move can leave a partly changed tree: git reset --hard HEAD)' : ''}`);
   const swapOut = json('swap', sw, 'the swap');
   const commit = git(['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-q', '--allow-empty', '-m', `complete: governed-cutover swap to the v2 kit\n\n${swapOut.trailer}`]);
@@ -117,10 +136,13 @@ try {
   } else {
     const args = ['integrate', '--branch', branch, '--tip', tip, '--base', T, '--expected-default', T, ...ip.paths.flatMap(p => ['--path', p]), '--target', main, '--json'];
     const it = json('integrate', run('./osgk', args, main), 'integrate');
-    if (it.status !== 'integrated' || it.publication !== 'verified') stop('integrate', `status ${it.status}, publication ${it.publication}: ${it.reason ?? ''}${it.recoverableWorktree ? ` (recoverable worktree ${it.recoverableWorktree})` : ''}`);
+    if (it.publication !== 'verified' || !it.mergeTip) stop('integrate', `status ${it.status}, publication ${it.publication}: ${it.reason ?? ''}${it.recoverableWorktree ? ` (recoverable worktree ${it.recoverableWorktree})` : ''}`);
     merge = it.mergeTip;
+    result.merge = merge;
     result.cleanup = it.cleanup ?? null;
-    record('integrate', 'passed', {mode: 'osgk integrate', merge, changedPaths: it.changedPaths?.length ?? null, cleanup: it.cleanup?.status ?? null});
+    // A verified publication is published whatever `integrate` says about cleanup or the caller's checkout.
+    if (it.status !== 'integrated') result.notes = [...(result.notes ?? []), `integrate reported ${it.status} after a verified publication (${it.reason ?? 'no reason'}); cleanup ${it.cleanup?.status ?? 'unreported'}. The merge is published, so the tag is pushed and the result stays done.`];
+    record('integrate', 'passed', {mode: 'osgk integrate', merge, integrateStatus: it.status, changedPaths: it.changedPaths?.length ?? null, cleanup: it.cleanup?.status ?? null});
   }
   result.merge = merge;
   mustGit('tag-push', ['push', remote, `refs/tags/${TAG}`]);
@@ -138,11 +160,11 @@ try {
   result.status = 'done';
 } catch (e) {
   if (!(e instanceof Stop)) throw e;
-  result.stoppedAt = e.step; result.reason = e.message;
+  result.stoppedAt = e.step; result.reason = e.message; result.recovery = recovery(e.step, result);
   record(e.step, 'failed', {reason: e.message});
 }
 result.finishedAt = new Date().toISOString();
 save();
 console.log(JSON.stringify({...result, resultFile}, null, 2));
-if (result.status !== 'done') console.error(`cutover-complete (stop): ${result.stoppedAt}: ${result.reason}\nresult: ${resultFile}`);
+if (result.status !== 'done') console.error(`cutover-complete (stop): ${result.stoppedAt}: ${result.reason}\nrecovery: ${result.recovery}\nresult: ${resultFile}`);
 process.exit(result.status === 'done' ? 0 : 1);

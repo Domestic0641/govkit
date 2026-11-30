@@ -142,7 +142,7 @@ if (process.env.OSGK_STUB_LOG) appendFileSync(process.env.OSGK_STUB_LOG, a.join(
 const say = o => console.log(JSON.stringify(o));
 if (a[0] === 'integration-check') { const ok = process.env.OSGK_STUB_IC !== 'fail'; say({'integration-check': {status: ok ? 'pass' : 'fail', treeId: 't', reason: ok ? null : 'declared command failed', outputTail: 'boom'}}); process.exit(ok ? 0 : 1); }
 if (a[0] === 'integrate-paths') say({status: 'ok', paths: ['swapped.txt']});
-else if (a[0] === 'integrate') say({status: 'integrated', publication: 'verified', mergeTip: 'm', changedPaths: ['swapped.txt'], cleanup: {status: 'assessed'}});
+else if (a[0] === 'integrate') { const p = process.env.OSGK_STUB_INTEGRATE === 'partial'; say({status: p ? 'partial' : 'integrated', publication: process.env.OSGK_STUB_INTEGRATE === 'unverified' ? 'uncertain' : 'verified', reason: p ? 'publication verified; cleanup incomplete' : undefined, mergeTip: 'm', changedPaths: ['swapped.txt'], cleanup: {status: p ? 'stopped' : 'assessed'}}); }
 else if (a[0] === 'agents-block') process.exit(process.env.OSGK_STUB_AB === 'fail' ? 1 : 0);
 else process.exit(3);
 `;
@@ -245,13 +245,76 @@ test('cutover-complete refuses bad arguments (exit 2) and the main checkout (exi
   const r = rig();
   try {
     const bare = args => spawnSync(process.execPath, [complete, ...args], {cwd: r.wt, encoding: 'utf8', env: env(r)});
-    assert.equal(bare([]).status, 2);
+    assert.equal(bare(['stray']).status, 2);
     assert.equal(bare(['--expect']).status, 2);
     assert.equal(bare(['--expect', 'e.json', '--nope']).status, 2);
     assert.equal(bare(['--expect', 'e.json', '--operation-id', '../x']).status, 2);
     const inMain = spawnSync(process.execPath, [complete, '--expect', 'expect.json', '--state-dir', r.state, '--operation-id', 'op2'], {cwd: r.primary, encoding: 'utf8', env: env(r)});
     assert.equal(inMain.status, 1);
     assert.match(inMain.stderr, /main checkout/);
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+});
+
+test('cutover-complete counts a verified publication as published even when integrate says partial: the tag is pushed, the cleanup recorded, the result done', () => {
+  const r = rig();
+  try {
+    const out = doComplete(r, [], {OSGK_STUB_INTEGRATE: 'partial'});
+    assert.equal(out.status, 0, out.stderr + out.stdout);
+    const res = resultOf(r);
+    assert.equal(res.status, 'done');
+    assert.equal(res.merge, 'm');
+    assert.equal(res.cleanup.status, 'stopped');
+    assert.equal(res.steps.find(s => s.step === 'integrate').integrateStatus, 'partial');
+    assert.match(res.notes[0], /partial after a verified publication/);
+    assert.equal(tagsOf(r), 'v1-final', 'the tag is pushed');
+    assert.ok(res.steps.some(s => s.step === 'tag-push' && s.status === 'passed'));
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+});
+
+test('cutover-complete stops on an unverified publication and prints the manual recovery for each step it can stop at', () => {
+  const r = rig();
+  try {
+    const out = doComplete(r, [], {OSGK_STUB_INTEGRATE: 'unverified'});
+    assert.equal(out.status, 1);
+    const res = resultOf(r);
+    assert.equal(res.stoppedAt, 'integrate');
+    assert.match(res.recovery, /git ls-remote origin refs\/heads\/main/);
+    assert.match(out.stderr, /recovery: publication may or may not have happened/);
+    assert.equal(tagsOf(r), '', 'no tag is pushed');
+  } finally { rmSync(r.root, {recursive: true, force: true}); }
+  for (const [name, e, setup, at, want] of [
+    ['preflight', {}, r => put(r.wt, 'stray.txt', 'x'), 'preflight', /nothing was changed/],
+    ['swap', {}, r => rmSync(join(r.wt, 'expect.json')) || git(r.wt, 'commit', '-qam', 'x'), 'swap', /git reset --hard HEAD/],
+    ['integration-check', {OSGK_STUB_IC: 'fail'}, () => {}, 'integration-check', /git reset --hard [0-9a-f]{40}/],
+  ]) {
+    const r2 = rig();
+    try {
+      setup(r2);
+      const o = doComplete(r2, ['--local-only'], e);
+      assert.equal(o.status, 1, name);
+      assert.equal(resultOf(r2).stoppedAt, at, name);
+      assert.match(resultOf(r2).recovery, want, name);
+      assert.match(o.stderr, /^recovery: /m, name);
+    } finally { rmSync(r2.root, {recursive: true, force: true}); }
+  }
+});
+
+test('cutover-complete finds --expect and --staged in the archived change folder, as it finds --staged', () => {
+  const r = rig();
+  try {
+    const arch = 'openspec/changes/archive/2026-11-30-governed-cutover/swap';
+    put(r.wt, `${arch}/expect.json`, '{}\n'); put(r.wt, `${arch}/files/README.md`, 'staged\n');
+    git(r.wt, 'add', '-A'); git(r.wt, 'commit', '-q', '-m', 'archive');
+    const o = spawnSync(process.execPath, [complete, '--swap-script', 'scripts/fake-swap.mjs', '--main', r.primary, '--state-dir', r.state, '--operation-id', 'op1', '--local-only'], {cwd: r.wt, encoding: 'utf8', env: env(r)});
+    assert.equal(o.status, 0, o.stderr + o.stdout);
+    assert.equal(resultOf(r).status, 'done');
+    // with none to find, the swap refuses naming the active folder's expect file
+    const r2 = rig();
+    try {
+      const o2 = spawnSync(process.execPath, [complete, '--swap-script', 'scripts/fake-swap.mjs', '--main', r2.primary, '--state-dir', r2.state, '--operation-id', 'op1', '--local-only'], {cwd: r2.wt, encoding: 'utf8', env: env(r2)});
+      assert.equal(o2.status, 1);
+      assert.equal(resultOf(r2).stoppedAt, 'swap');
+    } finally { rmSync(r2.root, {recursive: true, force: true}); }
   } finally { rmSync(r.root, {recursive: true, force: true}); }
 });
 
@@ -262,13 +325,24 @@ test('cutover-finish: refuses another session in the main checkout, a dirty chec
     const paseo = join(r.root, 'fake-paseo'), sessions = join(r.root, 'sessions.json');
     writeFileSync(paseo, `#!/bin/sh\ncat ${sessions}\n`); chmodSync(paseo, 0o755);
     const list = a => writeFileSync(sessions, JSON.stringify(a));
-    const fin = (args = []) => spawnSync(process.execPath, [finish, '--operation-id', 'op1', '--state-dir', r.state, '--paseo', paseo, '--caller', 'me', ...args], {cwd: r.primary, encoding: 'utf8', env: env(r)});
+    const fin = (args = [], e = {}) => spawnSync(process.execPath, [finish, '--operation-id', 'op1', '--state-dir', r.state, '--paseo', paseo, '--caller', 'me', ...args], {cwd: r.primary, encoding: 'utf8', env: env(r, e)});
     const head = () => git(r.primary, 'rev-parse', 'HEAD').trim();
     const v1Head = head();
     list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'other', cwd: r.primary, status: 'idle'}, {id: 'wt', cwd: r.wt, status: 'idle'}, {id: 'old', cwd: r.primary, status: 'closed'}]);
     let o = fin();
     assert.equal(o.status, 1); assert.match(o.stderr, /other sessions.*other \(idle\)/); assert.ok(!/wt \(/.test(o.stderr) && !/old \(/.test(o.stderr));
     assert.equal(head(), v1Head, 'refused before any change');
+    // a folder reported with a leading `~/` is expanded as the adapter does: the main checkout, under the home folder, is found
+    // (the home folder is the rig's root for this run, so `~/primary` is the main checkout)
+    list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'tilde', cwd: '~/primary', status: 'idle'}]);
+    o = fin([], {HOME: r.root}); assert.equal(o.status, 1); assert.match(o.stderr, /other sessions.*tilde \(idle\)/); assert.equal(head(), v1Head, 'refused before any change');
+    // a live session whose folder cannot be placed refuses; closed ones and the caller do not count; a gone absolute folder elsewhere is fine
+    list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'rel', cwd: 'relative/dir', status: 'idle'}]);
+    o = fin(); assert.equal(o.status, 1); assert.match(o.stderr, /could not be placed.*rel \(relative\/dir\)/); assert.equal(head(), v1Head, 'refused before any change');
+    list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'nofolder', status: 'idle'}]);
+    o = fin(); assert.equal(o.status, 1); assert.match(o.stderr, /nofolder \(no folder\)/);
+    list([{id: 'me', cwd: r.primary, status: 'running'}, {id: 'gone', cwd: join(r.root, 'deleted-worktree'), status: 'idle'}, {id: 'oldrel', cwd: 'x', status: 'closed'}]);
+    assert.ok(!/placed|other sessions/.test(fin(['--operation-id', 'nope']).stderr), 'a gone absolute folder outside the checkout and a closed session are not refusals');
     list([{id: 'me', cwd: r.primary, status: 'running'}]);
     put(r.primary, 'stray.txt', 'x');
     o = fin(); assert.equal(o.status, 1); assert.match(o.stderr, /uncommitted/);
