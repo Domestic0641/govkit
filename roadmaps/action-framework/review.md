@@ -5,6 +5,59 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## C7b re-cut as one clean break; H and V added; two roadmaps cut (2026-11-30)
+
+- **Source:** the planner session of change `governed-cutover`, at
+  Change Initiate, later the same day as the split below. The owner
+  rejected two kits side by side ("Isn't it better to just have a clean
+  break?"; "We can just revert to V1 if V2 doesn't work"), asked that the
+  roadmaps become one idea each with one objective and one sequence, cut
+  roadmaps and packets, and approved this revision ("Appprve").
+- **Base:** `main` at `02590f829`, published.
+- **Changes in `roadmap.md`:**
+  - C7b and C7c become one item, C7b, "one clean break": v1 removed and
+    v2 renamed to `.openspec-kit/` in one change, the way back being a
+    revert of its merge. The real change, the quality read and the go
+    move to just after the merge. The Git-limit raise and the
+    spec-impact allowance are dropped. The kit-governs-itself rule, the
+    strategy conversion with the owner's approval, and this change's own
+    governance from the main checkout are stated.
+  - New items H (move projects that use v1 onto v2) and V (the first v2
+    release), after O2 and before O3.
+  - The owner-configured models roadmap and the test-suite standards
+    roadmap are cut (O3 replaces the first); their closure happens in
+    C7b. The dropped list after the cutover line, O3's overlap, the
+    cutover conditions, the sequence prose and table, the model table,
+    the dependencies of L, O1, O2 and O3, and Completion follow.
+- **Unchanged:** the cutover decision's outcome and boundaries, the
+  order L, O1, O2, O3, and the planner-count fix. The source-direction
+  history still names the cut roadmap; it is history.
+- **Improvement scan:** the packets kept by the owner (guard bulk
+  rewrite commands, domain packs, context compaction) and the one folded
+  into L (live-check design lessons) are named; the closures are C7b's
+  work. No packet is written here.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Coverage.** Every line of the split C7b and C7c is in the new
+       C7b, except the two dropped fixes and the switch, which a single
+       change no longer needs. The move path for other projects is in H
+       and the release in V. No finding.
+    2. **Owner conditions.** The planner count stays in C7b; the real
+       change and the quality read now come after the merge, as the
+       owner directed. No finding.
+    3. **Dependencies.** L, O1, O2 and O3 depend on C7b; H on C7b; V on
+       H. No finding.
+    4. **Cut roadmaps.** Their files stay until C7b closes them, so links
+       to them still resolve. No finding.
+  - **Stage 2:** Stable.
+- **Validation:** local link check of the changed files, the roadmap
+  organization test, and `git diff --check`.
+
+This record grants no implementation, planning or other lifecycle authority.
+
 ## C7b split at the switch into C7b and C7c (2026-11-30)
 
 - **Source:** the planner session of change `governed-cutover`, at

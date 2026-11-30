@@ -259,7 +259,7 @@ adopts that design.
   the adopted framework text, the templates and the static rule text. The
   checkout holds none of the kit's own design documents, roadmaps, conversion
   workspace or change history. It uses that project's real ideas, plans and
-  changes, replayed there. The kit's own governed work stays on v1 until C7b's switch.
+  changes, replayed there. The kit's own governed work stays on v1 until C7b's merge.
 - **Reuse today's helpers.** Existing kit commands are reused or extended,
   not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
   `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
@@ -374,19 +374,20 @@ adopts that design.
   Acceptance), which replaced the scored v1-versus-v2 comparison the
   owner withdrew in K3 (round 20). No cost premium was measured or
   accepted. The decision carries three conditions:
-  - a quality read against K2's reasons for "do not promote", before
-    v1 retires (at C7c's start);
   - the cross-project planner count fixed in C7b;
-  - one real change on v2 with the real model roles before v1's skills
-    retire (between C7b and C7c);
+  - one real change on v2 with the real model roles, and a quality read
+    against K2's reasons for "do not promote", before the owner's go.
+    On 2026-11-30 the owner moved both to just after C7b's merge, with
+    reverting that merge as the way back ("We can just revert to V1 if
+    V2 doesn't work");
 - every v1 change since the conversion carried into v2 or recorded as
   not carried, up to C7a's comparison (K1 and the principle "Track v1
   until cutover");
 - a migration rule for work in flight.
 
-**After cutover, under the
-[owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
-once it is revised:**
+**Dropped with the owner-configured models roadmap (owner, 2026-11-30:
+cut, "replaced with choosing the model and reasoning level", O3).** A
+dropped item comes back only as a new idea. The items were:
 
 - the escalation ladder and the inbox;
 - the draft's B4 (whether isolated review is worth its cost);
@@ -399,16 +400,14 @@ once it is revised:**
   in the Pi session is built before cutover, in C3a and Sa;
 - moving an active change under a new sequence (register entry AD124).
 
-Until that revision, those items stay recorded in the `osgk-design` draft and
-here.
+They stay recorded in the `osgk-design` draft and here.
 
 **After cutover, on this roadmap (owner, 2026-11-20 and 2026-11-25).**
 Cutover is not delayed to redesign actions already built and proven
-before it. Once C7c is accepted, this roadmap runs its post-cutover
-items in order, L, O1, O2 and O3, built with v2 itself (owner, 2026-11-30:
-L first; O4 folded into O1; O3 parked until O1 and O2 report). At C7c
-they become v2's first sequence. The items under the owner-configured models roadmap
-keep that roadmap's order. No item before cutover builds them, except
+before it. Once C7b is accepted and the owner gives the go, this roadmap runs its
+post-cutover items in order, L, O1, O2, H, V and O3, built with v2 itself (owner, 2026-11-30:
+L first; O4 folded into O1; O3 parked until O1 and O2 report). At C7b
+they become v2's first sequence. No item before cutover builds them, except
 the three step savings that R2b builds (see R2b's "Fixes first") and
 the four savings that C7a pulls forward from O1 (owner, 2026-11-25; see
 C7a's "Fixes, group 2").
@@ -422,7 +421,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
 
 (owner, 2026-11-29 and 2026-11-30)
 
-- **Status:** Proposed. Starts after C7c, before O1.
+- **Status:** Proposed. Starts after C7b and the owner's go, before O1.
 - **Outcome:** live tests of agent behaviour that run efficiently and
   repeatably, give the best evidence for the least money and time, and
   are read and scored reasonably. They prevent the mistakes recorded in
@@ -493,7 +492,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
 - **Why first after cutover:** O1 and O2 each end in a quality read,
   which needs this method; with L inside O1, one change would build the
   apparatus and be judged by it, as happened in K3.
-- **Dependencies:** C7c.
+- **Dependencies:** C7b.
 - **Boundaries:** no kit action or owner stop changes; v1 is not
   changed; the owner approves each batch.
 - **Primary real-use proof:**
@@ -589,7 +588,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
   lowers v2's cost straight away, before O2 changes the actions. No cost
   premium was measured at the owner's cutover decision; O1's own
   measurement is against C7a's v2 run.
-- **Dependencies:** C7c, L; R2b's final deferred list, less what C7a
+- **Dependencies:** C7b, L; R2b's final deferred list, less what C7a
   fixes.
 - **Boundaries:** no action boundary, owner stop, review isolation rule
   or archive format changes. Every card stays within W1's budget.
@@ -666,7 +665,7 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
     ends with a quality read under L, as O1 does.
 - **Why after O1:** it uses O1's bootstrap command and C7a's `--done`
   and `record-header`, and is measured against C7a's and O1's results.
-- **Dependencies:** C7c, O1.
+- **Dependencies:** C7b, O1.
 - **Boundaries:** principles 10, 14 and 15 in
   `openspec-kit2/docs/principles.md` hold: the planner does not implement
   outside the simple-change rule; no OpenSpec file is written before the
@@ -704,11 +703,10 @@ and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
   the executor.
 - **Evidence so far:** C5's Haiku B5 run finished every task of a small,
   fully settled plan, and its misses were gaps in the plan.
-- **Dependencies:** C7c, O1, O2.
-- **Overlap:** the owner-configured models roadmap's item 5 (the
-  escalation ladder) excludes automatic difficulty detection. This item
-  needs that boundary lifted or reconciled; that edit belongs to that
-  roadmap's own Roadmap Develop run.
+- **Dependencies:** C7b, O1, O2.
+- **Overlap:** none left. The owner-configured models roadmap, whose
+  escalation ladder excluded automatic difficulty detection, was cut on
+  2026-11-30 and replaced by this item.
 - **Primary real-use proof:** live delegated units across low- and
   high-stakes tasks choose configured profiles and escalate on bounded
   triggers, without unapproved jumps in tier.
@@ -729,6 +727,35 @@ in `change.propose`) is replaced by O2's `plan.shape`. The former note
 on proportional governance is carried by O2's single owner stop and its
 optional workers; authority stops are never skipped.
 
+### H. Move projects that use v1 onto v2
+
+- **Status:** Proposed. Starts after C7b and the owner's go (owner,
+  2026-11-30: moving other projects is not part of the cutover).
+- **Outcome:** each project that has v1 installed has a stated way to
+  move to v2: a written procedure and a command that refuses while the
+  project has a change in flight, removes v1, installs v2 and lists the
+  project's packets, roadmaps and open sessions for its owner. Each use
+  of v1's session launcher in a project's own code (dagster-etl's
+  controller, skills and spec) moves to v2's session interface or is
+  rebuilt where v2 has no equivalent, such as v1's work identity. The
+  packet title-close-and-resume-job-workers was closed at C7b; its
+  substance belongs here.
+- **Dependencies:** C7b.
+- **Boundaries:** each project moves only on its owner's yes; Windows
+  waits for its own work.
+- **Primary real-use proof:** one real project moves and its next
+  governed work runs on v2.
+
+### V. The first v2 release
+
+- **Status:** Proposed. Starts after H's procedure exists.
+- **Outcome:** the v2 payload that C7b made is released through the
+  existing release step, with the owner's yes, and projects can take it
+  up through H's procedure.
+- **Dependencies:** C7b, H.
+- **Boundaries:** cutting the release stays the owner's step.
+- **Primary real-use proof:** a project installs the released v2.
+
 ## Current sequence (2026-11-21)
 
 Item letters follow the draft where an item comes from it. P was added on
@@ -747,7 +774,7 @@ it means R2a and R2b.
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
 Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
-it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 before C7b, merging the fixes and the scored comparison into one change with focused live tests first, moved the promotion decision to K3's end, and added O4 after O3. On 2026-11-29, at K3's Human Acceptance, the owner withdrew K3's scored comparison and decided to proceed with cutover under three conditions (see the cutover line). On 2026-11-30 the owner added L before O1, folded O4 into O1 and parked O3. On 2026-11-30 the owner also split C7b at the switch: C7b prepares v2 and switches this repository to it under v1, one real change runs on v2, and C7c then retires v1 on the owner's go. After C7c, L, O1, O2 and O3 run on v2 in that order (owner,
+it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 before C7b, merging the fixes and the scored comparison into one change with focused live tests first, moved the promotion decision to K3's end, and added O4 after O3. On 2026-11-29, at K3's Human Acceptance, the owner withdrew K3's scored comparison and decided to proceed with cutover under three conditions (see the cutover line). On 2026-11-30 the owner added L before O1, folded O4 into O1 and parked O3. On 2026-11-30 the owner made C7b one clean break: v1 is replaced by v2 in one change, one real change then runs on v2, and the owner gives the go or no-go, with reverting the merge as the way back; H and V were added, and the owner-configured models and test-suite standards roadmaps were cut. After C7b, L, O1, O2, H, V and O3 run on v2 in that order (owner,
 2026-11-25, 2026-11-27 and 2026-11-30):
 
 | Step | On the main line | Alongside |
@@ -760,12 +787,12 @@ it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was 
 | 6 | C7a | K1, accepted before C7a freezes its comparison |
 | 7 | K2, after C7a; it ended with "do not promote" | |
 | 8 | K3; done, ended with the owner's cutover decision (2026-11-29) | the change `speed-up-slow-checkers`, integrated before K3 started |
-| 9 | C7b, after the owner's cutover decision: prepare v2 and switch, under v1 | |
-| 10 | the real change on v2 (packet `guard-bulk-rewrite-commands`; not an item of this roadmap) | |
-| 11 | C7c, on v2: the quality read, the owner's go, then v1 retired | |
-| 12 | L, after cutover, on v2 | |
-| 13 | O1, with the former O4, after cutover, on v2 | |
-| 14 | O2, after cutover, on v2 | |
+| 9 | C7b, after the owner's cutover decision: one clean break, under v1 | |
+| 10 | the real change on v2 (packet `guard-bulk-rewrite-commands`; not an item of this roadmap), the quality read and the owner's go | |
+| 11 | L, after cutover, on v2 | |
+| 12 | O1, with the former O4, after cutover, on v2 | |
+| 13 | O2, after cutover, on v2 | |
+| 14 | H, then V, after cutover, on v2; the owner may move them earlier | |
 | 15 | O3, parked until O1 and O2 report | |
 
 The main line is six changes; before this re-cut it was seven. A change
@@ -789,7 +816,6 @@ table sets no role and changes no configuration.
 | R2b | Opus medium | Fable low | Opus low |
 | C7a | Opus medium | Opus high | Sonnet medium |
 | C7b | Fable medium or Opus high | Opus high | Sonnet medium |
-| C7c | Fable medium or Opus high | Opus high | Sonnet medium |
 
 - **Where high thinking is suggested, and why.** It is on the reviewer
   more than the planner: a review is short, and its job is to find the
@@ -802,7 +828,7 @@ table sets no role and changes no configuration.
     hard to undo.
   - C7a: the authority fixes and the comparison's scoring decide the
     promotion; a wrong row would pass a kit that is worse.
-  - C7b and C7c: the migration rule covers every kind of work in flight, and no
+  - C7b: the migration rule covers every kind of work in flight, and no
     test runs before it takes effect.
 - **Where the model is part of the test.**
   - B5, in C5: run on Sonnet medium first, as the host's default
@@ -2470,7 +2496,7 @@ the follow-up helper and cleanup.
       tokens and bytes), naming the session data each figure is read
       from, and scored on the same correctness and authority rows, with
       the command-failure scan on both.
-  - **The migration rule,** drafted for the cutover (see C7b's and C7c's outcomes).
+  - **The migration rule,** drafted for the cutover (see C7b's outcome).
 - **Why a fresh v2 run.** R2b's run u-2 cannot be the v2 side: it
   recorded tool calls only, ran on a kit before R2b's last fixes, had
   its provider switched by hand mid-run, and failed its U-5 row (R2b
@@ -2742,143 +2768,113 @@ the follow-up helper and cleanup.
     against the frozen sheet, and the cost table by W1's method;
   - the owner's recorded promotion decision.
 
-### C7b. Governed cutover, part 1: prepare v2 and switch
+### C7b. Governed cutover: one clean break
 
-(split from the single cutover item on 2026-11-30, owner, option A)
+(re-cut on 2026-11-30, owner: one clean break replaces the split into a
+switch and a later retirement; "We can just revert to V1 if V2 doesn't
+work")
 
 - **Status:** Proposed. Being planned as change `governed-cutover`,
   governed by v1. Starts after the owner's cutover decision, taken at the
   end of K3 (2026-11-29).
-- **Outcome:** this repository is governed by v2, with v1 still on disk
-  and one revert away:
-  - carried from K3: the cross-project planner count fixed (two
-    projects with the same idea name no longer block each other); v2's
-    32 and 64 MB Git output caps and the v1 review helper's 64 MB diff
-    limit raised; the migration rule for designs written before the
-    spec-impact check; the stale "Edit in the browser" line in
-    `framework.md` removed; the packet
+- **Outcome:** this repository is governed by v2 alone, and v1 is gone
+  from it in the same change. The way back is reverting the change's
+  merge on `main`.
+  - **Fixes carried from K3:** the cross-project planner count fixed
+    (two projects with the same idea name no longer block each other);
+    the stale "Edit in the browser" line in `framework.md` removed; the
+    packet
     [persist-isolated-review-results](../../improvements/bugs/persist-isolated-review-results/)
-    closed with its trace;
-  - a change to the kit is governed by the main checkout's kit, never by
-    the copy being edited in the change's worktree, and a check refuses
-    the other (owner, 2026-11-27). Beside the check, a self-hosting
-    method says which kit governs a kit change, how the edited copy is
-    tested (test checkouts and no-model checks), how a fixed kit is taken
-    up mid-change, and how to recover when a kit change breaks the
-    governing kit (owner, 2026-11-30: the first changes after cutover
-    improve the framework itself);
-  - projects that already have v1 installed have a stated way to move to
-    v2: a written procedure and one command that refuses while the
-    project has a change in flight, removes v1, installs v2 and lists the
-    project's ideas, roadmaps and sessions for its owner. It covers a
-    project that uses v1's session launcher (`session-handoff.mjs`):
-    each use moves to v2's session interface, or is rebuilt where v2 has
-    no equivalent (owner, 2026-11-30). It is proven on a throwaway copy
-    of one real project, including a launch; no real project moves;
-  - **the switch:** this repository's `AGENTS.md` block, Pi extension
-    and `./osgk` move to v2, and `openspec-kit2/bin/osgk.mjs` runs the
-    kit files beside it. v1's skills and `.openspec-kit/` stay on disk,
-    unused, so one revert switches back;
-  - work in flight at the switch, under the migration rule drafted in
-    C7a: the `action-framework-conversion` roadmap, whose items are all
-    done, is archived as realized through its own Roadmap Develop run
-    before the switch, while v1's workflow still governs; each session
-    running under today's helper is closed or continues behind the
-    session interface's Paseo adapter, and the finished sessions that
-    today's helper left open are listed once for the owner's release;
-    the branches whose local and remote tips differ are listed for the
-    owner's decision. C7b itself finishes under v1;
-  - until v1 retires, a short or empty result from v1's review helper is
-    checked against the reviewer's session before it is treated as
-    unusable (K3, round 1: 10 bytes collected against a 14,254-character
-    reply).
-- **Why split at the switch:** v2 can run the real change from `main`
-  only once `main` is governed by v2: every session here loads the v1
-  rule block and v1's Pi extension, and the two rule sets contradict
-  each other. A change governed by v1 cannot hand over part-way: v1
-  integrates a change only at its completion, and switching the change's
-  own branch would switch its own sessions too. So C7b ends at the
-  switch and is completed and integrated under v1; once the switch is
-  committed, its remaining workflows run v1's files directly.
+    closed with its trace, since v1's review helper retires. Dropped by
+    the owner on 2026-11-30: raising the 32 and 64 MB Git output limits
+    (the one failure came from 112 MB of committed test logs, already
+    removed) and a spec-impact allowance for older designs (no change is
+    in flight).
+  - **The kit governs its own changes safely:** the published kit in the
+    main checkout governs every change, including a change to the kit;
+    the copy being edited in the change's worktree is only tested
+    (no-model checks and throwaway test projects built from it). The
+    `osgk` commands, the cards and the Pi extension always come from the
+    main checkout, the worktree's rule block in `AGENTS.md` stays equal
+    to `main`'s until the change's last step, and a check refuses
+    otherwise. A short method page says how the edited copy is tested,
+    how a fix to the governing kit is taken up mid-change (a small
+    change merged first), and how to recover when a merged kit change
+    breaks governance (revert the merge). Improvements take effect from
+    the next change (owner, 2026-11-27 and 2026-11-30).
+  - **v1 removed, v2 in its place:** v1's `.openspec-kit/` contents, its
+    ten workflow skills, `osgk.cmd`, its Pi extension and its rule block
+    are removed. v2 is renamed from `openspec-kit2/` to `.openspec-kit/`,
+    in this repository and in what projects install (owner,
+    2026-11-30); its installer recognises v1 by something other than
+    the folder's name. v2's small Pi extension (session storage and
+    returns) replaces v1's; one line asking for progress updates moves
+    into v2's rule block. The original kit's text, the conversion's
+    mapping ledgers and the reference copies stay reachable, and the
+    trace page says where (principle "Keep the trace to the original
+    kit").
+  - **The repository's own content moves to v2:** each kit spec is
+    rewritten for v2, retired or kept; the source documentation, README
+    and `AGENTS.md` introduction describe v2; the tests and scripts that
+    only test v1 are removed and the release and test tools are rebuilt
+    for v2. The release payload becomes v2, and no release is cut (V).
+  - **The strategy moves to v2, approved by the owner:** this roadmap
+    becomes one v2 idea with one objective and one sequence (owner,
+    2026-11-30: "one idea per roadmap"): L, which takes in the packet
+    [live-check-design-lessons](../../improvements/features/live-check-design-lessons/),
+    O1, O2, H, V and O3. If v2 cannot hold a broad strategic objective
+    with one sequence, that is a defect fixed in this change. The
+    `action-framework-conversion` roadmap, all done, is archived. The
+    owner cut the
+    [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md),
+    replaced by O3, and the
+    [test-suite standards roadmap](../test-suite-standards/roadmap.md);
+    both are closed with their trace. The packets
+    [guard-bulk-rewrite-commands](../../improvements/features/guard-bulk-rewrite-commands/),
+    [domain-packs](../../improvements/features/domain-packs/) and
+    [optimize-harness-context-compaction](../../improvements/features/optimize-harness-context-compaction/)
+    become ideas; the other packets are closed with their trace. The
+    converted strategy gets an in-depth review against the originals,
+    every original item accounted for, and the owner approves it before
+    the merge.
+  - **Work in flight:** no change is in flight. Sessions left open under
+    v1 are listed once for the owner's release; the branches whose local
+    and remote tips differ are listed for the owner's decision.
+  - **The change's own governance:** v1 stays on `main` until the merge,
+    so this change's review and completion run v1 from the main
+    checkout while its branch removes v1.
+- **After the merge, before the go:** the packet
+  `guard-bulk-rewrite-commands` runs as one real change on v2 from
+  `main`, with the real model roles and the owner as the real owner: no
+  simulated owner and no test model. It is the first use of the
+  self-hosting method. Then a quality read against K2's reasons for "do
+  not promote", on that change together with K3's round 1 runs, under
+  the owner's reading rule, with no automatic scoring. The owner then
+  gives the go or no-go; on a no-go the merge is reverted and the owner
+  decides what is fixed.
+- **Why one change:** two kits side by side in one repository would
+  need a release compatible with both and rules for which one governs.
+  Reverting one merge gives the same safety with one kit at a time.
 - **Dependencies:** C7a, K2, K3 and the owner's cutover decision; the whole
   conversion roadmap.
 - **Boundaries:**
-  - No v1 file is removed and the release payload stays v1.
   - What the cutover decision accepted is what is cut over. A change to
     v2 after that decision is proven under the owner's reading rule of
     2026-11-29: scripts report facts, readers write verdicts with
     quotes, a second reader confirms each failure, and results are
     stated as n of m. It does not wait for L.
-  - No real project moves; Windows support is not part of cutover
-    (owner, 2026-11-25); it comes after.
+  - No other project moves (H) and no release is cut (V).
+  - Windows support is not part of cutover (owner, 2026-11-25).
   - Live sessions run only on the owner's yes.
-- **Primary real-use proof:** after integration, the next real governed
-  work in this repository starts on v2 from `main`, and one revert
+- **Primary real-use proof:** after the merge, the next real governed
+  work in this repository starts on v2 from `main`; no path runs v1's
+  skills; the specs describe the action framework; reverting the merge
   restores v1.
-
-### Between C7b and C7c: one real change on v2
-
-The packet
-[guard-bulk-rewrite-commands](../../improvements/features/guard-bulk-rewrite-commands/)
-runs as one real change on v2 from `main`, from `idea.intent` to
-`change.complete`, with the real model roles and the owner as the real
-owner: no simulated owner and no test model (owner, 2026-11-30). It is
-a kit change, so it is the first use of C7b's self-hosting method. It is
-the packet's own work, not an item of this roadmap; it is the owner's
-third cutover condition, and C7c waits for it.
-
-### C7c. Governed cutover, part 2: retire v1
-
-(split from the single cutover item on 2026-11-30, owner, option A)
-
-- **Status:** Proposed. Starts on v2 after the real change is
-  integrated.
-- **Outcome:**
-  - **First, the quality read and the owner's go.** A quality read
-    against K2's reasons for "do not promote", on the real change
-    together with K3's round 1 runs (owner, 2026-11-30), under the
-    owner's reading rule; no automatic scoring or disqualification. It is
-    the idea's research, before `change.propose`, where the owner gives
-    the go or no-go. On a no-go nothing retires: the owner decides what is
-    fixed, and whether the switch is reverted.
-  - On the go, v2 replaces v1:
-    - the old skills are retired;
-    - the kit specs that describe the old workflow are rewritten;
-    - the parts of `openspec-kit2/` that the specs rely on become
-      normative; the front end stays outside the release payload;
-    - the release payload becomes v2 and the updater installs it;
-      cutting the release stays the existing release step, with the
-      owner's yes;
-    - the original kit's text, the conversion's mapping ledgers and the
-      reference copies stay reachable after the old skills are retired,
-      and the trace page says where (principle "Keep the trace to the
-      original kit").
-  - Work in flight is moved under the migration rule drafted in C7a:
-    - each active improvement packet becomes an idea or is closed with
-      its content traced;
-    - each active roadmap becomes a sequence. This roadmap's
-      post-cutover items, L and O1 to O3, become v2's first sequence;
-    - each change in flight is finished first or converted;
-    - in any project that ran an earlier v2 kit, the workspace titles are
-      listed once, to confirm that no renamed project workspace sits
-      beside another (O1 builds the stronger guard).
-- **Why last:** It changes the default for every project.
-- **Dependencies:** C7b; the real change on v2 integrated.
-- **Boundaries:**
-  - There is no selector, so cutover is a straight replacement.
-  - C7b's boundary on changes to v2 after the cutover decision applies.
-  - Windows support is not part of cutover; the folder names stay
-    provisional (`openspec-kit2/`, `.openspec-kit2/`) and a rename is
-    later work.
-- **Primary real-use proof:** After cutover:
-  - the kit's next real governed work runs on v2;
-  - no kit path runs the old skills;
-  - the specs describe the action framework.
 
 ## Completion
 
-The roadmap is complete when K1, C7a, K2, K3, C7b and C7c are accepted and
-L, O1 and O2 are done, and O3 is done or closed by the owner.
+The roadmap is complete when K1, C7a, K2, K3 and C7b are accepted and
+L, O1, O2, H and V are done, and O3 is done or closed by the owner.
 It grants no implementation, planning or publication authority. Each item
-before cutover, and C7b, starts only through Change Initiate; C7c, L and
-O1 to O3 start through v2's governed workflow.
+before cutover, and C7b, starts only through Change Initiate; L, O1, O2,
+H, V and O3 start through v2's governed workflow.

@@ -478,3 +478,25 @@ then retires v1. A no-go retires nothing, and the owner decides what is
 fixed and whether the switch is reverted. The owner then asked for this
 roadmap revision at once: "Can you just do the roadmap provision right
 now and then get back to this chain?"
+
+## One clean break, and the strategy as one idea per roadmap (owner, 2026-11-30)
+
+Later the same day the owner rejected keeping v1 and v2 side by side:
+"Isn't it better to just have a clean break?" and "We can just revert to
+V1 if V2 doesn't work." The goal is "to get this working so that I can
+start using v2 to self-improve itself". The owner asked how a change to
+the kit can avoid affecting the governance of that same change; kept the
+planner-count fix; dropped the Git-limit raise and the spec-impact
+allowance; asked that v2 be renamed back to the original kit path; and
+put moving other projects and the release after cutover.
+
+On the strategy: "the ideas are very general and ... the objective for
+each idea really captures the unifying theme"; "one objective and then
+one sequence"; "a one idea per roadmap", with an in-depth review and the
+owner's approval of the conversion. The owner cut the owner-configured
+models roadmap ("It's replaced with choosing the model and reasoning
+level") and the test-suite standards roadmap (new coding and testing
+standards ideas will come after cutover), kept the packets domain packs,
+guard bulk rewrite commands and optimize harness context compaction,
+folded live-check design lessons into the other roadmap, and let the
+other packets go. The owner approved this revision: "Appprve".
