@@ -817,3 +817,80 @@ of: change › design
 
 ## Limitations
 none
+
+---
+
+# 18 · review · review.planning / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: review.planning
+route: plan passed
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: chain at plan commit 56e39d385
+purpose: bounded recheck of the route-commit correction
+authority: owner: "B", then "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: corrected plan passes; execute now, here
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: change › tasks v3, entries 15–17
+
+## Coverage and rigor
+Bounded (set by disposition entry 15): design decision 5, one goal, one path, task 4.1 and the Execution direction section. Objective, research and tasks 1.1–3.2 not invalidated. Verification rigor: a small reversible filter, directly provable by a fixture. Round 2 of the current count.
+reviewed commit: 56e39d3855355155ead810676462426ec0355d69
+
+## Isolation
+None: Verification rigor, a bounded correction, reviewed in context.
+
+## Lines
+### objective-sound · intent v1
+of: idea › intent v1
+- **Step and product**: objective-sound; unchanged.
+- **Reference**: entry 11.
+- **Result**: pass (not invalidated).
+
+### research-settled · report 3
+of: research › report 3
+- **Step and product**: research-settled; the new defect was settled by direct inspection recorded in blocker entry 14.
+- **Reference**: entry 14; `git-changes.mjs`.
+- **Result**: pass.
+
+### solution-follows · design decision 5
+of: change › design
+- **Step and product**: solution-follows; decision 5 at 3945606d4.
+- **Reference**: owner's "B" and "Yes"; entry 15.
+- **Result**: pass. The merge-base alternative is stated with why it was rejected. Note: design.md changed since approval only in its Execution direction section, which change.write owns.
+
+### done-items-reached · tasks v3
+of: change › tasks v3
+- **Step and product**: done-items-reached.
+- **Reference**: intent done items 1–4.
+- **Result**: pass. Mapping unchanged; task 4.1 supports reaching review.delivery and carries no done item.
+
+### plan-faithful · task 4.1
+of: change › tasks v3
+- **Step and product**: plan-faithful; task 4.1 and Execution direction.
+- **Reference**: decision 5, files list.
+- **Result**: pass. All callers named; the check-execute group is one focused case with a control; the owner's "B" is quoted in the Execution direction, citing entry 15. This is the planner checking its own plan.
+
+### envelope-and-sequence · effects
+of: change › design
+- **Step and product**: envelope-and-sequence.
+- **Reference**: Effect envelope.
+- **Result**: pass. Local only.
+
+### execute-now-or-hold · execute now
+of: entry 18
+- **Step and product**: execute-now-or-hold.
+- **Reference**: approval at 3945606d4 ("Yes"); no "plan only".
+- **Result**: pass (execute now).
+
+## Limitations
+Not independent (same session); allowed at Verification rigor.
