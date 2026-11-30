@@ -417,7 +417,10 @@ await group(4, 'delivery: parts within limits, part lines, rejoined byte for byt
   let refused = false; try { D.partOf('agent-p', 2, 'idea.intent', env); } catch { refused = true; }
   expect(p, refused, 'a part past the last is not refused');
   const {execFileSync} = await import('node:child_process');
-  const diff = execFileSync('git', ['diff', '--stat', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'});
+  // Compared only when main holds the file at the kit folder's path. Before the cutover, main (v1) has no `.openspec-kit/pi/session-store.js`,
+  // so the check on the swapped tree would count the whole file as a difference (found by rehearsal 8.2).
+  const onMain = execFileSync('git', ['ls-tree', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'}).trim() !== '';
+  const diff = onMain ? execFileSync('git', ['diff', '--stat', 'main', '--', 'pi/session-store.js'], {cwd: K, encoding: 'utf8'}) : '';
   expect(p, diff === '', "pi/session-store.js differs from main's");
   p.push(...outputCases(), ...routeCardCases(big));
   return p;
