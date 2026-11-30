@@ -1,0 +1,73 @@
+# Evidence: governed-cutover
+
+Executor session: Sonnet 5.5 medium, cost cap $20 (owner), branch `change/governed-cutover`, base `c7e3d45e4`.
+Test-run budget: 10 min per run, 45 min per session. Session test time so far is summed at the end of each row.
+
+## Group 1: early proofs
+
+### 1.1 check-all timing
+
+- Command: `node openspec-kit2/bin/check-all.mjs` (once, on `c7e3d45e4`).
+- Result: pass, no failures. Wall time **335 s (5 min 35 s)** on 4 cores at load 0.51. That is under the 10-minute limit, so no split is needed before group 3.
+- Per group (parallel set): actions 178.5 s, complete 745.9 s (own parallel units), execute 49.4 s, framework 3.7 s, interface 104.3 s, records 57.8 s, server 0.6 s, session 198.0 s, trace 0.6 s. Slowest units: complete:22 126.3 s, complete:26 109.5 s, interface 104.3 s.
+- Session test time used: 5.6 min.
+
+### 1.2 Resolving Pi extension file (design D4)
+
+- Setup (throwaway, `/tmp/t12`, no repository change): a Git project `primary/` whose `.openspec-kit/pi/session-store.js` registers the command `osgk-probe` and writes `import.meta.url` to a marker file; a linked worktree `linked/` (branch `feat`) whose own `.openspec-kit/pi/session-store.js` throws `WRONG: linked copy imported`. The extension file `.pi/extensions/osgk-session.js` is the resolving form: it takes its own folder, asks `git rev-parse --git-common-dir` and `--git-dir`, and in a linked worktree whose primary holds `.openspec-kit/pi/session-store.js` it does `export default async function (pi) { return (await import(<primary path>)).default(pi); }`; otherwise it imports its own kit's file.
+- Command: from `/tmp/t12/linked`, `echo '{"type":"get_commands","id":"1"}' | pi --mode rpc --no-session` (Pi 1.5.2, fresh process; no model call).
+- Pi's load output (excerpt): `{"name":"osgk-probe","description":"probe","source":"extension","sourceInfo":{"path":"/tmp/t12/linked/.pi/extensions/osgk-session.js","source":"auto","scope":"project",...}}`. No load error, and the linked copy's throwing stub did not run.
+- Marker file content: `file:///tmp/t12/primary/.openspec-kit/pi/session-store.js`. So the primary checkout's file was the one imported, from a file that lives in the linked worktree.
+- Limitation: the probe stub stands in for the real session store; the real store's own load (relative imports of `../bin/lib/session-adapter.mjs`) is proven again in task 3.1's check and in task 8.3's fresh Pi load. The async default export form is the part proved here.
+
+## Group 5: tests and tooling for the post-swap tree
+
+### 5.1 Test sort (done before 1.3, which reads its kept list)
+
+- Method: each of the 105 tracked files under `tests/` and `scripts/` was classified by what it imports and what it exercises (its import and path references to the v1 payload were listed with grep, and the unclear ones read in part). Result: `swap/test-sort.md` (one row and one reason per file), `swap/removed-paths.txt` (the 88 removed paths, the swap script's input), `swap/check-test-sort.mjs` (the coverage script).
+- Counts: 17 kept (8 scripts, 9 test and support files), 88 removed, of which 56 are `*.test.mjs` files (the plan said "about 52").
+- Judgment calls: `scripts/release.mjs` is kept with its one v1 import replaced in the staged copy (so `tests/osgk-release-bundle.test.mjs` keeps its release-driver cases); `tests/openspec-archive-transaction.test.mjs` is kept because it drives only the OpenSpec CLI; `tests/external-advisory-publication.test.mjs` is removed because it simulates a v1 standard's rule; `tests/support/git-template.mjs` is removed because only removed fixtures import it.
+- Check: `node openspec/changes/governed-cutover/swap/check-test-sort.mjs` prints `ok: 105 files covered exactly once`.
+- Limitation: kept files that name v1 paths in text (`scripts/pre-integration-check.mjs`, `scripts/osgk-release-bundle.mjs`, `scripts/test-inventory.mjs`, the bundle and selection tests) are adjusted in task 5.2's staged copies; whether the kept set runs green after the swap is proved in 5.2 and group 8.
+
+### 1.3 Practice archive in a throwaway clone, and the kept v1 tests on the archived tree
+
+- Setup: `git clone` of the worktree at `c7e3d45e4` into `/tmp/t13`, local `main` set to `206cf7970` (the real `main`). Nothing in the real repository changed.
+- Command 1: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change governed-cutover --target-ref main --json` (1.1 s). Result: **`archive-warning`**, 19 added, 8 modified, 1,056 removed, 0 renamed, **15 warnings, all "capability retired; deleted the main spec … declared by retire_capabilities"**, for exactly: agent-action-runtime, change-completion, change-execution, change-review, change-update, documentation-management, governance-action-qualification, governed-review, improvement-reporting, private-release-acquisition, project-runtime-selection, release-readiness, roadmap-development, same-context-rewrite, toolkit-upgrade. No other warning. `governed-work`, `change-initiation` and `plan-review` are not in the set (they stay until the swap). This is the waived set.
+- Command 2: `openspec archive governed-cutover --yes` in the clone: archived as `2026-11-30-governed-cutover`; 16 specs remain in `openspec/specs/`.
+- Command 3: each kept test file on the archived tree, `node --test tests/<name>.test.mjs`:
+
+| Kept file (swap/test-sort.md) | Result | Time |
+| --- | --- | --- |
+| git-isolation | pass 2 | 0 s |
+| roadmap-organization | **fail 1 of 3** | 0 s |
+| pre-integration-selection | pass 8 | 1 s |
+| test-rules | pass 30 | 0 s |
+| openspec-archive-transaction | pass 4 | 4 s |
+| host-test-lock | pass 8 | 3 s |
+| osgk-release-bundle | pass 18 | 7 s |
+
+- **Finding: one kept v1 test fails after the practice archive.** `tests/roadmap-organization.test.mjs`, "migrated roadmap links resolve from their final locations", fails with `ENOENT … openspec/specs/governance-action-qualification/spec.md`. A scan with the test's own link rule finds exactly 2 broken links among 64 files, both in archived roadmap history: one to `openspec/specs/governance-action-qualification/spec.md` and one to `openspec/specs/documentation-management/spec.md`, both retired specs. On the branch tip the scan finds 0.
+- Disposition: this is the planned effect of retiring the specs, not a defect in the archive. Archived history is not rewritten (design non-goals), so the repair is in the kept test: task 5.2's staged copy of `tests/roadmap-organization.test.mjs` accepts a link whose target is under `openspec/specs/` and no longer exists (the retired spec stays readable at `v1-final`) and keeps every other link check. Recorded here so 5.2 and group 8 carry it. It needs no change to the plan's meaning.
+- The other six kept files pass on the archived tree. Session test time used so far: about 6 min.
+
+### 1.4 Real-layout rehearsal in a throwaway (design D14)
+
+Layout (all under `/tmp/t14`, nothing pushed anywhere but a local bare repository): `origin.git` (bare; `main` = v1 `206cf7970`, plus the change branch); `primary/` (clone on v1 `main`); `wt/` (linked worktree on `change/governed-cutover`, tip `c7e3d45e4`). The real repository's `git status` shows only this task's evidence and swap files; its branch and remote refs are unchanged.
+
+1. **Roadmap move first, as task 7.6 will:** `git mv roadmaps/<each of the 4> roadmaps/archive/2026-11-30-<name>` and commit (`bf942d114`). Four roadmaps moved, not only `action-framework`, so the layout matches task 7.6's end state.
+2. **Practice archive with the move in place:** `openspec-archive-rehearsal.mjs --change governed-cutover --target-ref origin/main --json` returned **`archive-warning`**, 19 added, 8 modified, 1,056 removed, **15 warnings, all retirement warnings**. The roadmap move produced no new warning and no refusal. The real archive then ran in `wt` (`openspec archive governed-cutover --yes`, commit `e1cdfca31`).
+3. **Stand-in swap commit** (`a43eb1ac9`, the tip C): deletes the worktree's `.openspec-kit/`, `.agents/skills/osgk-*`, `osgk.cmd`, `.pi/extensions/osgk.ts`, and replaces `.osgk/integration-check.yaml` with a trivial command (the real v1 suite cannot run on a tree without v1; the swap's real declaration is task 5.2's). `ls .openspec-kit` in `wt` then fails.
+4. **One shell command from `wt`** (`evidence/1-4-one-command.sh`; outputs in `evidence/1-4-results.json`), calling the primary's `./osgk` by path with C, B=`206cf7970`, T=`206cf7970`:
+
+| Step | Status | Detail |
+| --- | --- | --- |
+| `<primary>/osgk integration-check run --ref C --json` | **pass**, exit 0, 41 ms | ran the declared command in a temporary tree of C; tree id `5ba5e794…` |
+| `<primary>/osgk integrate-paths --tip C --base B --expected-default T --json` | **ok** | 752 paths, including the deleted `.openspec-kit/**` paths |
+| `<primary>/osgk integrate --branch change/governed-cutover … --path <752> --json` | **stopped**, `publication: not-attempted` | reason `GitHub policy repository identity unavailable`: v1's `integrate` reads the GitHub repository policy and the throwaway origin is not a GitHub repository. No state changed. |
+
+   So v1's published `integrate` cannot run outside GitHub. This is a limit of the rehearsal, not of the swapped tip: the first two steps, which read the swapped tip from the primary's kit, work. The route for rehearsal is the one the Completion skill already defines for a local-only merge (step 12), made safe here as follows.
+5. **Local-only integration into the clone:** `M = git commit-tree $(git merge-tree --write-tree T C) -p T -p C` gave `e0b70b51a840936dab6f90da38d075851de3a67f` (tree `5ba5e794…`, the same tree id as the integration check's; parents `206cf7970 a43eb1ac9`). `M` was pushed to the throwaway bare origin's `main` (plain `git push`). The primary's local `main` and working tree did not move: `HEAD` stayed `206cf7970`, 0 changed files. This is the shape `cutover-complete.mjs --local-only` takes (design D14): M is built as `integrate` builds it and published to the clone's own origin, and `cutover-finish.mjs` then fast-forwards the primary.
+6. **What branch cleanup decided** (cleanup called as v1's `integrate` calls it, `protectedPaths: [primary]`, from a shell in `wt`; `evidence/1-4-cleanup-like-integrate.mjs`): status `assessed`; candidate `change/governed-cutover` with both tips `a43eb1ac9`: local **retained**, remote **retained**, reason `current primary or ambiguous worktree`: the linked worktree `wt` is kept because it is the startup checkout of the invoking process (the worker's own folder in the real flow). `localDefault`: **retained**, reason `default held by the invoking checkout`: the primary's `main` was not fast-forwarded. So the main checkout stays v1 until `cutover-finish.mjs`, as design D3 requires.
+7. **A trap found and avoided:** calling `./osgk branch-cleanup --branch … --target <primary>` directly from `wt` is not the same as `integrate`'s call. It protects only the startup checkout `wt`, so the cleanup fast-forwarded the primary's `main` checkout to M (`localDefault: advanced`) and turned its working tree into the swapped tree. I reset the throwaway primary to `206cf7970` and used the integrate-shaped call above. Consequence for tasks 4.3 and 8.2: `cutover-complete.mjs` must reach cleanup only through `./osgk integrate` (never `branch-cleanup` directly from the linked worktree), and the rehearsal's local-only path must not call published-mode cleanup with the linked worktree as the only protected path. Recorded in `evidence.md` so 4.3 carries it.
+- Result: the proof holds; no change to the plan's meaning. Session test time: a few seconds.
