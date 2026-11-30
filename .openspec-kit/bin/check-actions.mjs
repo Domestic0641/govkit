@@ -2262,8 +2262,10 @@ await group(28, 'B2 change.propose case 1–3 and B2 change.write case 1–3: th
   appendFileSync(join(c.F, 'proposal.md'), 'The format is named right.\n');
   r = mwRoute(q.s);
   expect(p, /^lines-unresolved \(retry-safe\): the start pasted 1 routed line, and no entry drafted in the change ledger resolves review 1 line 1\./.test(r.error ?? '') && records(c) === before, `B2 change.propose case 2: meaning written, no resolution: ${r.error ?? r.output?.slice(0, 300)}`);
+  const tipBefore = G(c.wt, ['rev-parse', 'HEAD']).trim();
   resolving(L2, 3, 'change.propose', [['review 1 line 1', 'applied: the proposal names the format']]); r = mwRoute(q.s);
   expect(p, !/^lines-unresolved/.test(r.error ?? ''), `B2 change.propose case 2: meaning written, resolved, still refused: ${r.error}`);
+  G(c.wt, ['reset', '-q', '--hard', tipBefore]);   // the route may now commit (a later approval commit is accepted); the next case starts from the state before it
   G(c.wt, ['checkout', '-q', '--', '.']); G(c.wt, ['clean', '-qfd']); before = records(c);
   // the same start from the change's worktree, as run (c) of the live proof makes it: admitted there, the same paste (C4 task 9.1:
   // the rehearsal's start there was refused wrong-checkout); from another change's branch it is still refused
