@@ -11,7 +11,8 @@ const problems = [];
 for (const f of tracked) if ((count.get(f) ?? 0) !== 1) problems.push(`${f}: listed ${count.get(f) ?? 0} times`);
 for (const f of count.keys()) if (!tracked.includes(f)) problems.push(`${f}: listed but not tracked`);
 const removed = readFileSync(here + 'removed-paths.txt', 'utf8').trim().split('\n');
-for (const f of removed) if (!listed.includes(f)) problems.push(`${f}: in removed-paths.txt but not sorted`);
+for (const f of removed) { if (!/^(tests|scripts)\//.test(f)) { if (!tracked.includes(f) && !execFileSync('git', ['ls-files', f], {encoding: 'utf8'}).trim()) problems.push(`${f}: in removed-paths.txt but not tracked`); continue; }
+  if (!listed.includes(f)) problems.push(`${f}: in removed-paths.txt but not sorted`); }
 for (const p of problems) console.log(p);
 console.log(problems.length ? `${problems.length} problem(s)` : `ok: ${tracked.length} files covered exactly once`);
 process.exit(problems.length ? 1 : 0);

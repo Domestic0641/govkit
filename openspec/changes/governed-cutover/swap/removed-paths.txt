@@ -86,3 +86,6 @@ tests/support/rehearsal-declared-fixture.mjs
 tests/support/rehearsal-fixture.mjs
 tests/support/rehearsal-roadmap-fixture.mjs
 tests/target-creation-check.test.mjs
+# Root files that go with v1 (not under tests/ or scripts/, so not in test-sort.md)
+package-lock.json
+osgk-release.cmd
