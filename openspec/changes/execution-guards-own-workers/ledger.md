@@ -477,3 +477,80 @@ of: change › design
 
 ## Limitations
 none
+
+---
+
+# 11 · review · review.planning / pending
+
+entry: 11
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: review.planning
+route: plan passed
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: chain at plan commit 2c47689b5
+purpose: bounded recheck of the corrected meaning and plan
+authority: owner: "C"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: corrected plan passes; execute now, here
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: change › tasks v2, entries 8–10
+
+## Coverage and rigor
+Bounded (set by disposition entry 8): only the documentation decision, design decision 3, two added paths and task 2.1 changed. The objective, research and tasks 1.1, 3.1 and 3.2 are not invalidated. Verification rigor: one limit value, reversible. Round 1 of the count opened by the owner's "C".
+reviewed commit: 2c47689b5dc2621f3d846a75a06f9f74853c99f9
+
+## Isolation
+None: Verification rigor, a bounded correction, reviewed in context.
+
+## Lines
+### objective-sound · intent v1
+of: idea › intent v1
+- **Step and product**: objective-sound; unchanged.
+- **Reference**: entry 3.
+- **Result**: pass (not invalidated).
+
+### research-settled · report 3
+of: research › report 3
+- **Step and product**: research-settled; unchanged.
+- **Reference**: entry 3.
+- **Result**: pass (not invalidated).
+
+### solution-follows · design decision 3
+of: change › design
+- **Step and product**: solution-follows; decision 3 at 577df9d08.
+- **Reference**: owner's "C"; disposition entry 8 options.
+- **Result**: pass. The rejected options are stated. 76,000 is the next whole kilobyte, so it is the smallest raise.
+
+### done-items-reached · tasks v2
+of: change › tasks v2
+- **Step and product**: done-items-reached.
+- **Reference**: intent done items 1–4.
+- **Result**: pass. The mapping is unchanged; task 2.1 carries no done item.
+
+### plan-faithful · task 2.1
+of: change › tasks v2
+- **Step and product**: plan-faithful; task 2.1.
+- **Reference**: design files list and decision 3.
+- **Result**: pass. The task covers framework.md, the trace sentence, both limit rows and the note; the proof is satisfiable (75,008 is under 76,000). This is the planner checking its own plan.
+
+### envelope-and-sequence · effects
+of: change › design
+- **Step and product**: envelope-and-sequence.
+- **Reference**: Effect envelope.
+- **Result**: pass. Local only.
+
+### execute-now-or-hold · execute now
+of: entry 11
+- **Step and product**: execute-now-or-hold.
+- **Reference**: owner's "C" approving the corrected meaning; no "plan only".
+- **Result**: pass (execute now).
+
+## Limitations
+Not independent (same session); allowed at Verification rigor.
