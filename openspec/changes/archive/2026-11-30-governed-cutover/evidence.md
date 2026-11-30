@@ -406,3 +406,15 @@ Layout `/tmp/t96` (D14: bare `origin.git` with `main` = v1 `206cf7970` and `chan
 - **Result:** `openspec validate --specs --strict`: 11 passed, 0 failed.
 - **Limit:** with the dropped scenarios moved, the edited archived deltas no longer replay through the pinned archive (it refuses a MODIFIED block that drops a scenario of the base spec: "current spec contains scenario(s) not present in the modified block"), so the throwaway byte comparison cannot be repeated for these two specs. The synced specs are checked by strict validation and by reading the diff.
 - **Swap input changed:** `tree:openspec/specs/test-suite-contract/spec.md` in `swap/expect.json` no longer matches; the planner reruns group 8 and rewrites `swap/expect.json`. Not run here.
+
+## Completion: group 8 rerun after the requirement splits (planner)
+
+Layout `/tmp/t97` (D14, built as `evidence/8-1-build-layout.sh` does, from tip `8b6a451c8`). The tip is already archived, so the practice archive and archive lines were skipped; the swap ran on the archived tip as the real command will.
+
+- **8.1:** `cutover-swap.mjs --write-expect`: rc 0, 2 s, tree `24d236fff`, 41 inputs. Against the previous `swap/expect.json`, only `tree:openspec/specs/test-suite-contract/spec.md` differs, as the split predicts. Layout reset to the pre-swap tip; expect file committed there (`f9283d347`).
+- **8.2:** `node scripts/cutover-complete.mjs --local-only --operation-id rehearsal-9-7 --state-dir /tmp/t97/state` from `wt`, with no `--expect` or `--staged`: rc 0, 338 s, `done`. Steps preflight, swap (tip `1c35a8279`), integration-check, integrate-paths, tag, integrate local-only (merge `212f16d80`), tag-push passed; cleanup assessment recorded (`evidence/c-8-2-result.json`).
+- **8.3:** `cutover-finish.mjs` in `primary`: rc 0, 2 s. `./osgk agents-block check`: equals the renderer's. `check-all.mjs`: rc 0, 341 s, nine groups ok (`evidence/c-8-3-check-all-tail.txt`). `scripts/pre-integration-check.mjs`: rc 0, 471 s, `mode=full` (`evidence/c-8-3-pre-integration-tail.txt`). Strict spec validation of the swapped tree's specs (OpenSpec 1.14.1 binary, copy of `openspec/`): 7 of 7 pass.
+- **8.4:** second clone: `git revert -m 1 --no-edit 212f16d80` (`cd7e89ec7`), plain push; `primary` fast-forwarded; `git diff --quiet 206cf7970 HEAD` passes; `.openspec-kit/distribution.txt` back; `./osgk runtime prepare --approve` (throwaway store) rc 0; v1 fast tier rc 0, lane 2.2 s of 15 s.
+- **Reused, not rerun:** the fresh Pi load (9.6): no kit, extension or entry file changed since; only two spec files and records.
+- **Operator note:** a first revert attempt used an invalid flag and did nothing; it and the runs that followed it on the unreverted tree are discarded, and the sequence above was run again from the clean state.
+- **`swap/expect.json`** is `/tmp/t97/expect.json`, the file 8.2 and 8.3 passed with. The link rewrites Complete still makes touch no swap input (no `improvements/archive/`, `proposal.md` or `strategy/` path is hashed).

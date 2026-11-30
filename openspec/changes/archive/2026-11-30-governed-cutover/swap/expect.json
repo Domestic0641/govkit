@@ -40,7 +40,7 @@
     "tree:openspec-kit2/trace/table/facts.md": "418e03058de848cdaed0cded1090338b2834eb0d9f891d57013ea9de73a2721d",
     "tree:openspec-kit2/trace/table/rules.md": "a37d82eb4dbea639c574bd64e76176943becd77ec407383865d0c6d810c1ea90",
     "tree:openspec-kit2/vendor/README.md": "b587446ca4a258f97ffbcdc998c3a90bfbb7c51489b42c7e3bf4aaa7dba03ba5",
-    "tree:openspec/specs/test-suite-contract/spec.md": "f8877e3ab2edee60f7c71d3eb9f33e113fd24cd2d51cf5ffcdcc53ad3e5ede16",
+    "tree:openspec/specs/test-suite-contract/spec.md": "efcc7929edc466db781e8f6093fbe925e1b651c74b471c665802d408593c458d",
     "tree:scripts/pre-integration-check.mjs": "78693bb47bf9cae3b350740d3cfd309ed29b53795af233ca5389f8d06c4d42dd"
   }
 }
