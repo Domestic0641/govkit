@@ -784,3 +784,49 @@ of: idea › intent v1; entries 7–13
 - The project's per-test criteria (`docs/testing.md`) were not read; test item (k) was judged only as "not a large test".
 - Done item 1 says agents record `git status` before rewriting many files. The delivered rule scopes rewrites, and the kit saves status once, at entry. The plan reviews (entries 3 and 6) accepted this mapping, so it is not reopened here; the owner should see it at acceptance.
 - Not examined: ignored files (excluded by `--exclude-standard`), symlinks and submodules (only regular files are saved), and the expiry of the saved blobs (a risk the design accepts).
+
+---
+
+# 15 · review disposition · review.dispose / pending
+
+entry: 15
+kind: review disposition
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.dispose
+route: rework
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: review entry 14 line 2; task 1.2, evidence entry 8, execute.mjs at 8ac05e24d
+purpose: dispose the one open delivery finding
+authority: owner: "continue w another correction round"
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: accepted: quote the restore path; reach delivery; rework, bounded; owner continued past the limit
+of: review 14 line 2
+reach: delivery
+coverage: bounded
+round: 3 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "continue w another correction round" (--continue).
+Round 3 of the current count, as the kit counts it from disposition entry 4 (round 2). Rule `review.correction-routing` says the first review of a complete delivery opens a new count; the route command counts across, so this run stopped at the limit. Owner's decision: continue with another correction round ("continue w another correction round").
+
+## Lines
+
+### review 14 line 2 · restore command quoting
+of: review 14 line 2
+- **Source**: review.delivery, step review-delivery (isolated reviewer c33aeb63).
+- **Assessment**: Verified at `.openspec-kit/bin/lib/execute.mjs:134`: `restoreCmd` interpolates the path unquoted into `git cat-file blob <id> > <path>` and `rm <path>`. The `dirt-touched` refusal tells the executor to run that exact command. For a path with spaces or shell metacharacters it writes or removes the wrong file, which defeats done item 2 (exact-path restore) in exactly the case it protects. Fixing it changes only the printed text for such paths. Plain paths keep the same behaviour. No proof input is removed, and one fixture path is added.
+- **Disposition**: accepted. Concrete current consequence: a printed recovery command can damage a file other than the one meant.
+- **Class and reach**: fidelity; delivery; addressed to change.execute. Realization: single-quote the path in `restoreCmd` (escaping embedded single quotes as `'\''`), add one saved path with a space to check group 18 in `check-execute.mjs`, and run the printed command through `sh` in the fixture. Update evidence entry 8.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/check-execute.mjs`, evidence entry 8. Authority: the approval of the meaning ("Approve", origin entry 1), with execution approved at entry 6. The fix stays within task 1.2 and the local-only envelope.
+- **Sequence impact**: none (single change).
+
+## Owner direction
+"continue w another correction round", the owner's reply to the round-limit stop, choosing to continue with another correction round.
+
+## Route
+rework → change.execute, because the plan holds and only the delivered code is wrong. Coverage bounded: `review.delivery` rechecks this in context, limited to `restoreCmd`, group 18 and entry 8. No live execution was running. No other open lines remain.
+
+## Limitations
+The presiding session did not run the fixture. It confirmed the defect by reading the code only.
