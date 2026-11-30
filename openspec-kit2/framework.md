@@ -21,8 +21,6 @@ Ask names it. The tool flags a deciding step with none of the three.
 
 What the routing layer is: it is not an action and has no card. It is the agent applying the `routing.*` rules to an owner message, in whatever session the message arrives. Routes and rules name two destinations in it. `governance.routing` is `routing.target`, then `routing.primary-idea-first` when several ideas are touched, then `routing.entry-action`. `feedback.routing` is `routing.feedback`.
 
-Edit in the browser: `node bin/framework-server.mjs --host <host>`.
-
 The preamble topics below are stated once for every action and never per action. Each carries Status, Summary, Statement and Kit source.
 
 ## blocked-route · Default blocked route

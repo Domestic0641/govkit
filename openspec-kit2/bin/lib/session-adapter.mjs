@@ -211,9 +211,19 @@ export function hostName(id, env = process.env) {
 export function hostOpen(env = process.env) {
   return (json(paseo(['ls', '-g', '--json'], env)) ?? []).map(x => ({reference: x.id, place: x.cwd ?? null}));
 }
-export function hostByTarget(target, env = process.env) {
-  const st = agentStore(env); if (st) return [...st.values()].filter(a => a.labels['osgk-target'] === labelValue(target)).map(a => a.id);
-  return (json(paseo(['ls', '--all', '-g', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).map(x => x.id);
+// The Git common directory of a folder (the same for a repository's primary checkout and its linked worktrees), or null when
+// the folder is gone or is not in a repository.
+function commonDirOf(folder) {
+  if (!folder) return null;
+  const r = spawnSync('git', ['-C', String(folder).replace(/^~(?=\/)/, homedir()), 'rev-parse', '--path-format=absolute', '--git-common-dir'], {encoding: 'utf8'});
+  return r.status === 0 ? r.stdout.trim() || null : null;
+}
+// Sessions carrying the target label that work in THIS repository (the folder's Git common directory is `repo`'s): two projects
+// may share a target name, and Paseo's list spans every project (-g). `repo` defaults to the current folder.
+export function hostByTarget(target, env = process.env, repo = process.cwd()) {
+  const mine = commonDirOf(repo), here = new Map(), same = cwd => { if (!here.has(cwd)) here.set(cwd, mine !== null && commonDirOf(cwd) === mine); return here.get(cwd); };
+  const st = agentStore(env); if (st) return [...st.values()].filter(a => a.labels['osgk-target'] === labelValue(target) && same(a.cwd)).map(a => a.id);
+  return (json(paseo(['ls', '--all', '-g', '--json', '--label', `osgk-target=${labelValue(target)}`], env)) ?? []).filter(x => same(x.cwd)).map(x => x.id);
 }
 // The last reply: the text of the last assistant message after the last owner message, read from the session's record
 // (Paseo's logs mix in the agent's thinking, SETUP-OK attempt 1). Paseo's text log only when the record cannot be read.

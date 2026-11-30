@@ -212,7 +212,7 @@ const trailer = (target, from, ...sessions) => `${from} → x: r\n\nOsgk-From: $
 
 // Group 3: read and find (design D8).
 await group(3, 'read and find against a stub paseo, fixture session files and a scratch repository: one planner, none, two', async () => {
-  const p = [], sessDir = join(TMP, 'g3-sessions'), place = '/work/proj';
+  const p = [], sessDir = join(TMP, 'g3-sessions'), place = join(TMP, 'g3-repo');
   const gov = (target, profile = 'planner') => [{label: {mode: 'GOVERNED', target, action: 'idea.intent'}, profile, startedBy: 'boss'}];
   fixtureSession(join(sessDir, '--work-proj--'), {cwd: place, reference: 'plan-a', id: 's-a', states: gov('idea one')});
   fixtureSession(join(sessDir, '--work-proj--'), {cwd: place, reference: 'work-b', id: 's-b', states: gov('idea one', 'worker')});
@@ -268,7 +268,7 @@ await group(3, 'read and find against a stub paseo, fixture session files and a 
   // R2b O-2: a route commit names, as Osgk-Started, each session the committing session started for the target that no commit
   // names yet: here the worker work-w (started by plan-p), not work-v (named already), rev-r (started by another) or plan-p itself
   {
-    const sd = join(TMP, 'g3b-sessions'), st = (profile, by) => [{label: {mode: 'GOVERNED', target: 'change five', action: 'change.execute'}, profile, startedBy: by}];
+    const sd = join(TMP, 'g3b-sessions'), place = join(TMP, 'g3b-repo'), st = (profile, by) => [{label: {mode: 'GOVERNED', target: 'change five', action: 'change.execute'}, profile, startedBy: by}];
     fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'plan-p', id: 's-p', states: st('planner', 'boss')});
     fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-w', id: 's-w', states: st('worker', 'plan-p')});
     fixtureSession(join(sd, '--work-proj--'), {cwd: place, reference: 'work-v', id: 's-v', states: st('worker', 'plan-p')});
@@ -1642,7 +1642,7 @@ await group(30, 'the paseo cache: one lookup asks each list once; a change or a 
 // same lists again for each lookup. Now one lookup reads one header line per folder and no log; with Paseo's agent store it
 // calls Paseo not at all, and without it (the fallback) it asks each list once and inspects each session once.
 await group(31, 'the lookup: no log, the right session files; no Paseo call with the store; each list once and one inspect a session without', async () => {
-  const p = [], SS = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), sess = join(TMP, 'g31-sessions'), place = '/work/fast';
+  const p = [], SS = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), sess = join(TMP, 'g31-sessions'), place = join(TMP, 'g31-repo');
   const gov = (profile, startedBy = null) => [{label: {mode: 'GOVERNED', target: 'change fast', action: 'change.execute'}, profile, ...(startedBy ? {startedBy} : {})}];
   const big = fixtureSession(join(sess, '--aaa--'), {cwd: '/other', reference: 'plan-x', id: 's-o', states: [{label: null, profile: 'planner'}]});
   writeFileSync(big, readFileSync(big, 'utf8') + `${JSON.stringify({type: 'message', pad: 'x'.repeat(200000)})}\n`.repeat(20));
@@ -1676,13 +1676,16 @@ await group(31, 'the lookup: no log, the right session files; no Paseo call with
 // R2b, under a second: inside one command the adapter reads Paseo's agent store (one JSON file a session) instead of
 // calling the CLI, which costs at least 0.7 s a call. A file of another form is skipped; no store means the CLI, as before.
 await group(32, 'the agent store: reads with no Paseo call and the answers inspect gives; odd files skipped; no store, the CLI', async () => {
-  const p = [], dir = join(TMP, 'g32-store'), place = '/work/store';
+  const p = [], dir = join(TMP, 'g32-store'), place = join(TMP, 'g32-repo'), other = join(TMP, 'g32-other');
+  // two projects: each folder is its own Git repository, so a target name shared by both is counted for the asking one only
+  for (const d of [place, other]) { mkdirSync(d, {recursive: true}); spawnSync('git', ['init', '-q', d]); }
   const put = (folder, a) => { mkdirSync(join(dir, folder), {recursive: true}); writeFileSync(join(dir, folder, `${a.id}.json`), typeof a.raw === 'string' ? a.raw : JSON.stringify(a)); };
   put('f1', {id: 'p-1', title: 'planner · change.execute · change s', cwd: place, lastStatus: 'idle', archivedAt: null, provider: 'pi',
     labels: {'osgk-target': 'change-s'}, config: {model: 'm/a', thinkingOptionId: 'medium'}, runtimeInfo: {model: 'm/a', thinkingOptionId: 'low'}});
   put('f1', {id: 'w-2', title: 'w', cwd: place, lastStatus: 'idle', archivedAt: '2026-01-01T00:00:00Z', provider: 'pi',
     labels: {'osgk-target': 'change-s', 'paseo.parent-agent-id': 'p-1'}, config: {model: 'm/b'}});
   put('f2', {id: 'r-3', title: 'r', cwd: place, lastStatus: 'running', provider: 'pi', labels: {}, config: {model: 'm/c', thinkingOptionId: 'high'}});
+  put('f2', {id: 'x-6', title: 'x', cwd: other, lastStatus: 'idle', provider: 'pi', labels: {'osgk-target': 'change-s'}, config: {model: 'm/d'}});   // another project, the same target name
   put('f2', {id: 'bad-4', raw: '{not json'});
   put('f2', {id: 'odd-5', cwd: place, labels: {'osgk-target': 'change-s'}});
   const stub = stubPaseo(join(TMP, 'g32-paseo'), {'q-9': {id: 'q-9', name: 'q', status: 'idle', cwd: place, labels: {'osgk-target': 'change-s'}}});
@@ -1692,15 +1695,19 @@ await group(32, 'the agent store: reads with no Paseo call and the answers inspe
     expect(p, p1.state === 'idle' && p1.place === place && p1.pair === 'pi/m/a low' && p1.parent === null, `p-1 read wrong: ${JSON.stringify(p1)}`);
     expect(p, w2.state === 'closed' && w2.parent === 'p-1' && w2.pair === 'pi/m/b auto', `an archived session with a parent read wrong: ${JSON.stringify(w2)}`);
     expect(p, r3.state === 'running' && r3.pair === 'pi/m/c high', `r-3 read wrong: ${JSON.stringify(r3)}`);
-    expect(p, JSON.stringify(A.hostByTarget('change s', env).sort()) === '["p-1","w-2"]', `by target: ${JSON.stringify(A.hostByTarget('change s', env))}`);
+    expect(p, JSON.stringify(A.hostByTarget('change s', env, place).sort()) === '["p-1","w-2"]', `by target: ${JSON.stringify(A.hostByTarget('change s', env, place))}`);
+    expect(p, JSON.stringify(A.hostByTarget('change s', env, other)) === '["x-6"]', `the other project counted ${JSON.stringify(A.hostByTarget('change s', env, other))}`);
     expect(p, A.hostName('p-1', env) === 'planner · change.execute · change s' && A.hasLabel('w-2', 'osgk-target', 'change s', env) && !A.hasLabel('r-3', 'osgk-target', 'change s', env), 'name or label read wrong');
-    expect(p, A.agentStore(env).size === 3, `the store took ${A.agentStore(env).size} sessions, not 3 (a broken and an odd file skipped)`);
+    expect(p, A.agentStore(env).size === 4, `the store took ${A.agentStore(env).size} sessions, not 4 (a broken and an odd file skipped)`);
   });
   expect(p, stub.calls().length === 0, `the store path called Paseo: ${JSON.stringify(stub.calls())}`);
   A.withPaseoCache(() => { expect(p, A.agentStore({OSGK_PASEO_CLI: stub.bin}) === null, 'a stub CLI with no store named still read a store');
     expect(p, A.agentStore({OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: join(TMP, 'g32-none')}) === null, 'a missing store is not null');
     const q = A.hostSession('q-9', {OSGK_PASEO_CLI: stub.bin, OSGK_PASEO_STORE: join(TMP, 'g32-none')}, {listed: true});
     expect(p, q.state === 'idle' && stub.calls().some(a => a[0] === 'inspect' && a[1] === 'q-9'), `no store did not fall back to inspect: ${JSON.stringify(q)}`); });
+  // no store: the CLI list is filtered the same way (the stub lists every project's session with the label)
+  const cli = join(TMP, 'g32-cli-paseo'), stub2 = stubPaseo(cli, {'c-1': {id: 'c-1', name: 'c', status: 'idle', cwd: place, labels: {'osgk-target': 'change-s'}}, 'c-2': {id: 'c-2', name: 'c', status: 'idle', cwd: other, labels: {'osgk-target': 'change-s'}}});
+  expect(p, JSON.stringify(A.hostByTarget('change s', {OSGK_PASEO_CLI: stub2.bin}, place)) === '["c-1"]' && JSON.stringify(A.hostByTarget('change s', {OSGK_PASEO_CLI: stub2.bin}, other)) === '["c-2"]', 'the CLI path counted another project');
   expect(p, A.agentStore(env) === null, 'the store was read outside one command\'s cache');
   return p;
 });

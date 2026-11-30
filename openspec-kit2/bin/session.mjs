@@ -99,7 +99,7 @@ function startedUnnamedNow(repo, target, me, env) {
       .split(/[\x1e\n]/).map(l => l.trim().split(/\s+/)[1]).filter(Boolean));
     let names = [t]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, t).names; } catch {}
     // only the label copies no commit names are read, so a route whose sessions are all named reads none
-    const refs = [...new Set(names.flatMap(n => hostByTarget(n, env)))].filter(r => r !== me.reference && !named.has(r));
+    const refs = [...new Set(names.flatMap(n => hostByTarget(n, env, repo)))].filter(r => r !== me.reference && !named.has(r));
     return refs.map(r => readSession(r, me, env, {reply: false})).filter(s => s.startedBy === me.reference)
       .map(s => ({profile: s.profile ?? (['worker', 'executor', 'reviewer'].find(x => AD.hasLabel(s.reference, 'osgk-profile', x, env)) ?? 'session'), reference: s.reference}));
   } catch { return []; }
@@ -111,7 +111,7 @@ function findSessionsNow(target, repo, me, env) {
   // the lineage (C4 D1): a change and its idea are one target, so the sessions of each name are read
   let names = [target]; try { names = AA.lineageOf(gitRun(repo, ['rev-parse', '--show-toplevel'])?.trim() || null, target).names; } catch {}
   const fromCommits = names.flatMap(n => trailerSessions(repo, n));
-  const refs = new Set([...fromCommits.map(s => s.reference), ...names.flatMap(n => hostByTarget(n, env))]);
+  const refs = new Set([...fromCommits.map(s => s.reference), ...names.flatMap(n => hostByTarget(n, env, repo))]);
   const sessions = [...refs].map(ref => {
     const c = fromCommits.find(s => s.reference === ref);
     const s = readSession(ref, me, env, {reply: false});

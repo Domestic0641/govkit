@@ -44,7 +44,7 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
       const host = hostOpen(env), here = new Set(worktrees(primary).map(t => realOf(t.path))), live = new Set(host.map(h => h.reference)), seen = new Set();
       const add = ref => { if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env)); } };
       for (const h of host) if (here.has(realOf(String(h.place ?? '').replace(/^~(?=\/)/, homedir())))) add(h.reference);
-      if (name) for (const ref of hostByTarget(`change ${name}`, env)) add(ref);
+      if (name) for (const ref of hostByTarget(`change ${name}`, env, primary)) add(ref);
     }
   } catch { /* no host */ }
   for (const s of opened) {

@@ -422,11 +422,11 @@ await group(4, 'return: each row of the table, across worktrees, to the starter,
   expect(p, r.out.startsWith('left-in-records') && /no planner session of idea one is open/.test(r.out) && /^target: idea one$/m.test(r.out.slice(r.out.indexOf('packet'))), `starter closed, a labelled target (the packet names it, Change Review RF5): ${r.out.split('\n').slice(0, 3).join(' | ')}`);
   w.agent('lone-1', {state: {label: null, profile: 'worker', startedBy: null}});
   expect(p, w.op('lone-1', ['return']).out.startsWith('left-in-records'), 'no starter recorded');
-  // another repository; the harness refuses the delivery.
+  // another repository: its planner session is not counted for this one (task 2.1), so the return is left in the records as with no planner open.
   w = world('g4c'); const other = scratchRepo(join(w.dir, 'other'));
   w.agent('plan-o', {cwd: other.primary, state: planner('change add-x')}); w.agent('exec-o', {cwd: w.repo.wt, state: execState('change add-x', 'plan-o')});
   r = w.op('exec-o', ['return', '--target', 'change add-x']);
-  expect(p, r.out.startsWith('left-in-records') && /another repository/.test(r.out), `another repository: ${first(r)} ${r.out.split('\n')[1]}`);
+  expect(p, r.out.startsWith('left-in-records') && /no planner session of change add-x is open/.test(r.out), `another repository: ${first(r)} ${r.out.split('\n')[1]}`);
   w = world('g4d');
   w.agent('plan-1', {state: planner('change add-x')}); w.agent('exec-1', {cwd: w.repo.wt, state: execState('change add-x', 'plan-1')});
   w.stub.set({fail: 'send'});

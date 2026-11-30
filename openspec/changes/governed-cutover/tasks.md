@@ -17,8 +17,8 @@ work around it.
 
 ## 2. Fixes kept
 
-- [ ] 2.1 Change `hostByTarget` (`openspec-kit2/bin/lib/session-adapter.mjs`) to keep only sessions whose working folder has this repository's Git common directory; add a check in the session check group for two projects with the same target name. Verify: that check passes, and the session checks pass.
-- [ ] 2.2 Remove the "Edit in the browser" line (`openspec-kit2/framework.md:24`) and anything that renders it. Verify: `node openspec-kit2/bin/check-framework.mjs` passes and `grep -n "Edit in the browser" openspec-kit2/` finds nothing.
+- [x] 2.1 Change `hostByTarget` (`openspec-kit2/bin/lib/session-adapter.mjs`) to keep only sessions whose working folder has this repository's Git common directory; add a check in the session check group for two projects with the same target name. Verify: that check passes, and the session checks pass.
+- [x] 2.2 Remove the "Edit in the browser" line (`openspec-kit2/framework.md:24`) and anything that renders it. Verify: `node openspec-kit2/bin/check-framework.mjs` passes and `grep -n "Edit in the browser" openspec-kit2/` finds nothing.
 
 ## 3. Self-hosting and the installer
 
