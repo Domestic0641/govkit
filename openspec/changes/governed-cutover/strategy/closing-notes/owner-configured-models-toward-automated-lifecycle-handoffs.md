@@ -39,4 +39,4 @@ A dropped item comes back only as a new idea.
 
 ## What replaces it
 
-Item O3 of the v2 idea `action-framework`, choosing the model and reasoning level, replaces this roadmap. Its question is deferred until O1 and O2 report. Draft: [`strategy/action-framework/sequence.md`](../action-framework/sequence.md), item 7.
+The v2 idea `model-and-context` replaces this roadmap: the action-framework roadmap's item O3 (choosing the model and reasoning level), merged with context compaction (owner, task 7.5). Its profile framework is deferred until the action framework's O1 and O2 report. Draft: [`strategy/model-and-context/intent.md`](../model-and-context/intent.md).

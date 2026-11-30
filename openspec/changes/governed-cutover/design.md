@@ -355,10 +355,12 @@ The drafts are written in `openspec/changes/governed-cutover/strategy/`:
   known yet is one item with an open question (review finding 10), because
   `bin/lib/state.mjs:32-35` marks an item "delivered" after its first
   change.
-- The O3 model choice stays an item with a deferred open question ("reopen
-  when O1 and O2 report"), since v2 has no parked state (inv D1).
-- `guard-bulk-rewrite-commands/`, `domain-packs/` and
-  `optimize-harness-context-compaction/` each hold an intent only.
+- The O3 model choice keeps a deferred open question ("reopen when O1 and
+  O2 report"), since v2 has no parked state (inv D1). At task 7.5 the owner
+  moved it, with the context-compaction packet, into its own idea
+  `model-and-context`.
+- `guard-bulk-rewrite-commands/`, `domain-packs/` and `model-and-context/`
+  each hold an intent only.
 - `closing-notes/`: one note per retired roadmap and packet, naming any
   sweep candidate the owner did not accept.
 - `sweep.md`: the retired-material sweep. For each candidate it gives a

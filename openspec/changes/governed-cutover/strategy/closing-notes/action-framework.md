@@ -28,11 +28,11 @@ Item C7b, the governed cutover as one clean break, is delivered by change `gover
 
 ## What it handed on
 
-The remaining items go to the v2 idea `action-framework` as one objective and one sequence, in the roadmap's order: L, O1, O2, H, V and O3. Drafts:
+The remaining items go to the v2 idea `action-framework` as one objective and one sequence, in the roadmap's order: L, O1, O2, H and V. O3 goes to the v2 idea `model-and-context`, merged with context compaction (owner, task 7.5; draft [`strategy/model-and-context/intent.md`](../model-and-context/intent.md)). Drafts:
 - [`strategy/action-framework/intent.md`](../action-framework/intent.md);
 - [`strategy/action-framework/sequence.md`](../action-framework/sequence.md).
 
-C7b is the sequence's item 1, marked delivered. O3 stays an item with the deferred question "reopen when O1 and O2 report".
+C7b is the sequence's item 1, marked delivered. O3 keeps its deferred question "reopen when O1 and O2 report" in `model-and-context`.
 
 The idea also carries the roadmap's open questions:
 - a Pi SDK orchestrator or a write check;
@@ -50,4 +50,4 @@ The packets this roadmap named:
 
 The review record, its history, the owner's direction, the evidence review of 2026-11-30, the placement decision, the weight assessment, the procedures outline and the B1 design inputs stay in the archived folder. The idea's research report links to them (design D8).
 
-At the time of archiving, the roadmap's Completion section is not met: L, O1, O2, H, V and O3 continue in the idea.
+At the time of archiving, the roadmap's Completion section is not met: L, O1, O2, H and V continue in the idea, and O3 in `model-and-context`.

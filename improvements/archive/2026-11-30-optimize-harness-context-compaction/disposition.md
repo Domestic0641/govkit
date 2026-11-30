@@ -6,4 +6,4 @@
 - **Destination:** [`governed-cutover`](../../../openspec/changes/governed-cutover/proposal.md)
 - **Source:** [`improvement.md`](improvement.md)
 
-The packet was moved intact from `improvements/features/optimize-harness-context-compaction/`. The change drafts it as a v2 idea left at its intent (`strategy/optimize-harness-context-compaction/`).
+The packet was moved intact from `improvements/features/optimize-harness-context-compaction/`. The change drafts it, merged with the action-framework roadmap's item O3, as the v2 idea `model-and-context`, left at its intent (`strategy/model-and-context/`; owner, task 7.5).

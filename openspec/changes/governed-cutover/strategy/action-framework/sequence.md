@@ -10,9 +10,9 @@ date: set when written (drafted 2026-11-30)
 session: set when written
 source: the roadmap `action-framework` (archived at `roadmaps/archive/2026-11-30-action-framework/`) and the approved intent of this idea
 purpose: carry the roadmap's remaining items over as v2's first sequence, in the roadmap's order, so that they start through v2's governed workflow
-authority: owner, 2026-11-30: "one objective and then one sequence"; the order L, O1, O2, H, V, O3 after C7b (owner, 2026-11-25, 2026-11-27 and 2026-11-30), approved with "Appprve"
+authority: owner, 2026-11-30: "one objective and then one sequence"; the order L, O1, O2, H, V after C7b (owner, 2026-11-25, 2026-11-27 and 2026-11-30), approved with "Appprve"; O3 moved to the idea `model-and-context` (owner, task 7.5)
 base: set when written (drafted at d20d4ff7b)
-summary: seven items: C7b (delivered by change `governed-cutover` at its merge), then L, O1, O2, H, V and O3; L starts first after the owner's go; O3 waits until O1 and O2 report
+summary: six items: C7b (delivered by change `governed-cutover` at its merge), then L, O1, O2, H and V; L starts first after the owner's go. Choosing the model, reasoning level and context is the idea `model-and-context`
 
 ## Roadmap objective
 For the kit's owner and the agents who do the work: v2 replaces v1 in this repository. After the owner's go, v2 is used to make live testing reliable and cheap. It then lowers v2's cost while holding quality, moves the projects that use v1, and releases v2. Out: the items dropped with the owner-configured models roadmap, the three packets kept as ideas of their own, and Windows support (see the intent's Boundaries).
@@ -30,7 +30,7 @@ Two letters left the plan before delivery: R2 was split into R2a and R2b, and K4
 Item E was merged into C4 and C5 on 2026-11-21. The conversion's handoff item 44 was divided among these items. Its part (f) is open:
 - AD278 was settled in C5;
 - AD124 was dropped with the owner-configured models roadmap;
-- AD125 is the intent's question 3.
+- AD125 is the intent's question 2.
 
 **The owner's cutover decision** (2026-11-29, K3's Human Acceptance) replaced the scored v1-versus-v2 comparison, which the owner withdrew. No cost premium was measured or accepted. The decision has three conditions:
 - the cross-project planner count is fixed in C7b;
@@ -74,7 +74,7 @@ The review leaves some points unsettled:
 All three are in the archived roadmap folder.
 
 ## Simpler alternative considered
-Six items, one per roadmap letter (L, O1, O2, H, V, O3), with C7b left out. This sequence keeps C7b as item 1 so that the roadmap's cutover item is accounted for, and marks it delivered by change `governed-cutover` at its merge.
+Five items, one per roadmap letter (L, O1, O2, H, V), with C7b left out. This sequence keeps C7b as item 1 so that the roadmap's cutover item is accounted for, and marks it delivered by change `governed-cutover` at its merge.
 
 A simpler alternative would split each letter now into the changes it may need. The roadmap names no such changes, so splitting them would invent content. The approach review (finding 10) also found that `sequence-status` marks an item delivered after its first change. So each item whose changes are not yet known is one item with an open question.
 
@@ -200,21 +200,6 @@ key-research-findings: C7b makes the release payload v2 and cuts no release (the
 decisions: no release is cut in the cutover (owner, 2026-11-30).
 open-questions: none.
 
-### 7. O3: choosing the model and reasoning level
-result: a framework the agent uses to assess a work unit in any action by its stakes, ambiguity, complexity and scale. It chooses both the model and the reasoning level from a preset list of profiles, with escalation pathways.
-scope: in: the framework and its profiles. Until it is delivered, AD278's starting position holds:
-- the planner marks no level per task;
-- the executor and workers use the role default (Sonnet 5.5 medium);
-- Haiku is used only when the owner or an agreed orchestration names it, as a fresh-context worker, never in place of the executor.
-real-use-scenario: live delegated units across low- and high-stakes tasks choose configured profiles and escalate on bounded triggers, without unapproved jumps in tier.
-depends-on: items 1, 3 and 4. It starts after O2 only if the owner then confirms it.
-key-research-findings:
-- C5's Haiku B5 run finished every task of a small, fully settled plan, and its misses were gaps in the plan;
-- what counts as an escalation trigger, in the owner's words (2026-10-16): "Escalation should only occur when the same issue comes up and is not resolved multiple times. Not for each new issue that comes up. The assessment should be situational.";
-- cost follows turns times context size, not the model: in the conversion, Opus 5.5 high was not cheaper than Fable 5.1 high on the same work (low confidence, one run each; `roadmaps/archive/2026-11-30-action-framework-conversion/evidence/2026-11-09-s2-model-comparison.md`).
-decisions: it replaces the cut owner-configured models roadmap, whose escalation ladder excluded automatic difficulty detection (owner, 2026-11-30: "It's replaced with choosing the model and reasoning level"). v2 has no parked state, so the item stays here with a deferred question (design D8).
-open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
-
 ## Decisions and rejected paths
 **Decisions** (the owner's words and dates are in the archived roadmap and owner direction):
 - One clean break, with reverting the merge as the way back. It replaced the split at the switch (option "A", 2026-11-30). Why: two kits side by side would need a release compatible with both and rules for which one governs.
@@ -222,7 +207,7 @@ open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
 - The owner's cutover decision of 2026-11-29 replaced the promotion rule's scored comparison. The cost part of that rule had changed on 2026-11-18: no worse than v1's, or a stated premium the owner accepts for a named benefit. Correctness and authority were still to be no worse than v1's.
 - The reading rule of 2026-11-29: scripts report facts, readers write verdicts with quotes, a second reader confirms each failure, and results are n of m.
 - No simulated owner (2026-11-30).
-- L first after cutover. O4 folded into O1. O3 deferred until O1 and O2 report. H and V after cutover (2026-11-30).
+- L first after cutover. O4 folded into O1. O3 deferred until O1 and O2 report, and moved with context compaction to the idea `model-and-context` (owner, task 7.5). H and V after cutover (2026-11-30).
 - Ideas on `ideas`, and changes on their own branch from meaning approval (option 3, 2026-11-17).
 - Paseo is the orchestration engine, with Pi as the harness under it, behind one harness-neutral session interface (2026-11-16). No rule or command text names a harness.
 - The simplest design (2026-11-15):
@@ -231,7 +216,7 @@ open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
   - the related-ideas rules *primary idea first* and *close with a trace*.
 - The owner's stops are the objective, any sequence, each change's protected meaning and completion (owner direction, 2026-11-20). The owner is otherwise brought in only for a possible change to what they approved, or for a problem that keeps coming back.
 - When a test shows behaviour the owner does not want, trace it back to the converted kit and the original kit, and restore what is needed (2026-11-20).
-- The Pi SDK orchestrator question waits until after cutover (2026-11-20). It is the intent's question 2.
+- The Pi SDK orchestrator question waits until after cutover (2026-11-20). It is the intent's question 1.
 - Windows after cutover (2026-11-25).
 - One item per known change. An item whose changes are not known is one item with an open question (design D8; approach review finding 10).
 
@@ -248,7 +233,7 @@ open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
 ## Revision triggers
 - A no-go after C7b's real change: the merge is reverted, and the owner decides what is fixed.
 - A quality read under L shows that a saving lowers quality. The saving does not ship.
-- O1 and O2 report: O3's question reopens.
+- O1 and O2 report: the idea `model-and-context` reopens its profile-framework question.
 - A run shows behaviour the owner does not want: trace back to the original kit before writing anything new.
 - An item's propose step finds that it needs more than one change.
 - A card reaches W1's budget.
@@ -256,7 +241,7 @@ open-questions: is the item pursued? Deferred: reopen when O1 and O2 report.
 - Revisit placement option 1 if creating a worktree or adapter workspace at meaning approval proves costly, or if the read helper cannot reliably see change branches across hosts.
 
 ## Owner approval
-Not yet approved: the owner approves this draft at task 7.5 of change `governed-cutover`. The roadmap revision of 2026-11-30, approved with "Appprve", set the order C7b, then L, O1, O2, H, V and O3, with L to start first after the owner's go.
+Not yet approved: the owner approves this draft at task 7.5 of change `governed-cutover`. The roadmap revision of 2026-11-30, approved with "Appprve", set the order C7b, then L, O1, O2, H, V and O3, with L to start first after the owner's go. At task 7.5 the owner moved O3 to the idea `model-and-context`.
 
 ## Self-check
 Checked: the list "A sound sequence".

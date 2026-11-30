@@ -12,7 +12,7 @@ source: the roadmap `action-framework` and its supporting files (archived at `ro
 purpose: carry the action-framework roadmap over as one v2 idea with one objective and one sequence, so that its remaining items run on v2 after cutover
 authority: owner, 2026-11-30: "one idea per roadmap", "one objective and then one sequence", with an in-depth review and the owner's approval of the conversion; the revision approved with "Appprve"
 base: set when written (drafted at d20d4ff7b)
-summary: Replace OSGK's v1 workflow layer with the action framework (v2), the thirteen actions run by action commands with records in ledgers, and then improve v2 with v2 itself. Concerns the whole kit: `framework.md`, the action commands, cards, rules, ledgers, the session interface and its Paseo adapter, the testing rules, the installer and the release payload. Cutover (C7b) is delivered by change `governed-cutover` at its merge; what remains runs on v2 as one sequence: live-test rules and tooling (L), mechanical command and card savings (O1), outcome-driven planning and one execution action (O2), moving projects that use v1 (H), the first v2 release (V), and choosing the model and reasoning level (O3, deferred until O1 and O2 report).
+summary: Replace OSGK's v1 workflow layer with the action framework (v2), the thirteen actions run by action commands with records in ledgers, and then improve v2 with v2 itself. Concerns the whole kit: `framework.md`, the action commands, cards, rules, ledgers, the session interface and its Paseo adapter, the testing rules, the installer and the release payload. Cutover (C7b) is delivered by change `governed-cutover` at its merge; what remains runs on v2 as one sequence: live-test rules and tooling (L), mechanical command and card savings (O1), outcome-driven planning and one execution action (O2), moving projects that use v1 (H), and the first v2 release (V). Choosing the model, reasoning level and context is the idea `model-and-context`.
 
 ## Objective
 OSGK's workflow layer is the action framework (v2) in place of v1: thirteen actions run by action commands, with records in ledgers, built from the adopted `framework.md`, proven, and adopted first in this repository and then in the projects that use v1. The owner wants "to get this working so that I can start using v2 to self-improve itself" (2026-11-30). It is for the kit's owner and the agents who carry out the work.
@@ -20,7 +20,7 @@ OSGK's workflow layer is the action framework (v2) in place of v1: thirteen acti
 ## Boundaries
 Out:
 - the items dropped with the cut owner-configured models roadmap (2026-11-30): the escalation ladder and the inbox; whether isolated review is worth its cost (the draft's B4); the Paseo panel spike (B6); the session graph, control panel and inbox (C8); the Pi adapter as a harness of its own, a working `branch` operation and a Claude Code adapter; moving an active change under a new sequence (register entry AD124). A dropped item comes back only as a new idea;
-- the packets kept as ideas of their own (`guard-bulk-rewrite-commands`, `domain-packs`, `optimize-harness-context-compaction`);
+- the packets kept as ideas of their own (`guard-bulk-rewrite-commands`, `domain-packs`), and the idea `model-and-context`, which takes O3 and the compaction packet (owner, task 7.5);
 - Windows support, which waits for its own work (owner, 2026-11-25).
 
 Constraints:
@@ -58,7 +58,6 @@ Assumption: the owner's go follows one real change on v2 and a quality read afte
 4. Done 4 (must-have): planning is two actions (`plan.shape`, then `change.write`) and execution is one action with optional workers (O2). A clear single change reaches completion with one owner stop before writing, at or below W1's v1 baseline in requests and tokens, and quality holds under L — observed by: check and owner
 5. Done 5 (must-have): one real project that uses v1 moves to v2 through a written procedure and a command, and its next governed work runs on v2 (H) — observed by: owner
 6. Done 6 (must-have): the v2 payload is released through the existing release step, and a project installs it (V) — observed by: owner
-7. Done 7 (must-have): the model and reasoning-level framework (O3) is delivered, or the owner closes it — observed by: owner
 
 ## Measures of success
 1. Success 1: the owner uses v2 to improve v2, and the next governed work after C7b's merge runs on v2 from `main` — confirmed: in real use
@@ -66,9 +65,8 @@ Assumption: the owner's go follows one real change on v2 and a quality read afte
 3. Success 3: v2 costs less after O1 and O2 than in C7a's v2 run, by W1's method. No saving that lowers quality ships — confirmed: at completion
 
 ## Open questions
-1. Question 1: is the model and reasoning-level framework (O3) pursued? — deferred (reopen when: O1 and O2 report)
-2. Question 2: should code hold more of the boundary: a Pi SDK orchestrator for the planning stages, or a write check in the kit's Pi extension for a session with no label? It would reopen the principle "no governance in harness extensions" and the cutover line's "focus without a hook" — deferred (reopen when: the build-out's runs after cutover show their costs)
-3. Question 3: register entry AD125 is to be offered to the owner as a follow-up for the ledgers' owners. No item builds it — deferred (reopen when: the owner takes it up as a follow-up)
+1. Question 1: should code hold more of the boundary: a Pi SDK orchestrator for the planning stages, or a write check in the kit's Pi extension for a session with no label? It would reopen the principle "no governance in harness extensions" and the cutover line's "focus without a hook" — deferred (reopen when: the build-out's runs after cutover show their costs)
+2. Question 2: register entry AD125 is to be offered to the owner as a follow-up for the ledgers' owners. No item builds it — deferred (reopen when: the owner takes it up as a follow-up)
 
 ## Evidence at hand
 The roadmap's records are linked, not copied. They are in `roadmaps/archive/2026-11-30-action-framework/`:
@@ -94,11 +92,11 @@ none
 Checked: the list "A sound objective".
 - (a) The objective states the outcome and the audience.
 - (b) Boundaries, constraints and the assumption are stated.
-- (c) Each done item is one observable claim with its observer, marked must-have. They follow the roadmap's Completion section: C7b accepted, then L, O1, O2, H and V done, and O3 done or closed by the owner.
+- (c) Each done item is one observable claim with its observer, marked must-have. They follow the roadmap's Completion section: C7b accepted, then L, O1, O2, H and V done. O3's completion moved to `model-and-context`.
 - (d) Only the items still to run are carried. The finished items stay in the archived roadmap.
 - (e) Overlap with the three other ideas:
   - `guard-bulk-rewrite-commands` is the real change run after C7b's merge. It is that idea's own work, not an item here;
-  - `optimize-harness-context-compaction` touches rule reprinting after compaction, which O2's rules on demand carry. The packet stays separate (evidence review, E5 and E31);
+  - `model-and-context` takes O3 and the compaction packet. Rule reprinting after compaction is carried by O2's rules on demand (evidence review, E5 and E31);
   - `domain-packs` starts after cutover and builds on the core this idea delivers.
 - (f) Evidence and its limits are linked.
 - (g) The open questions are marked deferred, with the roadmap's reopen conditions.
