@@ -39,11 +39,7 @@ export const TEST_SIZES = Object.freeze({
 // 'nested-runner', 'small-spawn'). Entries are only ever removed or lowered:
 // scripts/test-rules.mjs fails when one is added or raised against the merge
 // base.
-export const TEST_LIMITS = Object.freeze({
-    exempt: ['clone'],
-    reason: 'AE-3 checks that a local clone of the checked tree works; the clone is the behaviour under test.',
-  },
-});
+export const TEST_LIMITS = Object.freeze({});
 
 // Explicitly invoked test-only historical apparatus; not an ordinary test tier.
 export const TEST_ONLY_TOOLS = Object.freeze([]);
