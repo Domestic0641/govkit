@@ -554,3 +554,93 @@ of: entry 11
 
 ## Limitations
 Not independent (same session); allowed at Verification rigor.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 2.1 done: The kit text says "a worker session of this change" in both guard descriptions and that the parent idea's sessions are n
+task: 2.1
+outcome: done
+
+## Number
+none (a kit-text clarification and its budget)
+
+## Claim
+The kit text says "a worker session of this change" in both guard descriptions and that the parent idea's sessions are never closed or checked. The trace table's synchronized sentence matches. The change.execute limit is 76,000 in both card-weight tables, with the note.
+
+## Command or observation
+`grep -c "worker session of this change" .openspec-kit/framework.md` and `node .openspec-kit/bin/check-framework.mjs`
+
+## Result
+Passed: the grep prints 2 and check-framework exits 0 with no FAIL. This supersedes blocker entry 7, whose failed run (budget 75,008 over 75,000; trace sentence mismatch) is kept unchanged there. The framework.md wording was committed at 1395fb456 and is unchanged since.
+
+## Path or commit
+`.openspec-kit/trace/table/actions.md`: the synchronized sentence. `.openspec-kit/docs/card-weight.md`: the two limit rows and the note.
+
+## Limitation
+none
+
+## Verification
+pass: all of the task's edits are present verbatim and its proof holds.
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: the staged delivery
+purpose: the tests run before the delivery commit
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: check-execute, check-framework, check-actions: 0 problems
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The targeted checkers that cover the changed files pass on the staged delivery.
+
+## Command or observation
+With the delivery staged (`git add -A .openspec-kit`):
+- `node .openspec-kit/bin/check-execute.mjs`
+- `node .openspec-kit/bin/check-framework.mjs`
+- `node .openspec-kit/bin/check-actions.mjs`
+
+## Result
+Passed:
+- check-execute: 19 case groups, 0 problems, 48.1 s.
+- check-framework: exit 0, no FAIL.
+- check-actions: exit 0, 0 problems; its run exceeded 120 s.
+
+The full pre-integration check was not run here; change.complete runs it.
+
+## Path or commit
+none
+
+## Limitation
+check-session.mjs was not run: `session.mjs` is unchanged, and none of the changed functions are in it.
+
+## Verification
+pass
