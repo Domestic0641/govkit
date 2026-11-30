@@ -797,6 +797,7 @@ executor
    - **Classify first.** Run it before and while the loop runs, and classify each discovery before any route. recovery.bounded: retry while making progress; when the plan itself is wrong or a task cannot be done as written, stop: this is a blocked cause, and the blocked route takes the blocker entry to review.dispose, which routes it as far back as it reaches; it is a blocker, not a finding, since a finding is what a review produces.
    - **The effect envelope.** Read the design's effect envelope: it is the grant for every effect delivery needs, including its environment-readiness work; a missing prerequisite that readiness work covers is an ordinary defect to prepare and continue, as is a defect in implementation, test, fixture or method that the plan and the grant cover, corrected in the loop; an unclear task or design question an approved source answers is read and continued.
    - **Everything else.** Everything else stops the affected tasks only, while independent tasks continue, and the executor never implements past a CLI blocked state, guesses past an unsettled question, absorbs or narrows scope to finish a task, or edits the plan to make it fit: it records the difference in the evidence entry and takes the blocked route. The CLI's state is in `plan.progress`.
+   - **A defect in the governing kit.** When the defect is in the kit that governs this change, print `./osgk rule build.kit-fixes` (run plainly: no pipe, head, tail or redirect) before you act on it.
    - **A safety failure.** A privacy, permission, safety or containment failure stops the affected work at once, with no retry, and is marked a safety escalation on the blocker.
    - **No exploring.** Explore is never activated; the observation is kept in the evidence entry.
    - **Follow-ups for the change:** once, when every task is ticked and before `tasks done`, run `osgk follow-up list --for <change>`; the `tasks done` route runs the same check and refuses with `follow-up-new (stop)`, committing nothing. An open follow-up is new unless a review disposition entry in the change ledger already names its id. Do not take up a new follow-up, do not judge what it touches, and pass none to a worker. When one is new, take the blocked route: `review.dispose` decides what the follow-up touches.
@@ -2912,6 +2913,26 @@ Make the smallest focused change that delivers the approved behaviour, following
 **Kit source:**
 `conversion/frame/distillation.md` G6 (R799–R810, R1190, R1236). Applies `pasted`: cited by `change.execute`, `execute.worker` and `review.delivery`, where the executor must see it in full (the scope sentence of the standard). No planning group. Restyled 2026-10-26 (rules merge).
 Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `build.coding`.
+
+
+## build.kit-fixes · A defect in the governing kit found mid-change
+
+**Status:**
+draft
+
+**Applies:**
+fetched
+
+**Summary:**
+A defect in the kit that governs a change is fixed in a separate small change that is integrated first, never inside the change that found it. A merged kit change that breaks governance is reverted.
+
+**Statement:**
+**Fix it first, apart.** When a change in progress finds a defect in the kit that governs it, do not fix it inside that change. Record the defect, take it to the owner, and fix it in a separate small change that is integrated first; the change that found it then takes the default branch update. The one exception is a change whose own purpose is to replace the governing kit; its plan names the exception.
+
+**Revert what breaks governance.** A merged kit change that breaks governance is reverted at once, as one revert of its merge, before any further work relies on it. The fix is then a new change.
+
+**Kit source:**
+Owner decision at the plan of change `governed-cutover` (roadmap item K, design D13): a rule change. The text before it: none; the rule is new. Method page: `docs/changing-the-kit.md`.
 
 ## review.rigor · Rigor
 

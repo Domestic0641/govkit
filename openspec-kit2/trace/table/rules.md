@@ -693,6 +693,19 @@ Unchanged. Its `Applies` is `kit maintenance only (not shipped to hosted project
 |---|---|---|---|
 | 1.1–7.1 | rule · kept |  |  |
 
+## build.kit-fixes
+
+A new rule: it has no base sentence and its section holds no row. `fetched`. Named by the line "A defect in the governing kit" of `plan-executable` of `change.execute`. It states two things the owner agreed at the plan of change `governed-cutover` (design D13): a defect in the governing kit found mid-change is fixed in a separate small change that is integrated first, and a merged kit change that breaks governance is reverted.
+
+| New text | Why | Source |
+|---|---|---|
+| "When a change in progress finds a defect in the kit that governs it, do not fix it inside that change." | A change that fixes its own governing kit mid-way changes the rules it is governed by | change `governed-cutover`, design D13 |
+| "Record the defect, take it to the owner, and fix it in a separate small change that is integrated first; the change that found it then takes the default branch update." | A change that fixes its own governing kit mid-way changes the rules it is governed by | change `governed-cutover`, design D13 |
+| "The one exception is a change whose own purpose is to replace the governing kit; its plan names the exception." | A change that fixes its own governing kit mid-way changes the rules it is governed by | change `governed-cutover`, design D13 |
+| "A merged kit change that breaks governance is reverted at once, as one revert of its merge, before any further work relies on it." | A change that fixes its own governing kit mid-way changes the rules it is governed by | change `governed-cutover`, design D13 |
+| "The fix is then a new change." | A change that fixes its own governing kit mid-way changes the rules it is governed by | change `governed-cutover`, design D13 |
+
+
 ## Other text changed
 
 Text outside the Statements, Definitions of facts and steps that the tables cover, changed because a group removed or renamed what it named (the adoption, correction 5). Each line gives the place, the change, and the group.
