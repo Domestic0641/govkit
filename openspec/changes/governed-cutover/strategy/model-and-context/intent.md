@@ -12,10 +12,10 @@ source: item O3 of the roadmap `action-framework` (archived at `roadmaps/archive
 purpose: decide together which model, reasoning level and context each work unit gets, because the three set its cost and quality together
 authority: owner, 2026-11-30: kept the packet `optimize-harness-context-compaction`; O3 replaces the cut owner-configured models roadmap ("It's replaced with choosing the model and reasoning level"); at task 7.5, compaction "belongs with model selection in an idea relating … model selection and context management", because "choosing the model and choosing the context it gets … are interrelated"
 base: set when written (drafted at d20d4ff7b)
-summary: Choose, for each work unit in any action, the model, the reasoning level and the context budget as one decision. Two parts: the harnesses' native compaction at a trial threshold of 150,000 tokens (Codex project configuration, Pi per-model settings), and a profile framework that assesses a unit by its stakes, ambiguity, complexity and scale and picks a preset profile of model, reasoning level and context budget, with escalation pathways. Left at its intent.
+summary: Choose, for each work unit in any action, the model, the reasoning level and the context budget as one decision. Three parts: a light-worker option (Haiku 5.5 medium for well-specified worker units, tested before it becomes standing), the harnesses' native compaction at a trial threshold of 150,000 tokens (Codex project configuration, Pi per-model settings), and a profile framework that assesses a unit by its stakes, ambiguity, complexity and scale and picks a preset profile of model, reasoning level and context budget, with escalation pathways. Left at its intent.
 
 ## Objective
-Each piece of governed work runs with the model, reasoning level and context it needs, and no more, so the owner's allowance supports more governed work without losing quality or continuity. The parts are one idea because they set cost together: in this setup cost follows the number of turns times the context size, so a cheaper model that takes twice the turns saves nothing, and the context a model carries is part of its cost. It is for the owner and the agents who carry out the work.
+Each piece of governed work, including delegated workers, runs with the model, reasoning level and context it needs, and no more, so the owner's allowance supports more governed work without losing quality or continuity. The parts are one idea because they set cost together: in this setup cost follows the number of turns times the context size, so a cheaper model that takes twice the turns saves nothing, and the context a model carries is part of its cost. It is for the owner and the agents who carry out the work.
 
 ## Boundaries
 Out:
@@ -36,7 +36,7 @@ Constraints:
 
 Until the profile framework is delivered, AD278's starting position holds: the planner marks no level per task; the executor and workers use the role default (Sonnet 5.5 medium); Haiku is used only when the owner or an agreed orchestration names it, as a fresh-context worker, never in place of the executor.
 
-Sequencing: the compaction trial may start any time after the action framework's cutover. The profile framework starts only after the action framework's mechanical savings (O1) and simpler planning and execution (O2) report, and then only if the owner confirms it.
+Sequencing: the compaction trial and the light-worker trial may start any time after the action framework's cutover; the light-worker trial's live runs need the action framework's live-test rules (item L). The profile framework starts only after the action framework's mechanical savings (O1) and simpler planning and execution (O2) report, and then only if the owner confirms it.
 
 Assumption: the compaction savings ranges are hypotheses from a sensitivity model, not measurements. No profile framework has been designed or tried.
 
@@ -46,7 +46,8 @@ Assumption: the compaction savings ranges are hypotheses from a sensitivity mode
 3. Done 3 (must-have): a deterministic continuity canary (completed and unfinished work, a rejected alternative, a tentative finding, a blocker, owner direction and a prohibited next action) survives compaction, including across a long planning session — observed by: check
 4. Done 4 (must-have): three to five representative paired 250,000-versus-150,000 runs record input, cached input, output, compactions, elapsed time, correctness, lost or restored state, owner correction, and whether any request exceeded 272,000 input tokens — observed by: owner
 5. Done 5 (nice-to-have): native compaction is compared with `pi-blackhole` at the same trigger, memory workers disabled first — observed by: owner
-6. Done 6 (must-have): the profile framework is delivered, or the owner closes it: live delegated units across low- and high-stakes tasks choose a configured profile of model, reasoning level and context budget, and escalate on bounded triggers, without unapproved jumps in tier — observed by: owner
+6. Done 6 (must-have): a light-worker option: Haiku 5.5 medium as a fresh-context worker for well-specified, settled units (research and discovery searches, mechanical edits from an exact brief, running checks and collecting results; never meaning, authority or design judgment, and never in place of the executor). It is compared with Sonnet 5.5 medium on a few worker tasks of each kind under the live-test rules, counting turns, rework and cost, not price per token. If quality holds, it is added to the model roles file with the rule naming which work may use it; otherwise it stays available only when the owner or an agreed orchestration names it — observed by: owner
+7. Done 7 (must-have): the profile framework is delivered, or the owner closes it: live delegated units across low- and high-stakes tasks choose a configured profile of model, reasoning level and context budget, and escalate on bounded triggers, without unapproved jumps in tier — observed by: owner
 
 ## Measures of success
 1. Success 1: total consumption falls materially without a material increase in lost state, repeated work or failed delivery; otherwise the threshold is raised, or the harness defaults return — confirmed: in real use
@@ -77,7 +78,7 @@ none
 Checked: the list "A sound objective".
 - (a) The outcome and audience are stated.
 - (b) Boundaries, the starting position, the sequencing and the assumption are stated.
-- (c) Each done item is observable, with its observer. Done 1 to 5 are the packet's; Done 6 is the action-framework roadmap's O3 completion ("delivered, or the owner closes it").
+- (c) Each done item is observable, with its observer. Done 1 to 5 are the packet's; Done 6 is the light-worker option (owner, task 7.5: "approve"); Done 7 is the action-framework roadmap's O3 completion ("delivered, or the owner closes it").
 - (d) One objective: both parts set the cost of a work unit together.
 - (e) Overlap: rule reprinting after compaction is carried by the action framework's O2 (rules on demand; evidence review E5 and E31). The profile framework is measured under the action framework's live-test rules (item L).
 - (f) Evidence and its limits are stated and linked.
