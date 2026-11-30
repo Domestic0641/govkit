@@ -121,3 +121,8 @@ Layout (all under `/tmp/t14`, nothing pushed anywhere but a local bare repositor
    - Placement tables: a section `build.kit-fixes` in `trace/table/rules.md` with five "New text" rows, and one "New text" row for the step line in `trace/table/actions.md` (change.execute).
 - Verify: `check-framework.mjs` passes (0 problems); `check-actions.mjs` passes (160 s). The rule is fetched, so the static block does not change size: the block was already 37633 characters before and after, and the progress rule is in it.
 - Session test time used: about 44 of 45 min. **The next whole-suite run needs the owner's yes** (a second session budget, or the remaining runs go in the next test-budget window).
+
+### 3.5 Method page
+
+- Written `openspec-kit2/docs/changing-the-kit.md` (which copy governs, testing the edited copy, a defect in the governing kit with the `build.kit-fixes` rule, reverting a merged kit change, and undoing the cutover from design D7's "Way back") and linked from `openspec-kit2/README.md`'s file table. Its two relative links (`test-environment.md`, `../framework.md`) resolve. The repository has no stand-alone link checker for kit pages; the final link check is task 6.3's.
+- The page uses post-swap paths (`.openspec-kit/…`); it is accurate once the swap lands.

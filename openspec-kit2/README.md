@@ -18,6 +18,7 @@ read-only.
 | `runtime.md` | The data formats the kit's action runtime moves between actions, such as the handoff packet. |
 | `schema/action-schema.md` | The shape every action in `framework.md` follows. |
 | `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, card weight, kit map, domain packs, the cutover adapter, the harness adapters, the placement model and the framework's history. |
+| `docs/changing-the-kit.md` | How to test an edited kit, take up a fix to the governing kit mid-change, revert a merged kit change that breaks governance, and undo the cutover from v1. |
 | `docs/placement-model.md` | The test that decides where each sentence a session reads lives: in a command, a template, a rule, a card, or nowhere. Every item that changes such a sentence applies it. |
 | `templates/` | The record templates the framework names, with examples. |
 | `reference/` | The originals: `framework.md` whole as it stood before item M3 (`framework-before-m3.md`), the record templates that M3 changed (`templates-before-m3/`), and the rules and preamble topics before item M1 reduced them (`rules-before-m1.md`). Reference copies: no command reads them for an agent; `check-framework` checks that they are complete; and the install does not copy them. |
