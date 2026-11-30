@@ -285,3 +285,82 @@ of: change › proposal and design v1
 
 ## Limitations
 Whether the owner wants the first isolated plan review repeated on medium is not settled here; it is asked at the next owner stop, with the recommendation to accept it.
+
+---
+
+# 6 · review · review.planning / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: change-measurement-report
+action: review.planning
+route: plan passed
+date: 2026-11-30
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: the planning chain at plan commit 4c7c0872d; disposition entry 4; self-check entry 5
+purpose: bounded in-context recheck of the corrected plan before execution
+authority: owner: "approve." (origin entry 1); "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor."
+base: 78f2c2f14dcce963332bf2b599d22058a0a075a3
+summary: plan review round 2 (bounded, in context): pass; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2; change › drafts v2; entries 3-5
+
+## Coverage and rigor
+Bounded (set by disposition entry 4): the correction changed tasks 1.3 and 4.1, drafts/framework-measure.md, drafts/prices.yaml, the realisation paragraph of design.md's Execution direction, and added the change's model-roles.yaml; only the checks those surfaces invalidated are repeated. Rigor Focused, as recorded in entry 3. Baseline: the plan commit reviewed in round 1. Round 2 of the count opened by entry 3.
+reviewed commit: 4c7c0872d5bc83cc2f32c29d7e3d7f2871d0423e
+baseline: 633a48ca8f17f0a518afdbbd9db5684a3fbeaee6
+
+## Isolation
+Not isolated: a correction round is reviewed in context by the presiding planner session (`review.isolation`), on claude-bridge/claude-opus-5-5 medium. The presiding session executed nothing.
+
+## Lines
+
+### objective-sound · the intent
+of: idea › intent v3
+- **Step and product**: objective-sound, at 4c7c0872d.
+- **Reference**: entry 3's line.
+- **Result**: pass; not invalidated by the correction (intent unchanged; idea.summary unchanged in substance).
+
+### research-settled · research
+of: idea › research reports 5, 7
+- **Step and product**: research-settled.
+- **Reference**: entry 3's line.
+- **Result**: pass; not invalidated.
+
+### solution-follows · proposal and design
+of: change › proposal and design v1
+- **Step and product**: solution-follows; proposal unchanged since b694d83b9; design changed only in its Execution direction realisation.
+- **Reference**: readiness trailer "ready; openspec 1.14.1; 0 delta files rehearsed".
+- **Result**: pass.
+
+### done-items-reached · stop counting proof
+of: change › tasks v2
+- **Step and product**: done-items-reached; tasks 1.3 and 4.1 at 4c7c0872d.
+- **Reference**: design decision 5; intent done items 1 and 8.
+- **Result**: pass. Approval stops are now distinct owner decisions from authority lines and `## Owner answers`, with a fixture (expected 1, then 2) that would fail under the old per-entry count; task 4.1 compares on that definition; every earlier proof item is kept.
+
+### plan-faithful · tasks, drafts, execution direction
+of: change › tasks v2; change › drafts v2; change › design v1
+- **Step and product**: plan-faithful; drafts/prices.yaml, drafts/framework-measure.md, design.md Execution direction, model-roles.yaml.
+- **Reference**: task 2.1; design decision 5; the owner's words in the Execution direction and disposition entry 4's Owner direction.
+- **Result**: pass. The Haiku tier comment is in the draft task 2.1 copies. The framework sentence matches task 1.3. (j) The owner's words are quoted unchanged; the realisation names the model-roles layer and adds nothing binding; one `Executor pair:` line. Checked by running `./osgk model-roles --profile reviewer --target "change change-measurement-report"`: Opus 5.5 medium, from the change layer; executor: Sonnet 5.5 medium. This is the planner checking its own plan.
+
+### envelope-and-sequence · effects
+of: change › design v1
+- **Step and product**: envelope-and-sequence.
+- **Reference**: the envelope; sequence version 4 item 2.
+- **Result**: pass. The new file is in this change's folder, inside the envelope; the delivery review will start on Opus 5.5 medium as directed. The round-1 isolated review ran on Opus 5.5 low; its findings were verified in context and corrected, and the planner keeps it as the isolated review, telling the owner, who may ask for a repeat.
+
+### execute-now-or-hold · execution
+of: entry 1
+- **Step and product**: execute-now-or-hold.
+- **Reference**: origin entry 1's approval "approve." with no "plan only"; dependency item 1 delivered.
+- **Result**: execute now, apart, on the Executor pair claude-bridge/claude-sonnet-5-5 medium (not a simple change: isolated reviews apply).
+
+## Limitations
+The isolated plan review was not repeated on Opus 5.5 medium. The Fable 5.2 cache-read price was not re-read from the source.
