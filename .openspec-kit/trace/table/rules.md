@@ -606,11 +606,15 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 
 ## build.coding
 
-Unchanged, and `pasted` as at the base: the steps of `change.execute` and `execute.worker` that cite it write code on their ordinary path.
+Unchanged but for one added paragraph, and `pasted` as at the base: the steps of `change.execute` and `execute.worker` that cite it write code on their ordinary path.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
 | 1.1–4.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Run formatters, fixers and code-fix tools on the explicit files you own, never on a directory or the repository root." | Agents are told to scope wide-rewriting tools to the files they own; the mechanical enforcement is in `change.execute`'s refusals | change `guard-uncommitted-work-at-ticks` |
 
 ## sessions.cleanup
 

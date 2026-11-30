@@ -22,7 +22,7 @@ import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {stripFiles} from './lib/whitespace.mjs';
-import {unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf} from './lib/execute.mjs';
+import {unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf, dirtCheck, scopeCheck, claimedInEvidence} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -317,6 +317,8 @@ export function tasksDoneCheck(wt, name, sessions = []) {
   const tickedAtHead = new Set(readTasks(git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/tasks.md`], {soft: true}) ?? '').filter(x => x.done).map(x => x.id));
   const ds = draftedEntries(wt, name), unverified = readTasks(t).filter(x => x.done && !tickedAtHead.has(x.id) && !ds.some(d => d.task === x.id && verified(d))).map(x => x.id);
   if (unverified.length) return `tick-unverified (retry-safe): task${unverified.length === 1 ? '' : 's'} ${unverified.join(', ')} ${unverified.length === 1 ? 'is' : 'are'} ticked with no drafted evidence entry whose Verification begins with "pass". A tick is made only by osgk change.execute ${name} --tick <task>, after verify-units; untick the box, verify the entry, then tick with that command. Nothing was committed.`;
+  const dirt = dirtCheck({wt, name, committed: true}) ?? scopeCheck({wt, name, committed: true});
+  if (dirt) return dirt;
   const was = git(wt, ['cat-file', 'blob', `HEAD:openspec/changes/${name}/ledger.md`], {soft: true}) ?? '';
   let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
   const old = new Set(parseRecord(was).entries.map(e => numOf(e)));
@@ -425,6 +427,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
     }
     out.push('not published: publication under the policy is checkpoint-publish\'s, which is not built.');
     if (checked?.lines) out.push(...checked.lines);
+    if (exec && r.name === 'tasks done') out.push(...claimedInEvidence({wt: ad.wt, name}));
     const after = AFTER_COMMIT[`${action}/${r.name}`];
     if (after && made) out.push(after({repo: place.primary, commit: made, name}));
     const relay = made && !ds ? (where ? RELAY_WHERE[where] : RELAY_LAST[`${action}/${r.name}`]) : null;

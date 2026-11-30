@@ -27,12 +27,15 @@ export function worktreeList(repo) {
 // that says "may change", to the next heading of the same or a higher level.
 export function designPaths(design) {
   if (!design) return [];
-  const lines = design.split('\n'), i = lines.findIndex(l => /^#{1,6} .*may change/i.test(l));
-  if (i < 0) return [];
-  const level = lines[i].match(/^#+/)[0].length, out = new Set();
-  for (let k = i + 1; k < lines.length; k++) {
-    const h = lines[k].match(/^(#+) /); if (h && h[1].length <= level) break;
-    for (const m of lines[k].matchAll(/`([^`\s]+)`/g)) if (/[/.]/.test(m[1])) out.add(m[1]);
+  const lines = design.split('\n'), out = new Set(), tokens = l => { for (const m of l.matchAll(/`([^`\s]+)`/g)) if (/[/.]/.test(m[1])) out.add(m[1]); };
+  for (const l of lines) if (/^Files and state it may change:/i.test(l)) tokens(l);   // the inline form
+  const i = lines.findIndex(l => /^#{1,6} .*may change/i.test(l));
+  if (i >= 0) {
+    const level = lines[i].match(/^#+/)[0].length;
+    for (let k = i + 1; k < lines.length; k++) {
+      const h = lines[k].match(/^(#+) /); if (h && h[1].length <= level) break;
+      tokens(lines[k]);
+    }
   }
   return [...out];
 }

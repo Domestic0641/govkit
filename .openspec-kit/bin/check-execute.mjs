@@ -691,6 +691,67 @@ await group(17, 'unit-file-missing: tasks done and execution-stop name a removed
   return p;
 });
 
+// Group 18: change guard-uncommitted-work-at-ticks: the entry snapshot, the touched-dirt refusal and the scope refusal.
+await group(18, 'dirty at entry: the snapshot saves uncommitted work outside the change folder; dirt-touched and out-of-scope refuse ticks and tasks done, restore commands work', async () => {
+  const p = [], X = await imp('bin/lib/execute.mjs'), CP = await imp('bin/lib/change-place.mjs');
+  const fx = scratchExecution({design: '# Design\n\nFiles and state it may change: `a.txt`, `lib/`.\n\n## Self-check\nok\n'});
+  const ex = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.execute'}, profile: 'executor'});
+  const snapOf = () => { try { return JSON.parse(readFileSync(G(fx.wt, ['rev-parse', '--path-format=absolute', '--git-path', 'osgk/dirty-at-entry/alpha.json']).trim(), 'utf8')); } catch { return null; } };
+  const T = join(fx.F, 'tasks.md');
+  const tick = id => X.tick({wt: fx.wt, name: 'alpha', task: id, profile: 'planner', env: ex.env});
+  const state = () => [readFileSync(T, 'utf8'), G(fx.wt, ['rev-parse', 'HEAD'])].join('\0');
+  // 1.1: a tracked file modified and an untracked file, both outside the change folder; a change-folder edit is not recorded
+  writeFileSync(join(fx.wt, 'b.txt'), 'dirty b\n'); writeFileSync(join(fx.wt, 'new.txt'), 'untracked\n'); mkdirSync(join(fx.F, 'evidence'), {recursive: true}); writeFileSync(join(fx.F, 'evidence', 'note.txt'), 'note\n');
+  expect(p, snapOf() === null && X.dirtCheck({wt: fx.wt, name: 'alpha'}) === null, 'a check with no snapshot file must return null');
+  { const r0 = startExec(fx, ex); if (r0.error) p.push(`start: ${r0.error}`); else readAll(ex, 'change.execute'); }   // the run block takes the snapshot
+  const s1 = X.entrySnapshot({wt: fx.wt, name: 'alpha', plan: fx.plan}), sf = snapOf();
+  expect(p, JSON.stringify(Object.keys(s1.files).sort()) === JSON.stringify(['b.txt', 'new.txt']) && s1.plan === fx.plan && JSON.stringify(sf) === JSON.stringify(s1), `the snapshot: ${JSON.stringify(s1)}`);
+  for (const id of Object.values(s1.files)) { let ok = true; try { G(fx.wt, ['cat-file', '-e', id]); } catch { ok = false; } expect(p, ok, `blob ${id} not found`); }
+  writeFileSync(join(fx.wt, 'b.txt'), 'edited after entry\n');   // a second entry keeps the first record, byte for byte
+  const raw = () => readFileSync(G(fx.wt, ['rev-parse', '--path-format=absolute', '--git-path', 'osgk/dirty-at-entry/alpha.json']).trim(), 'utf8'), r0 = raw();
+  X.entrySnapshot({wt: fx.wt, name: 'alpha', plan: fx.plan}); expect(p, raw() === r0, 'a second entry changed the snapshot file');
+  const blockOf = () => X.executionBlock({repo: fx.repo, wt: fx.wt, name: 'alpha', tip: G(fx.wt, ['rev-parse', 'HEAD']).trim(), plan: fx.plan, env: ex.env});
+  expect(p, /dirty at entry: 2 file\(s\) saved \(restore with git cat-file blob <id> > <path>\)/.test(blockOf()), 'the run block line');
+  // 1.2: a tick is refused while a saved file is changed, and accepted after the printed restore command
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.1', {action: 'change.execute', route: 'pending'}));
+  const before = state(), r = tick('1.1');
+  expect(p, !r.ok && /^dirt-touched \(stop\): b\.txt \(restore: git cat-file blob [0-9a-f]+ > 'b\.txt'\)/.test(r.message) && !/new\.txt/.test(r.message) && state() === before, `dirt-touched on --tick: ${r.message}`);
+  const cmd = /restore: (git cat-file blob [0-9a-f]+ > 'b\.txt')\)/.exec(r.message)[1];
+  execFileSync('sh', ['-c', cmd], {cwd: fx.wt});
+  expect(p, readFileSync(join(fx.wt, 'b.txt'), 'utf8') === 'dirty b\n', 'the restore command did not restore the entry content');
+  expect(p, tick('1.1').ok, 'a tick after the restore was refused');
+  // 1.3: scope. 1.2 is refused for a stray file, accepted when an evidence entry names it, and for a file under a design directory
+  mkdirSync(join(fx.wt, 'lib'), {recursive: true}); writeFileSync(join(fx.wt, 'lib/x.js'), 'x\n'); writeFileSync(join(fx.wt, 'stray.txt'), 's\n');
+  appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('1.2', {action: 'change.execute', route: 'pending'}));
+  const b2 = state(), r2 = tick('1.2');
+  expect(p, !r2.ok && /^out-of-scope \(retry-safe\): stray\.txt changed but is named neither/.test(r2.message) && !/lib\/x\.js/.test(r2.message) && state() === b2, `out-of-scope on --tick: ${r2.message}`);
+  const L = join(fx.F, 'ledger.md');
+  const led = readFileSync(L, 'utf8'), at = led.lastIndexOf('## Path or commit\nnone');
+  writeFileSync(L, led.slice(0, at) + '## Path or commit\nstray.txt: the task needed it' + led.slice(at + '## Path or commit\nnone'.length));
+  expect(p, tick('1.2').ok, `a tick with the path named in the evidence entry: ${tick('1.2').message}`);
+  // tasks done: the same two refusals commit nothing, and the passing run prints the claimed line
+  appendFileSync(L, fx.evidence('1.3', {action: 'change.execute', route: 'pending'}) + fx.evidence('none', {action: 'change.execute', route: 'pending'}));
+  expect(p, tick('1.3').ok, 'tick 1.3');
+  const go = () => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: fx.wt, env: ex.env, me: ex.me, find: none, launch: {doReturn: () => ({result: 'delivered', reference: 'plan-1'}), startRun: () => ({r: {result: 'refused', problems: []}})}}); } catch (e) { return {error: e.message}; } };
+  const head = G(fx.wt, ['rev-parse', 'HEAD']);
+  writeFileSync(join(fx.wt, 'b.txt'), 'touched again\n');
+  let g = go(); expect(p, /^dirt-touched \(stop\): b\.txt .*Nothing was committed\.$/.test(g.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks done dirt-touched: ${g.error ?? g.output}`);
+  execFileSync('sh', ['-c', cmd], {cwd: fx.wt}); writeFileSync(join(fx.wt, 'other.txt'), 'o\n');
+  g = go(); expect(p, /^out-of-scope \(retry-safe\): other\.txt changed/.test(g.error ?? '') && /Nothing was committed\.$/.test(g.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `tasks done out-of-scope: ${g.error ?? g.output}`);
+  rmSync(join(fx.wt, 'other.txt'));
+  g = go(); expect(p, !g.error && /^claimed in evidence: stray\.txt \(entry \d+\)$/m.test(g.output ?? ''), `tasks done passes and prints the claimed line: ${g.error ?? g.output}`);
+  // a path with a space and a single quote: the printed restore command, run through sh, restores that file only
+  { const odd = "sp ace's.txt", fp = join(fx.wt, odd); writeFileSync(fp, 'odd entry\n'); writeFileSync(join(fx.wt, 'sp.txt'), 'decoy\n');
+    X.entrySnapshot({wt: fx.wt, name: 'alpha-quote', plan: fx.plan}); writeFileSync(fp, 'odd changed\n');
+    const m = X.dirtCheck({wt: fx.wt, name: 'alpha-quote'}), c = /restore: (git cat-file blob [0-9a-f]+ > 'sp ace'\\''s\.txt')\)/.exec(m ?? '')?.[1];
+    expect(p, !!c, `quoted restore command for a path with a space and a quote: ${m}`);
+    if (c) { execFileSync('sh', ['-c', c], {cwd: fx.wt}); expect(p, readFileSync(fp, 'utf8') === 'odd entry\n' && readFileSync(join(fx.wt, 'sp.txt'), 'utf8') === 'decoy\n', 'the quoted restore command restored the wrong file'); } }
+  // designPaths: the heading form and the inline form
+  expect(p, JSON.stringify(CP.designPaths('## Files and state it may change\n\n`a/b.js`, `c.md`\n\n## Next\n`d.md`\n')) === JSON.stringify(['a/b.js', 'c.md']), 'designPaths, heading form');
+  expect(p, JSON.stringify(CP.designPaths('x\n\nFiles and state it may change: `a/b.js`, `c.md`, and this folder.\n\nSee `d.md`.\n')) === JSON.stringify(['a/b.js', 'c.md']), 'designPaths, inline form');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);
