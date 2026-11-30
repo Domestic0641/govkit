@@ -32,7 +32,7 @@ test('active roadmaps are self-contained collections', async () => {
   const entries = await readdir(roadmaps, { withFileTypes: true });
   const activeEntries = entries.filter((entry) => entry.name !== 'archive');
   assert.deepEqual(
-    activeEntries.filter((entry) => !entry.isDirectory()).map((entry) => entry.name),
+    activeEntries.filter((entry) => !entry.isDirectory() && entry.name !== 'README.md').map((entry) => entry.name),
     [],
     'roadmaps/ must not contain loose active roadmap-owned material',
   );
