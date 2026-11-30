@@ -35,7 +35,11 @@ Real-use proof: run on change `guard-uncommitted-work-at-ticks` and idea `guard-
 
 ## Execution direction
 
-Owner, 2026-11-30, at this change's meaning stop: "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor." Realisation: planning on claude-bridge/claude-opus-5-5 low (role planner); isolated plan review and delivery review on claude-bridge/claude-opus-5-5 medium, passed as an owner-named pair where the role would give another; execution and workers on claude-bridge/claude-sonnet-5-5 medium (role worker). No live model tests.
+Owner, 2026-11-30, at this change's meaning stop (change ledger entry 1, whose approval this direction accompanies; quoted in this design's Owner answers): "this can be planned by opus low, with opus medium as reviwer, and sonnet medium as wroker/executor."
+
+Executor pair: claude-bridge/claude-sonnet-5-5 medium
+
+Planner's realisation, adding nothing that binds beyond those words: planning on claude-bridge/claude-opus-5-5 low (role planner); the isolated plan review and the isolated delivery review on claude-bridge/claude-opus-5-5 medium, passed as an owner-named pair where the role would give another; any worker on claude-bridge/claude-sonnet-5-5 medium (role worker). No live model tests.
 
 ## Effect envelope
 

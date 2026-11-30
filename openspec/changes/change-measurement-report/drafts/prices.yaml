@@ -1,0 +1,28 @@
+# Complete replacement: the new file .openspec-kit/config/prices.yaml (task 2.1).
+# Estimated cost per million tokens, in US dollars (command measure). A host file ($XDG_CONFIG_HOME/osgk/prices.yaml or
+# ~/.config/osgk/prices.yaml) and the project's .osgk/prices.yaml replace a model's prices whole, in that order.
+# Assumes 5-minute cache writes, global routing, no batch or fast-mode pricing.
+version: 1
+source: platform.claude.com/docs/en/about-claude/pricing
+date: 2026-11-30
+models:
+  claude-opus-5-5:
+    input: 4
+    output: 20
+    cache-read: 0.20
+    cache-write: 5
+  claude-sonnet-5-5:
+    input: 2
+    output: 10
+    cache-read: 0.10
+    cache-write: 2.50
+  claude-fable-5-2:
+    input: 8
+    output: 40
+    cache-read: 0.20
+    cache-write: 10
+  claude-haiku-5-5:
+    input: 0.10
+    output: 0.50
+    cache-read: 0.01
+    cache-write: 0.125
