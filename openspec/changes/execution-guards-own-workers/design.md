@@ -8,6 +8,7 @@ Idea `unit-guard-scope` (intent v1; research report 3; sequencing decision entry
 
 **Goals:**
 - A parent idea's worker never refuses, lists in, or is closed by the execution of its change.
+- A change's review baseline and plan commit are read from its own route commits only.
 - A change's own worker with a missing unit file still refuses `tasks done` as today.
 
 **Non-Goals:**
@@ -20,10 +21,11 @@ Idea `unit-guard-scope` (intent v1; research report 3; sequencing decision entry
 2. **Fail closed on an unreadable label.** A worker is skipped only when its stored label target is readable and is not `change <name>`; with no readable label it is kept, as today. Report 3 showed the label readable for the observed closed worker.
 3. **Raise the change.execute card limit to 76,000 bytes** (owner's choice at the correction, disposition entry 8): the card was 74,993 bytes and the approved wording adds 15. Both rows of `docs/card-weight.md` that give the limit change, with one sentence saying why. Rejected: keeping the `tasks done` sentence unchanged, and trimming other approved card text.
 4. **Reviewer dispatch recorded safe** (done item 4): it does not use `findSessions`.
+5. **Route commits are the change's own** (owner's choice "B" at disposition entry 15): `routeCommits` keeps only commits whose `Osgk-Target` trailer is `change/<name>`. Every governed route commit carries it, so no history changes. This fixes `reviewBaseline` (review.delivery, reviewer dispatch, change.complete, `review-baseline`) and the three plan-commit lookups in `execute.mjs`. Rejected: a separate kit-fix change first (owner chose to fold it in); bounding by the merge base with main (depends on the remote-tracking ref and misses a branch that merged main later).
 
 Specification impact: none
 
-Files and state it may change: `.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/lib/execution-stop.mjs`, `.openspec-kit/bin/check-execute.mjs`, `.openspec-kit/bin/check-actions.mjs`, `.openspec-kit/bin/check-session.mjs`, their fixtures under `.openspec-kit/bin/`, `.openspec-kit/framework.md`, `.openspec-kit/docs/card-weight.md` (the change.execute limit rows and one note), `.openspec-kit/trace/table/actions.md` (the synchronized sentence), the files the kit regenerates from `framework.md` (rendered cards and the AGENTS.md rule block), and this change's folder.
+Files and state it may change: `.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/lib/execution-stop.mjs`, `.openspec-kit/bin/lib/git-changes.mjs`, `.openspec-kit/bin/check-execute.mjs`, `.openspec-kit/bin/check-actions.mjs`, `.openspec-kit/bin/check-session.mjs`, their fixtures under `.openspec-kit/bin/`, `.openspec-kit/framework.md`, `.openspec-kit/docs/card-weight.md` (the change.execute limit rows and one note), `.openspec-kit/trace/table/actions.md` (the synchronized sentence), the files the kit regenerates from `framework.md` (rendered cards and the AGENTS.md rule block), and this change's folder.
 
 Documentation result: `framework.md`'s `tasks done` and execution-stop text say "a worker session of this change".
 
@@ -44,7 +46,9 @@ Local delivery only: editing, building, testing (within the repository's test-ru
 
 approval: answered: "approve."
 card budget correction (disposition entry 8), option (c), raise the limit: answered: "C"
+route-commit fix folded in (disposition entry 15), option (b): answered: "B"
+route-commit fix, the presented version (filter by Osgk-Target): answered: "Yes"
 
 ## Self-check
 
-Checked against the list in `what-solution`: (a) justified by intent v1 and report 3; (b) baseline of fixing only the missing-unit check considered and rejected; (c) ideas and active changes compared, overlap with change-measurement-report and kit-upgrade-and-release-bundle stated and managed by landing first; follow-up 2026-11-30-unit-guard-counts-idea-workers taken in; (d) done 1 and 2 by fixtures, done 3 observed by the owner after landing, done 4 reached (unitTakenCheck fixed, reviewer dispatch recorded safe); (e) fixtures tied to the guards; (f) one change; (g) envelope local only; (h) plain language. Uncertain: exact fixture file split, settled at change.write. Differs from the approval: the filter's name and the check-file list are detail not spoken at the stop; no change of meaning. Correction (disposition entry 8): decision 3 and the two paths added as the owner chose option (c); the limit is 76,000, the next whole kilobyte, which I chose and state here.
+Checked against the list in `what-solution`: (a) justified by intent v1 and report 3; (b) baseline of fixing only the missing-unit check considered and rejected; (c) ideas and active changes compared, overlap with change-measurement-report and kit-upgrade-and-release-bundle stated and managed by landing first; follow-up 2026-11-30-unit-guard-counts-idea-workers taken in; (d) done 1 and 2 by fixtures, done 3 observed by the owner after landing, done 4 reached (unitTakenCheck fixed, reviewer dispatch recorded safe); (e) fixtures tied to the guards; (f) one change; (g) envelope local only; (h) plain language. Uncertain: exact fixture file split, settled at change.write. Differs from the approval: the filter's name and the check-file list are detail not spoken at the stop; no change of meaning. Correction (disposition entry 8): decision 3 and the two paths added as the owner chose option (c); the limit is 76,000, the next whole kilobyte, which I chose and state here. Correction (disposition entry 15): decision 5, one goal and `git-changes.mjs` added as the owner chose (b) and approved the presented version with "Yes"; the rejected merge-base bound was not spoken at the stop and is my reasoning.

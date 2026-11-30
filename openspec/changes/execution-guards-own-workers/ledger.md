@@ -729,3 +729,44 @@ revise meaning → change.propose, the earliest layer reached. Coverage bounded:
 
 ## Limitations
 The other callers of `routeCommits` were not inspected here; change.propose and change.write establish them.
+
+---
+
+# 16 · review · change.propose / pending
+
+entry: 16
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: change.propose
+route: meaning written
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: disposition entry 15; proposal, design
+purpose: apply the meaning correction the owner chose and approved
+authority: owner: "B", then "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: routeCommits fix folded in: decision 5, git-changes.mjs added
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: yes
+of: entry 15
+
+## Coverage and rigor
+Bounded: one added decision, one goal and one path. Verification rigor. Round 2 of the current count.
+reviewed commit: 48211004330922c4019cf6184cd21433003792e3
+
+## Isolation
+none (self-check).
+
+## Lines
+### Incoming item · blocker 14 · review.delivery admission
+of: change-ledger entry 14 (blocker), disposition entry 15
+- **Step and product**: write-meaning; proposal and design.
+- **Reference**: owner's "B" and "Yes" to the presented version.
+- **Result**: corrected, applied. Design decision 5 filters `routeCommits` by `Osgk-Target`; `.openspec-kit/bin/lib/git-changes.mjs` added to the files; a goal added; the owner's answers recorded. Attempt 1.
+
+## Limitations
+none

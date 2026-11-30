@@ -10,6 +10,7 @@ A finished change cannot leave execution by `tasks done` when its parent idea us
 - The five guards use it: the `tasks done` unit-file-missing check, the units-already-taken check, the run block's worker list and record checks, the `--done` unit-handed-apart check, and execution-stop's closes and its unit check.
 - `framework.md` says "a worker session of this change" where these guards are described.
 - The `change.execute` card's size limit in `docs/card-weight.md` rises from 75,000 to 76,000 bytes, because that wording takes the card 8 bytes over the old limit; the trace table that mirrors the sentence is updated with it.
+- The route-commit lookup in `.openspec-kit/bin/lib/git-changes.mjs` (`routeCommits`) keeps only commits whose `Osgk-Target` trailer names this change, so review.delivery, reviewer dispatch, change.complete and the plan-commit lookups no longer pick another change's commits from history merged in from main (today review.delivery refuses `baseline-unreadable` on every change branched after the last merge).
 - Check fixtures prove an idea research worker is ignored, a change worker's missing unit file still refuses, and execution-stop leaves an idea worker open.
 
 ## Capabilities
@@ -24,4 +25,4 @@ None.
 
 ## Impact
 
-`.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/lib/execution-stop.mjs`, `.openspec-kit/bin/check-execute.mjs` and related check files, `.openspec-kit/framework.md`, `.openspec-kit/docs/card-weight.md`, `.openspec-kit/trace/table/actions.md` and the files the kit regenerates from it. The session lookup (`session.mjs`) is unchanged. Unblocks `change-measurement-report`.
+`.openspec-kit/bin/lib/execute.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/lib/execution-stop.mjs`, `.openspec-kit/bin/lib/git-changes.mjs`, `.openspec-kit/bin/check-execute.mjs` and related check files, `.openspec-kit/framework.md`, `.openspec-kit/docs/card-weight.md`, `.openspec-kit/trace/table/actions.md` and the files the kit regenerates from it. The session lookup (`session.mjs`) is unchanged. Unblocks `change-measurement-report`.
