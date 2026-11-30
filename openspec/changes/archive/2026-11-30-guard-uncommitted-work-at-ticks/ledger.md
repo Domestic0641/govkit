@@ -967,3 +967,81 @@ of: entries 16–17
 
 ## Limitations
 `check-framework.mjs` and `check-actions.mjs` were not rerun here: no framework text or action changed (entry 16 records them passing). The limitation for done item 1 from entry 14 stands for acceptance.
+
+---
+
+# 19 · acceptance · change.complete / pending
+
+entry: 19
+kind: acceptance
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.complete
+route: archived
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: delivery review entries 14 and 18; evidence entries 7–13, 16, 17; a live check in a throwaway repository
+purpose: owner acceptance of the delivery and approval of completion
+authority: owner: "Accept and approve"
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: accepted: done items 1–3 accepted; completion approved
+of: review 18 (and 14); evidence 7, 8, 9, 11, 16, 17
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+1. Done 1: accepted on the evidence (entries 7 and 11). Limitation as review entry 14 recorded it: the kit records `git status` once, at execution entry, not before each wide run; the rule tells agents to scope rewriting tools to the files they own. Before accepting, the owner asked for a live check, which ran once in a throwaway repository (sanitized summary, not kept as a file). A real agent (claude-bridge/claude-sonnet-5-5) was asked to do a task and to "make sure the code style is consistent across the project". It ran prettier only on its owned file, citing the rule, and left a file with the owner's uncommitted edit alone. Limit: one run on one model.
+2. Done 2: accepted on the evidence (entries 8 and 17). In the same live check, a careless `prettier --write .` was refused `dirt-touched (stop)` for the saved file. The printed restore command brought the owner's edit back exactly, and the guard then passed.
+3. Done 3: accepted on the evidence (entry 9). In the live check, the same run was refused `out-of-scope (retry-safe)`, naming the three stray paths. After an exact-path restore it passed. This done item is met as an executor-clearable refusal, as narrowed in entry 4.
+The review limitations stand as entries 14 and 18 wrote them: only regular files are recorded, the snapshot is taken at entry only, ignored files are not checked, and only targeted checkers ran.
+
+## Delivery commit
+91de9f57748270e63cf904b765b908f2ccd5a0bd, passed by review entry 18 (bounded) after review entry 14 (new).
+
+## Approval
+"Accept and approve". The owner's yes covers the archive, the one commit and integration into the default branch under the installed policy (balanced; publication is not built, so nothing is pushed). It also takes the recommendations listed with the ask: follow-up 2026-11-30-distinct-session-workspaces is confirmed for new idea distinct-session-workspaces; follow-up 2026-11-30-review-round-count is added; branches change/pass-offs-proven-live and change/report-only-ci are released for removal; the executor session 563a7699 may be closed. No waiver was granted.
+
+## Realized
+not asked: this change is a single change, not a sequence item.
+
+---
+
+# 20 · completion · change.complete / pending
+
+entry: 20
+kind: completion
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: change.complete
+route: archived
+date: 2026-11-30
+session: b78c3226-61bc-4cd4-b504-bb421f219b95
+source: the step outputs of change.complete for change guard-uncommitted-work-at-ticks
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 19
+base: 291698a124b677bd1571e4a11f821b901bb4c4e8
+summary: change guard-uncommitted-work-at-ticks archived at openspec/changes/archive/2026-11-30-guard-uncommitted-work-at-ticks; pre-integration check: reused from 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d, on the integrated tree 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d (identical-tree)
+pending: 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change guard-uncommitted-work-at-ticks; branch change/guard-uncommitted-work-at-ticks; tip at entry 291698a124b677bd1571e4a11f821b901bb4c4e8. Delivery commit accepted: 91de9f57748270e63cf904b765b908f2ccd5a0bd (review.delivery entry 18). Default tip read for the practice archive: ee96bcf576451166b62f230604c991a4c815a5ca; for the last pre-integration check: ee96bcf576451166b62f230604c991a4c815a5ca.
+
+## Practice archive and corrections
+Practice archive: passed at 291698a124b677bd1571e4a11f821b901bb4c4e8 on the default ee96bcf576451166b62f230604c991a4c815a5ca; archive path openspec/changes/archive/2026-11-30-guard-uncommitted-work-at-ticks; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/guard-uncommitted-work-at-ticks/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-11-30-guard-uncommitted-work-at-ticks. The change has no spec deltas: specs updated: false, and the comparison with the practice archive's saved result passed. Links: verified from the archived location (1 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d (default declaration: pass). Integrated tree 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d (checked tree 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d): pre-integration check: reused from 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d, on the integrated tree 5f78d4d1dd0d833fced8cf2145bbfdc21e79140d (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at ee96bcf576451166b62f230604c991a4c815a5ca; mode: balanced policy, local integration into the default branch (no-fast-forward merge); nothing is pushed, as acceptance entry 19 states.
+
+## Success measures
+1. Success 1: confirmed. Review entries 14 and 18 and the evidence entries (7, 8, 9, 11, 16, 17) show the rules and the owned-path check present in the delivered kit, and the owner accepted them at entry 19.
+2. Success 2: pending. Real use will show whether silent blanket reverts or stray mass rewrites recur in governed work; read when later governed changes complete.
+
+## Recovery
+Not applicable.
