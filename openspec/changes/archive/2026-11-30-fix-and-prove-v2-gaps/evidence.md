@@ -703,3 +703,11 @@ No live run (owner direction, round 20); proof is no-model cases only.
 - **Practice archive** (`--target-ref main --run-integration-check --roadmap-file roadmaps/action-framework/roadmap.md`, with the 37 source paths in `~/osgk-evidence/fix-and-prove-v2-gaps-complete/pe3.txt` as `--preserved-evidence`, including the six moved `evidence/round1-outputs/*/outputs.diff` files): `passed`; 179 whitespace findings, all `preserved-evidence`, none blocking; `specCombination` `passed` with no compared paths. Saved result: `~/osgk-evidence/fix-and-prove-v2-gaps-complete/rehearsal4.json`.
 - **integrationCheck:** `pass`, checked tree `41e7abf2d8309a725db222b9963d1e04eeafe30b`, **T** `410e73fb2620517d728499f4942a73bced372b16`, declaration from **T** digest `a614c0718dc1a9539a2f1354d29acee2df6e685264e743c8f2eb9022b1dfb74a`.
 - **Not done, by owner note:** no live run; no gc, prune or reflog expiry; `refs/original/...` untouched; roadmap reconciliation (findings 6 and 8) remains separate Roadmap Develop work.
+
+## Change Complete: archive and link results (2026-11-30)
+
+- **Archive:** `node .openspec-kit/bin/openspec-native.mjs archive fix-and-prove-v2-gaps --json --yes` ran once and succeeded (no warnings): archived as `2026-11-30-fix-and-prove-v2-gaps`, `specsUpdated: false` (`skip_specs: true`, no deltas). The active change path no longer exists. `validate --specs --strict`: 29 passed, 0 failed. Result saved at `~/osgk-evidence/fix-and-prove-v2-gaps-complete/archive.json`.
+- **Compare with the practice archive:** `--compare-synced rehearsal4.json`: `passed`, no paths, no divergence.
+- **Links:** the Markdown link and image inventory of the archived change found no relative link that needs rewriting (the only two matches are the Status-line examples inside code spans in the entries above); there are no incoming links to the old active path.
+- **Roadmap:** only the origin item Status entry was written: `roadmaps/action-framework/roadmap.md` K3 now reads `- **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).` No other roadmap field changed. Roadmap reconciliation (findings 6 and 8) stays separate Roadmap Develop work.
+- **Paseo workspace:** retained (ordinary completion does not archive it).

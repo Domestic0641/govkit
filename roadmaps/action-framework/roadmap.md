@@ -2484,10 +2484,7 @@ the follow-up helper and cleanup.
 
 ### K3. Fix v2's gaps and prove them
 
-- **Status:** Proposed. Starts after K2, once the change
-  `speed-up-slow-checkers` is integrated (owner, 2026-11-27). On
-  2026-11-27 the owner merged the separate fix and comparison items into
-  this one change and added focused live tests before the scored runs.
+- **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
 - **Why it is needed.** K2 ended with "do not promote". A deeper review
   (owner, 2026-11-27) compared, blind, the four runs of the same task:
   v1's `u-v1` and v2's `u`, `u-l1` and `u-l2`, all on DeepSeek Flash low.
