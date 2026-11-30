@@ -1901,16 +1901,34 @@ await group(37, 'the governing kit: the wrapper and the extension in a linked wo
   expect(p, run(plain).out.trim() === `kit ${join(real(plain), D, 'bin/osgk.mjs')}`, `outside a repository: ${run(plain).out}${run(plain).err}`);
   // the warning: quiet for a clean primary on its branch; named for uncommitted changes under the kit, and for a primary off the default branch
   expect(p, W.governingKitWarning({kit: join(primary, D), cwd: linked}) === null, `a clean primary warned: ${W.governingKitWarning({kit: join(primary, D), cwd: linked})}`);
-  expect(p, W.governingKitWarning({kit: join(primary, D), cwd: primary}) === null, 'the kit run in its own checkout warned');
+  expect(p, W.governingKitWarning({kit: join(primary, D), cwd: primary}) === null, 'a clean primary run in its own checkout warned');
+  expect(p, W.governingKitWarning({kit: join(linked, D), cwd: linked}) === null, 'a linked worktree running its own kit warned');
   writeFileSync(join(primary, D, 'templates', 'dirty.txt'), 'x\n');
   const w1 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
   expect(p, /osgk \(warning\)/.test(w1 ?? '') && /uncommitted changes under /.test(w1), `a dirty kit: ${w1}`);
+  const w1p = W.governingKitWarning({kit: join(primary, D), cwd: primary});
+  expect(p, /osgk \(warning\)/.test(w1p ?? '') && /uncommitted changes under /.test(w1p), `a dirty kit run in the primary checkout itself: ${w1p}`);
   const real2 = join(K, 'bin/osgk.mjs');
   rmSync(join(primary, D, 'templates', 'dirty.txt'));
   git(primary, 'remote', 'add', 'origin', primary); git(primary, 'update-ref', 'refs/remotes/origin/main', 'HEAD'); git(primary, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
   git(primary, 'checkout', '-q', '-b', 'other');
   const w2 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
   expect(p, /not the default branch main/.test(w2 ?? '') && /is on other/.test(w2), `a primary off the default branch: ${w2}`);
+  const w2p = W.governingKitWarning({kit: join(primary, D), cwd: primary});
+  expect(p, /not the default branch main/.test(w2p ?? ''), `a primary off the default branch, run in the primary itself: ${w2p}`);
+  // origin/HEAD unset: the default branch is what the origin reports (here the origin is the primary, on `other`, whose HEAD is `other`;
+  // so ask a second repository whose HEAD is main), else the one local main/master
+  git(primary, 'symbolic-ref', '--delete', 'refs/remotes/origin/HEAD');
+  const orig = join(base, 'origin.git'); git(base, 'clone', '-q', '--bare', primary, orig); git(orig, 'symbolic-ref', 'HEAD', 'refs/heads/main');
+  git(primary, 'remote', 'set-url', 'origin', orig);
+  const w3 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
+  expect(p, /not the default branch main/.test(w3 ?? '') && /is on other/.test(w3), `origin/HEAD unset, default asked of the origin: ${w3}`);
+  git(primary, 'remote', 'remove', 'origin');
+  const w4 = W.governingKitWarning({kit: join(primary, D), cwd: linked});
+  expect(p, /not the default branch main/.test(w4 ?? ''), `no origin, the one local main: ${w4}`);
+  git(primary, 'checkout', '-q', 'main');
+  expect(p, W.governingKitWarning({kit: join(primary, D), cwd: linked}) === null, 'origin/HEAD unset, primary on main: a warning');
+  git(primary, 'checkout', '-q', 'other');
   git(primary, 'checkout', '-q', 'main');
   // end to end with the real osgk.mjs as the primary's kit: the warning goes to stderr and the command still runs
   cpSync(real2, join(primary, D, 'bin/osgk.mjs')); cpSync(join(K, 'bin/lib/kit-warning.mjs'), join(primary, D, 'bin/lib/kit-warning.mjs'));
