@@ -4,6 +4,10 @@ This folder, and `../superseded/`, hold one folder per run. Git keeps only each
 run's small records: `run.json`, `verdict.json`, `measure.json`,
 `messages.jsonl`, `owner-decisions.jsonl`, `passoffs.json`, `outputs.diff`,
 `ceremony.json`, `verify.json`, `verdict.keyword.json`, and `budget.json` here.
+The six round 1 `outputs.diff` files (`r1-*`) are the exception: they sit at
+`../../evidence/round1-outputs/<run>/outputs.diff`, moved there byte for byte
+at Change Complete so the completion whitespace check can treat them as
+preserved captured output.
 The raw data (driver logs, replies, snapshots, transcripts, session logs and
 bundles) was moved out of Git by design D13 of this change, because raw session
 logs of 100 MB and more are not committed.
