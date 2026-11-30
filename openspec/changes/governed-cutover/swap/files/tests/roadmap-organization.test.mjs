@@ -22,9 +22,9 @@ async function assertLocalLinksResolve(file) {
     const relative = match[1].split('#')[0];
     if (!relative || /^[a-z]+:/i.test(relative)) continue;
     const target = path.resolve(path.dirname(file), decodeURIComponent(relative));
-    // Archived records link to the retired v1 kit's files (removed at the cutover); those links are history, not a layout rule.
-    if (path.relative(root, target).startsWith('.openspec-kit')) continue;
-    await stat(target);
+    // Archived records link to files the cutover retired (the v1 kit and its specs); those links are history, not a layout rule.
+    const inRetired = /^(\.openspec-kit|openspec\/specs)(\/|$)/u.test(path.relative(root, target).split(path.sep).join('/'));
+    try { await stat(target); } catch (error) { if (!(inRetired && error.code === 'ENOENT')) throw error; }
   }
 }
 
