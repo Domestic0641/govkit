@@ -430,3 +430,50 @@ of: change-ledger entry 7 (blocker), disposition entry 8
 
 ## Limitations
 none
+
+---
+
+# 10 · review · change.write / pending
+
+entry: 10
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: change.write
+route: plan written
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: tasks.md, proposal and design at 577df9d08
+purpose: self-check the revised task 2.1
+authority: owner: "C"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 2.1 revised for option (c); plan coherent; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded: only unticked task 2.1 changed; ticked tasks 1.1, 3.1 and 3.2 are untouched and their proofs are still valid. Verification rigor. Round 1 of the count opened by the owner's "C".
+reviewed commit: 577df9d080f3d197ca3f4efaa437b00a760926a1
+
+## Isolation
+none (self-check).
+
+## Lines
+### review-plan-fidelity · tasks v2
+of: change › tasks v2
+- **Step and product**: review-plan-fidelity; task 2.1.
+- **Reference**: design decision 3, the files list, the proof (check-framework passes; grep count 2).
+- **Result**: pass. Task 2.1 now covers framework.md, the synchronized trace sentence and both card-weight limit rows plus one note. With 15 bytes added the card is 75,008, which is under 76,000, so the proof is satisfiable.
+
+### meaning-still-holds
+of: change › design
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 577df9d08.
+- **Result**: pass.
+
+## Limitations
+none
