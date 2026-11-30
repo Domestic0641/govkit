@@ -1,12 +1,13 @@
-## MODIFIED Requirements
+## REMOVED Requirements
 
 ### Requirement: Migrated Kit text readers accept LF and CR LF equally
-The Kit readers that parse or compare `framework.md`, the rule block in `AGENTS.md`, templates, YAML, the install manifest, and Git-derived facts and targets SHALL give the same result for LF and CR LF input under one shared line-ending rule. Safety checks that reject CR or LF inside a single value SHALL keep rejecting them.
+**Reason**: The v1 Governance Kit this requirement described is removed by change governed-cutover.
+**Migration**: `.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.
 
-#### Scenario: Same file with either ending
-- **WHEN** one of these readers receives the same text once with LF and once with CR LF line endings
-- **THEN** it returns identical parsed values, lines or comparison results
+### Requirement: Filesystem managed-file recognition ignores ending-only differences
+**Reason**: The v1 Governance Kit this requirement described is removed by change governed-cutover.
+**Migration**: `.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.
 
-#### Scenario: Command path containing CR
-- **WHEN** a command path or command value contains CR or LF
-- **THEN** the existing safety check still rejects it
+### Requirement: Mixed line endings in governed OpenSpec files are reported early
+**Reason**: The v1 Governance Kit this requirement described is removed by change governed-cutover.
+**Migration**: `.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.

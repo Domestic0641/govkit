@@ -100,3 +100,34 @@ result was recovered from the first reviewer's Pi session log.
   and cutover, and after real use. None is inferred.
 - **Stable.** Execution launch: owner yes ("Agree"), one executor session,
   Sonnet 5.5 medium, cost cap $20.
+
+## Round 3 (task 6.4 escalation)
+
+- **Entry / base:** escalation from Change Execute at `19750f3bf` (22 of 30
+  tasks done); base `main@206cf7970`.
+- **Finding:** task 6.4's behaviour read found 31 mismatches and 7 unclear
+  readings in the 5 edited and 3 unchanged specs (`evidence/6-4-edited.md`,
+  `evidence/6-4-unchanged.md`). Valid.
+- **Owner decision (2026-11-30, "Approve"):** retire by delta
+  `default-branch-integration`, `project-integration-check`,
+  `line-ending-tolerance`, `evidence-driven-exploration` and
+  `live-behaviour-checks`; retire `experiment-readiness` (the practice
+  archive refused it for text outside requirement blocks, so the swap deletes
+  it, as with the first three); edit `test-suite-contract` and
+  `repository-test-limits`, with two of the latter's findings fixed in staged
+  tooling (new task 6.5). The archive-warning waiver extends to these
+  retirement warnings (approved as up to 21).
+- **Corrected:** `gen-removed-deltas.mjs`, `gen-edited-deltas.mjs`,
+  proposal, design D2/D6/Risks, tasks 6.4 (rerun on 2 specs), 6.5 (new) and
+  7.6 (`trace/lib/ledger.mjs:8` added to the repoint list).
+- **Coverage / rigor:** `bounded` / Verification in the presiding session:
+  strict validation valid; stale counts checked (none left).
+- **Practice archive:** `archive-warning`; 18 added, 5 modified, 1,127
+  removed; 20 warnings, all retirement warnings for the 20 specs retired by
+  delta.
+- **Owner waiver extended (2026-11-30, "Approve"):** the archive-warning
+  waiver now covers these 20 retirement warnings, in Plan Review and Change
+  Complete. It lapses on any other warning or any further change to the set
+  of retired specs. Recorded as **waived**, not passed.
+- **Stable.** Execution resumes at tasks 6.5 and 6.4; tasks 6.3
+  (meaning-change disposition) and 7.4 are the planner's next.

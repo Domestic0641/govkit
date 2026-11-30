@@ -73,7 +73,7 @@ Change Review runs on a branch where v1 is still whole. After review accepts
 the change:
 
 1. v1's completion archives the change, which also syncs the specs and
-   retires 15 capabilities by delta; the swap deletes the other 3 (D6).
+   retires 20 capabilities by delta; the swap deletes the other 4 (D6).
 2. The planner session closes before step 3, because no v1 session survives
    the swap in this worktree (Context). The completion worker reports its
    result to the owner in its own session and does not return to the
@@ -114,7 +114,8 @@ does the following, in order:
    `osgk.cmd`, `.pi/extensions/osgk.ts`, the listed v1-only tests
    (D10), the v1-only scripts (`confirm-frame-*`,
    `replay-completion-stops.mjs`, `live-check-setup.mjs`) and the spec
-   folders `openspec/specs/governed-work/`, `change-initiation/` and
+   folders `openspec/specs/governed-work/`, `change-initiation/`,
+   `experiment-readiness/` and
    `plan-review/` (D6);
 2. runs `git mv openspec-kit2 .openspec-kit`;
 3. applies the reviewed list of path substitutions (D11) to the files that
@@ -240,7 +241,7 @@ It runs inside this repository's integration check. The staged
 - `bin/lib/rehearsal.mjs:113` keys on `.openspec-kit/docs/generated/`. That
   folder doesn't exist in v2, so the rule stays and matches nothing.
 
-### D6. Specs: retire 18 (15 by delta, 3 by the swap), rewrite 3, edit 5, add 2, keep 3
+### D6. Specs: retire 24 (20 by delta, 4 by the swap), rewrite 3, edit 2, add 2
 
 - The workflows are normative in `framework.md` (capability
   `governance-framework`). A requirement-by-requirement copy would be a
@@ -259,37 +260,48 @@ It runs inside this repository's integration check. The staged
   throwaway copy: these three failed and the other 15 passed. So no delta
   is written for these three; the swap script deletes their folders. The
   lost text is v1's, and it stays readable at `v1-final`.
-- Plan Review's practice archive already shows the result for the 15 by
-  delta. Task 1.3 repeats it in the throwaway clone used for task 1.4.
+- Plan Review's practice archive already showed the result for the 15 then
+  retired by delta. Task 1.3 repeated it in the throwaway clone used for
+  task 1.4.
 - Plan Review round 1 (finding 3, owner "Approve") found that several of the
   11 specs first planned as kept describe v1 behaviour that this change
-  removes. So:
-  - `project-runtime-selection`, `private-release-acquisition` and
-    `release-readiness` are retired by delta (in `gen-removed-deltas.mjs`).
-    They describe v1's runtime preparation, updater bundle and release.
-    Release specs are written again with item V; until then no release spec
-    exists, and this change cuts no release.
-  - Five are edited through `discovery/gen-edited-deltas.mjs`, which copies
-    each accepted requirement and applies exact substitutions:
-    `line-ending-tolerance` (v2's readers, no updater or Windows command
-    path), `test-suite-contract` (the contract moves to this repository's
-    `docs/testing.md`; large-test disposal is removed, since v2's completion
-    has none), `project-integration-check` (`change.complete` and
-    `change.execute` instead of v1's workflows), `repository-test-limits`
-    (CI also runs `check-all.mjs`) and `default-branch-integration`
-    (wording).
-  - `evidence-driven-exploration`, `experiment-readiness` and
-    `live-behaviour-checks` stay unchanged. The last was planned as an edit,
-    but reading it found no v1 reference: its one match is the generic
-    phrase "in one workflow".
+  removes. `project-runtime-selection`, `private-release-acquisition` and
+  `release-readiness` are retired by delta: they describe v1's runtime
+  preparation, updater bundle and release. Release specs are written again
+  with item V; until then no release spec exists, and this change cuts no
+  release.
+- Task 6.4's behaviour read then found 31 mismatches and 7 unclear readings
+  in the other eight (`evidence/6-4-edited.md`, `evidence/6-4-unchanged.md`).
+  The owner approved ("Approve", 2026-11-30):
+  - **retire by delta** `default-branch-integration` and
+    `project-integration-check` (they specify v1's `integrate`,
+    `branch-cleanup` and `integration-check` interfaces; v2's commands are
+    defined by its code and checks), `line-ending-tolerance` (v1's updater
+    and Windows paths), and `evidence-driven-exploration` and
+    `live-behaviour-checks` (they restate workflow rules that
+    `framework.md` holds, which spec `governance-framework` forbids);
+  - **delete at the swap** `experiment-readiness`, for the same reason. It
+    holds text outside any requirement block, so the practice archive
+    refused to retire it, as with the first three;
+  - **edit** the two specs for this repository's test tooling, through
+    `discovery/gen-edited-deltas.mjs`: `test-suite-contract` (the contract
+    moves to `docs/testing.md`; large-test disposal is removed; the only kit
+    check is the completion step's review of added tests against the
+    declared sizes, `framework.md:972`) and `repository-test-limits` (CI
+    also runs the kit's checks).
+  - The other two `repository-test-limits` findings are fixed in the staged
+    tooling, not the spec (task 6.5): CI runs the fast tier, the kit's
+    checks, then the change lane; and the staged pre-integration check
+    stops at the first failing part (a failed static check or test run
+    starts nothing more), so the last 40 lines still name the failing test
+    and the log path.
   - The Purpose line of `test-suite-contract` still names the Kit's testing
     standard, and a delta cannot change a Purpose. The swap rewrites that
     one line (listed in `swap/substitutions.txt`).
-- The practice archive with these deltas returns 15 retirement warnings and
-  no other warning (Plan Review round 1, after correction).
-- Task 6.4 reads every requirement of the 8 remaining unrewritten specs (5
-  edited, 3 unchanged) against v2's behaviour, not only the names, and stops
-  for Change Update on any mismatch.
+- The practice archive with these deltas returns 20 retirement warnings and
+  no other warning (task 6.4 escalation, after correction). The owner's
+  waiver covers these 20 (D6 was approved for up to 21).
+- Task 6.4 is rerun on the 2 edited specs only.
 
 ### D7. The change archives the roadmaps itself (owner's waiver)
 
@@ -510,7 +522,7 @@ with a revert on no-go.
 ## Risks / Trade-offs
 
 - **[v1's archive rehearsal rejects `retire_capabilities`]** → Plan Review's
-  practice archive already passes with 15 retirement warnings, which the
+  practice archive already passes with 20 retirement warnings, which the
   owner waived. A new warning or another retired spec ends that waiver.
 - **[A v1 session needs a turn after the swap]** → It cannot happen by
   design (D1, D3), and task 1.4 rehearses the two commands in the real

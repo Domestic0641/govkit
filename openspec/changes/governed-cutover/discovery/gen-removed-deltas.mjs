@@ -8,11 +8,15 @@ const CHANGE = 'openspec/changes/governed-cutover';
 const RETIRED = ['agent-action-runtime', 'governance-action-qualification', 'roadmap-development', 'improvement-reporting',
   'change-execution', 'change-review', 'change-update', 'change-completion', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade',
   // Plan Review round 1, finding 3 (owner "Approve"): v1 runtime and release specs, rewritten with item V.
-  'project-runtime-selection', 'private-release-acquisition', 'release-readiness'];
+  'project-runtime-selection', 'private-release-acquisition', 'release-readiness',
+  // Task 6.4 escalation (owner "Approve"): v1 command specs, and specs restating workflow rules now in framework.md.
+  'default-branch-integration', 'project-integration-check', 'line-ending-tolerance',
+  'evidence-driven-exploration', 'live-behaviour-checks'];
 // governed-work, change-initiation and plan-review are not retired by delta: each holds text outside any
 // requirement block that OpenSpec 1.14.1 refuses to drop on archive (Plan Review round 1). The swap script
 // deletes those three folders instead (design D2, D6).
-const SWAP_DELETED = ['governed-work', 'change-initiation', 'plan-review'];
+// experiment-readiness joined them at the task 6.4 escalation, for the same reason.
+const SWAP_DELETED = ['governed-work', 'change-initiation', 'plan-review', 'experiment-readiness'];
 const REWRITTEN = ['distribution-boundary', 'toolkit-installation', 'openspec-runtime-integration'];
 const MIGRATION = '`.openspec-kit/framework.md` is the normative text for this behaviour from the cutover on (capability `governance-framework`); the v1 text stays readable at the tag `v1-final`.';
 const counts = {};

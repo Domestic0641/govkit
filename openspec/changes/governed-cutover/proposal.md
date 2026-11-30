@@ -55,11 +55,14 @@ and no Windows work is done.
   - a draft replacement for the owner's host file `~/.pi/agent/AGENTS.md`.
     The owner applies it; this change doesn't.
 - **Specs:**
-  - 18 capabilities retired (15 by delta, 3 deleted by the swap);
+  - 24 capabilities retired (20 by delta, 4 deleted by the swap);
   - 3 rewritten for v2;
-  - 5 edited to name v2's parts instead of v1's;
-  - 2 added;
-  - 3 kept unchanged.
+  - 2 edited (this repository's test tooling);
+  - 2 added.
+
+  After the cutover, specs cover the kit's boundary, installation and
+  runtime, self-governance and this repository's test tooling. Workflows
+  live in `framework.md`, and command behaviour in v2's code and checks.
 - **Swap script** `scripts/cutover-swap.mjs`. It is deterministic and
   refuses unless its inputs match a recorded rehearsal. Two single commands
   run it and the steps after it, so no v1 session needs a turn after the
@@ -116,21 +119,23 @@ and no Windows work is done.
     `release-readiness` (Plan Review round 1, finding 3, owner "Approve"):
     they describe v1's runtime preparation, updater bundle and release.
     Release specs are written again with item V.
-- Retired by the swap: `governed-work`, `change-initiation` and `plan-review`.
-  Each holds text outside any requirement block, which OpenSpec 1.14.1
-  refuses to drop on archive (Plan Review round 1). No delta is written for
+  - `default-branch-integration`, `project-integration-check`,
+    `line-ending-tolerance`, `evidence-driven-exploration` and
+    `live-behaviour-checks` (task 6.4 escalation, owner "Approve"): the
+    first three describe v1's commands, which v2 replaces with its own;
+    the last two restate workflow rules that `framework.md` now holds.
+- Retired by the swap: `governed-work`, `change-initiation`, `plan-review`
+  and `experiment-readiness`. Each holds text outside any requirement
+  block, which OpenSpec 1.14.1 refuses to drop on archive (Plan Review
+  round 1; the task 6.4 escalation for the fourth). No delta is written for
   them; the swap script deletes their folders (design D2, D6).
 
-- Edited (design D6): `line-ending-tolerance`, `test-suite-contract` (the
-  contract moves to this repository's `docs/testing.md`; large-test
-  disposal is removed), `project-integration-check`,
-  `repository-test-limits` and `default-branch-integration`. Each names
-  v2's parts instead of v1's workflows, standard or updater.
-
-Unchanged: `evidence-driven-exploration`, `experiment-readiness` and
-`live-behaviour-checks`. Task 6.4 reads every requirement of the edited and
-unchanged specs against v2's behaviour and stops for Change Update on any
-mismatch.
+- Edited (design D6): `test-suite-contract` (the contract moves to this
+  repository's `docs/testing.md`; large-test disposal is removed; the only
+  kit check is the completion step's review of added tests against the
+  declared sizes) and `repository-test-limits` (CI also runs the kit's
+  checks). Task 6.4 reads every requirement of both against v2 and the
+  kept tooling and stops for Change Update on any mismatch.
 
 ## Origin and roadmap trace
 
@@ -188,10 +193,10 @@ reads.
 ### Automated Evidence 1: the plan's specs archive cleanly
 
 `openspec validate governed-cutover --strict` passes, and v1's practice
-archive (`openspec-archive-rehearsal.mjs --target-ref main`) returns
-completes with the 15 specs retired by delta deleted, the 3 rewritten and
-5 edited ones updated, and no warning other than the 15 retirement
-warnings that the owner waived. Rerun at every Plan Review round and in
+archive (`openspec-archive-rehearsal.mjs --target-ref main`) completes
+with the 20 specs retired by delta deleted, the 3 rewritten and 2 edited
+ones updated, and no warning other than the 20 retirement warnings that
+the owner waived. Rerun at every Plan Review round and in
 task 8.1.
 
 ### Automated Evidence 2: the early proofs hold
@@ -231,8 +236,8 @@ the way back procedure's revert, runtime preparation and v1's fast tier.
 ### Automated Evidence 6: nothing is unaccounted for
 
 `swap/test-sort.md` covers every tracked file under `tests/` and `scripts/`
-exactly once (task 5.1). Every requirement of the 5 edited and 3 unchanged
-specs matches v2's behaviour after the swap (task 6.4). Every sweep candidate has one
+exactly once (task 5.1). Every requirement of the 2 edited specs matches
+v2 and the kept tooling after the swap (task 6.4). Every sweep candidate has one
 recorded outcome (task 7.4). Links in the change folder, `swap/files/` and
 the archived roadmaps resolve.
 
