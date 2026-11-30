@@ -377,3 +377,4 @@ Layout `/tmp/t96` (D14: bare `origin.git` with `main` = v1 `206cf7970` and `chan
 - Round 1 (isolated, `4e795235c`): 11 findings, corrected by task group 9. Round 2 (bounded, `44e81887b`): passed. Record: `findings.md`.
 - Automated Evidence 1 to 6: supported within tested conditions (evidence 1.x to 9.6; group 8 rerun at 9.6). Limits as `findings.md` round 2 states.
 - Human Acceptance 1: owner confirmation requested at acceptance (see `findings.md` round 1). Human Acceptance 2: at completion, two separate yeses. Human Acceptance 3: not applicable to this change's acceptance (after merge).
+- **Acceptance (owner, after round 2):** asked to confirm that the earlier "Okay, approve" covered the strategy drafts as they stand, and to approve completion. Owner: "yes approve". Human Acceptance 1: passed (owner's words, confirmed at acceptance). Completion approved; Human Acceptance 2 remains two separate yeses at completion.
