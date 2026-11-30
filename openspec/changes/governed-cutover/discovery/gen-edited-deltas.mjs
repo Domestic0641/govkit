@@ -13,8 +13,8 @@ const EDITS = {
     modify: {
       'Each project chooses its own numbers': [['reads the standard', 'reads the guide']],
       'The contract is guidance that the project enforces': [
-        ['that no Kit workflow checks it except Change Complete\'s large-test disposal', 'that the only Kit workflow check is the completion step\'s review of a change\'s added tests against the declared sizes (`change.complete`)'],
-        ['and that the only Kit workflow check is Change Complete\'s large-test disposal', 'and that the only Kit workflow check is the completion step\'s review of added tests against the declared sizes']],
+        ['that no Kit workflow checks it except Change Complete\'s large-test disposal', 'that the only Kit workflow check that blocks is the completion step\'s review of a change\'s added tests against the declared sizes (`change.complete`); plan and change reviews also raise a finding for a large test the plan does not name'],
+        ['and that the only Kit workflow check is Change Complete\'s large-test disposal', 'and that the only Kit workflow check that blocks is the completion step\'s review of added tests against the declared sizes, while plan and change reviews also raise a finding for a large test the plan does not name']],
       'Projects that share a host share one test lock': [["The Kit's testing standard SHALL state", `${GUIDE} SHALL state`]],
       'The slow-lane record and release rule are conditional': [
         ["The Kit's testing standard SHALL define", `${GUIDE} SHALL define`],

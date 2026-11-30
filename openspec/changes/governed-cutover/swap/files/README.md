@@ -37,7 +37,7 @@ files resolve only at that tag.
 
   It refuses a folder that is not the root of a Git checkout, a project that
   still holds v1, and a project whose `.openspec-kit/` is the kit being
-  copied.
+  copied. It replaces an earlier v2 installation without asking.
 - The kit needs the OpenSpec CLI at exactly version 1.14.1, found as
   `OSGK_OPENSPEC_CLI` or as `openspec` on the path. The kit does not install
   or prepare it.
@@ -45,7 +45,7 @@ files resolve only at that tag.
   [harness adapters](.openspec-kit/docs/harness-adapters.md).
 - Windows is not supported. The `.cmd` launchers were removed with v1.
 - No release of this kit has been published since the cutover. The first is
-  item V of the action-framework roadmap.
+  the release step of the action-framework idea.
 
 ## Maintain the kit
 
@@ -67,7 +67,8 @@ repository's own maintenance content: `openspec/`, `roadmaps/`,
 
 ### Which copy of the kit governs
 
-The kit in the primary checkout, on the default branch, governs every change,
+When the primary checkout holds this kit, as it always does in this
+repository, the kit there, on the default branch, governs every change,
 including a change to the kit itself. The `osgk` wrapper and
 `.pi/extensions/osgk-session.js` run that copy even when a session works in a
 linked change worktree. An edited kit in a worktree is only tested: run by

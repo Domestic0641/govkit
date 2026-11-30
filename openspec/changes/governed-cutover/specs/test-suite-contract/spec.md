@@ -8,11 +8,11 @@ The contract SHALL fix which limits exist and SHALL leave every number to the pr
 - **THEN** it is told to measure on its own named reference machine and that OSGK's numbers are an example only
 
 ### Requirement: The contract is guidance that the project enforces
-The section SHALL state that the contract is guidance, that each project enforces it with its own runner or check, and that the only Kit workflow check is the completion step's review of a change's added tests against the declared sizes (`change.complete`).
+The section SHALL state that the contract is guidance, that each project enforces it with its own runner or check, and that the only Kit workflow check that blocks is the completion step's review of a change's added tests against the declared sizes (`change.complete`); plan and change reviews also raise a finding for a large test the plan does not name.
 
 #### Scenario: A project reads who enforces the contract
 - **WHEN** a project's agent reads the contract
-- **THEN** it finds that the project's own runner or check enforces it and that the only Kit workflow check is the completion step's review of added tests against the declared sizes
+- **THEN** it finds that the project's own runner or check enforces it and that the only Kit workflow check that blocks is the completion step's review of added tests against the declared sizes, while plan and change reviews also raise a finding for a large test the plan does not name
 
 ### Requirement: Projects that share a host share one test lock
 This repository's testing guide (`docs/testing.md`) SHALL state, as guidance each project enforces, a host test lock rule for projects whose heavy test runs share a host that has `flock`: only heavy runs take `/tmp/host-test.lock`, one hold covers at most one test group (one runner invocation bounded by its own declared timeout) with no automatic expiry, waits block and never count toward lane or group time, and the lock file, holder note, `OSGK_HOST_TEST_LOCK` marker and missing-`flock` warning stay unchanged.

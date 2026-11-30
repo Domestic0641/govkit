@@ -201,6 +201,17 @@ Sessions: `cutover-edit-a` (6af546c0), `cutover-edit-b` (6d91d903), `cutover-edi
 
 Link check on `swap/files/` (relative links resolved from final paths) is repeated in the 6.4 and 8 runs.
 
+**Planner dispositions (2026-11-30, after the 6.4 rerun):**
+- (a)1 accepted: "item V of the action-framework roadmap" now reads "the release step of the action-framework idea" in `README.md`, `docs/README.md` and `docs/testing.md` (two places).
+- (a)2 accepted: `README.md` states that the installer replaces an earlier v2 installation without asking (`install.mjs` behaviour).
+- (a)3 accepted: "Which copy of the kit governs" now states its condition (the primary checkout holds this kit, always true in this repository).
+- (a)4 kept as is: the section already says the figures predate the cutover and are not current per-file times.
+- (a)5 kept: true (no `engines` field).
+- (a) three fact fixes kept.
+- (b) accepted: "on a change branch" becomes "in a change worktree" in `.openspec-kit/README.md`. The dropped `integrate` local-only detail stays dropped (the help block matches the real output). `ledger.mjs` joined task 7.6's repoint list in Round 3. The `trace/lib/check.mjs` comment is outside this change.
+- (c) "or" kept (matches D5). The envelope-field addition is declined: not needed for the bullet's purpose, and it would be a new claim.
+- 6.4 rerun's one unclear reading (test-suite-contract, "guidance the project enforces") closed by wording: the only kit check *that blocks* is the completion step's review of added tests; plan and change reviews also raise a finding for an unnamed large test (`framework.md:1120,1224,2858`). Applied in `gen-edited-deltas.mjs` and staged `docs/testing.md`; strict validation valid.
+
 ## 6.4 Spec read against v2 (two Opus 5.5 medium audit sessions): STOPPED for Change Update
 
 Tables: `evidence/6-4-edited.md` (5 edited specs) and `evidence/6-4-unchanged.md` (3 unchanged specs); one row per requirement with a code citation each.

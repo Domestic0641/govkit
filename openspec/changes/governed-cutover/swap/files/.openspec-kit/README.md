@@ -70,7 +70,7 @@ that holds this kit replaces its kit folder and rewrites the three entry files
 
 In a linked worktree whose primary checkout holds this kit, the wrapper and the
 extension file run the primary checkout's kit. Anywhere else they run the kit
-beside them. So an edit to the kit on a change branch never governs the change
+beside them. So an edit to the kit in a change worktree never governs the change
 that makes it.
 
 ## What is here

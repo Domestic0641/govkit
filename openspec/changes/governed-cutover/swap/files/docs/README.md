@@ -71,7 +71,7 @@ Change the kit only through governed changes in this repository.
 ## Releases
 
 No release has been cut since the cutover, and no release spec exists until
-the first v2 release (item V of the action-framework roadmap). The release
+the first v2 release (the release step of the action-framework idea). The release
 tooling is kept for that work:
 `./osgk-release` runs [`scripts/release.mjs`](../scripts/release.mjs), and
 [`scripts/osgk-release-bundle.mjs`](../scripts/osgk-release-bundle.mjs) builds
