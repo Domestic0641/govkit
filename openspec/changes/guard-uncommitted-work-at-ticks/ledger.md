@@ -85,3 +85,99 @@ of: change › design v1
 
 ## Limitations
 Existing check-execute fixtures may meet the scope refusal; task 1.3 covers adjusting them. Agent-facing claim for the build.coding sentence: no behaviour change beyond the existing rule; not live-checked.
+
+---
+
+# 3 · review · review.planning / pending
+
+entry: 3
+kind: review
+record: change-ledger
+change: guard-uncommitted-work-at-ticks
+action: review.planning
+route: findings
+date: 2026-11-30
+session: 86862d18-b6a2-4e4f-afde-1ac8eda27744
+source: the chain at plan commit 9bfee469e
+purpose: first review of the whole plan before execution
+authority: none needed
+base: 4b8b97db2b7eb1bb0a48d2a8ed9f79fff8e0c8ff
+summary: open: five plan findings (done 3 weakened, entry-only snapshot, owned-path parser and file list, regenerated paths, trace rows)
+subject: intent; research; proposal and design; specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › proposal v1; change › design v1; change › tasks v1
+
+## Coverage and rigor
+Coverage new (first plan review). Rigor Focused: a small, reversible kit change (two helpers, two refusals, two framework paragraphs) enforced by code with targeted tests; the main uncertainty is false stops from the scope check on existing fixtures, which task 1.3 covers. Round 1.
+reviewed commit: 9bfee469efe580cfc95c66cc5ed64cc5ebb6fac9
+baseline: 9bfee469efe580cfc95c66cc5ed64cc5ebb6fac9
+
+## Isolation
+Isolated in review.worker: first plan review at rigor Focused. Selection by role and tier through model-roles; selected and requested pair claude-bridge/claude-opus-5-5 low; actual pair unknown (no independent source). Validation report: one format problem (the reviewer's limitation item names no step); decision: usable, with that item kept as a limitation. Containment: read-only by provider configuration plus post-check (repository unchanged); not a sandbox. The presiding session did not execute any delivery.
+
+## Lines
+### objective-sound · intent v1
+of: idea › intent v1
+- **Step and product**: objective-sound at 9bfee469e.
+- **Reference**: intent, idea summaries, active changes.
+- **Result**: pass
+
+### research-settled · research entries 1–7
+of: idea › research report 1–7
+- **Step and product**: research-settled at 9bfee469e.
+- **Reference**: intent open questions Q1–Q8.
+- **Result**: pass
+
+### solution-follows · proposal and design
+of: change › design v1
+- **Step and product**: solution-follows at 9bfee469e.
+- **Reference**: intent, research reports.
+- **Result**: pass (findings recorded under done-items-reached and plan-faithful)
+
+### done-items-reached · done 3 weakened
+of: change › tasks v1
+- **Step and product**: done-items-reached; done item 3 against decision 4 and task 1.3.
+- **Reference**: intent done 3 ("stop the work for the owner").
+- **Result**: open. The scope refusal is retry-safe and the executor clears it by naming the path in its own evidence entry, so the owner is never stopped for. Confidence high that it is weaker than worded, medium that it is material. Smallest remedy: record the owner's acceptance of the weaker done 3, or list executor-claimed paths in the tasks-done output for the delivery review. Surface: done 3, decision 4, task 1.3.
+
+### done-items-reached · snapshot only at entry
+of: change › tasks v1
+- **Step and product**: done-items-reached; done item 1 against task 1.1.
+- **Reference**: intent done 1 and 2.
+- **Result**: open. Files dirtied after entry (owner or parallel unit) are neither saved nor protected; the design's risks omit this. Confidence medium. Smallest remedy: state the limit in the design's risks and the task 2.1 bullet, or re-snapshot new non-owned dirt at each tick. Surface: task 1.1, design Risks, task 2.1.
+
+### plan-faithful · owned-path parser and file list
+of: change › tasks v1; change › design v1
+- **Step and product**: plan-faithful; task 1.3 owned-path source.
+- **Reference**: `.openspec-kit/bin/lib/change-place.mjs` designPaths (heading form containing "may change"); research Q1 (reuse existing ownership facts).
+- **Result**: open. Task 1.3 reads only an inline line; the existing parser reads a heading form, so heading-form designs would get false refusals and this design's inline line is unseen by the existing parser. Also `.openspec-kit/bin/action.mjs`, edited by tasks 1.2 and 1.3, is missing from the design's file list. Confidence high (verified). Smallest remedy: reuse or extend designPaths to accept both forms with a fixture each; add `action.mjs` to the file list.
+
+### plan-faithful · regenerated paths
+of: change › design v1; change › tasks v1
+- **Step and product**: plan-faithful; documentation decision and file list.
+- **Reference**: design file list, proposal Impact.
+- **Result**: open. "files the kit regenerates" are not backticked and no task names a regeneration step; either none exist or they would trip the new scope check. Confidence medium. Smallest remedy: name the paths or state none, with a regeneration step in 2.1/2.2 if any.
+
+### plan-faithful · trace rows and docs
+of: change › design v1
+- **Step and product**: plan-faithful; documentation decision.
+- **Reference**: `.openspec-kit/trace/table/actions.md` practice for new framework sentences; design file list naming `docs/` entries.
+- **Result**: open. No decision on trace rows for the two new paragraphs; no `docs/` file lists execute refusals, so a reasoned "none" is needed. Confidence medium. Smallest remedy: state the trace-row decision (and list the file if added) and record "none" for `docs/`.
+
+### envelope-and-sequence · envelope
+of: change › design v1
+- **Step and product**: envelope-and-sequence.
+- **Reference**: design Effect envelope.
+- **Result**: pass (local only; file-list gap carried by the plan-faithful line).
+
+### execute-now-or-hold
+of: entries 1–2
+- **Step and product**: not judged: lines are open.
+- **Reference**: card step 8.
+- **Result**: pass (not reached)
+
+## Limitations
+The reviewer had no git access: the approval-commit diff, the ideas-ref records, symlink and submodule handling by `git hash-object`, and check-framework behaviour on the new sentences were not verified by it. No tests ran.
