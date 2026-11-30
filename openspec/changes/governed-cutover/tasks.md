@@ -37,7 +37,7 @@ work around it.
 ## 5. Tests and tooling for the post-swap tree
 
 - [x] 5.1 Read each tracked file in `tests/` and `scripts/` and record `swap/test-sort.md`: "removed at the swap (v1 payload)" or "kept (repository tooling)", with one reason per file. Add the removed list to the swap script's inputs. Verify: every tracked file under `tests/` and `scripts/` appears exactly once (a short script prints any file not covered).
-- [ ] 5.2 Prepare the kept tooling under `swap/files/`: `scripts/pre-integration-check.mjs` (runs `check-all.mjs` and `--entry-files` by path, `node .openspec-kit/bin/...`, never through `./osgk`, and no longer skips the kit), `.osgk/integration-check.yaml`, `osgk-test`, `package.json`, `.github/workflows/tests.yml` (installs `@fission-ai/openspec@1.14.1`; no `runtime prepare`) and the release bundler reading `install-manifest.txt`. Verify: in a throwaway clone with the swap applied, `node scripts/pre-integration-check.mjs` passes within its 600 s timeout, and `tests/osgk-release-bundle.test.mjs` (adjusted) passes.
+- [x] 5.2 Prepare the kept tooling under `swap/files/`: `scripts/pre-integration-check.mjs` (runs `check-all.mjs` and `--entry-files` by path, `node .openspec-kit/bin/...`, never through `./osgk`, and no longer skips the kit), `.osgk/integration-check.yaml`, `osgk-test`, `package.json`, `.github/workflows/tests.yml` (installs `@fission-ai/openspec@1.14.1`; no `runtime prepare`) and the release bundler reading `install-manifest.txt`. Verify: in a throwaway clone with the swap applied, `node scripts/pre-integration-check.mjs` passes within its 600 s timeout, and `tests/osgk-release-bundle.test.mjs` (adjusted) passes.
 
 ## 6. Specs and documentation
 

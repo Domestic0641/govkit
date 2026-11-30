@@ -42,5 +42,8 @@ openspec-kit2/trace/table/always-on.md:3
 openspec-kit2/trace/table/facts.md:3
 openspec-kit2/trace/table/rules.md:3
 openspec-kit2/vendor/README.md:6
+scripts/cutover-swap.mjs:10
+scripts/cutover-swap.mjs:22
+scripts/cutover-swap.mjs:102
 scripts/pre-integration-check.mjs:25
 openspec/specs/test-suite-contract/spec.md:4	Define the test-suite contract in the Kit's testing standard: which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.	Define the test-suite contract in this repository's testing guide (`docs/testing.md`): which limits a project declares for its tests, that each project chooses its own numbers, and that limits only go down without an owner-approved planning decision.
