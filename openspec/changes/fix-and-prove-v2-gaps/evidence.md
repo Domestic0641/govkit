@@ -676,3 +676,10 @@ No live run (owner direction, round 20); proof is no-model cases only.
   2. **Exact owner waiver** of the whitespace gate for these three paths: records `waived`, not `passed`; the helpers (`--compare-synced`, `checkTree`, integration check) would still return `whitespace-failed`, so it needs a kit-side allowance and is not workable inside this run.
   3. **Kit change** so the helper accepts a reviewed captured-output path outside `evidence/`: separate work, not in this change.
 - **Not done, by owner note:** no live run; no gc, prune or reflog expiry; `refs/original/...` untouched; roadmap reconciliation (findings 6 and 8) remains separate Roadmap Develop work.
+
+## Change Execute: round 1 `outputs.diff` moved under `evidence/` (2026-11-30)
+
+- **Cause:** Change Complete's practice archive stopped on three captured `outputs.diff` files outside `evidence/` (stop record above). Owner chose the move ("Ok move them now and finish").
+- **Correction (record layout only; no plan, spec, code or content change):** `git mv` of the six `live-check/results/r1-*/outputs.diff` files to `evidence/round1-outputs/<run>/outputs.diff` (pure renames, no byte changes, `git diff --cached -M` shows 6 renames), plus one README sentence in `live-check/results/README.md`. Commit `d9af77f78`. The `outputs.diff` files under `T*` and `V*` results are unchanged.
+- **Checks:** `openspec validate --strict`: valid. `git diff --cached --check` on the README: clean. Practice archive rerun on `d9af77f78` with the roadmap Status edit prepared and 34 preserved-evidence paths (list: `~/osgk-evidence/fix-and-prove-v2-gaps-complete/pe3.txt`; result `rehearsal3.json`): `passed`, 179 findings all `preserved-evidence`, 0 blocking, `specCombination` passed, `integrationCheck` `pass` (tree `036e8b8bc3ebb2a421c78241904a887cc0e56d9b`, **T** `410e73fb2`). Roadmap file restored afterwards.
+- **Limit:** this rehearsal is a targeted check of the correction; Change Complete reruns its own gate and saves its own rehearsal JSON.
