@@ -5,6 +5,66 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Evidence review, item L and cutover corrections (2026-11-30)
+
+- **Source:** the owner, after K3's Human Acceptance: an evidence review
+  of the post-cutover enhancements, starting with live-test rules and
+  tooling, with no automatic scoring or disqualification of evidence.
+- **Owner confirmation:** the answers of 2026-11-30 recorded in
+  `owner-direction.md` ("Cutover decision and live-test rules"),
+  including "Yes to the other items and cleans up" and the rule that
+  there is no simulated owner.
+- **Evidence:** [evidence-review-2026-11-30.md](evidence-review-2026-11-30.md),
+  from three cheaper readers and a Fable 5.2 audit (14 findings, all
+  accepted).
+- **Changes in `roadmap.md`:**
+  - the cutover line records the owner's cutover decision and its three
+    conditions in place of the withdrawn comparison, and the limits of
+    K3's proof;
+  - K3 gains an "As delivered" note;
+  - a new item L, live-test rules and tooling, runs first after cutover;
+  - O1 takes the former O4, the review collector fix, two session gaps
+    and the `idea.intent` size limit; O2 takes K3's removed-task limit;
+    "quality held" in O1 and O2 becomes a quality read under L;
+  - O3 is parked until O1 and O2 report; O4 is removed;
+  - C7b's status, dependencies and boundary name the cutover decision;
+    C7b carries the three conditions, four K3 follow-ups and a caution
+    on v1's review helper; a change to v2 after the decision is proven
+    under the owner's reading rule and does not wait for L;
+  - "promotion decision" as a future event, the sequence prose and
+    table, Completion, and K1's merge order are corrected.
+- **Simpler options compared:**
+  - Fold L into O1: rejected. One change would build the test apparatus
+    and be judged by it, as happened in K3.
+  - Rules only, no tooling: rejected. Preflight refusals, run records and
+    escalation of unscripted questions are code.
+  - A keyword-matched stand-in with a judge-model fallback: rejected by
+    the owner in favour of a behaviour script applied with judgment.
+- **Not changed:** finished items, the actions, owner stops, O2's
+  content apart from the two additions, and O3's content.
+- **Review:** automatic entry from this Authoring; coverage `bounded`
+  (the cutover line, L, O1, O2, O3, the sequence prose and table, K1's
+  dependency line, K3's note, C7b, Completion, and the two supporting
+  files); Focused rigor; context-integrated. The Fable audit had already
+  challenged the strategy.
+  - **Checked:**
+    - each owner answer appears in the roadmap where it applies, and
+      nothing beyond them was added;
+    - no item before cutover depends on L, and C7b's boundary uses the
+      owner's 2026-11-29 rule directly;
+    - O4 appears only as history; the sequence table runs 1 to 13 with
+      no gap; Completion names L and O1 to O3;
+    - every relative link in the three files resolves, and
+      `git diff --check` is clean;
+    - the support file holds no raw run data.
+  - **Findings:** two during Authoring, both fixed: the sequence table
+    first said `speed-up-slow-checkers` was not integrated (it is in
+    `main`), and the packet link used `defects/` instead of `bugs/`.
+  - **Limit:** the owner's direction names "the executor"; the roadmap
+    reads it as the session that runs the test, which the owner can
+    correct.
+  - **Result:** stable.
+
 ## K3 and K4 merged, with focused live tests (2026-11-27)
 
 - **Source:** the owner, before publication of the entry below: merge K3

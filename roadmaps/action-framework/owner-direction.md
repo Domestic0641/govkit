@@ -430,3 +430,38 @@ to the fixes under the same change if the comparison fails. The owner
 answered "Approve this …". The merged item keeps the letter K3; the
 promotion decision is taken at its end, and O1 and O2 repeat its
 comparison.
+
+## Cutover decision and live-test rules (owner, 2026-11-29 and 2026-11-30)
+
+At K3's Human Acceptance (2026-11-29) the owner withdrew K3's scored
+comparison and decided: "We will proceed with cutover". Three conditions
+apply: a quality read against K2's reasons for "do not promote" before
+cutover, the cross-project planner count fixed in C7b, and one real
+change on v2 with the real model roles before v1's skills retire. For
+future live tests, "score reasonably" means that scripts report facts
+only, readers write verdicts with quotes, a second reader confirms each
+failure, and results are given as "n of m" with the misses listed.
+
+The owner then asked for an evidence review of the post-cutover
+enhancements, with no automatic scoring or disqualification of evidence.
+The first thing to consider was new rules and tooling for live tests:
+"Prevent all of the mistakes that were made in this change and do so
+with as little money and time as possible." The review, gathered by
+cheaper models and audited by Fable, is in
+[evidence-review-2026-11-30.md](evidence-review-2026-11-30.md).
+
+On 2026-11-30 the owner reviewed the proposal and answered:
+
+- on the stand-in owner: "I don't think we should even have a simailted
+  owner . The executor should be given a behavioral script and adapt to
+  it . If a scenario is not captured shoukd be escalated to planner .
+  Mechnical responses based on keywords seemed destined to fail". The
+  roadmap records this as item L's rule that the session running a test
+  applies a written behaviour script with judgment and escalates a
+  question the script does not cover to the test's planner;
+- "Yes to the other items and cleans up": item L first after cutover; the
+  roadmap corrections; O4 folded into O1 and O3 parked until O1 and O2
+  report; the quality read against K2's reasons taken in C7b on its real
+  change together with round 1; publication of the revision; release of
+  the leftover branches; and the review's spending above the $15
+  ceiling.

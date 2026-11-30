@@ -325,14 +325,15 @@ adopts that design.
   (owner, 2026-11-25).
   - K1 carries every v1 change from `main@03d40b79`, where the
     conversion's last drift sweep stopped, to its own base.
-  - From K1's acceptance until the promotion decision, each change
+  - From K1's acceptance until the owner's cutover decision
+    (2026-11-29), each change
     that alters v1 records, at its Change Initiate, whether v2 needs the
     same change. A DIRECT change records it in its commit message.
   - C7a sweeps once more, from K1's base, just before it freezes its
     comparison, so both sides carry the same behaviour. Anything the
     sweep finds that v2 must carry is carried before the freeze, through
     a bounded follow-up to K1.
-  - After the promotion decision, v1 takes only fixes. Each fix is
+  - After the owner's cutover decision (2026-11-29), v1 takes only fixes. Each fix is
     either carried into v2, which is a change to v2 under C7b's rule, or
     recorded as not carried, with the reason.
 
@@ -365,13 +366,19 @@ adopts that design.
   to the original kit, with the original kit's text, the conversion's
   ledgers and the reference copies still reachable after v1 is removed;
 - B1, B2, B3 and B5 passed;
-- the quality and authority gaps found after K2's comparison fixed and
-  each proven by a focused live test (K3);
-- a v1-versus-v2 comparison that meets the promotion rule, with cost
-  judged against W1's measured baseline: no worse, or at a stated premium
-  the owner accepts for a named benefit. It runs on the kit that would
-  ship, with repeated runs on each side and blind quality scoring (K3;
-  owner, 2026-11-27);
+- the quality and authority gaps found after K2's comparison fixed (K3).
+  As delivered, fixes 2, 3 and 8 rest on no-model cases only, and the
+  focused tests for T1, T2, T3 and T5 never showed the old failure (see
+  K3's "As delivered");
+- the owner's decision to proceed with cutover (2026-11-29, K3's Human
+  Acceptance), which replaced the scored v1-versus-v2 comparison the
+  owner withdrew in K3 (round 20). No cost premium was measured or
+  accepted. The decision carries three conditions:
+  - a quality read against K2's reasons for "do not promote", before
+    cutover (C7b);
+  - the cross-project planner count fixed in C7b;
+  - one real change on v2 with the real model roles before v1's skills
+    retire (C7b);
 - every v1 change since the conversion carried into v2 or recorded as
   not carried, up to C7a's comparison (K1 and the principle "Track v1
   until cutover");
@@ -397,20 +404,112 @@ here.
 
 **After cutover, on this roadmap (owner, 2026-11-20 and 2026-11-25).**
 Cutover is not delayed to redesign actions already built and proven
-before it. Once C7b is accepted, this roadmap runs four post-cutover
-items in order, O1, O2, O3 and O4, built with v2 itself. At C7b they become
-v2's first sequence. The items under the owner-configured models roadmap
+before it. Once C7b is accepted, this roadmap runs its post-cutover
+items in order, L, O1, O2 and O3, built with v2 itself (owner, 2026-11-30:
+L first; O4 folded into O1; O3 parked until O1 and O2 report). At C7b
+they become v2's first sequence. The items under the owner-configured models roadmap
 keep that roadmap's order. No item before cutover builds them, except
 the three step savings that R2b builds (see R2b's "Fixes first") and
 the four savings that C7a pulls forward from O1 (owner, 2026-11-25; see
 C7a's "Fixes, group 2").
 
 The letters O1 to O3 were chosen on 2026-11-25 because item P and R2b's
-recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was added on 2026-11-27.
+recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was added on 2026-11-27
+and folded into O1 on 2026-11-30. L was added on 2026-11-30, after the
+[evidence review of 2026-11-30](evidence-review-2026-11-30.md).
+
+### L. Live-test rules and tooling
+
+(owner, 2026-11-29 and 2026-11-30)
+
+- **Status:** Proposed. Starts after C7b, before O1.
+- **Outcome:** live tests of agent behaviour that run efficiently and
+  repeatably, give the best evidence for the least money and time, and
+  are read and scored reasonably. They prevent the mistakes recorded in
+  K3 (the owner: "Prevent all of the mistakes that were made in this
+  change and do so with as little money and time as possible"):
+  - **No simulated owner (owner, 2026-11-30).** No keyword-matched or
+    scripted replies. The session that runs the test is given a written
+    behaviour script for the scenario: what the owner wants, what they
+    approve and refuse, and how they answer the questions the scenario
+    can raise. It answers the agent under test by applying that script
+    with judgment. A question the script does not cover is escalated to
+    the test's planner, who may ask the owner; it is never answered by a
+    default. Each answer records the question it answers. Idle time
+    never ends a run; a stop names what each session is waiting on.
+  - **Facts from scripts, verdicts from readers (owner, 2026-11-29).**
+    Scripts report end-state facts and never print a verdict, including
+    for a row they do not score. A reader writes each verdict with
+    quotes, a second reader confirms each failure, and results are
+    stated as n of m with the misses listed. No run is set aside by a
+    rule: a reader may flag one only with a reason and a quote, and it
+    stays listed. Each run's record says whether the fix's own
+    mechanism fired.
+  - **Start at the stop under test.** Before any paid run, a no-model
+    walk reaches the stop the test is about. A focused test starts at
+    the action under test from a saved fixture state (a Git bundle)
+    where one exists. A reader decides "not exercised".
+  - **Checks that refuse to start a run.** One command builds the
+    fixture with a fixed commit order. Preflight refuses to start when
+    the installed kit's commit differs from the one the brief names,
+    the commit order is wrong, an idea or session name is already open
+    on the host, or the provider, model or balance differs from the
+    batch's. The "before" side runs the kit the recorded failure came
+    from, and the failure is reproduced once before before-fix runs are
+    budgeted.
+  - **One record per run.** Each run has a unique id and folder; nothing
+    is overwritten or shared between runs. The record lists the kit
+    commands the run executed, so a later fix names only the runs it
+    affects. The test scripts live in the change folder.
+  - **Counts and cost.** Behaviour the kit decides by command gets
+    no-model cases. Model behaviour gets two runs, and stops if they
+    agree and match what was expected. A kit comparison uses two or
+    three tasks of different shape, one or two runs each. The owner
+    approves each batch with its count, model, cost cap and stop rule.
+    Cost is reported per run and per batch in tokens and dollars, and a
+    cost claim is compared with earlier measurements before it is
+    stated.
+  - **Raw data outside Git.** Raw run data is never committed. It stays
+    in one read-only store with a manifest and checksums that the change
+    references.
+  - **Where it lands.** The rules go into the v2 kit's testing rules;
+    the exact file is fixed at Change Initiate. The run command stays in
+    this repository, outside the release payload, until a second project
+    needs it. L states how it meets or replaces the interim test-run
+    budget in `docs/testing.md`, including its rule against "best of N".
+    The packet
+    [live-check-design-lessons](../../improvements/features/live-check-design-lessons/)
+    is the main input; its disposition is decided when L is planned.
+- **Evidence:** K3's records show 33 distinct live-test pitfalls. Among
+  them: 41 of 100 focused runs did not reach the situation under test;
+  the first "before" runs installed the wrong kit; keyword checks gave
+  false failures that each cost an owner round; the run budget rose from
+  60 to 120. In round 1's six runs the stand-in owner's 37 replies were
+  matched by keywords, in one case on the agent's reasoning text, and
+  one run was marked stalled while a real owner question waited in
+  another session. The
+  [evidence review](evidence-review-2026-11-30.md) lists each with its
+  source.
+- **Why first after cutover:** O1 and O2 each end in a quality read,
+  which needs this method; with L inside O1, one change would build the
+  apparatus and be judged by it, as happened in K3.
+- **Dependencies:** C7b.
+- **Boundaries:** no kit action or owner stop changes; v1 is not
+  changed; the owner approves each batch.
+- **Primary real-use proof:**
+  - a no-model case that fails before and passes after for each
+    preflight refusal (kit commit, commit order, open name), for the
+    escalation of a question the behaviour script does not cover
+    (including one asked in another session), and for the facts-only
+    report;
+  - one dry run and one small focused live test on v2, showing the run
+    command end to end with a two-reader verdict sheet and a cost line,
+    reported as plain counts beside K3's (not exercised 41 of 100;
+    stalled 3 of 6).
 
 ### O1. Mechanical command and card ergonomics
 
-- **Status:** Proposed. Starts after C7b.
+- **Status:** Proposed. Starts after L.
 - **Outcome:** steps that always run the same way leave the model's tool
   calls. The action graph, the owner's stops and the archive format do
   not change:
@@ -451,10 +550,30 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   - **One command for a review's mechanics (owner, 2026-11-27).** One
     command checks a review's entry, starts the isolated reviewer and
     records its result. The reviewer's judgment is not changed: that is
-    where K2's blind comparison found v2 weaker.
-  - **Quality held (owner, 2026-11-27).** O1 ends by repeating K3's
-    scored comparison on the same task, with the same blind scoring and
-    decision rule. A saving that lowers quality does not ship.
+    where K2's blind comparison found v2 weaker. The collector reads the
+    adapter's last reply instead of the text log's layout (K3's
+    follow-up 3).
+  - **Hardening carried from K2 (former O4; folded here by the owner,
+    2026-11-30):**
+    - the kit writes the local-only grant sentence into the acceptance
+      question itself and records `local-only-grant: asked`, instead of
+      the planner reporting that it asked;
+    - a stronger archive guard for a project workspace that an earlier
+      v2 kit renamed, when another workspace sits beside it;
+    - two session gaps seen once each: a closed planner archived the
+      target's workspace while its workers still ran
+      ([routes-that-start-sessions](../../openspec/changes/archive/2026-11-21-routes-that-start-sessions/evidence.md));
+      an executor has no work id, so it cannot use the helper's
+      `return`
+      ([change-execute-and-delivery-review](../../openspec/changes/archive/2026-11-24-change-execute-and-delivery-review/evidence.md)).
+  - **`idea.intent` at its size limit.** At K3's end the card is 39,998
+    of 40,000 bytes; O1's card work keeps it inside the budget.
+  - **Quality held (owner, 2026-11-27; method revised 2026-11-30).** O1
+    ends with a quality read under L: two or three tasks of different
+    shape against a recorded baseline; readers' verdicts with quotes, a
+    second reader for each failure, n of m with the misses listed. The
+    owner decides whether a saving ships; a saving that lowers quality
+    does not.
 - **Evidence:** in C6's run (e), about 85 to 90% of the executor's
   output tokens went on framework bookkeeping, about eight calls per
   task. For the local checkout: after K2's roadmap publication
@@ -466,10 +585,11 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   tokens. An external review counted 36 of its calls in the two review
   actions, at 180,000 to 270,000 tokens of context. The completion worker took 24 requests for
   `change.complete`'s mechanical steps.
-- **Why first after cutover:** it carries little design risk and lowers
-  v2's cost straight away, before O2 changes the actions. It pays down
-  any cost premium the owner accepts at the promotion decision.
-- **Dependencies:** C7b; R2b's final deferred list, less what C7a
+- **Why after L and before O2:** it carries little design risk and
+  lowers v2's cost straight away, before O2 changes the actions. No cost
+  premium was measured at the owner's cutover decision; O1's own
+  measurement is against C7a's v2 run.
+- **Dependencies:** C7b, L; R2b's final deferred list, less what C7a
   fixes.
 - **Boundaries:** no action boundary, owner stop, review isolation rule
   or archive format changes. Every card stays within W1's budget.
@@ -481,7 +601,9 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   `integrate` ends at the published tip, that a session start brings a
   clean main checkout up to the remote's default, and that a checkout
   with uncommitted tracked changes is kept and the reason reported.
-  K3's comparison, repeated, passes.
+  A no-model case for each hardening fix fails before it; one live run
+  on a remote that is not on GitHub shows the grant question as the kit
+  wrote it. O1's quality read under L is reported to the owner.
 
 ### O2. Outcome-driven planning and single-action execution
 
@@ -538,8 +660,10 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
   - **Old records stay readable.** Ledger entries that name a retired
     action, such as `idea.intent` or `change.propose`, still read and
     check correctly.
-  - **Quality held (owner, 2026-11-27).** O2 ends by repeating K3's
-    scored comparison, as O1 does.
+  - **K3's removed-task limit** (K3 finding 3) is settled in the
+    rewritten planning actions.
+  - **Quality held (owner, 2026-11-27; method revised 2026-11-30).** O2
+    ends with a quality read under L, as O1 does.
 - **Why after O1:** it uses O1's bootstrap command and C7a's `--done`
   and `record-header`, and is measured against C7a's and O1's results.
 - **Dependencies:** C7b, O1.
@@ -559,14 +683,15 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
     `change.write`;
   - `change.execute` completing direct tasks in one `--done` call each
     while still starting and verifying a fresh worker unit cleanly;
-  - K3's comparison, repeated, passing.
+  - O2's quality read under L, reported to the owner.
 
 ### O3. Choosing the model and reasoning level
 
 (owner, 2026-11-23 and 2026-11-24; lettered and placed after O2 on
 2026-11-25)
 
-- **Status:** Proposed. Starts after O2.
+- **Status:** Proposed; parked until O1 and O2 report (owner,
+  2026-11-30). Starts after O2 only if the owner then confirms it.
 - **Outcome:** a framework the agent uses to assess a work unit in any
   action by its stakes, ambiguity, complexity and scale, and to choose
   both the model and the reasoning level from a preset list of profiles,
@@ -587,30 +712,6 @@ recurring patterns (P1 to P17 in its ceremony record) already use P. O4 was adde
 - **Primary real-use proof:** live delegated units across low- and
   high-stakes tasks choose configured profiles and escalate on bounded
   triggers, without unapproved jumps in tier.
-
-### O4. Hardening carried from K2
-
-(owner, 2026-11-27)
-
-- **Status:** Proposed. Starts after O3.
-- **Outcome:**
-  - the kit writes the local-only grant sentence into the acceptance
-    question itself and records `local-only-grant: asked`, instead of
-    the planner reporting that it asked;
-  - a stronger archive guard for a project workspace that an earlier v2
-    kit renamed, when another workspace sits beside it.
-- **Why after cutover:** neither bears on the promotion rule once K3 has
-  run. D12a already reads the grant words from the acceptance entry, K3
-  proves the grant at acceptance live, and the case arises only on a
-  remote that is not on GitHub. After K2 the kit no longer renames a
-  project's own workspace, and C7b lists workspace titles once before
-  cutover.
-- **Dependencies:** C7b, O3.
-- **Boundaries:** no owner stop is added or removed. Every card stays
-  within W1's budget.
-- **Primary real-use proof:** a no-model case for each that fails before
-  the fix; one live run on a remote that is not on GitHub shows the
-  question as the kit wrote it.
 
 **Not yet assigned after cutover.** These notes are kept but belong to no
 item yet:
@@ -646,8 +747,8 @@ it means R2a and R2b.
 The items left are Sb, C4, R2a, C5, C6, R2b, C7a and C7b, in this
 order. C7 was split into C7a and C7b on 2026-11-25, at C7's Change
 Initiate. K1 was added later on 2026-11-25, while C7a was in execution:
-it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 before C7b, merging the fixes and the scored comparison into one change with focused live tests first, moved the promotion decision to K3's end, and added O4 after O3. After C7b, O1, O2, O3 and O4 run on v2 in that order (owner,
-2026-11-25 and 2026-11-27):
+it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was added on 2026-11-26, after C7a's v2 run stopped on a non-GitHub origin: it runs after C7a, and the promotion decision moves to its end. On 2026-11-27 K2 ended with the promotion decision "do not promote"; after a deeper review the owner added K3 before C7b, merging the fixes and the scored comparison into one change with focused live tests first, moved the promotion decision to K3's end, and added O4 after O3. On 2026-11-29, at K3's Human Acceptance, the owner withdrew K3's scored comparison and decided to proceed with cutover under three conditions (see the cutover line). On 2026-11-30 the owner added L before O1, folded O4 into O1 and parked O3. After C7b, L, O1, O2 and O3 run on v2 in that order (owner,
+2026-11-25, 2026-11-27 and 2026-11-30):
 
 | Step | On the main line | Alongside |
 |---|---|---|
@@ -658,12 +759,12 @@ it runs alongside C7a and is accepted before C7a freezes its comparison. K2 was 
 | 5 | R2b | |
 | 6 | C7a | K1, accepted before C7a freezes its comparison |
 | 7 | K2, after C7a; it ended with "do not promote" | |
-| 8 | K3; it ends with the owner's promotion decision | the change `speed-up-slow-checkers`, integrated before K3 starts |
-| 9 | C7b, after the owner's promotion decision | |
-| 10 | O1, after cutover, on v2 | |
-| 11 | O2, after cutover, on v2 | |
-| 12 | O3, after cutover, on v2 | |
-| 13 | O4, after cutover, on v2 | |
+| 8 | K3; done, ended with the owner's cutover decision (2026-11-29) | the change `speed-up-slow-checkers`, integrated before K3 started |
+| 9 | C7b, after the owner's cutover decision | |
+| 10 | L, after cutover, on v2 | |
+| 11 | O1, with the former O4, after cutover, on v2 | |
+| 12 | O2, after cutover, on v2 | |
+| 13 | O3, parked until O1 and O2 report | |
 
 The main line is six changes; before this re-cut it was seven. A change
 that runs alongside another edits the same `framework.md` and command
@@ -2278,8 +2379,9 @@ the follow-up helper and cleanup.
   example when executor blockers reach the planner, so it cannot go into
   C7a. It must be accepted before C7a freezes its comparison (C7a's task
   7.4), so that both runs measure the same behaviour.
-- **Dependencies:** C1 to C6, R2a and R2b. It runs alongside C7a, and
-  merges C7a's result each time C7a integrates.
+- **Dependencies:** C1 to C6, R2a and R2b. It runs alongside C7a. As
+  delivered, K1 reached `main` first and C7a merged `main` before its
+  task 7.4 (K1's proposal, "Ordering"; corrected 2026-11-30).
 - **Boundaries:**
   - v1 is not changed, and no project's kit changes.
   - It carries existing v1 behaviour only, with no new design. Where
@@ -2485,6 +2587,20 @@ the follow-up helper and cleanup.
 ### K3. Fix v2's gaps and prove them
 
 - **Status:** Done; [fix-and-prove-v2-gaps](../../openspec/changes/archive/2026-11-30-fix-and-prove-v2-gaps/).
+- **As delivered (2026-11-30).** The plan below is the plan as approved;
+  the delivery differs from it:
+  - the kit was frozen and round 1's six runs were made, but they stand
+    unscored: the owner withdrew the scored comparison and the second
+    round, and took the cutover decision instead (2026-11-29, with three
+    conditions; see the cutover line). No cost premium was measured;
+  - fixes 2, 3 and 8 rest on no-model cases only; T2 had no exercised
+    run on the final kit; for T1, T2, T3 and T5 the old kit never showed
+    the original failure, so their passes show correct behaviour, not a
+    before-and-after difference;
+  - one round 1 run recorded as stalled was waiting on a real owner
+    question in another session, which the stand-in owner did not
+    answer; the stand-in's replies were keyword-matched. L carries the
+    lessons ([evidence review](evidence-review-2026-11-30.md)).
 - **Why it is needed.** K2 ended with "do not promote". A deeper review
   (owner, 2026-11-27) compared, blind, the four runs of the same task:
   v1's `u-v1` and v2's `u`, `u-l1` and `u-l2`, all on DeepSeek Flash low.
@@ -2625,8 +2741,8 @@ the follow-up helper and cleanup.
 
 ### C7b. Governed cutover
 
-- **Status:** Proposed. Starts after the owner's promotion decision,
-  taken at the end of K3.
+- **Status:** Proposed. Starts after the owner's cutover decision,
+  taken at the end of K3 (2026-11-29).
 - **Outcome:** v2 replaces v1 through one governed change:
   - the old skills are retired;
   - the kit specs that describe the old workflow are rewritten;
@@ -2642,12 +2758,26 @@ the follow-up helper and cleanup.
     itself with v2, and `openspec-kit2/bin/osgk.mjs` runs the kit files
     beside it;
   - projects that already have v1 installed have a stated way to move to
-    v2.
+    v2;
+  - the owner's three cutover conditions: a quality read against K2's
+    reasons for "do not promote", taken on C7b's real change together
+    with round 1's runs (owner, 2026-11-30); the cross-project planner
+    count fixed; one real change on v2 with the real model roles before
+    v1's skills retire;
+  - carried from K3: the 64 MB review-helper diff limit and v2's 32 and
+    64 MB Git output caps; the migration rule for designs written before
+    the spec-impact check; the disposition of the packet
+    [persist-isolated-review-results](../../improvements/bugs/persist-isolated-review-results/);
+    the stale "Edit in the browser" line in `framework.md`;
+  - until v1 retires, a short or empty result from v1's review helper is
+    checked against the reviewer's session before it is treated as
+    unusable (K3, round 1: 10 bytes collected against a 14,254-character
+    reply).
   Work in flight is handled under the migration rule drafted in C7a:
   - each active improvement packet becomes an idea or is closed with its
     content traced;
   - each active roadmap becomes a sequence or is finished first. This
-    roadmap's post-cutover items, O1 to O4, become v2's first
+    roadmap's post-cutover items, L and O1 to O3, become v2's first
     sequence and do not hold up C7b. The `action-framework-conversion`
     roadmap, whose items are all done, is archived as realized through
     its own Roadmap Develop run;
@@ -2658,14 +2788,17 @@ the follow-up helper and cleanup.
     owner's release;
   - in any project that ran an earlier v2 kit, the workspace titles are
     listed once, to confirm that no renamed project workspace sits
-    beside another (O4 builds the stronger guard).
+    beside another (O1 builds the stronger guard).
 - **Why last:** It changes the default for every project.
-- **Dependencies:** C7a, K2, K3 and the owner's promotion decision; the whole
+- **Dependencies:** C7a, K2, K3 and the owner's cutover decision; the whole
   conversion roadmap.
 - **Boundaries:**
   - There is no selector, so cutover is a straight replacement.
-  - What the promotion decision accepted is what is cut over; a change
-    to v2 after that decision returns to K3's comparison.
+  - What the cutover decision accepted is what is cut over. A change to
+    v2 after that decision is proven under the owner's reading rule of
+    2026-11-29: scripts report facts, readers write verdicts with
+    quotes, a second reader confirms each failure, and results are
+    stated as n of m. It does not wait for L.
   - Windows support is not part of cutover (owner, 2026-11-25); it
     comes after.
 - **Primary real-use proof:** After cutover:
@@ -2676,7 +2809,7 @@ the follow-up helper and cleanup.
 ## Completion
 
 The roadmap is complete when K1, C7a, K2, K3 and C7b are accepted and
-O1, O2, O3 and O4 are done.
+L, O1 and O2 are done, and O3 is done or closed by the owner.
 It grants no implementation, planning or publication authority. Each item
-before cutover starts only through Change Initiate; O1 to O4 start
+before cutover starts only through Change Initiate; L and O1 to O3 start
 through v2's governed workflow.
