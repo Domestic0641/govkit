@@ -336,3 +336,56 @@ The other check-framework results were not affected; only these two FAIL lines d
 
 ## Verification
 blocked: proof not met (check-framework fails on the card budget).
+
+---
+
+# 8 · review disposition · review.dispose / pending
+
+entry: 8
+kind: review disposition
+record: change-ledger
+change: execution-guards-own-workers
+action: review.dispose
+route: revise meaning
+date: 2026-11-30
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: blocker entry 7; proposal, design, tasks 2.1, card-weight.md
+purpose: dispose of the card-budget blocker on task 2.1
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: accepted: the approved doc wording does not fit change.execute's card budget; reaches meaning
+of: blocker 7
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+Round 1. The count was opened by the first review (planning review, entry 3). The limit was not reached.
+
+## Lines
+### Blocker 7 · task 2.1 card budget
+of: blocker 7
+- **Source**: change.execute, step plan-executable (task 2.1).
+- **Assessment**: Verified. Rerunning check-framework with the edits stashed gives 0 FAIL. With the edits applied it gives 2 FAIL:
+  - The trace table `trace/table/actions.md` holds the old sentence. This needs a one-line synchronized edit.
+  - The change.execute card is 75,008 bytes against a limit of 75,000 (`docs/card-weight.md`, set by change adopt-outcome-cards); it was 74,993 before the edit.
+
+  The proposal and the design's Documentation result both fix the wording "a worker session of this change" in the `tasks done` text, and that text is on the change.execute card. Any fit therefore needs one of three things:
+  - (a) leave the `tasks done` bullet unchanged and clarify only the execution-stop paragraph, which is not on that card. The bullet's behaviour is still narrowed by the code; the risk is a reader assuming idea workers count there.
+  - (b) trim other approved change.execute card text by at least 8 bytes.
+  - (c) raise the change.execute limit, a budget rule another change set.
+
+  Nothing else is affected: tasks 1.1, 3.1 and 3.2 (the code, the proofs and done items 1–4) stand.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning (the approved documentation result changes in every option). Addressed to change.propose. Recommended realization: (a), with the trace table added to the plan only if the bullet changes.
+- **Affected surfaces and authority**: `.openspec-kit/framework.md` (the change.execute bullet and the execution-stop paragraph), `.openspec-kit/trace/table/actions.md`, possibly `.openspec-kit/docs/card-weight.md` (c), design Documentation result, proposal line 11, tasks 2.1. Needs the owner's approval at change.propose.
+- **Sequence impact**: none; single-change idea.
+
+## Owner direction
+none
+
+## Route
+revise meaning → change.propose: the earliest layer reached is the approved documentation result. Coverage is bounded: only task 2.1 and the documentation sentences change. No live execution: no executor or worker sessions of this change exist; the planner ran it here. No other open lines.
+
+## Limitations
+Option (b) was not explored in detail (which sentences to trim).
