@@ -46,3 +46,28 @@ separate lane and the second revert that the confirmed meaning carried.
 - **Stage 1 launch:** owner yes ("Approve both"): one isolated read-only
   session, Fable 5.2 low, cost cap $3, coverage `new` (the plan has had no
   Stage 1 yet).
+
+### Stage 1 (isolated, `pi-reviewer` claude-bridge/claude-fable-5-2 low, at `c7ee34376`)
+
+Seven findings, read from the code and files; nothing executed. A second
+start of the same review was made by mistake by the planner and stopped
+after about 15 seconds, at $0.00 reported; it produced no result. The full
+result was recovered from the first reviewer's Pi session log.
+
+### Stage 2 (presiding planner)
+
+| # | Finding | Assessment | Disposition |
+| --- | --- | --- | --- |
+| 1 | v1 sessions in the change worktree stop at the swap commit, not at D3 | Valid (`.openspec-kit/pi/package/extensions/index.ts:20-31`) | Owner decision ("Approve"): post-swap steps run as single commands (`cutover-complete.mjs`, `cutover-finish.mjs`); the planner closes before the swap; a fresh v2 session in the main checkout follows (D1, D3, task 4.3) |
+| 2 | The wrapper rule runs v1's kit when the primary is v1; group 8's layout is inconsistent; the trailer skip is permanent product code and no "last step" exists | Valid | Corrected: v2-kit test (D4); staged check calls the kit by path; D14 real layout; entry-file check skipped against a v1 default branch and satisfied by a completion commit that regenerates the files (task 3.2, spec `kit-self-governance`) |
+| 3 | Several "kept" specs describe v1 behaviour | Valid | Owner decision ("Approve"): retire `project-runtime-selection`, `private-release-acquisition`, `release-readiness`; edit 5 (`live-behaviour-checks` needed no edit on reading); task 6.4 reads behaviour (D6) |
+| 4 | No Documentation Plan; coverage gaps; producer rewrite unstated; the five decisions unlisted | Valid | Corrected: Documentation Plan section; drafts end with the producer's rewrite; link-check method stated; the five decisions listed in Context |
+| 5 | The way back is rehearsed only on a clone, not after cutover | Valid | Corrected: written procedure in D7 and the method page; task 8.4 rehearses it after `cutover-finish.mjs` |
+| 6 | After-archive steps have no record; the tag is unverifiable; C7b marked done before merge | Valid | Corrected: the tag is made and published by the completion command; results recorded in the action-framework idea's research report; C7b "delivered … at its merge" |
+| 7 | Smaller gaps | Valid | Corrected: hashes keyed to `--staged` and group 8 rerun on input change; leftover-folder refusal; mid-change rule moved to `framework.md` (requirement removed from `kit-self-governance`); warning attributed to `osgk.mjs`; two manifest checks (task 3.3); cleanup recorded (D14) |
+
+## Round 1, after Change Update
+
+- **Owner waiver extended?** The round 1 waiver covered 12 retirement
+  warnings; the owner's finding 3 decision makes them 15. Recorded here
+  pending the owner's confirmation that the waiver covers the 15.

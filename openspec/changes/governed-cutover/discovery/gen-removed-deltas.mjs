@@ -6,7 +6,9 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 const CHANGE = 'openspec/changes/governed-cutover';
 const RETIRED = ['agent-action-runtime', 'governance-action-qualification', 'roadmap-development', 'improvement-reporting',
-  'change-execution', 'change-review', 'change-update', 'change-completion', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade'];
+  'change-execution', 'change-review', 'change-update', 'change-completion', 'governed-review', 'documentation-management', 'same-context-rewrite', 'toolkit-upgrade',
+  // Plan Review round 1, finding 3 (owner "Approve"): v1 runtime and release specs, rewritten with item V.
+  'project-runtime-selection', 'private-release-acquisition', 'release-readiness'];
 // governed-work, change-initiation and plan-review are not retired by delta: each holds text outside any
 // requirement block that OpenSpec 1.14.1 refuses to drop on archive (Plan Review round 1). The swap script
 // deletes those three folders instead (design D2, D6).

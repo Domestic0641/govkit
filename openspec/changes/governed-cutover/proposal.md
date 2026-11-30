@@ -36,7 +36,8 @@ and no Windows work is done.
   - one `osgk` wrapper and one Pi extension file for every project, which
     run the primary checkout's kit in a linked worktree;
   - a check that a change branch's rule block, wrapper and extension file
-    equal the default branch's;
+    equal the default branch's, except in the completion commit, which
+    regenerates them;
   - a warning when the governing checkout is not clean;
   - a method page.
 - **Installer:**
@@ -54,12 +55,17 @@ and no Windows work is done.
   - a draft replacement for the owner's host file `~/.pi/agent/AGENTS.md`.
     The owner applies it; this change doesn't.
 - **Specs:**
-  - 15 capabilities retired;
+  - 18 capabilities retired (15 by delta, 3 deleted by the swap);
   - 3 rewritten for v2;
+  - 5 edited to name v2's parts instead of v1's;
   - 2 added;
-  - 11 kept unchanged.
+  - 3 kept unchanged.
 - **Swap script** `scripts/cutover-swap.mjs`. It is deterministic and
-  refuses unless its inputs match a recorded rehearsal. It is rehearsed on
+  refuses unless its inputs match a recorded rehearsal. Two single commands
+  run it and the steps after it, so no v1 session needs a turn after the
+  swap: `scripts/cutover-complete.mjs` (swap, integration check, `v1-final`
+  tag, integration) and `scripts/cutover-finish.mjs` (the main checkout's
+  fast-forward and checks). It is rehearsed on
   a throwaway clone with the revert.
 - **Strategy conversion, drafted in the change folder:**
   - the action-framework idea (intent and sequence);
@@ -106,19 +112,25 @@ and no Windows work is done.
   - `documentation-management`
   - `same-context-rewrite`
   - `toolkit-upgrade`
+  - `project-runtime-selection`, `private-release-acquisition` and
+    `release-readiness` (Plan Review round 1, finding 3, owner "Approve"):
+    they describe v1's runtime preparation, updater bundle and release.
+    Release specs are written again with item V.
 - Retired by the swap: `governed-work`, `change-initiation` and `plan-review`.
   Each holds text outside any requirement block, which OpenSpec 1.14.1
   refuses to drop on archive (Plan Review round 1). No delta is written for
   them; the swap script deletes their folders (design D2, D6).
 
-Unchanged: `default-branch-integration`, `evidence-driven-exploration`,
-`experiment-readiness`, `line-ending-tolerance`, `live-behaviour-checks`,
-`private-release-acquisition`, `project-integration-check`,
-`project-runtime-selection`, `release-readiness`, `repository-test-limits` and
-`test-suite-contract`. v2 keeps the commands these specs name
-(`integrate`, `integrate-paths`, `branch-cleanup` and `integration-check` in
-`openspec-kit2/bin/osgk.mjs`; `osgk-test` stays). Task 6.4 confirms each one
-against v2 and stops for Change Update on any mismatch.
+- Edited (design D6): `line-ending-tolerance`, `test-suite-contract` (the
+  contract moves to this repository's `docs/testing.md`; large-test
+  disposal is removed), `project-integration-check`,
+  `repository-test-limits` and `default-branch-integration`. Each names
+  v2's parts instead of v1's workflows, standard or updater.
+
+Unchanged: `evidence-driven-exploration`, `experiment-readiness` and
+`live-behaviour-checks`. Task 6.4 reads every requirement of the edited and
+unchanged specs against v2's behaviour and stops for Change Update on any
+mismatch.
 
 ## Origin and roadmap trace
 
@@ -177,44 +189,50 @@ reads.
 
 `openspec validate governed-cutover --strict` passes, and v1's practice
 archive (`openspec-archive-rehearsal.mjs --target-ref main`) returns
-`passed` with the 12 retired specs deleted and the 3 rewritten ones
-replaced. Rerun at every Plan Review round and in task 8.1.
+completes with the 15 specs retired by delta deleted, the 3 rewritten and
+5 edited ones updated, and no warning other than the 15 retirement
+warnings that the owner waived. Rerun at every Plan Review round and in
+task 8.1.
 
 ### Automated Evidence 2: the early proofs hold
 
 Group 1 passes in throwaway copies: the time taken by v2's checks; a real
 Pi load of the resolving extension file; the practice archive; and v1's
 `integration-check`, `integrate-paths` and local-only `integrate` run from
-a primary checkout against a swapped tip. Any failure stops for Change
+a primary checkout against a swapped tip in a linked worktree, by one
+command. Any failure stops for Change
 Update.
 
 ### Automated Evidence 3: the fixes and self-hosting work
 
 The new checks in v2's check groups pass (tasks 2.1 to 3.4): the planner
 count across two projects, the stale line gone, the wrapper resolution in
-both cases, the dirty-checkout warning, the entry-file check (equal, edited
-and skipped on the swap tip), each installer refusal, the v2-source test
+both cases and for a v1 primary, the dirty-checkout warning, the entry-file
+check (equal, edited, skipped against a v1 default branch, and accepted on
+a completion commit that regenerated the files), each installer refusal,
+the two manifest checks, the v2-source test
 build, and the rendered progress rule. `check-all.mjs` passes.
 
 ### Automated Evidence 4: the swap is deterministic
 
-`tests/cutover-swap.test.mjs` passes: refusal on a changed input hash, the
-printed path list and the trailer. Task 8.1 records `swap/expect.json` and
+`tests/cutover-swap.test.mjs` passes: refusal on a changed input hash,
+refusal on a leftover `.openspec-kit/`, hashes keyed relative to
+`--staged`, the printed path list and the trailer. Task 8.1 records `swap/expect.json` and
 the output tree hash.
 
 ### Automated Evidence 5: the swapped tree works and the revert restores v1
 
-In the throwaway clone (tasks 8.2 to 8.4), all of these pass:
-`check-all.mjs`, `scripts/pre-integration-check.mjs` within 600 s,
-`./osgk agents-block check`, a fresh Pi load, a local-only integrate
-followed by a fast-forward, and, after reverting the change's merge, v1's
-fast tier.
+In the throwaway layout of design D14 (tasks 8.1 to 8.4), all of these
+pass: `cutover-complete.mjs` with `--local-only`, including the tag;
+`check-all.mjs` and `scripts/pre-integration-check.mjs` within 600 s;
+`cutover-finish.mjs`; `./osgk agents-block check`; a fresh Pi load; and
+the way back procedure's revert, runtime preparation and v1's fast tier.
 
 ### Automated Evidence 6: nothing is unaccounted for
 
 `swap/test-sort.md` covers every tracked file under `tests/` and `scripts/`
-exactly once (task 5.1). Each of the 11 kept specs names only commands and
-paths that exist after the swap (task 6.4). Every sweep candidate has one
+exactly once (task 5.1). Every requirement of the 5 edited and 3 unchanged
+specs matches v2's behaviour after the swap (task 6.4). Every sweep candidate has one
 recorded outcome (task 7.4). Links in the change folder, `swap/files/` and
 the archived roadmaps resolve.
 
@@ -228,8 +246,10 @@ before the roadmaps are archived and before Change Review.
 
 The owner says yes to running the swap during completion (D1), after seeing
 the hash comparison with the rehearsal, and separately says yes to the
-cutover step in the main checkout (D3). Timing: at completion and right
-after integration.
+cutover step in the main checkout (D3). After the cutover, the owner
+confirms the two commands' recorded results in the action-framework
+idea's research report. Timing: at completion, right after integration,
+and at v2's first act.
 
 ### Human Acceptance 3: go or no-go after real use
 
@@ -244,13 +264,14 @@ acceptance and is listed so the way back stays visible.
   - `openspec-kit2/bin/` (session adapter, installer, wrapper, check
     scripts, kit resolution, test-environment builder, rule block) and
     `framework.md`;
-  - `scripts/` (new swap script; release bundler; integration check);
+  - `scripts/` (new swap, completion and finish scripts; release bundler;
+    integration check);
   - `tests/` and `.github/workflows/tests.yml`.
 - **Removed at the swap:** v1's payload, about 52 test files and 3 scripts.
 - **Content:** root `README.md`, `AGENTS.md`, `docs/`, 20 spec capabilities,
   four roadmaps archived, nine packets dispositioned.
-- **Way back:** revert the change's merge and run v1's fast tier. This is
-  rehearsed in task 8.4.
+- **Way back:** the procedure in design D7 (later merges, the revert,
+  restoring v1's runtime and the host file). Rehearsed in task 8.4.
 - **Outside the repository:**
   - the main checkout is fast-forwarded on the owner's yes;
   - the owner's `~/.pi/agent/AGENTS.md` is left to the owner;
