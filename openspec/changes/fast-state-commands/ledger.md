@@ -126,3 +126,51 @@ revise meaning, to change.propose: the line changes the approved promised result
 
 ## Limitations
 The cold-cache timings are one run each and depend on this host's disk. The gain of realisation (b) is estimated, not measured.
+
+---
+
+# 4 · review · change.write / pending
+
+entry: 4
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the plan written at change.write on c2b3d452f
+purpose: self-check of the plan against A sound plan and the approved meaning
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: plan carries decisions 1-5 with proofs; two local corrections; meaning holds
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: corrected
+execution-approved: held
+of: change › tasks v1, change › drafts v1
+
+## Coverage and rigor
+Self-check of the first plan written from the meaning approved again at c2b3d452f (owner: "b"). Coverage new: the whole plan (tasks.md, drafts/framework-edits.md, evidence/count-processes.sh, the design's Execution direction section) is first written here. Rigor Focused: five local speed decisions with equivalence proofs; the risks are a stale read, a missed session record and a changed link inventory, each given a mechanical proof.
+reviewed commit: c2b3d452f plus this action's uncommitted plan files
+
+## Isolation
+none: a self-check in the planner session.
+
+## Lines
+
+### review-plan-fidelity · the plan against "A sound plan"
+of: change › tasks v1, change › drafts v1
+- **Step and product**: review-plan-fidelity; tasks.md, drafts/framework-edits.md, evidence/count-processes.sh and design.md's Execution direction, uncommitted on c2b3d452f.
+- **Reference**: proposal.md and design.md at c2b3d452f (decisions 1–5, goals, risks, order and models); idea action-framework done item 2 through item 6's `done-items: 2`; the test-run budget.
+- **Result**: corrected. (a) Each decision has its group (1→1.x, 2→3.x, 3→5.x, 4→2.x with the framework edits, 5→4.x); the order is task 0.1; the risks' checks are 1.1(b) (a moved branch is read again) and 4.1/4.2 (the index with and without the search); nothing beyond the design. (b) The drafts' text is what task 2.2's grep proofs look for; the template line of Edit 1 matches task 2.1. (c) Done item 2 is named by task 6.2's Proof. (d) Each task names its file, function and proof, and runs from repository-local sources; one proof machinery, the process counter, is committed under evidence/. (e) The drafts are complete sentence replacements. Corrected while checking, attempt 1: the timing and equivalence proofs called `./osgk`, which in a worktree runs the primary checkout's kit and so measures the old one; they now run `node .openspec-kit/bin/<command>.mjs` and the preamble says why. Attempt 1: task 3.1 wrapped only `cleanup.mjs`, leaving completion's cleanup report on repeated listings; it now wraps `cleanupList` itself, which is re-entrant and changes nothing. Attempt 1 (readiness check 6a): the equivalence proofs of tasks 1.2, 3.2 and 4.2 named the primary checkout's kit by path; they now run the committed `evidence/compare-outputs.sh`, which compares the old and new kit's output.
+
+### meaning-still-holds · the approved meaning against what planning found
+of: change › proposal and design at c2b3d452f
+- **Step and product**: meaning-still-holds; the meaning at c2b3d452f against the code read for the plan (`loadChanges`, `readChangeFile`, `itemStatus`, `readItems`, `placeIndex`, `cleanupList`, `readSession`, `inventory`).
+- **Reference**: design decisions 1–5 and the goals.
+- **Result**: pass. Every decision is realisable at the named sites: `readItems` takes its field names from the template, so decision 4 needs only the template line and `itemStatus`; `cleanupList` can run inside the re-entrant cache; `placeIndex` already skips a file without the marker, so the search keeps its result. The process counter reproduced the entry 2 baseline (`idea-state` 2.5 s, 268 git) before the plan was written.
+
+## Limitations
+The gains of decisions 2 and 5 are estimates until task 6.2 measures them; task 6.2 records an over-bound figure as it is. Task 0.1's merge of `owner-stops-by-turn` was not rehearsed, because that change has not landed.

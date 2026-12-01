@@ -48,6 +48,12 @@ Non-goals: the wider refactor (git, Paseo and openspec passed in as arguments, r
 
 Execution starts after change `owner-stops-by-turn` lands, because both edit `lib/cleanup-list.mjs`, `cleanup.mjs` and `lib/session-adapter.mjs`; this change brings main in first. It also shares `session-adapter.mjs` and `framework.md` with `kit-upgrade-and-release-bundle`: whichever lands second brings main in first. Models are the kit defaults: plan and delivery reviews on `claude-bridge/claude-opus-5-5` medium, isolated; execution on `claude-bridge/claude-sonnet-5-5` medium.
 
+## Execution direction
+
+Owner, at this change's meaning stop (change ledger entry 1): "approve.", approving the design's "Order and models": the kit defaults, an isolated plan and delivery review, and execution after change `owner-stops-by-turn` lands. The owner named no executor pair.
+
+Planner's realisation: the kit defaults apply (executor `claude-bridge/claude-sonnet-5-5` medium; isolated reviews on `claude-bridge/claude-opus-5-5` medium). No live model tests. Test runs follow the test-run budget of `docs/testing.md`: targeted checks only.
+
 ## Risks / Trade-offs
 
 - A cache that returned an old ledger would make commands report a wrong state quietly. Only reads by commit id are cached, as today; a check moves a branch and reads again.
