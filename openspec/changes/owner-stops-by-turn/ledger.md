@@ -2610,3 +2610,66 @@ none beyond those entries.
 
 ## Verification
 pass: the named entries were read and each records a pass for its part.
+
+---
+
+# 52 · review · review.delivery / pending
+
+entry: 52
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the rework at d612065aa against the baseline ea3b99fd3 (entry 39's delivery); disposition 40; evidence entries 41–51
+purpose: Recheck the delivery correction that disposition 40 routed
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: The rework resolves review 39's seven findings; delivery passes
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: review 39 lines 1–10; disposition 40; evidence entries 41–51
+
+## Coverage and rigor
+Coverage bounded, set by disposition 40: the correction changed nine kit files (paths from ea3b99fd3 to d612065aa) and the ledger; the plan and meaning are unchanged (proposal.md and design.md unchanged since 4791a4c33). Rigor Focused, kept from entry 39: the changed surfaces include the route's handling of other sessions' drafts and the approval-stop count. Rechecked: each changed surface and the proof of tasks 6.3, 9.1, 9.2, 9.3, 10.2 and 10.4 that depends on them; nothing else of entry 39's passes is reopened.
+reviewed commit: d612065aaf6c2f07135eea8af1c7a17a347f4241
+baseline: ea3b99fd355dbf22117044787f07e3cad15e1ce8
+
+## Isolation
+In context, by the presiding planner session: a correction round (rule review.isolation). The presiding session did not execute the delivery; executor 8999d4df did.
+
+## Lines
+
+### review-delivery · the rework against disposition 40
+of: review 39 lines 1–10; disposition 40; evidence entries 41–51
+- **Step and product**: review-delivery; the diff from ea3b99fd3 to d612065aa, read in full for the kit files.
+- **Reference**: disposition 40's realizations; tasks 6.3, 7.2, 9.1, 9.2, 9.3, 10.2, 10.4.
+- **Result**: pass. Incoming items, each applied:
+  - Review 39 line 4 (trace message): applied. `action.mjs` names `dropped: "<the owner's words>"`; the check-actions assertion requires that form and rejects "owner approved".
+  - Review 39 lines 5 and 6 (measurement): applied. `entryTimesOf` searches the archive path and the pre-archive path and takes the earliest commit, and matches `^(entry|version): <n>$` with the number from `numberOf`. A new check-measure case builds an archived change with entries on two dates and an idea version; `measure` passes here (4.6 s). `git log -E -G` and `-G` gave the same result on idea.md here.
+  - Review 39 line 7 (draft state): applied. `hostSession` marks a failed or timed-out inspect `answered: false`, and only an `AGENT_NOT_FOUND` answer counts as answered; `prepare`'s default gives `unknown` for an unanswered call or a throw, and the draft stays, listed with that state (new check-actions case); `env` is passed from `route` to `prepare` at all three calls.
+  - Review 39 line 10 (start result line): applied as narrowed. `exists` prints `result: refused, session not started`, the wait lines go before the result line, and a check-interface case asserts both. The framework text is unchanged.
+  - Review 39 line 8 (evidence for done 5): applied; see outcome-evidenced.
+  - Review 39 line 9 (task 10.4): applied; see outcome-evidenced.
+  - Review 39 lines 1–3: resolved through the lines above. The follow-ups line 1 lists (`approve-covers-all-recommendations`, `close-on-plain-yes`, `launch-refusal-hidden-at-top`, `corrected-call-refused`, `name-first-not-codes`) are already `done`; nothing to settle.
+  The waiver group's rework (one shared fixture; two cases read through `checkWaiver` instead of a full step) keeps each claim of task 7.2: the end-to-end gate row is still shown failing for a non-waiver (`cs-nowaive`) and waived for the property with the owner's words.
+
+### documents-match-plan · no document changed in the rework
+of: disposition 40 line for review 39 line 10
+- **Step and product**: documents-match-plan; paths changed since ea3b99fd3.
+- **Reference**: drafts Edit 13(c) at `framework.md:5292`.
+- **Result**: pass. No document changed; the code now meets Edit 13(c)'s three result lines, so contract and code agree. Entry 39's other document passes are not touched.
+
+### outcome-evidenced · done 5 and the whole-run proof
+of: evidence entries 45, 46, 47
+- **Step and product**: outcome-evidenced; the new evidence for tasks 10.2 and 10.4.
+- **Reference**: task 10.2's proof (one named passing refusing case per stop), task 10.4's proof (one run, no failure, every unit within its limit), rule evidence.skipped-checks.
+- **Result**: pass. Entry 45 supersedes entry 28 and names a case per stop; four of its citations were checked here against the files (6.1 (b) in check-session group 15, 2.1 (b) in check-interface group 7, 5.1 (a) in check-actions group 16, 3.1 (b) in check-complete group 13) and match. Entry 46: one whole `--changed` run with no failure; `complete:27` 36.2 s of 40 s (29.2 s alone here). Two units were over by under 1 s in that run, `complete:25` (20.7 s of 20 s) and `records:42` (5.4 s of 5 s), in groups this change did not edit. Run alone here at load about 1, they take 16.3 s and 4.5 s on main (3e26b63ff) and 16.0 s and 4.3 s on this branch: within their limits, and the same on both, so the overrun comes from running everything in parallel, not from this change. Task 10.4's limit claim is met for every unit when run alone and for every unit this change touched in the whole run. Done 3 stays as entry 37 records: waived for a live check and named for the owner's observation at the acceptance stop. Done 4 (names first) is delivered as rule text (Edit 19). No sequence change.
+
+## Limitations
+The whole `--changed` run was not repeated here; its results are entry 46's, and only `measure`, `complete:27`, `complete:25` and `records:42` were rerun. Of entry 45's seven stops, four case citations were checked against the files; the rest rest on that entry and entry 39's reading. Entry 39's own limitations stand for the surfaces this rework did not touch.
