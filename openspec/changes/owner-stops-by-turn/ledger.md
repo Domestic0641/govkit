@@ -347,3 +347,117 @@ of: change › proposal and design (approval commit 6f34d8ad4)
 
 ## Limitations
 No checker was run while writing the plan. Which existing fixtures start on `--approval` was found by searching for `--approval` in each checker; a fixture that builds its arguments indirectly may be missed, and task 6.1's group runs would show it.
+
+---
+
+# 6 · review · review.planning / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: review.planning
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the planning chain at plan commit 94d78a5f8
+purpose: Fresh isolated review of the corrected plan, as the owner directed
+authority: approve. (change ledger entry 4, Owner direction)
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: Isolated review of the corrected plan (Fable 5.2 low): six open findings (kit message counted as owner, ask bookkeeping, unreadable record, pre-filled close words, execution direction quotes, planner model)
+subject: intent, research, proposal and design, specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v2; change › drafts v2; change › proposal and design (6f34d8ad4); review 3 lines 7-10
+
+## Coverage and rigor
+Coverage bounded, set by review disposition entry 4: the correction changed design decision 1 in one respect (with no outstanding ask, the owner's latest turn counts), recorded the model choice, and revised the tasks and drafts that apply it; the objective, research and other decisions are unchanged. Rigor Focused: about ten command sites and twenty framework passages change, each directly provable by a targeted check; the risk is an owner stop that passes without the owner's turn, or a second stop the owner must answer. The owner asked for a fresh isolated review of the corrected plan ("approve.", change ledger entry 4).
+reviewed commit: 94d78a5f84ef3bff18ce879db247770b76fe3c38
+baseline: 94d78a5f84ef3bff18ce879db247770b76fe3c38
+
+## Isolation
+Isolated: the steps ran in review.worker, reviewer d630f512-24a1-4a88-a390-f026af6d72b3. Owner-requested isolated review: "approve." to a fresh isolated review of the corrected plan by Fable 5.2 low (change ledger entry 4, Owner direction). The selection came from the change's model-roles layer. Decision on the flagged format: usable; the unnumbered Limitations item is taken as this entry's Limitations. Containment: read-only by the provider configuration plus the post-check (repository unchanged), not a sandbox. The presiding session executed no delivery. Dispatch facts follow.
+dispatch reasons: the owner asked for the review
+selection source: role plan-reviewer, tier default
+selected and requested pair: claude-bridge/claude-fable-5-2 low
+reported pair: pi-reviewer/claude-bridge/claude-fable-5-2 low
+validation: format problems: a line names no step: 13. **Limitations.**
+
+## Lines
+
+### objective-sound · the objective
+of: idea › intent v3; sequence version 8 item 4
+- **Step and product**: objective-sound, at 94d78a5f8.
+- **Reference**: intent v3, done items 3 and 5.
+- **Result**: pass. The correction changed nothing in the intent; the overlap with change kit-upgrade-and-release-bundle is stated in the design's Risks and entry 1; no aligned proposed idea is recorded.
+
+### research-settled · the research the plan rests on
+of: research entries 15 and 18
+- **Step and product**: research-settled, at 94d78a5f8.
+- **Reference**: research entries 15 and 18; the code sites.
+- **Result**: pass. The sites are as the research describes them. The one gap, that decision 1 rests on the session record telling owner messages from kit messages and nothing tests it, is the finding under "Kit message counted as owner".
+
+### solution-follows · the corrected decision 1
+of: change › proposal and design (6f34d8ad4)
+- **Step and product**: solution-follows, at 94d78a5f8.
+- **Reference**: design decision 1 as approved; review 3 lines 7 and 8.
+- **Result**: open; see "Kit message counted as owner" and "Ask bookkeeping". The corrected rule resolves review 3 lines 7 and 8.
+
+### done-items-reached · done items 3 and 5
+of: change › tasks v2
+- **Step and product**: done-items-reached, at 94d78a5f8.
+- **Reference**: intent done items 3 and 5; rule evidence.proof-work.
+- **Result**: open; see "Kit message counted as owner" and "Unreadable record". Done item 5 is planned through task 10.2 and done item 3 through task 10.3 with the owner's observation; the live-check waiver is recorded (review 3 line 10 applied). Task 10.2 would pass while the kit-message counterexample stands.
+
+### plan-faithful · tasks and drafts
+of: change › tasks v2; change › drafts v2
+- **Step and product**: plan-faithful, at 94d78a5f8.
+- **Reference**: proposal and design; disposition entry 4's Owner direction.
+- **Result**: open; see "Ask bookkeeping", "Unreadable record", "Pre-filled close words", "Execution direction quotes" and "Planner model". Review 3 lines 7 to 10 are applied as entry 5 says; no spec delta, as the design states; no large test.
+
+### envelope-and-sequence · effects and the sequence
+of: design effect envelope; sequence version 8 item 4
+- **Step and product**: envelope-and-sequence, at 94d78a5f8.
+- **Reference**: the design's effect envelope; sequence version 8.
+- **Result**: pass, with "Planner model" open. The change fits item 4; no network, no live run, publication only at completion.
+
+### Kit message counted as owner · finding (reviewer's line 7)
+of: change › tasks v2 (tasks 1.1, 4.1, 10.2)
+- **Step and product**: solution-follows, done-items-reached; the owner-turn count.
+- **Reference**: design decision 1 (the kit checks the owner's turn); done item 5.
+- **Result**: open. Claim: a message the kit delivers counts as an owner turn, so a planner close or branch release can pass with the owner silent. Evidence: `isOwnerText` (`bin/lib/session-adapter.mjs:284`) excludes only texts starting with the packet head, the hold text or the review contract; the completion worker's return puts `close now: …` before the packet (`bin/session.mjs:562-564`), checked by the planner as verified at 94d78a5f8. Under task 4.1 the report's asks are recorded, then that return lands and counts as the owner's answer. Confidence high on the code path; not run. Smallest remedy: a task that makes every kit-delivered message recognisable (the close-now line inside the packet after its head, or `isOwnerText` extended); a task 1.1 case (only a kit return after the ask: not passed), named in task 10.2. Affected: `bin/session.mjs` return, `bin/lib/session-adapter.mjs`, tasks 1.1, 4.1, 10.2.
+
+### Ask bookkeeping · finding (reviewer's line 8)
+of: change › tasks v2 (tasks 1.1, 4.1, 6.2); change › drafts v2 (Edit 11)
+- **Step and product**: plan-faithful; the ask records.
+- **Reference**: Edit 11 ("one owner answer to the list lets each command pass"); done item 3.
+- **Result**: open. Claim: three gaps can make a second stop or leave design to the executor. (1) `askedOwner` overwrites the time, and the list is printed both at change.complete's start (`bin/lib/complete.mjs:108`) and in the archived report (`bin/lib/complete-route.mjs:92`), so a reprint after the owner's answer moves the ask past it. (2) Task 4.1 leaves open where the list's asks are recorded. (3) Task 6.2's validation of the corrected call would run task 6.1's turn check, which has effects (records or clears an ask). Confidence medium. Smallest remedy: `askedOwner` keeps an outstanding time; name the one place that records the list's asks; task 6.2 validates form only, without the turn check; one case (ask, owner turn, list printed again: still passes). Affected: tasks 1.1, 4.1, 6.2; Edit 11.
+
+### Unreadable record · finding (reviewer's line 9)
+of: change › tasks v2 (tasks 1.1, 2.1, 3.1, 6.1); change › drafts v2 (Edit 1)
+- **Step and product**: plan-faithful; the unreadable-record outcome.
+- **Reference**: design decision 1 ("asks the owner once more: one extra stop, never a missed one").
+- **Result**: open. Claim: task 1.1 never passes when the record is unreadable, so such a session can never close, release or launch on `--approval`; the design promises one extra stop. A planner started by a packet, before any owner message, also has no owner turn. Confidence medium. Smallest remedy: realise the design's sentence in task 1.1 and Edit 1 (with the record unreadable, the first call records the ask and refuses; the next call with that ask outstanding passes, so the owner is asked once more and no more), with a check case; and say how a launch by a route on a recorded entry passes. Affected: tasks 1.1, 2.1, 3.1, 6.1; Edit 1.
+
+### Pre-filled close words · finding (reviewer's line 10)
+of: change › tasks v2 (task 4.1)
+- **Step and product**: plan-faithful; the cleanup list's session command.
+- **Reference**: the proposal's Why; "In the record" (Edit 2).
+- **Result**: open. Claim: `bin/lib/cleanup-list.mjs:57` composes `--owner-words "close <ref>"`, words the owner never said, which the kit would accept once the word match is gone. Confidence high. Smallest remedy: task 4.1 changes it to `--owner-words "<words>"` and its case asserts it. Affected: `bin/lib/cleanup-list.mjs`, task 4.1.
+
+### Execution direction quotes · finding (reviewer's line 11)
+of: design.md Execution direction
+- **Step and product**: plan-faithful (j).
+- **Reference**: disposition entry 4's Owner direction.
+- **Result**: open. Claim: the Execution direction does not quote "also chek th previous revewers findings first" nor that "approve." covered execution starting automatically once the review passes. Confidence high on the record gap. Smallest remedy: quote both, with the realisation kept apart. Affected: design.md Execution direction.
+
+### Planner model · finding (reviewer's line 12)
+of: openspec/changes/owner-stops-by-turn/model-roles.yaml; design.md Execution direction
+- **Step and product**: envelope-and-sequence (c), plan-faithful (j).
+- **Reference**: the owner's model choice (reviews only); the intent's planning pair.
+- **Result**: open, low. Claim: the layer sets the planner role to Fable 5.2 low, which the owner approved only for the reviews; a fresh or brought-back planner would start on it. Confidence medium. Smallest remedy: the Execution direction says any planner start for this change names the intent's planning pair or stops for the owner, and the side effect is stated. Affected: design.md Execution direction.
+
+## Limitations
+The reviewer had no shell or git: no checker ran, no rule was printed, no diff against the approval commit was taken, and "the old text occurs once" for the drafts was not verified. At bounded coverage, decisions 2 to 6 and tasks 7.x, 8.1 and 9.x were read for consistency only; task 9.2's approval-stop count was not checked against change guard-uncommitted-work-at-ticks, and task 7.2's property not against existing acceptance entries. Task 6.1's fixture-group list was not verified. The owner conversation was not seen. The planner verified findings 7, 8 (the two print sites), 9 (design line 33) and 10 against the code at 94d78a5f8.
