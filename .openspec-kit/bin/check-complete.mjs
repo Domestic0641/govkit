@@ -25,6 +25,8 @@ const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-complete-'));
 // A private TMPDIR (R2-4): temporary-folder counts see only this run's folders, never a concurrent rehearsal elsewhere. Removed with TMP.
 process.env.TMPDIR = join(TMP, 'tmp'); mkdirSync(process.env.TMPDIR);
+// The caller's PI_ and PASEO_ variables never reach a group: the dispose check counts owner turns from the session it runs in (selfRecord), which under Paseo asks the live host and reads the caller's real record.
+for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_)/.test(k)) delete process.env[k];
 // No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
 const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
 // Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.

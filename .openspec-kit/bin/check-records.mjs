@@ -23,6 +23,8 @@ import {catalogue, parseRecord, serializeRecord, validateRecord, get, numberOf, 
 
 // The check must not depend on the user's Git configuration, and must have an identity.
 Object.assign(process.env, {GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_AUTHOR_NAME: 'Check', GIT_AUTHOR_EMAIL: 'check@example.invalid', GIT_COMMITTER_NAME: 'Check', GIT_COMMITTER_EMAIL: 'check@example.invalid'});
+// No group may reach the live host or the calling session's own record: the commands under test count owner turns from the session they run in (selfRecord), so the caller's PI_ and PASEO_ variables never reach a check.
+for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_)/.test(k)) delete process.env[k];
 const keep = process.argv.includes('--keep');
 const cat = catalogue();
 const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'check-records-')));

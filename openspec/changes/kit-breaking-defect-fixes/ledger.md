@@ -5330,3 +5330,85 @@ Rework, to change.execute: the plan holds and only the delivered tests are wrong
 
 ## Limitations
 `complete:25` was timed alone once, under load 1.68. Whether other units are slowed by the same host calls was not measured unit by unit; the executor's search covers it. The planner did not check why the executor's own session record counted no owner turn.
+
+---
+
+# 93 · evidence · change.execute / pending
+
+entry: 93
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 3f0ce595-fca0-40f0-bc65-93fd29468446
+source: disposition 92; check-records.mjs, check-complete.mjs; check-all --changed run
+purpose: Task 13.9 correction: make the checkers hermetic against the caller's Paseo session, then the one repeat --changed run
+authority: disposition 92 (route rework)
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: records:13 hermetic (4.1 s both ways); repeat --changed run exit 0, three groups over budget in the parallel set, each within budget alone
+task: 13.9
+outcome: partly done
+
+## Number
+Done items 5 and the proof of tasks 8.2 and 12.7: the whole changed-files run.
+
+## Claim
+Cause (disposition 92): the commands under test count owner turns from the session they run in (`selfRecord`), which under Paseo asks the live host and reads the caller's real record; `check-records.mjs` `run12` started `ledger-query.mjs` with the caller's whole environment, so `records:13` depended on which session ran it. Fix: `check-records.mjs` and `check-complete.mjs` delete the caller's `PI_*` and `PASEO_*` variables from `process.env` at the top, before their own fake Paseo and session folder are set. Search of the other checkers: `check-actions`, `check-interface`, `check-execute` and `check-session` already filter these variables or pass an explicit environment; `check-framework`, `check-measure` and `check-server` start no counting command; the commands `check-execute`, `check-interface` and `check-actions` start without an environment (`trace owner`, `osgk help`, `render --sizes`) count no owner turns. No product code was edited.
+
+## Command or observation
+- `node .openspec-kit/bin/check-all.mjs records:13`, caller's Paseo variables set: ok, 4.1 s. With `PASEO_AGENT_ID` and `PI_SESSION_FILE` unset: ok, 4.1 s.
+- `check-all complete:25` after the change: ok, 15.9 s.
+- `node .openspec-kit/bin/check-all.mjs --changed`, run once as the correction's repeat, exit 0, no failure. Summary: ok actions 179.1 s; complete 539.3 s; execute 70.4 s; framework 2.9 s; interface 111.5 s; measure 5.3 s; records 60.0 s; server 0.5 s; session 208.2 s; trace 0.6 s. `over budget: execute took 70.4 s, budget 65 s`; `over budget: complete:25 took 20.7 s, budget 20 s`; `over budget: session:20 took 5.5 s, budget 5 s`; `total 294.5 s on 4 cores at load 1.36, no failures`. records:13 was no longer over budget.
+- Each alone afterwards (host load 3 to 5 from other sessions): `session:20` 3.7 s; `complete:25` 16.2 s; `execute` 41.3 s. All inside their budgets.
+
+## Result
+Partly done. The hermetic fix is delivered and proved (records:13 passes in 4.1 s with or without the caller's session). The `--changed` run has no failure, but its proof "no group over its budget" is not met: three groups ran over budget in the parallel set. Each is inside its budget alone, so the overruns follow host load, not a defect. Limits were not raised. The run is recorded unchanged and was not repeated. Unit 27 alone was 29.0 s (entry 90).
+
+## Path or commit
+`.openspec-kit/bin/check-records.mjs`, `.openspec-kit/bin/check-complete.mjs` (the scrub lines); run output at /tmp/changed13.txt only.
+
+## Limitation
+The overruns are in the parallel set on a shared host; whether a quiet host would show none was not measured. No tests entry (task none) was written, since the proof is unmet.
+
+## Verification
+fail: the budget condition of the proof is unmet; the hermetic fix, the unit 27 time and the no-failure condition pass.
+
+---
+
+# 94 · blocker · change.execute / pending
+
+entry: 94
+kind: blocker
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 3f0ce595-fca0-40f0-bc65-93fd29468446
+source: entry 93; check-all --changed repeat run
+purpose: Stop task 13.9: its proof needs no group over budget in the one run
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: 13.9 hermetic fix delivered; the repeat run still has three groups over budget in the parallel set, each inside its budget alone
+task: 13.9
+step: plan-executable
+of: entry 93
+safety: no
+stop: none
+
+## What stopped
+Task 13.9. The proof needs the one `--changed` run to pass with no group over its budget. The repeat run (made with the hermetic fix in place) exited 0 with no failure, but `execute` took 70.4 s (budget 65 s), `complete:25` 20.7 s (budget 20 s) and `session:20` 5.5 s (budget 5 s) in the parallel set at load 1.36. `records:13` is no longer over.
+
+## What was tried
+Made `check-records.mjs` and `check-complete.mjs` drop the caller's `PI_*` and `PASEO_*` variables; timed `records:13` under both environments (4.1 s each); searched the other checkers; ran `--changed` once; timed the three over-budget units alone (3.7 s, 16.2 s, 41.3 s: all inside budget, with other sessions loading the host).
+
+## Best explanation
+Host load from concurrent sessions and from the 4-core parallel set itself. Trimming `execute`, `complete:25` or `session:20` further would be new work the plan does not name, and limits only go down.
+
+## What would unblock it
+A decision from review.dispose: accept entry 93 as the whole-run proof of tasks 8.2 and 12.7 (no failure; every unit inside its budget alone), or require the units trimmed so they fit in the parallel set.
+
+## Remaining work
+Task 13.9 stays unticked. Then the tests entry (task none) that replaces entries 69, 70 and 76, the follow-up check, and `tasks done`.
