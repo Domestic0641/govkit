@@ -641,3 +641,88 @@ of: change › proposal and design (6f34d8ad4)
 
 ## Limitations
 No checker was run while writing the plan. Task 1.2 assumes no other reader relies on the close-now line being first; check-session group 36 is the one case found.
+
+---
+
+# 9 · review · review.planning / plan passed
+
+entry: 9
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the corrected plan at 3ad26d0a0 and its diff from 5f2e73dd2; session.mjs, session-adapter.mjs, check-session.mjs group 36
+purpose: Bounded in-context review of the second plan correction before execution
+authority: "approve." (change ledger entry 4, Owner direction)
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: The corrected plan resolves review 6's six findings; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v4; change › drafts v4; entries 6-8
+
+## Coverage and rigor
+Bounded (set by disposition entry 7): only the checks the six corrections invalidated are repeated, namely the touched tasks (1.1, 1.2, 4.1, 6.1, 6.2, 10.2), Edit 1 and the design's Execution direction. Rigor Focused: the corrections are local to the helper, two print sites, one packet layout and the recorded direction; they are reversible and each has a named check case. The approved meaning (proposal and design decisions, 6f34d8ad4) is untouched.
+reviewed commit: 3ad26d0a0aaf70cfe5628b41b1265e9a2be424f5
+baseline: 3ad26d0a0aaf70cfe5628b41b1265e9a2be424f5
+
+## Isolation
+none: a correction round, reviewed in context by the presiding planner (rule review.isolation; disposition 7 classed it bounded). This is the planner checking its own plan. The presiding session executed no delivery.
+
+## Lines
+
+### read-plan · the chain at 3ad26d0a0
+of: entries 6-8
+- **Step and product**: read-plan; run block, readiness trailer (ready), coverage bounded, the diff 5f2e73dd2..3ad26d0a0.
+- **Reference**: fact review.coverage; disposition 7.
+- **Result**: pass.
+
+### objective-sound · unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound; not invalidated by the corrections.
+- **Reference**: review 6's line, bounded coverage.
+- **Result**: pass (review 6's result stands).
+
+### research-settled · unchanged
+of: research reports 15, 18
+- **Step and product**: research-settled; not invalidated.
+- **Reference**: bounded coverage.
+- **Result**: pass (review 6's result stands).
+
+### solution-follows · proposal and design unchanged
+of: change › proposal; change › design
+- **Step and product**: solution-follows; proposal unchanged since 6f34d8ad4; the design differs only in its Execution direction, which readiness check 2 allows.
+- **Reference**: approval commit 6f34d8ad4.
+- **Result**: pass.
+
+### done-items-reached · proof of the touched tasks
+of: change › tasks v4
+- **Step and product**: done-items-reached; tasks 1.1 cases (e)-(h), 1.2, 4.1, 10.2.
+- **Reference**: intent done items 3 and 5; design decision 1 (one extra stop, never a missed one).
+- **Result**: pass. The kit-message and unreadable-record paths now each have a refusing or passing case; task 10.2 names case (g).
+
+### plan-faithful · the six corrections
+of: review 6 lines 7-12; disposition 7; entry 8
+- **Step and product**: plan-faithful; checked task 1.2 against `bin/session.mjs` doReturn (the close-now line is prepended before the `[osgk session ` head) and `isOwnerText` in `bin/lib/session-adapter.mjs`; framework.md does not depend on the line's position; task 4.1 against `bin/cleanup.mjs` and `lib/cleanup-list.mjs`; Execution direction (j) quotes "also chek th previous revewers findings first" and "approve." apart from the realisation; Executor pair line present. `openspec validate` passes.
+- **Reference**: disposition 7; card step (j).
+- **Result**: pass.
+
+### envelope-and-sequence · unchanged envelope
+of: change › design
+- **Step and product**: envelope-and-sequence; no new effect; run budget about 29 minutes, under the 30-minute limit. Sequence item 4 fit unchanged.
+- **Reference**: design envelope; docs/testing.md budget.
+- **Result**: pass.
+
+### execute-now-or-hold · execute now
+of: entry 4
+- **Step and product**: execute-now-or-hold.
+- **Reference**: the owner's "approve." (entry 4), which covered automatic execution once the review passes; every finding fixed inside the approved meaning.
+- **Result**: pass: execute now, apart, on claude-bridge/claude-sonnet-5-5 medium.
+
+## Limitations
+No checker was run; the corrections are read against the code, not executed. Task 6.1's fixture list was not re-verified (as in entry 7). Not material: task 1.2's proof names one check-session group 36 case, but a second case (a return without `--action`) also asserts the close-now line is first; the group-36 run in task 1.2's proof fails until both are updated, so the executor is led to it.
