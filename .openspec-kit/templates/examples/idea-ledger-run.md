@@ -29,7 +29,7 @@ result: pass
 of: research › plan 2, report 3; idea › intent v1
 
 ## Coverage and rigor
-Reviewed: the research plan and the answered report for question 1, drafted at `5d04c1e` on the `ideas` branch, against the intent's open questions. Coverage new. Rigor Focused, as recorded at the intent review: the same scope, risk and provability; the one question was cheap to answer from the project files and one external source, which does not lower the rigor the change needs. Round 1: the round came back complete, so no corrected line and no second round.
+Reviewed: the research plan and the answered report for question 1, drafted at `5d04c1e` on the `ideas` branch, against the intent's open questions. Coverage new. Rigor Focused, as recorded at the intent review: the same scope, risk and provability; the one question was cheap to answer from the project files and one external source, which does not lower the rigor the change needs.
 
 ## Isolation
 none. idea.research carries no Isolation.

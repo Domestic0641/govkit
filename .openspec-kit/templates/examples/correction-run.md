@@ -155,7 +155,7 @@ execution-approved: yes
 of: idea › intent v4; change › proposal v2, design v2, specs v2, tasks v2; entries 9, 10
 
 ## Coverage and rigor
-Reviewed: the plan at `7d2a9c3`, against the baseline of the plan review of entry 3 (`4a1c9e7`). Coverage bounded, as entry 9 set it: only the checks the correction invalidated are repeated, which are the objective, the solution, the done items and the plan for the text format. Rigor Focused, unchanged. Round 1 of the count entry 9 opened.
+Reviewed: the plan at `7d2a9c3`, against the baseline of the plan review of entry 3 (`4a1c9e7`). Coverage bounded, as entry 9 set it: only the checks the correction invalidated are repeated, which are the objective, the solution, the done items and the plan for the text format. Rigor Focused, unchanged.
 
 ## Isolation
 none. The review ran in context: rule review.isolation does not isolate a bounded review that the owner did not ask to isolate (`osgk reviewer-dispatch export-footnotes` printed "in context: run the six review steps here").

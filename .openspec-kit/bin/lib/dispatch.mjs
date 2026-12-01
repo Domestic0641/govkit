@@ -90,7 +90,7 @@ export function decide({repo, wt, name, ownerRequest = null}) {
   if (ownerRequest === 'isolated') reasons.push('the owner asked for the review');
   const isolate = reasons.length > 0 && ownerRequest !== 'in-context';
   if (isolate && f.coverage === 'unbounded') throw undecidable(`coverage is unbounded, and an isolating reason holds (${reasons.join('; ')})`);
-  return {isolate, reasons: isolate ? reasons : [], first: f, plan, committed, action, delivery, paths};
+  return {isolate, reasons: isolate ? reasons : [], setAside: ownerRequest === 'in-context' ? reasons : [], first: f, plan, committed, action, delivery, paths};
 }
 
 // dispatch.json, under the request root of the change. {dispatches: [{baseline, reference, state, …}]}

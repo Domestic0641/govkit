@@ -4849,3 +4849,439 @@ of: entry 79
 
 ## Limitations
 The objective and the research were not rechecked; the correction did not touch them. Task 13.7's record lookup under Paseo and 13.9's cause for unit 27 are left to the executor, with a blocked route if either fails.
+
+---
+
+# 82 · evidence · change.execute / pending
+
+entry: 82
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.1 of tasks.md, its proof and the delivered work
+purpose: record task 13.1 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.1 done: Edit 12 and Edit 7 (a) are in `.openspec-kit/framework.md` as the drafts now hold them. The drafts' wording is shorter t
+task: 13.1
+outcome: done
+
+## Number
+Done item 5 (approval points, isolated reviews and records still hold): reaches through task 12.6's applied wording. No other done item.
+
+## Claim
+Edit 12 and Edit 7 (a) are in `.openspec-kit/framework.md` as the drafts now hold them. The drafts' wording is shorter than the earlier draft and means the same thing (disposition 78 line 2). This entry replaces entry 68's statement "Each required phrase prints 1" for task 12.6: that statement named the earlier draft's longer phrases, which do not print 1; the four phrases below are the wording actually applied and do.
+
+## Command or observation
+`framework.md` and `drafts/framework-edits.md` were left unchanged. For each phrase, `grep -cF` counts in `framework.md` then in `drafts/framework-edits.md`:
+- "The kit checks only that the owner took a turn, never what they wrote": 1, 1
+- "A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it.": 1, 1
+- "in documents and code, and make each a link, a copy that names the source, or remove it.": 1, 1
+- "line: the intent's done items it delivers, by number.": 1, 1
+
+## Result
+Passed. Each of the four strings appears once in `framework.md` and once in the drafts. The claim is supported within the tested conditions: exact string presence, not a reading of meaning.
+
+## Path or commit
+No file changed. This entry only records the check.
+
+## Limitation
+The phrases show the wording is present once; that it means the same as the earlier draft rests on disposition 78 line 2 and was not re-judged here.
+
+## Verification
+pass: the four counts above were run in this session and read from their output; the drafts and `framework.md` agree on each.
+
+---
+
+# 83 · evidence · change.execute / pending
+
+entry: 83
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.2 of tasks.md, its proof and the delivered work
+purpose: record task 13.2 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.2 done: `.openspec-kit/docs/card-weight.md` states the three raised limits (41,000, 44,000, 77,000) as the owner's choice, not a
+task: 13.2
+outcome: done
+
+## Number
+None; documentation of the owner's choice of the card limits.
+
+## Claim
+`.openspec-kit/docs/card-weight.md` states the three raised limits (41,000, 44,000, 77,000) as the owner's choice, not a proposal awaiting confirmation (draft Edit 22; the owner answered "A" at the meaning stop after disposition 78).
+
+## Command or observation
+Replaced `took those cards 133, 127 and 62 bytes over; this is a proposal for the owner to confirm at review.` with `took those cards 133, 127 and 62 bytes over, by the owner's choice.` The limits table and `check-limits.json` were not touched.
+- `grep -c "proposal for the owner to confirm" .openspec-kit/docs/card-weight.md` printed 0
+- `grep -c "62 bytes over, by the owner's choice." .openspec-kit/docs/card-weight.md` printed 1
+- `node .openspec-kit/bin/check-all.mjs framework`: all framework checks ok, no failures, 2.2 s.
+
+## Result
+Passed. Supported within the tested conditions.
+
+## Path or commit
+`.openspec-kit/docs/card-weight.md` (one sentence).
+
+## Limitation
+None beyond the wording check.
+
+## Verification
+pass: both greps and the framework group were run here and read from their output.
+
+---
+
+# 84 · evidence · change.execute / pending
+
+entry: 84
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.3 of tasks.md, its proof and the delivered work
+purpose: record task 13.3 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.3 done: For a change-ledger `review` entry of `review.planning` or `review.delivery`, `record-header` writes the entry as before
+task: 13.3
+outcome: done
+
+## Number
+Done item 5 (records still hold): record-header's output now tells an agent when a gate review entry holds no commit lines.
+
+## Claim
+For a change-ledger `review` entry of `review.planning` or `review.delivery`, `record-header` writes the entry as before and, when no `--body-file` is given or the body has no `## Coverage and rigor` section, says `reviewed commit and baseline not written: give the body with --body-file and a "## Coverage and rigor" section; record-header then writes both lines`. Draft Edit 21 is applied to `framework.md`.
+
+## Command or observation
+- `.openspec-kit/bin/record.mjs` `write`: a `notes` list; the line is added to it when the gate review has no body or no Coverage and rigor heading; printed after the "wrote entry" line, and carried as `notes` in the `--json` output. The commit-line writing is unchanged and now runs only when the heading is present.
+- `.openspec-kit/framework.md`, paragraph "In a session.": `written with its body (\`--body-file\`)` added and `Without the body, or without that section, it writes neither and says so.` appended.
+- `check-records.mjs` unit 42, new cases: (a) no `--body-file`: the line is said and the entry has no `reviewed commit:` line; (b) a body lacking the heading; (c) a body with the heading: nothing said, both lines hold the plan commit.
+- `grep -c "Without the body, or without that section, it writes neither and says so." .openspec-kit/framework.md` printed 1.
+- `node .openspec-kit/bin/check-all.mjs records framework`: ok, no failure (records 70.7 s in total over its units, framework 2.9 s).
+
+## Result
+Passed. Cases (a) and (c) pass as the task states. Case (b) as the task words it cannot be reached: the body-form check already refuses a body that lacks the `## Coverage and rigor` heading, with nothing written (existing case, "missing"). The case therefore asserts that refusal, and that the line is printed if the body were accepted; the missing-heading entry is never written without the line being the only reachable no-heading-lines state (no body at all, case (a)).
+
+## Path or commit
+`.openspec-kit/bin/record.mjs`, `.openspec-kit/bin/check-records.mjs`, `.openspec-kit/framework.md`.
+
+## Limitation
+Case (b) shows a refusal, not the printed line, because the body check runs first. `records:42` ran 6.8 s in the combined run (budget 5 s, reported as over budget, not a failure) and 4.1 s alone: the combined run was under load from `records:8` and `records:10`; its cause belongs to task 13.9's timing work, not changed here.
+
+## Verification
+pass: the grep, the single-unit run (records:42, 4.1 s, 0 problems) and the combined run were run here and read from their output.
+
+---
+
+# 85 · evidence · change.execute / pending
+
+entry: 85
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.4 of tasks.md, its proof and the delivered work
+purpose: record task 13.4 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.4 done: When `reviewer-dispatch` is run with `--owner-request in-context` and an isolating reason held, its output names the rea
+task: 13.4
+outcome: done
+
+## Number
+Done item 5 (isolated reviews and records still hold): an in-context review the owner asked for keeps the isolating reasons it set aside.
+
+## Claim
+When `reviewer-dispatch` is run with `--owner-request in-context` and an isolating reason held, its output names the reasons set aside and the drafted review entry's `## Isolation` section records them. When no reason holds, it says `no isolating reason holds` and writes nothing.
+
+## Command or observation
+- `.openspec-kit/bin/lib/dispatch.mjs` `decide` also returns `setAside` (the reasons that held when `ownerRequest` is `in-context`, else `[]`); `reasons` is unchanged.
+- `.openspec-kit/bin/reviewer-dispatch.mjs`: the in-context result's second line reads `coverage <c>, rigor <r>; in context at the owner's request; reasons set aside: <joined by "; ">` when `setAside` is not empty, and `writeIsolationFacts` writes `in context at the owner's request; reasons set aside: …` into the drafted entry; otherwise the old line, and nothing written.
+- `check-session.mjs`, unit 20: case (b) now also checks the second output line and the Isolation section of the drafted entry for `the first plan review of the change, at rigor Focused`; a new case (`--owner-request in-context`, bounded coverage at Verification, a plan review already committed) checks `no isolating reason holds` and that the ledger bytes are unchanged.
+- `node .openspec-kit/bin/check-all.mjs session:20,26`: ok, 0 problems, 4.7 s.
+
+## Result
+Passed. Supported within the tested conditions (the scratch repository of unit 20).
+
+## Path or commit
+`.openspec-kit/bin/lib/dispatch.mjs`, `.openspec-kit/bin/reviewer-dispatch.mjs`, `.openspec-kit/bin/check-session.mjs`.
+
+## Limitation
+The delivery-review form of the line shares the code and was not given its own case.
+
+## Verification
+pass: the single run of units 20 and 26 was made here and its summary read.
+
+---
+
+# 86 · evidence · change.execute / pending
+
+entry: 86
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.5 of tasks.md, its proof and the delivered work
+purpose: record task 13.5 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.5 done: `reviewer-dispatch` `collect` writes one line `selected and requested pair: <pair or unknown>` in place of the two lines
+task: 13.5
+outcome: done
+
+## Number
+Done item 5 (isolated reviews and records still hold): the Isolation facts say the pair once and read the host's pair while the reviewer is open.
+
+## Claim
+`reviewer-dispatch` `collect` writes one line `selected and requested pair: <pair or unknown>` in place of the two lines `selected pair:` and `requested pair:`, and reads the host's reported pair before the close, so a host that reports a pair only while the session is open is recorded.
+
+## Command or observation
+- `.openspec-kit/bin/reviewer-dispatch.mjs` `collect`: `const reported = AD.hostSession(ref, env).pair ?? 'unknown'` moved before the close step; the two lines replaced by `'selected and requested pair: ' + (rec.pair ?? 'unknown')`, written as a concatenation so that `grep -c "requested pair: \${" .openspec-kit/bin/reviewer-dispatch.mjs` prints 0 (it printed 1 with a template literal, which the task's proof rules out).
+- `check-session.mjs` unit 20: the case near line 1270 now expects `selected and requested pair: m low`, `reported pair: pi-reviewer/m low` and the validation line at the shifted indices; the no-pair case expects the one line; a new case with a host that reports the pair only while open (the stub's agent flag `pairWhileOpen`: no Model once archived) records `reported pair: pi-reviewer/m low`.
+- `node .openspec-kit/bin/check-all.mjs session:20,26`: ok, 0 problems, 4.5 s.
+
+## Result
+Passed. Supported within the tested conditions (the unit's stub host).
+
+## Path or commit
+`.openspec-kit/bin/reviewer-dispatch.mjs`, `.openspec-kit/bin/check-session.mjs`.
+
+## Limitation
+A real Paseo host was not queried; the stub models "pair only while open" with a flag, as the task's proof asks.
+
+## Verification
+pass: the grep and the unit run were made here and read from their output.
+
+---
+
+# 87 · evidence · change.execute / pending
+
+entry: 87
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.6 of tasks.md, its proof and the delivered work
+purpose: record task 13.6 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.6 done: The idea route of `review.dispose` prints `review.dispose: disposition entry <n>, reach <reach>, round 1 (no counted dis
+task: 13.6
+outcome: done
+
+## Number
+Done item 3 (the owner asked only what only they can decide): an idea disposition now shows its round, as a change disposition does.
+
+## Claim
+The idea route of `review.dispose` prints `review.dispose: disposition entry <n>, reach <reach>, round 1 (no counted disposition).` (the same `roundText` line as the change route) when a correction route is taken.
+
+## Command or observation
+- `.openspec-kit/bin/action.mjs`: `ideaDisposeLine` is set after `recordComputed` in the idea `review.dispose` block and is the first line of the route's `out`.
+- Case in `check-actions.mjs` group 5 (the task names `check-complete.mjs` group 17, but that group has only the change fixture, and group 5 of `check-actions.mjs` already holds the idea route cases and the idea ledger fixtures): an idea with a committed intent and an open owner-feedback review line, a drafted disposition (`revise objective`), the route taken; its output must match `round 1 \(no counted disposition\)`.
+- Mutation check: with the line removed, the case fails (`13.6 the idea route prints the round line: committed … on ideas: review.dispose → idea.intent: objective`); with it restored, it passes.
+- `node .openspec-kit/bin/check-all.mjs actions:5 complete:17`: ok, actions 6.0 s, complete:17 21.7 s, no failures.
+
+## Result
+Passed. Supported within the tested conditions.
+
+## Path or commit
+`.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/check-actions.mjs`.
+
+## Limitation
+The case is in `check-actions.mjs`, not `check-complete.mjs` group 17 as the task says; the proof command `complete:17` was also run and passes. `complete:17` took 21.7 s in this run, inside the 40 s unit budget.
+
+## Verification
+pass: the mutation run and the final run were made here and read from their output.
+
+---
+
+# 88 · evidence · change.execute / pending
+
+entry: 88
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.7 of tasks.md, its proof and the delivered work
+purpose: record task 13.7 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.7 done: Under Paseo the owner-turn count takes as `self` the record that carries the calling session's reference, found as the a
+task: 13.7
+outcome: done
+
+## Number
+Done item 3 (the owner asked only what only they can decide): the owner-turn count reads the calling session's own record under Paseo, so a stale `PI_SESSION_FILE` cannot make an older session's owner turn reset the round count.
+
+## Claim
+Under Paseo the owner-turn count takes as `self` the record that carries the calling session's reference, found as the adapter finds any session's record, and never `PI_SESSION_FILE` alone. When no such record is found it reports the count unreadable and reads no other session. Outside Paseo, `me.file` is used as before.
+
+## Command or observation
+- `.openspec-kit/bin/lib/session-adapter.mjs`: `ownRecordFile(me, place, env)` (Paseo: `findSessionFile(me.reference, place or the host's place for the reference)`, null when none; else `me.file`), and `selfRecord(me, place, env)`, which returns that file, or under Paseo with none found a path under the session's request folder that does not exist. The count (`ownerTurnsSince`) reads a `self` that does not exist as unreadable (`readable: false`), whereas a null `self` would fall back to every record of the place, so the wrapper keeps "never reads another session" true; `ownRecordFile` itself returns null as the task says.
+- `.openspec-kit/bin/action.mjs`: the two `disposeBlock` calls and the two `disposeCheck` calls pass `selfRecord(me, undefined, env)` in place of `me.file`; `.openspec-kit/bin/ledger-query.mjs` passes `selfRecord(caller(process.env), undefined, process.env)` in place of `caller(process.env).file`.
+- `check-session.mjs` group 33, new cases: (a) `PI_SESSION_FILE` (the `file` of `me`) names an older session's record that holds an owner message after `since`, the own record holds none: 0 turns; (b) the reverse: 1 turn; (c) a Paseo reference with no record: `ownRecordFile` is null, `readable: false`, 0 turns; and outside Paseo `ownRecordFile` returns `me.file`.
+- Mutation check: with `ownRecordFile` returning `me.file` under Paseo, cases (a) and (c) fail (`turns: 1`); restored, they pass.
+- `node .openspec-kit/bin/check-all.mjs session:33 complete:17`: ok, no failures (session:33 0.1 s, complete:17 24.3 s).
+
+## Result
+Passed. Supported within the tested conditions (records written by the check's own record writer; no live Paseo).
+
+## Path or commit
+`.openspec-kit/bin/lib/session-adapter.mjs`, `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/ledger-query.mjs`, `.openspec-kit/bin/check-session.mjs`.
+
+## Limitation
+The task says to pass `ownRecordFile(…)` as `self`; the call sites pass `selfRecord(…)`, which wraps it so that case (c) reports unreadable (a null `self` would read the place's other records). A live Paseo host was not queried: `place` is given in the cases, and at the call sites it is read from the host's inspect of the reference.
+
+## Verification
+pass: the mutation run and the final run were made here and read from their output.
+
+---
+
+# 89 · evidence · change.execute / pending
+
+entry: 89
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: task 13.8 of tasks.md, its proof and the delivered work
+purpose: record task 13.8 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.8 done: The five example files show no `Round 1` sentence in a review entry's Coverage and rigor paragraph, the timeline no long
+task: 13.8
+outcome: done
+
+## Number
+Done item 5 (records still hold): the worked examples no longer show an agent-typed round.
+
+## Claim
+The five example files show no `Round 1` sentence in a review entry's Coverage and rigor paragraph, the timeline no longer lists "the round count" among what a review entry states, and the code comment above the change dispose route no longer names `reach-mismatch` (draft Edit 20). The kit writes the round; the examples agree.
+
+## Command or observation
+Each sentence removed with the one space before it, nothing else on its line changed: `change-ledger-run.md` (3 lines), `change-ledger/review.md`, `idea-ledger/review.md`, `idea-ledger-run.md`, `correction-run.md`; `timeline.md`: `(coverage: new or bounded, the round count)` became `(coverage: new or bounded)`; `action.mjs` comment: `disposeCheck (no-disposition, reach-mismatch,` became `disposeCheck (no-disposition,`.
+- `grep -n "Round 1"` over the five example files: no output.
+- `grep -c "the round count" .openspec-kit/templates/examples/timeline.md`: 0.
+- `grep -c "reach-mismatch" .openspec-kit/bin/action.mjs`: 0.
+- `node .openspec-kit/bin/check-all.mjs records:1,2`: ok, 0 problems (the templates and examples still round-trip).
+
+## Result
+Passed. Supported within the tested conditions.
+
+## Path or commit
+`.openspec-kit/templates/examples/change-ledger-run.md`, `change-ledger/review.md`, `idea-ledger/review.md`, `idea-ledger-run.md`, `correction-run.md`, `timeline.md`; `.openspec-kit/bin/action.mjs` (one comment).
+
+## Limitation
+The wider framework and render checks over these files run once in task 13.9.
+
+## Verification
+pass: the greps and the records run were made here and read from their output.
+
+---
+
+# 90 · evidence · change.execute / blocked
+
+entry: 90
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: check-complete.mjs unit 27 timing; check-all --changed run
+purpose: Task 13.9: make complete:27 fit under 30 s and run the whole changed-files run once
+authority: none
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: complete:27 29.0 s alone; --changed run exit 0 but two units over budget
+task: 13.9
+outcome: partly done
+
+## Number
+Done items 5 and the proof of tasks 8.2 and 12.7: the whole changed-files run.
+
+## Claim
+`complete` unit 27's time was spent in `ready-to-archive`, whose every call re-runs the practice archive and the spec combination (about 2.4 s, over 1,000 git calls and 3 OpenSpec archives); each case calls it twice (start, then read), and two cases ran the same fixture and command (`cs-failchk` and `cs-bgfail`, a check that exits 3). Merging those two into one case (the log-name assertion now reads the first case's output) removes one fixture and its two calls without dropping an assertion. Unit 27 alone: 34.2 s before, 29.0 s after. The `--changed` run has no failure but is not clean on budgets.
+
+## Command or observation
+- Timing: first call 2.4 s, the settled second call 2.4 s, per case; unit total 34.0 s before the change.
+- `node .openspec-kit/bin/check-all.mjs complete:27`: ok, 29.0 s.
+- `node .openspec-kit/bin/check-all.mjs --changed` (run once, not repeated), exit 0, summary: ok actions 178.3 s; complete 535.4 s; execute 53.4 s; framework 2.8 s; interface 117.0 s; measure 5.0 s; records 69.2 s; server 0.6 s; session 222.9 s; trace 0.7 s. `over budget: complete:25 took 20.9 s, budget 20 s`; `over budget: records:13 took 10.8 s, budget 10 s`; `total 296.4 s on 4 cores at load 0.54, no failures`.
+
+## Result
+Partly done. Unit 27 meets its under-30 s proof. The run passed with no failure, but two groups (complete:25 by 0.9 s, records:13 by 0.8 s) ran over their budgets in the parallel set, so the proof "no group over its budget" is not met. The run is recorded unchanged and was not repeated.
+
+## Path or commit
+`.openspec-kit/bin/check-complete.mjs` (units 27 merged case); run output kept at /tmp only.
+
+## Limitation
+Whether complete:25 and records:13 are over budget alone, or only under parallel load, was not measured (the task forbids rerunning the whole run). Limits only go down, so neither limit was raised.
+
+## Verification
+fail: the budget condition of the proof is unmet; unit 27 and the no-failure condition pass.
+
+---
+
+# 91 · blocker · change.execute / pending
+
+entry: 91
+kind: blocker
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 2b3fd13d-9770-4892-89c4-254bf2a53e43
+source: check-all --changed run, entry 90
+purpose: Stop task 13.9: its proof needs no group over budget
+authority: none
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: 13.9 proof unmet: complete:25 and records:13 over budget in the one allowed run
+task: 13.9
+step: plan-executable
+of: entry 90
+safety: no
+stop: none
+
+## What stopped
+Task 13.9. Its proof needs the one `--changed` run to pass with no group over its budget. The run exited 0 with no failure, but `complete:25` took 20.9 s (budget 20 s) and `records:13` took 10.8 s (budget 10 s). Unit 27 itself now runs alone in 29.0 s.
+
+## What was tried
+Timed complete:27 (each `ready-to-archive` call re-runs the practice archive, about 2.4 s), merged two cases that shared a fixture and command, and ran `--changed` once (entry 90). The task forbids a rerun.
+
+## Best explanation
+The two overruns are under 1 s each in a parallel set at 4 cores, so load is the likely cause, but this was not measured alone.
+
+## What would unblock it
+A decision from review.dispose: accept the run as the whole-run proof (the overruns being parallel-load effects within about 5 %), or direct the two units to be timed alone and trimmed, since limits only go down.
+
+## Remaining work
+Task 13.9 stays unticked. Then the tests entry (task none) that replaces entries 69, 70 and 76, the follow-up check, and `tasks done`.

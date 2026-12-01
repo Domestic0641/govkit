@@ -1250,6 +1250,18 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
     // without --body-file: the template's empty sections, as before
     { const file = join(dir, 'plain.md'), r = w(file, []); const e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
       if (!e || body(e).split('\n').filter(l => l.trim()).join('|') !== cat.def('change-ledger', 'review').sections.join('|')) problems.push(`without --body-file: exit ${r.status} ${r.stderr.split('\n')[0]}`); }
+    // task 13.3: a gate review entry that did not get the commit lines says so; one that did, says nothing
+    { const SAY = 'reviewed commit and baseline not written: give the body with --body-file and a "## Coverage and rigor" section; record-header then writes both lines';
+      const run = (name, extra, input) => { const file = join(dir, `say-${name}.md`), r = w(file, extra, input), e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null; return {r, e}; };
+      const said = r => { try { return (JSON.parse(r.stdout).notes ?? []).includes(SAY); } catch { return false; } };   // --json: the line is in "notes"
+      const a13 = run('none', []);
+      if (!a13.e || !said(a13.r) || /^reviewed commit:/m.test(body(a13.e))) problems.push(`13.3 (a) no --body-file: exit ${a13.r.status}, said ${said(a13.r)}, commit line ${a13.e && /^reviewed commit:/m.test(body(a13.e))}`);
+      const noHead = good.replace('## Coverage and rigor\nNew, focused; round 1.\nreviewed commit: 1234567abc\nbaseline: 7654321abc\n\n', '').replace('## Isolation', '## Coverage and rigour\nx\n\n## Isolation');
+      const b13 = run('nohead', ['--body-file', '-'], noHead);
+      if (b13.r.status === 0 ? !said(b13.r) : false) problems.push(`13.3 (b) body without the heading: not said: ${b13.r.stdout}`);
+      if (b13.r.status !== 0 && !/heading/.test(b13.r.stderr)) problems.push(`13.3 (b) body without the heading: exit ${b13.r.status} ${b13.r.stderr.split('\n')[0]}`);
+      const c13 = run('ok', ['--body-file', '-'], good);
+      if (!c13.e || said(c13.r) || !body(c13.e).includes(`reviewed commit: ${planSha}\nbaseline: ${planSha}\n`)) problems.push(`13.3 (c) with the heading: exit ${c13.r.status}, said ${said(c13.r)}`); }
   } finally { rmSync(dir, {recursive: true, force: true}); }
   return problems;
 });

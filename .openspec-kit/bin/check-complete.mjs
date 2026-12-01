@@ -2010,7 +2010,9 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
   // task 2.2: a failed pre-integration check ends the output with the blocker entry to draft, the check's status and its log
   { const ff = build('cs-failchk', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
     const x = await step(ff, 'ready-to-archive');
-    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(x.output) && /pre-integration check ended fail/.test(x.output) && /openspec\/changes\/cs-failchk\/ledger\.md/.test(x.output), `a failed check names its blocker entry: ${x.message ?? x.refused ?? x.output?.slice(-700)}`); }
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(x.output) && /pre-integration check ended fail/.test(x.output) && /openspec\/changes\/cs-failchk\/ledger\.md/.test(x.output), `a failed check names its blocker entry: ${x.message ?? x.refused ?? x.output?.slice(-700)}`);
+    // task 9.4 (same run, one fixture shared with the former cs-bgfail case): the blocker line names the log
+    expect(p, /pre-integration check ended fail, log \S*check-run-\d+\.log/.test(x.output), `the blocker line names the log: ${x.output?.slice(-500)}`); }
   // task 2.3: an acceptance entry that exactly waives the pre-integration check turns the gate row to waived, and the drafted entry says waived
   { const fw = build('cs-waive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
     const LP = join(fw.wt, `openspec/changes/${fw.name}/ledger.md`);
@@ -2047,10 +2049,6 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
     await new Promise(r => setTimeout(r, 300)); writeFileSync(run.log, '');
     const y2 = await step(fi, 'ready-to-archive', {raw: true}), run2 = ST.load(fi.wt, fi.name, 'check-run');
     expect(p, y2.ok && /pre-integration check ended invalid, log \S*check-run-\d+\.log/.test(y2.output) && /--kind blocker --step ready-to-archive/.test(y2.output.split('\n').slice(-2).join('\n')) && run2.pid === run.pid, `a dead checker without a result: ${y2.message ?? y2.refused ?? y2.output?.slice(-700)}`); }
-  // task 9.4: a check that fails with a result names its log in the blocker line
-  { const fb = build('cs-bgfail', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
-    const x = await step(fb, 'ready-to-archive');
-    expect(p, x.ok && /pre-integration check ended fail, log \S*check-run-\d+\.log/.test(x.output), `the blocker line names the log: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
   return p;
 });
 rmSync(TMP, {recursive: true, force: true});

@@ -12,7 +12,7 @@ import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
-import {caller, currentState, isReady, store, withHostCache, handsOff, ownWorkspace, projectFor} from './lib/session-adapter.mjs';
+import {caller, selfRecord, currentState, isReady, store, withHostCache, handsOff, ownWorkspace, projectFor} from './lib/session-adapter.mjs';
 import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
@@ -133,7 +133,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
   // C6 D6: review.dispose's ledger.open-items is the open lines with their source kept apart and their records
-  const facts = {...factSlots(repo, {printed: printedFacts(doc, a).filter(f => !(dsp && f === 'ledger.open-items')), slug, env, defaultRef: def.ref}), ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {env, self: me.file})} : {})};
+  const facts = {...factSlots(repo, {printed: printedFacts(doc, a).filter(f => !(dsp && f === 'ledger.open-items')), slug, env, defaultRef: def.ref}), ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {env, self: selfRecord(me, undefined, env)})} : {})};
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
@@ -193,7 +193,7 @@ export function startChange({action, name, full = false, unit = null, owner = nu
   const oi = openItemsChange(repo, {action, name, wt: ad.wt, tip: ad.tip});
   const printed = printedFacts(doc, a);
   const facts = {...factSlots(ad.wt, {printed: printed.filter(f => !['plan.progress', 'review.coverage'].includes(f) && !(dsp && f === 'ledger.open-items')), slug: lin.idea, env, defaultRef: def.ref}),
-    ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {wt: ad.wt, env, self: me.file})} : {}),   // C6 D6   // the project's context read where the change's openspec/ is
+    ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {wt: ad.wt, env, self: selfRecord(me, undefined, env)})} : {}),   // C6 D6   // the project's context read where the change's openspec/ is
     ...(printed.includes('plan.progress') ? {'plan.progress': planProgress(ad.wt, name, env)} : {}),
     ...(printed.includes('review.coverage') ? {'review.coverage': reviewCoverage(repo, ad.tip, name)} : {})};
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
@@ -373,13 +373,13 @@ export const RELAY_LAST = {
 };
 
 const roundText = dc => dc.round === null ? 'round none (not a correction route)' : dc.previous === null ? 'round 1 (no counted disposition)' : dc.round === 1 ? `round 1 (an owner turn since disposition ${dc.previous}: the count starts again)` : `round ${dc.round} (no owner turn since disposition ${dc.previous})`;
-// review.dispose's route side for a change (C6 D6). Before anything is committed: disposeCheck (no-disposition, reach-mismatch,
+// review.dispose's route side for a change (C6 D6). Before anything is committed: disposeCheck (no-disposition,
 // round-limit; the round and reach written), rework's no-execution-approval, resume's raising action, then execution-stop
 // for a route to the plan or earlier, this session's own unit recorded and never stopped. Returns {r, stopped, lines}.
 function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, launch}) {
   const ol = openLines(place.primary, target), file = ledgerFile(wt, name);
   const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '';
-  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, ask, self: me.file, env});
+  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, ask, self: selfRecord(me, undefined, env), env});
   if (!dc.ok) throw new Refusal(dc.message);
   if (r.name === 'rework') {
     let v = null; try { v = ledgerQuery(place.primary, 'execution-approval', {target, defaultRef: qualifiedDefault(place.primary).ref}).value; } catch { /* none */ }
@@ -569,13 +569,15 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     const there = dk === 'idea' ? !!ir && readAt(repo, ir.ref, `ideas/${dn}/idea.md`) !== null : changeExists(repo, dn);
     if (!there) throw new Refusal(`no-such-target (stop): ${to} does not exist (${dk === 'idea' ? `ideas/${dn}/idea.md is not committed on the ideas branch` : `no change folder, branch or archive marker for ${dn}`}). Nothing was committed.`);
   }
+  let ideaDisposeLine = null;   // task 13.6: what the change route prints, printed by the idea route too
   // C6 D6: review.dispose for an idea: the disposition, the reach and the round, resume's raising action (no execution to stop)
   if (action === 'review.dispose') {
     const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '', file = join(repo, `ideas/${slug}/ledger.md`), ir0 = ideasRead(repo);
-    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), ask, self: me.file, env});
+    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), ask, self: selfRecord(me, undefined, env), env});
     if (!dc.ok) throw new Refusal(dc.message);
     if (r.name === 'resume') { if (!dc.raising) throw new Refusal(`no-raising-action (retry-safe): resume hands back to the action that raised the lines, and the drafted entry ${dc.number}'s of names no review or blocker entry of the idea ledger with an action. Nothing was committed.`); r = {...r, to: dc.raising}; }
     recordComputed(file, dc.number, {round: dc.round, reach: dc.reach});
+    ideaDisposeLine = `review.dispose: disposition entry ${dc.number}, reach ${dc.reach}, ${roundText(dc)}.`;
   }
   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
@@ -689,7 +691,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const away = r.name === 'route elsewhere' && !closing;
   const plan = away ? {kind: 'destination', line: null} : closing ? {kind: 'closed', line: null} : settleRoute({doc, action, r, slug, target, change: change ?? label.change ?? null, me, find, repo, ownerWords, reset});
   // 7. the commit (for meaning written: commit 1 on change/<name>, then commit 2 on ideas)
-  const out = [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}`);
+  const out = ideaDisposeLine ? [ideaDisposeLine] : [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}`);
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {

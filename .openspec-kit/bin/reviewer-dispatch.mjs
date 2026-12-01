@@ -49,7 +49,12 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     if (o.poll) return follow({name, wt, env, c, close});
     if (o['owner-request'] !== undefined && !DP.OWNER_REQUESTS.includes(o['owner-request'])) return {result: 'refused', lines: ['bad-option (retry-safe): --owner-request takes isolated or in-context. Nothing was started.']};
     const d = DP.decide({repo: primary, wt, name, ownerRequest: o['owner-request'] ?? null});
-    if (!d.isolate) return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
+    if (!d.isolate) {
+      // task 13.4: at the owner's request, the isolating reasons that were set aside are said and written into the drafted entry's Isolation section
+      const aside = d.setAside.length ? `in context at the owner's request; reasons set aside: ${d.setAside.join('; ')}` : null;
+      if (aside) DP.writeIsolationFacts({wt, name, lines: [aside]});
+      return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, aside ? `coverage ${d.first.coverage}, rigor ${d.first.rigor}; ${aside}` : `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
+    }
     DP.guards({name, d, env});
     const feedback = o['feedback-file'] !== undefined ? readFileSync(resolve(cwd, o['feedback-file']), 'utf8') : null;
     const dir = DP.dispatchDir(name, env); mkdirSync(dir, {recursive: true, mode: 0o700});
@@ -121,6 +126,8 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   // 3. the post-check; 4. the guarded paths, from the full log with the tool calls
   const moved = DP.snapshotDiff(rec.snapshot, DP.snapshot(wt));
   const flags = DP.flagPaths(AD.hostLog(ref, {full: true}, env), env.HOME ?? homedir());
+  // task 13.5: the host's pair for the reviewer is read before the close, when the session is still open
+  const reported = AD.hostSession(ref, env).pair ?? 'unknown';
   // <close> 5. close
   const cl = close(ref, {env, cwd: wt});
   // </close>
@@ -128,9 +135,7 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   const flagDecision = flags.length ? ['flagged: the reviewer read a guarded path. Record the flag in the review entry\'s Isolation section; in T the driver stops the batch and returns to the owner.'] : [];
   if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
   const problems = DP.validate(x.text, rec.steps ?? []);
-  const reported = AD.hostSession(ref, env).pair ?? 'unknown';
-  const wrote = DP.writeIsolationFacts({wt, name, lines: [`dispatch reasons: ${rec.reasons?.length ? rec.reasons.join('; ') : 'none'}`, `selection source: ${rec.selectionSource ?? 'unknown'}`, `selected pair: ${rec.pair ?? 'unknown'}`,
-    `requested pair: ${rec.pair ?? 'unknown'}`, `reported pair: ${reported}`, `validation: ${problems.length ? `format problems: ${problems.join('; ')}` : 'every line names a step, and every step has a line'}`]});
+  const wrote = DP.writeIsolationFacts({wt, name, lines: [`dispatch reasons: ${rec.reasons?.length ? rec.reasons.join('; ') : 'none'}`, `selection source: ${rec.selectionSource ?? 'unknown'}`, 'selected and requested pair: ' + (rec.pair ?? 'unknown'), `reported pair: ${reported}`, `validation: ${problems.length ? `format problems: ${problems.join('; ')}` : 'every line names a step, and every step has a line'}`]});
   const lines = [...(wrote ? [] : ['isolation facts not written: the drafted review entry has no Isolation section; record them by hand from the dispatch record']), `result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
     moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),

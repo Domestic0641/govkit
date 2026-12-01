@@ -7,7 +7,7 @@ import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {contractBlock, withContract, asCommand} from './lib/contract.mjs';
 import {ledgerQuery, renderResult} from './lib/ledger.mjs';
-import {caller} from './lib/session-adapter.mjs';
+import {caller, selfRecord} from './lib/session-adapter.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 
 const USAGE = `usage: node bin/ledger-query.mjs <query> --target <"change <name>" | "idea <slug>" | name> [--at <commit>] [--repo <path>] [--default <ref>] [--remote <name>] [--json]
@@ -42,7 +42,7 @@ export function parse(argv) {
 }
 export function main(argv) {
   const {query, flags: f, positional} = parse(argv);
-  const r = ledgerQuery(f.repo ?? process.cwd(), query, {target: f.target, at: f.at, kind: f.kind, of: f.of, entry: f.entry, action: f.action, positional, self: caller(process.env).file, ...(f.default ? {defaultRef: f.default} : {}), ...(f.remote ? {remote: f.remote} : {})});
+  const r = ledgerQuery(f.repo ?? process.cwd(), query, {target: f.target, at: f.at, kind: f.kind, of: f.of, entry: f.entry, action: f.action, positional, self: selfRecord(caller(process.env), undefined, process.env), ...(f.default ? {defaultRef: f.default} : {}), ...(f.remote ? {remote: f.remote} : {})});
   return f.json ? JSON.stringify(r, null, 2) : withContract(renderResult(r), 'ledger-query');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {   // run as a script, also through a symlink or a path with a space (CR1-3)

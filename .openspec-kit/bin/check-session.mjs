@@ -1079,7 +1079,7 @@ export function dispatchHarness(dir) {
 const fs=require('fs');const a=process.argv.slice(2);const F=${JSON.stringify(file)};const d=JSON.parse(fs.readFileSync(F,'utf8'));
 fs.appendFileSync(${JSON.stringify(calls)},JSON.stringify({a,result:!!process.env.DISPATCH_RESULT&&fs.existsSync(process.env.DISPATCH_RESULT)})+'\\n');
 const save=()=>fs.writeFileSync(F,JSON.stringify(d));const out=x=>console.log(typeof x==='string'?x:JSON.stringify(x));const ag=Object.values(d.agents);
-if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x)process.exit(1);out({Id:x.id,Name:x.name,Provider:'pi-reviewer',Model:x.noModel?undefined:'m',Thinking:'low',Status:x.status,Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:null})}
+if(a[0]==='inspect'){const x=d.agents[a[1]];if(!x)process.exit(1);out({Id:x.id,Name:x.name,Provider:'pi-reviewer',Model:(x.noModel||(x.pairWhileOpen&&x.archived))?undefined:'m',Thinking:'low',Status:x.status,Archived:!!x.archived,Cwd:x.cwd,ParentAgentId:null})}
 else if(a[0]==='logs'){const x=d.agents[a[1]];if(!x)process.exit(1);process.stdout.write(a.includes('--filter')?(x.text||''):(x.full||x.text||''))}
 else if(a[0]==='ls'){let l=ag;if(!a.includes('--all'))l=l.filter(x=>!x.archived);const i=a.indexOf('--label');if(i>=0){const [k,v]=a[i+1].split('=');l=l.filter(x=>(x.labels||{})[k]===v)}out(l.map(x=>({id:x.id,name:x.name,status:x.archived?'closed':x.status,cwd:x.cwd})))}
 else if(a[0]==='agent'&&a[1]==='update'){const x=d.agents[a[2]];if(x){const i=a.indexOf('--name');if(i>=0)x.name=a[i+1];save()}out('updated')}
@@ -1183,6 +1183,15 @@ await group(20, 'reviewer-dispatch: isolated, in context by flag, isolation-unde
   // (b) --owner-request in-context at the first plan review at Focused: nothing is isolated
   c = dispatchRepo(join(root, 'ctx2'), {name: 'delta'}); const nCalls = calls.length;
   r = run(c, ['--owner-request', 'in-context']); expect(p, r.result === 'in-context' && calls.length === nCalls, `(b) the owner asked for in context: ${JSON.stringify(r)}`);
+  // task 13.4: the reason that was set aside is named in the output and written into the drafted entry's Isolation section
+  { const aside = "in context at the owner's request; reasons set aside: the first plan review of the change, at rigor Focused", led = readFileSync(join(c.wt, `openspec/changes/${c.name}/ledger.md`), 'utf8');
+    expect(p, r.lines[1] === `coverage ${c.drafted?.coverage ?? 'new'}, rigor Focused; ${aside}` || r.lines[1].endsWith(`; ${aside}`), `13.4 (b) the second line: ${JSON.stringify(r.lines)}`);
+    expect(p, /\n## Isolation\n[^]*?\nin context at the owner's request; reasons set aside: the first plan review of the change, at rigor Focused\n/.test(led), `13.4 (b) the drafted entry's Isolation section: ${led.slice(-700)}`); }
+  // task 13.4: the owner asks for in context where no reason holds: it says so and writes nothing
+  { c = dispatchRepo(join(root, 'ctx3'), {name: 'ctx3', committed: [PR], drafted: {coverage: 'bounded', rigor: 'Verification'}});
+    const before = readFileSync(join(c.wt, `openspec/changes/${c.name}/ledger.md`), 'utf8');
+    r = run(c, ['--owner-request', 'in-context']);
+    expect(p, r.result === 'in-context' && r.lines[1].includes('no isolating reason holds') && readFileSync(join(c.wt, `openspec/changes/${c.name}/ledger.md`), 'utf8') === before, `13.4 no reason holds: ${JSON.stringify(r)}`); }
   // (a) --owner-request isolated at bounded coverage, a plan review already committed: starts, with the reason named
   c = dispatchRepo(join(root, 'own'), {name: 'own', committed: [PR], drafted: {coverage: 'bounded', rigor: 'Verification'}});
   r = run(c, ['--owner-request', 'isolated']); expect(p, r.result === 'started' && r.lines[0] === 'isolated: the owner asked for the review', `(a) the owner asked for isolation: ${JSON.stringify(r)}`);
@@ -1258,10 +1267,13 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
   // (g) the dispatch writes its facts into the drafted entry's Isolation section, after the text there; the reported pair is the host's, and unknown when the host gives none
   { const led = readFileSync(join(x.c.F, 'ledger.md'), 'utf8'), iso = led.slice(led.lastIndexOf('## Isolation\n')).split('\n').slice(1, 9);
-    expect(p, iso[0] === 'ran isolated.' && /^dispatch reasons: the first plan review of the change, at rigor Focused$/.test(iso[1]) && /^selection source: /.test(iso[2]) && iso[3] === 'selected pair: m low' && iso[4] === 'requested pair: m low'
-      && iso[5] === 'reported pair: pi-reviewer/m low' && /^validation: every line names a step, and every step has a line$/.test(iso[6]), `the Isolation section: ${JSON.stringify(iso)}`); }
+    expect(p, iso[0] === 'ran isolated.' && /^dispatch reasons: the first plan review of the change, at rigor Focused$/.test(iso[1]) && /^selection source: /.test(iso[2]) && iso[3] === 'selected and requested pair: m low'
+      && iso[4] === 'reported pair: pi-reviewer/m low' && /^validation: every line names a step, and every step has a line$/.test(iso[5]), `the Isolation section: ${JSON.stringify(iso)}`); }
   { const y = begin(); y.h.set('rv', {status: 'idle', noModel: true, text: logOf(y, `${DPm.BEGIN}\n${good}\n${DPm.END}`)}); const q = y.poll(), led = readFileSync(join(y.c.F, 'ledger.md'), 'utf8');
-    expect(p, q.result === 'collected' && /\nreported pair: unknown\n/.test(led) && /\nrequested pair: m low\n/.test(led), `no pair from the host: ${JSON.stringify(q).slice(0, 200)} ${led.slice(-400)}`); }
+    expect(p, q.result === 'collected' && /\nreported pair: unknown\n/.test(led) && /\nselected and requested pair: m low\n/.test(led), `no pair from the host: ${JSON.stringify(q).slice(0, 200)} ${led.slice(-400)}`); }
+  // task 13.5: a host that reports the pair only while the session is open: it is read before the close
+  { const y = begin(); y.h.set('rv', {status: 'idle', pairWhileOpen: true, text: logOf(y, `${DPm.BEGIN}\n${good}\n${DPm.END}`)}); const q = y.poll(), led = readFileSync(join(y.c.F, 'ledger.md'), 'utf8');
+    expect(p, q.result === 'collected' && /\nreported pair: pi-reviewer\/m low\n/.test(led), `the pair reported only while open: ${JSON.stringify(q).slice(0, 200)} ${led.slice(-400)}`); }
   // 1b. the reviewer is idle but the final message holds no result yet (the log has only the reasoning, which quotes the pair; or only
   //     the prompt's own empty pair): nothing is collected and follow keeps waiting, then the stall limit ends it (D11)
   for (const [what, t] of [['reasoning only', x => logOf(x, '', `the result goes here:\n${PLACEHOLDER}\n`)], ['the prompt only', x => `[User] ${readFileSync(DPm.readDispatch(x.k, x.env).dispatches[0].packet, 'utf8').replace(/\n+$/, '')}\n`]]) {
@@ -1821,6 +1833,22 @@ await group(33, 'the owner-message reader: owner messages only, the bound, white
   expect(p, r.readable && r.turns === 0, `(f) one minute before a +10:00 since: ${JSON.stringify(r)}`);
   r = turns(null);
   expect(p, !r.readable && r.turns === 0 && r.looked === sess, `(g) no record readable: ${JSON.stringify(r)}`);
+  // task 13.7: under Paseo the calling session's own record is the one that carries its reference, whatever PI_SESSION_FILE names
+  { const paseoMe = file => ({adapter: 'paseo', reference: 'ref-own', file}), recs = (olderItems, ownItems) => { rmSync(sess, {recursive: true, force: true});
+      const old = writeRecord(join(sess, 'd1', 'old.jsonl'), olderItems, {cwd: '/proj', id: 'old-1'}); writeRecord(join(sess, 'd1', 'own.jsonl'), ownItems, {cwd: '/proj', id: 'own-1'}); return old; };
+    const own = ts => [{label: {mode: 'GOVERNED', target: 'change x', action: 'change.execute'}, reference: 'ref-own'}, ...ts], old = ts => [{label: {mode: 'GOVERNED', target: 'change y', action: 'change.execute'}, reference: 'ref-old'}, ...ts];
+    const count = (me, olderFile) => A.ownerTurnsSince({places: ['/proj'], names: ['change x'], since, self: A.selfRecord(me, '/proj', {PI_CODING_AGENT_SESSION_DIR: sess})}, {PI_CODING_AGENT_SESSION_DIR: sess});
+    let o = recs(old([{user: 'older session message', at: '2026-12-01T10:05:00Z'}]), own([{user: A.HOLD, at: '2026-12-01T10:01:00Z'}]));
+    r = count(paseoMe(o));
+    expect(p, r.readable && r.turns === 0, `13.7 (a) PI_SESSION_FILE names an older session that holds a message; the own record holds none: ${JSON.stringify(r)}`);
+    o = recs(old([{user: A.HOLD, at: '2026-12-01T10:01:00Z'}]), own([{user: 'go on', at: '2026-12-01T10:05:00Z'}]));
+    r = count(paseoMe(o));
+    expect(p, r.readable && r.turns === 1, `13.7 (b) the reverse: ${JSON.stringify(r)}`);
+    rmSync(sess, {recursive: true, force: true}); writeRecord(join(sess, 'd1', 'old.jsonl'), old([{user: 'older', at: '2026-12-01T10:05:00Z'}]), {cwd: '/proj', id: 'old-1'});
+    const lost = {adapter: 'paseo', reference: 'ref-lost', file: join(sess, 'd1', 'old.jsonl')};
+    r = A.ownerTurnsSince({places: ['/proj'], names: ['change x'], since, self: A.selfRecord(lost, '/proj', {PI_CODING_AGENT_SESSION_DIR: sess})}, {PI_CODING_AGENT_SESSION_DIR: sess});
+    expect(p, A.ownRecordFile(lost, '/proj', {PI_CODING_AGENT_SESSION_DIR: sess}) === null && !r.readable && r.turns === 0, `13.7 (c) no record for the reference: ${JSON.stringify(r)}`);
+    expect(p, A.ownRecordFile({adapter: 'pi', reference: 'pi-1', file: '/x/y.jsonl'}, '/proj', {}) === '/x/y.jsonl', '13.7 outside Paseo the file is me.file'); }
   const gone = join(TMP, 'g33', 'own', 'gone.jsonl');
   r = turns([lab('change x'), {user: 'go on', at: '2026-12-01T10:05:00Z'}], {self: gone});
   expect(p, !r.readable && r.looked === gone, `(h) a self path that does not exist: ${JSON.stringify(r)}`);

@@ -165,7 +165,7 @@ reading added up to 6% to a card and took none over its limit, so
 the limits stand and the figures shown are the ones measured after them. It is a growth limit, not
 a claim of parity with v1. Each card has its own limit, so a small card
 cannot grow to the size of the largest without anyone seeing it.
-Change `kit-breaking-defect-fixes` raised the `idea.intent` limit to 41,000 bytes, the `idea.propose-sequence` limit to 44,000 and the `change.write` limit to 77,000, because the one sentence it added to `owner.authority` (that the kit checks only that the owner took a turn) and the sentence it added to `docs.one-owner` took those cards 133, 127 and 62 bytes over; this is a proposal for the owner to confirm at review. Change `execution-guards-own-workers` raised the `change.execute` limit to 76,000 bytes, by the owner's choice, when one clarification took that card 8 bytes over 75,000.
+Change `kit-breaking-defect-fixes` raised the `idea.intent` limit to 41,000 bytes, the `idea.propose-sequence` limit to 44,000 and the `change.write` limit to 77,000, because the one sentence it added to `owner.authority` (that the kit checks only that the owner took a turn) and the sentence it added to `docs.one-owner` took those cards 133, 127 and 62 bytes over, by the owner's choice. Change `execution-guards-own-workers` raised the `change.execute` limit to 76,000 bytes, by the owner's choice, when one clarification took that card 8 bytes over 75,000.
 
 | Limit | C1 | Measured | Limit |
 |---|---|---|---|

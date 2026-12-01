@@ -123,6 +123,21 @@ export function findSessionFile(reference, place, env = process.env) {
   return index?.get(reference) ?? null;
 }
 
+// The record file that holds the calling session's own owner turns (task 13.7). Under Paseo `PI_SESSION_FILE` can name an older
+// session's record, so the file is the one that carries `me.reference`, looked up where the adapter looks up any session's record;
+// null when none is found. Elsewhere it is `me.file`.
+export function ownRecordFile(me, place, env = process.env) {
+  if (me?.adapter !== 'paseo') return me?.file ?? null;
+  if (!me.reference) return null;
+  return findSessionFile(me.reference, place !== undefined ? place : hostSession(me.reference, env).place ?? null, env);
+}
+// What the owner-turn count takes as `self`: the file above; under Paseo with none found, a path that does not exist, so the count
+// reports the record unreadable and never reads another session's.
+export function selfRecord(me, place, env = process.env) {
+  const f = ownRecordFile(me, place, env);
+  return f ?? (me?.adapter === 'paseo' && me.reference ? join(requestDir(me.reference, env), 'no-session-record') : null);
+}
+
 // Paseo. Each call returns {ok, out, err}.
 // Inside withPaseoCache(fn), a read-only call (a list, inspect or logs) with the same arguments reuses the first answer:
 // one session lookup asked `paseo ls` up to 19 times at about 1.3 s each (R2b u-2). Outside it nothing is cached. Any

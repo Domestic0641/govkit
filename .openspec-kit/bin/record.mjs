@@ -138,9 +138,12 @@ const commands = {
     const skip = new Set(['file', 'record', 'kind', ...tkeys, 'number', 'json', 'body-file', ...FIXED]);
     const bodyText = flags['body-file'] === undefined ? null : flags['body-file'] === '-' ? readFileSync(0, 'utf8') : readFileSync(flags['body-file'], 'utf8');   // R2b D3
     let bodyOut = bodyText;
-    if (bodyText !== null && record === 'change-ledger' && kind === 'review' && ['review.planning', 'review.delivery'].includes(flags.action) && flags.change) {
-      const c = reviewCommits(ctx.cwd ?? process.cwd(), flags.change, flags.action), at = bodyText.search(/^## Coverage and rigor[ \t]*$/m);
-      if (at >= 0) {
+    const notes = [];   // task 13.3: what this command did not write, said in its output
+    if (record === 'change-ledger' && kind === 'review' && ['review.planning', 'review.delivery'].includes(flags.action) && flags.change) {
+      const at = bodyText === null ? -1 : bodyText.search(/^## Coverage and rigor[ \t]*$/m);
+      if (at < 0) notes.push('reviewed commit and baseline not written: give the body with --body-file and a "## Coverage and rigor" section; record-header then writes both lines');
+      else {
+        const c = reviewCommits(ctx.cwd ?? process.cwd(), flags.change, flags.action);
         const from = bodyText.indexOf('\n', at) + 1, rest = bodyText.slice(from), end = rest.search(/^## /m), sec = end < 0 ? rest : rest.slice(0, end), after = end < 0 ? '' : rest.slice(end);
         const kept = sec.replace(/^(reviewed commit|baseline):.*\n?/gim, '').replace(/\s+$/, '');
         bodyOut = `${bodyText.slice(0, from)}${kept}${kept ? '\n' : ''}reviewed commit: ${c.reviewed}\nbaseline: ${c.baseline}\n${after ? '\n' + after : ''}`;
@@ -149,8 +152,8 @@ const commands = {
     const props = Object.fromEntries(Object.entries(flags).filter(([k]) => !skip.has(k)));
     const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {}), ...(bodyOut !== null ? {body: bodyOut} : {})});
     const ign = flags.ignored ?? [];
-    return flags.json ? JSON.stringify(ign.length ? {...r, ignored: ign.map(k => `--${k}: matches the session's label`)} : r)
-      : [`${r.path}: wrote entry ${r.number} (${record} › ${kind})`, ...ign.map(k => `--${k}: ignored: matches the session's label`)].join('\n');
+    return flags.json ? JSON.stringify({...r, ...(ign.length ? {ignored: ign.map(k => `--${k}: matches the session's label`)} : {}), ...(notes.length ? {notes} : {})})
+      : [`${r.path}: wrote entry ${r.number} (${record} › ${kind})`, ...ign.map(k => `--${k}: ignored: matches the session's label`), ...notes].join('\n');
   },
   read(argv) {
     const {flags, rest} = parseArgs(argv);

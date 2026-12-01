@@ -757,6 +757,16 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   if (existsSync(lf)) writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open: the objective is vague; evidence: the owner said so; smallest remedy: restate it; affects the intent\n$2'));
   r = route(s, 'findings');
   expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
+  // task 13.6: an idea disposition taken by a correction route prints the round line, as the change route does
+  s = setup('idea-round', 'review.dispose'); intent(s);
+  { const lf2 = join(s.repo, 'ideas/one/ledger.md');
+    nodeRun('bin/record.mjs', ['write', '--file', lf2, '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the objective is vague', '--summary', 'owner feedback', '--subject', 'intent', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › intent', '--json'], {env: s.env, cwd: s.repo});
+    writeFileSync(lf2, readFileSync(lf2, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open the objective is vague\n$2'));
+    commitOn(s.repo, 'ideas', {'ideas/one/idea.md': readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8'), 'ideas/one/ledger.md': readFileSync(lf2, 'utf8')}, 'review');
+    writeFileSync(join(s.repo, 'disp-body.md'), '## Lines\n\n### review 1 line 1 · the objective is vague\nof: review 1 line 1\n- **Disposition**: accepted.\n- **Class and reach**: local; objective; idea.intent\n\n## Route\nrevise objective.\n\n## Limitations\nnone\n');
+    const dd = nodeRun('bin/record.mjs', ['write', '--file', lf2, '--record', 'idea-ledger', '--kind', 'review disposition', '--source', 's', '--purpose', 'p', '--summary', 'accepted', '--of', 'review 1 line 1', '--coverage', 'bounded', '--body-file', join(s.repo, 'disp-body.md'), '--json'], {env: s.env, cwd: s.repo}); if (dd.status !== 0) p.push('13.6 draft: ' + dd.err);
+    r = route(s, 'revise objective', {action: 'review.dispose'});
+    expect(p, !r.error && /round 1 \(no counted disposition\)/.test(r.output), `13.6 the idea route prints the round line: ${r.error ?? r.output}`); }
   // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
   s = setup('moved'); intent(s);
   r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});
