@@ -45,6 +45,8 @@ The owner approved, with the meaning, the recommended models (planning Opus 5.5 
 
 Realisation: a change-level layer `openspec/changes/review-and-readiness-read-facts/model-roles.yaml` sets the `plan-reviewer` and `planner` roles' default to `claude-bridge/claude-fable-5-2` low, because the governing kit on the default branch does not yet read the `Review pair:` line this change builds. The kit file maps the delivery review's key (`stage-1-change-review`) to the planner role, so the planner default is the delivery review's pair too; this planner session continues, and any planner start for this change names `claude-bridge/claude-opus-5-5` medium explicitly, or stops for the owner. The before-and-after drafts are `drafts/framework-edits.md`; the plan reviewer's remedy for any of them may be rewritten wording.
 
+After the correction of change ledger entry 3, the owner, for the plan review: "teh edits to the framework look ok but please have fable reivew them and make sure that they are as tight as possible , we do not repeat what commands can accomplish with prose, and we are not repeating content that should have a single owner.  proceed." (change ledger entry 3, Owner direction). Realisation: the plan review runs on Fable 5.2 low (the layer above) and checks every edit of `drafts/framework-edits.md` against these three criteria, which that file states.
+
 Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
 Test runs follow the test-run budget of `docs/testing.md`: targeted checks only. No live model test: the agent-facing claims (tasks.md, "Agent-facing claims") are proved by the commands that read each line and by the plan review.

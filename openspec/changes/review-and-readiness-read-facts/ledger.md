@@ -111,3 +111,62 @@ None.
 ## Execution stop
 
 this session's own unit rank was executing here at 27b4d7dda: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 4 · review · change.write / pending
+
+entry: 4
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: proposal and design at approval commit 0a1ef5e45; intent v3 and sequence v9 item 7; the kit code and framework.md at the worktree
+purpose: self-check the written plan before the plan review
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan written: 11 tasks in 8 groups, 14 before-and-after edits (one withdrawn), readiness ready; three edits tightened
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: corrected
+of: change › tasks v1, change › drafts v1
+
+## Coverage and rigor
+Focused: a kit change across about six code sites and fourteen instruction sentences, each with a no-model check; the instruction edits are agent-facing.
+reviewed commit: 0a1ef5e45 (the plan as drafted in the worktree on it)
+
+## Isolation
+none (a self-check).
+
+## Lines
+
+### plan-documentation · the drafted instruction and template edits
+of: change › drafts v1
+- **Step and product**: plan-documentation; `drafts/framework-edits.md`, each old text checked to occur once in `framework.md` or its template.
+- **Reference**: design decisions 2 to 7 and its "Instruction and card surfaces"; the owner's criteria of change ledger entry 3.
+- **Result**: corrected: Edit 6 restated the command's refusal text, now one sentence; Edit 12 restated check 4b in the template, now names only when the line is written; Edit 11 (a history line in `record-header`) withdrawn, since the catalogue reads the Properties line; one owner reference fixed. Attempts: 1.
+
+### write-plan · tasks and execution direction
+of: change › tasks v1
+- **Step and product**: write-plan; `tasks.md`, the design's Execution direction, `model-roles.yaml`.
+- **Reference**: the approved proposal and design; done items 2 and 5 (sequence item 7's `done-items:`); the test-run budget.
+- **Result**: corrected: task 8.2's proof named a sentence the governing check 4b reads as a later proof; reworded to grep a different fragment. Plan-readiness then ready. Attempts: 1.
+
+### review-plan-fidelity · the plan against "A sound plan"
+of: change › tasks v1, change › drafts v1
+- **Step and product**: review-plan-fidelity; the whole plan.
+- **Reference**: list (a) to (e) of write-plan.
+- **Result**: pass: each decision has its group; done items 2 and 5 are named by task 8.3 and tasks 2.1, 3.1, 7.1; every task names its checker groups; estimated test time 20 minutes; drafts are complete with exact old text.
+
+### meaning-still-holds · the approved meaning
+of: change › tasks v1
+- **Step and product**: meaning-still-holds.
+- **Reference**: the proposal and design at 0a1ef5e45.
+- **Result**: pass: planning found nothing that undermines the design; yes.
+
+## Limitations
+Card weights after the edits are not measured until task 8.2; task 8.2 raises a limit only as the design allows.

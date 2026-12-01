@@ -6,7 +6,7 @@ Drafted by change.write for change `review-and-readiness-read-facts`. Each edit 
 
 The owner's criteria for these edits, 2026-12-01: "please have fable reivew them and make sure that they are as tight as possible , we do not repeat what commands can accomplish with prose, and we are not repeating content that should have a single owner." The plan review checks each edit against them: (a) the fewest words that still say what the agent must do; (b) no sentence that restates what a command already checks, refuses or prints (a refusal's text belongs to the command, and the framework says only what the agent writes); (c) each rule stated once, at its owner named above, and cited elsewhere rather than repeated.
 
-Readers: agents running the kit, through the cards that paste these sentences, and maintainers, through the command contracts. Canonical owners: `change.write`'s `write-plan` owns the Execution direction lines and the readiness checks (Edits 1 and 2); `review.dispose` owns "Proof is not narrowed" (Edit 5); the change ledger's write rules own the origin entry's content (Edit 7); each helper's definition owns its contract (Edits 9 to 11). The other places cite them.
+Readers: agents running the kit, through the cards that paste these sentences, and maintainers, through the command contracts. Canonical owners: `change.write`'s `write-plan` owns the Execution direction lines and the readiness checks (Edits 1 and 2); `review.dispose` owns "Proof is not narrowed" (Edit 5); the change ledger's write rules own the origin entry's content (Edit 8; Edit 7 cites it); each helper's definition owns its contract (Edits 9 and 10). The other places cite them.
 
 ## Edit 1 · `change.write`, `write-plan`, "The execution direction." (decision 6)
 
@@ -74,7 +74,7 @@ Before (line 1277):
 
 After:
 
-> for an archived change's correction the passing review is what lets completion resume. The route refuses `reviewed-commit` (retry-safe), committing nothing, unless the drafted entry's Coverage and rigor section reads `reviewed commit: <the delivery commit>`, the last `tasks done` commit, which `change.complete` admits.
+> for an archived change's correction the passing review is what lets completion resume. The route refuses an entry whose `reviewed commit:` is not the delivery commit.
 
 ## Edit 7 · `change.propose`, the origin entry it writes (decision 5)
 
@@ -132,15 +132,9 @@ After:
 
 > so `model-roles` resolves the pair configured for that key, including a change's own layer. A `Review pair: <provider/model> <level>` line in the design's Execution direction is used instead, as a pair from the plan, and the Isolation section's selection source names that line.
 
-## Edit 11 · helper `record-header`, Kit source (decision 5)
+## Edit 11 · (withdrawn)
 
-Before (line 5136):
-
-> Change `planning-action-commands` (roadmap item C3b): the header from the label, as `follow-up add` has it since C3a, and `route` written at the commit, because an entry is often written before the route is chosen.
-
-After:
-
-> Change `planning-action-commands` (roadmap item C3b): the header from the label, as `follow-up add` has it since C3a, and `route` written at the commit, because an entry is often written before the route is chosen. Change `review-and-readiness-read-facts`: the origin entry's `planning-only` property, given as `--planning-only` like any declared property.
+None. `record-header` takes `--planning-only` from the origin's `Properties:` line (Edit 8 b) with no text of its own, so its Kit source line is not extended.
 
 ## Edit 12 · template `templates/change/tasks.md`, task 1.1's instruction (decision 4)
 
@@ -150,7 +144,7 @@ Before:
 
 After:
 
-> Proof: <the planned check or observation and its expected result>. Proof after: <only when the proof can be seen only after a later action, naming it; plan-readiness refuses such a task until its proof is one the task can produce>. Depends on:
+> Proof: <the planned check or observation and its expected result>. Proof after: <only when the proof waits for a later action, naming it>. Depends on:
 
 ## Edit 13 · template `templates/change-ledger/origin.md` (decision 5)
 
