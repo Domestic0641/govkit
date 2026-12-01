@@ -1404,3 +1404,89 @@ of: evidence entries 26-28; idea › intent v3; idea › sequence v5
 
 ## Limitations
 The reviewer had no git access: the diff da8ab9f90..6e44b3b32 was not read directly (files at the checkout were compared with the plan), the `ideas` branch (follow-up notes, sequence entry) was not read directly, and the `check-limits.json` change was not confirmed. No commands or tests ran in the review; `roadmap.relationship` was not printed by the reviewer. Per-test criteria of docs/testing.md were not applied case by case. `lib/practice-store.mjs`, `lib/integration-check.mjs` and `check-records.mjs` were not traced line by line. Full reviewer result: dispatch result file of reviewer session f8ed55ff (not committed).
+
+---
+
+# 30 · review disposition · review.dispose / pending
+
+entry: 30
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: review entry 29 lines 1-3 (isolated delivery review, 11 findings); design, proposal, tasks, evidence entries 7-28; code at 6e44b3b32
+purpose: decide the delivery review's findings and route the earliest correction
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: all findings accepted except the sequence wording (narrowed to a follow-up); stale proposal is a fidelity fix at the meaning; task 4.1 and background-failure handling need plan corrections; code fixes follow
+of: review 29 lines 1, 2, 3
+reach: meaning
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 as the governing kit (main) counts it: it still anchors the count at the earlier plan disposition (entry 4), which is the defect task 1.2 of this change fixes. Under rule review.correction-routing the first review of the complete delivery (entry 29) opens a new count, so this is round 1 of it; the recorded number follows the governing kit. The limit is not reached either way.
+
+## Lines
+### Review 29 line 1 · review-delivery
+of: review 29 line 1
+- **Source**: review-delivery, isolated reviewer session f8ed55ff; five findings.
+- **Assessment**: I checked each finding against the code at 6e44b3b32.
+  - (1) `defaultConflictCheck` (`action.mjs`) merges `<default>` with `HEAD`. At `tasks done` the delivery is staged, not committed (the route commit 6e44b3b32 carries 26 kit files), so a clash in the delivered files is never seen. Task 4.1 itself names `HEAD`, so the plan is wrong as well as the code. Design decision 4 ("a trial merge of the qualified default into the delivery") is right as written.
+  - (2) `prepare` (`lib/route.mjs`) sends every draft from another checkout to `others` before the `forChange` match, with no warning, so a planner's draft in the primary checkout is neither committed nor listed. This differs from task 2.4 and decision 2.
+  - (3) `checkWaiver` (`lib/complete-steps.mjs`) matches any acceptance body that names the check and contains waive/waived/waiver. A negated mention ("No waiver was recorded") therefore turns a failed gate row into `waived`, which weakens a gate (done item 5).
+  - (4) For a background check that exits with no JSON, `check-background.mjs` restarts it on every call. A finished failure loses its log path, so the blocker line wrongly says the run was in the foreground. Edit 4 promises the blocked route with the record; the plan did not say how an exit with no result is handled.
+  - (5) `countedDispositions` (`lib/ledger.mjs`) anchors the count at the first `review.delivery` entry ever written. Task 1.2 says the first delivery review after the latest passed plan review.
+- **Disposition**: all five accepted. Each has a concrete correctness or gate consequence. Item (3) weakens a gate, and items (1) and (2) leave a stated result undelivered. For item (5), removing the older unquoted `new count: first review…` variant is rejected: it predates this change, and its removal is not needed for this change's result.
+- **Class and reach**:
+  - Item (1): fidelity, reaching the plan. Task 4.1's command must merge against a commit built from the index (`git write-tree`, with `integratedTree` from `lib/integrated-tree.mjs`), with a case where the clash is only staged.
+  - Item (4): fidelity, reaching the plan. A task must state that a dead run with no parsable result returns `invalid` with the log tail and stops by the blocked route, that the log path travels with every result, and that stderr goes to its own file.
+  - Items (2), (3) and (5): fidelity, reaching the delivery, addressed to change.execute under tasks 2.4, 2.3 and 1.2 as written. Item (3) is realized as a structured `pre-integration check: waived` line carrying the owner's quoted words, plus a negated-mention case.
+- **Affected surfaces and authority**:
+  - Plan: tasks.md tasks 2.2, 3.1 and 4.1 (and 2.3, to name the structured line).
+  - Code: `action.mjs` `defaultConflictCheck`; `lib/route.mjs` `prepare`; `lib/complete-steps.mjs` `checkWaiver` and its callers; `lib/check-background.mjs`; `lib/rehearsal.mjs`; `lib/ledger.mjs` `countedDispositions`.
+  - Checks: check-execute group 21; check-complete groups 17, 22 and 27.
+  - Authority: the meaning approval at 4a671066d (origin entry 1, owner "Approve"; correction "Yes"). Every fix restores the approved decisions 1–4, so no new owner decision is needed.
+- **Sequence impact**: none.
+
+### Review 29 line 2 · documents-match-plan
+of: review 29 line 2
+- **Source**: documents-match-plan, isolated reviewer; two findings.
+- **Assessment and disposition**:
+  - (1) The text of Edits 3 and 4 is accurate to the approved design; the code is not. Accepted. The remedy is the code fixes of line 1, with no change to the text.
+  - (2) Bullet 4 of `proposal.md` What Changes still says main is merged into the branch, which contradicts approved decision 4. Accepted.
+- **Class and reach**:
+  - Item (2): fidelity, reaching the meaning. The proposal is rewritten to the trial merge the owner already approved ("Yes", recorded at 4a671066d), with no new approval needed because the approved design is unchanged.
+  - Item (1): reaches the delivery, through line 1.
+- **Affected surfaces and authority**: `openspec/changes/kit-breaking-defect-fixes/proposal.md`, What Changes bullet 4. Authority: the existing meaning approval.
+- **Sequence impact**: none.
+
+### Review 29 line 3 · outcome-evidenced
+of: review 29 line 3
+- **Source**: outcome-evidenced, isolated reviewer; two findings.
+- **Assessment and disposition**:
+  - (1) Evidence entries 27 and 28 record task 8.4 as pass while its own proof was missed (about 11.6 s against "under 10 s"). Accepted. A missed check is not a pass (`evidence.skipped-checks`).
+  - (2) Sequence version 5's item 3 wording is outdated. Narrowed: the sequence is idea.propose-sequence's to revise, and this change cannot touch it. It is noted as follow-up `2026-12-01-sequence-item-3-merge-wording` for idea action-framework (unconfirmed, to be asked at the next stop), and completion records the divergence.
+- **Class and reach**: (1) is fidelity, reaching the delivery. change.execute records new evidence that states task 8.4 as not met, with the bounded result and follow-up `2026-12-01-completion-link-scan-slow`, for the owner to accept or waive at the acceptance stop. (2) needs no correction in this change.
+- **Affected surfaces and authority**: a new evidence entry for task 8.4 in the change ledger; follow-up drafts. Authority: the existing approval.
+- **Sequence impact**: (2) touches the sequence's wording only, not its order, dependencies or objective; it goes to idea action-framework through the follow-up.
+
+## Owner direction
+none.
+
+## Route
+The earliest layer an accepted line reaches is the meaning: the stale proposal bullet, a fidelity rewrite under the existing approval with no owner question. Route `revise meaning` to change.propose, coverage bounded. After it, change.write corrects tasks 2.2, 2.3, 3.1 and 4.1 for line 1's plan items, review.planning rechecks in context, and change.execute reworks lines 1, 2 and 3 (delivery items and the task 8.4 evidence). review.delivery then rechecks in context. No live execution was running; the executor had returned.
+
+## Limitations
+I did not run the code or the checks. The background-failure loop, item (4)(i), was confirmed by reading `check-background.mjs`, not by running it. I did not read the ideas branch's sequence text directly; I relied on evidence entry 26's quote.
+
+## Execution stop
+
+execution stopped at 058f65a93 (execution-stop at entry 30); stopped units: none; sessions closed: c8167c6b-1a2d-41a3-91bd-ed3f39ca90e2 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+this session's own unit prioritise was executing here at 058f65a93: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
