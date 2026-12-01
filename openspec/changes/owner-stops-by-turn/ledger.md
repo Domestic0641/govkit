@@ -263,3 +263,87 @@ revise meaning, to change.propose: lines 7 and 8 change design decision 1 (when 
 
 ## Limitations
 The number of existing check cases affected by the corrected launch rule is not counted here; change.write lists them in task 6.1.
+
+---
+
+# 5 · review · change.write / plan written
+
+entry: 5
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: proposal.md and design.md at 6f34d8ad4; disposition entry 4; review entry 3 lines 7 to 10
+purpose: Self-check of the corrected plan for change.write
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: The plan applies review 3 lines 7 to 10 and carries the re-approved meaning
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2; change › drafts v2; review 3 lines 7-10
+
+## Coverage and rigor
+reviewed commit: the corrected plan in the worktree on 6f34d8ad4 (tasks.md, drafts/framework-edits.md, the design's Execution direction and model-roles.yaml, uncommitted; the route commits them)
+Coverage bounded: a correction of the plan after change ledger entry 4 accepted review entry 3 lines 7 to 10 and the meaning was approved again (6f34d8ad4). Rigor Focused, a self-check: decision 1's turn rule changed in one respect (with no outstanding ask the latest owner turn counts), and the tasks that apply it are each provable by a targeted check case. The fresh isolated review of the whole plan is review.planning's.
+
+## Isolation
+none: a self-check of change.write, not isolated (rule review.isolation).
+
+## Lines
+
+### Incoming item · review 3 line 7, every launch on --approval
+of: review 3 line 7; disposition 4
+- **Step and product**: write-plan; task 6.1.
+- **Reference**: design decision 1 as approved at 6f34d8ad4.
+- **Result**: applied. Task 6.1 puts every `--approval` launch through one check in `session.mjs` start and `launchDecision`, and names each caller (session start and return, the action commands' starts, reviewer-dispatch). It names the existing check groups whose fixtures start on `--approval` (check-session 11, 15, 17, 18, 19, 22, 23; check-actions 16; check-interface 2, 3, 4, 7), gives their callers an owner message without changing an expected result, and runs those groups.
+
+### Incoming item · review 3 line 8, a direction given first
+of: review 3 line 8; disposition 4
+- **Step and product**: write-plan, plan-documentation; tasks 1.1, 2.1, 3.1, 5.1, 6.1; drafts Edits 1, 8, 9, 10, 12, 13(a).
+- **Reference**: design decision 1.
+- **Result**: applied. Task 1.1's helper passes on the latest owner turn when no ask is outstanding, and on a turn after the ask when one is; each task's proof has a case for a direction given first and one for an outstanding ask with no turn since. Edit 1 states the rule once in owner.authority; Edits 8, 9, 10, 12 and 13(a) cite it and no longer say "after the kit asked". Edit 4 needed no change.
+
+### Incoming item · review 3 line 9, the model selection
+of: review 3 line 9; disposition 4
+- **Step and product**: write-plan; design's Execution direction, model-roles.yaml, task 10.0.
+- **Reference**: the owner's words in disposition 4's Owner direction.
+- **Result**: applied. The Execution direction quotes the owner and now cites change ledger entry 4; it holds `Executor pair: claude-bridge/claude-sonnet-5-5 medium`. The change layer model-roles.yaml (Fable 5.2 low for the planner and plan-reviewer roles) is committed with this plan; task 10.0 checks that the kit reads it from the branch tip.
+
+### Incoming item · review 3 line 10, agent-facing rule text
+of: review 3 line 10; disposition 4
+- **Step and product**: write-plan; task 10.3.
+- **Reference**: rule evidence.proof-work, "Agent behaviour claims"; the design's Execution direction.
+- **Result**: applied. Task 10.3 lists the behaviour claim of Edits 1, 6, 8, 11 and 19, records that it has no live check under the owner's waiver in the design, and names the owner's observation at this change's delivery and completion stops.
+
+### plan-documentation · the framework drafts
+of: change › drafts v2
+- **Step and product**: plan-documentation; drafts/framework-edits.md.
+- **Reference**: design decisions 1 to 6; rule docs.one-owner.
+- **Result**: pass. The turn rule has one owner (Edit 1); a search for "after the kit" finds it nowhere else.
+
+### write-plan · tasks against proposal and design
+of: change › tasks v2
+- **Step and product**: write-plan; tasks.md, 21 tasks in 10 groups.
+- **Reference**: proposal and design at 6f34d8ad4; intent done items 3 and 5; the test-run budget.
+- **Result**: pass. The run budget is about 28 minutes, under the 30-minute limit. Task 10.2's refusing cases now mean "no owner turn since the kit asked".
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v2; change › drafts v2
+- **Step and product**: review-plan-fidelity; every task and draft re-read.
+- **Reference**: the list "A sound plan" (a) to (e); rule work.task-size.
+- **Result**: pass. Tasks 4.1 (the list records the ask) and 5.1 (the fresh start passes on the same turn) are consistent with the revised helper; no draft or task still says a stop needs a turn after an ask that was never made.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (approval commit 6f34d8ad4)
+- **Step and product**: meaning-still-holds.
+- **Reference**: design.md, proposal.md.
+- **Result**: pass (yes).
+
+## Limitations
+No checker was run while writing the plan. Which existing fixtures start on `--approval` was found by searching for `--approval` in each checker; a fixture that builds its arguments indirectly may be missed, and task 6.1's group runs would show it.

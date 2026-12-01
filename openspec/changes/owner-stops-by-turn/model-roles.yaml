@@ -1,0 +1,14 @@
+# This change's model-roles layer (design.md, Execution direction): the owner chose Fable 5.2 low for the plan and delivery
+# reviews and Sonnet 5.5 medium for execution ("ok plese go ahead."; "approve."). The kit file maps stage-1-change-review
+# to the planner role, so the planner default is the delivery review's pair here; no new planner session is started for
+# this change. Workers and the executor keep the kit default.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low

@@ -71,7 +71,7 @@ A route commits, with its own drafts, every follow-up draft for its target whose
 
 ## Execution direction
 
-The owner's words on models, after the first plan review had run on the kit default: "i asked about model selectonsa dn you ignotred me. what models elecitons areappropriate? last time we used a fable reviweer."; on the recommendation of Fable 5.2 low for the plan and delivery reviews and Sonnet 5.5 medium for execution: "ok plese go ahead."; and, on the corrected decision 1, those models and a fresh isolated review of the corrected plan by Fable 5.2 low: "approve."
+The owner's words on models, after the first plan review had run on the kit default: "i asked about model selectonsa dn you ignotred me. what models elecitons areappropriate? last time we used a fable reviweer."; on the recommendation of Fable 5.2 low for the plan and delivery reviews and Sonnet 5.5 medium for execution: "ok plese go ahead."; and, on the corrected decision 1, those models and a fresh isolated review of the corrected plan by Fable 5.2 low: "approve." (change ledger entry 4, Owner direction).
 
 Realisation: a change-level layer `openspec/changes/owner-stops-by-turn/model-roles.yaml` sets the `plan-reviewer` and `planner` roles' default tier to `claude-bridge/claude-fable-5-2` low. The kit file maps the delivery review's key (`stage-1-change-review`) to the planner role, so the planner default is the delivery review's pair too; this planner session continues, and no new planner session is started for the change. Workers and the executor keep the kit default.
 

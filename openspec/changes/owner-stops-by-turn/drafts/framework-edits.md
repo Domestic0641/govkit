@@ -12,7 +12,7 @@ Old (about line 3172):
 
 New:
 
-> **An owner stop is a turn.** The kit checks only that the owner took a turn, never what they wrote; what their words mean is your judgment, recorded in the entry. A command that needs the owner's yes (closing a planner session, closing a session on the owner's answer, releasing a branch, replacing a planner session, starting a session on `--approval`) passes once the owner has taken a turn in the calling session after the kit asked: after the command's own refusal, which says what it asks, or after a list or report that put the same question (`cleanup`). So run the command before you ask, and put its question to the owner. The words you pass are the record of the owner's answer, checked for form only. When the session's record cannot be read, the command refuses and asks once more; it never passes without a turn.
+> **An owner stop is a turn.** The kit checks only that the owner took a turn, never what they wrote; what their words mean is your judgment, recorded in the entry. A command that needs the owner's yes (closing a planner session, closing a session on the owner's answer, releasing a branch, replacing a planner session, starting a session on `--approval`) passes on the owner's latest turn in the calling session, unless the kit has asked for that stop and the owner has not taken a turn since: then it refuses, says what it asks, and passes once the owner has answered. The kit asks by a command's own refusal or by a list or report that puts the question (`cleanup`). So a direction the owner gives first answers the stop it names, and you act on it at once; act only on a turn whose words direct that stop. The words you pass are the record of the owner's words, checked for form only. When the session's record cannot be read, the command refuses and asks once more; it never passes without a turn.
 
 ## Edit 2 · `owner.authority`: in the record (decision 4)
 
@@ -86,7 +86,7 @@ New:
 
 New:
 
-> A planner session closes itself only on the owner's yes to a question that names it; `osgk session close` passes once the owner has answered (`owner.authority`, "An owner stop is a turn"), and the owner's words go with `--owner-words` as the record.
+> A planner session closes itself only on the owner's word that names it, given first or as a yes to a question that names it; `osgk session close` checks the owner's turn (`owner.authority`, "An owner stop is a turn"), and the owner's words go with `--owner-words` as the record.
 
 (b) Old (line 1902):
 
@@ -94,7 +94,7 @@ New:
 
 New:
 
-> A planner session is closed in favour of another only on the owner's explicit yes to a question that names it,
+> A planner session is closed in favour of another only on the owner's explicit word that names it, given first or as a yes to a question that names it,
 
 (c) Old (line 1968):
 
@@ -102,7 +102,7 @@ New:
 
 New:
 
-> a planner session is closed in this way only on the owner's explicit yes to a question that names it.
+> a planner session is closed in this way only on the owner's explicit word that names it, given first or as a yes to a question that names it.
 
 ## Edit 9 · `sessions.cleanup` (decision 1)
 
@@ -112,7 +112,7 @@ New:
 
 New:
 
-> It is closed only on the owner's yes to the list that names it. Without that answer it stays open.
+> It is closed only on the owner's word that names it: a yes to the list that names it, or a direction to close it. Without that word it stays open.
 
 (b) Old (line 2178):
 
@@ -130,7 +130,7 @@ Old (Definition, about line 4578):
 
 New:
 
-> The owner's release names each branch with `--release <branch>`, given once per branch, with the owner's words in `--owner-words` as the record; it passes once the owner has taken a turn after the kit listed that branch (`owner.authority`, "An owner stop is a turn").
+> The owner's release names each branch with `--release <branch>`, given once per branch, with the owner's words in `--owner-words` as the record; it checks the owner's turn (`owner.authority`, "An owner stop is a turn"), so a release asked by the list passes once the owner has answered it.
 
 ## Edit 11 · command `cleanup` (decision 1)
 
@@ -153,10 +153,10 @@ Old (about line 5346):
 
 New:
 
-> - it is a planner session, and the owner said yes to a question that names it (`sessions.planner-session`, "Taking over or replacing"; `sessions.cleanup`, "The target's own planner session");
+> - it is a planner session, and the owner's word names it, given first or as a yes to a question that names it (`sessions.planner-session`, "Taking over or replacing"; `sessions.cleanup`, "The target's own planner session");
 > - the owner answered a cleanup list that names it (`sessions.cleanup`).
 >
-> For the last two the call passes the owner's words with `--owner-words`, as the record, and passes once the owner has taken a turn after the kit asked (`owner.authority`, "An owner stop is a turn").
+> For the last two the call passes the owner's words with `--owner-words`, as the record, and the call checks the owner's turn (`owner.authority`, "An owner stop is a turn").
 
 ## Edit 13 · command `session`, `start` (decision 1 site 13; decision 5)
 
@@ -166,7 +166,7 @@ New:
 
 New:
 
-> - the approval: the owner's words, once, given after the kit asked (`owner.authority`, "An owner stop is a turn"; for a change, its plan passing review is that ask), or the owner act that covers the launch (`sessions.launches`, "Who approves which launch");
+> - the approval: the owner's words, once, with the owner's turn checked (`owner.authority`, "An owner stop is a turn"), or the owner act that covers the launch (`sessions.launches`, "Who approves which launch");
 
 (b) Old (line 5246):
 
