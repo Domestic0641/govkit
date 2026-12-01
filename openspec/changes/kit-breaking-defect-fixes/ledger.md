@@ -5457,3 +5457,126 @@ Resume, to change.execute, the raising action: the blocker needed only the owner
 
 ## Limitations
 The planner did not rerun any unit; the times alone are the executor's, made with other sessions loading the host.
+
+---
+
+# 96 · evidence · change.execute / pending
+
+entry: 96
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 3f0ce595-fca0-40f0-bc65-93fd29468446
+source: entry 93; disposition 95
+purpose: The tests run before the delivery commit: the whole changed-files run, the proof of tasks 8.2, 12.7 and 13.9 (replaces entries 69, 70 and 76)
+authority: disposition 95: the owner's "accept." for the budget condition
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: check-all --changed exit 0, no failure; three units over budget in the parallel set, accepted by the owner
+task: none
+outcome: done
+
+## Number
+Done items 5 and the proof of tasks 8.2 and 12.7.
+
+## Claim
+The delivery's whole changed-files run has no failure. The budget condition "no group over its budget" is not met in the parallel set; the owner accepted the run as the whole-run proof with the overruns reported (disposition 95: "accept."). The condition stays unmet and is recorded as accepted, not as a pass.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` (run once, the correction's repeat after entry 93's hermetic fix), exit 0. Summary lines: ok actions 179.1 s; complete 539.3 s; execute 70.4 s; framework 2.9 s; interface 111.5 s; measure 5.3 s; records 60.0 s; server 0.5 s; session 208.2 s; trace 0.6 s. `over budget: execute took 70.4 s, budget 65 s`; `over budget: complete:25 took 20.7 s, budget 20 s`; `over budget: session:20 took 5.5 s, budget 5 s`; `total 294.5 s on 4 cores at load 1.36, no failures`. Each over-budget unit alone: execute 41.3 s, complete:25 16.2 s, session:20 3.7 s; records:13 4.1 s with or without the caller's Paseo variables; complete:27 29.0 s (entry 90).
+
+## Result
+passed for failures (none); the budget condition is accepted by the owner, not passed. Supported within tested conditions on a host shared with other sessions. Entries 69, 70 and 76 are superseded as the whole-run proof.
+
+## Path or commit
+Run output at /tmp only; fix at ffe603d66 (`check-records.mjs`, `check-complete.mjs`).
+
+## Limitation
+Overruns follow host load in the parallel set; whether a quiet host shows none was not measured. No limit was raised.
+
+## Verification
+pass: the summary lines match entry 93's run; no failure; the owner's acceptance of the budget condition is quoted.
+
+---
+
+# 97 · evidence · change.execute / pending
+
+entry: 97
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 3f0ce595-fca0-40f0-bc65-93fd29468446
+source: task 13.9 of tasks.md, its proof and the delivered work
+purpose: record task 13.9 as done, with its verification
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: task 13.9 done: Task 13.9: unit 27 alone fits under 30 s, and one whole `--changed` run has no failure, recorded in the tests entry. The
+task: 13.9
+outcome: done
+
+## Number
+Done items 5 and the proof of tasks 8.2 and 12.7.
+
+## Claim
+Task 13.9: unit 27 alone fits under 30 s, and one whole `--changed` run has no failure, recorded in the tests entry. The "no group over its budget" condition is accepted by the owner (disposition 95: "accept."), not passed.
+
+## Command or observation
+Entries 90 and 93 (unit 27 29.0 s alone; records:13 made hermetic; one `--changed` run, exit 0, no failure) and the tests entry that follows entry 95 (summary lines).
+
+## Result
+Done with the owner's acceptance of the budget overruns (execute, complete:25, session:20 in the parallel set, each inside its budget alone). The failed runs of entries 69, 70, 76 and 90 stay unchanged.
+
+## Path or commit
+`.openspec-kit/bin/check-complete.mjs`, `.openspec-kit/bin/check-records.mjs` (ffe603d66).
+
+## Limitation
+Budget condition not met in the parallel set; accepted by the owner, limits not raised.
+
+## Verification
+pass: unit 27 under 30 s with its timing, no failure in the whole run, one tests entry holds the summary lines, and the unmet budget condition is the owner's recorded acceptance.
+
+---
+
+# 98 · evidence · change.execute / pending
+
+entry: 98
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 3f0ce595-fca0-40f0-bc65-93fd29468446
+source: disposition entry 92, line blocker 91; evidence 90; and disposition entry 95, line blocker 94; evidence 93
+purpose: Resolve the rework lines of dispositions 92 and 95 for task 13.9
+authority: disposition 92 (rework); disposition 95: the owner's "accept."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: Rework lines of 92 (blocker 91) and 95 (blocker 94) applied: hermetic checkers, one repeat run, owner accepted the budget overruns
+task: 13.9
+outcome: done
+
+## Number
+Done items 5 and the proof of tasks 8.2 and 12.7.
+
+## Claim
+Disposition 92, line blocker 91 (evidence 90): applied. Cause fixed: `check-records.mjs` and `check-complete.mjs` drop the caller's `PI_*` and `PASEO_*` variables (ffe603d66); `records:13` 4.1 s under both environments; the other checkers filter or pass explicit environments; one repeat `--changed` run; cause and fix in entry 93. Disposition 95, line blocker 94 (evidence 93): applied as decided by the owner ("accept."): the tests entry 96 and entry 97 (task 13.9 ticked) record the run with its three overruns reported and the budget condition accepted, not passed.
+
+## Command or observation
+Entries 90, 93, 96 and 97; disposition entries 92 and 95; commit ffe603d66.
+
+## Result
+Applied. Task 13.9's delivered output is the two scrub lines and the whole-run proof in entry 96. The budget condition stays unmet and accepted by the owner.
+
+## Path or commit
+`.openspec-kit/bin/check-records.mjs`, `.openspec-kit/bin/check-complete.mjs` (ffe603d66).
+
+## Limitation
+Overruns in the parallel set follow host load on a shared host; no limit was raised.
+
+## Verification
+pass: each rework line's realization is present in entries 93, 96 and 97 and in ffe603d66; no product code was edited; no open item addressed here remains.
