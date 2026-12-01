@@ -440,3 +440,75 @@ of: change › proposal and design at 71c792956
 
 ## Limitations
 Timings and the cold-cache eviction were not rehearsed; the merge of owner-stops-by-turn has not happened, so 0.1's shape checks run at execution.
+
+---
+
+# 9 · review · review.planning / pending
+
+entry: 9
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.planning
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the plan at 4b249424b; rule roadmap.relationship
+purpose: recheck the corrected plan, bounded, in context
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: corrected plan rechecked: one open line, Edit 2 leaves the rule's next sentence forbidding the change: line
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: held
+of: entries 6-8; change › tasks v2
+
+## Coverage and rigor
+Coverage bounded (set by disposition entry 6): the correction changed decision 4, the envelope and the models in the design (approved again at 71c792956), and tasks 0.1, 2.1, 2.2, 2.3, 4.1, 5.2, 6.2 and drafts Edits 1–4 at 4b249424b. Rechecked: those surfaces and the claims of review 5 they answer; decisions 1, 2, 3 and 5 and their tasks are unchanged and not repeated. Rigor Focused, as review 5. In context: a correction round (`review.isolation`).
+reviewed commit: 4b249424b77ceb9fed78badff86d99a781a5c481
+baseline: 4b249424b77ceb9fed78badff86d99a781a5c481
+
+## Isolation
+In context, by the presiding planner session, which also wrote the plan: this check is the planner checking its own plan. Not isolated: a correction round after the first isolated plan review (`review.isolation`).
+
+## Lines
+### objective-sound · the intent and the item
+of: idea › intent v3
+- **Step and product**: objective-sound, at 4b249424b.
+- **Reference**: intent v3; sequence version 8 item 6.
+- **Result**: pass: unchanged since review 5, except the review pair, which design "Order and models" now records in the owner's words with its difference from the idea's default (review 5 line 1).
+
+### research-settled · the research the decisions rest on
+of: research report 12, 13
+- **Step and product**: research-settled.
+- **Reference**: research entries 12 and 13; change ledger entry 2's measurements.
+- **Result**: pass: no correction touched the research or the measurements.
+
+### solution-follows · decision 4 against the rule
+of: change › proposal and design at 71c792956
+- **Step and product**: solution-follows; proposal and design unchanged since the approval commit 71c792956.
+- **Reference**: rule `roadmap.relationship`; templates/idea/sequence.md.
+- **Result**: pass: decision 4 now amends the rule and the template in place, limited to a change archived without a ledger, which the command checks (review 5 line 3).
+
+### done-items-reached · done item 2
+of: change › tasks v2
+- **Step and product**: done-items-reached, tasks 5.2 and 6.2.
+- **Reference**: intent done item 2; review 5 line 4.
+- **Result**: pass: 6.2 claims this change's contribution only; 5.2 and 6.2 time the cold link scan.
+
+### plan-faithful · drafts Edit 2 against the whole rule paragraph
+of: change › drafts v2; change › tasks v2
+- **Step and product**: plan-faithful, drafts/framework-edits.md Edit 2 and task 2.2, at 4b249424b.
+- **Reference**: design decision 4 ("amends, in place, the rule on sequence status (`roadmap.relationship`, "Status is derived, never written")"); the rule's paragraph as printed by `./osgk rule roadmap.relationship`.
+- **Result**: open. Claim: Edit 2 amends only the paragraph's first sentence; its next sentence, "Write no sequence status, command or link in any planning or change route.", still forbids writing the item's `change:` line, which is a link written by idea.propose-sequence, a planning route. Applied as drafted, the rule would contradict itself and the template. Evidence: the paragraph text above; Edit 2 at 4b249424b. Confidence: high. Smallest remedy: Edit 2 replaces that second sentence too, for example with "Write no sequence status, command or link in any planning or change route, except an item's `change:` line, which only a governed sequence update writes and only for a change archived without a ledger.", and task 2.2 greps for it. Affected surface: drafts Edit 2, task 2.2. Review 5 line 5's fixes (0.1, 4.1, 5.2) are otherwise carried as disposed.
+
+### envelope-and-sequence · the effects and the item
+of: change › design at 71c792956; change › tasks v2
+- **Step and product**: envelope-and-sequence.
+- **Reference**: design Effect envelope; sequence version 8 item 6; rule `roadmap.relationship` (printed).
+- **Result**: pass: the scratch clone (2.3), the /tmp file of compare-outputs.sh and the page-cache eviction of 5.2 are local, temporary and inside the envelope line the owner approved; the change still fits item 6, and the item 1 line still goes in through idea.propose-sequence after landing.
+
+## Limitations
+No timing or eviction was rehearsed; the merge of owner-stops-by-turn has not happened, so task 0.1's shape checks run at execution.
