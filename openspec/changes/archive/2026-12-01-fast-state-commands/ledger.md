@@ -1750,3 +1750,87 @@ of: idea › intent v3; evidence/timings.md
 
 ## Limitations
 Timings are one run each on one host, under other sessions' load. The reviewer had no shell; the equivalence and check reruns above were done in context, not isolated. The merged surfaces of owner-stops-by-turn were reviewed in that change. Follow-up `review-pair-not-checked` (unconfirmed) records why the review pair differed.
+
+---
+
+# 35 · acceptance · change.complete / pending
+
+entry: 35
+kind: acceptance
+record: change-ledger
+change: fast-state-commands
+action: change.complete
+route: archived
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 34, evidence entries 19-33, the intent's done items
+purpose: Owner acceptance of fast-state-commands
+authority: approve and complete. add the follow ups.
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Accepted: done 2 partly met (two speed bounds missed), done 3 and 4 observed; completion approved
+of: entry 34; entries 19-33
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+1. Done 1: not applicable; this change does not touch the measurement report.
+2. Done 2: accepted as partly met, on entry 34 (outcome-evidenced) and evidence entries 19-33 with evidence/timings.md. Every state command is faster with unchanged output (idea-state 2.5 → 0.50 s, sequence-status 3.2 → 1.13 s, follow-up list 1.3 → 1.04 s, link scan about 10 s → 1.0 s, cleanup list 19.5 → 4.70 s, session find 12.5 → 7.63 s). Limitation as the review wrote it: the design's bounds for cleanup list (4 s) and session find (1.8 s) are not met; the rest of session find's time is reading found session records whole and 184 git processes. Timings are one run each on one host. The owner was shown the cause and the follow-up that carries the rest.
+3. Done 3: observed by the owner at this stop (2026-12-01, against e4d44f62e): one grouped question, answered by one approval with no second stop.
+4. Done 4: the names-first part observed by the owner at this stop (2026-12-01, against e4d44f62e); the rest of the item is not this change's scope.
+5. Done 5: accepted on entry 34 and the in-context reruns it records (check-session 40, check-records, check-complete 27 groups, 0 problems). Limitation as the review wrote it: the isolated review ran on Opus 5.5 low, not the owner's "opus medium for review"; the owner chose to keep it ("a").
+6. Done 6: not applicable; no model-default work in this change.
+7. Done 7: not applicable; no model-choice work in this change.
+8. Done 8: not applicable; no context-management work in this change.
+The Edit 4 rewording of fact `sequence.item-status` was shown to the owner beside the draft.
+
+## Delivery commit
+3a018558cb6ac76489612a628eb0aa9ecd3881ac, passed by review entry 34.
+
+## Approval
+"approve and complete. add the follow ups." This covers the archive, the one commit, integration into main, publication to origin under the balanced policy, and the cleanup as recommended: close executor session 0b897b75, release branch change/kit-breaking-defect-fixes, keep planner session e7f668b5.
+
+## Realized
+Not asked: item 6 of sequence version 8; items 1, 5, 7, 8 and 9 remain.
+
+---
+
+# 36 · completion · change.complete / pending
+
+entry: 36
+kind: completion
+record: change-ledger
+change: fast-state-commands
+action: change.complete
+route: archived
+date: 2026-12-01
+session: ea5d0d94-275b-4607-9a9f-f34cbc152557
+source: the step outputs of change.complete for change fast-state-commands
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 35
+base: e4d44f62ebb1ba08348cf9e0632d9bfee6f67892
+summary: change fast-state-commands archived at openspec/changes/archive/2026-12-01-fast-state-commands; pre-integration check: reused from e3262bbe509b52bca9854ae60f01b7db5fd7e88d, on the integrated tree e3262bbe509b52bca9854ae60f01b7db5fd7e88d (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change fast-state-commands; branch change/fast-state-commands; tip at entry e4d44f62ebb1ba08348cf9e0632d9bfee6f67892. Delivery commit accepted: 3a018558cb6ac76489612a628eb0aa9ecd3881ac (review.delivery entry 34). Default tip read for the practice archive: f422a66caa4403da365ba78c7e803645c2f6f2d8; for the last pre-integration check: f422a66caa4403da365ba78c7e803645c2f6f2d8.
+
+## Practice archive and corrections
+Practice archive: passed at e4d44f62ebb1ba08348cf9e0632d9bfee6f67892 on the default f422a66caa4403da365ba78c7e803645c2f6f2d8; archive path openspec/changes/archive/2026-12-01-fast-state-commands; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/fast-state-commands/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-fast-state-commands. Synchronized specs: none (the change has no spec deltas; the archive reported specs updated: false); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree e3262bbe509b52bca9854ae60f01b7db5fd7e88d (default declaration: pass). Integrated tree e3262bbe509b52bca9854ae60f01b7db5fd7e88d (checked tree e3262bbe509b52bca9854ae60f01b7db5fd7e88d): pre-integration check: reused from e3262bbe509b52bca9854ae60f01b7db5fd7e88d, on the integrated tree e3262bbe509b52bca9854ae60f01b7db5fd7e88d (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at f422a66caa4403da365ba78c7e803645c2f6f2d8; mode: publishing.
+
+## Success measures
+1. Success 1 (elapsed time, cost and owner steps per change trend down while findings and rework do not rise): pending. Real use shows it across the changes after this one, read from the measurement report at the next changes' completions; this change's own timings are in its evidence/timings.md.
+2. Success 2 (the owner uses v2 to improve v2 and reports the work easier to follow and approve): pending. Read from the owner's reports in later changes of the sequence.
+
+## Recovery
+Not applicable.
