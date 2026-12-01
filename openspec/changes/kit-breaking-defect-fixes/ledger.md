@@ -1341,3 +1341,66 @@ The 8.2 result is reused, not rerun, since no code changed after it.
 
 ## Verification
 pass: the entry's claims agree with entries 25 and 27.
+
+---
+
+# 29 · review · review.delivery / pending
+
+entry: 29
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: delivery commit 6e44b3b32 against plan commit da8ab9f90
+purpose: independent review of the first complete delivery
+authority: owner, 2026-12-01: "Approve"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: isolated delivery review: 11 open findings (trial merge misses the staged delivery; loose waiver reader; background-check failure handling; primary-checkout follow-up drafts skipped; reset anchor; task 8.4 recorded as pass; stale proposal and sequence wording)
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v2 at 6e44b3b32; evidence entries 7-28
+
+## Coverage and rigor
+Coverage new: this is the first review of the complete delivery, so the whole delivery is in scope. Rigor Focused: seven bounded kit defects in known code, each with direct check cases. The main risks are the background check process (`check-background.mjs`), the trial merge at `tasks done`, and changes to the session and hand-off code. All of them can be reversed. This review opens a new count (round 1) for the delivery.
+reviewed commit: 6e44b3b32f0b89342d38f066be6bf44dff47ff40
+baseline: da8ab9f90fd74e545a4cabc03e933cc0827aff1b (the plan commit that plan passed reviewed)
+
+## Isolation
+Isolated in review.worker (the first delivery review, rigor Focused). Selection source: role and tier through model-roles (stage-1-change-review key). Selected and requested pair: claude-bridge/claude-opus-5-5 medium; actual pair as reported by the session start: claude-bridge/claude-opus-5-5 medium, not independently observed otherwise. Reviewer session f8ed55ff-7316-44d7-9b72-fa16bfb28d9f, packet 2; post-check: repository unchanged. Validation report: one format problem (result line 13, the reviewer's limitations, names no step). Decision: usable, with that format problem as a limitation; line 13 is carried into Limitations below. Containment: read-only by provider configuration plus post-check, not a sandbox; reads outside the checkout are detected after the fact only. The presiding session did not execute the delivery (executor c8167c6b did).
+
+## Lines
+### review-delivery · tasks, design decisions and code at 6e44b3b32
+of: change › tasks v2; evidence entries 7-28
+- **Step and product**: review-delivery, the delivered code and cases at 6e44b3b32.
+- **Reference**: tasks.md, design decisions 1-7, drafts/framework-edits.md.
+- **Result**: open. Decisions 1, 5, 6 and 7 are implemented as designed; no spec delta, as the design states. Five findings follow (reviewer result items 2-7):
+  1. Trial merge tests HEAD, not the delivery (task 4.1, decision 4): `action.mjs:347` runs `git merge-tree --write-tree --name-only <default> HEAD` while the delivery is still staged, so a clash in staged files is never seen; the check-execute group 21 case commits the clashing file first. Confidence high. Remedy: merge against a commit made from the index (`git write-tree` with `integratedTree` from `lib/integrated-tree.mjs`), and add a staged-only clash case. Surface: `action.mjs` `defaultConflictCheck`, check-execute group 21.
+  2. Primary-checkout follow-up drafts skipped (task 2.4, decision 2): `complete-route.mjs:64` calls `prepare({repo: wt, forChange})`; `route.mjs:79` sends other checkouts' drafts to `others` before the `forChange` match, with no warning. The case at `check-complete.mjs:1791-1804` uses the worktree. Confidence high. Remedy: match `forChange` across every checkout `listDrafts` returns, or warn for each skipped draft; add a case with the draft in the primary checkout. Surface: `lib/route.mjs` `prepare`, check-complete group 22.
+  3. Loose waiver reader (task 2.3): `checkWaiver` (`complete-steps.mjs:300-304`) accepts any acceptance body naming the pre-integration check and matching `\bwaive[rd]\b`, so "No waiver was recorded" (the kit's example acceptance) turns a failed gate row into `waived`. Confidence high on behaviour. Remedy: read only a structured `pre-integration check: waived` line with the owner's quoted words; add a negated-mention case. Surface: `checkWaiver` and its three callers, check-complete group 27.
+  4. Background check failure handling (tasks 3.1, 2.2): (i) a checker that exits without JSON restarts on every call and reports `running` forever; (ii) a finished failure loses its log path, so the blocker line wrongly says no log file; (iii) a stored fail is returned for the same tree with no retry (as planned; risk only). Confidence high for (ii), medium for (i). Remedy: dead pid with unparsable log returns `invalid` with the log tail; attach the log to the result; stderr to its own file. Surface: `lib/check-background.mjs`, `lib/rehearsal.mjs`, `lib/complete-steps.mjs`.
+  5. Reset anchor differs from task 1.2: `countedDispositions` (`ledger.mjs:101-104`) opens the count at the first `review.delivery` entry ever, not the first after the latest passed plan review; after a plan approved as effectively new the misfire returns. The older unquoted `new count: first review…` line (`dispose.mjs:23`) is now redundant. Confidence medium; no case covers it. Remedy: anchor after the latest passing plan review not raised by a delivery finding; add a case. Surface: `lib/ledger.mjs`, `lib/dispose.mjs`, check-complete group 17.
+
+### documents-match-plan · framework edits, template, config and proposal
+of: drafts/framework-edits.md; change › tasks v2
+- **Step and product**: documents-match-plan, `framework.md` Edits 1-7, `templates/idea/sequence.md`, `openspec/config.yaml`, trace tables, `proposal.md`, at 6e44b3b32.
+- **Reference**: the drafted edits and the design's Documentation section.
+- **Result**: open. Edits 1-7 are delivered; Edit 7(a) is shortened with its reason recorded in evidence entry 21 (meaning unchanged). Two findings (reviewer items 9 and 10):
+  1. Edit 3 (`framework.md:789`) says the trial merge is of the delivery, and Edit 4 (`framework.md:969`) says a fail stops by the blocked route with its blocker entry; neither is true of the code (findings 1 and 4 of review-delivery). Remedy: fix the code so the text holds.
+  2. `proposal.md` What Changes bullet 4 still says main is merged into the branch before delivery tests; design decision 4 as approved rejects that. Remedy: reword to the trial merge. Confidence high.
+
+### outcome-evidenced · done items and task proofs
+of: evidence entries 26-28; idea › intent v3; idea › sequence v5
+- **Step and product**: outcome-evidenced, evidence for done items 3, 5 and 6 and task 8.4.
+- **Reference**: the intent's done items, task proofs, sequence version 5 item 3.
+- **Result**: open. Done item 6 and done item 3 (in part) are supported within tested conditions; done item 5 is weakened by the waiver finding and qualified by the trial-merge finding. Done items 1, 2, 4, 7, 8 correctly not claimed; the owner-observed scenario is pending. `lib/check-background.mjs` and check group 27 are necessary complexity. Two findings (reviewer items 7 and 12):
+  1. Task 8.4 recorded as pass while its proof was not met: evidence entries 27 and 28 report the first `ready-to-archive` call at 11.5-11.7 s against "under 10 s" yet record Verification pass (rule evidence.skipped-checks). Remedy: record it as not met, with the bounded result (about 11.6 s first call, 335 s check) and follow-up `2026-12-01-completion-link-scan-slow`, for the owner to accept or waive.
+  2. Sequence version 5 item 3 says main is brought into a change before delivery tests; the approved delivery never merges main. No record says whether delivery changed the sequence. Remedy: record the outdated wording for the next sequence revision.
+
+## Limitations
+The reviewer had no git access: the diff da8ab9f90..6e44b3b32 was not read directly (files at the checkout were compared with the plan), the `ideas` branch (follow-up notes, sequence entry) was not read directly, and the `check-limits.json` change was not confirmed. No commands or tests ran in the review; `roadmap.relationship` was not printed by the reviewer. Per-test criteria of docs/testing.md were not applied case by case. `lib/practice-store.mjs`, `lib/integration-check.mjs` and `check-records.mjs` were not traced line by line. Full reviewer result: dispatch result file of reviewer session f8ed55ff (not committed).
