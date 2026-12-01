@@ -1,0 +1,80 @@
+# Design
+
+## Context
+
+Sequence item 7 of idea `action-framework`, sequence version 9 (`ideas/action-framework/idea.md` entry 9, `ideas` commit 1759559d9). Research: entry 15 (sites 19 and 20), entry 21 (candidate lists), entry 23 (status of the open items on main at c37ca2252, with the smallest fix for each), entry 25 (rank: change 7a). Items 3 and 4 removed owner-word matching from stops; this change removes the remaining word and copied-value checks in review and readiness.
+
+Follow-ups taken: [2026-12-01-delivery-passed-without-reviewed-commit](../../../follow-ups/2026-12-01-delivery-passed-without-reviewed-commit.md) (decision 2), [2026-12-01-review-baseline-from-unassessed-entry](../../../follow-ups/2026-12-01-review-baseline-from-unassessed-entry.md) (decision 3), [2026-12-01-unplaced-word-matching-sites](../../../follow-ups/2026-12-01-unplaced-word-matching-sites.md) (decisions 4 and 5), [2026-12-01-review-pair-not-checked](../../../follow-ups/2026-12-01-review-pair-not-checked.md) (decision 6), [2026-12-01-proof-fix-needs-owner](../../../follow-ups/2026-12-01-proof-fix-needs-owner.md) (decision 7). The follow-up files are on the `ideas` branch.
+
+Specification impact: none
+
+No accepted requirement in `openspec/specs/` states these checks, the review baseline, the planning-only line or the review pair; the change touches the kit's command contracts, rule text and templates only. Every accepted behaviour contract is preserved, and every approval point stays.
+
+## Goals / Non-Goals
+
+Goals: no review or readiness decision rests on wording or on a value the agent may leave out; the delivery review and completion run without a redone step; an owner-named review model is used; fixing a broken proof item needs no owner question.
+
+Non-Goals: records written by commands (item 8); fewer mechanical steps, including `change.complete` chaining (item 9); session hygiene (item 5); card size (item 11); removing any approval point, isolated review or record; a live model test.
+
+## Decisions
+
+### 1. One reader of the reviewed commit
+A single function in the shared record library reads `reviewed commit: <sha>` from an entry's Coverage and rigor section. `complete.mjs`, `execute.mjs`, `git-changes.mjs`, `readiness.mjs` and `dispatch.mjs` call it; their copies go. Readiness, which today reads the whole body, reads the section like the others.
+
+### 2. Delivery passed checks its reviewed commit
+The route `review.delivery/delivery passed` refuses, retry-safe, a drafted review entry whose reviewed commit is missing or is not the delivery commit (the last `tasks done` commit), naming the line to write; nothing is committed. It is the counterpart of `reviewedPlanRefusal`. `record-header` already writes the line when the body is given; the refusal covers an entry written another way. Rejected: leaving the check to `change.complete`, which is where the redone step came from.
+
+### 3. Baseline from an assessing review
+`reviewBaseline` takes, for a correction, the latest `review.delivery` review entry that has a line for at least one of that action's review steps; an entry with only incoming items or owner feedback is skipped, and if none assessed, the first-delivery baseline applies. The output names the entry used. Rejected: only passed entries (a corrected or open review did assess the delivery).
+
+### 4. Check 4b reads a line, not wording
+A task whose proof can only be observed after a later step carries `Proof after: <action>`; check 4b refuses a task with that line, as today it refuses the matched wording. A task without it has its proof at the task, so most tasks write nothing more (owner, at the approval: the line only when a proof waits). The `LATER` patterns and the negation strip go. Trade-off, accepted: a planner who omits the line is caught by the plan review, not the command; the patterns already missed cases by their own comment.
+
+### 5. Planning only as a header property
+The origin entry carries `planning-only: <the owner's words, or none>` as a header property written by `record-header --planning-only`; the plan-passed route reads it with the record reader. The `Planning only:` body line and the two older forms go from the template and the reader. Origin entries of archived changes are not rewritten; the reader keeps reading the body line for a change whose origin predates this change.
+
+### 6. Review pair from the Execution direction
+`Review pair: <provider/model> <level>` in the design's Execution direction is read by the same parser as `Executor pair:` and passed by `reviewer-dispatch` for both gate reviews, before the role default; the Isolation section records it as an owner-named pair. Without the line, today's role selection holds. Review.planning's plan-faithful check (j) names the line beside the executor's.
+
+### 7. A replaced proof item is not a narrowed proof
+A `correct plan` disposition may name a replaced proof item as `` `old` → `new` `` in its Owner direction or a `Replaced proof:` line; check 6b accepts a removed item named there with a replacement present in the task, and refuses as today an item removed with no named replacement unless the owner's words name the removal. The plan review checks that the replacement proves the same claim. This removes no owner stop: a corrected proof that keeps the claim is a correction inside the approved meaning (`owner.authority`, "What an approval reaches"); a real narrowing still needs the owner.
+
+## Instruction and card surfaces
+
+Every edit to `framework.md` text and to a template is drafted in the plan as an exact before-and-after pair, so the owner sees each one, and the reviewer of the plan may return rewritten wording as its remedy for any of them (owner, at the approval). Surfaces: `change.write` (`write-plan`'s Execution direction and readiness checks 4b and 6b), `review.planning` (check (j), the plan-passed route's planning-only reading), `review.delivery` (the delivery-passed route), `change.propose` (the origin entry's planning-only property), the `review-baseline`, `reviewer-dispatch` and `record-header` contracts; templates `change/tasks.md`, `change-ledger/origin.md`, `change-ledger/review-disposition.md`. Not changed: the `AGENTS.md` rule block, every owner stop, every other card.
+
+## Files and state it may change
+
+`.openspec-kit/bin/lib/records.mjs` (or the record library that holds the shared reader), `bin/lib/complete.mjs`, `bin/lib/execute.mjs`, `bin/lib/git-changes.mjs`, `bin/lib/readiness.mjs`, `bin/lib/dispatch.mjs`, `bin/lib/change-start.mjs`, `bin/reviewer-dispatch.mjs`, `bin/action.mjs`, `bin/record-header` code, the matching `bin/check-*.mjs` cases; `.openspec-kit/framework.md` and the files the kit renders from it (cards, `.openspec-kit/trace/`); the three templates above; `.openspec-kit/docs/card-weight.md` and `bin/lib/budget.mjs` only if the edits pass a card limit, with the reason noted; `docs/` where a command's options are described; a change-level `model-roles.yaml` in this change folder; this change folder.
+
+## Documentation
+
+`framework.md` contracts for `plan-readiness`, `review-baseline`, `reviewer-dispatch` and `record-header`, the routes plan passed and delivery passed, and `change.write`'s Execution direction paragraph, updated in place; rendered copies regenerated.
+
+## Effect envelope
+
+- Editing, building, testing and recording inside the paths above, in this change's worktree on this host.
+- Test runs within the test-run budget of `docs/testing.md`: targeted checks.
+- No network use, no live model runs, no Windows host.
+- At completion, integration into the default branch and publication to this repository's GitHub remote through the kit's completion route, after the owner's yes there.
+
+## Risks / Trade-offs
+
+- A planner omits `Proof after:` on a waiting proof: caught by the plan review, not the command (decision 4).
+- The overlap with active change `kit-upgrade-and-release-bundle` is `framework.md` and the `.openspec-kit/bin/` folder; none of the code files above is in its changed set, so only `framework.md` is merged at integration, whichever lands second.
+- Old plans: tasks without `Proof after:` keep passing; an archived change's origin keeps its body line (decision 5).
+
+## Owner answers
+
+approval: answered: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed."
+no live model test in this change: answered: "ok proceed as recommended."
+`Proof after:` only on a task whose proof waits (not on every task): answered: "ok proceed as recommended."
+a replaced proof item named old → new passes check 6b; a removal with no replacement still needs the owner: answered: "ok proceed as recommended."
+models: planning Opus 5.5 medium, review Fable 5.2 low, execution Sonnet 5.5 medium: answered: "ok proceed as recommended."
+instruction and card surfaces shown as before and after, and the reviewer may rewrite them: answered: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed."
+
+## Self-check
+
+Checked against the list in `what-solution`: (a) each decision rests on research entries 23 and 25 and the code read on main at c37ca2252; (b) the simpler path, one change for all of item 7, was rejected at the sequence; nothing of items 8, 9 or 11 is taken; (c) overlap with `kit-upgrade-and-release-bundle` stated; no proposed ideas open; (d) done items 2 and 5 of the intent: 5 by the checks that every stop holds and 6b still refuses an unreplaced removal, 2 by the measurement report of the next change; (e) proof is the no-model tests for each decision; (f) one change; (g) envelope local, publication only at completion; (h) written for the owner.
+Uncertain: whether the edits push a card past its weight limit (allowed in Files, with the reason noted).
+Differs from the approval: decision 5 keeps reading the old body line for changes created before this one, which the stop did not mention; decision 3 states the "assessed" test the stop left open.
