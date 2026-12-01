@@ -233,6 +233,7 @@ test('check-ratchet: a raised check budget fails and names the entry; an added o
   assert.deepEqual(raisedCheckLimits({run: 600, groups: {'complete:12': 40, 'session:1': 5}}, base), ['run']);
   assert.deepEqual(raisedCheckLimits({run: 480, groups: {'complete:12': 40, 'session:1': 5, 'session:2': 500}}, base), []);
   assert.deepEqual(raisedCheckLimits({run: 300, groups: {'complete:12': 35}}, base), []);
+  assert.deepEqual(raisedCheckLimits({groups: {'complete:12': 40}}, base), ['run']);
   assert.deepEqual(rules({checkLimits: {run: 480, groups: {'complete:12': 45}}, baseCheckLimits: base}), ['.openspec-kit/bin/check-limits.json#complete:12:check-ratchet']);
   assert.deepEqual(rules({checkLimits: {run: 480, groups: {}}, baseCheckLimits: null}), ['null:ratchet-base-unresolved']);
 });

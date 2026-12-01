@@ -1853,3 +1853,130 @@ rework to change.execute, apart, resuming the executor that delivered (19bfa5b5)
 
 ## Limitations
 The fix is not yet run; the delivery review rechecks it in context.
+
+---
+
+# 37 · evidence · change.execute / pending
+
+entry: 37
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: bef04975-22b4-4979-8af8-b51f8154891a
+source: change ledger entry 36 line 'The full-run limit can be raised silently'; check-all.mjs, scripts/test-rules.mjs, tests/test-rules.test.mjs
+purpose: apply the routed finding and run the tests before the delivery commit
+authority: owner: "Continue, fix the run limit" (entry 36)
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: a missing full-run budget now fails the run and counts as raised; focused tests pass
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+check-all.mjs fails the run before anything starts when check-limits.json has no numeric `run` (no 450 s fallback), and `raisedCheckLimits` reports `run` when the merge base has a numeric `run` and the current list does not.
+
+## Command or observation
+- Edited `.openspec-kit/bin/check-all.mjs` (run-budget check beside the no-entry check; the 450 fallback removed), `scripts/test-rules.mjs` (`raisedCheckLimits`), and added one assertion for the removed `run` to the check-ratchet case in `tests/test-rules.test.mjs`.
+- `node --test tests/test-rules.test.mjs`
+- `node scripts/test-rules.mjs --check`
+- `node .openspec-kit/bin/check-all.mjs --list --changed` (the plan's `--list` needs `--changed`)
+- `OSGK_CHECK_ALL_LIMITS=<file with no run> node .openspec-kit/bin/check-all.mjs interface`
+
+## Result
+Passed: 31 of 31 tests pass; the static check passes; `--list --changed` loads and lists the checkers; the run with a list lacking `run` printed "FAIL the full run has no numeric `run` budget" and "nothing was run". No full run, as the finding's realization says. Supported within tested conditions.
+
+## Path or commit
+none beyond the three edited files, which the disposition (entry 36) names.
+
+## Limitation
+The full timed run was not repeated; the change is a refusal before any unit starts, so earlier timing evidence is unaffected. Exit status of the refusing run was not captured (the output was piped through tail); the message shows it stopped before running.
+
+## Verification
+pass: each command's result checked against the finding's realization and the requirement it serves.
+
+---
+
+# 38 · evidence · change.execute / pending
+
+entry: 38
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: bef04975-22b4-4979-8af8-b51f8154891a
+source: entry 36 review 35 line 2 (disposition entry 36, rework line 'The full-run limit can be raised silently')
+purpose: rework of task 4.2's delivered output for the routed line
+authority: owner: "Continue, fix the run limit" (entry 36)
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.2 reworked: a missing full-run budget is refused / counted as raised
+task: 4.2
+outcome: done
+
+## Number
+none
+
+## Claim
+check-all.mjs enforces the limits list: with no numeric `run` the full run fails before any unit starts, with no 450 s fallback.
+
+## Command or observation
+OSGK_CHECK_ALL_LIMITS=<list without run> node .openspec-kit/bin/check-all.mjs interface; node .openspec-kit/bin/check-all.mjs --list --changed
+
+## Result
+Passed: the run printed "FAIL the full run has no numeric `run` budget" and "nothing was run"; the runner still loads and lists checkers. Same run as the tests entry 37, which gives the edits. Supported within tested conditions.
+
+## Path or commit
+none beyond the files named in entry 37.
+
+## Limitation
+No full timed run was repeated.
+
+## Verification
+pass: the result matches the realization written in entry 36 for this line.
+
+---
+
+# 39 · evidence · change.execute / pending
+
+entry: 39
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: bef04975-22b4-4979-8af8-b51f8154891a
+source: entry 36 review 35 line 2 (disposition entry 36, rework line 'The full-run limit can be raised silently')
+purpose: rework of task 4.3's delivered output for the routed line
+authority: owner: "Continue, fix the run limit" (entry 36)
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.3 reworked: a missing full-run budget is refused / counted as raised
+task: 4.3
+outcome: done
+
+## Number
+none
+
+## Claim
+raisedCheckLimits reports `run` when the base has a numeric `run` and the current list has none.
+
+## Command or observation
+node --test tests/test-rules.test.mjs; node scripts/test-rules.mjs --check
+
+## Result
+Passed: the check-ratchet case gained one assertion for the removed `run`; 31 of 31 tests pass and the static check passes. Same run as the tests entry 37, which gives the edits. Supported within tested conditions.
+
+## Path or commit
+none beyond the files named in entry 37.
+
+## Limitation
+No full timed run was repeated.
+
+## Verification
+pass: the result matches the realization written in entry 36 for this line.

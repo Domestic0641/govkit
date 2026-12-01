@@ -72,7 +72,7 @@ try { LIMITS = JSON.parse(readFileSync(LIMITS_FILE, 'utf8')); } catch { /* repor
 const lowered = (ms, envName) => process.env[envName] === undefined ? ms : Math.min(ms, Number(process.env[envName]) * 1000);
 const unitBudget = key => LIMITS.groups?.[key];
 const unitLimitMs = key => lowered(unitBudget(key) * 2 * 1000, 'OSGK_CHECK_ALL_UNIT_LIMIT');
-let RUN_LIMIT_MS = lowered((LIMITS.run ?? 450) * 2 * 1000, 'OSGK_CHECK_ALL_RUN_LIMIT');
+let RUN_LIMIT_MS = lowered((typeof LIMITS.run === 'number' ? LIMITS.run : 0) * 2 * 1000, 'OSGK_CHECK_ALL_RUN_LIMIT');
 
 function readTimings() {
   try {
@@ -256,6 +256,11 @@ const units = selected.flatMap(unitsFor).sort((a, b) => {
 // A unit with no entry in the limits list fails the run before anything starts, naming it.
 {
   const noEntry = units.filter(u => typeof unitBudget(u.key) !== 'number');
+  if (typeof LIMITS.run !== 'number') {
+    console.log(`FAIL the full run has no numeric \`run\` budget in check-limits.json (${LIMITS_FILE})`);
+    console.log('check-all: the full-run budget is missing; nothing was run');
+    process.exit(1);
+  }
   if (noEntry.length) {
     for (const u of noEntry) console.log(`FAIL ${u.key} has no entry in check-limits.json (${LIMITS_FILE})`);
     console.log(`check-all: ${noEntry.length} unit(s) have no budget; nothing was run`);

@@ -94,13 +94,13 @@ const RE_NESTED = /['"]--test['"]|import\s*(?:[\w$]+\s*,\s*)?\{[^}]*\brun\b[^}]*
 const RE_CLONE = /\bgit\s+clone\b|['"]clone['"]/;
 
 // The kit's check limits list (.openspec-kit/bin/check-limits.json: {run, groups}) compared with its merge-base value: the
-// entries whose budget was raised, as `run` or the group's key. An entry added, lowered or removed is not raised. `base` is
+// entries whose budget was raised, as `run` or the group's key. An entry added or lowered is not raised; a removed `run` counts as raised (a group entry removed is not). `base` is
 // the parsed base list, or 'absent' when the base has no such file (the list is being added).
 export const CHECK_LIMITS_FILE = '.openspec-kit/bin/check-limits.json';
 export function raisedCheckLimits(current, base) {
   if (base === 'absent' || base === null || base === undefined) return [];
   const raised = [];
-  if (typeof base.run === 'number' && typeof current.run === 'number' && current.run > base.run) raised.push('run');
+  if (typeof base.run === 'number' && (typeof current.run !== 'number' || current.run > base.run)) raised.push('run');
   for (const [key, budget] of Object.entries(current.groups ?? {})) {
     const before = base.groups?.[key];
     if (typeof before === 'number' && budget > before) raised.push(key);
