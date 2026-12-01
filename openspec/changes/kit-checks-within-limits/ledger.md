@@ -1588,3 +1588,81 @@ of: change › design v2
 
 ## Limitations
 The batchable share is measured on one group (complete:22).
+
+---
+
+# 32 · review · review.planning / pending
+
+entry: 32
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: plan at 4f9ed3acf
+purpose: bounded review of the task 2.1 trigger correction
+authority: Ok and I noticed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: corrected plan passes; execute now, apart
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 30, 31; change › tasks v4
+
+## Coverage and rigor
+Bounded coverage, set by disposition 30: only task 2.1's trigger changed (entry 31). Rigor Verification: a one-sentence condition change whose measured result (entry 17) already exists; no code, proof command or task number changed. The planner checks its own plan in context. Round 4 of the count continued past the limit by the owner's words in disposition 30.
+baseline: 76d97643be48cb91320faed010c094c4ce1fca11
+reviewed commit: 4f9ed3acfb042b3f55b1a5d7151679bb613cc70b
+
+## Isolation
+none: a bounded correction reviewed in context (rule review.isolation). The presiding session did not execute the delivery.
+
+## Lines
+### objective-sound · intent unchanged
+of: idea › intent v1
+- **Step and product**: objective-sound at 4f9ed3acf.
+- **Reference**: the intent and idea summaries.
+- **Result**: pass. Not invalidated by the correction.
+
+### research-settled · research unchanged
+of: research report 16
+- **Step and product**: research-settled.
+- **Reference**: research reports; evidence entry 17.
+- **Result**: pass. Entry 17's git count supports the corrected trigger.
+
+### solution-follows · design Decision 2 (d)
+of: change › design v2
+- **Step and product**: solution-follows; design.md changed only by the owner-words line for task 2.1.
+- **Reference**: approval commit b4434b39f.
+- **Result**: pass. Decision 2 (d) already says batching only if still a hotspot; the batchable-share trigger is its faithful reading.
+
+### done-items-reached · task 2.1 proof
+of: change › tasks v4
+- **Step and product**: done-items-reached for task 2.1.
+- **Reference**: the intent's done items; check 6b proof keys.
+- **Result**: pass. All proof commands kept under stable task numbers.
+
+### plan-faithful · task 2.1 and Execution direction
+of: change › tasks v4; change › design v2
+- **Step and product**: plan-faithful (c), (j). The planner checks its own plan.
+- **Reference**: disposition 30.
+- **Result**: pass. The owner's words "Ok and I noticed" are quoted in design.md.
+
+### envelope-and-sequence · no new effects
+of: change › design v2
+- **Step and product**: envelope-and-sequence.
+- **Reference**: the approved envelope and item 2 of the sequence.
+- **Result**: pass. The no-change branch adds no effect.
+
+### execute-now-or-hold · execute now
+of: entries 30, 31
+- **Step and product**: execute-now-or-hold.
+- **Reference**: meaning approval b4434b39f and the owner's continuation in disposition 30.
+- **Result**: pass. Execute now, apart.
+
+## Limitations
+The batchable share is measured on one group (complete:22) only.
