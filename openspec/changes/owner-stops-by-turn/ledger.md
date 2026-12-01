@@ -1972,3 +1972,85 @@ No whole `--changed` run was clean in one go: `complete:27` failed in the last w
 
 ## Verification
 pass: each failing unit was rerun alone after the repairs and passes.
+
+---
+
+# 39 · review · review.delivery / pending
+
+entry: 39
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the delivery at ea3b99fd3 against the review baseline 3ad26d0a0
+purpose: The first review of the complete delivery against the plan
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: First delivery review, isolated (Fable 5.2 low): seven open findings (trace message, measurement of archived changes and idea versions, draft state on harness failure, evidence 28, task 10.4 run, start result line)
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks (ea3b99fd3); evidence entries 10–30, 34–38
+
+## Coverage and rigor
+Coverage new: this is the change's first complete delivery; no delivery review entry exists. Rigor Focused: the delivery rewrites the kit's owner-approval checks at about ten command sites (session close, branch release, planner replacement, launches, the local-only grant, the waiver) and some twenty framework passages, so a defect weakens an approval point; every edit follows one approved principle (an owner stop is a turn), each site has a named check case, and the change is reversible by revert. Entry 36 records that the whole changed-files run was not clean in one go (complete:27 under load), which this review reads as a claim to verify.
+reviewed commit: ea3b99fd355dbf22117044787f07e3cad15e1ce8
+baseline: 3ad26d0a0aaf70cfe5628b41b1265e9a2be424f5
+
+## Isolation
+Isolated: the first delivery review at rigor above Verification (rule review.isolation). The presiding planner session did not execute the delivery; executor aa08257e and the earlier executor c6824891 did.
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: role planner, tier default
+selected and requested pair: claude-bridge/claude-fable-5-2 low
+reported pair: pi-reviewer/claude-bridge/claude-fable-5-2 low
+validation: format problems: a line names no step: 11. **Limitations**
+
+## Lines
+The isolated reviewer's lines, from its result (saved by reviewer-dispatch at /tmp/osgk-session-1001/dispatch-owner-stops-by-turn/result.md); summarized here, each finding with its claim, evidence and remedy.
+
+### review-delivery · the delivery against tasks, design and evidence
+of: change › tasks (ea3b99fd3); change › design; evidence entries 10–28, 34–38
+- **Step and product**: review-delivery; the diff from 3ad26d0a0 to ea3b99fd3 and the worktree files.
+- **Reference**: tasks 1.1–10.5, design decisions 1, 2, 5 and 6, evidence entries.
+- **Result**: open. Pass on (b) and (j) (no spec delta, as the design states), on (c) and (e) for decisions 1, 2, 5 and 6 and tasks 1.1–8.1 (no approval point removed), and on (d), (f)–(i) and (k). Open on (a) and (c): findings 1 to 4 and 6 below. Follow-ups the delivery carries out, to settle with `osgk follow-up done`: `approve-covers-all-recommendations`, `close-on-plain-yes`, `launch-refusal-hidden-at-top`, `corrected-call-refused`; `name-first-not-codes` is delivered as rule text only (Edit 19).
+
+### documents-match-plan · framework.md, templates, trace tables, card-weight.md against the drafts
+of: change › drafts/framework-edits.md; framework.md and templates at ea3b99fd3
+- **Step and product**: documents-match-plan; Edits 1, 2, 6, 11, 13, 14(a), 16–20 read in `framework.md`; the acceptance and disposition templates; the four card-weight limits.
+- **Reference**: drafts/framework-edits.md, task 10.1's stale-phrase search.
+- **Result**: open: finding 7 below. The stale-phrase search finds only historical copies and the code message of finding 1.
+
+### outcome-evidenced · done items 3, 4 and 5
+of: idea › intent v3; evidence entries 28, 36–38
+- **Step and product**: outcome-evidenced; done items 3, 4 (names first) and 5 against their evidence.
+- **Reference**: intent v3's Definition of done; the design's waiver of the live check.
+- **Result**: open. Done 3 is recorded as waived for a live check and named for the owner's observation (entry 37), supported as code and rule text only. Done 5 is supported in code, but its evidence entry is unreliable (finding 5). The delivery changes done 1's instrument, the measurement report (findings 2 and 3). No sequence change; no overbuild beyond finding 7's small addition.
+
+### Finding 1 (review-delivery, c) · the trace refusal tells the agent to write a form the check now rejects
+- **Result**: open. `.openspec-kit/bin/action.mjs:612` (`trace-incomplete`) still says `Fill each with ... or "dropped, owner approved"`, which `DROPPED` in `bin/lib/trace-table.mjs` now rejects (task 9.1, Edit 17). Confirmed by the presiding session with grep. Confidence high. Remedy: say `dropped: "<the owner's words>"`, and assert it in `check-actions` group 14. Surface: the withdraw routes of `idea.intent` and `change.propose`.
+
+### Finding 2 (review-delivery, c; outcome-evidenced, d) · approval stops collapse for an archived change
+- **Result**: open. `entryTimesOf` in `bin/lib/measure.mjs` runs `git log --reverse -G '^entry: n$'` on the archive path without `--follow`, so each entry's first commit is the archive commit and the count falls to about one for every completed change (done 1's baseline is one). `check-measure` covers only an active change. Confidence medium-high (read, not run). Remedy: read entry times across the rename and add an archived-change case.
+
+### Finding 3 (review-delivery, c) · an idea's intent and sequence approvals are never counted
+- **Result**: open. `measure.mjs:92` uses `get(e, 'entry')`; `idea.md` entries carry `version: <n>`, so the search is `^entry: undefined$` and the entry is skipped. Confirmed by the presiding session at line 92. Confidence high. Remedy: use `numberOf` and search `^(entry|version): n$`, with a `check-measure` group 3 case.
+
+### Finding 4 (review-delivery, c; design risk 3) · a harness failure makes an open session's draft count as missing
+- **Result**: open. The default `sessionState` in `prepare` (`bin/lib/route.mjs`) maps a failed or timed-out `paseo inspect`, and any throw, to `missing`, so with the harness unreachable every other session's follow-up draft for the target is committed; it also reads `process.env`, not the route's `env`. Confidence medium. Remedy: `missing` only on a successful answer that lacks the session; otherwise leave the draft as "state unknown"; pass `env`.
+
+### Finding 5 (review-delivery, a; outcome-evidenced, a) · evidence entry 28 (task 10.2, done 5) does not match the delivery
+- **Result**: open. It names `owner-words-needed` for self-close (the code uses `self-close-unverified`), check-session group 15 for launches (task 6.1 names group 13), groups "35/33" for closing another session (the case is check-interface group 7 (c)), names stop 6 "from memory", and reran nothing. Confidence high. Remedy: a corrected evidence entry naming each stop's actual refusing case and code, from a run of those groups.
+
+### Finding 6 (review-delivery, a) · task 10.4 is ticked but its proof was not met
+- **Result**: open. The proof asks for one `--changed` run with no failure and every unit within its limit; entry 36 says "Not fully passed as one run". `complete:27` (the waiver group task 7.2 extended) failed at 63 s of 40 s and passed alone at 39.2 s; `complete:25` and `records:42` ran over. Load is not shown to be the cause. Confidence high on the record, medium on the cause. Remedy: one clean `--changed` run, or `complete:27` on an idle machine with its time; if it sits at the limit, trim the added cases or raise the limit with the reason.
+
+### Finding 7 (documents-match-plan; low) · the session start result line differs from Edit 13(c)
+- **Result**: open. `session.mjs:432` adds a fourth outcome, `result: exists, session not started` (confirmed by the presiding session), which the contract at `framework.md` about line 5292 does not list; with `--wait` the wait lines follow it, so it is not the last line. Confidence high. Remedy: add `exists` to the contract and print the result line after the wait lines.
+
+## Limitations
+The reviewer's result is usable: its one format problem is that it numbered its limitations as a line (11); they are recorded here. The reviewer ran nothing (no checker, `osgk` or git); every "passes" is a reading of code or an evidence entry's claim. Not read: the check-session diff hunks (groups 13, 15–23, 33, 35, 36); Edits 3–5, 7–10, 12, 14(b)(c) and 15 word for word; the trace-table rows; ledger entries 10–27 and 29–34 beyond their summaries; the ideas-branch follow-up files and sequence version 8. Not traced: change-branch routes reaching `prepare`; `session return --approval` from a worker (a worker's record has no owner turn, so such a start would be refused); whether the record validator requires the new `pre-integration-check` property on existing acceptance entries. Not reopened, by approved design (risks 1 and 4): with no ask outstanding, any earlier owner turn passes a stop, so done 5 rests mainly on agent conduct, whose live check the owner waived. The presiding session confirmed findings 1, 3 and 7 by grep and verified nothing else.
