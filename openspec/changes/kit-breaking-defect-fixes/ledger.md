@@ -3976,3 +3976,68 @@ The full declared pre-integration check is not run here; change.complete runs it
 
 ## Verification
 pass: the command ran once on the delivery's content and reported no failure.
+
+---
+
+# 71 · review · review.delivery / pending
+
+entry: 71
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the run block at delivery commit 4bb3564d4; executor a3b245ad's return; change model-roles.yaml at the branch tip; reviewer-dispatch and lib/model-roles.mjs in the governing kit
+purpose: start the delivery review the owner asked for, isolated on Fable 5.2 low
+authority: owner: "actually, send to fable low once execution is done for the change review."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: the owner's Fable-low delivery review cannot be dispatched: the change's model-roles layer gives Fable 5.2 medium and the plan says in context on Opus; owner feedback open
+subject: implementation
+coverage: effectively new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks; change › design; entries 61 to 70
+
+## Coverage and rigor
+Reviewed commit 4bb3564d4 (delivery), baseline 9307dd5c2 (the delivery review entry 41 read). Effectively new: the plan this delivers was reviewed at effectively new coverage on the owner's yes ("Let's do that.", entry 58), which carries forward to its first delivery review. Focused: the kit's own round, isolation and record mechanics; reversible. This is the first review of the delivery of the effectively-new plan.
+reviewed commit: 4bb3564d409cbee7350daeefd5c65bec529d510f
+
+## Isolation
+Not run. The owner asked for an isolated review on Fable low. The governing kit's `reviewer-dispatch` takes no pair option: it starts the reviewer on the pair that the model-roles layers give, and this change's layer at the branch tip sets claude-bridge/claude-fable-5-2 medium. A pair is never substituted (`sessions.launches`), so no reviewer was started. This session did not execute the delivery (executor a3b245ad did).
+
+## Lines
+### read-delivery · the delivery at 4bb3564d4
+of: change › tasks; entries 61 to 70
+- **Step and product**: the run block at 4bb3564d4: 34 of 34 tasks ticked, worktree clean, records only since the delivery commit.
+- **Reference**: the executor's return and its evidence entries 63 to 70.
+- **Result**: pass (read; the review steps are left to the isolated review below).
+
+### owner feedback · the delivery review on Fable low
+of: change › design (Execution direction); change › model-roles.yaml
+- **Step and product**: the owner's direction for this review, given after `plan passed` at 6a127bc22.
+- **Reference**: the owner's words: "actually, send to fable low once execution is done for the change review." The design's Execution direction and the change's model-roles.yaml say the delivery review runs in context on claude-bridge/claude-opus-5-5 medium.
+- **Result**: open. Claim: the plan carries an older direction than the owner's latest, and the dispatch cannot use the pair the owner named. Evidence: `model-roles.yaml` at 4bb3564d4 sets the planner default (which serves `stage-1-change-review`) to claude-fable-5-2 medium; `reviewer-dispatch` has no pair option. Confidence: high. Smallest remedy: set the change layer's planner default to claude-bridge/claude-fable-5-2 low and quote the owner's words in the design's Execution direction, then dispatch the isolated delivery review with `--owner-request` and those words. Affected surface: design.md Execution direction, model-roles.yaml.
+
+### review-delivery · the delivery against the plan
+of: change › tasks
+- **Step and product**: not run here.
+- **Reference**: the owner's request for an isolated review.
+- **Result**: pass (not assessed: left whole to the isolated review once the pair is set).
+
+### documents-match-plan · the delivered documents
+of: change › drafts
+- **Step and product**: not run here.
+- **Reference**: as above.
+- **Result**: pass (not assessed: left whole to the isolated review).
+
+### outcome-evidenced · done items 3 and 5
+of: idea › intent v3
+- **Step and product**: not run here.
+- **Reference**: as above.
+- **Result**: pass (not assessed: left whole to the isolated review).
+
+## Limitations
+None of the three review steps was assessed; they run in the isolated review. The executor reported raising three card byte limits in `.openspec-kit/docs/card-weight.md` without the owner's yes; that is for the isolated review to judge.
