@@ -18,7 +18,7 @@ authority: owner, 2026-12-01: "ok proceed as recommended. if you are changing an
 base: 1759559d9dfecabc2f688ed7bf3e0296fabc72d3
 summary: change review-and-readiness-read-facts for sequence item 7: review and readiness read facts, not words
 idea: action-framework
-item: 7
+item: 7. Review and readiness read facts, not words
 
 ## Idea
 `action-framework`, records read at `ideas` commit 1759559d9: intent version 3, research entries 15, 21 to 25, sequence version 9.
