@@ -10,7 +10,7 @@ The commands that read the state of ideas, changes and sessions are slow, and so
 - `cleanup list` runs inside the existing per-command Paseo cache, so it lists the host's sessions once and reads each session from Paseo's own store: about 3 s.
 - `session find` reads in full only the session record files that contain the kit's session entry, found with one text search: about 1.5 s.
 - Completion's link scan finds, with one `git grep`, the Markdown files that mention the change, and scans only those: about 0.05 s warm and under 2 s cold, with an unchanged result.
-- A sequence item may carry a `change: <name>` line naming a change that took the item up before origin entries existed; its status is derived from that change's archive, never written.
+- A sequence item may carry a `change: <name>` line naming a change that took the item up before origin entries existed (archived without a ledger, which the command checks); its status is derived from that change's archive, never written. The rule on sequence status and the sequence template say so, in place.
 
 ## Capabilities
 
@@ -20,10 +20,11 @@ None.
 
 ### Modified Capabilities
 
-None. The `sequence.item-status` fact and the sequence item template in `framework.md` gain the `change:` line; no accepted requirement in `openspec/specs/` changes.
+None. The rule `roadmap.relationship`, the `sequence.item-status` fact and the sequence template gain the `change:` line; no accepted requirement in `openspec/specs/` changes.
 
 ## Impact
 
 - `.openspec-kit/bin/lib/git-store.mjs`, `lib/state.mjs`, `lib/records.mjs`, `lib/cleanup-list.mjs`, `cleanup.mjs`, `lib/session-adapter.mjs` (the session record index), `lib/link-inventory.mjs`, and their check cases.
-- `.openspec-kit/framework.md`: the `sequence.item-status` fact and the sequence item template.
+- `.openspec-kit/framework.md`: the rule `roadmap.relationship`, the sequence entry's description and the `sequence.item-status` fact; `.openspec-kit/templates/idea/sequence.md`.
+- Temporary scratch clones and files under `/tmp` for the proofs, removed after use.
 - No effect outside this repository before completion.

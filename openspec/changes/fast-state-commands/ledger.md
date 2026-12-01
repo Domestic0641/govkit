@@ -325,3 +325,48 @@ revise meaning, to change.propose: lines 1, 3 and 6 change protected meaning (th
 
 ## Limitations
 Timings were not reproduced; the merge of owner-stops-by-turn was not rehearsed (it has not landed).
+
+---
+
+# 7 · review · change.propose / pending
+
+entry: 7
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition entry 6; proposal.md and design.md rewritten
+purpose: resolve the meaning lines routed to change.propose
+authority: owner at change.propose: "1 a) 2) opus low for planning, opus medium for review, sonnet medium for execution 3) i) 4) approve."
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: meaning corrected as the owner chose: review models, decision 4 amends roadmap.relationship in place, envelope line
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: corrected
+of: disposition 6
+
+## Coverage and rigor
+Bounded, Verification: the three lines disposition entry 6 routed here, against the rewritten proposal.md and design.md.
+
+## Isolation
+In context: a meaning correction re-entry (`review.isolation`).
+
+## Lines
+### incoming · review 5 line 1
+of: review 5 line 1
+- **Result**: applied: the owner chose "opus low for planning, opus medium for review, sonnet medium for execution"; design "Order and models" and "Execution direction" record it and name the difference from the idea's default review pair.
+
+### incoming · review 5 line 3
+of: review 5 line 3
+- **Result**: applied: the owner chose option (i), "i)"; decision 4 amends the rule `roadmap.relationship` and the sequence template's Items paragraph in place, limited to a change archived without a ledger; the envelope gains the scratch-clone line ("approve."). Files, Documentation and the proposal name the template.
+
+### incoming · review 5 line 6
+of: review 5 line 6
+- **Result**: applied: the same envelope line as review 5 line 3.
+
+## Limitations
+The exact wording of the exception clauses is drafted at change.write (drafts/framework-edits.md); review 5 lines 4 and 5 wait for change.write.
