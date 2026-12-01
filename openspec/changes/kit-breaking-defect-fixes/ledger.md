@@ -3431,3 +3431,53 @@ revise meaning → change.propose, the earliest layer any accepted line reaches 
 
 ## Limitations
 The plan-level claims were checked by reading tasks.md, the drafts and the cited code, not by running checks. Review 58 line 2's limitation (whether a harness writes other user-role messages that `isOwnerText` would count) stays unverified; it is not an open line.
+
+---
+
+# 60 · review · change.propose / pending
+
+entry: 60
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 59 lines for review 58 lines 10, 13, 15; proposal.md and design.md
+purpose: self-check of the meaning corrected for disposition 59, resolving the incoming lines
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: design fidelity fixes for disposition 59: sequence version 6, decision 4's scope, the in-context delivery review's basis, two later owner answers; meaning unchanged
+subject: proposal and design
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 59; change › proposal; change › design
+
+## Coverage and rigor
+Bounded: four fidelity edits to design.md under the meaning approved at e3cec98d8 ("I approve this"), as disposition 59 accepted. Focused rigor: the kit's own approval and review mechanics.
+
+## Isolation
+None: this is the proposing action's self-check. The plan correction follows at change.write; its plan review is a bounded correction review in context.
+
+## Lines
+### incoming · the delivery review's isolation goes beyond the owner's words
+of: review 58 line 13; disposition 59
+- **Result**: applied: Owner answers adds the delivery-review answer ("Actually, change review should happen with the planner profile, …") and the coverage answer ("Let's do that."); the Execution direction names entry 29 as the first delivery review (it said 41) and cites "with the planner profile" as the basis for the in-context delivery review. No owner question asked: disposition 59 narrowed the line.
+
+### incoming · the envelope and sequence item 3
+of: review 58 line 15; disposition 59
+- **Result**: applied: the Context names sequence version 6.
+
+### incoming · task 12.1 merges main, which design decision 4 rejects
+of: review 58 line 10; disposition 59
+- **Result**: applied (meaning part): decision 4 says its rejection concerns the kit's runtime at `tasks done` and points to the existing overlap sentence for this change's own merge of `main`. The task-level part waits for change.write.
+
+### meaning-fidelity · proposal and design against the approval
+of: change › proposal; change › design
+- **Result**: pass. proposal.md is unchanged. design.md changed only in the four places above and a Self-check note; decisions, envelope, file list, non-goals and the specification impact (none) are unchanged. `openspec validate` passes.
+
+## Limitations
+None.
