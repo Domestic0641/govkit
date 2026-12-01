@@ -1,0 +1,8 @@
+# This change's model-roles layer: the owner's direction "Opus low for planning , opus meidum for review and sonnet medium for execution".
+# reviewer-dispatch starts isolated reviewers under the planner role's default tier until this change fixes it, so the tier is Opus 5.5 medium here.
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
