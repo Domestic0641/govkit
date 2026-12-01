@@ -30,7 +30,7 @@ import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
 import {runStep, archiveState, prepareArchivedBlocked, acceptedYes, blockerCheck} from './lib/complete-steps.mjs';
 import {archivedRoute, notAcceptedCheck, completionDefault, isCompletionCommit, draftedCompletion, plannerRefs} from './lib/complete-route.mjs';
-import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
+import {admitDispose, disposeBlock, disposeCheck, openLines, recordComputed, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
 import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
@@ -49,14 +49,14 @@ import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
-import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
+import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf, setHeader, serializeRecord} from './lib/records.mjs';
 import {headerFromLabel} from './record.mjs';
 import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] [--owner-message-file <file>] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] [--continue "<owner\'s words>"] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
-const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--continue', '--reset', '--reason'];
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] [--owner-message-file <file>] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -133,7 +133,7 @@ export function start({action, slug, target: given = null, full = false, unit = 
   const heldIds = full ? [] : Object.keys(held.rules).filter(id => held.rules[id] === 'held' && doc.rules.some(r => r.id === id));
   const oi = openItems(repo, {action, slug, defaultRef: def.ref});
   // C6 D6: review.dispose's ledger.open-items is the open lines with their source kept apart and their records
-  const facts = {...factSlots(repo, {printed: printedFacts(doc, a).filter(f => !(dsp && f === 'ledger.open-items')), slug, env, defaultRef: def.ref}), ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp)} : {})};
+  const facts = {...factSlots(repo, {printed: printedFacts(doc, a).filter(f => !(dsp && f === 'ledger.open-items')), slug, env, defaultRef: def.ref}), ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {env, self: me.file})} : {})};
   // 7. the card
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), dec = decidedOptions(routes);
@@ -193,7 +193,7 @@ export function startChange({action, name, full = false, unit = null, owner = nu
   const oi = openItemsChange(repo, {action, name, wt: ad.wt, tip: ad.tip});
   const printed = printedFacts(doc, a);
   const facts = {...factSlots(ad.wt, {printed: printed.filter(f => !['plan.progress', 'review.coverage'].includes(f) && !(dsp && f === 'ledger.open-items')), slug: lin.idea, env, defaultRef: def.ref}),
-    ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {wt: ad.wt})} : {}),   // C6 D6   // the project's context read where the change's openspec/ is
+    ...(dsp ? {'ledger.open-items': disposeBlock(repo, dsp, {wt: ad.wt, env, self: me.file})} : {}),   // C6 D6   // the project's context read where the change's openspec/ is
     ...(printed.includes('plan.progress') ? {'plan.progress': planProgress(ad.wt, name, env)} : {}),
     ...(printed.includes('review.coverage') ? {'review.coverage': reviewCoverage(repo, ad.tip, name)} : {})};
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
@@ -372,13 +372,14 @@ export const RELAY_LAST = {
   'review.planning/hold': `${RELAY} The change is held at the owner's 'plan only'.`,
 };
 
+const roundText = dc => dc.round === null ? 'round none (not a correction route)' : dc.previous === null ? 'round 1 (no counted disposition)' : dc.round === 1 ? `round 1 (an owner turn since disposition ${dc.previous}: the count starts again)` : `round ${dc.round} (no owner turn since disposition ${dc.previous})`;
 // review.dispose's route side for a change (C6 D6). Before anything is committed: disposeCheck (no-disposition, reach-mismatch,
-// round-mismatch, round-limit; --continue recorded), rework's no-execution-approval, resume's raising action, then execution-stop
+// round-limit; the round and reach written), rework's no-execution-approval, resume's raising action, then execution-stop
 // for a route to the plan or earlier, this session's own unit recorded and never stopped. Returns {r, stopped, lines}.
-function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, launch, cont}) {
+function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, launch}) {
   const ol = openLines(place.primary, target), file = ledgerFile(wt, name);
   const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '';
-  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, continueWords: cont, ask, record: {file: me.file}});
+  const dc = disposeCheck({repo: place.primary, route: r.name, ledgerText: readFileOr(file), committedText: committedLedger(wt, name), ol, ask, self: me.file, env});
   if (!dc.ok) throw new Refusal(dc.message);
   if (r.name === 'rework') {
     let v = null; try { v = ledgerQuery(place.primary, 'execution-approval', {target, defaultRef: qualifiedDefault(place.primary).ref}).value; } catch { /* none */ }
@@ -388,8 +389,8 @@ function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, la
     if (!dc.raising) throw new Refusal(`no-raising-action (retry-safe): resume hands back to the action that raised the lines, and the drafted entry ${dc.number}'s of names no review or blocker entry of the change ledger with an action. Name them in of, then take the route again. Nothing was committed.`);
     r = {...r, to: dc.raising};
   }
-  if (dc.continued) recordContinue(file, dc.number, dc.continued);
-  const lines = [`review.dispose: disposition entry ${dc.number}, reach ${String(dc.entry && dc.entry.header.find(h => h.key === 'reach')?.value).trim()}, round ${dc.round}${dc.continued ? `, continued past the limit by the owner's words` : ''}.`];
+  recordComputed(file, dc.number, {round: dc.round, reach: dc.reach});
+  const lines = [`review.dispose: disposition entry ${dc.number}, reach ${dc.reach}, ${roundText(dc)}.`];
   let stopped = false;
   if (STOPS_EXECUTION.includes(r.name)) {
     const notMe = t => { const f = find(t); return {...f, sessions: (f.sessions ?? []).filter(s => s.reference !== me.reference)}; };
@@ -403,7 +404,7 @@ function disposeRoute({doc, r, name, target, place, wt, state, me, find, env, la
 
 // A change target's route (C4 D1, "The route side"): the label is `change <name>`; the route commits the change folder's files
 // in the worktree on change/<name> and nothing on ideas.
-function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where = null, cont = null}) {
+function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where = null}) {
   const name = label.target.slice(7), place = placement(cwd), target = label.target;
   const lin = lineageOf(place.primary, target), slug = lin.idea;
   const done = action === 'change.complete';
@@ -424,7 +425,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (done && r.name === 'blocked') { const bc = blockerCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   // C6 D6: review.dispose's routes: the disposition, the reach and the round; rework's execution approval; resume's raising action;
   // execution-stop before a route to the plan or earlier
-  const ds = action === 'review.dispose' ? disposeRoute({doc, r, name, target, place, wt: ad.wt, state, me, find, env, launch, cont}) : null;
+  const ds = action === 'review.dispose' ? disposeRoute({doc, r, name, target, place, wt: ad.wt, state, me, find, env, launch}) : null;
   if (ds) r = ds.r;
   const folded = exec ? applyFold(ad.wt, name) : null;   // C5 D3: the unit files fold into the change ledger in the route's commit
   let pc; try { pc = afterArchive ? prepareArchivedBlocked({wt: ad.wt, name, label, routeName: r.name}) : prepareChange({wt: ad.wt, name, label, routeName: r.name, all: exec || !!ds?.stopped}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
@@ -435,7 +436,8 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (checked?.refusal) throw new Refusal(checked.refusal);
   if (where === 'here') { const iso = isolatedPlanReview(ad.wt, name); if (iso) throw new Refusal(`simple-change-only (retry-safe): --where here runs execution in this planner session, which only a simple change may do (work.handed-on, "A simple change in one session"), and the plan's review entry records an isolated review (${iso}). Take --where apart. Nothing was committed.`); }
   const go = () => {
-    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
+    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset,
+      ledgers: ds ? {'change-ledger': draftedRouted(readFileOr(ledgerFile(ad.wt, name)), r.name)} : null});
     const out = []; let made = null;
     // C7a D9: the plan's routes and `tasks done` strip trailing whitespace from the change's Markdown they commit, and report each file
     const stripped = ['change.propose', 'change.write'].includes(action) || (action === 'change.execute' && r.name === 'tasks done') ? stripFiles(pc.files, name) : [];
@@ -496,7 +498,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -519,7 +521,6 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   // C5 D9: --where belongs to review.planning's plan passed, and is required there
   const pp = (action === 'review.planning' && r.name === 'plan passed') || (action === 'review.dispose' && r.name === 'rework');   // C6 D8: rework takes --where as plan passed does
   if (where !== null && !pp) throw new Refusal(`bad-option (retry-safe): --where belongs to review.planning's route "plan passed" and review.dispose's "rework", not ${action}'s "${r.name}". Nothing was committed.`);
-  if (cont !== null && (action !== 'review.dispose' || !String(cont).trim())) throw new Refusal(`bad-option (retry-safe): --continue "<owner's words>" belongs to a route of review.dispose, with the owner's words. Nothing was committed.`);
   if (pp && !['here', 'apart'].includes(where ?? '')) throw new Refusal(`missing-option (retry-safe): the route "${r.name}" needs --where here or --where apart${where ? `, not "${where}"` : ''}: here executes in this session (a simple change only), apart starts an executor session. Nothing was committed.`);
   // 1a. the card (D10, "A route waits for the whole card")
   const cc = cardCheck({reference: me.reference, action, slug, entries: recordEntries(me.file), place: me.file ?? undefined, env});
@@ -527,7 +528,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (isChange) {
     if (change !== null && change !== slug) throw new Refusal(`bad-option (retry-safe): this session's label is for change ${slug}; --change ${change} names another. Nothing was committed.`);
     let dec; try { dec = decide(r, decided); } catch (e) { throw new Refusal(e.message); }
-    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where, cont});
+    return routeChange({doc, action, a, routes, r, label, state, dec, me, find, cwd, env, ownerWords, reset, launch, beforeCommit, where});
   }
   const mw = action === 'change.propose' && r.name === 'meaning written';
   if (mw && !/^[a-z0-9][a-z0-9.-]*$/.test(change ?? '')) throw new Refusal(`needs-change (retry-safe): the route "meaning written" needs --change <name>, the change the owner approved. Nothing was committed.`);
@@ -555,7 +556,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       const done = [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`];
       let again;
       // Change Review round 1, F6: a refusal of the second pass leaves the fold committed; its "Nothing was committed" does not cover it
-      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cont, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true}); }
+      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true}); }
       catch (e) { if (e instanceof Refusal) throw new Refusal([...done, `the fold stands, committed; the findings route was then refused, and its "nothing was committed" does not cover the fold:`, e.message].join('\n'), e.exit); throw e; }
       return {...again, output: [...done, `the findings route is taken again:`, again.output].join('\n')};
     }
@@ -571,10 +572,10 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   // C6 D6: review.dispose for an idea: the disposition, the reach and the round, resume's raising action (no execution to stop)
   if (action === 'review.dispose') {
     const ask = doc.actions.find(x => x.id === 'review.dispose')?.steps.find(s => s.label === 'correction-reach')?.ask ?? '', file = join(repo, `ideas/${slug}/ledger.md`), ir0 = ideasRead(repo);
-    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), continueWords: cont, ask, record: {file: me.file}});
+    const dc = disposeCheck({repo, route: r.name, ledgerText: readFileOr(file), committedText: ir0 ? readAt(repo, ir0.ref, `ideas/${slug}/ledger.md`) ?? '' : '', ol: openLines(repo, `idea ${slug}`), ask, self: me.file, env});
     if (!dc.ok) throw new Refusal(dc.message);
     if (r.name === 'resume') { if (!dc.raising) throw new Refusal(`no-raising-action (retry-safe): resume hands back to the action that raised the lines, and the drafted entry ${dc.number}'s of names no review or blocker entry of the idea ledger with an action. Nothing was committed.`); r = {...r, to: dc.raising}; }
-    if (dc.continued) recordContinue(file, dc.number, dc.continued);
+    recordComputed(file, dc.number, {round: dc.round, reach: dc.reach});
   }
   let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
@@ -894,11 +895,21 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
 const NOT_WIRED = new Set();
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
 // owner-words-needed when an effectively new correction's words do not name the older planner session. Writes nothing.
-export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null}) {
+// The worktree ledger as settleRoute reads it: the drafted disposition still says `route: pending`, which the route fills in
+// when it commits, so it is read here with the route being taken.
+export function draftedRouted(text, routeName) {
+  if (!text) return text;
+  const rec = parseRecord(text), e = [...rec.entries].reverse().find(x => getH(x, 'kind') === 'review disposition');
+  if (e && getH(e, 'route') === 'pending') setHeader(e, 'route', routeName);
+  return serializeRecord(rec);
+}
+// `ledgers`: texts that replace the committed ones, as review.dispose passes the worktree ledger so that the drafted disposition
+// being routed, not the last committed one, settles where the target action runs.
+export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null, ledgers = null}) {
   if (r.kind === 'end') return {kind: 'end'};
   if (!ACTIONS.includes(r.to) || NOT_WIRED.has(`${action}/${r.name}`)) return {kind: 'not-built'};
   const b = doc.actions.find(x => x.id === r.to), f = find(target);
-  const ctx = contextOf(b.fields.Context, contextLedgers(repo, {slug, change}), {action: r.to, leadsTo: x => routeLeadsTo('review.dispose', x),
+  const ctx = contextOf(b.fields.Context, {...contextLedgers(repo, {slug, change}), ...(ledgers ?? {})}, {action: r.to, leadsTo: x => routeLeadsTo('review.dispose', x),
     used: key => f.sessions.some(s => s.profile === 'planner' && s.freshFor === key)});
   const planners = f.sessions.filter(s => s.profile === 'planner' && s.label?.target === target);
   const closed = planners.filter(s => s.reference !== f.planner && s.reference !== me.reference);
@@ -1026,7 +1037,7 @@ function mainNow(argv, env) {
   if (di >= 0) return doneCommand({action, rest, di, env});
   const ri = rest.indexOf('--route');
   if (ri >= 0) {
-    const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cont = null;
+    const decided = {}; let change = null, name = null, ownerWords = null, reset = null, to = null, entry = null, where = null;
     for (let i = 0; i < rest.length; i++) {
       const x = rest[i], v = rest[i + 1];
       if (x === '--route') { name = v; i++; }
@@ -1036,14 +1047,14 @@ function mainNow(argv, env) {
       else if (x === '--to') { to = v ?? null; i++; }
       else if (x === '--entry') { entry = v ?? null; i++; }
       else if (x === '--where') { where = v ?? ''; i++; }
-      else if (x === '--continue') { cont = v ?? ''; i++; }
+      else if (x === '--continue') throw new Refusal(`bad-option (retry-safe): --continue is removed: the owner's reply at the round limit is an owner turn; take the route again without it. Nothing was committed.`);
       else if (x === '--reset') { reset = {...(reset ?? {}), to: v}; i++; }
       else if (x === '--reason') { reset = {...(reset ?? {}), reason: v}; i++; }
       else throw new Refusal(`unexpected argument "${x}"${didYouMean(x, ROUTE_OPTIONS)}\n${USAGE}`, 2);
     }
     if (!name) throw new Refusal(`--route needs a route name\n${USAGE}`, 2);
     if (reset && !reset.to) throw new Refusal(`--reason goes with --reset fresh\n${USAGE}`, 2);
-    const r = route({action, routeName: name, decided, change, ownerWords, reset, to, entry, where, cont, env});
+    const r = route({action, routeName: name, decided, change, ownerWords, reset, to, entry, where, env});
     return {out: r.output, exit: r.exit};
   }
   const ui = rest.indexOf('--unit'), unit = ui >= 0 ? rest[ui + 1] ?? null : null;

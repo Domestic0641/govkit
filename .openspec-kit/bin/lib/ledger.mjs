@@ -5,6 +5,9 @@ import {catalogue, parseRecord, get, numberOf, body, sectionLines} from './recor
 import {git, readAt, listAt, childrenAt, branchTip, changeBranches, revParse, isAncestor, defaultRef} from './git-store.mjs';
 import {changeNames, loadChange, ideasRead, ideaSlugs} from './state.mjs';
 import {parseOf} from './view.mjs';
+import {primaryOf} from './project.mjs';
+import {ownerTurnsSince} from './session-adapter.mjs';
+import {join} from 'node:path';
 
 export const QUERIES = ['kind', 'rounds', 'next-finding', 'coverage', 'acceptance', 'execution-approval', 'open-items'];
 const refuse = m => { throw new Error(m); };
@@ -93,19 +96,24 @@ export function compare(repo, a, b) {
 }
 const latest = (repo, es) => es.length ? es.reduce((a, b) => compare(repo, a, b) >= 0 ? a : b) : null;
 const sorted = (repo, es) => [...es].sort((a, b) => compare(repo, a, b));
-// The review dispositions of the current round count (review.correction-routing, "The round count"): only a disposition that routes a
-// correction is a round (route `blocked` or `resume` keeps the round where it was), and the count opens at the first review of the
-// complete delivery (the first review.delivery review entry after the latest plan that passed or was held), so dispositions before it do not count. Owner direction opening a new
-// count is read by review.dispose's route check from the drafted entry, not here. Returns them in order.
+// The review dispositions that count as rounds (review.correction-routing, "The round count"): every committed review disposition
+// whose route is a correction route, in order. A disposition that routes `blocked`, `resume` or `findings` is not a round. Whether
+// the owner took a turn since the last one is read by `nextRound`, from the session records, never from the owner's words.
 export const CORRECTION_ROUTES = ['revise objective', 'more research', 'revise sequence', 'revise meaning', 'correct plan', 'rework'];
 export function countedDispositions(repo, all) {
-  // tasks 9.5 and 10.1: the count opens at the first delivery-gate review written after the latest plan-gate review that passed or held the
-  // plan with no delivery-gate review before it; a plan review entered for a delivery finding (a pass after a delivery review) does not move the anchor
-  const isPass = e => e.kind === 'review' && e.header.action === 'review.planning' && ['plan passed', 'hold'].includes(String(e.header.route ?? '').trim());
-  const delivery = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.delivery'));
-  const first = delivery[0] ?? null;
-  const planPass = sorted(repo, all.filter(e => isPass(e) && (!first || compare(repo, e, first) < 0))).at(-1) ?? null, from = first ?? planPass;
-  return sorted(repo, all.filter(e => e.kind === 'review disposition' && CORRECTION_ROUTES.includes(String(e.header.route ?? '').trim()) && (!from || compare(repo, from, e) < 0)));
+  return sorted(repo, all.filter(e => e.kind === 'review disposition' && CORRECTION_ROUTES.includes(String(e.header.route ?? '').trim())));
+}
+// The next correction round of a target: 1 when no disposition counted yet or the owner took a turn after the last counted one,
+// else the last one's round plus 1. `since` is the time of the commit that first added that disposition to its ledger file.
+export function nextRound(repo, target, all, {env = process.env, self = null} = {}) {
+  const previous = countedDispositions(repo, all).at(-1) ?? null;
+  if (!previous) return {round: 1, previous: null, since: null, turns: 0, readable: true, looked: null};
+  const first = (git(repo, ['log', '--reverse', '--format=%cI', '-G', `^entry: ${previous.number}$`, previous.commit, '--', previous.path], {soft: true}) ?? '').split('\n').find(Boolean) ?? null;
+  const top = primaryOf(repo), own = `${target.kind} ${target.name}`;
+  const places = [top, ...(target.kind === 'change' ? [join(top, '.osgk-worktrees', target.name)] : [])];
+  const t = first ? ownerTurnsSince({places, names: [own], self, since: first}, env) : {readable: false, turns: 0, looked: previous.path};
+  const was = Number((/^\s*(\d+)/.exec(String(previous.header.round ?? '')) ?? [])[1] ?? 0);
+  return {round: t.readable && t.turns > 0 ? 1 : was + 1, previous, since: first, turns: t.turns, readable: t.readable, looked: t.looked};
 }
 
 // ---- references in `--of`: an entry reference (D8's grammar) or a commit of 7 to 40 hex digits
@@ -143,7 +151,7 @@ const wordIn = (text, w) => new RegExp(`(^|[^\\w.-])${w.replace(/[.*+?^${}()|[\]
 const flat = e => ({ledger: e.ledger, path: e.path, commit: e.commit, source: e.source, number: e.number, kind: e.kind, header: e.header, body: e.body});
 
 // ---- the queries
-export function ledgerQuery(repo, query, {target: targetText, at, kind, of, entry, action, positional, ...opts} = {}) {
+export function ledgerQuery(repo, query, {target: targetText, at, kind, of, entry, action, positional, env = process.env, self = null, ...opts} = {}) {
   if (!QUERIES.includes(query)) refuse(`unknown query "${query}": use ${QUERIES.join(', ')}`);
   const target = resolveTarget(repo, targetText, opts), {ledgers, notes} = readLedgers(repo, target, {at, ...opts});
   const all = ledgers.flatMap(l => l.entries), own = all.filter(e => e.ledger === OWN[target.kind]);
@@ -156,10 +164,8 @@ export function ledgerQuery(repo, query, {target: targetText, at, kind, of, entr
     return {...out, kindName: kind, of: of ?? null, entries: sorted(repo, all.filter(e => e.kind === kind && (!of || matchesRef(e, of)))).map(flat)};
   }
   if (query === 'rounds') {
-    const e = countedDispositions(repo, all).at(-1);
-    if (!e) return {...out, round: 0, stoppedAtLimit: false, entry: null};
-    const v = e.header.round ?? '', n = v.match(/^\s*(\d+)/);
-    return {...out, round: n ? Number(n[1]) : null, stoppedAtLimit: /stopped at the limit:\s*yes/i.test(v), recorded: v, entry: flat(e)};
+    const r = nextRound(repo, target, all, {env, self});
+    return {...out, round: r.round, previous: r.previous ? flat(r.previous) : null, since: r.since, turns: r.turns, readable: r.readable, looked: r.looked};
   }
   if (query === 'next-finding') {
     const reviews = own.filter(e => e.kind === 'review'), e = entry !== undefined ? reviews.find(x => x.number === Number(entry)) : latest(repo, reviews);
@@ -210,7 +216,7 @@ export function renderResult(r) {
   const one = (name, e, extra = '') => [`${name}: ${e ? line(e) : 'none'}${extra}`];
   let body;
   if (r.query === 'kind') body = r.entries.length ? r.entries.map(line) : [`no ${r.kindName} entries${r.of ? ` for ${r.of}` : ''}.`];
-  else if (r.query === 'rounds') body = [`round ${r.round}${r.stoppedAtLimit ? ' (stopped at the limit)' : ''}${r.entry ? '' : ' (no review disposition entry)'}`, ...(r.entry ? [`  ${line(r.entry)}`] : [])];
+  else if (r.query === 'rounds') body = [r.previous ? `next round ${r.round}; previous counted disposition: entry ${r.previous.number} (round ${String(r.previous.header.round ?? '?').split(/\s/)[0]}), committed ${r.since ?? 'unknown'}; owner turns since: ${r.turns}${r.readable ? '' : ' (no session record readable)'}` : 'next round 1 (no counted disposition)', ...(r.previous ? [`  ${line(r.previous)}`] : [])];
   else if (r.query === 'next-finding') body = [`next finding: ${r.next} (${r.lines} lines)`, ...(r.entry ? [`  ${line(r.entry)}`] : [])];
   else if (r.query === 'coverage') body = [`coverage: ${r.coverage}`, `  ${line(r.entry)}`];
   else if (r.query === 'acceptance') body = [...one('latest acceptance', r.entry), ...(r.results ? ['  results:', ...r.results.split('\n').map(l => `    ${l}`)] : [])];

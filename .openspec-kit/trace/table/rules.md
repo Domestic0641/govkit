@@ -106,7 +106,6 @@ Unchanged, and `pasted` as at the base: steps of five later actions cite it. Exa
 
 | New text | Why | Source |
 |---|---|---|
-| "In `review.dispose` the disposition entry's `authority` line quotes the words its Owner direction section quotes." | `review.dispose`'s entry is named beside the asking action's, so the line is not read as binding only on the action that asked (D3) | change `cutover-proof`, design D1 and D3 |
 | "When an action that does handed-on work runs in the target's planner session (`work.handed-on`, "Here or apart"), that session still talks with the owner as the planner. … The action gains no stop: a decision that only the owner can make goes back with its result, and the calling action asks it at its own stop or takes the blocked route." | In the same context the session that does the work is the session the owner works in, so "a worker never asks the owner" needs its exception said | owner, 2026-11-20; example D, reading 2 |
 
 ## sessions.launches
@@ -394,6 +393,7 @@ The paragraph "Exact overrides" is split off as the fetched rule `owner.override
 | New text | Why | Source |
 |---|---|---|
 | "When the owner tells you to skip or waive a required check, record or step, print `./osgk rule owner.overrides` before you act on it." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
+| "The kit checks only that the owner took a turn, never what they wrote; what their words mean is your judgment, recorded in the entry." | The kit never reads what the owner wrote; that is the agent's judgment | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 ## owner.clear-communication
 
@@ -429,6 +429,10 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 4.3 | rule · kept |  |  |
 | 5.1 | rule · restored | Words put back from before M1: "and consequence … or self-contained … that is observable". | finding R2-42 of the independent reading (session 2) |
 | 6.1–7.1 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Before changing such content, find every other place that states it, in documents and code, and make each a link, a copy that names the source, or remove it." | A copy of a rule in code or another document is changed with it | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 ## owner.overrides
 
@@ -591,7 +595,9 @@ Unchanged, and `pasted` as at the base. A failed attempt is an event, but it is 
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–9.2 | rule · kept |  |  |
+| 1.1–1.2 | rule · kept |  |  |
+| 1.3 | rule · shortened | The clause that gave the round limit is now a link to `review.correction-routing`. | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| 2.1–9.2 | rule · kept |  |  |
 
 ## docs.quality
 
@@ -650,14 +656,22 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 2.3–6.1 | rule · kept |  |  |
 | 6.2 | rule · restored | Words put back from before M1: "A change-local correction corrects only the change's own surfaces and keeps its origin.". | finding R2-31 of the independent reading (session 2) |
 | 7.1 | rule · restored | Words put back from before M1: "when there is one". | finding R2-30 of the independent reading (session 2) |
-| 7.2–15.4 | rule · kept |  |  |
-| 15.5 | rule · shortened | The sentence is whole, with the command's counting added after "starts a new count": the count opens at the first review of the delivery without a line in the disposition entry. | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
-| 16.1–16.2 | rule · kept |  |  |
+| 7.2–14.2 | rule · kept |  |  |
+| 15.1–15.4 | rule · shortened | The paragraph "The round count" is rewritten: the kit counts the rounds and an owner turn, not the owner's words, starts again at 1 | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| 15.5 | rule · shortened | The paragraph is rewritten: the kit counts the rounds and any owner turn starts again at 1 | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| 16.1–16.2 | rule · shortened | The paragraph "The limit stops for the owner" is rewritten: the limit applies only to a route that corrects, and the reply is an owner turn | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 | New text | Why | Source |
 |---|---|---|
-| "without any line in the disposition entry: the command counts from it" | The count opens at the first review of the delivery by itself, so the entry needs no `new count:` line for it | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
-| "A disposition taken by `blocked` or `resume` routes no correction and is not a round." | Only a disposition that routes a correction is a round | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
+| "Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "The kit counts the rounds and writes each disposition's round; no agent counts or types it." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "The first counted disposition after a review is round 1, each next one adds 1, and any owner turn since the previous counted disposition starts again at 1, whatever the owner wrote and wherever the target is in its lifecycle." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "An owner turn is a message the owner wrote in the session that takes the route or in a session of the target; a message the kit sends or relays is not one." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "The count runs across both ledgers, baselines and sessions." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "The first correction and one return run unattended." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "On the third round, `review.dispose` routes nothing and stops for the owner; the limit applies only to a route that corrects, and `blocked` and `resume` are never refused for it." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "The owner's reply is an owner turn, so the route taken again starts at round 1." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "When the record of the session taking the route cannot be read, the route says so and names the file it looked for, a blocked cause for the owner." | The kit writes the round and the owner's turn starts again at 1; the limit stops a correcting route | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 ## recovery.mechanical-resolution
 

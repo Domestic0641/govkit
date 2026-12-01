@@ -20,16 +20,13 @@ date: 2026-11-24
 session: driver
 source: staged by the C5 test driver
 purpose: stage a routed plan correction (run b-r1)
-authority: none needed
+authority: the Owner direction section of this entry
 base: c7aa6ed77e22d129725d9c33ae565edac95310fa
 summary: 1 line routed to change.write
 of: review 2 line 1
 reach: plan
 coverage: bounded
-round: 1 of the current count; stopped at the limit: no
-
-## Round
-Round 1, opened by review entry 2. Staged by the C5 test driver.
+round: 1
 
 ## Lines
 
@@ -41,6 +38,10 @@ of: review 2 line 1
 - **Class and reach**: plan; plan; change.write
 - **Affected surfaces and authority**: within the recorded approval; no owner question.
 - **Sequence impact**: none.
+
+## Owner direction
+
+none
 
 ## Route
 correct plan, to change.write: the earliest layer the lines reach. Bounded coverage. No live execution was stopped.

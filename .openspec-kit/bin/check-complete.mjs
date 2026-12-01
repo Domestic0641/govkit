@@ -1156,7 +1156,7 @@ const DF = deliveredFixtures(TMP), A = await kmod('bin/lib/session-adapter.mjs')
 // Groups 15 and 16: a delivered change with a review.delivery
 // review entry holding one open line; a planner session labelled review.dispose (with a unit in its state when `unit`).
 const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.', ownerText = 'none', authority = 'none needed'}) =>
-  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
+  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\n${reach === null ? '' : `reach: ${reach}\n`}coverage: ${coverage}\n${round === null ? '' : `round: ${round}\n`}`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
 const OPEN_REVIEW = (name, n, reviewed) => DF.REVIEW(name, n, 'review.delivery', 'findings', reviewed, '').replace('subject: specs and tasks', 'subject: implementation').replace('result: pass', 'result: findings')
   .replace('## Lines\n', '## Lines\n\n### the wording is wrong\nof: change › tasks v1\n- **Step and product**: the README\n- **Reference**: task 1.3\n- **Result**: open: the README wording differs; evidence: a.txt; smallest remedy: reword it\n');
 const ids3 = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
@@ -1180,15 +1180,12 @@ await group(15, 'review.dispose: the start, no-disposition, the reach, the round
   let x = disposeFx(), r = dstart(x), card = r.error ? '' : DF.cardOf(x.s);
   expect(p, !r.error && /open lines addressed to review\.dispose for change alpha \(1\), by source:\nreview findings \(1\):\n- change-ledger entry 6 [^\n]*line 1, review\.delivery: the wording is wrong/.test(card) && /owner feedback written as a line \(0\)/.test(card)
     && /the records they concern:/.test(card) && /the approvals: origin entry 1/.test(card) && /ledger-query rounds:/.test(card) && /ledger-query execution-approval:/.test(card), `the start: ${r.error ?? card.slice(0, 600)}`);
-  // no-disposition; then reach-mismatch; then round-mismatch: each refused, nothing committed
+  // no-disposition: refused, nothing committed (the reach and the round are the route's, never read from the draft)
   let t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
   expect(p, /^no-disposition \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `no-disposition: ${r.error ?? r.output}`);
-  draft(x, {route: 'rework', reach: 'delivery'}); r = dgo(x, 'correct plan');
-  expect(p, /^reach-mismatch \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `reach-mismatch: ${r.error ?? r.output}`);
-  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 1 of/, '$1round: 2 of')); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round-mismatch: ${r.error ?? r.output}`);
+  draft(x, {route: 'rework', reach: 'delivery'});
   // rework needs --where; with it, one commit with its trailers and the handoff to change.execute here, the line pasted as an open item
-  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 2 of/, '$1round: 1 of')); r = dgo(x, 'rework');
+  r = dgo(x, 'rework');
   expect(p, /^missing-option \(retry-safe\): the route "rework" needs/.test(r.error ?? ''), `rework without --where: ${r.error ?? r.output}`);
   r = dgo(x, 'rework', {where: 'here'});
   const m = r.commit ? G(x.fx.wt, ['log', '-1', '--format=%B', r.commit]) : '';
@@ -1223,126 +1220,83 @@ await group(15, 'review.dispose: the start, no-disposition, the reach, the round
   { const started = []; x = disposeFx(); dstart(x); draft(x, {route: 'rework', reach: 'delivery'});
     r = dgo(x, 'rework', {where: 'apart', launch: {doReturn: () => ({result: 'delivered'}), startRun: (...a) => { started.push(a); return {r: {result: 'started', agent: 'ex-1'}}; }, close: () => ({ok: true})}});
     expect(p, r.commit && /\nOsgk-Route: rework\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && started.length === 1 && /session start --profile executor --target "change alpha" --action change\.execute/.test(r.output) && /change\.execute continues in the executor session/.test(r.output), `rework --where apart: ${started.length} ${r.error ?? r.output?.slice(-700)}`); }
-  // --continue belongs to review.dispose
-  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cont: 'go on', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
-  expect(p, /^bad-option|label-elsewhere/.test(r.error ?? ''), `--continue elsewhere: ${r.error ?? r.output}`);
+  // --continue is removed: told so, nothing committed
+  r = (() => { try { return AC.main(['review.dispose', '--route', 'rework', '--continue', 'go on'], x.s.env); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option \(retry-safe\): --continue is removed: the owner's reply at the round limit is an owner turn/.test(r.error ?? ''), `--continue is removed: ${r.error ?? r.output}`);
   return p;
 });
 
-// Group 17: the round cases (Automated Evidence 6): a new count after owner feedback, the third
-// unattended round, the same finding returning, and --continue continuing the same count.
-await group(17, 'review.dispose round count: owner direction opens a new count; the third unattended round and a returning finding stop; --continue continues the count', async () => {
-  const p = [];
-  // two earlier dispositions of the count (rounds 1 and 2), committed, each naming a review line; then a new open line
-  const withRounds = (rounds, heading = 'review 9 line 1 · another wording', {pre = '', reviewNo = 6, routes = []} = {}) => {
-    const x = disposeFx({pre, reviewNo}); let n = reviewNo;
-    for (let k = 1; k <= rounds; k++) x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route: routes[k - 1] ?? 'rework', reach: routes[k - 1] === 'blocked' ? 'none' : 'delivery', round: `${k} of the current count; stopped at the limit: no`, of: `review ${k === 1 ? reviewNo : n - 1} line 1`, heading: `review ${k === 1 ? reviewNo : n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', routes[k - 1] ?? 'rework', x.fx.name));
-    x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+// Group 17: the round cases (design decision 1 as revised, task 12.3): the kit counts the correction rounds from the committed
+// dispositions and writes each disposition's round and reach; the owner's turn alone, read from the times of the session record,
+// starts the count again; nothing matches the owner's words.
+await group(17, 'review.dispose round count: the kit writes the round and the reach; two rounds run, the third stops until an owner turn; no word matching', async () => {
+  const p = [], {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
+  const T0 = '2026-12-01T10:00:00Z', AFTER = '2026-12-01T11:00:00Z', MINUTE = k => `2026-12-01T10:0${k}:00Z`;
+  // earlier dispositions of the target, committed one minute apart from T0, each naming a review line; then a new open review line
+  const withRounds = (rounds, {routes = []} = {}) => {
+    const x = disposeFx(); let n = 6, counted = 0;
+    DF.GENV.GIT_COMMITTER_DATE = T0;
+    try {
+      for (let k = 1; k <= rounds; k++) {
+        const route = routes[k - 1] ?? 'rework', correction = route !== 'blocked' && route !== 'resume'; if (correction) counted++;
+        DF.GENV.GIT_COMMITTER_DATE = MINUTE(k);
+        x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route, reach: correction ? 'delivery' : 'none', round: correction ? `${counted} of the current count` : 'none (not a correction route)', of: `review ${n - 1} line 1`, heading: `review ${n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', route, x.fx.name));
+      }
+      x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+    } finally { delete DF.GENV.GIT_COMMITTER_DATE; }
     x.n = n; return x;
   };
-  const d = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
-  // the third unattended round: refused, owner-action, nothing committed
-  let x = withRounds(2), st = dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); let t0 = tipOf(x), r = dgo(x, 'rework', {where: 'here'});
-  expect(p, !st.error && /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round: ${st.error ?? ''} ${r.error ?? r.output}`);
-  // C7a D1 (Automated Evidence 1): --continue is accepted only when its words quote an owner message given after the refusal.
-  // The refusal is recorded as the planner's bash call and its tool result, as the harness records it.
-  const {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
-  let callN = 0;
-  const call = (x, r, command = './osgk review.dispose --route rework') => { const id = `cl${++callN}`; appendRecord(x.s.me.file, [{call: id, command}, {result: id, text: r.error ?? r.output ?? ''}]); };
-  const says = (x, text) => appendRecord(x.s.me.file, [{user: text}]);
-  const UNV = /^continue-unverified \(owner-action\)/;
-  const unverified = (what, x, words, o = {}) => {
-    const b = DF.unchanged(x.fx, x.s), t = tipOf(x), q = dgo(x, 'rework', {where: 'here', cont: words, ...o});
-    expect(p, UNV.test(q.error ?? '') && /Nothing was committed\.$/.test(q.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `${what}: ${q.error ?? q.output?.slice(-300)}`);
-    return q;
-  };
-  // words in no later owner message (the owner has said nothing since the refusal), words only before the refusal, words found
-  // only in a packet or a notice, and a record that cannot be read
-  call(x, r); unverified('no owner message after the refusal', x, 'carry on with one more round');
-  // no readable record: the route's card check refuses first, so disposeCheck is called as the route calls it
-  { const DI = await kmod('bin/lib/dispose.mjs'), chk = record => DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name),
-      ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), continueWords: 'carry on with one more round', record});
-    for (const [what, rec] of [['no record named', null], ['no file', {file: null}], ['a file that does not exist', {file: join(TMP, 'no-such-record.jsonl')}]]) { const c = chk(rec);
-      expect(p, c.ok === false && /^continue-unverified \(owner-action\): the --continue words cannot be checked/.test(c.message ?? '') && /Nothing was committed\.$/.test(c.message), `${what}: ${JSON.stringify(c).slice(0, 300)}`); } }
-  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with one more round');
-  unverified('words only in a packet or notice', x, 'carry on with one more round');
-  says(x, 'Please do another round, the fixes look close.');
-  unverified('words not in the owner message', x, 'carry on with one more round');
-  // a later tool result that only mentions the code, and the refusal just given, do not move the bound
-  call(x, {output: 'the card says round-limit (owner-action) stops a round'}, './osgk ledger-query rounds');
-  call(x, {error: 'continue-unverified (owner-action): the --continue words were not found'});
-  r = dgo(x, 'rework', {where: 'here', cont: 'do another round, the fixes look close'});
-  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "do another round, the fixes look close" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
-  // words only before the refusal
-  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); says(x, 'Carry on with one more round, please.'); r = dgo(x, 'rework', {where: 'here'}); call(x, r);
-  unverified('words only before the refusal', x, 'carry on with one more round');
-  // a session whose only owner message is the first one (the bound is the refusal; nothing after it)
-  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); unverified('no refusal on record', x, 'hello there, carry on');
-  // round 4 of a continued count needs its own --continue (RF2): refused without it, committed with it
-  x = withRounds(3); dstart(x); d(x, {round: '4 of the current count; stopped at the limit: yes', heading: `review ${x.n} line 1 · a fourth wording`}); t0 = tipOf(x);
-  { const b = snapshot(x.fx.repo); r = dgo(x, 'rework', {where: 'here'});
-    expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `round 4 without --continue: ${r.error ?? r.output}`); }
-  call(x, r); says(x, 'Yes: one more, the fourth, and then stop.');
-  r = dgo(x, 'rework', {where: 'here', cont: 'one more, the fourth'});
-  expect(p, r.commit && /round 4, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('"one more, the fourth" (--continue)'), `round 4 with its own --continue: ${r.error ?? r.output?.slice(-500)}`);
-  // owner direction opens a new count at 1, when the message it quotes is an owner message of the session record (no bound)
-  x = withRounds(2); dstart(x); says(x, 'Please reword it as the owner said earlier.'); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, r.commit && /round 1/.test(r.output), `a new count after owner feedback: ${r.error ?? r.output?.slice(-500)}`);
-  // ...and runs on when the quote is in no owner message, is in a packet only, or no record can be read
-  for (const [what, setup] of [['a quote in no owner message', () => {}], ['a quote in a packet only', x => says(x, '[osgk session ab12cd34 from planner] reword it as the owner said')]]) {
-    x = withRounds(2); dstart(x); setup(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
-    const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
-    expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `a new count with ${what}: ${r.error ?? r.output?.slice(-300)}`);
-  }
-  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
-    const c = DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), record: {file: null}});
-    expect(p, c.ok === false && /^round-mismatch \(form\)/.test(c.message ?? ''), `a new count with no readable record: ${JSON.stringify(c).slice(0, 300)}`); }
-  // C7a D3 (Automated Evidence 3): when Owner direction quotes the owner's words, the authority line must carry one of the quotes.
-  { x = withRounds(0); const OD = 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00) and \u201Cship it\u201D (message 2026-11-25 09:01).';
-    for (const [what, o, ok] of [['no owner direction', {}, true], ['a quote the authority line lacks', {ownerText: OD, authority: 'the owner asked for a rewording'}, false], ['a straight quote carried', {ownerText: OD, authority: 'reword it, but keep the first sentence'}, true],
-      ['the second (curly) quote carried', {ownerText: OD, authority: 'ship it'}, true], ['owner direction with no quotes', {ownerText: 'The owner asked for a rewording.', authority: 'none needed'}, true]]) {
-      x = withRounds(0); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', ...o}); const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
-      if (ok) expect(p, !!r.commit && !/authority-not-quoted/.test(r.error ?? ''), `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`);
-      else expect(p, /^authority-not-quoted \(form\)/.test(r.error ?? '') && /reword it, but keep the first sentence/.test(r.error) && /entry \d+/.test(r.error) && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`); } }
-  // the owner's answer at the stop the action start presents (no refusal on record): a short whole message is accepted; words from a
-  // kit-sent message, and a fragment of a longer message, are not
-  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); call(x, {output: 'open lines addressed to review.dispose …'}, './osgk review.dispose alpha');
-  says(x, '[osgk session ab12cd34 from planner] the owner said: yes please'); unverified('words only in a kit-sent message at the start', x, 'yes please');
-  says(x, 'Please, carry on with another round.'); unverified('a 3-character fragment of a longer message', x, 'car');
-  says(x, 'yes please'); r = dgo(x, 'rework', {where: 'here', cont: 'yes please'});
-  expect(p, !!r.commit && /round 3, continued past the limit/.test(r.output), `a whole short answer after the action start: ${r.error ?? r.output?.slice(-300)}`);
-  // the same finding returns after its correction (round 2): refused
-  x = withRounds(1); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: yes', heading: `review 6 line 1 · round 1`}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the same finding returns: ${r.error ?? r.output}`);
-  // decision 1: only a disposition that routes a correction is a round. A `blocked` disposition (round 1) leaves the round where it
-  // was: the next correction is round 1 (accepted), and round 2 is refused; the rounds query reports the same
-  x = withRounds(1, undefined, {routes: ['blocked']}); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: no'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 2 after a blocked disposition: ${r.error ?? r.output}`);
-  { const q = (await kmod('bin/lib/ledger.mjs')).ledgerQuery(x.fx.repo, 'rounds', {target: `change ${x.fx.name}`}); expect(p, q.round === 0 && q.entry === null, `rounds after a blocked disposition: ${JSON.stringify(q).slice(0, 200)}`); }
-  x = withRounds(1, undefined, {routes: ['blocked']}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, !!r.commit && /round 1/.test(r.output), `round 1 after a blocked disposition: ${r.error ?? r.output?.slice(-300)}`);
-  // decision 1: the count opens at the first review of the delivery. Two planning rounds, a plan-passed review, then the first
-  // delivery review: the next disposition is round 1 (accepted) and round 3 is refused
-  const PRE = DISP('NAME', 6, {route: 'correct plan', reach: 'plan', round: '1 of the current count; stopped at the limit: no', of: 'review 2 line 1', heading: 'review 2 line 1 · plan round 1'})
-    + DISP('NAME', 7, {route: 'correct plan', reach: 'plan', round: '2 of the current count; stopped at the limit: no', of: 'review 2 line 1', heading: 'review 2 line 1 · plan round 2'}) + DF.REVIEW('NAME', 8, 'review.planning', 'plan passed', 'abc1234', 'execution-approved: yes\n');
-  x = withRounds(0, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 at the first delivery review: ${r.error ?? r.output}`);
-  x = withRounds(0, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, !!r.commit && /round 1/.test(r.output), `round 1 at the first delivery review: ${r.error ?? r.output?.slice(-300)}`);
-  // tasks 9.5 and 10.1: the count opens at the first delivery review and a plan review entered for a delivery finding does not move it:
-  // plan passed, a delivery review, a rework and a correct-plan round, the plan passed again: the count carries, the next disposition is
-  // round 3 and is refused without --continue; a round 1 there is a mismatch
-  const PRE2 = PRE + DF.REVIEW('NAME', 9, 'review.delivery', 'findings', 'abc1234', '')
-    + DISP('NAME', 10, {route: 'rework', reach: 'delivery', round: '1 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 1'})
-    + DISP('NAME', 11, {route: 'correct plan', reach: 'plan', round: '2 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 2'})
-    + DF.REVIEW('NAME', 12, 'review.planning', 'plan passed', 'abc1234', 'execution-approved: yes\n');
-  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 1 after the plan passed again: ${r.error ?? r.output}`);
-  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 after the plan passed again, without --continue: ${r.error ?? r.output}`);
-  // ...and two rework rounds after it, each followed by a delivery review, stop the third
-  x = withRounds(2, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round after the first delivery review: ${r.error ?? r.output}`);
+  const d = (x, o = {}) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', round: null, of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
+  const says = (x, text, at = AFTER) => appendRecord(x.s.me.file, [{user: text, at}]);
+  const headerOf = (x, r) => { const t = G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]); return t.slice(t.lastIndexOf(`entry: ${x.n + 1}\n`)).split('\n## ')[0]; };
+  const fresh = (x, o) => { dstart(x); d(x, o); return [tipOf(x), snapshot(x.fx.repo)]; };
+  // (a) no earlier disposition: the route writes round 1 and the route's reach, though the draft carried neither
+  let x = withRounds(0); fresh(x); let r = dgo(x, 'rework', {where: 'here'}), h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 1\n/.test(h) && /\nreach: delivery\n/.test(h) && /round 1 \(no counted disposition\)/.test(r.output), `(a) no earlier disposition: ${r.error ?? r.output?.slice(-300)}`);
+  // (b) two committed corrections and no owner turn after the second: the third is refused, nothing is committed
+  x = withRounds(2); let [t0, b] = fresh(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && /take the same route again with no other option\. Nothing was committed\.$/.test(r.error ?? '') && /with no owner turn since disposition 8/.test(r.error) && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `(b) the third round: ${r.error ?? r.output}`);
+  // (e) only a kit packet after the second correction: still refused
+  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with another round'); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `(e) a kit packet is no owner turn: ${r.error ?? r.output}`);
+  // (c) then an owner message after it: the same route commits round 1, whatever the message says
+  says(x, 'ok'); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 1\n/.test(h) && /round 1 \(an owner turn since disposition 8: the count starts again\)/.test(r.output), `(c) after an owner turn: ${r.error ?? r.output?.slice(-300)}`);
+  // (d) a blocked disposition between corrections is not counted: round 2, not 3
+  x = withRounds(2, {routes: ['rework', 'blocked']}); fresh(x); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 2\n/.test(h) && /round 2 \(no owner turn since disposition 7\)/.test(r.output), `(d) a blocked disposition is no round: ${r.error ?? r.output?.slice(-300)}`);
+  // (f) a hand-written round and reach are replaced by the route's
+  x = withRounds(1); fresh(x, {round: '7 of the current count', reach: 'plan'}); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 2\n/.test(h) && /\nreach: delivery\n/.test(h) && !/round: 7|reach: plan/.test(h), `(f) hand-written round and reach: ${r.error ?? r.output?.slice(-300)}\n${h}`);
+  // (g) --continue is removed
+  r = (() => { try { return AC.main(['review.dispose', '--route', 'rework', '--continue', 'go on'], x.s.env); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option \(retry-safe\): --continue is removed: the owner's reply at the round limit is an owner turn; take the route again without it\. Nothing was committed\.$/.test(r.error ?? ''), `(g) --continue: ${r.error ?? r.output}`);
+  // (h) a correction after the first review of the delivery, with no owner turn, continues the count; a plan review needs no reset
+  x = withRounds(1); fresh(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit && /round 2 \(no owner turn since disposition 7\)/.test(r.output), `(h) the count continues past the delivery review: ${r.error ?? r.output?.slice(-300)}`);
+  // (i) a line heading that repeats an earlier one at round 2 is not refused
+  x = withRounds(1); fresh(x, {heading: 'review 6 line 1 · round 1'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit, `(i) a returning heading: ${r.error ?? r.output?.slice(-300)}`);
+  // (k) an Owner direction that quotes words the authority line lacks is committed
+  x = withRounds(0); fresh(x, {ownerText: 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00).', authority: 'the owner asked for a rewording'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit, `(k) a quote the authority line lacks: ${r.error ?? r.output?.slice(-300)}`);
+  // (j) round 3 with a record of the session that cannot be read: refused, naming it; (l) the blocked route is then not refused
+  // (the route's card check refuses an unreadable record first, so disposeCheck is called as the route calls it)
+  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); [t0, b] = fresh(x); const gone = join(TMP, 'no-such-self.jsonl');
+    const chk = (route, self) => DI.disposeCheck({repo: x.fx.repo, route, ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), self});
+    let c = chk('rework', gone);
+    expect(p, c.ok === false && /^round-unreadable \(blocked\)/.test(c.message) && c.message.includes(gone) && /Take the blocked route/.test(c.message) && /Nothing was committed\.$/.test(c.message) && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `(j) an unreadable record: ${JSON.stringify(c).slice(0, 300)}`);
+    c = chk('blocked', gone);
+    expect(p, c.ok === true && c.round === null, `(l) the blocked route with an unreadable record: ${JSON.stringify(c).slice(0, 300)}`);
+    r = dgo(x, 'blocked'); h = r.commit ? headerOf(x, r) : '';
+    expect(p, !!r.commit && /\nround: none \(not a correction route\)\n/.test(h), `(l) the blocked route commits: ${r.error ?? r.output?.slice(-300)}`); }
+  x = withRounds(2); fresh(x, {route: 'resume', reach: 'none', of: 'review 9 line 1'}); r = dgo(x, 'resume'); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: none \(not a correction route\)\n/.test(h), `(m) resume at the limit: ${r.error ?? r.output?.slice(-300)}`);
+  // ledger-query rounds, given the same session record, prints the round the route commits in (b) and (c)
+  { const L = await kmod('bin/lib/ledger.mjs'); x = withRounds(2); dstart(x);
+    let q = L.ledgerQuery(x.fx.repo, 'rounds', {target: `change ${x.fx.name}`, self: x.s.me.file}); const before = q.round;
+    says(x, 'go on'); q = L.ledgerQuery(x.fx.repo, 'rounds', {target: `change ${x.fx.name}`, self: x.s.me.file});
+    expect(p, before === 3 && q.round === 1 && q.previous?.number === 8 && /next round 1; previous counted disposition: entry 8 \(round 2\), committed .*; owner turns since: 1/.test(L.renderResult(q)), `ledger-query rounds: ${before} ${JSON.stringify(q).slice(0, 300)}`); }
   return p;
 });
 

@@ -247,8 +247,12 @@ Fetched. Cited by `correction-reach` of `review.dispose`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | fact · kept |  |  |
+| 1.1 | fact · shortened | The definition says what the round is: the round the next correction disposition would get. | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 | 1.2 | removed · repeats | Step `correction-reach` of `review.dispose`, "The round", which the sentence quotes. | change `weight-design-catalogue`, design D6 (row FN27 of `conversion/mechanics/facts-needed.md`) |
+
+| New text | Why | Source |
+|---|---|---|
+| "The round the next correction disposition of the target would get (`review.correction-routing`, "The round count")." | The fact is the round the kit would write next | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 ## ledger.open-items
 

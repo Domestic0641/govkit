@@ -14,6 +14,7 @@ import {git} from './lib/git-store.mjs';
 import {ideasRead} from './lib/state.mjs';
 import {lineageOf} from './lib/action-admission.mjs';
 import {didYouMean, exactCall} from './lib/suggest.mjs';
+import {reviewCommits} from './lib/dispatch.mjs';
 
 // C3b design D7: in a session with a GOVERNED label the header's target, action, session, base and date come from the label, the
 // reference, Git and the clock, and an option the label supplies is refused. Under a change.propose label, --change <name> is
@@ -123,6 +124,10 @@ const commands = {
   },
   write(argv, ctx = {}) {
     const {flags} = parseArgs(argv);
+    if (flags.kind === 'review disposition') {   // task 12.4: the route writes the round and the reach, this command the authority pointer
+      for (const [o, by] of [['round', 'the route'], ['reach', 'the route'], ['authority', 'record-header']]) if (flags[o] !== undefined) throw new Error(`computed (retry-safe): --${o} is written by ${by}; drop it. Nothing was written.`);
+      flags.authority = 'the Owner direction section of this entry';
+    }
     headerFromLabel(flags, ctx);
     const need = k => { if (!flags[k]) throw new Error(`--${k} is missing`); return flags[k]; };
     const file = need('file'), record = need('record'), kind = need('kind');
@@ -132,8 +137,17 @@ const commands = {
     const fields = Object.fromEntries(FIXED.filter(k => flags[k] !== undefined).map(k => [k, flags[k]]));
     const skip = new Set(['file', 'record', 'kind', ...tkeys, 'number', 'json', 'body-file', ...FIXED]);
     const bodyText = flags['body-file'] === undefined ? null : flags['body-file'] === '-' ? readFileSync(0, 'utf8') : readFileSync(flags['body-file'], 'utf8');   // R2b D3
+    let bodyOut = bodyText;
+    if (bodyText !== null && record === 'change-ledger' && kind === 'review' && ['review.planning', 'review.delivery'].includes(flags.action) && flags.change) {
+      const c = reviewCommits(ctx.cwd ?? process.cwd(), flags.change, flags.action), at = bodyText.search(/^## Coverage and rigor[ \t]*$/m);
+      if (at >= 0) {
+        const from = bodyText.indexOf('\n', at) + 1, rest = bodyText.slice(from), end = rest.search(/^## /m), sec = end < 0 ? rest : rest.slice(0, end), after = end < 0 ? '' : rest.slice(end);
+        const kept = sec.replace(/^(reviewed commit|baseline):.*\n?/gim, '').replace(/\s+$/, '');
+        bodyOut = `${bodyText.slice(0, from)}${kept}${kept ? '\n' : ''}reviewed commit: ${c.reviewed}\nbaseline: ${c.baseline}\n${after ? '\n' + after : ''}`;
+      }
+    }
     const props = Object.fromEntries(Object.entries(flags).filter(([k]) => !skip.has(k)));
-    const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {}), ...(bodyText !== null ? {body: bodyText} : {})});
+    const r = writeEntry({path: file, record, kind, target, fields, props, ...(flags.number ? {number: flags.number} : {}), ...(bodyOut !== null ? {body: bodyOut} : {})});
     const ign = flags.ignored ?? [];
     return flags.json ? JSON.stringify(ign.length ? {...r, ignored: ign.map(k => `--${k}: matches the session's label`)} : r)
       : [`${r.path}: wrote entry ${r.number} (${record} › ${kind})`, ...ign.map(k => `--${k}: ignored: matches the session's label`)].join('\n');

@@ -268,7 +268,7 @@ const reviewPacket = text => {
 };
 const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT) && !t.startsWith(REVIEW_PACKET_START);
 const emptySegment = (target, action) => ({target, action, from: null, to: null, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
-  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, byModel: {}});
+  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, ownerTimes: [], byModel: {}});
 function summarise(path) {
   let entries; try { entries = readEntries(path).filter(e => e.type !== 'session'); } catch { return null; }
   const head = (() => { try { return JSON.parse(headerLine(path)); } catch { return null; } })();
@@ -300,7 +300,7 @@ function summarise(path) {
         const f = PACKET_FROM.exec(text); if (f) { rec.packetFrom = f[1]; rec.packetTarget = PACKET_TARGET.exec(text)?.[1]?.trim() ?? null; }
         const rv = reviewPacket(text); if (rv) { rec.profile ??= 'reviewer'; seg.target = rv.target; seg.action = rv.action; }
       }
-      if (isOwnerText(text)) seg.ownerMessages++;
+      if (isOwnerText(text)) { seg.ownerMessages++; if (e.timestamp) seg.ownerTimes.push(e.timestamp); }
     } else if (m.role === 'assistant') {
       seg.modelMs += Number(m.durationMs) || 0;
       const u = m.usage; if (!u) continue;
@@ -342,7 +342,7 @@ const totalOf = segments => segments.reduce((t, s) => { for (const k of ['reques
 // reference is one of `seeds`, a segment's label names one of `names`, or its start packet names one of `names`; then, repeatedly,
 // every record that a kept record started (its stored `startedBy`, or its packet's `from`). Returns {records, handOffs, readable}:
 // `readable` is false when the sessions folder cannot be read. Writes nothing, starts no process, calls no Paseo command.
-export function usageRecords({places, names = [], seeds = []}, env = process.env) {
+function keptRecords({places, names = [], seeds = []}, env = process.env) {
   const root = sessionsRoot(env), all = new Map(); let readable = true;
   for (const place of places) {
     const found = placeRecords(root, place);
@@ -358,6 +358,10 @@ export function usageRecords({places, names = [], seeds = []}, env = process.env
     grew = false;
     for (const [ref, r] of all) if (!kept.has(ref) && (kept.has(r.startedBy) || kept.has(r.packetFrom))) { kept.set(ref, r); grew = true; }
   }
+  return {readable, all, kept, root};
+}
+export function usageRecords(selection, env = process.env) {
+  const {readable, all, kept} = keptRecords(selection, env);
   const shape = r => ({reference: r.reference, profile: r.profile, startedBy: r.startedBy ?? r.packetFrom, model: r.model, thinking: r.thinking, segments: r.segments, total: totalOf(r.segments)});
   const handOffs = [];
   for (const r of kept.values()) {
@@ -365,6 +369,22 @@ export function usageRecords({places, names = [], seeds = []}, env = process.env
     if (r.profile === 'planner' && by && !kept.has(by) && !handOffs.some(h => h.reference === by)) handOffs.push(all.has(by) ? shape(all.get(by)) : {reference: by, missing: true});
   }
   return {readable, records: [...kept.values()].map(shape), handOffs};
+}
+// The owner turns after a time (the round count of review.dispose; design decision 1): the owner messages later than `since` in the
+// kept records' segments whose target is one of `names` or `none`, and in every segment of the calling session's own record `self`
+// (wherever it lives; it is not counted twice). Only the time of a message is read, never its words. `readable` is false when `self`
+// is given and cannot be read, or when none is given and no record under `places` can be read; `looked` names what was looked for.
+export function ownerTurnsSince({places, names = [], seeds = [], self = null, since}, env = process.env) {
+  const {all, kept, root} = keptRecords({places, names, seeds}, env), from = Date.parse(since), isName = new Set(names);
+  const later = segs => segs.reduce((n, s) => n + (s.ownerTimes ?? []).filter(t => Date.parse(t) > from).length, 0);
+  let own = null;
+  if (self) { try { own = existsSync(self) ? summarise(self) : null; } catch { own = null; } }
+  if (self && !own) return {readable: false, turns: 0, looked: self};
+  if (!self && !all.size) return {readable: false, turns: 0, looked: root};
+  let turns = 0;
+  for (const r of kept.values()) if (!own || !own.reference || r.reference !== own.reference) turns += later(r.segments.filter(s => s.target === 'none' || isName.has(s.target)));
+  if (own) turns += later(own.segments);
+  return {readable: true, turns, looked: self ?? root};
 }
 
 // The words, with runs of whitespace as one space and straight and curly quotes alike, are a substring of one message treated
