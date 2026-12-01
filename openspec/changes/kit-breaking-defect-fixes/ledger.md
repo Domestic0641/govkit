@@ -349,3 +349,93 @@ of: design at 4a671066d
 
 ## Limitations
 The plan's proofs were not run. That `git merge-tree --write-tree` exits non-zero on conflict was taken from git's documentation and not tried here.
+
+---
+
+# 6 · review · review.planning / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: the planning chain at plan commit da8ab9f90; disposition 4; review 3
+purpose: bounded recheck of the corrected plan before execution
+authority: owner, 2026-12-01: "Yes"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: bounded recheck: every disposition-4 correction carried; no open line; execute now
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2, change › drafts v2, design at 4a671066d; review 3 lines 3, 5-10
+
+## Coverage and rigor
+Bounded (set by disposition 4). Baseline: 9e7c0ec60, reviewed in isolation by entry 3. Only the surfaces disposition 4 changed are rechecked: design decisions 4 and 6, the file list, the Execution direction, tasks 1.2, 2.4, 4.1, 6.2 and 8.1, and drafts Edit 3 and Edit 7. Rigor Focused, as before. Round 1 of the count opened by entry 3, now rechecked after one correction.
+reviewed commit: da8ab9f90fd74e545a4cabc03e933cc0827aff1b
+baseline: 9e7c0ec6063205d3b60acaea09b4e8ba02105692
+
+## Isolation
+In context (a correction round, rule review.isolation). The presiding planner checks its own corrected plan. It has executed nothing.
+
+## Lines
+
+### objective-sound · the intent
+of: idea › intent v3
+- **Step and product**: objective-sound at da8ab9f90.
+- **Reference**: entry 3, line 1.
+- **Result**: pass. The correction did not touch it, so entry 3's result stands.
+
+### research-settled · the research
+of: research reports 5 to 13
+- **Step and product**: research-settled.
+- **Reference**: entry 3, line 2.
+- **Result**: pass. Unaffected.
+
+### solution-follows · decisions 4 and 6
+of: design at 4a671066d; review 3 line 3; disposition 4
+- **Step and product**: solution-follows.
+- **Reference**: disposition 4; the owner's "Yes" to the corrected meaning.
+- **Result**: pass.
+  - Decision 4 is now a trial merge that writes nothing. Checked here: `git merge-tree --write-tree` exited 1 and named the conflicting file on a two-branch conflict.
+  - The rejected path and its reason are recorded.
+  - Decision 6 now covers the template, the framework contract and idea.propose-sequence. Existing sequences are unchanged, as stated.
+  - The proposal and design match the approval commit.
+
+### done-items-reached · done items
+of: change › tasks v2, task 8.3
+- **Step and product**: done-items-reached.
+- **Reference**: intent v3.
+- **Result**: pass. Task 8.3 is unchanged. The new proofs (tasks 1.2(b) and 4.1(a)/(b)) are planned, not observed.
+
+### plan-faithful · the corrected tasks and drafts
+of: change › tasks v2, drafts v2; review 3 lines 5-9
+- **Step and product**: plan-faithful.
+- **Reference**: disposition 4's realisations; spec kit-self-governance.
+- **Result**: pass.
+  - Task 1.2 resets only at the first delivery review after a passed plan. It has a case with two rework rounds that expects `round-limit`.
+  - Task 2.4 only warns.
+  - Task 4.1 never merges and proves `scopeCheck` is unaffected.
+  - Task 6.2 carries the template line and Edit 7 (a)–(c). The anchors exist at framework.md lines 486, 700 and 3529.
+  - Task 8.1 no longer writes AGENTS.md.
+  - The Execution direction discloses the model-layer side effect. The owner's words are quoted and kept apart from the planner's realisation. The `Executor pair:` line is unchanged.
+  - Disposition 4 has no Owner direction to carry.
+
+### envelope-and-sequence · effects and sequence fit
+of: design effect envelope; sequence v5 item 3; review 3 line 10
+- **Step and product**: envelope-and-sequence.
+- **Reference**: rule roadmap.relationship (printed at disposition 4).
+- **Result**: pass. The trial merge adds no effect beyond local reads. The envelope is unchanged and the change still fits item 3.
+
+### execute-now-or-hold · execute now
+of: change ledger entry 1 (origin); change.propose approval at 4a671066d
+- **Step and product**: execute-now-or-hold.
+- **Reference**: the owner's "Approve" and "Yes" (no "plan only"); dependencies met (item 2 delivered).
+- **Result**: execute now, apart. The change is not simple, because it had an isolated review.
+
+## Limitations
+Nothing was executed. The trial-merge check was tried only on a scratch repository. Surfaces outside the correction were not rechecked, by bounded coverage.
