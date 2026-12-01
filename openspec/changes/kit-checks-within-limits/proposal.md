@@ -5,7 +5,7 @@ Changing the kit is slow because its own checks are slow and have no limits. The
 ## What Changes
 
 - A changed-files run of the checkers: from the changed files it selects the check groups that cover them and runs only those, in parallel. A changed file it cannot map runs its whole checker, so no changed file goes unchecked. The kit's guidance points working agents to it.
-- Speed the slowest checkers (`complete`, `session`, `actions`, `interface`) by removing measured overhead (unneeded process starts, repeated git reads, reading the real session folder) without dropping any assertion.
+- Speed the slowest checkers (`complete`, `session`, `actions`, `interface`) by removing measured overhead (unneeded process starts, repeated git reads, including batching the kit's own git reads in `bin/lib/git-store.mjs` and `bin/lib/records.mjs`, reading the real session folder) without dropping any assertion.
 - Put the checkers under declared limits: a budget and timeout per check group and for the full run, measured once at the start of the work and allowed only to go down, as `tests/` already are.
 - The full run stays where it is: once, in the completion step's pre-integration check.
 
@@ -23,4 +23,5 @@ None.
 
 - `.openspec-kit/bin/check-*.mjs`, `.openspec-kit/bin/check-all.mjs`, `.openspec-kit/bin/check-lib/`, and the shared test helpers they use.
 - `docs/testing.md` (test rules and the interim test-run budget), `.openspec-kit/docs/changing-the-kit.md`, the guidance in `.openspec-kit/framework.md` for the tests entry before `tasks done`.
-- No change to what the kit's commands do for a project.
+- `.openspec-kit/bin/lib/git-store.mjs`, `lib/records.mjs` and their callers: git reads batched.
+- No change to what the kit's commands do for a project; they only get faster.
