@@ -1,5 +1,6 @@
 # This change's model-roles layer: the owner's direction of 2026-12-01 at change.write (design Execution direction):
-# "Fable medium for planned review" (the isolated plan review on Fable 5.2 medium); the next delivery review is in context.
+# "Fable medium for planned review" (the isolated plan review on Fable 5.2 medium). The next delivery review runs in context in the
+# planner session on claude-bridge/claude-opus-5-5 medium ("change review should happen with the planner profile"); no isolated reviewer.
 # The governing kit's reviewer-dispatch starts isolated reviewers under the planner role's default tier, and its kit file maps
 # stage-1-change-review to the planner role, so the planner default is the review pair here. A planner session newly started
 # for this change is started with the pair named in the call (claude-bridge/claude-opus-5-5 medium). Workers keep the kit default.

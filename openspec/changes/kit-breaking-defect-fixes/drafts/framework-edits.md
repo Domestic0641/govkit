@@ -86,7 +86,7 @@ With:
 
 **The round count.** Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. The kit counts the rounds and writes each disposition's round; no agent counts or types it. The first counted disposition after a review is round 1, each next one adds 1, and any owner turn since the previous counted disposition starts again at 1, whatever the owner wrote and wherever the target is in its lifecycle. An owner turn is a message the owner wrote in the session that takes the route or in a session of the target; a message the kit sends or relays is not one. The count runs across both ledgers, baselines and sessions.
 
-**The limit stops for the owner.** The first correction and one return run unattended. On the third round, `review.dispose` routes nothing and stops for the owner. The owner's reply is an owner turn, so the route taken again starts at round 1. When no session record can be read at all, the route says so and names the cause, a blocked cause for the owner.
+**The limit stops for the owner.** The first correction and one return run unattended. On the third round, `review.dispose` routes nothing and stops for the owner; the limit applies only to a route that corrects, and `blocked` and `resume` are never refused for it. The owner's reply is an owner turn, so the route taken again starts at round 1. When the record of the session taking the route cannot be read, the route says so and names the file it looked for, a blocked cause for the owner.
 
 ## Edit 14 · `review.dispose`, every other place cites the rule
 
@@ -124,6 +124,12 @@ When the owner asked for a review, pass your reading of the request: `./osgk rev
 
 For a review entry of `review.planning` or `review.delivery` it writes the `reviewed commit:` and `baseline:` lines at the end of the body's Coverage and rigor section, from the plan commit and the review baseline, replacing any such lines the body has. For a review disposition entry it writes `authority: the Owner direction section of this entry`, and it refuses `--authority`, `--reach` and `--round`: the route writes `reach` from the route taken and `round` from the count.
 
+(f) `review.dispose`, step `read-open-items`, item "What to read". Replaces `coverage, the round number within the current count)` with `coverage, the round the route wrote)`.
+
+(g) `review.planning`, step `read-plan`, item "Coverage and rigor". Replaces `and record both, with the baseline and the reviewed commit, as the review entry's first line.` with `and record both as the review entry's first line; \`record-header\` writes the baseline and the reviewed commit.`
+
+(h) The change-ledger record "Review entry". Replaces `Its first section records, before any check, the reviewed commit and baseline, the coverage and rigor with their evidence, the round number within the current count, whether the action's review steps were isolated` with `Its first section records, before any check, the coverage and rigor with their evidence (for a gate review, \`record-header\` writes the reviewed commit and baseline lines there), whether the action's review steps were isolated`; and replaces `a round that follows a correction is a new entry, and a reset by owner direction removes or renumbers nothing.` with `a round that follows a correction is a new entry.`
+
 ## Edit 16 · fact `review.round-count`, command `ledger-query`, the disposition records
 
 (a) Fact `review.round-count`, its Definition. Replaces `The correction round within the current count, across both ledgers.` with:
@@ -147,7 +153,12 @@ A template shows each value a command writes, marked as written by the command a
 
 (b) `.openspec-kit/templates/change-ledger/review.md` and `.openspec-kit/templates/idea-ledger/review.md`, section "Coverage and rigor": replace `The reviewed commit and the baseline.` with `The reviewed commit and the baseline lines are written by record-header for a gate review (review.planning, review.delivery); for a self-check, write the commit reviewed.`, and remove the sentence that starts `The round number within the current count:` to its end. In the change-ledger template, section "Isolation", replace its first sentence's lead `Whether this action's review steps ran isolated in review.worker` with `reviewer-dispatch writes the dispatch facts below (the reasons, the selection source, the selected, requested and reported pairs, the validation report); you write whether the steps ran isolated in review.worker`, and add at the end of the section: `When the owner asked for the review, their words.`
 
-(c) The worked examples: in `.openspec-kit/templates/examples/change-ledger/review-disposition.md`, `.openspec-kit/templates/examples/correction-run.md`, `.openspec-kit/templates/examples/execution-run.md` and `.openspec-kit/templates/examples/completion-run.md`, each review disposition entry's `round:` line becomes `round: <its number>` alone, and its `## Round` heading and paragraph are removed; any sentence elsewhere in the file that explains the round by the delivery reset or by a `new count:` line is removed. Each example's `authority:` line of a review disposition entry becomes `authority: the Owner direction section of this entry`, and the owner's words it held move into that entry's `## Owner direction` section when they are not already there.
+(c) The worked examples. In each review disposition entry named below: replace the `authority:` line with `authority: the Owner direction section of this entry`; replace the `round:` line with `round: 1`; remove the `## Round` heading, its paragraph and the blank line after it.
+- `.openspec-kit/templates/examples/change-ledger/review-disposition.md`: the one entry (authority `none needed (…)`; round `1 of the current count; stopped at the limit: no`). It has no Owner direction section: add `## Owner direction`, a blank line and `none`, before `## Route`.
+- `.openspec-kit/templates/examples/correction-run.md`: the first entry (authority `owner, 2026-12-04, "Before I accept: …"`; round `1 of the count opened by the owner's direction; …`). Add, before its `## Route`: `## Owner direction`, a blank line and `"Before I accept: the text export must keep the footnotes too, as endnotes. I export to text for my reviewer now." (owner, 2026-12-04)`.
+- `.openspec-kit/templates/examples/execution-run.md`: the one review disposition entry (authority `none needed`). If it has no Owner direction section, add `## Owner direction`, a blank line and `none`, before its `## Route`.
+- `.openspec-kit/templates/examples/completion-run.md`: the first entry; its Owner direction section already holds the owner's words, so nothing moves.
+No other line of these files changes.
 
 ## Edit 18 · the trace tables
 
@@ -159,8 +170,10 @@ In `.openspec-kit/trace/table/actions.md`, section `review.dispose`, table "New 
 
 In `.openspec-kit/trace/table/rules.md`, section `review.correction-routing`: the row `15.5` keeps its placement and its Why becomes `The paragraph is rewritten: the kit counts the rounds and any owner turn starts again at 1`, its Trace `change \`kit-breaking-defect-fixes\`, design decision 1 (tasks 12.2 to 12.6)`; in its table "New text", replace the two rows with one: `` | "The kit counts the rounds and writes each disposition's round; no agent counts or types it." and the paragraph "The limit stops for the owner" | Mechanical values are written by the command; the owner's turn, not their words, starts a new count | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) | ``.
 
+In `.openspec-kit/trace/table/actions.md`, the two rows whose New text starts `` `read-plan`: "When the owner asked for an isolated or independent review `` (section `review.planning`) and `` `read-delivery`: "When the owner asked for an isolated or independent review `` (section `review.delivery`): the New text becomes the step label, a colon and Edit 15 (d)'s text in quotes; the Why becomes `The dispatch takes the agent's reading of the request as isolated or in-context, never the owner's words`; the Trace becomes `change \`kit-breaking-defect-fixes\`, design decision 1 (task 12.5)`.
+
 Where the trace check (`node .openspec-kit/bin/check-all.mjs framework`) names another row that quotes text Edits 12 to 17 change, update that row the same way: the New text as it now stands, the Why in one line, the Trace naming design decision 1.
 
 ## Edit 19 · nothing else
 
-No other place in `framework.md` states the round count, its limit or the authority quote. Task 12.6 proves it with the greps it names.
+After Edits 12 to 18, no other place in `framework.md` states the round count, its limit, the authority quote, or asks an agent for the round, the reviewed commit or the baseline. Task 12.6 proves it with the greps it names, including `grep -ci "round number" .openspec-kit/framework.md`, which prints 0 (today it finds five lines: 1337, 3597, 3645, 3647 and 5162, removed by Edits 15 (f), 16 (c), 15 (h), 16 (c) and 15 (c)).

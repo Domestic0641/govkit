@@ -3481,3 +3481,93 @@ of: change › proposal; change › design
 
 ## Limitations
 None.
+
+---
+
+# 61 · review · change.write / pending
+
+entry: 61
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 59; review 58 lines 4, 5, 6, 8, 10, 11, 12, 13, 14; tasks.md and drafts at 2be181609; framework.md, trace tables and examples at 2be181609
+purpose: apply disposition 59's plan corrections and self-check the plan
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: plan corrected for disposition 59: tasks 12.1 to 12.7, Edits 13, 15, 17 (c), 18, 19 and the model-roles comment; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 59; change › tasks; change › drafts
+
+## Coverage and rigor
+Bounded: the corrections disposition 59 accepted, on the plan written at 8f29e4f46, against the meaning approved at 2be181609 (fidelity edits only since e3cec98d8). Focused rigor: the kit's own round, isolation and record mechanics. Commit reviewed: the working tree on 2be181609.
+
+## Isolation
+None: this is the writing action's self-check.
+
+## Lines
+### incoming · review 41 line 1 · round-count anchor (task 9.5)
+of: review 41 line 1; disposition 42
+- **Result**: overtaken: task 12.2 removes the anchor (`countedDispositions` counts every correction disposition with no anchor; the count restarts only on an owner turn), as decision 1 revised after disposition 53 says. Already recorded overtaken at entries 54 and 57.
+
+### incoming · review 44 line 5 · task 10.1 expected round
+of: review 44 line 5; disposition 45
+- **Result**: overtaken: task 10.1 was removed by group 12; task 12.7 checks the count against the rule, not a fixed value.
+
+### incoming · the round-3 refusal when only the caller's record is unreadable
+of: review 58 line 4; disposition 59
+- **Result**: applied: task 12.2 sets `readable` false when a given `self` cannot be read and returns `looked`, with case (h); task 12.3 case (j) now has `self` unreadable and another record readable; Edit 13 says the route names the file it looked for.
+
+### incoming · the limit is not confined to correction routes
+of: review 58 line 5; disposition 59
+- **Result**: applied: task 12.3 applies both refusals only to `CORRECTION_ROUTES` and writes `round: none (not a correction route)` otherwise, with cases (l) and (m); Edit 13 says `blocked` and `resume` are never refused for the limit.
+
+### incoming · the effectively-new reason lost after a bounded disposition
+of: review 58 line 6; disposition 59
+- **Result**: applied: task 12.5 reads the latest effectively-new disposition, a later `meaning written` commit and no review of the action after it; case (e) gains the bounded-disposition-after and review-after cases.
+
+### incoming · done item 5's proof omits the isolation changes
+of: review 58 line 8; disposition 59
+- **Result**: applied: task 12.7 names task 12.3 cases (b), (l), (m), task 12.5 cases (a), (e), (f), task 12.4's record cases and the 12.6 round-trips.
+
+### incoming · task 12.1 merges main, which design decision 4 rejects
+of: review 58 line 10; disposition 59
+- **Result**: applied (plan part): task 12.1 lists the five paths, cites decision 4 and its overlap sentence, and states the delivery-diff and integration effect; the evidence entry names the three commits.
+
+### incoming · restatements the drafts leave
+of: review 58 line 11; disposition 59
+- **Result**: applied: Edit 15 (f), (g), (h) replace the three remaining passages (`read-open-items`, `review.planning`'s Coverage and rigor, the Review entry record). Line 1205 (`review.delivery`) was checked and does not ask for the commits; it needs no edit. Edit 17 (c) now gives exact per-file text; Edit 18 names the two `read-plan` and `read-delivery` trace rows; Edit 19 is corrected; task 12.6 adds `grep -ci "round number"` and three more greps that print 0.
+
+### incoming · the rounds query's existing cases and the caller's record
+of: review 58 line 12; disposition 59
+- **Result**: applied: task 12.4 names the `check-records.mjs` `rounds` cases and their new expectations, passes `self` as `caller(env).file` to `ledgerQuery` and `disposeBlock`, and the query-against-route case uses the same `self`.
+
+### incoming · two smaller gaps for a cheap executor
+of: review 58 line 14; disposition 59
+- **Result**: applied: task 12.5 names the source of `reported pair` (the host's `pair`, or `unknown`) with case (g); the group introduction's Known effects names `settleRoute`'s pointer text and the remaining owner-word sites until items 4 and 6.
+
+### incoming · the delivery review's isolation goes beyond the owner's words
+of: review 58 line 13; disposition 59
+- **Result**: applied (plan part): the `model-roles.yaml` comment says the next delivery review runs in context in the planner session on Opus medium, from the owner's words.
+
+### review-plan-fidelity · the plan against "A sound plan"
+of: change › tasks; change › drafts
+- **Step and product**: the plan in the working tree on 2be181609.
+- **Reference**: proposal and design at 2be181609; intent v3 done items.
+- **Result**: pass. (a) and (b): every correction carries decision 1 as approved; Edit 15 (f) to (h) count in task 12.6; no task contradicts another. (c): done items 3 and 5 named in 12.7. (d): each task names files, functions, cases and expected results. (e): Edits 12 to 19 complete; `round number` now has five known lines, each covered by a named edit. `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning after planning
+of: change › proposal; change › design
+- **Step and product**: proposal and design at 2be181609.
+- **Reference**: the corrections above.
+- **Result**: pass: every correction stays inside decision 1 and the file list; nothing needs the meaning.
+
+## Limitations
+No check was run; the drafts' "Replaces" texts for Edit 15 (f) to (h) were found by grep in framework.md at 2be181609. Whether the template round-trip check accepts an example review disposition with an added `## Owner direction` section is left to task 12.6's run.
