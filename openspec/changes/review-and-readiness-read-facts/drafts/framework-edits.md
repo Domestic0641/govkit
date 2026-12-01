@@ -34,7 +34,7 @@ After:
 
 After:
 
-> and (6b) after a `correct plan` disposition, no backticked `Proof:` item of the reviewed plan commit removed unless the disposition names it replaced, as `` Replaced proof: `old` → `new` `` with the new item in that task's `Proof:`, or its `## Owner direction` quotes the owner naming the removal.
+> and (6b) after a `correct plan` disposition, no backticked `Proof:` item of the reviewed plan commit removed unless the disposition names its replacement (`review.dispose`, "Proof is not narrowed") and that task's `Proof:` holds the new item, or its `## Owner direction` quotes the owner naming the removal.
 
 ## Edit 3 · `review.planning`, `plan-faithful`, check (j) (decision 6)
 
@@ -64,7 +64,7 @@ Before (line 1342):
 
 After:
 
-> **Proof is not narrowed.** A disposition may add proof but may not remove or weaken a proof input the reviewed plan names; removing one needs the owner's words, recorded in the disposition. Replacing a wrong proof item with one that proves the same claim is not a removal: the line's Disposition names it as `` Replaced proof: `old` → `new` ``, and the plan review checks that the new item proves the same claim.
+> **Proof is not narrowed.** A disposition may add proof but may not remove or weaken a proof input the reviewed plan names; removing one needs the owner's words, recorded in the disposition. Replacing a wrong proof item with one that proves the same claim is not a removal: the line's Disposition names it as `` Replaced proof: `old` → `new` ``, the new item not already one of that task's proof items.
 
 ## Edit 6 · `review.delivery`, Notes: the delivery passed route (decision 2)
 
@@ -112,7 +112,7 @@ After:
 
 After:
 
-> The review baseline: the plan commit, or, for a correction, the delivery commit that the latest assessing delivery review reviewed.
+> The review baseline: the plan commit, or, for a correction, the delivery commit reviewed by the latest passed delivery review.
 
 (b) Before (line 5149):
 
@@ -120,7 +120,7 @@ After:
 
 After:
 
-> The baseline: the plan commit, or, for a correction, the delivery commit that the latest `review.delivery` review entry with a line for one of that action's review steps reviewed, found from the change's ledger (`ledger-query`); an entry with only incoming items or owner feedback is passed over, and the output names the entry used.
+> The baseline: the plan commit, or, for a correction, the delivery commit reviewed by the latest `review.delivery` review entry with route `delivery passed`, found from the change's ledger (`ledger-query`); the output names that entry.
 
 ## Edit 10 · helper `reviewer-dispatch`, "The model." (decision 6)
 
@@ -130,7 +130,7 @@ Before (line 5170):
 
 After:
 
-> so `model-roles` resolves the pair configured for that key, including a change's own layer. A `Review pair: <provider/model> <level>` line in the design's Execution direction is used instead, as a pair from the plan, and the Isolation section's selection source names that line.
+> so `model-roles` resolves the pair configured for that key, including a change's own layer. A `Review pair: <provider/model> <level>` line in the design's Execution direction is used instead, as a pair from the plan, and the Isolation section's selection source names that line; `--escalation-approval "<owner's words>"` passes the owner's yes for a pair stronger than the role's.
 
 ## Edit 11 · (withdrawn)
 

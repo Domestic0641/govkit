@@ -455,3 +455,99 @@ The reviewer's code citations for line 8 (`session.mjs:281`, `session-ops.mjs`) 
 ## Execution stop
 
 this session's own unit rank was executing here at a04bbd0c9: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 7 · review · change.write / pending
+
+entry: 7
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: disposition entry 6; design and proposal at approval commit b4ddb117d; tasks, drafts and model-roles.yaml in the worktree
+purpose: apply the plan corrections disposition 6 routed here and the owner's review-model direction
+authority: owner, 2026-12-01: "Appprve"; "And opus meidum can do chnage rvejw . Generally change review is done wit the same model as the planner"
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan corrected: tasks 3.1, 4.1, 6.1, 7.1, 8.1 to 8.4, Edits 2 (b), 5, 9, 10, model layer; readiness ready
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: yes
+of: entry 6; change › tasks v2, change › drafts v2
+
+## Coverage and rigor
+coverage bounded: only the surfaces disposition 6 names, plus the model layer for the owner's new direction. Rigor Focused, as the first review.
+reviewed commit: b4ddb117db3115208604238ec7b7c0122de65a96 (approval commit; the plan edits are uncommitted until the route)
+
+## Isolation
+none (self-check)
+
+## Lines
+
+### incoming · review 5 line 4, disposition 6
+of: review 5 line 4; disposition 6
+- **Step and product**: task 3.1 and Edit 9 (a), (b).
+- **Reference**: design decision 3 as approved at b4ddb117d.
+- **Result**: applied. 3.1 reads the latest `delivery passed` review entry; case (a) is shaped like kit-breaking-defect-fixes entry 71; Edit 9 uses the reviewer's shorter (b) form, now applied by task 3.1.
+
+### incoming · review 5 line 5, disposition 6
+of: review 5 line 5; disposition 6
+- **Step and product**: tasks 7.1 and 8.3.
+- **Reference**: design decision 7 as approved.
+- **Result**: applied. 7.1 refuses a `new` item the task already had, with case (d); 8.3 (a) quotes the owner's yes as the settlement of item 7's open question.
+
+### incoming · review 5 line 8, disposition 6
+of: review 5 line 8; disposition 6
+- **Step and product**: task 6.1 and Edit 10.
+- **Reference**: decision 6.
+- **Result**: applied. `reviewer-dispatch --escalation-approval`, with a group 26 case; Edit 10 gains one clause and is applied by task 6.1.
+
+### incoming · review 5 line 9, disposition 6
+of: review 5 line 9; disposition 6
+- **Step and product**: task 4.1.
+- **Reference**: decision 4.
+- **Result**: applied. The field is read only at a field boundary, runs to the next field label or line end, and case (c) covers a quoted label.
+
+### incoming · review 5 line 10, disposition 6
+of: review 5 line 10; disposition 6
+- **Step and product**: task 8.4 and the run budget paragraph.
+- **Reference**: `docs/testing.md` "Limits".
+- **Result**: applied. Four `execute` runs; total about 22 minutes; 8.4 lists groups over budget and raises no limit.
+
+### incoming · review 5 lines 11 and 12, disposition 6
+of: review 5 lines 11, 12; disposition 6
+- **Step and product**: drafts Edits 2 (b), 5, 9 (b); task 8.2's count.
+- **Reference**: the owner's three criteria (entry 3).
+- **Result**: applied. The reviewer's rewrites, Edit 5 ends at the named form with the "not already a proof item" condition; `Replaced proof:` at least 1.
+
+### plan-documentation · the drafted edits
+of: change › drafts v2
+- **Step and product**: every Before text unchanged; only After texts edited.
+- **Reference**: framework.md at the merge base.
+- **Result**: pass.
+
+### write-plan · tasks and execution direction
+of: change › tasks v2
+- **Step and product**: tasks 3.1, 4.1, 6.1, 7.1, 8.1 to 8.4; design Execution direction; `model-roles.yaml`.
+- **Reference**: "A sound plan"; the owner's review-model direction.
+- **Result**: corrected. The Execution direction quotes the owner's new words; the layer now gives the planner role (and so the delivery review) Opus 5.5 medium, plan-reviewer stays Fable 5.2 low; 8.1's expected pair follows. One readiness failure: task 4.1 listed the label "Owner observes:" with its colon, which the governing kit read as a field; reworded; 1 attempt.
+
+### review-plan-fidelity · the plan against "A sound plan"
+of: change › tasks v2, change › drafts v2
+- **Step and product**: (a) to (e) over all tasks and drafts.
+- **Reference**: proposal and design at b4ddb117d; intent v3 done items 2 and 5.
+- **Result**: pass; `plan-readiness: ready`.
+
+### meaning-still-holds · the approved meaning
+of: change › design at b4ddb117d
+- **Step and product**: does the corrected plan stay inside decisions 1 to 7?
+- **Reference**: the approved design.
+- **Result**: pass (yes).
+
+## Limitations
+No checker was run: the plan's check cases are proved at execution.
