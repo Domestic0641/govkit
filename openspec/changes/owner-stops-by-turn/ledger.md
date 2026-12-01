@@ -2054,3 +2054,100 @@ of: idea › intent v3; evidence entries 28, 36–38
 
 ## Limitations
 The reviewer's result is usable: its one format problem is that it numbered its limitations as a line (11); they are recorded here. The reviewer ran nothing (no checker, `osgk` or git); every "passes" is a reading of code or an evidence entry's claim. Not read: the check-session diff hunks (groups 13, 15–23, 33, 35, 36); Edits 3–5, 7–10, 12, 14(b)(c) and 15 word for word; the trace-table rows; ledger entries 10–27 and 29–34 beyond their summaries; the ideas-branch follow-up files and sequence version 8. Not traced: change-branch routes reaching `prepare`; `session return --approval` from a worker (a worker's record has no owner turn, so such a start would be refused); whether the record validator requires the new `pre-integration-check` property on existing acceptance entries. Not reopened, by approved design (risks 1 and 4): with no ask outstanding, any earlier owner turn passes a stop, so done 5 rests mainly on agent conduct, whose live check the owner waived. The presiding session confirmed findings 1, 3 and 7 by grep and verified nothing else.
+
+---
+
+# 40 · review disposition · review.dispose / pending
+
+entry: 40
+kind: review disposition
+record: change-ledger
+change: owner-stops-by-turn
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 39 lines 1–10; tasks.md, design.md, evidence entries 28, 36–38; the code at ea3b99fd3
+purpose: Decide the first delivery review's seven findings and route the correction
+authority: the Owner direction section of this entry
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: All seven findings accepted as delivery fixes (finding 7 narrowed to the code); rework to the open executor, bounded
+of: review 39 lines 1–10
+coverage: bounded
+reach: delivery
+round: 1
+
+## Lines
+
+### Review 39 lines 1–3 · the three step lines
+of: review 39 lines 1, 2, 3
+- **Source**: review.delivery steps review-delivery, documents-match-plan and outcome-evidenced (isolated reviewer, Fable 5.2 low).
+- **Assessment**: each step line is open only through the findings that follow it (lines 4–10); their passes stand. The follow-ups the reviewer lists as delivered (`approve-covers-all-recommendations`, `close-on-plain-yes`, `launch-refusal-hidden-at-top`, `corrected-call-refused`) concern only the delivery and are settled at the next review.delivery.
+- **Disposition**: accepted, through lines 4–10.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: as lines 4–10; the meaning approved at 4791a4c33 (origin entry 1) and the plan passed at 87b122751 (entry 33, execution-approved yes).
+
+### Review 39 line 4 · the trace refusal names the old form
+of: review 39 line 4
+- **Source**: review-delivery (c).
+- **Assessment**: verified: `.openspec-kit/bin/action.mjs:612` still says `"dropped, owner approved"`, which `DROPPED` in `bin/lib/trace-table.mjs` now rejects. Task 9.1 and Edit 17 replace that form everywhere the kit states it, so following the refusal's fix is refused again. A correctness consequence on the withdraw routes of `idea.intent` and `change.propose`.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: the message says `dropped: "<the owner's words>"`; one assertion in `check-actions` group 14 that the refusal names that form.
+- **Affected surfaces and authority**: `.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/check-actions.mjs`; tasks 9.1 and 10.1 under the approved plan.
+
+### Review 39 line 5 · approval stops collapse for an archived change
+of: review 39 line 5
+- **Source**: review-delivery (c); outcome-evidenced (d).
+- **Assessment**: verified by reading: `entryTimesOf` (`bin/lib/measure.mjs` about line 88) runs `git log --reverse -G '^entry: n$' <ref> -- <path>` with no `--follow`; for an archived change the path is the archive folder, whose first commit adds every entry at once, so every entry gets the archive time. Task 9.2 asks for each entry's first-commit time; done 1's baseline is an archived change, so the measurement report's approval stops would be wrong for every completed change.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: read each entry's first-commit time across the archive rename (`--follow`, or the pre-archive path `openspec/changes/<name>/ledger.md` as well, taking the earliest); one `check-measure` case with an archived change whose entries were committed at different times.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/measure.mjs`, `.openspec-kit/bin/check-measure.mjs`; task 9.2.
+
+### Review 39 line 6 · an idea's intent and sequence approvals are never counted
+of: review 39 line 6
+- **Source**: review-delivery (c).
+- **Assessment**: verified: `measure.mjs:92` takes `get(e, 'entry')`, and the entries of `ideas/<slug>/idea.md` carry `version: <n>` (eight in action-framework's), so the search is `^entry: undefined$` and those approvals are skipped.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: take the number as `numberOf` in `bin/lib/records.mjs` does and search `^(entry|version): <n>$`; one `check-measure` group 3 case with an intent version.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/measure.mjs`, `.openspec-kit/bin/check-measure.mjs`; task 9.2.
+
+### Review 39 line 7 · a harness failure counts an open session's draft as missing
+of: review 39 line 7
+- **Source**: review-delivery (c); design risk 3.
+- **Assessment**: verified: `prepare`'s default `sessionState` (`bin/lib/route.mjs:73`) maps any throw to `missing`, and `hostSession` (`bin/lib/session-adapter.mjs` about line 216) returns `missing` when `paseo inspect` fails. Design decision 6 takes only drafts of sessions that are closed or that the harness no longer knows; a failed call knows nothing. With the harness unreachable, an open session's half-written follow-up draft would be committed, the risk the design names. It also reads `process.env`, not the route's environment.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: `missing` only when the harness answered and does not know the session; a failed or timed-out call gives `unknown`, whose draft stays in `others` and is listed with that state; the route's `env` is passed through. One `check-actions` case for the unknown state.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/route.mjs`, `.openspec-kit/bin/lib/session-adapter.mjs` (only if the distinction needs it there), `.openspec-kit/bin/check-actions.mjs`; task 9.3.
+
+### Review 39 line 8 · evidence entry 28 does not match the delivery
+of: review 39 line 8
+- **Source**: review-delivery (a); outcome-evidenced (a).
+- **Assessment**: the reviewer's comparison of entry 28 with the code (refusal `self-close-unverified`, not `owner-words-needed`; launch cases in check-session group 13, not 15; closing another session in check-interface group 7 (c); stop 6 named from memory; nothing rerun) stands as read; task 10.2's proof asks for one named passing refusing case per stop. Done 5's evidence is therefore unreliable as written.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: a new evidence entry for task 10.2 that names, for each of the seven stops, the actual check case and refusal code, from a run of those groups, and says it supersedes entry 28; entry 28 is left as written.
+- **Affected surfaces and authority**: the change ledger; task 10.2.
+
+### Review 39 line 9 · task 10.4's proof was not met
+of: review 39 line 9
+- **Source**: review-delivery (a).
+- **Assessment**: verified in entries 36 and 38: no whole `--changed` run passed; `complete:27` failed at about 63 s against its 40 s limit (`bin/check-limits.json`) and passed alone at 39.2 s, 0.8 s under. That group is the waiver group task 7.2 extended, so the delivery may have pushed it to its limit; load is not shown as the cause. By `evidence.skipped-checks` the proof is not verified.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: one `node .openspec-kit/bin/check-all.mjs --changed` run after the fixes above, with no other heavy run going on in the same session. If `complete:27` is over or within 2 s of its limit, make the added waiver cases share one built fixture rather than raise the limit. A new evidence entry for task 10.4 records the run and its times. No limit in `check-limits.json` is raised.
+- **Affected surfaces and authority**: `.openspec-kit/bin/check-complete.mjs` (only if trimmed); the change ledger; tasks 7.2 and 10.4; the test-run budget in `docs/testing.md`.
+
+### Review 39 line 10 · the session start result line differs from Edit 13(c)
+of: review 39 line 10
+- **Source**: documents-match-plan (low).
+- **Assessment**: verified: `session.mjs:432` prints a fourth line, `result: exists, session not started`, which the contract at `framework.md:5292` (Edit 13(c)) does not list, and with `--wait` the wait lines follow it.
+- **Disposition**: narrowed. Accepted: the code meets the approved contract. Not accepted: adding a fourth form to `framework.md`, which would change the drafted text and add card weight with margins of 45 to 443 bytes. For an existing planner session nothing was started because one exists, so `result: refused, session not started` is accurate, with the line before it saying why.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: the `exists` outcome prints `result: refused, session not started` (its exit code stays 0); the result line is printed last, after any wait lines; one `check-interface` assertion.
+- **Affected surfaces and authority**: `.openspec-kit/bin/session.mjs`, `.openspec-kit/bin/check-interface.mjs`; tasks 6.3 and 10.1.
+
+## Owner direction
+none
+
+## Route
+rework → change.execute, to the open executor aa08257e, which holds this delivery's context (`sessions.context`, resume). Every accepted line is a delivery correction within the approved plan; the plan passed with execution-approved yes (entry 33), so the delivery route applies. Coverage bounded; review.delivery then rechecks it in context. No other open lines remain on this change.
+
+## Limitations
+Lines 5 and 8 are verified by reading, not by running `measure` or the check groups; the executor's runs prove them. The reviewer's own limitations (entry 39) stand: the check-session diff hunks, Edits 3–5, 7–10, 12, 14(b)(c) and 15 word for word, and the trace-table rows were not read by the reviewer or here.
