@@ -3306,3 +3306,128 @@ of: change › design; idea › sequence v6
 
 ## Limitations
 The reviewer had no shell or git: no checker, ledger query, rule print, diff or trial merge was run, and `main`'s three commits were not read. Research entries 1 to 13 and 17 to 19 were read by summary. The delivered code of groups 1 to 9 was re-read only where group 12 unwinds it. Ledger entries 1 to 48 and 51 were not read in full. The templates were read in part and the examples by grep. `docs/testing.md` per-test criteria were not applied line by line. Whether a Pi or claude-bridge session record holds harness-written user messages was not checked. The reviewer's actual model is not observable. The full return is kept at the dispatch's result file and summarised here line for line (reviewer lines 1 to 16).
+
+---
+
+# 59 · review disposition · review.dispose / pending
+
+entry: 59
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 58 lines 4, 5, 6, 8, 10, 11, 12, 13, 14, 15; design.md at 0f46b803f; tasks.md and drafts at 8f29e4f46; the code at bae454555; main at ab29ef087
+purpose: dispose of the isolated plan review's ten open lines and route them once
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: all ten lines accepted (13 and 14 narrowed); three fidelity fixes reach the meaning (sequence version 6, decision 4's main merge, the later model answers); seven plan corrections ride along; revise meaning
+of: review 58 lines 4, 5, 6, 8, 10, 11, 12, 13, 14, 15
+reach: meaning
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the count opened by the owner's "I approve this" at change.propose (commit e3cec98d8, decision 1 as revised after disposition 53); disposition 55 was round 1. The limit was not reached.
+
+## Lines
+### the round-3 refusal when only the caller's record is unreadable
+of: review 58 line 4
+- **Source**: review.planning, step solution-follows (isolated reviewer).
+- **Assessment**: The claim holds on the plan text: task 12.2 sets `readable` false only when neither `self` nor any record under `places` can be read, and task 12.3 refuses `round-limit` whenever `readable` is true. The owner answers only in the planner session, so an unreadable `self` with a readable worker record would refuse round 3 on every retry. That is the silent repeat disposition 53 line 3 ruled out.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: at round 3 or more, an unreadable or absent `self` gives `round-unreadable (blocked)` naming the file looked for; add the case to task 12.3 and say it in Edit 13.
+- **Affected surfaces and authority**: tasks 12.2, 12.3; drafts Edit 13. Within disposition 53 line 3 and "I approve all those decisions".
+- **Sequence impact**: none.
+
+### the limit is not confined to correction routes
+of: review 58 line 5
+- **Source**: review.planning, step solution-follows.
+- **Assessment**: Holds. `disposeRoute` (`action.mjs:378-382`) runs `disposeCheck` for every review.dispose route, and task 12.3 adds the refusals there without a route test. So the `blocked` route that `round-unreadable` prescribes would itself be refused, and `resume` would be stopped though it is no round. The approved meaning says only correction routes count.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: both refusals only for routes in `CORRECTION_ROUTES`; cases for `blocked` after `round-unreadable` and for `resume` at a would-be round 3; `recordComputed` writes `round: none (not a correction route)` for a non-counted disposition.
+- **Affected surfaces and authority**: task 12.3; `lib/dispose.mjs`; check-complete group 17; Edit 13. Within the approved decision 1.
+- **Sequence impact**: none.
+
+### the effectively-new reason lost after a bounded disposition
+of: review 58 line 6
+- **Source**: review.planning, step solution-follows.
+- **Assessment**: Holds. Task 12.5 tests only the latest disposition, so a bounded fidelity disposition after an approved effectively-new one (as 55 followed 49's line of work) drops the isolated review the owner's yes covers.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: the reason holds when the latest effectively-new disposition is followed by an `Osgk-Route: meaning written` commit and no committed review of the same action after that commit; task 12.5 case (e) gains the bounded-disposition-after case.
+- **Affected surfaces and authority**: task 12.5, `lib/dispatch.mjs` `decide`. Within the approved decision 1 (isolation).
+- **Sequence impact**: none.
+
+### done item 5's proof omits the isolation changes
+of: review 58 line 8
+- **Source**: review.planning, step done-items-reached.
+- **Assessment**: Holds: task 12.7 names only task 12.3 case (b) for done item 5.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: 12.7 also names task 12.5 cases (a), (e), (f), task 12.4 and the 12.6 round-trips.
+- **Affected surfaces and authority**: task 12.7. Existing approval.
+- **Sequence impact**: none.
+
+### task 12.1 merges main, which design decision 4 rejects
+of: review 58 line 10
+- **Source**: review.planning, step plan-faithful.
+- **Assessment**: Narrowly holds. Decision 4 rejects merging the default branch as the kit's runtime behaviour at `tasks done`; it does not govern this change's own steps, and the design's file list already says "whichever merges second merges the default branch first". The merge stays needed: `main`'s three commits (e83ad4273, d7aee2187, ab29ef087) change `action.mjs`, `check-actions.mjs`, `check-session.mjs`, `lib/dispatch.mjs` and `reviewer-dispatch.mjs`, which tasks 12.3 to 12.5 edit, and all five sit under `.openspec-kit/bin/`, inside the envelope. But the design does not say this, and the task names neither the paths nor the effect on the delivery diff.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; meaning (one clause in decision 4 saying it concerns the kit's runtime, and that this change takes `main` in once per the file list's overlap sentence) and plan (task 12.1 lists the five paths and their cover; the delivery review's diff from the plan commit includes `main`'s content, which the evidence entry names; integration then carries identical content).
+- **Affected surfaces and authority**: design decision 4; task 12.1. Within the approved file list and overlap sentence.
+- **Sequence impact**: none.
+
+### restatements the drafts leave
+of: review 58 line 11
+- **Source**: review.planning, step plan-faithful.
+- **Assessment**: Holds. `framework.md:3645` still asks for "the round number within the current count"; lines 1061 and 1205 still tell the agent to record the baseline and the reviewed commit, which task 12.4 makes the command's. The 12.6 greps cannot see them; Edit 17 (c) is an instruction, not text; trace rows `actions.md:370` and `542` are left to a catch-all.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: exact replacements for the three passages, a lower-case grep for "the round number" in framework.md, exact text for Edit 17 (c), the two trace rows named, Edit 19 corrected.
+- **Affected surfaces and authority**: drafts Edits 15 to 19; task 12.6. Within the approved principle (nothing computed is asked of an agent).
+- **Sequence impact**: none.
+
+### the rounds query's existing cases and the caller's record
+of: review 58 line 12
+- **Source**: review.planning, step plan-faithful.
+- **Assessment**: Holds. `check-records.mjs:930-938` asserts `stoppedAtLimit` and round 0, which task 12.4 removes without naming new expectations; `ledgerQuery` and `disposeBlock` receive no `self`, so the query could print a round the route will not commit.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. change.write. Realisation: task 12.4 names those cases and their new expectations, passes the caller's record file into `ledgerQuery` and `disposeBlock`, and puts the owner turn in `self` in the query-against-route case.
+- **Affected surfaces and authority**: task 12.4. Existing approval.
+- **Sequence impact**: none.
+
+### the delivery review's isolation goes beyond the owner's words
+of: review 58 line 13
+- **Source**: review.planning, step plan-faithful (the review's reading of the owner's recorded words).
+- **Assessment**: Narrowed. This change's first delivery review was entry 29, so the next is a correction review, and rule `review.isolation` says the effectively-new reason covers the plan correction's review; the owner's words "change review should happen with the planner profile" name the planner session, which reads as a request for the review in context, and the rule says never to ask the owner to decide isolation. No owner question is needed. What holds: the Owner answers section still ends at "Fable 5.2 low" and omits the later answers, and the design should say plainly that the delivery review runs in context in this planner session on claude-bridge/claude-opus-5-5 medium, from those words.
+- **Disposition**: narrowed: the owner question is not accepted; the record gap is.
+- **Class and reach**: fidelity; meaning. change.propose. Realisation: one Owner answers line with the later answers in the owner's words, and one sentence in Execution direction naming the in-context delivery review; change.write then corrects the `model-roles.yaml` comment.
+- **Affected surfaces and authority**: design Owner answers and Execution direction; `model-roles.yaml` comment. The owner's recorded words.
+- **Sequence impact**: none.
+
+### two smaller gaps for a cheap executor
+of: review 58 line 14
+- **Source**: review.planning, step plan-faithful.
+- **Assessment**: (a) holds: task 12.5 names no source for `reported pair`; the host's `pair` is at `session.mjs:43`. (b) Edit 12 is approved wording; the overstatement is real while sequence items 4 and 6 sites remain, and `settleRoute` (`action.mjs:910-914`) passes the authority pointer as `--approval` even with no older planner.
+- **Disposition**: accepted (a); narrowed (b): Edit 12's approved sentence stays; the group 12 introduction's Known effects note names the remaining sites and the `settleRoute` effect.
+- **Class and reach**: fidelity; plan. change.write.
+- **Affected surfaces and authority**: task 12.5; group 12 introduction. Existing approval.
+- **Sequence impact**: none (the remaining sites stay with items 4 and 6).
+
+### the envelope and sequence item 3
+of: review 58 line 15
+- **Source**: review.planning, step envelope-and-sequence.
+- **Assessment**: Holds: design Context says "sequence version 5"; the change follows version 6 (ddac843c5).
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; meaning. change.propose. Realisation: Context names sequence version 6.
+- **Affected surfaces and authority**: design Context. Existing approval of version 6.
+- **Sequence impact**: none: it aligns the design with the recorded sequence.
+
+## Owner direction
+none
+
+## Route
+revise meaning → change.propose, the earliest layer any accepted line reaches (lines 10, 13 and 15, all fidelity, rewritten under the existing approval with no new owner question). Coverage: bounded. No execution is live. The plan corrections of lines 4, 5, 6, 8, 10, 11, 12 and 14 wait in review 58 for change.write; the plan review after them is a bounded correction review, in context.
+
+## Limitations
+The plan-level claims were checked by reading tasks.md, the drafts and the cited code, not by running checks. Review 58 line 2's limitation (whether a harness writes other user-role messages that `isOwnerText` would count) stays unverified; it is not an open line.
