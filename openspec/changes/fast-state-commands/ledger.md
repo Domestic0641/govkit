@@ -981,3 +981,88 @@ of: change › proposal and design at 71c792956
 
 ## Limitations
 Full plan readiness runs with the route.
+
+---
+
+# 18 · review · review.planning / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: plan commit 49045e966; diff from 7393de214 (review 12's pass); entries 13-17; main at f422a66ca
+purpose: Recheck the bounded task 0.1 correction and settle execute now or hold
+authority: yes
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Corrected plan passes in context; owner-stops-by-turn has landed and the owner said start, so execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 13-17; change › tasks v5
+
+## Coverage and rigor
+Bounded (disposition 16): what changed since review 12's pass at 7393de214 is task 0.1's text and proof, design.md's Execution direction (owner words and the `Executor pair` line) and ledger entries 13-17. Verification rigor: a two-grep correction, directly provable; nothing else in the plan moved, so review 12's checks stand.
+reviewed commit: 49045e96666bba29da53eefb74da071752957994
+baseline: 49045e96666bba29da53eefb74da071752957994
+
+## Isolation
+In context, by the presiding planner: a correction round (`review.isolation`). This is the planner checking its own plan.
+
+## Lines
+
+### read-plan · the chain at 49045e966
+of: entries 13-17
+- **Step and product**: read-plan; readiness trailer "ready".
+- **Reference**: run block.
+- **Result**: pass.
+
+### objective-sound · unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound; intent and ideas unchanged since review 12.
+- **Reference**: review 12.
+- **Result**: pass.
+
+### research-settled · unchanged
+of: research reports 12, 13
+- **Step and product**: research-settled; no research touched.
+- **Reference**: review 12.
+- **Result**: pass.
+
+### solution-follows · unchanged
+of: change › proposal and design at 71c792956
+- **Step and product**: solution-follows; proposal unchanged; design changed only in Execution direction, which change.write may write.
+- **Reference**: approval commit.
+- **Result**: pass.
+
+### done-items-reached · task 0.1 proof
+of: change › tasks v5
+- **Step and product**: done-items-reached; task 0.1's two greps run on main f422a66ca print 2 and 1, so the gate task can pass; no done item's proof changed.
+- **Reference**: tasks at 7393de214.
+- **Result**: pass.
+
+### plan-faithful · task 0.1 and Execution direction
+of: change › tasks v5; change › design
+- **Step and product**: plan-faithful; (j) every owner direction in dispositions 6, 14 and 16 is quoted in Execution direction, the realisation kept apart, the pair only on its `Executor pair:` line; task 0.1 carries disposition 14's realization exactly.
+- **Reference**: dispositions 14, 16.
+- **Result**: pass.
+
+### envelope-and-sequence · dependency met
+of: idea › sequence; change › design
+- **Step and product**: envelope-and-sequence; no effect added; the recorded dependency (owner-stops-by-turn on main) is met at f422a66ca; `git merge-tree` of main and the branch is clean.
+- **Reference**: design "Order and models"; roadmap.relationship.
+- **Result**: pass.
+
+### execute-now-or-hold · execute now
+of: entries 1, 12, 14
+- **Step and product**: execute-now-or-hold; the owner approved the meaning ("approve.", entry 1) without "plan only"; review 12's hold was for the dependency only, now met; every finding since was fixed inside that meaning; the owner said "yes" to start.
+- **Reference**: owner.authority.
+- **Result**: pass: execute now.
+
+## Limitations
+Review 12's checks were not repeated beyond what the correction touched.
