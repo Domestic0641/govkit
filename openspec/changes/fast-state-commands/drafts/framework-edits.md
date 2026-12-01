@@ -28,6 +28,14 @@ with
 
 "the origin entry alone makes an item underway, and the completion entry alone makes it delivered, except that an item no origin entry names is delivered once the change its `change:` line names is archived without a ledger, as a change governed before origin entries existed is."
 
+and replace the paragraph's next sentence
+
+"Write no sequence status, command or link in any planning or change route."
+
+with
+
+"Write no sequence status, command or link in any planning or change route, except an item's `change:` line, which only a governed sequence update writes, and only for a change archived without a ledger."
+
 ## Edit 3 · Record description, sequence entry (`.openspec-kit/framework.md`, the paragraph that starts "Sequence entry. Written only when the work is a sequence")
 
 Replace the sentence

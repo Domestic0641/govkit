@@ -554,3 +554,55 @@ correct plan, to change.write: a fidelity correction of the drafts within the ap
 
 ## Limitations
 none beyond review 9's.
+
+---
+
+# 11 · review · change.write / pending
+
+entry: 11
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 10; drafts Edit 2; task 2.2
+purpose: apply disposition 10's plan correction
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: Edit 2 now amends the rule's link sentence too; task 2.2 greps it
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+of: disposition 10
+
+## Coverage and rigor
+Bounded, Verification: the one line disposition entry 10 routed here; drafts Edit 2 and task 2.2 rechecked, the rest of the plan unchanged.
+reviewed commit: b4a3c0424 plus this route's uncommitted plan edits
+
+## Isolation
+none
+
+## Lines
+### incoming · review 9 line 5
+of: review 9 line 5; disposition 10
+- **Step and product**: plan-documentation and write-plan, drafts Edit 2 and task 2.2.
+- **Reference**: disposition 10; the rule paragraph "Status is derived, never written".
+- **Result**: applied: Edit 2 also replaces "Write no sequence status, command or link in any planning or change route." (found once in framework.md) with the exception sentence; task 2.2 greps that it occurs once.
+
+### review-plan-fidelity · the whole plan
+of: change › drafts v3; change › tasks v3
+- **Step and product**: review-plan-fidelity.
+- **Reference**: the list "A sound plan".
+- **Result**: pass: the drafts now carry decision 4's in-place amendment of the whole paragraph; no other surface affected.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design at 71c792956
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 71c792956.
+- **Result**: pass.
+
+## Limitations
+none beyond entry 8's.
