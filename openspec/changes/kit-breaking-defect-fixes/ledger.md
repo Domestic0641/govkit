@@ -2238,3 +2238,55 @@ of: entry 42
 
 ## Limitations
 The proof value was computed by reading the ledger, not by running the corrected code.
+
+---
+
+# 45 · review disposition · review.dispose / pending
+
+entry: 45
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: review entry 44 line 5; task 10.1; entries 29, 30, 42
+purpose: dispose the wrong expected round in task 10.1's proof
+authority: owner: "I've already told you to go ahead"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 10.1 proof's expected round corrected from 1 to 2; correct plan; round 4, at the limit
+of: review 44 line 5
+reach: plan
+coverage: bounded
+round: 4 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "I've already told you to go ahead" (--continue).
+Round 4 of the count the owner continued at entry 42 ("continue with another correction round"). It reached the limit again and stopped for the owner, who continued: "I've already told you to go ahead".
+
+## Lines
+### review 44 line 5 · task 10.1 expected round
+of: review 44 line 5
+- **Source**: review.planning recheck, entry 44, step plan-faithful.
+- **Assessment**:
+  - Task 10.1's anchor is the first delivery review (entry 29). Dispositions 30 and 42 follow it with correction routes, so the corrected `rounds` query gives round 2 for this ledger, not round 1.
+  - An executor following the task as written would see a failed proof.
+  - Nothing else in the task is affected.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Accepted realization: the expected value becomes "round 2 (dispositions 30 and 42 counted, disposition 4 not)".
+- **Affected surfaces and authority**: tasks.md task 10.1. Within the meaning approval at 0ace017dd.
+- **Sequence impact**: none.
+
+## Owner direction
+"I've already told you to go ahead", in the owner's message after the round-limit refusal for round 4: continue.
+
+## Route
+Correct plan → change.write, once the owner continues. Coverage bounded. No live execution. No other open lines.
+
+## Limitations
+The value was computed by reading the ledger.
+
+## Execution stop
+
+this session's own unit prioritise was executing here at 56e374065: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
