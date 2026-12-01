@@ -84,3 +84,45 @@ of: change › proposal v1; change › design v1
 
 ## Limitations
 No specs, tasks or drafts were written. The cold-cache times depend on this host's disk. Decision 4 (item 1's `change:` line) was not assessed beyond reading `itemStatus`; it is unaffected by the open line.
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: fast-state-commands
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 2 line 3; proposal and design at bf8afed44; sequence version 8 item 6
+purpose: dispose of the self-check's open line before the plan is written
+authority: the Owner direction section of this entry
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: accepted: three promised results do not hold; meaning correction at change.propose, owner to choose narrow or widen
+of: review 2 line 3
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### Promised results against today's measurements
+of: review 2 line 3
+- **Source**: change.write, step meaning-still-holds (review entry 2), this session's own self-check.
+- **Assessment**: Verified against the records. The sequence item (version 6, item 5, carried to version 8, item 6) promises that `idea-state`, `session find`, `sequence-status`, `follow-up list` and `cleanup` each run in about a second, and version 8 adds that the link scan no longer takes about 10 s. The approved proposal and design restate these, with the research baselines (54 s for cleanup, 10 s for the link scan). Measured at bf8afed44: `session find` 2.3 s, of which 1.3 s is reading session record files, which none of the four decisions touches; the link scan 0.5 s warm and 5.0 s cold, about 0.04 s and 1.6 s with decision 3; `cleanup list` 19.5 s today; `follow-up list` 1.3 s, reading no ledgers. The decisions themselves hold: decision 1 removes about 2 s from `idea-state` and `sequence-status`, decision 2 about 12 s from `cleanup list`, decision 3 keeps the link scan's result and cuts its time. What would change: the proposal's Why and What Changes, the design's Context and Goals, and the proofs the plan will state. No requirement, dependency, effect or risk beyond the timing claims is touched.
+- **Disposition**: accepted. A plan cannot state proofs whose expected result the approved decisions cannot reach, and the claim for `session find` is false as approved.
+- **Class and reach**: substance; meaning; change.propose. Two realisations for the owner to choose between there: (a) narrow the claim (drop `session find` from the speed promise, restate baselines and targets from the measurements, note session-record reading as a follow-up for sequence item 7); (b) widen with a fifth decision that indexes session records with one search process instead of reading each file whole, keeping the item's promise for `session find`.
+- **Affected surfaces and authority**: `openspec/changes/fast-state-commands/proposal.md` (Why, What Changes) and `design.md` (Context, Goals, and for (b) Decisions, Files and Risks). The correction needs the owner's approval at change.propose (origin entry 1's "approve." covered the meaning as presented).
+- **Sequence impact**: the current item's result. Under (a), the item's promise for `session find` and its 10 s link-scan figure no longer describe the change; under (b), only the link-scan figure. The change owns its detailed outcome once created (rule roadmap.relationship); the item's text can be brought in line by the sequence revision already planned to add item 1's `change:` line.
+
+## Owner direction
+none
+
+## Route
+revise meaning, to change.propose: the line changes the approved promised results, which is the meaning layer. Coverage bounded: the decisions stand and only the promised results and, under (b), one added decision change; the isolated plan review planned in the design still follows as the first plan review. No execution is live. No other open lines on this change.
+
+## Limitations
+The cold-cache timings are one run each and depend on this host's disk. The gain of realisation (b) is estimated, not measured.
