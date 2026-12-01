@@ -355,3 +355,79 @@ correct plan → change.write. All five lines reach the plan only. Coverage is b
 
 ## Limitations
 The run times are estimates until task 1.1 measures them.
+
+---
+
+# 7 · review · change.write / pending
+
+entry: 7
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: change.write
+route: plan written
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: disposition 6; tasks, spec, drafts at 8bbe1dded
+purpose: apply the five plan corrections and self-check the plan
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: five corrections applied to tasks.md; readiness ready; budget about 27 min
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+of: review 5 lines 4-8; disposition 6; change › tasks v2
+
+## Coverage and rigor
+Coverage bounded: the five routed lines touch tasks.md only. The spec, the drafts, the proposal and the design are unchanged. Rigor Focused, as in review 5. Round 2.
+reviewed commit: 8bbe1dded1359a33cb450a053752a766a9385fe3
+
+## Isolation
+none (a self-check).
+
+## Lines
+### Incoming · done item 5 proof
+of: review 5 line 4; disposition 6
+- **Step and product**: task 6.1.
+- **Reference**: disposition 6.
+- **Result**: corrected. Applied: task 6.1's proof also states the result against the 600 s, 900 s and 10-minute limits that existed before this change. Attempt 1.
+
+### Incoming · A: git cache
+of: review 5 line 5; disposition 6
+- **Step and product**: task 2.1.
+- **Reference**: disposition 6.
+- **Result**: corrected. Applied: the cache is keyed only by immutable object id; refs and HEAD are resolved fresh; added proof `evidence/read-after-write.mjs`. Attempt 1.
+
+### Incoming · B: task 3.1 proof
+of: review 5 line 6; disposition 6
+- **Step and product**: tasks 1.1 and 3.1.
+- **Reference**: disposition 6.
+- **Result**: corrected. Applied: task 1.1 lists the groups that read the real ~/.pi; task 3.1 proves those groups changed (`evidence/session-reads.json`). The HOME rerun is dropped. The grep stays as a supporting check, because readiness check 6b keeps every reviewed proof input. Attempt 2: the first attempt dropped proof commands, which readiness check 6b refused.
+
+### Incoming · C: selection fidelity and cases
+of: review 5 line 7; disposition 6
+- **Step and product**: tasks header and task 4.1.
+- **Reference**: disposition 6.
+- **Result**: corrected. Applied: the realization is recorded in the tasks header; the map, limits-list and nothing-to-check cases are added. Attempt 1.
+
+### Incoming · D: run budget
+of: review 5 line 8; disposition 6
+- **Step and product**: tasks header and tasks 2.1, 3.1–3.4.
+- **Reference**: disposition 6.
+- **Result**: corrected. Applied: the budget is recounted run by run, about 27 min. Task 2.1's counted run is its full run. Tasks 3.1–3.3 share one run, and every earlier proof command is still covered by it. Control runs cover the changed groups only. Attempt 1.
+
+### review-plan-fidelity · whole plan after the edits
+of: change › tasks v2; change › specs v1; change › drafts v1
+- **Step and product**: list items (a)–(e), at the working tree on 8bbe1dded.
+- **Reference**: proposal and design at 545557c18; intent v1.
+- **Result**: pass. The tasks, spec and drafts are coherent, and plan-readiness reports ready.
+
+### meaning-still-holds · approved meaning
+of: change › design v1
+- **Step and product**: meaning-still-holds.
+- **Reference**: design Decisions 1–5.
+- **Result**: pass. All corrections stay within Decision 2's "behaviour unchanged" and the spec.
+
+## Limitations
+Run times are estimates; task 1.1 measures them.
